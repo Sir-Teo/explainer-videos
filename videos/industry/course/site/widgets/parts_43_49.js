@@ -229,4 +229,61 @@
       note: "As in the film: following the market makes about 94 over ten years and leaves 194 of capital, after falling to 33 in the catastrophe year and being held back by capital for three years; keeping the whole gap makes about 349; keeping about 70% of it makes the most, about 436. Every input is an assumption of the Works.",
     });
   };
+
+  W.feewar = function (el) {
+    var B = { aum0: 100, rival: 0.0005 };
+    function run(fee, v, years, crash) {
+      var a = B.aum0, out = { aum: [], profit: [] };
+      for (var t = 0; t < years; t++) {
+        var rev = fee * a, cost = v.fixed + v.variable * a, flow = a * (v.pull - v.sens * Math.max(0, fee - B.rival));
+        var ret = (crash && t === 2) ? -0.30 : v.market;
+        out.aum.push(a); out.profit.push(rev - cost);
+        a = a + a * (ret - fee) + flow;
+      }
+      out.end = a;
+      out.cum = out.profit.reduce(function (x, y) { return x + y; }, 0);
+      return out;
+    }
+    QB.widget(el, {
+      title: "Keep your fee",
+      sub: "You run an active fund manager with $100bn at a fee of 0.60% a year. An index rival has just halved its fee to 0.05%. Your funds earn the market's return before your fee; new money arrives steadily, and customers leave faster the more you charge above the index fund. Choose your fee and see your assets and profits over twenty years against a manager that keeps 0.60%.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "fee", label: "Your fee", min: 0.002, max: 0.008, step: 0.0005, value: 0.0045, fmt: function (x) { return (100 * x).toFixed(2) + "%"; } },
+        { k: "sens", label: "Assets lost a year per point of fee above the index's", min: 2, max: 40, step: 1, value: 12, fmt: function (x) { return x.toFixed(0) + "%"; } },
+        { k: "market", label: "The market's return a year", min: 0, max: 0.1, step: 0.005, value: 0.06, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "pull", label: "New money a year if fees were equal", min: 0, max: 0.08, step: 0.005, value: 0.03, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "fixed", label: "Fixed costs a year ($bn)", min: 0.05, max: 0.5, step: 0.01, value: 0.2, fmt: function (x) { return "$" + x.toFixed(2) + "bn"; } },
+        { k: "variable", label: "Costs per dollar of assets", min: 0.0005, max: 0.003, step: 0.0001, value: 0.0015, fmt: function (x) { return (100 * x).toFixed(2) + "%"; } },
+        { k: "crash", label: "A 30% market fall in year 3 (0 = no, 1 = yes)", min: 0, max: 1, step: 1, value: 0, fmt: function (x) { return x > 0.5 ? "yes" : "no"; } },
+      ],
+      draw: function (g, v, s) {
+        var crash = v.crash > 0.5, r = run(v.fee, v, 20, crash), k = run(0.006, v, 20, crash), ys = [];
+        for (var t = 1; t <= 20; t++) ys.push(t);
+        var hi = Math.max.apply(null, r.aum.concat(k.aum)) * 1.1;
+        var a = g[0].axes({ x: [1, 20], y: [0, hi], title: "Assets under management, $bn (yours green, keeping 0.60% red)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        a.line(ys, k.aum, { color: C.loss, width: 2.0 });
+        a.line(ys, r.aum, { color: C.gain, width: 2.6 });
+        var pr = r.profit.concat(k.profit).map(function (x) { return 1000 * x; });
+        var lo = Math.min(0, Math.min.apply(null, pr)) * 1.1, hp = Math.max.apply(null, pr) * 1.1;
+        var b = g[1].axes({ x: [1, 20], y: [lo, hp], title: "Profit each year, $m (yours green, keeping 0.60% red)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        b.line(ys, k.profit.map(function (x) { return 1000 * x; }), { color: C.loss, width: 2.0 });
+        b.line(ys, r.profit.map(function (x) { return 1000 * x; }), { color: C.gain, width: 2.6 });
+        var r10 = run(v.fee, v, 10, crash), k10 = run(0.006, v, 10, crash);
+        s.r = r; s.k = k; s.r10 = r10; s.k10 = k10;
+        s.flow = v.pull - v.sens * Math.max(0, v.fee - B.rival);
+        s.low = v.variable + v.fixed / B.aum0;
+      },
+      readout: function (v, s) {
+        return [["your net new money a year", (100 * s.flow).toFixed(1) + "% of assets"],
+                ["profit over 10 years (keeping 0.60%)", "$" + s.r10.cum.toFixed(2) + "bn ($" + s.k10.cum.toFixed(2) + "bn)"],
+                ["profit over 20 years (keeping 0.60%)", "$" + s.r.cum.toFixed(2) + "bn ($" + s.k.cum.toFixed(2) + "bn)"],
+                ["assets after 20 years (keeping 0.60%)", "$" + s.r.end.toFixed(0) + "bn ($" + s.k.end.toFixed(0) + "bn)"],
+                ["the fee that just covers your costs today", (100 * s.low).toFixed(2) + "%"]];
+      },
+      note: "As in the film: keeping 0.60% makes about $2.9bn over ten years and $6.7bn over twenty, ending with $143bn of assets; trimming to 0.45% makes $1.6bn and $4.7bn and ends with $209bn; cutting to 0.30% loses money at first and ends with $303bn. The fee is charged on the whole stock of savings, while customers move a few per cent a year. Every input is an assumption of the Works.",
+    });
+  };
 })();

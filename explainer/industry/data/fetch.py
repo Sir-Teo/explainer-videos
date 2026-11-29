@@ -2905,6 +2905,51 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+AM_BLK = [(2012383, "BLK", "USD"), (1364742, "BLK0", "USD")]
+AM_COMPANIES = [(1113169, "TROW", "USD"), (38777, "BEN", "USD"),
+                (914208, "IVZ", "USD"), (1004434, "AMG", "USD"), (1274173, "JHG", "USD"), (1109448, "AB", "USD"),
+                (1517302, "APAM", "USD"), (1056288, "FHI", "USD"), (1284812, "CNS", "USD"), (1570827, "VCTR", "USD"),
+                (883237, "VRTS", "USD"), (880631, "WT", "USD"), (350894, "SEIC", "USD"), (93751, "STT", "USD"),
+                (316709, "SCHW", "USD"), (1397911, "LPLA", "USD"), (820027, "AMP", "USD")]
+AM_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                        ("us-gaap", "RevenuesNetOfInterestExpense"), ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax")],
+            "opinc": [("us-gaap", "OperatingIncomeLoss")],
+            "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                       ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments")],
+            "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic"), ("us-gaap", "ProfitLoss")],
+            "equity": [("us-gaap", "StockholdersEquity"), ("us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"),
+                       ("us-gaap", "PartnersCapital")]}
+
+
+def sec_am():
+    """Annual figures of America's listed asset managers (BlackRock under its new and its old registrant, T. Rowe Price,
+    Franklin Resources, Invesco, Affiliated Managers Group, Janus Henderson, AllianceBernstein, Artisan Partners, Federated
+    Hermes, Cohen & Steers, Victory Capital, Virtus, WisdomTree, SEI), a custody bank that runs index funds (State Street),
+    and the platforms and wealth managers (Charles Schwab, LPL Financial, Ameriprise), from their Forms 10-K (SEC company
+    facts): revenue, operating income where tagged, pre-tax income, profit and shareholders' (or partners') equity.
+    BlackRock's revenue is read from RevenueFromContractWithCustomerExcludingAssessedTax first, because its Revenues tag
+    holds a narrower total in some years; BLK0 is the holding company it replaced in October 2024 (years to 2023)."""
+    blk = dict(AM_ITEMS, revenue=[("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"), ("us-gaap", "Revenues")])
+    return _write("sec_am", ["ticker", "year_end", "currency"] + list(AM_ITEMS),
+                  _sec_table(AM_BLK, blk) + _sec_table(AM_COMPANIES, AM_ITEMS), [_sec_source(AM_ITEMS)])
+
+
+FRED_AM = {"BOGZ1LM654090000Q": "Mutual funds; total financial assets, market value ($ million, quarterly; Federal Reserve Z.1)",
+           "BOGZ1FL564090005Q": "Exchange-traded funds; total financial assets ($ million, quarterly; Federal Reserve Z.1)",
+           "MMMFFAQ027S": "Money market funds; total financial assets ($ million, quarterly; Federal Reserve Z.1)",
+           "BOGZ1LM653064100Q": "Mutual funds; corporate equities; asset, market value ($ million, quarterly; Federal Reserve Z.1)",
+           "BOGZ1LM563064100Q": "Exchange-traded funds; corporate equities; asset, market value ($ million, quarterly; Federal Reserve Z.1)",
+           "BOGZ1LM893064105Q": "All sectors; corporate equities; asset, market value ($ million, quarterly; Federal Reserve Z.1)",
+           "HNOCEAQ027S": "Households and nonprofit organizations; corporate equities; asset ($ million, quarterly; Federal Reserve Z.1)",
+           "BOGZ1FL594090005Q": "Pension funds; total financial assets ($ million, quarterly; Federal Reserve Z.1)",
+           "BOGZ1FL574090005Q": "Private pension funds; total financial assets ($ million, quarterly; Federal Reserve Z.1)",
+           "BOGZ1FL224090005Q": "State and local government employee pension funds; total financial assets ($ million, quarterly; Federal Reserve Z.1)"}
+
+
+def fred_am():
+    return _fred_write("fred_am", FRED_AM)
+
+
 INS_COMPANIES = [(1067983, "BRK", "USD"), (80661, "PGR", "USD"), (899051, "ALL", "USD"), (86312, "TRV", "USD"), (896159, "CB", "USD"),
                  (5272, "AIG", "USD"), (874766, "HIG", "USD"), (20286, "CINF", "USD"), (11544, "WRB", "USD"), (1096343, "MKL", "USD"),
                  (913144, "RNR", "USD"), (1095073, "EG", "USD"), (947484, "ACGL", "USD"), (1099219, "MET", "USD"), (1137774, "PRU", "USD"),
@@ -3224,7 +3269,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

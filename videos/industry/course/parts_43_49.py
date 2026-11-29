@@ -124,4 +124,46 @@ PARTS = [
               ("Progressive's thirty years and its triangles", "explainer/industry/data/tables.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=46, level="U", widget="feewar", prereq=(3, 5, 45),
+        question="Why does a business whose product can be had for almost nothing still earn margins of 30%?",
+        story="The part opens on 31 August 1976, when Vanguard's first index fund raised $11.3m against a $150m target; $10,000 "
+              "put in at the end of 1976 had become $2.48m by July 2026, and the fee fell from 0.43% to 0.03%. BlackRock manages "
+              "$15.5tn and kept 29% of its $24.2bn of 2025 revenue as operating profit (44% as adjusted). The viewer runs an active "
+              "manager with $100bn at 0.60% as an index rival halves its fee: keeping the fee makes $2.9bn over ten years and "
+              "$6.7bn over twenty; trimming to 0.45% makes $1.6bn and $4.7bn; cutting to 0.30% loses money at first, though it "
+              "ends with twice the assets. BlackRock's assets grew $2.5tn in 2025, six dollars in ten from markets; T. Rowe Price "
+              "lost $57bn of clients' money and still grew 11%. In 2022 its assets fell 24%, revenue 15% and operating income 36%. "
+              "By Sharpe's arithmetic and T. Rowe Price's own scorecard, fewer than half of a good firm's equity funds beat the "
+              "index over ten years. Index funds went from 19% of America's long-term fund assets in 2010 to 51% in 2024; "
+              "BlackRock's institutional index clients bring 29% of its assets and 6% of its fees. ETFs grew to $13.4tn; Schwab "
+              "earns half its revenue from interest on clients' cash; two and twenty leaves 4.8% of an 8% year; funds hold a "
+              "quarter of America's shares. Buffett's index fund gained 125.8% against 2.8% to 87.7% for five funds of funds. "
+              "The series gives 80% that T. Rowe Price reports net outflows for 2027.",
+        handoff="Part 47, private equity and venture capital, follows the managers who charge the most of all and buy whole companies.",
+        outside="Part 3's accounts, Part 5's moats and Part 45's float; Quant, Built's performance measurement and the Track Record; "
+                "Statistics, Built's multiple testing (luck in fund records) and Economics, Built's finance parts.",
+        objectives={
+            "U": ["Explain why an asset manager's revenue is assets times a fee, and why markets do most of the growing.",
+                  "Explain Sharpe's arithmetic: why active management as a whole must trail the index after costs.",
+                  "Explain why index funds, ETFs and scale concentrated the industry, and where the margin moved."],
+            "M": ["Run a fee war: compare keeping, trimming and cutting a fee over ten and twenty years, with and without a crash.",
+                  "Bridge a manager's assets into clients' money, markets, currencies and acquisitions, and compute its fee rate.",
+                  "Compute an investor's return after two and twenty and after a fund-of-funds layer."],
+            "D": ["Score Bogle's and Buffett's forecasts, and make and state a dated, scorable forecast about a manager's flows."],
+            "I": ["Read AUM changes, fee rates, client-type and asset-class fee shares, and performance scorecards in managers' filings.",
+                  "Read the Federal Reserve's accounts of funds' assets and the SEC's Form PF statistics."],
+        },
+        results=[
+            ("Revenue", r"\\text{revenue} = \\overline{\\text{AUM}} \\times \\text{fee rate}"),
+            ("The assets bridge", r"\\text{AUM}_{t+1} = \\text{AUM}_t + \\text{net flows} + \\text{market} + \\text{FX} + \\text{acquisitions}"),
+            ("Sharpe's arithmetic", r"\\bar r_{\\text{active}} = r_{\\text{market}} - c_{\\text{active}} < r_{\\text{market}} - c_{\\text{index}}"),
+            ("Two and twenty", r"r_{\\text{net}} = (r - 0.02) - 0.2\\,\\max(0,\\; r - 0.02)"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 46", "explainer/industry/data/rows_p46.py"),
+              ("The fund family, luck and fees", "explainer/industry/works/fund.py"),
+              ("ICI's series, BlackRock's fee shares, T. Rowe Price's scorecard and Buffett's bet", "explainer/industry/data/tables.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

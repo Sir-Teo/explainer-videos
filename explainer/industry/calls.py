@@ -788,6 +788,30 @@ CALLS = [
          rule="The Progressive Corporation's 2027 Annual Report: total underwriting operations, 100 less the underwriting margin, "
               "or the combined ratio reported for the year in its December 2027 results; true if 90.0 or higher",
          due="2028-02", ours=True),
+    Call(46, "Vanguard (John C. Bogle)", "1976-08-31",
+         "The first index fund, First Index Investment Trust: a fund that would not try to beat the S&P 500 but buy it at the "
+         "lowest possible cost, on the view that over time such a fund would do better than most funds that try",
+         "Vanguard, news release of 31 August 2026 (the fund's launch, its $11.3m raised against a $150m target and 'considerable "
+         "skepticism'); the claim is this series' summary of the fund's idea",
+         outcome="$10,000 put in at the end of 1976 had become $2,477,941 by 31 July 2026 (Vanguard); index funds held 51% of "
+                 "America's long-term mutual fund and ETF assets at the end of 2024, up from 19% in 2010 (ICI, 2025 Fact Book); "
+                 "of T. Rowe Price's U.S. equity funds, 46% beat their passive peer median over the ten years to 2025 (its Form "
+                 "10-K for 2025). Scored: right"),
+    Call(46, "Warren Buffett", "2007-12-19",
+         "A low-cost S&P 500 index fund will beat, over the ten years 2008-2017, a set of funds of hedge funds chosen by a "
+         "professional (Protégé Partners chose five, holding more than 200 hedge funds)",
+         "Berkshire Hathaway, Chairman's letter for 2017",
+         outcome="The index fund gained 125.8% (8.5% a year); the five funds of funds gained 21.7%, 42.3%, 87.7%, 2.8% (nine "
+                 "years, liquidated in 2017) and 27.0%. Girls Inc. of Omaha received $2,222,279. Scored: right"),
+    Call(46, "Industry, Built", "2026-11-29",
+         "T. Rowe Price Group will report net cash outflows (negative net cash flows) for the full year 2027. Probability: 80%.",
+         "This series, Part 46, chapter 10; reasoning: net outflows of $61.7bn in 2022, $81.8bn in 2023, $43.2bn in 2024, "
+         "$56.9bn in 2025 and $48.5bn in the first nine months of 2026 (Forms 10-K and 10-Q), with money still moving from "
+         "active stock funds to index funds and ETFs; against: its target-date funds took in money in 2025, it sells ETFs, and "
+         "a run of good performance can turn flows",
+         rule="T. Rowe Price Group's Form 10-K for 2027: net cash flows for the year (assets under management roll-forward); true "
+              "if below zero",
+         due="2028-02", ours=True),
 ]
 
 

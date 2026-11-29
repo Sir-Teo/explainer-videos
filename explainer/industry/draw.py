@@ -3551,3 +3551,60 @@ def flame(h: float = 1.4, color: str = "#F2A65A") -> VGroup:
                                [-0.3 * s, 0.2 * s, 0], [-0.08 * s, 0.45 * s, 0], [0, s, 0]])
         return p
     return VGroup(tongue(h * 0.6, color), tongue(h * 0.33, "#F6C453").shift(DOWN * h * 0.12))
+
+
+def certificate(w: float = 2.6, color: str = "#9FE0D0", title: str = "SHARES") -> VGroup:
+    """A share certificate: an engraved frame, a seal and lines of script."""
+    h = w * 0.62
+    paper = RoundedRectangle(width=w, height=h, corner_radius=0.06, stroke_width=0, fill_color="#F3EFE2", fill_opacity=1)
+    frame = RoundedRectangle(width=w * 0.9, height=h * 0.84, corner_radius=0.05, stroke_color=color, stroke_width=3, fill_opacity=0)
+    inner = RoundedRectangle(width=w * 0.84, height=h * 0.74, corner_radius=0.04, stroke_color=color, stroke_width=1, fill_opacity=0)
+    head = tx(title, max(10, int(w * 7)), "#3A4A5A", bold=True)
+    if head.width > w * 0.76:
+        head.scale_to_fit_width(w * 0.76)
+    head.move_to(paper.get_top() + DOWN * h * 0.24)
+    lines = VGroup(*[Line([-w * 0.3, 0, 0], [w * (0.3 - 0.08 * (k % 2)), 0, 0], color="#8A94A3", stroke_width=1.5).shift(
+        DOWN * (k * h * 0.09)) for k in range(3)]).move_to(paper.get_center() + DOWN * h * 0.02)
+    seal = VGroup(Circle(radius=h * 0.12, stroke_width=0, fill_color="#E8554E", fill_opacity=0.9),
+                  Circle(radius=h * 0.08, stroke_color="#F3EFE2", stroke_width=1.2, fill_opacity=0)).move_to(
+        paper.get_corner(DOWN + RIGHT) + LEFT * w * 0.16 + UP * h * 0.2)
+    return VGroup(paper, frame, inner, head, lines, seal)
+
+
+def fund_jar(w: float = 1.6, fill: float = 0.7, color: str = "#7EC8F5", tap: str = "#F6C453") -> VGroup:
+    """A jar of savings with a small tap near the bottom, where the fee drips out each year."""
+    h = w * 1.3
+    glass = RoundedRectangle(width=w, height=h, corner_radius=w * 0.18, stroke_color="#C9D3E0", stroke_width=3, fill_opacity=0)
+    lid = RoundedRectangle(width=w * 0.86, height=h * 0.08, corner_radius=0.03, stroke_width=0, fill_color="#9AA3B2",
+                           fill_opacity=1).next_to(glass, UP, buff=0.02)
+    fh = max(0.05, (h - 0.12) * min(1.0, max(0.0, fill)))
+    liquid = RoundedRectangle(width=w - 0.12, height=fh, corner_radius=min(w * 0.14, fh / 2), stroke_width=0, fill_color=color,
+                              fill_opacity=0.85).align_to(glass, DOWN).shift(UP * 0.06)
+    spout = Rectangle(width=w * 0.22, height=h * 0.06, stroke_width=0, fill_color=tap, fill_opacity=1).next_to(
+        glass, RIGHT, buff=0).align_to(glass, DOWN).shift(UP * h * 0.12)
+    valve = Rectangle(width=h * 0.04, height=h * 0.12, stroke_width=0, fill_color=tap, fill_opacity=1).move_to(
+        spout.get_right() + LEFT * w * 0.05 + UP * h * 0.06)
+    drop = Circle(radius=w * 0.04, stroke_width=0, fill_color=tap, fill_opacity=1).next_to(spout.get_right(), DOWN, buff=h * 0.05).shift(
+        LEFT * w * 0.03)
+    return VGroup(glass, liquid, lid, spout, valve, drop)
+
+
+def basket(w: float = 2.2, color: str = "#9FE0D0", tickers=("AAPL", "MSFT", "NVDA", "AMZN", "GOOG", "META", "JPM", "XOM", "...")) -> VGroup:
+    """A basket of shares: ticker tiles piled in a woven basket, the picture of an index fund."""
+    h = w * 0.42
+    body = Polygon([-w / 2, 0, 0], [w / 2, 0, 0], [w * 0.4, -h, 0], [-w * 0.4, -h, 0], stroke_width=0, fill_color="#B07A42", fill_opacity=1)
+    weave = VGroup(*[Line([-w * (0.5 - 0.1 * k / 3), -h * k / 3, 0], [w * (0.5 - 0.1 * k / 3), -h * k / 3, 0], color="#7A5530",
+                          stroke_width=2) for k in range(1, 3)])
+    tiles = VGroup()
+    per = 3
+    tw = w * 0.27
+    for i, t in enumerate(tickers[:9]):
+        row, col = divmod(i, per)
+        tile = VGroup(RoundedRectangle(width=tw, height=h * 0.42, corner_radius=0.04, stroke_width=0, fill_color=color,
+                                       fill_opacity=0.9 - 0.15 * row),
+                      tx(t, max(8, int(w * 4.5)), "#0E1117", bold=True))
+        tile[1].move_to(tile[0])
+        tile.move_to([(col - 1) * (tw + 0.05) + (0.12 * w if row == 1 else 0), h * (0.24 + 0.36 * row), 0])
+        tiles.add(tile)
+    rim = Line([-w / 2, 0, 0], [w / 2, 0, 0], color="#7A5530", stroke_width=5)
+    return VGroup(tiles, body, weave, rim)

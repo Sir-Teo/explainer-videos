@@ -321,3 +321,62 @@ add(
           "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm", "2026-11-29",
           {2021: 102.1, 2022: 97.7, 2023: 77.9, 2024: 83.9, 2025: 87.2}, parts=P45),
 )
+
+
+P46 = (46,)
+ICI46 = "Investment Company Institute, 2025 Investment Company Fact Book"
+ICI46_URL = "https://www.ici.org/system/files/2025-05/2025-factbook.pdf"
+BLK46 = "BlackRock, Form 10-K for 2025 (management's discussion: AUM and base fees by product and by client type)"
+BLK46_URL = "https://www.sec.gov/Archives/edgar/data/2012383/000119312526071966/blk-20251231.htm"
+TROW46 = "T. Rowe Price Group, Form 10-K for 2025 (investment performance, from Morningstar)"
+TROW46_URL = "https://www.sec.gov/Archives/edgar/data/1113169/000162828026008002/trow-20251231.htm"
+BRK46 = "Berkshire Hathaway, Chairman's letter for 2017: the final scorecard of the ten-year bet"
+BRK46_URL = "https://www.berkshirehathaway.com/letters/2017ltr.pdf"
+
+add(
+    Table("ici46.index_share", "percent", "index mutual funds' and index ETFs' share of long-term mutual fund and ETF total net assets, year-end "
+          "(Figure 2.5; data exclude money market funds and commodity ETFs)", ICI46, ICI46_URL, "2026-11-29",
+          {2010: 19, 2015: 28, 2020: 40, 2024: 51}, parts=P46),
+    Table("ici46.lt_assets", "US$ trillion", "long-term mutual fund and ETF total net assets, year-end (Figure 2.5)", ICI46, ICI46_URL,
+          "2026-11-29", {2010: 9.9, 2015: 14.9, 2020: 24.8, 2024: 31.8}, parts=P46),
+    Table("ici46.mkt", "percent", "shares of US stock market capitalization held by index and by actively managed domestic equity mutual "
+          "funds and ETFs, year-end (Figure 2.6; from ICI and the World Federation of Exchanges)", ICI46, ICI46_URL, "2026-11-29",
+          {"index": {2014: 10, 2015: 11, 2016: 12, 2017: 13, 2018: 13, 2019: 16, 2020: 15, 2021: 17, 2022: 18, 2023: 18, 2024: 18},
+           "active": {2014: 18, 2015: 18, 2016: 17, 2017: 16, 2018: 15, 2019: 16, 2020: 15, 2021: 15, 2022: 14, 2023: 13, 2024: 12}},
+          parts=P46),
+    Table("ici46.top", "percent", "shares of mutual fund and ETF total net assets managed by the largest 5, 10 and 25 fund complexes, "
+          "year-end (Figure 2.10)", ICI46, ICI46_URL, "2026-11-29",
+          {5: {2005: 35, 2010: 42, 2015: 45, 2020: 53, 2021: 54, 2022: 55, 2023: 56, 2024: 57},
+           10: {2005: 46, 2010: 55, 2015: 56, 2020: 64, 2021: 66, 2022: 68, 2023: 69, 2024: 71},
+           25: {2005: 67, 2010: 74, 2015: 75, 2020: 81, 2021: 83, 2022: 84, 2023: 85, 2024: 85}}, parts=P46),
+    Table("ici46.er", "percent", "asset-weighted average expense ratios of actively managed and index equity mutual funds (Figure 6.4; "
+          "index funds' 2010 and 2020 values are not read here because the chart's labels for equity and bond funds overlap)", ICI46,
+          ICI46_URL, "2026-11-29", {"active": {2000: 1.06, 2010: 0.96, 2020: 0.71, 2024: 0.64}, "index": {2000: 0.27, 2024: 0.05}},
+          parts=P46),
+    Table("bk46.shares", "percent", "BlackRock's client types: share of long-term AUM at 31 December 2025 and of 2025's long-term base fees and "
+          "securities lending revenue", BLK46, BLK46_URL, "2026-11-29",
+          {"ETFs": {"aum": 42, "fees": 45}, "institutional index": {"aum": 29, "fees": 6}, "institutional active": {"aum": 19, "fees": 24},
+           "retail": {"aum": 10, "fees": 25}}, parts=P46),
+    Table("bk46.assets", "percent", "BlackRock's asset classes: share of long-term AUM at 31 December 2025 and of 2025's long-term base fees",
+          BLK46, BLK46_URL, "2026-11-29",
+          {"equity": {"aum": 61, "fees": 50}, "fixed income": {"aum": 25, "fees": 22}, "multi-asset": {"aum": 9, "fees": 8},
+           "alternatives": {"aum": 3, "fees": 17}}, parts=P46),
+    Table("tr46.score", "percent", "T. Rowe Price: share of its U.S. funds (or composites) beating a yardstick over 1, 3, 5 and 10 years to "
+          "December 2025: equity funds against the passive peer median, all funds against it, equity funds against the Morningstar "
+          "median, equity composites against their benchmarks", TROW46, TROW46_URL, "2026-11-29",
+          {"passive_eq": {1: 39, 3: 44, 5: 42, 10: 46}, "passive_all": {1: 39, 3: 47, 5: 43, 10: 48},
+           "median_eq": {1: 48, 3: 50, 5: 51, 10: 56}, "bench_eq": {1: 17, 3: 28, 5: 26, 10: 45}}, parts=P46),
+    Table("bf46.bet", "percent", "Buffett's bet: each year's return of Protégé Partners' five funds of funds (A to E) and of the S&P 500 index "
+          "fund, 2008-2017 (fund D was liquidated in 2017)", BRK46, BRK46_URL, "2026-11-29",
+          {"A": {2008: -16.5, 2009: 11.3, 2010: 5.9, 2011: -6.3, 2012: 3.4, 2013: 10.5, 2014: 4.7, 2015: 1.6, 2016: -3.2, 2017: 12.2},
+           "B": {2008: -22.3, 2009: 14.5, 2010: 6.8, 2011: -1.3, 2012: 9.6, 2013: 15.2, 2014: 4.0, 2015: 2.5, 2016: 1.9, 2017: 10.6},
+           "C": {2008: -21.3, 2009: 21.4, 2010: 13.3, 2011: 5.9, 2012: 5.7, 2013: 8.8, 2014: 18.9, 2015: 5.4, 2016: -1.7, 2017: 15.6},
+           "D": {2008: -29.3, 2009: 16.5, 2010: 4.9, 2011: -6.3, 2012: 6.2, 2013: 14.2, 2014: 0.7, 2015: 1.4, 2016: 2.5},
+           "E": {2008: -30.1, 2009: 16.8, 2010: 11.9, 2011: -2.8, 2012: 9.1, 2013: 14.4, 2014: -2.1, 2015: -5.0, 2016: 4.4, 2017: 18.0},
+           "S&P": {2008: -37.0, 2009: 26.6, 2010: 15.1, 2011: 2.1, 2012: 16.0, 2013: 32.3, 2014: 13.6, 2015: 1.4, 2016: 11.9, 2017: 21.8}},
+          parts=P46),
+    Table("bf46.final", "percent", "Buffett's bet: final gains, 2008-2017, and average annual gains (fund D over its nine years)", BRK46,
+          BRK46_URL, "2026-11-29",
+          {"final": {"A": 21.7, "B": 42.3, "C": 87.7, "D": 2.8, "E": 27.0, "S&P": 125.8},
+           "annual": {"A": 2.0, "B": 3.6, "C": 6.5, "D": 0.3, "E": 2.4, "S&P": 8.5}}, parts=P46),
+)
