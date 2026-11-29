@@ -3477,3 +3477,39 @@ def neural_net(w: float = 3.0, layers=(3, 5, 5, 2), color: str = "#7EC8F5") -> V
     edges = VGroup(*[Line(a, b, stroke_color=color, stroke_width=1, stroke_opacity=0.35) for c1, c2 in zip(cols, cols[1:]) for a in c1 for b in c2])
     nodes = VGroup(*[Circle(radius=0.05 * w, stroke_color=color, stroke_width=2, fill_color="#10141C", fill_opacity=1).move_to(p) for c in cols for p in c])
     return VGroup(edges, nodes)
+
+
+def bank_building(w: float = 2.4, color: str = "#C9D3E0", sign: str = "BANK") -> VGroup:
+    """A bank in the old style: steps, a row of columns, a pediment and a name on the frieze; sits on y = 0."""
+    steps = VGroup(*[Rectangle(width=w * (1.0 - 0.04 * k), height=0.05 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to(
+        [0, 0.025 * w + 0.05 * w * k, 0]) for k in range(3)])
+    base_y = 0.15 * w
+    cols = VGroup(*[Rectangle(width=0.06 * w, height=0.42 * w, stroke_width=0, fill_color=color, fill_opacity=1).move_to(
+        [x, base_y + 0.21 * w, 0]) for x in np.linspace(-0.38 * w, 0.38 * w, 6)])
+    wall = Rectangle(width=0.86 * w, height=0.42 * w, stroke_width=0, fill_color="#2E3645", fill_opacity=1).move_to([0, base_y + 0.21 * w, 0])
+    door = Rectangle(width=0.1 * w, height=0.22 * w, stroke_width=0, fill_color="#10141C", fill_opacity=1).move_to([0, base_y + 0.11 * w, 0])
+    frieze = Rectangle(width=0.92 * w, height=0.09 * w, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, base_y + 0.465 * w, 0])
+    roof = Polygon([-0.48 * w, base_y + 0.51 * w, 0], [0.48 * w, base_y + 0.51 * w, 0], [0, base_y + 0.68 * w, 0], stroke_width=0,
+                   fill_color=color, fill_opacity=1)
+    name = tx(sign, 11 * w / 2.4, "#10141C", bold=True).move_to(frieze)
+    return VGroup(steps, wall, door, cols, frieze, roof, name)
+
+
+def balance_sheet(left: list, right: list, w: float = 5.0, h: float = 3.6) -> VGroup:
+    """Two stacked bars, assets on the left and what funds them on the right, each block [(name, amount, colour)] scaled so
+    both columns have the same height; returns VGroup(left_blocks, right_blocks, labels)."""
+    tot = sum(a for _, a, _ in left)
+    cols = VGroup()
+    labels = VGroup()
+    for side, items in ((-1, left), (1, right)):
+        y = -h / 2
+        blocks = VGroup()
+        for name, amt, col in items:
+            bh = h * amt / tot
+            b = Rectangle(width=w * 0.38, height=bh, stroke_color="#0E1117", stroke_width=1.5, fill_color=col, fill_opacity=0.9).move_to(
+                [side * w * 0.22, y + bh / 2, 0])
+            blocks.add(b)
+            labels.add(tx(f"{name} {amt:g}", 15 if bh > 0.35 else 12, "#10141C", bold=True).move_to(b))
+            y += bh
+        cols.add(blocks)
+    return VGroup(cols, labels)

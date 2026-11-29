@@ -736,6 +736,25 @@ CALLS = [
          "week, make only about $483bn, so the call needs growth to continue; no China; power, memory and customers' own chips",
          rule="NVIDIA's Form 10-K for fiscal 2028: total revenue as reported; true if $560bn or more",
          due="2028-03", ours=True),
+    Call(43, "SVB Financial Group", "2022-02",
+         "SVB Financial Group's estimate of the change in its net interest income over twelve months if market interest rates "
+         "rose by 200 basis points at once and stayed there: +22.9% (as of 31 December 2021); and, a year later, +3.5% (as of "
+         "31 December 2022)",
+         "SVB Financial Group, Forms 10-K for 2021 and 2022 (filed 24 February 2023), quantitative disclosures about market risk",
+         outcome="The federal funds rate rose by about four points in 2022. On 8 March 2023 the company announced it had sold "
+                 "$21bn of securities at a $1.8bn after-tax loss and sought $2.25bn of capital; on 9 March depositors withdrew "
+                 "over $40bn; on 10 March the bank was closed. Its unrealized loss on held-to-maturity securities had reached "
+                 "$15.2bn against $16.0bn of equity (Federal Reserve review, 28 April 2023). The forecast measured a year's "
+                 "interest income with deposits assumed to stay; it did not measure the value of the bonds or the run"),
+    Call(43, "Industry, Built", "2026-11-29",
+         "All FDIC-insured institutions together will report net income of at least $350bn for the full year 2027. "
+         "Probability: 55%.",
+         "This series, Part 43, chapter 10; reasoning: $297.7bn in 2025 and $255.7bn in the first three quarters of 2026, 16% "
+         "more than a year before, on course for about $340.6bn if the fourth quarter matches the third; against: charge-offs "
+         "near the bottom of their range and rising in any slowdown, and a lower policy rate narrowing the spread on deposits",
+         rule="The FDIC's Quarterly Banking Profile for the fourth quarter of 2027: net income of all insured institutions for "
+              "the full year as reported; true if $350bn or more",
+         due="2028-03", ours=True),
 ]
 
 

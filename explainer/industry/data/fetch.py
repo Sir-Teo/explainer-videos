@@ -2905,6 +2905,45 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+BANK_COMPANIES = [(19617, "JPM", "USD"), (70858, "BAC", "USD"), (72971, "WFC", "USD"), (831001, "C", "USD"), (36104, "USB", "USD"),
+                  (713676, "PNC", "USD"), (92230, "TFC", "USD"), (927628, "COF", "USD"), (40729, "ALLY", "USD"),
+                  (35527, "FITB", "USD"), (91576, "KEY", "USD"), (1281761, "RF", "USD"), (36270, "MTB", "USD"),
+                  (49196, "HBAN", "USD"), (759944, "CFG", "USD"), (1089113, "HSBC", "USD"), (1610520, "UBS", "USD"),
+                  (719739, "SIVB", "USD")]
+
+
+def sec_banks():
+    """Annual figures of America's largest banks, its regionals, a card lender (Capital One), an online bank (Ally), Silicon
+    Valley Bank until it failed, and two foreign banks that report in dollars (HSBC, UBS), from their Forms 10-K and 20-F
+    (SEC company facts), with ``sec_travel``'s items.  Banks tag revenue in different ways, so the part uses profit and
+    assets (return on assets) rather than operating margins."""
+    items = _travel_items()
+    return _write("sec_banks", ["ticker", "year_end", "currency"] + list(items), _sec_table(BANK_COMPANIES, items), [_sec_source(items)])
+
+
+FRED_BANKS = {"QBPBSTAS": "FDIC-insured institutions: total assets ($ thousand, quarterly; FDIC Quarterly Banking Profile)",
+              "QBPBSTLKTEQK": "FDIC-insured institutions: total equity capital ($ thousand; FDIC QBP)",
+              "QBPQYTIY": "FDIC-insured institutions: total interest income ($ thousand a quarter; FDIC QBP)",
+              "QBPQYTIEX": "FDIC-insured institutions: total interest expense ($ thousand a quarter; FDIC QBP)",
+              "QBPQYNTIY": "FDIC-insured institutions: net interest income ($ thousand a quarter; FDIC QBP)",
+              "QBPQYTNIY": "FDIC-insured institutions: total noninterest income ($ thousand a quarter; FDIC QBP)",
+              "QBPQYTNIEX": "FDIC-insured institutions: total noninterest expense ($ thousand a quarter; FDIC QBP)",
+              "QBPQYLNLOSS": "FDIC-insured institutions: provision for loan and lease losses ($ thousand a quarter; FDIC QBP)",
+              "QBPQYNTYBKNI": "FDIC-insured institutions: net income attributable to bank and noncontrolling interests ($ thousand a quarter; FDIC QBP)",
+              "QBPBSNUMINST": "FDIC-insured institutions: number of institutions reporting (FDIC QBP)",
+              "CORALACBN": "Charge-off rate on all loans, all commercial banks (percent, annualized, quarterly; Federal Reserve)",
+              "DRALACBN": "Delinquency rate on all loans, all commercial banks (percent, quarterly; Federal Reserve)",
+              "FEDFUNDS": "Effective federal funds rate (percent, monthly; Federal Reserve)",
+              "SNDR": "National rate on savings deposits (percent, monthly; FDIC)",
+              "GS10": "10-year Treasury constant maturity rate (percent, monthly; Federal Reserve)",
+              "DPSACBM027SBOG": "Deposits, all commercial banks ($ billion, monthly, SA; Federal Reserve H.8)",
+              "LOANS": "Loans and leases in bank credit, all commercial banks ($ billion, monthly, SA; Federal Reserve H.8)"}
+
+
+def fred_banks():
+    return _fred_write("fred_banks", FRED_BANKS)
+
+
 AI_COMPANIES = [(1045810, "NVDA", "USD"), (2488, "AMD", "USD"), (1730168, "AVGO", "USD"), (723125, "MU", "USD"),
                 (1046179, "TSM", "TWD"), (1835632, "MRVL", "USD"), (1596532, "ANET", "USD"), (1375365, "SMCI", "USD"),
                 (1571996, "DELL", "USD"), (1674101, "VRT", "USD"), (789019, "MSFT", "USD"), (1652044, "GOOGL", "USD"),
@@ -3108,7 +3147,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
