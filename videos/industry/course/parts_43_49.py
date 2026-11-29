@@ -84,4 +84,44 @@ PARTS = [
               ("Ritter's IPO tables and Goldman's fees", "explainer/industry/data/tables.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=45, level="U", widget="softmarket", prereq=(3, 6, 43),
+        question="How does a business that expects to pay out most of what it takes in last for three centuries?",
+        story="The part opens in Edward Lloyd's coffee shop by the Thames in the 1680s and in Omaha, where Berkshire Hathaway's "
+              "insurers held $176bn of float at the end of 2025, made a $9.5bn underwriting profit and earned $12.5bn on their "
+              "investments. The viewer runs a motor insurer as rivals cut prices: following them makes about 94 over ten years and "
+              "drops capital to 33 after a catastrophe; keeping the whole gap to a fair price makes 349; keeping 70% of it makes "
+              "436. Pooling shrinks one driver's 624% swing to 0.6% across a million, but a shared catastrophe leaves 10%. A "
+              "$500 pure premium becomes a $694 premium; adverse selection takes a one-price book from $694 to $972. Progressive's "
+              "direct car liability triangle gives chain-ladder factors of 1.87, 1.18, 1.06 and 1.02 and a reserve of $13.0bn; its "
+              "first estimates for 2021-2024 moved by -3% to +3%. GEICO's dollar is 72.3 cents of claims and 12.4 of costs; "
+              "Progressive's combined ratio met its 96 goal in 28 of 30 years. Allstate went from 104.5 to 85.2; RenaissanceRe "
+              "lost $1.09bn to the California wildfires and still earned 25.9%; MetLife holds $745bn on $28bn of equity. The "
+              "series gives 55% that Progressive's 2027 combined ratio is 90 or higher.",
+        handoff="Part 46, asset management, follows the savings that insurers, pension funds and families hand to managers.",
+        outside="Part 6's cycle and Part 43's banks; Economics, Built's information and insurance parts (adverse selection, the "
+                "positive-correlation test); Statistics, Built's loss distributions and the law of large numbers.",
+        objectives={
+            "U": ["Explain why pooling makes insurance possible, and why shared catastrophes break it.",
+                  "Explain the combined ratio and the float, and how an insurer can profit even when it pays out most of its premiums.",
+                  "Explain the underwriting cycle and why capital, not demand, limits growth in a hard market."],
+            "M": ["Compute the swing of a pool's average claim by its size, with and without a shared loss.",
+                  "Build a premium from frequency, severity, expenses and a target loss ratio, and show adverse selection's effect.",
+                  "Project ultimate losses and a reserve from a paid triangle by the chain ladder."],
+            "D": ["Score an insurer's standing goal and its reserve estimates, and make and state a dated, scorable forecast."],
+            "I": ["Read combined ratios, float, catastrophe losses and claims-development tables in insurers' filings.",
+                  "Read a reinsurance layer and a life insurer's balance sheet."],
+        },
+        results=[
+            ("The swing of a pool's average", r"\\frac{\\sigma_{\\bar X}}{\\mu} = \\sqrt{\\frac{\\sigma^2}{n\\,\\mu^2} + s^2}"),
+            ("A premium", r"P = \\frac{p \\times \\bar S}{\\text{target loss ratio}}"),
+            ("The combined ratio", r"\\text{CR} = \\frac{\\text{claims} + \\text{expenses}}{\\text{premiums earned}}"),
+            ("The chain ladder", r"f_j = \\frac{\\sum_i C_{i,j+1}}{\\sum_i C_{i,j}}, \\quad \\hat C_{i,n} = C_{i,k} \\prod_{j \\ge k} f_j"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 45", "explainer/industry/data/rows_p45.py"),
+              ("The cycle, the pool, the triangle and the layer", "explainer/industry/works/insurer.py"),
+              ("Progressive's thirty years and its triangles", "explainer/industry/data/tables.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

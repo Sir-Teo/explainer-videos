@@ -772,6 +772,22 @@ CALLS = [
          rule="The Goldman Sachs Group's Form 10-K for 2027: 'Investment banking fees' in Global Banking & Markets as reported; "
               "true if $12.0bn or more",
          due="2028-02", ours=True),
+    Call(45, "The Progressive Corporation", "1996",
+         "Its standing goal, restated every year: 'growing as fast as we can, at or below a companywide 96 combined ratio on a "
+         "calendar-year basis, as long as we can provide high-quality customer service'",
+         "The Progressive Corporation, annual reports (Exhibit 13 to Forms 10-K), 2005, 2010, 2015, 2020 and 2025",
+         outcome="Met in 28 of the 30 years from 1996 to 2025; missed in 1999 (98.3) and 2000 (104.4); 87.4 in 2025 and 87.9 for "
+                 "the first ten months of 2026 (October 2026 results). Its first estimates of the direct car liability claims of "
+                 "2021 to 2024 have since moved by -3.0% to +3.0% (2025 Annual Report, claims development)"),
+    Call(45, "Industry, Built", "2026-11-29",
+         "Progressive's companywide combined ratio for the full year 2027 will be 90.0 or higher. Probability: 55%.",
+         "This series, Part 45, chapter 10; reasoning: the company reports rate decreases 'in response to increased competition' "
+         "(10-Q to September 2026), October 2026 came in at 91.2 against 89.7 a year before, and premium growth slowed to 1%; "
+         "against: 87.9 for the first ten months of 2026 and 87.4 in 2025, and the company has raised prices quickly whenever "
+         "the ratio has climbed",
+         rule="The Progressive Corporation's 2027 Annual Report: total underwriting operations, 100 less the underwriting margin, "
+              "or the combined ratio reported for the year in its December 2027 results; true if 90.0 or higher",
+         due="2028-02", ours=True),
 ]
 
 

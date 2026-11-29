@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+from videos.industry.industry45.common import *  # noqa: F403
+
+
+class Called(VoiceoverScene):
+    def construct(self):
+        card(self, 10, "Called it?", "How good is an insurer's promise to itself, and its forecast of what it owes?",
+             "Chapter ten. Called it? Two of Progressive's forecasts, scored: its goal for every year, and its estimates of what "
+             "each year's accidents will cost; then our call on next year.", lit=("change",))
+        self.goal()
+        self.score()
+        self.reserves()
+        self.ours()
+        self.path()
+        self.watch()
+
+    def goal(self):
+        C = R["called"]
+        q = quote(["'... growing as fast as we can, at or below a companywide", f"{C['goal']} combined ratio on a calendar-year basis ...'"],
+                  "Progressive, 2025 Annual Report", size=22).move_to([0, 0.6, 0])
+        note = tx("a standing forecast: every year, at least four cents of profit on each premium dollar", 18, STOCK, bold=True).move_to([0, -1.4, 0])
+        src = source("The Progressive Corporation, 2025 Annual Report", size=12)
+        beat(self,
+             "<bookmark mark='a'/> Progressive states its goal every year in the same words: grow as fast as it can, at a "
+             f"combined ratio of {C['goal']} or better. <bookmark mark='b'/> It is a forecast the company makes about itself, "
+             "every year, in public.",
+             base=[src], steps=[q, note])
+
+    def score(self):
+        C = R["called"]
+        cr = C["cr"]
+        cells = VGroup()
+        for y in sorted(cr):
+            ok = cr[y] <= C["goal"]
+            box = Square(0.55, stroke_width=0, fill_color=(PROFIT if ok else CLAIM), fill_opacity=0.85)
+            lab = tx(f"{y % 100:02d}", 12, "#0E1117", bold=True).move_to(box)
+            cells.add(VGroup(box, lab))
+        cells.arrange_in_grid(rows=3, cols=10, buff=0.12).move_to([0, 0.4, 0])
+        c = tx(f"Scored: met in {C['met']} of {C['years']} years, 1996-2025; missed in {C['missed'][0]} and {C['missed'][1]}", 20, WHITE,
+               bold=True).move_to([0, -1.6, 0])
+        src = source("The Progressive Corporation, Annual Reports for 2005, 2010, 2015, 2020 and 2025; this series' scoring", size=12)
+        beat(self,
+             f"<bookmark mark='a'/> Scored over thirty years: green where the year came in at {C['goal']} or better, red where it "
+             f"did not. <bookmark mark='b'/> {C['met']} of {C['years']}. The misses were {C['missed'][0]} and "
+             f"{C['missed'][1]}. In this series' reading, a goal kept for thirty years, through two recessions, a pandemic and "
+             "a burst of inflation, is less a forecast than a discipline: prices are raised whenever the ratio threatens the line.",
+             base=[src], steps=[cells, c])
+
+    def reserves(self):
+        C = R["called"]
+        items = [(f"accidents of {ay}", v, (CLAIM if v > 0 else PROFIT), f"{v:+.1f}%") for ay, v in C["reserve_change"].items()]
+        rows = hbars(items, max_value=4, x0=0.6, top=1.4, row=0.9, length=4.0, size=17, bar_h=0.5)
+        hd = tx("The second forecast: how far each first estimate has moved", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
+        note = tx("red: the first estimate was too low; green: too high", 15, GREY_A).to_edge(DOWN, buff=1.0)
+        src = source("The Progressive Corporation, 2025 Annual Report: incurred claims development, direct car liability", size=12)
+        beat(self,
+             "<bookmark mark='a'/> Its reserves are the second forecast. For the direct car liability claims of chapter four, "
+             f"the first estimates for 2021 and 2022 turned out {C['reserve_change'][2021]:.1f} and "
+             f"{C['reserve_change'][2022]:.1f} per cent too low, in a burst of inflation; <bookmark mark='b'/> for 2023 and "
+             f"2024, {-C['reserve_change'][2023]:.1f} and {-C['reserve_change'][2024]:.1f} per cent too high, so far. Scored: "
+             "within three per cent either way. For a forecast of injury claims years before they are settled, that is good.",
+             base=[rows.axis, hd, src, note], steps=[rows[:2], rows[2:]])
+
+    def ours(self):
+        C = R["called"]
+        claim = VGroup(tx("Our call, 29 November 2026", 20, STOCK, bold=True),
+                       tx(f"Progressive's companywide combined ratio for 2027 will be {C['target']:.1f} or higher.", 20, WHITE, bold=True),
+                       tx(f"Probability: {100 * C['prob']:.0f}%", 21, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 1.7, 0])
+        why = bullets([f"for: it has cut rates in response to competition; October 2026 came in at {C['cr_oct']:.1f}",
+                       "for: claims costs keep rising while prices have stopped",
+                       f"against: {C['cr10m']:.1f} for the ten months of 2026, and {C['cr25']:.1f} in 2025",
+                       "against: the company raises prices quickly when the ratio rises"], size=15).move_to([0, -0.9, 0])
+        rule = tx("scored on Progressive's 2027 Annual Report: total underwriting operations, 100 less the underwriting margin", 15,
+                  GREY_B).to_edge(DOWN, buff=0.7)
+        tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
+        beat(self,
+             f"Now ours. <bookmark mark='a'/> We say the soft market will show: Progressive's combined ratio for 2027 will be "
+             f"{C['target']:.0f} or higher, and we give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it has "
+             f"been cutting rates to compete, and October came in at {C['cr_oct']:.1f}. Against: the first ten months of 2026 "
+             f"were {C['cr10m']:.1f}, and the company has always raised prices fast when the ratio climbs. "
+             "<bookmark mark='c'/> Its annual report for 2027 will settle it.",
+             base=[tag], steps=[claim, why, rule])
+
+    def path(self):
+        C = R["called"]
+        cr = {y: v for y, v in C["cr"].items() if y >= 2016}
+        cr[2026] = C["cr10m"]
+        ch = line_chart({"Progressive's combined ratio": (cr, PREM)}, x=(2016, 2028), y=(80, 100), xticks=list(range(2016, 2029, 2)),
+                        yticks=[80, 85, 90, 95, 100], xfmt=lambda v: f"{int(v)}", yfmt=lambda v: f"{v:.0f}",
+                        ylabel="companywide combined ratio (2026: the first ten months)", width=8.4, height=4.2, center=(-1.0, -0.45))
+        tgt = DashedLine(ch.ax.c2p(2016, C["target"]), ch.ax.c2p(2028, C["target"]), color=STOCK, stroke_width=2)
+        tl = tx(f"our call for 2027: {C['target']:.0f} or higher", 15, STOCK, bold=True).next_to(ch.ax.c2p(2028, C["target"]), UP, buff=0.08,
+                                                                                          aligned_edge=RIGHT)
+        goal = DashedLine(ch.ax.c2p(2016, C["goal"]), ch.ax.c2p(2028, C["goal"]), color=CLAIM, stroke_width=1.5)
+        gl = tx(f"its goal: {C['goal']}", 14, CLAIM, bold=True).next_to(ch.ax.c2p(2016.5, C["goal"]), UP, buff=0.06, aligned_edge=LEFT)
+        src = source("The Progressive Corporation, Annual Reports and October 2026 results; this series' call", size=12)
+        L, Lb = ch.lines, ch.labels
+        beat(self,
+             f"<bookmark mark='a'/> Here is the path: {cr[2021]:.1f} in 2021, {cr[2025]:.1f} in 2025, {cr[2026]:.1f} so far this "
+             f"year. <bookmark mark='b'/> The call says next year rises above {C['target']:.0f}, still well inside the company's "
+             "own line.",
+             base=[ch.frame, src, goal, gl], steps=[VGroup(L["Progressive's combined ratio"], Lb["Progressive's combined ratio"]), VGroup(tgt, tl)])
+
+    def watch(self):
+        g = VGroup(tx("What to watch", 22, WHITE, bold=True),
+                   tx("rate cuts and advertising: the soft market's first signs", 18, PREM),
+                   tx("reserve releases: last year's estimates quietly flattering this year", 18, EXP),
+                   tx("catastrophes and the retreat from states where prices are capped", 18, CAT)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
+        tag = estimate_tag("this series' reading", size=12)
+        beat(self,
+             "Three things to watch. <bookmark mark='a'/> Rate cuts and advertising: the first signs of a soft market. "
+             "<bookmark mark='b'/> Reserve releases: when old estimates come down, they flatter this year's profit. "
+             "<bookmark mark='c'/> And catastrophes, and insurers leaving the states where they cannot charge what the risk needs.",
+             base=[tag], steps=[g[:2], g[2], g[3]])

@@ -3513,3 +3513,41 @@ def balance_sheet(left: list, right: list, w: float = 5.0, h: float = 3.6) -> VG
             y += bh
         cols.add(blocks)
     return VGroup(cols, labels)
+
+
+# ---- Part 45: insurance -------------------------------------------------------------------------------------------------
+
+def umbrella(w: float = 1.6, color: str = "#7EC8F5") -> VGroup:
+    """An open umbrella: the canopy as a scalloped dome on a hooked handle."""
+    r = w / 2
+    dome = Arc(radius=r, start_angle=0, angle=PI, stroke_width=0, fill_color=color, fill_opacity=0.9)
+    dome.add_line_to(dome.get_start())
+    scal = VGroup(*[Arc(radius=r / 4, start_angle=PI, angle=-PI, color="#0E1117", stroke_width=0, fill_color="#0E1117",
+                        fill_opacity=1).move_to([-r + r / 4 + k * r / 2, -r / 8, 0]) for k in range(4)])
+    shaft = Line([0, r, 0], [0, -r * 1.1, 0], color="#C9D3E0", stroke_width=4)
+    hook = Arc(radius=r / 6, start_angle=PI, angle=PI, color="#C9D3E0", stroke_width=4).next_to(shaft.get_end(), DOWN, buff=0).shift(LEFT * r / 6)
+    tip = Line([0, r, 0], [0, r * 1.15, 0], color="#C9D3E0", stroke_width=4)
+    return VGroup(dome, scal, shaft, hook, tip)
+
+
+def storm(w: float = 1.6, color: str = "#B58CFF") -> VGroup:
+    """A storm cloud with a lightning bolt and rain."""
+    cloud = VGroup(Circle(radius=w * 0.2), Circle(radius=w * 0.28).shift(RIGHT * w * 0.22 + UP * w * 0.08),
+                   Circle(radius=w * 0.2).shift(RIGHT * w * 0.48)).set_fill(color, 0.85).set_stroke(width=0)
+    base = Rectangle(width=w * 0.7, height=w * 0.2, stroke_width=0, fill_color=color, fill_opacity=0.85).move_to(
+        cloud.get_bottom() + UP * w * 0.1 + RIGHT * w * 0.02)
+    bolt = Polygon([0.05, 0, 0], [-0.1, -0.3, 0], [0.02, -0.3, 0], [-0.12, -0.62, 0], [0.16, -0.22, 0], [0.04, -0.22, 0], [0.16, 0, 0],
+                   stroke_width=0, fill_color="#F6C453", fill_opacity=1).scale(w / 1.6).next_to(base, DOWN, buff=0.02)
+    rain = VGroup(*[Line([0, 0, 0], [-0.06, -0.22, 0], color="#7EC8F5", stroke_width=2).scale(w / 1.6).move_to(
+        base.get_bottom() + RIGHT * (x * w) + DOWN * 0.18 * w) for x in (-0.25, -0.12, 0.2, 0.3)])
+    return VGroup(cloud, base, bolt, rain)
+
+
+def flame(h: float = 1.4, color: str = "#F2A65A") -> VGroup:
+    """A flame: an outer and an inner tongue."""
+    def tongue(s, c):
+        p = VMobject(stroke_width=0, fill_color=c, fill_opacity=0.95)
+        p.set_points_smoothly([[0, s, 0], [0.32 * s, 0.25 * s, 0], [0.3 * s, -0.2 * s, 0], [0, -0.42 * s, 0], [-0.3 * s, -0.2 * s, 0],
+                               [-0.3 * s, 0.2 * s, 0], [-0.08 * s, 0.45 * s, 0], [0, s, 0]])
+        return p
+    return VGroup(tongue(h * 0.6, color), tongue(h * 0.33, "#F6C453").shift(DOWN * h * 0.12))

@@ -2905,6 +2905,44 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+INS_COMPANIES = [(1067983, "BRK", "USD"), (80661, "PGR", "USD"), (899051, "ALL", "USD"), (86312, "TRV", "USD"), (896159, "CB", "USD"),
+                 (5272, "AIG", "USD"), (874766, "HIG", "USD"), (20286, "CINF", "USD"), (11544, "WRB", "USD"), (1096343, "MKL", "USD"),
+                 (913144, "RNR", "USD"), (1095073, "EG", "USD"), (947484, "ACGL", "USD"), (1099219, "MET", "USD"), (1137774, "PRU", "USD"),
+                 (4977, "AFL", "USD"), (62709, "MMC", "USD"), (315293, "AON", "USD"), (354190, "AJG", "USD"), (1140536, "WTW", "USD"),
+                 (1691421, "LMND", "USD"), (1788882, "ROOT", "USD")]
+INS_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax")],
+             "premiums": [("us-gaap", "PremiumsEarnedNet"), ("us-gaap", "PremiumsEarnedNetPropertyAndCasualty")],
+             "claims": [("us-gaap", "PolicyholderBenefitsAndClaimsIncurredNet"), ("us-gaap", "IncurredClaimsPropertyCasualtyAndLiability"),
+                        ("us-gaap", "BenefitsLossesAndExpenses")],
+             "invest": [("us-gaap", "NetInvestmentIncome"), ("us-gaap", "InvestmentIncomeInterestAndDividend")],
+             "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic"), ("us-gaap", "ProfitLoss")],
+             "assets": [("us-gaap", "Assets")],
+             "equity": [("us-gaap", "StockholdersEquity"), ("us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest")]}
+
+
+def sec_ins():
+    """Annual figures of America's property-casualty insurers (Berkshire Hathaway, Progressive, Allstate, Travelers, Chubb,
+    AIG, Hartford, Cincinnati Financial, W. R. Berkley, Markel), reinsurers (RenaissanceRe, Everest, Arch), life insurers
+    (MetLife, Prudential, Aflac), brokers (Marsh McLennan, Aon, Arthur J. Gallagher, WTW) and two newer motor and renters
+    insurers (Lemonade, Root), from their Forms 10-K (SEC company facts): revenue, premiums earned, claims and benefits
+    incurred, net investment income, profit, assets and shareholders' equity."""
+    return _write("sec_ins", ["ticker", "year_end", "currency"] + list(INS_ITEMS), _sec_table(INS_COMPANIES, INS_ITEMS),
+                  [_sec_source(INS_ITEMS)])
+
+
+FRED_INS = {"PCU9241269241261": "PPI: premiums for private passenger auto insurance (June 1998 = 100, NSA; BLS)",
+            "PCU9241269241262": "PPI: premiums for homeowner's insurance (June 1998 = 100, NSA; BLS)",
+            "PCU9241269241263": "PPI: premiums for commercial auto insurance (June 1998 = 100, NSA; BLS)",
+            "CPIAUCSL": "CPI-U: all items (1982-84 = 100, SA; BLS)",
+            "CES5552400001": "All employees: insurance carriers and related activities (thousands, monthly, SA; BLS)",
+            "BOGZ1FL514090005Q": "Property-casualty insurance companies; total financial assets ($ million, quarterly; Federal Reserve Z.1)",
+            "BOGZ1FL544090005Q": "Life insurance companies; total financial assets ($ million, quarterly; Federal Reserve Z.1)"}
+
+
+def fred_ins():
+    return _fred_write("fred_ins", FRED_INS)
+
+
 IB_COMPANIES = [(886982, "GS", "USD"), (895421, "MS", "USD"), (96223, "JEF", "USD"), (1360901, "EVR", "USD"),
                 (1311370, "LAZ", "USD"), (1596967, "MC", "USD"), (1626115, "PJT", "USD"), (1302215, "HLI", "USD"),
                 (1230245, "PIPR", "USD"), (720672, "SF", "USD"), (720005, "RJF", "USD"), (1592386, "VIRT", "USD"),
@@ -3186,7 +3224,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

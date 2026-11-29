@@ -164,4 +164,69 @@
       note: "As in the film: with rivals at 3% on average, 30% of sellers knowing of a 4% fall and the block sold at 20% of each day's trading over 15 days, the best discount is about 2.9%. It wins about 54% of the calls and expects about $6.8m when it wins, give or take $25m; about 39% of the blocks won lose money; and it expects about $3.7m a call. A 1% discount wins almost every block and loses money on average. Every input is an assumption of the Works.",
     });
   };
+  // ---- Part 45: hold your price through the cycle (the Works' Cycle in explainer/industry/works/insurer.py) ---------------
+  // The market's price against an adequate price runs 1.00, 0.92, 0.86, 0.82 (a catastrophe adds 20 points of claims), 0.95,
+  // then a hard market 1.10, 1.18, 1.18, 1.12, 1.06. Claims cost 72 cents per adequate dollar and grow with inflation. You keep
+  // a share of the gap between the market's price and an adequate one in the soft years; your book shrinks 1.5% per 1% you are
+  // dearer, and grows in a hard market by twice the market's excess over adequate, as long as premiums stay within three
+  // times capital. Dearer books lose their better risks: claims rise 0.3% per 1% dearer. Float earns 4% on a year's premium.
+  W.softmarket = function (el) {
+    var MKT = [1.00, 0.92, 0.86, 0.82, 0.95, 1.10, 1.18, 1.18, 1.12, 1.06], CAT_YEAR = 3;
+    var B = { loss0: 0.72, target: 0.72, expense: 0.25, growth: 0.03, hard: 2.0, float_: 1.0, yield_: 0.04, lev: 3.0, cap0: 100, exp0: 250 };
+    function run(d, v) {
+      var N = B.exp0, K = B.cap0, out = { prem: [], cap: [], cr: [], profit: [], con: [] };
+      for (var t = 0; t < MKT.length; t++) {
+        var L = B.loss0 * Math.pow(1 + v.infl, t), A = L / B.target, M = A * MKT[t];
+        var P = M + d * Math.max(0, A - M), gap = P / M - 1;
+        if (t > 0) N = N * (1 + B.growth + B.hard * Math.max(0, MKT[t] - 1) - v.elast * gap);
+        var prem = N * P, con = prem > B.lev * K;
+        if (con) { N = B.lev * K / P; prem = N * P; }
+        var claims = N * L * (1 + v.sel * Math.max(gap, 0)) + (t === CAT_YEAR ? v.cat * prem : 0);
+        var inv = B.yield_ * B.float_ * prem, profit = prem * (1 - B.expense) - claims + inv;
+        K += profit;
+        out.prem.push(prem); out.cap.push(K); out.cr.push((claims + B.expense * prem) / prem); out.profit.push(profit); out.con.push(con);
+      }
+      out.cum = out.profit.reduce(function (a, b) { return a + b; }, 0);
+      return out;
+    }
+    QB.widget(el, {
+      title: "Hold your price",
+      sub: "You run a motor insurer with 250 of premiums on 100 of capital. For three years rivals cut prices below what claims will cost; then a catastrophe hits everyone; then capital is scarce and prices overshoot. Choose how much of the gap to a fair price you keep while rivals cut. Keep too little and you lose money and capital; keep it all and you lose customers.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "disc", label: "Share of the gap to a fair price you keep", min: 0, max: 1, step: 0.05, value: 0.7, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "elast", label: "Customers lost per 1% you are dearer", min: 0.5, max: 3, step: 0.1, value: 1.5, fmt: function (x) { return x.toFixed(1) + "%"; } },
+        { k: "sel", label: "Claims rise per 1% dearer (the good risks leave)", min: 0, max: 0.8, step: 0.05, value: 0.3, fmt: function (x) { return x.toFixed(2) + "%"; } },
+        { k: "cat", label: "The catastrophe, in points of premium", min: 0, max: 0.4, step: 0.02, value: 0.2, fmt: function (x) { return (100 * x).toFixed(0) + " pts"; } },
+        { k: "infl", label: "Claims inflation a year", min: 0.02, max: 0.1, step: 0.005, value: 0.05, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+      ],
+      draw: function (g, v, s) {
+        var r = run(v.disc, v), f = run(0, v), ys = [];
+        for (var k = 1; k <= MKT.length; k++) ys.push(k);
+        var hi = Math.max.apply(null, r.prem.concat(f.prem)) * 1.1;
+        var a = g[0].axes({ x: [1, MKT.length], y: [0, hi], title: "Premiums written each year (yours green, following the market red)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        a.line(ys, f.prem, { color: C.loss, width: 2.0 });
+        a.line(ys, r.prem, { color: C.gain, width: 2.6 });
+        var hc = Math.max.apply(null, r.cap.concat(f.cap)) * 1.1;
+        var b = g[1].axes({ x: [1, MKT.length], y: [0, hc], title: "Capital at each year-end (yours green, following the market red)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        b.line(ys, f.cap, { color: C.loss, width: 2.0 });
+        b.line(ys, r.cap, { color: C.gain, width: 2.6 });
+        var best = null;
+        for (var d = 0; d <= 1.0001; d += 0.05) { var q = run(d, v); if (best === null || q.cum > best[1]) best = [d, q.cum]; }
+        s.r = r; s.f = f; s.best = best;
+      },
+      readout: function (v, s) {
+        var r = s.r, worst = Math.max.apply(null, r.cr);
+        var yrs = r.con.reduce(function (a, b) { return a + (b ? 1 : 0); }, 0);
+        return [["ten years' profit (following the market)", r.cum.toFixed(0) + " (" + s.f.cum.toFixed(0) + ")"],
+                ["capital at the end (following the market)", r.cap[r.cap.length - 1].toFixed(0) + " (" + s.f.cap[s.f.cap.length - 1].toFixed(0) + ")"],
+                ["worst combined ratio", (100 * worst).toFixed(0)],
+                ["years held back by capital", yrs + " of 10"],
+                ["the best share to keep, on a 5% grid", (100 * s.best[0]).toFixed(0) + "% (" + s.best[1].toFixed(0) + ")"]];
+      },
+      note: "As in the film: following the market makes about 94 over ten years and leaves 194 of capital, after falling to 33 in the catastrophe year and being held back by capital for three years; keeping the whole gap makes about 349; keeping about 70% of it makes the most, about 436. Every input is an assumption of the Works.",
+    });
+  };
 })();

@@ -283,3 +283,41 @@ add(
           {2017: 3.161, 2018: 3.444, 2019: 3.197, 2020: 3.064, 2021: 5.654, 2022: 4.704, 2023: 3.299, 2024: 3.534, 2025: 4.726},
           parts=P44),
 )
+
+# ---------------------------------------------------------------------------------------------------------- Part 45
+P45 = (45,)
+PGR_SRC = "The Progressive Corporation, Annual Reports (Exhibit 13 to Forms 10-K) for 2005, 2010, 2015, 2020 and 2025"
+PGR_URL = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=80661&type=10-K"
+PGR_TRI = "The Progressive Corporation, 2025 Annual Report (Exhibit 13 to Form 10-K): claims development, Personal Lines - Vehicles - Direct - Liability"
+PGR_TRI_URL = "https://www.sec.gov/Archives/edgar/data/80661/000008066126000086/pgr-20251231_d2.htm"
+add(
+    Table("pg45.margin", "percent", "Progressive: underwriting margin of total underwriting operations (100 less the companywide GAAP "
+          "combined ratio), by year", PGR_SRC, PGR_URL, "2026-11-29",
+          {1996: 8.5, 1997: 6.6, 1998: 8.4, 1999: 1.7, 2000: -4.4, 2001: 4.8, 2002: 7.6, 2003: 12.7, 2004: 14.9, 2005: 11.9,
+           2006: 13.3, 2007: 7.4, 2008: 5.4, 2009: 8.4, 2010: 7.6, 2011: 7.0, 2012: 4.4, 2013: 6.5, 2014: 7.7, 2015: 7.5,
+           2016: 4.9, 2017: 6.6, 2018: 9.4, 2019: 9.1, 2020: 12.3, 2021: 4.7, 2022: 4.2, 2023: 5.1, 2024: 11.2, 2025: 12.6},
+          parts=P45),
+    Table("pg45.inc2021", "US$ million", "Progressive, direct personal auto liability: incurred claims and allocated adjustment expenses for "
+          "accident year 2021, as estimated at each year-end", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2021: 6965, 2022: 7180, 2023: 7244, 2024: 7235, 2025: 7132}, parts=P45),
+    Table("pg45.inc2022", "US$ million", "the same for accident year 2022", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2022: 7563, 2023: 7870, 2024: 7799, 2025: 7788}, parts=P45),
+    Table("pg45.inc2023", "US$ million", "the same for accident year 2023", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2023: 9628, 2024: 9424, 2025: 9337}, parts=P45),
+    Table("pg45.inc2024", "US$ million", "the same for accident year 2024", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2024: 11584, 2025: 11260}, parts=P45),
+    Table("pg45.inc2025", "US$ million", "the same for accident year 2025", PGR_TRI, PGR_TRI_URL, "2026-11-29", {2025: 14669}, parts=P45),
+    Table("pg45.paid2021", "US$ million", "Progressive, direct personal auto liability: cumulative paid claims and allocated adjustment "
+          "expenses for accident year 2021, by year-end", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2021: 2915, 2022: 5461, 2023: 6488, 2024: 6899, 2025: 7047}, parts=P45),
+    Table("pg45.paid2022", "US$ million", "the same for accident year 2022", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2022: 3132, 2023: 5983, 2024: 7023, 2025: 7432}, parts=P45),
+    Table("pg45.paid2023", "US$ million", "the same for accident year 2023", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2023: 3926, 2024: 7160, 2025: 8420}, parts=P45),
+    Table("pg45.paid2024", "US$ million", "the same for accident year 2024", PGR_TRI, PGR_TRI_URL, "2026-11-29",
+          {2024: 4496, 2025: 8491}, parts=P45),
+    Table("pg45.paid2025", "US$ million", "the same for accident year 2025", PGR_TRI, PGR_TRI_URL, "2026-11-29", {2025: 5862}, parts=P45),
+    Table("rn45.cr", "percent", "RenaissanceRe: combined ratio, by year", "RenaissanceRe Holdings, Form 10-K for 2025 (selected financial data)",
+          "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm", "2026-11-29",
+          {2021: 102.1, 2022: 97.7, 2023: 77.9, 2024: 83.9, 2025: 87.2}, parts=P45),
+)
