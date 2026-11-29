@@ -3324,3 +3324,31 @@ def tv(w: float = 2.4, screen: str = "#7EC8F5") -> VGroup:
     g = VGroup(stand, frame, scr)
     g.screen = scr
     return g
+
+
+def controller(w: float = 1.6, color: str = "#2E3645", accent: str = "#7EC8F5") -> VGroup:
+    """A game controller from above: a rounded body with two grips, a direction pad, four face buttons and two sticks."""
+    body = RoundedRectangle(corner_radius=0.18 * w, width=w, height=0.48 * w, stroke_color="#9AA3B2", stroke_width=2, fill_color=color,
+                            fill_opacity=1)
+    grips = VGroup(*[Ellipse(width=0.34 * w, height=0.42 * w, stroke_width=0, fill_color=color, fill_opacity=1).move_to(
+        [s * 0.36 * w, -0.16 * w, 0]) for s in (-1, 1)])
+    pad = VGroup(Rectangle(width=0.16 * w, height=0.05 * w, stroke_width=0, fill_color="#C9D3E0", fill_opacity=1),
+                 Rectangle(width=0.05 * w, height=0.16 * w, stroke_width=0, fill_color="#C9D3E0", fill_opacity=1)).move_to([-0.3 * w, 0.06 * w, 0])
+    cols = ("#7BD88F", "#E8554E", "#7EC8F5", "#F6C453")
+    btn = VGroup(*[Circle(radius=0.03 * w, stroke_width=0, fill_color=cols[k], fill_opacity=1).move_to(
+        [0.3 * w + dx * 0.06 * w, 0.06 * w + dy * 0.06 * w, 0]) for k, (dx, dy) in enumerate(((0, -1), (1, 0), (-1, 0), (0, 1)))])
+    sticks = VGroup(*[Circle(radius=0.055 * w, stroke_color="#9AA3B2", stroke_width=1.5, fill_color="#10141C", fill_opacity=1).move_to(
+        [s * 0.12 * w, -0.08 * w, 0]) for s in (-1, 1)])
+    light = Rectangle(width=0.12 * w, height=0.02 * w, stroke_width=0, fill_color=accent, fill_opacity=1).move_to([0, 0.17 * w, 0])
+    return VGroup(grips, body, pad, btn, sticks, light)
+
+
+def console_box(w: float = 1.4, color: str = "#E8EAED", accent: str = "#7EC8F5") -> VGroup:
+    """A games console standing on end, with a light strip and a disc slot; sits on y = 0."""
+    h = 1.25 * w
+    body = RoundedRectangle(corner_radius=0.06 * w, width=0.42 * w, height=h, stroke_width=0, fill_color=color, fill_opacity=1).move_to(
+        [0, h / 2, 0])
+    core = Rectangle(width=0.16 * w, height=0.96 * h, stroke_width=0, fill_color="#10141C", fill_opacity=1).move_to([0, h / 2, 0])
+    strip = Rectangle(width=0.02 * w, height=0.8 * h, stroke_width=0, fill_color=accent, fill_opacity=1).move_to([0, h / 2, 0])
+    stand = Rectangle(width=0.5 * w, height=0.03 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to([0, 0.015 * w, 0])
+    return VGroup(stand, body, core, strip)

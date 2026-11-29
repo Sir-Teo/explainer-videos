@@ -292,4 +292,70 @@
       note: "As in the film: with 30 pitches, 10 titles, a log spread of 1.1, a median title earning 0.55x its cost and a judgment error of 2, your slate returns about 60% a year (the film's own runs give 63%) and loses money about one year in seven, against about 1% to 2% and six years in ten for a random slate; half your titles still lose money, and the biggest earns about 30% of the year's revenue. The runs of luck differ from the film's, so the numbers differ slightly. Every input is an assumption.",
     });
   };
+  // ---- Part 40: launch a console (the Works' Generation in explainer/industry/works/console.py) ----------------------------
+  // Players choose a console by a logit on its price and the log of its library; developers send a year's new games where a
+  // game can expect the most money after the fee. Deterministic: no runs of luck.
+  W.consolewar = function (el) {
+    var G = { households: 100e6, consider: 0.30, cost: 500, cost_fall: 0.08, spend_lib: 0.3, b_price: 0.006, b_games: 0.9,
+              outside: 1.5, dev_cost: 30e6, dev_share: 0.002, titles0: 60, life: 4, rival_fee: 0.30, years: 7 };
+    function run(price, fee, v) {
+      var base = [0, 0], lib = [G.titles0, G.titles0], prices = [price, v.rival], fees = [fee, G.rival_fee];
+      var out = { hw: [], sw: [], share: [], titles: [], rtitles: [], hwt: 0, swt: 0 };
+      for (var t = 0; t < G.years; t++) {
+        var cost = G.cost * Math.pow(1 - G.cost_fall, t), left = G.households - base[0] - base[1];
+        var e = [0, 1].map(function (i) { return Math.exp(G.b_games * Math.log(lib[i]) - G.b_price * prices[i]); });
+        var den = e[0] + e[1] + Math.exp(G.outside);
+        var buy = [0, 1].map(function (i) { return G.consider * left * e[i] / den; });
+        base[0] += buy[0]; base[1] += buy[1];
+        var soft = [0, 1].map(function (i) { return base[i] * v.spend * Math.pow(lib[i] / G.titles0, G.spend_lib); });
+        var hw = buy[0] * (price - cost), sw = soft[0] * fee;
+        out.hwt += hw; out.swt += sw;
+        var net = [0, 1].map(function (i) { return G.dev_share * soft[i] * (1 - fees[i]) * G.life; });
+        var pool = G.titles0 * 2 * Math.sqrt((net[0] + net[1]) / 2 / G.dev_cost);
+        var w = net.map(function (x) { return Math.pow(x, v.elast); }), ws = w[0] + w[1];
+        lib[0] += pool * w[0] / ws; lib[1] += pool * w[1] / ws;
+        out.hw.push(hw); out.sw.push(sw); out.share.push(base[0] / Math.max(base[0] + base[1], 1));
+        out.titles.push(lib[0]); out.rtitles.push(lib[1]);
+      }
+      out.profit = out.hwt + out.swt;
+      return out;
+    }
+    QB.widget(el, {
+      title: "Launch a console",
+      sub: "You and a rival launch consoles on the same day. Players buy the console with the best mix of a low price and many games; developers make games for the console where a game earns most after your fee. Set your price, your fee on every game, the rival's price, what owners spend on games and how strongly developers follow the money, and see your profit over a seven-year generation.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "price", label: "Your console's price", min: 299, max: 699, step: 25, value: 449, fmt: function (x) { return "$" + x; } },
+        { k: "fee", label: "Your fee on every game sold", min: 0, max: 0.7, step: 0.05, value: 0.3, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "rival", label: "The rival's price (its fee stays at 30%)", min: 399, max: 599, step: 25, value: 499, fmt: function (x) { return "$" + x; } },
+        { k: "spend", label: "What an owner spends on games a year", min: 30, max: 150, step: 10, value: 60, fmt: function (x) { return "$" + x; } },
+        { k: "elast", label: "How strongly developers follow the money", min: 1, max: 5, step: 0.5, value: 3, fmt: function (x) { return x.toFixed(1); } },
+      ],
+      draw: function (g, v, s) {
+        var ps = [], pr = [];
+        for (var p = 299; p <= 699; p += 25) { ps.push(p); pr.push(run(p, v.fee, v).profit / 1e9); }
+        var bi = pr.indexOf(Math.max.apply(null, pr));
+        var a = g[0].axes({ x: [299, 699], y: [Math.min(0, Math.min.apply(null, pr)), Math.max.apply(null, pr) * 1.1], title: "Your profit over the generation by your price, $bn (at your fee)",
+                            xfmt: function (x) { return "$" + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        a.line(ps, pr, { color: C.gain, width: 2.4 });
+        a.vline(v.price, { color: C.p, dash: [5, 4], width: 1.4 });
+        var r = run(v.price, v.fee, v), ys = [1, 2, 3, 4, 5, 6, 7];
+        var top = Math.max(Math.max.apply(null, r.titles), Math.max.apply(null, r.rtitles));
+        var b = g[1].axes({ x: [1, 7], y: [0, top * 1.1], title: "Games on each console, year by year (gold: yours; grey: the rival's)",
+                            xfmt: function (x) { return "year " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        b.line(ys, r.rtitles, { color: C.muted, width: 2 });
+        b.line(ys, r.titles, { color: C.spot, width: 2.6 });
+        s.r = r; s.best = ps[bi]; s.bestv = pr[bi];
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["your profit over the generation: boxes + games", "$" + (r.profit / 1e9).toFixed(2) + "bn = $" + (r.hwt / 1e9).toFixed(2) + "bn + $" + (r.swt / 1e9).toFixed(2) + "bn"],
+                ["your profit on boxes in the first year", (r.hw[0] < 0 ? "-$" : "$") + Math.abs(r.hw[0] / 1e9).toFixed(2) + "bn"],
+                ["your share of owners in year 7", (100 * r.share[6]).toFixed(0) + "%"],
+                ["games in year 7: yours; the rival's", r.titles[6].toFixed(0) + "; " + r.rtitles[6].toFixed(0)],
+                ["the best price at this fee", "$" + s.best + " ($" + s.bestv.toFixed(2) + "bn)"]];
+      },
+      note: "As in the film: at a 30% fee against a rival at $499, the best price is $449, below the box's $500 launch cost; you lose about $0.45bn on boxes in the first year, earn about $8.85bn over the generation ($2.44bn on boxes, $6.42bn on games) and end with 69% of owners and 520 games against the rival's 108. Raising the fee to 40% earns a little more; at 70% the developers leave for the rival. The richer the games (owners spending $150 a year), the lower the best price ($399). Move both levers and the Works finds more still: a $324 box with a 70% fee earns about $12.0bn, because cheap boxes bring the players and developers follow the players; the model leaves out the other doors real developers have (other consoles at once, personal computers, phones), which in this series' reading keep real fees near 30%. Every input is an assumption.",
+    });
+  };
 })();

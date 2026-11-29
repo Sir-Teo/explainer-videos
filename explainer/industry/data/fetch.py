@@ -2905,6 +2905,29 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+FRED_GAMES = {"PCU5112105112107": "PPI: software publishers, game software publishing (December 2013 = 100, NSA; BLS)",
+              "CUUR0000SERE01": "CPI-U: toys (December 1977 = 100 rebased by the BLS, NSA)",
+              "CPIAUCNS": "CPI-U: all items (1982-84 = 100, NSA; BLS)"}
+
+
+def fred_games():
+    return _fred_write("fred_games", FRED_GAMES)
+
+
+GAME_COMPANIES = [(946581, "TTWO", "USD"), (712515, "EA", "USD"), (718877, "ATVI", "USD"), (1315098, "RBLX", "USD"),
+                  (1810806, "U", "USD"), (1828016, "PLTK", "USD"), (1326380, "GME", "USD"), (1743759, "CRSR", "USD"),
+                  (1032975, "LOGI", "USD"), (1703399, "SE", "USD"), (1110646, "NTES", "CNY"), (1723690, "BILI", "CNY")]
+
+
+def sec_games():
+    """Annual figures of the game publishers (Take-Two, Electronic Arts until it was taken private in 2026, Activision
+    Blizzard until Microsoft bought it in 2023), Roblox, Unity, Playtika, GameStop, Corsair and Logitech, Sea (Garena) and,
+    in yuan, NetEase and Bilibili, from their Forms 10-K and 20-F (SEC company facts), with ``sec_travel``'s items.
+    Take-Two's and Electronic Arts' years end in March, GameStop's in January, Logitech's in March."""
+    items = _travel_items()
+    return _write("sec_games", ["ticker", "year_end", "currency"] + list(items), _sec_table(GAME_COMPANIES, items), [_sec_source(items)])
+
+
 FRED_MEDIA = {"CUUR0000SERA02": "CPI-U: cable, satellite and live streaming television service (December 1983 = 100, NSA; BLS)",
               "CPIAUCNS": "CPI-U: all items (1982-84 = 100, NSA; BLS)",
               "IPUJN5121W200000000": "Employment in motion picture and video industries, NAICS 5121 (thousands, annual; BLS)",
@@ -3025,7 +3048,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

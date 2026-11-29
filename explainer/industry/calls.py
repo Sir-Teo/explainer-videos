@@ -685,6 +685,23 @@ CALLS = [
          "growth is slowing and the Warner Bros. library it agreed to buy went to a rival",
          rule="Netflix's Form 10-K for 2027: revenues as reported; true if $57bn or more",
          due="2028-01", ours=True),
+    Call(40, "Take-Two Interactive", "2024-05",
+         "'Rockstar Games continues to invest in the franchise and plans to release Grand Theft Auto VI in the Fall of calendar "
+         "2025'",
+         "Take-Two Interactive, Form 10-K for fiscal 2024 (filed 22 May 2024)",
+         outcome="A year later the game 'is now planned for release on May 26, 2026' (10-K for fiscal 2025), and a year after "
+                 "that 'on November 19, 2026' (10-K for fiscal 2026). It was released on 19 November 2026, with '$3.79 billion' "
+                 "of 'day one retail sales', 'based on company estimates' (press release of 20 November 2026): two delays and "
+                 "about fourteen months later than first said, and the third date held to the day"),
+    Call(40, "Industry, Built", "2026-11-29",
+         "Take-Two Interactive will report Net Bookings of at least $8.2bn for fiscal 2027 (the year to March 2027), the top of "
+         "its own outlook. Probability: 60%.",
+         "This series, Part 40, chapter 10; reasoning: the outlook of $8.0bn to $8.2bn was reiterated on 9 November 2026, ten "
+         "days before a launch with $3.79bn of retail sales on day one and 32.5 million copies sold before release, by the "
+         "company's estimates; against: the first half brought only $2.99bn (down from $3.38bn), so the second half needs "
+         "$5.21bn, and retail sales are not all Take-Two's",
+         rule="Take-Two Interactive's Form 10-K for fiscal 2027: Net Bookings as reported; true if $8.2bn or more",
+         due="2027-05", ours=True),
 ]
 
 

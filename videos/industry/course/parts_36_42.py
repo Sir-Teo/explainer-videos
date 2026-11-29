@@ -168,4 +168,44 @@ PARTS = [
               ("The slate, the windows, the bundle and the subscriber", "explainer/industry/works/studio.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=40, level="U", widget="consolewar", prereq=(4, 5, 39),
+        question="How did games become one of the biggest businesses in entertainment, and who takes the 30%?",
+        story="The part opens on Grand Theft Auto VI's first day, 19 November 2026: $3.79bn of retail sales by Take-Two's "
+              "estimate and 32.5 million copies sold before release, more than half of everything the company booked the year "
+              "before. The viewer launches a console against a rival at $499: the best price is $449, below the $500 it costs "
+              "to make, losing $0.45bn on boxes in the first year and earning $8.85bn over seven years, $6.42bn of it from a "
+              "30% fee on games; $50 under the rival wins 69% of owners and 520 games against 108. A $70 game leaves the "
+              "publisher about $38 after the store and marketing, so a $300m game needs 7.8 million copies; the Epic Games "
+              "Store takes 12%. Sony's network services grew 40% in two years; Microsoft paid $75.4bn for Activision Blizzard, "
+              "ten times its sales; Electronic Arts was taken private at $210 a share on 4 August 2026. Live services are 71% "
+              "of EA's revenue and recurrent spending 78.1% of Take-Two's; 1.3% of Roblox's 138 million daily players pay, "
+              "about $10 a day each. In Epic v. Apple the 30% survived; Apple's 27% on purchases through a link was found in "
+              "willful violation in April 2025. Take-Two moved the game from autumn 2025 to May 2026 to November 2026 and "
+              "then shipped on the day; the series gives 60% that its fiscal 2027 net bookings reach $8.2bn.",
+        handoff="Part 41, music, books and creators, follows the platforms that sit between every artist and every fan.",
+        outside="Part 4's fixed costs, Part 5's moats and Part 39's slates; two-sided markets and network effects; logit "
+                "choice; Economics, Built's platforms and tipping; antitrust and the law of app stores.",
+        objectives={
+            "U": ["Explain why console makers sell boxes near or below cost and earn on every game sold.",
+                  "Explain why players and developers follow each other and why a platform market tips.",
+                  "Explain where a game's price goes, why the stores take 30%, and why publishers turned games into services."],
+            "M": ["Compute a platform's profit over a generation from its hardware price and its fee on games.",
+                  "Compute a game's break-even copies from its budget and what the publisher keeps of each sale.",
+                  "Compute a free-to-play game's revenue from daily players, the share who pay and what each spends."],
+            "D": ["Score a company's own release dates against the day it shipped, and make and state a dated, scorable forecast."],
+            "I": ["Read net bookings, deferred revenue and live-services shares in a publisher's filings.",
+                  "Read a platform's segment sales and a court's findings on an app store's fee."],
+        },
+        results=[
+            ("A player's choice of console", r"P_i = \\frac{e^{\\beta_g \\ln G_i - \\beta_p p_i}}{\\sum_j e^{\\beta_g \\ln G_j - \\beta_p p_j} + e^{u_0}}"),
+            ("A platform's profit in a year", r"\\pi_t = b_t (p - c_t) + f \\, S_t"),
+            ("Break-even copies", r"n^* = \\frac{\\text{budget}}{p (1 - f - m)}"),
+            ("Free-to-play revenue a day", r"R = N \\times s_{\\text{pay}} \\times a_{\\text{payer}}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 40", "explainer/industry/data/rows_p40.py"),
+              ("The console generation, a game's dollar and free to play", "explainer/industry/works/console.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]
