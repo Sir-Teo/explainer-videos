@@ -380,3 +380,64 @@ add(
           {"final": {"A": 21.7, "B": 42.3, "C": 87.7, "D": 2.8, "E": 27.0, "S&P": 125.8},
            "annual": {"A": 2.0, "B": 3.6, "C": 6.5, "D": 0.3, "E": 2.4, "S&P": 8.5}}, parts=P46),
 )
+
+
+P47 = (47,)
+BX47 = "Blackstone, Form 10-K for 2025 (fund performance: carry/drawdown funds, corporate private equity)"
+BX47_URL = "https://www.sec.gov/Archives/edgar/data/1393818/000119312526082531/d48618d10k.htm"
+KKR47 = "KKR & Co., Form 10-K for 2025 (private equity fund performance, inception to 31 December 2025)"
+KKR47_URL = "https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm"
+KKR47_15 = "KKR & Co., Form 10-K for 2015 (private equity fund performance, inception to 31 December 2015)"
+KKR47_15_URL = "https://www.sec.gov/Archives/edgar/data/1404912/000140491216000009/kkr-2015123110xk.htm"
+PF47 = "SEC Division of Investment Management, Private Funds Statistics, third quarter 2025 (Tables 1.1 and 2.3)"
+PF47_URL = "https://www.sec.gov/files/investment/private-funds-statistics-2025-q3.pdf"
+
+add(
+    Table("bx47.bcp", "US$ million / x / percent", "Blackstone Capital Partners funds I to VIII: committed capital (US$ million), total "
+          "multiple of invested capital before fees (MOIC) and net IRR after fees and carry, inception to 31 December 2025",
+          BX47, BX47_URL, "2026-11-29",
+          {"BCP I (1987)": {"committed": 859, "moic": 2.6, "net": 19}, "BCP II (1993)": {"committed": 1361, "moic": 2.5, "net": 32},
+           "BCP III (1997)": {"committed": 3967, "moic": 2.3, "net": 14}, "BCP IV (2002)": {"committed": 6773, "moic": 2.9, "net": 36},
+           "BCP V (2005)": {"committed": 21009, "moic": 1.9, "net": 8}, "BCP VI (2011)": {"committed": 15195, "moic": 2.2, "net": 12},
+           "BCP VII (2016)": {"committed": 18878, "moic": 2.1, "net": 12}, "BCP VIII (2020)": {"committed": 25891, "moic": 1.6, "net": 11}},
+          parts=P47),
+    Table("kkr47.funds", "US$ million / percent / x", "KKR private equity funds: commitment, total value (realized and unrealized), gross "
+          "and net IRR and gross multiple of invested capital, inception to 31 December 2025", KKR47, KKR47_URL, "2026-11-29",
+          {"1976 Fund": {"year": 1976, "commit": 31, "value": 537, "gross": 39.5, "net": 35.5, "moic": 17.1},
+           "1980 Fund": {"year": 1980, "commit": 357, "value": 1828, "gross": 29.0, "net": 25.8, "moic": 5.1},
+           "1982 Fund": {"year": 1982, "commit": 328, "value": 1291, "gross": 48.1, "net": 39.2, "moic": 3.9},
+           "1984 Fund": {"year": 1984, "commit": 1000, "value": 5964, "gross": 34.5, "net": 28.9, "moic": 6.0},
+           "1986 Fund": {"year": 1986, "commit": 672, "value": 9081, "gross": 34.4, "net": 28.9, "moic": 13.5},
+           "1987 Fund": {"year": 1987, "commit": 6130, "value": 14949, "gross": 12.1, "net": 8.9, "moic": 2.4},
+           "1993 Fund": {"year": 1993, "commit": 1946, "value": 4143, "gross": 23.6, "net": 16.8, "moic": 2.1},
+           "1996 Fund": {"year": 1996, "commit": 6012, "value": 12477, "gross": 18.0, "net": 13.3, "moic": 2.1},
+           "Millennium Fund": {"year": 2002, "commit": 6000, "value": 14129, "gross": 22.0, "net": 16.1, "moic": 2.4},
+           "European Fund II": {"year": 2005, "commit": 5751, "value": 8533, "gross": 6.1, "net": 4.5, "moic": 1.5},
+           "2006 Fund": {"year": 2006, "commit": 17642, "value": 37423, "gross": 11.9, "net": 9.3, "moic": 2.2},
+           "Asian Fund": {"year": 2007, "commit": 3983, "value": 8728, "gross": 18.9, "net": 13.7, "moic": 2.2},
+           "European Fund III": {"year": 2008, "commit": 5506, "value": 10647, "gross": 16.4, "net": 11.2, "moic": 2.0},
+           "North America Fund XI": {"year": 2012, "commit": 8718, "value": 26737, "gross": 23.4, "net": 18.8, "moic": 2.6},
+           "Asian Fund II": {"year": 2013, "commit": 5825, "value": 7495, "gross": -0.1, "net": -1.5, "moic": 1.0},
+           "Americas Fund XII": {"year": 2017, "commit": 13500, "value": 34712, "gross": 23.9, "net": 19.9, "moic": 2.7},
+           "North America Fund XIII": {"year": 2021, "commit": 18400, "value": 24241, "gross": 17.3, "net": 13.1, "moic": 1.4}},
+          parts=P47),
+    Table("kkr47.marks", "US$ million / percent / x", "KKR funds marked at 31 December 2015 and at 31 December 2025: total value, net IRR "
+          "and gross multiple (the 2015 values from the Form 10-K for 2015)", KKR47_15, KKR47_15_URL, "2026-11-29",
+          {"Millennium Fund (2002)": {"value15": 14038.5, "net15": 16.3, "moic15": 2.3, "value25": 14129, "net25": 16.1, "moic25": 2.4},
+           "European Fund II (2005)": {"value15": 8614.3, "net15": 4.7, "moic15": 1.5, "value25": 8533, "net25": 4.5, "moic25": 1.5},
+           "2006 Fund": {"value15": 31440.0, "net15": 8.9, "moic15": 1.8, "value25": 37423, "net25": 9.3, "moic25": 2.2},
+           "Asian Fund (2007)": {"value15": 7931.4, "net15": 13.5, "moic15": 2.1, "value25": 8728, "net25": 13.7, "moic25": 2.2},
+           "European Fund III (2008)": {"value15": 8687.4, "net15": 9.6, "moic15": 1.6, "value25": 10647, "net25": 11.2, "moic25": 2.0}},
+          parts=P47),
+    Table("pf47.funds", "funds / US$ billion", "Private funds reported on Form PF: number of private equity and venture capital funds, and "
+          "their net asset value, by quarter", PF47, PF47_URL, "2026-11-29",
+          {"pe_n": {2023.5: 21004, 2023.75: 23205, 2024.0: 23259, 2024.25: 23231, 2024.5: 23316, 2024.75: 25124, 2025.0: 25107,
+                    2025.25: 25133, 2025.5: 25155},
+           "vc_n": {2023.5: 2998, 2023.75: 3252, 2024.0: 3254, 2024.25: 3254, 2024.5: 3258, 2024.75: 3584, 2025.0: 3621,
+                    2025.25: 3614, 2025.5: 3616},
+           "pe_nav": {2023.5: 5997, 2023.75: 6744, 2024.0: 6763, 2024.25: 6755, 2024.5: 6748, 2024.75: 7289, 2025.0: 7279,
+                      2025.25: 7286, 2025.5: 7293},
+           "vc_nav": {2023.5: 341, 2023.75: 375, 2024.0: 375, 2024.25: 374, 2024.5: 375, 2024.75: 427, 2025.0: 435, 2025.25: 435,
+                      2025.5: 436}},
+          parts=P47),
+)

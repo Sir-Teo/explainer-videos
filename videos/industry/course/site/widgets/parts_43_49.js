@@ -286,4 +286,61 @@
       note: "As in the film: keeping 0.60% makes about $2.9bn over ten years and $6.7bn over twenty, ending with $143bn of assets; trimming to 0.45% makes $1.6bn and $4.7bn and ends with $209bn; cutting to 0.30% loses money at first and ends with $303bn. The fee is charged on the whole stock of savings, while customers move a few per cent a year. Every input is an assumption of the Works.",
     });
   };
+
+  W.debtcliff = function (el) {
+    var B = { e0: 100, fees: 0.02, conv: 0.60, tax: 0.25, spread: 0.01, years: 5 };
+    function run(lev, v, storm) {
+      var g = storm ? [v.growth, v.growth, v.depth, 0.20, 0.10] : [v.growth, v.growth, v.growth, v.growth, v.growth];
+      var price = B.e0 * v.entry, debt0 = lev * B.e0, eq = price * (1 + B.fees) - debt0;
+      var r = v.rate + B.spread * Math.max(0, lev - 3), e = B.e0, d = debt0, cov = [];
+      for (var t = 0; t < B.years; t++) {
+        e = e * (1 + g[t]);
+        var i = r * Math.max(d, 0), c = i > 0 ? e / i : 99;
+        cov.push(Math.min(c, 9));
+        if (c < v.covenant) return { eq: eq, def: true, year: t + 1, moic: 0, cov: cov, rate: r };
+        d = d - (B.conv * e - (1 - B.tax) * i);
+      }
+      var m = storm ? v.entry - 1 : v.entry, val = e * m - d;
+      return { eq: eq, def: false, year: null, moic: val / eq, cov: cov, rate: r };
+    }
+    QB.widget(el, {
+      title: "How much debt?",
+      sub: "You buy a company with EBITDA of $100m at a multiple of its EBITDA, plus 2% in fees. Choose how many turns of EBITDA to borrow. 60% of EBITDA becomes cash for interest and repayment; lenders charge more as the debt grows and take the company if EBITDA falls below the covenant times the interest. You sell after five years: at the same multiple in calm years, one turn lower after a recession in year three.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "lev", label: "Turns of debt (debt over EBITDA)", min: 0, max: 8, step: 0.5, value: 6, fmt: function (x) { return x.toFixed(1) + "x"; } },
+        { k: "depth", label: "The recession's fall in EBITDA in year 3", min: -0.5, max: -0.05, step: 0.05, value: -0.25, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "covenant", label: "The covenant: EBITDA over interest at least", min: 1.0, max: 3.0, step: 0.1, value: 1.5, fmt: function (x) { return x.toFixed(1) + "x"; } },
+        { k: "growth", label: "EBITDA growth in calm years", min: 0, max: 0.15, step: 0.01, value: 0.07, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "entry", label: "Price, in multiples of EBITDA", min: 6, max: 16, step: 0.5, value: 10, fmt: function (x) { return x.toFixed(1) + "x"; } },
+        { k: "rate", label: "Interest on the first three turns", min: 0.03, max: 0.12, step: 0.005, value: 0.06, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+      ],
+      draw: function (g, v, s) {
+        var calm = run(v.lev, v, false), storm = run(v.lev, v, true), ys = [1, 2, 3, 4, 5];
+        var a = g[0].axes({ x: [1, 5], y: [0, 9], title: "EBITDA over interest through the recession (the covenant dashed)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(1) + "x"; } });
+        a.hline(v.covenant, { color: C.loss, dash: [4, 4] });
+        a.line(ys.slice(0, storm.cov.length), storm.cov, { color: C.gain, width: 2.6 });
+        var levs = [], cm = [], sm = [], ex = [];
+        for (var l = 0; l <= 8.0001; l += 0.5) { levs.push(l); var c1 = run(l, v, false).moic, s1 = run(l, v, true).moic; cm.push(c1); sm.push(s1); ex.push(0.7 * c1 + 0.3 * s1); }
+        var hi = Math.max.apply(null, cm) * 1.1;
+        var b = g[1].axes({ x: [0, 8], y: [0, hi], title: "Multiple of your money by turns of debt: calm (green), recession (red), expected at 30% (gold)",
+                            xfmt: function (x) { return x.toFixed(0) + "x"; }, yfmt: function (y) { return y.toFixed(1) + "x"; } });
+        b.line(levs, cm, { color: C.gain, width: 2.2 });
+        b.line(levs, sm, { color: C.loss, width: 2.2 });
+        b.line(levs, ex, { color: "#F6C453", width: 2.6 });
+        var bi = 0; for (var k = 0; k < ex.length; k++) if (ex[k] > ex[bi]) bi = k;
+        var cliff = null; for (var k2 = 0; k2 < sm.length; k2++) if (sm[k2] === 0) { cliff = levs[k2]; break; }
+        s.calm = calm; s.storm = storm; s.best = levs[bi]; s.cliff = cliff;
+      },
+      readout: function (v, s) {
+        return [["your money in; the interest rate", "$" + s.calm.eq.toFixed(0) + "m; " + (100 * s.calm.rate).toFixed(1) + "%"],
+                ["five calm years: multiple of your money", s.calm.moic.toFixed(2) + "x"],
+                ["with a recession", s.storm.def ? "covenant broken in year " + s.storm.year + ": lost to the lenders" : s.storm.moic.toFixed(2) + "x"],
+                ["the best debt at a 30% chance of recession", s.best.toFixed(1) + "x"],
+                ["the cliff: debt at which a recession breaks the covenant", s.cliff === null ? "none up to 8x" : s.cliff.toFixed(1) + "x"]];
+      },
+      note: "As in the film: in calm years two turns of debt make 1.89x and seven make 2.57x; with a recession two make 1.36x, six 1.30x, and seven break the covenant in year three. At a 30% chance of recession the best bet is six turns, just short of the cliff at 6.5. Every input is an assumption of the Works.",
+    });
+  };
 })();

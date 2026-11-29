@@ -166,4 +166,46 @@ PARTS = [
               ("ICI's series, BlackRock's fee shares, T. Rowe Price's scorecard and Buffett's bet", "explainer/industry/data/tables.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=47, level="U", widget="debtcliff", prereq=(3, 6, 46),
+        question="How do you buy a company with its own money, and why does anyone let you?",
+        story="The part opens with KKR, founded in 1976, whose first fund turned $31m into $537m, 17.1 times, and with RJR "
+              "Nabisco, maker of Oreos and Winston cigarettes, bought by a holding company organized at KKR's direction and "
+              "completed on 28 April 1989; the company paid about $2.1bn of interest in 1991. The viewer buys a company with "
+              "EBITDA of $100m for $1bn and chooses the debt: in five calm years two turns make 1.89x and seven make 2.57x; with "
+              "a recession in year three, two turns make 1.36x, six make 1.30x and seven break the covenant and lose everything; "
+              "at a 30% chance of recession the best bet is six turns, just short of the cliff at 6.5. A four-turn deal's gain "
+              "is $403m of growth and $291m of debt repaid. A fund that doubles its money gross nets its investors 10.4% a "
+              "year, 1.59x, after $130m of fees and $148m of carry, and leaves them $960m out of pocket in year five. KKR's 1986 "
+              "fund made 13.5x; its 1987 fund, nine times larger, 2.4x; Blackstone's BCP IV made 36% a year net and BCP V 8%. "
+              "Form PF counts 25,155 private equity funds with $7.3tn and 3,616 venture funds with $436bn. Blackstone earned "
+              "$8.1bn of management fees and $3.7bn of realized carry; its credit business, $443bn, is its largest. A simulated "
+              "venture fund's median return is 1.15x, its mean 1.71x. KKR's 2015 valuations of five funds proved honest to "
+              "conservative (-1% to +23%). The series gives 60% that Blackstone's AUM is $1.5tn or more at the end of 2027.",
+        handoff="Part 48, payments, follows the plumbing under every purchase in the series.",
+        outside="Part 3's accounts, Part 6's cycle, Part 45's float and Part 46's fees; Economics, Built's organization part "
+                "(buyouts against matched firms) and its finance parts; Quant, Built's performance measurement.",
+        objectives={
+            "U": ["Explain how a leveraged buyout is financed and why the company, not the buyer, owes the debt.",
+                  "Explain the three sources of a buyout's return: growth, the multiple and debt repaid.",
+                  "Explain why venture returns follow a power law and what that means for how funds invest."],
+            "M": ["Run a buyout through calm years and a recession, find the covenant cliff and the best amount of debt.",
+                  "Run a fund's waterfall: fees, the hurdle, the catch-up and carry, gross and net IRR and the J-curve.",
+                  "Compute a start-up's dilution through rounds and a 1x liquidation preference's payout."],
+            "D": ["Score a fund's reported valuations as forecasts against final results, and make and state a dated, scorable forecast."],
+            "I": ["Read fund performance tables (commitments, multiples, gross and net IRRs) in managers' filings.",
+                  "Read a manager's revenue (fees, carry), perpetual capital and the SEC's Form PF statistics."],
+        },
+        results=[
+            ("The buyout's gain", r"\\Delta E = (\\text{EBITDA}_T - \\text{EBITDA}_0)\\,m_0 + \\text{EBITDA}_T\\,(m_T - m_0) + (D_0 - D_T) - \\text{fees}"),
+            ("The covenant", r"\\frac{\\text{EBITDA}_t}{r(\\ell)\\,D_t} \\ge 1.5"),
+            ("Carried interest", r"\\text{carry} = 0.2 \\times \\text{profit, once investors have } C(1.08)^t"),
+            ("A 1x preference", r"\\text{investor} = \\max\\big(\\min(V, I),\\; s V\\big)"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 47", "explainer/industry/data/rows_p47.py"),
+              ("The buyout, the fund, the power law and the terms", "explainer/industry/works/buyout.py"),
+              ("KKR's and Blackstone's fund records, KKR's 2015 marks and Form PF", "explainer/industry/data/tables.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

@@ -3608,3 +3608,28 @@ def basket(w: float = 2.2, color: str = "#9FE0D0", tickers=("AAPL", "MSFT", "NVD
         tiles.add(tile)
     rim = Line([-w / 2, 0, 0], [w / 2, 0, 0], color="#7A5530", stroke_width=5)
     return VGroup(tiles, body, weave, rim)
+
+
+def cookie(r: float = 0.6, color: str = "#2B2320", cream: str = "#F3EFE2") -> VGroup:
+    """A sandwich cookie seen from the side and slightly above: two dark wafers with a cream filling, an embossed ring."""
+    top = Ellipse(width=2 * r, height=0.9 * r, stroke_width=0, fill_color=color, fill_opacity=1).shift(UP * 0.3 * r)
+    fill = Rectangle(width=1.94 * r, height=0.34 * r, stroke_width=0, fill_color=cream, fill_opacity=1)
+    bottom = Ellipse(width=2 * r, height=0.9 * r, stroke_width=0, fill_color=color, fill_opacity=1).shift(DOWN * 0.3 * r)
+    side = Rectangle(width=2 * r, height=0.3 * r, stroke_width=0, fill_color=color, fill_opacity=1).shift(DOWN * 0.3 * r + UP * 0.0)
+    ring = Ellipse(width=1.3 * r, height=0.55 * r, stroke_color="#4A3F3A", stroke_width=1.5, fill_opacity=0).move_to(top)
+    dots = VGroup(*[Dot(radius=0.025 * r * 4, color="#4A3F3A").move_to(top.get_center() + np.array([0.8 * r * np.cos(a), 0.34 * r * np.sin(a), 0]))
+                    for a in np.linspace(0, 2 * PI, 10, endpoint=False)])
+    return VGroup(bottom, side, fill, top, ring, dots)
+
+
+def rocket(h: float = 1.6, color: str = "#E8EAED", accent: str = "#E8554E") -> VGroup:
+    """A small rocket with a porthole, fins and a flame: a start-up."""
+    w = h * 0.32
+    body = RoundedRectangle(width=w, height=h * 0.62, corner_radius=w * 0.3, stroke_width=0, fill_color=color, fill_opacity=1)
+    nose = Polygon([-w / 2, h * 0.31, 0], [w / 2, h * 0.31, 0], [0, h * 0.55, 0], stroke_width=0, fill_color=accent, fill_opacity=1)
+    win = VGroup(Circle(radius=w * 0.22, stroke_width=0, fill_color="#7EC8F5", fill_opacity=1),
+                 Circle(radius=w * 0.22, stroke_color="#9AA3B2", stroke_width=2, fill_opacity=0)).shift(UP * h * 0.08)
+    finl = Polygon([-w / 2, -h * 0.1, 0], [-w * 0.95, -h * 0.34, 0], [-w / 2, -h * 0.3, 0], stroke_width=0, fill_color=accent, fill_opacity=1)
+    finr = finl.copy().flip(UP).shift(RIGHT * w * 1.0)
+    flame_ = Polygon([-w * 0.3, -h * 0.31, 0], [w * 0.3, -h * 0.31, 0], [0, -h * 0.55, 0], stroke_width=0, fill_color="#F6C453", fill_opacity=1)
+    return VGroup(flame_, finl, finr, body, nose, win)

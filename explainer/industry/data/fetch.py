@@ -2905,6 +2905,37 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+PE_COMPANIES = [(1393818, "BX", "USD"), (1404912, "KKR", "USD"), (1858681, "APO", "USD"), (1527166, "CG", "USD"),
+                (1176948, "ARES", "USD"), (1880661, "TPG", "USD"), (1823945, "OWL", "USD"), (1433642, "HLNE", "USD"),
+                (1796022, "STEP", "USD"), (1287750, "ARCC", "USD")]
+PE_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                        ("us-gaap", "GrossInvestmentIncomeOperating")],
+            "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                       ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments")],
+            "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic"), ("us-gaap", "ProfitLoss")],
+            "assets": [("us-gaap", "Assets")],
+            "equity": [("us-gaap", "StockholdersEquity"), ("us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest")]}
+
+
+def sec_pe():
+    """Annual figures of America's listed private markets managers (Blackstone, KKR, Apollo, Carlyle, Ares, TPG, Blue Owl),
+    two advisers to private markets investors (Hamilton Lane, StepStone) and the largest business development company, a
+    listed private credit fund (Ares Capital), from their Forms 10-K (SEC company facts): revenue (total investment income
+    for Ares Capital), pre-tax income, profit, assets and equity.  KKR and Apollo consolidate their insurers (Global
+    Atlantic, Athene), so their revenue and assets include insurance."""
+    return _write("sec_pe", ["ticker", "year_end", "currency"] + list(PE_ITEMS), _sec_table(PE_COMPANIES, PE_ITEMS),
+                  [_sec_source(PE_ITEMS)])
+
+
+FRED_PE = {"FEDFUNDS": "Federal funds effective rate (percent, monthly; Federal Reserve)",
+           "BAA": "Moody's seasoned Baa corporate bond yield (percent, monthly; Moody's via FRED)",
+           "DGS10": "10-year Treasury constant maturity rate (percent, daily; Federal Reserve)"}
+
+
+def fred_pe():
+    return _fred_write("fred_pe", FRED_PE)
+
+
 AM_BLK = [(2012383, "BLK", "USD"), (1364742, "BLK0", "USD")]
 AM_COMPANIES = [(1113169, "TROW", "USD"), (38777, "BEN", "USD"),
                 (914208, "IVZ", "USD"), (1004434, "AMG", "USD"), (1274173, "JHG", "USD"), (1109448, "AB", "USD"),
@@ -3269,7 +3300,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

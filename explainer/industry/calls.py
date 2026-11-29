@@ -812,6 +812,20 @@ CALLS = [
          rule="T. Rowe Price Group's Form 10-K for 2027: net cash flows for the year (assets under management roll-forward); true "
               "if below zero",
          due="2028-02", ours=True),
+    Call(47, "KKR & Co.", "2015-12-31",
+         "Its valuations at the end of 2015 of five private equity funds then still holding unsold companies (Millennium Fund, "
+         "European Fund II, 2006 Fund, Asian Fund, European Fund III): total values of $14,038m, $8,614m, $31,440m, $7,931m and "
+         "$8,687m; in effect, forecasts of what the funds would finally return",
+         "KKR & Co., Form 10-K for 2015 (private equity fund performance)",
+         outcome="At the end of 2025, with the funds fully realized: $14,129m, $8,533m, $37,423m, $8,728m and $10,647m, from -1% to "
+                 "+23% of the 2015 values (KKR's Form 10-K for 2025). Scored: honest to conservative for these five funds"),
+    Call(47, "Industry, Built", "2026-11-29",
+         "Blackstone's Total Assets Under Management will be $1.5 trillion or more at 31 December 2027. Probability: 60%.",
+         "This series, Part 47, chapter 10; reasoning: $1,127.2bn at the end of 2024, $1,274.9bn at the end of 2025 (up 13%) and "
+         "$1,368.3bn at 30 September 2026 (Forms 10-K and 10-Q), with insurers' and individuals' money still arriving; against: "
+         "it needs about 10% more in fifteen months, a market fall would cut it, and realizations return money to investors",
+         rule="Blackstone's Form 10-K for 2027: Total Assets Under Management at 31 December 2027; true if $1,500bn or more",
+         due="2028-03", ours=True),
 ]
 
 
