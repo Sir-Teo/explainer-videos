@@ -228,4 +228,68 @@
       note: "As in the film: with 10 advertisers, no reserve and targeting on, a thousand pages with three slots earn about $118 and the best load over five years is three or four slots, about $2.3bn; eight slots earn the most in the first year but leave about 5 million users. A reserve raises revenue only when few advertisers compete; switching targeting off cuts advertisers' value by about a quarter and the publisher's revenue by a few per cent. The runs of luck differ from the film's, so the numbers differ slightly. Every input is an assumption.",
     });
   };
+  // ---- Part 39: green-light a slate (the Works' Slate in explainer/industry/works/studio.py) --------------------------------
+  // Each pitch's revenue, as a multiple of its cost, is lognormal; the studio rates each pitch with a normal error on the
+  // log scale and makes the ones it rates best (or picks at random). Averaged over 1,500 seeded years.
+  W.greenlight = function (el) {
+    var SIMS = 1500, MAXP = 60;
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    var r = rng(9), Z = [];
+    for (var i = 0; i < SIMS * MAXP * 2; i++) { var u1 = Math.max(r(), 1e-12), u2 = r(); Z.push(Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)); }
+    function run(v, noise, random) {
+      var n = Math.min(v.slate, v.pitches), ret = 0, loss = 0, losers = 0, top = [], avg = [];
+      for (var k = 0; k < n; k++) avg.push(0);
+      for (var s = 0; s < SIMS; s++) {
+        var z = [], sig = [];
+        for (var p = 0; p < v.pitches; p++) { var b = (s * MAXP + p) * 2; z.push(v.mu + v.sigma * Z[b]); sig.push(random ? Z[b + 1] : v.mu + v.sigma * Z[b] + noise * Z[b + 1]); }
+        var idx = z.map(function (x, k) { return k; }).sort(function (a, b) { return sig[b] - sig[a]; }).slice(0, n);
+        var m = idx.map(function (k) { return Math.exp(z[k]); }).sort(function (a, b) { return b - a; });
+        var tot = m.reduce(function (a, b) { return a + b; }, 0);
+        ret += tot / n - 1; if (tot < n) loss++;
+        losers += m.filter(function (x) { return x < 1; }).length / n;
+        top.push(m[0] / tot);
+        for (k = 0; k < n; k++) avg[k] += m[k] / SIMS;
+      }
+      top.sort(function (a, b) { return a - b; });
+      return { ret: ret / SIMS, loss: loss / SIMS, losers: losers / SIMS, top: top[Math.floor(SIMS / 2)], avg: avg };
+    }
+    QB.widget(el, {
+      title: "Green-light a slate",
+      sub: "Pitches arrive; you can afford to make some of them. Each title's revenue, as a multiple of its cost, is uncertain and skewed: most lose money and a few earn many times their cost. You rate each pitch with some error and make the ones you like best. Set the pitches, the slate, how unpredictable hits are, the median title's multiple and how good your judgment is.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "pitches", label: "Pitches a year", min: 10, max: 60, step: 5, value: 30, fmt: function (x) { return x; } },
+        { k: "slate", label: "Titles you can make", min: 3, max: 20, step: 1, value: 10, fmt: function (x) { return x; } },
+        { k: "sigma", label: "How unpredictable hits are (log spread)", min: 0.5, max: 1.6, step: 0.1, value: 1.1, fmt: function (x) { return x.toFixed(1); } },
+        { k: "mu", label: "Log of the median title's multiple", min: -1.0, max: 0.2, step: 0.05, value: -0.6, fmt: function (x) { return x.toFixed(2) + " (" + Math.exp(x).toFixed(2) + "x)"; } },
+        { k: "noise", label: "Your judgment error (log spread)", min: 0.25, max: 5, step: 0.25, value: 2, fmt: function (x) { return x.toFixed(2); } },
+      ],
+      draw: function (g, v, s) {
+        var j = run(v, v.noise, false), rd = run(v, v.noise, true), xs = [];
+        for (var k = 1; k <= j.avg.length; k++) xs.push(k);
+        var top = Math.max(j.avg[0], rd.avg[0]);
+        var a = g[0].axes({ x: [1, Math.max(2, xs.length)], y: [0, top * 1.1], title: "Your titles, best to worst: revenue / cost (gold: your picks; grey: random)",
+                            xfmt: function (x) { return x.toFixed(0); }, yfmt: function (y) { return y.toFixed(1); } });
+        a.line(xs, rd.avg, { color: C.muted, width: 2 });
+        a.line(xs, j.avg, { color: C.spot, width: 2.6 });
+        a.hline(1, { color: C.loss, dash: [5, 4], width: 1.2 });
+        var ns = [0.25, 0.5, 1, 1.5, 2, 3, 4, 5], rs = ns.map(function (nz) { return 100 * run(v, nz, false).ret; });
+        var lo = Math.min(0, Math.min.apply(null, rs)), hi = Math.max.apply(null, rs);
+        var b = g[1].axes({ x: [0.25, 5], y: [lo, hi * 1.1], title: "Slate return a year by judgment error, %", xfmt: function (x) { return x.toFixed(1); },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        b.line(ns, rs, { color: C.gain, width: 2.4 });
+        b.vline(v.noise, { color: C.p, dash: [5, 4], width: 1.4 });
+        s.j = j; s.rd = rd;
+      },
+      readout: function (v, s) {
+        var j = s.j, rd = s.rd;
+        return [["slate return a year: your picks; random", (100 * j.ret).toFixed(0) + "%; " + (100 * rd.ret).toFixed(0) + "%"],
+                ["chance of a losing year: your picks; random", (100 * j.loss).toFixed(0) + "%; " + (100 * rd.loss).toFixed(0) + "%"],
+                ["share of your titles that lose money", (100 * j.losers).toFixed(0) + "%"],
+                ["the year's biggest title's share of revenue (median)", (100 * j.top).toFixed(0) + "%"]];
+      },
+      note: "As in the film: with 30 pitches, 10 titles, a log spread of 1.1, a median title earning 0.55x its cost and a judgment error of 2, your slate returns about 60% a year (the film's own runs give 63%) and loses money about one year in seven, against about 1% to 2% and six years in ten for a random slate; half your titles still lose money, and the biggest earns about 30% of the year's revenue. The runs of luck differ from the film's, so the numbers differ slightly. Every input is an assumption.",
+    });
+  };
 })();

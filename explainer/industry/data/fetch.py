@@ -2905,6 +2905,34 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+FRED_MEDIA = {"CUUR0000SERA02": "CPI-U: cable, satellite and live streaming television service (December 1983 = 100, NSA; BLS)",
+              "CPIAUCNS": "CPI-U: all items (1982-84 = 100, NSA; BLS)",
+              "IPUJN5121W200000000": "Employment in motion picture and video industries, NAICS 5121 (thousands, annual; BLS)",
+              "PCU515120515120": "PPI: television broadcasting stations (June 2001 = 100, NSA; BLS)"}
+
+
+def fred_media():
+    return _fred_write("fred_media", FRED_MEDIA)
+
+
+MEDIA_COMPANIES = [(1065280, "NFLX", "USD"), (1744489, "DIS", "USD"), (1001039, "DIS0", "USD"), (1437107, "WBD", "USD"),
+                   (813828, "PARA", "USD"), (1166691, "CMCSA", "USD"), (1091667, "CHTR", "USD"), (1754301, "FOXA", "USD"),
+                   (1428439, "ROKU", "USD"), (1639920, "SPOT", "EUR"), (1411579, "AMC", "USD"), (1385280, "CNK", "USD"),
+                   (921582, "IMAX", "USD"), (2052959, "LION", "USD"), (908937, "SIRI", "USD"), (1142417, "NXST", "USD"),
+                   (1971213, "SBGI", "USD"), (43196, "GTN", "USD"), (1514991, "AMCX", "USD"), (1484769, "FUBO", "USD"),
+                   (313838, "SONY", "JPY"), (1722608, "IQ", "CNY"), (2041610, "PSKY", "USD")]
+
+
+def sec_media():
+    """Annual figures of the streamers and media groups (Netflix, Disney and its predecessor company before 2019, Warner
+    Bros. Discovery, Paramount, Comcast, Fox), a cable operator (Charter), Roku, Spotify (in euros), the cinema chains
+    (AMC, Cinemark) and IMAX, a studio (Lionsgate), SiriusXM, broadcasters (Nexstar, Sinclair, Gray), AMC Networks, Fubo,
+    Sony (in yen), iQiyi (in yuan) and Paramount Skydance (from 2025), from their Forms 10-K and 20-F (SEC company facts), in billions of the reporting
+    currency, with ``sec_travel``'s items.  Disney's years end around 30 September, Sony's in March, Lionsgate's in March."""
+    items = _travel_items()
+    return _write("sec_media", ["ticker", "year_end", "currency"] + list(items), _sec_table(MEDIA_COMPANIES, items), [_sec_source(items)])
+
+
 FRED_ADS = {"WPU36": "PPI: advertising space and time sales (June 2009 = 100, NSA; BLS)",
             "WPU362101": "PPI: broadcast and network television advertising time sales (December 2008 = 100, NSA; BLS)",
             "WPU361": "PPI: advertising space sales in periodicals, newspapers, directories and mailing lists (June 2009 = 100, NSA; BLS)",
@@ -2997,7 +3025,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

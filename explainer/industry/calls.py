@@ -670,6 +670,21 @@ CALLS = [
          "against: growth is slowing, and answers written by AI may take some of the searches and clicks the business sells",
          rule="Alphabet's Form 10-K for 2027: Google Search & other revenues as reported; true if $280bn or more",
          due="2028-02", ours=True),
+    Call(39, "Netflix", "2022-01",
+         "'For Q1'22, we forecast paid net adds of 2.5m vs. 4.0m in the year ago quarter' (the quarterly guidance is, it says, 'our "
+         "actual internal forecast at the time we report')",
+         "Netflix, letter to shareholders, 20 January 2022 (Form 8-K, exhibit 99.1)",
+         outcome="'Paid net additions were -0.2m compared against our guidance forecast of 2.5m' (letter of 19 April 2022), which "
+                 "also estimated that Netflix was 'being shared with over 100m additional households'; it then forecast -2.0m for "
+                 "the second quarter and reported -1.0m. After it enforced its terms 'to limit multi-household usage', paid members "
+                 "rose from 230.7 million at the end of 2022 to 301.6 million at the end of 2024 (Forms 10-K)"),
+    Call(39, "Industry, Built", "2026-11-29",
+         "Netflix will report revenues of at least $57bn for 2027. Probability: 50%.",
+         "This series, Part 39, chapter 10; reasoning: $45.2bn in 2025, up 16%; $37.7bn in the first nine months of 2026, up 14%, "
+         "and $12.9bn in the third quarter, up 12%, which puts 2026 near $51.2bn and leaves about 11.4% to grow in 2027; against: "
+         "growth is slowing and the Warner Bros. library it agreed to buy went to a rival",
+         rule="Netflix's Form 10-K for 2027: revenues as reported; true if $57bn or more",
+         due="2028-01", ours=True),
 ]
 
 

@@ -127,4 +127,45 @@ PARTS = [
               ("The auction, the publisher and the chain", "explainer/industry/works/ads.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=39, level="U", widget="greenlight", prereq=(4, 5, 36),
+        question="Why did the most profitable arrangement in entertainment collapse, and has what replaced it ever paid?",
+        story="The part opens on the cable bundle (ESPN in 99 million American homes in 2013, Disney's main channels in about 54 "
+              "million in 2026), on Netflix's growth from 30 million paying members in 2012 to 302 million in 2024, and on 2026's "
+              "deals: Netflix's agreement to buy Warner Bros.' studios and HBO, Paramount Skydance's winning bid, a $2.8bn fee "
+              "to Netflix, completion at $31.02 a share, and Fox's purchase of Roku. The viewer green-lights ten titles from "
+              "thirty pitches whose returns are lognormal: chosen at random the slate breaks even and loses money six years in "
+              "ten; chosen by judgment it returns about 63% a year, yet half the titles still lose money and the biggest brings "
+              "in about 30% of the year's revenue. A film is sold window by window and amortized against forecast revenue; "
+              "bundling sixty channels earns 60% more than selling them alone and reaches 81% of viewers; Charter's video "
+              "revenue fell from $16.4bn to $13.7bn. Netflix's margin rose from 13% (2019) to 29.5% (2025) and 34.6% in the "
+              "third quarter of 2026, after it enforced one household per account. Disney earns $39.6bn from its parks; AMC "
+              "pays studios 48% of ticket revenue and keeps 80 cents of each food dollar; the box office is a quarter below "
+              "2019. A subscriber at $15 is worth $600 at 2.5% monthly churn. Netflix forecast +2.5m members for the first "
+              "quarter of 2022 and lost 0.2m; the series gives 50% that its 2027 revenue reaches $57bn.",
+        handoff="Part 40, video games, follows the entertainment people play rather than watch.",
+        outside="Part 4's fixed costs, Part 5's moats, Part 36's subscriptions; lognormal returns and portfolios; Economics, "
+                "Built's bundling and large bundles; churn and lifetime value.",
+        objectives={
+            "U": ["Explain why a studio's returns are carried by a few hits and why it sells a portfolio, not a film.",
+                  "Explain why bundling channels raised revenue and why streaming broke the bundle.",
+                  "Explain why streaming pays only at scale and why the old media groups merged in 2026."],
+            "M": ["Compute a slate's return and chance of loss when titles' returns are lognormal and judgment is noisy.",
+                  "Compute revenue by window and a film's amortization against its forecast revenue.",
+                  "Compute a service's steady-state subscribers and a subscriber's lifetime revenue from churn."],
+            "D": ["Score a company's own forecasts against its results, and make and state a dated, scorable forecast."],
+            "I": ["Read members, content spending, amortization and margins in a streamer's filings.",
+                  "Read channels' reach, distributors' video revenue and a cinema chain's split of a ticket in the filings."],
+        },
+        results=[
+            ("Steady-state subscribers", r"N^* = \\frac{a}{c}"),
+            ("Lifetime revenue of a subscriber", r"L = \\frac{p}{c}"),
+            ("Amortization in year t", r"A_t = \\text{cost} \\times \\frac{\\text{revenue}_t}{\\text{total forecast revenue}}"),
+            ("Mean of a lognormal multiple", r"\\mathbb{E}[m] = e^{\\mu + \\sigma^2/2}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 39", "explainer/industry/data/rows_p39.py"),
+              ("The slate, the windows, the bundle and the subscriber", "explainer/industry/works/studio.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

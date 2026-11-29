@@ -61,7 +61,7 @@ class Search(VoiceoverScene):
     def apple(self):
         S = R["search"]
         c = stat_cards([(f"${S['tac21']:.1f}bn", "paid for default placement in 2021: browsers, phone makers, carriers", LOSS),
-                        (f"~${S['apple']:.0f}bn", "the estimated payment to Apple in 2022", STOCK),
+                        (f"about ${S['apple']:.0f}bn", "the estimated payment to Apple in 2022", STOCK),
                         (f"{S['share']}%", "Google's share of general search queries (94.9% on phones)", GOOG)], y=0.4, size=38, span=12.4)
         src = source("United States v. Google LLC (D.D.C.), Memorandum Opinion, 5 August 2024", size=12)
         beat(self,
