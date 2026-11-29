@@ -7,7 +7,7 @@ class Capital(VoiceoverScene):
     def construct(self):
         card(self, 8, "Capital: the rules on the cushion", "How much of its own money must a bank put in?",
              "Chapter eight. Capital: the rules that say how much of its owners' money a bank must have at risk.",
-             lit=("moat", "cost"))
+             lit=("moat", "make"))
         self.weights()
         self.ladder()
         self.svb()

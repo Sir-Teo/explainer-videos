@@ -2905,6 +2905,45 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+IB_COMPANIES = [(886982, "GS", "USD"), (895421, "MS", "USD"), (96223, "JEF", "USD"), (1360901, "EVR", "USD"),
+                (1311370, "LAZ", "USD"), (1596967, "MC", "USD"), (1626115, "PJT", "USD"), (1302215, "HLI", "USD"),
+                (1230245, "PIPR", "USD"), (720672, "SF", "USD"), (720005, "RJF", "USD"), (1592386, "VIRT", "USD"),
+                (1381197, "IBKR", "USD"), (1163653, "NMR", "JPY"), (312069, "BCS", "GBP"), (1159508, "DB", "EUR"),
+                (1159510, "CS", "CHF")]
+IB_ITEMS = {"revenue": [("us-gaap", "RevenuesNetOfInterestExpense"), ("us-gaap", "Revenues"), ("ifrs-full", "Revenue"),
+                        ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax")],
+            "comp": [("us-gaap", "LaborAndRelatedExpense"), ("us-gaap", "EmployeeBenefitsAndShareBasedCompensation"),
+                     ("ifrs-full", "EmployeeBenefitsExpense")],
+            "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                       ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"),
+                       ("ifrs-full", "ProfitLossBeforeTax")],
+            "profit": [("ifrs-full", "ProfitLossAttributableToOwnersOfParent"), ("us-gaap", "NetIncomeLoss"),
+                       ("us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic"), ("ifrs-full", "ProfitLoss"), ("us-gaap", "ProfitLoss")],
+            "assets": [("ifrs-full", "Assets"), ("us-gaap", "Assets")],
+            "equity": [("us-gaap", "StockholdersEquity"), ("ifrs-full", "EquityAttributableToOwnersOfParent")]}
+
+
+def sec_ib():
+    """Annual figures of investment banks and securities firms (Goldman Sachs, Morgan Stanley, Jefferies), advisory
+    boutiques (Evercore, Lazard, Moelis, PJT, Houlihan Lokey), middle-market banks and brokers (Piper Sandler, Stifel,
+    Raymond James), an electronic market maker (Virtu), an electronic broker (Interactive Brokers) and four foreign firms
+    in their own currencies (Nomura in yen, Barclays in pounds, Deutsche Bank in euros, Credit Suisse in Swiss francs until
+    it was taken over), from their Forms 10-K and 20-F (SEC company facts): revenue net of interest expense where tagged,
+    compensation, pre-tax income, profit, assets and shareholders' equity."""
+    return _write("sec_ib", ["ticker", "year_end", "currency"] + list(IB_ITEMS), _sec_table(IB_COMPANIES, IB_ITEMS),
+                  [_sec_source(IB_ITEMS)])
+
+
+FRED_IB = {"CES5552300001": "All employees: securities, commodity contracts, and other financial investments and related activities (thousands, monthly, SA; BLS)",
+           "BOGZ1FL664090005Q": "Security brokers and dealers; total financial assets ($ million, quarterly; Federal Reserve Z.1)",
+           "NCBEILQ027S": "Nonfinancial corporate business; corporate equities; liability, level ($ million, quarterly; Federal Reserve Z.1)",
+           "NCBDBIQ027S": "Nonfinancial corporate business; debt securities; liability, level ($ million, quarterly; Federal Reserve Z.1)"}
+
+
+def fred_ib():
+    return _fred_write("fred_ib", FRED_IB)
+
+
 BANK_COMPANIES = [(19617, "JPM", "USD"), (70858, "BAC", "USD"), (72971, "WFC", "USD"), (831001, "C", "USD"), (36104, "USB", "USD"),
                   (713676, "PNC", "USD"), (92230, "TFC", "USD"), (927628, "COF", "USD"), (40729, "ALLY", "USD"),
                   (35527, "FITB", "USD"), (91576, "KEY", "USD"), (1281761, "RF", "USD"), (36270, "MTB", "USD"),
@@ -3147,7 +3186,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

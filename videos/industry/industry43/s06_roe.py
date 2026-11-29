@@ -26,7 +26,7 @@ def waterfall(items, x0=-5.6, base_y=-2.3, height=4.2, width=1.25, gap=0.45, max
 class Roe(VoiceoverScene):
     def construct(self):
         card(self, 5, "Return on equity", "How much does a bank make for its owners, and where does it come from?",
-             "Chapter five. Return on equity: the number every bank is judged by, taken apart.", lit=("made", "dollar"))
+             "Chapter five. Return on equity: the number every bank is judged by, taken apart.", lit=("make", "dollar"))
         self.fall()
         self.ratio()
         self.years()

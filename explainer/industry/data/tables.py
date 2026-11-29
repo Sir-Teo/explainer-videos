@@ -234,3 +234,52 @@ add(
           {2015: 11.5, 2016: 16.2, 2017: 21.7, 2018: 27.7, 2019: 37.9, 2020: 61.1, 2021: 76.7, 2022: 83.5, 2023: 89.5,
            2024: 95.8, 2025: 102.7}, parts=P32),
 )
+
+# ---------------------------------------------------------------------------------------------------------- Part 44
+RITTER_SRC = "Jay R. Ritter, Initial Public Offerings: Updated Statistics (Table 1, 13 July 2026) and Underwriting Statistics (Table 11, 30 December 2025), University of Florida"
+RITTER_URL = "https://site.warrington.ufl.edu/ritter/ipo-data/"
+P44 = (44,)
+_RY = list(range(1980, 2026))
+add(
+    Table("ri44.first_day", "percent", "Mean first-day return of American operating-company IPOs, equally weighted, by year",
+          RITTER_SRC, RITTER_URL, "2026-11-29",
+          dict(zip(_RY, [14.3, 5.9, 11.0, 9.9, 3.7, 6.4, 6.1, 5.6, 5.5, 8.0, 10.8, 11.9, 10.3, 12.7, 9.6, 21.4, 17.2, 14.0, 21.9,
+                         71.2, 56.3, 14.0, 9.1, 11.7, 12.3, 10.3, 12.1, 14.0, 5.7, 9.8, 9.4, 13.9, 17.7, 20.9, 15.5, 19.2, 14.5,
+                         13.0, 18.5, 23.5, 41.6, 32.1, 48.9, 11.9, 15.3, 29.3])), parts=P44),
+    Table("ri44.left", "US$ billion", "Money left on the table by American IPOs (first-day closing price less the offer price, "
+          "times the shares offered), by year", RITTER_SRC, RITTER_URL, "2026-11-29",
+          dict(zip(_RY, [0.18, 0.13, 0.13, 0.84, 0.05, 0.23, 0.68, 0.66, 0.13, 0.27, 0.34, 1.50, 1.82, 3.52, 1.43, 4.90, 6.76,
+                         4.56, 5.25, 37.11, 29.68, 2.97, 1.13, 1.00, 3.86, 2.64, 3.95, 4.95, 5.63, 1.46, 1.84, 3.51, 2.75, 7.89,
+                         5.40, 4.16, 1.77, 3.70, 6.36, 6.95, 29.66, 28.65, 0.99, 1.92, 3.79, 13.11])), parts=P44),
+    Table("ri44.proceeds", "US$ billion", "Aggregate proceeds of American operating-company IPOs, excluding overallotment, by year",
+          RITTER_SRC, RITTER_URL, "2026-11-29",
+          dict(zip(_RY, [0.91, 2.31, 1.00, 8.89, 2.02, 4.09, 13.40, 11.68, 3.88, 5.81, 4.24, 15.39, 22.69, 31.44, 17.18, 27.93,
+                         42.05, 31.76, 33.66, 64.67, 64.80, 35.29, 22.03, 9.54, 31.19, 28.23, 30.48, 35.66, 22.76, 13.17, 29.82,
+                         26.97, 31.11, 41.56, 42.20, 22.00, 12.52, 23.03, 33.47, 39.28, 61.86, 119.36, 6.99, 11.92, 20.90,
+                         38.97])), parts=P44),
+    Table("ri44.seven", "percent", "Share of American IPOs with a gross spread of exactly 7%, by year", RITTER_SRC, RITTER_URL,
+          "2026-11-29",
+          dict(zip(_RY, [3, 4, 9, 14, 15, 13, 15, 23, 30, 41, 44, 50, 52, 57, 55, 64, 68, 68, 68, 82, 82, 61, 71, 78, 78, 65, 69,
+                         73, 62, 49, 69, 54, 72, 64, 72, 72, 68, 64, 68, 66, 67, 50, 46, 41, 51, 52])), parts=P44),
+    Table("ri44.spread", "percent", "Mean gross spread of American IPOs, equally weighted, by year", RITTER_SRC, RITTER_URL,
+          "2026-11-29",
+          dict(zip(_RY, [8.0, 7.9, 8.1, 7.7, 7.9, 7.7, 7.5, 7.5, 7.3, 7.3, 7.3, 7.1, 7.2, 7.2, 7.3, 7.2, 7.2, 7.2, 7.1, 6.9, 6.9,
+                         6.6, 6.7, 7.0, 6.8, 6.7, 6.8, 6.7, 6.4, 6.4, 6.7, 6.4, 6.7, 6.6, 6.6, 6.7, 6.7, 6.6, 6.5, 6.5, 6.6, 6.4,
+                         6.8, 6.8, 6.6, 6.3])), parts=P44),
+    Table("ri44.spread_pw", "percent", "Mean gross spread of American IPOs, weighted by proceeds, by year", RITTER_SRC, RITTER_URL,
+          "2026-11-29",
+          dict(zip(_RY, [7.2, 7.3, 7.3, 6.9, 7.3, 6.6, 6.2, 6.0, 6.3, 6.3, 6.5, 6.3, 6.3, 6.2, 6.5, 6.3, 6.2, 6.4, 5.5, 5.7, 5.6,
+                         4.6, 5.2, 6.7, 5.7, 6.1, 6.1, 5.7, 3.4, 5.6, 3.5, 5.1, 3.6, 5.4, 5.4, 5.9, 6.1, 5.5, 5.4, 4.5, 5.2, 5.0,
+                         5.4, 5.0, 5.7, 5.0])), parts=P44),
+    Table("gs44.ibfees", "US$ billion", "Goldman Sachs: investment banking fees (financial advisory plus equity and debt underwriting), "
+          "by calendar year", "The Goldman Sachs Group, Forms 10-K for 2019, 2022 and 2025",
+          "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=886982&type=10-K", "2026-11-29",
+          {2017: 7.076, 2018: 7.430, 2019: 6.798, 2020: 9.100, 2021: 14.136, 2022: 7.360, 2023: 6.215, 2024: 7.732, 2025: 9.339},
+          note="2017-2019 are the Investment Banking segment's financial advisory and underwriting (excluding corporate lending)",
+          parts=P44),
+    Table("gs44.advisory", "US$ billion", "Goldman Sachs: financial advisory fees, by calendar year",
+          "The Goldman Sachs Group, Forms 10-K for 2019, 2022 and 2025",
+          "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=886982&type=10-K", "2026-11-29",
+          {2017: 3.161, 2018: 3.444, 2019: 3.197, 2020: 3.064, 2021: 5.654, 2022: 4.704, 2023: 3.299, 2024: 3.534, 2025: 4.726},
+          parts=P44),
+)

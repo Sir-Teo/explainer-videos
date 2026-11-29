@@ -6,7 +6,7 @@ from videos.industry.industry43.common import *  # noqa: F403
 class Rates(VoiceoverScene):
     def construct(self):
         card(self, 6, "Rates: the bonds that lost their value", "How can a bank lose money on the safest bonds in the world?",
-             "Chapter six. Rates. How a bank can lose money on bonds that will certainly be repaid.", lit=("cycle", "change"))
+             "Chapter six. Rates. How a bank can lose money on bonds that will certainly be repaid.", lit=("change",))
         self.bond()
         self.prices()
         self.yields()

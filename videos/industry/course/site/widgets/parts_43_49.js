@@ -89,4 +89,79 @@
       note: "As in the film: growing 10% a year in the boom earns the most over ten years, about 19.4 units; 5% earns 19.2 and 20% earns 16.7. A bank growing 30% earns the best return on equity in the boom, about 20%, then loses 40% and 62% of its equity in the recession, falls below the 4.5% minimum in year 6 and is closed, leaving its owners 4.0 units behind. Every input is an assumption of the Works.",
     });
   };
+  // ---- Part 44: bid for a block (the Works' Block in explainer/industry/works/dealer.py) ---------------------------------
+  // A client sells a $500m block (three days of volume) for one price. You win if your discount beats the best rival's,
+  // which is normal around the rivals' average with a one-point spread. Then you sell the block evenly at your chosen share of
+  // each day's volume: impact costs 2% per unit of that share; the market moves 2% a day on what you still hold; and a seller
+  // who knew bad news costs you a 4% fall spread over five days. Capital at risk (a 99% VaR) costs 15% a year while you hold.
+  W.blockbid = function (el) {
+    var B = { value: 500, daysVolume: 3, sigma: 0.02, rivalSd: 0.01, newsDays: 5, impact: 0.02, coc: 0.15, z: 2.326 };
+    function phi(x) {   // standard normal CDF (Abramowitz-Stegun 7.1.26 on erf)
+      var t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t
+              - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
+      return x >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+    }
+    function m(x) { return (x < 0 ? "-$" : "$") + Math.abs(x).toFixed(1) + "m"; }
+    function outcome(d, v) {
+      var T = Math.max(1, Math.ceil(B.daysVolume / v.part - 1e-9));
+      var nf = 0, ss = 0;
+      for (var t = 1; t <= T; t++) { nf += Math.min(t, B.newsDays) / B.newsDays; ss += Math.pow(1 - (t - 1) / T, 2); }
+      var news = v.news * nf / T, sdm = B.sigma * Math.sqrt(ss), impact = B.impact * v.part;
+      var cap = B.z * sdm * B.coc * T / 250;
+      var mu = d - impact - cap, mi = mu - news;
+      var mean = (1 - v.inf) * mu + v.inf * mi;
+      var sd = Math.sqrt(sdm * sdm + v.inf * (1 - v.inf) * news * news);
+      var lose = (1 - v.inf) * phi(-mu / sdm) + v.inf * phi(-mi / sdm);
+      var win = 1 - phi((d - v.rival) / B.rivalSd);
+      return { T: T, win: win, mean: mean, sd: sd, sdm: sdm, mu: mu, mi: mi, lose: lose, exp: win * mean, cost: impact + v.inf * news + cap };
+    }
+    QB.widget(el, {
+      title: "Bid for a block",
+      sub: "A fund must sell $500 million of one company's shares today, three days of the stock's normal trading, and asks dealers for one price. Choose your discount and how fast you will sell the shares back. Bid too keenly and you win the blocks that lose money; bid too meanly and you never win. Some sellers know bad news.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "disc", label: "Your discount to today's price", min: 0.005, max: 0.06, step: 0.001, value: 0.029, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "part", label: "Share of each day's trading you sell", min: 0.05, max: 1, step: 0.05, value: 0.2, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "rival", label: "Rivals' average discount", min: 0.015, max: 0.05, step: 0.001, value: 0.03, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "inf", label: "Sellers who know bad news", min: 0, max: 0.5, step: 0.05, value: 0.3, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "news", label: "How far the price falls when they do", min: 0.02, max: 0.08, step: 0.005, value: 0.04, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+      ],
+      draw: function (g, v, s) {
+        var xs = [], ys = [], best = null;
+        for (var d = 0.005; d <= 0.0651; d += 0.001) {
+          var o = outcome(d, v);
+          xs.push(100 * d); ys.push(o.exp * B.value);
+          if (best === null || o.exp > best[1]) best = [d, o.exp];
+        }
+        var a = g[0].axes({ x: [0.5, 6.5], y: [Math.min(-1, Math.min.apply(null, ys)) * 1.1, Math.max(1, Math.max.apply(null, ys)) * 1.2],
+                            title: "Expected profit per call, $m, by your discount (counting the calls you lose)",
+                            xfmt: function (x) { return x.toFixed(0) + "%"; }, yfmt: function (y) { return y.toFixed(0); } });
+        a.hline(0, { color: C.muted });
+        a.line(xs, ys, { color: C.gain, width: 2.4 });
+        a.vline(100 * v.disc, { color: C.p, dash: [5, 4], width: 1.4 });
+        var r = outcome(v.disc, v), px = [], pu = [], pi = [], hi = 0;
+        for (var x = -0.2; x <= 0.2001; x += 0.005) {
+          var fu = Math.exp(-0.5 * Math.pow((x - r.mu) / r.sdm, 2)) / (r.sdm * Math.sqrt(2 * Math.PI));
+          var fi = Math.exp(-0.5 * Math.pow((x - r.mi) / r.sdm, 2)) / (r.sdm * Math.sqrt(2 * Math.PI));
+          px.push(x * B.value); pu.push((1 - v.inf) * fu); pi.push(v.inf * fi); hi = Math.max(hi, (1 - v.inf) * fu, v.inf * fi);
+        }
+        var b = g[1].axes({ x: [-0.2 * B.value, 0.2 * B.value], y: [0, hi * 1.15],
+                            title: "If you win: your profit, $m (grey: the seller knew nothing; red: the seller knew)",
+                            xfmt: function (x) { return x.toFixed(0); }, yfmt: function () { return ""; } });
+        b.vline(0, { color: C.muted });
+        b.line(px, pu, { color: C.muted, width: 2.2 });
+        b.line(px, pi, { color: C.loss, width: 2.2 });
+        s.r = r; s.best = best;
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["chance the client picks you", (100 * r.win).toFixed(0) + "%"],
+                ["if you win: expected profit, and one standard deviation", m(r.mean * B.value) + ", ±$" + (r.sd * B.value).toFixed(0) + "m"],
+                ["blocks won that lose money", (100 * r.lose).toFixed(0) + "%"],
+                ["days to sell the block back; expected cost", r.T + " days; " + (100 * r.cost).toFixed(2) + "%"],
+                ["expected profit per call; the best discount", m(r.exp * B.value) + "; " + (100 * s.best[0]).toFixed(1) + "% (" + m(s.best[1] * B.value) + ")"]];
+      },
+      note: "As in the film: with rivals at 3% on average, 30% of sellers knowing of a 4% fall and the block sold at 20% of each day's trading over 15 days, the best discount is about 2.9%. It wins about 54% of the calls and expects about $6.8m when it wins, give or take $25m; about 39% of the blocks won lose money; and it expects about $3.7m a call. A 1% discount wins almost every block and loses money on average. Every input is an assumption of the Works.",
+    });
+  };
 })();

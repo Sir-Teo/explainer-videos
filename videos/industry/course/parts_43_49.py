@@ -42,4 +42,46 @@ PARTS = [
               ("The bank, the spread, the bond and the run", "explainer/industry/works/bank.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=44, level="U", widget="blockbid", prereq=(3, 43),
+        question="What are an investment bank's fees for, and who keeps them?",
+        story="The part opens on Goldman Sachs's prospectus of May 1999: a partnership founded in 1869, with $6.3bn of partners' "
+              "capital behind $217bn of assets (34 to 1) and a 47% pre-tax return on it, selling shares at $53 with a $2.25 "
+              "underwriting fee. The viewer bids for a $500m block, three days of a stock's volume, against rivals at 3% and "
+              "sellers who may know bad news: the best discount is 2.9%, winning 54% of calls and $6.8m a win, give or take $25m, "
+              "with 39% of wins losing money. Goldman's $58.3bn of 2025 revenue was 16% advice and underwriting and 53% markets; "
+              "in 1998 the deals were 40%. Since 2001, 93% of mid-sized American IPOs paid exactly 7%; Visa paid 2.8% and "
+              "Facebook 1.1%; first-day jumps left $37bn on the table in 1999 against about $3.7bn of fees. Goldman's investment "
+              "banking fees went from $14.1bn in 2021 to $6.2bn in 2023; boutiques pay about two-thirds of revenue to staff, "
+              "Goldman 32%. Virtu reported one losing day in 1,238. Archegos held $120bn of positions on about $10bn; it paid "
+              "Credit Suisse $16m in 2020 and cost it $5.5bn. Leverage fell from 26 to 14.5 to one and return on equity from "
+              "32.7% to 15%. Ten firms paid $1.4bn in the 2003 research settlement; AOL's adviser was paid $47.5m of $60m on "
+              "completion. AOL Time Warner promised about $11bn of EBITDA and reported $9.1bn and $8.7bn; the series gives 55% "
+              "that Goldman's 2027 investment banking fees reach $12bn.",
+        handoff="Part 45, insurance, turns to a business that is paid first and learns its costs later.",
+        outside="Part 43's banks and capital rules; Quant, Built on market making and microstructure; Economics, Built on "
+                "information and auctions; Chen and Ritter's 'Seven Percent Solution'; the Federal Reserve's Z.1 accounts.",
+        objectives={
+            "U": ["Explain the three businesses of an investment bank and how each is paid.",
+                  "Explain why an IPO costs a company both the underwriting fee and the first-day jump.",
+                  "Explain how a dealer earns the spread, what risk it carries, and why its keenest clients may know more."],
+            "M": ["Compute a block bid's chance of winning, its expected profit and risk, and the best discount.",
+                  "Compute the cost and risk of unwinding a position at different speeds.",
+                  "Compute leverage, return on equity and the compensation ratio from a firm's accounts."],
+            "D": ["Score a merger's projected synergies against its results, and make and state a dated, scorable forecast."],
+            "I": ["Read a securities firm's segment revenues, VaR and compensation in its Form 10-K.",
+                  "Read an IPO prospectus's underwriting discount and a proxy statement's advisory fees."],
+        },
+        results=[
+            ("Chance of winning a block", r"w(d) = 1 - \\Phi\\!\\left(\\frac{d - \\bar r}{s}\\right)"),
+            ("Profit if the block is won", r"\\pi = d - \\kappa \\rho - q\\,J\\,\\bar f(T) - z\\,\\sigma_T\\,c\\,\\tfrac{T}{250}"),
+            ("Expected profit per call", r"E = w(d)\\,\\pi(d)"),
+            ("Return on equity", r"\\text{ROE} = \\text{ROA} \\times \\frac{\\text{assets}}{\\text{equity}}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 44", "explainer/industry/data/rows_p44.py"),
+              ("The block trade", "explainer/industry/works/dealer.py"),
+              ("Ritter's IPO tables and Goldman's fees", "explainer/industry/data/tables.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

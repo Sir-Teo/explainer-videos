@@ -6,7 +6,7 @@ from videos.industry.industry43.common import *  # noqa: F403
 class Sheet(VoiceoverScene):
     def construct(self):
         card(self, 2, "The balance sheet", "What does a bank own, and who paid for it?",
-             "Chapter two. The balance sheet, which is where a bank's business is written down.", lit=("sold", "made"))
+             "Chapter two. The balance sheet, which is where a bank's business is written down.", lit=("unit", "make"))
         self.system()
         self.leverage()
         self.deposits()

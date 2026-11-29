@@ -98,8 +98,14 @@ def pill(text: str, color: str = I.TEXT, region: str | None = None, size: float 
     return VGroup(box, g)
 
 
+# older spellings of the five keys used by some chapter cards
+LIT_ALIAS = {"sold": "unit", "made": "make", "cost": "make", "cycle": "change", "state": "change", "next": "change",
+             "who": "moat", "map": "moat"}
+
+
 def question_strip(lit=(), size: float = 17, width: float = 12.6) -> VGroup:
     """The five questions in a row; those in ``lit`` (keys of :data:`QUESTIONS`) are lit gold."""
+    lit = {LIT_ALIAS.get(k, k) for k in lit}
     cells = VGroup()
     for k, _ in QUESTIONS:
         on = k in lit

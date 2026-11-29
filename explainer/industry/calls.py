@@ -755,6 +755,23 @@ CALLS = [
          rule="The FDIC's Quarterly Banking Profile for the fourth quarter of 2027: net income of all insured institutions for "
               "the full year as reported; true if $350bn or more",
          due="2028-03", ours=True),
+    Call(44, "America Online and Time Warner", "2000-05",
+         "'management estimated ... that total EBITDA synergies would be approximately $1 billion in the first full year of "
+         "operations'; 'the combined company will have a revenue base in excess of $40 billion and EBITDA of approximately $11 "
+         "billion, including synergies, in the first full year'",
+         "America Online and Time Warner, joint proxy statement-prospectus (Form S-4/A, 19 May 2000)",
+         outcome="The merger closed on 11 January 2001. AOL Time Warner reported revenues of $37.2bn and EBITDA of $9.1bn for "
+                 "2001, and $41.0bn and $8.7bn for 2002, with a net loss of $98.7bn in 2002 including a $54.2bn charge for the "
+                 "cumulative effect of an accounting change and a $45.5bn impairment of goodwill and other intangibles (Form 10-K "
+                 "for 2002). Wrong: earnings about a fifth below the promise, and the value paid for largely written off"),
+    Call(44, "Industry, Built", "2026-11-29",
+         "The Goldman Sachs Group will report investment banking fees of at least $12.0bn for 2027. Probability: 55%.",
+         "This series, Part 44, chapter 10; reasoning: $9.46bn in the first nine months of 2026, 40% more than a year before, on "
+         "course for about $12.7bn if the fourth quarter matches the third; against: these fees fell from $14.1bn in 2021 to "
+         "$6.2bn in 2023 when rates rose, and the firm reported that its backlog fell in the third quarter of 2026",
+         rule="The Goldman Sachs Group's Form 10-K for 2027: 'Investment banking fees' in Global Banking & Markets as reported; "
+              "true if $12.0bn or more",
+         due="2028-02", ours=True),
 ]
 
 

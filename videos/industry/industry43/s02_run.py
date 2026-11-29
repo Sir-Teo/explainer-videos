@@ -10,7 +10,7 @@ class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: grow through a boom", "Demand for loans is booming: how fast should your bank grow?",
              "Chapter one. Run it. You run a bank, and the economy is booming. Everyone wants to borrow. How fast do you grow?",
-             lit=("sold", "dollar"))
+             lit=("unit", "dollar"))
         self.board()
         self.vintage()
         self.seasoning()
