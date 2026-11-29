@@ -208,4 +208,47 @@ PARTS = [
               ("KKR's and Blackstone's fund records, KKR's 2015 marks and Form PF", "explainer/industry/data/tables.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=48, level="U", widget="interchange", prereq=(3, 5, 43),
+        question="When you tap a card, who is paid, and why is it so hard to compete with them?",
+        story="The part opens with BankAmericard, launched by Bank of America in 1958 and renamed Visa in 1976; Visa's cards "
+              "paid $14.6tn in 2025 in 336 billion transactions, and Visa kept $28.1bn of operating income from $45.9bn of net "
+              "revenue in fiscal 2026, 61%. The viewer runs a card network and sets the interchange fee: at 0.5% issuers have no "
+              "rewards to give and 29% of spending goes on cards; at 3% most merchants refuse and 8% does; the best fee, about "
+              "1.57%, puts 53% on cards. A $100 purchase leaves the merchant $97.98; of the $2.02 fee, $0.97 is rewards, $0.60 "
+              "the issuer's, $0.30 the acquirer's and $0.15 the network's. Visa's net revenue is about 0.32% of its payments "
+              "volume, 13.7 cents a transaction; PayPal's revenue is 1.85% of its volume, of which 0.89% goes out as transaction "
+              "expense. America's debit cap holds large banks' interchange at 0.47% of a purchase against 1.21% for exempt banks. "
+              "American Express gave 65% of its $37.4bn of merchant fees back as rewards and services; in the Works a cash payer "
+              "loses $139 a year to card fees in prices, a rewards card user $42. India's UPI carried 25.47bn payments in "
+              "October 2026, near Visa's 28bn a month worldwide; Brazil's Pix grew from 1.22bn to 7.10bn interbank payments a "
+              "month in four years. Western Union keeps 3.3% of $107bn sent abroad; Affirm's volume rose from $26.6bn to "
+              "$50.2bn in two years. The RBI's 2022 expectation of 50% a year for UPI was almost exactly met to March 2025 "
+              "(48.7%), and growth then slowed to 30%. The series gives 60% that UPI processes 30bn payments in a month of 2027.",
+        handoff="Part 49, the toll collectors, follows the other companies that earn a fee every time money moves.",
+        outside="Part 3's accounts, Part 5's moat and Part 43's banks; Economics, Built's two-sided platform (Armstrong) and "
+                "its platform part; Quant, Built's market microstructure.",
+        objectives={
+            "U": ["Explain the four-party card system and where the merchant's fee goes.",
+                  "Explain why interchange is set to balance two sides, and why a single shop cannot refuse it.",
+                  "Explain why account-to-account systems such as UPI and Pix grew where states built and subsidized them."],
+            "M": ["Run the Works' network: acceptance, usage and card spending by interchange, and find the best fee.",
+                  "Split a purchase's fee among the parties, and compute who pays for rewards with and without a cap.",
+                  "Compute a network's, a wallet's, a money transmitter's and a lender's take per dollar from their accounts."],
+            "D": ["Score a central bank's forecast of a payment system's growth, and make and state a dated, scorable forecast."],
+            "I": ["Read a network's revenue lines and client incentives, a closed loop's rewards expense and a lender's revenue.",
+                  "Read the Federal Reserve's debit interchange statistics and a central bank's instant payment report."],
+        },
+        results=[
+            ("The merchant's fee", r"f = i + a + n"),
+            ("Card spending", r"V(i) = \\underbrace{\\frac{1}{1 + e^{k(f - m_0)}}}_{\\text{acceptance}} \\times \\underbrace{\\min\\big(0.95,\; u_0 + u_1 \\max(0, i - c)\\big)}_{\\text{usage}}"),
+            ("Who pays", r"\\text{card user} = S\\,(r - f u),\\qquad \\text{cash payer} = -S f u"),
+            ("A take rate", r"\\text{take} = \\frac{\\text{revenue}}{\\text{payments volume}}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 48", "explainer/industry/data/rows_p48.py"),
+              ("The card network", "explainer/industry/works/cards.py"),
+              ("The card networks and the Fed's debit interchange tables", "explainer/industry/data/tables.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

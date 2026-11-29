@@ -441,3 +441,28 @@ add(
                       2025.5: 436}},
           parts=P47),
 )
+
+
+P48 = (48,)
+V48 = ("Visa, Form 10-K for the fiscal year to 30 September 2026 (competition: network comparison for calendar 2025; American Express, "
+       "Diners Club / Discover, JCB and Mastercard data from The Nilson Report, issue 1310, June 2026)")
+V48_URL = "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+FED48 = "Federal Reserve Board, Average Debit Card Interchange Fee by Payment Card Network, 2024 (Regulation II data)"
+FED48_URL = "https://www.federalreserve.gov/paymentsystems/regii-average-interchange-fee.htm"
+
+add(
+    Table("vi48.networks", "US$ billion / billion / million", "The card networks in calendar 2025: payments volume ($bn), total volume "
+          "including cash ($bn), transactions (billions) and cards (millions)", V48, V48_URL, "2026-11-29",
+          {"Visa": {"payments": 14567, "total": 17100, "transactions": 336, "cards": 5142},
+           "Mastercard": {"payments": 8812, "total": 10646, "transactions": 223, "cards": 3377},
+           "American Express": {"payments": 1888, "total": 1897, "transactions": 13, "cards": 153},
+           "JCB": {"payments": 342, "total": 350, "transactions": 7, "cards": 178},
+           "Diners Club / Discover": {"payments": 257, "total": 271, "transactions": 4, "cards": 72}}, parts=P48),
+    Table("fd48.debit", "US$ / percent", "Debit card interchange by network, 2024: average fee per transaction and as a share of the "
+          "average transaction, for issuers exempt from the cap and issuers covered by it", FED48, FED48_URL, "2026-11-29",
+          {"Visa": {"exempt_fee": 0.60, "exempt_pct": 1.46, "covered_fee": 0.22, "covered_pct": 0.44},
+           "Mastercard": {"exempt_fee": 0.63, "exempt_pct": 1.30, "covered_fee": 0.24, "covered_pct": 0.49},
+           "Discover": {"exempt_fee": 0.83, "exempt_pct": 1.22, "covered_fee": 0.23, "covered_pct": 0.72},
+           "single-message (PIN) networks": {"exempt_fee": 0.26, "exempt_pct": 0.67, "covered_fee": 0.24, "covered_pct": 0.51},
+           "all networks": {"exempt_fee": 0.51, "exempt_pct": 1.21, "covered_fee": 0.23, "covered_pct": 0.47}}, parts=P48),
+)

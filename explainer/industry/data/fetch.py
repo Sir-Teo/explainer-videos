@@ -2905,6 +2905,38 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+CARD_COMPANIES = [(1403161, "V", "USD"), (1141391, "MA", "USD"), (4962, "AXP", "USD"), (1633917, "PYPL", "USD"), (798354, "FI", "USD"),
+                 (1123360, "GPN", "USD"), (1512673, "XYZ", "USD"), (1820953, "AFRM", "USD"), (1365135, "WU", "USD"),
+                 (1650164, "TOST", "USD"), (1794669, "FOUR", "USD")]
+CARD_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                         ("us-gaap", "RevenuesNetOfInterestExpense")],
+             "opinc": [("us-gaap", "OperatingIncomeLoss")],
+             "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                        ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments")],
+             "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss")],
+             "assets": [("us-gaap", "Assets")]}
+
+
+def sec_cards():
+    """Annual figures of the payments companies: the card networks (Visa, Mastercard, American Express), the wallets and
+    processors (PayPal, Fiserv, Global Payments, Block, Toast, Shift4), a buy-now-pay-later lender (Affirm) and a money
+    transmitter (Western Union), from their Forms 10-K (SEC company facts): revenue, operating income where tagged, pre-tax
+    income, profit and assets.  Visa's fiscal year ends in September, Affirm's in June."""
+    return _write("sec_cards", ["ticker", "year_end", "currency"] + list(CARD_ITEMS), _sec_table(CARD_COMPANIES, CARD_ITEMS),
+                  [_sec_source(CARD_ITEMS)])
+
+
+FRED_CARDS = {"REVOLSL": "Revolving consumer credit owned and securitized ($ million, monthly, SA; Federal Reserve G.19)",
+            "TERMCBCCALLNS": "Commercial bank interest rate on credit card plans, all accounts (percent, quarterly; Federal Reserve G.19)",
+            "DRCCLACBS": "Delinquency rate on credit card loans, all commercial banks (percent, quarterly, SA; Federal Reserve)",
+            "MBCURRCIR": "Monetary base: currency in circulation ($ billion, monthly; Federal Reserve)",
+            "GDP": "Gross domestic product ($ billion, quarterly, SAAR; BEA)"}
+
+
+def fred_cards():
+    return _fred_write("fred_cards", FRED_CARDS)
+
+
 PE_COMPANIES = [(1393818, "BX", "USD"), (1404912, "KKR", "USD"), (1858681, "APO", "USD"), (1527166, "CG", "USD"),
                 (1176948, "ARES", "USD"), (1880661, "TPG", "USD"), (1823945, "OWL", "USD"), (1433642, "HLNE", "USD"),
                 (1796022, "STEP", "USD"), (1287750, "ARCC", "USD")]
@@ -3300,7 +3332,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

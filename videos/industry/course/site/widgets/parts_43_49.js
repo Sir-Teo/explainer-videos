@@ -343,4 +343,64 @@
       note: "As in the film: in calm years two turns of debt make 1.89x and seven make 2.57x; with a recession two make 1.36x, six 1.30x, and seven break the covenant in year three. At a 30% chance of recession the best bet is six turns, just short of the cliff at 6.5. Every input is an assumption of the Works.",
     });
   };
+
+  W.interchange = function (el) {
+    function net(v) {
+      function fee(i) { return i + v.acq + v.net; }
+      function acc(i) { return 1 / (1 + Math.exp(v.k * (fee(i) - v.m0))); }
+      function rew(i) { return Math.max(0, i - v.cost); }
+      function use(i) { return Math.min(0.95, v.u0 + 40 * rew(i)); }
+      function vol(i) { return acc(i) * use(i); }
+      return { fee: fee, acc: acc, rew: rew, use: use, vol: vol };
+    }
+    QB.widget(el, {
+      title: "Set the interchange",
+      sub: "You run a card network. Interchange is what the merchant's bank pays the cardholder's bank on every purchase. The issuer keeps its costs and pays the rest out as rewards, which make people pay by card; merchants pay interchange plus their bank's margin and your fee, and refuse cards when the total is too high. You earn your fee on every card purchase.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "i", label: "Interchange, share of each purchase", min: 0, max: 0.035, step: 0.0005, value: 0.0157, fmt: function (x) { return (100 * x).toFixed(2) + "%"; } },
+        { k: "m0", label: "Merchant fee at which half of shops refuse cards", min: 0.01, max: 0.04, step: 0.001, value: 0.025, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "cost", label: "The issuer's costs (fraud, funding, service)", min: 0.002, max: 0.012, step: 0.0005, value: 0.006, fmt: function (x) { return (100 * x).toFixed(2) + "%"; } },
+        { k: "u0", label: "Spending on cards with no rewards", min: 0.1, max: 0.6, step: 0.05, value: 0.30, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "acq", label: "The merchant's bank's margin", min: 0.001, max: 0.008, step: 0.0005, value: 0.003, fmt: function (x) { return (100 * x).toFixed(2) + "%"; } },
+        { k: "net", label: "Your network fee", min: 0.0005, max: 0.003, step: 0.0005, value: 0.0015, fmt: function (x) { return (100 * x).toFixed(2) + "%"; } },
+      ],
+      draw: function (g, v, s) {
+        v.k = 250;
+        var N = net(v), xs = [], A = [], U = [], V = [];
+        for (var x = 0; x <= 0.03501; x += 0.0005) { xs.push(100 * x); A.push(100 * N.acc(x)); U.push(100 * N.use(x)); V.push(100 * N.vol(x)); }
+        var a = g[0].axes({ x: [0, 3.5], y: [0, 100], title: "Shops accepting (orange), card use where accepted (blue), card share of all spending (gold)",
+                            xfmt: function (x) { return x.toFixed(1) + "%"; }, yfmt: function (y) { return y.toFixed(0) + "%"; } });
+        a.line(xs, A, { color: "#F2A65A", width: 2.2 });
+        a.line(xs, U, { color: "#7EC8F5", width: 2.2 });
+        a.line(xs, V, { color: "#F6C453", width: 2.8 });
+        a.vline(100 * v.i, { color: "#9AA3B2", dash: [4, 4] });
+        var bi = 0; for (var k = 0; k < V.length; k++) if (V[k] > V[bi]) bi = k;
+        var cards = [], cash = [];
+        for (var j = 0; j < xs.length; j++) {
+          var ii = xs[j] / 100, rise = N.fee(ii) * N.use(ii);
+          cards.push(10000 * (N.rew(ii) - rise)); cash.push(-10000 * rise);
+        }
+        var lo = Math.min.apply(null, cash) * 1.1;
+        var b = g[1].axes({ x: [0, 3.5], y: [lo, 0], title: "A year's cost of card fees in prices, on $10,000 of spending: card user (blue), cash payer (grey)",
+                            xfmt: function (x) { return x.toFixed(1) + "%"; }, yfmt: function (y) { return "$" + y.toFixed(0); } });
+        b.line(xs, cards, { color: "#7EC8F5", width: 2.4 });
+        b.line(xs, cash, { color: "#C9D3E0", width: 2.4 });
+        var f = N.fee(v.i), r = N.rew(v.i);
+        s.best = xs[bi]; s.vol = N.vol(v.i); s.acc = N.acc(v.i); s.use = N.use(v.i);
+        s.split = [100 * (1 - f), 100 * r, 100 * (v.i - r), 100 * v.acq, 100 * v.net];
+        s.card = 10000 * (r - f * N.use(v.i)); s.cash = -10000 * f * N.use(v.i); s.earn = v.net * N.vol(v.i);
+      },
+      readout: function (v, s) {
+        var p = s.split;
+        return [["shops accepting; card use where accepted", (100 * s.acc).toFixed(0) + "%; " + (100 * s.use).toFixed(0) + "%"],
+                ["card share of all spending", (100 * s.vol).toFixed(0) + "%"],
+                ["the best interchange for card spending", s.best.toFixed(2) + "%"],
+                ["a $100 purchase: merchant / rewards / issuer / acquirer / you", "$" + p[0].toFixed(2) + " / $" + p[1].toFixed(2) + " / $" + p[2].toFixed(2) + " / $" + p[3].toFixed(2) + " / $" + p[4].toFixed(2)],
+                ["a year on $10,000: card user / cash payer", "-$" + Math.abs(s.card).toFixed(0) + " / -$" + Math.abs(s.cash).toFixed(0)],
+                ["your fees, per $100 of all spending", "$" + (100 * s.earn).toFixed(3)]];
+      },
+      note: "As in the film: at 0.5% interchange issuers have nothing to give back and 29% of spending goes on cards; at 3% most shops refuse and 8% does; the best fee, about 1.57%, puts 53% on cards. A $100 purchase then leaves the shop $97.98. Cash payers pay the higher prices without the rewards. Every input is an assumption of the Works.",
+    });
+  };
 })();

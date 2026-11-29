@@ -3633,3 +3633,54 @@ def rocket(h: float = 1.6, color: str = "#E8EAED", accent: str = "#E8554E") -> V
     finr = finl.copy().flip(UP).shift(RIGHT * w * 1.0)
     flame_ = Polygon([-w * 0.3, -h * 0.31, 0], [w * 0.3, -h * 0.31, 0], [0, -h * 0.55, 0], stroke_width=0, fill_color="#F6C453", fill_opacity=1)
     return VGroup(flame_, finl, finr, body, nose, win)
+
+
+def pay_card(w: float = 2.0, color: str = "#7EC8F5", brand: str = "") -> VGroup:
+    """A payment card: rounded rectangle, a chip, a number strip and a brand mark."""
+    h = w * 0.63
+    body = RoundedRectangle(width=w, height=h, corner_radius=w * 0.06, stroke_width=0, fill_color=color, fill_opacity=0.95)
+    chip = RoundedRectangle(width=w * 0.16, height=h * 0.2, corner_radius=0.03, stroke_color="#8A6A12", stroke_width=1,
+                            fill_color="#F6C453", fill_opacity=1).move_to(body.get_center() + np.array([-w * 0.3, h * 0.08, 0]))
+    nums = VGroup(*[RoundedRectangle(width=w * 0.15, height=h * 0.06, corner_radius=0.01, stroke_width=0, fill_color="#0E1117",
+                                     fill_opacity=0.45) for _ in range(4)]).arrange(RIGHT, buff=w * 0.04).move_to(body.get_center() + DOWN * h * 0.18)
+    if brand:
+        mark = tx(brand, max(9, int(w * 7)), "#0E1117", bold=True)
+        if mark.width > w * 0.62:
+            mark.scale_to_fit_width(w * 0.62)
+        mark.move_to(body.get_corner(DOWN + RIGHT) + np.array([-w * 0.06 - mark.width / 2, h * 0.14, 0]))
+    mark = (mark if brand else VGroup(Circle(radius=h * 0.1, stroke_width=0, fill_color="#E8554E", fill_opacity=0.9),
+                                 Circle(radius=h * 0.1, stroke_width=0, fill_color="#F6C453", fill_opacity=0.9).shift(RIGHT * h * 0.12)
+                                 ).move_to(body.get_corner(DOWN + RIGHT) + np.array([-w * 0.15, h * 0.16, 0])))
+    return VGroup(body, chip, nums, mark)
+
+
+def terminal(h: float = 1.6, color: str = "#2E3645", screen: str = "#7BD88F") -> VGroup:
+    """A card terminal: a body with a screen, a keypad and a slot."""
+    w = h * 0.55
+    body = RoundedRectangle(width=w, height=h, corner_radius=w * 0.12, stroke_color="#9AA3B2", stroke_width=2, fill_color=color, fill_opacity=1)
+    scr = RoundedRectangle(width=w * 0.75, height=h * 0.25, corner_radius=0.04, stroke_width=0, fill_color=screen, fill_opacity=0.9).move_to(
+        body.get_top() + DOWN * h * 0.2)
+    keys = VGroup(*[RoundedRectangle(width=w * 0.18, height=h * 0.08, corner_radius=0.02, stroke_width=0, fill_color="#9AA3B2", fill_opacity=0.9)
+                    for _ in range(9)]).arrange_in_grid(rows=3, cols=3, buff=w * 0.06).move_to(body.get_center() + DOWN * h * 0.12)
+    slot = Rectangle(width=w * 0.6, height=h * 0.02, stroke_width=0, fill_color="#0E1117", fill_opacity=1).move_to(body.get_bottom() + UP * h * 0.06)
+    return VGroup(body, scr, keys, slot)
+
+
+def qr(w: float = 1.4, color: str = "#E8EAED", seed: int = 5) -> VGroup:
+    """A QR code: three finder squares and a scatter of modules."""
+    rng = np.random.default_rng(seed)
+    n = 13
+    c = w / n
+    g = VGroup(Square(w + c, stroke_width=0, fill_color="#FFFFFF", fill_opacity=1))
+    def finder(x, y):
+        return VGroup(Square(c * 3, stroke_color="#0E1117", stroke_width=max(1.0, c * 18), fill_opacity=0),
+                      Square(c * 1.2, stroke_width=0, fill_color="#0E1117", fill_opacity=1)).move_to([x, y, 0])
+    g.add(finder(-w / 2 + c * 1.5, w / 2 - c * 1.5), finder(w / 2 - c * 1.5, w / 2 - c * 1.5), finder(-w / 2 + c * 1.5, -w / 2 + c * 1.5))
+    for i in range(n):
+        for j in range(n):
+            if (i < 4 and j < 4) or (i < 4 and j > n - 5) or (i > n - 5 and j < 4):
+                continue
+            if rng.random() < 0.45:
+                g.add(Square(c * 0.92, stroke_width=0, fill_color="#0E1117", fill_opacity=1).move_to([-w / 2 + c * (j + 0.5), w / 2 - c * (i + 0.5), 0]))
+    _ = color
+    return g

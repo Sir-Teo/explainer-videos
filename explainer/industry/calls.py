@@ -826,6 +826,20 @@ CALLS = [
          "it needs about 10% more in fifteen months, a market fall would cut it, and realizations return money to investors",
          rule="Blackstone's Form 10-K for 2027: Total Assets Under Management at 31 December 2027; true if $1,500bn or more",
          due="2028-03", ours=True),
+    Call(48, "Reserve Bank of India, Payments Vision 2025", "2022-06",
+         "UPI is expected to grow at an average of 50% a year (as reported in the press; the RBI's document could not be "
+         "retrieved for this series).",
+         "Outlook Business, June 2022, reporting the RBI's Payments Vision 2025",
+         outcome="UPI payments rose from 84bn (fiscal 2022-23) to 131bn (2023-24, +56%) and 185.8bn (2024-25, +42%): an average "
+                 "of 48.7% a year over the two years, then 241.6bn in 2025-26 (+30%), as reported from NPCI, the RBI and the "
+                 "Ministry of Finance: almost exactly right, then growth slowed"),
+    Call(48, "Industry, Built", "2026-11-29",
+         "UPI will process 30 billion or more payments in at least one calendar month of 2027. Probability: 60%.",
+         "This series, Part 48, chapter 10; reasoning: 25.47bn in October 2026 (a festival month); 30bn needs about 18% more by "
+         "December 2027, half the growth of fiscal 2025-26 (30%); against: quieter months run lower and a merchant fee was "
+         "deferred, not dropped",
+         rule="NPCI's monthly UPI statistics for January to December 2027; true if any month shows 30,000 million or more",
+         due="2028-01", ours=True),
 ]
 
 
