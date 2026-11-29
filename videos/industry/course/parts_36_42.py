@@ -208,4 +208,45 @@ PARTS = [
               ("The console generation, a game's dollar and free to play", "explainer/industry/works/console.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=41, level="U", widget="streampool", prereq=(5, 36, 39),
+        question="When a song is played, who is paid, and how much?",
+        story="The part opens on the record business's fall and return in the Census Bureau's counts ($10.5bn in 2002, $5.0bn in "
+              "2013, $11.8bn in 2022) and on Spotify's 788 million monthly users and 306 million subscribers. The viewer shares "
+              "out a month of a million subscribers' money: under pro rata a play is worth 0.56 cents and a jazz trio whose fans "
+              "are a quarter of subscribers gets $0.59m; under user-centric $2.08m, and a loop farm with 0.2% of accounts falls "
+              "from $0.45m to $0.01m. Of $11, the service keeps about $3.52 (Spotify's 32% gross margin), songs get the Copyright "
+              "Royalty Board's 15.3%, and the artist about $1.16. Warner Music earned $5.99bn from recordings and $1.46bn from "
+              "songs; its artist and repertoire costs are 35% of revenue; a Works deal leaves the label $922k ahead while the "
+              "artist still owes $136k. Spotify lost money in seven of ten years before earning EUR 2.2bn in 2025. A catalogue "
+              "is worth 19.7 times a year's revenue at 5% and 8.8 at 11%. Live Nation keeps 3% of concert revenue, 37% of "
+              "ticketing and 64% of sponsorship; the United States settled in March 2026 and a jury found for the other states "
+              "in April. Book publishers' revenue has been flat for twenty years; Wiley earned $49m licensing to AI companies. "
+              "Spotify met all nine of its 2026 forecasts of users, subscribers and revenue; the series gives 55% that its 2027 "
+              "gross margin reaches 34.5%.",
+        handoff="Part 42, artificial intelligence, follows the industry that has started paying for the words and music it learns from.",
+        outside="Part 5's moats, Part 36's subscriptions and Part 39's slates; copyright and compulsory licences; present values "
+                "and discount rates; power laws; Economics, Built's superstars and two-sided platforms.",
+        objectives={
+            "U": ["Explain the two copyrights in a track and who is paid for each.",
+                  "Explain how a streaming service shares its revenue under pro rata and user-centric rules, and who gains from each.",
+                  "Explain why the money in music has moved from recordings to concerts, and why a ticket company earns more than a promoter."],
+            "M": ["Compute payouts to artists from a month's plays under both rules, and the value of one play.",
+                  "Compute an artist's recoupment and a label's return from an advance, costs and a royalty.",
+                  "Compute a catalogue's value as the present value of its revenue at a discount rate."],
+            "D": ["Score a company's own quarterly forecasts against its results, and make and state a dated, scorable forecast."],
+            "I": ["Read a music company's revenue by kind, its artist and repertoire costs and its segment profits in the filings.",
+                  "Read a live-entertainment company's segments and a court case's status in its filings."],
+        },
+        results=[
+            ("Pro rata payout to artist a", r"P_a = M \\frac{s_a}{\\sum_b s_b}"),
+            ("User-centric payout to artist a", r"U_a = \\sum_i m_i \\frac{s_{ia}}{\\sum_b s_{ib}}"),
+            ("Value of a catalogue", r"V = \\sum_{t=1}^{T} \\frac{CF_t}{(1 + r)^t}"),
+            ("Recoupment", r"\\text{owed}_t = \\max\\left(0, \\text{advance} + \\text{costs} - \\textstyle\\sum_{k \\le t} \\rho R_k\\right)"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 41", "explainer/industry/data/rows_p41.py"),
+              ("The pool, the deal, the catalogue, the ticket and the long tail", "explainer/industry/works/catalogue.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

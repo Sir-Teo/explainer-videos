@@ -3352,3 +3352,103 @@ def console_box(w: float = 1.4, color: str = "#E8EAED", accent: str = "#7EC8F5")
     strip = Rectangle(width=0.02 * w, height=0.8 * h, stroke_width=0, fill_color=accent, fill_opacity=1).move_to([0, h / 2, 0])
     stand = Rectangle(width=0.5 * w, height=0.03 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to([0, 0.015 * w, 0])
     return VGroup(stand, body, core, strip)
+
+
+def vinyl(r: float = 0.9, label: str = "#E8554E") -> VGroup:
+    """A vinyl record from above: a black disc with grooves, a coloured label and a spindle hole."""
+    disc = Circle(radius=r, stroke_color="#3A4252", stroke_width=1.5, fill_color="#10141C", fill_opacity=1)
+    grooves = VGroup(*[Circle(radius=r * k, stroke_color="#2A303C", stroke_width=1) for k in np.linspace(0.45, 0.95, 7)])
+    shine = Arc(radius=0.8 * r, start_angle=0.6, angle=0.7, stroke_color="#5B6B84", stroke_width=2)
+    lab = Circle(radius=0.32 * r, stroke_width=0, fill_color=label, fill_opacity=1)
+    hole = Circle(radius=0.04 * r, stroke_width=0, fill_color="#0E1117", fill_opacity=1)
+    return VGroup(disc, grooves, shine, lab, hole)
+
+
+def headphones(w: float = 1.4, color: str = "#C9D3E0", accent: str = "#7EC8F5") -> VGroup:
+    """A pair of over-ear headphones: a band and two cups."""
+    band = Arc(radius=0.5 * w, start_angle=0.15, angle=PI - 0.3, stroke_color=color, stroke_width=8)
+    cups = VGroup(*[RoundedRectangle(corner_radius=0.08 * w, width=0.22 * w, height=0.36 * w, stroke_width=0, fill_color=color,
+                                     fill_opacity=1).move_to([s * 0.48 * w, -0.05 * w, 0]) for s in (-1, 1)])
+    pads = VGroup(*[RoundedRectangle(corner_radius=0.05 * w, width=0.08 * w, height=0.3 * w, stroke_width=0, fill_color=accent,
+                                     fill_opacity=1).move_to([s * 0.38 * w, -0.05 * w, 0]) for s in (-1, 1)])
+    return VGroup(band, cups, pads)
+
+
+def book(w: float = 0.9, color: str = "#B58CFF", title: bool = True) -> VGroup:
+    """A closed book standing face on: a cover, a spine shadow, pages at the edge and a title block."""
+    h = 1.4 * w
+    cover = RoundedRectangle(corner_radius=0.03 * w, width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=1)
+    spine = Rectangle(width=0.1 * w, height=h, stroke_width=0, fill_color="#000000", fill_opacity=0.25).align_to(cover, LEFT)
+    pages = Rectangle(width=0.05 * w, height=0.94 * h, stroke_width=0, fill_color="#E8EAED", fill_opacity=1).next_to(cover, RIGHT, buff=0)
+    out = VGroup(pages, cover, spine)
+    if title:
+        out.add(VGroup(*[Rectangle(width=(0.6 - 0.15 * k) * w, height=0.05 * w, stroke_width=0, fill_color="#E8EAED", fill_opacity=0.85)
+                         for k in range(2)]).arrange(DOWN, buff=0.06 * w).move_to(cover).shift(UP * 0.25 * h))
+    return out
+
+
+def bookshelf(w: float = 3.0, rows: int = 2, colors=("#B58CFF", "#7EC8F5", "#F2A65A", "#7BD88F", "#FF8FB1", "#F6C453", "#9AA3B2")) -> VGroup:
+    """A shelf of book spines in rows; the spines vary in height and colour."""
+    rng = np.random.default_rng(3)
+    out = VGroup()
+    for k in range(rows):
+        y = -k * 0.9
+        board = Rectangle(width=w, height=0.06, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to([0, y, 0])
+        x = -w / 2 + 0.05
+        spines = VGroup()
+        while x < w / 2 - 0.12:
+            bw = float(rng.uniform(0.08, 0.16))
+            bh = float(rng.uniform(0.5, 0.75))
+            spines.add(Rectangle(width=bw, height=bh, stroke_color="#10141C", stroke_width=1, fill_color=colors[int(rng.integers(len(colors)))],
+                                 fill_opacity=1).move_to([x + bw / 2, y + 0.03 + bh / 2, 0]))
+            x += bw + 0.01
+        out.add(VGroup(board, spines))
+    return out
+
+
+def stage(w: float = 4.0, color: str = "#2E3645", lights: str = "#F6C453") -> VGroup:
+    """A concert stage seen from the crowd: a platform, a truss with lights and beams, speakers and a performer."""
+    deck = Rectangle(width=w, height=0.25 * w / 4, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, 0, 0])
+    truss = Rectangle(width=w, height=0.06, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to([0, 0.62 * w / 2, 0])
+    posts = VGroup(*[Rectangle(width=0.06, height=0.62 * w / 2, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to(
+        [s * (w / 2 - 0.03), 0.31 * w / 2, 0]) for s in (-1, 1)])
+    lamps = VGroup(*[Circle(radius=0.05 * w / 4, stroke_width=0, fill_color=lights, fill_opacity=1).move_to([x, 0.62 * w / 2 - 0.08, 0])
+                     for x in np.linspace(-0.4 * w, 0.4 * w, 7)])
+    beams = VGroup(*[Polygon([x - 0.03, 0.62 * w / 2 - 0.1, 0], [x + 0.03, 0.62 * w / 2 - 0.1, 0], [x * 0.4 + 0.25, 0.04, 0],
+                             [x * 0.4 - 0.25, 0.04, 0], stroke_width=0, fill_color=lights, fill_opacity=0.12)
+                     for x in np.linspace(-0.4 * w, 0.4 * w, 7)])
+    spk = VGroup(*[Rectangle(width=0.1 * w, height=0.22 * w, stroke_color="#5B6B84", stroke_width=1, fill_color="#10141C",
+                             fill_opacity=1).move_to([s * 0.4 * w, 0.14 * w, 0]) for s in (-1, 1)])
+    singer = person(0.5 * w / 4, "#E8EAED").move_to([0, 0.04 + 0.25 * w / 8, 0])
+    return VGroup(beams, deck, posts, truss, lamps, spk, singer)
+
+
+def ticket(w: float = 1.8, color: str = "#F6C453", text: str = "ADMIT ONE") -> VGroup:
+    """A paper ticket with a torn stub and a dashed perforation."""
+    h = 0.45 * w
+    body = RoundedRectangle(corner_radius=0.05 * w, width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=1)
+    perf = DashedLine([0.25 * w, h / 2 - 0.03, 0], [0.25 * w, -h / 2 + 0.03, 0], dash_length=0.05, stroke_color="#10141C", stroke_width=2)
+    notches = VGroup(*[Circle(radius=0.06 * w, stroke_width=0, fill_color="#0E1117", fill_opacity=1).move_to([0.25 * w, s * h / 2, 0])
+                       for s in (-1, 1)])
+    lab = tx(text, 13 * w / 1.8, "#10141C", bold=True).move_to([-0.12 * w, 0, 0])
+    return VGroup(body, perf, notches, lab)
+
+
+def microphone(h: float = 1.6, color: str = "#C9D3E0") -> VGroup:
+    """A microphone on a stand."""
+    head = RoundedRectangle(corner_radius=0.08 * h, width=0.16 * h, height=0.26 * h, stroke_width=0, fill_color=color, fill_opacity=1).move_to(
+        [0, 0.85 * h, 0])
+    grill = VGroup(*[Line([-0.06 * h, y, 0], [0.06 * h, y, 0], stroke_color="#5B6B84", stroke_width=1.5) for y in np.linspace(0.78 * h, 0.94 * h, 4)])
+    pole = Line([0, 0.72 * h, 0], [0, 0.05 * h, 0], stroke_color="#9AA3B2", stroke_width=4)
+    feet = VGroup(*[Line([0, 0.05 * h, 0], [s * 0.2 * h, 0, 0], stroke_color="#9AA3B2", stroke_width=4) for s in (-1, 0, 1)])
+    return VGroup(feet, pole, head, grill)
+
+
+def note_glyph(h: float = 0.5, color: str = "#F6C453") -> VGroup:
+    """A pair of quavers joined by a beam."""
+    heads = VGroup(*[Ellipse(width=0.32 * h, height=0.22 * h, stroke_width=0, fill_color=color, fill_opacity=1).rotate(0.4).move_to(
+        [x, 0, 0]) for x in (0, 0.55 * h)])
+    stems = VGroup(*[Line([x + 0.14 * h, 0.04 * h, 0], [x + 0.14 * h, 0.9 * h, 0], stroke_color=color, stroke_width=3) for x in (0, 0.55 * h)])
+    beam = Polygon([0.14 * h, 0.9 * h, 0], [0.69 * h, 0.9 * h, 0], [0.69 * h, 0.78 * h, 0], [0.14 * h, 0.78 * h, 0], stroke_width=0,
+                   fill_color=color, fill_opacity=1)
+    return VGroup(heads, stems, beam)

@@ -2905,6 +2905,39 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+MUSIC_COMPANIES = [(1639920, "SPOT", "EUR"), (1319161, "WMG", "USD"), (1335258, "LYV", "USD"), (1824403, "RSVR", "USD"),
+                   (1744676, "TME", "CNY"), (908937, "SIRI", "USD"), (1400891, "IHRT", "USD"), (1952073, "MSGE", "USD"),
+                   (1795250, "SPHR", "USD"), (1475115, "EB", "USD"), (1856031, "SEAT", "USD"), (1564708, "NWSA", "USD"),
+                   (866729, "SCHL", "USD"), (107140, "WLY", "USD"), (938323, "PSO", "GBP"), (1634117, "BNED", "USD")]
+
+
+def sec_music():
+    """Annual figures of a streaming service (Spotify, in euros), a record and music-publishing company (Warner Music), a
+    catalogue owner (Reservoir), Tencent Music (in yuan), radio (SiriusXM, iHeartMedia), live music and ticketing (Live
+    Nation, Madison Square Garden Entertainment, Sphere, Eventbrite, Vivid Seats) and books (News Corp, whose segments
+    include HarperCollins; Scholastic; Wiley; Pearson, in pounds; Barnes & Noble Education), from their Forms 10-K and 20-F
+    (SEC company facts), with ``sec_travel``'s items.  Warner Music's years end in September, News Corp's in June,
+    Scholastic's in May, Wiley's in April, Reservoir's in March."""
+    items = _travel_items()
+    return _write("sec_music", ["ticker", "year_end", "currency"] + list(items), _sec_table(MUSIC_COMPANIES, items), [_sec_source(items)])
+
+
+FRED_MUSIC = {"REVEF51222ALLEST": "Revenue: integrated record production and distribution, NAICS 51222 ($ million, annual; Census SAS)",
+              "REVEF51223ALLEST": "Revenue: music publishers, NAICS 51223 ($ million, annual; Census SAS)",
+              "AIES51223RCT00US": "Revenue: music publishers, NAICS 51223 ($ thousand, annual; Census AIES)",
+              "REVEF51113ALLEST": "Revenue: book publishers, NAICS 51113 ($ million, annual; Census SAS)",
+              "AIES51113RCT00US": "Revenue: book publishers, NAICS 51113 ($ thousand, annual; Census AIES)",
+              "REVEF7113ALLEST": "Revenue: promoters of performing arts, sports and similar events, NAICS 7113 ($ million, annual; Census SAS)",
+              "AIES7113RCT00US": "Revenue: promoters of performing arts, sports and similar events, NAICS 7113 ($ thousand, annual; Census AIES)",
+              "CUUR0000SS62031": "CPI-U: admission to movies, theaters and concerts (December 1997 = 100, NSA; BLS)",
+              "CUUR0000SERG02": "CPI-U: recreational books (December 1997 = 100, NSA; BLS)",
+              "CPIAUCNS": "CPI-U: all items (1982-84 = 100, NSA; BLS)"}
+
+
+def fred_music():
+    return _fred_write("fred_music", FRED_MUSIC)
+
+
 FRED_GAMES = {"PCU5112105112107": "PPI: software publishers, game software publishing (December 2013 = 100, NSA; BLS)",
               "CUUR0000SERE01": "CPI-U: toys (December 1977 = 100 rebased by the BLS, NSA)",
               "CPIAUCNS": "CPI-U: all items (1982-84 = 100, NSA; BLS)"}
@@ -3048,7 +3081,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

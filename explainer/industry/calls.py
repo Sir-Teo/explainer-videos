@@ -702,6 +702,24 @@ CALLS = [
          "$5.21bn, and retail sales are not all Take-Two's",
          rule="Take-Two Interactive's Form 10-K for fiscal 2027: Net Bookings as reported; true if $8.2bn or more",
          due="2027-05", ours=True),
+    Call(41, "Spotify", "2026-02",
+         "Spotify's quarterly outlooks for 2026, each 'subject to substantial uncertainty': for Q1, 759 million monthly active "
+         "users, 293 million Premium Subscribers, EUR 4.5 billion of revenue, 32.8% gross margin and EUR 660 million of operating "
+         "income; for Q2, 778 million, 299 million, EUR 4.8 billion, 33.1% and EUR 630 million; for Q3, 788 million, 305 million, "
+         "EUR 5.0 billion, 32.9% and EUR 670 million",
+         "Spotify, shareholder decks (Forms 6-K, exhibit 99.1), each quarter's 'Actuals vs. Guidance'",
+         outcome="Q1: 761 million, 293 million, EUR 4.5 billion, 33.0% and EUR 715 million; Q2: 777 million, 300 million, EUR 4.8 "
+                 "billion, 33.4% and EUR 655 million; Q3: 788 million, 306 million, EUR 5.0 billion, 33.0% and EUR 672 million. All "
+                 "nine forecasts of users, subscribers and revenue were within 1%; all six of gross margin and operating income "
+                 "were beaten"),
+    Call(41, "Industry, Built", "2026-11-29",
+         "Spotify will report a gross margin of at least 34.5% for the full year 2027. Probability: 55%.",
+         "This series, Part 41, chapter 10; reasoning: 26% in 2023, 30% in 2024, 32% in 2025 and about 33.3% in 2026 (three "
+         "quarters reported and the company's Q4 outlook of 33.8%); against: Q3 2026 slipped back to 33.0% from 33.4%, and new "
+         "label agreements, audiobooks and payments to video podcasters are costs",
+         rule="Spotify's Form 20-F for 2027: consolidated gross margin as reported (gross profit over revenue, to one decimal); "
+              "true if 34.5% or more",
+         due="2028-02", ours=True),
 ]
 
 

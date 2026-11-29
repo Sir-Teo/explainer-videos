@@ -358,4 +358,58 @@
       note: "As in the film: at a 30% fee against a rival at $499, the best price is $449, below the box's $500 launch cost; you lose about $0.45bn on boxes in the first year, earn about $8.85bn over the generation ($2.44bn on boxes, $6.42bn on games) and end with 69% of owners and 520 games against the rival's 108. Raising the fee to 40% earns a little more; at 70% the developers leave for the rival. The richer the games (owners spending $150 a year), the lower the best price ($399). Move both levers and the Works finds more still: a $324 box with a 70% fee earns about $12.0bn, because cheap boxes bring the players and developers follow the players; the model leaves out the other doors real developers have (other consoles at once, personal computers, phones), which in this series' reading keep real fees near 30%. Every input is an assumption.",
     });
   };
+  // ---- Part 41: share out a month of streams (the Works' Pool in explainer/industry/works/catalogue.py) --------------------
+  // Pro rata: one pot split by each artist's share of all plays. User-centric: each account's money split by its own plays.
+  W.streampool = function (el) {
+    var ARTS = ["pop star", "jazz trio", "sleep sounds", "loop farm"];
+    function groups(v) {
+      var heavy = 0.2, loop = v.loop, niche = v.niche, casual = Math.max(0, 1 - heavy - niche - loop);
+      return [[heavy, v.heavy, [0.8, 0, 0.2, 0]], [casual, 700, [0.85, 0.1, 0.05, 0]], [niche, 300, [0.1, 0.9, 0, 0]],
+              [loop, v.loopplays, [0, 0, 0, 1]]];
+    }
+    function pay(v, loop) {
+      var vv = { heavy: v.heavy, niche: v.niche, loop: loop, loopplays: v.loopplays, price: v.price };
+      var G = groups(vv), acc = 1e6, money = acc * vv.price * 0.68, st = [0, 0, 0, 0], uc = [0, 0, 0, 0];
+      G.forEach(function (g) { for (var a = 0; a < 4; a++) { st[a] += acc * g[0] * g[1] * g[2][a]; uc[a] += acc * g[0] * vv.price * 0.68 * g[2][a]; } });
+      var tot = st.reduce(function (p, q) { return p + q; }, 0);
+      return { pro: st.map(function (x) { return money * x / tot; }), uc: uc, per: money / tot, share: st.map(function (x) { return x / tot; }) };
+    }
+    QB.widget(el, {
+      title: "Share out a month of streams",
+      sub: "A million subscribers each pay the same price; 68% of the money goes to the owners of the music. Under pro rata, one pot is split by each artist's share of all plays; under user-centric, each subscriber's money goes only to what that subscriber played. Set how much the heavy listeners play, how many subscribers are jazz fans, and how many accounts a loop farm runs.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "heavy", label: "Plays a month by the heavy listeners (a fifth of subscribers)", min: 1000, max: 8000, step: 250, value: 4000, fmt: function (x) { return x.toLocaleString(); } },
+        { k: "niche", label: "Share of subscribers who are jazz fans", min: 0.05, max: 0.5, step: 0.01, value: 0.248, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "loop", label: "Share of accounts run by a loop farm", min: 0, max: 0.03, step: 0.001, value: 0.002, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "loopplays", label: "Plays a month by each looping account", min: 10000, max: 80000, step: 5000, value: 40000, fmt: function (x) { return x.toLocaleString(); } },
+        { k: "price", label: "Subscription price a month", min: 6, max: 13, step: 0.5, value: 11, fmt: function (x) { return "$" + x.toFixed(2); } },
+      ],
+      draw: function (g, v, s) {
+        var r = pay(v, v.loop), xs = [0, 1, 2, 3];
+        var top = Math.max(Math.max.apply(null, r.pro), Math.max.apply(null, r.uc)) / 1e6 * 1.15;
+        var a = g[0].axes({ x: [-0.6, 3.6], y: [0, top], title: "Each artist's month, $m (green: pro rata; gold: user-centric)", xticks: xs,
+                            xfmt: function (x) { return ARTS[Math.round(x)]; }, yfmt: function (y) { return y.toFixed(1); } });
+        a.bars(xs.map(function (x) { return x - 0.18; }), r.pro.map(function (x) { return x / 1e6; }), 0.32, { color: C.gain });
+        a.bars(xs.map(function (x) { return x + 0.18; }), r.uc.map(function (x) { return x / 1e6; }), 0.32, { color: C.spot });
+        var ls = [], fp = [], fu = [];
+        for (var k = 0; k <= 30; k++) { var l = k / 1000; ls.push(100 * l); var q = pay(v, l); fp.push(q.pro[3] / 1e6); fu.push(q.uc[3] / 1e6); }
+        var b = g[1].axes({ x: [0, 3], y: [0, Math.max.apply(null, fp) * 1.1 + 0.01], title: "The loop farm's month by its share of accounts, $m",
+                            xfmt: function (x) { return x.toFixed(1) + "%"; }, yfmt: function (y) { return y.toFixed(1); } });
+        b.line(ls, fp, { color: C.gain, width: 2.4 });
+        b.line(ls, fu, { color: C.spot, width: 2.4 });
+        b.vline(100 * v.loop, { color: C.p, dash: [5, 4], width: 1.4 });
+        s.r = r;
+      },
+      readout: function (v, s) {
+        var r = s.r, f = function (x) { return "$" + (x / 1e6).toFixed(2) + "m"; };
+        return [["a play is worth (pro rata)", (100 * r.per).toFixed(2) + " cents"],
+                ["the jazz trio: pro rata; user-centric", f(r.pro[1]) + "; " + f(r.uc[1])],
+                ["the pop star: pro rata; user-centric", f(r.pro[0]) + "; " + f(r.uc[0])],
+                ["the loop farm: pro rata; user-centric", f(r.pro[3]) + "; " + f(r.uc[3])],
+                ["the loop farm's share of plays", (100 * r.share[3]).toFixed(1) + "%"]];
+      },
+      note: "As in the film: with these settings a play is worth 0.56 cents; the jazz trio gets $0.59m under pro rata and $2.08m under user-centric, the pop star $5.44m and $4.88m, the sleep sounds $1.00m and $0.50m, and the loop farm, with 0.2% of accounts and 6% of plays, $0.45m and $0.01m. At 2% of accounts the farm takes $2.92m under pro rata. Every input is an assumption.",
+    });
+  };
 })();
