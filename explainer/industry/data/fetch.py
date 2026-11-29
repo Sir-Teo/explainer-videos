@@ -2905,6 +2905,39 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+FRED_ADS = {"WPU36": "PPI: advertising space and time sales (June 2009 = 100, NSA; BLS)",
+            "WPU362101": "PPI: broadcast and network television advertising time sales (December 2008 = 100, NSA; BLS)",
+            "WPU361": "PPI: advertising space sales in periodicals, newspapers, directories and mailing lists (June 2009 = 100, NSA; BLS)",
+            "WPU363": "PPI: radio advertising time sales (March 2009 = 100, NSA; BLS)",
+            "WPU366101": "PPI: internet advertising sales (December 2022 = 100, NSA; BLS)",
+            "PCU541810541810": "PPI: advertising agencies (June 1995 = 100, NSA; BLS)",
+            "IPUJN511110W200000000": "Employment of newspaper publishers, NAICS 511110 (thousands, annual; BLS)",
+            "CPIAUCNS": "CPI-U: all items (1982-84 = 100, NSA; BLS)"}
+
+
+def fred_ads():
+    return _fred_write("fred_ads", FRED_ADS)
+
+
+AD_COMPANIES = [(1652044, "GOOGL", "USD"), (1326801, "META", "USD"), (1018724, "AMZN", "USD"), (789019, "MSFT", "USD"),
+                (1671933, "TTD", "USD"), (1751008, "APP", "USD"), (1595974, "MGNI", "USD"), (1422930, "PUBM", "USD"),
+                (1819928, "DV", "USD"), (1576427, "CRTO", "USD"), (29989, "OMC", "USD"), (51644, "IPG", "USD"),
+                (806968, "WPP", "GBP"), (1506293, "PINS", "USD"), (1564408, "SNAP", "USD"), (1713445, "RDDT", "USD"),
+                (71691, "NYT", "USD"), (1564708, "NWSA", "USD"), (1090425, "LAMR", "USD"), (1579877, "OUT", "USD"),
+                (1840502, "TBLA", "USD"), (1084048, "ZD", "USD"), (1329099, "BIDU", "CNY")]
+
+
+def sec_ads():
+    """Annual figures of the two largest advertising platforms and the other sellers of ads (Amazon, Microsoft, Pinterest,
+    Snap, Reddit, Baidu), the companies between advertiser and publisher (The Trade Desk, AppLovin, Magnite, PubMatic,
+    DoubleVerify, Criteo, Taboola), the agency groups (Omnicom, Interpublic until Omnicom bought it in 2025, WPP in
+    pounds), publishers (The New York Times, News Corp, Ziff Davis) and billboard owners (Lamar, Outfront), from their
+    Forms 10-K and 20-F (SEC company facts), in billions of the reporting currency (Baidu in yuan), with ``sec_travel``'s
+    items.  News Corp's years end in June."""
+    items = _travel_items()
+    return _write("sec_ads", ["ticker", "year_end", "currency"] + list(items), _sec_table(AD_COMPANIES, items), [_sec_source(items)])
+
+
 CLOUD_COMPANIES = [(1018724, "AMZN", "USD"), (1652044, "GOOGL", "USD"), (789019, "MSFT", "USD"), (1326801, "META", "USD"),
                    (1341439, "ORCL", "USD"), (1101239, "EQIX", "USD"), (1297996, "DLR", "USD"), (1020569, "IRM", "USD"),
                    (1769628, "CRWV", "USD"), (1571996, "DELL", "USD"), (1375365, "SMCI", "USD"), (1645590, "HPE", "USD"),
@@ -2964,7 +2997,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

@@ -86,4 +86,45 @@ PARTS = [
               ("The cloud region, pooling and a landlord's hall", "explainer/industry/works/cloud.py"),
               ("The SEC, Census and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=38, level="U", widget="adload", prereq=(5, 7, 32),
+        question="How does attention get a price, and who collects it?",
+        story="The part opens on the auction behind a search page and on 2025's advertising revenue: $295bn at Google, $196bn at "
+              "Meta, $69bn at Amazon, against $17.3bn of revenue at Omnicom, the agency group; Meta earned $57 for each of "
+              "its 3.58 billion daily users. The viewer runs an app with 10 million users: three ad slots earn $118 per thousand "
+              "pages, eight earn the most in the first year but leave 5 million users, and three or four slots earn the most over "
+              "five years, about $2.3bn. The generalized second price ranks ads by bid times quality: an advertiser bidding $3 "
+              "comes third and pays $2.75 a click; revenue per page rises tenfold from two bidders to twenty; a reserve helps only "
+              "thin markets. Google's search revenue reached $225bn, it paid $60bn to partners, $26.3bn for defaults in 2021 "
+              "(four times its other search costs) and about $20bn to Apple in 2022; a court found it a monopolist, then "
+              "declined to break it up. Meta's revenue is impressions times price (+12%, +9%); on the open web about 57 cents "
+              "of an advertiser's dollar reaches the page, and a court found Google's ad exchange charged 20% for over a decade. "
+              "Newspaper employment fell from 480,000 to 82,000; eBay's experiments turned a measured return of 4,100% into "
+              "-63%; Amazon's advertising reached $68.6bn. Google promised in 2020 to end third-party cookies within two years "
+              "and in 2025 kept them; the series gives 55% that Google Search & other reaches $280bn in 2027.",
+        handoff="Part 39, media and streaming, follows the businesses that make what all this advertising interrupts.",
+        outside="Auctions and reserve prices; Part 5's moats and network effects; Part 7's sizing; Part 32's marketplaces; "
+                "Economics, Built's auctions (the generalized second price) and platforms; experiments and causal inference.",
+        objectives={
+            "U": ["Explain how a quality-scored second-price auction ranks and prices ads.",
+                  "Explain why the best ad load is a long-run choice and why competition and targeting raise prices.",
+                  "Explain why measurement decides where advertising budgets go, and how privacy changes it."],
+            "M": ["Compute each winner's price in a generalized second-price auction with quality scores and a reserve.",
+                  "Compute revenue as impressions times price, and a publisher's revenue over years as users leave.",
+                  "Compute what reaches a publisher through a chain of intermediaries' takes."],
+            "D": ["Score a company's announced plan against what it did, and make and state a dated, scorable forecast."],
+            "I": ["Read advertising revenue, traffic acquisition costs, impressions and prices in the platforms' filings.",
+                  "Read courts' findings of fact and an experiment's estimates as evidence about an industry."],
+        },
+        results=[
+            ("Price per click in slot k", r"p_k = \\max\\left(\\frac{b_{k+1} q_{k+1}}{q_k},\\ r\\right)"),
+            ("Advertising revenue", r"\\text{revenue} = \\text{impressions} \\times \\text{price per impression}"),
+            ("Users after a year", r"N_{t+1} = N_t (1 + g - c - a\\,s)"),
+            ("What reaches the page", r"\\prod_i (1 - \\tau_i)"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 38", "explainer/industry/data/rows_p38.py"),
+              ("The auction, the publisher and the chain", "explainer/industry/works/ads.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

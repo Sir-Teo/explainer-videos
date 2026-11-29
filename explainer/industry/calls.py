@@ -655,6 +655,21 @@ CALLS = [
          rule="Census Bureau, Value of Private Construction Put in Place (release of about 1 November 2027): data center, "
               "September 2027, seasonally adjusted annual rate, as first published; true if $125,000m or more",
          due="2027-11", ours=True),
+    Call(38, "Google", "2020-01",
+         "'we plan to phase out support for third-party cookies in Chrome. Our intention is to do this within two years'",
+         "Justin Schuh (Google), 'Building a more private web: A path towards making third party cookies obsolete', Chromium Blog, "
+         "14 January 2020",
+         outcome="On 22 April 2025 Google said it would 'maintain our current approach to offering users third-party cookie choice "
+                 "in Chrome' and not roll out a new prompt, citing 'divergent perspectives' among publishers, developers, "
+                 "regulators and the ads industry; on 17 October 2025 it retired most Privacy Sandbox technologies 'in light of "
+                 "their low levels of adoption'. Nearly seven years after the plan, Chrome still supports third-party cookies"),
+    Call(38, "Industry, Built", "2026-11-29",
+         "Alphabet will report Google Search & other revenues of at least $280bn for 2027. Probability: 55%.",
+         "This series, Part 38, chapter 10; reasoning: $224.5bn in 2025, up 13%; $187.0bn in the first nine months of 2026, up "
+         "16%, and $63.4bn in the third quarter, up 12%, which puts 2026 near $258bn and leaves about 8.7% to grow in 2027; "
+         "against: growth is slowing, and answers written by AI may take some of the searches and clicks the business sells",
+         rule="Alphabet's Form 10-K for 2027: Google Search & other revenues as reported; true if $280bn or more",
+         due="2028-02", ours=True),
 ]
 
 

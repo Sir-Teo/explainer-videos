@@ -3222,3 +3222,105 @@ def gpu_board(w: float = 1.6, color: str = "#9FE0D0") -> VGroup:
     g = VGroup(board, caps, hbm, die, fingers)
     g.die = die
     return g
+
+
+def search_page(w: float = 4.0, ads: int = 3, results: int = 3, accent: str = "#F6C453") -> VGroup:
+    """A search engine's results page: a query box, ``ads`` sponsored results marked 'Sponsored' (``g.ads``) and then
+    ``results`` ordinary ones (``g.results``), each a title line and two lines of text."""
+    rows = ads + results
+    h = (0.16 + 0.095 * rows) * w
+    frame = RoundedRectangle(corner_radius=0.025 * w, width=w, height=h, stroke_color="#9AA3B2", stroke_width=2,
+                             fill_color="#161B24", fill_opacity=1)
+    box = RoundedRectangle(corner_radius=0.02 * w, width=0.7 * w, height=0.06 * w, stroke_color="#6B7486", stroke_width=1.2,
+                           fill_color="#0E1117", fill_opacity=1).move_to([-0.1 * w, h / 2 - 0.07 * w, 0])
+    glass = Circle(radius=0.012 * w, stroke_color="#9AA3B2", stroke_width=1.5).move_to(box.get_left() + RIGHT * 0.03 * w)
+    ad_g, res_g = VGroup(), VGroup()
+    for i in range(rows):
+        y = h / 2 - 0.15 * w - 0.095 * w * i
+        is_ad = i < ads
+        title = Rectangle(width=0.42 * w, height=0.018 * w, stroke_width=0, fill_color="#7EC8F5" if not is_ad else accent,
+                          fill_opacity=0.9).move_to([-0.43 * w + 0.21 * w, y, 0])
+        l1 = Rectangle(width=0.78 * w, height=0.011 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to(
+            [-0.43 * w + 0.39 * w, y - 0.03 * w, 0])
+        l2 = Rectangle(width=0.6 * w, height=0.011 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to(
+            [-0.43 * w + 0.3 * w, y - 0.05 * w, 0])
+        g = VGroup(title, l1, l2)
+        if is_ad:
+            tag = tx("Sponsored", 10 * w / 4, accent, bold=True)
+            tag.next_to(title, RIGHT, buff=0.04 * w)
+            g.add(tag)
+            ad_g.add(g)
+        else:
+            res_g.add(g)
+    out = VGroup(frame, box, glass, ad_g, res_g)
+    out.ads, out.results = ad_g, res_g
+    return out
+
+
+def feed_phone(h: float = 3.0, posts: int = 5, ad_every: int = 3, accent: str = "#B58CFF") -> VGroup:
+    """A phone showing a social feed of ``posts`` cards, every ``ad_every``-th one an ad with an accent edge
+    (``g.posts``, ``g.ads``)."""
+    w = 0.5 * h
+    body = RoundedRectangle(corner_radius=0.08 * h, width=w, height=h, stroke_color="#9AA3B2", stroke_width=2.5,
+                            fill_color="#10141C", fill_opacity=1)
+    posts_g, ads_g = VGroup(), VGroup()
+    ph = 0.86 * h / posts
+    for i in range(posts):
+        y = 0.43 * h - (i + 0.5) * ph
+        is_ad = ad_every and (i % ad_every == ad_every - 1)
+        card_ = RoundedRectangle(corner_radius=0.02 * h, width=0.86 * w, height=0.85 * ph, stroke_color=accent if is_ad else "#2E3645",
+                                 stroke_width=2 if is_ad else 1, fill_color="#1F2633", fill_opacity=1).move_to([0, y, 0])
+        av = Circle(radius=0.035 * h, stroke_width=0, fill_color=accent if is_ad else "#7EC8F5", fill_opacity=0.9).move_to(
+            [-0.3 * w, y + 0.2 * ph, 0])
+        pic = Rectangle(width=0.5 * w, height=0.38 * ph, stroke_width=0, fill_color="#3A4458", fill_opacity=1).move_to([0.08 * w, y - 0.08 * ph, 0])
+        g = VGroup(card_, av, pic)
+        posts_g.add(g)
+        if is_ad:
+            ads_g.add(g)
+    out = VGroup(body, posts_g)
+    out.posts, out.ads = posts_g, ads_g
+    return out
+
+
+def billboard(w: float = 3.0, color: str = "#F2A65A", text: str = "") -> VGroup:
+    """A roadside billboard on two posts; sits on y = 0."""
+    face = Rectangle(width=w, height=0.42 * w, stroke_color="#C9D3E0", stroke_width=3, fill_color=color, fill_opacity=0.9).move_to(
+        [0, 0.62 * w, 0])
+    posts = VGroup(*[Rectangle(width=0.04 * w, height=0.42 * w, stroke_width=0, fill_color="#8B95A7", fill_opacity=1).move_to(
+        [s * 0.28 * w, 0.21 * w, 0]) for s in (-1, 1)])
+    lamps = VGroup(*[Line([s * 0.3 * w, 0.88 * w, 0], [s * 0.3 * w, 0.96 * w, 0], stroke_color="#8B95A7", stroke_width=2)
+                     for s in (-1, 1)])
+    g = VGroup(posts, face, lamps)
+    if text:
+        g.add(tx(text, 40 * w / 3, "#10141C", bold=True).move_to(face))
+    return g
+
+
+def newspaper(w: float = 1.8, color: str = "#E8EAED") -> VGroup:
+    """A folded broadsheet: a masthead, a headline bar and columns of text, with a boxed advertisement (``g.ad``)."""
+    h = 1.3 * w
+    sheet = Rectangle(width=w, height=h, stroke_color="#9AA3B2", stroke_width=1.5, fill_color=color, fill_opacity=1)
+    mast = Rectangle(width=0.8 * w, height=0.07 * h, stroke_width=0, fill_color="#10141C", fill_opacity=1).move_to([0, 0.42 * h, 0])
+    head_ = Rectangle(width=0.86 * w, height=0.04 * h, stroke_width=0, fill_color="#3A4458", fill_opacity=1).move_to([0, 0.31 * h, 0])
+    cols = VGroup()
+    for c in range(3):
+        for k in range(9):
+            cols.add(Rectangle(width=0.26 * w, height=0.012 * h, stroke_width=0, fill_color="#8B95A7", fill_opacity=1).move_to(
+                [-0.29 * w + 0.29 * w * c, 0.24 * h - 0.04 * h * k, 0]))
+    ad = Rectangle(width=0.55 * w, height=0.2 * h, stroke_color="#10141C", stroke_width=2, fill_color="#F6C453", fill_opacity=0.85).move_to(
+        [0.14 * w, -0.33 * h, 0])
+    g = VGroup(sheet, mast, head_, cols, ad)
+    g.ad = ad
+    return g
+
+
+def tv(w: float = 2.4, screen: str = "#7EC8F5") -> VGroup:
+    """A flat television on a stand (``g.screen``)."""
+    frame = RoundedRectangle(corner_radius=0.03 * w, width=w, height=0.6 * w, stroke_width=0, fill_color="#2E3645", fill_opacity=1).move_to(
+        [0, 0.42 * w, 0])
+    scr = Rectangle(width=0.92 * w, height=0.52 * w, stroke_width=0, fill_color=screen, fill_opacity=0.85).move_to(frame)
+    stand = VGroup(Rectangle(width=0.05 * w, height=0.1 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to([0, 0.07 * w, 0]),
+                   Rectangle(width=0.36 * w, height=0.03 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to([0, 0.015 * w, 0]))
+    g = VGroup(stand, frame, scr)
+    g.screen = scr
+    return g

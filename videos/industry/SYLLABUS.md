@@ -2569,6 +2569,7 @@ scored in Part 64 and at each refresh.
 | 35 · Travel and Hotels | done 2026-11-28 (about 170 Register rows; the 10-Ks for 2025 of Marriott, Hilton, Host, Booking, Expedia, Airbnb, Royal Caribbean and Las Vegas Sands, Carnival's for fiscal 2025 and Disney's for fiscal 2026; Marriott's and Booking's 10-Qs for 2026 Q3; Host Marriott's 1993 10-K; Park's, Booking's, Carnival's and Sands' pandemic-era 10-Ks; the Nevada Gaming Control Board's 2025 report; the SEC extract of thirty-two travel companies; the BLS's and BTS's travel series) | `works/hotel.py` | 13 scenes, with hotel towers lit by occupancy, beds, a booking page, cruise ships, chips, a Ferris wheel and cranes | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 | 36 · Software | done 2026-11-28 (about 75 Register rows; the 10-Ks of Microsoft, Atlassian, Oracle, Salesforce, Snowflake, CrowdStrike and Workday for fiscal 2026, Adobe for fiscal 2025 and 2013, ServiceNow and Datadog for 2025; Microsoft's and Salesforce's latest 10-Qs; Salesforce's investor-day 8-Ks of 2021 and 2022; the SEC extract of thirty-one software companies; the BEA's software investment, the BLS's software prices and jobs) | `works/saas.py` | 13 scenes, with laptops, server racks, a layer cake of cohorts, an invoice calendar, a system-of-record diagram and crowds | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 | 37 · Cloud and Data Centres | done 2026-11-29 (about 85 Register rows; the 10-Ks for 2025 of Amazon, Alphabet, Equinix, Digital Realty, CoreWeave and Constellation Energy, Amazon's for 2006 and 2015; Amazon's and Alphabet's 10-Qs for the third quarter of 2026; the EPA's 2007 report and LBNL's of 2016 and 2026; the SEC extract of twenty-two companies; the Census Bureau's data-centre construction; the BLS's hosting prices, jobs and electricity prices) | `works/cloud.py` | 13 scenes, with data halls, rows of racks, an accelerator board, a cooling tower, network diagrams of tenants and an animated pooling of demand | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
+| 38 · Advertising | done 2026-11-29 (about 75 Register rows; the 10-Ks for 2025 of Alphabet, Meta, Amazon, The Trade Desk, Omnicom and AppLovin; the 10-Qs for the third quarter of 2026 of Alphabet, Meta and The Trade Desk; the search, remedies and ad-tech opinions in United States v. Google; Google's cookie announcements of 2020 and 2025; eBay's experiment; the SEC extract of twenty-three companies; the BLS's advertising prices and newspaper jobs) | `works/ads.py` | 13 scenes, with a search page and its sponsored results, phone feeds, a newspaper, a television, a billboard, an auction ranked bar by bar, a dollar's chain of takes and matching diagrams | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 
 Phase 0 is done in the form Part 1 needed: the palette and kit (`style.py`, `kit.py`), the instruments (`viz.py`: the
 phone and its exploded view, the region map, the Dollar column, the margin ladder, the treemap, plain axes), the
@@ -3032,3 +3033,15 @@ life and rent, and CoreWeave's accounts). *Called it?* uses the EPA's 2007 and L
 electricity, scored against LBNL's 2016 and 2026 estimates; Masanet et al. (2020) was not used. The series' call is on
 the Census Bureau's data-centre construction for September 2027. Written as code only and checked from snapshots; not
 rendered.
+
+Part 38 follows its draft's question. GoTo's 1998 auction and the agencies' 15% were not checked against primary
+sources and are left out; the hook is the auction behind a search page and the platforms' own accounts. Run it is the
+draft's publisher (`works/ads.py`: a generalized second-price auction with quality scores, a reserve and targeting on or
+off, and a publisher whose users leave as ads are added), with the open web's chain of takes beside it. The old model's
+reach and ratings, the CMA's and ACCC's studies and China's and India's markets are left to the map; the 2023-25 cases
+are told from the court opinions themselves (search, its remedies, advertising technology). Measurement uses Blake,
+Nosko and Tadelis's eBay experiments; 'half my advertising is wasted' was not traced to a primary source and is not
+quoted. *Called it?* uses Google's 2020 promise to end third-party cookies in Chrome within two years, scored against its
+2025 announcements, in place of forecasts of the 2021 privacy change's cost, which were made on earnings calls rather
+than in filings. The series' call is on Google Search & other revenue for 2027. Written as code only and checked from
+snapshots; not rendered.

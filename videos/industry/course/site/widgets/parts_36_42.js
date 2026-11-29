@@ -144,4 +144,88 @@
       note: "As in the film: with these settings the best buffer is about +5%, earning about $9.5bn over eight years (the film's own runs give $9.7bn) with about 80% of capacity in use and under 2% of demand turned away; at -20% the region turns away 18% of demand and earns about $6.6bn; servers written off over four years instead of six cut the margin from about 36% to 18%. The runs of luck differ from the film's, so the numbers differ slightly. Every input is an assumption, not any company's figures.",
     });
   };
+  // ---- Part 38: a publisher's ad load (the Works' Market and Publisher in explainer/industry/works/ads.py) -----------------
+  // Each page view runs a generalized second-price auction: ads ranked by bid x quality, each winner paying the next
+  // score divided by its own quality per click, never less than the reserve. Advertisers bid what a click from this viewer
+  // is worth to them (with targeting) or what an average viewer is worth (without). More ad slots earn more per page but
+  // drive users away; the publisher's revenue is summed over five years.
+  W.adload = function (el) {
+    var DRAWS = 1500, SPREAD = 0.6, MATCH = 0.8, QSD = 0.3, CTR1 = 0.04, DECAY = 0.6, VALUE = 1.0;
+    var USERS0 = 10e6, PAGES = 400, GROWTH = 0.15, CHURN = 0.08, YEARS = 5, MAXN = 20;
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    var r = rng(5), Z = [];
+    for (var i = 0; i < DRAWS * MAXN * 3; i++) { var u1 = Math.max(r(), 1e-12), u2 = r(); Z.push(Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)); }
+    var cache = {};
+    function page(n, slots, reserve, targeted) {
+      var key = [n, slots, reserve, targeted].join("|");
+      if (cache[key]) return cache[key];
+      var rev = 0, val = 0, empty = 0;
+      for (var d = 0; d < DRAWS; d++) {
+        var sc = [], q = [], tru = [];
+        for (var a = 0; a < n; a++) {
+          var base = d * MAXN * 3 + a * 3;
+          var av = VALUE * Math.exp(SPREAD * Z[base] - SPREAD * SPREAD / 2), fit = Math.exp(MATCH * Z[base + 1] - MATCH * MATCH / 2);
+          var qq = Math.exp(QSD * Z[base + 2] - QSD * QSD / 2), t = av * fit, bid = targeted ? t : av;
+          sc.push(bid * qq); q.push(qq); tru.push(t);
+        }
+        var order = sc.map(function (x, k) { return k; }).sort(function (x, y) { return sc[y] - sc[x]; })
+                      .filter(function (k) { return sc[k] >= reserve * q[k] && sc[k] > 0; });
+        for (var k = 0; k < slots; k++) {
+          if (k >= order.length) { empty++; continue; }
+          var w = order[k], nxt = k + 1 < order.length ? sc[order[k + 1]] : 0, price = Math.max(nxt / q[w], reserve);
+          var c = CTR1 * Math.pow(DECAY, k) * q[w];
+          rev += c * price; val += c * tru[w];
+        }
+      }
+      var out = { rev: rev / DRAWS, val: val / DRAWS, empty: slots ? empty / (DRAWS * slots) : 0 };
+      cache[key] = out;
+      return out;
+    }
+    function run(v, slots) {
+      var p = slots > 0 ? page(v.n, slots, v.reserve, v.target > 0) : { rev: 0, val: 0, empty: 0 };
+      var users = USERS0, tot = 0, us = [], rv = [];
+      for (var y = 0; y < YEARS; y++) {
+        us.push(users); var rr = users * PAGES * p.rev; rv.push(rr); tot += rr;
+        users *= 1 + GROWTH - CHURN - v.annoy / 100 * slots;
+      }
+      return { users: us, rev: rv, total: tot, last: users, page: p };
+    }
+    QB.widget(el, {
+      title: "Run an app that lives on ads",
+      sub: "Your app has 10 million users who each see 400 pages a year. Each page is sold by auction among the advertisers who want it: ranked by bid x quality, each winner pays the least that would have kept its place. Choose the ad slots per page, how many advertisers compete, a reserve price per click, how much each slot annoys users, and whether advertisers can target. Five years.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "slots", label: "Ad slots per page", min: 0, max: 8, step: 1, value: 3, fmt: function (x) { return x; } },
+        { k: "n", label: "Advertisers bidding for each page", min: 2, max: 20, step: 1, value: 10, fmt: function (x) { return x; } },
+        { k: "reserve", label: "Reserve price per click, $", min: 0, max: 2, step: 0.1, value: 0, fmt: function (x) { return "$" + x.toFixed(2); } },
+        { k: "annoy", label: "Extra users lost a year for each ad slot, %", min: 0, max: 5, step: 0.25, value: 2.5, fmt: function (x) { return x.toFixed(2) + "%"; } },
+        { k: "target", label: "Targeting (1 on, 0 off)", min: 0, max: 1, step: 1, value: 1, fmt: function (x) { return x > 0 ? "on" : "off"; } },
+      ],
+      draw: function (g, v, s) {
+        var r0 = run(v, v.slots), ys = [1, 2, 3, 4, 5];
+        var top = Math.max(USERS0, Math.max.apply(null, r0.users)) / 1e6;
+        var a = g[0].axes({ x: [1, 5], y: [0, top * 1.15], title: "Users (blue, millions) and revenue (gold, $100m) by year", xfmt: function (x) { return "yr " + x.toFixed(0); },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        a.line(ys, r0.users.map(function (x) { return x / 1e6; }), { color: C.p, width: 2.4 });
+        a.line(ys, r0.rev.map(function (x) { return x / 1e8; }), { color: C.spot, width: 2.4 });
+        var ks = [], tot = [];
+        for (var k = 0; k <= 8; k++) { ks.push(k); tot.push(run(v, k).total / 1e9); }
+        var hi = Math.max.apply(null, tot);
+        var b = g[1].axes({ x: [0, 8], y: [0, hi * 1.15 || 1], title: "Revenue over five years by ad slots per page, $bn", xfmt: function (x) { return x.toFixed(0); },
+                            yfmt: function (y) { return y.toFixed(1); } });
+        b.line(ks, tot, { color: C.gain, width: 2.4 });
+        b.vline(v.slots, { color: C.p, dash: [5, 4], width: 1.4 });
+        s.r = r0; s.best = ks[tot.indexOf(hi)]; s.bestv = hi;
+      },
+      readout: function (v, s) {
+        var r = s.r, p = r.page;
+        return [["revenue per 1,000 pages; slots left empty", "$" + (1000 * p.rev).toFixed(1) + "; " + (100 * p.empty).toFixed(0) + "%"],
+                ["value to advertisers per 1,000 pages", "$" + (1000 * p.val).toFixed(0)],
+                ["revenue over five years; users after five years", "$" + (r.total / 1e9).toFixed(2) + "bn; " + (r.last / 1e6).toFixed(1) + "m"],
+                ["the best number of slots over five years", s.best + " ($" + s.bestv.toFixed(2) + "bn)"]];
+      },
+      note: "As in the film: with 10 advertisers, no reserve and targeting on, a thousand pages with three slots earn about $118 and the best load over five years is three or four slots, about $2.3bn; eight slots earn the most in the first year but leave about 5 million users. A reserve raises revenue only when few advertisers compete; switching targeting off cuts advertisers' value by about a quarter and the publisher's revenue by a few per cent. The runs of luck differ from the film's, so the numbers differ slightly. Every input is an assumption.",
+    });
+  };
 })();
