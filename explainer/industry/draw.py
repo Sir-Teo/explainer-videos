@@ -3452,3 +3452,28 @@ def note_glyph(h: float = 0.5, color: str = "#F6C453") -> VGroup:
     beam = Polygon([0.14 * h, 0.9 * h, 0], [0.69 * h, 0.9 * h, 0], [0.69 * h, 0.78 * h, 0], [0.14 * h, 0.78 * h, 0], stroke_width=0,
                    fill_color=color, fill_opacity=1)
     return VGroup(heads, stems, beam)
+
+
+def chip_package(w: float = 2.0, die: str = "#7BD88F", hbm: str = "#FF8FB1") -> VGroup:
+    """An accelerator package from above: a substrate, two large dies and stacks of high-bandwidth memory beside them."""
+    sub = RoundedRectangle(corner_radius=0.04 * w, width=w, height=0.62 * w, stroke_color="#5B6B84", stroke_width=1.5,
+                           fill_color="#1B2230", fill_opacity=1)
+    dies = VGroup(*[RoundedRectangle(corner_radius=0.02 * w, width=0.26 * w, height=0.36 * w, stroke_width=0, fill_color=die,
+                                     fill_opacity=0.9).move_to([s * 0.15 * w, 0, 0]) for s in (-1, 1)])
+    grid = VGroup(*[Line([s * 0.15 * w - 0.11 * w, y, 0], [s * 0.15 * w + 0.11 * w, y, 0], stroke_color="#10141C", stroke_width=1)
+                    for s in (-1, 1) for y in np.linspace(-0.14 * w, 0.14 * w, 5)])
+    stacks = VGroup(*[Rectangle(width=0.1 * w, height=0.1 * w, stroke_color="#10141C", stroke_width=1, fill_color=hbm, fill_opacity=0.9).move_to(
+        [x, y, 0]) for x in (-0.4 * w, 0.4 * w) for y in (-0.18 * w, -0.06 * w, 0.06 * w, 0.18 * w)])
+    return VGroup(sub, dies, grid, stacks)
+
+
+def neural_net(w: float = 3.0, layers=(3, 5, 5, 2), color: str = "#7EC8F5") -> VGroup:
+    """A small feed-forward network: columns of nodes joined by faint edges."""
+    xs = np.linspace(-w / 2, w / 2, len(layers))
+    cols = []
+    for x, n in zip(xs, layers):
+        ys = np.linspace(-0.35 * w * (n - 1) / 4, 0.35 * w * (n - 1) / 4, n) if n > 1 else [0.0]
+        cols.append([np.array([x, y, 0]) for y in ys])
+    edges = VGroup(*[Line(a, b, stroke_color=color, stroke_width=1, stroke_opacity=0.35) for c1, c2 in zip(cols, cols[1:]) for a in c1 for b in c2])
+    nodes = VGroup(*[Circle(radius=0.05 * w, stroke_color=color, stroke_width=2, fill_color="#10141C", fill_opacity=1).move_to(p) for c in cols for p in c])
+    return VGroup(edges, nodes)

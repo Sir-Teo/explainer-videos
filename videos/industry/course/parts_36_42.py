@@ -249,4 +249,43 @@ PARTS = [
               ("The pool, the deal, the catalogue, the ticket and the long tail", "explainer/industry/works/catalogue.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=42, level="U", widget="modelprice", prereq=(15, 36, 37),
+        question="An industry spending hundreds of billions a year on machines: who is earning it back?",
+        story="The part opens on 2012's winning image network, trained for five to six days on two gaming graphics cards (15.3% "
+              "error against 26.2%), and on Nvidia's data-centre sales: $6.7bn in fiscal 2021, $193.7bn in fiscal 2026 and "
+              "$107.6bn in one quarter to October 2026. The viewer prices a model trained for $5bn against a rival at $0.50 a "
+              "million tokens: the best price is $8, earning $2.26bn over eighteen months; cost plus 20% loses $4.4bn; a lead that "
+              "halves every three months never pays back. OpenAI's frontier price fell from $30 to $8 a million input tokens since "
+              "2023, while GPT-4-level ability fell from $30 to $0.05. Nvidia keeps 67 cents of operating income per dollar; "
+              "Micron's cloud memory sales grew from $3.8bn to $43.1bn. Microsoft, Alphabet, Amazon, Meta and Oracle spent $691bn "
+              "in twelve months, which at a 10% return over five years needs $365bn of revenue a year; the clouds hold $2.48 "
+              "trillion of contracted revenue; Microsoft recorded $10bn from OpenAI in a quarter and Amazon $62.9bn of gains on "
+              "Anthropic. A cluster written off over three years loses money and over six earns it. Nvidia beat its last five "
+              "revenue forecasts by 4.6% to 7.2%; the series gives 60% that its fiscal 2028 revenue reaches $560bn.",
+        handoff="Part 43, banks, opens Act VIII with the businesses that lend what they borrow.",
+        outside="Part 5's moats, Part 15's chips, Part 36's software and Part 37's data centres; logit choice; depreciation "
+                "and the cost of capital; AI, Built for what a model is; Economics, Built's automation and frontier models.",
+        objectives={
+            "U": ["Explain the five layers of the AI stack and why the chip layer keeps the most of each dollar today.",
+                  "Explain why a model's price is set by its lead in quality rather than by its cost to serve, and why the lead decays.",
+                  "Explain how the clouds, the labs and the chip makers are tied together by commitments, stakes and revenue."],
+            "M": ["Compute a model's best price and payback from its training cost, serving cost and a rival's price.",
+                  "Compute the yearly revenue needed to repay a year's capital spending at a given life and return.",
+                  "Compute a GPU cluster's yearly profit under different depreciation lives and hourly rents."],
+            "D": ["Score a company's own quarterly forecasts against its results, and make and state a dated, scorable forecast."],
+            "I": ["Read capital spending, remaining performance obligations and related-party revenue in the clouds' filings.",
+                  "Read a chip maker's customer concentration, export-control disclosures and quarterly outlooks."],
+        },
+        results=[
+            ("A customer's choice of model", r"s = \\frac{e^{L_t - \\beta \\ln p}}{e^{L_t - \\beta \\ln p} + e^{-\\beta \\ln p_r}}"),
+            ("A lead that decays", r"L_t = L_0 + (L - L_0)\\,2^{-t/h}"),
+            ("Revenue needed to repay capital", r"R = \\frac{K\\, r / (1 - (1+r)^{-n})}{m}"),
+            ("A cluster's yearly profit", r"\\pi = N h u \\cdot \\text{rent} - \\frac{N c}{n} - \\text{running}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 42", "explainer/industry/data/rows_p42.py"),
+              ("The model, the cluster and the revenue a build-out needs", "explainer/industry/works/lab.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

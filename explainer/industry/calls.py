@@ -720,6 +720,22 @@ CALLS = [
          rule="Spotify's Form 20-F for 2027: consolidated gross margin as reported (gross profit over revenue, to one decimal); "
               "true if 34.5% or more",
          due="2028-02", ours=True),
+    Call(42, "NVIDIA", "2025-08",
+         "NVIDIA's quarterly revenue outlooks, each '$X billion, plus or minus 2%': $54.0bn for the quarter to October 2025 "
+         "(27 August 2025), $65.0bn for the quarter to January 2026, $78.0bn to April 2026, $91.0bn to July 2026 and $108.0bn to "
+         "October 2026",
+         "NVIDIA, press releases (Forms 8-K, exhibit 99.1), 27 August 2025 to 26 August 2026",
+         outcome="Reported revenue of $57.0bn, $68.1bn, $81.6bn, $96.2bn and $115.8bn: every outlook beaten, by 4.6% to 7.2%, "
+                 "and every result above the top of its range. The next outlook, for the quarter to January 2027, is $130.0bn "
+                 "plus or minus 3%, in a quarter with an extra week"),
+    Call(42, "Industry, Built", "2026-11-29",
+         "NVIDIA will report revenue of at least $560bn for fiscal 2028 (the year to late January 2028). Probability: 60%.",
+         "This series, Part 42, chapter 10; reasoning: fiscal 2027 comes to about $424bn with the company's $130bn outlook for "
+         "its last quarter, an outlook of the kind it has beaten five times running, and the four largest clouds and Oracle "
+         "hold about $2.5 trillion of contracted revenue; against: four quarters at the last quarter's pace, less its extra "
+         "week, make only about $483bn, so the call needs growth to continue; no China; power, memory and customers' own chips",
+         rule="NVIDIA's Form 10-K for fiscal 2028: total revenue as reported; true if $560bn or more",
+         due="2028-03", ours=True),
 ]
 
 

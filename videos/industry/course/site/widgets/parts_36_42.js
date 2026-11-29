@@ -412,4 +412,68 @@
       note: "As in the film: with these settings a play is worth 0.56 cents; the jazz trio gets $0.59m under pro rata and $2.08m under user-centric, the pop star $5.44m and $4.88m, the sleep sounds $1.00m and $0.50m, and the loop farm, with 0.2% of accounts and 6% of plays, $0.45m and $0.01m. At 2% of accounts the farm takes $2.92m under pro rata. Every input is an assumption.",
     });
   };
+  // ---- Part 42: price a model (the Works' Model in explainer/industry/works/lab.py) ---------------------------------------
+  // Customers choose between your model and a cheaper rival by a logit on your lead in quality and the log of each price;
+  // the lead above a floor halves every few months; the training bill is spent before the first token is sold.
+  W.modelprice = function (el) {
+    var M = { lead: 3.5, floor: 1.0, tokens0: 400e12, growth: 0.05, elasticity: 1.5, months: 18, people: 60e6 };
+    function run(price, v) {
+      var cum = -v.train * 1e9, payback = null, share = [], cums = [], rev = 0, srv = 0;
+      for (var t = 0; t < M.months; t++) {
+        var lead = M.floor + (M.lead - M.floor) * Math.pow(0.5, t / v.half);
+        var u = lead - M.elasticity * Math.log(price), ur = -M.elasticity * Math.log(v.rival);
+        var sh = Math.exp(u) / (Math.exp(u) + Math.exp(ur));
+        var tok = M.tokens0 * Math.pow(1 + M.growth, t) * sh;
+        var r = tok / 1e6 * price, c = tok / 1e6 * v.serve;
+        rev += r; srv += c;
+        cum += r - c - M.people;
+        if (payback === null && cum >= 0) payback = t + 1;
+        share.push(sh); cums.push(cum);
+      }
+      return { profit: cum, payback: payback, share: share, cum: cums, gm: 1 - srv / rev };
+    }
+    var PR = [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40];
+    QB.widget(el, {
+      title: "Price a model",
+      sub: "You have spent billions training a model and must set the price of a million tokens. Customers choose between your model and a rival's cheaper one; your lead in quality shrinks month by month as rivals catch up. Set your price, the rival's price, how fast the lead fades, what training cost and what a million tokens costs to serve, and see your profit over eighteen months.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "price", label: "Your price per million tokens", min: 1, max: 40, step: 0.5, value: 8, fmt: function (x) { return "$" + x.toFixed(2); } },
+        { k: "rival", label: "The rival's price per million tokens", min: 0.1, max: 2, step: 0.05, value: 0.5, fmt: function (x) { return "$" + x.toFixed(2); } },
+        { k: "half", label: "Months for your lead to halve", min: 2, max: 18, step: 1, value: 6, fmt: function (x) { return x + " months"; } },
+        { k: "train", label: "Cost to train the model", min: 1, max: 20, step: 0.5, value: 5, fmt: function (x) { return "$" + x.toFixed(1) + "bn"; } },
+        { k: "serve", label: "Cost to serve a million tokens", min: 0.3, max: 4, step: 0.1, value: 1.5, fmt: function (x) { return "$" + x.toFixed(2); } },
+      ],
+      draw: function (g, v, s) {
+        var lx = PR.map(function (p) { return Math.log10(p); }), pr = PR.map(function (p) { return run(p, v).profit / 1e9; });
+        var bi = pr.indexOf(Math.max.apply(null, pr));
+        var a = g[0].axes({ x: [0, Math.log10(40)], y: [Math.min.apply(null, pr) * 1.05, Math.max(0.5, Math.max.apply(null, pr) * 1.15)],
+                            title: "Profit over 18 months by your price, $bn (price on a log scale)",
+                            xticks: [0, Math.log10(2), Math.log10(5), 1, Math.log10(20), Math.log10(40)],
+                            xfmt: function (x) { return "$" + Math.round(Math.pow(10, x)); }, yfmt: function (y) { return y.toFixed(0); } });
+        a.hline(0, { color: C.muted });
+        a.line(lx, pr, { color: C.gain, width: 2.4 });
+        a.vline(Math.log10(v.price), { color: C.p, dash: [5, 4], width: 1.4 });
+        var r = run(v.price, v), ms = [];
+        for (var k = 1; k <= M.months; k++) ms.push(k);
+        var sh = r.share.map(function (x) { return 100 * x; }), cm = r.cum.map(function (x) { return x / 1e8; });
+        var lo = Math.min(0, Math.min.apply(null, cm)), hi = Math.max(100 * r.share[0], Math.max.apply(null, cm));
+        var b = g[1].axes({ x: [1, M.months], y: [lo * 1.05, hi * 1.1], title: "Your share of tokens, % (purple) and money back so far, $100m (green)",
+                            xfmt: function (x) { return "month " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        b.hline(0, { color: C.muted });
+        b.line(ms, sh, { color: C.p, width: 2.2 });
+        b.line(ms, cm, { color: C.gain, width: 2.4 });
+        s.r = r; s.best = PR[bi]; s.bestv = pr[bi];
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["profit over 18 months", (r.profit < 0 ? "-$" : "$") + Math.abs(r.profit / 1e9).toFixed(2) + "bn"],
+                ["pays back the training in", r.payback ? "month " + r.payback : "never, within 18 months"],
+                ["gross margin over serving costs", (100 * r.gm).toFixed(0) + "%"],
+                ["your share of tokens: first month; last", (100 * r.share[0]).toFixed(0) + "%; " + (100 * r.share[r.share.length - 1]).toFixed(0) + "%"],
+                ["the best price on this grid", "$" + s.best + " (" + (s.bestv < 0 ? "-$" : "$") + Math.abs(s.bestv).toFixed(2) + "bn)"]];
+      },
+      note: "As in the film: with training at $5bn, serving at $1.50 a million tokens, a rival at $0.50 and a lead that halves every six months, the best price is $8, earning about $2.26bn over eighteen months with an 81% gross margin and paying back in month 10; cost plus 20% ($1.80) loses about $4.4bn. If the lead halves every three months the model never pays back; every twelve months, it makes about $6.1bn. A rival at $0.10 leaves a loss at any price. Every input is an assumption.",
+    });
+  };
 })();

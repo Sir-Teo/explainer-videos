@@ -2905,6 +2905,33 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+AI_COMPANIES = [(1045810, "NVDA", "USD"), (2488, "AMD", "USD"), (1730168, "AVGO", "USD"), (723125, "MU", "USD"),
+                (1046179, "TSM", "TWD"), (1835632, "MRVL", "USD"), (1596532, "ANET", "USD"), (1375365, "SMCI", "USD"),
+                (1571996, "DELL", "USD"), (1674101, "VRT", "USD"), (789019, "MSFT", "USD"), (1652044, "GOOGL", "USD"),
+                (1018724, "AMZN", "USD"), (1326801, "META", "USD"), (1341439, "ORCL", "USD"), (1769628, "CRWV", "USD"),
+                (1513845, "NBIS", "USD"), (1321655, "PLTR", "USD")]
+
+
+def sec_ai():
+    """Annual figures of the chip designers and makers (Nvidia, AMD, Broadcom, Micron, TSMC in New Taiwan dollars, Marvell),
+    the builders of servers and networks (Arista, Super Micro, Dell, Vertiv), the clouds and platforms (Microsoft,
+    Alphabet, Amazon, Meta, Oracle), the GPU clouds (CoreWeave, Nebius) and an AI software company (Palantir), from their
+    Forms 10-K and 20-F (SEC company facts), with ``sec_travel``'s items.  Nvidia's years end in late January, Microsoft's
+    in June, Oracle's in May, Broadcom's in early November, Micron's in early September, Dell's in early February."""
+    items = _travel_items()
+    return _write("sec_ai", ["ticker", "year_end", "currency"] + list(items), _sec_table(AI_COMPANIES, items), [_sec_source(items)])
+
+
+FRED_AI = {"B935RC1Q027SBEA": "Private fixed investment: computers and peripheral equipment ($ billion, SAAR; BEA)",
+           "B852RC1Q027SBEA": "Imports of goods: computers, peripherals and parts ($ billion, SAAR; BEA)",
+           "CES5051800001": "All employees: computing infrastructure providers, data processing, web hosting and related services (thousands, SA; BLS)",
+           "GDP": "Gross domestic product ($ billion, SAAR; BEA)"}
+
+
+def fred_ai():
+    return _fred_write("fred_ai", FRED_AI)
+
+
 MUSIC_COMPANIES = [(1639920, "SPOT", "EUR"), (1319161, "WMG", "USD"), (1335258, "LYV", "USD"), (1824403, "RSVR", "USD"),
                    (1744676, "TME", "CNY"), (908937, "SIRI", "USD"), (1400891, "IHRT", "USD"), (1952073, "MSGE", "USD"),
                    (1795250, "SPHR", "USD"), (1475115, "EB", "USD"), (1856031, "SEAT", "USD"), (1564708, "NWSA", "USD"),
@@ -3081,7 +3108,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
