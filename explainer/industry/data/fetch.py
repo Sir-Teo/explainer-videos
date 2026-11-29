@@ -2905,7 +2905,66 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
-JOBS = {"sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+CLOUD_COMPANIES = [(1018724, "AMZN", "USD"), (1652044, "GOOGL", "USD"), (789019, "MSFT", "USD"), (1326801, "META", "USD"),
+                   (1341439, "ORCL", "USD"), (1101239, "EQIX", "USD"), (1297996, "DLR", "USD"), (1020569, "IRM", "USD"),
+                   (1769628, "CRWV", "USD"), (1571996, "DELL", "USD"), (1375365, "SMCI", "USD"), (1645590, "HPE", "USD"),
+                   (1674101, "VRT", "USD"), (1596532, "ANET", "USD"), (858877, "CSCO", "USD"), (1086222, "AKAM", "USD"),
+                   (1477333, "NET", "USD"), (936395, "CIEN", "USD"), (1868275, "CEG", "USD"), (1692819, "VST", "USD"),
+                   (1144879, "APLD", "USD"), (1577552, "BABA", "CNY")]
+
+
+def sec_cloud():
+    """Annual figures of the cloud providers and their parents, data-centre landlords, an AI cloud (CoreWeave), the makers
+    of servers, networking and power and cooling equipment, content delivery networks and two power producers, from their
+    Forms 10-K and 20-F (SEC company facts), in billions of the reporting currency (Alibaba in yuan), with ``sec_travel``'s
+    items (long-term debt and depreciation).  Fiscal years end in June (Microsoft), May (Oracle, Applied Digital), January
+    (Dell, Hewlett Packard Enterprise in October), late July (Cisco), late June (Super Micro), March (Alibaba) or December."""
+    items = _travel_items()
+    return _write("sec_cloud", ["ticker", "year_end", "currency"] + list(items),
+                  _sec_table(CLOUD_COMPANIES, items), [_sec_source(items)])
+
+
+def census_dc():
+    """The Census Bureau's value of private construction put in place by month, seasonally adjusted annual rate, in
+    millions of dollars: total nonresidential, office and its data-centre component (reported since 2014)."""
+    import openpyxl
+
+    wb = openpyxl.load_workbook(io.BytesIO(_get("https://www.census.gov/construction/c30/xlsx/privsatime.xlsx")), read_only=True,
+                                data_only=True)
+    rows = list(wb.worksheets[0].iter_rows(values_only=True))
+    head = [str(c or "") for c in rows[3]]
+    want = {"Nonresidential": "nonresidential", "Office": "office", "Data center": "data_center"}
+    cols = {want[h]: i for i, h in enumerate(head) if h in want}
+    mon = {m: k + 1 for k, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"))}
+    out = []
+    for r in rows[4:]:
+        d = str(r[0] or "")
+        if len(d) < 6 or d[:3] not in mon:
+            continue
+        if not d[4:6].isdigit():
+            continue
+        yy = int(d[4:6])
+        y = (2000 if yy < 70 else 1900) + yy
+        for k, i in cols.items():
+            if isinstance(r[i], (int, float)):
+                out.append([k, f"{y}-{mon[d[:3]]:02d}", float(r[i])])
+    return _write("census_dc", ["series", "month", "value"], out,
+                  ["https://www.census.gov/construction/c30/xlsx/privsatime.xlsx (Value of Private Construction Put in Place, "
+                   "seasonally adjusted annual rate, millions of dollars; p = preliminary, r = revised)"])
+
+
+FRED_CLOUD = {"PCU518210518210": "PPI: computing infrastructure, data processing and web hosting (December 2000 = 100, NSA; BLS)",
+              "CES5051800001": "All employees: computing infrastructure providers, data processing, web hosting (thousands, SA; BLS)",
+              "APU000072610": "Average price: electricity per kWh, US city average (dollars, NSA; BLS)",
+              "CPIAUCNS": "CPI-U: all items (1982-84 = 100, NSA; BLS)",
+              "IPG2211A2N": "Industrial production: electric power generation, transmission and distribution (2017 = 100, NSA; Fed)"}
+
+
+def fred_cloud():
+    return _fred_write("fred_cloud", FRED_CLOUD)
+
+
+JOBS = {"sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

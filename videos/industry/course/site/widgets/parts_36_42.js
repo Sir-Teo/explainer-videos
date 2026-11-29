@@ -71,4 +71,77 @@
       note: "As in the film: with churn of 8% and expansion of 10%, an extra $30m a year split half and half ends five years with about $588m of ARR; all on engineers, about $561m but the most cash ($706m) and the highest margin; all on salespeople, about $581m and the least cash ($440m). A 10% price rise in the third quarter, with no extra budget, adds about $9m of ARR. Every input is an assumption, not any company's figures.",
     });
   };
+  // ---- Part 37: run a cloud region (the Works' Region in explainer/industry/works/cloud.py) -----------------------------
+  // Capacity for next year is ordered this year: expected demand / max utilization x (1 + buffer). Demand above what can
+  // be sold is turned away and a share of it never returns. Profit is revenue less depreciation of halls and servers,
+  // electricity (busy and idle draw, grossed up by PUE) and staff. Averaged over 300 seeded runs of eight years.
+  W.cloudbuild = function (el) {
+    var D0 = 80, CAP0 = 100, MAXU = 0.85, REV = 18e6, HALL = 11e6, HLIFE = 25, SERV = 30e6, OPEX = 3e6, PUE = 1.25, IDLE = 0.35;
+    var YEARS = 8, PATHS = 300;
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    var Z = [], r = rng(7);
+    for (var i = 0; i < PATHS * YEARS; i++) { var u1 = Math.max(r(), 1e-12), u2 = r(); Z.push(Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)); }
+    function year(v, cap, demand) {
+      var used = Math.min(demand, MAXU * cap), turned = demand - used, rev = used * REV;
+      var dep = cap * (HALL / HLIFE + SERV / v.life), energy = (used + IDLE * (cap - used)) * 8760 * PUE * v.power;
+      var opex = cap * OPEX;
+      return { cap: cap, demand: demand, used: used, turned: turned, rev: rev, profit: rev - dep - energy - opex };
+    }
+    function path(v, buffer, k) {
+      var g = v.growth / 100, sg = v.sigma / 100, lv = v.leave / 100, d = D0, cap = CAP0, out = [];
+      for (var t = 0; t < YEARS; t++) {
+        var y = year(v, cap, d); out.push(y);
+        d = (d - lv * y.turned) * (1 + g + sg * Z[k * YEARS + t]);
+        var want = (y.demand - lv * y.turned) * (1 + g) / MAXU * (1 + buffer);
+        cap = Math.max(cap, want);
+      }
+      return out;
+    }
+    function sim(v, buffer) {
+      var tot = { rev: 0, profit: 0, used: 0, cap: 0, turned: 0, demand: 0 };
+      for (var k = 0; k < PATHS; k++) { var p = path(v, buffer, k);
+        for (var t = 0; t < YEARS; t++) for (var key in tot) tot[key] += p[t][key]; }
+      return { profit: tot.profit / PATHS, util: tot.used / tot.cap, lost: tot.turned / tot.demand, margin: tot.profit / tot.rev };
+    }
+    QB.widget(el, {
+      title: "Run a cloud region",
+      sub: "You run a cloud region of 100 MW with 80 MW rented out. Each year you order next year's capacity: the demand you expect, divided by the 85% you can sell, plus a buffer. Too little and customers are turned away, and some never come back; too much and servers depreciate in empty halls. Eight years, 300 runs of luck.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "buffer", label: "Buffer over the rule, %", min: -20, max: 60, step: 5, value: 5, fmt: function (x) { return (x > 0 ? "+" : "") + x + "%"; } },
+        { k: "growth", label: "Expected growth of demand a year, %", min: 5, max: 45, step: 1, value: 25, fmt: function (x) { return x + "%"; } },
+        { k: "sigma", label: "Spread of each year's growth, points", min: 2, max: 30, step: 1, value: 12, fmt: function (x) { return x + " pts"; } },
+        { k: "leave", label: "Share of turned-away demand that never returns, %", min: 0, max: 90, step: 5, value: 50, fmt: function (x) { return x + "%"; } },
+        { k: "life", label: "Servers' assumed life, years", min: 3, max: 7, step: 1, value: 6, fmt: function (x) { return x + " yrs"; } },
+        { k: "power", label: "Electricity, $ a MWh", min: 30, max: 200, step: 10, value: 80, fmt: function (x) { return "$" + x; } },
+      ],
+      draw: function (g, v, s) {
+        var b = v.buffer / 100, one = path(v, b, 0), xs = [];
+        for (var t = 0; t < YEARS; t++) xs.push(t);
+        var top = Math.max.apply(null, one.map(function (y) { return Math.max(y.cap, y.demand); }));
+        var a = g[0].axes({ x: [0, YEARS - 1], y: [0, top * 1.1], title: "One run: capacity (gold), demand (blue), MW", xfmt: function (x) { return "yr " + x.toFixed(0); },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        a.line(xs, one.map(function (y) { return y.cap; }), { color: C.spot, width: 2.6 });
+        a.line(xs, one.map(function (y) { return y.demand; }), { color: C.p, width: 2.2 });
+        var bs = [], pr = [];
+        for (var x = -20; x <= 60; x += 5) { bs.push(x); pr.push(sim(v, x / 100).profit / 1e9); }
+        var lo = Math.min(0, Math.min.apply(null, pr)), hi = Math.max.apply(null, pr);
+        var c = g[1].axes({ x: [-20, 60], y: [lo, hi * 1.15], title: "Profit over eight years by buffer, $bn", xfmt: function (x) { return x.toFixed(0) + "%"; },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        c.line(bs, pr, { color: C.gain, width: 2.4 });
+        c.vline(v.buffer, { color: C.p, dash: [5, 4], width: 1.4 });
+        var best = bs[pr.indexOf(hi)];
+        s.r = sim(v, b); s.best = best; s.bestp = hi;
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["profit over eight years; the best buffer and its profit", "$" + (r.profit / 1e9).toFixed(2) + "bn; " + (s.best > 0 ? "+" : "") + s.best + "%, $" + s.bestp.toFixed(2) + "bn"],
+                ["capacity in use", (100 * r.util).toFixed(1) + "%"],
+                ["demand turned away", (100 * r.lost).toFixed(1) + "%"],
+                ["operating margin", (100 * r.margin).toFixed(1) + "%"]];
+      },
+      note: "As in the film: with these settings the best buffer is about +5%, earning about $9.5bn over eight years (the film's own runs give $9.7bn) with about 80% of capacity in use and under 2% of demand turned away; at -20% the region turns away 18% of demand and earns about $6.6bn; servers written off over four years instead of six cut the margin from about 36% to 18%. The runs of luck differ from the film's, so the numbers differ slightly. Every input is an assumption, not any company's figures.",
+    });
+  };
 })();

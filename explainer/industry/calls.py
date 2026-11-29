@@ -631,6 +631,30 @@ CALLS = [
          "base grows each quarter",
          rule="Microsoft's Form 10-K for fiscal 2027: Microsoft Cloud revenue as reported; true if $275bn or more",
          due="2027-08", ours=True),
+    Call(37, "US Environmental Protection Agency", "2007-08",
+         "'Under current efficiency trends, national energy consumption by servers and data centers could nearly double again "
+         "in another five years (i.e., by 2011) to more than 100 billion kWh'",
+         "US EPA, Report to Congress on Server and Data Center Energy Efficiency, August 2007",
+         outcome="Lawrence Berkeley National Laboratory's 2016 report estimated 70 billion kWh in 2014, with use up about 4% from "
+                 "2010 to 2014 against 24% from 2005 to 2010: the forecast was too high by about half, as virtualization, "
+                 "efficiency and large cloud halls held use flat (LBNL, United States Data Center Energy Usage Report, 2016)"),
+    Call(37, "Lawrence Berkeley National Laboratory", "2016-06",
+         "'Based on current trend estimates, U.S. data centers are projected to consume approximately 73 billion kWh in 2020'",
+         "LBNL, United States Data Center Energy Usage Report (LBNL-1005775), June 2016",
+         outcome="The laboratory's 2025 Update (June 2026) says use 'grew from roughly 60-80 TWh around 2017 to approximately "
+                 "150-200 TWh by 2023' and estimates 192 TWh, 4.7% of US electricity, in 2024: the plateau held for a few "
+                 "years, then accelerated computing and AI more than doubled use; the trend forecast was too low by more than "
+                 "half"),
+    Call(37, "Industry, Built", "2026-11-29",
+         "The Census Bureau's first published estimate of the value of private data-centre construction put in place for "
+         "September 2027 will be at least $125bn at a seasonally adjusted annual rate. Probability: 60%.",
+         "This series, Part 37, chapter 10; reasoning: the estimate was $96.5bn for September 2026 against $50.7bn a year "
+         "before; reaching $125bn needs 30% more, far less than the last year's growth, and the clouds' backlogs and spending "
+         "plans point up; against: power and grid connections limit how fast halls can be built and filled, and the AI build "
+         "could pause",
+         rule="Census Bureau, Value of Private Construction Put in Place (release of about 1 November 2027): data center, "
+              "September 2027, seasonally adjusted annual rate, as first published; true if $125,000m or more",
+         due="2027-11", ours=True),
 ]
 
 

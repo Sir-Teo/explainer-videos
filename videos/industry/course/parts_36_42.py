@@ -43,4 +43,47 @@ PARTS = [
               ("The software company, its cohorts and the J-curve", "explainer/industry/works/saas.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=37, level="U", widget="cloudbuild", prereq=(4, 13, 36),
+        question="How did renting out computers become one of the most profitable businesses ever built, and what does it run on?",
+        story="The part opens on Amazon's 2006 annual report describing two odd products, S3 and EC2; in 2015, the first year "
+              "AWS was reported alone, it made $1.86bn of the $4.52bn of Amazon's segment operating income on 7% of its sales, "
+              "and in 2025 $45.6bn, 57% of Amazon's operating income. The viewer runs a cloud region of 100 MW that must order "
+              "capacity a year ahead: building 15% short turns away 14% of demand and ends with 213 MW of demand against 304; "
+              "the best buffer, +5%, earns $9.7bn over eight years with a fifth of capacity idle on purpose; servers written "
+              "off over four years instead of six cut the margin from 36% to 18%. Amazon changed its servers' life from five "
+              "years to six in 2024 and partly back in 2025, citing AI. Pooling: one customer keeps 46% of its capacity busy, "
+              "ten thousand 99%. AWS grew 39% and Google Cloud 103% in the third quarter of 2026; Google Cloud's backlog is "
+              "$561bn. The five largest builders spent $379bn in their latest years; Amazon's free cash flow fell to $11.2bn. "
+              "Data-centre construction reached $96bn a year, two-thirds of all office building; Equinix runs 255 data "
+              "centres; Digital Realty's small tenants pay $278 a square foot, its big ones $159. Data centres used 1.5% of US "
+              "electricity in 2006 and 4.7% in 2024, with 11.8% forecast for 2030; Microsoft is paying to restart a reactor at "
+              "Three Mile Island. CoreWeave went from 70 MW to 850 MW in two years with $21bn of debt and Microsoft as 67% of "
+              "its revenue. The EPA's 2007 forecast was too high by about half and LBNL's 2016 forecast too low by more than "
+              "half; the series gives 60% that data-centre construction for September 2027 is at least $125bn a year.",
+        handoff="Part 38, advertising, follows the business that paid for much of the free internet these halls serve.",
+        outside="Fixed costs and utilization from Part 4; electricity from Part 13; software from Part 36; the square-root law "
+                "of pooling; depreciation; Economics, Built's menus of prices and its investment under uncertainty.",
+        objectives={
+            "U": ["Explain why capacity must be built ahead of demand and why the best region runs partly empty.",
+                  "Explain why pooling many customers favours the largest clouds.",
+                  "Explain why power, not price, now limits the industry, and what the AI build depends on."],
+            "M": ["Compute a megawatt's dollar: depreciation of servers and buildings, electricity with PUE, staff and margin.",
+                  "Compute how a server's assumed life changes reported profit.",
+                  "Compute the utilization a pool of customers allows and a landlord's yield on cost."],
+            "D": ["Score official forecasts against later estimates, and make and state a dated, scorable forecast."],
+            "I": ["Read cloud segments, capital spending, useful-life changes and backlogs in the filings.",
+                  "Read data-centre construction, electricity estimates and landlords' leases from official sources."],
+        },
+        results=[
+            ("Capacity to order", r"K_{t+1} = \\frac{\\mathbb{E}[D_{t+1}]}{u_{\\max}} (1 + b)"),
+            ("Power usage effectiveness", r"\\text{PUE} = \\frac{\\text{all power}}{\\text{IT power}}"),
+            ("Pooled utilization", r"u_n = \\frac{n}{n + z\\,\\sigma \\sqrt{n}}"),
+            ("A landlord's yield", r"y = \\frac{12\\,r\\,\\phi\\,(1 - o)}{c}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 37", "explainer/industry/data/rows_p37.py"),
+              ("The cloud region, pooling and a landlord's hall", "explainer/industry/works/cloud.py"),
+              ("The SEC, Census and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

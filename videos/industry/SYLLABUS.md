@@ -2568,6 +2568,7 @@ scored in Part 64 and at each refresh.
 | 34 · Restaurants and Franchising | done 2026-11-28 (about 65 Register rows; the 10-Ks for 2025 of McDonald's, Chipotle, Wingstop, Domino's, Yum! Brands and DoorDash and for fiscal 2026 of Darden; McDonald's 10-Q for the third quarter of 2026; Arcos Dorados's 20-F for 2025; DoorDash's 2020 prospectus; the SEC extract of twenty-eight restaurant companies and DoorDash; the Census Bureau's restaurant and grocery sales, the BLS's food prices, restaurant jobs and leisure wages, the federal minimum wage) | `works/franchise.py` | 13 scenes, with drive-through restaurants, burgers, shops, phones, vans and the world map | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 | 35 · Travel and Hotels | done 2026-11-28 (about 170 Register rows; the 10-Ks for 2025 of Marriott, Hilton, Host, Booking, Expedia, Airbnb, Royal Caribbean and Las Vegas Sands, Carnival's for fiscal 2025 and Disney's for fiscal 2026; Marriott's and Booking's 10-Qs for 2026 Q3; Host Marriott's 1993 10-K; Park's, Booking's, Carnival's and Sands' pandemic-era 10-Ks; the Nevada Gaming Control Board's 2025 report; the SEC extract of thirty-two travel companies; the BLS's and BTS's travel series) | `works/hotel.py` | 13 scenes, with hotel towers lit by occupancy, beds, a booking page, cruise ships, chips, a Ferris wheel and cranes | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 | 36 · Software | done 2026-11-28 (about 75 Register rows; the 10-Ks of Microsoft, Atlassian, Oracle, Salesforce, Snowflake, CrowdStrike and Workday for fiscal 2026, Adobe for fiscal 2025 and 2013, ServiceNow and Datadog for 2025; Microsoft's and Salesforce's latest 10-Qs; Salesforce's investor-day 8-Ks of 2021 and 2022; the SEC extract of thirty-one software companies; the BEA's software investment, the BLS's software prices and jobs) | `works/saas.py` | 13 scenes, with laptops, server racks, a layer cake of cohorts, an invoice calendar, a system-of-record diagram and crowds | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
+| 37 · Cloud and Data Centres | done 2026-11-29 (about 85 Register rows; the 10-Ks for 2025 of Amazon, Alphabet, Equinix, Digital Realty, CoreWeave and Constellation Energy, Amazon's for 2006 and 2015; Amazon's and Alphabet's 10-Qs for the third quarter of 2026; the EPA's 2007 report and LBNL's of 2016 and 2026; the SEC extract of twenty-two companies; the Census Bureau's data-centre construction; the BLS's hosting prices, jobs and electricity prices) | `works/cloud.py` | 13 scenes, with data halls, rows of racks, an accelerator board, a cooling tower, network diagrams of tenants and an animated pooling of demand | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 
 Phase 0 is done in the form Part 1 needed: the palette and kit (`style.py`, `kit.py`), the instruments (`viz.py`: the
 phone and its exploded view, the region map, the Dollar column, the margin ladder, the treemap, plain axes), the
@@ -3019,3 +3020,15 @@ companies are left to the map. Added is the chapter on AI's cost: Microsoft's ca
 Oracle's negative free cash flow. *Called it?* uses Salesforce's $50bn target for fiscal 2026 in place of 'software is
 eating the world', which was not read from a primary source; the series' call is on Microsoft Cloud revenue. Written as
 code only and checked from snapshots; not rendered.
+
+Part 37 follows its draft's question. The 14 March 2006 date and the 15-cent price of S3 were not checked against a
+primary source and are left out; the hook is Amazon's own 2006 10-K describing S3 and EC2 and its 2015 10-K, the first
+to report AWS's profit. Run it is the draft's capacity choice (`works/cloud.py`: a region measured in megawatts that
+orders capacity a year ahead, loses half the customers it turns away, depreciates servers and halls and pays for busy
+and idle power), with pooling and a landlord's hall beside it. Pricing is told as a menu, not a model; the three layers
+of service, submarine cables and the edge are left to the map; sovereignty is a sentence. Added are a chapter on the
+server's assumed life (Amazon's two changes, Alphabet, CoreWeave) and one on the AI build (the Works' AI hall by chip
+life and rent, and CoreWeave's accounts). *Called it?* uses the EPA's 2007 and LBNL's 2016 forecasts of data-centre
+electricity, scored against LBNL's 2016 and 2026 estimates; Masanet et al. (2020) was not used. The series' call is on
+the Census Bureau's data-centre construction for September 2027. Written as code only and checked from snapshots; not
+rendered.

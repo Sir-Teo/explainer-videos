@@ -3163,3 +3163,62 @@ def ferris_wheel(w: float = 2.0, cars: int = 10, color: str = "#B58CFF") -> VGro
     g = VGroup(legs, wheel, Dot(hub, radius=0.03 * w, color="#C9D3E0"))
     g.wheel, g.hub = wheel, np.array(hub)
     return g
+
+
+def data_hall(w: float = 3.2, halls: int = 4, seed: int = 3) -> VGroup:
+    """A data-centre campus in side view: a long windowless shell split into ``halls`` (``g.halls``, fill them to show
+    capacity built), rooftop chillers with fans (``g.fans``, rotate them), and a substation of transformers beside it
+    (``g.substation``); sits on y = 0."""
+    h = 0.2 * w
+    shell = Rectangle(width=w, height=h, stroke_width=0, fill_color="#C9D3E0", fill_opacity=1).move_to([0, h / 2, 0])
+    hw = 0.92 * w / halls
+    hall_g = VGroup(*[Rectangle(width=0.9 * hw, height=0.62 * h, stroke_width=0, fill_color="#2A3446", fill_opacity=1).move_to(
+        [-0.46 * w + (k + 0.5) * hw, 0.42 * h, 0]) for k in range(halls)])
+    fans = VGroup()
+    units = VGroup()
+    n = 2 * halls
+    for k in range(n):
+        x = -0.45 * w + (k + 0.5) * 0.9 * w / n
+        box = Rectangle(width=0.08 * w, height=0.045 * w, stroke_width=0, fill_color="#8B95A7", fill_opacity=1).move_to(
+            [x, h + 0.0225 * w, 0])
+        fan = VGroup(Circle(radius=0.018 * w, stroke_color="#1B2230", stroke_width=1.2),
+                     *[Line([x, h + 0.045 * w, 0], [x + 0.018 * w * np.cos(t), h + 0.045 * w + 0.006 * w * np.sin(t), 0],
+                            stroke_color="#1B2230", stroke_width=1.2) for t in (0, 2 * PI / 3, 4 * PI / 3)])
+        fan[0].stretch(0.35, 1).move_to([x, h + 0.045 * w, 0])
+        units.add(box)
+        fans.add(fan)
+    sub = VGroup()
+    for k in range(3):
+        x = 0.58 * w + 0.08 * w * k
+        sub.add(Rectangle(width=0.055 * w, height=0.07 * w, stroke_width=0, fill_color="#5B6B84", fill_opacity=1).move_to([x, 0.035 * w, 0]))
+        sub.add(Line([x, 0.07 * w, 0], [x, 0.12 * w, 0], stroke_color=STEEL, stroke_width=2))
+    sub.add(Line([0.56 * w, 0.12 * w, 0], [0.74 * w, 0.12 * w, 0], stroke_color=STEEL, stroke_width=2))
+    sub.add(pylon(0.22 * w).move_to([0.82 * w, 0.11 * w, 0]))
+    ground = Line([-0.56 * w, 0, 0], [0.9 * w, 0, 0], stroke_color="#5B6B84", stroke_width=2)
+    g = VGroup(ground, shell, hall_g, units, fans, sub)
+    g.halls, g.fans, g.substation = hall_g, fans, sub
+    return g
+
+
+def rack_row(n: int = 6, h: float = 1.2, lit: float = 0.7, gap: float = 0.08) -> VGroup:
+    """A row of ``n`` server racks side by side (``g.racks``), each lit to ``lit``."""
+    g = VGroup(*[server_rack(h, lit) for _ in range(n)]).arrange(RIGHT, buff=gap)
+    g.racks = g
+    return g
+
+
+def gpu_board(w: float = 1.6, color: str = "#9FE0D0") -> VGroup:
+    """An accelerator module from above: a green board, one large die flanked by stacks of memory, and a row of
+    connector fingers along the bottom edge (``g.die``)."""
+    board = RoundedRectangle(corner_radius=0.03 * w, width=w, height=0.62 * w, stroke_width=0, fill_color="#1F4D3A",
+                             fill_opacity=1)
+    die = Square(0.26 * w, stroke_width=0, fill_color=color, fill_opacity=0.95).move_to([0, 0.04 * w, 0])
+    hbm = VGroup(*[Rectangle(width=0.08 * w, height=0.11 * w, stroke_width=0, fill_color="#B58CFF", fill_opacity=0.9).move_to(
+        [sx * 0.2 * w, 0.04 * w + sy * 0.065 * w, 0]) for sx in (-1, 1) for sy in (-1, 1)])
+    fingers = VGroup(*[Rectangle(width=0.022 * w, height=0.05 * w, stroke_width=0, fill_color="#F6C453", fill_opacity=1).move_to(
+        [-0.4 * w + k * 0.04 * w, -0.28 * w, 0]) for k in range(21)])
+    caps = VGroup(*[Rectangle(width=0.03 * w, height=0.02 * w, stroke_width=0, fill_color="#C9D3E0", fill_opacity=0.8).move_to(
+        [-0.42 * w + 0.07 * w * k, 0.25 * w, 0]) for k in range(13)])
+    g = VGroup(board, caps, hbm, die, fingers)
+    g.die = die
+    return g
