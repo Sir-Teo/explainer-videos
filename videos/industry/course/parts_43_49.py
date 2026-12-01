@@ -251,4 +251,47 @@ PARTS = [
               ("The card networks and the Fed's debit interchange tables", "explainer/industry/data/tables.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=49, level="U", widget="datafeed", prereq=(5, 44, 46),
+        question="Who earns a fee every time finance moves, without lending or investing a dollar?",
+        story="The part opens with John Moody's Analyses of Railroad Investments of April 1909, the first book of letter-graded "
+              "bond ratings, sold to investors for about $12; from the 1970s issuers paid instead, and in 2025 S&P's ratings "
+              "business took in $4.7bn and Moody's $4.1bn, at operating margins near 64%, while three agencies held 93% of all "
+              "ratings outstanding. The viewer owns a data feed that a thousand firms find costly to leave and raises its price "
+              "every year: at 7% a year fifteen years are worth $1,156m against $919m for holding the price, but at 15% half the "
+              "customers are gone by year 7 and at 25% by year 5, because each departure makes leaving easier. CME collected "
+              "$5.28bn of clearing and transaction fees in 2025, about 70 cents on each of 28.1 million contracts a day, and kept "
+              "64.9% as operating profit; Nasdaq paid $2.57bn of its $8.26bn back to traders as rebates. Netting through a clearing "
+              "house leaves a seventh of the gross owed; CME held $156bn of cash margin and $187bn of securities. CME's data revenue "
+              "rose 13% while volume rose 6%. MSCI's linked ETF assets rose from $1.72tn to $2.34tn; S&P's index arm kept 69%. "
+              "FICO's scores sold to lenders doubled in two years, to $1.42bn. State Street earns about $99 a year on every $1m it "
+              "holds. Called it? scores the mortgage ratings of 2006-07: Moody's downgraded 83% of its 2006 Aaa mortgage tranches, "
+              "and 76% and 89% of the investment-grade tranches of 2006 and 2007 went to junk. The series gives 60% that CME's "
+              "average daily volume is 32 million contracts or more in 2027.",
+        handoff="Act IX, People, begins with Part 50, hospitals and doctors, where the bill is paid by someone other than the patient.",
+        outside="Part 5's moat, Part 44's markets and Part 46's index funds; Economics, Built's certification and platform parts "
+                "and its persuasion part (ratings as information); Quant, Built's market microstructure.",
+        objectives={
+            "U": ["Explain what exchanges, clearing houses, data vendors, index providers, rating agencies, bureaus and custodians sell.",
+                  "Explain the three sources of their moats: everyone uses it, it is costly to leave, rules name it.",
+                  "Explain the issuer-pays model of credit ratings and why rating shopping inflates grades."],
+            "M": ["Run the Works' feed: find the yearly price rise that maximizes the value of revenue, and the cascade that limits it.",
+                  "Compute an exchange's fees from volume and rate per contract, and netting through a central counterparty.",
+                  "Compute a toll as a fee rate on assets: index fees and custody fees per dollar."],
+            "D": ["Score credit ratings as forecasts against what happened, and make and state a dated, scorable forecast."],
+            "I": ["Read exchanges' segment accounts, rebates and default resources, and rating agencies' transaction and recurring revenue.",
+                  "Read the SEC's NRSRO staff report and the Financial Crisis Inquiry Commission's record."],
+        },
+        results=[
+            ("A customer leaves when", r"H\\,(p_t - p_{\\text{alt}}) > m_i\\,(1 - \\kappa\\,\\text{share gone})"),
+            ("An exchange's fees", r"\\text{fees} = \\text{ADV} \\times \\text{rate per contract} \\times \\text{days}"),
+            ("A toll on assets", r"\\text{fee} = A \\times \\frac{b}{10{,}000}"),
+            ("Rating shopping", r"\\text{published} = \\max_{k \\le K}(q + \\varepsilon_k),\\quad \\mathbb{E}[\\text{bias}] = \\sigma\\,\\mathbb{E}[\\max_{k \\le K} z_k]"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 49", "explainer/industry/data/rows_p49.py"),
+              ("The feed, the venues, clearing and rating shopping", "explainer/industry/works/standard.py"),
+              ("CME's volume by product and the SEC's shares of ratings", "explainer/industry/data/tables.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

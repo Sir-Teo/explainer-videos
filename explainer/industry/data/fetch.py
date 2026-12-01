@@ -2905,6 +2905,35 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+TOLL_COMPANIES = [(1156375, "CME", "USD"), (1571949, "ICE", "USD"), (1120193, "NDAQ", "USD"), (1374310, "CBOE", "USD"),
+                  (64040, "SPGI", "USD"), (1059556, "MCO", "USD"), (1408198, "MSCI", "USD"), (1013237, "FDS", "USD"),
+                  (1289419, "MORN", "USD"), (33185, "EFX", "USD"), (1552033, "TRU", "USD"), (814547, "FICO", "USD"),
+                  (1390777, "BK", "USD"), (93751, "STT", "USD")]
+TOLL_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax")],
+              "opinc": [("us-gaap", "OperatingIncomeLoss")],
+              "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                         ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments")],
+              "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss")]}
+
+
+def sec_tolls():
+    """Annual figures of the toll collectors: exchanges (CME, ICE, Nasdaq, Cboe), ratings, index and data companies (S&P
+    Global, Moody's, MSCI, FactSet, Morningstar), credit bureaus and scores (Equifax, TransUnion, FICO) and custodians (BNY,
+    State Street), from their Forms 10-K (SEC company facts): revenue as tagged (ICE's and Nasdaq's before the rebates and
+    fees they pass on), operating income where tagged, pre-tax income and profit.  FactSet's fiscal year ends in August,
+    FICO's in September."""
+    return _write("sec_tolls", ["ticker", "year_end", "currency"] + list(TOLL_ITEMS), _sec_table(TOLL_COMPANIES, TOLL_ITEMS),
+                  [_sec_source(TOLL_ITEMS)])
+
+
+FRED_TOLLS = {"AAA": "Moody's seasoned Aaa corporate bond yield (percent, monthly; Moody's via FRED)",
+              "BAA": "Moody's seasoned Baa corporate bond yield (percent, monthly; Moody's via FRED)"}
+
+
+def fred_tolls():
+    return _fred_write("fred_tolls", FRED_TOLLS)
+
+
 CARD_COMPANIES = [(1403161, "V", "USD"), (1141391, "MA", "USD"), (4962, "AXP", "USD"), (1633917, "PYPL", "USD"), (798354, "FI", "USD"),
                  (1123360, "GPN", "USD"), (1512673, "XYZ", "USD"), (1820953, "AFRM", "USD"), (1365135, "WU", "USD"),
                  (1650164, "TOST", "USD"), (1794669, "FOUR", "USD")]
@@ -3332,7 +3361,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

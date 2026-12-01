@@ -403,4 +403,75 @@
       note: "As in the film: at 0.5% interchange issuers have nothing to give back and 29% of spending goes on cards; at 3% most shops refuse and 8% does; the best fee, about 1.57%, puts 53% on cards. A $100 purchase then leaves the shop $97.98. Cash payers pay the higher prices without the rewards. Every input is an assumption of the Works.",
     });
   };
+
+  W.datafeed = function (el) {
+    function ninv(p) {
+      var a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+      var b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+      var c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
+      var d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+      var q, r;
+      if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+      if (p > 1 - 0.02425) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+      q = p - 0.5; r = q * q;
+      return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    }
+    var N = 500, YEARS = 15, RATE = 0.08;
+    function run(g, v) {
+      var m = [], stay = [], i, t, k, p = v.price0, cust = [], rev = [], pv = 0;
+      for (i = 0; i < N; i++) { m.push(v.switch * Math.exp(v.sigma * ninv((i + 0.5) / N))); stay.push(true); }
+      for (t = 0; t < YEARS; t++) {
+        if (t) p *= 1 + g;
+        var prem = Math.max(0, p - v.alt) * v.horizon;
+        for (var it = 0; it < 50; it++) {
+          var left = 0; for (i = 0; i < N; i++) if (!stay[i]) left++;
+          var gone = left / N, moved = false;
+          for (i = 0; i < N; i++) if (stay[i] && m[i] * (1 - v.spill * gone) < prem) { stay[i] = false; moved = true; }
+          if (!moved) break;
+        }
+        k = 0; for (i = 0; i < N; i++) if (stay[i]) k++;
+        cust.push(k * 1000 / N); rev.push(p * k * 1000 / N / 1000); pv += rev[t] / Math.pow(1 + RATE, t);
+      }
+      return { cust: cust, rev: rev, pv: pv, price: p };
+    }
+    QB.widget(el, {
+      title: "Raise the price of a data feed",
+      sub: "A thousand firms pay for your feed. A rival sells something close for less; leaving you costs each customer a one-off sum, different for each. A customer leaves when a few years of the price gap exceed its cost of leaving, and every departure makes leaving easier for the rest. You raise the price every year.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "g", label: "Your yearly price rise", min: 0, max: 0.30, step: 0.01, value: 0.07, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "switch", label: "Typical one-off cost of leaving ($ thousand)", min: 200, max: 1600, step: 50, value: 800, fmt: function (x) { return "$" + x.toFixed(0) + "k"; } },
+        { k: "spill", label: "How much each departure eases the rest", min: 0, max: 0.9, step: 0.05, value: 0.5, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "alt", label: "The rival's price ($ thousand a year)", min: 20, max: 95, step: 5, value: 60, fmt: function (x) { return "$" + x.toFixed(0) + "k"; } },
+        { k: "horizon", label: "Years of savings a customer weighs", min: 1, max: 6, step: 0.5, value: 3, fmt: function (x) { return x.toFixed(1); } },
+        { k: "sigma", label: "Spread of customers' costs of leaving", min: 0.2, max: 1.4, step: 0.1, value: 0.8, fmt: function (x) { return x.toFixed(1); } },
+      ],
+      draw: function (g, v, s) {
+        v.price0 = 100;
+        var mine = run(v.g, v), fast = run(0.25, v), flat = run(0, v), ys = [];
+        for (var t = 0; t < YEARS; t++) ys.push(t);
+        var a = g[0].axes({ x: [0, YEARS - 1], y: [0, 1000], title: "Customers who stay: your rise (green), 25% a year (red), no rise (grey)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        a.line(ys, flat.cust, { color: "#9AA3B2", width: 1.8 });
+        a.line(ys, fast.cust, { color: C.loss, width: 2.0 });
+        a.line(ys, mine.cust, { color: C.gain, width: 2.6 });
+        var gs = [], pvs = [], bi = 0;
+        for (var r = 0; r <= 0.3001; r += 0.01) { gs.push(100 * r); pvs.push(run(r, v).pv); }
+        for (var k = 0; k < pvs.length; k++) if (pvs[k] > pvs[bi]) bi = k;
+        var b = g[1].axes({ x: [0, 30], y: [0, Math.max.apply(null, pvs) * 1.1], title: "Value of 15 years of revenue at 8%, by yearly rise ($m)",
+                            xfmt: function (x) { return x.toFixed(0) + "%"; }, yfmt: function (y) { return "$" + y.toFixed(0) + "m"; } });
+        b.line(gs, pvs, { color: "#F6C453", width: 2.6 });
+        b.vline(100 * v.g, { color: "#9AA3B2", dash: [4, 4] });
+        var cliff = null; for (var t2 = 0; t2 < YEARS; t2++) if (mine.cust[t2] < 500) { cliff = t2; break; }
+        s.mine = mine; s.best = gs[bi]; s.bestpv = pvs[bi]; s.flat = flat.pv; s.cliff = cliff;
+      },
+      readout: function (v, s) {
+        return [["customers left after 15 years", s.mine.cust[YEARS - 1].toFixed(0) + " of 1,000"],
+                ["the year half have gone", s.cliff === null ? "not within 15 years" : "year " + s.cliff],
+                ["value of 15 years at your rise", "$" + s.mine.pv.toFixed(0) + "m (no rise: $" + s.flat.toFixed(0) + "m)"],
+                ["the best yearly rise", s.best.toFixed(0) + "%: $" + s.bestpv.toFixed(0) + "m"]];
+      },
+      note: "As in the film: with these defaults the best rise is about 7% a year, worth $1,156m over fifteen years against $919m for holding the price; at 15% half the customers are gone by year 7 and at 25% by year 5. The widget uses 500 evenly spaced customers rather than the film's random thousand, so its numbers differ slightly. Every input is an assumption of the Works.",
+    });
+  };
 })();

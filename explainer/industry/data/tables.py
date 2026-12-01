@@ -466,3 +466,24 @@ add(
            "single-message (PIN) networks": {"exempt_fee": 0.26, "exempt_pct": 0.67, "covered_fee": 0.24, "covered_pct": 0.51},
            "all networks": {"exempt_fee": 0.51, "exempt_pct": 1.21, "covered_fee": 0.23, "covered_pct": 0.47}}, parts=P48),
 )
+
+
+P49 = (49,)
+CME49 = "CME Group, Form 10-K for 2025 (average daily volume by product line, in thousands of contracts)"
+CME49_URL = "https://www.sec.gov/Archives/edgar/data/1156375/000115637526000009/cme-20251231.htm"
+OCR49 = ("SEC Office of Credit Ratings, Staff Report on Nationally Recognized Statistical Rating Organizations (2025, published "
+         "April 2026), Chart 5: ratings outstanding by NRSRO at 31 December 2024, from Form NRSRO Item 7A")
+OCR49_URL = "https://www.sec.gov/files/2025-ocr-staff-report-compliant-4-24-26.pdf"
+
+add(
+    Table("cme49.adv", "thousand contracts a day", "CME Group's average daily volume of futures and options by product line, 2024 "
+          "and 2025", CME49, CME49_URL, "2026-12-01",
+          {"interest rates": {2024: 13716, 2025: 14203}, "equity indexes": {2024: 6847, 2025: 7410},
+           "energy": {2024: 2488, 2025: 2695}, "agricultural commodities": {2024: 1711, 2025: 1853},
+           "metals": {2024: 736, 2025: 988}, "foreign exchange": {2024: 1030, 2025: 980},
+           "total": {2024: 26528, 2025: 28129}}, parts=P49),
+    Table("ocr49.shares", "percent", "Each NRSRO's share of all credit ratings outstanding at 31 December 2024 (rounded to "
+          "hundredths)", OCR49, OCR49_URL, "2026-12-01",
+          {"S&P": 49.60, "Moody's": 31.39, "Fitch": 12.40, "DBRS Morningstar": 3.13, "KBRA": 2.08, "Egan-Jones": 0.66,
+           "AM Best": 0.39, "JCR": 0.24, "HR Ratings": 0.10, "Demotech": 0.02}, parts=P49),
+)

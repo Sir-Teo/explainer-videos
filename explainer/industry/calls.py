@@ -840,6 +840,20 @@ CALLS = [
          "deferred, not dropped",
          rule="NPCI's monthly UPI statistics for January to December 2027; true if any month shows 30,000 million or more",
          due="2028-01", ours=True),
+    Call(49, "Moody's Investors Service", "2006",
+         "Nearly 45,000 mortgage-related securities rated Aaa from 2000 to 2007, about 30 every working day in 2006: each a forecast "
+         "that the debt would be repaid in full and on time.",
+         "Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report (2011), p. xxv",
+         outcome="Moody's downgraded 83% of its 2006 Aaa mortgage-backed tranches; of the tranches it rated investment grade, 76% of "
+                 "those issued in 2006 and 89% of those from 2007 were downgraded to junk; more than 80% of Aaa CDO bonds were "
+                 "eventually downgraded to junk (FCIC, pp. xxv, 222-224): badly wrong"),
+    Call(49, "Industry, Built", "2026-12-01",
+         "CME Group's aggregate average daily volume for calendar 2027 will be 32 million contracts or more. Probability: 60%.",
+         "This series, Part 49, chapter 10; reasoning: 26.5 million in 2024, 28.1 million in 2025 and 31.8 million in the first "
+         "nine months of 2026, with every product line up; against: volume follows volatility, and the third quarter of 2026 ran "
+         "at 29.4 million",
+         rule="CME Group's Form 10-K for 2027: aggregate average daily volume; true if 32,000 thousand contracts or more",
+         due="2028-02", ours=True),
 ]
 
 

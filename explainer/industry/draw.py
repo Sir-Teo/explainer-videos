@@ -3684,3 +3684,58 @@ def qr(w: float = 1.4, color: str = "#E8EAED", seed: int = 5) -> VGroup:
                 g.add(Square(c * 0.92, stroke_width=0, fill_color="#0E1117", fill_opacity=1).move_to([-w / 2 + c * (j + 0.5), w / 2 - c * (i + 0.5), 0]))
     _ = color
     return g
+
+
+def rating_stamp(text: str = "AAA", w: float = 1.6, color: str = "#E8554E") -> VGroup:
+    """A rubber-stamp impression: a double ring with letters across it, tilted (``g.label``)."""
+    outer = Circle(radius=w / 2, stroke_color=color, stroke_width=5, fill_opacity=0)
+    inner = Circle(radius=w / 2 * 0.82, stroke_color=color, stroke_width=2, fill_opacity=0)
+    label = tx(text, max(12, int(w * 26)), color, bold=True)
+    if label.width > w * 0.7:
+        label.scale_to_fit_width(w * 0.7)
+    g = VGroup(outer, inner, label).rotate(0.25)
+    g.label = label
+    return g
+
+
+def price_board(w: float = 4.0, rows=(("ES", "+0.4%", True), ("ZN", "-0.1%", False), ("CL", "+1.2%", True), ("GC", "+0.3%", True),
+                                       ("6E", "-0.2%", False)), color: str = "#1A2130") -> VGroup:
+    """An exchange's price board: rows of symbols and changes in green or red (``g.rows``)."""
+    h = 0.42 * len(rows) + 0.3
+    frame = RoundedRectangle(width=w, height=h, corner_radius=0.08, stroke_color="#5B6372", stroke_width=2, fill_color=color, fill_opacity=1)
+    out = VGroup()
+    for i, (sym, chg, up) in enumerate(rows):
+        y = h / 2 - 0.36 - 0.42 * i
+        c = "#7BD88F" if up else "#E8554E"
+        out.add(VGroup(tx(sym, 16, "#E8EAED", bold=True).move_to([-w / 2 + 0.25, y, 0], aligned_edge=LEFT),
+                       tx(chg, 16, c, bold=True).move_to([w / 2 - 0.25, y, 0], aligned_edge=RIGHT),
+                       Triangle(fill_color=c, fill_opacity=1, stroke_width=0).scale(0.07).rotate(0 if up else PI).move_to([w * 0.05, y, 0])))
+    g = VGroup(frame, out)
+    g.rows = out
+    return g
+
+
+def hub(n: int = 8, r: float = 1.6, color: str = "#F6C453", node: str = "#9FE0D0", label: str = "CCP") -> VGroup:
+    """A central counterparty: a hub with ``n`` members around it and a spoke to each (``g.center``, ``g.nodes``, ``g.spokes``)."""
+    center = VGroup(Circle(radius=0.42, stroke_width=0, fill_color=color, fill_opacity=1), tx(label, 16, "#0E1117", bold=True))
+    nodes = VGroup(*[Circle(radius=0.18, stroke_width=0, fill_color=node, fill_opacity=1).move_to(
+        [r * np.cos(2 * PI * k / n + PI / 2), r * np.sin(2 * PI * k / n + PI / 2), 0]) for k in range(n)])
+    spokes = VGroup()
+    for nd in nodes:
+        u = nd.get_center() / np.linalg.norm(nd.get_center())
+        spokes.add(Line(u * 0.42, nd.get_center() - 0.18 * u, stroke_color=color, stroke_width=2.5))
+    g = VGroup(spokes, center, nodes)
+    g.center, g.nodes, g.spokes = center, nodes, spokes
+    return g
+
+
+def mesh(n: int = 8, r: float = 1.6, color: str = "#9AA3B2", node: str = "#9FE0D0", seed: int = 2, p: float = 0.7) -> VGroup:
+    """Bilateral trading: ``n`` members around a circle with a line between most pairs (``g.nodes``, ``g.links``)."""
+    rng = np.random.default_rng(seed)
+    pts = [np.array([r * np.cos(2 * PI * k / n + PI / 2), r * np.sin(2 * PI * k / n + PI / 2), 0]) for k in range(n)]
+    links = VGroup(*[Line(pts[i], pts[j], stroke_color=color, stroke_width=1.5, stroke_opacity=0.8)
+                     for i in range(n) for j in range(i + 1, n) if rng.random() < p])
+    nodes = VGroup(*[Circle(radius=0.18, stroke_width=0, fill_color=node, fill_opacity=1).move_to(q) for q in pts])
+    g = VGroup(links, nodes)
+    g.nodes, g.links = nodes, links
+    return g
