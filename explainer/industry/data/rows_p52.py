@@ -50,6 +50,10 @@ add(
     r("gc52.share", 60, "percent", "share of Grand Canyon University's tuition and fee revenue paid to Grand Canyon Education for its services",
       "Grand Canyon Education, Form 10-K for 2025", LOPE, "FY2025"),
 
+    r("law52.ninety", 10, "percent", "the minimum share of a for-profit college's revenue that must come from sources other than federal "
+      "funds (the 90/10 rule)", "34 CFR 668.28 (Code of Federal Regulations, via eCFR)",
+      "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-B/section-668.28", "current", kind="official"),
+
     # China's tutoring ban
     r("eo52.date", 2021, "year", "the Alleviating Burden Opinion of 24 July 2021, after which New Oriental ceased K-9 academic tutoring in "
       "China by the end of 2021", "New Oriental Education & Technology, Form 20-F for the year to 31 May 2022", EDU, "2021-07-24"),

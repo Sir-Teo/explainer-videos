@@ -83,7 +83,8 @@ def results() -> dict:
                "list and need-based aid": C.admit(L, need=1.0),
                "list, need and merit aid": C.admit(L, need=1.0, merit=4_000.0),
                "list and merit aid only": C.admit(L, merit=12_000.0)}
-    R["run"] = dict(front=front, schemes=schemes, list=L, seats=C.seats, n=C.n, cost=C.cost, efc=C.efc_share,
+    big = C.with_(seats=1_500).admit(L, need=1.0, merit=4_000.0)
+    R["run"] = dict(front=front, schemes=schemes, big=big, list=L, seats=C.seats, n=C.n, cost=C.cost, efc=C.efc_share,
                     best=C.best_flat(), cheap=C.admit(20_000.0))
 
     # the accounts
@@ -112,7 +113,9 @@ def results() -> dict:
     inst_np = {y: 100 * n["pnp_exp_instruction"][y] / n["pnp_exp_total"][y] for y in n["pnp_exp_total"]}
     jobs = {"private educational services": f["CES6561000001"], "state government education": f["CES9092161101"],
             "local government education": f["CES9093161101"]}
-    R["costs"] = dict(baumol=b, inst=inst, inst_np=inst_np, jobs={k: {kk: vv / 1000 for kk, vv in v.items()} for k, v in jobs.items()},
+    growth = {k: (n[f"pub_exp_{k}"][2010] / 1e6, n[f"pub_exp_{k}"][2022] / 1e6) for k in
+              ("instruction", "research", "academic", "student", "institutional", "auxiliary", "hospital", "aid", "total")}
+    R["costs"] = dict(baumol=b, inst=inst, inst_np=inst_np, growth=growth, jobs={k: {kk: vv / 1000 for kk, vv in v.items()} for k, v in jobs.items()},
                       real_mult_pub=n["tuition_public_real"][2024] / n["tuition_public_real"][1964],
                       real_mult_np=n["tuition_nonprofit_real"][2024] / n["tuition_nonprofit_real"][2000])
 
@@ -124,7 +127,7 @@ def results() -> dict:
     loans = {k: v / 1e6 for k, v in f["SLOAS"].items()}
     R["whopays"] = dict(sa=sa, sa_real=sa_real, loans=loans, loan_np=n["aid_loan_share_nonprofit"][2023], loan_np_avg=n["aid_loan_avg_nonprofit"][2023],
                         loan_fp=n["aid_loan_share_forprofit"][2023], loan_fp_avg=n["aid_loan_avg_forprofit"][2023],
-                        loan_all=n["aid_loan_share_all"][2023])
+                        loan_all=n["aid_loan_share_all"][2023], loan_all19=n["aid_loan_share_all"][2019])
 
     # the intermission
     R["traffic"] = dict(total={y: v / 1e6 for y, v in n["enrol_total"].items()}, public={y: v / 1e6 for y, v in n["enrol_public"].items()},
@@ -136,7 +139,7 @@ def results() -> dict:
     R["forprofit"] = dict(enrol=fp, peak=max(fp, key=fp.get), peak_v=max(fp.values()), last=fp[max(fp)], last_y=max(fp),
                           prdo09=sec["PRDO"][2009]["revenue"], prdo25=sec["PRDO"][2025]["revenue"], gcu_share=get("gc52.share"),
                           loan_fp=n["aid_loan_share_forprofit"][2023], loan_np=n["aid_loan_share_nonprofit"][2023],
-                          lope=sec["LOPE"][2025]["revenue"], lope_op=sec["LOPE"][2025]["opinc"])
+                          lope=sec["LOPE"][2025]["revenue"], lope_op=sec["LOPE"][2025]["opinc"], ninety=get("law52.ninety"))
 
     # schools, online learning, China
     k12y = max(n["k12_exp_total"])

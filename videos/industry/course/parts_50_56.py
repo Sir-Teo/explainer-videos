@@ -93,4 +93,45 @@ PARTS = [
               ("The drug channel", "explainer/industry/works/rx.py"),
               ("The CMS, SEC and World Bank extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=52, level="U", widget="tuitionaid", prereq=(3, 4, 50),
+        question="Why does the price of a degree rise faster than almost anything else?",
+        story="The part opens with a year at an American public college: $234 of tuition and fees in 1963-64, about $2,349 in "
+              "today's money, against $8,125 in 2023-24; private non-profits charged $39,303, or $54,510 with room and board, and "
+              "the price index for tuition, school fees and childcare has risen about 16 times since 1978 against 5.4 for all "
+              "prices. The viewer prices a class of 1,000 from 6,000 applicants: one price of $52,500 brings in the most money "
+              "with a weak class and nobody from a family under $60,000; a $70,000 list with need-based aid brings in $39.5m "
+              "with a strong class, 41% of it lower-income, at an average discount of 44%. Public colleges took in $475bn in "
+              "2021-22, state money and tuition about equal, and spent 26% of it on instruction, down from 32% in 2009-10; 82% of "
+              "new private students got a grant from their college. Baumol's arithmetic doubles teaching's relative price in 35 "
+              "years at 2% productivity growth. State appropriations per public student fell from $6,635 to $4,692 after 2008 "
+              "and student loans reached $1.78tn. Enrolment peaked at 21.0 million in 2010; for-profit enrolment halved. "
+              "Called it? scores NCES's 2014 projection of 23.9 million students in fall 2022 against 18.6 million; the series "
+              "gives 65% that tuition prices again outrun all prices in the year to December 2027.",
+        handoff="Act IX continues with Part 53, professional services: law, accounting and consulting, industries that sell "
+                "expertise by the hour and keep most of their revenue as pay.",
+        outside="Part 3's accounts, Part 4's cost curve and Part 50's hospitals; Economics, Built's parts on human capital, "
+                "signalling and the economics of education; Statistics, Built on forecasting and on the evaluation of programmes.",
+        objectives={
+            "U": ["Explain how a high list price with need-based aid lets a college charge each family closer to what it can pay.",
+                  "Explain Baumol's cost disease and why spending around teaching has grown faster than teaching.",
+                  "Explain how state appropriations, federal aid and student loans divide the bill for a degree."],
+            "M": ["Run the Works' college: compare one price with a list price plus need and merit aid on revenue, ability and access.",
+                  "Compute a college's discount rate, its revenue per student and teaching's share of its spending from NCES tables.",
+                  "Compute teaching's relative price under Baumol's arithmetic for any productivity growth."],
+            "D": ["Score an official enrolment projection against the Digest's counts, and make and state a dated, scorable forecast."],
+            "I": ["Read NCES's Digest tables on tuition, aid, finances and enrolment, and its Projections of Education Statistics.",
+                  "Read education companies' 10-Ks and 20-Fs: enrolment, revenue per student, services agreements and regulation."],
+        },
+        results=[
+            ("Net price with need-based aid", r"p_i = L - \\max(0,\\,L - e\\,y_i) - m\\,\\max(0, z_i)"),
+            ("The discount rate", r"d = 1 - \\frac{\\sum_i p_i}{n\\,L}"),
+            ("Baumol's relative price", r"\\frac{P_{\\text{teach}}(t)}{P_{\\text{goods}}(t)} = (1 + g)^{t}"),
+            ("Revenue per student", r"\\frac{\\text{revenue}}{\\text{fall enrolment}}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 52", "explainer/industry/data/rows_p52.py"),
+              ("The Works' college and Baumol", "explainer/industry/works/university.py"),
+              ("The NCES, SEC, FRED and World Bank extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

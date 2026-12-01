@@ -3889,3 +3889,64 @@ def member_card(w: float = 2.4, color: str = "#4F8FE6", plan: str = "HEALTH PLAN
         lb = tx(b, max(8, int(w * 4.2)), "#0E1117", bold=True).move_to([w / 2 - w * 0.06, y, 0], aligned_edge=RIGHT)
         out.add(la, lb)
     return out
+
+
+def mortarboard(w: float = 2.0, color: str = "#2E3645", tassel: str = "#F6C453") -> VGroup:
+    """A graduation cap: a flat square board seen at an angle, a skull cap below it and a tassel."""
+    board = Polygon([-w / 2, 0, 0], [0, w * 0.22, 0], [w / 2, 0, 0], [0, -w * 0.22, 0], stroke_color="#9AA3B2", stroke_width=1.5,
+                    fill_color=color, fill_opacity=1)
+    cap = Polygon([-w * 0.3, -w * 0.08, 0], [w * 0.3, -w * 0.08, 0], [w * 0.27, -w * 0.38, 0], [-w * 0.27, -w * 0.38, 0],
+                  stroke_color="#9AA3B2", stroke_width=1.5, fill_color=color, fill_opacity=1)
+    button = Dot([0, 0, 0], radius=w * 0.03, color=tassel)
+    cord = Line([0, 0, 0], [w * 0.38, -w * 0.06, 0], stroke_color=tassel, stroke_width=3)
+    hang = Line([w * 0.38, -w * 0.06, 0], [w * 0.38, -w * 0.42, 0], stroke_color=tassel, stroke_width=3)
+    fringe = Rectangle(width=w * 0.06, height=w * 0.12, stroke_width=0, fill_color=tassel, fill_opacity=1).move_to([w * 0.38, -w * 0.46, 0])
+    return VGroup(cap, board, cord, hang, fringe, button)
+
+
+def diploma(w: float = 2.0, color: str = "#F5EBD0", ribbon: str = "#E8554E") -> VGroup:
+    """A rolled diploma tied with a ribbon."""
+    h = w * 0.22
+    roll = RoundedRectangle(width=w, height=h, corner_radius=h / 2, stroke_color="#C9B98F", stroke_width=1.5, fill_color=color,
+                            fill_opacity=1)
+    end = Ellipse(width=h * 0.6, height=h, stroke_color="#C9B98F", stroke_width=1.5, fill_color="#E8DDB8", fill_opacity=1).move_to(
+        roll.get_right() + LEFT * h * 0.3)
+    band = Rectangle(width=w * 0.07, height=h * 1.05, stroke_width=0, fill_color=ribbon, fill_opacity=1)
+    tails = VGroup(Polygon([0, -h * 0.5, 0], [-w * 0.08, -h * 1.4, 0], [-w * 0.02, -h * 1.3, 0], stroke_width=0, fill_color=ribbon, fill_opacity=1),
+                   Polygon([0, -h * 0.5, 0], [w * 0.08, -h * 1.4, 0], [w * 0.02, -h * 1.3, 0], stroke_width=0, fill_color=ribbon, fill_opacity=1))
+    return VGroup(roll, end, band, tails)
+
+
+def schoolhouse(w: float = 2.4, color: str = "#E8554E", trim: str = "#F5F5F5") -> VGroup:
+    """A school: a building with a pediment, a bell tower, windows and a door."""
+    h = w * 0.5
+    body = Rectangle(width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=0.9)
+    roof = Polygon(body.get_corner(UL) + LEFT * 0.05, body.get_corner(UR) + RIGHT * 0.05, body.get_top() + UP * h * 0.45,
+                   stroke_width=0, fill_color="#8A3A36", fill_opacity=1)
+    tower = Rectangle(width=w * 0.16, height=h * 0.4, stroke_width=0, fill_color=trim, fill_opacity=1).move_to(body.get_top() + UP * h * 0.55)
+    spire = Polygon(tower.get_corner(UL), tower.get_corner(UR), tower.get_top() + UP * h * 0.3, stroke_width=0, fill_color="#8A3A36",
+                    fill_opacity=1)
+    bell = Circle(radius=w * 0.035, stroke_width=0, fill_color="#F6C453", fill_opacity=1).move_to(tower.get_center())
+    wins = VGroup(*[Rectangle(width=w * 0.12, height=h * 0.32, stroke_color=trim, stroke_width=2, fill_color="#7EC8F5",
+                              fill_opacity=0.8).move_to(body.get_center() + np.array([x * w, h * 0.05, 0])) for x in (-0.36, -0.2, 0.2, 0.36)])
+    door = Rectangle(width=w * 0.14, height=h * 0.5, stroke_color=trim, stroke_width=2, fill_color="#5C3A21", fill_opacity=1).move_to(
+        body.get_bottom() + UP * h * 0.25)
+    return VGroup(roof, tower, spire, bell, body, wins, door)
+
+
+def chalkboard(w: float = 2.6, text: str = "", color: str = "#2F4A3A") -> VGroup:
+    """A chalkboard in a wooden frame, with optional chalk text and a tray."""
+    h = w * 0.55
+    frame = Rectangle(width=w + 0.12, height=h + 0.12, stroke_width=0, fill_color="#8A6E52", fill_opacity=1)
+    board = Rectangle(width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=1)
+    tray = Rectangle(width=w * 0.9, height=0.06, stroke_width=0, fill_color="#8A6E52", fill_opacity=1).next_to(frame, DOWN, buff=0)
+    g = VGroup(frame, board, tray)
+    if text:
+        t = tx(text, max(10, int(w * 7)), "#E8EAED")
+        if t.width > w * 0.85:
+            t.scale_to_fit_width(w * 0.85)
+        g.add(t.move_to(board.get_center()))
+    else:
+        g.add(VGroup(*[Line([-w * 0.35, y, 0], [w * (0.1 + 0.2 * (i % 2)), y, 0], stroke_color="#E8EAED", stroke_width=2,
+                            stroke_opacity=0.7) for i, y in enumerate((h * 0.25, h * 0.05, -h * 0.15))]))
+    return g

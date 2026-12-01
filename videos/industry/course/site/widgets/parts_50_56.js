@@ -169,4 +169,79 @@
       note: "As in the film, with these defaults the first premium is about $7,750 and the market settles a little above $12,000 with about a third of the town insured; a $3,000 subsidy holds about three-quarters. The widget uses 2,000 evenly spaced people rather than the film's random 20,000, so its numbers differ slightly; the gold line is the premium scaled to fit (100 = $15,000). Every input is an assumption of the Works.",
     });
   };
+
+  // Part 52: the Works' college (explainer/industry/works/university.py): a list price, need aid and merit aid.
+  W.tuitionaid = function (el) {
+    function ninv(p) { // Acklam's inverse normal
+      var a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.383577518672690e2, -3.066479806614716e1, 2.506628277459239],
+          b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1],
+          c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+          d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416], q, r;
+      if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+      if (p > 1 - 0.02425) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+      q = p - 0.5; r = q * q;
+      return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    }
+    // 3,000 evenly spaced applicants (the film draws 6,000 at random); every result is scaled to a class of the chosen size
+    var N = 3000, MED = 90000, SIG = 0.75, V0 = 32000, LIFT = 0.30, POW = 0.55, COST = 38000, POOR = 60000, z = [], y = [], w = [], i;
+    for (i = 0; i < N; i++) {
+      z.push(ninv((i + 0.5) / N));
+      y.push(MED * Math.exp(SIG * ninv((((i * 7919) % N) + 0.5) / N)));
+      w.push(V0 * Math.exp(LIFT * z[i]) * Math.pow(y[i] / MED, POW));
+    }
+    function admit(L, need, merit, efc, places) {
+      var seats = Math.round(places * N / 6000), net = [], will = [], k;
+      for (k = 0; k < N; k++) {
+        var p = L - need * Math.max(0, L - efc * y[k]) - merit * Math.max(0, z[k]);
+        net.push(Math.max(0, p));
+        if (w[k] >= net[k]) will.push(k);
+      }
+      will.sort(function (a, b) { return z[b] - z[a]; });
+      var ch = will.slice(0, seats), n = ch.length, rev = 0, ab = 0, poor = 0, full = 0;
+      ch.forEach(function (j) { rev += net[j]; ab += z[j]; if (y[j] < POOR) poor++; if (net[j] >= L - 1) full++; });
+      var scale = 6000 / N;
+      return { n: n * scale, rev: rev * scale, ability: n ? ab / n : 0, poor: n ? poor / n : 0, full: n ? full / n : 0,
+               disc: n && L ? 1 - rev / (n * L) : 0, willing: will.length * scale, chosen: ch, net: net, surplus: (rev - n * COST) * scale };
+    }
+    function usd(x) { return "$" + Math.round(x).toLocaleString("en-US"); }
+    QB.widget(el, {
+      title: "Price a class: one price for everyone, or a list price and aid",
+      sub: "Six thousand applicants differ in ability and family income; what a year at your college is worth to each rises with both. Set the list price, switch on need-based aid (which brings each family's price down to a share of its income) and add merit aid for ability. You fill your places with the ablest of those willing to pay.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "list", label: "List price ($ a year)", min: 20000, max: 90000, step: 2500, value: 70000, fmt: function (x) { return usd(x); } },
+        { k: "need", label: "Need-based aid", min: 0, max: 1, step: 1, value: 1, fmt: function (x) { return x > 0.5 ? "on" : "off"; } },
+        { k: "merit", label: "Merit aid ($ per s.d. of ability)", min: 0, max: 12000, step: 500, value: 0, fmt: function (x) { return usd(x); } },
+        { k: "efc", label: "Families are expected to pay (share of income)", min: 0.2, max: 0.6, step: 0.05, value: 0.5, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "places", label: "Places in the class", min: 500, max: 2000, step: 100, value: 1000, fmt: function (x) { return x.toFixed(0); } },
+      ],
+      draw: function (g, v, s) {
+        var r = admit(v.list, v.need, v.merit, v.efc, v.places), fx = [], fy = [];
+        for (var p = 15000; p <= 60000; p += 2500) { var f = admit(p, 0, 0, v.efc, v.places); fx.push(f.ability); fy.push(f.rev / 1e6); }
+        var a = g[0].axes({ x: [0.6, 1.6], y: [0, 100], title: "Revenue ($m) against the class's ability: one price for all (grey), yours (gold)",
+                            xfmt: function (x) { return x.toFixed(1) + " s.d."; }, yfmt: function (y) { return "$" + y.toFixed(0) + "m"; } });
+        a.line(fx, fy, { color: C.muted || "#8b98a9", width: 2.2 });
+        a.dots([r.ability], [r.rev / 1e6], { color: "#F6C453", r: 6 });
+        var xs = [], ys = [], cols = [];
+        r.chosen.forEach(function (j, k) { if (k % 2 === 0) { xs.push(Math.min(400, y[j] / 1000)); ys.push(r.net[j] / 1000); cols.push(y[j] < POOR ? "#7BD88F" : "#7EC8F5"); } });
+        var b = g[1].axes({ x: [0, 400], y: [0, 100], title: "Each admitted student: family income ($k) and the price they pay ($k)",
+                            xfmt: function (x) { return "$" + x.toFixed(0) + "k"; }, yfmt: function (y) { return "$" + y.toFixed(0) + "k"; } });
+        b.dots(xs, ys, { color: function (i) { return cols[i]; }, r: 2.2, alpha: 0.8 });
+        b.hline(v.list / 1000, { color: C.loss });
+        b.hline(COST / 1000, { color: "#F6C453" });
+        b.text(395, v.list / 1000, "list price", { align: "right", dy: -9, color: C.loss, bg: true });
+        b.text(395, COST / 1000, "cost a student", { align: "right", dy: 9, color: "#F6C453", bg: true });
+        s.r = r;
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["revenue from tuition", "$" + (r.rev / 1e6).toFixed(1) + "m (" + Math.round(r.n) + " students)"],
+                ["the class's average ability", r.ability.toFixed(2) + " s.d. above the applicants' mean"],
+                ["from families under $60,000", (100 * r.poor).toFixed(0) + "%"],
+                ["average discount; pay the full list", (100 * r.disc).toFixed(0) + "%; " + (100 * r.full).toFixed(0) + "%"],
+                ["tuition less the cost of teaching", (r.surplus < 0 ? "-$" : "$") + Math.abs(r.surplus / 1e6).toFixed(1) + "m"]];
+      },
+      note: "As in the film, a $70,000 list with need-based aid brings in about $40m with a strong class, about two-fifths of it from families under $60,000, at an average discount of about 44%; adding merit aid buys a slightly abler class for a few million dollars. The widget uses 3,000 evenly spaced applicants rather than the film's random 6,000, so its numbers differ slightly. Every input is an assumption of the Works.",
+    });
+  };
 })();

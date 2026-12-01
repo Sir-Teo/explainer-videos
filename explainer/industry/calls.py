@@ -888,6 +888,21 @@ CALLS = [
          rule="CMS National Health Expenditure Accounts for 2026 (expected December 2027), Table 22: uninsured; true if 30.0 "
               "million or more",
          due="2027-12", ours=True),
+    Call(52, "National Center for Education Statistics (William J. Hussar and Tabitha M. Bailey)", "2014-02",
+         "Total enrollment in degree-granting postsecondary institutions is projected to increase 14 percent, to 24 million, "
+         "from 2011 to 2022; the middle alternative projection for fall 2022 is 23,888,000.",
+         "NCES, Projections of Education Statistics to 2022 (NCES 2014-051, February 2014), text and Table 20",
+         outcome="NCES's Digest of Education Statistics 2024 (Table 303.10) counts 18,583,497 students in fall 2022, 5.3 million "
+                 "or 22% fewer than projected; enrolment had peaked at 21.0 million in 2010 and fell as jobs returned: wrong"),
+    Call(52, "Industry, Built", "2026-12-01",
+         "In the twelve months to December 2027, the consumer price index for tuition, other school fees and childcare will rise "
+         "more than the index for all items. Probability: 65%.",
+         "This series, Part 52, chapter 10; reasoning: it did in 17 of the 20 years to December from 2006 to 2025 and was just "
+         "ahead in the year to September 2026 (3.8% against 3.7%); against: it lost in 2021, 2022 and 2023, its lead has been "
+         "under a point since 2016, and falling enrolment and new federal loan limits may hold tuition back",
+         rule="BLS consumer price indexes for December 2026 and December 2027 (published January 2028), seasonally adjusted, US "
+              "city average: CUSR0000SEEB against CPIAUCSL; true if the first's twelve-month rise is the larger",
+         due="2028-01", ours=True),
 ]
 
 
