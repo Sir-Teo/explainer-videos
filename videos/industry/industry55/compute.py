@@ -31,7 +31,7 @@ from explainer.industry.works import league
 
 NAMES = {"MANU": ("Manchester United", "club"), "MSGS": ("MSG Sports (Knicks, Rangers)", "club"),
          "BATRA": ("Atlanta Braves Holdings", "club"), "TKO": ("TKO (UFC, WWE)", "league"),
-         "LMCA": ("Liberty Media (Formula 1)", "league"), "LYV": ("Live Nation", "live"), "SPHR": ("Sphere Entertainment", "live"),
+         "LMCA": ("Liberty Media (Formula 1, MotoGP)", "league"), "LYV": ("Live Nation", "live"), "SPHR": ("Sphere Entertainment", "live"),
          "MSGE": ("MSG Entertainment", "live"), "SEAT": ("Vivid Seats", "tickets"), "EB": ("Eventbrite", "tickets"),
          "DKNG": ("DraftKings", "betting"), "FLUT": ("Flutter (FanDuel)", "betting"), "CHDN": ("Churchill Downs", "betting"),
          "SRAD": ("Sportradar", "data"), "GENI": ("Genius Sports", "data")}
@@ -197,8 +197,10 @@ def results() -> dict:
         yy = ys[-1]
         rev = sec[tk][yy]["revenue"]
         cur = sec[tk][yy]["currency"]
+        if tk == "MANU":                                   # fiscal 2026 from the 20-F text, not yet in company facts
+            yy, rev = "2026-06", get("mu55.revenue") / 1000
         comp.append(dict(ticker=tk, name=nm, group=grp, fy=yy, revenue=rev, currency=cur, margin=m3(tk)))
-    R["landscape"] = dict(companies=comp, dkng=yearly("DKNG", 2019), flut=yearly("FLUT", 2019), chdn=yearly("CHDN", 2015),
+    R["landscape"] = dict(companies=comp, dkng=yearly("DKNG", 2020), flut=yearly("FLUT", 2022), chdn=yearly("CHDN", 2015),
                           murphy=int(get("law55.murphy")))
 
     # Called it?

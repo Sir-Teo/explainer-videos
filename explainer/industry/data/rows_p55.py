@@ -133,6 +133,7 @@ add(
     r("br55.baseball", 635.1, "US$ million", "total baseball revenue, 2025 (595.4 in 2024)", BR_S, BR, "FY2025"),
     r("br55.mixed", 97.4, "US$ million", "revenue of the mixed-use development beside the ballpark, 2025 (67.3 in 2024)", BR_S, BR, "FY2025"),
     r("br55.opcost", 497.0, "US$ million", "baseball operating costs (players, stadium operations), 2025", BR_S, BR, "FY2025"),
+    r("br55.salaries_down", 20.3, "US$ million", "the fall in major league player salaries in 2025 against 2024", BR_S, BR, "FY2025"),
     r("br55.oploss", -13.5, "US$ million", "Braves Holdings' operating loss, 2025 (39.7 in 2024)", BR_S, BR, "FY2025"),
     r("br55.park", 722, "US$ million", "total cost of Truist Park, opened in 2017, approximately", BR_S, BR, "2017"),
     r("br55.public", 392, "US$ million", "the part paid by Cobb County, the Cumberland Improvement District and the Authority", BR_S, BR, "2017"),

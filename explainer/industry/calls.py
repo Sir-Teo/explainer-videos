@@ -943,6 +943,24 @@ CALLS = [
          rule="Infosys Ltd, Form 20-F for the year to 31 March 2027 (expected June 2027): revenues in US dollars divided by total "
               "employees at 31 March 2027; true if above $61,346",
          due="2027-07", ours=True),
+    Call(55, "Minnesota Department of Revenue", "2012-05",
+         "The stadium law's new electronic pull-tabs and linked bingo will raise Minnesota's lawful gambling taxes by $35.2m in "
+         "fiscal 2013 and $57.9m a year in fiscal 2014 and 2015, on a base of $36.9m under the old law: a fiscal 2016 total of "
+         "$94.8m, which the law set as the target for lower tax rates.",
+         "Minnesota Department of Revenue, Analysis of H.F. 2958 Conference Committee Report (the Vikings' stadium), 10 May 2012",
+         outcome="Lawful gambling tax receipts were $37.0m in fiscal 2013 (of which $0.09m above the 2012 base, counted for the "
+                 "stadium), $43.7m in 2014, $49.5m in 2015 and $56.9m in 2016, 60% of the target, and had not reached $94.8m by "
+                 "2020 ($90.6m in 2019, $80.2m in 2020) (Minnesota House Fiscal Analysis, October 2021, from the Department of "
+                 "Revenue): wrong, by a wide margin"),
+    Call(55, "Industry, Built", "2026-12-01",
+         "From December 2026 to December 2027, the BLS consumer price index for admission to sporting events will rise more "
+         "than the index for all items. Probability: 55%.",
+         "This series, Part 55, chapter 10; reasoning: it did so in 17 of the 27 years from 1999 to 2025, and by four points in "
+         "2025, as media money and premium seating lift clubs' prices; against: in the twelve months to September 2026 it rose "
+         "2.5% against 3.7% for all items, and a weak economy hits discretionary spending first",
+         rule="BLS CPI-U, not seasonally adjusted, via FRED: CUUR0000SS62031 against CPIAUCNS, December 2027 over December 2026; "
+              "true if the first rises by more",
+         due="2028-01", ours=True),
 ]
 
 

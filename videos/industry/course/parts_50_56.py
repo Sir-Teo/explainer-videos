@@ -220,4 +220,46 @@ PARTS = [
               ("The Works' bid, delivery firm and agency", "explainer/industry/works/services.py"),
               ("The SEC, FRED, World Bank and BLS extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=55, level="U", widget="commissioner", prereq=(5, 39, 41),
+        question="Why are sports leagues allowed to run as cartels, and who pays for it?",
+        story="The part opens in Green Bay, where the NFL's only publicly owned club received $453.2m of national money in the "
+              "year to March 2026, and with the Sports Broadcasting Act of 1961, which exempts leagues' pooled sales of "
+              "television rights from the antitrust laws. The viewer runs the Works' thirty-club league as its commissioner: "
+              "sharing 40% of local revenue cuts the payroll by 40% and raises owners' profits but leaves the table's spread "
+              "at about 1.8 times luck's, while a cap and a floor bring it to 0.6 and a draft raises the number of different "
+              "champions in forty seasons from 6 to 10. Manchester United took in £677.6m in the year to June 2026, spent 76% of it on "
+              "wages and transfer amortization and lost £43.0m; the Premier League's domestic rights are worth £6.7bn over "
+              "four seasons; the Knicks and Rangers paid $109.6m of revenue sharing and $44.4m of luxury tax; Formula One paid "
+              "its teams $1.4bn, 36% of its revenue. Truist Park cost $722m, $392m of it public, while a survey of more than "
+              "130 studies finds very limited local effects. Live Nation earned 0.4% on $20.9bn of concerts but 29% on "
+              "ticketing and 58% on sponsorship. Called it? scores Minnesota's 2012 forecast of the Vikings' stadium "
+              "gambling taxes: $94.8m by fiscal 2016 against $56.9m received; the series gives 55% that sports tickets "
+              "outpace all prices in 2027.",
+        handoff="Act X begins with Part 56, the energy transition: the series reads oil, mining, electricity, chips and cars "
+                "as one system being rebuilt at once.",
+        outside="Part 5's moats, Part 39's media rights and Part 41's live music; Economics, Built's parts on cartels, "
+                "superstars and auctions; Statistics, Built on simulation.",
+        objectives={
+            "U": ["Explain why a league's product is made jointly by rivals and why that leads clubs to agree rules among themselves.",
+                  "Explain how revenue sharing, caps, luxury taxes, drafts and merit payments each move money and balance.",
+                  "Explain why open leagues with relegation push clubs to spend, and why closed leagues let owners keep profits."],
+            "M": ["Run the Works' league under each rule and measure balance by the Noll-Scully ratio, players' share and profits.",
+                  "Turn an economic-impact study's gross figure into net new spending, and price a stadium subsidy as an annuity.",
+                  "Read a promoter's segment results and find where the profit is made."],
+            "D": ["Score a stadium financing forecast against tax receipts, and make a dated, scorable forecast of ticket prices."],
+            "I": ["Read listed clubs' and leagues' owners' filings: revenue mixes, wage bills, transfer amortization and league taxes.",
+                  "Read the Sports Broadcasting Act, a collective agreement's payroll tax and a state fiscal note."],
+        },
+        results=[
+            ("A game's odds", r"P(i \text{ beats } j) = \frac{t_i}{t_i + t_j},\quad w_i = \frac{1}{N-1}\sum_{j \ne i} \frac{t_i}{t_i + t_j}"),
+            ("A club's revenue", r"R_i = (1 - s)\,m_i (2 w_i)^{\gamma} + \frac{s}{N}\sum_k m_k (2 w_k)^{\gamma} + T\Big(\frac{e}{N} + (1 - e)\frac{w_i}{\sum_k w_k}\Big)"),
+            ("The Noll-Scully ratio", r"\text{NS} = \frac{\operatorname{sd}(w)}{0.5/\sqrt{G}}"),
+            ("A stadium's net effect", r"\text{net} = g\,(1 - \ell)(1 - \lambda)\,k \quad\text{against}\quad \text{claim} = g\,k"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 55", "explainer/industry/data/rows_p55.py"),
+              ("The Works' league and stadium", "explainer/industry/works/league.py"),
+              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

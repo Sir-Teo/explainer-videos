@@ -362,4 +362,102 @@
       note: "As in the film, with four firms all adding 30% to estimates that are off by about 20%, you win a quarter of the contracts but keep under 3% on them, and more than a third of your wins lose money; a 40% markup earns the most per bid. The widget uses 4,000 contracts rather than the film's 20,000. Every input is an assumption of the Works.",
     });
   };
+  W.commissioner = function (el) {
+    // the Works' league (explainer/industry/works/league.py): thirty clubs, biggest market first
+    var M = [416.9, 335.4, 298.1, 273.6, 255.1, 240.2, 227.6, 216.7, 207.1, 198.3, 190.3, 182.9, 175.9, 169.3, 163.0, 157.0,
+             151.2, 145.5, 140.0, 134.5, 129.1, 123.6, 118.1, 112.5, 106.6, 100.4, 93.6, 85.9, 76.3, 61.4];
+    var N = M.length, TV = 100 * N, PULL = 0.8, OPS = 0.5, GAMES = 82, DROP = 3;
+    function dropChance(w) { var cut = (DROP + 0.5) / N; cut = 0.5 - (0.5 - cut) * 0.55; return 1 / (1 + Math.exp((w - cut) / 0.035)); }
+    function winp(t) { var w = []; for (var i = 0; i < N; i++) { var s = 0; for (var j = 0; j < N; j++) if (j !== i) s += t[i] / (t[i] + t[j]);
+      w.push(s / (N - 1)); } return w; }
+    function accounts(t, v) {
+      var w = winp(t), loc = [], tot = 0, out = { w: w, rev: [], pay: [], prof: [] };
+      for (var i = 0; i < N; i++) { loc.push(M[i] * Math.pow(2 * w[i], PULL)); tot += loc[i]; }
+      var eq = 1 - v.merit, sw = N / 2;
+      for (i = 0; i < N; i++) {
+        var rev = (1 - v.share) * loc[i] + v.share * tot / N + TV * (eq / N + (1 - eq) * w[i] / sw);
+        var risk = v.rel * dropChance(w[i]);
+        out.rev.push(rev); out.pay.push(t[i]); out.prof.push(rev - t[i] - risk - OPS * (M[i] + TV / N));
+      }
+      return out;
+    }
+    function solve(v) {
+      var cap = v.cap >= 300 ? 4000 : v.cap, lo = Math.max(v.floor, 1e-3), hi = Math.max(cap, lo * 1.0001), t = [], i, j, k;
+      for (i = 0; i < N; i++) t.push(Math.min(hi, Math.max(lo, PULL * M[i] / 2)));
+      for (var it = 0; it < 120; it++) {
+        var moved = 0;
+        for (i = 0; i < N; i++) {
+          // everything club i's profit needs, given the others' talent: S[j] = sum over k != i, j of t_j / (t_j + t_k)
+          var S = [], base = [];
+          for (j = 0; j < N; j++) { if (j === i) { S.push(0); continue; } var s = 0;
+            for (k = 0; k < N; k++) if (k !== j && k !== i) s += t[j] / (t[j] + t[k]); S.push(s); }
+          var prof = function (x) {
+            var wi = 0, tot = 0, wj;
+            for (j = 0; j < N; j++) { if (j === i) continue; wi += x / (x + t[j]); wj = (S[j] + t[j] / (t[j] + x)) / (N - 1);
+              tot += M[j] * Math.pow(2 * wj, PULL); }
+            wi /= (N - 1); var li = M[i] * Math.pow(2 * wi, PULL); tot += li;
+            var rev = (1 - v.share) * li + v.share * tot / N + TV * ((1 - v.merit) / N + v.merit * wi / (N / 2));
+            return rev - x - v.rel * dropChance(wi) - OPS * (M[i] + TV / N);
+          };
+          var a = lo, b = hi, g = 0.381966, c = a + g * (b - a), d = b - g * (b - a), fc = prof(c), fd = prof(d);
+          for (var q = 0; q < 60 && b - a > 1e-3; q++) {
+            if (fc > fd) { b = d; d = c; fd = fc; c = a + g * (b - a); fc = prof(c); } else { a = c; c = d; fc = fd; d = b - g * (b - a); fd = prof(d); }
+          }
+          var x = (a + b) / 2;
+          if (v.goal >= 0.5 && prof(hi) < 0 && prof(x) > 0) {          // spend until the money runs out
+            var u = x, h = hi; for (q = 0; q < 50; q++) { var mid = (u + h) / 2; if (prof(mid) >= 0) u = mid; else h = mid; } x = u;
+          } else if (v.goal >= 0.5 && prof(hi) >= 0) { x = hi; }
+          var nx = 0.5 * t[i] + 0.5 * x; moved = Math.max(moved, Math.abs(nx - t[i])); t[i] = nx;
+        }
+        if (moved < 1e-3) break;
+      }
+      return t;
+    }
+    function sd(a) { var m = 0; a.forEach(function (x) { m += x; }); m /= a.length; var s = 0; a.forEach(function (x) { s += (x - m) * (x - m); });
+      return Math.sqrt(s / a.length); }
+    var cache = {};
+    function run(v) {
+      var key = [v.share, v.merit, v.cap, v.floor, v.goal, v.rel].join("|");
+      if (!cache[key]) { var t = solve(v), a = accounts(t, v), rev = 0, pay = 0, prof = 0, losers = 0;
+        for (var i = 0; i < N; i++) { rev += a.rev[i]; pay += a.pay[i]; prof += a.prof[i]; if (a.prof[i] < -0.5) losers++; }
+        cache[key] = { a: a, ns: sd(a.w) / (0.5 / Math.sqrt(GAMES)), share: pay / rev, pay: pay, prof: prof, losers: losers }; }
+      return cache[key];
+    }
+    function m0(x) { return (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString("en-US", { maximumFractionDigits: 0 }) + "m"; }
+    QB.widget(el, {
+      title: "Be the commissioner of a thirty-club league",
+      sub: "Thirty clubs in markets from $61m to $417m a season (local revenue at a .500 record) share a $100m-a-club television deal. Each owner buys the talent that is best for it given what every other owner does. Choose the league's rules and watch the table, the players' pay and the owners' profits.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "share", label: "Share of local revenue pooled and split equally", min: 0, max: 0.6, step: 0.05, value: 0, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "merit", label: "Share of the TV money paid by winning percentage", min: 0, max: 1, step: 0.1, value: 0, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "cap", label: "Payroll cap ($300m means none)", min: 40, max: 300, step: 10, value: 300, fmt: function (x) { return x >= 300 ? "none" : "$" + x.toFixed(0) + "m"; } },
+        { k: "floor", label: "Payroll floor", min: 0, max: 120, step: 10, value: 0, fmt: function (x) { return "$" + x.toFixed(0) + "m"; } },
+        { k: "goal", label: "Owners spend every dollar to win (0 no, 1 yes)", min: 0, max: 1, step: 1, value: 0, fmt: function (x) { return x >= 0.5 ? "yes" : "no"; } },
+        { k: "rel", label: "Relegation: what a club in the bottom three loses", min: 0, max: 300, step: 25, value: 0, fmt: function (x) { return "$" + x.toFixed(0) + "m"; } },
+      ],
+      draw: function (g, v, s) {
+        if (v.floor > v.cap && v.cap < 300) v.floor = v.cap;
+        var r = run(v), xs = [];
+        for (var i = 0; i < N; i++) xs.push(i + 1);
+        var a = g[0].axes({ x: [0, N + 1], y: [0, 1], title: "Winning percentage, biggest market on the left",
+                            xfmt: function (x) { return x.toFixed(0); }, yfmt: function (y) { return y.toFixed(2); } });
+        a.hline(0.5);
+        a.bars(xs, r.a.w, 0.75, { color: function (i) { return i < 5 ? "#F2A65A" : i > 24 ? "#9FE0D0" : "#7EC8F5"; } });
+        var lo = Math.min.apply(null, r.a.prof.concat([0])), hi = Math.max.apply(null, r.a.prof.concat([10]));
+        var c = g[1].axes({ x: [0, N + 1], y: [lo * 1.1, hi * 1.1], title: "Each club's profit, $m a season (expected, after relegation risk)",
+                            xfmt: function (x) { return x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        c.hline(0);
+        c.bars(xs, r.a.prof, 0.75, { color: function (i) { return r.a.prof[i] < 0 ? "#E8554E" : "#7BD88F"; } });
+        s.r = r;
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["spread of records over pure luck's (Noll-Scully)", r.ns.toFixed(2)], ["players' pay, share of revenue", (100 * r.share).toFixed(0) + "%"],
+                ["the league's profit a season", m0(r.prof)], ["clubs expecting a loss", r.losers.toFixed(0) + " of 30"],
+                ["biggest and smallest club's profit", m0(r.a.prof[0]) + " and " + m0(r.a.prof[N - 1])]];
+      },
+      note: "As in the film: with no rules the records spread about 1.8 times as much as luck's; pooling 40% of local revenue leaves that almost unchanged while payrolls fall by two-fifths and profits rise; a $100m cap with a $70m floor brings it near 0.6; owners who spend to win pay players about half of revenue and make nothing, and relegation pushes the clubs near the bottom into losses. Every input is an assumption of the Works.",
+    });
+  };
 })();
