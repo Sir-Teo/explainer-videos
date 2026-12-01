@@ -2905,6 +2905,157 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+NCES_DIGEST = "https://nces.ed.gov/programs/digest/{d}/tables/xls/tabn{t}.xlsx"
+NCES_TABLES = {
+    # table: (digest edition, {section label (or None): {column index: series}})
+    "330.10": ("d24", {"All institutions": {1: "cost_all", 4: "tuition_all", 16: "tuition_all_real"},
+                       "Public institutions": {1: "cost_public", 4: "tuition_public", 5: "tuition_public4", 16: "tuition_public_real"},
+                       "Nonprofit": {1: "cost_nonprofit", 4: "tuition_nonprofit", 16: "tuition_nonprofit_real"},
+                       "For-profit": {1: "cost_forprofit", 4: "tuition_forprofit", 16: "tuition_forprofit_real"}}),
+    "303.10": ("d24", {None: {1: "enrol_total", 9: "enrol_public", 10: "enrol_private", 11: "enrol_nonprofit", 12: "enrol_forprofit"}}),
+    "317.10": ("d23", {"Including branch campuses": {1: "inst_total", 4: "inst_public", 7: "inst_private"}}),
+    "333.10": ("d23", {"All levels": {1: "pub_rev_total", 2: "pub_rev_tuition", 3: "pub_rev_fed_grants", 7: "pub_rev_hospital",
+                                      6: "pub_rev_auxiliary", 11: "pub_rev_state_approp", 13: "pub_rev_fed_nonop", 16: "pub_rev_gifts",
+                                      17: "pub_rev_investment"}}),
+    "333.40": ("d23", {"All levels": {1: "pnp_rev_total", 2: "pnp_rev_tuition", 3: "pnp_rev_federal", 5: "pnp_rev_gifts_grants",
+                                      8: "pnp_rev_investment", 10: "pnp_rev_auxiliary", 11: "pnp_rev_hospital"}}),
+    "334.10": ("d23", {"All levels": {1: "pub_exp_total", 2: "pub_exp_instruction", 4: "pub_exp_research", 7: "pub_exp_student",
+                                      8: "pub_exp_institutional", 9: "pub_exp_auxiliary", 10: "pub_exp_aid", 11: "pub_exp_hospital",
+                                      6: "pub_exp_academic", 5: "pub_exp_public_service"}}),
+    "334.30": ("d23", {"All levels": {1: "pnp_exp_total", 2: "pnp_exp_instruction", 3: "pnp_exp_research", 6: "pnp_exp_student",
+                                      7: "pnp_exp_institutional", 8: "pnp_exp_auxiliary", 9: "pnp_exp_aid", 10: "pnp_exp_hospital",
+                                      5: "pnp_exp_academic", 4: "pnp_exp_public_service"}}),
+    "331.20": ("d24", {"All institutions": {3: "aid_any_all", 6: "aid_inst_share_all", 10: "aid_inst_avg_all", 7: "aid_loan_share_all",
+                                            11: "aid_loan_avg_all"},
+                       "Public": {6: "aid_inst_share_public", 10: "aid_inst_avg_public"},
+                       "Private nonprofit": {6: "aid_inst_share_nonprofit", 10: "aid_inst_avg_nonprofit", 7: "aid_loan_share_nonprofit",
+                                             11: "aid_loan_avg_nonprofit"},
+                       "Private for-profit": {6: "aid_inst_share_forprofit", 10: "aid_inst_avg_forprofit", 7: "aid_loan_share_forprofit",
+                                              11: "aid_loan_avg_forprofit"}}),
+    "236.10": ("d23", {None: {1: "k12_exp_total", 2: "k12_exp_current", 3: "k12_exp_instruction"}}),
+    "203.10": ("d24", {None: {1: "k12_enrol_total"}}),
+}
+
+
+def _nces_year(label):
+    """'2023-24' -> 2024, '1999-2000' -> 2000, '2023' -> 2023 (footnote marks removed); None if not a year."""
+    import re
+    m = re.match(r"\s*(\d{4})(?:-(\d{2,4}))?", str(label).replace("\n", " "))
+    if not m:
+        return None
+    a, b = m.group(1), m.group(2)
+    return int(a) + 1 if b else int(a)
+
+
+def _nces_num(v):
+    """A cell as a number: numbers as they are, text such as '$1,248' parsed; None otherwise."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        t = v.replace("$", "").replace(",", "").strip()
+        try:
+            return float(t)
+        except ValueError:
+            return None
+    return None
+
+
+def nces_edu():
+    """Tables of the Digest of Education Statistics (NCES, 2023 and 2024 editions): average undergraduate tuition and fees
+    (and with room and board) by control, current and constant 2023-24 dollars (330.10); fall enrolment in degree-granting
+    institutions by control (303.10); the number of degree-granting institutions (317.10, including branch campuses);
+    revenue and expenditure of public and private nonprofit institutions by source and function (333.10, 333.40, 334.10,
+    334.30; US$ thousand); public elementary and secondary expenditure (236.10, US$ thousand) and enrolment (203.10,
+    thousands).  Academic years are keyed by the year they end (2023-24 is 2024); fall enrolment by the fall."""
+    import openpyxl
+    out = []
+    urls = []
+    for t, (d, spec) in NCES_TABLES.items():
+        url = NCES_DIGEST.format(d=d, t=t)
+        urls.append(url)
+        ws = openpyxl.load_workbook(io.BytesIO(_get(url)), read_only=True, data_only=True).active
+        section = None
+        done = set()
+        for row in ws.iter_rows(values_only=True):
+            if not row or row[0] is None:
+                continue
+            lab = " ".join(str(row[0]).replace("\xa0", " ").split())
+            if any(k in lab for k in ("Percentage distribution", "Percent distribution", "Average annual", "Annual percent")):
+                section = "__stop__"
+                continue
+            nums = [v for v in row[1:] if _nces_num(v) is not None]
+            y = _nces_year(lab)
+            if None not in spec and not nums and y is None:
+                section = lab if lab in spec else "__other__"
+                continue
+            key = None if None in spec else section
+            if y is None or section == "__stop__" or key not in spec:
+                continue
+            for col, name in spec[key].items():
+                v = _nces_num(row[col]) if col < len(row) else None
+                if v is not None and (name, y) not in done:
+                    done.add((name, y))
+                    out.append([name, y, v])
+    return _write("nces_edu", ["series", "year", "value"], out, urls + ["NCES, Digest of Education Statistics"])
+
+
+EDU_COMPANIES = [(1434588, "LOPE", "USD"), (730464, "ATGE", "USD"), (1013934, "STRA", "USD"), (1046568, "PRDO", "USD"),
+                 (1201792, "APEI", "USD"), (912766, "LAUR", "USD"), (1261654, "UTI", "USD"), (1651562, "COUR", "USD"),
+                 (1562088, "DUOL", "USD"), (1364954, "CHGG", "USD"), (1157408, "LRN", "USD"), (1437578, "BFAM", "USD"),
+                 (104889, "GHC", "USD"), (1951070, "MH", "USD"), (1372920, "EDU", "USD"), (1499620, "TAL", "USD"),
+                 (1258602, "NNI", "USD"), (1032033, "SLM", "USD"), (1593538, "NAVI", "USD")]
+EDU_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax")],
+             "opinc": [("us-gaap", "OperatingIncomeLoss")],
+             "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                        ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments")],
+             "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss")]}
+
+
+def sec_edu():
+    """Annual figures of listed education companies from their Forms 10-K and 20-F (SEC company facts): university and
+    college operators (Grand Canyon, Adtalem, Strategic Education, Perdoceo, American Public Education, Laureate,
+    Universal Technical Institute), online learning (Coursera, Duolingo, Chegg), schools and childcare (Stride, Bright
+    Horizons), Graham Holdings (Kaplan), McGraw Hill, China's tutoring companies (New Oriental and TAL, fiscal years
+    ending May and February) and student lenders and servicers (Nelnet, Sallie Mae, Navient): revenue, operating
+    income where tagged, pre-tax income and profit."""
+    return _write("sec_edu", ["ticker", "year_end", "currency"] + list(EDU_ITEMS), _sec_table(EDU_COMPANIES, EDU_ITEMS),
+                  [_sec_source(EDU_ITEMS)])
+
+
+FRED_EDU = {"CUSR0000SEEB": "CPI: tuition, other school fees, and childcare (index, monthly, SA; BLS)",
+            "CPIAUCSL": "CPI: all items (index 1982-84 = 100, monthly, SA; BLS)",
+            "SLOAS": "Student loans owned and securitized (US$ million, quarterly, NSA; Federal Reserve G.19)",
+            "CES6561000001": "All employees: educational services, private (thousands, monthly, SA; BLS)",
+            "CES9093161101": "All employees: local government education (thousands, monthly, SA; BLS)",
+            "CES9092161101": "All employees: state government education (thousands, monthly, SA; BLS)"}
+
+
+def fred_edu():
+    return _fred_write("fred_edu", FRED_EDU)
+
+
+WB_EDU = {"SE.XPD.TOTL.GD.ZS": "government expenditure on education (% of GDP)",
+          "SE.TER.ENRR": "school enrolment, tertiary (% gross)",
+          "SE.XPD.TERT.PC.ZS": "government expenditure per tertiary student (% of GDP per capita)"}
+WB_EDU_COUNTRIES = "USA;GBR;DEU;FRA;JPN;CAN;AUS;KOR;CHN;IND;BRA;MEX;FIN;NLD;SWE;ITA;ESP;WLD"
+
+
+def wb_edu():
+    """Government spending on education, tertiary enrolment and spending per tertiary student for seventeen countries and
+    the world, 2000-2024 (UNESCO Institute for Statistics via the World Bank's World Development Indicators)."""
+    out = []
+    for code, name in WB_EDU.items():
+        url = (f"https://api.worldbank.org/v2/country/{WB_EDU_COUNTRIES}/indicator/{code}?format=json"
+               "&date=2000:2025&per_page=2000")
+        for x in json.loads(_get(url))[1]:
+            if x["value"] is not None:
+                out.append([code, name, x["countryiso3code"] or x["country"]["id"], x["country"]["value"], int(x["date"]),
+                            round(x["value"], 3)])
+    out.sort()
+    return _write("wb_edu", ["indicator", "name", "iso3", "country", "year", "value"], out,
+                  ["https://api.worldbank.org (World Development Indicators: " + ", ".join(WB_EDU) + ")"])
+
+
 NHE_DRUGS = ["drugs_total", "drugs_oop", "drugs_insurance", "drugs_private", "drugs_medicare", "drugs_medicaid", "drugs_other_ins",
              "drugs_other_3p"]
 NHE_PHI = {"Health Consumption Expenditures": "phi_total", "Personal Health Care": "phi_benefits", "Hospital": "phi_hospital",
@@ -3579,7 +3730,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
