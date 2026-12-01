@@ -3000,6 +3000,128 @@ def bls_oes():
     return _write("bls_oes", ["occ", "name", "year", "employment", "median_wage", "mean_wage", "pct10_wage", "pct90_wage"], out, urls)
 
 
+OUT_COMPANIES = [(1067491, "INFY", "USD"), (1123799, "WIT", "INR"), (1058290, "CTSH", "USD"), (1352010, "EPAM", "USD"),
+                 (1867072, "KD", "USD"), (1688568, "DXC", "USD"), (1398659, "G", "USD"), (1297989, "EXLS", "USD"),
+                 (1356570, "WNS", "USD"), (1803599, "CNXC", "USD"), (1013880, "TTEC", "USD"), (1829864, "TASK", "USD"),
+                 (315213, "RHI", "USD"), (871763, "MAN", "USD"), (55135, "KELYA", "USD"), (930420, "KFRC", "USD"),
+                 (768899, "TBI", "USD"), (890564, "EFOR", "USD"), (1000753, "NSP", "USD"), (1584509, "ARMK", "USD"),
+                 (771497, "ABM", "USD"), (1543151, "UBER", "USD"), (1792789, "DASH", "USD"), (1627475, "UPWK", "USD"),
+                 (1762301, "FVRR", "USD")]
+OUT_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                         ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"), ("ifrs-full", "Revenue"),
+                         ("ifrs-full", "RevenueFromContractsWithCustomers")],
+             "gross": [("us-gaap", "GrossProfit"), ("ifrs-full", "GrossProfit")],
+             "opinc": [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOperatingActivities")],
+             "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                        ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"),
+                        ("ifrs-full", "ProfitLossBeforeTax")],
+             "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss"), ("ifrs-full", "ProfitLossAttributableToOwnersOfParent"),
+                        ("ifrs-full", "ProfitLoss")]}
+
+
+def sec_out():
+    """Annual figures of outsourcing, staffing, facilities and labour-platform companies from their Forms 10-K and 20-F (SEC
+    company facts): IT services (Infosys, Wipro in rupees, Cognizant, EPAM, Kyndryl, DXC), business process outsourcing
+    (Genpact, EXL, WNS, Concentrix, TTEC, TaskUs), staffing (Robert Half, ManpowerGroup, Kelly, Kforce, TrueBlue, Everforth,
+    formerly ASGN) and a professional employer organization (Insperity), facilities and food services (Aramark, ABM) and
+    labour platforms (Uber, DoorDash, Upwork, Fiverr): revenue, gross profit where tagged, operating income, pre-tax income
+    and profit, in billions of the reporting currency."""
+    return _write("sec_out", ["ticker", "year_end", "currency"] + list(OUT_ITEMS), _sec_table(OUT_COMPANIES, OUT_ITEMS),
+                  [_sec_source(OUT_ITEMS)])
+
+
+FRED_OUT = {"TEMPHELPS": "All employees: temporary help services (thousands, monthly, SA; BLS)",
+            "CES6056130001": "All employees: employment services (thousands, monthly, SA; BLS)",
+            "CES6056140001": "All employees: business support services, including call centres (thousands, SA; BLS)",
+            "CES6056170001": "All employees: services to buildings and dwellings (thousands, SA; BLS)",
+            "PAYEMS": "All employees: total nonfarm (thousands, monthly, SA; BLS)",
+            "USREC": "NBER-based recession indicator (1 = recession month)",
+            "EXINUS": "Indian rupees to one US dollar (monthly average; Federal Reserve H.10)"}
+
+
+def fred_out():
+    return _fred_write("fred_out", FRED_OUT)
+
+
+WB_OUT = {"BX.GSR.CCIS.CD": "ICT service exports (BoP, current US$)",
+          "BX.GSR.NFSV.CD": "service exports (BoP, current US$)",
+          "NY.GDP.PCAP.CD": "GDP per person (current US$)"}
+WB_OUT_COUNTRIES = "IND;PHL;IRL;ISR;POL;CHN;USA;GBR;DEU;ROU;VNM;MEX;BRA;EGY;UKR;CRI;LKA;BGD;WLD"
+
+
+def wb_out():
+    """ICT service exports, all service exports and GDP per person for countries that sell services across borders, 2000-2025
+    (World Bank, World Development Indicators, from IMF balance-of-payments statistics)."""
+    out = []
+    for code, name in WB_OUT.items():
+        url = (f"https://api.worldbank.org/v2/country/{WB_OUT_COUNTRIES}/indicator/{code}?format=json"
+               "&date=2000:2025&per_page=3000")
+        for x in json.loads(_get(url))[1]:
+            if x["value"] is not None:
+                out.append([code, name, x["countryiso3code"] or x["country"]["id"], x["country"]["value"], int(x["date"]),
+                            round(x["value"], 3)])
+    out.sort()
+    return _write("wb_out", ["indicator", "name", "iso3", "country", "year", "value"], out,
+                  ["https://api.worldbank.org (World Development Indicators: " + ", ".join(WB_OUT) + ")"])
+
+
+OFFSHORE_OCCS = {  # Blinder's occupation (2000 SOC, used in May 2004) -> the 2018 SOC codes used in May 2025
+    "computer programmers": (["15-1021"], ["15-1251"]),
+    "data entry keyers": (["43-9021"], ["43-9021"]),
+    "medical transcriptionists": (["31-9094"], ["31-9094"]),
+    "telemarketers": (["41-9041"], ["41-9041"]),
+    "computer systems analysts": (["15-1051"], ["15-1211"]),
+    "customer service representatives": (["43-4051"], ["43-4051"]),
+    "computer support specialists": (["15-1041"], ["15-1231", "15-1232"]),
+    "billing and posting clerks": (["43-3021"], ["43-3021"]),
+    "bookkeeping, accounting and auditing clerks": (["43-3031"], ["43-3031"]),
+    "software developers and testers": (["15-1031", "15-1032"], ["15-1252", "15-1253"]),
+    "accountants and auditors": (["13-2011"], ["13-2011"]),
+    "welders, cutters, solderers and brazers": (["51-4121"], ["51-4121"]),
+    "bill and account collectors": (["43-3011"], ["43-3011"]),
+    "machinists": (["51-4041"], ["51-4041"]),
+    "all occupations": (["00-0000"], ["00-0000"])}
+
+
+def bls_offshore():
+    """US employment in the occupations Alan Blinder ranked most offshorable in 2007, May 2004 against May 2025 (BLS
+    Occupational Employment and Wage Statistics, national, all industries), with 2000 SOC codes mapped to their 2018
+    successors, with the May 2025 median annual wage of the first 2018 code (computer programmers 15-1021 to 15-1251, systems analysts 15-1051 to 15-1211, support specialists 15-1041 to
+    15-1231 and 15-1232, software engineers 15-1031 and 15-1032 to software developers and testers 15-1252 and 15-1253)."""
+    import openpyxl
+    import xlrd
+
+    def table(y):
+        z = zipfile.ZipFile(io.BytesIO(_get(f"https://www.bls.gov/oes/special-requests/oesm{y % 100:02d}nat.zip")))
+        name = [n for n in z.namelist() if "national" in n.lower() and n.lower().endswith((".xls", ".xlsx"))][0]
+        if name.lower().endswith(".xlsx"):
+            rows = list(openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).active.iter_rows(values_only=True))
+        else:
+            sh = xlrd.open_workbook(file_contents=z.read(name)).sheet_by_index(0)
+            rows = [sh.row_values(i) for i in range(sh.nrows)]
+        ix = {str(h).strip().upper(): i for i, h in enumerate(rows[0])}
+        grp = ix.get("O_GROUP", ix.get("OCC_GROUP", ix.get("GROUP")))
+        emp, med = {}, {}
+        for r in rows[1:]:
+            code = str(r[ix["OCC_CODE"]]).strip()
+            if grp is not None and str(r[grp]).strip().lower() not in ("total", "detailed", "", "none"):
+                continue
+            try:
+                emp.setdefault(code, float(str(r[ix["TOT_EMP"]]).replace(",", "")))
+                med.setdefault(code, float(str(r[ix["A_MEDIAN"]]).replace(",", "")))
+            except (ValueError, KeyError):
+                pass
+        return emp, med
+    (e04, _), (e25, m25) = table(2004), table(2025)
+    out = []
+    for name, (c04, c25) in OFFSHORE_OCCS.items():
+        out.append([name, ";".join(c04), ";".join(c25), sum(e04.get(c, 0) for c in c04), sum(e25.get(c, 0) for c in c25),
+                    m25.get(c25[0])])
+    return _write("bls_offshore", ["occupation", "soc_2004", "soc_2025", "employment_2004", "employment_2025",
+                                   "median_wage_2025"], out,
+                  ["https://www.bls.gov/oes/special-requests/oesm04nat.zip", "https://www.bls.gov/oes/special-requests/oesm25nat.zip"])
+
+
 AUDIT_GROUPS = (("deloitte", "Deloitte"), ("pricewaterhouse", "PwC"), ("ernst & young", "EY"), ("ernst &young", "EY"),
                 ("kpmg", "KPMG"), ("bdo", "BDO"), ("grant thornton", "Grant Thornton"), ("rsm", "RSM"), ("crowe", "Crowe"),
                 ("forvis", "Forvis Mazars"), ("mazars", "Forvis Mazars"), ("marcum", "Marcum"), ("baker tilly", "Baker Tilly"),
@@ -3877,7 +3999,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

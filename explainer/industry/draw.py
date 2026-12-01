@@ -4025,3 +4025,52 @@ def calculator(w: float = 1.6, color: str = "#2E3645", keys: str = "#9AA3B2", sc
                                      fill_color=("#F2A65A" if c == 3 else keys), fill_opacity=1).move_to(
         [(-0.3 + 0.2 * c) * w, (0.05 - 0.15 * rr) * h, 0]) for rr in range(4) for c in range(4)])
     return VGroup(body, disp, grid)
+
+
+def headset(w: float = 1.6, color: str = "#2E3645", pad: str = "#7EC8F5") -> VGroup:
+    """A call-centre headset: a headband arc, two ear pads and a boom microphone."""
+    r = w / 2
+    band = Arc(radius=r, start_angle=0, angle=PI, stroke_color=color, stroke_width=w * 8)
+    pads = VGroup(*[RoundedRectangle(width=w * 0.18, height=w * 0.36, corner_radius=w * 0.06, stroke_color=color, stroke_width=2,
+                                     fill_color=pad, fill_opacity=1).move_to([x * r, -w * 0.08, 0]) for x in (-1, 1)])
+    boom = CubicBezier(np.array([-r, -w * 0.2, 0]), np.array([-r, -w * 0.55, 0]), np.array([-w * 0.25, -w * 0.62, 0]),
+                       np.array([0, -w * 0.55, 0]), stroke_color=color, stroke_width=w * 3)
+    mic = Ellipse(width=w * 0.16, height=w * 0.1, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0.02, -w * 0.55, 0])
+    return VGroup(band, boom, pads, mic)
+
+
+def passport(w: float = 1.2, color: str = "#1F3A5F", gold: str = "#D9B26A") -> VGroup:
+    """A passport: a booklet with an emblem and a title band."""
+    h = w * 1.4
+    cover = RoundedRectangle(width=w, height=h, corner_radius=w * 0.06, stroke_color="#0E1E33", stroke_width=1.5, fill_color=color,
+                             fill_opacity=1)
+    emblem = Circle(radius=w * 0.18, stroke_color=gold, stroke_width=2.5, fill_opacity=0).move_to([0, h * 0.05, 0])
+    star = Dot([0, h * 0.05, 0], radius=w * 0.05, color=gold)
+    bands = VGroup(*[Rectangle(width=w * 0.6, height=h * 0.035, stroke_width=0, fill_color=gold, fill_opacity=1).move_to([0, y, 0])
+                     for y in (h * 0.32, -h * 0.28)])
+    return VGroup(cover, emblem, star, bands)
+
+
+def satellite_dish(w: float = 1.8, color: str = "#C9D3E0") -> VGroup:
+    """A satellite dish on a stand, aimed up and to the right, with a feed arm."""
+    dish = Arc(radius=w * 0.45, start_angle=PI * 0.9, angle=PI * 0.75, stroke_color=color, stroke_width=4, fill_color=color,
+               fill_opacity=0.35).rotate(-PI / 4)
+    feed_base = dish.get_center()
+    arm = Line(feed_base, feed_base + np.array([w * 0.3, w * 0.3, 0]), stroke_color=color, stroke_width=3)
+    feed = Dot(feed_base + np.array([w * 0.3, w * 0.3, 0]), radius=w * 0.04, color="#F6C453")
+    post = Line(feed_base + DOWN * w * 0.05, feed_base + DOWN * w * 0.55, stroke_color=color, stroke_width=5)
+    base = Rectangle(width=w * 0.4, height=w * 0.06, stroke_width=0, fill_color=color, fill_opacity=1).next_to(post, DOWN, buff=0)
+    return VGroup(post, base, dish, arm, feed)
+
+
+def mop_bucket(w: float = 1.6, bucket: str = "#F6C453", handle: str = "#9AA3B2") -> VGroup:
+    """A cleaner's mop standing in a wheeled bucket."""
+    b = Polygon([-w * 0.32, 0, 0], [w * 0.32, 0, 0], [w * 0.26, -w * 0.4, 0], [-w * 0.26, -w * 0.4, 0], stroke_width=0,
+                fill_color=bucket, fill_opacity=1)
+    rim = Rectangle(width=w * 0.7, height=w * 0.05, stroke_width=0, fill_color="#C9A23C", fill_opacity=1).move_to([0, 0, 0])
+    wheels = VGroup(*[Circle(radius=w * 0.05, stroke_width=0, fill_color="#2E3645", fill_opacity=1).move_to([x * w, -w * 0.45, 0])
+                      for x in (-0.2, 0.2)])
+    stick = Line([w * 0.05, -w * 0.1, 0], [w * 0.3, w * 0.75, 0], stroke_color=handle, stroke_width=5)
+    head_ = VGroup(*[Line([w * 0.05, -w * 0.1, 0], [w * (0.05 + dx), -w * 0.28, 0], stroke_color="#E8EAED", stroke_width=3)
+                     for dx in (-0.08, -0.04, 0, 0.04, 0.08)])
+    return VGroup(stick, head_, b, rim, wheels)
