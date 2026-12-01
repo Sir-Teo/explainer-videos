@@ -2905,6 +2905,104 @@ def fred_soft():
     return _fred_write("fred_soft", FRED_SOFT)
 
 
+NHE_DRUGS = ["drugs_total", "drugs_oop", "drugs_insurance", "drugs_private", "drugs_medicare", "drugs_medicaid", "drugs_other_ins",
+             "drugs_other_3p"]
+NHE_PHI = {"Health Consumption Expenditures": "phi_total", "Personal Health Care": "phi_benefits", "Hospital": "phi_hospital",
+           "Physician and Clinical Services": "phi_physician", "Prescription Drugs": "phi_drugs",
+           "Non-Medical Insurance Expenditures": "phi_nonmedical"}
+NHE_ENROL = ["enr_private", "enr_direct", "enr_other_direct", "enr_marketplace", "enr_medigap", "enr_employer", "enr_medicare",
+             "enr_medicaid", "enr_chip", "enr_other_public", "enr_uninsured"]
+
+
+def cms_ins():
+    """Health insurance in the National Health Expenditure Accounts (CMS Office of the Actuary, 1960-2024, released
+    December 2025): retail prescription drug spending by source of funds (Table 16; US$ billion), private health
+    insurance's benefits by type and its non-medical expenditures (administration and profit; Table 20; US$ billion), and
+    enrolment by type of coverage with the uninsured (Table 22; millions, 1987-2024)."""
+    import openpyxl
+    out = []
+    z = zipfile.ZipFile(io.BytesIO(_get(NHE_TABLES)))
+
+    def sheet(prefix):
+        name = next(n for n in z.namelist() if n.startswith(prefix))
+        return list(openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True).active.iter_rows(values_only=True))
+
+    for row in sheet("Table 16"):
+        if row and isinstance(row[1], str) and "Percent Change" in row[1]:
+            break
+        if row and isinstance(row[0], int) and isinstance(row[1], (int, float)):
+            for k, v in zip(NHE_DRUGS, row[1:9]):
+                if isinstance(v, (int, float)):
+                    out.append([k, row[0], float(v)])
+    rows = sheet("Table 20")
+    hdr = rows[1]
+    seen = set()
+    for row in rows[2:]:
+        if row and isinstance(row[1], str) and "Percent Change" in row[1]:
+            break
+        label = row[0].strip() if row and isinstance(row[0], str) else None
+        k = NHE_PHI.get(label)
+        if k and k not in seen:
+            seen.add(k)
+            for y, v in zip(hdr[1:], row[1:]):
+                if isinstance(y, int) and isinstance(v, (int, float)):
+                    out.append([k, y, float(v)])
+    for row in sheet("Table 22"):
+        if row and isinstance(row[1], str) and "Percent Change" in row[1]:
+            break
+        if row and isinstance(row[0], int) and isinstance(row[1], (int, float)):
+            for k, v in zip(NHE_ENROL, row[1:12]):
+                if isinstance(v, (int, float)):
+                    out.append([k, row[0], float(v)])
+    return _write("cms_ins", ["series", "year", "value"], out,
+                  [NHE_TABLES + " (Table 16, Table 20, Table 22)",
+                   "CMS Office of the Actuary, National Health Expenditure Accounts, 1960-2024"])
+
+
+PLAN_COMPANIES = [(731766, "UNH", "USD"), (64803, "CVS", "USD"), (1739940, "CI", "USD"), (1156039, "ELV", "USD"),
+                 (1071739, "CNC", "USD"), (49071, "HUM", "USD"), (1179929, "MOH", "USD"), (1568651, "OSCR", "USD"),
+                 (927653, "MCK", "USD"), (1140859, "COR", "USD"), (721371, "CAH", "USD")]
+PLAN_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax")],
+             "premiums": [("us-gaap", "PremiumsEarnedNet")],
+             "claims": [("us-gaap", "PolicyholderBenefitsAndClaimsIncurredNet")],
+             "opinc": [("us-gaap", "OperatingIncomeLoss")],
+             "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                        ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments")],
+             "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss")]}
+
+
+def sec_plans():
+    """Annual figures of health insurers (UnitedHealth, CVS Health, Cigna, Elevance, Centene, Humana, Molina, Oscar) and
+    the three drug wholesalers (McKesson, Cencora, Cardinal Health) from their Forms 10-K (SEC company facts): revenue,
+    premiums and medical claims where tagged, operating income where tagged, pre-tax income and profit.  The wholesalers'
+    fiscal years end in March (McKesson), September (Cencora) and June (Cardinal)."""
+    return _write("sec_plans", ["ticker", "year_end", "currency"] + list(PLAN_ITEMS), _sec_table(PLAN_COMPANIES, PLAN_ITEMS),
+                  [_sec_source(PLAN_ITEMS)])
+
+
+WB_PAYERS = {"SH.XPD.GHED.CH.ZS": "domestic general government health expenditure (% of current health expenditure)",
+             "SH.XPD.PVTD.CH.ZS": "domestic private health expenditure (% of current health expenditure)",
+             "SH.XPD.OOPC.CH.ZS": "out-of-pocket expenditure (% of current health expenditure)",
+             "SH.XPD.EHEX.CH.ZS": "external health expenditure (% of current health expenditure)"}
+
+
+def wb_payers():
+    """Who pays for health care in nineteen countries and the world, 2000-2024: government, private (out of pocket,
+    insurance and others) and external shares of current health expenditure (WHO Global Health Expenditure Database via
+    the World Bank's World Development Indicators)."""
+    out = []
+    for code, name in WB_PAYERS.items():
+        url = (f"https://api.worldbank.org/v2/country/{WB_HEALTH_COUNTRIES}/indicator/{code}?format=json"
+               "&date=2000:2025&per_page=2000")
+        for x in json.loads(_get(url))[1]:
+            if x["value"] is not None:
+                out.append([code, name, x["countryiso3code"] or x["country"]["id"], x["country"]["value"], int(x["date"]),
+                            round(x["value"], 3)])
+    out.sort()
+    return _write("wb_payers", ["indicator", "name", "iso3", "country", "year", "value"], out,
+                  ["https://api.worldbank.org (World Development Indicators: " + ", ".join(WB_PAYERS) + ")"])
+
+
 NHE_SUMMARY = "https://www.cms.gov/files/zip/nhe-summary-including-share-gdp-cy-1960-2024.zip"
 NHE_TABLES = "https://www.cms.gov/files/zip/nhe-tables.zip"
 NHE_TYPES = {"Hospital Care": "hospital", "Physician and Clinical Services": "physician", "Prescription Drugs": "drugs",
@@ -3481,7 +3579,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

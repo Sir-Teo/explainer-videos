@@ -3811,3 +3811,81 @@ def iv_drip(h: float = 2.0, color: str = "#9AA3B2", fluid: str = "#7EC8F5") -> V
     line = CubicBezier(chamber.get_bottom(), chamber.get_bottom() + DOWN * 0.3 * h, [0.4 * h, -0.1 * h, 0], [0.45 * h, -0.3 * h, 0],
                        stroke_color="#C9D3E0", stroke_width=1.5)
     return VGroup(pole, base, hook, bag, chamber, line)
+
+
+def insulin_pen(w: float = 2.4, color: str = "#E8EAED", cap: str = "#7EC8F5") -> VGroup:
+    """An insulin pen lying flat: a cap, a body with a window showing the cartridge, a dose dial and a plunger button."""
+    h = w * 0.13
+    body = RoundedRectangle(width=w * 0.62, height=h, corner_radius=h * 0.45, stroke_width=0, fill_color=color, fill_opacity=1)
+    cp = RoundedRectangle(width=w * 0.3, height=h * 1.08, corner_radius=h * 0.45, stroke_width=0, fill_color=cap,
+                          fill_opacity=1).next_to(body, LEFT, buff=-h * 0.2)
+    clip = Rectangle(width=w * 0.2, height=h * 0.18, stroke_width=0, fill_color="#4F8FE6", fill_opacity=1).move_to(
+        cp.get_top() + DOWN * h * 0.12)
+    window = RoundedRectangle(width=w * 0.18, height=h * 0.5, corner_radius=h * 0.15, stroke_color="#9AA3B2", stroke_width=1,
+                              fill_color="#F6C453", fill_opacity=0.55).move_to(body.get_center() + LEFT * w * 0.12)
+    dial = RoundedRectangle(width=w * 0.08, height=h * 1.15, corner_radius=h * 0.2, stroke_width=0, fill_color="#9AA3B2",
+                            fill_opacity=1).next_to(body, RIGHT, buff=-h * 0.1)
+    button = RoundedRectangle(width=w * 0.05, height=h * 0.7, corner_radius=h * 0.2, stroke_width=0, fill_color="#C9D3E0",
+                              fill_opacity=1).next_to(dial, RIGHT, buff=0)
+    ticks = VGroup(*[Line(UP * h * 0.3, DOWN * h * 0.3, stroke_color="#2E3645", stroke_width=1).move_to(
+        dial.get_center() + RIGHT * (k - 1) * w * 0.02) for k in range(3)])
+    return VGroup(cp, clip, body, window, dial, ticks, button).move_to(ORIGIN)
+
+
+def pill_bottle(h: float = 1.4, color: str = "#F2A541", label: str = "Rx") -> VGroup:
+    """A prescription bottle: an amber body with a white label and a child-proof cap."""
+    w = h * 0.62
+    body = RoundedRectangle(width=w, height=h * 0.78, corner_radius=w * 0.08, stroke_width=0, fill_color=color, fill_opacity=0.9)
+    cap = RoundedRectangle(width=w * 1.08, height=h * 0.2, corner_radius=w * 0.05, stroke_width=0, fill_color="#F5F5F5",
+                           fill_opacity=1).next_to(body, UP, buff=-h * 0.02)
+    ridges = VGroup(*[Line(UP * h * 0.08, DOWN * h * 0.08, stroke_color="#C9D3E0", stroke_width=1).move_to(
+        cap.get_center() + RIGHT * (k - 3) * w * 0.15) for k in range(7)])
+    lab = RoundedRectangle(width=w * 0.86, height=h * 0.42, corner_radius=w * 0.03, stroke_width=0, fill_color="#F5F5F5",
+                           fill_opacity=1).move_to(body.get_center() + DOWN * h * 0.04)
+    mark = tx(label, max(10, int(h * 14)), "#0E1117", bold=True).move_to(lab.get_center() + UP * h * 0.08)
+    lines = VGroup(*[Line(LEFT * w * 0.3, RIGHT * w * 0.3, stroke_color="#9AA3B2", stroke_width=1.5).move_to(
+        lab.get_center() + DOWN * (0.04 + 0.07 * k) * h) for k in range(2)])
+    return VGroup(body, cap, ridges, lab, mark, lines)
+
+
+def pharmacy(w: float = 2.4, color: str = "#E8EAED", sign: str = "#E8554E") -> VGroup:
+    """A pharmacy: a shopfront with a lit cross sign, a window of shelves and a door."""
+    h = w * 0.62
+    front = Rectangle(width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=1)
+    band = Rectangle(width=w, height=h * 0.2, stroke_width=0, fill_color=sign, fill_opacity=1).move_to(front.get_top() + DOWN * h * 0.1)
+    word = tx("PHARMACY", max(10, int(w * 7)), "#F5F5F5", bold=True).move_to(band.get_center())
+    if word.width > w * 0.7:
+        word.scale_to_fit_width(w * 0.7)
+    cross = VGroup(Rectangle(width=w * 0.05, height=w * 0.15, stroke_width=0, fill_color="#7BD88F", fill_opacity=1),
+                   Rectangle(width=w * 0.15, height=w * 0.05, stroke_width=0, fill_color="#7BD88F", fill_opacity=1)).move_to(
+        front.get_corner(UP + RIGHT) + np.array([-w * 0.08, w * 0.12, 0]))
+    win = Rectangle(width=w * 0.5, height=h * 0.45, stroke_color="#9AA3B2", stroke_width=2, fill_color="#2E3645",
+                    fill_opacity=1).move_to(front.get_center() + np.array([-w * 0.18, -h * 0.12, 0]))
+    shelves = VGroup(*[Line(win.get_left() + RIGHT * 0.05, win.get_right() + LEFT * 0.05, stroke_color="#9AA3B2",
+                            stroke_width=1.5).shift(UP * (k - 1) * h * 0.13) for k in range(3)])
+    boxes = VGroup(*[Rectangle(width=w * 0.04, height=h * 0.07, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to(
+        win.get_left() + np.array([w * (0.05 + 0.07 * i), (j - 1) * h * 0.13 + h * 0.04, 0]))
+        for j in range(3) for i, c in enumerate(("#7EC8F5", "#F6C453", "#7BD88F", "#E8554E", "#B48EF0", "#F2A541"))])
+    door = Rectangle(width=w * 0.2, height=h * 0.55, stroke_color="#9AA3B2", stroke_width=2, fill_color="#4F8FE6",
+                     fill_opacity=0.5).move_to(front.get_bottom() + np.array([w * 0.27, h * 0.275, 0]))
+    return VGroup(front, band, word, win, shelves, boxes, door, cross)
+
+
+def member_card(w: float = 2.4, color: str = "#4F8FE6", plan: str = "HEALTH PLAN", rows=(("Member ID", "XJ4 0021 7788"),
+                ("PCP visit", "$25"), ("Specialist", "$50"), ("Rx generic / brand", "$10 / $45"))) -> VGroup:
+    """A health insurance member card: a band with the plan's name, a member ID and the copays printed on the front."""
+    h = w * 0.63
+    body = RoundedRectangle(width=w, height=h, corner_radius=w * 0.05, stroke_width=0, fill_color="#F5F5F5", fill_opacity=1)
+    band = RoundedRectangle(width=w, height=h * 0.26, corner_radius=w * 0.05, stroke_width=0, fill_color=color,
+                            fill_opacity=1).move_to(body.get_top() + DOWN * h * 0.13)
+    name = tx(plan, max(9, int(w * 6)), "#F5F5F5", bold=True).move_to(band.get_center())
+    if name.width > w * 0.85:
+        name.scale_to_fit_width(w * 0.85)
+    out = VGroup(body, band, name)
+    top = band.get_bottom()[1]
+    for i, (a, b) in enumerate(rows):
+        y = top - h * (0.13 + 0.17 * i)
+        la = tx(a, max(8, int(w * 4.2)), "#2E3645").move_to([-w / 2 + w * 0.06, y, 0], aligned_edge=LEFT)
+        lb = tx(b, max(8, int(w * 4.2)), "#0E1117", bold=True).move_to([w / 2 - w * 0.06, y, 0], aligned_edge=RIGHT)
+        out.add(la, lb)
+    return out

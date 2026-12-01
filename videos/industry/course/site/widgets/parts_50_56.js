@@ -84,4 +84,89 @@
       note: "As in the film: with these defaults the hospital keeps 2.6% now; doing nothing ends at -10.2% in year 5, raising private prices 3% a year at -2.7%, the best rise (6% a year) at 4.5% and 10% a year at about 0%, because insurers steer patients away; closing maternity with 3% rises ends at 1.0%. Every input is an assumption of the Works.",
     });
   };
+  // Part 51: the Works' health plan (explainer/industry/works/healthplan.py): one premium for a town, and who buys.
+  W.planpool = function (el) {
+    function ninv(p) {
+      var a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+      var b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+      var c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
+      var d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+      var q, r;
+      if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+      if (p > 1 - 0.02425) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+      q = p - 0.5; r = q * q;
+      return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    }
+    var N = 2000, MEAN = 7000, TASTE = 0.5, RV = 0.5, BASE = 2000;
+    function people(sigma) {
+      var cs = [], ts = [], i;
+      for (i = 0; i < N; i++) {
+        cs.push(MEAN * Math.exp(sigma * ninv((i + 0.5) / N) - sigma * sigma / 2));
+        ts.push(Math.exp(TASTE * ninv((((i * 7919) % N) + 0.5) / N) - TASTE * TASTE / 2));
+      }
+      return { c: cs, t: ts };
+    }
+    function result(pop, P, v) {
+      var k = 0, claims = 0, net = Math.max(0, P - v.subsidy), i;
+      for (i = 0; i < N; i++) {
+        var cov = pop.c[i] * Math.exp(-v.deduct / Math.max(pop.c[i], 1));
+        var val = (1 + RV) * cov * pop.t[i] * (v.narrow > 0.5 ? 0.75 : 1) + BASE;
+        if (val + v.penalty >= net) { k++; claims += cov * (v.narrow > 0.5 ? 0.85 : 1); }
+      }
+      var avg = k ? claims / k : 0;
+      return { share: k / N, avg: avg, cost: avg + v.admin, lr: P ? avg / P : 0 };
+    }
+    function spiral(pop, v, years) {
+      var i, tot = 0;
+      for (i = 0; i < N; i++) tot += pop.c[i] * Math.exp(-v.deduct / Math.max(pop.c[i], 1)) * (v.narrow > 0.5 ? 0.85 : 1);
+      var P = tot / N + v.admin, out = [];
+      for (var y = 0; y < years; y++) {
+        var r = result(pop, P, v);
+        out.push({ P: P, share: r.share, cost: r.cost, lr: r.lr });
+        if (r.share === 0) break;
+        P = r.cost;
+      }
+      return out;
+    }
+    function usd(x) { return "$" + Math.round(x).toLocaleString("en-US"); }
+    QB.widget(el, {
+      title: "Price a health plan that everyone pays the same for",
+      sub: "A town of people with very different expected medical costs. You must charge them all one premium and take anyone who applies; each year you reprice to what last year's members cost. Who buys, and where does it settle? Try a subsidy, a penalty for going without, a deductible or a narrow network.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "subsidy", label: "Subsidy a member ($ a year)", min: 0, max: 6000, step: 250, value: 0, fmt: function (x) { return usd(x); } },
+        { k: "penalty", label: "Penalty for going without ($ a year)", min: 0, max: 3000, step: 250, value: 0, fmt: function (x) { return usd(x); } },
+        { k: "deduct", label: "Deductible", min: 0, max: 5000, step: 250, value: 0, fmt: function (x) { return usd(x); } },
+        { k: "narrow", label: "Network", min: 0, max: 1, step: 1, value: 0, fmt: function (x) { return x > 0.5 ? "narrow: cheaper, worth less" : "broad"; } },
+        { k: "sigma", label: "How much people know of their own costs", min: 0.3, max: 1.1, step: 0.05, value: 0.7, fmt: function (x) { return x.toFixed(2); } },
+        { k: "admin", label: "Administration and margin a member", min: 300, max: 1500, step: 50, value: 750, fmt: function (x) { return usd(x); } },
+      ],
+      draw: function (g, v, s) {
+        var pop = people(v.sigma), path = spiral(pop, v, 40), ys = [], P = [], sh = [];
+        for (var y = 0; y < Math.min(path.length, 12); y++) { ys.push(y); P.push(path[y].P / 1000); sh.push(100 * path[y].share); }
+        var dem = [], ac = [], xs = [];
+        for (var p = 3000; p <= 24000; p += 500) {
+          var r = result(pop, p, v);
+          if (r.share > 0.02) { xs.push(100 * r.share); dem.push(p / 1000); ac.push(r.cost / 1000); }
+        }
+        var a = g[0].axes({ x: [0, 100], y: [0, 25], title: "Demand (blue) and the buyers' average cost (red), $ thousand",
+                            xfmt: function (x) { return x.toFixed(0) + "% buy"; }, yfmt: function (y) { return "$" + y.toFixed(0) + "k"; } });
+        a.line(xs, dem, { color: "#7EC8F5", width: 2.4 });
+        a.line(xs, ac, { color: C.loss, width: 2.4 });
+        var last = path[path.length - 1];
+        var b = g[1].axes({ x: [0, 11], y: [0, 100], title: "Each year: share insured (blue), premium in $ hundreds (gold)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0); } });
+        b.line(ys, sh, { color: "#7EC8F5", width: 2.4 });
+        b.line(ys, P.map(function (q) { return Math.min(100, q * 10 / 1.5); }), { color: "#F6C453", width: 2.4 });
+        s.first = path[0]; s.last = last;
+      },
+      readout: function (v, s) {
+        return [["first year: premium, share who buy", usd(s.first.P) + ", " + (100 * s.first.share).toFixed(0) + "% (they cost " + usd(s.first.cost) + ")"],
+                ["where it settles: premium", usd(s.last.P)],
+                ["where it settles: share insured", (100 * s.last.share).toFixed(0) + "%"],
+                ["loss ratio at that premium", (100 * s.last.lr).toFixed(0) + "%"]];
+      },
+      note: "As in the film, with these defaults the first premium is about $7,750 and the market settles a little above $12,000 with about a third of the town insured; a $3,000 subsidy holds about three-quarters. The widget uses 2,000 evenly spaced people rather than the film's random 20,000, so its numbers differ slightly; the gold line is the premium scaled to fit (100 = $15,000). Every input is an assumption of the Works.",
+    });
+  };
 })();

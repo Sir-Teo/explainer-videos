@@ -870,6 +870,24 @@ CALLS = [
          rule="CMS National Health Expenditure Accounts for 2026 (expected December 2027): hospital care expenditures; true if "
               "$1,900 billion or more",
          due="2027-12", ours=True),
+    Call(51, "CMS Office of the Actuary (Richard S. Foster), on the Patient Protection and Affordable Care Act", "2010-04-22",
+         "By 2019, 16 million people would gain coverage through the new Exchanges and another 15 million would switch to them; "
+         "Medicaid and CHIP would cover 83.9 million, employer plans 164.5 million, and the uninsured would number 23.1 million.",
+         "CMS Office of the Actuary, 'Estimated Financial Effects of the Patient Protection and Affordable Care Act, as Amended' "
+         "(22 April 2010)",
+         outcome="CMS's National Health Expenditure Accounts (Table 22) show for 2019: Medicare 60.2 million (60.5 forecast), Medicaid "
+                 "and CHIP 80.1 million, employer coverage 176.4 million, Marketplace 9.8 million against about 31 million, and "
+                 "31.9 million uninsured: right about the public programmes, wrong about the market"),
+    Call(51, "Industry, Built", "2026-12-01",
+         "The number of uninsured Americans in 2026, as CMS's National Health Expenditure Accounts first report it, will be 30 "
+         "million or more. Probability: 60%.",
+         "This series, Part 51, chapter 10; reasoning: 25.2 million in 2023 and 28.0 million in 2024; the enhanced premium tax "
+         "credits expired at the end of 2025 and 2026 Marketplace sign-ups fell from 24.3 to 23.1 million; against: Medicaid's "
+         "post-pandemic recheck had already cut its rolls in 2024, the 2025 law's work requirements start from 2027, and many kept "
+         "a plan at a higher price",
+         rule="CMS National Health Expenditure Accounts for 2026 (expected December 2027), Table 22: uninsured; true if 30.0 "
+              "million or more",
+         due="2027-12", ours=True),
 ]
 
 
