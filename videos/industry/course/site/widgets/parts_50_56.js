@@ -305,4 +305,61 @@
       note: "As in the film, with the defaults profit per partner rises from about $2.0m to $2.4m as demand fills the firm's spare hours; promoting 60% dilutes it and hiring 120 a year leaves lawyers idle. The ceiling on utilization is 92% of target hours. Every input is an assumption of the Works.",
     });
   };
+
+  // Part 54: the Works' fixed-price bid (explainer/industry/works/services.py): the winner's curse.
+  W.fixedbid = function (el) {
+    var N = 4000, MAXB = 8;
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    var r = rng(54), Z = [];   // standard normal draws, one row of MAXB per contract (Box-Muller)
+    for (var i = 0; i < N; i++) { var row = []; for (var k = 0; k < MAXB; k++) { var u = Math.max(r(), 1e-12), v = r();
+      row.push(Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307 * v)); } Z.push(row); }
+    function play(m, rv, sg, nb) {
+      var won = 0, mar = 0, loss = 0, prof = 0, hist = [];
+      for (var i = 0; i < N; i++) {
+        var best = Infinity, who = -1;
+        for (var k = 0; k < nb; k++) { var est = Math.exp(-sg * sg / 2 + sg * Z[i][k]);
+          var b = est * (1 + (k === 0 ? m : rv)); if (b < best) { best = b; who = k; } }
+        if (who === 0) { var mg = (best - 1) / best; won++; mar += mg; if (mg < 0) loss++; prof += best - 1; hist.push(mg); }
+      }
+      return { win: won / N, margin: won ? mar / won : 0, loss: won ? loss / won : 0, profit: prof / N, hist: hist };
+    }
+    function pct(x, d) { return (100 * x).toFixed(d === undefined ? 0 : d) + "%"; }
+    QB.widget(el, {
+      title: "Bid a fixed price for work you can only roughly measure",
+      sub: "A project's true cost is 1 (say $5m). You and your rivals each estimate it with an error, unbiased on average, add a markup and bid; the lowest bid wins and pays the true cost. Choose your markup, your rivals' markup, how vague the work is and how many firms bid.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "m", label: "Your markup", min: 0, max: 1, step: 0.05, value: 0.3, fmt: function (x) { return pct(x); } },
+        { k: "rv", label: "Each rival's markup", min: 0, max: 0.8, step: 0.05, value: 0.3, fmt: function (x) { return pct(x); } },
+        { k: "sg", label: "How far off estimates are (spread)", min: 0.05, max: 0.45, step: 0.05, value: 0.2, fmt: function (x) { return pct(x); } },
+        { k: "nb", label: "Firms bidding, you included", min: 1, max: 8, step: 1, value: 4, fmt: function (x) { return x.toFixed(0); } },
+      ],
+      draw: function (g, v, s) {
+        var res = play(v.m, v.rv, v.sg, v.nb), xs = [], wr = [], pr = [];
+        for (var m = 0; m <= 1.0001; m += 0.05) { var q = play(m, v.rv, v.sg, v.nb); xs.push(100 * m); wr.push(100 * q.win); pr.push(1000 * q.profit); }
+        var a = g[0].axes({ x: [0, 100], y: [-30, 100], title: "Your markup: contracts won, % (blue); profit per bid, $k on a $1m job (gold)",
+                            xfmt: function (x) { return x.toFixed(0) + "%"; }, yfmt: function (y) { return y.toFixed(0); } });
+        a.hline(0);
+        a.line(xs, wr, { color: "#7EC8F5", width: 2.4 });
+        a.line(xs, pr, { color: "#F6C453", width: 2.4 });
+        a.vline(100 * v.m, { color: "#FF8FB1" });
+        var bins = [], centers = [], lo = -0.6, w = 0.05;
+        for (var b = 0; b < 20; b++) { bins.push(0); centers.push(100 * (lo + (b + 0.5) * w)); }
+        res.hist.forEach(function (mg) { var j = Math.floor((mg - lo) / w); if (j >= 0 && j < 20) bins[j]++; });
+        var mx = Math.max.apply(null, bins.concat([1]));
+        var c = g[1].axes({ x: [-60, 40], y: [0, mx * 1.1], title: "Your margin on the contracts you win (red: losses)",
+                            xfmt: function (x) { return x.toFixed(0) + "%"; }, yfmt: function (y) { return y.toFixed(0); } });
+        c.bars(centers, bins, 100 * w * 0.9, { color: function (i) { return centers[i] < 0 ? "#E8554E" : "#7BD88F"; } });
+        c.vline(100 * v.m / (1 + v.m), { color: "#F6C453" });
+        s.res = res;
+      },
+      readout: function (v, s) {
+        var q = s.res;
+        return [["contracts you win", pct(q.win)], ["your average margin on them", pct(q.margin, 1) + " (planned " + pct(v.m / (1 + v.m), 1) + ")"],
+                ["wins that lose money", pct(q.loss)], ["expected profit per bid", pct(q.profit, 1) + " of the true cost"]];
+      },
+      note: "As in the film, with four firms all adding 30% to estimates that are off by about 20%, you win a quarter of the contracts but keep under 3% on them, and more than a third of your wins lose money; a 40% markup earns the most per bid. The widget uses 4,000 contracts rather than the film's 20,000. Every input is an assumption of the Works.",
+    });
+  };
 })();

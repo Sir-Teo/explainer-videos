@@ -178,4 +178,46 @@ PARTS = [
               ("The Works' partnership", "explainer/industry/works/partnership.py"),
               ("The SEC, FRED, BLS and PCAOB extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=54, level="U", widget="fixedbid", prereq=(5, 36, 53),
+        question="How did selling other people's hours across a border become a two-hundred-billion-dollar export?",
+        story="The part opens with India's exports of computer services: about $5bn in 2000, $23bn in 2005 and $200bn in 2025, "
+              "sold by firms like Infosys, with 328,594 people and $20.2bn of revenue in fiscal 2026, and Cognizant, 256,900 "
+              "of whose 351,600 people work in India. The viewer bids a fixed price for a project whose effort four firms "
+              "estimate with a 20% error: matching rivals' 30% markup wins a quarter of the contracts but keeps 2.7% on them, "
+              "and 37% of the wins lose money, while billing by the hour would keep 23%; with eight bidders the winner loses "
+              "on average. An American developer's median pay of $135,980 sets against about $31,300 of staff cost per "
+              "Infosys delivery professional, and the rupee fell from 45 to 94 to the dollar in twenty years. Infosys billed "
+              "84.4% of its people's available months, did 23.2% of its effort onsite and earned 54% of revenue from fixed "
+              "prices; its revenue per employee rose 4.2% a year from fiscal 2022. America caps new H-1B visas at 65,000 a "
+              "year plus 20,000, and added a $100,000 fee in 2025. Temporary help jobs fell from 3.16 million in 2022 to 2.53 "
+              "million without a recession. Called it? scores Blinder's 2007 ranking: computer programmers (index 100) fell 78% "
+              "from 2004 to 2025 and telemarketers 86%, while software developers (74) grew 152%; the series gives 70% that "
+              "Infosys's revenue per employee rises again in fiscal 2027.",
+        handoff="Act IX ends with Part 55, sports and live entertainment: an industry whose product cannot be sent anywhere, run "
+                "as a cartel that the law allows.",
+        outside="Part 5's moats, Part 36's software and Part 53's professional services; Economics, Built's parts on comparative "
+                "advantage, tasks and automation, and auctions (the winner's curse); Statistics, Built on simulation.",
+        objectives={
+            "U": ["Explain the wage arbitrage behind offshore services and the forces that close it: pay growth, the exchange rate, rates.",
+                  "Explain utilization, the onsite and offshore mix and attrition in a delivery firm, and why each matters to margin.",
+                  "Explain why temporary staffing is the most cyclical of jobs and how agencies' fixed costs swing their profits."],
+            "M": ["Run the Works' bid: find a profitable markup against rivals and measure the winner's curse as bidders increase.",
+                  "Compute a blended team's cost and the margin drift as offshore pay rises with and without a falling rupee.",
+                  "Run a staffing agency through a recession and find the hours at which it breaks even."],
+            "D": ["Score a ranking of offshorable occupations against occupational employment, and make a dated, scorable forecast."],
+            "I": ["Read IT services firms' 20-Fs and 10-Ks: utilization, onsite effort, contract mix, geography and headcount.",
+                  "Read balance-of-payments service exports, the H-1B statute and the BLS's temporary help series."],
+        },
+        results=[
+            ("A fixed-price bid", r"b_i = \\hat{E}_i\\,c\\,(1 + m_i),\\quad \\hat{E}_i = E\\,e^{\\varepsilon_i},\\ \\varepsilon_i \\sim N(-\\tfrac{\\sigma^2}{2}, \\sigma^2)"),
+            ("The winner's margin", r"\\frac{b_{(1)} - E\\,c}{b_{(1)}},\\quad b_{(1)} = \\min_i b_i"),
+            ("A blended team's cost", r"C = s\\,C_{\\text{on}} + (1 - s)\\,C_{\\text{off}}"),
+            ("An agency's operating profit", r"\\pi = h\\,w\\,(m - \\beta)(1 - v) - F"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 54", "explainer/industry/data/rows_p54.py"),
+              ("The Works' bid, delivery firm and agency", "explainer/industry/works/services.py"),
+              ("The SEC, FRED, World Bank and BLS extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

@@ -923,6 +923,26 @@ CALLS = [
          rule="BLS Occupational Employment and Wage Statistics, national estimates for May 2027 (expected in 2028), SOC 23-2011, "
               "all industries; true if employment is above 392,880",
          due="2028-06", ours=True),
+    Call(54, "Alan S. Blinder, Princeton University", "2007-03",
+         "Somewhere between 22% and 29% of all U.S. jobs are or will be potentially offshorable within a decade or two; computer "
+         "programmers and data entry keyers are the most offshorable occupations (index 100), followed by medical "
+         "transcriptionists and telemarketers (95), computer systems analysts (93) and billing clerks (90), with software "
+         "engineers at 74 and accountants at 72. (He made no estimate of how many jobs would actually be offshored.)",
+         "Blinder, 'How Many U.S. Jobs Might Be Offshorable?', CEPS Working Paper 142 (March 2007), abstract, Table 2 and appendix",
+         outcome="BLS Occupational Employment and Wage Statistics, May 2004 to May 2025: computer programmers -78%, "
+                 "telemarketers -86%, data entry keyers -59%, medical transcriptionists -55%, billing clerks -19%, but software "
+                 "developers and testers +152%, accountants +46%, systems analysts +6% and customer service representatives +28%, "
+                 "against +21% for all jobs: right about which routine jobs were exposed, though software took many of them; "
+                 "the skilled offshorable jobs grew"),
+    Call(54, "Industry, Built", "2026-12-01",
+         "Infosys's revenue per employee in fiscal 2027 (revenue in US dollars over total employees at 31 March 2027) will "
+         "exceed fiscal 2026's $61,346 ($20,158m over 328,594). Probability: 70%.",
+         "This series, Part 54, chapter 10; reasoning: it rose 4.2% a year from fiscal 2022 to 2026 as revenue grew 5.4% a year "
+         "and headcount 1.1%, and the firms sell more AI-assisted work at fixed prices; against: a hiring spurt for large new "
+         "contracts or a fall in dollar revenue would lower it",
+         rule="Infosys Ltd, Form 20-F for the year to 31 March 2027 (expected June 2027): revenues in US dollars divided by total "
+              "employees at 31 March 2027; true if above $61,346",
+         due="2027-07", ours=True),
 ]
 
 

@@ -98,7 +98,13 @@ def results() -> dict:
     by_bidders = {b: bid(markup=0.30, bidders=b) for b in (1, 2, 4, 8)}
     by_sigma = {s: services.best_markup(rivals=get("wk54.rivals") / 100, sigma=s, bidders=int(get("wk54.bidders")))
                 for s in (0.10, 0.20, 0.30)}
-    R["run"] = dict(by_markup=by_markup, by_bidders=by_bidders, by_sigma=by_sigma, base=bid(markup=0.30),
+    rng = np.random.default_rng(11)
+    sg = get("wk54.sigma") / 100
+    est = get("wk54.effort") * np.exp(rng.normal(-sg ** 2 / 2, sg, int(get("wk54.bidders"))))
+    example = [dict(firm=["you", "rival A", "rival B", "rival C"][i], estimate=float(e),
+                    bid=float(e * get("wk54.cost") * (1 + (0.30 if i == 0 else get("wk54.rivals") / 100)) / 1e6))
+               for i, e in enumerate(est)]
+    R["run"] = dict(example=example, by_markup=by_markup, by_bidders=by_bidders, by_sigma=by_sigma, base=bid(markup=0.30),
                     tm=services.time_and_materials(0.30), best=services.best_markup(rivals=get("wk54.rivals") / 100,
                                                                                   sigma=get("wk54.sigma") / 100),
                     sigma=get("wk54.sigma"), rivals=get("wk54.rivals"), bidders=int(get("wk54.bidders")),
@@ -116,7 +122,8 @@ def results() -> dict:
                           blend=services.arbitrage(us_dev, get("wk54.offcost"), get("in54.onsite") / 100, get("wk54.oncost")),
                           rupee={k: v for k, v in rup.items() if k >= 2000}, r06=r06, r26=r26,
                           rupee_rate=100 * ((r26 / r06) ** (1 / 20) - 1), d=D.year(), gdppc_ind=wb[("NY.GDP.PCAP.CD", "IND")][2024],
-                          gdppc_usa=wb[("NY.GDP.PCAP.CD", "USA")][2024])
+                          gdppc_usa=wb[("NY.GDP.PCAP.CD", "USA")][2024],
+                          ratio05=wb[("NY.GDP.PCAP.CD", "USA")][2005] / wb[("NY.GDP.PCAP.CD", "IND")][2005])
     _ = (y0, y1)
 
     # the delivery machine
@@ -142,7 +149,8 @@ def results() -> dict:
     caps = {}
     for fy in range(1992, 2027):
         caps[fy] = get("h154.cap99") if fy in (1999, 2000) else get("h154.cap01") if fy in (2001, 2002, 2003) else get("h154.cap")
-    R["visas"] = dict(caps=caps, cap=get("h154.cap"), masters=get("h154.masters"), fee=get("in54.fee"),
+    feed = D.with_(onsite_cost=D.onsite_cost + get("in54.fee") / 3).year()
+    R["visas"] = dict(fee_margin=feed["margin"], base_margin=D.year()["margin"], fee_cost=feed["cost"], caps=caps, cap=get("h154.cap"), masters=get("h154.masters"), fee=get("in54.fee"),
                       ct_india=get("ct54.india"), ct_people=get("ct54.people"))
 
     # the intermission
@@ -199,7 +207,10 @@ def results() -> dict:
         if tk == "INFY":
             yy, rev = 2026, get("in54.revenue") / 1000
         comp_.append(dict(ticker=tk, name=nm, group=grp, fy=yy, revenue=rev, margin=m5(tk)))
-    R["landscape"] = dict(companies=comp_, wit=get("wi54.revenue") / 1000,
+    R["landscape"] = dict(kd={y: sec["KD"][y]["revenue"] for y in sec["KD"] if sec["KD"][y].get("revenue")},
+                          dxc={y: sec["DXC"][y]["revenue"] for y in sec["DXC"] if sec["DXC"][y].get("revenue") and y >= 2018},
+                          nsp={y: sec["NSP"][y]["revenue"] for y in sec["NSP"] if sec["NSP"][y].get("revenue")},
+                          companies=comp_, wit=get("wi54.revenue") / 1000,
                           exports={c: (COUNTRIES[c], ict[c].get(2025) or ict[c].get(2024)) for c in COUNTRIES})
 
     # Called it?
@@ -211,6 +222,19 @@ def results() -> dict:
     rows.sort(key=lambda d: -d["index"])
     allr = off["all occupations"]
     rpe26, rpe22 = 1e6 * get("in54.revenue") / get("in54.people"), 1e6 * get("in54.revenue22") / get("in54.people22")
+    R["extra"] = dict(pay={k: off[k]["median_wage_2025"] for k in ("software developers and testers", "computer systems analysts",
+                                                                     "computer programmers", "computer support specialists",
+                                                                     "customer service representatives")},
+                      cust04=off["customer service representatives"]["employment_2004"],
+                      cust25=off["customer service representatives"]["employment_2025"],
+                      util_point=1e6 * get("in54.revenue") / get("in54.util"),
+                      acn_per=1e9 * (get("acn53.consulting") + get("acn53.managed")) / ((get("acn53.people") + get("acn53.people25")) / 2),
+                      ctsh_m=100 * sec["CTSH"][2025]["opinc"] / sec["CTSH"][2025]["revenue"],
+                      infy_m=100 * get("in54.opprofit") / get("in54.revenue"),
+                      ind_share05=100 * ict["IND"][2005] / wb[("BX.GSR.CCIS.CD", "WLD")][2005] * 1e9,
+                      ind_share24=100 * ict["IND"][2024] / wb[("BX.GSR.CCIS.CD", "WLD")][2024] * 1e9,
+                      temp_share_peak=max(v for k, v in share.items() if k >= 1990), temp_share_last=share[max(share)],
+                      temp_share_peak_at=max((k for k in share if k >= 1990), key=lambda k: share[k]))
     R["called"] = dict(rpe26=rpe26, rpe22=rpe22, rpe_growth=100 * ((rpe26 / rpe22) ** 0.25 - 1),
                        rev_growth=100 * ((get("in54.revenue") / get("in54.revenue22")) ** 0.25 - 1),
                        people_growth=100 * ((get("in54.people") / get("in54.people22")) ** 0.25 - 1), rows=rows, all=100 * (allr["employment_2025"] / allr["employment_2004"] - 1), lo=get("bl54.lo"),
