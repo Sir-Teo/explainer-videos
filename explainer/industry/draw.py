@@ -4180,3 +4180,45 @@ def jersey(w: float = 1.4, color: str = "#7EC8F5", number: str = "10", trim: str
                    stroke_color=trim, stroke_width=2, fill_color=color, fill_opacity=1)
     num = tx(number, int(w * 22), trim, bold=True).move_to([0, -h * 0.05, 0])
     return VGroup(body, num)
+
+
+def electrolyser(w: float = 2.0, color: str = "#C9D3E0", gas: str = "#7EC8F5") -> VGroup:
+    """An electrolyser: a stack of cells between two end plates, a power cable in, and hydrogen bubbling out of a pipe."""
+    h = w * 0.55
+    plates = VGroup(*[Rectangle(width=w * 0.08, height=h, stroke_width=0, fill_color="#5A6478", fill_opacity=1).move_to([x * w * 0.42, 0, 0])
+                      for x in (-1, 1)])
+    cells = VGroup(*[Rectangle(width=w * 0.05, height=h * 0.86, stroke_width=0, fill_color=color if k % 2 else "#9AA3B2",
+                               fill_opacity=1).move_to([-w * 0.34 + k * w * 0.057, 0, 0]) for k in range(13)])
+    cable = CubicBezier(np.array([-w * 0.46, -h * 0.3, 0]), np.array([-w * 0.7, -h * 0.3, 0]), np.array([-w * 0.7, -h * 0.7, 0]),
+                        np.array([-w * 0.9, -h * 0.7, 0]), stroke_color="#F6C453", stroke_width=w * 3)
+    pipe = Rectangle(width=w * 0.06, height=h * 0.5, stroke_width=0, fill_color="#5A6478", fill_opacity=1).move_to([w * 0.25, h * 0.75, 0])
+    bubbles = VGroup(*[Circle(radius=w * r, stroke_color=gas, stroke_width=2, fill_color=gas, fill_opacity=0.3)
+                       .move_to([w * (0.25 + dx), h * (1.1 + dy), 0]) for r, dx, dy in ((0.04, 0.0, 0.0), (0.03, 0.06, 0.22),
+                                                                                         (0.025, -0.04, 0.4))])
+    label = tx("H2", int(w * 9), gas, bold=True).move_to([w * 0.42, h * 1.3, 0])
+    return VGroup(cable, cells, plates, pipe, bubbles, label)
+
+
+def offshore_turbine(h: float = 2.6, color: str = "#E8EAED", sea: str = "#2E5E8C") -> VGroup:
+    """A wind turbine standing in the sea on a monopile, with waves at its foot."""
+    t = wind_turbine(h, color)
+    t.move_to(ORIGIN, aligned_edge=DOWN).shift(UP * h * 0.12)
+    pile = Rectangle(width=h * 0.05, height=h * 0.16, stroke_width=0, fill_color="#F6C453", fill_opacity=1).move_to(
+        [t.get_bottom()[0], t.get_bottom()[1] - h * 0.06, 0])
+    waves = VGroup(*[Arc(radius=h * 0.07, start_angle=0, angle=PI, stroke_color=sea, stroke_width=3).move_to(
+        [t.get_bottom()[0] + k * h * 0.13, t.get_bottom()[1] - h * 0.1, 0]) for k in range(-3, 4)])
+    water = Rectangle(width=h * 1.0, height=h * 0.08, stroke_width=0, fill_color=sea, fill_opacity=0.5).move_to(
+        [t.get_bottom()[0], t.get_bottom()[1] - h * 0.14, 0])
+    return VGroup(water, pile, t, waves)
+
+
+def reactor(w: float = 1.8, color: str = "#C9D3E0", glow: str = "#7EC8F5") -> VGroup:
+    """A small reactor building: a domed containment beside a turbine hall, with a glowing core seen through a cut-away."""
+    hall = Rectangle(width=w * 0.55, height=w * 0.32, stroke_width=0, fill_color="#5A6478", fill_opacity=1).move_to([w * 0.22, -w * 0.06, 0])
+    body = Rectangle(width=w * 0.42, height=w * 0.34, stroke_width=0, fill_color=color, fill_opacity=1).move_to([-w * 0.2, -w * 0.05, 0])
+    dome = Arc(radius=w * 0.21, start_angle=0, angle=PI, stroke_width=0, fill_color=color, fill_opacity=1).move_to([-w * 0.2, w * 0.17, 0])
+    core = VGroup(*[RoundedRectangle(width=w * 0.04, height=w * 0.16, corner_radius=w * 0.01, stroke_width=0, fill_color=glow,
+                                     fill_opacity=0.9).move_to([-w * 0.2 + k * w * 0.06, -w * 0.04, 0]) for k in (-1, 0, 1)])
+    halo = Circle(radius=w * 0.13, stroke_width=0, fill_color=glow, fill_opacity=0.18).move_to([-w * 0.2, -w * 0.04, 0])
+    ground = Line([-w * 0.5, -w * 0.22, 0], [w * 0.5, -w * 0.22, 0], stroke_color="#9AA3B2", stroke_width=2)
+    return VGroup(ground, hall, body, dome, halo, core)

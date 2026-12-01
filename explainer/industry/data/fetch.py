@@ -3000,6 +3000,142 @@ def bls_oes():
     return _write("bls_oes", ["occ", "name", "year", "employment", "median_wage", "mean_wage", "pct10_wage", "pct90_wage"], out, urls)
 
 
+OWID_TRANSITION = {"solar-pv-prices-vs-cumulative-capacity": ["World"],
+                   "levelized-cost-of-energy": ["World"],
+                   "installed-solar-pv-capacity": ["World", "China", "United States", "European Union (27)", "India", "Japan",
+                                                   "Germany", "Brazil"],
+                   "cumulative-installed-wind-energy-capacity-gigawatts": ["World", "China", "United States",
+                                                                           "European Union (27)", "India", "Germany",
+                                                                           "United Kingdom"]}
+
+
+def owid_transition():
+    """Our World in Data: the average price of solar modules (IRENA and others, inflation-adjusted US$ per watt) against
+    cumulative solar capacity (Nemet; IRENA, MW); IRENA's global levelized costs of electricity by technology (US$ per
+    kWh); and installed solar and wind capacity (GW) for the world and the largest markets (CC BY 4.0)."""
+    out = []
+    for slug, ents in OWID_TRANSITION.items():
+        txt = _get(f"https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true").decode()
+        rows = list(csv.reader(io.StringIO(txt)))
+        head = rows[0]
+        for r in rows[1:]:
+            if r[0] in ents:
+                for j in range(3, len(head)):
+                    if r[j] not in ("", None):
+                        out.append([slug, head[j], r[0], int(r[2]), float(r[j])])
+    return _write("owid_transition", ["series", "column", "entity", "year", "value"], out,
+                  ["https://ourworldindata.org/grapher/" + s for s in OWID_TRANSITION] +
+                  ["IRENA (2025, 2026); Nemet (2009); Energy Institute; via Our World in Data (CC BY 4.0)"])
+
+
+DOE_BATTERY = "https://www.energy.gov/sites/default/files/2024-08/FOTW_1354_web.xlsx"
+
+
+def doe_battery():
+    """The DOE Vehicle Technologies Office's estimates of the cost of a light-duty electric vehicle's lithium-ion battery
+    pack, 2008-2023, in current and 2023 dollars per kWh of usable energy, for production at scale (Fact of the Week
+    #1354, 5 August 2024; BatPaC for 2018-2023, the National Academies for 2008-2015)."""
+    import openpyxl
+
+    wb = openpyxl.load_workbook(io.BytesIO(_get(DOE_BATTERY)), read_only=True, data_only=True)
+    out = []
+    for r in wb.worksheets[0].iter_rows(values_only=True):
+        if isinstance(r[0], (int, float)) and 2000 < r[0] < 2100 and isinstance(r[1], (int, float)):
+            out.append([int(r[0]), round(float(r[1]), 2), round(float(r[2]), 2)])
+    return _write("doe_battery", ["year", "current_usd_kwh", "usd2023_kwh"], out,
+                  [DOE_BATTERY + " (DOE Vehicle Technologies Office, Fact of the Week #1354)"])
+
+
+AEO_TAB16 = {2010: "https://www.eia.gov/outlooks/archive/aeo10/excel/aeotab_16.xls"} | {
+    y: f"https://www.eia.gov/outlooks/archive/aeo{y % 100}/excel/aeotab_16.xlsx" for y in range(2012, 2021)}
+
+
+def eia_aeo_solar():
+    """The EIA's Annual Energy Outlooks of 2010 and 2012-2020, Reference case, Table 16 (renewable energy generating
+    capacity and generation): projected US solar and wind capacity (GW) and generation (billion kWh), all sectors,
+    year by year.  Each row records the outlook's edition, so the projections can be laid against what happened."""
+    import re
+
+    out = []
+    for ed, url in AEO_TAB16.items():
+        raw = _get(url)
+        if url.endswith(".xls"):
+            import xlrd
+            sh = xlrd.open_workbook(file_contents=raw).sheet_by_index(0)
+            rows = [sh.row_values(i) for i in range(sh.nrows)]
+        else:
+            import openpyxl
+            rows = [list(r) for r in openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True).worksheets[0]
+                    .iter_rows(values_only=True)]
+        hdr = next(r for r in rows if sum(1 for c in r if isinstance(c, (int, float)) and 2010 <= c <= 2050) > 10)
+        section = ""
+        for r in rows:
+            labels = [str(c).strip() for c in r if isinstance(c, str) and str(c).strip()]
+            lab = " ".join(labels)
+            if "All Sectors" in lab:
+                section = "all"
+            if section != "all":
+                continue
+            if "Capacity" in lab and not any(isinstance(c, (int, float)) for c in r[2:]):
+                block = "capacity_gw"
+            elif "Generation" in lab and not any(isinstance(c, (int, float)) for c in r[2:]):
+                block = "generation_bkwh"
+            m = re.search(r"\b(Solar|Wind)\b", " ".join(l for l in labels if not l.startswith("REN")))
+            if m and section == "all" and any(isinstance(c, (int, float)) for c in r[2:]):
+                tech = m.group(1).lower()
+                for h, v in zip(hdr, r):
+                    if isinstance(h, (int, float)) and 2000 < h < 2100 and isinstance(v, (int, float)):
+                        out.append([ed, tech, block, int(h), round(float(v), 3)])
+    return _write("eia_aeo_solar", ["edition", "tech", "measure", "year", "value"], out,
+                  [AEO_TAB16[2010], "https://www.eia.gov/outlooks/archive/aeoNN/excel/aeotab_16.xlsx (NN = 12 to 20)",
+                   "EIA, Annual Energy Outlook, Reference case, Table 16: Renewable Energy Generating Capacity and Generation, "
+                   "all sectors"])
+
+
+TRANSITION_COMPANIES = [(1274494, "FSLR", "USD"), (1375877, "CSIQ", "USD"), (1481513, "JKS", "CNY"), (1477641, "DQ", "USD"),
+                        (1463101, "ENPH", "USD"), (1419612, "SEDG", "USD"), (1820721, "ARRY", "USD"), (1852131, "NXT", "USD"),
+                        (1469367, "RUN", "USD"), (753308, "NEE", "USD"), (1533232, "BEP", "USD"), (874761, "AES", "USD"),
+                        (1996810, "GEV", "USD"), (1868941, "FLNC", "USD"), (1318605, "TSLA", "USD"), (915913, "ALB", "USD"),
+                        (909037, "SQM", "USD"), (1093691, "PLUG", "USD"), (1664703, "BE", "USD"), (1868275, "CEG", "USD"),
+                        (1009001, "CCJ", "CAD"), (1822966, "SMR", "USD"), (1849056, "OKLO", "USD"), (1065059, "LEU", "USD"),
+                        (92122, "SO", "USD"), (1777393, "CHPT", "USD")]
+TRANSITION_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                                ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"), ("ifrs-full", "Revenue"),
+                                ("ifrs-full", "RevenueFromContractsWithCustomers")],
+                    "gross": [("us-gaap", "GrossProfit"), ("ifrs-full", "GrossProfit")],
+                    "opinc": [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOperatingActivities")],
+                    "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                               ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"),
+                               ("ifrs-full", "ProfitLossBeforeTax")],
+                    "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss"), ("ifrs-full", "ProfitLossAttributableToOwnersOfParent"),
+                               ("ifrs-full", "ProfitLoss")],
+                    "capex": [("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
+                              ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities")]}
+
+
+def sec_transition():
+    """Annual figures of the energy transition's listed equipment makers, developers and suppliers from their Forms 10-K,
+    20-F and 40-F (SEC company facts): solar (First Solar, Canadian Solar, JinkoSolar in yuan, Daqo), inverters and
+    trackers (Enphase, SolarEdge, Array, Nextpower, formerly Nextracker), developers and owners (Sunrun, NextEra,
+    Brookfield Renewable, AES), turbines and grid equipment (GE Vernova), storage and cars (Fluence, Tesla), lithium
+    (Albemarle, SQM), hydrogen and fuel cells (Plug Power, Bloom), nuclear (Constellation, Cameco in Canadian dollars,
+    NuScale, Oklo, Centrus, Southern Company) and charging (ChargePoint): revenue, gross profit, operating income,
+    pre-tax income, profit and capital expenditure, in billions of the reporting currency."""
+    return _write("sec_transition", ["ticker", "year_end", "currency"] + list(TRANSITION_ITEMS),
+                  _sec_table(TRANSITION_COMPANIES, TRANSITION_ITEMS), [_sec_source(TRANSITION_ITEMS)])
+
+
+FRED_TRANSITION = {"GS10": "Market yield on 10-year US Treasury securities (percent, monthly; Federal Reserve H.15)",
+                   "BAA": "Moody's seasoned Baa corporate bond yield (percent, monthly)",
+                   "CPIAUCSL": "CPI-U, all items (1982-84 = 100, SA)",
+                   "APU000072610": "Average price of electricity per kWh, US city average (BLS, dollars)",
+                   "USREC": "NBER-based recession indicator (1 = recession month)"}
+
+
+def fred_transition():
+    return _fred_write("fred_transition", FRED_TRANSITION)
+
+
 SPORT_COMPANIES = [(1549107, "MANU", "GBP"), (1636519, "MSGS", "USD"), (1958140, "BATRA", "USD"), (1973266, "TKO", "USD"),
                    (1091907, "WWE", "USD"), (1766363, "EDR", "USD"), (1560385, "LMCA", "USD"), (1335258, "LYV", "USD"),
                    (1795250, "SPHR", "USD"), (1952073, "MSGE", "USD"), (1856031, "SEAT", "USD"), (1475115, "EB", "USD"),
@@ -4040,7 +4176,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
