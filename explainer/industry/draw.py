@@ -3739,3 +3739,75 @@ def mesh(n: int = 8, r: float = 1.6, color: str = "#9AA3B2", node: str = "#9FE0D
     g = VGroup(links, nodes)
     g.nodes, g.links = nodes, links
     return g
+
+
+def ambulance(w: float = 2.2, color: str = "#E8EAED", stripe: str = "#E8554E") -> VGroup:
+    """An ambulance in side view: a box body, a cab, a red stripe, a cross, a light bar and wheels (``g.light``)."""
+    h = 0.42 * w
+    box = RoundedRectangle(width=0.68 * w, height=h, corner_radius=0.04 * w, stroke_width=0, fill_color=color, fill_opacity=1).move_to(
+        [-0.12 * w, 0.5 * h, 0])
+    cab = Polygon([0.22 * w, 0.02 * h, 0], [0.22 * w, 0.85 * h, 0], [0.36 * w, 0.85 * h, 0], [0.48 * w, 0.42 * h, 0], [0.48 * w, 0.02 * h, 0],
+                  stroke_width=0, fill_color=color, fill_opacity=1)
+    win = Polygon([0.25 * w, 0.48 * h, 0], [0.25 * w, 0.78 * h, 0], [0.35 * w, 0.78 * h, 0], [0.44 * w, 0.48 * h, 0], stroke_width=0,
+                  fill_color="#2E3645", fill_opacity=1)
+    band = Rectangle(width=0.96 * w, height=0.08 * h, stroke_width=0, fill_color=stripe, fill_opacity=1).move_to([0.0, 0.3 * h, 0])
+    c = 0.16 * h
+    cross = VGroup(Rectangle(width=c * 0.34, height=c, stroke_width=0, fill_color=stripe, fill_opacity=1),
+                   Rectangle(width=c, height=c * 0.34, stroke_width=0, fill_color=stripe, fill_opacity=1)).move_to([-0.12 * w, 0.66 * h, 0])
+    light = Rectangle(width=0.1 * w, height=0.07 * h, stroke_width=0, fill_color="#7EC8F5", fill_opacity=1).move_to([0.2 * w, 1.04 * h, 0])
+    wheels = VGroup(*[Circle(radius=0.07 * w, stroke_color="#9AA3B2", stroke_width=2, fill_color="#1A2130", fill_opacity=1).move_to([x * w, 0.0, 0])
+                      for x in (-0.3, 0.32)])
+    g = VGroup(box, cab, win, band, cross, light, wheels)
+    g.light = light
+    return g
+
+
+def stethoscope(w: float = 1.4, color: str = "#9AA3B2", head: str = "#C9D3E0") -> VGroup:
+    """A stethoscope: two ear tubes joined into one tube that curves down to the chest piece."""
+    tube = VGroup(Arc(radius=0.22 * w, start_angle=PI, angle=PI, stroke_color=color, stroke_width=4).move_to([0, 0.3 * w, 0]),
+                  CubicBezier([0, 0.08 * w, 0], [0.0, -0.2 * w, 0], [0.35 * w, -0.25 * w, 0], [0.3 * w, -0.05 * w, 0], stroke_color=color,
+                              stroke_width=4))
+    tube[1].shift(tube[0].get_bottom() - tube[1].get_start())
+    ears = VGroup(*[Dot(tube[0].get_end() if k else tube[0].get_start(), radius=0.04 * w, color=head) for k in (0, 1)])
+    chest = VGroup(Circle(radius=0.09 * w, stroke_color=head, stroke_width=3, fill_color="#2E3645", fill_opacity=1),
+                   Circle(radius=0.05 * w, stroke_width=0, fill_color=head, fill_opacity=0.8)).move_to(tube[1].get_end())
+    return VGroup(tube, ears, chest)
+
+
+def hospital_bill(w: float = 2.4, lines=(("Room and board, 3 days", "$9,450"), ("Pharmacy", "$3,212"), ("Laboratory", "$2,870"),
+                                          ("Radiology", "$4,105"), ("Operating room", "$18,640")), total: str = "$38,277",
+                  paid: str = "$4,410", color: str = "#E8EAED") -> VGroup:
+    """An itemized hospital bill: charge lines, a total of charges, and the much smaller amount actually paid (``g.total``,
+    ``g.paid``)."""
+    n = len(lines)
+    h = 0.32 * (n + 4)
+    sheet = Rectangle(width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=1)
+    top = sheet.get_top()[1]
+    out = VGroup(sheet, tx("STATEMENT OF CHARGES", 13, "#0E1117", bold=True).move_to([0, top - 0.22, 0]))
+    for i, (a, b) in enumerate(lines):
+        y = top - 0.55 - 0.3 * i
+        out.add(tx(a, 11, "#2E3645").move_to([-w / 2 + 0.12, y, 0], aligned_edge=LEFT),
+                tx(b, 11, "#2E3645").move_to([w / 2 - 0.12, y, 0], aligned_edge=RIGHT))
+    y = top - 0.55 - 0.3 * n - 0.05
+    rule = Line([-w / 2 + 0.1, y + 0.1, 0], [w / 2 - 0.1, y + 0.1, 0], stroke_color="#2E3645", stroke_width=1.5)
+    tot = VGroup(tx("Total charges", 12, "#0E1117", bold=True).move_to([-w / 2 + 0.12, y - 0.08, 0], aligned_edge=LEFT),
+                 tx(total, 12, "#0E1117", bold=True).move_to([w / 2 - 0.12, y - 0.08, 0], aligned_edge=RIGHT))
+    pd = VGroup(tx("Insurer paid", 12, "#1E7B45", bold=True).move_to([-w / 2 + 0.12, y - 0.4, 0], aligned_edge=LEFT),
+                tx(paid, 12, "#1E7B45", bold=True).move_to([w / 2 - 0.12, y - 0.4, 0], aligned_edge=RIGHT))
+    g = VGroup(out, rule, tot, pd)
+    g.total, g.paid = tot, pd
+    return g
+
+
+def iv_drip(h: float = 2.0, color: str = "#9AA3B2", fluid: str = "#7EC8F5") -> VGroup:
+    """An intravenous drip on a stand: a pole with a hook, a fluid bag and a line down to a drip chamber."""
+    pole = Line([0, -h / 2, 0], [0, h / 2, 0], stroke_color=color, stroke_width=3)
+    base = VGroup(*[Line([0, -h / 2, 0], [dx * 0.25 * h, -h / 2 - 0.05 * h, 0], stroke_color=color, stroke_width=3) for dx in (-1, 1)])
+    hook = Line([0, h / 2, 0], [0.18 * h, h / 2, 0], stroke_color=color, stroke_width=3)
+    bag = RoundedRectangle(width=0.16 * h, height=0.24 * h, corner_radius=0.03 * h, stroke_color="#C9D3E0", stroke_width=1.5,
+                           fill_color=fluid, fill_opacity=0.55).move_to([0.18 * h, h / 2 - 0.16 * h, 0])
+    chamber = Rectangle(width=0.04 * h, height=0.08 * h, stroke_color="#C9D3E0", stroke_width=1.2, fill_color=fluid,
+                        fill_opacity=0.3).move_to([0.18 * h, h / 2 - 0.36 * h, 0])
+    line = CubicBezier(chamber.get_bottom(), chamber.get_bottom() + DOWN * 0.3 * h, [0.4 * h, -0.1 * h, 0], [0.45 * h, -0.3 * h, 0],
+                       stroke_color="#C9D3E0", stroke_width=1.5)
+    return VGroup(pole, base, hook, bag, chamber, line)

@@ -854,6 +854,22 @@ CALLS = [
          "at 29.4 million",
          rule="CME Group's Form 10-K for 2027: aggregate average daily volume; true if 32,000 thousand contracts or more",
          due="2028-02", ours=True),
+    Call(50, "CMS Office of the Actuary, National Health Expenditure Projections 2015-2025", "2016-07",
+         "National health spending will grow 5.8% a year from 2015 to 2025, and its share of GDP will rise from 17.5% in 2014 to "
+         "20.1% by 2025.",
+         "CMS, National Health Expenditure Projections 2015-2025, Forecast Summary (July 2016)",
+         outcome="Spending grew 5.78% a year from 2014 to 2024 in CMS's own accounts (December 2025 release), almost exactly as "
+                 "forecast; but the share was 18.0% in 2024, not on the way to 20.1%, because GDP in dollars grew 5.2% a year "
+                 "against about 4.5% implied: right about health, wrong about the economy"),
+    Call(50, "Industry, Built", "2026-12-01",
+         "American spending on hospital care in 2026, as CMS first publishes it in the National Health Expenditure Accounts, "
+         "will be $1.9 trillion or more. Probability: 60%.",
+         "This series, Part 50, chapter 10; reasoning: $1,358bn in 2022, $1,501bn in 2023 and $1,635bn in 2024 (growth of 10.6% "
+         "and 8.9%), so $1.9tn needs about 7.8% a year for two years; against: growth is slowing, cuts to Medicaid would slow it "
+         "further, and first estimates are revised",
+         rule="CMS National Health Expenditure Accounts for 2026 (expected December 2027): hospital care expenditures; true if "
+              "$1,900 billion or more",
+         due="2027-12", ours=True),
 ]
 
 
