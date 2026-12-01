@@ -2906,6 +2906,152 @@ def fred_soft():
 
 
 NCES_DIGEST = "https://nces.ed.gov/programs/digest/{d}/tables/xls/tabn{t}.xlsx"
+PRO_COMPANIES = [(1467373, "ACN", "USD"), (1443646, "BAH", "USD"), (887936, "FCN", "USD"), (1289848, "HURN", "USD"),
+                 (1053706, "CRAI", "USD"), (1362004, "ICFI", "USD"), (851520, "EXPO", "USD"), (52988, "J", "USD"),
+                 (868857, "ACM", "USD"), (831641, "TTEK", "USD"), (275880, "PSN", "USD"), (56679, "KFY", "USD"),
+                 (1066605, "HSII", "USD"), (749251, "IT", "USD"), (944148, "CBZ", "USD"), (12659, "HRB", "USD")]
+
+
+PRO_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                         ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax")],
+             "opinc": [("us-gaap", "OperatingIncomeLoss")],
+             "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                        ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments")],
+             "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss")]}
+
+
+def sec_pro():
+    """Annual figures of listed professional-services firms from their Forms 10-K (SEC company facts): consultancies
+    (Accenture, Booz Allen Hamilton, FTI Consulting, Huron, CRA International, ICF, Exponent), engineering and design
+    firms (Jacobs, AECOM, Tetra Tech, Parsons), executive search (Korn Ferry, Heidrick & Struggles), research and advice
+    (Gartner) and accounting and tax (CBIZ, H&R Block): revenue, operating income where tagged, pre-tax income and
+    profit, in US dollars (billions)."""
+    return _write("sec_pro", ["ticker", "year_end", "currency"] + list(PRO_ITEMS), _sec_table(PRO_COMPANIES, PRO_ITEMS),
+                  [_sec_source(PRO_ITEMS)])
+
+
+FRED_PRO = {"CES6054000001": "All employees: professional, scientific and technical services (thousands, monthly, SA; BLS)",
+            "CES6054110001": "All employees: legal services (thousands, monthly, SA; BLS)",
+            "CES6054120001": "All employees: accounting, tax preparation, bookkeeping and payroll services (thousands, SA; BLS)",
+            "CES6054130001": "All employees: architectural, engineering and related services (thousands, SA; BLS)",
+            "CES6054150001": "All employees: computer systems design and related services (thousands, SA; BLS)",
+            "CES6054160001": "All employees: management and technical consulting services (thousands, SA; BLS)",
+            "PCU54115411": "Producer price index: legal services (Dec 1996 = 100, monthly, NSA; BLS)",
+            "PCU541211541211": "Producer price index: offices of certified public accountants (Dec 2003 = 100, NSA; BLS)",
+            "PCU541610541610": "Producer price index: management consulting services (Jun 2006 = 100, NSA; BLS)",
+            "CPIAUCNS": "CPI: all items, not seasonally adjusted (1982-84 = 100; BLS)",
+            "REVEF54111ALLEST": "Revenue: offices of lawyers, all establishments (US$ million, annual; Census Services Annual Survey)",
+            "REVEF541211TAXABL": "Revenue: offices of certified public accountants, taxable (US$ million, annual; Census SAS)",
+            "REVEF54161TAXABL": "Revenue: management consulting services, taxable (US$ million, annual; Census SAS)",
+            "REVEF54133TAXABL": "Revenue: engineering services, taxable (US$ million, annual; Census SAS)",
+            "REVEF54131TAXABL": "Revenue: architectural services, taxable (US$ million, annual; Census SAS)",
+            "REVEF5415TAXABL": "Revenue: computer systems design and related services, taxable (US$ million, annual; Census SAS)"}
+
+
+def fred_pro():
+    return _fred_write("fred_pro", FRED_PRO)
+
+
+OES_OCCS = {"00-0000": "All occupations", "23-1011": "Lawyers", "23-2011": "Paralegals and legal assistants",
+            "43-6012": "Legal secretaries (and administrative assistants, from 2021)", "23-1012": "Judicial law clerks",
+            "13-2011": "Accountants and auditors", "13-2082": "Tax preparers", "43-3031": "Bookkeeping, accounting and auditing clerks",
+            "13-1111": "Management analysts", "17-1011": "Architects", "17-2051": "Civil engineers",
+            "13-1161": "Market research analysts and marketing specialists"}
+OES_YEARS = (2013, 2019, 2024, 2025)
+
+
+def bls_oes():
+    """National employment and annual wages of professional occupations from the BLS's Occupational Employment and Wage
+    Statistics (May estimates, all industries), for 2013, 2019, 2024 and 2025: total employment, median and mean annual wage, and the 10th and 90th percentiles (blank where the BLS
+    top-codes or suppresses them)."""
+    import openpyxl
+    import xlrd
+
+    out, urls = [], []
+    for y in OES_YEARS:
+        url = f"https://www.bls.gov/oes/special-requests/oesm{y % 100:02d}nat.zip"
+        urls.append(url)
+        z = zipfile.ZipFile(io.BytesIO(_get(url)))
+        name = [n for n in z.namelist() if "national" in n.lower() and n.lower().endswith((".xls", ".xlsx"))][0]
+        if name.lower().endswith(".xlsx"):
+            rows = list(openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).active.iter_rows(values_only=True))
+        else:
+            sh = xlrd.open_workbook(file_contents=z.read(name)).sheet_by_index(0)
+            rows = [sh.row_values(i) for i in range(sh.nrows)]
+        ix = {str(h).strip().upper(): i for i, h in enumerate(rows[0])}
+        grp = ix.get("O_GROUP", ix.get("OCC_GROUP"))
+        seen = set()
+        for r in rows[1:]:
+            code = str(r[ix["OCC_CODE"]]).strip()
+            if code not in OES_OCCS or code in seen:
+                continue
+            if grp is not None and str(r[grp]).strip().lower() not in ("total", "detailed", "", "none"):
+                continue
+            seen.add(code)
+
+            def num(k):
+                try:
+                    return float(str(r[ix[k]]).replace(",", ""))
+                except (KeyError, ValueError):
+                    return None
+            out.append([code, OES_OCCS[code], y, num("TOT_EMP"), num("A_MEDIAN"), num("A_MEAN"), num("A_PCT10"), num("A_PCT90")])
+    out.sort()
+    return _write("bls_oes", ["occ", "name", "year", "employment", "median_wage", "mean_wage", "pct10_wage", "pct90_wage"], out, urls)
+
+
+AUDIT_GROUPS = (("deloitte", "Deloitte"), ("pricewaterhouse", "PwC"), ("ernst & young", "EY"), ("ernst &young", "EY"),
+                ("kpmg", "KPMG"), ("bdo", "BDO"), ("grant thornton", "Grant Thornton"), ("rsm", "RSM"), ("crowe", "Crowe"),
+                ("forvis", "Forvis Mazars"), ("mazars", "Forvis Mazars"), ("marcum", "Marcum"), ("baker tilly", "Baker Tilly"),
+                ("moss adams", "Moss Adams"))
+
+
+def pcaob_ap():
+    """Who audits America's listed companies: the PCAOB's Form AP filings (every audit report on an SEC issuer since
+    2017), latest filing per report, operating companies only (not investment companies or benefit plans), counted by
+    fiscal year and audit network (each issuer once a year, by the firm that signed its audit report).  For fiscal 2024
+    the issuers are also weighted by their calendar-2024 revenue in the SEC's XBRL frames (us-gaap Revenues or
+    RevenueFromContractWithCustomerExcludingAssessedTax, the larger), and those with $1bn or more are counted."""
+    import collections
+
+    rev: dict = {}
+    for tag in ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues"):
+        for x in json.loads(_get(f"https://data.sec.gov/api/xbrl/frames/us-gaap/{tag}/USD/CY2024.json"))["data"]:
+            rev[int(x["cik"])] = max(rev.get(int(x["cik"]), 0), x["val"])
+    z = zipfile.ZipFile(io.BytesIO(_get("https://pcaobus.org/assets/PCAOBFiles/FirmFilings.zip")))
+    rows = csv.DictReader(io.TextIOWrapper(z.open("FirmFilings.csv"), encoding="utf-8-sig", errors="ignore"))
+
+    def group(name):
+        n = name.lower()
+        return next((g for k, g in AUDIT_GROUPS if k in n), "other")
+    who: dict = collections.defaultdict(dict)
+    for r in rows:
+        if r["Latest Form AP Filing"] != "1" or not r["Audit Report Type"].startswith("Issuer") or not r["Issuer CIK"].strip():
+            continue
+        fy = int(r["Fiscal Period End Date"].split()[0].split("/")[-1])
+        who[fy][int(r["Issuer CIK"])] = group(r["Firm Name"])
+    out = []
+    for fy in sorted(who):
+        if fy < 2017:
+            continue
+        n = collections.Counter(who[fy].values())
+        for g, c in sorted(n.items()):
+            out.append([fy, "issuers", g, c])
+    w, big = collections.Counter(), collections.Counter()
+    for cik, g in who.get(2024, {}).items():
+        v = rev.get(cik)
+        if v:
+            w[g] += v
+            if v >= 1e9:
+                big[g] += 1
+    for g, v in sorted(w.items()):
+        out.append([2024, "revenue_usd_bn", g, round(v / 1e9, 1)])
+    for g, c in sorted(big.items()):
+        out.append([2024, "issuers_revenue_1bn", g, c])
+    return _write("pcaob_ap", ["fiscal_year", "measure", "network", "value"], out,
+                  ["https://pcaobus.org/assets/PCAOBFiles/FirmFilings.zip (PCAOB Form AP data)",
+                   "https://data.sec.gov/api/xbrl/frames/us-gaap/{Revenues,RevenueFromContractWithCustomerExcludingAssessedTax}/USD/CY2024.json"])
+
+
 NCES_TABLES = {
     # table: (digest edition, {section label (or None): {column index: series}})
     "330.10": ("d24", {"All institutions": {1: "cost_all", 4: "tuition_all", 16: "tuition_all_real"},
@@ -3730,7 +3876,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

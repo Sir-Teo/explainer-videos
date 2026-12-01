@@ -3950,3 +3950,78 @@ def chalkboard(w: float = 2.6, text: str = "", color: str = "#2F4A3A") -> VGroup
         g.add(VGroup(*[Line([-w * 0.35, y, 0], [w * (0.1 + 0.2 * (i % 2)), y, 0], stroke_color="#E8EAED", stroke_width=2,
                             stroke_opacity=0.7) for i, y in enumerate((h * 0.25, h * 0.05, -h * 0.15))]))
     return g
+
+
+def briefcase(w: float = 2.0, color: str = "#6B4A2B", trim: str = "#D9B26A") -> VGroup:
+    """A leather briefcase with a handle, a flap seam and two clasps."""
+    h = w * 0.62
+    body = RoundedRectangle(width=w, height=h, corner_radius=w * 0.06, stroke_color="#3E2A17", stroke_width=1.5, fill_color=color,
+                            fill_opacity=1)
+    handle = RoundedRectangle(width=w * 0.32, height=h * 0.24, corner_radius=w * 0.05, stroke_color="#3E2A17", stroke_width=w * 4,
+                              fill_opacity=0).move_to(body.get_top() + UP * h * 0.06)
+    seam = Line(body.get_left() + UP * h * 0.18 + RIGHT * 0.02, body.get_right() + UP * h * 0.18 + LEFT * 0.02, stroke_color="#3E2A17",
+                stroke_width=2)
+    clasps = VGroup(*[Rectangle(width=w * 0.09, height=h * 0.13, stroke_width=0, fill_color=trim, fill_opacity=1).move_to(
+        body.get_center() + UP * h * 0.18 + RIGHT * x * w) for x in (-0.25, 0.25)])
+    return VGroup(handle, body, seam, clasps)
+
+
+def scales(w: float = 2.0, color: str = "#D9B26A") -> VGroup:
+    """Scales of justice: a post on a base, a beam and two hanging pans."""
+    h = w * 0.9
+    base = Polygon([-w * 0.22, -h / 2, 0], [w * 0.22, -h / 2, 0], [w * 0.1, -h / 2 + h * 0.08, 0], [-w * 0.1, -h / 2 + h * 0.08, 0],
+                   stroke_width=0, fill_color=color, fill_opacity=1)
+    post = Rectangle(width=w * 0.04, height=h * 0.85, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, -h * 0.05, 0])
+    beam = Rectangle(width=w * 0.9, height=w * 0.03, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, h * 0.34, 0])
+    knob = Dot([0, h * 0.4, 0], radius=w * 0.035, color=color)
+    out = VGroup(base, post, beam, knob)
+    for x in (-0.42, 0.42):
+        top = np.array([x * w, h * 0.34, 0])
+        pan = Arc(radius=w * 0.14, start_angle=PI, angle=PI, stroke_color=color, stroke_width=3, fill_color=color,
+                  fill_opacity=0.6).move_to([x * w, h * 0.02 - w * 0.07, 0])
+        strings = VGroup(Line(top, [x * w - w * 0.14, h * 0.02, 0], stroke_color=color, stroke_width=1.5),
+                         Line(top, [x * w + w * 0.14, h * 0.02, 0], stroke_color=color, stroke_width=1.5))
+        out.add(strings, pan)
+    return out
+
+
+def gavel(w: float = 2.0, color: str = "#8B5A2B", band: str = "#D9B26A") -> VGroup:
+    """A judge's gavel resting at an angle on its sound block."""
+    head_ = RoundedRectangle(width=w * 0.42, height=w * 0.2, corner_radius=w * 0.04, stroke_width=0, fill_color=color, fill_opacity=1)
+    rings = VGroup(*[Rectangle(width=w * 0.03, height=w * 0.2, stroke_width=0, fill_color=band, fill_opacity=1).move_to([x * w, 0, 0])
+                     for x in (-0.12, 0.12)])
+    handle = Rectangle(width=w * 0.06, height=w * 0.55, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, -w * 0.37, 0])
+    g = VGroup(handle, head_, rings).rotate(-PI / 5).move_to([-w * 0.05, w * 0.12, 0])
+    block = Ellipse(width=w * 0.62, height=w * 0.16, stroke_color="#3E2A17", stroke_width=1.5, fill_color=color,
+                    fill_opacity=1).move_to([w * 0.12, -w * 0.32, 0])
+    return VGroup(block, g)
+
+
+def billing_clock(w: float = 2.0, color: str = "#F5F5F5", accent: str = "#E8554E", fraction: float = 0.1) -> VGroup:
+    """A clock face with its hour divided into six-minute units, the first ``fraction`` of the hour shaded: the billable hour."""
+    r = w / 2
+    face = Circle(radius=r, stroke_color="#9AA3B2", stroke_width=3, fill_color=color, fill_opacity=1)
+    angs = np.linspace(PI / 2, PI / 2 - TAU * fraction, 24)
+    wedge = Polygon([0, 0, 0], *[r * 0.92 * np.array([np.cos(a), np.sin(a), 0]) for a in angs], stroke_width=0, fill_color=accent,
+                    fill_opacity=0.55)
+    ticks = VGroup(*[Line(r * 0.82 * np.array([np.cos(a), np.sin(a), 0]), r * 0.95 * np.array([np.cos(a), np.sin(a), 0]),
+                          stroke_color="#2E3645", stroke_width=3 if k % 5 == 0 else 1.5)
+                     for k, a in enumerate(np.linspace(PI / 2, PI / 2 - TAU, 10, endpoint=False))])
+    hand_m = Line([0, 0, 0], r * 0.78 * np.array([np.cos(PI / 2 - TAU * fraction), np.sin(PI / 2 - TAU * fraction), 0]),
+                  stroke_color="#2E3645", stroke_width=4)
+    hand_h = Line([0, 0, 0], [r * 0.32, r * 0.32, 0], stroke_color="#2E3645", stroke_width=5)
+    hub = Dot([0, 0, 0], radius=r * 0.06, color="#2E3645")
+    return VGroup(face, wedge, ticks, hand_h, hand_m, hub)
+
+
+def calculator(w: float = 1.6, color: str = "#2E3645", keys: str = "#9AA3B2", screen: str = "#9FE0D0") -> VGroup:
+    """A desk calculator: a body, a display and a grid of keys."""
+    h = w * 1.4
+    body = RoundedRectangle(width=w, height=h, corner_radius=w * 0.08, stroke_color="#9AA3B2", stroke_width=1.5, fill_color=color,
+                            fill_opacity=1)
+    disp = Rectangle(width=w * 0.8, height=h * 0.18, stroke_width=0, fill_color=screen, fill_opacity=0.85).move_to(
+        body.get_top() + DOWN * h * 0.17)
+    grid = VGroup(*[RoundedRectangle(width=w * 0.15, height=h * 0.09, corner_radius=0.03, stroke_width=0,
+                                     fill_color=("#F2A65A" if c == 3 else keys), fill_opacity=1).move_to(
+        [(-0.3 + 0.2 * c) * w, (0.05 - 0.15 * rr) * h, 0]) for rr in range(4) for c in range(4)])
+    return VGroup(body, disp, grid)
