@@ -51,6 +51,10 @@ add(
     r("law56.ira", 2022, "year", "year of the Inflation Reduction Act (Pub. L. 117-169, 16 August 2022), which created the credit",
       LAW_S, LAW, "2022-08-16", kind="official"),
 
+    r("wright56.year", 1936, "year", "T. P. Wright, 'Factors Affecting the Cost of Airplanes', Journal of the Aeronautical Sciences "
+      "3(4): cost falls by a constant share with each doubling of cumulative output", "Wright (1936)", "https://doi.org/10.2514/8.155",
+      "1936-02", kind="study"),
+
     # the Chinese chain
     r("jk56.rev23", 118.68, "RMB billion", "JinkoSolar's total revenues, 2023", JKS_S, JKS, "FY2023"),
     r("jk56.rev24", 92.26, "RMB billion", "JinkoSolar's total revenues, 2024", JKS_S, JKS, "FY2024"),

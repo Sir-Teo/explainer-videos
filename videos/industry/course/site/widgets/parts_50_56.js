@@ -460,4 +460,66 @@
       note: "As in the film: with no rules the records spread about 1.8 times as much as luck's; pooling 40% of local revenue leaves that almost unchanged while payrolls fall by two-fifths and profits rise; a $100m cap with a $70m floor brings it near 0.6; owners who spend to win pay players about half of revenue and make nothing, and relegation pushes the clubs near the bottom into losses. Every input is an assumption of the Works.",
     });
   };
+  W.buydown = function (el) {
+    // the Works' four technologies (explainer/industry/works/transition.py; this series' assumptions)
+    var T = [{ name: "offshore wind", cost: 3500, target: 2800, cum: 85, rate: 0.10, color: "#4FA3D9" },
+             { name: "grid batteries", cost: 250, target: 190, cum: 1500, rate: 0.18, color: "#7BD88F" },
+             { name: "electrolysers", cost: 2000, target: 500, cum: 3, rate: 0.18, color: "#9FE0D0" },
+             { name: "small reactors", cost: 10000, target: 6000, cum: 0.5, rate: 0.08, color: "#B58CFF" }];
+    function b(t, k) { var r = t.rate * k; return r > 0 ? -Math.log(1 - r) / Math.LN2 : 0; }
+    function costAt(t, k, q) { return t.cost * Math.pow(q / t.cum, -b(t, k)); }
+    function parity(t, k) { var bb = b(t, k); if (t.cost <= t.target) return t.cum; if (bb === 0) return Infinity;
+      return t.cum * Math.pow(t.cost / t.target, 1 / bb); }
+    function area(t, k, q1) { var q0 = t.cum, bb = b(t, k); if (q1 <= q0) return 0;
+      var integ = Math.abs(bb - 1) < 1e-12 ? t.cost * q0 * Math.log(q1 / q0) : t.cost * Math.pow(q0, bb) * (Math.pow(q1, 1 - bb) - Math.pow(q0, 1 - bb)) / (1 - bb);
+      return (integ - t.target * (q1 - q0)) * 1e-3; }
+    function buydown(t, k) { var q = parity(t, k); return isFinite(q) ? area(t, k, q) : Infinity; }
+    function spend(t, k, money) {
+      var need = buydown(t, k);
+      if (money >= need) return { parity: true, cost: t.target, share: 1, left: money - need, need: need };
+      var lo = t.cum, hi = t.cum * 2;
+      while (area(t, k, hi) < money && hi < 1e15) hi *= 2;
+      for (var i = 0; i < 100; i++) { var mid = (lo + hi) / 2; if (area(t, k, mid) < money) lo = mid; else hi = mid; }
+      var c = costAt(t, k, (lo + hi) / 2);
+      return { parity: false, cost: c, share: (t.cost - c) / (t.cost - t.target), left: 0, need: need };
+    }
+    function bn(x) { return isFinite(x) ? "$" + x.toFixed(1) + "bn" : "no limit"; }
+    QB.widget(el, {
+      title: "Buy four technologies down their learning curves",
+      sub: "Each technology costs more than the price at which it could compete. A subsidy pays the gap on every unit until enough have been built for learning to close it. You have $100bn: share it out, and change how fast the technologies learn.",
+      panels: 2, height: 290, weights: [1, 1],
+      controls: [
+        { k: "off", label: "Offshore wind ($bn)", min: 0, max: 100, step: 5, value: 25, fmt: function (x) { return "$" + x.toFixed(0) + "bn"; } },
+        { k: "bat", label: "Grid batteries ($bn)", min: 0, max: 100, step: 5, value: 25, fmt: function (x) { return "$" + x.toFixed(0) + "bn"; } },
+        { k: "ely", label: "Electrolysers ($bn)", min: 0, max: 100, step: 5, value: 25, fmt: function (x) { return "$" + x.toFixed(0) + "bn"; } },
+        { k: "smr", label: "Small reactors ($bn)", min: 0, max: 100, step: 5, value: 25, fmt: function (x) { return "$" + x.toFixed(0) + "bn"; } },
+        { k: "k", label: "Learning rates, times the Works' assumption", min: 0, max: 2, step: 0.1, value: 1, fmt: function (x) { return x.toFixed(1) + "x"; } },
+      ],
+      draw: function (g, v, s) {
+        var money = [v.off, v.bat, v.ely, v.smr], res = T.map(function (t, i) { return spend(t, v.k, money[i]); });
+        var xs = [1, 2, 3, 4];
+        var a = g[0].axes({ x: [0.3, 4.7], y: [0, 100], title: "How far each gets towards competing unaided (%)",
+                            xfmt: function (x) { var i = Math.round(x) - 1; return i >= 0 && i < 4 && Math.abs(x - Math.round(x)) < 0.01 ? T[i].name : ""; },
+                            yfmt: function (y) { return y.toFixed(0) + "%"; } });
+        a.bars(xs, res.map(function (r) { return 100 * Math.max(0, r.share); }), 0.6, { color: function (i) { return res[i].parity ? "#7BD88F" : T[i].color; } });
+        var need = T.map(function (t) { return buydown(t, v.k); });
+        var top = Math.max.apply(null, need.filter(isFinite).concat([100]));
+        var c = g[1].axes({ x: [0.3, 4.7], y: [0, top * 1.1], title: "Money needed to reach parity ($bn; the line is your $100bn)",
+                            xfmt: function (x) { var i = Math.round(x) - 1; return i >= 0 && i < 4 && Math.abs(x - Math.round(x)) < 0.01 ? T[i].name : ""; },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        c.bars(xs, need.map(function (n) { return isFinite(n) ? n : top * 1.05; }), 0.6, { color: function (i) { return isFinite(need[i]) ? T[i].color : "#E8554E"; } });
+        c.hline(100);
+        s.res = res; s.need = need; s.total = money.reduce(function (p, q) { return p + q; }, 0);
+      },
+      readout: function (v, s) {
+        var done = T.filter(function (t, i) { return s.res[i].parity; }).map(function (t) { return t.name; });
+        var left = s.res.reduce(function (p, r) { return p + r.left; }, 0);
+        return [["you have allocated", "$" + s.total.toFixed(0) + "bn" + (s.total > 100 ? " (over the $100bn budget)" : "")],
+                ["reaching parity", done.length ? done.join(", ") : "none"],
+                ["money left over after parity", "$" + left.toFixed(1) + "bn"],
+                ["all four together would need", bn(s.need.reduce(function (p, q) { return p + q; }, 0))]];
+      },
+      note: "As in the film: the four buydowns total about $225bn; split evenly, none reaches parity; small reactors with batteries, or with offshore wind, or electrolysers alone, can be carried all the way. Set the learning rates to zero and nothing ever gets there. Every input is an assumption of the Works.",
+    });
+  };
 })();

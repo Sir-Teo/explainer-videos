@@ -262,4 +262,45 @@ PARTS = [
               ("The Works' league and stadium", "explainer/industry/works/league.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=56, level="U", widget="buydown", prereq=(4, 13, 17),
+        question="What does it cost to rebuild the energy system, and who is making the equipment?",
+        story="The part opens with fifty years of solar modules: $132 a watt in 1975 against 0.54 MW ever installed, $0.12 in "
+              "2025 against 2.4 TW, a fall of 24% for every doubling over twenty-two doublings; the EIA's 2010 outlook "
+              "expected 19 billion kWh of American solar in 2025, and 393 billion came. The viewer spends $100bn down the "
+              "Works' learning curves for offshore wind, grid batteries, electrolysers and small reactors, whose buydowns "
+              "total $225bn: split evenly, none reaches parity; concentrated, two can. The world spent about $917bn on modules "
+              "since 1975, $631bn of it above today's price. IRENA's costs fell from $408 to $44 per MWh for solar and from "
+              "$114 to $33 for onshore wind; DOE's battery packs from $1,415 to $139 per kWh; Vogtle cost $9,647 per kW. A "
+              "solar farm's power costs 1.9 times as much at 12% interest as at 4%, gas's 1.4 times. Daqo's polysilicon fell "
+              "from $11.48 to $5.25 a kilogram and JinkoSolar lost RMB 9.2bn in 2025, while First Solar sold $1.4bn of "
+              "manufacturing credits against $1.6bn of pre-tax profit; GE Vernova lost money on wind as its grid revenue rose "
+              "from $4.0bn to $6.6bn. Called it? scores every EIA outlook from 2010 to 2020, all short; the series gives 60% "
+              "that American solar exceeds 470 billion kWh in 2026.",
+        handoff="Part 57, chokepoints, asks which single factories and narrow straits the world economy, this rebuilt energy "
+                "system included, depends on.",
+        outside="Part 4's cost curves, Part 13's electricity and Part 17's cars; Economics, Built's parts on climate (Wright's "
+                "law, directed technical change) and trade wars; Statistics, Built on regression.",
+        objectives={
+            "U": ["Explain a learning curve and estimate a learning rate from prices and cumulative output.",
+                  "Explain why capital-heavy power is sensitive to interest rates and fuel-heavy power to fuel prices.",
+                  "Explain why the cost of the system, firming, wires and connections, grows as panels get cheaper."],
+            "M": ["Compute a technology's buydown cost and spend a budget down several learning curves.",
+                  "Compute levelized costs at different costs of capital, and the cost of a kilogram of electrolytic hydrogen.",
+                  "Read a value chain's prices and losses stage by stage."],
+            "D": ["Score a decade of official outlooks against outcomes, and make a dated, scorable forecast."],
+            "I": ["Read makers' and utilities' filings: shipments, prices per kilogram and watt, credits sold, segment margins.",
+                  "Read a statute's credit amounts and its termination dates, and an energy agency's capacity and generation tables."],
+        },
+        results=[
+            ("Wright's law", r"c(q) = c_0 \left(\frac{q}{q_0}\right)^{-b},\quad b = -\log_2(1 - \ell)"),
+            ("The learning investment", r"B = \int_{q_0}^{q^*} \big(c(q) - p\big)\,dq,\quad c(q^*) = p"),
+            ("Levelized cost", r"\text{LCOE} = \frac{K\,\frac{r}{1 - (1 + r)^{-T}} + F}{8.76\,\phi} + f"),
+            ("Hydrogen", r"h = \frac{P\,e}{1000} + \frac{K\,(\text{CRF} + o)\,e}{8760\,u}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 56", "explainer/industry/data/rows_p56.py"),
+              ("The Works' transition", "explainer/industry/works/transition.py"),
+              ("The OWID, DOE, EIA, SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

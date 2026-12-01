@@ -82,7 +82,13 @@ def results() -> dict:
              "reactors and batteries": [0, buy["grid batteries"], 0, buy["small reactors"]],
              "offshore wind and reactors": [buy["offshore wind"], 0, 0, buy["small reactors"]],
              "all on electrolysers": [0, 0, budget, 0]}
-    R["run"] = dict(techs=[dict(name=t.name, cost=t.cost, target=t.target, cum=t.cumulative, rate=100 * t.rate, unit=t.unit,
+    spend = learn = 0.0
+    for y0_, y1_ in zip(yrs, yrs[1:]):
+        dq = cumcap[y1_] - cumcap[y0_]                 # MW added
+        spend += dq * price[y1_] / 1000                # US$ million -> billion (MW x $/W = $m)
+        learn += dq * max(price[y1_] - price[yrs[-1]], 0) / 1000
+    half = next(y for y in yrs if sum((cumcap[b_] - cumcap[a_]) * price[b_] for a_, b_ in zip(yrs, yrs[1:]) if b_ <= y) / 1000 >= spend / 2)
+    R["run"] = dict(hist_spend=spend, hist_learn=learn, hist_half=half, techs=[dict(name=t.name, cost=t.cost, target=t.target, cum=t.cumulative, rate=100 * t.rate, unit=t.unit,
                                 parity=t.parity(), buydown=t.buydown(),
                                 curve=[(q, t.cost_at(q)) for q in np.geomspace(t.cumulative, max(t.parity(), t.cumulative * 2) * 1.5, 40)])
                          for t in T],

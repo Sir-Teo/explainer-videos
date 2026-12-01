@@ -961,6 +961,23 @@ CALLS = [
          rule="BLS CPI-U, not seasonally adjusted, via FRED: CUUR0000SS62031 against CPIAUCNS, December 2027 over December 2026; "
               "true if the first rises by more",
          due="2028-01", ours=True),
+    Call(56, "US Energy Information Administration", "2009-12",
+         "Annual Energy Outlook 2010, Reference case: US solar generating capacity, all sectors, will be 11.5 GW in 2025 and "
+         "solar generation 19.4 billion kWh, little more than the 18.5 billion projected for 2020.",
+         "EIA, Annual Energy Outlook 2010, Table 16 (Renewable Energy Generating Capacity and Generation), reference case "
+         "released December 2009",
+         outcome="Estimated total US solar generation was 393.3 billion kWh in 2025 and capacity 212 GW (EIA, Electric Power "
+                 "Annual 2025): about twenty times the projection. Every later outlook to 2020 also projected less for 2025 "
+                 "(the 2015 edition 59 billion kWh, the 2020 edition 312): wrong, every time in the same direction"),
+    Call(56, "Industry, Built", "2026-12-01",
+         "US solar generation in 2026, utility-scale and small-scale together (the EIA's estimated total solar), will exceed "
+         "470 billion kWh, 19.5% more than 2025's 393.3. Probability: 60%.",
+         "This series, Part 56, chapter 10; reasoning: it grew 27% in 2024 and 29% in 2025, and developers are racing to finish "
+         "projects before the production credit ends for wind and solar started after 4 July 2026; against: it grew only "
+         "17% in 2023, and weather, curtailment, tariffs and the foreign-entity rules can slow it",
+         rule="EIA, Electric Power Monthly (or Annual), estimated total solar net generation for calendar 2026; true if above "
+              "470,000 thousand MWh",
+         due="2027-03", ours=True),
 ]
 
 
