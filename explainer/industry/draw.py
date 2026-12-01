@@ -69,7 +69,7 @@ import math
 import numpy as np
 from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UL, UP, UR, Arc, Circle, CubicBezier, DashedLine, DecimalNumber, Dot, Ellipse, Line, MathTex,
                    Polygon,
-                   Rectangle, RoundedRectangle, Square, Triangle, ValueTracker, VGroup, VMobject, always_redraw,
+                   Rectangle, RegularPolygon, RoundedRectangle, Square, Triangle, ValueTracker, VGroup, VMobject, always_redraw,
                    interpolate_color, ManimColor)
 
 from explainer.analysis import label
@@ -4074,3 +4074,109 @@ def mop_bucket(w: float = 1.6, bucket: str = "#F6C453", handle: str = "#9AA3B2")
     head_ = VGroup(*[Line([w * 0.05, -w * 0.1, 0], [w * (0.05 + dx), -w * 0.28, 0], stroke_color="#E8EAED", stroke_width=3)
                      for dx in (-0.08, -0.04, 0, 0.04, 0.08)])
     return VGroup(stick, head_, b, rim, wheels)
+
+
+def stadium(w: float = 4.0, bowl: str = "#5A6478", pitch: str = "#2F8F4E", lights: str = "#F6C453") -> VGroup:
+    """A stadium seen from above and to the side: an oval bowl of stands in tiers, a pitch with its lines, and four
+    floodlight towers."""
+    h = w * 0.42
+    outer = Ellipse(width=w, height=h, stroke_color="#2E3645", stroke_width=2, fill_color=bowl, fill_opacity=1)
+    tiers = VGroup(*[Ellipse(width=w * k, height=h * k, stroke_color="#7A8498", stroke_width=1, fill_opacity=0)
+                     for k in (0.9, 0.8, 0.7)])
+    field = Ellipse(width=w * 0.6, height=h * 0.56, stroke_width=0, fill_color=pitch, fill_opacity=1)
+    lines = VGroup(Rectangle(width=w * 0.44, height=h * 0.36, stroke_color="#FFFFFF", stroke_width=1.5, fill_opacity=0),
+                   Line([0, h * 0.18, 0], [0, -h * 0.18, 0], stroke_color="#FFFFFF", stroke_width=1.5),
+                   Circle(radius=h * 0.07, stroke_color="#FFFFFF", stroke_width=1.5))
+    towers = VGroup()
+    for x, y in ((-0.46, 0.38), (0.46, 0.38), (-0.46, -0.3), (0.46, -0.3)):
+        base = np.array([x * w, y * h, 0])
+        pole = Line(base, base + UP * h * 0.55, stroke_color="#9AA3B2", stroke_width=2)
+        lamp = Rectangle(width=w * 0.07, height=h * 0.08, stroke_width=0, fill_color=lights, fill_opacity=1).move_to(base + UP * h * 0.58)
+        towers.add(VGroup(pole, lamp))
+    return VGroup(outer, tiers, field, lines, towers)
+
+
+def trophy(h: float = 1.6, color: str = "#F6C453") -> VGroup:
+    """A cup: a bowl with two handles on a stem and a plinth."""
+    w = h * 0.7
+    bowl = Polygon([-w * 0.4, h * 0.45, 0], [w * 0.4, h * 0.45, 0], [w * 0.22, h * 0.02, 0], [-w * 0.22, h * 0.02, 0],
+                   stroke_width=0, fill_color=color, fill_opacity=1)
+    rim = Rectangle(width=w * 0.86, height=h * 0.05, stroke_width=0, fill_color="#FFE08A", fill_opacity=1).move_to([0, h * 0.46, 0])
+    handles = VGroup(*[Arc(radius=w * 0.16, start_angle=PI / 2 if s < 0 else -PI / 2, angle=PI, stroke_color=color,
+                           stroke_width=h * 4).move_to([s * w * 0.42, h * 0.3, 0]) for s in (-1, 1)])
+    stem = Rectangle(width=w * 0.1, height=h * 0.22, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, -h * 0.09, 0])
+    plinth = VGroup(Rectangle(width=w * 0.5, height=h * 0.08, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, -h * 0.24, 0]),
+                    Rectangle(width=w * 0.66, height=h * 0.16, stroke_width=0, fill_color="#6B4A2B", fill_opacity=1).move_to([0, -h * 0.36, 0]))
+    return VGroup(handles, bowl, rim, stem, plinth)
+
+
+def scoreboard(w: float = 3.0, home: str = "HOME", away: str = "AWAY", score=(0, 0), color: str = "#1B2230",
+               digits: str = "#F6C453") -> VGroup:
+    """A scoreboard: two team names over two lit scores."""
+    h = w * 0.45
+    box = RoundedRectangle(width=w, height=h, corner_radius=w * 0.04, stroke_color="#5A6478", stroke_width=2, fill_color=color, fill_opacity=1)
+    names = VGroup(tx(home, int(w * 6), "#C9D3E0", bold=True).move_to([-w * 0.25, h * 0.27, 0]),
+                   tx(away, int(w * 6), "#C9D3E0", bold=True).move_to([w * 0.25, h * 0.27, 0]))
+    nums = VGroup(tx(str(score[0]), int(w * 13), digits, bold=True).move_to([-w * 0.25, -h * 0.1, 0]),
+                  tx(str(score[1]), int(w * 13), digits, bold=True).move_to([w * 0.25, -h * 0.1, 0]))
+    legs = VGroup(*[Rectangle(width=w * 0.05, height=h * 0.4, stroke_width=0, fill_color="#5A6478", fill_opacity=1)
+                    .move_to([x * w * 0.3, -h * 0.7, 0]) for x in (-1, 1)])
+    return VGroup(legs, box, names, nums)
+
+
+def race_car(w: float = 3.0, color: str = "#E8554E", trim: str = "#F6C453") -> VGroup:
+    """An open-wheel racing car in profile: a long nose, a cockpit with a halo, front and rear wings and four wheels."""
+    h = w * 0.2
+    body = Polygon([-w * 0.5, -h * 0.1, 0], [-w * 0.25, h * 0.15, 0], [w * 0.05, h * 0.3, 0], [w * 0.3, h * 0.35, 0],
+                   [w * 0.42, h * 0.1, 0], [w * 0.42, -h * 0.2, 0], [-w * 0.5, -h * 0.25, 0], stroke_width=0, fill_color=color,
+                   fill_opacity=1)
+    halo = Arc(radius=h * 0.35, start_angle=0, angle=PI, stroke_color="#2E3645", stroke_width=3).move_to([w * 0.08, h * 0.45, 0])
+    front = Rectangle(width=w * 0.16, height=h * 0.08, stroke_width=0, fill_color=trim, fill_opacity=1).move_to([-w * 0.48, -h * 0.3, 0])
+    rear = VGroup(Rectangle(width=w * 0.04, height=h * 0.7, stroke_width=0, fill_color="#2E3645", fill_opacity=1).move_to([w * 0.46, h * 0.35, 0]),
+                  Rectangle(width=w * 0.13, height=h * 0.12, stroke_width=0, fill_color=trim, fill_opacity=1).move_to([w * 0.46, h * 0.72, 0]))
+    wheels = VGroup(*[VGroup(Circle(radius=h * 0.42, stroke_width=0, fill_color="#14181F", fill_opacity=1),
+                             Circle(radius=h * 0.16, stroke_width=0, fill_color="#9AA3B2", fill_opacity=1)).move_to([x * w, -h * 0.3, 0])
+                      for x in (-0.3, 0.32)])
+    return VGroup(front, rear, body, halo, wheels)
+
+
+def octagon(w: float = 2.6, mat: str = "#C9D3E0", fence: str = "#2E3645") -> VGroup:
+    """A fighting cage from above: an eight-sided mat inside a fence, with a logo circle in the middle."""
+    pts = [np.array([np.cos(PI / 8 + k * PI / 4), np.sin(PI / 8 + k * PI / 4), 0]) * w / 2 for k in range(8)]
+    outer = Polygon(*pts, stroke_color=fence, stroke_width=w * 3, fill_color=mat, fill_opacity=1)
+    inner = Polygon(*[p * 0.9 for p in pts], stroke_color="#9AA3B2", stroke_width=1, fill_opacity=0)
+    logo = Circle(radius=w * 0.16, stroke_color="#E8554E", stroke_width=3, fill_opacity=0)
+    return VGroup(outer, inner, logo)
+
+
+def football(w: float = 1.4, color: str = "#8B4A2B") -> VGroup:
+    """An American football: a pointed oval with laces."""
+    ball = Ellipse(width=w, height=w * 0.58, stroke_color="#5A2E18", stroke_width=2, fill_color=color, fill_opacity=1)
+    seam = Line([-w * 0.22, 0, 0], [w * 0.22, 0, 0], stroke_color="#FFFFFF", stroke_width=2)
+    laces = VGroup(*[Line([x, -w * 0.05, 0], [x, w * 0.05, 0], stroke_color="#FFFFFF", stroke_width=2) for x in np.linspace(-w * 0.15, w * 0.15, 5)])
+    stripes = VGroup(*[Line([s * w * 0.34, -w * 0.2, 0], [s * w * 0.34, w * 0.2, 0], stroke_color="#FFFFFF", stroke_width=3) for s in (-1, 1)])
+    return VGroup(ball, stripes, seam, laces)
+
+
+def soccer_ball(r: float = 0.6) -> VGroup:
+    """A football (soccer ball): a white disc with a black pentagon in the middle and five more round its edge."""
+    ball = Circle(radius=r, stroke_color="#2E3645", stroke_width=2, fill_color="#FFFFFF", fill_opacity=1)
+    pent = RegularPolygon(5, stroke_width=0, fill_color="#14181F", fill_opacity=1).scale(r * 0.3)
+    patches = VGroup()
+    for k in range(5):
+        a = PI / 2 + PI / 5 + k * 2 * PI / 5
+        patches.add(RegularPolygon(5, stroke_width=0, fill_color="#14181F", fill_opacity=1).scale(r * 0.16)
+                    .rotate(PI / 5).move_to([np.cos(a) * r * 0.74, np.sin(a) * r * 0.74, 0]))
+    seams = VGroup(*[Line(pent.get_vertices()[k], patches[k].get_center(), stroke_color="#5A6478", stroke_width=1) for k in range(5)])
+    return VGroup(ball, seams, pent, patches)
+
+
+def jersey(w: float = 1.4, color: str = "#7EC8F5", number: str = "10", trim: str = "#FFFFFF") -> VGroup:
+    """A team shirt with a number."""
+    h = w * 1.05
+    body = Polygon([-w * 0.3, h * 0.5, 0], [-w * 0.12, h * 0.5, 0], [0, h * 0.4, 0], [w * 0.12, h * 0.5, 0], [w * 0.3, h * 0.5, 0],
+                   [w * 0.5, h * 0.3, 0], [w * 0.38, h * 0.14, 0], [w * 0.3, h * 0.22, 0], [w * 0.3, -h * 0.5, 0],
+                   [-w * 0.3, -h * 0.5, 0], [-w * 0.3, h * 0.22, 0], [-w * 0.38, h * 0.14, 0], [-w * 0.5, h * 0.3, 0],
+                   stroke_color=trim, stroke_width=2, fill_color=color, fill_opacity=1)
+    num = tx(number, int(w * 22), trim, bold=True).move_to([0, -h * 0.05, 0])
+    return VGroup(body, num)

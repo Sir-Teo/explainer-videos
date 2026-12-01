@@ -3000,6 +3000,47 @@ def bls_oes():
     return _write("bls_oes", ["occ", "name", "year", "employment", "median_wage", "mean_wage", "pct10_wage", "pct90_wage"], out, urls)
 
 
+SPORT_COMPANIES = [(1549107, "MANU", "GBP"), (1636519, "MSGS", "USD"), (1958140, "BATRA", "USD"), (1973266, "TKO", "USD"),
+                   (1091907, "WWE", "USD"), (1766363, "EDR", "USD"), (1560385, "LMCA", "USD"), (1335258, "LYV", "USD"),
+                   (1795250, "SPHR", "USD"), (1952073, "MSGE", "USD"), (1856031, "SEAT", "USD"), (1475115, "EB", "USD"),
+                   (1883685, "DKNG", "USD"), (1635327, "FLUT", "USD"), (20212, "CHDN", "USD"), (1836470, "SRAD", "EUR"),
+                   (1834489, "GENI", "USD")]
+SPORT_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                           ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"), ("ifrs-full", "Revenue"),
+                           ("ifrs-full", "RevenueFromContractsWithCustomers")],
+               "opinc": [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOperatingActivities")],
+               "pretax": [("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"),
+                          ("us-gaap", "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"),
+                          ("ifrs-full", "ProfitLossBeforeTax")],
+               "profit": [("us-gaap", "NetIncomeLoss"), ("us-gaap", "ProfitLoss"), ("ifrs-full", "ProfitLossAttributableToOwnersOfParent"),
+                          ("ifrs-full", "ProfitLoss")]}
+
+
+def sec_sport():
+    """Annual figures of listed clubs, leagues' owners, promoters, venues, ticket sellers, bookmakers and sports-data firms
+    from their Forms 10-K and 20-F (SEC company facts): Manchester United (pounds), MSG Sports (since 2026 MSG
+    Knickerbockers), Atlanta Braves Holdings, TKO, the old WWE and Endeavor, Liberty Media (Formula One), Live Nation,
+    Sphere and MSG Entertainment, Vivid Seats and Eventbrite, DraftKings, Flutter, Churchill Downs, Sportradar (euros) and
+    Genius Sports: revenue, operating income, pre-tax income and profit, in billions of the reporting currency."""
+    return _write("sec_sport", ["ticker", "year_end", "currency"] + list(SPORT_ITEMS), _sec_table(SPORT_COMPANIES, SPORT_ITEMS),
+                  [_sec_source(SPORT_ITEMS)])
+
+
+FRED_SPORT = {"CUUR0000SS62031": "CPI-U: admission to sporting events (Dec 1997 = 100, monthly, NSA; BLS)",
+              "CPIAUCNS": "CPI-U: all items (1982-84 = 100, monthly, NSA; BLS)",
+              "CES7071100001": "All employees: spectator sports (thousands, monthly, SA; BLS)",
+              "CES7071000001": "All employees: performing arts, spectator sports and related industries (thousands, SA; BLS)",
+              "CES7071300001": "All employees: amusements, gambling and recreation (thousands, SA; BLS)",
+              "REVEF711211TAXABL": "Revenue: sports teams and clubs, taxable employer firms ($ million a year; Census SAS)",
+              "REVEF7113TAXABL": "Revenue: promoters of performing arts, sports and similar events ($ million a year; Census SAS)",
+              "REVEF7111TAXABL": "Revenue: performing arts companies ($ million a year; Census SAS)",
+              "USREC": "NBER-based recession indicator (1 = recession month)"}
+
+
+def fred_sport():
+    return _fred_write("fred_sport", FRED_SPORT)
+
+
 OUT_COMPANIES = [(1067491, "INFY", "USD"), (1123799, "WIT", "INR"), (1058290, "CTSH", "USD"), (1352010, "EPAM", "USD"),
                  (1867072, "KD", "USD"), (1688568, "DXC", "USD"), (1398659, "G", "USD"), (1297989, "EXLS", "USD"),
                  (1356570, "WNS", "USD"), (1803599, "CNXC", "USD"), (1013880, "TTEC", "USD"), (1829864, "TASK", "USD"),
@@ -3999,7 +4040,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
