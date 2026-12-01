@@ -134,4 +134,48 @@ PARTS = [
               ("The Works' college and Baumol", "explainer/industry/works/university.py"),
               ("The NCES, SEC, FRED and World Bank extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=53, level="U", widget="pyramid", prereq=(3, 5, 44),
+        question="How does a firm with no assets but its people make its partners rich?",
+        story="The part opens with Clifford Chance's accounts at Companies House: £2,413m of revenue in the year to April 2025 and "
+              "£911m of profit before tax for 543 members to share, about £1.68m each, the largest share £7.17m, earned by 649 "
+              "partners, 2,595 fee earners, 613 trainees and 2,950 support staff. The viewer staffs the Works' firm of 400 "
+              "associates and 100 partners: 82 hires a year, 85% staying each year and 19% of eighth-years made partner gives a "
+              "new hire 6% odds and a partner about $2.0m, rising to $2.4m as demand fills spare hours; promoting 60% cuts it to "
+              "$1.8m and hiring 120 a year to $1.4m. Clifford Chance's pound is 46p of staff, 15p of other costs and 38p for the "
+              "members, and Maister's identity, margin x revenue per fee earner x fee earners per member, reproduces its £1.68m. "
+              "Lawyers' producer prices have multiplied 3.4 times since 1996 against 2.1 for consumer prices; Accenture's "
+              "utilization was 93%. The Big Four took in about $231bn and audit half of America's 7,518 listed operating "
+              "companies but 97% of their revenue; Booz Allen's revenue fell 6% with government procurement. Called it? scores "
+              "Frey and Osborne's 2013 probabilities: paralegals (94%) grew 45% by 2025 and accountants (94%) 24%, while "
+              "bookkeeping clerks fell 13%; the series gives 60% that paralegal employment in May 2027 exceeds May 2025's 392,880.",
+        handoff="Act IX continues with Part 54, outsourcing and staffing: the firms that sell other people's hours across borders "
+                "and by the week, with the same pyramid on a larger scale.",
+        outside="Part 3's accounts, Part 5's moats and Part 44's investment banks; Economics, Built's contracts part (tournaments, "
+                "career concerns) and its organizations part (knowledge hierarchies); Statistics, Built on forecasting and "
+                "scoring.",
+        objectives={
+            "U": ["Explain why a professional firm's costs are mostly people and how its partners are paid from what is left.",
+                  "Explain Maister's four levers, margin, rate, utilization and leverage, and why idle hours are expensive.",
+                  "Explain up-or-out promotion as a tournament, and why audit is concentrated in four networks."],
+            "M": ["Run the Works' partnership: find how hiring and promotion policies change utilization, leverage and profit per partner.",
+                  "Compute a law firm's profit per member from its LLP accounts with Maister's identity.",
+                  "Compute the Big Four's share of public-company audits by count and by revenue from PCAOB Form AP data."],
+            "D": ["Score a published forecast of automation against occupational employment data, and make a dated, scorable forecast."],
+            "I": ["Read a UK LLP's accounts at Companies House: members' profit, average members and staff, remuneration notes.",
+                  "Read the networks' revenue releases and the consultancies' 10-Ks: utilization, attrition, bookings, customers."],
+        },
+        results=[
+            ("Maister's identity", r"\\frac{\\text{profit}}{\\text{partners}} = \\frac{\\text{profit}}{\\text{revenue}} \\cdot "
+                                   r"\\frac{\\text{revenue}}{\\text{hours}} \\cdot \\frac{\\text{hours}}{\\text{lawyers}} \\cdot "
+                                   r"\\frac{\\text{lawyers}}{\\text{partners}}"),
+            ("Odds of partnership", r"\\Pr(\\text{partner}) = s^{T-1}\\,p"),
+            ("Steady-state partners", r"P^{*} = \\frac{p\\,h\\,s^{T-1}}{r}"),
+            ("Utilization", r"u = \\min\\left(\\bar{u},\; \\frac{D}{H\\,(A + \\phi P)}\\right)"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 53", "explainer/industry/data/rows_p53.py"),
+              ("The Works' partnership", "explainer/industry/works/partnership.py"),
+              ("The SEC, FRED, BLS and PCAOB extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

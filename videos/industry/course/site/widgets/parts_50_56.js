@@ -244,4 +244,65 @@
       note: "As in the film, a $70,000 list with need-based aid brings in about $40m with a strong class, about two-fifths of it from families under $60,000, at an average discount of about 44%; adding merit aid buys a slightly abler class for a few million dollars. The widget uses 3,000 evenly spaced applicants rather than the film's random 6,000, so its numbers differ slightly. Every input is an assumption of the Works.",
     });
   };
+
+  // Part 53: the Works' partnership (explainer/industry/works/partnership.py): hire, promote, and watch profit per partner.
+  W.pyramid = function (el) {
+    var B = { hires: 82, years: 8, stay: 0.85, promote: 0.19, retire: 0.05, hours: 1900, rate0: 450, step: 40, prate: 1100,
+              phours: 0.75, pay0: 250000, pstep: 25000, overhead: 330000, demand0: 0.85, cap: 0.92 };
+    function cohorts(h) { var c = [], k; for (k = 0; k < B.years; k++) c.push(h * Math.pow(B.stay, k)); return c; }
+    function capacity(co, p) { var a = 0; co.forEach(function (n) { a += n; }); return B.hours * (a + B.phours * p); }
+    function accounts(co, p, demand, rateUp) {
+      var cap = capacity(co, p), util = Math.min(B.cap, demand / cap), bill = 0, sal = 0, a = 0;
+      co.forEach(function (n, k) { bill += n * B.hours * (B.rate0 + B.step * k) * rateUp; sal += n * (B.pay0 + B.pstep * k); a += n; });
+      bill += p * B.hours * B.phours * B.prate * rateUp;
+      var rev = util * bill, cost = sal + (a + p) * B.overhead, prof = rev - cost;
+      return { assoc: a, partners: p, util: util, revenue: rev, profit: prof, ppp: p ? prof / p : 0, lev: p ? a / p : 0 };
+    }
+    function run(v, years) {
+      var co = cohorts(B.hires), p = B.promote * co[B.years - 1] / B.retire, d0 = B.demand0 * capacity(co, p), out = [];
+      out.push(accounts(co, p, d0, 1));
+      for (var t = 1; t <= years; t++) {
+        var made = v.promote * co[B.years - 1];
+        co = [v.hires].concat(co.slice(0, B.years - 1).map(function (n) { return n * B.stay; }));
+        p = p * (1 - B.retire) + made;
+        out.push(accounts(co, p, d0 * Math.pow(1 + v.growth, t), Math.pow(1 + v.rate, t)));
+      }
+      return { path: out, co: co, p: p };
+    }
+    function m(x) { return "$" + (x / 1e6).toFixed(2) + "m"; }
+    QB.widget(el, {
+      title: "Staff a pyramid: how many to hire, how many to make partner",
+      sub: "The Works' law firm starts in its steady state: about 400 associates and 100 partners. Each year you choose how many new lawyers to hire and what share of those who reach their eighth year to make partner; the rest leave. Clients' demand grows at the rate you set, and rates can rise. Profit is shared by the partners.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "hires", label: "New associates hired a year", min: 20, max: 160, step: 2, value: 82, fmt: function (x) { return x.toFixed(0); } },
+        { k: "promote", label: "Share of final-year associates made partner", min: 0.05, max: 0.8, step: 0.01, value: 0.19, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "growth", label: "Growth of clients' demand a year", min: -0.05, max: 0.08, step: 0.005, value: 0.02, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "rate", label: "Rise in hourly rates a year (above pay)", min: 0, max: 0.05, step: 0.005, value: 0, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+      ],
+      draw: function (g, v, s) {
+        var r = run(v, 10), base = run({ hires: B.hires, promote: B.promote, growth: v.growth, rate: v.rate }, 10);
+        var ys = [], pp = [], bp = [], ut = [];
+        r.path.forEach(function (a, i) { ys.push(i); pp.push(a.ppp / 1e6); bp.push(base.path[i].ppp / 1e6); ut.push(100 * a.util); });
+        var a = g[0].axes({ x: [0, 10], y: [0, 4], title: "Profit per partner, $m: your policy (gold) against the steady firm (grey)",
+                            xfmt: function (x) { return "yr " + x.toFixed(0); }, yfmt: function (y) { return "$" + y.toFixed(1) + "m"; } });
+        a.line(ys, bp, { color: C.muted || "#8b98a9", width: 2 });
+        a.line(ys, pp, { color: "#F6C453", width: 2.6 });
+        var rows = r.co.slice().concat([r.p]), xs = [], hs = [];
+        rows.forEach(function (n, i) { xs.push(i); hs.push(n); });
+        var b = g[1].axes({ x: [-0.6, B.years + 0.6], y: [0, 200], title: "The pyramid in year 10: associates by year (blue), partners (gold)",
+                            xfmt: function (x) { return x < B.years ? "yr " + (x + 1).toFixed(0) : "partners"; }, yfmt: function (y) { return y.toFixed(0); } });
+        b.bars(xs, hs, 0.7, { color: function (i) { return i === B.years ? "#F6C453" : "#7EC8F5"; } });
+        s.r = r; s.last = r.path[10];
+      },
+      readout: function (v, s) {
+        var L = s.last, odds = Math.pow(B.stay, B.years - 1) * v.promote;
+        return [["year 10: partners and associates", L.partners.toFixed(0) + " and " + L.assoc.toFixed(0) + " (" + L.lev.toFixed(1) + " per partner)"],
+                ["share of lawyers' hours clients use", (100 * L.util).toFixed(0) + "%"],
+                ["profit per partner, year 10", m(L.ppp)],
+                ["a new hire's odds of partnership", (100 * odds).toFixed(1) + "%"]];
+      },
+      note: "As in the film, with the defaults profit per partner rises from about $2.0m to $2.4m as demand fills the firm's spare hours; promoting 60% dilutes it and hiring 120 a year leaves lawyers idle. The ceiling on utilization is 92% of target hours. Every input is an assumption of the Works.",
+    });
+  };
 })();

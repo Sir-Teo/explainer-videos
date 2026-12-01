@@ -107,7 +107,8 @@ def results() -> dict:
                     regions={k: get(f"cc53.{k}") for k in ("europe", "americas", "apac", "mideast")},
                     acn_people=get("acn53.people"), acn_rev=sec["ACN"][2026]["revenue"],
                     acn_per=1e9 * sec["ACN"][2026]["revenue"] / ((get("acn53.people") + get("acn53.people25")) / 2),
-                    ey_per=1e9 * get("b453.ey") / get("b453.ey_people"))
+                    ey_per=1e9 * get("b453.ey") / get("b453.ey_people"),
+                    usdgbp=float(np.mean([v for k, v in f["EXUSUK"].items() if 2024 + 4 / 12 - 1e-6 <= k <= 2025 + 3 / 12 + 1e-6])))
 
     # the levers
     def path(sid, start):
@@ -172,7 +173,9 @@ def results() -> dict:
     para = {y: oes["23-2011"][y]["employment"] / 1000 for y in oes["23-2011"]}
     clerks = {y: oes["43-3031"][y]["employment"] / 1000 for y in oes["43-3031"]}
     auto = {k: partnership.automate(F, 0.3, 5, keep_billing=k)[-1] for k in (False, True)}
-    R["law"] = dict(lawyers=lawyers, para=para, clerks=clerks, med=w("23-1011", 2025), p10=w("23-1011", 2025, "pct10_wage"),
+    index = {OCC[c]: {y: 100 * oes[c][y]["employment"] / oes[c][2013]["employment"] for y in oes[c]}
+             for c in ("23-1011", "23-2011", "43-6012", "43-3031")}
+    R["law"] = dict(lawyers=lawyers, para=para, clerks=clerks, index=index, med=w("23-1011", 2025), p10=w("23-1011", 2025, "pct10_wage"),
                     p90=w("23-1011", 2025, "pct90_wage"), mean=w("23-1011", 2025, "mean_wage"),
                     rev22=f["REVEF54111ALLEST"][2022] / 1000, rev98=f["REVEF54111ALLEST"][1998] / 1000,
                     emp=f["CES6054110001"][max(f["CES6054110001"])] / 1000, legal96=R["levers"]["legal96"],

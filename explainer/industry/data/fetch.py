@@ -2940,6 +2940,7 @@ FRED_PRO = {"CES6054000001": "All employees: professional, scientific and techni
             "PCU541211541211": "Producer price index: offices of certified public accountants (Dec 2003 = 100, NSA; BLS)",
             "PCU541610541610": "Producer price index: management consulting services (Jun 2006 = 100, NSA; BLS)",
             "CPIAUCNS": "CPI: all items, not seasonally adjusted (1982-84 = 100; BLS)",
+            "EXUSUK": "US dollars to one pound sterling (monthly average; Federal Reserve H.10)",
             "REVEF54111ALLEST": "Revenue: offices of lawyers, all establishments (US$ million, annual; Census Services Annual Survey)",
             "REVEF541211TAXABL": "Revenue: offices of certified public accountants, taxable (US$ million, annual; Census SAS)",
             "REVEF54161TAXABL": "Revenue: management consulting services, taxable (US$ million, annual; Census SAS)",

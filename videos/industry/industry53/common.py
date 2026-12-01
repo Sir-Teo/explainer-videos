@@ -56,6 +56,12 @@ def fit(m, w: float = 12.8):
     return m
 
 
+def ctable(rows, col_x, top: float = 2.0, row_h: float = 0.55, size: float = 16, colors=None) -> VGroup:
+    """``table`` with one colour per column for the body rows (the header stays grey)."""
+    cc = [None] + [list(colors)] * (len(rows) - 1) if colors else None
+    return table(rows, col_x=col_x, top=top, row_h=row_h, size=size, colors=cc)
+
+
 def pyramid(cohorts, partners, scale: float = 0.06, h: float = 0.17, gap: float = 0.03, x0: float = 0.0, y0: float = -2.4,
             partner_col: str = PARTNER, assoc_col: str = ASSOC) -> VGroup:
     """The firm drawn as a stack of bars: first-year associates at the bottom, the partners on top; widths in people."""

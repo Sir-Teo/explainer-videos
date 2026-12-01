@@ -903,6 +903,26 @@ CALLS = [
          rule="BLS consumer price indexes for December 2026 and December 2027 (published January 2028), seasonally adjusted, US "
               "city average: CUSR0000SEEB against CPIAUCSL; true if the first's twelve-month rise is the larger",
          due="2028-01", ours=True),
+    Call(53, "Carl Benedikt Frey and Michael A. Osborne, Oxford Martin School", "2013-09-17",
+         "The probability of computerisation is 0.94 for paralegals and legal assistants and for accountants and auditors, 0.98 "
+         "for legal secretaries and for bookkeeping, accounting and auditing clerks, 0.99 for tax preparers, 0.13 for management "
+         "analysts and 0.035 for lawyers; jobs in the high-risk category 'could be automated relatively soon, perhaps over the "
+         "next decade or two'.",
+         "Frey and Osborne, 'The Future of Employment: How Susceptible are Jobs to Computerisation?' (17 September 2013), "
+         "appendix and text",
+         outcome="BLS Occupational Employment and Wage Statistics, May 2013 to May 2025: paralegals +45% (271,320 to 392,880), "
+                 "accountants and auditors +24%, tax preparers +13%, bookkeeping clerks -13%, legal secretaries -29% (a wider "
+                 "category from 2021), lawyers +27%, all jobs +17%: right about the clerks and secretaries, wrong so far about "
+                 "paralegals, accountants and tax preparers; an interim score, since their window runs to about 2033"),
+    Call(53, "Industry, Built", "2026-12-01",
+         "The BLS's May 2027 national estimate of employment of paralegals and legal assistants (SOC 23-2011) will be higher than "
+         "its May 2025 estimate of 392,880. Probability: 60%.",
+         "This series, Part 53, chapter 10; reasoning: the estimate rose in every survey from 2013 to 2025, by 7% from 2024 to "
+         "2025, and legal services' employment and producer prices were still rising in 2026; against: language models now do "
+         "drafting, summarising and document review, and firms may hire fewer juniors",
+         rule="BLS Occupational Employment and Wage Statistics, national estimates for May 2027 (expected in 2028), SOC 23-2011, "
+              "all industries; true if employment is above 392,880",
+         due="2028-06", ours=True),
 ]
 
 
