@@ -95,12 +95,28 @@ class Lease(VoiceoverScene):
              base=[lab, rev, src], steps=[cols, end])
 
     def lesson(self):
-        rows = VGroup(
+        top = VGroup(
             VGroup(draw.lease(0.8), tx("a lease is a promise to pay", 20, WHITE, bold=True)).arrange(RIGHT, buff=0.4),
-            VGroup(tx("its value: who promises, how much and for how long", 18, INCOME)),
-            VGroup(tx("a landlord with long leases to strong tenants owns something like a bond", 18, VALUE)),
-            VGroup(tx("a landlord with short leases owns an operating business, and its risk", 18, BAD))
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.2, 0])
+            VGroup(tx("its value: who promises, how much and for how long", 18, INCOME))
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 2.1, 0])
+
+        def side(x, building, n, col, text, unit):
+            building.scale_to_fit_height(1.7).move_to([x - 2.0, -0.85, 0])
+            W_ = 3.2
+            cells = VGroup(*[Rectangle(width=W_ / n - (0.03 if n < 40 else 0.0), height=0.32, stroke_width=0, fill_color=col,
+                                       fill_opacity=0.9 if k % 2 == 0 else 0.6) for k in range(n)]).arrange(RIGHT, buff=0.03 if n < 40 else 0.0)
+            cells.move_to([x + 0.55, -0.55, 0])
+            ul = tx(unit, 12, GREY_B).next_to(cells, DOWN, buff=0.08)
+            t = tx(text, 15, col, bold=True)
+            if t.width > 5.6:
+                t.scale_to_fit_width(5.6)
+            t.move_to([x, -2.25, 0])
+            return VGroup(building, cells, ul, t)
+        left = side(-3.4, draw.office_tower(1.2), 15, VALUE, "long leases to strong tenants: something like a bond",
+                    "one lease, fifteen years")
+        right = side(3.4, draw.hotel(1.3), 90, BAD, "short leases: an operating business, and its risk",
+                     "ninety nights, ninety guests")
+        divider = DashedLine([0, 0.3, 0], [0, -2.6, 0], stroke_color=GREY_B, stroke_width=1.2, dash_length=0.08)
         tag = estimate_tag("this series' summary", size=12)
         beat(self,
              "So the asset is the lease. <bookmark mark='a'/> A lease is a promise to pay, <bookmark mark='b'/> and it is "
@@ -108,4 +124,5 @@ class Lease(VoiceoverScene):
              "to strong tenants owns something close to a bond with a roof. <bookmark mark='d'/> A landlord with short "
              "leases, a hotel, a co-working floor, a senior home, owns an operating business inside a building, and its income "
              "moves with the economy.",
-             base=[tag], steps=[rows[0], rows[1], rows[2], rows[3]])
+             base=[tag, divider], steps=[top[0], top[1], left, right])
+
