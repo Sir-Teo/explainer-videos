@@ -83,25 +83,47 @@ chapter but not where the story stood, and the outros answered the question with
   table revealed column by column keeps its stripes and in-cell bars.
 - New builders for frames that hold more than one thing: `pictogram`, `sparkline`, `timeline`, `flow`, `sliver` (a
   thin toll magnified against the sum it is charged on) and `stat_cards(columns=True)`.
-- Beats redrawn by hand, where the audit found a frame under 15% filled and mostly text: Part 1 (Apple's margin as
-  tiles and columns; the teardown with its exploded phone), Part 45 (the rating factors with a picture each; the
-  combined ratio as a split bar of premiums; the call against its history), Part 49 (MSCI's and State Street's fees as
-  magnified slivers; the ratings verdict; CME's call against its volumes), Part 53 (both profit-per-partner identities
-  with a picture under each term), Part 63 (the bottom-up market against the deck's), Part 64 (a year of funerals
-  against 365 days, the bounds on the missing value added, the projection against the count, SCI's revenue change year
-  by year, the backlog in years of revenue, the 64 parts by act).
+- Beats redrawn by hand: every beat the audit found under 15% filled and under a quarter graphic, in every part, was
+  redrawn or given a picture of what it says. Among them: Apple's margin as tiles and columns, and the teardown with
+  its exploded phone (1); Wright's rule in the teaser for Part 4 (3) and the moat in the teaser for Part 5 (4); OPEC's
+  later choices marked on WTI's price (8); the watch list pinned on a world map (9); Uri's price cap against a normal
+  year's price, to scale (13); a faster rival permit as paired bars, and Thames Water's debt per customer as a row of
+  houses (14); a picture under each DuPont term (16); Embraer's margin year by year (18); Caterpillar's two forecasts as
+  ranges (19); markets as bubbles, what rides on each patent date, and tirzepatide under Lilly's forecasts (20); the
+  FDA's roads on a risk scale (21); the newsvendor's stakes to scale (23); Carillion's provisions growing to its
+  insolvency, and the high-speed line's costs to one scale (24); the lease as two landlords (26); the two kinds of
+  traveller counted out with when each books (28); Aurora's slip and its promised fleet (29); Walmart's days between
+  selling the beans and paying for them (31); the rating factors, the combined ratio and the call (45); the two fund
+  wrappers, and Buffett's basket against two hundred hedge funds (46); a fund's value as cash and an estimate (47);
+  the card user and the cash user (48); MSCI's and State Street's fees as slivers (49); the insulin pens (51); both
+  profit-per-partner identities (53); the coverage checklist as tiles (62); the bottom-up market (63); and in Part 64,
+  the five candidates as picture tiles, a year of funerals against 365 days, the bounds on the missing value added and
+  the method as numbered tiles.
 
 ## The numbers
 
-Measured on the same seventeen parts (every fourth part and the last) before and after:
+**Before and after**, on the same seventeen parts (every fourth part and the last), measured before any change and
+again at the end. "Time something moves" counts only what moves in the frame; the camera's slow push-in, which did not
+exist before, is the column after it, and "nothing moves" is the time spent on a frozen frame.
 
 BEFORE_AFTER_TABLE
 
+**Every part, after.** All sixty-four films, measured with the final kit:
+
+SERIES_TABLE
+
+How to read it: a fifth of the frame filled is a single chart or a list of cards with room around it, which is often
+the right frame for one idea; under a fifth, with little graphic, is what the audit flags. No beat in the series now
+falls under 15% filled and under a quarter graphic, except where the audit measures a beat's last frame after its own
+animation has cleared it (two in Part 4, which fly a drawing off the screen before the next beat).
+
 ## What is left
 
-- Parts 1–17 keep their own choreography; they gained the moving camera, the transitions and the story thread, but
-  their beats do not use the engine's entrances, and some hold an empty chart while the narrator explains it.
-- A third of beats are still under a fifth full. Many are a single chart, which is the right frame for one idea; the
-  rest are rows of unrelated figures that now carry a drawing, where a purpose-built graphic would carry more.
-- The films are code only from Part 18 on; nothing here has been rendered at full quality, and the slow push-in costs
-  render time (a moving frame is redrawn every frame).
+- Parts 1–17 keep their own choreography. They gained the moving camera, the pacing, the transitions and the story
+  thread, but their beats do not use the engine's entrances, and their frames move less than the later parts'.
+- About three beats in ten are still under a fifth full. Most are a single chart, the right frame for one idea; the
+  rest are lists and calls that now carry a drawing of the industry, where a purpose-built graphic would carry more.
+- Something in the frame moves about three-tenths of the time; the camera fills most of the rest. More would need
+  animation written for each beat (a figure counting up, a flow that runs), not a change in the kit.
+- The films are code only from Part 18 on; nothing here has been rendered at full quality, and the moving camera
+  costs render time (a moving frame is redrawn every frame).
