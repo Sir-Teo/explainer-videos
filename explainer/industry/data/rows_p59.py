@@ -32,6 +32,8 @@ RKLB = EDGAR + "1819994/000181999426000013/rklb-20251231.htm"
 RKLB_S = "Rocket Lab, Form 10-K for 2025 (filed 26 February 2026)"
 RKLBQ = EDGAR + "1819994/000181999426000074/rklb-20260930.htm"
 RKLBQ_S = "Rocket Lab, Form 10-Q for the quarter to 30 September 2026 (filed 9 November 2026)"
+RKLB21 = EDGAR + "1819994/000095017022004458/rklb-20211231.htm"
+RKLB21_S = "Rocket Lab, Form 10-K for 2021"
 JOBY23 = EDGAR + "1819848/000181984824000125/joby-20231231.htm"
 JOBY23_S = "Joby Aviation, Form 10-K for 2023 (filed 27 February 2024)"
 JOBY24 = EDGAR + "1819848/000181984825000196/joby-20241231.htm"
@@ -93,6 +95,10 @@ add(
     r("rklb59.neutron27", 2027, "year", "'we now expect Neutron's inaugural launch to occur in 2027'", RKLBQ_S, RKLBQ, "2026-11-09"),
     r("rklb59.neutron21", 2021, "year", "'In March 2021, we announced plans to develop our reusable-ready medium-capacity Neutron "
       "launch vehicle', about 13,000 kg to low Earth orbit reusable", RKLBQ_S, RKLBQ, "2021-03"),
+    r("rklb59.ssc", 2021, "year", "Rocket Lab 'entered into an agreement with the U.S. Space Force's Space Systems Command for "
+      "development of the Neutron launch vehicle's upper stage during the year ended 2021'", RKLB21_S, RKLB21, "2021"),
+    r("rklb59.chips", 2024, "year", "'On November 22, 2024, the Company entered into a direct funding agreement with the U.S. "
+      "Department of Commerce' for new manufacturing equipment under the CHIPS and Science Act", RKLB_S, RKLB, "2024-11-22"),
     r("joby59.plan25", 2025, "year", "'are targeting commercial passenger operations in 2025'", JOBY23_S, JOBY23, "2024-02-27"),
     r("joby59.plan2526", 2026, "year", "'targeting initial passenger operations in 2025 or 2026'", JOBY24_S, JOBY24, "2025-02-27"),
     r("joby59.plan26", 2026, "year", "'We are targeting carrying our first passengers in 2026'", JOBYQ_S, JOBYQ, "2026-11-05"),

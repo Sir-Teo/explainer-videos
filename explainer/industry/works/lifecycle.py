@@ -8,8 +8,9 @@ year is the one at which buyers take what the producers make.
 its cost falls by process improvement whose return rises with its output, as in Klepper (1996): a firm making more
 spreads the cost of each improvement over more units, so large firms get cheaper faster, down to the lowest cost the
 technology allows.  A firm leaves after ``exit_years`` years in which the price is below its cost by more than
-``exit_loss``, or, once the market is past its fastest growth, its share is below ``min_share`` (too small to keep
-dealers and buyers, as Klepper and Simons found for tyre makers' distribution).
+``exit_loss``, or its share is below the share needed to keep dealers and buyers, which rises from nothing to
+``min_share`` as the market matures (Klepper and Simons found distribution mattered to tyre makers' survival).  A
+would-be entrant stays out once its first-year output would be less than half that share.
 
 **Entry.**  Each year some would-be producers look at the market.  Each can make the product at a cost drawn around the
 entrants' best-practice cost, which falls slowly as know-how spreads.  It enters, small, if the price beats its cost by
@@ -64,6 +65,12 @@ def price(m: Market, t: int, total: float) -> float:
     return min(5.0 * m.c0, (demand_scale(m, t) / total) ** (1.0 / m.eps))
 
 
+def threshold(m: Market, t: int) -> float:
+    """The share of the market a producer needs to keep its dealers: nothing in the early years, rising to ``min_share``
+    as the market matures (between t_mid - 2 tau and t_mid + 2 tau)."""
+    return m.min_share * min(1.0, max(0.0, (t - m.t_mid + 2 * m.tau) / (4 * m.tau)))
+
+
 def _step(m: Market, t: int, firms: list) -> float:
     """One year: price, growth, cost reduction, exit (in place).  Returns the price."""
     live = [f for f in firms if f["alive"]]
@@ -74,7 +81,7 @@ def _step(m: Market, t: int, firms: list) -> float:
         f["q"] *= max(0.3, 1.0 + m.growth * max(-0.5, min(0.5, margin)))
         lo = m.floor * m.c0
         f["c"] = lo + (f["c"] - lo) * math.exp(-m.learn * math.log1p(f["q"]))
-        losing = p < f["c"] * (1.0 - m.exit_loss) or (t > m.t_mid and f["q"] < m.min_share * total)
+        losing = p < f["c"] * (1.0 - m.exit_loss) or f["q"] < threshold(m, t) * total
         f["bad"] = f["bad"] + 1 if losing else 0
         if f["bad"] >= m.exit_years:
             f["alive"], f["exit"] = False, t
@@ -95,7 +102,7 @@ def industry(m: Market | None = None, seed: int = 59) -> dict:
         new = 0
         for _ in range(m.pool):
             c = best * math.exp(m.sigma * rng.standard_normal())
-            if p_now > c * (1.0 + m.entry_margin):
+            if p_now > c * (1.0 + m.entry_margin) and m.q0 >= 0.5 * threshold(m, t) * sum(f["q"] for f in live):
                 firms.append({"c": c, "q": m.q0, "alive": True, "entry": t, "exit": None, "bad": 0})
                 new += 1
         before = sum(f["alive"] for f in firms)
