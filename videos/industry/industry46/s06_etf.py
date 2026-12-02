@@ -88,6 +88,17 @@ class Etf(VoiceoverScene):
                     tx("it picks those bought cheapest", 16, GREY_A),
                     tx("no sale, so usually no gain paid out", 16, IN)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([3.4, 0.4, 0])
         note = tx("in America the tax falls when you sell your ETF, not when other people leave", 18, STOCK, bold=True).to_edge(DOWN, buff=1.1)
+        # each column as a chain, with the wrapper drawn above it
+        for col, c_ in ((mf, ACTIVE), (et, ETF)):
+            col.shift(DOWN * 0.35)
+            x_ = col.get_left()[0] - 0.22
+            ys = [ln.get_y() for ln in col[:4]]
+            col.add(Line([x_, ys[0], 0], [x_, ys[-1], 0], stroke_color=c_, stroke_width=2),
+                    *[Dot([x_, y_, 0], radius=0.06, color=c_) for y_ in ys])
+        jar = draw.fund_jar(1.0, color=ACTIVE).next_to(mf, UP, buff=0.3)
+        bk = draw.basket(1.5, color=ETF).next_to(et, UP, buff=0.3)
+        mf.add(jar)
+        et.add(bk)
         tag = estimate_tag("this series' reading of American fund taxation", size=12)
         beat(self,
              "The wrapper has one more advantage, peculiar to America. <bookmark mark='a'/> When clients leave a mutual fund, "

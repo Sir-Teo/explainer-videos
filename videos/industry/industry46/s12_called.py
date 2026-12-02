@@ -55,7 +55,20 @@ class Called(VoiceoverScene):
         right = VGroup(tx("Protégé Partners", 20, HEDGE, bold=True), tx("five funds of funds", 17, WHITE),
                        tx(f"holding more than {get('bf46.hedge_n')} hedge funds", 15, GREY_A)).arrange(DOWN, buff=0.12).move_to([3.6, 0.8, 0])
         vs = tx("vs", 26, GREY_B, bold=True).move_to([0, 0.8, 0])
-        terms = tx(f"ten years from 1 January 2008; the bet made on 19 December {C['date']}; a $1 million prize for charity", 16, GREY_A).move_to([0, -0.8, 0])
+        # what each side held: one basket; and a square for each hedge fund under the funds of funds
+        left.shift(UP * 0.9)
+        right.shift(UP * 0.9)
+        vs.shift(UP * 0.9)
+        left.add(draw.basket(1.6, color=INDEX).next_to(left, DOWN, buff=0.25))
+        hf = pictogram(int(get("bf46.hedge_n")), total=int(get("bf46.hedge_n")), cols=25, cell=0.11, color=HEDGE).next_to(right, DOWN, buff=0.25)
+        right.add(hf)
+        prize = VGroup(draw.coin_stack(6, r=0.14), tx("$1m", 15, STOCK, bold=True)).arrange(RIGHT, buff=0.12)
+        terms = tx(f"ten years from 1 January 2008; the bet made on 19 December {C['date']}; a $1 million prize for charity", 16, GREY_A).move_to([0, -1.25, 0])
+        prize.next_to(terms, LEFT, buff=0.25)
+        if prize.get_left()[0] < -6.9:
+            terms.shift(RIGHT * (-6.9 - prize.get_left()[0]))
+            prize.shift(RIGHT * (-6.9 - prize.get_left()[0]))
+        terms = VGroup(prize, terms)
         fees = tx(f"the funds-of-funds' fixed fees: 'averaging a staggering 2 1/2% of assets or so'", 17, OUT, bold=True).to_edge(DOWN, buff=1.1)
         src = source("Berkshire Hathaway, Chairman's letter for 2017", size=12)
         beat(self,
