@@ -506,7 +506,7 @@ def _call_dress(steps) -> tuple[list, list]:
     return steps, extras
 
 
-def _band(mobs, lo: float = -3.0, hi: float = 3.2):
+def _band(mobs, lo: float = -3.0, hi: float = 2.75):
     """The tallest empty band across the frame between what a beat shows (sources and tags left out), as the space
     dict :func:`_motif` takes, or None when no band is tall enough for a drawing."""
     spans = []
@@ -530,9 +530,10 @@ def _band(mobs, lo: float = -3.0, hi: float = 3.2):
         edges.append((top_, hi))
     if not edges:
         return None
-    b, t = max(edges, key=lambda e: e[1] - e[0])
-    room = t - b - 0.35
-    if room < 1.15:
+    # the tallest band, preferring one below what is shown (a drawing under a list reads as its ground)
+    b, t = max(edges, key=lambda e: e[1] - e[0] + (0.4 if (e[0] + e[1]) / 2 < 0 else 0.0))
+    room = t - b - 0.6
+    if room < 1.0:
         return None
     return dict(low=t - 0.05, room=room, floor=b, lowest=t - 0.05, room2=room)
 
@@ -549,14 +550,16 @@ def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_tim
     base = [b for b in (base if isinstance(base, (list, tuple)) else [base]) if b is not None]
     steps, called = _call_dress(steps)
     space = _expand_cards(base, steps) if after is None else None
-    if called and not space and after is None:
+    listed = _list_cards(list(steps))
+    if (called or listed) and not space and after is None:
+        # a call, or a list set as cards (a chapter's lesson, its findings): the part's drawing in the empty band
         space = _band(base + [m for s_ in steps for m in _mobs(s_)])
     if space:
         mot = _motif(scene, say, space)
         if mot is not None:
             base = base + [mot]
     pending = [m for s in steps for m in _mobs(s)]
-    extras = _backdrops(base + pending) + _list_cards(list(steps)) + called + column_cards(list(steps))
+    extras = _backdrops(base + pending) + listed + called + column_cards(list(steps))
     state = {}
     with scene.voiceover(say) as vo:
         first = [FadeIn(b, shift=LEFT * 0.35) for b in extras + base]
