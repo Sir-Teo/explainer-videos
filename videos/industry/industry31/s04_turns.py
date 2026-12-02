@@ -22,13 +22,23 @@ class Turns(VoiceoverScene):
         pay = Line(line.n2p(0), line.n2p(w["pay_days"]), stroke_color=GOOD, stroke_width=14).shift(DOWN * 0.6 + DOWN * 0.4)
         pl = tx(f"Walmart pays the supplier after: {w['pay_days']:.0f} days", 17, GOOD, bold=True).next_to(pay, DOWN, buff=0.12)
         lab = tx("Walmart, year to January 2026: inventory and accounts payable in days of cost of goods", 16, GREY_A).to_edge(UP, buff=0.8)
+        # a tin where the beans are sold, a note where the supplier is paid, and the days between in Walmart's hands
+        tin = draw.can(0.6).next_to(inv.get_end(), UP, buff=0.5).shift(RIGHT * 0.45)
+        note = draw.note_bill(0.7).next_to(pay.get_end(), RIGHT, buff=0.2)
+        gap_ = w["pay_days"] - w["inv_days"]
+        held = Rectangle(width=line.n2p(w["pay_days"])[0] - line.n2p(w["inv_days"])[0], height=1.6, stroke_width=0,
+                         fill_color=CLUB, fill_opacity=0.22).move_to([(line.n2p(w["pay_days"])[0] + line.n2p(w["inv_days"])[0]) / 2, -0.4, 0])
+        hl = tx(f"{gap_:.0f} days: sold, not yet paid for", 15, CLUB, bold=True).next_to(held, UP, buff=0.12)
+        if hl.get_right()[0] > 6.8:
+            hl.shift(LEFT * (hl.get_right()[0] - 6.8))
+        tin.next_to(hl, UP, buff=0.15).set_x(inv.get_end()[0])
         src = source("Walmart, Form 10-K for fiscal 2026, via SEC company facts (this series' arithmetic)", size=12)
         beat(self,
              "Here is the trick that makes thin margins work. <bookmark mark='a'/> A tin of beans reaches a Walmart shelf "
              f"and sits there, on average, about {w['inv_days']:.0f} days before it is sold. <bookmark mark='b'/> But "
              f"Walmart pays the supplier who made it, on average, after about {w['pay_days']:.0f} days. It has sold the beans "
              "before it pays for them.",
-             base=[line, lab, src], steps=[VGroup(inv, il), VGroup(pay, pl)])
+             base=[line, lab, src], steps=[VGroup(inv, il, tin), VGroup(pay, pl, note, held, hl)])
 
     def shelves(self):
         F = R["turns"]["float"]
