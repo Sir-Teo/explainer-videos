@@ -14,17 +14,33 @@ class Approval(VoiceoverScene):
         self.recalls()
 
     def roads(self):
-        k = VGroup(tx("510(k): clearance", 22, DEVICE, bold=True),
-                   tx("show the device is substantially equivalent", 16, WHITE),
-                   tx("to one already legally sold", 16, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to([-3.4, 1.2, 0])
-        p = VGroup(tx("Premarket approval (PMA)", 22, BAD, bold=True),
-                   tx("show it is safe and effective,", 16, WHITE),
-                   tx("usually with clinical studies", 16, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to([3.4, 1.2, 0])
-        d = VGroup(tx("De Novo", 22, PRICE, bold=True),
-                   tx("a new kind of device of low or moderate risk, with nothing to compare it to", 16, WHITE)
-                   ).arrange(DOWN, buff=0.08).move_to([0, -1.2, 0])
-        rk = VGroup(tx("lower risk", 15, GREY_A), Arrow(LEFT * 2.5, RIGHT * 2.5, buff=0, stroke_width=3, color=GREY_B),
-                    tx("higher risk", 15, GREY_A)).arrange(RIGHT, buff=0.2).move_to([0, -2.6, 0])
+        def road(x, title, lines, col, icon):
+            body = VGroup(tx(title, 19, col, bold=True), *[tx(t, 14, WHITE) for t in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.08)
+            icon.scale_to_fit_height(0.9)
+            inner = VGroup(icon, body).arrange(DOWN, buff=0.22)
+            panel = RoundedRectangle(corner_radius=0.12, width=3.9, height=inner.height + 0.5, stroke_color=col, stroke_width=1.5,
+                                     fill_color="#161B24", fill_opacity=1)
+            bar = Rectangle(width=3.9, height=0.08, stroke_width=0, fill_color=col, fill_opacity=1)
+            g = VGroup(panel, inner).move_to([x, 0.55, 0])
+            bar.next_to(panel, UP, buff=0).match_x(panel)
+            return VGroup(g, bar)
+
+        same = VGroup(draw.pacemaker(0.5), tx("=", 26, DEVICE, bold=True), draw.pacemaker(0.5)).arrange(RIGHT, buff=0.15)
+        k = road(-4.35, "510(k): clearance", ["substantially equivalent", "to a device already sold", "most devices take it"],
+                 DEVICE, same)
+        new = VGroup(draw.glucose_sensor(0.3), tx("new", 20, PRICE, bold=True)).arrange(RIGHT, buff=0.15)
+        d = road(0, "De Novo", ["a new kind of device,", "low or moderate risk,", "nothing to compare it to"], PRICE, new)
+        p = road(4.35, "Premarket approval (PMA)", ["safe and effective,", "usually with clinical studies", "e.g. heart valves, defibrillators"],
+                 BAD, VGroup(draw.flask(0.9, BAD), draw.pacemaker(0.5)).arrange(RIGHT, buff=0.2))
+        n = 60
+        ramp = VGroup(*[Rectangle(width=11.6 / n, height=0.16, stroke_width=0,
+                                  fill_color=interpolate_color(ManimColor(GOOD), ManimColor(BAD), i / (n - 1)), fill_opacity=0.9)
+                        for i in range(n)]).arrange(RIGHT, buff=0).move_to([0, -2.05, 0])
+        cls = VGroup(*[tx(t, 13, GREY_A).move_to([x, -2.4, 0]) for t, x in
+                       (("Class I: most need no premarket review", -4.2), ("Class II: mostly 510(k); new kinds by De Novo", 0),
+                        ("Class III: mostly PMA", 4.6))])
+        ends = VGroup(tx("lower risk", 14, GOOD).next_to(ramp, UP, buff=0.1).align_to(ramp, LEFT),
+                      tx("higher risk: harder road", 14, BAD, bold=True).next_to(ramp, UP, buff=0.1).align_to(ramp, RIGHT))
         src = source("US Food and Drug Administration: premarket notification 510(k), premarket approval and De Novo "
                      "classification", size=12)
         beat(self,
@@ -35,7 +51,7 @@ class Approval(VoiceoverScene):
              "safe and effective. <bookmark mark='c'/> And a new kind of device of low or moderate risk, with nothing to "
              "compare it to, can take a third road, the De Novo request. <bookmark mark='d'/> The higher the risk, the "
              "harder the road.",
-             base=[src], steps=[k, p, d, rk])
+             base=[src, cls], steps=[k, p, d, [ramp, ends]])
 
     def counts(self):
         F = R["fda"]
