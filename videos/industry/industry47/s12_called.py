@@ -17,7 +17,18 @@ class Called(VoiceoverScene):
 
     def idea(self):
         g = VGroup(tx("an unsold company's value in a fund", 20, LP, bold=True), tx("is the manager's estimate of what it will fetch", 20, LP, bold=True),
-                   tx("so a fund's reported value is a forecast of its final result", 20, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([0, 0.6, 0])
+                   tx("so a fund's reported value is a forecast of its final result", 20, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([0, 1.7, 0])
+        # one fund's value: the part sold is cash; the part unsold is an estimate, a forecast with a question mark on it
+        sold = Rectangle(width=4.6, height=0.7, stroke_width=0, fill_color=IN, fill_opacity=0.85).move_to([-1.9, -0.35, 0])
+        est = DashedVMobject(Rectangle(width=3.6, height=0.7, stroke_color=LP, stroke_width=3), num_dashes=40)
+        est.next_to(sold, RIGHT, buff=0)
+        estf = Rectangle(width=3.6, height=0.7, stroke_width=0, fill_color=LP, fill_opacity=0.18).move_to(est)
+        q = tx("?", 30, LP, bold=True).move_to(est)
+        sl = tx("sold: cash in hand", 15, IN, bold=True).next_to(sold, UP, buff=0.12)
+        el = tx("unsold: the manager's estimate", 15, LP, bold=True).next_to(est, UP, buff=0.12)
+        fl = tx("one fund's reported value (an illustration)", 13, GREY_B).next_to(VGroup(sold, est), DOWN, buff=0.15)
+        sold.grow = LEFT
+        pic = VGroup(sold, sl, VGroup(estf, est, q, el), fl)
         rule = tx("scored: KKR's funds as valued at the end of 2015, against their results ten years later", 17, GREY_A).to_edge(DOWN, buff=1.2)
         tag = estimate_tag("this series' framing", size=12)
         beat(self,
@@ -25,7 +36,7 @@ class Called(VoiceoverScene):
              "of what it would fetch. <bookmark mark='b'/> So a fund's reported value is a forecast of its final result, made by "
              "the people paid on that result. <bookmark mark='c'/> KKR published its funds' values at the end of 2015; ten years "
              "later, most of those funds have sold everything. We can score the forecast.",
-             base=[tag], steps=[g[:2], g[2], rule])
+             base=[tag], steps=[[g[:2], pic], g[2], rule])
 
     def marks(self):
         M = R["called"]["marks"]
