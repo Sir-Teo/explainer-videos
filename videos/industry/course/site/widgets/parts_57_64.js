@@ -536,4 +536,97 @@
       note: "The film's forecasters: the filings alone (average miss 2.9%), the data alone (2.7%, too low after each acquisition) and both (1.9%). Turn the week count off and the 14-week quarters of fiscal 2018 and 2024, and the quarters after them, go wrong. The ranges come from each forecaster's own earlier misses; built from 20 quarters at 80%, they held about two times in three. The Census figures are today's revised ones, not those available at the time.",
     });
   };
+  W.dataroom = function (el) {
+    // The Works' diligence (explainer/industry/works/diligence.py), ported: an invented dental-software company whose
+    // truth is known, bought with debt; the reader sets the price, the debt and the next five years.
+    var T = { years: [2021, 2022, 2023, 2024, 2025], legacy: 6000, newOffices: [1200, 1300, 1400, 1500, 1600], arpa: 6.0,
+              priceUp: 0.04, firstRetain: [0.92, 0.885, 0.85, 0.815, 0.78], laterRetain: 0.95, dso: [4, 7, 10, 14, 20],
+              dsoEnd: 2026, dsoMargin: 0.70, grossMargin: 0.70, cac: 9.0, rdRatio: 0.18, rdCap: 0.6, gaRatio: 0.08,
+              oneOffs: [2.0, 2.4, 2.2, 2.6, 2.8], days: [45, 50, 58, 66, 74] };
+    var RATE = 0.09, EXIT = 14, COV = 7.0, TAX = 0.25, N = 5;
+    function alive(c, age, r1) { if (age < 0) return 0; if (age === 0) return 1; return (r1 === undefined ? T.firstRetain[c] : r1) * Math.pow(T.laterRetain, age - 1); }
+    function book() {
+      var k = N - 1, office = 0;
+      for (var c = 0; c < N; c++) office += T.newOffices[c] * alive(c, k - c) * T.arpa * Math.pow(1 + T.priceUp, k - c) / 1000;
+      var legacy = T.legacy * Math.pow(T.laterRetain, k), legacyRev = legacy * T.arpa * Math.pow(1 + T.priceUp, k + 1) / 1000;
+      var revenue = office + legacyRev + T.dso[k];
+      var reported = revenue - (1 - T.grossMargin) * revenue - T.cac * T.newOffices[k] / 1000 - (1 - T.rdCap) * T.rdRatio * revenue
+                     - T.gaRatio * revenue - T.oneOffs[k];
+      return { revenue: revenue, office: office + legacyRev, legacy: legacy, adjusted: reported + T.oneOffs[k],
+               cash: reported - T.rdCap * T.rdRatio * revenue, receivables: revenue * T.days[k] / 365 };
+    }
+    function project(cs) {
+      var b = book(), mOffice = (b.adjusted - T.dsoMargin * T.dso[N - 1]) / b.office, rows = [], rec = b.receivables;
+      for (var k = 1; k <= 5; k++) {
+        var old = b.legacy * Math.pow(T.laterRetain, k) * T.arpa * Math.pow(1 + T.priceUp, N) * Math.pow(1 + cs.priceUp, k) / 1000;
+        for (var c = 0; c < N; c++) old += T.newOffices[c] * alive(c, N - 1 - c + k) * T.arpa * Math.pow(1 + T.priceUp, N - 1 - c) * Math.pow(1 + cs.priceUp, k) / 1000;
+        var nw = 0;
+        for (var j = 1; j <= k; j++) nw += cs.newOffices * alive(0, k - j, cs.firstRetain) * T.arpa * Math.pow(1 + cs.priceUp, k - 1) / 1000;
+        var year = T.years[N - 1] + k, grown = T.dso[N - 1] * Math.pow(1 + cs.dsoGrowth, k);
+        var dso = (year <= T.dsoEnd || cs.dsoAfter === null) ? grown : cs.dsoAfter;
+        var revenue = old + nw + dso, adj = mOffice * (old + nw) + T.dsoMargin * dso, cap = T.rdRatio * T.rdCap * revenue;
+        var receivables = revenue * cs.days / 365;
+        rows.push({ year: year, revenue: revenue, adjusted: adj, cash: adj - T.oneOffs[N - 1] - cap, dRec: receivables - rec });
+        rec = receivables;
+      }
+      return rows;
+    }
+    function irr(flows) {
+      function npv(r) { return flows.reduce(function (a, f, i) { return a + f / Math.pow(1 + r, i); }, 0); }
+      var lo = -0.99, hi = 5.0;
+      if (npv(lo) * npv(hi) > 0) return NaN;
+      for (var i = 0; i < 200; i++) { var mid = (lo + hi) / 2; if (npv(lo) * npv(mid) <= 0) hi = mid; else lo = mid; }
+      return (lo + hi) / 2;
+    }
+    function lbo(cs, price, leverage) {
+      var b = book(), debt0 = Math.min(leverage * b.adjusted, 0.9 * price), debt = debt0, equity = price - debt0;
+      var rows = project(cs), worst = 0;
+      rows.forEach(function (r) {
+        var interest = RATE * debt, taxes = Math.max(0, TAX * (r.cash - interest)), free = r.cash - r.dRec - interest - taxes;
+        debt = Math.max(0, debt - free); r.debt = debt; r.lev = r.adjusted > 0 ? debt / r.adjusted : Infinity;
+        worst = Math.max(worst, r.lev);
+      });
+      var proceeds = Math.max(0, EXIT * rows[4].adjusted - debt);
+      var flows = [-equity, 0, 0, 0, 0, proceeds];
+      return { rows: rows, debt0: debt0, equity: equity, worst: worst, breach: worst > COV, irr: proceeds > 0 ? irr(flows) : -1,
+               multiple: proceeds / equity, opening: debt0 / b.adjusted, adjusted: b.adjusted, cash0: b.cash };
+    }
+    var DSO = ["renews and grows 15% a year", "renews, flat", "leaves when its contract ends"];
+    QB.widget(el, {
+      title: "Run the data room: price the deal, then survive the downside",
+      sub: "An invented company sells software to dental offices; its truth is known. The seller asks 16 times its adjusted EBITDA of $37.1m. Choose the price, how much to borrow (in times adjusted EBITDA), what happens to the largest customer, how many offices are won each year and how long new ones stay. Then see the equity's return and whether the loan's 7.0x limit holds.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "price", label: "Price paid", min: 250, max: 700, step: 10, value: 590, fmt: function (x) { return "$" + x.toFixed(0) + "m"; } },
+        { k: "lev", label: "Debt, times adjusted EBITDA", min: 2, max: 7, step: 0.5, value: 6, fmt: function (x) { return x.toFixed(1) + "x"; } },
+        { k: "dso", label: "The largest customer (21% of revenue)", min: 0, max: 2, step: 1, value: 1, fmt: function (x) { return DSO[Math.round(x)]; } },
+        { k: "won", label: "Offices won each year", min: 1000, max: 2200, step: 100, value: 1600, fmt: function (x) { return x.toFixed(0); } },
+        { k: "keep", label: "New offices still customers after a year", min: 0.70, max: 0.92, step: 0.01, value: 0.78, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+      ],
+      draw: function (g, v, s) {
+        var d = Math.round(v.dso);
+        var cs = { newOffices: v.won, firstRetain: v.keep, priceUp: 0.03, dsoAfter: d === 2 ? 0 : null,
+                   dsoGrowth: d === 0 ? 0.15 : 0, days: 74 };
+        var r = lbo(cs, v.price, v.lev), ys = [2025].concat(r.rows.map(function (x) { return x.year; }));
+        var a = g[0].axes({ x: [2025, 2030], y: [0, 90], title: "Adjusted EBITDA, $m", xlabel: "year",
+                            yfmt: function (y) { return y.toFixed(0); }, xfmt: function (x) { return x.toFixed(0); } });
+        a.line(ys, [r.adjusted].concat(r.rows.map(function (x) { return x.adjusted; })), { color: "#F6C453", width: 2.4 });
+        a.line(ys, [r.cash0].concat(r.rows.map(function (x) { return x.cash; })), { color: "#7EC8F5", width: 2.0, dash: [5, 4] });
+        a.legend([["adjusted EBITDA", "#F6C453"], ["cash EBITDA", "#7EC8F5"]], { pos: "tl" });
+        var b = g[1].axes({ x: [2025, 2030], y: [0, 12], title: "Debt / adjusted EBITDA, against the loan's limit", xlabel: "year",
+                            yfmt: function (y) { return y.toFixed(0) + "x"; }, xfmt: function (x) { return x.toFixed(0); } });
+        b.line(ys, [r.opening].concat(r.rows.map(function (x) { return Math.min(12, x.lev); })), { color: r.breach ? "#E8554E" : "#7BD88F", width: 2.4 });
+        b.hline(COV, { color: "#E8EAED" });
+        s.r = r;
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["borrowed / the fund's own money", "$" + r.debt0.toFixed(0) + "m / $" + r.equity.toFixed(0) + "m"],
+                ["the equity's return a year (5 years, sold at 14x)", isNaN(r.irr) ? "n/a" : (r.irr >= 0 ? "+" : "") + (100 * r.irr).toFixed(1) + "%"],
+                ["money back, as a multiple of the equity", r.multiple.toFixed(2) + "x"],
+                ["worst debt / EBITDA; the 7.0x limit", r.worst.toFixed(1) + "x; " + (r.breach ? "broken" : "held")]];
+      },
+      note: "The film's cases: the seller's (1,700 offices a year growing 8%, 88% retention, the customer renewing and growing) earns about 16% at the $593m asked; the diligence base case (1,600 offices, 78%, the customer flat) about 5%; the downside (1,400 offices, 74%, the customer leaving) loses money and breaks the limit. The memo bids $400m with 5.0x of debt. Every input is an assumption of the Works, about an invented company.",
+    });
+  };
 })();

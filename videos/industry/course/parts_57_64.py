@@ -268,4 +268,50 @@ PARTS = [
               ("The Works' analyst", "explainer/industry/works/analyst.py"),
               ("Quarterly filings, public series and occupations", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=63, level="U", widget="dataroom", prereq=(3, 7, 47),
+        question="Six weeks to decide whether to buy a company: what do you check?",
+        story="A buyer gets a data room, a management presentation in which every chart rises, and six weeks. The part runs "
+              "a diligence end to end on an invented company, Cusp Software, which sells practice-management software to "
+              "dental offices, whose truth the Works knows and whose deck is generated from it: revenue of $93.9m, up 17%; "
+              "adjusted EBITDA of $37.1m; net revenue retention of 105%; churn of 7%; an $8.1bn market; an asking price of "
+              "16 times, $593m. The price needs EBITDA to grow 23% a year for five years: the past repeating. The market, "
+              "sized from the Census Bureau's 136,140 dental offices, is about $0.82bn, and the company already has 11% of "
+              "it; 138 large dental groups own 6% of offices. One customer, a dental service organization, pays 21% of "
+              "revenue and renews in 2026; each new cohort of offices leaves faster (22% in the first year against 8%); a "
+              "customer's lifetime margin falls from 6.6 to 2.1 times its cost; one-offs recur and development is "
+              "capitalized, so $37.1m of adjusted EBITDA is $24.1m of cash. With six turns of debt the seller's case earns "
+              "16%, the base case 5%, and the downside loses money and breaks the covenant; the memo bids $400m with five "
+              "turns. Risks include Change Healthcare's 2024 outage. Called it? scores HP's purchase of Autonomy ($11.0bn "
+              "paid, $8.8bn written down, $200m of resold hardware, £740m of damages), Caterpillar's Siwei (a physical "
+              "inventory count, $580m), Microsoft's aQuantive and the acquirers' $240bn loss of 1998-2001; the series gives "
+              "90% that The Home Depot records no goodwill impairment for fiscal 2026.",
+        handoff="Part 64, the last, runs the whole method on an industry the series has not covered, starting from a blank "
+                "page.",
+        outside="Part 3's accounts, Part 7's market sizing and Part 47's buyouts; Economics, Built Part 59 (market "
+                "definition) and its parts on information and contracts; Statistics, Built on survival curves for cohorts.",
+        objectives={
+            "U": ["Explain what a buyer checks in diligence and why the question is what must be true for the price.",
+                  "Explain how a seller's figures can be true and still mislead: pooled churn, retention, adjusted EBITDA.",
+                  "Describe the single points of failure: a customer, a supplier, a regulator, a person."],
+            "M": ["Size a market from the bottom up from a census count and reconcile it with a top-down figure.",
+                  "Compute cohort retention, customer concentration, lifetime value against acquisition cost and a "
+                  "quality-of-earnings bridge.",
+                  "Run a leveraged buyout in three cases and find the highest price for a hurdle and the safe leverage."],
+            "D": ["Write a two-page memo with a price, conditions and what would change the recommendation, and score a "
+                  "deal's announced expectations against its outcome."],
+            "I": ["Read an offer announcement, an impairment filing and a court judgment on a failed acquisition.",
+                  "Read the Census Bureau's Statistics of US Businesses by industry and enterprise size."],
+        },
+        results=[
+            ("What must be true", r"g = \left(\frac{P\,(1+h)^{5}}{m_{\text{exit}}\;E_0}\right)^{1/5} - 1"),
+            ("A market, bottom up", r"M = N_{\text{buyers}} \times s_{\text{spend}}"),
+            ("A customer's worth", r"\frac{LTV}{CAC} = \frac{a\,\gamma / c}{CAC}"),
+            ("The covenant", r"\frac{D_t}{\text{EBITDA}^{\text{adj}}_t} \le \bar L"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 63", "explainer/industry/data/rows_p63.py"),
+              ("The Works' diligence", "explainer/industry/works/diligence.py"),
+              ("Health offices by industry and size, and dentists' revenue", "explainer/industry/data/SOURCES.md")),
+    ),
 ]
