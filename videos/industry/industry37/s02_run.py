@@ -60,10 +60,20 @@ class Run(VoiceoverScene):
         line = Line([-5.2, 0.4, 0], [5.2, 0.4, 0], color=GREY_B)
         now = VGroup(Dot([-3.6, 0.4, 0], color=STOCK), tx("this year: you order", 16, STOCK, bold=True).move_to([-3.6, 1.0, 0]))
         ready = VGroup(Dot([3.6, 0.4, 0], color=PROFIT), tx("next year: it is ready", 16, PROFIT, bold=True).move_to([3.6, 1.0, 0]))
+        rack = draw.server_rack()
+        rack.scale_to_fit_height(1.3).next_to(now[1], UP, buff=0.2)
+        hall = draw.data_hall()
+        hall.scale_to_fit_height(1.3)
+        if hall.width > 3.2:
+            hall.scale_to_fit_width(3.2)
+        hall.next_to(ready[1], UP, buff=0.2)
         arc = CurvedArrow([-3.4, 0.6, 0], [3.4, 0.6, 0], angle=-PI / 5, color=GREY_B)
         rule_ = tx(f"order = next year's expected demand ÷ {100 * G['max_util']:.0f}% × (1 + your buffer)", 21, WHITE, bold=True).move_to([0, -1.0, 0])
-        miss = tx(f"too little: customers turned away, and {100 * G['leave']:.0f}% of them never come back", 18, LOSS).move_to([0, -1.9, 0])
-        over = tx("too much: servers ageing in empty halls", 18, HALL).move_to([0, -2.6, 0])
+        miss = tx(f"too little: customers turned away, and {100 * G['leave']:.0f}% of them never come back", 18, LOSS).move_to([0.5, -1.9, 0])
+        over = tx("too much: servers ageing in empty halls", 18, HALL).move_to([0.5, -2.6, 0])
+        gone = VGroup(*[draw.person(0.38, LOSS) for _ in range(3)]).arrange(RIGHT, buff=0.05).next_to(miss, LEFT, buff=0.3)
+        empty = draw.server_rack().set_opacity(0.45)
+        empty.scale_to_fit_height(0.45).next_to(over, LEFT, buff=0.3)
         tag = estimate_tag("the Works", size=12)
         beat(self,
              "The catch is time. <bookmark mark='a'/> Servers, power and buildings take a year or more to arrive, so this "
@@ -72,7 +82,7 @@ class Run(VoiceoverScene):
              "be there the moment they ask, and you add a buffer for luck. <bookmark mark='c'/> Order too little, and you "
              f"turn customers away; {100 * G['leave']:.0f} per cent of them go to a rival and stay there. <bookmark mark='d'/> "
              "Order too much, and the servers lose value in empty rooms.",
-             base=[line, tag], steps=[VGroup(now, ready, arc), rule_, miss, over])
+             base=[line, tag], steps=[VGroup(now, ready, arc, rack, hall), rule_, VGroup(miss, gone), VGroup(over, empty)])
 
     def paths(self):
         P = R["run"]["paths"]
