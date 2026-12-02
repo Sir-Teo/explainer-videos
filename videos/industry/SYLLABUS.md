@@ -136,7 +136,10 @@ Added after an audit of all sixty-four films (December 2026), for a general audi
 4. **Compact, dense frames.** No beat is text alone: lists of findings become numbered cards, tables are striped with
    bars inside their numeric columns, a figure on a tile carries an arrow when it is a change and a donut when it is a
    share, and a beat of tiles alone shows what its figures mean (a hundred squares for a share, columns for money).
-   Where the figures allow it, a frame holds a second graphic (a pictogram, a sparkline, a timeline, a flow).
+   A call (a line 'Probability: N%') draws its odds as a bar beside that line, marks each reason for or against,
+   and sits on a panel; an industry's map by role gets a card per column in the role's colour; and a list of cards
+   or a call gets the part's drawing in the empty band beneath it. Where the figures allow it, a frame holds a second
+   graphic (a pictogram, a sparkline, a timeline, a flow).
 5. **Measured.** `tools/industry_audit.py industryN` runs a film without rendering and measures each beat: how much
    of the frame is used, how much of it is graphic rather than text, how much of the time something in it moves, how
    much only the camera moves, and how much nothing moves at all. A beat under 15% fill and 25% graphic is redrawn.

@@ -77,6 +77,10 @@ chapter but not where the story stood, and the outros answered the question with
 - A beat that is nothing but figures shows what they mean: a hundred squares with that many lit for a share, columns
   in proportion for sums of money, and otherwise a drawing of the part's industry (a blast furnace, a stadium, a
   hearse) beneath them.
+- A call (this series' forecast, with a line 'Probability: N%') draws its odds as a bar, marks its reasons for and
+  against with + and − chips, and sits on a panel; an industry's map by role gets a card per column in the role's
+  colour; a list set as cards, and a call, get a drawing of the part's industry in the empty band beneath them; a
+  table revealed column by column keeps its stripes and in-cell bars.
 - New builders for frames that hold more than one thing: `pictogram`, `sparkline`, `timeline`, `flow`, `sliver` (a
   thin toll magnified against the sum it is charged on) and `stat_cards(columns=True)`.
 - Beats redrawn by hand, where the audit found a frame under 15% filled and mostly text: Part 1 (Apple's margin as
