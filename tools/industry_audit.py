@@ -84,7 +84,10 @@ def measure(mobjects) -> dict:
             c = _cells(m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1])
             text.update(c)
             n_text += 1
-            fs = getattr(m, "font_size", None)
+            try:
+                fs = getattr(m, "font_size", None)
+            except ZeroDivisionError:  # an empty string has no height to measure
+                fs = None
             if fs:
                 min_size = min(min_size, float(fs))
             s = getattr(m, "tex_string", "") or ""
