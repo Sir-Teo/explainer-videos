@@ -11,6 +11,7 @@ class Cycle(VoiceoverScene):
         self.flows()
         self.stages()
         self.price()
+        self.concentration()
         self.cohorts()
         self.record()
         self.lesson_()
@@ -59,6 +60,22 @@ class Cycle(VoiceoverScene):
              "producers grow and get cheaper, <bookmark mark='b'/> to the lowest cost the technology allows. Once the price "
              "is below what any newcomer can manage, nobody new comes in: the door closes from the inside.",
              base=[ch.frame, tag], steps=[ch.lines["price"], VGroup()])
+
+    def concentration(self):
+        C = R["cycle"]
+        T = C["top4_path"]
+        ser = {"the four largest producers' share": ({float(t): 100 * v for t, v in enumerate(T)}, CORE)}
+        ch = line_chart(ser, x=(0, len(T) - 1), y=(0, 100), xticks=[0, 10, 20, 30, 40, 50, 59], yticks=[0, 25, 50, 75, 100],
+                        xfmt=lambda v: f"year {v:.0f}", yfmt=lambda v: f"{v:.0f}%", ylabel="the Works' industry: share of output",
+                        width=8.2, height=4.2, center=(-1.0, -0.4))
+        tag = estimate_tag("the Works", size=12)
+        low = min(T[:25])
+        beat(self,
+             "<bookmark mark='a'/> Concentration follows a U. At birth a few producers make everything; in the rush the four "
+             f"largest fall to about {100 * low:.0f} per cent of output; <bookmark mark='b'/> after the shakeout they climb "
+             f"back to about {100 * T[-1]:.0f}. The same industry is competitive in its youth and an oligopoly in its maturity, "
+             "which is why a snapshot of either says little about the other.",
+             base=[ch.frame, tag], steps=[ch.lines["the four largest producers' share"], VGroup()])
 
     def cohorts(self):
         S = R["cycle"]["survival"]

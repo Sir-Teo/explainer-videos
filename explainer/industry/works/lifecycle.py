@@ -94,7 +94,7 @@ def industry(m: Market | None = None, seed: int = 59) -> dict:
     m = m or Market()
     rng = np.random.default_rng(seed)
     firms: list = []
-    n, ent, ex, ps = [], [], [], []
+    n, ent, ex, ps, top = [], [], [], [], []
     for t in range(m.years):
         live = [f for f in firms if f["alive"]]
         p_now = price(m, t, sum(f["q"] for f in live))
@@ -112,6 +112,8 @@ def industry(m: Market | None = None, seed: int = 59) -> dict:
         ent.append(new)
         ex.append(before - after)
         ps.append(p)
+        qs = sorted((f["q"] for f in firms if f["alive"]), reverse=True)
+        top.append(sum(qs[:4]) / sum(qs) if qs else 0.0)
     peak = int(np.argmax(n))
     by_cohort: dict = {}
     for f in firms:
@@ -120,24 +122,29 @@ def industry(m: Market | None = None, seed: int = 59) -> dict:
         c[1] += 1 if f["alive"] else 0
     shares = sorted(((f["q"], i) for i, f in enumerate(firms) if f["alive"]), reverse=True)
     total = sum(q for q, _ in shares)
-    return {"firms": n, "entry": ent, "exit": ex, "price": ps, "peak": n[peak], "peak_year": peak,
+    return {"firms": n, "entry": ent, "exit": ex, "price": ps, "top4_path": top, "peak": n[peak], "peak_year": peak,
             "entrants": len(firms), "survivors": n[-1], "cohorts": by_cohort,
             "top4": sum(q for q, _ in shares[:4]) / total if total else 0.0}
 
 
 def cohort(entrants: list, m: Market | None = None, years: int = 30) -> list:
     """A fixed list of entrants (name, entry year, starting cost, starting output) and nobody else: who is still
-    producing after ``years``?  Returns each entrant's fate: exit year (None if alive), final output and cost."""
+    producing after ``years``?  Returns each entrant's fate: exit year (None if alive), final share and cost, and its
+    path: (year, unit cost, share of the market) for every year it produced."""
     m = m or Market()
     firms = []
     for t in range(years):
         for name, year, c, q in entrants:
             if year == t:
-                firms.append({"name": name, "c": c, "q": q, "alive": True, "entry": t, "exit": None, "bad": 0})
+                firms.append({"name": name, "c": c, "q": q, "alive": True, "entry": t, "exit": None, "bad": 0, "path": []})
+        live = [f for f in firms if f["alive"]]
         _step(m, t, firms)
+        tot = sum(f["q"] for f in live) or 1.0
+        for f in live:
+            f["path"].append((t, f["c"], f["q"] / tot))
     total = sum(f["q"] for f in firms if f["alive"])
     return [{"name": f["name"], "entry": f["entry"], "exit": f["exit"], "alive": f["alive"],
-             "share": f["q"] / total if (f["alive"] and total) else 0.0, "cost": f["c"]} for f in firms]
+             "share": f["q"] / total if (f["alive"] and total) else 0.0, "cost": f["c"], "path": f["path"]} for f in firms]
 
 
 def per_mile(vehicle: float, life_miles: float, remote_per_hour: float, vehicles_per_remote: float, mph_paid: float,

@@ -10,8 +10,10 @@ class Run(VoiceoverScene):
              "Pick the five that will still be producing fifty years on.", lit=("make", "change"))
         self.table_()
         self.rules()
+        self.halfway()
         self.answer()
         self.losers()
+        self.whatif()
         self.shares()
         self.lesson_()
 
@@ -51,6 +53,17 @@ class Run(VoiceoverScene):
                    "keep its dealers.",
                    lines, "the Works' rules, after Klepper (1996)")
 
+    def halfway(self):
+        U = R["run"]
+        c = stat_cards([(f"{len(U['at30'])}", "of the twenty still producing at year 30", NEW),
+                        (", ".join(U["at30"]), "the ones left", CORE)], y=0.6, size=36, span=11.0)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             f"<bookmark mark='a'/> Halfway, at year thirty, {len(U['at30'])} of the twenty are still producing. "
+             f"<bookmark mark='b'/> {', '.join(U['at30'][:-1])} and {U['at30'][-1]}. The ones already gone were those that "
+             "entered dear, or late; but the shakeout has not finished. Check your five against this list before the answer.",
+             base=[tag], steps=list(c))
+
     def answer(self):
         rows, alive = self._rows(mark=True)
         half = 11
@@ -85,6 +98,21 @@ class Run(VoiceoverScene):
              f"but with a high cost, and was gone in year {f['H']['exit']}. <bookmark mark='c'/> B entered first, at a cost a "
              f"little above average, and lasted until year {f['B']['exit']}. Being early is the biggest advantage; being early "
              "and not too dear is the winning ticket.",
+             base=[tag], steps=list(c))
+
+    def whatif(self):
+        W = R["run"]["what_if"]
+        e = {x["name"]: x for x in R["run"]["entrants"]}
+        c = stat_cards([(f"{100 * W['S_early']['share']:.0f}%", "S's share at year 50 had it entered in year 2, same cost", LIVE),
+                        (f"year {W['F_late']['exit']}", "when F leaves, had it entered in year 12 instead of year 2", DEAD)],
+                       y=0.6, size=40, span=11.0)
+        tag = estimate_tag("the Works: the same twenty, with one entry date changed", size=12)
+        beat(self,
+             "<bookmark mark='a'/> To see that timing is the point, change one date. Had S, with its low cost, entered in "
+             f"year two instead of year {e['S']['year']}, it would not just survive: it would end with about "
+             f"{100 * W['S_early']['share']:.0f} per cent of the market. <bookmark mark='b'/> And had F, the eventual leader, "
+             f"entered in year twelve, it would have been gone by year {W['F_late']['exit']}. The same firm, a different "
+             "date, the opposite fate.",
              base=[tag], steps=list(c))
 
     def shares(self):

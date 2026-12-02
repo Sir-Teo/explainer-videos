@@ -9,6 +9,7 @@ class Hook(VoiceoverScene):
         self.one()
         self.curve()
         self.tyres()
+        self.units()
         self.question()
         self.title()
 
@@ -62,6 +63,18 @@ class Hook(VoiceoverScene):
              "maker: the number of producers grew for twenty-five years, then fell sharply, and the industry became an "
              "oligopoly. Klepper and others reported the same shape for other new products too.",
              base=[src], steps=[q])
+
+    def units(self):
+        lines = [("the unit: a firm-year of survival", NEW),
+                 ("most entrants get few of them; a handful get many", DEAD),
+                 ("the dollar: mostly investors' money, not customers'", CASH),
+                 ("the question: whose money lasts until the market arrives", CORE)]
+        lines_beat(self,
+                   "<bookmark mark='a'/> This part counts in an unusual unit: a firm-year of survival. <bookmark mark='b'/> Most "
+                   "entrants to a new industry get few of them, and a handful get many. <bookmark mark='c'/> And its dollar is "
+                   "unusual too: in a newborn industry most of the money spent comes from investors, not customers. "
+                   "<bookmark mark='d'/> So the question at birth is whose money lasts until the market arrives.",
+                   lines, "this series' units for the part")
 
     def question(self):
         lines = VGroup(tx("why does a new industry attract a crowd?", 21, NEW, bold=True),

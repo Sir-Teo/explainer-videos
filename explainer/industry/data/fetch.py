@@ -3007,7 +3007,8 @@ def gcat_launch():
     """Jonathan McDowell's General Catalog of Artificial Space Objects (GCAT, CC BY 4.0): every orbital launch attempt
     since 1957, counted by year and launching organization (attempts, successes and payload mass in tonnes), with the
     organization's short name, country code and class from GCAT's organizations table (B business, C civil government,
-    D defence).  An orbital attempt is a launch whose code begins 'O' (OS success, OF failure and their variants)."""
+    D defence), and the attempts and payload whose flight or mission name is Starlink.  An orbital attempt is a launch
+    whose code begins 'O' (OS success, OF failure and their variants)."""
     orgs = {}
     for line in _get(GCAT + "tables/orgs.tsv").decode("utf-8", "replace").splitlines():
         if line.startswith("#"):
@@ -3027,16 +3028,20 @@ def gcat_launch():
             pay = float(f[24])
         except ValueError:
             pay = 0.0
-        a = agg.setdefault((int(year), agency), [0, 0, 0.0])
+        a = agg.setdefault((int(year), agency), [0, 0, 0.0, 0, 0.0])
         a[0] += 1
         a[1] += 1 if f[26].strip().startswith("OS") else 0
         a[2] += pay
+        if "starlink" in (f[7] + f[8]).lower():
+            a[3] += 1
+            a[4] += pay
     rows = []
-    for (y, ag), (n, ok, pay) in sorted(agg.items()):
+    for (y, ag), (n, ok, pay, sl, slpay) in sorted(agg.items()):
         first = ag.split("/")[0]
         name, state, cls = orgs.get(first, (first, "", ""))
-        rows.append([y, ag, name, state, cls, n, ok, round(pay, 3)])
-    return _write("gcat_launch", ["year", "agency", "name", "state", "class", "attempts", "successes", "payload_t"], rows,
+        rows.append([y, ag, name, state, cls, n, ok, round(pay, 3), sl, round(slpay, 3)])
+    return _write("gcat_launch", ["year", "agency", "name", "state", "class", "attempts", "successes", "payload_t",
+                                  "starlink_attempts", "starlink_payload_t"], rows,
                   [GCAT + "launch/launch.tsv (orbital launch attempts)", GCAT + "tables/orgs.tsv",
                    "J. McDowell, General Catalog of Artificial Space Objects, https://planet4589.org/space/gcat (CC BY 4.0)"])
 
