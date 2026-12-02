@@ -12,6 +12,8 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 from manim import (DL, DOWN, DR, LEFT, ORIGIN, RIGHT, UL, UP, UR, BOLD, NORMAL, Circle, FadeIn, Line,
                    RoundedRectangle, Text, VGroup, config)
 
@@ -270,8 +272,56 @@ class IndustryScene(_VoiceoverScene):
         self._drift = 0.0
         self._dir = 1
 
+    PACE = 2.5           # a reveal inside narration may run up to this many times its written length,
+    PACE_SHARE = 0.5     # using at most this share of the time left before the next bookmark,
+    PACE_EXTRA = 3.0     # and at most this many seconds longer
+    QUICK = frozenset({"FadeIn", "FadeOut", "Flash", "Indicate", "Circumscribe", "Wiggle", "Wait", "FocusOn",
+                       "ApplyWave", "Blink"})
+
     def _frame(self):
         return getattr(self.camera, "frame", None)
+
+    @contextmanager
+    def voiceover(self, *a, **k):
+        with super().voiceover(*a, **k) as tr:
+            prev, self._vo = getattr(self, "_vo", None), tr
+            try:
+                yield tr
+            finally:
+                self._vo = prev
+
+    def play(self, *anims, **kw):
+        """Inside narration, a reveal is paced to the narration: one written to take a second, followed by six seconds
+        of talk before the next bookmark, is given up to two and a half times as long, so the drawing goes on while it is explained.
+        It always ends before the next bookmark (it takes at most ``PACE_SHARE`` of the time left), so the bookmarks
+        that time a scene keep their sync.  Plain fades and quick emphases keep their own speed."""
+        tr = getattr(self, "_vo", None)
+        fr = self._frame()
+        if tr is None or not anims or (fr is not None and all(getattr(a, "mobject", None) is fr for a in anims)):
+            return super().play(*anims, **kw)
+        from manim.animation.animation import Animation, prepare_animation
+        try:
+            anims = tuple(prepare_animation(a) for a in anims)
+        except Exception:
+            return super().play(*anims, **kw)
+        if all(type(a).__name__ in self.QUICK for a in anims):
+            return super().play(*anims, **kw)
+        rt = kw.get("run_time") or max((a.run_time for a in anims if isinstance(a, Animation)), default=1.0)
+        if not rt or rt < 0.3:
+            return super().play(*anims, **kw)
+        el = tr.elapsed()
+        ahead = [t for t in (tr.mark_time(m) for m in tr.marks) if t > el + 0.05]
+        gap = (min(ahead) if ahead else tr.duration) - el
+        new = min(rt * self.PACE, rt + self.PACE_EXTRA, max(rt, self.PACE_SHARE * gap))
+        if new > rt + 0.05:
+            f = new / rt
+            if kw.get("run_time"):
+                kw["run_time"] = new
+            else:
+                for a in anims:
+                    if isinstance(a, Animation):
+                        a.run_time *= f
+        return super().play(*anims, **kw)
 
     def wait(self, duration: float = 1.0, stop_condition=None, frozen_frame=None):
         from manim import rate_functions
