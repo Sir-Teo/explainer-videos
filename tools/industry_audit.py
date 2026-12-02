@@ -3,6 +3,8 @@
     EXPLAINER_TTS=silent python tools/industry_audit.py industry64            # one part (scenes run in parallel)
     EXPLAINER_TTS=silent python tools/industry_audit.py all -j 8              # every part, then the report
     python tools/industry_audit.py report                                     # rewrite the report from the cache
+    python tools/industry_audit.py summary                                    # one row per part, for AUDIT.md
+    python tools/industry_audit.py compare renders/audit_baseline             # before against after
 
 Each scene runs in a subprocess with manim's dry run.  At every ``clear_scene`` (the end of a beat) the frame's
 mobjects are measured on a 32 x 18 grid, leaving out the bottom strip where sources and estimate tags sit:
@@ -330,6 +332,26 @@ def compare(before_dir: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+def summary() -> str:
+    """Every part audited now, one row each, with the totals: the table in videos/industry/AUDIT.md."""
+    keys = ("fill", "graphic", "motion", "sparse", "textual", "camera_share", "still_share")
+    head = ["frame filled", "graphic share", "time something moves", "sparse beats", "text-only beats",
+            "only the camera moves", "nothing moves"]
+    lines = ["| Part | beats | " + " | ".join(head) + " |", "|---|---|" + "---|" * len(head)]
+    allb = []
+    for p in all_parts():
+        b = load(p)
+        s = score(b) if b else {}
+        if not s:
+            continue
+        allb += b
+        lines.append(f"| {p.replace('industry', '')} | {s['beats']} | " + " | ".join(f"{100 * s[k]:.0f}%" for k in keys) + " |")
+    if allb:
+        t = score(allb)
+        lines.append(f"| **all** | **{t['beats']}** | " + " | ".join(f"**{100 * t[k]:.0f}%**" for k in keys) + " |")
+    return "\n".join(lines) + "\n"
+
+
 def all_parts() -> list[str]:
     return [f"industry{n}" for n in range(1, 65) if (ROOT / "videos" / "industry" / f"industry{n}" / "manifest.py").exists()]
 
@@ -340,6 +362,9 @@ def main(argv=None):
         return
     if argv and argv[0] == "compare":
         print(compare(Path(argv[1])))
+        return
+    if argv and argv[0] == "summary":
+        print(summary())
         return
     ap = argparse.ArgumentParser()
     ap.add_argument("what", help="industryN, a comma list, 'all', or 'report'")
