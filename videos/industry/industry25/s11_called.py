@@ -56,13 +56,43 @@ class Called(VoiceoverScene):
     def ours(self):
         C = R["called"]
         claim = VGroup(tx("Our call, 27 November 2026", 20, PRICE, bold=True),
-                       tx(f"D.R. Horton will close fewer than {C['call']:,.0f} homes in fiscal 2027,", 22, WHITE, bold=True),
-                       tx("the middle of its own range.", 22, WHITE, bold=True),
-                       tx(f"Probability: {100 * C['prob']:.0f}%", 22, PRICE, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.14).move_to([0, 1.7, 0])
+                       tx(f"D.R. Horton will close fewer than {C['call']:,.0f} homes in fiscal 2027, the middle of its own range.", 20,
+                          WHITE, bold=True),
+                       tx(f"Probability: {100 * C['prob']:.0f}%", 21, PRICE, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 2.3, 0])
+        claim.scale_to_fit_width(min(claim.width, 12.6))
         why = bullets([f"for: it missed the bottom of last year's range; fourth-quarter orders fell 7%, to {C['orders_q4']:,.0f}",
                        "for: mortgage rates above 7% in October and November 2026",
-                       f"against: a range already cut, and {C['a26'][1]:,.0f} closings in a year it called challenging"], size=18).move_to([0, -0.5, 0])
-        rule = tx("scored on D.R. Horton's fiscal 2027 results, due October 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
+                       f"against: a range already cut, and {C['a26'][1]:,.0f} closings in a year it called challenging"], size=15)
+        why.scale_to_fit_width(min(why.width, 6.6)).move_to([-3.1, -0.5, 0])
+        lo, top, base, H, w = 76000, 90000, -2.4, 3.0, 0.75
+        yv = lambda v: base + H * (v - lo) / (top - lo)  # noqa: E731
+        xs = [1.4, 2.75, 4.1, 5.45]
+
+        def bar(x, v, col, txt):
+            r_ = Rectangle(width=w, height=yv(v) - base, stroke_width=0, fill_color=col, fill_opacity=0.9)
+            r_.move_to([x, (base + yv(v)) / 2, 0])
+            r_.grow = DOWN
+            return VGroup(r_, tx(txt, 13, col, bold=True).next_to(r_, UP, buff=0.06))
+
+        def band(x, a, b, col):
+            return Rectangle(width=w, height=yv(b) - yv(a), stroke_color=col, stroke_width=2, fill_color=col,
+                             fill_opacity=0.25).move_to([x, (yv(a) + yv(b)) / 2, 0])
+
+        b25 = bar(xs[0], C["a25"], GREY_B, f"{C['a25'] / 1e3:.1f}k")
+        g26 = band(xs[1], *C["g26_homes"], PRICE)
+        g26l = tx("guided", 12, PRICE).next_to(g26, UP, buff=0.06)
+        b26 = bar(xs[2], C["a26"][1], BAD, f"{C['a26'][1] / 1e3:.1f}k")
+        g27 = band(xs[3], *C["g27_homes"], PRICE)
+        g27l = tx(f"{C['g27_homes'][0] / 1e3:.0f}-{C['g27_homes'][1] / 1e3:.0f}k", 13, PRICE, bold=True).next_to(g27, UP, buff=0.06)
+        line = DashedLine([xs[0] - 0.6, yv(C["call"]), 0], [xs[3] + 0.6, yv(C["call"]), 0], stroke_color=WHITE, stroke_width=2,
+                          dash_length=0.08)
+        ll = tx(f"the call: under {C['call'] / 1e3:.1f}k", 12, WHITE, bold=True).move_to([xs[1], yv(C["call"]) - 0.2, 0])
+        axis = Line([xs[0] - 0.6, base, 0], [xs[3] + 0.6, base, 0], stroke_color=GREY_B, stroke_width=1.5)
+        labs = VGroup(*[tx(t, 12, GREY_A).move_to([x, base - 0.25, 0]) for t, x in
+                        zip(["FY2025", "FY2026 guided", "FY2026 actual", "FY2027 guided"], xs)])
+        fl = tx(f"homes closed; bars start at {lo / 1e3:.0f}k", 11, GREY_B).next_to(labs, DOWN, buff=0.12).align_to(axis, LEFT)
+        house = draw.house_frame(1.0).move_to([xs[0] + 0.3, 0.75, 0])
+        rule = tx("scored on D.R. Horton's fiscal 2027 results, due October 2027", 14, GREY_B).to_edge(DOWN, buff=0.4)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
              f"Now ours. <bookmark mark='a'/> We say D.R. Horton will close fewer than {C['call']:,.0f} homes in fiscal "
@@ -71,4 +101,5 @@ class Called(VoiceoverScene):
              "have risen above seven. Against: it has already cut its range, and it closed "
              f"{C['a26'][1]:,.0f} homes in a year it called challenging. <bookmark mark='c'/> Its results next October will "
              "settle it, and the call stays in the log either way.",
-             base=[tag], steps=[claim, why, rule])
+             base=[tag, axis, labs, fl], steps=[[claim, b25, g26, g26l, b26, g27, g27l, line, ll], [why, house], rule])
+
