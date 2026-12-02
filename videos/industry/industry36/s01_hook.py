@@ -17,7 +17,8 @@ class Hook(VoiceoverScene):
                         ("about $0", "to make the next copy, and the one after", PROFIT)], y=-1.4, size=36, span=11)
         tag = estimate_tag("this series' illustration", size=12)
         beat(self,
-             "A program is written once. <bookmark mark='a'/> The first copy can take years of work by hundreds of engineers. "
+             "Somewhere, right now, hundreds of engineers are writing a program. It will be written once. "
+             "<bookmark mark='a'/> The first copy can take years of their work. "
              "<bookmark mark='b'/> Every copy after it costs almost nothing to make: it is the same pattern of bits, sent down "
              "a wire. No other product in this series behaves like that. So what is a business worth when the second copy "
              "costs nothing?",

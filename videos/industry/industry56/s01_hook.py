@@ -27,6 +27,8 @@ class Hook(VoiceoverScene):
         m1 = marker(ch.ax, math.log10(H["c1"]) + 1, math.log10(H["p1"]) + 1, f"{H['y1']}: ${H['p1']:.2f}, {H['c1'] / 1e6:.1f} TW", GOOD, side=LEFT)
         src = source("IRENA and Nemet via Our World in Data (solar-pv-prices-vs-cumulative-capacity), CC BY 4.0", size=12)
         beat(self,
+             "Look at the solar panels on a neighbour's roof. They are the end of one of the steepest price falls in the "
+             "history of manufacturing. "
              f"<bookmark mark='a'/> In {H['y0']} a solar module cost about {H['p0']:.0f} dollars a watt in today's money, and the "
              f"whole world had installed about half a megawatt. <bookmark mark='b'/> In {H['y1']} a module cost "
              f"{100 * H['p1']:.0f} cents a watt, and the world had installed {H['c1'] / 1e6:.1f} terawatts, four million times "

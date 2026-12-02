@@ -19,7 +19,8 @@ class Hook(VoiceoverScene):
         back = tx(f"Airbus's order backlog at the end of 2025: {H['ab_backlog']:,.0f} aircraft", 18, PRICE, bold=True).to_edge(DOWN, buff=0.9)
         src = source("Airbus SE, Annual Report 2025 (ESEF); The Boeing Company, Form 10-K 2025", size=12)
         beat(self,
-             "Almost every large passenger jet in the world is built by one of two companies. <bookmark mark='a'/> In "
+             "Stand at the window of any big airport and watch the jets taxi past. Almost every one of them was built by "
+             "one of two companies. <bookmark mark='a'/> In "
              f"2025 Airbus, the European maker, delivered {H['ab']:.0f} airliners. <bookmark mark='b'/> Boeing, the American "
              f"maker, delivered {H['ba']:.0f}. <bookmark mark='c'/> And Airbus had orders for "
              f"another {H['ab_backlog']:,.0f} still to build: more than ten years of work at the pace it builds today. Two "

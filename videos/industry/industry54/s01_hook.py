@@ -21,6 +21,8 @@ class Hook(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("IMF balance-of-payments statistics via the World Bank (ICT service exports, current US$)", size=12)
         beat(self,
+             "When a bank in New York changes how its customers log in, the code may well be written, tested and run by "
+             "engineers in Bengaluru or Pune. "
              f"<bookmark mark='a'/> In 2000, India sold the rest of the world about {H['ind00']:.0f} billion dollars of computer "
              f"services. <bookmark mark='b'/> By 2005, {H['ind05']:.0f} billion. <bookmark mark='c'/> In 2025, "
              f"{H['ind25']:.0f} billion dollars: programming, testing and running other companies' systems, done in India for "

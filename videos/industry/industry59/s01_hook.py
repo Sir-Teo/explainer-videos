@@ -20,6 +20,8 @@ class Hook(VoiceoverScene):
                         (f"{H['att']}", "orbital launch attempts that year", CORE)], y=-1.9, size=40, span=9.0)
         src = source("J. McDowell, General Catalog of Artificial Space Objects (GCAT, CC BY 4.0)", size=12)
         beat(self,
+             f"Somewhere on Earth, on average about every {24 * 365 / H['att']:.0f} hours, a rocket stands on a pad with its "
+             "fuel loading and a countdown running. "
              f"<bookmark mark='a'/> In {H['year']}, {H['orgs']} different organizations tried to put something into orbit: "
              "national space agencies, old aerospace companies and a crowd of young companies from America, China, Europe, "
              f"Korea and Australia. <bookmark mark='b'/> Between them they made {H['att']} attempts, about four times as "

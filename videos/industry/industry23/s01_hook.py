@@ -22,13 +22,14 @@ class Hook(VoiceoverScene):
         right.shift(RIGHT * 3.4)
         src = source("Inditex, FY2025 results; Hermès International, 2025 full-year results", size=12)
         beat(self,
-             "Two companies that sell clothes and leather. <bookmark mark='a'/> One is Inditex, the Spanish group behind "
+             "Walk down the main shopping street of any big city and you will pass two very different businesses that both "
+             "sell clothes and leather. <bookmark mark='a'/> One is Inditex, the Spanish group behind "
              f"Zara. In the year to January 2026 it sold {H['sales']:.1f} billion euros of clothes, <bookmark mark='b'/> "
              f"through {H['stores']:,} shops in {H['markets']} markets and online, and its own report calls the trade it "
              "is in 'highly fragmented'. <bookmark mark='c'/> The other is Hermès, the Paris house, which made "
              f"{H['rms_rev'] / 1e3:.1f} billion euros of revenue in 2025, less than half as much, <bookmark mark='d'/> "
              f"and kept {H['rms_margin']:.0f} cents of every euro as operating profit. Inditex kept about "
-             f"{R['fast']['ebit_margin']:.0f}.",
+             f"{R['fast']['ebit_margin']:.0f}. How can the smaller house keep so much more of each euro?",
              base=[src], steps=[[rail, left[0]], left[1], [bag, right[0]], right[1]])
 
     def seesaw(self):

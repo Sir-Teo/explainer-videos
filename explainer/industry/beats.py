@@ -13,8 +13,11 @@ plain ``VGroup``s with their parts named, so a scene can pass them to :func:`bea
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
-from manim import (DL, DOWN, LEFT, ORIGIN, RIGHT, UP, UR, Animation, AnimationGroup, Create, DashedLine, Dot, FadeIn,
+from manim import (DL, DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, UR, Animation, AnimationGroup, Arc, Circle, Create,
+                   DashedLine, Dot, FadeIn, Triangle,
                    Flash, GrowFromCenter, GrowFromEdge, LaggedStart, Line, Polygon, Rectangle, RoundedRectangle,
                    ShowPassingFlash, VGroup, VMobject, WHITE, rate_functions)
 
@@ -24,6 +27,18 @@ from explainer.industry.draw import tx
 GREY_A, GREY_B = "#C9D3E0", "#9AA3B2"
 GOOD, BAD = "#7BD88F", "#E8554E"
 TRACK = "#151A23"
+_NUM = re.compile(r"^\s*([+\-\u2212]?)\s*([$\u20ac\u00a3]?)([+\-\u2212]?)(\d[\d,]*\.?\d*)\s*(%|x|k|m|bn|tn|c|pp|points?)?\s*$")
+
+
+def parse_num(text: str):
+    """A figure as written on screen ('$5,823', '64.4%', '-0.8%', '2.1x', '$16.0bn') as (value, unit, signed), or None
+    for anything that is not a single figure."""
+    m = _NUM.match(str(text))
+    if not m:
+        return None
+    sign = (m.group(1) or m.group(3) or "").replace("\u2212", "-")
+    v = float(m.group(4).replace(",", ""))
+    return (-v if sign == "-" else v), (m.group(2) or "") + (m.group(5) or ""), bool(sign)
 
 
 # ------------------------------------------------------------------------------------------------------------ beats
@@ -132,6 +147,7 @@ def _backdrops(mobs) -> list:
 def _list_cards(steps) -> list:
     """When a beat's steps are three or more lines of text stacked in a column (a lesson, a list of findings), give
     each a card: a panel the width of the longest line, with an accent bar in the line's colour and its number."""
+    steps = [s for s in steps if not (isinstance(s, VGroup) and not s.submobjects)]
     items = [s for s in steps if not isinstance(s, (list, tuple, Animation))]
     textual = lambda m: is_text(m) or (isinstance(m, VGroup) and m.submobjects and  # noqa: E731
                                        all(is_text(x) for x in m.submobjects) and m.height < 0.6)
@@ -155,7 +171,7 @@ def _list_cards(steps) -> list:
     w = max(m.width for m in items) + 0.95
     out = []
     for i, m in enumerate(items):
-        col = m.get_color()
+        col = (m[0] if isinstance(m, VGroup) and m.submobjects else m).get_color()
         x = (min(lefts) - 0.62 + w / 2) if left_aligned else centers[0]
         panel = RoundedRectangle(corner_radius=0.06, width=w, height=h, fill_color=PANEL, fill_opacity=1,
                                  stroke_color=EDGE, stroke_width=1).move_to([x, ys[i], 0])
@@ -277,7 +293,7 @@ def line_chart(series: dict, x, y, xticks=None, yticks=None, xfmt=None, yfmt=Non
             continue
         ln = poly(pa.ax, pts, col, lw)
         if len(series) == 1 or (len(series) == 2 and y[0] <= 0 <= y[1]):
-            ln.area = _area_fn(ln, pa.ax, max(y[0], 0) if y[0] <= 0 <= y[1] else y[0], col, 0.10 if len(series) == 1 else 0.07)
+            ln.area = _area_fn(ln, pa.ax, max(y[0], 0) if y[0] <= 0 <= y[1] else y[0], col, 0.08 if len(series) == 1 else 0.06)
         g.lines[name] = ln
         g.add(ln)
         if label_end:
@@ -387,19 +403,51 @@ def stat_cards(items, y: float = 0.4, size: float = 40, span: float = 12.0) -> V
         card = VGroup(tx(num, size, col, bold=True), tx(cap, 15, GREY_A)).arrange(DOWN, buff=0.12).move_to([x, y, 0])
         if card.width > span / n - 0.45:
             card.scale_to_fit_width(span / n - 0.45)
-        cards.append((card, col, x))
-    hh = max(c.height for c, _, _ in cards) + 0.42
-    for card, col, x in cards:
+        cards.append((card, col, x, num, cap))
+    hh = max(c[0].height for c in cards) + 0.42
+    for card, col, x, num, cap in cards:
         w = min(span / n - 0.16, max(card.width + 0.6, 2.2))
+        glyph = _stat_glyph(num, cap, col, card[0].height)
+        if glyph is not None:
+            gw = glyph.width + 0.15
+            if card[0].width + gw > w - 0.35:
+                glyph = None
+            else:
+                card[0].shift(RIGHT * gw / 2)
+                glyph.next_to(card[0], LEFT, buff=0.15).set_y(card[0].get_center()[1])
         tile = RoundedRectangle(corner_radius=0.1, width=w, height=hh, fill_color=PANEL, fill_opacity=1,
                                 stroke_color=EDGE, stroke_width=1).move_to([x, card.get_center()[1], 0])
         bar = Rectangle(width=w - 0.2, height=0.05, fill_color=col, fill_opacity=0.95, stroke_width=0)
         bar.move_to(tile.get_top() + DOWN * 0.09)
-        tg = VGroup(tile, bar).set_z_index(-1)
+        tg = VGroup(tile, bar, *([glyph] if glyph is not None else [])).set_z_index(-1)
         card.add(tg)
         card.is_stat = True
         out.add(card)
     return out
+
+
+_SHARE_WORDS = ("share", " of ", "rate", "of all", "per cent of")
+_NOT_SHARE = ("return", "growth", "a year", "interest", "yield", "irr", "inflation", "per year", "cagr", "change")
+
+
+def _stat_glyph(num: str, cap: str, col, h: float):
+    """A small picture of what a figure means: an arrow for a change (a signed figure), a donut for a share."""
+    p = parse_num(num)
+    if p is None:
+        return None
+    v, unit, signed = p
+    c = " " + cap.lower()
+    if signed and v != 0:
+        tri = Triangle(fill_color=GOOD if v > 0 else BAD, fill_opacity=1, stroke_width=0).scale(0.13 * max(h, 0.3) / 0.45)
+        if v < 0:
+            tri.rotate(PI)
+        return tri
+    if unit == "%" and 0 < v <= 100 and any(w in c for w in _SHARE_WORDS) and not any(w in c for w in _NOT_SHARE):
+        r = max(0.16, min(0.3, 0.55 * h))
+        ring = Circle(radius=r, stroke_color=EDGE, stroke_width=5)
+        arc = Arc(radius=r, start_angle=PI / 2, angle=-TAU * v / 100, stroke_color=col, stroke_width=5)
+        return VGroup(ring, arc)
+    return None
 
 
 def quote(lines, who: str, size: float = 16, width: float = 12.0) -> VGroup:
@@ -444,7 +492,47 @@ def table(rows, col_x, top: float = 2.0, row_h: float = 0.55, size: float = 16, 
         for i, r in enumerate(out):
             if i == 0 or i % 2 == 1:
                 r.backdrop = _stripe(out, i)
+        _data_bars(out, rows, col_x)
     return out
+
+
+def _data_bars(t, rows, col_x):
+    """In-cell bars for a table's numeric columns: each body cell of a column whose cells are all figures in one unit
+    (years excepted, negatives excepted) gets a faint bar in proportion to the column's largest value."""
+    body = rows[1:]
+    if len(body) < 2:
+        return
+    for j in range(len(col_x)):
+        cells = [r[j] if j < len(r) else None for r in body]
+        ps = [parse_num(c) if c is not None else None for c in cells]
+        if any(p is None for p in ps):
+            continue
+        vals = [p[0] for p in ps]
+        units = {p[1] for p in ps}
+        if len(units) != 1 or any(p[2] for p in ps) or min(vals) < 0 or max(vals) <= 0:
+            continue
+        if all(float(v).is_integer() and 1800 <= v <= 2100 for v in vals):
+            continue
+        nxt = col_x[j + 1] if j + 1 < len(col_x) else None
+        width = (nxt - col_x[j] - 0.3) if nxt is not None else 1.4
+        width = max(0.6, min(width, 2.2))
+        top = max(vals)
+        for i, v in enumerate(vals):
+            row = t[i + 1]
+            if j >= len(row):
+                continue
+            cell = row[j]
+            prev = getattr(row, "backdrop", None)
+            row.backdrop = _with_bar(prev, cell, width * v / top)
+
+
+def _with_bar(prev, cell, w):
+    def make():
+        bar = Rectangle(width=max(w, 0.02), height=cell.height + 0.12, stroke_width=0, fill_color=cell.get_color(),
+                        fill_opacity=0.16).move_to(cell.get_left() + RIGHT * (max(w, 0.02) / 2 - 0.06))
+        p = prev() if callable(prev) else None
+        return VGroup(*([p] if p is not None else []), bar)
+    return make
 
 
 def _stripe(t, i):

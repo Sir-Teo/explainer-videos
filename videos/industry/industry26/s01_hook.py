@@ -27,13 +27,15 @@ class Hook(VoiceoverScene):
         draw.light(tower.windows, 0.9)
         src = source("Federal Reserve, Financial Accounts of the United States (Z.1): commercial real estate price index, quarterly, via FRED", size=12)
         beat(self,
-             "Every quarter the Federal Reserve publishes an index of what American commercial buildings sell for: offices, "
+             "Picture an office tower in an American city: the same floors, the same lifts, the same address, year after "
+             "year. Its price is another matter. Every quarter the Federal Reserve publishes an index of what American "
+             "commercial buildings sell for: offices, "
              "shops, warehouses, flats. <bookmark mark='a'/> In the summer of 2007 it stood at "
              f"{idx[a]:.0f}, against 100 in 2001. <bookmark mark='b'/> By the end of 2009 it had fallen "
              f"{abs(100 * H['fall1']):.0f} per cent. <bookmark mark='c'/> It climbed to a new high in the spring of 2023, "
              f"<bookmark mark='d'/> then fell {abs(100 * H['fall2']):.0f} per cent in two years, before recovering "
-             f"{100 * H['since']:.0f} per cent by mid-2026. The buildings themselves barely changed: the same floors, the same "
-             "lifts, the same addresses. Something else moved their price.",
+             f"{100 * H['since']:.0f} per cent by mid-2026. The buildings barely changed. "
+             "Something else moved their price.",
              base=[ch.frame, tower, src], steps=[[ch.lines["commercial property prices"], m1], m2, m3, m4])
 
     def office(self):

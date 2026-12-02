@@ -40,13 +40,14 @@ class Hook(VoiceoverScene):
         src = source("Forms 10-K of GM, Ford and Tesla and 20-F of Stellantis, Toyota and Honda (SEC); Volkswagen, Annual Report "
                      "2025; BYD, 2025 annual results (HKEX)", size=12)
         with self.voiceover(
-            "In 2025 the world bought about ninety-one million new vehicles. <bookmark mark='a'/> Here is what the companies "
+            "Here is a puzzle. The car is the most desired consumer product of the last hundred years, and in 2025 the "
+            "world bought about ninety-one million new ones. <bookmark mark='a'/> Now look at what the companies "
             "that make them kept of each dollar of revenue, the year before and that year. <bookmark mark='b'/> Toyota "
             f"kept {100 * M['TM'][1]:.1f} cents, down from almost ten. Volkswagen, {100 * M['VW'][1]:.1f}. "
             f"<bookmark mark='c'/> General Motors, {100 * M['GM'][1]:.1f}. And three of the best-known names in the business "
             f"lost money: Honda, Ford, <bookmark mark='d'/> and Stellantis, the maker of Jeep, Fiat and Peugeot, which lost "
-            f"{-100 * M['STLA'][1]:.1f} cents on every dollar it took in. The car is the most desired consumer product of the "
-            "last hundred years. Why is it so hard to make money making it?"
+            f"{-100 * M['STLA'][1]:.1f} cents on every dollar it took in. So why is it so hard to make money making the thing "
+            "everyone wants?"
         ) as vo:
             self.play(FadeIn(pa), FadeIn(zero), FadeIn(zl), FadeIn(head), FadeIn(src), FadeIn(ghosts))
             vo.wait_until("a")

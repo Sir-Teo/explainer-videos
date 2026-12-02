@@ -19,7 +19,10 @@ class Hook(VoiceoverScene):
         hd = tx("Silicon Valley Bank's total assets, year-end, $bn", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         src = source("SVB Financial Group, Forms 10-K via SEC company facts; Federal Reserve review of 28 April 2023", size=12)
         beat(self,
-             "Silicon Valley Bank was the bank of the technology industry. <bookmark mark='a'/> For years it grew steadily. "
+             f"On Thursday the ninth of March 2023, the depositors of one American bank pulled more than "
+             f"{get('fr43.outflow'):.0f} billion dollars out of it in a single day. By the next day it had been closed. "
+             "It was Silicon Valley Bank, the bank of the technology industry. To see how a bank gets there, go back a few "
+             "years. <bookmark mark='a'/> For years it grew steadily. "
              "<bookmark mark='b'/> Then, between 2019 and 2021, as start-ups raised money faster than ever and parked it there, it "
              f"tripled in size, to about {H['assets']} billion dollars, and stayed there.",
              base=[hd, bk, src], steps=[VGroup(*bars[:5]), VGroup(*bars[5:])])

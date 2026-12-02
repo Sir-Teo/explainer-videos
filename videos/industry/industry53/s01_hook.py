@@ -18,7 +18,9 @@ class Hook(VoiceoverScene):
         lab = tx("Clifford Chance LLP, a London law firm", 20, WHITE, bold=True).move_to([1.8, 2.2, 0])
         src = source("Clifford Chance LLP, financial statements for the year ended 30 April 2025 (Companies House)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Clifford Chance is one of the largest law firms in the world. Its accounts are public, because "
+             "Every year, in a London law firm, the partners find out what their year was worth. "
+             "<bookmark mark='a'/> The firm is Clifford Chance, one of the largest law firms in the world. Its accounts are "
+             "public, because "
              "it is a limited liability partnership registered in England. <bookmark mark='b'/> In the year to April 2025 it "
              f"billed {H['revenue']:,.0f} million pounds. <bookmark mark='c'/> And after paying everyone else, {H['pbt']:,.0f} "
              "million pounds, before tax, was left for its owners to share.",

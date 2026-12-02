@@ -22,7 +22,8 @@ class Hook(VoiceoverScene):
                  20, GOOD, bold=True).move_to([0, -2.1, 0])
         src = source("Forms 10-K via SEC company facts", size=12)
         beat(self,
-             "Three American companies you may never have heard of. <bookmark mark='a'/> McKesson took in "
+             "When a pharmacist hands you a box of pills, it may well have arrived on a truck from one of three American "
+             "companies you may never have heard of. <bookmark mark='a'/> McKesson took in "
              f"{B['MCK']['rev']:.0f} billion dollars in its last year. <bookmark mark='b'/> Cencora, "
              f"{B['COR']['rev']:.0f} billion. <bookmark mark='c'/> Cardinal Health, {B['CAH']['rev']:.0f} billion. They "
              "make nothing. They buy medicines from the companies that make them and deliver them to pharmacies and "

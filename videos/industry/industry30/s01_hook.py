@@ -20,13 +20,14 @@ class Hook(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         a, b = three, H["over"]
         beat(self,
-             "Almost everything you do on a phone travels over a network built by a telephone company. "
+             "Tonight a great many people will watch something on a phone. Almost all of it will reach them over a "
+             "network built and paid for by a telephone company. "
              f"<bookmark mark='a'/> America's three wireless carriers took in {a[2015]:.0f} billion dollars in 2015, and "
              f"{a[2025]:.0f} billion in 2025: {100 * (a[2025] / a[2015] - 1):.0f} per cent more in ten years, a merger "
              f"included. <bookmark mark='b'/> Three companies whose services travel over those networks, Alphabet, Meta "
              f"and Netflix, took in {b[2015]:.0f} billion in 2015 and {b[2025]:.0f} billion in 2025: "
              f"{b[2025] / b[2015]:.1f} times as much. The pipe is essential, and it is the services flowing through it that "
-             "have grown.",
+             "have grown. So why has the money flowed past the pipe?",
              base=[ch.frame, phones, src], steps=[VGroup(ch.lines["Verizon, AT&T and T-Mobile"], ch.labels["Verizon, AT&T and T-Mobile"]),
                                                   VGroup(ch.lines["Alphabet, Meta and Netflix"], ch.labels["Alphabet, Meta and Netflix"])])
 

@@ -19,7 +19,8 @@ class Hook(VoiceoverScene):
                         (f"{100 * H['wmt_ni'] / H['wmt_rev']:.1f}c", "kept from each dollar", GOOD)], y=-0.6, size=34, span=12.6)
         src = source("Walmart, Form 10-K for fiscal 2026; SEC company facts", size=12)
         beat(self,
-             "Walmart is the giant of selling things in shops. "
+             "Somewhere in America, right now, a Walmart cashier is scanning a basket of groceries. Walmart is the giant "
+             "of selling things in shops. "
              f"<bookmark mark='a'/> In its year to January 2026 it took in {H['wmt_rev']:.0f} billion dollars. "
              f"<bookmark mark='b'/> It employs about {H['assoc']:.1f} million people. <bookmark mark='c'/> And it kept "
              f"{H['wmt_ni']:.1f} billion dollars of profit: <bookmark mark='d'/> about {100 * H['wmt_ni'] / H['wmt_rev']:.0f} "

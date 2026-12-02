@@ -24,9 +24,10 @@ class Hook(VoiceoverScene):
             for k in range(2):
                 self.play(*[a.animate.shift(DOWN * 0.08 * (1 if (i + k) % 2 else -1)) for i, a in enumerate(bot.arms)], run_time=0.6)
         beat(self,
-             "In 2025 surgeons around the world performed about three point one five million operations with a robot made "
-             "by one company, Intuitive. The surgeon sits at a console and moves the robot's arms, "
-             "which hold the instruments inside the patient through small cuts. <bookmark mark='a'/> There were "
+             "Picture an operating theatre in which the surgeon is not standing at the table at all, but sitting at a "
+             "console a few feet away, moving a robot's arms, which hold the instruments inside the patient through small "
+             "cuts. In 2025 surgeons around the world performed about three point one five million operations like that, "
+             "with robots made by one company, Intuitive. <bookmark mark='a'/> There were "
              f"{H['base']:,} of these robots in hospitals, each doing about {H['per_system']:.0f} operations a year. "
              f"<bookmark mark='b'/> A robot sells for between {H['price'][0]:.1f} and {H['price'][1]:.1f} million dollars. "
              "<bookmark mark='c'/> And every operation uses instruments with limited lives, which expire or wear out, worth "

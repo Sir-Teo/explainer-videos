@@ -37,7 +37,8 @@ class Hook(VoiceoverScene):
                 self.play(car.animate.set_y(lift.floor_y(k)), run_time=1.0)
 
         beat(self,
-             "Otis builds elevators, and calls itself the world's largest elevator and escalator company. "
+             "Step into a lift in a tall building and look at the plate by the buttons. It may well say Otis, which builds "
+             "elevators and calls itself the world's largest elevator and escalator company. "
              "<bookmark mark='a'/> In 2025 it sold "
              f"{H['ne_sales'] / 1e3:.1f} billion dollars of new elevators and escalators, and made a profit on them of "
              f"{H['ne_op'] / 1e3:.2f} billion: {100 * H['ne_op'] / H['ne_sales']:.1f} cents on the dollar. "

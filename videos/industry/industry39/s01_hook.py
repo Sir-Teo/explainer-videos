@@ -18,10 +18,12 @@ class Hook(VoiceoverScene):
         c.shift(RIGHT * 2.6)
         src = source("The Walt Disney Company, Forms 10-K for fiscal 2013 and 2026 (Nielsen Media Research estimates)", size=12)
         beat(self,
-             "In this series' reading, for decades American television ran on one arrangement: the cable bundle. A household paid for a hundred "
-             "channels, watched a handful, and every channel was paid either way. <bookmark mark='a'/> In 2013, by Disney's own "
+             "Picture an American living room around 2010: a cable box, a hundred channels, and a family that watches a "
+             "handful of them. In this series' reading, for decades American television ran on that one arrangement, the "
+             "cable bundle: every channel was paid either way. <bookmark mark='a'/> In 2013, by Disney's own "
              f"count, {H['espn13']} million American homes paid for ESPN, whether or not anyone in them watched sport. "
-             f"<bookmark mark='b'/> In 2026, each of Disney's main channels reaches about {H['subs26']} million.",
+             f"<bookmark mark='b'/> In 2026, each of Disney's main channels reaches about {H['subs26']} million. What happened "
+             "to the living room?",
              base=[tvs, src], steps=list(c))
 
     def streamer(self):

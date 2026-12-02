@@ -19,7 +19,8 @@ class Hook(VoiceoverScene):
                         (usd(H["pub64_real"]), "the same, in 2023-24 dollars", MARKET)], y=0.6, size=44, span=7.6).shift(RIGHT * 2.0)
         src = source("NCES, Digest of Education Statistics 2024, Table 330.10", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In 1963 a year's tuition and fees at an American public college averaged {H['pub64']:.0f} dollars. "
+             "Picture a student arriving at a state university in the autumn of 1963. "
+             f"<bookmark mark='a'/> A year's tuition and fees at an American public college then averaged {H['pub64']:.0f} dollars. "
              f"<bookmark mark='b'/> In today's money, about {H['pub64_real']:,.0f}. <bookmark mark='c'/> To the student, a degree "
              "was cheap.",
              base=[src], steps=[cap, c[0], c[1]])
