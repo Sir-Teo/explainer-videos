@@ -3106,6 +3106,128 @@ WB_REGIMES = {"FS.AST.PRVT.GD.ZS": "domestic credit to the private sector (% of 
               "SL.IND.EMPL.ZS": "employment in industry (% of total employment, modeled ILO estimate)",
               "NY.GDP.PCAP.PP.KD": "GDP per person, PPP (constant 2021 international $)",
               "NE.EXP.GNFS.ZS": "exports of goods and services (% of GDP)"}
+
+ANALYST_COMPANIES = [(354950, "HD"), (60667, "LOW")]
+ANALYST_ITEMS = {"revenue": SEC_ITEMS["revenue"], "gross_profit": ["GrossProfit"], "operating_income": ["OperatingIncomeLoss"],
+                 "net_income": ["NetIncomeLoss"]}
+
+
+def sec_analyst():
+    """Quarterly net sales, gross profit, operating income and net earnings of The Home Depot and Lowe's from their Forms
+    10-Q and 10-K (SEC company facts), US$ billions: three-month values as filed (the latest filing wins), and each fiscal
+    fourth quarter as the year less its first three quarters (q4_derived).  The number of weeks in each quarter is
+    counted from the quarter-end dates (a fourteen-week fourth quarter falls in each 53-week fiscal year)."""
+    import time
+
+    out = []
+    for cik, tic in ANALYST_COMPANIES:
+        facts = json.loads(_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"))["facts"]["us-gaap"]
+        time.sleep(0.5)
+        rows: dict = {}
+        for item, tags in ANALYST_ITEMS.items():
+            q: dict = {}
+            ann: dict = {}
+            for tag in tags:
+                for v in facts.get(tag, {}).get("units", {}).get("USD", []):
+                    if "start" not in v or v.get("form") not in ("10-Q", "10-K", "10-Q/A", "10-K/A"):
+                        continue
+                    d = (dt.date.fromisoformat(v["end"]) - dt.date.fromisoformat(v["start"])).days
+                    if 80 <= d <= 100 and (v["end"] not in q or v["filed"] > q[v["end"]][1]):
+                        q[v["end"]] = (v["val"] / 1e9, v["filed"], v["start"])
+                    elif 350 <= d <= 380 and (v["end"] not in ann or v["filed"] > ann[v["end"]][2]):
+                        ann[v["end"]] = (v["val"] / 1e9, v["start"], v["filed"])
+            for end, (val, start, _) in ann.items():
+                inside = [x[0] for e, x in q.items() if start < e < end]
+                if end not in q and len(inside) == 3:
+                    prev = max(e for e in q if start < e < end)
+                    q[end] = (val - sum(inside), "derived", (dt.date.fromisoformat(prev) + dt.timedelta(days=1)).isoformat())
+            for end, (val, how, start) in q.items():
+                rows.setdefault(end, {})[item] = (val, how == "derived", start)
+        for end in sorted(rows):
+            r = rows[end]
+            start = next(iter(r.values()))[2]
+            weeks = round(((dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1) / 7)
+            out.append([tic, start, end, weeks] + [None if k not in r else round(r[k][0], 4) for k in ANALYST_ITEMS]
+                       + [int(any(x[1] for x in r.values()))])
+    return _write("sec_analyst", ["ticker", "quarter_start", "quarter_end", "weeks"] + list(ANALYST_ITEMS) + ["q4_derived"],
+                  out, ["https://data.sec.gov/api/xbrl/companyfacts/ (Forms 10-Q and 10-K; US$ billions; three-month "
+                        "values; a fiscal fourth quarter is the year less its first three, marked q4_derived; tags: "
+                        + "; ".join(f"{k}: {'/'.join(v)}" for k, v in ANALYST_ITEMS.items()) + ")"])
+
+
+FRED_ANALYST = {"MRTSSM444USN": "Retail sales: building materials and garden equipment and supplies dealers (NAICS 444), "
+                                "millions of dollars, not seasonally adjusted",
+                "MRTSSM4441USN": "Retail sales: building materials and supplies dealers (NAICS 4441), millions of dollars, "
+                                 "not seasonally adjusted",
+                "HOUST": "Housing starts, total (thousands of units, seasonally adjusted annual rate)",
+                "MORTGAGE30US": "30-year fixed rate mortgage average, Freddie Mac (percent; weekly, averaged by month)",
+                "IHLIDXUS": "Indeed job postings index, United States (1 February 2020 = 100; daily, averaged by month)",
+                "JTSJOL": "Job openings, total nonfarm, JOLTS (thousands, seasonally adjusted)"}
+
+
+def fred_analyst():
+    """The public series Part 62's forecasts use: Census retail sales at building-material and garden dealers, housing
+    starts, mortgage rates, Indeed's job postings and the JOLTS job openings (FRED), monthly; weekly and daily series are
+    averaged by month."""
+    import collections
+
+    acc = collections.defaultdict(list)
+    for sid, month, v in _fred_rows(FRED_ANALYST):
+        acc[(sid, month)].append(v)
+    rows = [[sid, m, round(sum(v) / len(v), 4)] for (sid, m), v in sorted(acc.items())]
+    return _write("fred_analyst", ["series", "month", "value"], rows,
+                  ["https://fred.stlouisfed.org (" + "; ".join(f"{k} {v}" for k, v in FRED_ANALYST.items()) + ")"])
+
+
+ANALYST_OCCS = {"00-0000": "All occupations", "13-2051": "Financial and investment analysts",
+                "13-2054": "Financial risk specialists", "13-2041": "Credit analysts",
+                "13-1111": "Management analysts", "13-1161": "Market research analysts and marketing specialists",
+                "19-3011": "Economists", "15-2051": "Data scientists",
+                "27-3023": "News analysts, reporters, and journalists", "13-2052": "Personal financial advisors"}
+ANALYST_YEARS = (2019, 2025)
+
+
+def bls_analysts():
+    """National employment and annual wages of the occupations that analyse companies and industries, May 2019 and May
+    2025 (BLS Occupational Employment and Wage Statistics, all industries): employment, median and mean annual wage and
+    the 10th and 90th percentiles (blank where the BLS top-codes or suppresses them, or where a code is not yet used)."""
+    import openpyxl
+    import xlrd
+
+    out, urls = [], []
+    for y in ANALYST_YEARS:
+        url = f"https://www.bls.gov/oes/special-requests/oesm{y % 100:02d}nat.zip"
+        urls.append(url)
+        z = zipfile.ZipFile(io.BytesIO(_get(url)))
+        name = [n for n in z.namelist() if "national" in n.lower() and n.lower().endswith((".xls", ".xlsx"))][0]
+        if name.lower().endswith(".xlsx"):
+            rows = list(openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).active.iter_rows(values_only=True))
+        else:
+            sh = xlrd.open_workbook(file_contents=z.read(name)).sheet_by_index(0)
+            rows = [sh.row_values(i) for i in range(sh.nrows)]
+        ix = {str(h).strip().upper(): i for i, h in enumerate(rows[0])}
+        grp = ix.get("O_GROUP", ix.get("OCC_GROUP", ix.get("GROUP")))
+        seen = set()
+        for r in rows[1:]:
+            code = str(r[ix["OCC_CODE"]]).strip()
+            if code not in ANALYST_OCCS or code in seen:
+                continue
+            if grp is not None and str(r[grp]).strip().lower() not in ("total", "detailed", "", "none"):
+                continue
+            seen.add(code)
+
+            def num(k):
+                try:
+                    return float(str(r[ix[k]]).replace(",", ""))
+                except (KeyError, ValueError):
+                    return None
+            out.append([code, ANALYST_OCCS[code], y, num("TOT_EMP"), num("A_MEDIAN"), num("A_MEAN"), num("A_PCT10"),
+                        num("A_PCT90")])
+    out.sort()
+    return _write("bls_analysts", ["occ", "name", "year", "employment", "median_wage", "mean_wage", "pct10_wage",
+                                   "pct90_wage"], out, urls)
+
+
 WB_REGIMES_COUNTRIES = "USA;DEU;JPN;KOR;CHN;IND"
 
 
@@ -4568,7 +4690,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

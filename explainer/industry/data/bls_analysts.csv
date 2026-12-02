@@ -1,0 +1,21 @@
+# source: https://www.bls.gov/oes/special-requests/oesm19nat.zip
+# source: https://www.bls.gov/oes/special-requests/oesm25nat.zip
+# retrieved: 2026-12-02
+occ,name,year,employment,median_wage,mean_wage,pct10_wage,pct90_wage
+00-0000,All occupations,2019,146875480.0,39810.0,53490.0,21530.0,101020.0
+00-0000,All occupations,2025,155495730.0,50980.0,69770.0,31200.0,128560.0
+13-1111,Management analysts,2019,709750.0,85260.0,95560.0,49700.0,154310.0
+13-1111,Management analysts,2025,898280.0,101860.0,113790.0,60640.0,171640.0
+13-1161,Market research analysts and marketing specialists,2019,678500.0,63790.0,71570.0,34350.0,122630.0
+13-1161,Market research analysts and marketing specialists,2025,899580.0,78760.0,89490.0,43390.0,155480.0
+13-2041,Credit analysts,2019,73930.0,73650.0,84930.0,43430.0,145840.0
+13-2041,Credit analysts,2025,64390.0,83510.0,100850.0,56250.0,169230.0
+13-2051,Financial and investment analysts,2025,361980.0,102740.0,116800.0,63720.0,180860.0
+13-2052,Personal financial advisors,2019,210190.0,87850.0,119290.0,42950.0,
+13-2052,Personal financial advisors,2025,266800.0,105070.0,156670.0,50190.0,357020.0
+13-2054,Financial risk specialists,2025,63850.0,117330.0,124420.0,64820.0,196110.0
+15-2051,Data scientists,2025,262440.0,120230.0,126800.0,67240.0,199130.0
+19-3011,Economists,2019,19000.0,105020.0,116630.0,59450.0,185020.0
+19-3011,Economists,2025,17790.0,124720.0,142130.0,67360.0,238060.0
+27-3023,"News analysts, reporters, and journalists",2019,44100.0,46270.0,62400.0,24520.0,117170.0
+27-3023,"News analysts, reporters, and journalists",2025,39250.0,62200.0,102460.0,36240.0,144140.0

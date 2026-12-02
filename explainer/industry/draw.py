@@ -4342,3 +4342,77 @@ def vhs(w: float = 1.6, color: str = "#10141C", label: str = "#E8EAED") -> VGrou
     spools = VGroup(*[Circle(radius=0.07 * w, stroke_color="#C9D3E0", stroke_width=1.5, fill_color="#3A2A1A",
                              fill_opacity=1).move_to([s * 0.14 * w, -0.08 * w, 0]) for s in (-1, 1)])
     return VGroup(shell, lab, win, spools)
+
+
+def research_report(w: float = 1.4, rating: str = "BUY", color: str = "#E8EAED", stamp: str = "#7BD88F") -> VGroup:
+    """A broker's research report: a cover with a title bar, a chart and lines of text, and a rating stamped in the
+    corner (``g.rating``, ``g.chart``)."""
+    h = 1.35 * w
+    paper = Rectangle(width=w, height=h, stroke_color="#9AA3B2", stroke_width=1.2, fill_color=color, fill_opacity=1)
+    bar = Rectangle(width=0.86 * w, height=0.09 * h, stroke_width=0, fill_color="#1F3A5F", fill_opacity=1).move_to([0, 0.39 * h, 0])
+    box = Rectangle(width=0.8 * w, height=0.3 * h, stroke_color="#9AA3B2", stroke_width=1, fill_opacity=0).move_to([0, 0.13 * h, 0])
+    pts = [[-0.36 * w + 0.72 * w * k / 6, (0.02 + 0.03 * k + 0.04 * ((k * 7) % 3)) * h, 0] for k in range(7)]
+    chart = VMobject(stroke_color="#1F78C8", stroke_width=2.5).set_points_as_corners(pts)
+    lines = VGroup(*[Line([-0.4 * w, y * h, 0], [(0.4 if k % 3 else 0.15) * w, y * h, 0], stroke_color="#8B95A7", stroke_width=1.6)
+                     for k, y in enumerate((-0.1, -0.16, -0.22, -0.28, -0.34, -0.4))])
+    st = rating_stamp(rating, 0.55 * w, stamp).move_to([0.26 * w, -0.3 * h, 0])
+    g = VGroup(paper, bar, box, chart, lines, st)
+    g.rating, g.chart = st, chart
+    return g
+
+
+def magnifier(r: float = 0.6, color: str = "#C9D3E0", glass: str = "#7EC8F5") -> VGroup:
+    """A magnifying glass: a ring with a tinted lens and a handle to the lower right (``g.lens``)."""
+    lens = Circle(radius=r, stroke_width=0, fill_color=glass, fill_opacity=0.25)
+    ring = Circle(radius=r, stroke_color=color, stroke_width=8, fill_opacity=0)
+    shine = Arc(radius=0.7 * r, start_angle=1.9, angle=0.9, stroke_color="#FFFFFF", stroke_width=3).set_opacity(0.6)
+    handle = Line([0.72 * r, -0.72 * r, 0], [1.7 * r, -1.7 * r, 0], stroke_color="#5B4636", stroke_width=14)
+    g = VGroup(lens, ring, shine, handle)
+    g.lens = lens
+    return g
+
+
+def spreadsheet(cols: int = 5, rows: int = 6, w: float = 3.0, h: float = 2.0, head: str = "#2E3645",
+                fill: str = "#1A2130", line: str = "#3A4458", values=None) -> VGroup:
+    """A spreadsheet grid with a header row and a label column; ``values`` (rows x cols of strings) fills the cells
+    (``g.cells[r][c]``, ``g.grid``)."""
+    cw, rh = w / cols, h / rows
+    bg = Rectangle(width=w, height=h, stroke_color=line, stroke_width=1.5, fill_color=fill, fill_opacity=1)
+    hdr = Rectangle(width=w, height=rh, stroke_width=0, fill_color=head, fill_opacity=1).move_to([0, h / 2 - rh / 2, 0])
+    lab = Rectangle(width=cw, height=h, stroke_width=0, fill_color=head, fill_opacity=0.55).move_to([-w / 2 + cw / 2, 0, 0])
+    grid = VGroup(*[Line([-w / 2 + cw * c, -h / 2, 0], [-w / 2 + cw * c, h / 2, 0], stroke_color=line, stroke_width=1)
+                    for c in range(1, cols)],
+                  *[Line([-w / 2, -h / 2 + rh * r, 0], [w / 2, -h / 2 + rh * r, 0], stroke_color=line, stroke_width=1)
+                    for r in range(1, rows)])
+    cells = VGroup()
+    if values:
+        for r, row in enumerate(values):
+            cr = VGroup()
+            for c, v in enumerate(row):
+                t = tx(str(v), 13, "#E8EAED" if r and c else "#F6C453", bold=not (r and c))
+                if t.width > 0.9 * cw:
+                    t.scale_to_fit_width(0.9 * cw)
+                t.move_to([-w / 2 + cw * (c + 0.5), h / 2 - rh * (r + 0.5), 0])
+                cr.add(t)
+            cells.add(cr)
+    g = VGroup(bg, hdr, lab, grid, cells)
+    g.cells, g.grid = cells, grid
+    return g
+
+
+def satellite(w: float = 1.6, body: str = "#C9D3E0", panel: str = "#1F78C8") -> VGroup:
+    """An imaging satellite: a box body with a lens looking down and two solar wings (``g.lens``)."""
+    core = Rectangle(width=0.28 * w, height=0.34 * w, stroke_width=0, fill_color=body, fill_opacity=1)
+    foil = Rectangle(width=0.28 * w, height=0.08 * w, stroke_width=0, fill_color="#F6C453", fill_opacity=1).move_to([0, 0.1 * w, 0])
+    lens = Circle(radius=0.06 * w, stroke_width=0, fill_color="#10141C", fill_opacity=1).move_to([0, -0.2 * w, 0])
+    wings = VGroup()
+    for s in (-1, 1):
+        arm = Line([s * 0.14 * w, 0, 0], [s * 0.22 * w, 0, 0], stroke_color=body, stroke_width=3)
+        p = Rectangle(width=0.26 * w, height=0.16 * w, stroke_color="#9AA3B2", stroke_width=1, fill_color=panel,
+                      fill_opacity=1).move_to([s * 0.35 * w, 0, 0])
+        cells = VGroup(*[Line([s * 0.35 * w + d * w, -0.08 * w, 0], [s * 0.35 * w + d * w, 0.08 * w, 0], stroke_color="#9AA3B2",
+                              stroke_width=0.8) for d in (-0.065, 0, 0.065)])
+        wings.add(VGroup(arm, p, cells))
+    g = VGroup(wings, core, foil, lens)
+    g.lens = lens
+    return g

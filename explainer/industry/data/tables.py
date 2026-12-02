@@ -62,6 +62,8 @@ IAI_P = "https://international-aluminium.org/statistics/primary-aluminium-produc
 SRO = "https://worldsteel.org/media/press-releases/"
 C61 = "2026-12-02"
 P61 = (61,)
+P62 = (62,)
+HD10K = "https://www.sec.gov/Archives/edgar/data/354950/"
 
 add(
     Table("worldsteel.world", "million tonnes", "World crude steel production, by year (all qualities)",
@@ -518,4 +520,16 @@ add(
           "hundredths)", OCR49, OCR49_URL, "2026-12-01",
           {"S&P": 49.60, "Moody's": 31.39, "Fitch": 12.40, "DBRS Morningstar": 3.13, "KBRA": 2.08, "Egan-Jones": 0.66,
            "AM Best": 0.39, "JCR": 0.24, "HR Ratings": 0.10, "Demotech": 0.02}, parts=P49),
+    Table("hd.transactions", "million", "The Home Depot's customer transactions by fiscal year (stores and online, excluding "
+          "HD Supply and SRS; fiscal 2024 excludes its 53rd week)",
+          "The Home Depot, Forms 10-K for fiscal 2018 (2016-2018), 2019, 2020, 2021, 2022, 2023, 2024 and 2025, 'Selected "
+          "Sales Data'", HD10K + "000162828026019436/hd-20260201.htm", C61,
+          {2016: 1544.0, 2017: 1578.6, 2018: 1620.8, 2019: 1616.0, 2020: 1756.3, 2021: 1759.7, 2022: 1666.4, 2023: 1621.8,
+           2024: 1637.2, 2025: 1601.5}, parts=P62),
+    Table("hd.ticket", "dollars", "The Home Depot's average ticket (the average price paid per transaction) by fiscal year, "
+          "on the same basis",
+          "The Home Depot, Forms 10-K for fiscal 2018 (2016-2018), 2019, 2020, 2021, 2022, 2023, 2024 and 2025, 'Selected "
+          "Sales Data'", HD10K + "000162828026019436/hd-20260201.htm", C61,
+          {2016: 60.35, 2017: 63.06, 2018: 65.74, 2019: 67.30, 2020: 74.32, 2021: 83.04, 2022: 90.36, 2023: 90.07,
+           2024: 89.31, 2025: 90.56}, parts=P62),
 )
