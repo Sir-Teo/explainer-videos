@@ -251,12 +251,17 @@ def _expand_cards(base, steps, floor: float = -2.95):
     if room < 1.3:
         return
     ps = [parse_num(c.num_text) for c in cards]
+    drew = False
     if len(cards) >= 2 and all(p is not None for p in ps) and len({p[1] for p in ps}) == 1 and ps[0][1][:1] in "$\u20ac\u00a3" \
             and ps[0][1] and min(p[0] for p in ps) >= 0 and not any(p[2] for p in ps):
+        n0 = len(cards[0][2])
         _columns(cards, [(c.num_text, c.cap_text, c.col) for c in cards], floor)
+        drew = len(cards[0][2]) > n0
     else:
+        all_pct = all(p is not None and p[1] == "%" and not p[2] and 0 < p[0] <= 100 for p in ps)
+        any_share = any(_is_share(c.num_text, c.cap_text) for c in cards)
         for c, p in zip(cards, ps):
-            if p is None or not _is_share(c.num_text, c.cap_text):
+            if p is None or not (_is_share(c.num_text, c.cap_text) or (all_pct and any_share)):
                 continue
             w = c[2][0].width
             cell = min((w - 0.3) / 10, min(room, 2.6) / 10)
@@ -266,8 +271,65 @@ def _expand_cards(base, steps, floor: float = -2.95):
             pg.move_to([c[2][0].get_center()[0], low - 0.3 - pg.height / 2, 0])
             lab = tx(f"{p[0]:g} in every 100", 12, GREY_B).next_to(pg, DOWN, buff=0.08)
             c[2].add(VGroup(pg, lab))
+            drew = True
     for c in cards:
         c.expanded = True
+    if not drew:
+        return dict(low=low, room=room)
+    return None
+
+
+# Each part's pictures, for a beat of figures that nothing can chart: drawn under the tiles, rotating through the set.
+MOTIFS = {
+    18: ("plane", "turbofan", "fighter"), 19: ("excavator", "elevator", "gear"), 20: ("flask", "vial", "tablet"),
+    21: ("surgical_robot", "scanner", "pacemaker"), 22: ("soap", "detergent", "cereal_box"),
+    23: ("tshirt", "handbag", "sneaker"), 24: ("tower_crane", "skyscraper_frame", "bridge"),
+    25: ("house_frame", "house_key", "sale_sign"), 26: ("office_tower", "warehouse", "mall"),
+    27: ("ship", "quay_crane", "shoebox"), 28: ("plane", "cabin", "turbofan"), 29: ("locomotive", "semi", "van"),
+    30: ("cell_tower", "phone", "satellite_dish"), 31: ("shelf", "cart", "shop"), 32: ("web_page", "parcel", "drive_robot"),
+    33: ("pallet", "warehouse", "invoice"), 34: ("restaurant", "burger"), 35: ("hotel", "bed", "cruise_ship"),
+    36: ("laptop", "server_rack"), 37: ("data_hall", "rack_row", "gpu_board"), 38: ("search_page", "billboard", "feed_phone"),
+    39: ("tv", "film_roll", "newspaper"), 40: ("controller", "console_box"), 41: ("vinyl", "headphones", "book"),
+    42: ("chip_package", "neural_net", "gpu_board"), 43: ("bank_building", "certificate"),
+    44: ("price_board", "certificate", "hub"), 45: ("umbrella", "storm", "flame"), 46: ("fund_jar", "basket"),
+    47: ("briefcase", "rocket", "certificate"), 48: ("pay_card", "terminal", "qr"), 49: ("rating_stamp", "price_board", "hub"),
+    50: ("hospital", "ambulance", "stethoscope"), 51: ("pill_bottle", "pharmacy", "member_card"),
+    52: ("mortarboard", "schoolhouse", "diploma"), 53: ("briefcase", "scales", "billing_clock"),
+    54: ("headset", "passport", "satellite_dish"), 55: ("stadium", "trophy", "football"),
+    56: ("solar_panel", "wind_turbine", "battery_pack"), 57: ("chip_fab", "ship", "flask"),
+    58: ("org_chart", "holding_chain"), 59: ("rocket", "satellite"), 60: ("cigarette_pack", "newspaper", "vhs"),
+    61: ("blast_furnace", "eaf", "coil"), 62: ("research_report", "spreadsheet", "magnifier"),
+    63: ("folder", "slide", "magnifier"), 64: ("casket", "urn", "headstone"),
+}
+
+
+def _part_of(scene):
+    for c in type(scene).__mro__:
+        m = re.search(r"industry(\d+)", getattr(c, "__module__", "") or "")
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def _motif(scene, say: str, space: dict):
+    """A drawing of the part's industry under a row of figures that nothing else can show."""
+    from explainer.industry import draw
+    names = MOTIFS.get(_part_of(scene))
+    if not names:
+        return None
+    name = names[sum(map(ord, say)) % len(names)]
+    try:
+        m = getattr(draw, name)()
+    except Exception:
+        return None
+    h = min(space["room"] - 0.25, 1.9)
+    if h < 0.9:
+        return None
+    m.scale_to_fit_height(h)
+    if m.width > 5.5:
+        m.scale_to_fit_width(5.5)
+    m.move_to([0, space["low"] - 0.3 - m.height / 2, 0])
+    return m
 
 
 def _is_stamp(m) -> bool:
@@ -299,7 +361,11 @@ def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_tim
     (``.backdrop``) come up with the base."""
     marks = "abcdefghijklmnop"
     base = [b for b in (base if isinstance(base, (list, tuple)) else [base]) if b is not None]
-    _expand_cards(base, steps)
+    space = _expand_cards(base, steps)
+    if space:
+        mot = _motif(scene, say, space)
+        if mot is not None:
+            base = base + [mot]
     pending = [m for s in steps for m in _mobs(s)]
     extras = _backdrops(base + pending) + _list_cards(list(steps))
     state = {}
