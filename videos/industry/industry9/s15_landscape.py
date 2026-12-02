@@ -93,10 +93,27 @@ class Landscape(VoiceoverScene):
             rows.add(VGroup(ic, VGroup(tx(h, 20, WHITE, bold=True), tx(d, 15, GREY_A)).arrange(DOWN, aligned_edge=LEFT,
                                                                                                 buff=0.04)).arrange(
                 RIGHT, buff=0.4))
-        for r_ in rows:
-            r_[0].set_x(-4.6)
-            r_[1].next_to(r_[0], RIGHT, buff=0.4).set_x(-4.0 + r_[1].width / 2)
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.3, 0])
+        for k, r_ in enumerate(rows):
+            r_[0].set_x(-5.75)
+            r_[1].next_to(r_[0], RIGHT, buff=0.4).set_x(-5.2 + r_[1].width / 2)
+            badge = VGroup(Circle(radius=0.16, stroke_width=0, fill_color=GOLD, fill_opacity=1),
+                           tx(str(k + 1), 13, "#0E1117", bold=True)).move_to([-6.55, r_[0].get_y(), 0])
+            r_.add(badge)
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([-3.6, -0.3, 0])
+        if rows.get_right()[0] > 0.1:
+            rows.scale_to_fit_width(rows.width - (rows.get_right()[0] - 0.1)).align_to([-6.75, 0, 0], LEFT)
+        # where each one is: Escondida (Chile), Grasberg (Papua), Congo's copper belt, China, New York and London
+        mp = draw.world_map(6.3, lon=(-130, 150), lat=(-45, 62)).move_to([3.55, -0.2, 0])
+        spots = [(-69.1, -24.3), (137.1, -4.1), (25.5, -10.7), (109.8, 40.6)]
+        pins = VGroup()
+        for k, (lo, la) in enumerate(spots):
+            pins.add(VGroup(Dot(mp.p(lo, la), radius=0.13, color=GOLD),
+                            tx(str(k + 1), 11, "#0E1117", bold=True).move_to(mp.p(lo, la))))
+        ny, ld = mp.p(-74.0, 40.7), mp.p(-0.1, 51.5)
+        gap = VGroup(ArcBetweenPoints(ny, ld, angle=-PI / 3, stroke_color=GOLD, stroke_width=2.5),
+                     Dot(ny, radius=0.13, color=GOLD), tx("5", 11, "#0E1117", bold=True).move_to(ny),
+                     Dot(ld, radius=0.08, color=GOLD))
+        pins.add(gap)
         head = tx("What to watch", 30, GOLD, bold=True).to_edge(UP, buff=0.5)
         src = source("BHP (2025 results), Freeport-McMoRan 10-K for 2025, USGS Mineral Commodity Summaries 2026", size=13)
         with self.voiceover(
@@ -107,8 +124,9 @@ class Landscape(VoiceoverScene):
             "which measures how much the world expects American tariffs to matter. Every one of those is a story about "
             "rock, or about a state, and none of them is about the demand for copper, which keeps rising regardless."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(src))
+            self.play(FadeIn(head), FadeIn(src), FadeIn(mp))
             for k, m in enumerate("abcde"):
                 vo.wait_until(m)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+                self.play(FadeIn(rows[k], shift=RIGHT * 0.2), GrowFromCenter(pins[k][0]), FadeIn(pins[k][1:]),
+                          Flash(pins[k][1].get_center(), color=GOLD, flash_radius=0.3))
         self.clear_scene()
