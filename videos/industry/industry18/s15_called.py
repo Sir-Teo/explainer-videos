@@ -46,7 +46,18 @@ class Called(VoiceoverScene):
                        "against: an engine durability fix still has to be certified",
                        "for: the date is a year away, and Boeing expects the last phases of flight testing approved by "
                        "the end of 2026"], size=19).move_to([0, -0.4, 0])
-        rule = tx("scored on Boeing's 10-K for 2027, due February 2028", 15, GREY_B).to_edge(DOWN, buff=0.7)
+        why.scale_to_fit_width(min(why.width, 8.4)).move_to([-1.6, -0.35, 0])
+        pr = C["prob"]
+        W_ = 8.4
+        yes = Rectangle(width=W_ * pr, height=0.42, stroke_width=0, fill_color=PRICE, fill_opacity=0.95)
+        no = Rectangle(width=W_ * (1 - pr), height=0.42, stroke_width=0, fill_color=GREY_B, fill_opacity=0.35)
+        split = VGroup(yes, no).arrange(RIGHT, buff=0).move_to([-1.6, -2.25, 0])
+        yes.grow = LEFT
+        sl = VGroup(tx(f"delivered by end-2027: {100 * pr:.0f}%", 14, "#0E1117", bold=True).move_to(yes),
+                    tx(f"later: {100 * (1 - pr):.0f}%", 14, GREY_A).move_to(no))
+        jet = draw.plane(2.6).move_to([4.7, -0.35, 0])
+        jl = tx("the 777-9", 15, GREY_A).next_to(jet, DOWN, buff=0.2)
+        rule = tx("scored on Boeing's 10-K for 2027, due February 2028", 15, GREY_B).to_edge(DOWN, buff=0.55)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
              "Now ours. <bookmark mark='a'/> We say Boeing will deliver its first 777-9 to a customer by the end of 2027, "
@@ -54,4 +65,4 @@ class Called(VoiceoverScene):
              "two new models slipped by three and seven years, and the engine fix still needs certifying. For it: the "
              "date is only a year away, and Boeing expects approval of the final flight-test phases by the end of 2026. "
              "Slightly better than a coin toss. <bookmark mark='c'/> Boeing's annual report for 2027 will settle it.",
-             base=[tag], steps=[claim, why, rule])
+             base=[tag, jet, jl], steps=[[claim, split, sl], why, rule])

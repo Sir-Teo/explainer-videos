@@ -100,6 +100,28 @@ class Two(VoiceoverScene):
         ]
         for s in steps[:2]:
             s.align_to(steps[0], LEFT)
+        # a drawing for each, and Embraer's margin year by year beside it
+        steps[0].scale_to_fit_width(min(steps[0].width, 6.4)).move_to([-2.9, 1.75, 0], aligned_edge=LEFT)
+        steps[1].move_to([-2.9, 0.05, 0], aligned_edge=LEFT)
+        p1 = draw.plane(2.0, color=AIRBUS).next_to(steps[0], LEFT, buff=0.35)
+        p2 = draw.plane(1.5, color=SUPPLIER).next_to(steps[1], LEFT, buff=0.35).align_to(p1, RIGHT)
+        steps[0] = VGroup(p1, steps[0])
+        ys_ = [y for y in sorted(erj) if 2015 <= y <= 2025]
+        zero, u = -0.45, 5.0
+        bars = VGroup()
+        for i, y in enumerate(ys_):
+            v = erj[y]
+            h = max(abs(v) * u, 0.02)
+            r_ = Rectangle(width=0.22, height=h, stroke_width=0, fill_color=SUPPLIER if v >= 0 else "#E8554E", fill_opacity=0.9)
+            r_.move_to([2.6 + 0.32 * i, zero + (h / 2 if v >= 0 else -h / 2), 0])
+            r_.grow = DOWN if v >= 0 else UP
+            bars.add(r_)
+        ax_ = Line([2.4, zero, 0], [2.6 + 0.32 * (len(ys_) - 1) + 0.2, zero, 0], stroke_color=GREY_B, stroke_width=1.2)
+        yl = VGroup(tx(str(ys_[0]), 11, GREY_B).next_to(bars[0], DOWN, buff=1.05), tx(str(ys_[-1]), 11, GREY_B).next_to(bars[-1], DOWN, buff=0.3))
+        worst = min(ys_, key=lambda y: erj[y])
+        wl = tx(f"{worst}: {100 * erj[worst]:.0f}%", 12, "#E8554E", bold=True).next_to(bars[ys_.index(worst)], DOWN, buff=0.06)
+        bl = tx("Embraer's profit margin, each year", 12, GREY_A).next_to(ax_, UP, buff=0.65).align_to(ax_, LEFT)
+        steps[1] = VGroup(p2, steps[1], ax_, bars, yl, wl, bl)
         src = source("Airbus SE, Annual Report 2025 (Airbus Canada); Embraer S.A., Forms 20-F, via SEC company facts", size=12)
         beat(self,
              "Others have tried. <bookmark mark='a'/> Canada's Bombardier designed a new single-aisle jet, the C-Series. "
