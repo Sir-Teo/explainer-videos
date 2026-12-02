@@ -353,4 +353,75 @@
       note: "With the film's settings the business is worth about $0.40bn run as usual, $0.94bn harvested, $0.98bn with the successor bet and $1.17bn sold. Make the decline faster and the successor bet gains on harvesting; raise the bill at closure and every choice falls by the bill discounted from the year the business closes, so the sooner it closes, the more the bill costs. Every input is an assumption of the Works.",
     });
   };
+  W.rulebook = function (el) {
+    // The Works' regimes (explainer/industry/works/regimes.py), ported: one steel industry, thirty years of a building
+    // boom and a slump, under rules the reader sets.
+    var M = { years: 30, a0: 80, boom: 0.08, boomYears: 15, slump: 0.30, after: 0.01, c: 0.6, k: 2.0, dep: 0.04,
+              idleClose: 0.10, idleAt: 0.8, beta: 0.5, gamma: 0.3, labour: 1.0, wage: 0.1, share0: 0.25, k0: 95 };
+    var ENTRY = ["free", "coordinated", "subsidized", "licensed"];
+    var ELAB = { free: "anyone may enter", coordinated: "only the incumbents add capacity", subsidized: "local governments add plants too",
+                 licensed: "licences: almost nobody adds" };
+    function demand(t) { return t < M.boomYears ? M.a0 * Math.pow(1 + M.boom, t) : M.a0 * Math.pow(1 + M.boom, M.boomYears - 1) * (1 - M.slump) * Math.pow(1 + M.after, t - M.boomYears); }
+    function clip(x, a, b) { return Math.max(a, Math.min(b, x)); }
+    function run(v) {
+      var entry = ENTRY[Math.round(v.entry)], K = M.k0, own = M.k0 * M.share0, N = null, pv = 0;
+      var o = { demand: [], cap: [], price: [], jobs: [], util: [], own: [] };
+      for (var t = 0; t < M.years; t++) {
+        var A = demand(t), atCost = A / M.c, Q = Math.min(K, atCost), p = Math.max(M.c, A / K), util = Q / K;
+        var target = M.labour * Q, hoard = 0;
+        if (N === null || target >= N) N = target; else { N = N - (1 - v.fire) * (N - target); hoard = N - target; }
+        var user = (v.rate + M.dep) * M.k, margin = p - M.c, signal = (margin - user * (1 - v.subsidy)) / user, inc, ent = 0;
+        if (entry === "licensed") inc = signal > 0 ? M.dep + 0.02 : M.dep; else inc = clip(M.beta * signal, 0, 0.15);
+        if (entry === "free") ent = clip(M.gamma * signal, 0, 0.10);
+        else if (entry === "subsidized") ent = clip(M.gamma * signal, 0, 0.10) + (t < M.boomYears ? v.push : v.push / 3);
+        var closing = M.dep + ((v.exit > 0.5 && util < M.idleAt) ? M.idleClose : 0);
+        var share = own / K;
+        var profit = share * (margin * Q - M.wage * hoard) - (v.rate + M.dep) * M.k * own + v.subsidy * M.k * inc * own;
+        pv += profit / Math.pow(1 + v.rate, t + 1);
+        o.demand.push(atCost); o.cap.push(K); o.price.push(p); o.jobs.push(N); o.util.push(util); o.own.push(own);
+        own = own * (1 + inc - closing);
+        K = Math.max(K * (1 + inc + ent - closing), own);
+      }
+      var b = M.boomYears, mean = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; };
+      var cut = 100 * (1 - Math.min.apply(null, o.jobs.slice(b, b + 3)) / o.jobs[b - 1]);
+      var over = mean(o.cap.slice(b).map(function (k, i) { return k / o.demand[b + i]; }));
+      return { o: o, pv: pv, over: over, utilAfter: mean(o.util.slice(b)), priceAfter: mean(o.price.slice(b)), cut: cut,
+               share: o.own[M.years - 1] / o.cap[M.years - 1] };
+    }
+    QB.widget(el, {
+      title: "Run a steel industry under your own rule book",
+      sub: "Thirty years of a building boom, then a slump. Set the cost of capital, how hard it is to lay workers off, who may add capacity, how much of a new plant the state pays for, how many plants local governments add regardless, and whether idle plants may close. The film's five rule books are in the note.",
+      panels: 2, height: 300, weights: [1.3, 1],
+      controls: [
+        { k: "entry", label: "Who may add capacity", min: 0, max: 3, step: 1, value: 0, fmt: function (x) { return ELAB[ENTRY[Math.round(x)]]; } },
+        { k: "rate", label: "Cost of capital", min: 0.02, max: 0.14, step: 0.01, value: 0.09, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "fire", label: "Share of a layoff that cannot be made within a year", min: 0, max: 0.95, step: 0.05, value: 0.1, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "subsidy", label: "Share of a new plant the state pays for", min: 0, max: 0.4, step: 0.05, value: 0, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "push", label: "Plants local governments add each boom year (subsidized entry only)", min: 0, max: 0.12, step: 0.01, value: 0.08, fmt: function (x) { return (100 * x).toFixed(0) + "% of capacity"; } },
+        { k: "exit", label: "May idle plants close?", min: 0, max: 1, step: 1, value: 1, fmt: function (x) { return x > 0.5 ? "yes" : "no"; } },
+      ],
+      draw: function (g, v, s) {
+        var r = run(v), ts = r.o.cap.map(function (_, i) { return i; });
+        var hi = Math.max(400, Math.max.apply(null, r.o.cap) * 1.1);
+        var a = g[0].axes({ x: [0, M.years - 1], y: [0, hi], title: "Capacity and what buyers would take at cost", xlabel: "year",
+                            yfmt: function (y) { return y.toFixed(0); } });
+        a.line(ts, r.o.demand, { color: "#E8EAED", width: 1.6, dash: [5, 4] });
+        a.line(ts, r.o.cap, { color: "#F6C453", width: 2.4 });
+        a.legend([["capacity", "#F6C453"], ["demand at cost", "#E8EAED"]], { pos: "tl" });
+        var b = g[1].axes({ x: [0, M.years - 1], y: [0, 2.0], title: "Price (cost of making a unit: 0.60)", xlabel: "year",
+                            yfmt: function (y) { return y.toFixed(1); } });
+        b.line(ts, r.o.price, { color: "#7EC8F5", width: 2.2 });
+        b.hline(M.c, { color: "#E8554E" });
+        s.r = r;
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["capacity against demand at cost, after the boom", r.over.toFixed(2) + " (utilization " + (100 * r.utilAfter).toFixed(0) + "%)"],
+                ["price after the boom", r.priceAfter.toFixed(2)],
+                ["jobs cut in the three years after the boom", r.cut.toFixed(0) + "%"],
+                ["our company: share at the end; profit after the cost of capital", (100 * r.share).toFixed(0) + "%; " + (r.pv >= 0 ? "+" : "") + r.pv.toFixed(0)]];
+      },
+      note: "The film's rule books: America (anyone enters, 9%, 10%, no subsidy, plants may close); Germany (anyone, 7%, 60%, none, close); Japan and Korea (incumbents only, 5%, 80%, 10%, no closing); China (local governments add plants, 4%, 40%, 25%, push 8%, no closing); India before 1991 (licences, 10%, 90%, none, no closing). Under China's rules capacity ends above what buyers would take even at cost and the price sinks to cost; under licences steel is scarce at twice its cost. Every input is an assumption of the Works.",
+    });
+  };
 })();

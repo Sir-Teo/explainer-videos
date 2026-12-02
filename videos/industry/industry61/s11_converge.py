@@ -60,13 +60,13 @@ class Converge(VoiceoverScene):
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
     def rules(self):
-        lines = [("Japan: groups unwound, shareholders louder, a steelmaker buying abroad", JP),
-                 ("Korea: POSCO privatized, its groups listed and global", KR),
+        lines = [("Japan: its largest steelmaker now buys abroad (U. S. Steel)", JP),
+                 ("Korea: the state sold most of POSCO after 1988", KR),
                  ("India: licences gone, markets for money growing", IN),
                  ("America: tariffs and subsidies back in the rule book", US)]
         lines_beat(self,
-                   "<bookmark mark='a'/> The rule books are moving too, in this series' reading. Japan's groups have loosened "
-                   "and its steelmaker now buys abroad. <bookmark mark='b'/> Korea's government sold most of POSCO. "
+                   "<bookmark mark='a'/> The rule books are moving too, in this series' reading. Japan's largest steelmaker "
+                   "now buys abroad. <bookmark mark='b'/> Korea's government sold most of POSCO after 1988. "
                    "<bookmark mark='c'/> India scrapped its licences. <bookmark mark='d'/> And America, the model market "
                    "economy, has put tariffs and factory subsidies back into its own rule book.",
                    lines, "this series' reading; POSCO's Form 20-F")
@@ -90,9 +90,11 @@ class Converge(VoiceoverScene):
         lesson(self, "Convergence, or not",
                [(f"incomes: Korea {C['korea']['r90']:.0f}% → {C['korea']['r25']:.0f}% of America's; China {C['china']['r90']:.0f}% → {C['china']['r25']:.0f}%", KR),
                 ("steel follows building: up as countries build, down as they finish", CN),
-                ("factory jobs converge on a quarter of the total, or less", LIVE),
+                ("industry's share of jobs: down in the rich four, up in China and India", LIVE),
                 ("institutions do not converge", OLD)],
-               "So: <bookmark mark='a'/> incomes converge, fastest where states built industry on purpose. "
+               "So: <bookmark mark='a'/> incomes converge, and fastest here in the two countries whose states built "
+               "industry on purpose; this film cannot say how much of that the policy did. "
                "<bookmark mark='b'/> Steel follows building: up as countries build, down as they finish. "
-               "<bookmark mark='c'/> Factory jobs converge on a quarter of the total, or less. <bookmark mark='d'/> And "
+               "<bookmark mark='c'/> Industry's share of jobs falls in the four rich countries and rises in China and "
+               "India, towards between a fifth and a third. <bookmark mark='d'/> And "
                "institutions, the rule books themselves, do not converge.")

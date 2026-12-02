@@ -79,7 +79,7 @@ class Policy(VoiceoverScene):
 
     def burned(self):
         res = R["run"]["res"]
-        lines = [(f"Run it, China's rules: capacity {res['China']['overcapacity']:.2f} times demand at cost; losses", CN),
+        lines = [(f"Run it, China's rules: capacity {res['China']['overcapacity']:.2f}x demand at cost after the boom; losses", CN),
                  (f"Run it, licences: prices {res['India (licences)']['price_after'] / R['run']['market'].c:.0f}x cost; rents", IN),
                  ("help that never ends keeps capacity that should close", DEAD),
                  ("the studies measure the winners more easily than the cost", OLD)]

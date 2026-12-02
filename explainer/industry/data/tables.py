@@ -82,6 +82,11 @@ add(
            2020: 1064.7, 2021: 1032.8, 2022: 1019.1, 2023: 1019.1, 2024: 1005.1, 2025: 960.8},
           note=f"Yearbooks: {SSY02}; {SSY11}; {SSY20}; {WSIF22}; {WSIF24}; {WSIF26}.  Vintages differ by a few "
                "per cent where a later yearbook revised a year (2010: 626.7 in 2011's, 638.7 in 2020's).", parts=P11),
+    Table("worldsteel.world_annual", "million tonnes", "World crude steel production, every year from 1992; each year from "
+          "the latest worldsteel publication that gives it",
+          "World Steel Association: Steel Statistical Yearbooks 2002 (1992-2000), 2011 (2001-2009) and 2020 (2010-2019), "
+          "and World Steel in Figures 2026 (2020-2025)", WSIF26, C61,
+          {1992: 719.68, 1993: 727.548, 1994: 725.107, 1995: 752.26, 1996: 749.992, 1997: 798.892, 1998: 777.232, 1999: 788.484, 2000: 847.396, 2001: 851.073, 2002: 904.17, 2003: 969.915, 2004: 1071.358, 2005: 1144.029, 2006: 1247.116, 2007: 1346.577, 2008: 1329.228, 2009: 1232.368, 2010: 1435.254, 2011: 1539.861, 2012: 1562.332, 2013: 1652.329, 2014: 1674.003, 2015: 1625.141, 2016: 1632.78, 2017: 1735.875, 2018: 1825.486, 2019: 1875.155, 2020: 1883, 2021: 1963, 2022: 1889, 2023: 1904, 2024: 1887, 2025: 1849}, parts=P61),
     Table("worldsteel.us_long", "million tonnes", "The United States' crude steel production, by year; each year from the latest "
           "worldsteel publication that gives it",
           "World Steel Association: Steel Statistical Yearbooks 2002 (1992-2000), 2011 (2001-2009) and 2020 (2010-2019), "

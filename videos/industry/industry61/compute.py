@@ -54,7 +54,7 @@ def steel() -> dict:
 def results() -> dict:
     R: dict = {}
     S = steel()
-    world = {int(y): float(v) for y, v in table("worldsteel.world").items()}
+    world = {int(y): float(v) for y, v in table("worldsteel.world_annual").items()}
     R["steel"] = dict(series=S, world=world, china_share={y: 100 * S["china"][y] / world[y] for y in S["china"] if y in world},
                       last=max(S["china"]))
     R["hook"] = dict(china92=S["china"][1992], china25=S["china"][2025], china_peak=max(S["china"].values()),
@@ -65,8 +65,14 @@ def results() -> dict:
     # Run it
     books = rulebooks()
     res = G.compare(books=books)
-    R["run"] = dict(books=books, res=res, market=G.Market(),
-                    demand=[G.demand(G.Market(), t) / G.Market().c for t in range(G.Market().years)])
+    m = G.Market()
+    demand = [G.demand(m, t) / m.c for t in range(m.years)]
+    cn = res["China"]["capacity"]
+    after = range(m.boom_years, m.years)
+    R["run"] = dict(books=books, res=res, market=m, demand=demand,
+                    cn_over_years=sum(1 for t in after if cn[t] > demand[t]),
+                    cn_over_peak=max(100 * (cn[t] / demand[t] - 1) for t in after),
+                    in_ratio=res["India (licences)"]["cap_end"] / demand[-1])
 
     # finance and organization (WDI)
     wdi = collections.defaultdict(dict)

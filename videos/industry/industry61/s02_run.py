@@ -63,16 +63,18 @@ class Run(VoiceoverScene):
         ch = line_chart(ser, x=(0, 29), y=(0, 400), xticks=[0, 5, 10, 15, 20, 25, 29], yticks=[0, 100, 200, 300, 400],
                         xfmt=lambda v: f"year {v:.0f}", yfmt=lambda v: f"{v:.0f}", ylabel="the industry's capacity, units a year",
                         width=8.2, height=4.4, center=(-1.3, -0.35),
-                        nudge={"China": 0.15, "Japan and Korea": 0.05, "America": -0.05, "Germany": 0.05,
-                               "India (licences)": -0.1, "demand at cost": 0.0})
+                        nudge={"China": 0.18, "Japan and Korea": 0.12, "America": -0.16, "Germany": 0.0,
+                               "India (licences)": -0.1, "demand at cost": 0.05})
         tag = estimate_tag("the Works", size=12)
-        c = res["China"]
         i = res["India (licences)"]
         beat(self,
-             "<bookmark mark='a'/> Capacity. Under America's and Germany's rules it tracks demand, and plants close in the "
-             "slump. <bookmark mark='b'/> Under Japan's and Korea's it grows faster on cheap capital, and stays. "
-             f"<bookmark mark='c'/> Under China's it ends at {c['cap_end']:.0f} units, more than buyers would take even at "
-             f"cost. <bookmark mark='d'/> Under licences, {i['cap_end']:.0f}: the country is short of steel.",
+             "<bookmark mark='a'/> Capacity. Under America's and Germany's rules it follows demand: it grows in the boom, "
+             "and plants close in the slump. <bookmark mark='b'/> Under Japan's and Korea's it grows faster on cheap "
+             "capital, and no plant closes: it shrinks only as plants wear out. <bookmark mark='c'/> Under China's it "
+             f"overshoots: for {U['cn_over_years']} years after the boom the industry could make more than buyers would "
+             f"take even at cost, at worst {U['cn_over_peak']:.0f} per cent more. <bookmark mark='d'/> Under licences it "
+             f"creeps up to {i['cap_end']:.0f} units, about {100 * U['in_ratio']:.0f} per cent of what buyers would "
+             "take at cost: the country is short of steel.",
              base=[ch.frame, tag, ch.lines["demand at cost"], ch.labels["demand at cost"]],
              steps=[VGroup(*[VGroup(ch.lines[k], ch.labels[k]) for k in ("America", "Germany")]),
                     VGroup(ch.lines["Japan and Korea"], ch.labels["Japan and Korea"]),
@@ -87,7 +89,7 @@ class Run(VoiceoverScene):
         hd = tx(f"The price of steel after the boom (the cost of making it: {c:.2f})", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The price after the boom. Under China's rules it falls to {res['China']['price_after']:.2f}, "
+             f"<bookmark mark='a'/> The price after the boom. Under China's rules it averages {res['China']['price_after']:.2f}, "
              f"barely above the {c:.2f} it costs to make a unit: plenty of steel, cheap, and nobody earning on it. "
              f"<bookmark mark='b'/> Under licences it is {res['India (licences)']['price_after']:.2f}, twice the cost: scarce "
              "steel for everyone who needs it, and rich incumbents.",
@@ -95,7 +97,8 @@ class Run(VoiceoverScene):
 
     def jobs(self):
         res = R["run"]["res"]
-        items = [(k, r["slump_job_cut"], BOOKCOL[k], f"{r['slump_job_cut']:.0f}%") for k, r in res.items()]
+        items = [(k, max(0.0, r["slump_job_cut"]), BOOKCOL[k],
+                  f"{r['slump_job_cut']:.0f}%" if r["slump_job_cut"] >= 0 else "none: it hired") for k, r in res.items()]
         rows = hbars(items, max_value=20, x0=0.4, top=1.6, row=0.72, length=5.0, size=18, bar_h=0.45)
         hd = tx("Jobs cut in the three years after the boom", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works", size=12)

@@ -177,4 +177,48 @@ PARTS = [
               ("The Works' decline", "explainer/industry/works/decline.py"),
               ("The Pew, EIA, FRED and SEC extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=61, level="U", widget="rulebook", prereq=(11, 47, 57),
+        question="Why does the same industry look so different from one country to the next?",
+        story="The part follows one industry, steel, through five countries. In 1992 China made 81 million tonnes; by 2020 "
+              "1,065 million, more than the rest of the world, and in 2025 52% of the world's steel; India rose from 18 "
+              "million to 165, second only to China, while America, Japan and Germany stayed flat or fell. The viewer runs "
+              "one steel industry under five rule books in the Works: cheap capital and no exit (Japan and Korea) build "
+              "capacity rather than profit; subsidized entry by local governments (China) builds more than buyers want, at "
+              "prices near cost; licences (India before 1991) make steel scarce at twice its cost and incumbents rich; and "
+              "the layoff rules decide who carries the slump. What differs, in the World Bank's numbers (credit, "
+              "manufacturing, exports, industrial jobs); America's minimills, from 38% to 71% of its steel, and Nippon "
+              "Steel's $14.9bn purchase of U. S. Steel; Germany's boards, half workers by the laws of 1951 and 1976; "
+              "POSCO, founded by Korea's state in 1968, and Lane's study of Korea's heavy-industry drive; China's and "
+              "India's steel and demand; industrial policy scored against Mill's and Bastable's tests; and incomes "
+              "converging while institutions do not. Called it? scores the deal's expected closing date (a year late) and "
+              "worldsteel's India forecast (low for 2024, right for 2025); the series gives 65% that India makes more "
+              "than 185 million tonnes in 2027.",
+        handoff="Part 62 begins Act XI, The Job: the analyst, and how the people who study industries for a living do "
+                "their work.",
+        outside="Part 11's steel, Part 47's finance and Part 57's chokepoints; Economics, Built's parts on institutions and "
+                "industrial policy (Part 66: Mill's and Bastable's tests); Statistics, Built on natural experiments.",
+        objectives={
+            "U": ["Explain how finance, labour rules, entry and the state shape an industry's capacity, prices and jobs.",
+                  "Describe the five countries' steel industries and how each was built.",
+                  "Explain the case for and against industrial policy, and the tests it should pass."],
+            "M": ["Run one industry under different rule books and compare capacity, utilization, prices and profits.",
+                  "Compute a country's share of world output and its income relative to another's, from published series.",
+                  "Read a growth forecast against outcomes and compute the required growth for a target."],
+            "D": ["Score a deal's announced date and an industry forecast against what happened, and make a dated, "
+                  "scorable forecast."],
+            "I": ["Read the World Steel Association's yearbooks and the World Bank's indicators by country.",
+                  "Read a foreign issuer's Form 20-F history and a merger's announcement and completion filings."],
+        },
+        results=[
+            ("The market", r"p_t = \max\left(c,\ \frac{A_t}{K_t}\right),\quad Q_t = \min\left(K_t,\ \frac{A_t}{c}\right)"),
+            ("Investment", r"\frac{\Delta K}{K} = \beta\,\frac{(p - c) - (r + \delta)\,k\,(1 - s)}{(r + \delta)\,k}"),
+            ("Layoffs", r"N_t = N_{t-1} - (1 - \phi)\,(N_{t-1} - \lambda Q_t)\ \text{ when demand falls}"),
+            ("Catching up", r"\text{relative income} = \frac{y_{i,t}}{y_{\text{US},t}}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 61", "explainer/industry/data/rows_p61.py"),
+              ("The Works' regimes", "explainer/industry/works/regimes.py"),
+              ("Steel by country (tables) and the World Bank extract", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

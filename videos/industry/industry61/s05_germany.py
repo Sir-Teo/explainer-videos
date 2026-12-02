@@ -38,7 +38,7 @@ class Germany(VoiceoverScene):
             seats.add(Circle(radius=0.32, stroke_width=0, fill_color=c, fill_opacity=1).move_to([-3.6 + 0.72 * i, 0.9, 0]))
         lab = VGroup(tx("4 shareholders' representatives + 1", 16, OLD).move_to([-2.2, -0.1, 0]),
                      tx("4 workers' representatives + 1", 16, LIVE).move_to([1.4, -0.1, 0]),
-                     tx("1 neutral", 16, NEW).move_to([3.9, -0.1, 0]))
+                     tx("1 more, from neither side", 16, NEW).move_to([3.4, -0.55, 0]))
         hd = tx("A coal or steel company's supervisory board, by the law of 1951", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Montan-Mitbestimmungsgesetz of 21 May 1951, section 4", size=12)
         beat(self,

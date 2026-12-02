@@ -54,16 +54,16 @@ class Called(VoiceoverScene):
         g = VGroup(tx("Verdict", 26, NEW, bold=True),
                    tx("the deal's date: wrong, by about a year", 19, DEAD),
                    tx(f"worldsteel on India: too low for 2024 ({I['growth24']:.1f}% against 8.0%), right for 2025", 19, LIVE),
-                   tx("deals across rule books take longer; booming demand surprises upward", 19, WHITE)
+                   tx("two cases, not a law: a deal ran late; a building boom beat its forecast", 19, WHITE)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 0.2, 0])
         for m in g:
             fit(m)
         tag = estimate_tag("this series' verdict", size=12)
         beat(self,
              "<bookmark mark='a'/> The verdict. The deal's date was wrong by about a year. <bookmark mark='b'/> worldsteel's "
-             f"India forecast was too low for 2024 and right for 2025. <bookmark mark='c'/> In this series' reading, deals "
-             "that cross rule books take longer than their makers hope, and a country in a building boom tends to surprise "
-             "upward.",
+             f"India forecast was too low for 2024 and right for 2025. <bookmark mark='c'/> Two cases are not a law. But "
+             "here a deal that crossed rule books ran late, and a country in a building boom used more steel than the "
+             "forecasters expected.",
              base=[tag], steps=[VGroup(g[0], g[1]), g[2], g[3]])
 
     def ours(self):

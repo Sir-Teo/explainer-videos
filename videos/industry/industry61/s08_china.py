@@ -86,13 +86,14 @@ class China(VoiceoverScene):
     def run_(self):
         r = R["run"]["res"]["China"]
         c = R["run"]["market"].c
-        cc = stat_cards([(f"{r['overcapacity']:.2f}", "capacity against what buyers would take at cost, after the boom", CN),
+        cc = stat_cards([(f"{r['overcapacity']:.2f}", "capacity against what buyers would take at cost, average after the boom", CN),
                          (f"{r['price_after']:.2f}", f"the price after the boom (cost: {c:.2f})", DEAD),
                          (f"{100 * r['own_share_end']:.0f}%", "our company's share at the end", OLD)], y=0.6, size=36, span=12.4)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Run it showed the same shape. Under China's rules, capacity ended {r['overcapacity']:.2f} "
-             f"times what buyers would take even at cost, <bookmark mark='b'/> the price fell to {r['price_after']:.2f}, "
+             f"<bookmark mark='a'/> Run it showed the same shape. Under China's rules, capacity after the boom "
+             f"averaged {r['overcapacity']:.2f} times what buyers would take even at cost, <bookmark mark='b'/> the price "
+             f"averaged {r['price_after']:.2f}, "
              f"almost the {c:.2f} it costs to make, <bookmark mark='c'/> and our company, swamped by subsidized entrants, "
              f"ended with {100 * r['own_share_end']:.0f} per cent of the industry. Cheap steel for the country; losses for "
              "the steelmakers.",

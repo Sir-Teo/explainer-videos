@@ -1051,6 +1051,24 @@ CALLS = [
          rule="EIA, Monthly Energy Review, Table 6.1 (MSN CLPRPUS), the annual total for 2027 as first published in "
               "2028; true if below 528.4 million short tons",
          due="2028-04", ours=True),
+    Call(61, "Nippon Steel and U. S. Steel", "2023-12-18",
+         "'The transaction is expected to close in the second or third quarter of calendar year 2024.'",
+         "Nippon Steel and U. S. Steel, joint press release of 18 December 2023 (exhibit 99.2 to U. S. Steel's Form 8-K)",
+         outcome="The merger completed on 18 June 2025 (U. S. Steel, Form 8-K of 18 June 2025): wrong on the date, by about "
+                 "a year"),
+    Call(61, "World Steel Association", "2024-10-14",
+         "'We are maintaining our robust growth projections for India, anticipating an 8.0% increase in steel demand over "
+         "2024 and 2025.'",
+         "World Steel Association, Short Range Outlook, 14 October 2024",
+         outcome="India's apparent steel use grew 11.4% in 2024 (132.8 to 147.9 million tonnes) and 8.0% in 2025 (to 159.8) "
+                 "(World Steel in Figures 2026): too low for 2024, right for 2025"),
+    Call(61, "Industry, Built", "2026-12-02",
+         "India will produce more than 185 million tonnes of crude steel in 2027 (2025: 164.9). Probability: 65%.",
+         "This series, Part 61, chapter 10; reasoning: it needs about 6% a year and grew 10% in 2025 and 6% in 2024, with "
+         "demand at home growing 8% or more; against: a building slowdown, cheap imports, or new mills running late",
+         rule="World Steel Association, World Steel in Figures 2028 (or its first published annual figure): India's crude "
+              "steel production in 2027; true if above 185 million tonnes",
+         due="2028-02", ours=True),
 ]
 
 
