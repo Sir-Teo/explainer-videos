@@ -3165,6 +3165,10 @@ FRED_ANALYST = {"MRTSSM444USN": "Retail sales: building materials and garden equ
                 "JTSJOL": "Job openings, total nonfarm, JOLTS (thousands, seasonally adjusted)"}
 
 
+# the driver as it stood the day before The Home Depot reported its third quarter of fiscal 2026 (17 November 2026)
+ANALYST_VINTAGES = [("MRTSSM444USN", "2026-11-16")]
+
+
 def fred_analyst():
     """The public series Part 62's forecasts use: Census retail sales at building-material and garden dealers, housing
     starts, mortgage rates, Indeed's job postings and the JOLTS job openings (FRED), monthly; weekly and daily series are
@@ -3175,8 +3179,17 @@ def fred_analyst():
     for sid, month, v in _fred_rows(FRED_ANALYST):
         acc[(sid, month)].append(v)
     rows = [[sid, m, round(sum(v) / len(v), 4)] for (sid, m), v in sorted(acc.items())]
+    urls = []
+    for sid, vintage in ANALYST_VINTAGES:
+        url = f"https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={sid}&vintage_date={vintage}"
+        urls.append(url)
+        for line in _get(url).decode().splitlines()[1:]:
+            d, v = line.split(",")
+            if v not in (".", ""):
+                rows.append([f"{sid}@{vintage}", d[:7], float(v)])
     return _write("fred_analyst", ["series", "month", "value"], rows,
-                  ["https://fred.stlouisfed.org (" + "; ".join(f"{k} {v}" for k, v in FRED_ANALYST.items()) + ")"])
+                  ["https://fred.stlouisfed.org (" + "; ".join(f"{k} {v}" for k, v in FRED_ANALYST.items()) + ")"]
+                  + [u + " (ALFRED: the series as published on that date, named SERIES@DATE)" for u in urls])
 
 
 ANALYST_OCCS = {"00-0000": "All occupations", "13-2051": "Financial and investment analysts",

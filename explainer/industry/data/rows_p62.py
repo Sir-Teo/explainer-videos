@@ -104,6 +104,12 @@ add(
     r("hd62.g26_hi", 4.5, "percent", "fiscal 2026 guidance, high end", G26_S, G26, "2026-02-24"),
     r("hd62.g26_nov", 4.5, "percent", "fiscal 2026 guidance as updated on 17 November 2026: 'Total sales growth of "
       "approximately 4.5%'", R326_S, R326, "2026-11-17"),
+    r("hd62.comp23", -3.2, "percent", "comparable sales growth, fiscal 2023 (total sales -3.0%)", G24_S, G24, "2023"),
+    r("hd62.comp24", -1.8, "percent", "comparable sales growth, fiscal 2024 (total sales +4.5%)", G25_S, G25, "2024"),
+    r("hd62.comp25", 0.3, "percent", "comparable sales growth, fiscal 2025 (total sales +3.2%)", G26_S, G26, "2025"),
+    r("hd62.comp_def", 52, "weeks", "comparable sales include locations 'open greater than 52 weeks'; 'Acquisitions are "
+      "typically included in comparable sales after they have been owned for more than 52 weeks'; 'The method of "
+      "calculating comparable sales varies across the retail industry'", K25_S, K25, "2026-02-01"),
     r("hd62.comp_q3", 2.2, "percent", "comparable sales growth in the third quarter of fiscal 2026 (net sales $43.4 "
       "billion, up 4.9%)", R326_S, R326, "2026-11-01"),
 
@@ -119,6 +125,10 @@ add(
     r("gs62.firms", 10, "firms", "Bear Stearns, CSFB, Goldman Sachs, Lehman, J.P. Morgan, Merrill Lynch, Morgan Stanley, "
       "Salomon Smith Barney, UBS Warburg, Piper Jaffray; required to separate research from investment banking", GS_S,
       GS, "2003-04-28", kind="official"),
+    r("gs62.reforms", 2003, "year", "the settlement's reforms: firms must 'physically separate their research and investment "
+      "banking departments'; analysts' compensation 'may not be based, directly or indirectly, on investment banking "
+      "revenues'; analysts may not take part in investment banking 'pitches' and 'roadshows'", GS_S, GS, "2003-04-28",
+      kind="official"),
     r("lr62.blodget", 4, "million dollars", "Henry Blodget's settlement: $2 million penalty and $2 million disgorgement, "
       "and a bar from the industry; of GoTo.com he e-mailed 'nothin' was interesting 'except banking fees', and of "
       "Internet Capital Group, two weeks after a favourable rating, 'This has been a disaster'", LR_S, LR, "2003-04-28",
@@ -157,10 +167,17 @@ add(
       "more likely to experience favorable job separations'; 'Brokerage houses apparently reward optimistic analysts "
       "who promote stocks'", HK_S, HK, "2003", kind="study"),
 
+    # scoring
+    r("brier62.year", 1950, "year", "the Brier score: the mean squared difference between forecast probabilities and "
+      "outcomes (1 or 0); G. W. Brier, 'Verification of forecasts expressed in terms of probability', Monthly Weather "
+      "Review 78(1), 1-3", "Brier (1950), Monthly Weather Review", "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2",
+      "1950", kind="study"),
+
     # language models
     r("kmn62.v1", 2024, "year", "first version posted 25 July 2024: an LLM given anonymous financial statements "
       "'outperforms financial analysts in its ability to predict earnings changes directionally'", KMN_S, KMN,
       "2024-07-25", kind="study"),
+    r("kmn62.v2", 2024, "year", "second version posted 10 November 2024", KMN_S, KMN, "2024-11-10", kind="study"),
     r("kmn62.withdrawn", 2025, "year", "withdrawn on 20 February 2025: 'A co-author identified inconsistencies in the data "
       "and analyses while attempting to replicate past analyses'", KMN_S, KMN, "2025-02-20", kind="study"),
 

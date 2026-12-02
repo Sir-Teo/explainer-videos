@@ -24,10 +24,11 @@ import re
 from explainer.industry.calls import calls
 from explainer.industry.data.fetch import read
 from explainer.industry.data.tables import table
-from explainer.industry.register import get
+from explainer.industry.register import get, rows as register_rows
 from explainer.industry.works import analyst as A
 
 DRIVER = "MRTSSM444USN"
+VINTAGE = "2026-11-16"                                  # the day before the third quarter was reported
 
 
 def monthly(series: str) -> dict[str, float]:
@@ -77,20 +78,28 @@ def results() -> dict:
     tests = {k: A.backtest(hd, f) for k, f in A.FORECASTERS.items()}
     scores = {k: A.score(v) for k, v in tests.items()}
     recent = {k: A.score(A.backtest(hd, f, "2022-01-01")) for k, f in A.FORECASTERS.items()}
-    last = hd[-1]                                                         # the latest quarter: its last month is missing
+    # the nowcast of the latest quarter, on the data as published the day before the company reported
+    vint = {m: v / 1000 for m, v in monthly(DRIVER + "@" + VINTAGE).items()}
+    hd_v = company("HD", vint)
+    last = hd_v[-1]
     ms = A.months(last.start, last.end)
-    missing = [m for m in ms if m not in store]
-    filled = dict(store)
+    missing = [m for m in ms if m not in vint]
+    filled_v = dict(vint)
     for m in missing:
+        filled_v[m] = A.fill_ragged(filled_v, m)
+    now_q = A.Quarter(last.start, last.end, last.weeks, last.sales, sum(filled_v[m] for m in ms))
+    nowcast = A.drift(hd_v[:-1], now_q)
+    naive_now = A.naive(hd_v[:-1], last)
+    # today's data: the same quarter's months as now published, and October still missing
+    filled = dict(store)
+    for m in [m for m in ms if m not in store]:
         filled[m] = A.fill_ragged(filled, m)
-    now_q = A.Quarter(last.start, last.end, last.weeks, last.sales, sum(filled[m] for m in ms))
-    nowcast = A.drift(hd[:-1], now_q)
-    naive_now = A.naive(hd[:-1], last)
+    now_today = A.Quarter(last.start, last.end, last.weeks, last.sales, sum(filled[m] for m in ms))
     # the fourth quarter of fiscal 2026, none of whose months is out yet
     q4_months = ["2026-11", "2026-12", "2027-01"]
     avail = max(filled)
     q4 = A.Quarter("2026-11-02", "2027-01-31", 13, float("nan"), A.driver_ahead(filled, q4_months, avail))
-    hist = hd[:-1] + [now_q]
+    hist = hd[:-1] + [now_today]
     q4_fc = A.drift(hist, q4)
     errs2 = ahead_errors(hd, store)
     sd2 = math.sqrt(sum(e * e for e in errs2) / len(errs2))
@@ -103,7 +112,9 @@ def results() -> dict:
     implied = sales25 * (1 + get("hd62.g26_nov") / 100) - q123
     threshold = round(implied, 1)
     R["run"] = dict(qs=hd, tests=tests, scores=scores, recent=recent, nowcast=nowcast, naive_now=naive_now,
-                    now_actual=last.sales, now_end=last.end, missing=missing, now_months=ms, q4=q4_fc, q4_driver=q4.driver,
+                    now_actual=last.sales, now_end=last.end, missing=missing, now_months=ms, vintage=VINTAGE,
+                    now_known={m: vint[m] for m in ms if m in vint}, now_filled={m: filled_v[m] for m in missing},
+                    now_today=A.drift(hd[:-1], now_today), today_missing=[m for m in ms if m not in store], q4=q4_fc, q4_driver=q4.driver,
                     q4_ly=F[fy25[-1]]["sales"], sd2=sd2, errs2=errs2, implied=implied, threshold=threshold,
                     prob=A.prob_above(q4_fc, threshold, sd2), sales25=sales25, q123=q123, avail=avail,
                     share=100 * sales25 / sum(v for m, v in store.items() if "2025-02" <= m <= "2026-01"))
@@ -118,7 +129,8 @@ def results() -> dict:
 
     # the jobs
     jobs = {r["occ"]: r for r in read("bls_analysts") if int(float(r["year"])) == 2025}
-    R["jobs"] = {k: dict(name=v["name"], employment=float(v["employment"]), median=float(v["median_wage"]))
+    R["jobs"] = {k: dict(name=v["name"], employment=float(v["employment"]), median=float(v["median_wage"]),
+                        p90=float(v["pct90_wage"]) if v["pct90_wage"] else None)
                  for k, v in jobs.items()}
 
     # the company model
@@ -160,8 +172,15 @@ def results() -> dict:
                         due=dict(sorted(due.items())), n_theirs=len(theirs),
                         scored_theirs=sum(1 for c in theirs if c.outcome), first_due=min(c.due for c in ours if c.due))
 
+    # the Register: this part's rows and the series' total
+    R["register"] = dict(part=len(register_rows(62)), total=len(register_rows()),
+                         parts=len({p for r in register_rows() for p in (r.parts or ())}))
+
     # Called it?
-    R["called"] = dict(threshold=threshold, forecast=q4_fc, prob=R["run"]["prob"], ly=R["run"]["q4_ly"])
+    recent = [m for m in sorted(store)][-2:]
+    ly_ = [f"{int(m[:4]) - 1}{m[4:]}" for m in recent]
+    R["called"] = dict(threshold=threshold, forecast=q4_fc, prob=R["run"]["prob"], ly=R["run"]["q4_ly"], sd=sd2,
+                       recent=recent, store_growth=100 * (sum(store[m] for m in recent) / sum(store[m] for m in ly_) - 1))
     return R
 
 
