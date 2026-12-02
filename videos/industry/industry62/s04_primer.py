@@ -38,9 +38,20 @@ class Primer(VoiceoverScene):
              base=[tag], steps=[rep] + list(g))
 
     def checklist(self):
-        col1 = VGroup(*[tx(f"{i + 1}. {t}", 17, WHITE) for i, t in enumerate(CHECKLIST[:8])]).arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        col2 = VGroup(*[tx(f"{i + 9}. {t}", 17, WHITE) for i, t in enumerate(CHECKLIST[8:])]).arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        cols = VGroup(col1, col2).arrange(RIGHT, buff=1.4, aligned_edge=UP).move_to([0, -0.2, 0])
+        def tile(i, k, col):
+            box = RoundedRectangle(corner_radius=0.08, width=4.0, height=0.62, stroke_width=0, fill_color="#161B24", fill_opacity=1)
+            badge = Circle(radius=0.17, stroke_width=0, fill_color=col, fill_opacity=1)
+            num = tx(str(i), 12, "#0E1117", bold=True).move_to(badge)
+            lab = tx(k, 15, WHITE)
+            if lab.width > 3.35:
+                lab.scale_to_fit_width(3.35)
+            VGroup(badge, num).move_to(box.get_left() + RIGHT * 0.3)
+            lab.next_to(badge, RIGHT, buff=0.15)
+            return VGroup(box, badge, num, lab)
+        tiles = VGroup(*[tile(i + 1, t, NEW if i < 8 else CORE) for i, t in enumerate(CHECKLIST)])
+        tiles.arrange_in_grid(rows=5, cols=3, buff=(0.14, 0.14), flow_order="dr").move_to([0, -0.25, 0])
+        col1 = VGroup(*tiles[:8])
+        col2 = VGroup(*tiles[8:])
         hd = tx("This series' coverage checklist: what every part covers", 21, NEW, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("this series' standard (SYLLABUS 1.1), modelled on the industry primer", size=12)
         beat(self,
