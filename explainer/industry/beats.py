@@ -186,6 +186,51 @@ def _list_cards(steps) -> list:
     return out
 
 
+def _text_only(m) -> bool:
+    return is_text(m) or (bool(m.submobjects) and all(_text_only(x) for x in m.submobjects))
+
+
+def _is_share(num: str, cap: str) -> bool:
+    p = parse_num(num)
+    c = " " + cap.lower()
+    return (p is not None and p[1] == "%" and not p[2] and 0 < p[0] <= 100 and any(w in c for w in _SHARE_WORDS)
+            and not any(w in c for w in _NOT_SHARE))
+
+
+def _expand_cards(base, steps, floor: float = -2.95):
+    """A beat that is nothing but a row of number tiles gets, in the empty space beneath them, what the numbers can
+    honestly show: a share as a hundred squares with that many lit; money in one unit as columns in proportion.
+    Anything else is left as it is."""
+    mobs = [m for s in steps for m in _mobs(s)]
+    cards = [m for m in mobs if getattr(m, "is_stat", False)]
+    if not cards or len(cards) != len(mobs) or not all(_text_only(b) for b in base):
+        return
+    if any(getattr(c, "expanded", False) for c in cards):
+        return
+    low = min(c[2][0].get_bottom()[1] for c in cards)
+    room = low - 0.3 - floor
+    if room < 1.3:
+        return
+    ps = [parse_num(c.num_text) for c in cards]
+    if len(cards) >= 2 and all(p is not None for p in ps) and len({p[1] for p in ps}) == 1 and ps[0][1][:1] in "$\u20ac\u00a3" \
+            and ps[0][1] and min(p[0] for p in ps) >= 0 and not any(p[2] for p in ps):
+        _columns(cards, [(c.num_text, c.cap_text, c.col) for c in cards], floor)
+    else:
+        for c, p in zip(cards, ps):
+            if p is None or not _is_share(c.num_text, c.cap_text):
+                continue
+            w = c[2][0].width
+            cell = min((w - 0.3) / 10, min(room, 2.6) / 10)
+            if cell < 0.09:
+                continue
+            pg = pictogram(p[0], total=100, cols=10, cell=cell, color=c.col)
+            pg.move_to([c[2][0].get_center()[0], low - 0.3 - pg.height / 2, 0])
+            lab = tx(f"{p[0]:g} in every 100", 12, GREY_B).next_to(pg, DOWN, buff=0.08)
+            c[2].add(VGroup(pg, lab))
+    for c in cards:
+        c.expanded = True
+
+
 def _is_stamp(m) -> bool:
     """Sources, estimate tags and corner labels stay put while the rest of the frame drifts."""
     c = m.get_center()
@@ -222,6 +267,7 @@ def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_tim
     (``.backdrop``) come up with the base."""
     marks = "abcdefghijklmnop"
     base = [b for b in (base if isinstance(base, (list, tuple)) else [base]) if b is not None]
+    _expand_cards(base, steps)
     pending = [m for s in steps for m in _mobs(s)]
     extras = _backdrops(base + pending) + _list_cards(list(steps))
     state = {}
@@ -392,9 +438,14 @@ def dumbbell(items, x, center=(1.0, -0.4), width: float = 8.6, height: float = 5
     return g
 
 
-def stat_cards(items, y: float = 0.4, size: float = 40, span: float = 12.0) -> VGroup:
+def stat_cards(items, y: float = 0.4, size: float = 40, span: float = 12.0, columns: bool = False,
+               floor: float = -2.75) -> VGroup:
     """A row of big numbers with captions, (number_text, caption, colour), each on a tile with an accent bar in its
-    colour.  Each card is VGroup(number, caption, tile); the number pops when :func:`beat` reveals it."""
+    colour.  Each card is VGroup(number, caption, tile); the number pops when :func:`beat` reveals it.
+
+    ``columns=True``, for figures of one kind and unit (three companies' revenue, a price then and now): under each tile
+    a column in proportion to its figure rises from a shared floor at ``floor``, so the row reads as a column chart
+    with the tiles as its heads.  Figures that cannot be read, or that differ in unit, leave the columns out."""
     n = len(items)
     out = VGroup()
     cards = []
@@ -422,8 +473,31 @@ def stat_cards(items, y: float = 0.4, size: float = 40, span: float = 12.0) -> V
         tg = VGroup(tile, bar, *([glyph] if glyph is not None else [])).set_z_index(-1)
         card.add(tg)
         card.is_stat = True
+        card.num_text, card.cap_text, card.col = num, cap, col
         out.add(card)
+    if columns:
+        _columns(out, items, floor)
     return out
+
+
+def _columns(cards, items, floor):
+    ps = [parse_num(num) for num, _, _ in items]
+    if any(p is None for p in ps) or len({p[1] for p in ps}) != 1 or min(p[0] for p in ps) < 0:
+        return
+    top_y = min(c[2][0].get_bottom()[1] for c in cards) - 0.25
+    room = top_y - floor
+    if room < 0.9:
+        return
+    vmax = max(p[0] for p in ps) or 1.0
+    for c, p, (_, _, col) in zip(cards, ps, items):
+        h = max(room * p[0] / vmax, 0.04)
+        w = min(c[2][0].width * 0.55, 1.6)
+        colm = Rectangle(width=w, height=h, stroke_width=0, fill_color=col, fill_opacity=0.85)
+        colm.move_to([c[2][0].get_center()[0], floor + h / 2, 0])
+        trk = Rectangle(width=w, height=room, stroke_width=0, fill_color=TRACK, fill_opacity=1)
+        trk.move_to([c[2][0].get_center()[0], floor + room / 2, 0])
+        g = VGroup(trk, colm).set_z_index(-1)
+        c[2].add(g)
 
 
 _SHARE_WORDS = ("share", " of ", "rate", "of all", "per cent of")
