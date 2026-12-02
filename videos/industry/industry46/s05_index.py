@@ -46,6 +46,9 @@ class Index(VoiceoverScene):
         for row in d.rows:
             row[2].set_color(IN)
             row[3].set_color(IN)
+        for row, ic in zip(d.rows, (draw.fund_jar(0.5, color=ACTIVE), draw.basket(0.8, color=INDEX), draw.basket(0.8, color=FEE))):
+            ic.scale_to_fit_height(0.55).move_to([-6.3, row.get_y(), 0])
+            row.add(ic)
         vals = VGroup(*[tx(t, 15, c, bold=True).next_to(d.ax.c2p(b, len(d.rows) - 0.5 - i), UP, buff=0.12) for i, (t, b, c) in enumerate([
             (f"{er['active'][2000]:.2f}% to {er['active'][2024]:.2f}%", er["active"][2024], ACTIVE),
             (f"{er['index'][2000]:.2f}% to {er['index'][2024]:.2f}%", er["index"][2024] + 0.12, INDEX),
