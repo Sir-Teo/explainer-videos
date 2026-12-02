@@ -99,7 +99,10 @@ def measure(mobjects) -> dict:
             return
         if m.get_center()[1] < BOTTOM and m.height < 0.4:
             return
-        filled = hasattr(m, "get_fill_opacity") and m.get_fill_opacity() > 0.05
+        try:
+            filled = m.get_fill_opacity() > 0.05
+        except AttributeError:  # a ValueTracker or other point-holding helper, not drawn
+            return
         if filled:
             graphic.update(_cells(m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1]))
         else:
