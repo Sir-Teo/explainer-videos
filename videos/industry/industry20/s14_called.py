@@ -25,6 +25,18 @@ class Called(VoiceoverScene):
         l26b = tx("October 2026: raised to $91-92bn", 14, GOOD, bold=True).next_to(r26b, UP, buff=0.12)
         nm = VGroup(tx("2025", 20, WHITE, bold=True).next_to(ax.c2p(50, y25), LEFT, buff=0.3),
                     tx("2026", 20, WHITE, bold=True).next_to(ax.c2p(50, y26), LEFT, buff=0.3))
+        # what drove the boom: tirzepatide, by year, against the same scale of dollars
+        H = R["hook"]
+        tz = {int(y): v for y, v in H["tirz"].items()}
+        vial = draw.vial(0.7, GOOD).move_to([-5.6, -2.3, 0])
+        tbars = VGroup()
+        for i, (y, v) in enumerate(sorted(tz.items())):
+            b_ = Rectangle(width=v * 0.12, height=0.3, stroke_width=0, fill_color=GOOD, fill_opacity=0.6 + 0.3 * i)
+            b_.move_to([-4.9, -2.05 - 0.42 * i, 0], aligned_edge=LEFT)
+            b_.grow = LEFT
+            tbars.add(VGroup(b_, tx(f"{y}: ${v:.1f}bn", 13, GOOD, bold=True).next_to(b_, RIGHT, buff=0.1)))
+        tl = tx(f"tirzepatide (Mounjaro, Zepbound): {H['lly_share']}% of Lilly's 2025 revenue", 14, GREY_A).next_to(tbars, UP, buff=0.12).align_to(tbars, LEFT)
+        boom = VGroup(vial, tl, tbars)
         src = source("Eli Lilly and Company, Forms 8-K of 6 February 2025, 4 February 2026 and 29 October 2026; Form 10-K 2025",
                      size=12)
         beat(self,
@@ -35,7 +47,7 @@ class Called(VoiceoverScene):
              "to ninety-one to ninety-two billion. In a boom, even the company inside it keeps underestimating. A company "
              "sets its own forecast, and beating one reads better than missing it, so the numbers it publishes tend to "
              "lean low.",
-             base=[pa, nm, src], steps=[[r25, l25], a25, [r26, l26], [r26b, l26b]])
+             base=[pa, nm, src], steps=[[r25, l25], a25, [r26, l26], [r26b, l26b, boom]])
 
     def ours(self):
         C = R["called"]

@@ -54,12 +54,27 @@ class Few(VoiceoverScene):
     def dates(self):
         H = R["hook"]
         pa = viz.plot_axes([2010, 2032], [0, 1], x_length=11.0, y_length=1.2, xticks=[2011, 2016, 2021, 2026, 2031],
-                           xfmt=lambda v: f"{int(v)}", grid=False, size=14).move_to([0, 0.6, 0])
+                           xfmt=lambda v: f"{int(v)}", grid=False, size=14).move_to([0, 1.75, 0])
         ax = pa.ax
         m1 = marker(ax, 2011, 0.5, "Lipitor, US, 2011", GENERIC, side=UP)
         m2 = marker(ax, H["key_us"], 0.5, f"Keytruda, US, {H['key_us']}", BRAND, side=UP)
         now = marker(ax, 2026.9, 0.5, "today", PRICE, side=DOWN)
-        q = tx("The way out is the pipeline: new drugs, bought or invented, before the date.", 19, WHITE, bold=True).move_to([0, -1.6, 0])
+        # what rides on the date: each drug's sales, in proportion
+        base_y, k = -1.55, 2.3 / (H["keytruda"] / 1e3)
+        def bar(year, v_bn, col, lab):
+            h = v_bn * k
+            r_ = Rectangle(width=0.36, height=h, stroke_width=0, fill_color=col, fill_opacity=0.9)
+            r_.move_to([ax.c2p(year, 0)[0], base_y + h / 2, 0])
+            r_.grow = DOWN
+            return VGroup(r_, tx(lab, 12, col, bold=True).next_to(r_, UP, buff=0.05))
+        lip = VGroup(*[bar(int(y), v / 1e3, GENERIC, f"${v / 1e3:.1f}bn") for y, v in sorted(H["lipitor"].items(), key=lambda t: int(t[0]))])
+        lipl = tx(f"Lipitor's sales: {100 * H['lip_fall']:.0f}% in a year", 13, GENERIC).next_to(lip, UP, buff=0.3).align_to(lip, LEFT)
+        key = bar(2025, H["keytruda"] / 1e3, BRAND, f"${H['keytruda'] / 1e3:.1f}bn")
+        keyl = tx(f"Keytruda, 2025: {H['key_share']}% of Merck's sales", 13, BRAND).next_to(key, RIGHT, buff=0.15).align_to(key, DOWN)
+        floor_ = Line([-5.6, base_y, 0], [5.6, base_y, 0], stroke_color=GREY_B, stroke_width=1.2)
+        m1 = VGroup(m1, lip, lipl)
+        m2 = VGroup(m2, key, keyl)
+        q = tx("The way out is the pipeline: new drugs, bought or invented, before the date.", 19, WHITE, bold=True).move_to([0, -2.45, 0])
         src = source("Pfizer Inc., Form 10-K 2012; Merck & Co., Inc., Form 10-K 2025", size=12)
         beat(self,
              "Put the dates on one line. <bookmark mark='a'/> Lipitor's American exclusivity ended in 2011. "
@@ -67,4 +82,4 @@ class Few(VoiceoverScene):
              "year from now. <bookmark mark='d'/> A company in this position spends the years before the date building "
              f"or buying the drugs that will replace it. One way is to buy them: in January 2026 Merck acquired Cidara, a "
              f"biotech company with an experimental drug, for about {H['cidara']:.1f} billion dollars.",
-             base=[pa, src], steps=[m1, m2, now, q])
+             base=[pa, src, floor_], steps=[m1, m2, now, q])

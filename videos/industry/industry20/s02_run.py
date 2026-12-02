@@ -34,8 +34,18 @@ class Run(VoiceoverScene):
                      tx(f"peak sales ${U['peak_big'] / 1e3:.0f}bn a year", 15, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06).move_to([-1.2, 1.7, 0])
         small = VGroup(tx(f"a small market ({100 * (1 - U['p_big']):.0f}% chance)", 17, BAD, bold=True),
                        tx(f"peak sales ${U['peak_small'] / 1e3:.2f}bn a year", 15, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06).move_to([-1.2, -1.5, 0])
-        a1 = Arrow(root.get_right(), big.get_left(), buff=0.15, stroke_width=3, color=GOOD)
-        a2 = Arrow(root.get_right(), small.get_left(), buff=0.15, stroke_width=3, color=BAD)
+        big.move_to([-1.75, 1.7, 0], aligned_edge=LEFT)
+        small.move_to([-1.75, -1.5, 0], aligned_edge=LEFT)
+        # each market as a bubble, its area in proportion to peak sales; the odds as a hundred squares under the flask
+        rb = 0.62
+        bb = Circle(radius=rb, stroke_width=0, fill_color=GOOD, fill_opacity=0.85).move_to([-2.65, 1.7, 0])
+        sb = Circle(radius=rb * (U["peak_small"] / U["peak_big"]) ** 0.5, stroke_width=0, fill_color=BAD,
+                    fill_opacity=0.85).move_to([-2.65, -1.5, 0])
+        odds = pictogram(round(100 * U["p_big"]), total=100, cols=10, cell=0.11, color=GOOD, empty=BAD).next_to(root, DOWN, buff=0.3)
+        a1 = Arrow(root.get_right(), bb.get_left(), buff=0.1, stroke_width=3, color=GOOD)
+        a2 = Arrow(root.get_right(), sb.get_left(), buff=0.1, stroke_width=3, color=BAD)
+        big = VGroup(bb, big)
+        small = VGroup(sb, small)
         p3 = VGroup(tx(f"then Phase III: ${U['p3']:.0f}m,", 16, WHITE), tx(f"{100 * U['q3']:.0f}% pass, then the FDA {100 * U['q4']:.0f}%", 16, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.06).move_to([3.6, 0.1, 0])
         vb = tx(f"worth going on: +${U['big']:,.0f}m", 18, GOOD, bold=True).next_to(big, RIGHT, buff=0.5)
         vs = tx(f"worth going on: -${-U['small']:,.0f}m", 18, BAD, bold=True).next_to(small, RIGHT, buff=0.5)
@@ -49,7 +59,7 @@ class Run(VoiceoverScene):
              "the time. <bookmark mark='d'/> If the market is big, going on is worth about "
              f"{U['big'] / 1e3:.1f} billion dollars today. <bookmark mark='e'/> If it is small, going on loses "
              f"{-U['small']:.0f} million.",
-             base=[root, tag], steps=[[a1, big], [a2, small], p3, vb, vs])
+             base=[root, tag, odds], steps=[[a1, big], [a2, small], p3, vb, vs])
 
     def answer(self):
         U = R["run"]
