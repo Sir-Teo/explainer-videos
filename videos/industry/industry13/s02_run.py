@@ -124,16 +124,27 @@ class Run(VoiceoverScene):
 
     def real(self):
         G = R["run"]
-        quote = VGroup(tx(f"Vistra, a Texas power company: Winter Storm Uri cost ${G['vst']:.1f} billion", 22, WHITE, bold=True),
-                       tx("of pre-tax earnings in 2021, driven by", 18, GREY_A),
-                       tx("'the need to procure power in ERCOT at market prices at or near the price cap", 18, PRICE),
-                       tx("due to lower output from our natural gas-fueled power plants", 18, PRICE),
-                       tx("driven by natural gas deliverability issues'", 18, PRICE)).arrange(DOWN, buff=0.1)
-        quote.move_to([0, 0.4, 0])
-        plant = draw.gas_plant(1.2).next_to(quote, DOWN, buff=0.5)
+        T = R["texas"]
+        quote = VGroup(tx(f"Vistra, a Texas power company: Winter Storm Uri cost ${G['vst']:.1f} billion", 20, WHITE, bold=True),
+                       tx("of pre-tax earnings in 2021, driven by", 17, GREY_A),
+                       tx("'the need to procure power in ERCOT at market prices at or near the price cap", 17, PRICE),
+                       tx("due to lower output from our natural gas-fueled power plants", 17, PRICE),
+                       tx("driven by natural gas deliverability issues'", 17, PRICE)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        quote.scale_to_fit_width(min(quote.width, 8.2)).move_to([-2.2, 1.0, 0])
+        plant = draw.gas_plant(1.4).move_to([-2.2, -1.7, 0])
         ice = VGroup(*[Line(UP * 0.18, DOWN * 0.18, stroke_color=WIND, stroke_width=3).rotate(a).move_to(plant.get_top() + RIGHT * (0.4 * k - 0.6))
                        for k in range(4) for a in (0, PI / 3, -PI / 3)])
-        src = source("Vistra Corp., Form 10-K 2021", size=13)
+        # the price it had to pay, to scale: the cap against a normal year's average
+        base, H = -2.6, 4.4
+        cap = Rectangle(width=0.7, height=H, stroke_width=0, fill_color=BAD, fill_opacity=0.9).move_to([4.2, base + H / 2, 0])
+        cap.grow = DOWN
+        avg_h = max(H * T["price20"] / T["voll"], 0.02)
+        avg = Rectangle(width=0.7, height=avg_h, stroke_width=0, fill_color=GOOD, fill_opacity=0.9).move_to([5.6, base + avg_h / 2, 0])
+        cl = VGroup(tx(f"${T['voll']:,.0f}", 18, BAD, bold=True), tx("the cap, a MWh", 13, GREY_A)).arrange(DOWN, buff=0.04).next_to(cap, UP, buff=0.08)
+        al = VGroup(tx(f"${T['price20']:.0f}", 18, GOOD, bold=True), tx("2020's average", 13, GREY_A)).arrange(DOWN, buff=0.04).next_to(avg, UP, buff=0.08)
+        axis = Line([3.6, base, 0], [6.2, base, 0], stroke_color=GREY_B, stroke_width=1.5)
+        ratio = tx(f"{T['voll'] / T['price20']:.0f} times", 20, WHITE, bold=True).move_to([5.6, 0.3, 0])
+        src = source("Vistra Corp., Form 10-K 2021; Potomac Economics, 2021 State of the Market Report for ERCOT", size=13)
         with self.voiceover(
             "That is not a thought experiment. In February 2021 a storm called Uri froze Texas. <bookmark mark='a'/> "
             f"Vistra, a Texas company that owns power plants and sells electricity to homes, lost about {G['vst']:.1f} billion dollars of pre-tax "
@@ -141,10 +152,12 @@ class Run(VoiceoverScene):
             "not get enough gas. <bookmark mark='b'/> Electricity punishes promises. A power company sells something "
             "it has to deliver at the very second it is used, and on the worst day of the year it may not be able to."
         ) as vo:
-            self.play(FadeIn(src), FadeIn(plant), FadeIn(quote[0]))
+            self.play(FadeIn(src), FadeIn(plant), FadeIn(quote[0]), Create(axis))
             vo.wait_until("a")
-            self.play(FadeIn(quote[1]), Indicate(quote[0], color=PRICE), run_time=1.0)
-            self.play(FadeIn(quote[2:]), run_time=1.2)
+            self.play(FadeIn(quote[1]), Indicate(quote[0], color=PRICE), GrowFromEdge(avg, DOWN), FadeIn(al), run_time=1.0)
+            self.play(FadeIn(quote[2:]), GrowFromEdge(cap, DOWN), FadeIn(cl), run_time=1.6)
+            self.play(FadeIn(ratio, scale=1.2))
             vo.wait_until("b")
             self.play(LaggedStart(*[Create(i_) for i_ in ice], lag_ratio=0.05), run_time=1.5)
         self.clear_scene()
+

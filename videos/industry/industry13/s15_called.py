@@ -54,19 +54,39 @@ class Called(VoiceoverScene):
         C = R["called"]
         D = R["demand"]
         g = D["growth"]
-        rows = VGroup(*[tx(f"{y}: {g[y]:+.1f}%", 18, GOOD if g[y] >= 0 else BAD, bold=True) for y in (2022, 2023, 2024, 2025)],
-                      tx(f"{D['ytd_year']}, January-August: {D['ytd']:+.1f}%", 18, GOOD, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        rows.move_to([-4.2, 0.6, 0])
-        rl = tx("US electricity sales, change on the year before", 14, GREY_B).next_to(rows, UP, buff=0.25)
+        yrs = [2021, 2022, 2023, 2024, 2025]
+        vals = [(str(y), g[y]) for y in yrs] + [(f"{D['ytd_year']}*", D["ytd"])]
+        zero, u, w, x0 = -0.6, 0.55, 0.55, -6.1
+        bars = VGroup()
+        for k, (lab, v) in enumerate(vals):
+            h = max(abs(v) * u, 0.03)
+            col = GOOD if v >= 0 else BAD
+            r_ = Rectangle(width=w, height=h, stroke_width=0, fill_color=col, fill_opacity=0.9)
+            r_.move_to([x0 + k * 0.8, zero + (h / 2 if v >= 0 else -h / 2), 0])
+            r_.grow = DOWN if v >= 0 else UP
+            vt = tx(f"{v:+.1f}%", 13, col, bold=True).next_to(r_, UP if v >= 0 else DOWN, buff=0.06)
+            yt = tx(lab, 12, GREY_B).move_to([r_.get_x(), zero - 1.25, 0])
+            bars.add(VGroup(r_, vt, yt))
+        x27 = x0 + len(vals) * 0.8
+        ghost = Rectangle(width=w, height=1.5 * u, stroke_color=PRICE, stroke_width=2, fill_opacity=0).move_to([x27, zero + 0.75 * u, 0])
+        q = tx("?", 22, PRICE, bold=True).move_to(ghost)
+        yt27 = tx("2027", 12, PRICE, bold=True).move_to([x27, zero - 1.25, 0])
+        axis = Line([x0 - 0.45, zero, 0], [x27 + 0.45, zero, 0], stroke_color=GREY_B, stroke_width=1.5)
+        line = DashedLine([x0 - 0.45, zero + 1.5 * u, 0], [x27 + 0.45, zero + 1.5 * u, 0], stroke_color=PRICE, stroke_width=2,
+                          dash_length=0.08)
+        ll = VGroup(tx("our line", 12, PRICE, bold=True), tx("+1.5%", 12, PRICE, bold=True)).arrange(DOWN, buff=0.03)
+        ll.next_to([x0 + 2 * 0.8, zero + 1.5 * u, 0], DOWN, buff=0.1)  # in the 2023 column, which fell
+        rl = tx("US electricity sales, change on the year before", 14, GREY_B).move_to([(x0 + x27) / 2, 2.2, 0])
+        foot = tx(f"* {D['ytd_year']}: January-August against the same months of {D['ytd_year'] - 1}", 11, GREY_B).move_to([0, zero - 1.6, 0]).align_to(axis, LEFT)
         card_ = VGroup(tx("Our call", 28, PRICE, bold=True),
                        tx("America's retail sales of electricity", 17, WHITE),
                        tx("in 2027 will be more than 1.5% above 2026's.", 17, WHITE, bold=True),
                        tx(f"Probability: {100 * C['prob']:.0f}%", 26, PRICE, bold=True),
-                       tx("Checked against the EIA's figures in early 2028", 14, GREY_A)).arrange(DOWN, buff=0.12).move_to([3.0, 1.0, 0])
+                       tx("Checked against the EIA's figures in early 2028", 14, GREY_A)).arrange(DOWN, buff=0.12).move_to([3.3, 1.0, 0])
         why = VGroup(tx("For: 2024, 2025 and 2026 so far grew about 2%; data centres", 14, GOOD),
                      tx("projected at 325-580 TWh by 2028; utilities building", 14, GOOD),
                      tx("Against: a mild year, a slowdown, efficiency,", 14, BAD),
-                     tx("and delays in connecting the new load", 14, BAD)).arrange(DOWN, aligned_edge=LEFT, buff=0.05).move_to([3.0, -1.8, 0])
+                     tx("and delays in connecting the new load", 14, BAD)).arrange(DOWN, aligned_edge=LEFT, buff=0.05).move_to([3.3, -1.8, 0])
         src = source("EIA, Monthly Energy Review, Table 7.6; DOE on LBNL's data center report (2024)", size=13)
         with self.voiceover(
             "Now our own forecast, written down so you can check it. <bookmark mark='a'/> American electricity sales grew "
@@ -77,11 +97,13 @@ class Called(VoiceoverScene):
             f"<bookmark mark='c'/> We give it {100 * C['prob']:.0f} per cent, and we will check it against the government's "
             "figures in early 2028, right or wrong."
         ) as vo:
-            self.play(FadeIn(src), FadeIn(rl), FadeIn(card_[0]))
+            self.play(FadeIn(src), FadeIn(rl), FadeIn(card_[0]), Create(axis))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.1) for r_ in rows], lag_ratio=0.2), run_time=1.5)
+            self.play(LaggedStart(*[AnimationGroup(GrowFromEdge(b[0], b[0].grow), FadeIn(b[1:])) for b in bars], lag_ratio=0.2),
+                      FadeIn(foot), run_time=1.5)
             vo.wait_until("b")
-            self.play(FadeIn(card_[1:3]), FadeIn(why))
+            self.play(Create(line), FadeIn(ll), Create(ghost), FadeIn(q), FadeIn(yt27), FadeIn(card_[1:3]), FadeIn(why))
             vo.wait_until("c")
             self.play(FadeIn(card_[3:], scale=1.1))
         self.clear_scene()
+
