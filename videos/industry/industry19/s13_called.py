@@ -20,13 +20,34 @@ class Called(VoiceoverScene):
                    tx("'sales and revenues growth in the mid-to-high teens'", 19, MACHINE, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to([0, 0.0, 0])
         b.align_to(a, LEFT)
         c = tx("Eight months, and the company's own forecast of its year more than doubled.", 19, PRICE, bold=True).move_to([0, -1.8, 0])
+        # each forecast as a range of growth, on one scale: '5 to 7, top end', then 'mid-to-high teens' (read as 14-19)
+        for g_ in (a, b):
+            g_.scale_to_fit_width(min(g_.width, 6.6))
+        a.move_to([-6.6, 1.6, 0], aligned_edge=LEFT)
+        b.move_to([-6.6, 0.0, 0], aligned_edge=LEFT)
+        x0, L = 1.0, 5.4
+        xv = lambda v: x0 + L * v / 20  # noqa: E731
+        axis = Line([x0, -0.75, 0], [x0 + L, -0.75, 0], stroke_color=GREY_B, stroke_width=1.5)
+        ticks = VGroup(*[tx(f"{v}%", 12, GREY_B).move_to([xv(v), -1.0, 0]) for v in (0, 5, 10, 15, 20)])
+        def band(lo_, hi_, y, col):
+            r_ = Rectangle(width=xv(hi_) - xv(lo_), height=0.4, stroke_color=col, stroke_width=2, fill_color=col, fill_opacity=0.35)
+            r_.move_to([(xv(lo_) + xv(hi_)) / 2, y, 0])
+            r_.grow = LEFT
+            return r_
+        ra = VGroup(band(5, 7, 1.45, GREY_A), Dot([xv(7), 1.45, 0], radius=0.09, color=WHITE),
+                    tx("5-7%, top end", 13, GREY_A).move_to([xv(6), 1.95, 0]))
+        rb = VGroup(band(14, 19, -0.15, MACHINE), tx("mid-to-high teens", 13, MACHINE, bold=True).move_to([xv(16.5), 0.35, 0]))
+        sc = tx("sales growth expected for 2026", 12, GREY_B).next_to(axis, DOWN, buff=0.4).align_to(axis, LEFT)
+        arr = Arrow([xv(7.3), 1.3, 0], [xv(13.7), 0.0, 0], buff=0.05, stroke_width=3, color=PRICE, max_tip_length_to_length_ratio=0.12)
+        a = VGroup(a, ra)
+        b = VGroup(b, rb, arr)
         src = source("Caterpillar Inc., Form 10-K 2025 and Form 10-Q for the third quarter of 2026", size=12)
         beat(self,
              "Companies forecast themselves too. <bookmark mark='a'/> In February 2026 Caterpillar expected its sales "
              f"to grow around {B['outlook']} per cent that year. <bookmark mark='b'/> By October it expected growth in the "
              "mid-to-high teens. <bookmark mark='c'/> A backlog tells a maker a great deal about the coming year, and "
              "still the year surprised it. Forecasting machine demand is hard even from inside the factory.",
-             base=[src], steps=[a, b, c])
+             base=[src, axis, ticks, sc], steps=[a, b, c])
 
     def ifr(self):
         C = R["called"]
