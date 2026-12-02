@@ -256,8 +256,8 @@ from explainer.voiceover import VoiceoverScene as _VoiceoverScene  # noqa: E402
 
 class IndustryScene(_VoiceoverScene):
     """Every *Industry, Built* scene.  It films through a moving camera so that narration is never spoken over a frozen
-    frame: a wait of more than a moment becomes a slow push-in (the camera closes in by a few per cent over a beat,
-    the documentary's slow zoom), which leaves every object where the scene put it, so hand-placed arrows and labels stay
+    frame: a wait of more than a moment becomes a slow push-in (the camera closes in by a few per cent, the
+    documentary's slow zoom, and on a long beat eases back out and in again), which leaves every object where the scene put it, so hand-placed arrows and labels stay
     aligned.  Between beats the frame slides away to the left, and the camera returns to its place."""
 
     DRIFT_RATE = 0.0035      # share of the frame closed in per second of narration
@@ -268,6 +268,7 @@ class IndustryScene(_VoiceoverScene):
         kw.setdefault("camera_class", MovingCamera)
         super().__init__(**kw)
         self._drift = 0.0
+        self._dir = 1
 
     def _frame(self):
         return getattr(self.camera, "frame", None)
@@ -275,12 +276,18 @@ class IndustryScene(_VoiceoverScene):
     def wait(self, duration: float = 1.0, stop_condition=None, frozen_frame=None):
         from manim import rate_functions
         fr = self._frame()
-        left = self.DRIFT_MAX - self._drift
-        if fr is not None and duration >= 0.7 and left > 0.002 and stop_condition is None and \
-                any(m is not fr for m in self.mobjects):
+        if fr is not None and duration >= 0.7 and stop_condition is None and any(m is not fr for m in self.mobjects):
+            # the camera breathes: in to DRIFT_MAX, then slowly back out to where it started, and in again, so a long
+            # beat never comes to rest on a frozen frame
+            if self._dir > 0 and self.DRIFT_MAX - self._drift <= 0.002:
+                self._dir = -1
+            elif self._dir < 0 and self._drift <= 0.002:
+                self._dir = 1
+            left = self.DRIFT_MAX - self._drift if self._dir > 0 else self._drift
             f = min(self.DRIFT_RATE * duration, left)
-            self._drift += f
-            self.play(fr.animate(rate_func=rate_functions.linear).scale(1 - f), run_time=duration)
+            self._drift += self._dir * f
+            k = 1 - f if self._dir > 0 else 1 / (1 - f)
+            self.play(fr.animate(rate_func=rate_functions.linear).scale(k), run_time=duration)
             if fr in self.mobjects:
                 self.mobjects.remove(fr)
             return
@@ -291,7 +298,8 @@ class IndustryScene(_VoiceoverScene):
         if fr is not None and fr in self.mobjects:
             self.mobjects.remove(fr)
         super().clear_scene(*keep, extra=extra, run_time=run_time, shift=LEFT * 0.6 if shift is None else shift)
-        if fr is not None and self._drift:
+        if fr is not None:
             from manim import config
             fr.set(width=config.frame_width).move_to(ORIGIN)
             self._drift = 0.0
+        self._dir = 1

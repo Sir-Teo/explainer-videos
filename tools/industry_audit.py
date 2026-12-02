@@ -9,8 +9,9 @@ mobjects are measured on a 32 x 18 grid, leaving out the bottom strip where sour
 
 * ``fill``: share of the grid's cells that something occupies (text, a drawing, a chart);
 * ``graphic``: share of the occupied cells held by something other than text;
-* ``motion``: share of the beat's time in which something on screen moves (animations, not waits);
-* ``words``: words of narration over the beat, and ``still``: seconds of narration spoken over a still frame;
+* ``motion``: share of the beat's time in which something on screen moves (animations, not waits, not the camera);
+* ``camera``: seconds in which only the camera moves (the slow push-in of ``IndustryScene.wait``);
+* ``words``: words of narration over the beat, and ``still``: seconds in which nothing moves at all;
 * ``reveals``: the animations used, by kind, and ``fade_only``: whether every reveal was a plain fade.
 
 Results are cached in ``renders/audit/<part>/<Scene>.json``; ``report`` writes ``renders/audit/REPORT.md`` with a
@@ -128,7 +129,7 @@ def run_scene(module: str, cls: str, out: Path, slot: str = "0") -> None:
     config.media_dir = str(OUT / f"media{slot}")
     Scene = getattr(importlib.import_module(module), cls)
     beats: list[dict] = []
-    cur = dict(words=0, still=0.0, moving=0.0, start=0.0, reveals={}, said=[])
+    cur = dict(words=0, still=0.0, moving=0.0, camera=0.0, start=0.0, reveals={}, said=[])
 
     def caller():
         found = "?"
@@ -156,10 +157,14 @@ def run_scene(module: str, cls: str, out: Path, slot: str = "0") -> None:
                 names.append(n)
                 if n in ("AnimationGroup", "LaggedStart", "Succession"):
                     names.extend(type(x).__name__ for x in getattr(a, "animations", []))
+            frame = getattr(self.camera, "frame", None)
+            camera_only = frame is not None and all(getattr(a, "mobject", None) is frame for a in anims)
             r = super().play(*anims, **kw)
             dt = self.renderer.time - t0
             if names and all(n == "Wait" for n in names):
                 cur["still"] += dt
+            elif camera_only:  # the camera's slow push-in: the frame moves, nothing in it does
+                cur["camera"] += dt
             else:
                 cur["moving"] += dt
                 for n in names:
@@ -173,10 +178,11 @@ def run_scene(module: str, cls: str, out: Path, slot: str = "0") -> None:
             fades = sum(v for n, v in rev.items() if n in ("FadeIn", "FadeOut"))
             moving = sum(v for n, v in rev.items() if n in MOVING)
             beats.append(dict(where=caller(), words=cur["words"], seconds=round(total, 2),
-                              motion=round(cur["moving"] / total, 3), still=round(cur["still"], 2), reveals=rev,
+                              motion=round(cur["moving"] / total, 3), still=round(cur["still"], 2),
+                              camera=round(cur["camera"], 2), reveals=rev,
                               fade_only=moving == 0 and fades > 0, said=" / ".join(cur["said"])[:300], **m))
             r = super().clear_scene(*a, **k)
-            cur.update(words=0, still=0.0, moving=0.0, start=self.renderer.time, reveals={}, said=[])
+            cur.update(words=0, still=0.0, moving=0.0, camera=0.0, start=self.renderer.time, reveals={}, said=[])
             return r
 
     Audit().render()
@@ -242,10 +248,12 @@ def score(beats: list[dict]) -> dict:
     fades = [b for b in content if b["fade_only"]]
     words = sum(b["words"] for b in content)
     still = sum(b["still"] for b in content)
+    camera = sum(b.get("camera", 0.0) for b in content)
     total = sum(b["seconds"] for b in content)
     return dict(beats=n, fill=mean("fill"), graphic=mean("graphic"), motion=sum(b["motion"] * b["seconds"] for b in content) / total,
                 sparse=len(sparse) / n, textual=len(textual) / n, fade_only=len(fades) / n, words=words,
-                still_share=still / total, small_text=sum(1 for b in content if (b["min_font"] or 99) < 14) / n)
+                still_share=still / total, camera_share=camera / total,
+                small_text=sum(1 for b in content if (b["min_font"] or 99) < 14) / n)
 
 
 def report(parts: list[str]) -> str:
@@ -267,19 +275,21 @@ def report(parts: list[str]) -> str:
              "Every beat measured at its last frame (32 x 18 grid, bottom source strip left out). `fill`: share of the "
              "frame occupied; `graphic`: share of the occupied frame that is not text; `motion`: share of the beat's time "
              "in which something moves; `sparse`: beats under 20% fill; `textual`: beats under 25% graphic; `fade only`: "
-             "beats whose every reveal is a plain fade; `still`: share of narration over a still frame.", "",
-             "| Part | beats | fill | graphic | motion | sparse | textual | fade only | still | index |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "beats whose every reveal is a plain fade; `camera`: share of the time in which only the camera moves (the slow "
+             "push-in); `still`: share of the time in which nothing moves at all.", "",
+             "| Part | beats | fill | graphic | motion | sparse | textual | fade only | camera | still | index |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for p, s, idx in rows:
         lines.append(f"| {p} | {s['beats']} | {100 * s['fill']:.0f}% | {100 * s['graphic']:.0f}% | {100 * s['motion']:.0f}% | "
                      f"{100 * s['sparse']:.0f}% | {100 * s['textual']:.0f}% | {100 * s['fade_only']:.0f}% | "
-                     f"{100 * s['still_share']:.0f}% | {idx:.0f} |")
+                     f"{100 * s['camera_share']:.0f}% | {100 * s['still_share']:.0f}% | {idx:.0f} |")
     if rows:
         allb = [x for p, *_ in rows for x in load(p)]
         t = score(allb)
         lines += ["", f"All parts: {t['beats']} content beats; fill {100 * t['fill']:.0f}%, graphic {100 * t['graphic']:.0f}%, "
                   f"motion {100 * t['motion']:.0f}%, sparse {100 * t['sparse']:.0f}%, textual {100 * t['textual']:.0f}%, "
-                  f"fade only {100 * t['fade_only']:.0f}%, still {100 * t['still_share']:.0f}%."]
+                  f"fade only {100 * t['fade_only']:.0f}%, camera only {100 * t['camera_share']:.0f}%, "
+                  f"still {100 * t['still_share']:.0f}%."]
     worst.sort(key=lambda w: -w[0])
     lines += ["", "## The weakest beats", "", "| Part | where | fill | graphic | motion | words | it says |", "|---|---|---|---|---|---|---|"]
     for bad, p, x in worst[:120]:
@@ -305,9 +315,9 @@ def compare(before_dir: Path) -> str:
         ta += a
         rows.append((p, sb, sa))
     OUT = now_dir
-    keys = ("fill", "graphic", "motion", "sparse", "textual", "fade_only", "still_share")
-    head = ["frame filled", "graphic share", "time moving", "sparse beats", "text-only beats", "fade-only beats",
-            "narration over a still"]
+    keys = ("fill", "graphic", "motion", "sparse", "textual", "fade_only", "camera_share", "still_share")
+    head = ["frame filled", "graphic share", "time something moves", "sparse beats", "text-only beats", "fade-only beats",
+            "only the camera moves", "nothing moves"]
     lines = ["| Part | " + " | ".join(head) + " |", "|---|" + "---|" * len(head)]
     for p, sb, sa in rows:
         lines.append(f"| {p.replace('industry', '')} | " + " | ".join(f"{100 * sb[k]:.0f}% → {100 * sa[k]:.0f}%" for k in keys) + " |")
