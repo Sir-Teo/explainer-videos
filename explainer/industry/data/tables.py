@@ -60,6 +60,8 @@ NUCOR_10K = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000
 IAI_E = "https://international-aluminium.org/statistics/primary-aluminium-smelting-energy-intensity/"
 IAI_P = "https://international-aluminium.org/statistics/primary-aluminium-production/"
 SRO = "https://worldsteel.org/media/press-releases/"
+C61 = "2026-12-02"
+P61 = (61,)
 
 add(
     Table("worldsteel.world", "million tonnes", "World crude steel production, by year (all qualities)",
@@ -80,6 +82,31 @@ add(
            2020: 1064.7, 2021: 1032.8, 2022: 1019.1, 2023: 1019.1, 2024: 1005.1, 2025: 960.8},
           note=f"Yearbooks: {SSY02}; {SSY11}; {SSY20}; {WSIF22}; {WSIF24}; {WSIF26}.  Vintages differ by a few "
                "per cent where a later yearbook revised a year (2010: 626.7 in 2011's, 638.7 in 2020's).", parts=P11),
+    Table("worldsteel.us_long", "million tonnes", "The United States' crude steel production, by year; each year from the latest "
+          "worldsteel publication that gives it",
+          "World Steel Association: Steel Statistical Yearbooks 2002 (1992-2000), 2011 (2001-2009) and 2020 (2010-2019), "
+          "World Steel in Figures 2022 (2020-2021), 2024 (2022-2023) and 2026 (2024-2025)", WSIF26, C61,
+          {1992: 84.322, 1993: 88.793, 1994: 91.244, 1995: 95.191, 1996: 95.535, 1997: 98.485, 1998: 98.658, 1999: 97.427, 2000: 101.803, 2001: 90.104, 2002: 91.587, 2003: 93.677, 2004: 99.681, 2005: 94.897, 2006: 98.557, 2007: 98.102, 2008: 91.35, 2009: 58.196, 2010: 80.495, 2011: 86.398, 2012: 88.695, 2013: 86.878, 2014: 88.174, 2015: 78.845, 2016: 78.475, 2017: 81.612, 2018: 86.607, 2019: 87.761, 2020: 72.7, 2021: 85.8, 2022: 80.5, 2023: 81.4, 2024: 79.5, 2025: 81.9}, parts=P61),
+    Table("worldsteel.japan", "million tonnes", "Japan's crude steel production, by year; each year from the latest "
+          "worldsteel publication that gives it",
+          "World Steel Association: Steel Statistical Yearbooks 2002 (1992-2000), 2011 (2001-2009) and 2020 (2010-2019), "
+          "World Steel in Figures 2022 (2020-2021), 2024 (2022-2023) and 2026 (2024-2025)", WSIF26, C61,
+          {1992: 98.132, 1993: 99.623, 1994: 98.295, 1995: 101.64, 1996: 98.801, 1997: 104.545, 1998: 93.548, 1999: 94.192, 2000: 106.444, 2001: 102.866, 2002: 107.745, 2003: 110.511, 2004: 112.718, 2005: 112.471, 2006: 116.226, 2007: 120.203, 2008: 118.739, 2009: 87.534, 2010: 109.599, 2011: 107.601, 2012: 107.232, 2013: 110.595, 2014: 110.666, 2015: 105.134, 2016: 104.775, 2017: 104.661, 2018: 104.319, 2019: 99.284, 2020: 83.2, 2021: 96.3, 2022: 89.2, 2023: 87.0, 2024: 84.0, 2025: 80.7}, parts=P61),
+    Table("worldsteel.korea", "million tonnes", "South Korea's crude steel production, by year; each year from the latest "
+          "worldsteel publication that gives it",
+          "World Steel Association: Steel Statistical Yearbooks 2002 (1992-2000), 2011 (2001-2009) and 2020 (2010-2019), "
+          "World Steel in Figures 2022 (2020-2021), 2024 (2022-2023) and 2026 (2024-2025)", WSIF26, C61,
+          {1992: 28.055, 1993: 33.026, 1994: 33.745, 1995: 36.772, 1996: 38.903, 1997: 42.554, 1998: 39.896, 1999: 41.042, 2000: 43.107, 2001: 43.852, 2002: 45.39, 2003: 46.31, 2004: 47.521, 2005: 47.82, 2006: 48.455, 2007: 51.517, 2008: 53.625, 2009: 48.572, 2010: 58.914, 2011: 68.519, 2012: 69.073, 2013: 66.061, 2014: 71.543, 2015: 69.67, 2016: 68.576, 2017: 71.03, 2018: 72.464, 2019: 71.412, 2020: 67.1, 2021: 70.4, 2022: 65.8, 2023: 66.7, 2024: 63.6, 2025: 62.2}, parts=P61),
+    Table("worldsteel.india", "million tonnes", "India's crude steel production, by year; each year from the latest "
+          "worldsteel publication that gives it",
+          "World Steel Association: Steel Statistical Yearbooks 2002 (1992-2000), 2011 (2001-2009) and 2020 (2010-2019), "
+          "World Steel in Figures 2022 (2020-2021), 2024 (2022-2023) and 2026 (2024-2025)", WSIF26, C61,
+          {1992: 18.117, 1993: 18.155, 1994: 19.282, 1995: 22.003, 1996: 23.753, 1997: 24.415, 1998: 23.48, 1999: 24.296, 2000: 26.924, 2001: 27.291, 2002: 28.814, 2003: 31.779, 2004: 32.626, 2005: 45.78, 2006: 49.45, 2007: 53.468, 2008: 57.791, 2009: 63.527, 2010: 68.976, 2011: 73.471, 2012: 77.264, 2013: 81.299, 2014: 87.292, 2015: 89.026, 2016: 95.477, 2017: 101.455, 2018: 109.272, 2019: 111.351, 2020: 100.3, 2021: 118.2, 2022: 125.4, 2023: 140.8, 2024: 149.4, 2025: 164.9}, parts=P61),
+    Table("worldsteel.germany", "million tonnes", "Germany's crude steel production, by year; each year from the latest "
+          "worldsteel publication that gives it",
+          "World Steel Association: Steel Statistical Yearbooks 2002 (1992-2000), 2011 (2001-2009) and 2020 (2010-2019), "
+          "World Steel in Figures 2022 (2020-2021), 2024 (2022-2023) and 2026 (2024-2025)", WSIF26, C61,
+          {1992: 39.711, 1993: 37.625, 1994: 40.837, 1995: 42.051, 1996: 39.793, 1997: 45.007, 1998: 44.046, 1999: 42.062, 2000: 46.376, 2001: 44.803, 2002: 45.015, 2003: 44.809, 2004: 46.374, 2005: 44.524, 2006: 47.224, 2007: 48.55, 2008: 45.833, 2009: 32.67, 2010: 43.83, 2011: 44.284, 2012: 42.661, 2013: 42.645, 2014: 42.943, 2015: 42.676, 2016: 42.08, 2017: 43.297, 2018: 42.435, 2019: 39.627, 2020: 35.7, 2021: 40.1, 2022: 36.9, 2023: 35.4, 2024: 37.3, 2025: 34.1}, parts=P61),
     Table("worldsteel.us_eaf", "million tonnes", "US crude steel made in electric furnaces, by year",
           "World Steel Association, Steel Statistical Yearbook 2002, Table 11", SSY02, C,
           {1992: 32.031, 1993: 34.948, 1994: 35.880, 1995: 38.471, 1996: 40.711, 1997: 43.099, 1998: 44.513,
