@@ -247,11 +247,14 @@ def _expand_cards(base, steps, floor: float = -2.95):
     if any(getattr(c, "expanded", False) for c in cards):
         return
     low = min(c[2][0].get_bottom()[1] for c in cards)
+    below = [b.get_top()[1] for b in base if not _is_stamp(b) and b.get_top()[1] < low and b.get_top()[1] > floor]
+    if below:
+        floor = max(below) + 0.2
     room = low - 0.3 - floor
-    if room < 1.3:
-        return
     ps = [parse_num(c.num_text) for c in cards]
     drew = False
+    if room < 1.3:
+        ps = [None] * len(cards)
     if len(cards) >= 2 and all(p is not None for p in ps) and len({p[1] for p in ps}) == 1 and ps[0][1][:1] in "$\u20ac\u00a3" \
             and ps[0][1] and min(p[0] for p in ps) >= 0 and not any(p[2] for p in ps):
         n0 = len(cards[0][2])
@@ -275,7 +278,8 @@ def _expand_cards(base, steps, floor: float = -2.95):
     for c in cards:
         c.expanded = True
     if not drew:
-        return dict(low=low, room=room)
+        lowest = min([low] + [b.get_bottom()[1] for b in base if not _is_stamp(b)])
+        return dict(low=low, room=room, floor=floor, lowest=lowest, room2=lowest - 0.3 - (-2.95))
     return None
 
 
@@ -295,7 +299,7 @@ MOTIFS = {
     47: ("briefcase", "rocket", "certificate"), 48: ("pay_card", "terminal", "qr"), 49: ("rating_stamp", "price_board", "hub"),
     50: ("hospital", "ambulance", "stethoscope"), 51: ("pill_bottle", "pharmacy", "member_card"),
     52: ("mortarboard", "schoolhouse", "diploma"), 53: ("briefcase", "scales", "billing_clock"),
-    54: ("headset", "passport", "satellite_dish"), 55: ("stadium", "trophy", "football"),
+    54: ("headset", "passport", "satellite_dish"), 55: ("stadium", "trophy", "scoreboard"),
     56: ("solar_panel", "wind_turbine", "battery_pack"), 57: ("chip_fab", "ship", "flask"),
     58: ("org_chart", "holding_chain"), 59: ("rocket", "satellite"), 60: ("cigarette_pack", "newspaper", "vhs"),
     61: ("blast_furnace", "eaf", "coil"), 62: ("research_report", "spreadsheet", "magnifier"),
@@ -322,13 +326,17 @@ def _motif(scene, say: str, space: dict):
         m = getattr(draw, name)()
     except Exception:
         return None
+    top = space["low"]
     h = min(space["room"] - 0.25, 1.9)
     if h < 0.9:
-        return None
+        top = space["lowest"]
+        h = min(space["room2"] - 0.25, 1.9)
+        if h < 0.9:
+            return None
     m.scale_to_fit_height(h)
     if m.width > 5.5:
         m.scale_to_fit_width(5.5)
-    m.move_to([0, space["low"] - 0.3 - m.height / 2, 0])
+    m.move_to([0, top - 0.3 - m.height / 2, 0])
     return m
 
 
