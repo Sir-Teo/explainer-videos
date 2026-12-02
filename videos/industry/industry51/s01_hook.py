@@ -34,6 +34,10 @@ class Hook(VoiceoverScene):
                      tx(f"January 2014: ${H['lantus14']} to January 2019: about ${H['lantus19']}", 15, PLAN)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=1.0)
         hd = tx("List prices rose; what the makers kept did not", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
+        for row in rows.rows:
+            pen = draw.insulin_pen(1.2)
+            pen.move_to([-5.9, row.get_y(), 0])
+            row.add(pen)
         src = source("Senate Finance Committee staff report (2021), from the makers' own data", size=12)
         beat(self,
              f"<bookmark mark='a'/> The list prices the Committee collected rose fast. A box of five Humalog mix pens listed at "
