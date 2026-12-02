@@ -1,0 +1,90 @@
+from __future__ import annotations
+
+from explainer.industry.works import report as W
+from videos.industry.industry64.common import *  # noqa: F403
+
+
+class Outro(VoiceoverScene):
+    def construct(self):
+        self.recap()
+        self.numbers()
+        self.series()
+        self.template()
+        self.close()
+
+    def recap(self):
+        lines = [("demand you can count: deaths, ageing, projected", OLD),
+                 ("a product splitting in two: burial and cremation", CREM),
+                 ("a local business with mostly fixed costs", CHECK),
+                 ("one large consolidator, earning steady returns", NEW),
+                 ("growth only if the deaths outrun the cremations", LIVE)]
+        g = VGroup(*[tx(t, 19, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.0, 0])
+        for x in g:
+            fit(x)
+        beat(self,
+             "So, how does death care work? <bookmark mark='a'/> Its demand can be counted years ahead, because it is "
+             "deaths, and the population is ageing. <bookmark mark='b'/> Its product is splitting in two, burial and "
+             "cremation, at very different prices. <bookmark mark='c'/> It is a local business with mostly fixed costs, so "
+             "volume decides profit. <bookmark mark='d'/> One large consolidator earns steady returns, and thousands of "
+             "family firms do the rest. <bookmark mark='e'/> And it grows only if the deaths outrun the cremations.",
+             base=[head("Death care, in five lines")], steps=list(g))
+
+    def numbers(self):
+        rv, st, Dd = R["revenue"], R["structure"], R["deaths"]
+        c1 = stat_cards([(f"${rv['total22']:.1f}bn", "revenue, 2022", BURIAL), (f"{Dd['est'][2024] / 1e6:.2f}m", "deaths, 2024", OLD),
+                         (f"{get('sci64.cremation'):.0f}%", "cremations at SCI", CREM)], y=1.1, size=32, span=12.0)
+        c2 = stat_cards([(f"{rv['per_death_change']:.0f}%", "real revenue per death, 2012-19", DEAD),
+                         (f"{st['sci_share']:.0f}%", "of deaths, the largest firm", NEW)], y=-1.3, size=32, span=9.0)
+        src = source("Census Bureau (SAS, estimates, SUSB); BLS CPI; SCI, Form 10-K for 2025", size=12)
+        beat(self,
+             f"Five numbers to keep. <bookmark mark='a'/> {rv['total22']:.1f} billion dollars of revenue; "
+             f"<bookmark mark='b'/> {Dd['est'][2024] / 1e6:.1f} million deaths a year; <bookmark mark='c'/> "
+             f"{get('sci64.cremation'):.0f} per cent cremations at the largest operator; <bookmark mark='d'/> "
+             f"{-rv['per_death_change']:.0f} per cent less revenue per death, at constant prices, in seven years; "
+             f"<bookmark mark='e'/> and {st['sci_share']:.0f} per cent of deaths handled by the largest firm.",
+             base=[src], steps=list(c1) + list(c2))
+
+    def series(self):
+        S, C = R["sweep"], R["called"]
+        c = stat_cards([("64", "parts", NEW), (f"{S['total_rows']:,}", "Register rows, each with a source and a date", CHECK),
+                        (f"{S['extracts']}", "Filing Room extracts", OLD), (f"{C['ours']}", "of this series' own calls", LIVE)],
+                       y=0.6, size=34, span=12.6)
+        src = source("explainer/industry: the Register, the Filing Room, calls.py", size=12)
+        beat(self,
+             "<bookmark mark='a'/> That was the last of sixty-four parts. Across them, <bookmark mark='b'/> "
+             f"{S['total_rows']:,} figures entered in the Register, each with its source, its definition and its date; "
+             f"<bookmark mark='c'/> {S['extracts']} extracts of public data saved in the Filing Room; <bookmark mark='d'/> "
+             f"and {C['ours']} forecasts of this series' own, each with a rule and a due date, the first due in "
+             f"{C['first_due'][:4]}. Some will be wrong. They are written down so that everyone can see which.",
+             base=[src], steps=list(c))
+
+    def template(self):
+        g1 = VGroup(*[tx(f"{i}. {k}", 14, WHITE) for i, k in enumerate(W.CHECKLIST, 1)]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        g2 = VGroup(*[tx(f"{i}. {k}", 14, NEW) for i, k in enumerate(W.BOARD, 1)]).arrange(DOWN, aligned_edge=LEFT, buff=0.16)
+        h1 = tx("the checklist", 18, WHITE, bold=True)
+        h2 = tx("the Board", 18, NEW, bold=True)
+        c1 = VGroup(h1, g1).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        c2 = VGroup(h2, g2).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        VGroup(c1, c2).arrange(RIGHT, buff=1.2, aligned_edge=UP).move_to([0, -0.1, 0])
+        fit(VGroup(c1, c2))
+        tag = estimate_tag("python -m explainer.industry.works.report prints this template", size=12)
+        beat(self,
+             "<bookmark mark='a'/> And the method is yours to keep. Fifteen things to be able to say about any "
+             "industry, from its product to how to read its news. <bookmark mark='b'/> Ten rows to compare it with the "
+             "others. Start with the filings and the state's statistics, enter every figure with its source, build a "
+             "model company and lay it beside the real ones, mark the gaps, and write down forecasts that can be scored.",
+             base=[tag], steps=[c1, c2])
+
+    def close(self):
+        page = Rectangle(width=3.0, height=3.8, stroke_color="#9AA3B2", stroke_width=1.5, fill_color="#F4F6F8",
+                         fill_opacity=1).move_to([-3.8, 0.4, 0])
+        rep = draw.research_report(1.6, "64", stamp=NEW).move_to([3.8, 0.4, 0])
+        arrow = Line([-2.0, 0.4, 0], [2.4, 0.4, 0], stroke_color=GREY_B, stroke_width=3)
+        arrow.add_tip(tip_length=0.25)
+        end = tx("Industry, Built. Thank you for watching.", 26, NEW, bold=True).move_to([0, -2.6, 0])
+        with self.voiceover("A blank page, and a report. Pick an industry that nobody has explained to you, and take it "
+                            "apart. Industry, Built ends here. Thank you for watching."):
+            self.play(FadeIn(page), run_time=1.0)
+            self.play(Create(arrow), FadeIn(rep, shift=LEFT * 0.3), run_time=1.5)
+            self.play(FadeIn(end))
+        self.clear_scene()

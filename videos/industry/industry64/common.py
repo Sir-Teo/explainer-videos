@@ -24,7 +24,7 @@ R = results()
 NEW, OLD, DEAD, LIVE, CASH, COAL, GREYED = "#F6C453", "#9AA3B2", "#E8554E", "#7BD88F", "#F2A65A", "#8A93A6", "#5A6478"
 HEAD, CORE, BET, LOSS, GAIN, TOB, PAPER = "#F6C453", "#7EC8F5", "#B58CFF", "#E8554E", "#7BD88F", "#C98A4B", "#E8EAED"
 # burial, cremation, the series' own colours for the report
-BURIAL, CREM, REPORT = "#C98A4B", "#7EC8F5", "#F6C453"
+BURIAL, CREM, REPORT, CHECK = "#C98A4B", "#7EC8F5", "#F6C453", "#B58CFF"
 
 
 def card(scene, n, title: str, question: str, say: str, lit=()):

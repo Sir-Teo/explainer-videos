@@ -30,12 +30,12 @@ class Sweep(VoiceoverScene):
              base=[src, icon], steps=[VGroup(), rows[0], rows[1], rows[2]])
 
     def official(self):
-        rows = [["source", "what it gives", "since"],
+        rows = [["source", "what it gives", "from"],
                 ["Census Bureau, population estimates", "deaths each year", "2011"],
                 ["Census Bureau, projections (2017, 2023)", "deaths to 2100", "2017"],
                 ["Census Bureau, Services Annual Survey", "the industry's revenue", "1998"],
                 ["Census Bureau, Statistics of US Businesses", "firms and homes by size", "2022"],
-                ["Bureau of Labor Statistics", "funeral prices; the jobs and their pay", "1986"],
+                ["Bureau of Labor Statistics", "funeral prices; the jobs and their pay", "1987"],
                 ["FTC Funeral Rule; Federal Register", "the rules on prices, and proposed changes", "1994"]]
         t = ctable(rows, col_x=[-6.3, -1.4, 4.4], top=2.2, row_h=0.62, size=16, colors=[CHECK, WHITE, OLD])
         src = source("census.gov, bls.gov, ecfr.gov, federalregister.gov, fred.stlouisfed.org", size=12)

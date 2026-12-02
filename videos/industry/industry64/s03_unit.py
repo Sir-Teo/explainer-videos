@@ -67,16 +67,17 @@ class Unit(VoiceoverScene):
         ev = [("1962", "SCI incorporated in Texas, to share costs across a 'cluster' of funeral homes", NEW),
               ("1994", "the FTC's Funeral Rule in its current form: prices item by item", CHECK),
               ("1999", "SCI cuts its acquisitions: prices for funeral homes had driven returns down", CASH),
-              ("2021", f"{R['deaths']['est'][2021] / 1e6:.2f} million deaths in a year, the pandemic's peak", DEAD),
+              ("2021", f"{R['deaths']['est'][2021] / 1e6:.2f} million deaths in the year to June 2021, "
+                       f"{R['deaths']['jump']:.0f}% more than two years before", DEAD),
               ("2022", "the FTC opens a review of the Funeral Rule", OLD)]
         g = VGroup()
         for d, what, col in ev:
             g.add(VGroup(tx(d, 20, col, bold=True), tx(what, 16, WHITE)).arrange(RIGHT, buff=0.5, aligned_edge=UP))
-        for row in g:
-            row[1].align_to(g[0][1], LEFT)
         g.arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, -0.1, 0])
+        x = max(row[0].get_right()[0] for row in g) + 0.5
         for row in g:
-            row[1].move_to([row[0].get_right()[0] + 0.5 + row[1].width / 2, row[1].get_center()[1], 0])
+            row[1].move_to([x + row[1].width / 2, row[0].get_center()[1], 0])
+        g.move_to([0, -0.1, 0])
         fit(g)
         hd = tx("Five dates", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("SCI, Form 10-K for 2025 (history); 16 CFR 453; Census Bureau estimates; Federal Register", size=12)
@@ -85,7 +86,7 @@ class Unit(VoiceoverScene):
              "embalming, vehicles and offices across clusters of funeral homes in a city. <bookmark mark='b'/> 1994: the "
              "Funeral Rule takes its current form, requiring prices item by item. <bookmark mark='c'/> 1999: after "
              "a decade of buying, SCI cuts back, because competition for funeral homes had pushed prices up and returns "
-             "down. <bookmark mark='d'/> 2021: the pandemic's peak, the most deaths in a year in the country's history. "
+             "down. <bookmark mark='d'/> 2021: the pandemic, with a fifth more deaths than two years before. "
              "<bookmark mark='e'/> And 2022: the FTC opens a review of its rule.",
              base=[hd, src], steps=[VGroup()] + list(g))
 

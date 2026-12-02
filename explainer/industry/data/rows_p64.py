@@ -46,6 +46,15 @@ add(
     r("sci64.retreat", 1999, "year", "'During the mid to late 1990s, acquisitions of deathcare facilities became extremely "
       "competitive, resulting in increased prices for acquisitions and substantially reduced returns on invested capital. In "
       "1999, we significantly reduced our level of acquisition activity'", SCI_S, SCI, "1999"),
+    r("sci64.buying", 2013, "year", "'In late 2006, we began a series of strategic acquisitions through 2013 by acquiring "
+      "Alderwoods Group, Keystone North America, The Neptune Society, Inc. (Neptune), also now known as SCI Direct, and "
+      "Stewart Enterprises, Inc.'", SCI_S, SCI, "2006-2013"),
+    r("sci64.trusts", 2025, "year", "preneed money is held in merchandise, service and perpetual care trusts: 'The fair "
+      "value of these investments and our earnings and investment gains and losses on these securities and funds are "
+      "affected by financial market conditions that are beyond our control'", SCI_S, SCI, "2025-12-31"),
+    r("sci64.strategy", 2025, "year", "SCI's stated strategy includes 'effectively responding to increasing cremation "
+      "trends by selling complementary services and merchandise' and 'exercising pricing leverage related to our atneed "
+      "revenue'", SCI_S, SCI, "2025"),
     r("sci64.cemeteries", 500, "cemeteries", "cemeteries operated at 31 December 2025", SCI_S, SCI, "2025-12-31"),
     r("sci64.services", 347696, "funerals", "comparable funeral services performed in 2025 (350,607 in 2024)", SCI_S, SCI,
       "2025"),
@@ -76,8 +85,10 @@ add(
       "price lists in person (16 CFR 453.2 and 453.4)", FTC_S, FTC, "1994-01-11", kind="official"),
     r("ftc64.anpr", 2022, "year", "the FTC began considering amendments to the Funeral Rule on 2 November 2022", ANPR_S,
       ANPR, "2022-11-02", kind="official"),
-    r("ftc64.workshop", 2023, "year", "the FTC announced a public workshop on potential amendments to the Funeral Rule; no "
-      "amended rule had been published by December 2026", WS_S, WS, "2023-05-23", kind="official"),
+    r("ftc64.workshop", 2023, "year", "the FTC announced a public workshop (held 7 September 2023) on the General Price "
+      "List, 'including whether and how funeral providers should be required to provide price lists electronically or "
+      "online'; no amended rule had been published in the Federal Register by 2 December 2026", WS_S, WS, "2023-05-23",
+      kind="official"),
 
     # the model funeral home (this series' assumptions)
     wk("wk64.burial", 9.0, "thousand dollars", "revenue from a traditional burial service, merchandise included", 6.5, 11.0),
@@ -90,7 +101,8 @@ add(
     # this series' three calls
     wk("wk64.call_deaths", 60, "percent", "probability that the Census Bureau's Vintage 2027 estimate of deaths in the year "
        "to 30 June 2027 exceeds 3.1 million", 45, 70),
-    wk("wk64.call_crem", 75, "percent", "probability that SCI's comparable cremation rate for 2026 exceeds 64.8%", 60, 85),
+    wk("wk64.call_crem", 75, "percent", "probability that SCI's comparable cremation rate for 2026 exceeds 64.6% (64.4% in "
+       "2025, up 0.5 points; Carriage's rose 0.9 points)", 60, 85),
     wk("wk64.call_ftc", 85, "percent", "probability that no amended Funeral Rule is published as a final rule in the Federal "
        "Register during 2027", 75, 95),
 )
