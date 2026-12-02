@@ -42,6 +42,13 @@ class Called(VoiceoverScene):
         d3 = Dot(ax.c2p(2027.95, 1.4), radius=0.12, color=FUEL)
         l3 = tx(f"next promise: {C['target']:,.0f}+ trucks by end-2027", 16, FUEL, bold=True).next_to(d3, UP, buff=0.12).shift(LEFT * 1.0)
         lab = tx("Aurora's driverless trucks: what it said, and what happened", 17, GREY_A).to_edge(UP, buff=0.8)
+        slip = CurvedArrow(d1.get_center() + DR * 0.12, d2.get_center() + UL * 0.12, angle=-PI / 4, color=SKY, stroke_width=2.5)
+        sl = tx("about 17 months late", 14, SKY).next_to(slip, RIGHT, buff=0.1)
+        truck = draw.semi(1.2)
+        truck.scale_to_fit_width(1.2).next_to(l2, RIGHT, buff=0.25)
+        fleet = pictogram(20, total=int(C["target"]), cols=100, cell=0.09, color=FUEL).move_to([0.4, -2.35, 0])
+        fl = tx(f"one square per truck: the {C['target']:,.0f} promised for 2027, the 20 or so running today lit", 13,
+                GREY_A).next_to(fleet, UP, buff=0.1)
         src = source("Aurora Innovation, Forms 10-K for 2021 and 2025; third-quarter 2026 shareholder letter", size=12)
         beat(self,
              "Then Aurora's own forecasts. <bookmark mark='a'/> In 2022 it said driverless trucks would launch in late "
@@ -49,7 +56,7 @@ class Called(VoiceoverScene):
              "forecasts of new technology usually are. <bookmark mark='c'/> Its next promise is more than a thousand "
              "driverless trucks running by the end of 2027, from twenty or so today, with its production 'about six weeks "
              "behind' its plan in October. We will score that one in 2028.",
-             base=[pa, lab, src], steps=[[d1, l1], [d2, l2], [d3, l3]])
+             base=[pa, lab, src], steps=[[d1, l1], [d2, l2, slip, sl, truck], [d3, l3, fleet, fl]])
 
     def ours(self):
         C = R["called"]
