@@ -1092,6 +1092,25 @@ CALLS = [
          rule="The Home Depot's earnings release for the fourth quarter of fiscal 2026 (Form 8-K, expected February 2027): "
               "fourth-quarter net sales; true if above $39.1 billion",
          due="2027-03", ours=True),
+    Call(63, "Hewlett-Packard", "2011-08-18",
+         "Autonomy has 'a consistent track record of double-digit revenue growth, with 87 per cent gross margins and 43 per "
+         "cent operating margins in calendar year 2010'; 'HP expects the acquisition to be accretive to Non-GAAP earnings "
+         "per share for HP shareholders in the first full year following completion.'",
+         "HP, announcement of a recommended cash offer for Autonomy, 18 August 2011 (exhibit 99.1 to Form 8-K)",
+         outcome="HP wrote down $8.8bn of the $11.0bn it paid, 'the majority' linked to 'serious accounting improprieties, "
+                 "disclosure failures and outright misrepresentations' (Form 8-K, 20 November 2012); the High Court found "
+                 "Autonomy had resold about $200m of hardware, usually at a loss, some 11% of its reported revenue, while "
+                 "presenting itself as a pure software company ([2022] EWHC 1178 (Ch)), and set damages at £740m (July "
+                 "2025; Hewlett Packard Enterprise, Form 10-K for fiscal 2025): wrong"),
+    Call(63, "Industry, Built", "2026-12-02",
+         "The Home Depot will record no impairment of goodwill in its Form 10-K for fiscal 2026, the year after it bought "
+         "GMS for about $5.5bn. Probability: 90%.",
+         "This series, Part 63, chapter 10; reasoning: sales growing about 4.5% in fiscal 2026 by the company's own "
+         "guidance, and goodwill tested against the value of the whole business it sits in; against: building-products "
+         "distribution is cyclical and housing has been slow",
+         rule="The Home Depot's Form 10-K for fiscal 2026 (expected March 2027): true if it records no goodwill impairment "
+              "charge for the year",
+         due="2027-04", ours=True),
 ]
 
 

@@ -4452,8 +4452,8 @@ def slide(w: float = 2.4, title: str = "", bars=(1, 1.3, 1.7, 2.2, 2.9), color: 
         bh = 0.55 * h * v / top
         bs.add(Rectangle(width=0.6 * w / n, height=bh, stroke_width=0, fill_color=color, fill_opacity=1).move_to(
             [-0.36 * w + 0.72 * w * (i + 0.5) / n, -0.38 * h + bh / 2, 0]))
-    arrow = Arrow([-0.3 * w, -0.1 * h, 0], [0.38 * w, 0.24 * h, 0], buff=0, color="#E8554E", stroke_width=3,
-                  max_tip_length_to_length_ratio=0.12)
+    arrow = Line([-0.3 * w, -0.1 * h, 0], [0.38 * w, 0.24 * h, 0], color="#E8554E", stroke_width=3)
+    arrow.add_tip(tip_length=0.06 * w, tip_width=0.06 * w)
     g = VGroup(page, bar, bs, arrow)
     g.bars, g.title = bs, VGroup()
     if title:

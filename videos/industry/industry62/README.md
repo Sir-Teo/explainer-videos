@@ -49,7 +49,7 @@ grown at last quarter's rate) missed by only 0.7%. One quarter proves nothing. F
   findings; four habits for a reader;
 - how forecasts are scored: size, bias and calibration; an '80%' range of past misses (-2.9% to +3.3%) that held in only
   67% of later quarters; a typical miss of 2.4% with the quarter's data and 4.5% a quarter ahead; this series' own calls
-  (62, due from 2027) and the Brier score;
+  (more than sixty, due from 2027) and the Brier score;
 - machines, and the method: the 2024 paper reporting that a language model beat analysts at calling earnings changes, and
   its withdrawal on 20 February 2025; what a model does and does not do; this series' method as an eight-step procedure;
   the Register's rows;

@@ -116,5 +116,7 @@ add(
     wk("wk63.dso", 20, "million dollars", "the target's revenue from one dental service organization in 2025", 15, 25),
     wk("wk63.retain_new", 78, "percent", "the 2025 cohort's first-year retention", 70, 85),
     wk("wk63.retain_old", 92, "percent", "the 2021 cohort's first-year retention", 88, 95),
+    wk("wk63.call", 90, "percent", "this series' probability that The Home Depot records no goodwill impairment in its "
+       "10-K for fiscal 2026", 80, 95),
     wk("wk63.capitalized", 60, "percent", "the share of development spending capitalized", 40, 70),
 )
