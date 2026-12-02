@@ -69,29 +69,21 @@ class Tiers(VoiceoverScene):
         self.clear_scene()
 
     def margin(self):
+        from explainer.industry.beats import beat, quote, stat_cards
         gm25, gm26 = get("apple.gm_products.fy2025"), get("apple.gm_products.fy2026")
-        pair = VGroup(VGroup(TB(pct(gm25, 1), 38, I.BRAND), T("fiscal 2025", 18, I.DIM)).arrange(DOWN, buff=0.04),
-                      VGroup(TB(pct(gm26, 1), 46, I.BRAND), T("fiscal 2026, to September", 18, I.DIM)).arrange(
-                          DOWN, buff=0.04)).arrange(RIGHT, buff=1.2, aligned_edge=DOWN)
-        q = VGroup(T("Apple's products gross margin", 24, I.TEXT), pair).arrange(DOWN, buff=0.35).shift(UP * 1.1)
-        why = VGroup(T("“... primarily due to product mix and tariff refunds, partially offset by higher costs,", 20,
-                       I.TEXT), T("including memory.”   Apple, Form 10-K, fiscal 2026", 20, I.TEXT)
-                     ).arrange(DOWN, aligned_edge=LEFT, buff=0.06).next_to(q, DOWN, buff=0.5)
+        c = stat_cards([(pct(gm25, 1), "Apple's products gross margin, fiscal 2025", I.BRAND),
+                        (pct(gm26, 1), "fiscal 2026, to September", I.BRAND)], y=2.3, size=38, span=7.6,
+                       columns=True, floor=-0.95)
+        why = quote(["“... primarily due to product mix and tariff refunds, partially offset by higher costs,",
+                     "including memory.”"], "Apple, Form 10-K, fiscal 2026", size=18).move_to([0, -1.85, 0])
         nxt = T("The iPhone 18 went on sale in the last two weeks of that year: the test is fiscal 2027.", 22,
-                I.ACCENT).to_edge(DOWN, buff=0.6)
+                I.ACCENT).to_edge(DOWN, buff=0.45)
         src = source("Apple Form 10-K FY2026", corner=UR)
-        with self.voiceover(
-            "Has it hurt Apple yet? <bookmark mark='a'/> Not in the year it has reported. Apple's margin on products "
-            "rose, from 36.8 percent in fiscal 2025 to 39.3 percent in the year to September 2026. <bookmark "
-            "mark='b'/> Apple's own explanation: a richer mix of products, and refunds of tariffs it had paid, partly "
-            "offset by higher costs, including memory. <bookmark mark='c'/> But the iPhone 18 went on sale in the "
-            "last two weeks of that fiscal year. The test of who pays for the memory is the year that has just begun."
-        ) as vo:
-            self.play(FadeIn(src), FadeIn(q[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(q[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(why, shift=UP * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(nxt))
-        self.clear_scene()
+        beat(self,
+             "Has it hurt Apple yet? <bookmark mark='a'/> Not in the year it has reported. Apple's margin on products "
+             "rose, from 36.8 percent in fiscal 2025 to 39.3 percent in the year to September 2026. <bookmark "
+             "mark='b'/> Apple's own explanation: a richer mix of products, and refunds of tariffs it had paid, partly "
+             "offset by higher costs, including memory. <bookmark mark='c'/> But the iPhone 18 went on sale in the "
+             "last two weeks of that fiscal year. The test of who pays for the memory is the year that has just begun.",
+             base=[src], steps=[list(c), why, nxt])
+

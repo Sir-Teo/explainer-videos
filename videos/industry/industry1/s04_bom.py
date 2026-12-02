@@ -131,6 +131,10 @@ class Bom(VoiceoverScene):
         g = VGroup(seen, unseen).arrange(RIGHT, buff=1.4, aligned_edge=UP).move_to(UP * 0.2)
         line = T("A part's price is what its maker could charge, not what it is worth to the phone.", 24, I.MONEY
                  ).to_edge(DOWN, buff=0.6)
+        exp = viz.exploded().scale_to_fit_height(2.1).next_to(seen, DOWN, buff=0.35).align_to(seen, LEFT)
+        if exp.get_bottom()[1] < line.get_top()[1] + 0.15:
+            exp.scale_to_fit_height(max(1.0, seen.get_bottom()[1] - 0.35 - line.get_top()[1] - 0.15))
+            exp.next_to(seen, DOWN, buff=0.35).align_to(seen, LEFT)
         with self.voiceover(
             "So a teardown answers part of the question. <bookmark mark='a'/> It sees atoms: chips, glass, metal, "
             "batteries, and what their makers charge for them. <bookmark mark='b'/> It cannot see the years of "
@@ -141,7 +145,8 @@ class Bom(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(seen[0]))
             vo.wait_until("a")
-            self.play(FadeIn(seen[1:], shift=RIGHT * 0.1))
+            self.play(FadeIn(seen[1:], shift=RIGHT * 0.1),
+                      LaggedStart(*[FadeIn(x, shift=DOWN * 0.15) for x in exp], lag_ratio=0.15), run_time=1.6)
             vo.wait_until("b")
             self.play(LaggedStart(*[FadeIn(x, shift=RIGHT * 0.1) for x in unseen], lag_ratio=0.25), run_time=2.4)
             vo.wait_until("c")
