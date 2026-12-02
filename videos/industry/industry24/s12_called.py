@@ -13,11 +13,19 @@ class Called(VoiceoverScene):
 
     def theirs(self):
         M = R["mega"]
-        rows = VGroup(tx(f"November 2008: Los Angeles and Anaheim to San Francisco, about ${M['hsr08']}bn (2008 dollars)", 18, GOOD),
-                      tx(f"2026 plan: Merced to Bakersfield, ${M['mb']}bn, finished {M['mb_done']}; first full year of service 2033", 18, PRICE),
-                      tx(f"2026 plan: Phase 1 to Los Angeles, ${M['phase1']}bn, finished {M['p1_done']}, full service {M['p1_done'] + 1}", 18, BAD)
-                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.6, 0])
-        note = tx("the 2026 plan moved the first stretch's completion back a year", 17, GREY_A).move_to([0, -1.6, 0])
+        k_ = 9.0 / M["phase1"]
+        rows = VGroup()
+        for text, v, col in ((f"November 2008: Los Angeles and Anaheim to San Francisco, about ${M['hsr08']}bn (2008 dollars)", M["hsr08"], GOOD),
+                             (f"2026 plan: Merced to Bakersfield, ${M['mb']}bn, finished {M['mb_done']}; first full year of service 2033", M["mb"], PRICE),
+                             (f"2026 plan: Phase 1 to Los Angeles, ${M['phase1']}bn, finished {M['p1_done']}, full service {M['p1_done'] + 1}", M["phase1"], BAD)):
+            b_ = Rectangle(width=v * k_, height=0.28, stroke_width=0, fill_color=col, fill_opacity=0.9)
+            b_.grow = LEFT
+            rows.add(VGroup(tx(text, 16, col), b_).arrange(DOWN, aligned_edge=LEFT, buff=0.1))
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.75, 0])
+        rows.align_to([-5.4, 0, 0], LEFT)
+        sc = tx("bars to one scale of dollars; the 2008 figure is in 2008 dollars", 12, GREY_B).next_to(rows, DOWN, buff=0.2).align_to(rows, LEFT)
+        train = draw.locomotive(1.6).move_to([5.4, -1.7, 0])
+        note = tx("the 2026 plan moved the first stretch's completion back a year", 17, GREY_A).move_to([-0.8, -1.7, 0])
         src = source("California High-Speed Rail Authority, Business Plans of November 2008 and 2026", size=12)
         beat(self,
              "The railway's own forecasts. <bookmark mark='a'/> In 2008, a line from Los Angeles and Anaheim to San "
@@ -26,7 +34,7 @@ class Called(VoiceoverScene):
              f"<bookmark mark='c'/> And the first phase to Los Angeles by {M['p1_done']}. <bookmark mark='d'/> The 2026 "
              "plan itself moved the first stretch back a year, 'for optimization and pending policy changes', and says "
              "its schedule depends on reforms still to be approved.",
-             base=[src], steps=[rows[0], rows[1], rows[2], note])
+             base=[src, sc, train], steps=[rows[0], rows[1], rows[2], note])
 
     def slip(self):
         M = R["mega"]

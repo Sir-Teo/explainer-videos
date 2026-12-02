@@ -87,8 +87,23 @@ class Cash(VoiceoverScene):
                       tx(f"29 September 2017: raised to £{K['warn2'] / 1e3:.2f}bn", 19, BAD),
                       tx("17 November 2017: expects to breach the terms of its loans", 19, BAD),
                       tx("15 January 2018: insolvency; the Official Receiver takes over", 19, WHITE, bold=True),
-                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.9, 0])
-        cash = tx(f"cash lost from operations in 2017: £{K['cash']:.0f}m", 20, PRICE, bold=True).move_to([0, -1.6, 0])
+                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.32)
+        rows.scale_to_fit_width(min(rows.width, 7.0)).move_to([-6.6, 0.9, 0], aligned_edge=LEFT)
+        # the provision as it grew, to scale, and the end
+        base_y, k_ = -1.1, 2.9 / K["warn2"]
+        def pbar(x, v, lab):
+            r_ = Rectangle(width=0.8, height=v * k_, stroke_width=0, fill_color=BAD, fill_opacity=0.9)
+            r_.move_to([x, base_y + v * k_ / 2, 0])
+            r_.grow = DOWN
+            return VGroup(r_, tx(f"£{v:,.0f}m", 15, BAD, bold=True).next_to(r_, UP, buff=0.06),
+                          tx(lab, 12, GREY_B).next_to(r_, DOWN, buff=0.1))
+        floor_ = Line([1.6, base_y, 0], [5.2, base_y, 0], stroke_color=GREY_B, stroke_width=1.2)
+        b1 = pbar(2.4, K["warn1"], "July 2017")
+        b2 = pbar(4.0, K["warn2"], "September 2017")
+        pl = tx("provisions for losses on contracts", 13, GREY_A).next_to(floor_, DOWN, buff=0.45)
+        stamp = VGroup(RoundedRectangle(corner_radius=0.08, width=2.6, height=0.6, stroke_color=BAD, stroke_width=4, fill_opacity=0),
+                       tx("INSOLVENT", 24, BAD, bold=True)).rotate(0.18).move_to([3.4, 2.4, 0])
+        cash = tx(f"cash lost from operations in 2017: £{K['cash']:.0f}m", 20, PRICE, bold=True).move_to([-3.2, -1.6, 0])
         src = source("National Audit Office, Investigation into the government's handling of the collapse of Carillion (June 2018)", size=12)
         beat(self,
              f"Then it unravelled in six months. <bookmark mark='a'/> On 10 July 2017 Carillion set aside {K['warn1']:.0f} "
@@ -96,7 +111,7 @@ class Cash(VoiceoverScene):
              "billion. <bookmark mark='c'/> In November it warned it would break the terms of its loans. "
              "<bookmark mark='d'/> On 15 January 2018 it was declared insolvent. <bookmark mark='e'/> In 2017 its "
              f"operations had lost {K['cash']:.0f} million pounds of cash.",
-             base=[src], steps=[rows[0], rows[1], rows[2], rows[3], cash])
+             base=[src, floor_, pl], steps=[[rows[0], b1], [rows[1], b2], rows[2], [rows[3], stamp], cash])
 
     def lesson(self):
         K = R["carillion"]
