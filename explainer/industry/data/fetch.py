@@ -3000,6 +3000,123 @@ def bls_oes():
     return _write("bls_oes", ["occ", "name", "year", "employment", "median_wage", "mean_wage", "pct10_wage", "pct90_wage"], out, urls)
 
 
+GIANT_COMPANIES = [(1652044, "GOOGL", "USD"), (1018724, "AMZN", "USD"), (320193, "AAPL", "USD"), (789019, "MSFT", "USD"),
+                   (1326801, "META", "USD"), (1067983, "BRK", "USD"), (40545, "GE", "USD"), (773840, "HON", "USD"),
+                   (66740, "MMM", "USD"), (200406, "JNJ", "USD"), (313616, "DHR", "USD"), (1045810, "NVDA", "USD"),
+                   (1318605, "TSLA", "USD"), (1744489, "DIS", "USD"), (1166691, "CMCSA", "USD"), (32604, "EMR", "USD")]
+GIANT_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                           ("us-gaap", "SalesRevenueNet")],
+               "opinc": [("us-gaap", "OperatingIncomeLoss")],
+               "ocf": [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
+                       ("us-gaap", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations")],
+               "capex": [("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"), ("us-gaap", "PaymentsToAcquireProductiveAssets")],
+               "acquisitions": [("us-gaap", "PaymentsToAcquireBusinessesNetOfCashAcquired"),
+                                ("us-gaap", "PaymentsToAcquireBusinessesAndInterestInAffiliates")],
+               "buybacks": [("us-gaap", "PaymentsForRepurchaseOfCommonStock")],
+               "dividends": [("us-gaap", "PaymentsOfDividendsCommonStock"), ("us-gaap", "PaymentsOfDividends"),
+                             ("us-gaap", "PaymentsOfOrdinaryDividends")],
+               "rd": [("us-gaap", "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost"),
+                      ("us-gaap", "ResearchAndDevelopmentExpense")]}
+
+
+def sec_giants():
+    """Annual figures of the largest American groups and of the old and new conglomerates from their Forms 10-K (SEC
+    company facts): Alphabet, Amazon, Apple, Microsoft, Meta, Berkshire Hathaway, GE, Honeywell, 3M, Johnson & Johnson,
+    Danaher, Nvidia, Tesla, Disney, Comcast and Emerson: revenue, operating income, operating cash flow, capital
+    expenditure, acquisitions, share buybacks, dividends and research and development, in billions of dollars."""
+    return _write("sec_giants", ["ticker", "year_end", "currency"] + list(GIANT_ITEMS),
+                  _sec_table(GIANT_COMPANIES, GIANT_ITEMS), [_sec_source(GIANT_ITEMS)])
+
+
+# (ticker, cik, accession without dashes, primary document): Forms 10-K whose inline XBRL tags segment results
+SEGMENT_FILINGS = [("META", 1326801, "000162828026003942", "meta-20251231.htm"),
+                   ("META", 1326801, "000132680123000013", "meta-20221231.htm"),
+                   ("GOOGL", 1652044, "000165204426000018", "goog-20251231.htm"),
+                   ("GOOGL", 1652044, "000165204423000016", "goog-20221231.htm"),
+                   ("AMZN", 1018724, "000101872426000004", "amzn-20251231.htm"),
+                   ("AMZN", 1018724, "000101872423000004", "amzn-20221231.htm"),
+                   ("MSFT", 789019, "000119312526323660", "msft-20260630.htm"),
+                   ("MSFT", 789019, "000095017023035122", "msft-20230630.htm"),
+                   ("BRK", 1067983, "000119312526083899", "brka-20251231.htm"),
+                   ("BRK", 1067983, "000095017023004451", "brka-20221231.htm"),
+                   ("GE", 40545, "000004054523000023", "ge-20221231.htm"),
+                   ("HON", 773840, "000077384026000013", "hon-20251231.htm"),
+                   ("SONY", 313838, "000119312526274893", "d28719d20f.htm"),
+                   ("BABA", 1577552, "000119312526231755", "baba-20260331.htm")]
+SEGMENT_CURRENCY = {"SONY": "JPY", "BABA": "CNY"}
+SEGMENT_ITEMS = {"revenue": ("us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                             "ifrs-full:Revenue"),
+                 "opinc": ("us-gaap:OperatingIncomeLoss", "ifrs-full:ProfitLossFromOperatingActivities"),
+                 "ebita": ("baba:BABAAdjustedEBITAAdjustedEarningsBeforeInterestTaxesAndAmortization",),
+                 "pretax": ("us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",),
+                 "capex": ("us-gaap:SegmentExpenditureAdditionToLongLivedAssets", "us-gaap:PropertyPlantAndEquipmentAdditions")}
+
+
+def _ix_segments(text: str) -> list:
+    """(tag, start, end, member, value) for every numeric fact of an inline-XBRL document whose context has the business
+    segment axis and nothing else, except the operating-segments member of the consolidation axis."""
+    import html as _html
+    import re
+
+    ctx = {}
+    for m in re.finditer(r'<xbrli:context id="([^"]+)">(.*?)</xbrli:context>', text, re.S):
+        body = m.group(2)
+        dims = dict(re.findall(r'<xbrldi:explicitMember dimension="([^"]+)">([^<]+)</xbrldi:explicitMember>', body))
+        seg = dims.pop("us-gaap:StatementBusinessSegmentsAxis", None) or dims.pop("ifrs-full:SegmentsAxis", None)
+        op = dims.pop("srt:ConsolidationItemsAxis", None) or dims.pop("ifrs-full:SegmentConsolidationItemsAxis", None)
+        if not seg or dims or op not in (None, "us-gaap:OperatingSegmentsMember", "ifrs-full:OperatingSegmentsMember"):
+            continue
+        st = re.search(r"<xbrli:startDate>([^<]+)</xbrli:startDate>", body)
+        en = re.search(r"<xbrli:endDate>([^<]+)</xbrli:endDate>", body)
+        if st and en:
+            ctx[m.group(1)] = (st.group(1), en.group(1), seg.split(":")[-1], op is not None)
+    out = []
+    for m in re.finditer(r"<ix:nonFraction([^>]*)>(.*?)</ix:nonFraction>", text, re.S):
+        a = dict(re.findall(r'([\w:]+)="([^"]*)"', m.group(1)))
+        c = ctx.get(a.get("contextRef"))
+        if not c:
+            continue
+        v = _html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip().replace(",", "")
+        try:
+            x = float(v) if v not in ("", "-", "—") else 0.0
+        except ValueError:
+            continue
+        x *= 10 ** int(a.get("scale", "0"))
+        out.append((a.get("name"), c[0], c[1], c[2], c[3], -x if a.get("sign") == "-" else x))
+    return out
+
+
+def sec_segments():
+    """Segment revenue, operating income (Berkshire: pre-tax earnings) and additions to long-lived assets, by business
+    segment and year, from the inline XBRL of Forms 10-K: Meta, Alphabet, Amazon and Microsoft (two filings each, six
+    years), Berkshire Hathaway (two), GE before its break-up (2020-2022), Honeywell before its own (2023-2025), and from
+    Forms 20-F Sony (IFRS, billions of yen) and Alibaba (billions of yuan, with its adjusted EBITA), fiscal years to March.
+    Only year-long periods; where a figure is tagged both for the operating segment and without the consolidation axis
+    the operating segment's wins, and a later filing's figure wins over an earlier one.  Billions of the reporting
+    currency."""
+    import datetime as _dt
+    import time
+
+    best: dict = {}
+    for order, (tic, cik, acc, doc) in enumerate(SEGMENT_FILINGS):     # each company's latest filing is listed first
+        text = _get(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}").decode("utf-8", "replace")
+        time.sleep(0.5)
+        for item, tags in SEGMENT_ITEMS.items():
+            for tag, st, en, seg, opseg, x in _ix_segments(text):
+                if tag not in tags:
+                    continue
+                if not 350 <= (_dt.date.fromisoformat(en) - _dt.date.fromisoformat(st)).days <= 380:
+                    continue
+                key = (tic, en, seg, item)
+                rank = (-tags.index(tag), opseg, -order)
+                if key not in best or rank > best[key][0]:
+                    best[key] = (rank, x / 1e9)
+    rows = [[t, e, SEGMENT_CURRENCY.get(t, "USD"), s, i, round(v[1], 4)] for (t, e, s, i), v in sorted(best.items())]
+    src = ("https://www.sec.gov/Archives/edgar/data/ (inline XBRL of Forms 10-K: " +
+           "; ".join(f"{t} {d}" for t, _, _, d in SEGMENT_FILINGS) + "; facts on the business segment axis)")
+    return _write("sec_segments", ["ticker", "year_end", "currency", "segment", "item", "value"], rows, [src])
+
+
 FRED_CHOKE = {"IMPCH": "US imports of goods from China (US$ million, monthly, NSA; Census)",
               "IMPMX": "US imports of goods from Mexico (US$ million, monthly, NSA; Census)",
               "IMP5520": "US imports of goods from Vietnam (US$ million, monthly, NSA; Census)",
@@ -4192,7 +4309,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
