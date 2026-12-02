@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
         for r_ in g:
             fit(r_)
         beat(self,
-             "So why are some companies in twenty industries at once? <bookmark mark='a'/> Because a giant is, among other "
+             "Back to the company read as two: the apps that pay for everything and the headsets that cost billions. So why are some companies in twenty industries at once? <bookmark mark='a'/> Because a giant is, among other "
              "things, an investor that does not have to ask anyone. <bookmark mark='b'/> That pays when its head office knows "
              "more than the market and outside money is dear, which is why groups thrive where capital markets are thin. "
              "<bookmark mark='c'/> It costs when the head office spends for size or shares the money out for peace. "

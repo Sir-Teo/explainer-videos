@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So why did the most profitable arrangement in entertainment collapse? <bookmark mark='a'/> Because its content "
+             "Back in that living room of 2010, with a hundred channels and a handful watched. So why did the most profitable arrangement in entertainment collapse? <bookmark mark='a'/> Because its content "
              "is a lottery that pays only across a slate, <bookmark mark='b'/> sold window by window, <bookmark mark='c'/> and "
              "its cash came from a bundle that made every home pay for everything, until streaming let homes choose. "
              "<bookmark mark='d'/> Has what replaced it ever paid? For one company, at a scale of three hundred million "

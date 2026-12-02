@@ -22,7 +22,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So if the internet removes the middleman, why are the middlemen among the largest companies in every "
+             "Back at the pharmacy counter, with a box of pills that came on a middleman's truck. So if the internet removes the middleman, why are the middlemen among the largest companies in every "
              "country? <bookmark mark='a'/> Because connecting many makers to many buyers is cheaper through one middle "
              "than through millions of direct links. <bookmark mark='b'/> Because a penny on a dollar is a good business "
              "when other people's money pays for the stock. <bookmark mark='c'/> Because density lets the biggest local "

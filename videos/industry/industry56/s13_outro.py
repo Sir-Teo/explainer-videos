@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
         for r_ in g:
             fit(r_)
         beat(self,
-             "So what does it cost to rebuild the energy system, and who is making the equipment? <bookmark mark='a'/> The "
+             "Back to the panels on a neighbour's roof, the end of a price fall few products have matched. So what does it cost to rebuild the energy system, and who is making the equipment? <bookmark mark='a'/> The "
              "parts made in factories by the million have learned: solar a quarter cheaper for every doubling, batteries "
              "a sixth. <bookmark mark='b'/> So the cost is mostly a learning investment paid early, and the price of the "
              "money borrowed to build. <bookmark mark='c'/> The makers, most of them Chinese, mostly lose money; the protected "

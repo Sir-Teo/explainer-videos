@@ -22,7 +22,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So how does a business that keeps two or three cents of every dollar become one of the largest on earth? "
+             "Back at the Walmart till, where two or three cents of every dollar stay behind. So how does a business that keeps so little of each dollar become one of the largest on earth? "
              "<bookmark mark='a'/> By accepting the thin margin that competition sets, and never starting the price war "
              "that would wipe it out. <bookmark mark='b'/> By selling goods so fast that the suppliers pay for the stock. "
              "<bookmark mark='c'/> By spreading the same lorries, warehouses and buyers over thousands of stores. "

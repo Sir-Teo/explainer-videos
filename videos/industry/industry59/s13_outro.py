@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
         for r_ in g:
             fit(r_)
         beat(self,
-             "So how does a new industry begin, and why do most of its first companies die? <bookmark mark='a'/> It draws a "
+             "Back to the rocket on its pad, one of hundreds a year. So how does a new industry begin, and why do most of its first companies die? <bookmark mark='a'/> It draws a "
              "crowd while the price is high and the product crude. <bookmark mark='b'/> The early and the large get cheaper "
              "fastest, the price falls below what newcomers can manage, and the door closes from the inside. "
              "<bookmark mark='c'/> The shakeout leaves an oligopoly, mostly of early entrants. <bookmark mark='d'/> Investors, "

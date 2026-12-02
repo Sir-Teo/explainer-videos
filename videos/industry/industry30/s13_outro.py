@@ -22,7 +22,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So why do the companies that carry everything capture so little of it? <bookmark mark='a'/> Because they pay "
+             "Back to tonight's films on a phone, carried the last few miles by a telephone company. So why do the companies that carry everything capture so little of it? <bookmark mark='a'/> Because they pay "
              "up front for airwaves sold like land. <bookmark mark='b'/> Because three networks sell nearly the same thing "
              "to customers who leave for a better price. <bookmark mark='c'/> Because the network is never finished. "
              "<bookmark mark='d'/> Because the scarce pieces, the airwaves and the towers, belong to governments and "

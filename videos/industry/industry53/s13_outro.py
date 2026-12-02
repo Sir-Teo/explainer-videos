@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
         for r_ in g:
             fit(r_)
         beat(self,
-             "So how does a firm with no assets but its people make its partners rich? <bookmark mark='a'/> Its costs are people "
+             "Back to the partners finding out what their year was worth. So how does a firm with no assets but its people make its partners rich? <bookmark mark='a'/> Its costs are people "
              "and their desks, and its partners keep what is left. <bookmark mark='b'/> Their profit is margin, times rate, times "
              "utilization, times leverage: how many busy people each partner commands. <bookmark mark='c'/> It hires many, "
              "promotes few, and the large prize keeps the juniors running. <bookmark mark='d'/> The people who could walk out own "

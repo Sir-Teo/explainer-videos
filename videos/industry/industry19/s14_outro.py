@@ -24,7 +24,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.6:
                 r_.scale_to_fit_width(12.6)
         beat(self,
-             "So how do the machine makers earn more after the sale than at it? <bookmark mark='a'/> Because every "
+             "Back in the lift, under the plate that may well say Otis. So how do the machine makers earn more after the sale than at it? <bookmark mark='a'/> Because every "
              "machine sold joins an installed base that needs parts, service and repairs for years, at margins the "
              "factory never sees. <bookmark mark='b'/> That base is steadier than new sales, which swing with the "
              "capital-goods cycle. <bookmark mark='c'/> Makers know it, so they fight hard at the sale, and machines go "

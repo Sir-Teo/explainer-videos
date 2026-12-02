@@ -23,7 +23,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.6:
                 r_.scale_to_fit_width(12.6)
         beat(self,
-             "So who is the customer? <bookmark mark='a'/> The surgeon, who chooses, and whose skill, once learned on one "
+             "Back in the operating theatre, with the surgeon at the console. So who is the customer? <bookmark mark='a'/> The surgeon, who chooses, and whose skill, once learned on one "
              "system, is costly to move. <bookmark mark='b'/> The hospital, which buys the machine, or lets the maker put it "
              "there and pays by the operation. <bookmark mark='c'/> And then the installed base, which pays its maker for "
              "years: instruments, service and tests, bought again and again. <bookmark mark='d'/> Behind them the "

@@ -22,7 +22,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So what is a business worth when the second copy costs nothing? <bookmark mark='a'/> A great deal, at scale: "
+             "Back to the engineers writing one program, once. So what is a business worth when the second copy costs nothing? <bookmark mark='a'/> A great deal, at scale: "
              "the costs stay put while the revenue grows. <bookmark mark='b'/> But finding each customer is expensive, and "
              "they are won at a loss. <bookmark mark='c'/> Subscriptions turn one sale into a stream, paid in advance. "
              "<bookmark mark='d'/> What keeps the stream flowing is lock-in: the data, the staff and the habits built around "

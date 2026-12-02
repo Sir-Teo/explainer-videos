@@ -25,7 +25,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.6:
                 r_.scale_to_fit_width(12.6)
         beat(self,
-             "So, why are there only two makers of large airliners? <bookmark mark='a'/> Because a new one costs tens of "
+             "Back at the airport window, every jet that taxis past came from one of two companies. So why are there only two makers of large airliners? <bookmark mark='a'/> Because a new one costs tens of "
              "billions and a decade before the first delivery, and pays back only after a thousand aircraft. "
              "<bookmark mark='b'/> Because the two that exist have built thousands each, are far down their learning "
              "curves, and hold ten years of orders. <bookmark mark='c'/> And why does the engine maker sell at a loss? "

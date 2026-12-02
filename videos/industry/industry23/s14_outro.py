@@ -24,7 +24,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.6:
                 r_.scale_to_fit_width(12.6)
         beat(self,
-             "So how do two industries that sell clothes run on opposite rules? <bookmark mark='a'/> Both face the same "
+             "Back on that shopping street, past the two kinds of shop. So how do two industries that sell clothes run on opposite rules? <bookmark mark='a'/> Both face the same "
              "problem: the clothes must be ordered before anyone knows what will sell, and every wrong guess ends in the "
              "sale. <bookmark mark='b'/> Fast fashion answers it with speed: buy a little early, make the hits again close "
              "to home, and hold little stock. <bookmark mark='c'/> The off-price shops answer it by buying everyone else's "

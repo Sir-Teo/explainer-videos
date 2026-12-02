@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
         for r_ in g:
             fit(r_)
         beat(self,
-             "So why does the price of a degree rise faster than almost anything else? <bookmark mark='a'/> Because teaching's "
+             "Back to the student arriving in the autumn of 1963, for whom a degree was cheap. So why does the price of a degree rise faster than almost anything else? <bookmark mark='a'/> Because teaching's "
              "productivity barely grows, so its price rises with wages. <bookmark mark='b'/> Because colleges spend what they raise, "
              "more and more of it around teaching. <bookmark mark='c'/> Because a high list price with aid lets a college charge each "
              "family close to what it can pay. <bookmark mark='d'/> Because when states paid less, students borrowed more. "

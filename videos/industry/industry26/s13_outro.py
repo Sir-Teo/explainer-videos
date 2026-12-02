@@ -23,7 +23,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So what is a building worth? <bookmark mark='a'/> Its income divided by a rate, and at low rates small changes "
+             "Back to the office tower whose price moved while it stood still. So what is a building worth? <bookmark mark='a'/> Its income divided by a rate, and at low rates small changes "
              "in the rate move the price a great deal. <bookmark mark='b'/> Its income moves more than its rent, because its "
              "costs do not leave with its tenants. <bookmark mark='c'/> The rate moves with the whole market for money, which "
              "is why a building's price can fall a third while nothing about it changes. <bookmark mark='d'/> What a landlord "

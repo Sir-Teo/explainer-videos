@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
         for r_ in g:
             fit(r_)
         beat(self,
-             "So how did selling other people's hours across a border become a two-hundred-billion-dollar export? "
+             "Back to the bank in New York whose code is written in Bengaluru. So how did selling other people's hours across a border become a two-hundred-billion-dollar export? "
              "<bookmark mark='a'/> Because an hour of skilled work offshore costs about a quarter of one in America. "
              "<bookmark mark='b'/> Because firms learned to run hundreds of thousands of people as a machine for billing "
              "person-months. <bookmark mark='c'/> Because clients pushed the risk onto them with fixed prices, and they learned "

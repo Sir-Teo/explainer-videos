@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So what does a bank sell? <bookmark mark='a'/> It borrows money that its owners can take back any day, and lends "
+             "Back to that Thursday in March 2023, and the money leaving faster than the bank could pay it. So what does a bank sell? <bookmark mark='a'/> It borrows money that its owners can take back any day, and lends "
              "it for years. <bookmark mark='b'/> It earns a thin spread on that, about one per cent of what it owns, multiplied "
              "about ten times by its leverage. <bookmark mark='c'/> Its main cost, the loans that are never repaid, arrives "
              "years after the sale, which is why booms flatter it. <bookmark mark='d'/> A rise in rates can sink the value of "
