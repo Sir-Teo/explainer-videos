@@ -66,13 +66,24 @@ class Called(VoiceoverScene):
         C = R["called"]
         claim = VGroup(tx("Our call, 29 November 2026", 20, STOCK, bold=True),
                        tx(f"Progressive's companywide combined ratio for 2027 will be {C['target']:.1f} or higher.", 20, WHITE, bold=True),
-                       tx(f"Probability: {100 * C['prob']:.0f}%", 21, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 1.7, 0])
+                       tx(f"Probability: {100 * C['prob']:.0f}%", 21, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 2.3, 0])
         why = bullets([f"for: it has cut rates in response to competition; October 2026 came in at {C['cr_oct']:.1f}",
                        "for: claims costs keep rising while prices have stopped",
                        f"against: {C['cr10m']:.1f} for the ten months of 2026, and {C['cr25']:.1f} in 2025",
-                       "against: the company raises prices quickly when the ratio rises"], size=15).move_to([0, -0.9, 0])
+                       "against: the company raises prices quickly when the ratio rises"], size=15)
+        why.scale_to_fit_width(min(why.width, 7.2)).move_to([-2.7, -0.6, 0])
+        items = [("2025", C["cr25"], GREY_B, f"{C['cr25']:.1f}"), ("2026, 10 months", C["cr10m"], STOCK, f"{C['cr10m']:.1f}"),
+                 ("Oct 2026", C["cr_oct"], CLAIM, f"{C['cr_oct']:.1f}")]
+        lo = 80.0
+        top = max([v for _, v, _, _ in items] + [C["target"]]) + 3
+        bars = vbars([(a, v - lo, c, t) for a, v, c, t in items], base_y=-2.4, height=2.9, width=0.7, gap=0.35, x0=2.9,
+                     max_value=top - lo, size=13)
+        y_t = -2.4 + 2.9 * (C["target"] - lo) / (top - lo)
+        line = DashedLine([2.4, y_t, 0], [2.9 + 2 * 1.05 + 0.5, y_t, 0], stroke_color=WHITE, stroke_width=2, dash_length=0.08)
+        ll = tx(f"the call: {C['target']:.1f} or higher", 13, WHITE, bold=True).next_to(line, UP, buff=0.06).align_to(line, LEFT)
+        fl = tx(f"bars start at {lo:.0f}", 11, GREY_B).next_to(bars, DOWN, buff=0.45).align_to(bars, LEFT)
         rule = tx("scored on Progressive's 2027 Annual Report: total underwriting operations, 100 less the underwriting margin", 15,
-                  GREY_B).to_edge(DOWN, buff=0.7)
+                  GREY_B).to_edge(DOWN, buff=0.4)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
              f"Now ours. <bookmark mark='a'/> We say the soft market will show: Progressive's combined ratio for 2027 will be "
@@ -80,7 +91,7 @@ class Called(VoiceoverScene):
              f"been cutting rates to compete, and October came in at {C['cr_oct']:.1f}. Against: the first ten months of 2026 "
              f"were {C['cr10m']:.1f}, and the company has always raised prices fast when the ratio climbs. "
              "<bookmark mark='c'/> Its annual report for 2027 will settle it.",
-             base=[tag], steps=[claim, why, rule])
+             base=[tag, fl], steps=[[claim, line, ll], [why, bars], rule])
 
     def path(self):
         C = R["called"]

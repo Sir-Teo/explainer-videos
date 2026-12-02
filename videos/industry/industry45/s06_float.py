@@ -54,16 +54,31 @@ class Float(VoiceoverScene):
                     VGroup(tx(f"{G['er']:.1f}", 46, EXP, bold=True), tx("expense ratio", 15, GREY_A)).arrange(DOWN, buff=0.1),
                     tx("=", 40, GREY_B),
                     VGroup(tx(f"{G['cr']:.1f}", 46, STOCK, bold=True), tx("combined ratio", 15, GREY_A)).arrange(DOWN, buff=0.1)
-                    ).arrange(RIGHT, buff=0.5).move_to([0, 0.6, 0])
+                    ).arrange(RIGHT, buff=0.5).move_to([0, 1.9, 0])
+        L, x0, yb = 10.0, -5.0, -0.2
+        k = L / max(100.0, G["cr"])
+        prem = Rectangle(width=100 * k, height=0.55, stroke_width=2, stroke_color=GREY_B, fill_opacity=0).move_to([x0 + 50 * k, yb + 0.75, 0])
+        pl = tx("$100 of premiums", 14, GREY_A).next_to(prem, UP, buff=0.08).align_to(prem, LEFT)
+        lr = Rectangle(width=G["lr"] * k, height=0.55, stroke_width=0, fill_color=CLAIM, fill_opacity=0.9).move_to([x0 + G["lr"] * k / 2, yb, 0])
+        lr.grow = LEFT
+        er = Rectangle(width=G["er"] * k, height=0.55, stroke_width=0, fill_color=EXP, fill_opacity=0.9)
+        er.move_to([x0 + G["lr"] * k + G["er"] * k / 2, yb, 0])
+        er.grow = LEFT
+        labs = VGroup(tx(f"${G['lr']:.0f} of claims", 14, CLAIM, bold=True).next_to(lr, DOWN, buff=0.1),
+                      tx(f"${G['er']:.0f} of costs", 14, EXP, bold=True).next_to(er, DOWN, buff=0.1))
+        left = 100 - G["cr"]
+        hundred = DashedLine([x0 + 100 * k, yb - 0.6, 0], [x0 + 100 * k, yb + 1.15, 0], stroke_color=WHITE, stroke_width=2)
+        res = tx((f"${left:.0f} left over: an underwriting profit" if left >= 0 else f"${-left:.0f} short: an underwriting loss"),
+                 16, PROFIT if left >= 0 else CLAIM, bold=True).next_to(hundred, DOWN, buff=0.1)
         note = tx("below 100, the policies make money; above 100, they lose it, and only the float can make up the difference", 18,
-                  PROFIT, bold=True).move_to([0, -1.5, 0])
+                  PROFIT, bold=True).move_to([0, -2.4, 0])
         src = source("Berkshire Hathaway, Form 10-K for 2025 (GEICO)", size=12)
         beat(self,
              "<bookmark mark='a'/> Insurers add those up into one number. Claims over premiums is the loss ratio. "
              "<bookmark mark='b'/> Costs over premiums is the expense ratio. <bookmark mark='c'/> Together they make the combined "
              f"ratio: {G['cr']:.1f} for GEICO last year. <bookmark mark='d'/> Below 100, the policies themselves make money. "
              "Above 100, they lose it, and only the investment income can make up the difference.",
-             base=[src], steps=[eq[0], VGroup(eq[1], eq[2]), VGroup(eq[3], eq[4]), note])
+             base=[src, prem, pl], steps=[[eq[0], lr, labs[0]], [VGroup(eq[1], eq[2]), er, labs[1]], [VGroup(eq[3], eq[4]), hundred, res], note])
 
     def float_(self):
         timeline = NumberLine(x_range=[0, 3, 1], length=9, include_numbers=False, color=GREY_B).move_to([0, -0.4, 0])

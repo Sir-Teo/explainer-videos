@@ -92,7 +92,7 @@ class Called(VoiceoverScene):
         bars = vbars(items, base_y=-2.4, height=2.9, width=0.62, gap=0.3, x0=2.6, max_value=top, size=13)
         y_call = -2.4 + 2.9 * C["call"] / top
         line = DashedLine([2.2, y_call, 0], [2.6 + 3 * 0.92 + 0.45, y_call, 0], stroke_color=WHITE, stroke_width=2, dash_length=0.08)
-        ll = tx(f"the call: {C['call']:.0f}m a day", 13, WHITE, bold=True).next_to(line, UP, buff=0.06).align_to(line, RIGHT)
+        ll = tx(f"the call: {C['call']:.0f}m a day", 13, WHITE, bold=True).next_to(line, UP, buff=0.06).align_to(line, LEFT)
         rule = tx("scored on CME Group's Form 10-K for 2027: aggregate average daily volume", 15, GREY_B).to_edge(DOWN, buff=0.45)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,

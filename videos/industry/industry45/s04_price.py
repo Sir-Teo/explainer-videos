@@ -36,16 +36,30 @@ class Price(VoiceoverScene):
              base=[tag], steps=[eq, VGroup(bar[0], labs[0]), VGroup(bar[1], labs[1]), VGroup(bar[2], labs[2])])
 
     def factors(self):
-        items = ["your age and how long you have driven", "your car: what it costs to repair", "where you live and park",
-                 "your claims and convictions", "how much and how you drive, if you let them measure it"]
-        g = bullets(items, size=18, head="What changes your price", head_color=PREM).move_to([0, 0.1, 0])
+        items = [("your age and how long you have driven", lambda: draw.person(0.5, PREM)),
+                 ("your car: what it costs to repair", lambda: draw.car(1.0, PREM)),
+                 ("where you live and park", lambda: draw.house(0.6, PREM)),
+                 ("your claims and convictions", lambda: draw.gavel()),
+                 ("how much and how you drive, if you let them measure it", lambda: draw.phone(0.55))]
+        hd = tx("What changes your price", 20, PREM, bold=True)
+        rows = VGroup()
+        for t, mk in items:
+            ic = mk()
+            ic.scale_to_fit_height(0.48)
+            if ic.width > 0.95:
+                ic.scale_to_fit_width(0.95)
+            box = VGroup(ic).move_to(ORIGIN)
+            slot = Rectangle(width=1.0, height=0.55, stroke_width=0, fill_opacity=0).move_to(box)
+            rows.add(VGroup(VGroup(slot, box), tx(t, 18, WHITE)).arrange(RIGHT, buff=0.3))
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        g = VGroup(hd, rows).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.1, 0])
         tag = estimate_tag("this series' summary of common rating factors; they differ by state and country", size=12)
         beat(self,
              "Then the insurer splits the pool, because drivers are not alike. <bookmark mark='a'/> It prices each one by what "
              "it can observe: <bookmark mark='b'/> age and experience, <bookmark mark='c'/> the car, <bookmark mark='d'/> where it "
              "is kept, <bookmark mark='e'/> past claims, <bookmark mark='f'/> and, for drivers who agree to a device or an app, "
              "how they actually drive. Each factor is a bet that the insurer can tell risks apart better than its rivals.",
-             base=[tag], steps=list(g))
+             base=[tag], steps=[hd] + list(rows))
 
     def selection(self):
         Pr = R["price"]

@@ -206,7 +206,20 @@ def _list_cards(steps) -> list:
     gap = min(a - b for a, b in zip(ys, ys[1:]))
     h = min(max(m.height for m in items) + 0.2, gap - 0.07)
     if h < max(m.height for m in items) + 0.04:
-        return []
+        # set too tight for a card each: one panel behind the whole list, a coloured marker by each line
+        x0 = min(lefts) - (0.45 if left_aligned else 0.3)
+        x1 = max(m.get_right()[0] for m in items) + 0.3
+        top = items[0].get_top()[1] + 0.16
+        bot = items[-1].get_bottom()[1] - 0.16
+        panel = RoundedRectangle(corner_radius=0.08, width=x1 - x0, height=top - bot, fill_color=PANEL, fill_opacity=1,
+                                 stroke_color=EDGE, stroke_width=1).move_to([(x0 + x1) / 2, (top + bot) / 2, 0])
+        marks = VGroup()
+        if left_aligned:
+            for m in items:
+                col = (m[0] if isinstance(m, VGroup) and m.submobjects else m).get_color()
+                marks.add(Rectangle(width=0.06, height=max(0.12, m.height * 0.8), stroke_width=0, fill_color=col,
+                                    fill_opacity=0.95).move_to([min(lefts) - 0.22, m.get_center()[1], 0]))
+        return [VGroup(panel, marks).set_z_index(-1)]
     w = max(m.width for m in items) + 0.95
     out = []
     for i, m in enumerate(items):
