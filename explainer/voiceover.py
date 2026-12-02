@@ -160,8 +160,9 @@ class VoiceoverScene(Scene):
         narration track. Call it between voiceover blocks and follow it with a wait as long as the sound."""
         self._add_narration(str(path), gain)
 
-    def clear_scene(self, *keep, extra=(), run_time: float = 1.0):
-        """Fade out everything except ``keep`` (plus run any ``extra`` animations).
+    def clear_scene(self, *keep, extra=(), run_time: float = 1.0, shift=None):
+        """Fade out everything except ``keep`` (plus run any ``extra`` animations); with ``shift`` (a vector) the frame
+        slides that way as it fades.
 
         Mobjects built piecewise (e.g. ``Write(eq[0])``, ``Write(eq[1:])``) are
         re-consolidated first, and updaters on the faded mobjects are cleared so
@@ -174,7 +175,7 @@ class VoiceoverScene(Scene):
         others = [m for m in self.mobjects if m not in keep_family]
         for m in others:
             m.clear_updaters()
-        anims = [FadeOut(m) for m in others] + list(extra)
+        anims = [FadeOut(m) if shift is None else FadeOut(m, shift=shift) for m in others] + list(extra)
         if anims:
             self.play(*anims, run_time=run_time)
 

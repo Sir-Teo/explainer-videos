@@ -138,8 +138,56 @@ def part_title(part: int, question: str, subtitle: str = "") -> VGroup:
     return g.move_to(ORIGIN)
 
 
-def chapter(scene, part: int, n: int, title: str, question: str, say: str, lit=(), hold: float = 0.0):
-    """The narrated chapter card: number, title, the chapter's own question, the five questions with ``lit`` lit."""
+def _caller_part_info(depth: int = 2):
+    """The calling part's question (its ``ASK``) and how many numbered chapters its manifest has."""
+    import importlib
+    import inspect
+    import re
+    ask, total = None, None
+    try:
+        fr = inspect.stack()[depth].frame
+        g = fr.f_globals
+        ask = g.get("ASK")
+        pkg = g.get("__name__", "").rsplit(".", 1)[0]
+        man = importlib.import_module(pkg + ".manifest")
+        total = sum(1 for sc in man.SCENES if len(sc) > 2 and re.match(r"\s*\d+\.", str(sc[2])))
+    except Exception:
+        pass
+    return ask, (total or None)
+
+
+def progress_row(n: int, total: int, width: float = 5.6) -> VGroup:
+    """The film's chapters as pips on a line: those done filled, this one ringed in gold; ``.marker`` sits on the last
+    chapter done and ``.here`` is where it travels to."""
+    total = max(total, n)
+    step = min(0.62, width / max(total - 1, 1))
+    xs = [(-(total - 1) / 2 + i) * step for i in range(total)]
+    line = Line([xs[0], 0, 0], [xs[-1], 0, 0], stroke_color=I.EDGE, stroke_width=2)
+    done = Line([xs[0], 0, 0], [xs[n - 1], 0, 0], stroke_color=I.ACCENT, stroke_width=2.5, stroke_opacity=0.6)
+    pips = VGroup()
+    for i, x in enumerate(xs):
+        k = i + 1
+        on = k < n
+        pips.add(Circle(radius=0.075 if k != n else 0.11, fill_color=I.ACCENT if on else I.PANEL,
+                        fill_opacity=0.9 if on else 1, stroke_color=I.ACCENT if k <= n else I.FAINT,
+                        stroke_width=2).move_to([x, 0, 0]))
+    nums = VGroup(*[T(str(i + 1), 13, I.ACCENT if i + 1 == n else I.FAINT).next_to(p, DOWN, buff=0.1)
+                    for i, p in enumerate(pips)])
+    marker = Circle(radius=0.055, fill_color=I.TEXT, fill_opacity=1, stroke_width=0).move_to([xs[max(n - 2, 0)], 0, 0])
+    g = VGroup(line, done if n > 1 else VGroup(), pips, nums)
+    g.marker, g.here = marker, pips[n - 1]
+    return g
+
+
+def chapter(scene, part: int, n: int, title: str, question: str, say: str, lit=(), hold: float = 0.0, ask=None,
+            total=None):
+    """The narrated chapter card: number, title, the chapter's own question, the five questions with ``lit`` lit; above
+    them the part's own question (the film's running mystery) and below them the chapters as a progress row, a marker
+    travelling from the last chapter to this one."""
+    from manim import Create, LaggedStart, Write
+    a, t = _caller_part_info()
+    ask = ask if ask is not None else a
+    total = total if total is not None else t
     corner = T(f"Part {part} · {PARTS[part]}", 18, I.FAINT).to_corner(UL, buff=0.35)
     num = T(f"Chapter {n}" if isinstance(n, int) else str(n), 28, I.ACCENT, weight=BOLD)
     ttl = T(title, 66, I.TEXT, weight=BOLD)
@@ -150,12 +198,34 @@ def chapter(scene, part: int, n: int, title: str, question: str, say: str, lit=(
         q.scale_to_fit_width(12.0)
     body = VGroup(num, ttl, q).arrange(DOWN, buff=0.38).move_to(UP * 0.35)
     strip = question_strip(lit).to_edge(DOWN, buff=0.55)
-    card = VGroup(corner, body, strip)
-    with scene.voiceover(say):
-        scene.play(FadeIn(card, shift=UP * 0.15))
+    top = VGroup()
+    if ask:
+        lab = T("THE QUESTION", 14, I.ACCENT, weight=BOLD)
+        aq = T(ask, 19, I.DIM, slant="ITALIC")
+        if aq.width > 10.5:
+            aq.scale_to_fit_width(10.5)
+        top = VGroup(lab, aq).arrange(RIGHT, buff=0.3).to_edge(UP, buff=0.75)
+        body.shift(DOWN * 0.15)
+    prog = VGroup()
+    if isinstance(n, int) and total and total >= 2 and n <= total:
+        prog = progress_row(n, total).next_to(strip, UP, buff=0.42)
+        if prog.get_top()[1] > body.get_bottom()[1] - 0.25:
+            prog.shift(DOWN * (prog.get_top()[1] - body.get_bottom()[1] + 0.25))
+    with scene.voiceover(say) as vo:
+        scene.play(FadeIn(corner), FadeIn(top, shift=DOWN * 0.12), FadeIn(strip, shift=UP * 0.1), run_time=0.6)
+        scene.play(FadeIn(num, scale=0.6), Write(ttl), FadeIn(q, shift=UP * 0.15), run_time=1.3)
+        if len(prog):
+            scene.play(LaggedStart(Create(prog[0]), FadeIn(prog[2]), FadeIn(prog[3]), lag_ratio=0.25),
+                       FadeIn(prog.marker), run_time=0.8)
+            done = prog[1]
+            anims = [prog.marker.animate.move_to(prog.here)]
+            if len(done.get_points()):
+                anims.append(Create(done))
+            scene.play(*anims, run_time=0.8)
+            scene.play(prog.here.animate.set_fill(I.ACCENT, opacity=1), run_time=0.4)
     if hold:
         scene.wait(hold)
-    scene.clear_scene()
+    scene.clear_scene(shift=LEFT * 0.6, run_time=0.7)
 
 
 def source(text: str, corner=DL, size: float = 15) -> Text:

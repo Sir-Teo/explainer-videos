@@ -14,17 +14,27 @@ plain ``VGroup``s with their parts named, so a scene can pass them to :func:`bea
 from __future__ import annotations
 
 import numpy as np
-from manim import (DL, DOWN, LEFT, RIGHT, UP, UR, Animation, AnimationGroup, Create, DashedLine, Dot, FadeIn,
-                   GrowFromCenter, GrowFromEdge, Line, Rectangle, RoundedRectangle, VGroup, VMobject, WHITE)
+from manim import (DL, DOWN, LEFT, ORIGIN, RIGHT, UP, UR, Animation, AnimationGroup, Create, DashedLine, Dot, FadeIn,
+                   Flash, GrowFromCenter, GrowFromEdge, LaggedStart, Line, Polygon, Rectangle, RoundedRectangle,
+                   ShowPassingFlash, VGroup, VMobject, WHITE, rate_functions)
 
 from explainer.industry import viz
 from explainer.industry.draw import tx
 
 GREY_A, GREY_B = "#C9D3E0", "#9AA3B2"
 GOOD, BAD = "#7BD88F", "#E8554E"
+TRACK = "#151A23"
 
 
 # ------------------------------------------------------------------------------------------------------------ beats
+PANEL, EDGE = "#161B24", "#2A3140"
+TEXT_TYPES = ("SingleStringMathTex", "MathTex", "Tex", "Text", "MarkupText")
+
+
+def is_text(m) -> bool:
+    return any(c.__name__ in TEXT_TYPES for c in type(m).__mro__)
+
+
 def ghost(*mobs, opacity=0.3) -> VGroup:
     """Dim copies of what a beat will show, put up while its first sentence is spoken (fills stay unfilled for lines)."""
     g = VGroup(*[m.copy() for m in mobs])
@@ -39,20 +49,59 @@ def ghost(*mobs, opacity=0.3) -> VGroup:
     return g
 
 
+def _has_text(m) -> bool:
+    return any(is_text(x) for x in m.get_family())
+
+
+def _special(m) -> bool:
+    return (getattr(m, "grow", None) is not None or getattr(m, "is_line", False) or getattr(m, "is_stat", False)
+            or getattr(m, "is_marker", False))
+
+
+def _reveal_one(m, depth: int = 0) -> Animation:
+    """One mobject's entrance, by what it is: bars grow from their base, lines are drawn with a glint running along
+    them (and the area under them fills), big numbers pop, markers flash, text slides in, lists and table rows cascade,
+    drawings assemble from their parts."""
+    if isinstance(m, Animation):
+        return m
+    if getattr(m, "grow", None) is not None:
+        return GrowFromEdge(m, m.grow)
+    if isinstance(m, VMobject) and getattr(m, "is_line", False):
+        anims = [Create(m, rate_func=rate_functions.ease_in_out_sine)]
+        glint = m.copy().set_stroke(color=WHITE, width=max(4.0, m.get_stroke_width() + 2), opacity=0.9)
+        anims.append(ShowPassingFlash(glint, time_width=0.25, rate_func=rate_functions.ease_in_out_sine))
+        if callable(getattr(m, "area", None)):
+            a = m.area()
+            if a is not None:
+                anims.append(FadeIn(a))
+        return AnimationGroup(*anims)
+    if getattr(m, "is_stat", False):
+        num, cap = m[0], m[1]
+        rest = [x for x in m.submobjects[2:]]
+        return AnimationGroup(*[FadeIn(x) for x in rest], FadeIn(num, scale=0.55, rate_func=rate_functions.ease_out_back),
+                              FadeIn(cap, shift=UP * 0.12), lag_ratio=0.2)
+    if getattr(m, "is_marker", False):
+        d = m[0]
+        return AnimationGroup(GrowFromCenter(d), Flash(d, color=d.get_color(), line_length=0.14, num_lines=10,
+                                                       flash_radius=0.18, time_width=0.4),
+                              *[FadeIn(x, shift=UP * 0.08) for x in m.submobjects[1:]], lag_ratio=0.15)
+    if is_text(m):
+        return FadeIn(m, shift=RIGHT * 0.22)
+    if isinstance(m, Dot):
+        return GrowFromCenter(m)
+    subs = [x for x in m.submobjects if x.get_family() and (len(x.get_family()) > 1 or len(x.get_points()))]
+    if isinstance(m, VGroup) and subs and (depth < 2 or any(_special(x) for x in subs)):
+        lag = 0.12 if len(subs) <= 8 else 0.6 / len(subs)
+        return LaggedStart(*[_reveal_one(x, depth + 1) for x in subs], lag_ratio=lag)
+    if isinstance(m, VMobject) and not m.submobjects and m.get_fill_opacity() < 0.05:
+        return Create(m)
+    return FadeIn(m, scale=0.92)
+
+
 def _reveal(step) -> list:
-    """Animations that reveal a step: mobjects fade in (lines are drawn, bars grow), animations play as given."""
+    """Animations that reveal a step (see :func:`_reveal_one`); animations in the step play as given."""
     items = step if isinstance(step, (list, tuple)) else [step]
-    out = []
-    for it in items:
-        if isinstance(it, Animation):
-            out.append(it)
-        elif getattr(it, "grow", None) is not None:
-            out.append(GrowFromEdge(it, it.grow))
-        elif isinstance(it, VMobject) and getattr(it, "is_line", False):
-            out.append(Create(it))
-        else:
-            out.append(FadeIn(it))
-    return out
+    return [_reveal_one(it) for it in items]
 
 
 def _mobs(step) -> list:
@@ -60,33 +109,132 @@ def _mobs(step) -> list:
     return [it for it in items if not isinstance(it, Animation)]
 
 
+def _backdrops(mobs) -> list:
+    """Panels, tracks and stripes the builders hang on what they return: ``.backdrop`` is a function that draws one
+    from the mobject's geometry as it stands when the beat starts (so a chart or table moved after it was built keeps
+    its backdrop underneath it).  Looked for two levels down."""
+    out, seen = [], set()
+    for m in mobs:
+        for x in [m] + list(getattr(m, "submobjects", [])) + [y for z in getattr(m, "submobjects", []) for y in
+                                                             getattr(z, "submobjects", [])]:
+            b = getattr(x, "backdrop", None)
+            if callable(b) and id(x) not in seen:
+                seen.add(id(x))
+                try:
+                    mob = b()
+                except Exception:
+                    mob = None
+                if mob is not None:
+                    out.append(mob.set_z_index(-1))
+    return out
+
+
+def _list_cards(steps) -> list:
+    """When a beat's steps are three or more lines of text stacked in a column (a lesson, a list of findings), give
+    each a card: a panel the width of the longest line, with an accent bar in the line's colour and its number."""
+    items = [s for s in steps if not isinstance(s, (list, tuple, Animation))]
+    textual = lambda m: is_text(m) or (isinstance(m, VGroup) and m.submobjects and  # noqa: E731
+                                       all(is_text(x) for x in m.submobjects) and m.height < 0.6)
+    if len(items) < 3 or len(items) != len(steps) or not all(textual(m) for m in items):
+        return []
+    if any(m.width < 1.5 for m in items):
+        return []
+    lefts = [m.get_left()[0] for m in items]
+    centers = [m.get_center()[0] for m in items]
+    ys = [m.get_center()[1] for m in items]
+    if any(b >= a for a, b in zip(ys, ys[1:])):
+        return []
+    left_aligned = max(lefts) - min(lefts) < 0.15
+    centered = max(centers) - min(centers) < 0.15
+    if not (left_aligned or centered):
+        return []
+    gap = min(a - b for a, b in zip(ys, ys[1:]))
+    h = min(max(m.height for m in items) + 0.2, gap - 0.07)
+    if h < max(m.height for m in items) + 0.04:
+        return []
+    w = max(m.width for m in items) + 0.95
+    out = []
+    for i, m in enumerate(items):
+        col = m.get_color()
+        x = (min(lefts) - 0.62 + w / 2) if left_aligned else centers[0]
+        panel = RoundedRectangle(corner_radius=0.06, width=w, height=h, fill_color=PANEL, fill_opacity=1,
+                                 stroke_color=EDGE, stroke_width=1).move_to([x, ys[i], 0])
+        bar = Rectangle(width=0.07, height=h - 0.06, fill_color=col, fill_opacity=0.95, stroke_width=0)
+        bar.move_to(panel.get_left() + RIGHT * 0.1)
+        num = tx(f"{i + 1:02d}", min(13, 40 * h), GREY_B, bold=True).move_to(panel.get_left() + RIGHT * 0.36)
+        if not left_aligned:
+            num.set_opacity(0)
+        card = VGroup(panel, bar, num)
+        card.set_z_index(-1)
+        out.append(card)
+    return out
+
+
+def _is_stamp(m) -> bool:
+    """Sources, estimate tags and corner labels stay put while the rest of the frame drifts."""
+    c = m.get_center()
+    return is_text(m) and (abs(c[1]) > 3.45 or (abs(c[1]) > 3.2 and abs(c[0]) > 4.0))
+
+
+def _hold(scene, dt: float, pending=(), drift: bool = True, state=None):
+    """Spend ``dt`` seconds of narration: a slow push-in on the frame (a documentary's slow zoom) rather than a still,
+    capped so nothing drifts off the frame; steps not yet shown are scaled with it so they land where their ghosts
+    are."""
+    if dt <= 1 / 60:
+        return
+    state = state if state is not None else {}
+    left = max(0.0, state.get("budget", 0.018) - state.get("used", 0.0))
+    movers = [m for m in scene.mobjects if not _is_stamp(m)]
+    if not drift or dt < 0.7 or not movers or left <= 1e-4:
+        scene.wait(dt)
+        return
+    f = 1 + min(0.003 * dt, left)
+    state["used"] = state.get("used", 0.0) + (f - 1)
+    scene.play(*[m.animate(rate_func=rate_functions.linear).scale(f, about_point=ORIGIN) for m in movers], run_time=dt)
+    for m in pending:
+        if m not in scene.mobjects:
+            m.scale(f, about_point=ORIGIN)
+
+
 def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_time: float = 1.2, clear: bool = True,
-         after=None):
-    """Play one narrated beat: ``base`` appears at once, with dim copies of every step; step k is revealed at bookmark
-    k ('a', 'b', ...) of ``say``.  ``after(vo)`` may play more inside the voiceover.  The screen is cleared at the end
-    unless ``clear`` is False.  The dim copies are kept as ``scene.beat_ghost``, so an ``after`` that moves the steps
-    can fade them out."""
+         after=None, drift: bool = True):
+    """Play one narrated beat: ``base`` slides in at once, with dim copies of every step; step k is revealed at bookmark
+    k ('a', 'b', ...) of ``say``, each by its own kind of entrance (:func:`_reveal_one`), and the frame drifts in slowly
+    between bookmarks.  ``after(vo)`` may play more inside the voiceover.  The frame slides away at the end unless
+    ``clear`` is False.  The dim copies are kept as ``scene.beat_ghost``, so an ``after`` that moves the steps can fade
+    them out.  Steps that are lists of text lines get cards (:func:`_list_cards`); builders' panels, tracks and stripes
+    (``.backdrop``) come up with the base."""
     marks = "abcdefghijklmnop"
     base = [b for b in (base if isinstance(base, (list, tuple)) else [base]) if b is not None]
     pending = [m for s in steps for m in _mobs(s)]
+    extras = _backdrops(base + pending) + _list_cards(list(steps))
+    state = {}
     with scene.voiceover(say) as vo:
-        first = [FadeIn(b) for b in base]
+        first = [FadeIn(b, shift=LEFT * 0.35) for b in extras + base]
         scene.beat_ghost = None
         if pending:
             scene.beat_ghost = ghost(*pending, opacity=ghost_opacity)
-            first.append(FadeIn(scene.beat_ghost))
+            first.append(FadeIn(scene.beat_ghost, shift=LEFT * 0.35))
         if first:
-            scene.play(*first, run_time=1.0)
-        for mk, step in zip(marks, steps):
+            scene.play(LaggedStart(*first, lag_ratio=0.12 if len(first) < 6 else 0.6 / len(first)), run_time=1.0)
+        for i, (mk, step) in enumerate(zip(marks, steps)):
             if f"mark='{mk}'" in say:
-                vo.wait_until(mk)
+                _hold(scene, vo.mark_time(mk) - vo.elapsed(), pending, drift, state)
             anims = _reveal(step)
             if anims:
                 scene.play(*anims, run_time=run_time)
+                for m in _mobs(step):
+                    fam = set(m.get_family()[1:])
+                    if fam:
+                        scene.mobjects = [x for x in scene.mobjects if x not in fam]
+                        if m not in scene.mobjects:
+                            scene.add(m)
         if after is not None:
             after(vo)
+        else:
+            _hold(scene, vo.duration - vo.elapsed() - 0.05, pending, drift, state)
     if clear:
-        scene.clear_scene()
+        scene.clear_scene(shift=LEFT * 0.6, run_time=0.7)
 
 
 # ----------------------------------------------------------------------------------------------------------- charts
@@ -94,6 +242,18 @@ def poly(ax, pts, color, width: float = 3.0) -> VMobject:
     m = VMobject(stroke_color=color, stroke_width=width).set_points_as_corners([ax.c2p(x, y) for x, y in pts])
     m.is_line = True
     return m
+
+
+def _area_fn(ln, ax, floor, col, opacity):
+    """The area under a line down to ``floor`` (data units), drawn from where the line and the axes are now."""
+    def make():
+        pts = ln.get_anchors()
+        if len(pts) < 2:
+            return None
+        fy = ax.c2p(ax.x_range[0], floor)[1]
+        return Polygon(*pts, [pts[-1][0], fy, 0], [pts[0][0], fy, 0], stroke_width=0, fill_color=col,
+                       fill_opacity=opacity).set_z_index(-1)
+    return make
 
 
 def line_chart(series: dict, x, y, xticks=None, yticks=None, xfmt=None, yfmt=None, ylabel: str = "", xlabel: str = "",
@@ -116,6 +276,8 @@ def line_chart(series: dict, x, y, xticks=None, yticks=None, xfmt=None, yfmt=Non
         if len(pts) < 2:
             continue
         ln = poly(pa.ax, pts, col, lw)
+        if len(series) == 1 or (len(series) == 2 and y[0] <= 0 <= y[1]):
+            ln.area = _area_fn(ln, pa.ax, max(y[0], 0) if y[0] <= 0 <= y[1] else y[0], col, 0.10 if len(series) == 1 else 0.07)
         g.lines[name] = ln
         g.add(ln)
         if label_end:
@@ -125,6 +287,27 @@ def line_chart(series: dict, x, y, xticks=None, yticks=None, xfmt=None, yfmt=Non
             g.labels[name] = lab
             g.add(lab)
     return g
+
+
+def _track_h(b, L0, length, positive):
+    """A row's track: the full scale of an :func:`hbars` chart behind its bar, from the bar's current geometry."""
+    def make():
+        k = b.width / L0 if L0 else 1.0
+        w = length * k
+        start = b.get_left()[0] if positive else b.get_right()[0]
+        cx = start + w / 2 if positive else start - w / 2
+        return Rectangle(width=w, height=b.height, stroke_width=0, fill_color=TRACK, fill_opacity=1).move_to(
+            [cx, b.get_center()[1], 0])
+    return make
+
+
+def _track_v(b, w0, height):
+    def make():
+        k = b.width / w0 if w0 else 1.0
+        h = height * k
+        return Rectangle(width=b.width, height=h, stroke_width=0, fill_color=TRACK, fill_opacity=1).move_to(
+            [b.get_center()[0], b.get_bottom()[1] + h / 2, 0])
+    return make
 
 
 def hbars(items, max_value: float | None = None, x0: float = 0.0, top: float = 2.2, row: float = 0.52,
@@ -145,7 +328,9 @@ def hbars(items, max_value: float | None = None, x0: float = 0.0, top: float = 2
         else:
             nm.move_to([x0 + name_gap, yy, 0], aligned_edge=LEFT)
         val = tx(vt, size - 1, col, bold=True).next_to(b, RIGHT if v >= 0 else LEFT, buff=0.1)
-        rows.add(VGroup(nm, b, val))
+        r = VGroup(nm, b, val)
+        r.backdrop = _track_h(b, abs(L), length, v >= 0)
+        rows.add(r)
     rows.axis = Line([x0, top + row * 0.6, 0], [x0, top - row * (len(items) - 0.4), 0], stroke_color=GREY_B, stroke_width=2)
     return rows
 
@@ -162,8 +347,10 @@ def vbars(items, base_y: float = -2.4, height: float = 4.2, width: float = 0.9, 
         x = x0 + i * (width + gap)
         b = Rectangle(width=width, height=h, stroke_width=0, fill_color=col, fill_opacity=0.9).move_to([x, base_y + h / 2, 0])
         b.grow = DOWN
-        out.add(VGroup(b, tx(vt, size, col, bold=True).next_to(b, UP, buff=0.08),
-                       tx(lab, size - 1, GREY_A).next_to([x, base_y, 0], DOWN, buff=0.12)))
+        c = VGroup(b, tx(vt, size, col, bold=True).next_to(b, UP, buff=0.08),
+                   tx(lab, size - 1, GREY_A).next_to([x, base_y, 0], DOWN, buff=0.12))
+        c.backdrop = _track_v(b, width, height)
+        out.add(c)
     return out
 
 
@@ -190,14 +377,27 @@ def dumbbell(items, x, center=(1.0, -0.4), width: float = 8.6, height: float = 5
 
 
 def stat_cards(items, y: float = 0.4, size: float = 40, span: float = 12.0) -> VGroup:
-    """A row of big numbers with captions: (number_text, caption, colour)."""
+    """A row of big numbers with captions, (number_text, caption, colour), each on a tile with an accent bar in its
+    colour.  Each card is VGroup(number, caption, tile); the number pops when :func:`beat` reveals it."""
     n = len(items)
     out = VGroup()
+    cards = []
     for i, (num, cap, col) in enumerate(items):
         x = -span / 2 + span * (i + 0.5) / n
-        card = VGroup(tx(num, size, col, bold=True), tx(cap, 15, GREY_A)).arrange(DOWN, buff=0.1).move_to([x, y, 0])
-        if card.width > span / n - 0.2:
-            card.scale_to_fit_width(span / n - 0.2)
+        card = VGroup(tx(num, size, col, bold=True), tx(cap, 15, GREY_A)).arrange(DOWN, buff=0.12).move_to([x, y, 0])
+        if card.width > span / n - 0.45:
+            card.scale_to_fit_width(span / n - 0.45)
+        cards.append((card, col, x))
+    hh = max(c.height for c, _, _ in cards) + 0.42
+    for card, col, x in cards:
+        w = min(span / n - 0.16, max(card.width + 0.6, 2.2))
+        tile = RoundedRectangle(corner_radius=0.1, width=w, height=hh, fill_color=PANEL, fill_opacity=1,
+                                stroke_color=EDGE, stroke_width=1).move_to([x, card.get_center()[1], 0])
+        bar = Rectangle(width=w - 0.2, height=0.05, fill_color=col, fill_opacity=0.95, stroke_width=0)
+        bar.move_to(tile.get_top() + DOWN * 0.09)
+        tg = VGroup(tile, bar).set_z_index(-1)
+        card.add(tg)
+        card.is_stat = True
         out.add(card)
     return out
 
@@ -207,7 +407,17 @@ def quote(lines, who: str, size: float = 16, width: float = 12.0) -> VGroup:
     g = VGroup(*[tx(l, size, WHITE) for l in lines], tx(who, size - 3, GREY_B)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
     if g.width > width:
         g.scale_to_fit_width(width)
+    g.backdrop = lambda: _quote_bar(g)
     return g
+
+
+def _quote_bar(g) -> VGroup:
+    """A quotation's mark: a faint panel with an accent bar down its left side."""
+    panel = RoundedRectangle(corner_radius=0.08, width=g.width + 0.5, height=g.height + 0.3, fill_color=PANEL,
+                             fill_opacity=1, stroke_width=0).move_to(g).shift(LEFT * 0.08)
+    bar = Rectangle(width=0.06, height=g.height + 0.2, fill_color="#F6C453", fill_opacity=1, stroke_width=0)
+    bar.next_to(g, LEFT, buff=0.18)
+    return VGroup(panel, bar)
 
 
 def bullets(lines, size: float = 17, color=WHITE, head: str = "", head_color: str = "#F6C453") -> VGroup:
@@ -230,18 +440,43 @@ def table(rows, col_x, top: float = 2.0, row_h: float = 0.55, size: float = 16, 
             t = tx(str(cell), size, col, bold=(i == 0 and bold_first))
             g.add(t.move_to([x, top - row_h * i, 0], aligned_edge=LEFT))
         out.add(g)
+    if len(out) >= 3:
+        for i, r in enumerate(out):
+            if i == 0 or i % 2 == 1:
+                r.backdrop = _stripe(out, i)
     return out
+
+
+def _stripe(t, i):
+    """Row ``i`` of a :func:`table`: a rule under the header, a faint stripe behind every other row."""
+    def make():
+        rows = [r for r in t if len(r)]
+        x0 = min(r.get_left()[0] for r in rows) - 0.18
+        x1 = max(r.get_right()[0] for r in rows) + 0.18
+        ys = [r.get_center()[1] for r in rows]
+        step = min(abs(a - b) for a, b in zip(ys, ys[1:])) if len(ys) > 1 else 0.5
+        yy = t[i].get_center()[1]
+        if i == 0:
+            return Line([x0, yy - step / 2 + 0.02, 0], [x1, yy - step / 2 + 0.02, 0], stroke_color="#F6C453",
+                        stroke_width=1.6, stroke_opacity=0.7)
+        return Rectangle(width=x1 - x0, height=step * 0.92, fill_color=PANEL, fill_opacity=1, stroke_width=0).move_to(
+            [(x0 + x1) / 2, yy, 0])
+    return make
 
 
 def head(text: str, size: float = 22):
     from manim import UP as _UP
-    return tx(text, size, WHITE, bold=True).to_edge(_UP, buff=0.3)
+    t = tx(text, size, WHITE, bold=True).to_edge(_UP, buff=0.3)
+    t.backdrop = lambda: Line(LEFT * 0.3, RIGHT * 0.3, stroke_color="#F6C453", stroke_width=3).next_to(t, DOWN, buff=0.17)
+    return t
 
 
 def marker(ax, x, y, text: str, color, side=UP, size: float = 14, radius: float = 0.08) -> VGroup:
     """A dot on a chart with a label beside it."""
     d = Dot(ax.c2p(x, y), radius=radius, color=color)
-    return VGroup(d, tx(text, size, color, bold=True).next_to(d, side, buff=0.1))
+    g = VGroup(d, tx(text, size, color, bold=True).next_to(d, side, buff=0.1))
+    g.is_marker = True
+    return g
 
 
 def hline(ax, y, x0, x1, color=GREY_B, text: str = "", size: float = 13) -> VGroup:
@@ -259,4 +494,6 @@ def callout(ax, x, y, text: str, color, at, size: float = 14, radius: float = 0.
     lab = tx(text, size, color, bold=True).move_to(ax.c2p(*at))
     end = lab.get_bottom() if at[1] > y else lab.get_top()
     ln = Line(end, d.get_center(), stroke_color=color, stroke_width=1.5, buff=0.08)
-    return VGroup(d, ln, lab)
+    g = VGroup(d, ln, lab)
+    g.is_marker = True
+    return g
