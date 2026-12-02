@@ -4464,3 +4464,60 @@ def slide(w: float = 2.4, title: str = "", bars=(1, 1.3, 1.7, 2.2, 2.9), color: 
         g.title = t
         g.add(t)
     return g
+
+
+def casket(w: float = 2.4, color: str = "#8B5A3C") -> VGroup:
+    """A casket in side view: a long box with a domed lid, handles along the side and a lighter trim (``g.lid``)."""
+    h = 0.28 * w
+    body = RoundedRectangle(corner_radius=0.02 * w, width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=1)
+    lid = Polygon([-0.5 * w, 0.5 * h, 0], [0.5 * w, 0.5 * h, 0], [0.47 * w, 0.75 * h, 0], [-0.47 * w, 0.75 * h, 0],
+                  stroke_width=0, fill_color=interpolate_color(ManimColor(color), ManimColor("#FFFFFF"), 0.15), fill_opacity=1)
+    trim = Rectangle(width=0.96 * w, height=0.05 * h, stroke_width=0, fill_color="#D4B483", fill_opacity=1).move_to([0, 0.38 * h, 0])
+    bar = Line([-0.38 * w, -0.05 * h, 0], [0.38 * w, -0.05 * h, 0], stroke_color="#D4B483", stroke_width=4)
+    handles = VGroup(*[Line([x - 0.06 * w, -0.05 * h, 0], [x - 0.06 * w, -0.2 * h, 0], stroke_color="#D4B483", stroke_width=3)
+                       for x in (-0.25 * w, 0.0, 0.25 * w)])
+    g = VGroup(body, lid, trim, bar, handles)
+    g.lid = lid
+    return g
+
+
+def urn(h: float = 1.2, color: str = "#7EC8F5") -> VGroup:
+    """A cremation urn: a footed vase with a lid and a band."""
+    w = 0.6 * h
+    foot = Rectangle(width=0.5 * w, height=0.08 * h, stroke_width=0, fill_color=color, fill_opacity=0.8).move_to([0, -0.46 * h, 0])
+    body = Ellipse(width=w, height=0.7 * h, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, -0.1 * h, 0])
+    neck = Rectangle(width=0.42 * w, height=0.14 * h, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, 0.28 * h, 0])
+    lid = Ellipse(width=0.5 * w, height=0.12 * h, stroke_width=0, fill_color="#E8EAED", fill_opacity=1).move_to([0, 0.38 * h, 0])
+    knob = Circle(radius=0.05 * h, stroke_width=0, fill_color="#E8EAED", fill_opacity=1).move_to([0, 0.46 * h, 0])
+    band = Rectangle(width=0.96 * w, height=0.05 * h, stroke_width=0, fill_color="#F6C453", fill_opacity=1).move_to([0, 0.0, 0])
+    return VGroup(foot, body, band, neck, lid, knob)
+
+
+def headstone(h: float = 1.4, color: str = "#9AA3B2") -> VGroup:
+    """A headstone with a rounded top on a base, with two engraved lines."""
+    w = 0.7 * h
+    slab = VGroup(Rectangle(width=w, height=0.7 * h, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, -0.1 * h, 0]),
+                  Arc(radius=w / 2, start_angle=0, angle=PI, stroke_width=0, fill_color=color, fill_opacity=1).move_to([0, 0.25 * h + w / 4, 0]))
+    base = Rectangle(width=1.2 * w, height=0.12 * h, stroke_width=0, fill_color="#5A6478", fill_opacity=1).move_to([0, -0.5 * h, 0])
+    lines = VGroup(*[Line([-0.28 * w, y * h, 0], [0.28 * w, y * h, 0], stroke_color="#5A6478", stroke_width=3) for y in (0.1, -0.02)])
+    return VGroup(slab, base, lines)
+
+
+def hearse(w: float = 3.0, color: str = "#2E3645") -> VGroup:
+    """A hearse in side view, facing right: a long estate body with a curtained rear window (``g.window``)."""
+    h = 0.22 * w
+    body = RoundedRectangle(corner_radius=0.03 * w, width=w, height=0.55 * h, stroke_width=0, fill_color=color,
+                            fill_opacity=1).move_to([0, 0.5 * h, 0])
+    roof = Polygon([-0.48 * w, 0.75 * h, 0], [0.18 * w, 0.75 * h, 0], [0.3 * w, 0.95 * h, 0] if False else [0.28 * w, 0.75 * h, 0],
+                   [0.28 * w, 1.15 * h, 0], [-0.48 * w, 1.15 * h, 0], stroke_width=0, fill_color=color, fill_opacity=1)
+    window = Rectangle(width=0.42 * w, height=0.26 * h, stroke_width=0, fill_color="#5A6478", fill_opacity=1).move_to([-0.2 * w, 0.95 * h, 0])
+    drape = VGroup(*[Line([-0.4 * w + k * 0.04 * w, 0.82 * h, 0], [-0.4 * w + k * 0.04 * w, 1.08 * h, 0], stroke_color="#9AA3B2",
+                          stroke_width=1.5) for k in range(11)])
+    glass = Polygon([0.3 * w, 0.78 * h, 0], [0.42 * w, 0.78 * h, 0], [0.3 * w, 1.1 * h, 0], stroke_width=0, fill_color=GLASS,
+                    fill_opacity=1)
+    wheels = VGroup(*[VGroup(Circle(radius=0.09 * w, stroke_width=0, fill_color="#10141C", fill_opacity=1).move_to([x, 0.18 * h, 0]),
+                             Circle(radius=0.04 * w, stroke_width=0, fill_color="#9AA3B2", fill_opacity=1).move_to([x, 0.18 * h, 0]))
+                      for x in (-0.3 * w, 0.32 * w)])
+    g = VGroup(body, roof, window, drape, glass, wheels)
+    g.window = window
+    return g

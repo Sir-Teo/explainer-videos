@@ -3108,6 +3108,139 @@ WB_REGIMES = {"FS.AST.PRVT.GD.ZS": "domestic credit to the private sector (% of 
               "NE.EXP.GNFS.ZS": "exports of goods and services (% of GDP)"}
 
 
+
+DEATHCARE_COMPANIES = [(89089, "SCI", "USD"), (1016281, "CSV", "USD"), (63296, "MATW", "USD")]
+DEATHCARE_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                               ("us-gaap", "SalesRevenueNet")],
+                   "gross_profit": [("us-gaap", "GrossProfit")],
+                   "opinc": [("us-gaap", "OperatingIncomeLoss")],
+                   "net_income": [("us-gaap", "NetIncomeLoss")],
+                   "equity": [("us-gaap", "StockholdersEquity")],
+                   "debt": [("us-gaap", "LongTermDebtNoncurrent"), ("us-gaap", "LongTermDebt")],
+                   "assets": [("us-gaap", "Assets")],
+                   "rd": [("us-gaap", "ResearchAndDevelopmentExpense")]}
+
+
+def sec_deathcare():
+    """Annual figures of America's listed death-care companies from their Forms 10-K (SEC company facts): Service
+    Corporation International (funeral homes and cemeteries), Carriage Services and Matthews International (memorials and
+    caskets among its segments): revenue, gross profit, operating income, net income, equity, long-term debt, assets and
+    research and development, in billions of dollars."""
+    return _write("sec_deathcare", ["ticker", "year_end", "currency"] + list(DEATHCARE_ITEMS),
+                  _sec_table(DEATHCARE_COMPANIES, DEATHCARE_ITEMS), [_sec_source(DEATHCARE_ITEMS)])
+
+
+POPEST = "https://www2.census.gov/programs-surveys/popest/datasets/"
+POPPROJ = "https://www2.census.gov/programs-surveys/popproj/datasets/"
+
+
+def census_deaths():
+    """America's deaths by year: the Census Bureau's population estimates (Vintage 2020 for the years to mid-2011 to
+    mid-2020, Vintage 2024 for mid-2021 to mid-2024, each a year ending 30 June) and its national projections of 2017 and
+    2023 (middle series, all races, both sexes)."""
+    out = []
+    for url, vintage, years in ((POPEST + "2010-2020/state/totals/nst-est2020-alldata.csv", "estimate V2020", range(2011, 2021)),
+                                (POPEST + "2020-2024/state/totals/NST-EST2024-ALLDATA.csv", "estimate V2024", range(2021, 2025))):
+        rows = list(csv.DictReader(io.StringIO(_get(url).decode("latin-1"))))
+        us = [r for r in rows if r["NAME"] == "United States"][0]
+        for y in years:
+            out.append([vintage, y, int(us[f"DEATHS{y}"])])
+    for url, vintage in ((POPPROJ + "2017/2017-popproj/np2017_d3_mid.csv", "projection 2017"),
+                         (POPPROJ + "2023/2023-popproj/np2023_d3_mid.csv", "projection 2023")):
+        rows = list(csv.DictReader(io.StringIO(_get(url).decode("latin-1"))))
+        k = list(rows[0].keys())
+        for r in rows:
+            if r[k[0]] == "0" and r[k[1]] == "0":
+                out.append([vintage, int(r["YEAR"]), int(r["TOTAL_DEATHS"])])
+    return _write("census_deaths", ["series", "year", "deaths"], out,
+                  [POPEST + "2010-2020/state/totals/nst-est2020-alldata.csv", POPEST + "2020-2024/state/totals/NST-EST2024-ALLDATA.csv",
+                   POPPROJ + "2017/2017-popproj/np2017_d3_mid.csv", POPPROJ + "2023/2023-popproj/np2023_d3_mid.csv"])
+
+
+SUSB_DEATH = ("812210", "812220", "8122", "81")
+
+
+def census_deathcare():
+    """Firms, establishments, employment, payroll and receipts of funeral homes (NAICS 812210) and of cemeteries and
+    crematories (812220) by enterprise size, 2022 (Statistics of US Businesses; payroll and receipts in $1,000)."""
+    out = []
+    for line in _get(SUSB + "us_state_6digitnaics_2022.txt").decode("latin-1").splitlines()[1:]:
+        r = next(csv.reader([line]))
+        if len(r) < 14 or r[0] != "00" or r[1] not in SUSB_DEATH:
+            continue
+        if r[1] in ("8122", "81") and r[2] != "01":
+            continue
+
+        def num(x):
+            try:
+                return int(x)
+            except ValueError:
+                return None
+        out.append([r[1], r[12], r[13], num(r[3]), num(r[4]), num(r[5]), num(r[7]), num(r[9])])
+    return _write("census_deathcare", ["naics", "industry", "size", "firms", "establishments", "employment", "payroll_k",
+                                       "receipts_k"], out,
+                  [SUSB + "us_state_6digitnaics_2022.txt (Statistics of US Businesses, 2022: United States, 6-digit "
+                          "NAICS, by enterprise employment size; payroll and receipts in $1,000)"])
+
+
+FUNERAL_OCCS = {"00-0000": "All occupations", "11-9171": "Funeral home managers", "39-4011": "Embalmers",
+                "39-4012": "Crematory operators", "39-4021": "Funeral attendants",
+                "39-4031": "Morticians, undertakers, and funeral arrangers"}
+
+
+def bls_funeral():
+    """Prices and people: the consumer price index for funeral expenses and for all items (CPI-U, US city average, not
+    seasonally adjusted, annual averages, BLS flat files) and the employment and wages of funeral occupations in May 2025
+    (Occupational Employment and Wage Statistics)."""
+    import openpyxl
+    import xlrd
+
+    out = []
+    for f, sid in (("cu.data.18.USOtherGoodsAndServices", "CUUR0000SEGD02"), ("cu.data.1.AllItems", "CUUR0000SA0")):
+        for line in _get(BLS_CU + f).decode().splitlines()[1:]:
+            p = [x.strip() for x in line.split("\t")]
+            if len(p) >= 4 and p[0] == sid and p[2] == "M13":
+                out.append(["cpi", sid, int(p[1]), float(p[3]), None])
+    url = "https://www.bls.gov/oes/special-requests/oesm25nat.zip"
+    z = zipfile.ZipFile(io.BytesIO(_get(url)))
+    name = [n for n in z.namelist() if "national" in n.lower() and n.lower().endswith((".xls", ".xlsx"))][0]
+    if name.lower().endswith(".xlsx"):
+        rows = list(openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).active.iter_rows(values_only=True))
+    else:
+        sh = xlrd.open_workbook(file_contents=z.read(name)).sheet_by_index(0)
+        rows = [sh.row_values(i) for i in range(sh.nrows)]
+    ix = {str(h).strip().upper(): i for i, h in enumerate(rows[0])}
+    grp = ix.get("O_GROUP", ix.get("OCC_GROUP", ix.get("GROUP")))
+    seen = set()
+    for r in rows[1:]:
+        code = str(r[ix["OCC_CODE"]]).strip()
+        if code not in FUNERAL_OCCS or code in seen:
+            continue
+        if grp is not None and str(r[grp]).strip().lower() not in ("total", "detailed", "", "none"):
+            continue
+        seen.add(code)
+
+        def num(k):
+            try:
+                return float(str(r[ix[k]]).replace(",", ""))
+            except (KeyError, ValueError):
+                return None
+        out.append(["oews", FUNERAL_OCCS[code], 2025, num("TOT_EMP"), num("A_MEDIAN")])
+    return _write("bls_funeral", ["kind", "series", "year", "value", "median_wage"], out,
+                  [BLS_CU + "cu.data.18.USOtherGoodsAndServices (CUUR0000SEGD02, funeral expenses)",
+                   BLS_CU + "cu.data.1.AllItems (CUUR0000SA0)", url])
+
+
+FRED_DEATHCARE = {"REVEF81221ALLEST": "Total revenue, funeral homes and funeral services, all establishments (millions of "
+                                      "dollars, annual, Census Services Annual Survey)",
+                  "REVEF81222ALLEST": "Total revenue, cemeteries and crematories, all establishments (millions of dollars, "
+                                      "annual)"}
+
+
+def fred_deathcare():
+    return _fred_write("fred_deathcare", FRED_DEATHCARE)
+
+
 SUSB_HEALTH = ("62", "621", "6211", "621111", "621112", "6212", "621210", "6213", "621310", "621320", "621330", "621340",
                "621391", "621399", "6214", "6215", "6216", "6219")
 
@@ -4742,7 +4875,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"census_dental": census_dental, "fred_diligence": fred_diligence, "sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"sec_deathcare": sec_deathcare, "census_deaths": census_deaths, "census_deathcare": census_deathcare, "bls_funeral": bls_funeral, "fred_deathcare": fred_deathcare, "census_dental": census_dental, "fred_diligence": fred_diligence, "sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

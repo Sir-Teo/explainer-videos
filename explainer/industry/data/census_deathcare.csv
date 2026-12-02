@@ -1,0 +1,23 @@
+# source: https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_6digitnaics_2022.txt (Statistics of US Businesses, 2022: United States, 6-digit NAICS, by enterprise employment size; payroll and receipts in $1,000)
+# retrieved: 2026-12-02
+naics,industry,size,firms,establishments,employment,payroll_k,receipts_k
+81,Other Services (except Public Administration),01: Total,729236,797836,5471987,228192073,932389150
+8122,Death Care Services,01: Total,14273,20492,143155,6266777,23656886
+812210,Funeral Homes and Funeral Services,01: Total,10725,15375,110512,4617780,17911005
+812210,Funeral Homes and Funeral Services,02: <5,4937,5013,10339,519522,2707905
+812210,Funeral Homes and Funeral Services,03: 5-9,3060,3363,20351,852207,3472745
+812210,Funeral Homes and Funeral Services,04: 10-19,1786,2433,23327,923477,3313329
+812210,Funeral Homes and Funeral Services,05: <20,9783,10809,54017,2295206,9493979
+812210,Funeral Homes and Funeral Services,06: 20-99,893,2122,28918,1135722,3867940
+812210,Funeral Homes and Funeral Services,07: 100-499,40,361,5302,214406,734981
+812210,Funeral Homes and Funeral Services,08: <500,10716,13292,88237,3645334,14096900
+812210,Funeral Homes and Funeral Services,09: 500+,9,2083,22275,972446,3814105
+812220,Cemeteries and Crematories,01: Total,3651,5117,32643,1648997,5745881
+812220,Cemeteries and Crematories,02: <5,2368,2370,4095,134098,471439
+812220,Cemeteries and Crematories,03: 5-9,695,705,4497,182135,570445
+812220,Cemeteries and Crematories,04: 10-19,318,359,3968,206189,603085
+812220,Cemeteries and Crematories,05: <20,3381,3434,12560,522422,1644969
+812220,Cemeteries and Crematories,06: 20-99,217,439,6226,402291,1120569
+812220,Cemeteries and Crematories,07: 100-499,39,204,3375,207227,749092
+812220,Cemeteries and Crematories,08: <500,3637,4077,22161,1131940,3514630
+812220,Cemeteries and Crematories,09: 500+,14,1040,10482,517057,2231251
