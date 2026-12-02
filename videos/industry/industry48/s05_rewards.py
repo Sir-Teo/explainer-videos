@@ -94,6 +94,10 @@ class Rewards(VoiceoverScene):
             row[3].set_color(IN)
         hd = tx("A year's cost of card fees, before and after a cap at 0.5%", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         note = tx("the cap helps cash payers most, and costs card users their rewards", 18, STOCK, bold=True).to_edge(DOWN, buff=1.0)
+        # who each row is: a card, and a note
+        for row, ic in zip(db.rows, (draw.pay_card(0.9), draw.note_bill(0.9))):
+            ic.next_to(row, LEFT, buff=0.35)
+            row.add(ic)
         tag = estimate_tag("the Works", size=12)
         beat(self,
              f"<bookmark mark='a'/> Now cap interchange at half a per cent. The card user loses the rewards but pays lower prices: "
