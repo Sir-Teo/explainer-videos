@@ -3000,6 +3000,100 @@ def bls_oes():
     return _write("bls_oes", ["occ", "name", "year", "employment", "median_wage", "mean_wage", "pct10_wage", "pct90_wage"], out, urls)
 
 
+GCAT = "https://planet4589.org/space/gcat/tsv/"
+
+
+def gcat_launch():
+    """Jonathan McDowell's General Catalog of Artificial Space Objects (GCAT, CC BY 4.0): every orbital launch attempt
+    since 1957, counted by year and launching organization (attempts, successes and payload mass in tonnes), with the
+    organization's short name, country code and class from GCAT's organizations table (B business, C civil government,
+    D defence).  An orbital attempt is a launch whose code begins 'O' (OS success, OF failure and their variants)."""
+    orgs = {}
+    for line in _get(GCAT + "tables/orgs.tsv").decode("utf-8", "replace").splitlines():
+        if line.startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) > 7:
+            orgs[f[0].strip()] = (f[7].strip(), f[2].strip(), f[4].strip())
+    agg: dict = {}
+    for line in _get(GCAT + "launch/launch.tsv").decode("utf-8", "replace").splitlines():
+        if line.startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) < 27 or not f[26].strip().startswith("O"):
+            continue
+        year, agency = f[2].strip()[:4], f[25].strip()
+        try:
+            pay = float(f[24])
+        except ValueError:
+            pay = 0.0
+        a = agg.setdefault((int(year), agency), [0, 0, 0.0])
+        a[0] += 1
+        a[1] += 1 if f[26].strip().startswith("OS") else 0
+        a[2] += pay
+    rows = []
+    for (y, ag), (n, ok, pay) in sorted(agg.items()):
+        first = ag.split("/")[0]
+        name, state, cls = orgs.get(first, (first, "", ""))
+        rows.append([y, ag, name, state, cls, n, ok, round(pay, 3)])
+    return _write("gcat_launch", ["year", "agency", "name", "state", "class", "attempts", "successes", "payload_t"], rows,
+                  [GCAT + "launch/launch.tsv (orbital launch attempts)", GCAT + "tables/orgs.tsv",
+                   "J. McDowell, General Catalog of Artificial Space Objects, https://planet4589.org/space/gcat (CC BY 4.0)"])
+
+
+def owid_launch_cost():
+    """Our World in Data: the cost of a launch to low Earth orbit per kilogram of payload capacity, by launch vehicle and
+    the year of its first launch, in inflation-adjusted dollars (from Roberts, CSIS Aerospace Security, 2022), CC BY 4.0."""
+    slug = "cost-space-launches-low-earth-orbit"
+    txt = _get(f"https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true").decode()
+    rows = list(csv.reader(io.StringIO(txt)))
+    out = [[r[0], int(r[1]), float(r[2]), r[3] if len(r) > 3 else ""] for r in rows[1:] if r[2] not in ("", None)]
+    return _write("owid_launch_cost", ["vehicle", "year", "cost_per_kg", "launch_class"], out,
+                  ["https://ourworldindata.org/grapher/" + slug,
+                   "Roberts, 'Space Launch to Low Earth Orbit: How Much Does It Cost?', CSIS Aerospace Security (2022), "
+                   "via Our World in Data (CC BY 4.0)"])
+
+
+BDS_AGE = "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023_fa.csv"
+
+
+def bds_age():
+    """The Census Bureau's Business Dynamics Statistics, 2023 release: American firms by firm age (0, 1, ..., 5, 6-10, ...
+    years) and year, 1978-2023: firms, employment and firm deaths."""
+    rows = list(csv.reader(io.StringIO(_get(BDS_AGE).decode())))
+    head = rows[0]
+    k = {c: head.index(c) for c in ("year", "fage", "firms", "emp", "firmdeath_firms")}
+    out = [[r[k["year"]], r[k["fage"]], r[k["firms"]], r[k["emp"]], r[k["firmdeath_firms"]]] for r in rows[1:]]
+    return _write("bds_age", ["year", "fage", "firms", "emp", "firmdeath_firms"], out,
+                  [BDS_AGE + " (US Census Bureau, Business Dynamics Statistics, firm age; 'X' or 'D' marks a suppressed or "
+                   "undefined cell)"])
+
+
+BIRTH_COMPANIES = [(1824920, "IONQ", "USD"), (1838359, "RGTI", "USD"), (1907982, "QBTS", "USD"), (1819848, "JOBY", "USD"),
+                   (1824502, "ACHR", "USD"), (1819994, "RKLB", "USD"), (1780312, "ASTS", "USD"), (1844452, "LUNR", "USD"),
+                   (1860160, "FLY", "USD"), (1969302, "PONY", "USD"), (1867729, "WRD", "CNY"), (1811414, "QS", "USD"),
+                   (1706946, "SPCE", "USD"), (1836833, "PL", "USD")]
+BIRTH_ITEMS = {"revenue": [("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"), ("us-gaap", "Revenues"),
+                           ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
+                           ("ifrs-full", "Revenue")],
+               "opinc": [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOperatingActivities")],
+               "ocf": [("us-gaap", "NetCashProvidedByUsedInOperatingActivities")],
+               "equity_raised": [("us-gaap", "ProceedsFromIssuanceOfCommonStock"),
+                                 ("us-gaap", "ProceedsFromIssuanceOrSaleOfEquity")],
+               "rd": [("us-gaap", "ResearchAndDevelopmentExpense")],
+               "cash": [("us-gaap", "CashAndCashEquivalentsAtCarryingValue")]}
+
+
+def sec_birth():
+    """Annual figures of listed companies in industries still being born, from their Forms 10-K and 20-F (SEC company
+    facts): quantum computers (IonQ, Rigetti, D-Wave), electric air taxis (Joby, Archer), launch and space (Rocket Lab,
+    AST SpaceMobile, Intuitive Machines, Firefly, Virgin Galactic, Planet), robotaxis (Pony.ai; WeRide in yuan) and
+    solid-state batteries (QuantumScape): revenue, operating income, operating cash flow, equity raised, research and
+    development and cash, in billions of the reporting currency."""
+    return _write("sec_birth", ["ticker", "year_end", "currency"] + list(BIRTH_ITEMS),
+                  _sec_table(BIRTH_COMPANIES, BIRTH_ITEMS), [_sec_source(BIRTH_ITEMS)])
+
+
 GIANT_COMPANIES = [(1652044, "GOOGL", "USD"), (1018724, "AMZN", "USD"), (320193, "AAPL", "USD"), (789019, "MSFT", "USD"),
                    (1326801, "META", "USD"), (1067983, "BRK", "USD"), (40545, "GE", "USD"), (773840, "HON", "USD"),
                    (66740, "MMM", "USD"), (200406, "JNJ", "USD"), (313616, "DHR", "USD"), (1045810, "NVDA", "USD"),
@@ -4309,7 +4403,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
