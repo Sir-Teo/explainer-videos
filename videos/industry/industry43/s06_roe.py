@@ -56,16 +56,23 @@ class Roe(VoiceoverScene):
                     VGroup(tx(f"{Ro['leverage']:.0f}", 46, DEP, bold=True), tx("dollars of assets per dollar of equity", 15, GREY_A)).arrange(DOWN, buff=0.12),
                     tx("=", 40, GREY_B),
                     VGroup(tx(f"{Ro['roe']:.1f}%", 46, EQUITY, bold=True), tx("profit per dollar of the owners' money", 15, GREY_A)).arrange(DOWN, buff=0.12)
-                    ).arrange(RIGHT, buff=0.45).move_to([0, 0.5, 0])
+                    ).arrange(RIGHT, buff=0.45).move_to([0, 1.9, 0])
+        n = max(2, round(Ro["leverage"]))
+        blocks = VGroup(*[RoundedRectangle(corner_radius=0.05, width=0.72, height=0.72, stroke_width=0,
+                                           fill_color=EQUITY if k == 0 else DEP, fill_opacity=0.9) for k in range(n)])
+        blocks.arrange(RIGHT, buff=0.1).move_to([0, -0.35, 0])
+        labs = VGroup(*[tx("$1", 15, "#0E1117", bold=True).move_to(b) for b in blocks])
+        cap1 = tx("the owners' dollar", 14, EQUITY, bold=True).next_to(blocks[0], DOWN, buff=0.14)
+        cap2 = tx(f"and {n - 1} more, borrowed from depositors and lenders", 14, DEP, bold=True).next_to(VGroup(*blocks[1:]), DOWN, buff=0.14)
         note = tx("the same arithmetic run backwards: a loss of 1% of assets costs the owners about 10% of their money", 17, LOSS,
-                  bold=True).move_to([0, -1.9, 0])
+                  bold=True).move_to([0, -2.4, 0])
         src = source("FDIC Quarterly Banking Profile via FRED; this series' calculation (four quarters' profit over average assets and equity)", size=12)
         beat(self,
              f"<bookmark mark='a'/> As a share of everything banks own, that profit is only about {Ro['roa']:.2f} per cent. "
              f"<bookmark mark='b'/> But each dollar of the owners' money supports about {Ro['leverage']:.0f} dollars of assets. "
              f"<bookmark mark='c'/> So the owners earn about {Ro['roe']:.0f} per cent a year on their money: an ordinary return "
              "made from a thin margin, multiplied. <bookmark mark='d'/> And the same multiplier works on losses.",
-             base=[src], steps=[eq[0], VGroup(eq[1], eq[2]), VGroup(eq[3], eq[4]), note])
+             base=[src], steps=[eq[0], [VGroup(eq[1], eq[2]), blocks, labs, cap1, cap2], VGroup(eq[3], eq[4]), note])
 
     def years(self):
         ni = R["roe"]["ni_year"]

@@ -285,6 +285,35 @@ def report(parts: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def compare(before_dir: Path) -> str:
+    """A table of every part audited both before (``before_dir``) and now, with the totals."""
+    global OUT
+    now_dir = OUT
+    rows, tb, ta = [], [], []
+    for p in all_parts():
+        OUT = before_dir
+        b = load(p)
+        OUT = now_dir
+        a = load(p)
+        if not b or not a:
+            continue
+        sb, sa = score(b), score(a)
+        tb += b
+        ta += a
+        rows.append((p, sb, sa))
+    OUT = now_dir
+    keys = ("fill", "graphic", "motion", "sparse", "textual", "fade_only", "still_share")
+    head = ["frame filled", "graphic share", "time moving", "sparse beats", "text-only beats", "fade-only beats",
+            "narration over a still"]
+    lines = ["| Part | " + " | ".join(head) + " |", "|---|" + "---|" * len(head)]
+    for p, sb, sa in rows:
+        lines.append(f"| {p.replace('industry', '')} | " + " | ".join(f"{100 * sb[k]:.0f}% → {100 * sa[k]:.0f}%" for k in keys) + " |")
+    if rows:
+        sb, sa = score(tb), score(ta)
+        lines.append("| **all** | " + " | ".join(f"**{100 * sb[k]:.0f}% → {100 * sa[k]:.0f}%**" for k in keys) + " |")
+    return "\n".join(lines) + "\n"
+
+
 def all_parts() -> list[str]:
     return [f"industry{n}" for n in range(1, 65) if (ROOT / "videos" / "industry" / f"industry{n}" / "manifest.py").exists()]
 
@@ -292,6 +321,9 @@ def all_parts() -> list[str]:
 def main(argv=None):
     if argv and argv[0] == "_scene":
         run_scene(argv[1], argv[2], Path(argv[3]), argv[4] if len(argv) > 4 else "0")
+        return
+    if argv and argv[0] == "compare":
+        print(compare(Path(argv[1])))
         return
     ap = argparse.ArgumentParser()
     ap.add_argument("what", help="industryN, a comma list, 'all', or 'report'")

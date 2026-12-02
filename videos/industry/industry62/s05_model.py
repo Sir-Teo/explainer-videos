@@ -24,8 +24,21 @@ class Model(VoiceoverScene):
         eqs = tx("=", 40, WHITE)
         ss = VGroup(tx(bn(M["store_sales"][y], 1), 40, LIVE, bold=True), tx("sales through the stores and website", 16, LIVE)
                     ).arrange(DOWN, buff=0.1)
-        row = VGroup(eq, x_, tk, eqs, ss).arrange(RIGHT, buff=0.45).move_to([0, 0.6, 0])
-        rest = tx(f"+ {bn(M['base'].other, 1)} from HD Supply and SRS = {bn(M['sales25'], 1)}", 20, OLD).move_to([0, -1.0, 0])
+        row = VGroup(eq, x_, tk, eqs, ss).arrange(RIGHT, buff=0.6).move_to([0, 2.0, 0])
+        icons = [draw.cart(1.1), draw.price_tag(f"${M['ticket'][y]:.0f}", 1.1, NEW), draw.shop(1.4)]
+        for ic, tgt in zip(icons, (eq, tk, ss)):
+            ic.scale_to_fit_height(min(ic.height, 1.0)).next_to(tgt, DOWN, buff=0.3).set_x(tgt.get_x())
+        tot = M["sales25"]
+        L, x0, yb = 11.0, -5.5, -1.5
+        a = Rectangle(width=L * M["store_sales"][y] / tot, height=0.5, stroke_width=0, fill_color=LIVE, fill_opacity=0.9)
+        a.move_to([x0 + a.width / 2, yb, 0])
+        a.grow = LEFT
+        b = Rectangle(width=L * M["base"].other / tot, height=0.5, stroke_width=0, fill_color=OLD, fill_opacity=0.9)
+        b.move_to([x0 + a.width + b.width / 2, yb, 0])
+        b.grow = LEFT
+        al = tx(f"stores and website {bn(M['store_sales'][y], 1)}", 14, LIVE, bold=True).next_to(a, DOWN, buff=0.1).align_to(a, LEFT)
+        bl = tx(f"HD Supply, SRS, GMS {bn(M['base'].other, 1)}", 14, OLD, bold=True).next_to(b, UP, buff=0.1).align_to(b, RIGHT)
+        rest = tx(f"+ {bn(M['base'].other, 1)} from HD Supply and SRS = {bn(M['sales25'], 1)}", 20, OLD).move_to([0, -2.6, 0])
         src = source("The Home Depot, Form 10-K for fiscal 2025, 'Selected Sales Data'; this series' arithmetic", size=12)
         beat(self,
              "<bookmark mark='a'/> A model starts by breaking sales into the few numbers that drive them. A retailer's "
@@ -34,7 +47,7 @@ class Model(VoiceoverScene):
              f"and you get {M['store_sales'][y]:.0f} billion dollars through the stores and the website. "
              f"<bookmark mark='d'/> The rest, about {M['base'].other:.0f} billion, came from the businesses that sell to "
              "contractors and are not counted in those transactions: HD Supply, SRS and GMS.",
-             base=[src], steps=[eq, VGroup(x_, tk), VGroup(eqs, ss), rest])
+             base=[src], steps=[[eq, icons[0]], [VGroup(x_, tk), icons[1]], [VGroup(eqs, ss), icons[2], a, al], [rest, b, bl]])
 
     def since(self):
         M = R["model"]

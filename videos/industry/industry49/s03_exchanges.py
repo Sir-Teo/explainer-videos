@@ -73,18 +73,27 @@ class Exchanges(VoiceoverScene):
         E = R["exchanges"]
         eq = VGroup(tx(f"{E['adv']:.1f} million contracts a day", 24, EXCH, bold=True), tx("x", 24, GREY_B),
                     tx(f"${E['rpc']:.3f} a contract", 24, IN, bold=True), tx("x", 24, GREY_B), tx(f"about {E['days']:.0f} trading days", 24, MARKET, bold=True)
-                    ).arrange(RIGHT, buff=0.3).move_to([0, 0.9, 0])
+                    ).arrange(RIGHT, buff=0.45).move_to([0, 2.3, 0])
         if eq.width > 12.8:
             eq.scale_to_fit_width(12.8)
-        res = tx(f"= {bn(E['ffo'], 2)} of futures and options fees in 2025", 26, STOCK, bold=True).move_to([0, -0.4, 0])
-        note = tx("a toll of about seventy cents, on contracts that can control millions of dollars each", 17, GREY_A).to_edge(DOWN, buff=1.2)
+        day = pictogram(round(E["adv"]), total=round(E["adv"]), cols=8, cell=0.3, color=EXCH)
+        tag_ = draw.price_tag(f"${E['rpc']:.2f}", 1.3, IN)
+        cal = pictogram(round(E["days"]), total=round(E["days"]), cols=21, cell=0.1, color=MARKET)
+        pics = [day, tag_, cal]
+        for p_, i in zip(pics, (0, 2, 4)):
+            p_.scale_to_fit_height(min(p_.height, 1.3))
+            p_.next_to(eq[i], DOWN, buff=0.35).set_x(eq[i].get_x())
+        caps = VGroup(tx("one square: a million contracts", 12, GREY_B).next_to(day, DOWN, buff=0.08),
+                      tx("one square: a trading day", 12, GREY_B).next_to(cal, DOWN, buff=0.08))
+        res = tx(f"= {bn(E['ffo'], 2)} of futures and options fees in 2025", 26, STOCK, bold=True).move_to([0, -1.1, 0])
+        note = tx("a toll of about seventy cents, on contracts that can control millions of dollars each", 17, GREY_A).to_edge(DOWN, buff=1.0)
         src = source("CME Group, Form 10-K for 2025; trading days are this series' arithmetic", size=12)
         beat(self,
              f"<bookmark mark='a'/> The arithmetic is simple. About {E['adv']:.0f} million contracts a day, at an average of "
              f"{100 * E['rpc']:.0f} cents each, for about {E['days']:.0f} trading days, <bookmark mark='b'/> is {E['ffo']:.1f} billion "
              "dollars of fees. <bookmark mark='c'/> Seventy cents is a small toll on a contract that may stand for millions of dollars "
              "of bonds or oil; it is the number of contracts that makes it a fortune.",
-             base=[src], steps=[eq, res, note])
+             base=[src], steps=[[eq, day, tag_, cal, caps], res, note])
 
     def nasdaq(self):
         n = R["exchanges"]["ndaq"]
