@@ -1034,6 +1034,23 @@ CALLS = [
          rule="J. McDowell's GCAT launch list (launch.tsv), launches dated 2027 coded OS, OF, DS or DF: SpaceX's (agency "
               "SPX) share of the summed OrbPay mass; true if above 75%",
          due="2028-02", ours=True),
+    Call(60, "US Energy Information Administration", "2006-02",
+         "Annual Energy Outlook 2006, Reference case: US coal production of 1,530 million short tons in 2025 (2004: 1,125).",
+         "EIA, Annual Energy Outlook 2006, Table 15 (Coal Supply, Disposition, and Prices)",
+         outcome="The United States mined 528.4 million short tons in 2025 (EIA, Monthly Energy Review, Table 6.1): wrong, "
+                 "about a third of the projection. The Outlook of 2020 projected 520.4 million for 2025, within 2%"),
+    Call(60, "Blockbuster Inc.", "2010-03-16",
+         "'These factors raise substantial doubt about our ability to continue as a going concern.'",
+         "Blockbuster Inc., Form 10-K for 2009, filed 16 March 2010",
+         outcome="Blockbuster filed for chapter 11 on 23 September 2010 (Form 8-K, Item 1.03): right, six months later"),
+    Call(60, "Industry, Built", "2026-12-02",
+         "US coal production in 2027 will be below 2025's 528.4 million short tons. Probability: 65%.",
+         "This series, Part 60, chapter 10; reasoning: January-October 2026 ran 1.8% below the same months of 2025, and gas, "
+         "wind and solar still undercut old coal plants; against: executive orders of April 2025 and February 2026 and a "
+         "Defense Production Act determination aim to keep coal plants running, and electricity demand is rising",
+         rule="EIA, Monthly Energy Review, Table 6.1 (MSN CLPRPUS), the annual total for 2027 as first published in "
+              "2028; true if below 528.4 million short tons",
+         due="2028-04", ours=True),
 ]
 
 

@@ -3100,6 +3100,139 @@ def sec_birth():
                   _sec_table(BIRTH_COMPANIES, BIRTH_ITEMS), [_sec_source(BIRTH_ITEMS)])
 
 
+PEW_NEWSPAPERS = "https://www.pewresearch.org/journalism/fact-sheet/newspapers/"
+
+
+def pew_newspapers():
+    """Pew Research Center's Newspapers Fact Sheet: the estimated total circulation of US daily newspapers, weekday and
+    Sunday, 1940-2022 (Editor & Publisher, then the Alliance for Audited Media), and the industry's estimated advertising
+    and circulation revenue, 1956-2022 (the Newspaper Association of America, then Pew's analysis of public companies'
+    filings), in nominal dollars; and digital advertising's share of advertising revenue.  Read from the data behind the
+    page's charts.  Estimated values (Pew's extrapolations) are flagged."""
+    import html as _html
+    import json as _json
+
+    t = _html.unescape(_get(PEW_NEWSPAPERS).decode("utf-8", "replace"))
+    out, seen = [], set()
+    i = t.find('[{"x":')
+    while i >= 0:
+        depth, j = 0, i
+        while j < len(t):
+            depth += {"[": 1, "]": -1}.get(t[j], 0)
+            if depth == 0:
+                break
+            j += 1
+        try:
+            arr = _json.loads(t[i:j + 1])
+        except ValueError:
+            arr = []
+        for d in arr:
+            for k, v in d.items():
+                if k == "x" or v in ("", None):
+                    continue
+                measure = k.replace(" (estimated)", "").replace(", estimated)", ")")
+                key = (int(d["x"]), measure)
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append([int(d["x"]), measure, float(v), int("estimated" in k)])
+        i = t.find('[{"x":', j)
+    out.sort()
+    return _write("pew_newspapers", ["year", "measure", "value", "estimated"], out,
+                  [PEW_NEWSPAPERS, "Pew Research Center, Newspapers Fact Sheet (circulation: Editor & Publisher and the "
+                   "Alliance for Audited Media; revenue: the Newspaper Association of America and Pew's analysis of "
+                   "financial statements); used with attribution"])
+
+
+AEO_TAB15 = {2006: "https://www.eia.gov/outlooks/archive/aeo06/excel/aeotab_15.xls",
+             2008: "https://www.eia.gov/outlooks/archive/aeo08/excel/aeotab_15.xls",
+             2010: "https://www.eia.gov/outlooks/archive/aeo10/excel/aeotab_15.xls"} | {
+    y: f"https://www.eia.gov/outlooks/archive/aeo{y % 100}/excel/aeotab_15.xlsx" for y in (2012, 2014, 2016, 2018, 2020)}
+MER_COAL = "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T06.01"
+
+
+def eia_coal():
+    """US coal production and consumption by year (EIA, Monthly Energy Review, Table 6.1, thousand short tons, converted
+    to million), with the months of the latest year so far; and the total US coal production that the EIA's Annual Energy
+    Outlooks of 2006 to 2020 projected, Reference case, Table 15 (million short tons), each row with its edition."""
+    out = []
+    txt = _get(MER_COAL).decode("utf-8", "replace")
+    for r in csv.DictReader(io.StringIO(txt)):
+        if r["MSN"] in ("CLPRPUS", "CLTCPUS") and r["Value"] not in ("", "Not Available"):
+            ym = r["YYYYMM"]
+            what = {"CLPRPUS": "production", "CLTCPUS": "consumption"}[r["MSN"]]
+            if ym.endswith("13"):
+                out.append(["actual", "", what, int(ym[:4]), "", round(float(r["Value"]) / 1000, 3)])
+            elif int(ym[:4]) >= 2024:
+                out.append(["actual", "", what, int(ym[:4]), int(ym[4:]), round(float(r["Value"]) / 1000, 3)])
+    for ed, url in AEO_TAB15.items():
+        raw = _get(url)
+        if url.endswith(".xls"):
+            import xlrd
+            sh = xlrd.open_workbook(file_contents=raw).sheet_by_index(0)
+            rows = [sh.row_values(i) for i in range(sh.nrows)]
+        else:
+            import openpyxl
+            rows = [list(r) for r in openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True).worksheets[0]
+                    .iter_rows(values_only=True)]
+
+        def num(c):
+            try:
+                return float(c)
+            except (TypeError, ValueError):
+                return None
+        hdr = next(r for r in rows if sum(1 for c in r if num(c) is not None and 2000 <= num(c) <= 2050) > 10)
+        k = next(i for i, r in enumerate(rows) if any(isinstance(c, str) and c.strip().startswith("Production") for c in r))
+        tot = next(r for r in rows[k:] if any(isinstance(c, str) and c.strip() == "Total" for c in r))
+        seen = set()
+        for h, v in zip(hdr, tot):       # the first column of each year; a later one is the growth-rate column
+            if num(h) is not None and 2000 <= num(h) <= 2050 and num(v) is not None and int(num(h)) not in seen:
+                seen.add(int(num(h)))
+                out.append(["projection", ed, "production", int(num(h)), "", round(num(v), 3)])
+    return _write("eia_coal", ["kind", "edition", "measure", "year", "month", "value"], out,
+                  [MER_COAL + " (MSN CLPRPUS, CLTCPUS)", "https://www.eia.gov/outlooks/archive/aeoNN/excel/aeotab_15.xls(x) "
+                   "(NN = 06, 08, 10, 12, 14, 16, 18, 20)", "EIA, Monthly Energy Review, Table 6.1, and Annual Energy "
+                   "Outlook, Reference case, Table 15: Coal Supply, Disposition, and Prices (public domain)"])
+
+
+FRED_DECLINE = {"IPG3122S": "Industrial production: tobacco manufacturing (2017 = 100, SA; Federal Reserve G.17)",
+                "CES1021210001": "All employees: coal mining (thousands, SA; BLS)",
+                "RSDSELD": "Retail sales: department stores ($ million, SA; Census Bureau)",
+                "RSNSR": "Retail sales: nonstore retailers ($ million, SA; Census Bureau)",
+                "CPIAUCSL": "Consumer price index for all urban consumers (1982-84 = 100, SA; BLS)",
+                "USREC": "NBER recession indicator"}
+
+
+def fred_decline():
+    return _fred_write("fred_decline", FRED_DECLINE)
+
+
+DECLINE_COMPANIES = [(31235, "KODK", "USD"), (764180, "MO", "USD"), (1064728, "BTU", "USD"), (1037676, "ARCH", "USD"),
+                     (71691, "NYT", "USD"), (58361, "LEE", "USD"), (1579684, "GCI", "USD"), (1056087, "MNI", "USD"),
+                     (1310067, "SHLD", "USD"), (1166126, "JCP", "USD"), (794367, "M", "USD"), (885639, "KSS", "USD")]
+DECLINE_ITEMS = {"revenue": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+                             ("us-gaap", "SalesRevenueNet"), ("us-gaap", "SalesRevenueGoodsNet"),
+                             ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax")],
+                 "opinc": [("us-gaap", "OperatingIncomeLoss")],
+                 "ocf": [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
+                         ("us-gaap", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations")],
+                 "capex": [("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
+                           ("us-gaap", "PaymentsToAcquireProductiveAssets")],
+                 "dividends": [("us-gaap", "PaymentsOfDividendsCommonStock"), ("us-gaap", "PaymentsOfDividends")],
+                 "buybacks": [("us-gaap", "PaymentsForRepurchaseOfCommonStock")],
+                 "aro": [("us-gaap", "AssetRetirementObligation")],
+                 "debt": [("us-gaap", "LongTermDebt"), ("us-gaap", "LongTermDebtNoncurrent")]}
+
+
+def sec_decline():
+    """Annual figures of companies in shrinking industries, from their Forms 10-K (SEC company facts): film (Eastman
+    Kodak), cigarettes (Altria), coal (Peabody, Arch), newspapers (The New York Times, Lee, Gannett, McClatchy) and
+    department stores (Sears Holdings, J.C. Penney, Macy's, Kohl's): revenue, operating income, operating cash flow,
+    capital spending, dividends, buybacks, asset retirement obligations and long-term debt, in billions of dollars."""
+    return _write("sec_decline", ["ticker", "year_end", "currency"] + list(DECLINE_ITEMS),
+                  _sec_table(DECLINE_COMPANIES, DECLINE_ITEMS), [_sec_source(DECLINE_ITEMS)])
+
+
 GIANT_COMPANIES = [(1652044, "GOOGL", "USD"), (1018724, "AMZN", "USD"), (320193, "AAPL", "USD"), (789019, "MSFT", "USD"),
                    (1326801, "META", "USD"), (1067983, "BRK", "USD"), (40545, "GE", "USD"), (773840, "HON", "USD"),
                    (66740, "MMM", "USD"), (200406, "JNJ", "USD"), (313616, "DHR", "USD"), (1045810, "NVDA", "USD"),
@@ -4409,7 +4542,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

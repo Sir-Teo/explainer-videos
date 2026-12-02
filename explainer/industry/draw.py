@@ -4277,3 +4277,68 @@ def holding_chain(stakes=(0.5, 0.5, 0.5), w: float = 7.0, color: str = "#C9D3E0"
         labs.add(lab)
         prev = box
     return VGroup(fam, comps, arrows, labs)
+
+
+def film_roll(w: float = 1.2, color: str = "#F6C453") -> VGroup:
+    """A 35mm film canister with a strip of film drawn out of it: sprocket holes along both edges (``g.strip``)."""
+    can = RoundedRectangle(corner_radius=0.06 * w, width=0.55 * w, height=0.8 * w, stroke_width=0, fill_color=color, fill_opacity=1)
+    cap_t = Rectangle(width=0.6 * w, height=0.08 * w, stroke_width=0, fill_color="#2E3645", fill_opacity=1).move_to([0, 0.42 * w, 0])
+    cap_b = cap_t.copy().move_to([0, -0.42 * w, 0])
+    spool = Rectangle(width=0.12 * w, height=0.12 * w, stroke_width=0, fill_color="#2E3645", fill_opacity=1).move_to([0, 0.5 * w, 0])
+    band = Rectangle(width=0.55 * w, height=0.22 * w, stroke_width=0, fill_color="#E8554E", fill_opacity=1)
+    strip = VGroup(Rectangle(width=1.1 * w, height=0.34 * w, stroke_width=0, fill_color="#5A3A22", fill_opacity=1).move_to(
+        [0.82 * w, -0.1 * w, 0]))
+    for k in range(9):
+        for s in (-1, 1):
+            strip.add(Rectangle(width=0.05 * w, height=0.04 * w, stroke_width=0, fill_color="#E8EAED", fill_opacity=0.9).move_to(
+                [0.36 * w + 0.11 * w * k, -0.1 * w + s * 0.13 * w, 0]))
+    for k in range(3):
+        strip.add(Rectangle(width=0.24 * w, height=0.16 * w, stroke_width=0, fill_color="#8B6A44", fill_opacity=1).move_to(
+            [0.5 * w + 0.33 * w * k, -0.1 * w, 0]))
+    g = VGroup(strip, can, band, cap_t, cap_b, spool)
+    g.strip = strip
+    return g
+
+
+def cigarette_pack(w: float = 1.0, color: str = "#E8EAED", accent: str = "#E8554E") -> VGroup:
+    """A flip-top cigarette pack with three cigarettes showing."""
+    body = Rectangle(width=w, height=1.4 * w, stroke_color="#9AA3B2", stroke_width=1.2, fill_color=color, fill_opacity=1)
+    top = Polygon([-0.5 * w, 0.7 * w, 0], [0.5 * w, 0.7 * w, 0], [0.5 * w, 0.2 * w, 0], [0, 0.05 * w, 0], [-0.5 * w, 0.2 * w, 0],
+                  stroke_width=0, fill_color=accent, fill_opacity=1)
+    cigs = VGroup()
+    for k in range(3):
+        x = (-0.25 + 0.25 * k) * w
+        cigs.add(Rectangle(width=0.18 * w, height=0.32 * w, stroke_width=0, fill_color="#F2E6D0", fill_opacity=1).move_to(
+            [x, 0.86 * w, 0]))
+        cigs.add(Rectangle(width=0.18 * w, height=0.1 * w, stroke_width=0, fill_color="#C98A4B", fill_opacity=1).move_to(
+            [x, 0.97 * w, 0]))
+    warn = Rectangle(width=0.84 * w, height=0.32 * w, stroke_width=0, fill_color="#10141C", fill_opacity=1).move_to([0, -0.48 * w, 0])
+    return VGroup(cigs, body, top, warn)
+
+
+def desk_phone(w: float = 1.6, color: str = "#3A4458", accent: str = "#C9D3E0") -> VGroup:
+    """A landline telephone: a base with a keypad and a handset on its cradle, joined by a coiled cord."""
+    base = Polygon([-0.5 * w, -0.3 * w, 0], [0.5 * w, -0.3 * w, 0], [0.36 * w, 0.12 * w, 0], [-0.36 * w, 0.12 * w, 0],
+                   stroke_width=0, fill_color=color, fill_opacity=1)
+    keys = VGroup(*[RoundedRectangle(corner_radius=0.01 * w, width=0.08 * w, height=0.05 * w, stroke_width=0, fill_color=accent,
+                                     fill_opacity=1).move_to([(-0.12 + 0.12 * c) * w, (-0.02 - 0.07 * r) * w, 0])
+                    for r in range(3) for c in range(3)])
+    hand = VGroup(RoundedRectangle(corner_radius=0.06 * w, width=0.9 * w, height=0.12 * w, stroke_width=0, fill_color=color,
+                                   fill_opacity=1).move_to([0, 0.26 * w, 0]),
+                  *[RoundedRectangle(corner_radius=0.05 * w, width=0.2 * w, height=0.16 * w, stroke_width=0, fill_color=color,
+                                     fill_opacity=1).move_to([s * 0.38 * w, 0.2 * w, 0]) for s in (-1, 1)])
+    cord = VMobject(stroke_color=color, stroke_width=3).set_points_smoothly(
+        [[-0.5 * w + 0.03 * w * k, -0.2 * w - 0.06 * w * math.sin(k * 1.4) - 0.01 * w * k, 0] for k in range(10)])
+    return VGroup(cord, base, keys, hand)
+
+
+def vhs(w: float = 1.6, color: str = "#10141C", label: str = "#E8EAED") -> VGroup:
+    """A video cassette from the front: a black shell, a label and two spools behind a window."""
+    shell = RoundedRectangle(corner_radius=0.03 * w, width=w, height=0.56 * w, stroke_color="#3A4252", stroke_width=1.5,
+                             fill_color=color, fill_opacity=1)
+    lab = Rectangle(width=0.7 * w, height=0.14 * w, stroke_width=0, fill_color=label, fill_opacity=1).move_to([0, 0.17 * w, 0])
+    win = Rectangle(width=0.5 * w, height=0.2 * w, stroke_color="#5B6B84", stroke_width=1, fill_color="#2A303C",
+                    fill_opacity=1).move_to([0, -0.08 * w, 0])
+    spools = VGroup(*[Circle(radius=0.07 * w, stroke_color="#C9D3E0", stroke_width=1.5, fill_color="#3A2A1A",
+                             fill_opacity=1).move_to([s * 0.14 * w, -0.08 * w, 0]) for s in (-1, 1)])
+    return VGroup(shell, lab, win, spools)

@@ -132,4 +132,49 @@ PARTS = [
               ("The Works' life cycle", "explainer/industry/works/lifecycle.py"),
               ("The GCAT, Business Dynamics Statistics and SEC extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=60, level="U", widget="harvest", prereq=(3, 5, 59),
+        question="What does a dying industry look like from the inside, and can it be a good business?",
+        story="The part opens with two shrinking industries: Altria shipped 126.0 billion cigarettes in America in 2015 and "
+              "61.8 billion in 2025, yet its operating income rose from $8.4bn to $9.9bn and it paid $65bn of dividends; "
+              "America's newspapers sold $49.4bn of advertising in 2005 and $9.8bn in 2022, and McClatchy, which paid "
+              "$4.6bn for Knight Ridder in 2006, wrote off $3.0bn the next year and went bankrupt in 2020. The viewer "
+              "chooses for a business shrinking 8% a year: run as usual it is worth $0.40bn, harvested $0.94bn, with a "
+              "successor bet $0.98bn, sold to a consolidator that can cut deeper $1.17bn; the faster the decline, the more "
+              "the bet is worth. Four shapes of decline (cigarettes, newspaper advertising, department stores, coal) and a "
+              "revival (vinyl); why incumbents see it and still fail; newspapers' circulation and advertising, McClatchy, "
+              "Gannett and The New York Times's 12.78 million subscribers; Kodak against Fujifilm; a table of nine "
+              "declines; Sears, J.C. Penney, Blockbuster and landlines; coal's production, jobs and Peabody's bankruptcy; "
+              "the endgame, with Ghemawat and Nalebuff's result that the largest should leave first and Lieberman's "
+              "evidence; and the liabilities that outlive a business. Called it? scores the EIA's 2006 coal outlook "
+              "(wrong by two-thirds) and Blockbuster's going-concern warning (right); the series gives 65% that US coal "
+              "production in 2027 is below 2025's.",
+        handoff="Part 61, one industry in five countries, asks why the same industry looks so different from one "
+                "country to the next.",
+        outside="Part 3's accounts, Part 5's drained moats and Part 59's life cycle; Economics, Built's parts on industrial "
+                "organization and on labour markets and places; Statistics, Built on forecasting.",
+        objectives={
+            "U": ["Describe the shapes an industry's decline can take, with examples.",
+                  "Explain why incumbents that see a decline coming still fail to escape it.",
+                  "Explain why debts due at closure keep capacity in a dying industry."],
+            "M": ["Value a shrinking business harvested, reinvested and sold, and find when each is best.",
+                  "Work out who should leave a shrinking market first when costs are equal and when they are not.",
+                  "Compute a decline against its peak, in real terms where it is money."],
+            "D": ["Score an official forecast and a company's own warning against what happened, and make a dated, "
+                  "scorable forecast."],
+            "I": ["Read a company's going-concern warning, bankruptcy filing and retiree and clean-up obligations in its "
+                  "filings.",
+                  "Read the EIA's outlook tables and the Monthly Energy Review."],
+        },
+        results=[
+            ("A shrinking business", r"\pi_t = m R_0 (1 - d)^t - F_t,\quad V = \sum_{t < T} \frac{\pi_t}{(1 + r)^{t+1}} - \frac{L - S}{(1 + r)^{T+1}}"),
+            ("Selling to a consolidator", r"P = V_{\text{own}} + \theta\,(V_{\text{buyer}} - V_{\text{own}})"),
+            ("A successor bet", r"V = p\,V_{\text{works}} + (1 - p)\,V_{\text{fails}}"),
+            ("Who leaves first", r"T_i = \max\{t : \pi_i^{\text{alone}}(t) \ge 0\},\quad \text{the firm with the smallest } T_i \text{ leaves first}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 60", "explainer/industry/data/rows_p60.py"),
+              ("The Works' decline", "explainer/industry/works/decline.py"),
+              ("The Pew, EIA, FRED and SEC extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

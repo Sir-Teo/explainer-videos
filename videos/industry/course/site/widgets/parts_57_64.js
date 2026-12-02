@@ -286,4 +286,71 @@
       note: "With the film's settings the Works' industry rises to about fifty producers in its mid-teens and shakes out to a handful, and entrants of the first five years survive several times as often as later ones (this widget's random draws differ from the film's). Set process improvement to zero and entering early stops paying; raise the know-how that spreads to newcomers and late entrants do better; set the dealer share to zero and the shakeout comes later and from the price alone. Every input is an assumption of the Works.",
     });
   };
+  W.harvest = function (el) {
+    // The Works' decline (explainer/industry/works/decline.py), ported: a business whose revenue falls every year,
+    // run as usual, harvested, with a successor bet, or sold to a consolidator that can cut deeper.
+    var B = { revenue: 1.0, margin: 0.45, fixed: 0.25, floor: 0.35, salvage: 0.10, rate: 0.08, years: 60 };
+    function path(v, harvest, extra, mult) {
+      var prof = [], close = B.years;
+      for (var t = 0; t < B.years; t++) {
+        var r = B.revenue * Math.pow(1 - v.decline - extra, t);
+        var f = B.fixed * mult * (harvest ? Math.max(B.floor, Math.pow(1 - v.cut, t)) : 1);
+        var p = B.margin * r - f;
+        if (p < 0) { close = t; break; }
+        prof.push(p);
+      }
+      var pv = 0; prof.forEach(function (p, t) { pv += p / Math.pow(1 + B.rate, t + 1); });
+      var bill = (v.liability - B.salvage) / Math.pow(1 + B.rate, close + 1);
+      return { profit: prof, close: close, value: pv - bill };
+    }
+    function reinvest(v) {
+      var spend = 0.10, yrs = 4, start = 0.15, growth = 0.15, margin = 0.25, mature = 15, cannibal = 0.03;
+      var hit = path(v, true, cannibal, 1), miss = path(v, true, 0, 1), pvSpend = 0, pvNew = 0;
+      for (var t = 0; t < yrs; t++) pvSpend += spend / Math.pow(1 + B.rate, t + 1);
+      for (t = yrs; t < B.years; t++) pvNew += margin * start * Math.pow(1 + growth, Math.min(t - yrs, mature)) / Math.pow(1 + B.rate, t + 1);
+      var win = hit.value + pvNew - pvSpend, lose = miss.value - pvSpend;
+      return { value: v.p * win + (1 - v.p) * lose, win: win, lose: lose };
+    }
+    function bn(x) { return (x < 0 ? "-$" : "$") + Math.abs(x).toFixed(2) + "bn"; }
+    var NAMES = ["as usual", "harvest", "reinvest", "sell"], COL = ["#9AA3B2", "#F2A65A", "#B58CFF", "#7BD88F"];
+    QB.widget(el, {
+      title: "Run a shrinking business: harvest, reinvest or sell",
+      sub: "A business with $1bn of revenue, 45 cents of each dollar left after variable costs and $250m of fixed costs. Its market shrinks every year. Choose how fast, how much of the fixed costs a harvester can cut each year, what is owed when it closes, the odds that a successor product works, and how much lower a consolidator's costs would be.",
+      panels: 2, height: 300, weights: [1.2, 1],
+      controls: [
+        { k: "decline", label: "Yearly fall in revenue", min: 0.02, max: 0.20, step: 0.01, value: 0.08, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "cut", label: "Fixed costs a harvester cuts each year", min: 0, max: 0.12, step: 0.01, value: 0.06, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "liability", label: "Pensions and clean-up due at closure", min: 0, max: 1.5, step: 0.1, value: 0.5, fmt: function (x) { return "$" + x.toFixed(1) + "bn"; } },
+        { k: "p", label: "Chance the successor works", min: 0, max: 0.8, step: 0.05, value: 0.35, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "buyer", label: "How much lower a consolidator's fixed costs are", min: 0, max: 0.5, step: 0.05, value: 0.25, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+      ],
+      draw: function (g, v, s) {
+        var u = path(v, false, 0, 1), h = path(v, true, 0, 1), rv = reinvest(v), buyer = path(v, true, 0, 1 - v.buyer);
+        var sell = h.value + 0.5 * (buyer.value - h.value);
+        var horizon = Math.max(10, Math.min(B.years, h.close + 3));
+        var a = g[0].axes({ x: [0, horizon], y: [0, 250], title: "Profit a year ($ million)", xlabel: "year",
+                            yfmt: function (y) { return y.toFixed(0); } });
+        a.line(u.profit.map(function (_, t) { return t; }), u.profit.map(function (p) { return 1000 * p; }), { color: COL[0], width: 2.2 });
+        a.line(h.profit.map(function (_, t) { return t; }), h.profit.map(function (p) { return 1000 * p; }), { color: COL[1], width: 2.4 });
+        a.legend([["run as usual: closes in year " + u.close, COL[0]], ["harvested: closes in year " + h.close, COL[1]]], { pos: "tr" });
+        var vals = [u.value, h.value, rv.value, sell];
+        var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0.5, Math.max.apply(null, vals));
+        var b = g[1].axes({ x: [0.3, 4.7], y: [lo * 1.15, hi * 1.15], title: "Worth today ($bn), by choice",
+                            xfmt: function (x) { var i = Math.round(x) - 1; return Math.abs(x - Math.round(x)) < 0.01 && i >= 0 && i < 4 ? NAMES[i] : ""; },
+                            yfmt: function (y) { return y.toFixed(1); } });
+        b.bars([1, 2, 3, 4], vals, 0.6, { color: function (i) { return COL[i]; } });
+        b.hline(0, { color: "#9AA3B2" });
+        s.u = u; s.h = h; s.rv = rv; s.sell = sell; s.buyer = buyer;
+      },
+      readout: function (v, s) {
+        var best = [["run as usual", s.u.value], ["harvest", s.h.value], ["reinvest", s.rv.value], ["sell", s.sell]]
+          .sort(function (x, y) { return y[1] - x[1]; })[0][0];
+        return [["run as usual / harvested", bn(s.u.value) + " / " + bn(s.h.value)],
+                ["successor bet: works / fails / expected", bn(s.rv.win) + " / " + bn(s.rv.lose) + " / " + bn(s.rv.value)],
+                ["to a consolidator / the price at half the gain", bn(s.buyer.value) + " / " + bn(s.sell)],
+                ["the best choice here", best]];
+      },
+      note: "With the film's settings the business is worth about $0.40bn run as usual, $0.94bn harvested, $0.98bn with the successor bet and $1.17bn sold. Make the decline faster and the successor bet gains on harvesting; raise the bill at closure and every choice falls by the bill discounted from the year the business closes, so the sooner it closes, the more the bill costs. Every input is an assumption of the Works.",
+    });
+  };
 })();
