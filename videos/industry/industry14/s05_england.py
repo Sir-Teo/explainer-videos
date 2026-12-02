@@ -113,6 +113,11 @@ class England(VoiceoverScene):
         head = VGroup(tx("Thames Water", 30, WHITE, bold=True),
                       tx(f"{G['thames_customers']:.0f} million customers in and around London", 16, GREY_A)).arrange(DOWN, buff=0.06).to_edge(UP, buff=0.35)
         lorry = VGroup(draw.drop(0.7), tx(f"£{G['thames_debt']:.1f}bn of debt", 34, BAD, bold=True)).arrange(RIGHT, buff=0.25).move_to([0, 1.6, 0])
+        per = 1000 * G["thames_debt"] / G["thames_customers"]
+        homes = VGroup(*[draw.house(0.32, color=BAD) for _ in range(round(G["thames_customers"]))]).arrange(RIGHT, buff=0.12)
+        homes.move_to([0, -2.75, 0])
+        hl = tx(f"one house per million customers: about £{per:,.0f} of the company's debt each (this series' arithmetic)", 14,
+                GREY_A).next_to(homes, UP, buff=0.12)
         src = source("Independent Water Commission, Final Report (July 2025), Box 21; Hansard, HC Deb 16 June 2026 "
                      "(Thames Water); GOV.UK", size=13)
         with self.voiceover(
@@ -133,4 +138,5 @@ class England(VoiceoverScene):
                 self.play(GrowFromCenter(mk[0]), FadeIn(mk[1], shift=UP * 0.1 if m_ in "ac" else DOWN * 0.1))
                 if m_ == "a":
                     self.play(FadeIn(lorry, shift=UP * 0.1))
+                    self.play(LaggedStart(*[FadeIn(h_, shift=UP * 0.15) for h_ in homes], lag_ratio=0.08), FadeIn(hl), run_time=1.6)
         self.clear_scene()

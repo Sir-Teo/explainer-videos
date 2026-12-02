@@ -205,15 +205,27 @@ class Run(VoiceoverScene):
         G = R["run"]["games"]
         c15, c5 = G["ceiling|15"], G["ceiling|5"]
         f5, e5 = G["fill|5"], G["expand|5"]
+        top = max(max(G[f"{p}|15"]["pv"], G[f"{p}|5"]["pv"]) for p in PLANS)
+        x0, L = -2.3, 6.0
+        axis = Line([x0, 1.75, 0], [x0, 1.75 - 0.95 * len(PLANS) - 0.1, 0], stroke_color=GREY_B, stroke_width=1.5)
         rows = VGroup()
         for i, p in enumerate(PLANS):
             a, b = G[f"{p}|15"]["pv"], G[f"{p}|5"]["pv"]
-            y = 1.2 - 0.95 * i
-            rows.add(VGroup(tx(PLAN_NAME[p], 19, PLAN_COL[p], bold=True).move_to([-4.6, y, 0], aligned_edge=LEFT),
-                            tx(f"${a:,.0f}m", 24, WHITE, bold=True).move_to([0.6, y, 0]),
-                            tx(f"${b:,.0f}m", 24, PRICE, bold=True).move_to([3.6, y, 0])))
-        heads = VGroup(tx("rival in 15 years", 17, GREY_A).move_to([0.6, 2.0, 0]), tx("rival in 5 years", 17, PRICE).move_to([3.6, 2.0, 0]))
-        gap = VGroup(tx(f"ten more years of the rival's permitting: worth ${R['run']['permit_worth']:,.0f}m to you", 20, GOOD, bold=True)).move_to([0, -2.0, 0])
+            y = 1.3 - 0.95 * i
+            ba = Rectangle(width=max(L * a / top, 0.03), height=0.3, stroke_width=0, fill_color=GREY_B, fill_opacity=0.85)
+            ba.move_to([x0, y + 0.17, 0], aligned_edge=LEFT)
+            bb = Rectangle(width=max(L * b / top, 0.03), height=0.3, stroke_width=0, fill_color=PRICE, fill_opacity=0.95)
+            bb.move_to([x0, y - 0.17, 0], aligned_edge=LEFT)
+            ba.grow = LEFT
+            bb.grow = LEFT
+            la = tx(f"${a:,.0f}m", 15, GREY_A, bold=True).next_to(ba, RIGHT, buff=0.1)
+            lb = tx(f"${b:,.0f}m", 15, PRICE, bold=True).next_to(bb, RIGHT, buff=0.1)
+            name = tx(PLAN_NAME[p], 18, PLAN_COL[p], bold=True).move_to([x0 - 0.25, y, 0], aligned_edge=RIGHT)
+            rows.add(VGroup(name, VGroup(ba, la), VGroup(bb, lb)))
+        key = VGroup(VGroup(Square(0.2, stroke_width=0, fill_color=GREY_B, fill_opacity=0.85), tx("rival in 15 years", 15, GREY_A)).arrange(RIGHT, buff=0.1),
+                     VGroup(Square(0.2, stroke_width=0, fill_color=PRICE, fill_opacity=0.95), tx("rival in 5 years", 15, PRICE)).arrange(RIGHT, buff=0.1)
+                     ).arrange(RIGHT, buff=0.5).move_to([1.5, 2.25, 0])
+        gap = VGroup(tx(f"ten more years of the rival's permitting: worth ${R['run']['permit_worth']:,.0f}m to you", 20, GOOD, bold=True)).move_to([0, -2.35, 0])
         head = tx("The same plans, a faster permit", 24, WHITE, bold=True).to_edge(UP, buff=0.4)
         tag = estimate_tag("the Works' model: an illustration, not a real landfill", corner=DR, size=12)
         with self.voiceover(
@@ -225,9 +237,10 @@ class Run(VoiceoverScene):
             f"else to get permission to dig another: in this valley, ten years of it are worth about "
             f"${R['run']['permit_worth']:,.0f} million."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(heads), FadeIn(tag), *[FadeIn(r_[0]) for r_ in rows], *[FadeIn(r_[1]) for r_ in rows])
+            self.play(FadeIn(head), FadeIn(key), FadeIn(tag), Create(axis), *[FadeIn(r_[0]) for r_ in rows])
+            self.play(LaggedStart(*[AnimationGroup(GrowFromEdge(r_[1][0], LEFT), FadeIn(r_[1][1])) for r_ in rows], lag_ratio=0.2))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_[2], shift=LEFT * 0.2) for r_ in rows], lag_ratio=0.3))
+            self.play(LaggedStart(*[AnimationGroup(GrowFromEdge(r_[2][0], LEFT), FadeIn(r_[2][1])) for r_ in rows], lag_ratio=0.3))
             vo.wait_until("c")
             self.play(FadeIn(gap, shift=UP * 0.1))
         self.clear_scene()
