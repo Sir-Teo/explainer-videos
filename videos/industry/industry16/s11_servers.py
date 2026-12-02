@@ -74,8 +74,12 @@ class Servers(VoiceoverScene):
             y = 1.8 - 1.7 * i
             ic.scale_to_fit_height(0.9).move_to([-5.6, y, 0])
             t = VGroup(tx(name, 17, WHITE, bold=True), tx(what, 15, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.05).move_to([-4.8, y, 0], aligned_edge=LEFT)
-            m = tx(f"x{x_:.1f}", 34, col, bold=True).move_to([4.8, y, 0])
-            g.add(VGroup(ic, t, m))
+            m = tx(f"x{x_:.1f}", 34, col, bold=True).move_to([5.7, y, 0])
+            L = 3.0
+            b0 = Rectangle(width=L / x_, height=0.26, stroke_width=0, fill_color=GREY_B, fill_opacity=0.8).move_to([1.4, y + 0.17, 0], aligned_edge=LEFT)
+            b1 = Rectangle(width=L, height=0.26, stroke_width=0, fill_color=col, fill_opacity=0.95).move_to([1.4, y - 0.17, 0], aligned_edge=LEFT)
+            b1.grow = LEFT
+            g.add(VGroup(ic, t, VGroup(m, b0, b1)))
         src = source("SEC EDGAR: Super Micro Computer and Celestica, Forms 10-K; Hon Hai, audited statements 2025 (revenue by product type)", size=13)
         with self.voiceover(
             "The companies that build them grew with them. <bookmark mark='a'/> Supermicro, an American server maker, sold "
@@ -88,7 +92,8 @@ class Servers(VoiceoverScene):
             self.play(FadeIn(src), *[FadeIn(r_[0]) for r_ in g], FadeIn(ghost(*[r_[1] for r_ in g], opacity=0.25)))
             for mk, r_ in zip("abc", g):
                 vo.wait_until(mk)
-                self.play(FadeIn(r_[1], shift=RIGHT * 0.2), FadeIn(r_[2], scale=1.2))
+                self.play(FadeIn(r_[1], shift=RIGHT * 0.2), FadeIn(r_[2][1]))
+                self.play(GrowFromEdge(r_[2][2], LEFT), FadeIn(r_[2][0], scale=1.2), run_time=1.4)
         self.clear_scene()
 
     def dell(self):

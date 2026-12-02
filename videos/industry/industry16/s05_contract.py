@@ -91,9 +91,27 @@ class Contract(VoiceoverScene):
         t3 = term("assets per dollar of equity", f"{lev:.2f}", "borrowed and owed", GREY_A)
         t4 = term("return on equity", f"{100 * roe:.1f}%", "Hon Hai, 2025", GOOD)
         x_ = tx("x", 30, WHITE)
-        row = VGroup(t1, x_.copy(), t2, x_.copy(), t3, tx("=", 30, WHITE), t4).arrange(RIGHT, buff=0.35).move_to([0, 0.6, 0])
+        row = VGroup(t1, x_.copy(), t2, x_.copy(), t3, tx("=", 30, WHITE), t4).arrange(RIGHT, buff=0.35).move_to([0, 1.1, 0])
+        # a picture under each term: cents kept of a dollar; sales against assets; equity in the assets; the return
+        i1 = pictogram(round(100 * m), total=100, cols=10, cell=0.115, color=ASSEMBLER)
+        u = 0.75
+        i2 = VGroup(*[VGroup(Rectangle(width=w_ * u, height=0.22, stroke_width=0, fill_color=c_, fill_opacity=0.9),
+                             tx(lab_, 11, GREY_A)).arrange(RIGHT, buff=0.08) for w_, c_, lab_ in
+                      ((1.0, GREY_B, "assets"), (tv, PARTS, "sales"))]).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        for b_ in i2:
+            b_[0].grow = LEFT
+        hh = 1.1
+        own = Rectangle(width=0.5, height=hh / lev, stroke_width=0, fill_color=GOOD, fill_opacity=0.9)
+        owed = Rectangle(width=0.5, height=hh - hh / lev, stroke_width=0, fill_color=GREY_B, fill_opacity=0.6)
+        stack = VGroup(owed, own).arrange(DOWN, buff=0)
+        i3 = VGroup(stack, VGroup(tx("owed", 11, GREY_A), tx("owners'", 11, GOOD)).arrange(DOWN, buff=hh / lev + 0.05)).arrange(RIGHT, buff=0.1)
+        i4 = VGroup(Circle(radius=0.48, stroke_color="#2A3140", stroke_width=10),
+                    Arc(radius=0.48, start_angle=PI / 2, angle=-TAU * roe, stroke_color=GOOD, stroke_width=10))
+        icons = VGroup(i1, i2, i3, i4)
+        for ic, t_ in zip(icons, (t1, t2, t3, t4)):
+            ic.next_to(t_, DOWN, buff=0.35).set_x(t_.get_x())
         inv = VGroup(tx(f"inventory: about {C['hh_inv_days']:.0f} days of costs", 16, WHITE, bold=True),
-                     tx(f"research and development: {100 * C['hh_rd']:.1f}% of revenue", 16, WHITE, bold=True)).arrange(DOWN, buff=0.1).move_to([0, -2.0, 0])
+                     tx(f"research and development: {100 * C['hh_rd']:.1f}% of revenue", 16, WHITE, bold=True)).arrange(DOWN, buff=0.1).move_to([0, -2.55, 0])
         head = tx("How three cents becomes a return", 22, WHITE, bold=True).to_edge(UP, buff=0.4)
         src = source("Hon Hai, audited consolidated statements 2025 (revenue, profit to owners, total assets, equity, inventories, R&D)", size=13)
         with self.voiceover(
@@ -106,9 +124,13 @@ class Contract(VoiceoverScene):
             "fast, not for keeping much of each turn."
         ) as vo:
             self.play(FadeIn(head), FadeIn(src), FadeIn(ghost(row, opacity=0.2)))
-            for mk, part in zip("abcd", (t1, VGroup(row[1], t2), VGroup(row[3], t3), VGroup(row[5], t4))):
+            for k, (mk, part) in enumerate(zip("abcd", (t1, VGroup(row[1], t2), VGroup(row[3], t3), VGroup(row[5], t4)))):
                 vo.wait_until(mk)
-                self.play(FadeIn(part, shift=UP * 0.1))
+                ic = icons[k]
+                grow = [FadeIn(ic.on, lag_ratio=0.05), FadeIn(ic.off)] if k == 0 else \
+                    [LaggedStart(*[AnimationGroup(GrowFromEdge(b_[0], LEFT), FadeIn(b_[1])) for b_ in ic], lag_ratio=0.4)] if k == 1 else \
+                    [GrowFromEdge(stack, DOWN), FadeIn(ic[1])] if k == 2 else [FadeIn(ic[0]), Create(ic[1])]
+                self.play(FadeIn(part, shift=UP * 0.1), *grow)
             self.play(Indicate(t4, color=GOOD, scale_factor=1.05))
             vo.wait_until("e")
             self.play(FadeIn(inv, shift=UP * 0.1))

@@ -56,8 +56,18 @@ class Intermission(VoiceoverScene):
             ic.scale_to_fit_height(1.0).move_to([-4.6, y, 0])
             t = VGroup(tx(name, 22, WHITE, bold=True), tx(what, 26, col, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([-3.6, y, 0], aligned_edge=LEFT)
             g.add(VGroup(ic, t))
-        note = VGroup(tx("Quality-adjusted price indexes:", 15, GREY_A), tx("a faster computer at the same price", 15, GREY_A),
-                      tx("counts as a lower price.", 15, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.04).move_to([4.0, 0, 0])
+        note = tx("Quality-adjusted price indexes: a faster computer at the same price counts as a lower price.", 15,
+                  GREY_A).move_to([0, -2.75, 0])
+        # what is left of the price: a full track for the start, the bar for what remains
+        bars = VGroup()
+        for i, (fall, col, lab) in enumerate(((H["comp_fall"], PARTS, "1998 = 100"), (H["phone_fall"], BRAND, f"{H['phone_first']} = 100"))):
+            y = 1.2 - 2.2 * i - 0.75
+            track = Rectangle(width=5.0, height=0.36, stroke_color=GREY_B, stroke_width=1, fill_opacity=0).move_to([3.4, y, 0])
+            left = Rectangle(width=max(5.0 * (1 - fall), 0.04), height=0.36, stroke_width=0, fill_color=col,
+                             fill_opacity=0.95).align_to(track, LEFT).set_y(y)
+            left.grow = LEFT
+            bars.add(VGroup(track, left, tx(lab, 12, GREY_B).next_to(track, UP, buff=0.06).align_to(track, RIGHT),
+                            tx(f"{100 * (1 - fall):.0f}", 15, col, bold=True).next_to(left, RIGHT, buff=0.08)))
         src = source("BLS, CPI-U computers, peripherals and smart home assistants (SEEE01) and smartphones (SSEE041), annual averages", size=13)
         with self.voiceover(
             "The same index tells the story of the other boxes. <bookmark mark='a'/> Computers: down "
@@ -68,9 +78,11 @@ class Intermission(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(src), *[FadeIn(r_[0]) for r_ in g], FadeIn(ghost(*[r_[1] for r_ in g], opacity=0.25)))
             vo.wait_until("a")
-            self.play(FadeIn(g[0][1], shift=RIGHT * 0.2))
+            self.play(FadeIn(g[0][1], shift=RIGHT * 0.2), FadeIn(bars[0][0]), FadeIn(bars[0][2]))
+            self.play(GrowFromEdge(bars[0][1], LEFT), FadeIn(bars[0][3]), run_time=1.4)
             vo.wait_until("b")
-            self.play(FadeIn(g[1][1], shift=RIGHT * 0.2))
+            self.play(FadeIn(g[1][1], shift=RIGHT * 0.2), FadeIn(bars[1][0]), FadeIn(bars[1][2]))
+            self.play(GrowFromEdge(bars[1][1], LEFT), FadeIn(bars[1][3]), run_time=1.4)
             vo.wait_until("c")
             self.play(FadeIn(note, shift=LEFT * 0.1))
         self.clear_scene()
