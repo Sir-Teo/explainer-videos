@@ -978,6 +978,22 @@ CALLS = [
          rule="EIA, Electric Power Monthly (or Annual), estimated total solar net generation for calendar 2026; true if above "
               "470,000 thousand MWh",
          due="2027-03", ours=True),
+    Call(57, "Intel", "2022-01-21",
+         "Intel will invest more than $20 billion in two leading-edge chip factories in Licking County, Ohio: "
+         "'Construction is expected to begin in late 2022, with production coming online at the end of 2025.'",
+         "Intel, 'Intel Announces Next US Site with Landmark Investment in Ohio', press release, 21 January 2022",
+         outcome="Intel's Form 10-K for 2025 says that in 2025 it 'slowed the pace of construction for our new Ohio fab' and "
+                 "describes Ohio as an investment 'in the long term'; no production came online at the end of 2025: wrong "
+                 "on the date"),
+    Call(57, "Industry, Built", "2026-12-01",
+         "In the second half of 2027, ships through the Suez Canal will average fewer than 60 transits a day (2023: 74; "
+         "2025: 39; October 2026: 43). Probability: 70%.",
+         "This series, Part 57, chapter 10; reasoning: two years after the Red Sea attacks began, traffic was still near "
+         "half its 2023 level, and shipping lines and insurers return slowly; against: a lasting settlement in the region "
+         "could bring the lines back within months, and the Cape route costs fuel and ships",
+         rule="IMF PortWatch, Daily Chokepoint Transit Calls, Suez Canal, total transit calls: the mean of the monthly means "
+              "for July-December 2027; true if below 60",
+         due="2028-02", ours=True),
 ]
 
 

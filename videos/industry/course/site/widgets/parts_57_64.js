@@ -1,0 +1,109 @@
+// Interactives for Parts 57-64.
+(function () {
+  "use strict";
+  var C = QB.C, W = QB.W;
+
+  // Part 57: the Works' supply web (explainer/industry/works/world.py), one chokepoint stopped.
+  W.chokepoint = function (el) {
+    // tier 0: the chokepoints and their share of their buyers' input (this series' assumptions)
+    var CH = [{ name: "PA12 plant", share: 0.4 }, { name: "car-chip plant", share: 0.3 }, { name: "leading-edge fabs", share: 0.9 },
+              { name: "rare-earth separation", share: 0.9 }, { name: "polysilicon plants", share: 0.8 },
+              { name: "neon supplier", share: 0.5 }, { name: "EUV toolmaker", share: 1.0 }, { name: "shipping lane", share: 0.3 }];
+    var FINAL = [{ name: "cars", value: 8.0, color: "#F2A65A" }, { name: "phones", value: 1.4, color: "#B58CFF" },
+                 { name: "solar modules", value: 0.15, color: "#F6C453" }];
+    var HORIZON = 360;
+    function web(sk, kk) {
+      // sk: the chokepoints' shares times this; kk: buyers' stock of chokepoint products times this
+      var sh = {};
+      CH.forEach(function (c) { sh[c.name] = Math.min(1, c.share * sk); });
+      function S(sup, share, stock, sw, flex, buyer) { return { sup: sup, share: share, stock: buyer ? stock * kk : stock, sw: sw, flex: flex }; }
+      var nodes = CH.map(function (c) { return { name: c.name, tier: 0, inputs: [] }; });
+      nodes = nodes.concat([
+        { name: "nylon fuel lines", tier: 1, inputs: [S("PA12 plant", sh["PA12 plant"], 10, 60, 0.6, 1)] },
+        { name: "car chips", tier: 1, inputs: [S("car-chip plant", sh["car-chip plant"], 10, 120, 0.3, 1), S("neon supplier", sh["neon supplier"], 60, 60, 0.7, 1)] },
+        { name: "leading-edge chips", tier: 1, inputs: [S("leading-edge fabs", sh["leading-edge fabs"], 20, 9999, 0, 1),
+                                                     S("neon supplier", sh["neon supplier"], 60, 60, 0.7, 1),
+                                                     S("EUV toolmaker", sh["EUV toolmaker"], 365, 9999, 0, 1)] },
+        { name: "magnets", tier: 1, inputs: [S("rare-earth separation", sh["rare-earth separation"], 30, 180, 0.2, 1)] },
+        { name: "solar wafers", tier: 1, inputs: [S("polysilicon plants", sh["polysilicon plants"], 15, 120, 0.3, 1)] },
+        { name: "parts by sea", tier: 1, inputs: [S("shipping lane", sh["shipping lane"], 5, 14, 0.9, 1)] },
+        { name: "cars", tier: 2, value: 8.0, final: true, inputs: [S("nylon fuel lines", 1, 5, 9999, 0), S("car chips", 1, 5, 9999, 0),
+                                                                  S("magnets", 0.3, 10, 9999, 0), S("parts by sea", 1, 5, 9999, 0)] },
+        { name: "phones", tier: 2, value: 1.4, final: true, inputs: [S("leading-edge chips", 1, 15, 9999, 0), S("parts by sea", 1, 10, 9999, 0)] },
+        { name: "solar modules", tier: 2, value: 0.15, final: true, inputs: [S("solar wafers", 1, 10, 9999, 0), S("parts by sea", 1, 10, 9999, 0)] },
+      ]);
+      return nodes;
+    }
+    function simulate(nodes, shocked, days) {
+      var stock = {}, shortd = {}, out = {}, lost = {}, t, i, j;
+      nodes.forEach(function (n) {
+        out[n.name] = [];
+        if (n.final) lost[n.name] = 0;
+        n.inputs.forEach(function (s) { stock[n.name + "|" + s.sup] = s.stock; shortd[n.name + "|" + s.sup] = 0; });
+      });
+      for (t = 0; t < HORIZON; t++) {
+        var today = {};
+        for (i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          if (n.name === shocked && t < days) { today[n.name] = 0; continue; }
+          var level = 1;
+          for (j = 0; j < n.inputs.length; j++) {
+            var s = n.inputs[j], key = n.name + "|" + s.sup;
+            var supply = 1 - s.share * (1 - today[s.sup]);
+            if (supply < 1) { shortd[key] += 1; if (shortd[key] > s.sw) supply += s.flex * (1 - supply); }
+            var gap = 1 - supply;
+            if (gap > 0 && stock[key] > 0) { var use = Math.min(gap, stock[key]); stock[key] -= use; supply += use; }
+            else if (gap <= 0 && stock[key] < s.stock) stock[key] = Math.min(s.stock, stock[key] + 0.1);
+            level = Math.min(level, supply);
+          }
+          today[n.name] = level;
+        }
+        nodes.forEach(function (n) { out[n.name].push(today[n.name]); if (n.final) lost[n.name] += n.value * (1 - today[n.name]); });
+      }
+      var total = 0, k;
+      for (k in lost) total += lost[k];
+      return { out: out, lost: lost, total: total };
+    }
+    function bn(x) { return "$" + (x < 10 ? x.toFixed(1) : x.toFixed(0)) + "bn"; }
+    QB.widget(el, {
+      title: "Pull a link out of the world's supply web",
+      sub: "Eight chokepoints feed six industries, which feed the cars, phones and solar panels the world buys. Stop one for a while, change how much stock its buyers keep and how much of the market it holds, and see what is lost.",
+      panels: 2, height: 300, weights: [1.15, 1],
+      controls: [
+        { k: "c", label: "Chokepoint to stop", min: 0, max: 7, step: 1, value: 0, fmt: function (x) { return CH[Math.round(x)].name; } },
+        { k: "d", label: "Outage (days)", min: 0, max: 240, step: 10, value: 90, fmt: function (x) { return x.toFixed(0) + " days"; } },
+        { k: "kk", label: "Buyers' stock of its product, times the Works' assumption", min: 0, max: 4, step: 0.25, value: 1, fmt: function (x) { return x.toFixed(2) + "x"; } },
+        { k: "sk", label: "Its share of the market, times the Works' assumption", min: 0.25, max: 2.5, step: 0.25, value: 1, fmt: function (x) { return x.toFixed(2) + "x"; } },
+      ],
+      draw: function (g, v, s) {
+        var nodes = web(v.sk, v.kk), ci = Math.round(v.c), name = CH[ci].name;
+        var r = simulate(nodes, name, v.d);
+        var ts = [], t;
+        for (t = 0; t <= 300; t++) ts.push(t);
+        var a = g[0].axes({ x: [0, 300], y: [0, 105], title: "Output after " + name + " stops (% of normal), by day",
+                            xfmt: function (x) { return "day " + x.toFixed(0); }, yfmt: function (y) { return y.toFixed(0) + "%"; } });
+        FINAL.forEach(function (f) { a.line(ts, ts.map(function (d) { return 100 * r.out[f.name][d]; }), { color: f.color, width: 2.4 }); });
+        var all = CH.map(function (c) { return simulate(nodes, c.name, v.d).total; });
+        var top = Math.max.apply(null, all.concat([20]));
+        var xs = CH.map(function (c, i) { return i + 1; });
+        var b = g[1].axes({ x: [0.3, 8.7], y: [0, top * 1.12], title: "Final goods lost, each chokepoint stopped in turn ($bn)",
+                            xfmt: function (x) { var i = Math.round(x) - 1; return i >= 0 && i < 8 && Math.abs(x - Math.round(x)) < 0.01 ? String(i + 1) : ""; },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        b.bars(xs, all, 0.6, { color: function (i) { return i === ci ? C.loss : "#5A6478"; } });
+        s.r = r; s.all = all; s.name = name; s.ci = ci;
+      },
+      readout: function (v, s) {
+        var worst = 0, i;
+        for (i = 1; i < 8; i++) if (s.all[i] > s.all[worst]) worst = i;
+        var short = s.r.out.cars.filter(function (x) { return x < 0.999; }).length;
+        var order = s.all.map(function (x, i) { return i; }).sort(function (p, q) { return s.all[q] - s.all[p]; });
+        return [["final goods lost when " + s.name + " stops", bn(s.r.total)],
+                ["of which cars / phones / solar", bn(s.r.lost.cars) + " / " + bn(s.r.lost.phones) + " / " + bn(s.r.lost["solar modules"])],
+                ["days cars were short", String(short)],
+                ["its rank among the eight; the worst", (order.indexOf(s.ci) + 1) + " of 8; " + CH[worst].name + " (" + bn(s.all[worst]) + ")"],
+                ["bars, left to right", CH.map(function (c, i) { return (i + 1) + " " + c.name; }).join(", ")]];
+      },
+      note: "As in the film: stopped for 90 days, the PA12 plant costs about $110bn of cars, the car-chip plant $96bn, the leading-edge fabs $64bn; neon, the EUV toolmaker and the sea lane cost nothing, because buyers hold months of neon, installed EUV tools keep working, and ships go round. Give the buyers four times the stock, or halve the chokepoints' shares, and the loss vanishes. Every input is an assumption of the Works.",
+    });
+  };
+})();

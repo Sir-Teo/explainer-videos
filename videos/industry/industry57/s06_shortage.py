@@ -56,7 +56,8 @@ class Shortage(VoiceoverScene):
         m = marker(ch.ax, when, pk, f"+{rise:.0f}%", SHOCK, side=UP)
         src = source("BLS, CPI-U: used cars and trucks (CUUR0000SETA02), via FRED; Part 17's Filing Room extract", size=12)
         beat(self,
-             "<bookmark mark='a'/> With few new cars to sell, buyers turned to used ones, and used cars became scarce too. <bookmark mark='b'/> Their consumer prices rose about {rise:.0f} per cent between January 2021 and "
+             "<bookmark mark='a'/> With few new cars to sell, buyers turned to used ones, and used cars became scarce too. "
+             f"<bookmark mark='b'/> Their consumer prices rose about {rise:.0f} per cent between January 2021 and "
              "the peak in mid-2022, and never fell back to where they had been. A chip worth a few dollars had moved the price "
              "of every second-hand car in America.",
              base=[ch.frame, src], steps=[ch.lines["used cars and trucks"], m])

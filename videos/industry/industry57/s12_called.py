@@ -67,7 +67,7 @@ class Called(VoiceoverScene):
         for m in claim:
             fit(m)
         why = bullets(["for: insurers and shipping lines move slowly, and the long route is now built into schedules",
-                       f"for: after the attacks eased in 2025, traffic averaged only {C['suez25']:.0f} a day",
+                       f"for: in 2025, two years on, traffic still averaged only {C['suez25']:.0f} a day",
                        "against: a lasting settlement in the region could bring the lines back within months",
                        "against: the Cape route costs fuel and ships, a standing reason to return"], size=15).move_to([0, -0.9, 0])
         rule = tx("scored on IMF PortWatch's monthly means of daily transit calls, July-December 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)

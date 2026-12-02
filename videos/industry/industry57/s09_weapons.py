@@ -88,9 +88,9 @@ class Weapons(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The sea has its own table. Busiest of all is the Strait of Malacca, between Malaysia and "
              f"Sumatra: about {L['Malacca Strait']:.0f} ships a day in 2025, on the shortest sea route between the Indian Ocean "
-             f"and the South China Sea. <bookmark mark='b'/> The Strait of Hormuz, the only way out of the Persian Gulf by sea, about "
-             f"{L['Strait of Hormuz']:.0f}. <bookmark mark='c'/> The Cape, swollen by the ships avoiding the Red Sea, "
-             f"{L['Cape of Good Hope']:.0f}. <bookmark mark='d'/> And Suez, Bab el-Mandeb and Panama, between thirty and "
+             f"and the South China Sea. <bookmark mark='b'/> The Cape, swollen by the ships avoiding the Red Sea, "
+             f"{L['Cape of Good Hope']:.0f}. <bookmark mark='c'/> The Strait of Hormuz, the only way out of the Persian Gulf by "
+             f"sea, about {L['Strait of Hormuz']:.0f}. <bookmark mark='d'/> And Suez, Bab el-Mandeb and Panama, between thirty and "
              "forty each. In this series' reading, whoever could close one of these would hold a weapon far larger than a "
              "mineral licence.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], VGroup(*rows[3:])])
