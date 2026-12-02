@@ -28,16 +28,34 @@ class Hook(VoiceoverScene):
              base=[tag], steps=[page, lines])
 
     def candidates(self):
-        rows = VGroup(*[tx(t, 20, c, bold=True) for t, c in (("shipbuilding", OLD), ("funeral services", NEW),
-                                                             ("farm-equipment dealers", OLD), ("the lottery", OLD),
-                                                             ("testing and inspection", OLD))]
-                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.1, 0])
+        items = (("shipbuilding", "hulls, yards and navies", draw.ship(2.0, boxes=8)),
+                 ("funeral services", "funerals, cremation, cemeteries", draw.casket(1.8)),
+                 ("farm-equipment dealers", "selling and servicing tractors", draw.tractor(1.6)),
+                 ("the lottery", "states selling chances", draw.ticket(1.6, text="LOTTO")),
+                 ("testing and inspection", "certifying what others make", draw.magnifier(0.45)))
+        tiles = VGroup()
+        for name, what, icon in items:
+            icon.scale_to_fit_height(min(icon.height, 0.95))
+            if icon.width > 2.0:
+                icon.scale_to_fit_width(2.0)
+            lab = VGroup(tx(name, 15, WHITE, bold=True), tx(what, 12, GREY_A)).arrange(DOWN, buff=0.08)
+            body = VGroup(icon, lab).arrange(DOWN, buff=0.25)
+            box = RoundedRectangle(corner_radius=0.12, width=2.35, height=2.6, stroke_color="#2A3140", stroke_width=1.5,
+                                   fill_color="#161B24", fill_opacity=1)
+            body.move_to(box)
+            tiles.add(VGroup(box, body))
+        tiles.arrange(RIGHT, buff=0.18).move_to([0, 0.35, 0])
+        pick = tiles[1]
+        ring = SurroundingRectangle(pick, color=NEW, stroke_width=4, buff=0.06, corner_radius=0.14)
+        chosen = tx("this report: death care", 18, NEW, bold=True).next_to(ring, DOWN, buff=0.25)
+        dims = [t[0].copy().set_stroke(width=0).set_fill("#0E1117", opacity=0.62).set_z_index(2) for k, t in enumerate(tiles) if k != 1]
+        hd = tx("Five industries the plan left out", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the candidates named in the series' plan (SYLLABUS, open decisions)", size=12)
         beat(self,
              "<bookmark mark='a'/> The plan named five candidates the series had left out: shipbuilding, funeral services, "
              "farm-equipment dealers, the lottery, and testing and inspection. <bookmark mark='b'/> This report takes "
              "funeral services, with the cemeteries that go with them: death care.",
-             base=[tag], steps=[VGroup(rows[0], rows[2], rows[3], rows[4]), rows[1]])
+             base=[tag, hd], steps=[tiles, [ring, chosen, *dims]])
 
     def choice(self):
         Rv, Dd = R["revenue"], R["deaths"]

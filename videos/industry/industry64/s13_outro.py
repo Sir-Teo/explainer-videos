@@ -76,21 +76,46 @@ class Outro(VoiceoverScene):
              base=[src, keys], steps=[[c[0], grid], c[1], c[2], c[3]])
 
     def template(self):
-        g1 = VGroup(*[tx(f"{i}. {k}", 14, WHITE) for i, k in enumerate(W.CHECKLIST, 1)]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-        g2 = VGroup(*[tx(f"{i}. {k}", 14, NEW) for i, k in enumerate(W.BOARD, 1)]).arrange(DOWN, aligned_edge=LEFT, buff=0.16)
-        h1 = tx("the checklist", 18, WHITE, bold=True)
-        h2 = tx("the Board", 18, NEW, bold=True)
-        c1 = VGroup(h1, g1).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        c2 = VGroup(h2, g2).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        VGroup(c1, c2).arrange(RIGHT, buff=1.2, aligned_edge=UP).move_to([0, -0.1, 0])
+        def tiles(names, cols, w, col):
+            out = VGroup()
+            for i, k in enumerate(names, 1):
+                box = RoundedRectangle(corner_radius=0.08, width=w, height=0.5, stroke_width=0, fill_color="#161B24", fill_opacity=1)
+                badge = Circle(radius=0.15, stroke_width=0, fill_color=col, fill_opacity=1)
+                num = tx(str(i), 11, "#0E1117", bold=True).move_to(badge)
+                lab = tx(k, 12, WHITE)
+                if lab.width > w - 0.55:
+                    lab.scale_to_fit_width(w - 0.55)
+                VGroup(badge, num).move_to(box.get_left() + RIGHT * 0.25)
+                lab.next_to(badge, RIGHT, buff=0.12)
+                out.add(VGroup(box, badge, num, lab))
+            return out.arrange_in_grid(cols=cols, buff=(0.1, 0.1), flow_order="dr")
+        t1 = tiles(W.CHECKLIST, 3, 2.3, WHITE)
+        t2 = tiles(W.BOARD, 2, 2.55, NEW)
+        h1 = VGroup(draw.research_report(0.55, "15", stamp=WHITE), tx("the checklist: what to be able to say", 17, WHITE, bold=True)
+                    ).arrange(RIGHT, buff=0.15)
+        h2 = VGroup(draw.research_report(0.55, "10", stamp=NEW), tx("the Board: how it compares", 17, NEW, bold=True)
+                    ).arrange(RIGHT, buff=0.15)
+        c1 = VGroup(h1, t1).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        c2 = VGroup(h2, t2).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        VGroup(c1, c2).arrange(RIGHT, buff=0.45, aligned_edge=UP).move_to([0, 0.1, 0])
         fit(VGroup(c1, c2))
+        steps = VGroup(*[tx(s, 13, GREY_A) for s in ("filings and statistics", "the Register", "a model company",
+                                                       "the gaps", "forecasts to score")])
+        flow_ = VGroup()
+        for k, s in enumerate(steps):
+            flow_.add(s)
+            if k < len(steps) - 1:
+                flow_.add(Arrow(LEFT * 0.2, RIGHT * 0.2, buff=0, stroke_width=2, color=GREY_B, max_tip_length_to_length_ratio=0.35))
+        flow_.arrange(RIGHT, buff=0.12).next_to(VGroup(c1, c2), DOWN, buff=0.4)
+        fit(flow_)
         tag = estimate_tag("python -m explainer.industry.works.report prints this template", size=12)
         beat(self,
              "<bookmark mark='a'/> And the method is yours to keep. Fifteen things to be able to say about any "
              "industry, from its product to how to read its news. <bookmark mark='b'/> Ten rows to compare it with the "
-             "others. Start with the filings and the state's statistics, enter every figure with its source, build a "
-             "model company and lay it beside the real ones, mark the gaps, and write down forecasts that can be scored.",
-             base=[tag], steps=[c1, c2])
+             "others. <bookmark mark='c'/> Start with the filings and the state's statistics, enter every figure with its "
+             "source, build a model company and lay it beside the real ones, mark the gaps, and write down forecasts that "
+             "can be scored.",
+             base=[tag], steps=[c1, c2, flow_])
 
     def next_(self):
         C = R["called"]
