@@ -54,8 +54,18 @@ class Market(VoiceoverScene):
                     VGroup(tx(f"${M['spend']:.0f}k", 34, NEW, bold=True), tx("a year on such software", 15, NEW)).arrange(DOWN, buff=0.1),
                     tx("=", 34, WHITE),
                     VGroup(tx(f"${M['bottom_up']:.2f}bn", 34, LIVE, bold=True), tx("the market", 15, LIVE)).arrange(DOWN, buff=0.1)
-                    ).arrange(RIGHT, buff=0.45).move_to([0, 0.8, 0])
-        check = tx(f"cross-check: {M['it_share']:.1f}% of dentists' revenue of ${M['dental']['receipts']:.0f}bn", 18, OLD).move_to([0, -1.0, 0])
+                    ).arrange(RIGHT, buff=0.45).move_to([0, 2.1, 0])
+        rows = hbars([("the deck's market", M["deck"], OLD, f"${M['deck']:.1f}bn"),
+                      ("bottom up", M["bottom_up"], LIVE, f"${M['bottom_up']:.2f}bn")],
+                     max_value=M["deck"] * 1.05, x0=-2.2, top=0.5, row=0.62, length=7.4, size=16, bar_h=0.42)
+        L, x0, yb = 9.6, -4.8, -1.75
+        whole = Rectangle(width=L, height=0.42, stroke_width=0, fill_color=OLD, fill_opacity=0.35).move_to([x0 + L / 2, yb, 0])
+        sliver = Rectangle(width=max(L * M["it_share"] / 100, 0.05), height=0.42, stroke_width=0, fill_color=LIVE,
+                           fill_opacity=1).move_to([x0 + max(L * M["it_share"] / 100, 0.05) / 2, yb, 0])
+        sliver.grow = LEFT
+        wl = tx(f"America's dental offices took in ${M['dental']['receipts']:.0f}bn", 14, GREY_A).next_to(whole, UP, buff=0.12).align_to(whole, LEFT)
+        sl = tx(f"{M['it_share']:.1f}%: practice software", 14, LIVE, bold=True).next_to(sliver, DOWN, buff=0.12).align_to(whole, LEFT)
+        check = tx(f"cross-check: {M['it_share']:.1f}% of dentists' revenue of ${M['dental']['receipts']:.0f}bn", 16, OLD).move_to([0, -2.75, 0])
         tag = estimate_tag("this series' arithmetic; spending per office is an assumption with a range (wk63.spend)", size=12)
         beat(self,
              "<bookmark mark='a'/> So size it yourself, from the bottom up, as Part 7 did. Count the buyers: "
@@ -65,7 +75,7 @@ class Market(VoiceoverScene):
              f"<bookmark mark='d'/> Cross-check it from the top: that is {M['it_share']:.1f} per cent of the "
              f"{M['dental']['receipts']:.0f} billion dollars America's dental offices took in, a plausible share for one "
              "piece of software.",
-             base=[tag], steps=[eq[:2], eq[2:4], eq[4], check])
+             base=[tag, rows.axis], steps=[eq[:2], eq[2:4], [eq[4], rows[0], rows[1]], [whole, wl, sliver, sl, check]])
 
     def share(self):
         M = R["market"]

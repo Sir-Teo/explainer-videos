@@ -248,3 +248,50 @@ def as_of(text: str, corner=UR, size: float = 16) -> VGroup:
 
 def estimate_tag(text: str = "estimate: this film's model, with its range", corner=DR, size: float = 15) -> Text:
     return T(text, size, I.CHANNEL).to_corner(corner, buff=0.28)
+
+
+# --------------------------------------------------------------------------------------------------------- the scene
+from explainer.voiceover import VoiceoverScene as _VoiceoverScene  # noqa: E402
+
+
+class IndustryScene(_VoiceoverScene):
+    """Every *Industry, Built* scene.  It films through a moving camera so that narration is never spoken over a frozen
+    frame: a wait of more than a moment becomes a slow push-in (the camera closes in by a few per cent over a beat,
+    the documentary's slow zoom), which leaves every object where the scene put it, so hand-placed arrows and labels stay
+    aligned.  Between beats the frame slides away to the left, and the camera returns to its place."""
+
+    DRIFT_RATE = 0.0035      # share of the frame closed in per second of narration
+    DRIFT_MAX = 0.025        # at most this much per beat, so nothing near the edge leaves the frame
+
+    def __init__(self, **kw):
+        from manim import MovingCamera
+        kw.setdefault("camera_class", MovingCamera)
+        super().__init__(**kw)
+        self._drift = 0.0
+
+    def _frame(self):
+        return getattr(self.camera, "frame", None)
+
+    def wait(self, duration: float = 1.0, stop_condition=None, frozen_frame=None):
+        from manim import rate_functions
+        fr = self._frame()
+        left = self.DRIFT_MAX - self._drift
+        if fr is not None and duration >= 0.7 and left > 0.002 and stop_condition is None and \
+                any(m is not fr for m in self.mobjects):
+            f = min(self.DRIFT_RATE * duration, left)
+            self._drift += f
+            self.play(fr.animate(rate_func=rate_functions.linear).scale(1 - f), run_time=duration)
+            if fr in self.mobjects:
+                self.mobjects.remove(fr)
+            return
+        super().wait(duration, stop_condition=stop_condition, frozen_frame=frozen_frame)
+
+    def clear_scene(self, *keep, extra=(), run_time: float = 1.0, shift=None):
+        fr = self._frame()
+        if fr is not None and fr in self.mobjects:
+            self.mobjects.remove(fr)
+        super().clear_scene(*keep, extra=extra, run_time=run_time, shift=LEFT * 0.6 if shift is None else shift)
+        if fr is not None and self._drift:
+            from manim import config
+            fr.set(width=config.frame_width).move_to(ORIGIN)
+            self._drift = 0.0

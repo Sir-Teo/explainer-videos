@@ -277,23 +277,16 @@ def _is_stamp(m) -> bool:
 
 
 def _hold(scene, dt: float, pending=(), drift: bool = True, state=None):
-    """Spend ``dt`` seconds of narration: a slow push-in on the frame (a documentary's slow zoom) rather than a still,
-    capped so nothing drifts off the frame; steps not yet shown are scaled with it so they land where their ghosts
-    are."""
+    """Spend ``dt`` seconds of narration.  An :class:`~explainer.industry.kit.IndustryScene` films these waits as a slow
+    push-in of its camera (nothing on the frame moves relative to anything else); with ``drift`` False the wait is a
+    still."""
     if dt <= 1 / 60:
         return
-    state = state if state is not None else {}
-    left = max(0.0, state.get("budget", 0.018) - state.get("used", 0.0))
-    movers = [m for m in scene.mobjects if not _is_stamp(m)]
-    if not drift or dt < 0.7 or not movers or left <= 1e-4:
+    if drift:
         scene.wait(dt)
-        return
-    f = 1 + min(0.003 * dt, left)
-    state["used"] = state.get("used", 0.0) + (f - 1)
-    scene.play(*[m.animate(rate_func=rate_functions.linear).scale(f, about_point=ORIGIN) for m in movers], run_time=dt)
-    for m in pending:
-        if m not in scene.mobjects:
-            m.scale(f, about_point=ORIGIN)
+    else:
+        from explainer.voiceover import VoiceoverScene as _V
+        _V.wait(scene, dt)
 
 
 def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_time: float = 1.2, clear: bool = True,
