@@ -128,16 +128,17 @@ Added after an audit of all sixty-four films (December 2026), for a general audi
    before its first number. Numbers come second.
 2. **The question as a thread.** Every chapter card carries the part's own question and a row of the film's chapters,
    with a marker travelling from the last chapter to this one, so a viewer always knows where the story stands.
-3. **No still narration.** Every pause is filmed as a slow push-in of the camera (`kit.IndustryScene`); between beats
-   the frame slides away. Each kind of step has its own entrance: bars grow, lines are drawn, numbers pop, lists and
-   table rows cascade.
+3. **No still narration.** Every pause is filmed as a slow push-in of the camera (`kit.IndustryScene`), which eases back
+   out and in again on a long beat, so the frame never freezes; between beats the frame slides away. The camera alone
+   is not animation: each kind of step has its own entrance (bars grow, lines are drawn, numbers pop, lists and table
+   rows cascade), and a beat should reveal something while it is being explained.
 4. **Compact, dense frames.** No beat is text alone: lists of findings become numbered cards, tables are striped with
    bars inside their numeric columns, a figure on a tile carries an arrow when it is a change and a donut when it is a
    share, and a beat of tiles alone shows what its figures mean (a hundred squares for a share, columns for money).
    Where the figures allow it, a frame holds a second graphic (a pictogram, a sparkline, a timeline, a flow).
 5. **Measured.** `tools/industry_audit.py industryN` runs a film without rendering and measures each beat: how much
-   of the frame is used, how much of it is graphic rather than text, how much of the time something moves, and how
-   much narration falls over a still frame. A beat under 15% fill and 15% graphic is redrawn.
+   of the frame is used, how much of it is graphic rather than text, how much of the time something in it moves, how
+   much only the camera moves, and how much nothing moves at all. A beat under 15% fill and 25% graphic is redrawn.
 
 ## 2. The devices
 

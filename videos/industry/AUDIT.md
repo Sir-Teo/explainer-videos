@@ -11,10 +11,12 @@ every beat at its last frame, on a 32 × 18 grid with the bottom strip of source
 
 - **frame filled**: the share of the frame that something occupies;
 - **graphic share**: the share of the occupied frame that is a graphic (a chart, a drawing, a tile, a card), not text;
-- **time moving**: the share of a beat's time in which something on screen moves;
+- **time something moves**: the share of a beat's time in which something in the frame enters, grows or changes (the
+  camera's own movement does not count);
 - **sparse beats**: beats under 20% filled; **text-only beats**: beats under 25% graphic;
 - **fade-only beats**: beats whose every entrance is a plain fade;
-- **narration over a still**: the share of narration spoken over a frame in which nothing moves.
+- **only the camera moves**: the share of the time filmed as the camera's slow push-in, with nothing in the frame moving;
+- **nothing moves**: the share of the time spent on a frozen frame.
 
 ```bash
 EXPLAINER_TTS=silent python tools/industry_audit.py industry41        # one film, beat by beat
@@ -54,8 +56,10 @@ chapter but not where the story stood, and the outros answered the question with
 **Motion** (every film)
 
 - Every scene is an `IndustryScene`, filmed through a moving camera: a pause in the narration becomes a slow push-in of
-  a few per cent (the documentary's slow zoom), which moves nothing relative to anything else, so hand-placed arrows and
-  labels in Parts 1–17 stay aligned. Between beats the frame slides away.
+  a few per cent (the documentary's slow zoom), which on a long beat eases back out and in again, so the frame never
+  freezes. It moves nothing relative to anything else, so hand-placed arrows and labels in Parts 1–17 stay aligned.
+  Between beats the frame slides away. The audit counts this camera time apart: it keeps a frame alive, but it is not
+  animation, and the table below reports it separately.
 - In the beat engine each kind of thing has its own entrance: bars grow from their base along a track, chart lines are
   drawn with a glint running along them and the area beneath filling in, numbers pop onto their tiles, markers flash,
   text slides in, lists and table rows cascade, drawings assemble from their parts.
