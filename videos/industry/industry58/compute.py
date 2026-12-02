@@ -190,6 +190,7 @@ def results() -> dict:
                                 ("Sony", "Sony Financial Group", int(get("sony58.fin"))),
                                 ("Honeywell", "Solstice Advanced Materials", int(get("hon58.solstice"))),
                                 ("FedEx", "FedEx Freight", 2026), ("Honeywell", "Honeywell Aerospace", int(get("hon58.aero")))])
+    R["breakups"]["spins"].sort(key=lambda x: x[2])
     R["breakups"]["ge_total"] = sum(R["breakups"]["ge_rev"].values())
 
     # Called it?

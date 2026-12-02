@@ -157,9 +157,9 @@ def compare(units: list, **kw) -> dict:
 def pyramid(stakes: list) -> dict:
     """A family owns stakes[0] of the first company, which owns stakes[1] of the second, and so on.  Its claim on the
     last company's profits is the product of the stakes; its control, if each owner with a majority controls the
-    next, runs down the chain while every stake is at least a half (the weakest link, La Porta et al. 1999).  Moving a
+    next, runs down the chain while every stake is more than a half (the weakest link, La Porta et al. 1999).  Moving a
     dollar of profit out of the last company into one the family owns outright gains it 1 - (its claim)."""
     claim = float(np.prod(stakes))
     control = min(stakes)
-    return {"claim": claim, "control": control, "controls": all(x > 0.5 for x in stakes) or min(stakes) >= 0.5,
+    return {"claim": claim, "control": control, "controls": all(x > 0.5 for x in stakes),
             "gain_per_dollar_moved": 1.0 - claim}

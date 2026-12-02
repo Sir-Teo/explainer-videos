@@ -51,6 +51,10 @@ add(
       "basis'", BRK_S, BRK, "FY2025"),
     r("brk58.allocate", 1, "flag", "'Berkshire's Chief Executive Officer is ultimately responsible for significant capital "
       "allocation decisions and investment activities'", BRK_S, BRK, "FY2025"),
+    r("brk58.rule", 1, "flag", "Berkshire may repurchase its shares 'any time that Berkshire's Chief Executive Officer, after "
+      "consultation with the Chairman of the Board, believes that the repurchase price is below Berkshire's intrinsic value, "
+      "conservatively determined'", BRK_S, BRK, "FY2025"),
+    r("brk58.nobuy", 0, "US$ billion", "'There were no share repurchases in 2025.'", BRK_S, BRK, "FY2025"),
     r("brk58.people", 387800, "people", "people employed by Berkshire and its operating subsidiaries at the end of 2025, about "
       "80% in the United States", BRK_S, BRK, "2025-12-31"),
 
@@ -122,6 +126,6 @@ add(
     wk("wk58.steel.a", 7, "percent", "steel mill: return on the first new dollar (capital $15bn, cash 12%)", 4, 9),
     wk("wk58.drug.a", 25, "percent", "drug lab: return on the first new dollar (capital $8bn, cash 5%, scale $2bn)", 15, 35),
     wk("wk58.hotel.a", 9, "percent", "hotels: return on the first new dollar (capital $10bn, cash 10%, scale $3bn)", 7, 12),
-    wk("wk58.stake", 50, "percent", "each holding's stake in the next company of the pyramid", 30, 60),
+    wk("wk58.stake", 51, "percent", "each holding's stake in the next company of the pyramid: just over half", 30, 60),
     wk("wk58.call", 60, "percent", "this series' probability that Reality Labs loses less in 2027 than in 2026", 40, 75),
 )

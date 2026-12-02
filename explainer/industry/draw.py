@@ -4222,3 +4222,58 @@ def reactor(w: float = 1.8, color: str = "#C9D3E0", glow: str = "#7EC8F5") -> VG
     halo = Circle(radius=w * 0.13, stroke_width=0, fill_color=glow, fill_opacity=0.18).move_to([-w * 0.2, -w * 0.04, 0])
     ground = Line([-w * 0.5, -w * 0.22, 0], [w * 0.5, -w * 0.22, 0], stroke_color="#9AA3B2", stroke_width=2)
     return VGroup(ground, hall, body, dome, halo, core)
+
+
+def org_chart(n: int = 5, w: float = 6.0, color: str = "#C9D3E0", accent: str = "#F6C453", labels=None) -> VGroup:
+    """A head office above ``n`` divisions, joined by an elbowed tree: the multidivisional firm.  ``labels`` names the
+    divisions.  Returns VGroup(head, links, boxes) with ``.boxes`` for each division."""
+    from explainer.industry.draw import tx as _tx
+
+    head = VGroup(RoundedRectangle(width=w * 0.26, height=w * 0.1, corner_radius=w * 0.015, stroke_color=accent, stroke_width=2.5,
+                                   fill_color=accent, fill_opacity=0.18), _tx("head office", 14, accent, bold=True))
+    head.move_to([0, w * 0.18, 0])
+    bw = min(w * 0.9 / n, w * 0.22)
+    xs = [(-0.5 + (i + 0.5) / n) * w * 0.95 for i in range(n)]
+    boxes = VGroup()
+    for i, x in enumerate(xs):
+        b = RoundedRectangle(width=bw * 0.9, height=w * 0.09, corner_radius=w * 0.012, stroke_color=color, stroke_width=2,
+                             fill_color=color, fill_opacity=0.08).move_to([x, -w * 0.12, 0])
+        lab = _tx(labels[i] if labels else f"division {i + 1}", 12, color).move_to(b)
+        if lab.width > bw * 0.85:
+            lab.scale_to_fit_width(bw * 0.85)
+        boxes.add(VGroup(b, lab))
+    mid = w * 0.03
+    links = VGroup(Line(head[0].get_bottom(), [0, mid, 0], stroke_color="#9AA3B2", stroke_width=2),
+                   Line([xs[0], mid, 0], [xs[-1], mid, 0], stroke_color="#9AA3B2", stroke_width=2))
+    for x, b in zip(xs, boxes):
+        links.add(Line([x, mid, 0], b[0].get_top(), stroke_color="#9AA3B2", stroke_width=2))
+    g = VGroup(head, links, boxes)
+    g.boxes = boxes
+    return g
+
+
+def holding_chain(stakes=(0.5, 0.5, 0.5), w: float = 7.0, color: str = "#C9D3E0", accent: str = "#F6C453") -> VGroup:
+    """A family at the top of a pyramid of holdings: a person, then one company per stake, each owning the given share of
+    the next, drawn as a staircase with the stakes on the arrows.  Returns VGroup(family, companies, arrows, stakes)."""
+    from explainer.industry.draw import tx as _tx
+
+    n = len(stakes)
+    step_x, step_y = w / (n + 1), w * 0.12
+    fam = VGroup(Circle(radius=w * 0.035, stroke_width=0, fill_color=accent, fill_opacity=1).move_to([0, w * 0.05, 0]),
+                 Arc(radius=w * 0.06, start_angle=0, angle=PI, stroke_width=0, fill_color=accent, fill_opacity=1).move_to([0, -w * 0.02, 0]))
+    fam.move_to([-w / 2 + w * 0.05, step_y * n / 2, 0])
+    comps, arrows, labs = VGroup(), VGroup(), VGroup()
+    prev = fam
+    for i, s in enumerate(stakes):
+        box = VGroup(RoundedRectangle(width=w * 0.15, height=w * 0.075, corner_radius=w * 0.01, stroke_color=color, stroke_width=2,
+                                      fill_color=color, fill_opacity=0.1),
+                     _tx(f"company {chr(65 + i)}", 12, color))
+        box.move_to([-w / 2 + (i + 1) * step_x + w * 0.05, step_y * (n / 2 - i - 1), 0])
+        a = Line(prev.get_right() + [0.05, 0, 0], box[0].get_left() + [-0.05, 0, 0], stroke_color="#9AA3B2", stroke_width=2.5)
+        tip = Triangle(stroke_width=0, fill_color="#9AA3B2", fill_opacity=1).scale(0.07).rotate(a.get_angle() - PI / 2).move_to(a.get_end())
+        lab = _tx(f"{100 * s:.0f}%", 13, accent, bold=True).next_to(a.get_center(), UP, buff=0.08)
+        comps.add(box)
+        arrows.add(VGroup(a, tip))
+        labs.add(lab)
+        prev = box
+    return VGroup(fam, comps, arrows, labs)
