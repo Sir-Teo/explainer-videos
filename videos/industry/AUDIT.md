@@ -60,6 +60,10 @@ chapter but not where the story stood, and the outros answered the question with
   freezes. It moves nothing relative to anything else, so hand-placed arrows and labels in Parts 1–17 stay aligned.
   Between beats the frame slides away. The audit counts this camera time apart: it keeps a frame alive, but it is not
   animation, and the table below reports it separately.
+- Every reveal made during narration is paced to it: a drawing written to take a second, followed by several seconds
+  of talk before the next bookmark, runs up to two and a half times as long, so it is still being drawn while it is
+  explained, and it always finishes before the next bookmark, so the timing of Parts 1–17 holds. Plain fades and quick
+  emphases keep their speed.
 - In the beat engine each kind of thing has its own entrance: bars grow from their base along a track, chart lines are
   drawn with a glint running along them and the area beneath filling in, numbers pop onto their tiles, markers flash,
   text slides in, lists and table rows cascade, drawings assemble from their parts.

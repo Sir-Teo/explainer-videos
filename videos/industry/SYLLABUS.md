@@ -131,7 +131,8 @@ Added after an audit of all sixty-four films (December 2026), for a general audi
 3. **No still narration.** Every pause is filmed as a slow push-in of the camera (`kit.IndustryScene`), which eases back
    out and in again on a long beat, so the frame never freezes; between beats the frame slides away. The camera alone
    is not animation: each kind of step has its own entrance (bars grow, lines are drawn, numbers pop, lists and table
-   rows cascade), and a beat should reveal something while it is being explained.
+   rows cascade), paced to the narration (a reveal stretches into the talk before the next bookmark, up to two and a
+   half times its written length), and a beat should reveal something while it is being explained.
 4. **Compact, dense frames.** No beat is text alone: lists of findings become numbered cards, tables are striped with
    bars inside their numeric columns, a figure on a tile carries an arrow when it is a change and a donut when it is a
    share, and a beat of tiles alone shows what its figures mean (a hundred squares for a share, columns for money).
