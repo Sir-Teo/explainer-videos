@@ -144,16 +144,55 @@ def _backdrops(mobs) -> list:
     return out
 
 
+def _lines_of(step) -> list | None:
+    """A step as lines of text: a text, a row of texts side by side, or a column of such; None if it is anything else."""
+    if isinstance(step, (list, tuple, Animation)):
+        return None
+    if is_text(step):
+        return [step]
+    if not isinstance(step, VGroup) or not step.submobjects:
+        return [] if isinstance(step, VGroup) else None
+    kids = step.submobjects
+    if not all(_text_only(k) for k in kids):
+        return None
+    ys = [k.get_center()[1] for k in kids]
+    if max(ys) - min(ys) < 0.12 and step.height < 0.6:
+        return [step]
+    out = []
+    for k in kids:
+        sub = _lines_of(k)
+        if sub is None:
+            return None
+        out += sub
+    return out
+
+
 def _list_cards(steps) -> list:
-    """When a beat's steps are three or more lines of text stacked in a column (a lesson, a list of findings), give
-    each a card: a panel the width of the longest line, with an accent bar in the line's colour and its number."""
-    steps = [s for s in steps if not (isinstance(s, VGroup) and not s.submobjects)]
-    items = [s for s in steps if not isinstance(s, (list, tuple, Animation))]
-    textual = lambda m: is_text(m) or (isinstance(m, VGroup) and m.submobjects and  # noqa: E731
-                                       all(is_text(x) for x in m.submobjects) and m.height < 0.6)
-    if len(items) < 3 or len(items) != len(steps) or not all(textual(m) for m in items):
+    """When a beat's steps are lines of text stacked in a column (a lesson, a list of findings, a dated list), give each
+    line a card: a panel the width of the longest line, with an accent bar in the line's colour and its number.  A
+    heading set larger than the lines below it keeps no card."""
+    lines = []
+    for st in steps:
+        ls = _lines_of(st)
+        if ls is None:
+            return []
+        lines += ls
+    lines = [m for m in lines if m.height > 0.02 and m.width > 0.02]
+    if len(lines) < 3:
         return []
-    if any(m.width < 1.5 for m in items):
+    if any(isinstance(m, VGroup) and (len(m.submobjects) >= 3 or getattr(m, "backdrop", None) is not None) for m in lines):
+        return []
+
+    def _fs(m):
+        try:
+            return float(getattr(m if is_text(m) else m[0], "font_size", 0) or 0)
+        except Exception:
+            return 0.0
+    fs = [_fs(m) for m in lines]
+    if len(lines) >= 4 and fs[0] and fs[0] >= max(fs[1:]) + 2:
+        lines = lines[1:]
+    items = lines
+    if any(m.width < 1.5 for m in items) and sum(m.width >= 1.5 for m in items) < len(items) - 1:
         return []
     lefts = [m.get_left()[0] for m in items]
     centers = [m.get_center()[0] for m in items]
@@ -588,8 +627,9 @@ def _data_bars(t, rows, col_x):
         if all(float(v).is_integer() and 1800 <= v <= 2100 for v in vals):
             continue
         nxt = col_x[j + 1] if j + 1 < len(col_x) else None
-        width = (nxt - col_x[j] - 0.3) if nxt is not None else 1.4
-        width = max(0.6, min(width, 2.2))
+        widest = max(t[i + 1][j].width for i in range(len(vals)) if j < len(t[i + 1]))
+        width = widest + 0.3 if nxt is None else min(widest + 0.3, nxt - col_x[j] - 0.15)
+        width = max(0.5, min(width, 2.2))
         top = max(vals)
         for i, v in enumerate(vals):
             row = t[i + 1]
