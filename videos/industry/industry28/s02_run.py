@@ -33,12 +33,28 @@ class Run(VoiceoverScene):
 
     def travellers(self):
         U = R["run"]
-        left = VGroup(tx("Leisure travellers", 22, LEISURE, bold=True), tx(f"about {U['leisure']:.0f} want this flight", 17, WHITE),
-                      tx("they book early", 17, WHITE), tx(f"they pay at most ${U['low']:.0f}", 17, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.14)
-        right = VGroup(tx("Business travellers", 22, BIZ, bold=True), tx(f"about {U['business']:.0f} want it", 17, WHITE),
-                       tx("they book in the last weeks", 17, WHITE), tx(f"they will pay ${U['high']:.0f}", 17, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.14)
-        g = VGroup(left, right).arrange(RIGHT, buff=2.2).move_to([0, 0.6, 0])
-        prob = tx("the problem: the cheap demand arrives first", 20, BAD, bold=True).move_to([0, -1.8, 0])
+        left = VGroup(tx("Leisure travellers", 22, LEISURE, bold=True), tx(f"about {U['leisure']:.0f} want this flight", 16, WHITE),
+                      tx("they book early", 16, WHITE), tx(f"they pay at most ${U['low']:.0f}", 16, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        right = VGroup(tx("Business travellers", 22, BIZ, bold=True), tx(f"about {U['business']:.0f} want it", 16, WHITE),
+                       tx("they book in the last weeks", 16, WHITE), tx(f"they will pay ${U['high']:.0f}", 16, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        # one square per traveller, beside each description
+        pl = pictogram(round(U["leisure"]), total=round(U["leisure"]), cols=20, cell=0.13, color=LEISURE)
+        pr = pictogram(round(U["business"]), total=round(U["business"]), cols=20, cell=0.13, color=BIZ)
+        lg = VGroup(left, pl).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+        rg = VGroup(right, pr).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+        VGroup(lg, rg).arrange(RIGHT, buff=1.4, aligned_edge=UP).move_to([0, 1.25, 0])
+        # when they book: a line from weeks out to departure, each group's bookings where they fall
+        x0, x1, y = -5.6, 5.6, -1.35
+        line = Line([x0, y, 0], [x1, y, 0], stroke_color=GREY_B, stroke_width=2)
+        ends = VGroup(tx("weeks before departure", 13, GREY_B).next_to(line.get_start(), DOWN, buff=0.12).align_to(line, LEFT),
+                      tx("departure", 13, GREY_B).next_to(line.get_end(), DOWN, buff=0.12).align_to(line, RIGHT))
+        early = Rectangle(width=(x1 - x0) * 0.66, height=0.3, stroke_width=0, fill_color=LEISURE, fill_opacity=0.75)
+        early.move_to([x0, y + 0.22, 0], aligned_edge=LEFT)
+        late = Rectangle(width=(x1 - x0) * 0.3, height=0.3, stroke_width=0, fill_color=BIZ, fill_opacity=0.85)
+        late.move_to([x1, y + 0.22, 0], aligned_edge=RIGHT)
+        early.grow = LEFT
+        late.grow = LEFT
+        prob = tx("the problem: the cheap demand arrives first", 20, BAD, bold=True).move_to([0, -2.35, 0])
         tag = estimate_tag("the Works: demand for each fare is random around these averages", size=12)
         beat(self,
              "Two kinds of people want the seats. <bookmark mark='a'/> Holidaymakers: about "
@@ -46,7 +62,7 @@ class Run(VoiceoverScene):
              f"<bookmark mark='b'/> And business travellers: about {U['business']:.0f}, who book in the last weeks and will "
              f"pay {U['high']:.0f}. <bookmark mark='c'/> The difficulty is the order they arrive in. If you sell to whoever "
              "asks first, the cheap demand takes the plane before the dear demand has even looked.",
-             base=[tag], steps=[left, right, prob])
+             base=[tag, line, ends], steps=[[left, pl, early], [right, pr, late], prob])
 
     def first(self):
         U = R["run"]["first"]
