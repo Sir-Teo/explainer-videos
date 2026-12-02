@@ -372,6 +372,113 @@ def _hold(scene, dt: float, pending=(), drift: bool = True, state=None):
         _V.wait(scene, dt)
 
 
+_PROB = re.compile(r"Probability:\s*(\d+(?:\.\d+)?)\s*%")
+
+
+def _plain(m) -> str:
+    return re.sub(r"\\[a-zA-Z]+|[{}\\]", "", getattr(m, "tex_string", "") or "").strip()
+
+
+def _texts_in(st, parent=None):
+    """(text, the group that holds it) for every text in a step (a mobject or a list of them)."""
+    if isinstance(st, (list, tuple)):
+        for x in st:
+            yield from _texts_in(x, parent)
+    elif is_text(st):
+        yield st, parent
+    elif isinstance(st, VGroup):
+        for x in st.submobjects:
+            yield from _texts_in(x, st)
+
+
+def _chip(sign: int, color) -> VGroup:
+    c = Circle(radius=0.1, stroke_width=0, fill_color=color, fill_opacity=1)
+    bar = Line(LEFT * 0.055, RIGHT * 0.055, stroke_color="#0E1117", stroke_width=2.5)
+    return VGroup(c, bar, bar.copy().rotate(PI / 2)) if sign > 0 else VGroup(c, bar)
+
+
+def _call_dress(steps) -> tuple[list, list]:
+    """A call is a beat with a line 'Probability: N%'.  When the claim and its reasons are text alone, the odds are
+    drawn as a bar beside that line, each 'for:' and 'against:' reason gets a + or - chip, and the claim sits on a panel
+    with an accent in its colour.  Returns the steps (bar and chips joined to theirs) and the panels for the base."""
+    steps = list(steps)
+    hit = None
+    for k, st in enumerate(steps):
+        for m, par in _texts_in(st):
+            mt = _PROB.search(_plain(m))
+            if mt:
+                hit = (k, m, par, float(mt.group(1)) / 100)
+                break
+        if hit:
+            break
+    if hit is None:
+        return steps, []
+    k, m, par, p = hit
+    if any(not _text_only(x) for x in _mobs(steps[k])):
+        return steps, []          # the claim already has a picture of its own
+    col = m.get_color()
+    W = 2.6
+    yes = Rectangle(width=max(W * p, 0.03), height=0.17, stroke_width=0, fill_color=col, fill_opacity=1)
+    no = Rectangle(width=max(W * (1 - p), 0.03), height=0.17, stroke_width=0, fill_color=GREY_B, fill_opacity=0.3)
+    yes.grow = LEFT
+    bar = VGroup(yes, no).arrange(RIGHT, buff=0).next_to(m, RIGHT, buff=0.35)
+    extras = []
+    if bar.get_right()[0] < 6.9:
+        steps[k] = list(steps[k]) + [bar] if isinstance(steps[k], (list, tuple)) else [steps[k], bar]
+    if par is not None and _text_only(par):
+        box = par
+        pad = 0.22
+        panel = RoundedRectangle(corner_radius=0.1, width=max(box.width, bar.get_right()[0] - box.get_left()[0]) + 2 * pad,
+                                 height=box.height + 2 * pad, fill_color=PANEL, fill_opacity=1, stroke_color=EDGE,
+                                 stroke_width=1)
+        panel.move_to(box).align_to(box.get_left() + LEFT * pad, LEFT)
+        accent = Rectangle(width=0.07, height=panel.height - 0.16, stroke_width=0, fill_color=col,
+                           fill_opacity=1).next_to(panel.get_left(), RIGHT, buff=0.06)
+        g = VGroup(panel, accent).set_z_index(-1)
+        extras.append(g)
+    for j, st in enumerate(steps):
+        chips = []
+        for t, _ in _texts_in(st):
+            low = _plain(t).lower()
+            sign = 1 if low.startswith("for:") or low.startswith("for ") else -1 if low.startswith("against") else 0
+            if sign:
+                chips.append(_chip(sign, GOOD if sign > 0 else BAD).next_to(t, LEFT, buff=0.14))
+        if chips and all(c.get_left()[0] > -7.0 for c in chips):
+            steps[j] = (list(st) if isinstance(st, (list, tuple)) else [st]) + chips
+    return steps, extras
+
+
+def _band(mobs, lo: float = -3.0, hi: float = 3.2):
+    """The tallest empty band across the frame between what a beat shows (sources and tags left out), as the space
+    dict :func:`_motif` takes, or None when no band is tall enough for a drawing."""
+    spans = []
+    for m in mobs:
+        for x in ([m] if is_text(m) else m.get_family()):
+            if is_text(x) and _is_stamp(x):
+                continue
+            if is_text(x) or (isinstance(x, VMobject) and len(x.get_points()) and not x.submobjects):
+                spans.append((x.get_bottom()[1], x.get_top()[1]))
+                if is_text(x):
+                    continue
+    if not spans:
+        return None
+    spans.sort()
+    edges, top_ = [], lo
+    for b, t in spans:
+        if b > top_:
+            edges.append((top_, b))
+        top_ = max(top_, t)
+    if hi > top_:
+        edges.append((top_, hi))
+    if not edges:
+        return None
+    b, t = max(edges, key=lambda e: e[1] - e[0])
+    room = t - b - 0.35
+    if room < 1.15:
+        return None
+    return dict(low=t - 0.05, room=room, floor=b, lowest=t - 0.05, room2=room)
+
+
 def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_time: float = 1.2, clear: bool = True,
          after=None, drift: bool = True):
     """Play one narrated beat: ``base`` slides in at once, with dim copies of every step; step k is revealed at bookmark
@@ -382,13 +489,16 @@ def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_tim
     (``.backdrop``) come up with the base."""
     marks = "abcdefghijklmnop"
     base = [b for b in (base if isinstance(base, (list, tuple)) else [base]) if b is not None]
+    steps, called = _call_dress(steps)
     space = _expand_cards(base, steps) if after is None else None
+    if called and not space and after is None:
+        space = _band(base + [m for s_ in steps for m in _mobs(s_)])
     if space:
         mot = _motif(scene, say, space)
         if mot is not None:
             base = base + [mot]
     pending = [m for s in steps for m in _mobs(s)]
-    extras = _backdrops(base + pending) + _list_cards(list(steps))
+    extras = _backdrops(base + pending) + _list_cards(list(steps)) + called
     state = {}
     with scene.voiceover(say) as vo:
         first = [FadeIn(b, shift=LEFT * 0.35) for b in extras + base]
