@@ -221,4 +221,51 @@ PARTS = [
               ("The Works' regimes", "explainer/industry/works/regimes.py"),
               ("Steel by country (tables) and the World Bank extract", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=62, level="U", widget="quarter", prereq=(3, 7, 44),
+        question="Who is paid to understand industries, and how do they actually do it?",
+        story="Three jobs, one craft: a broker's analyst writing a first report, a consultant sizing a market in two weeks, "
+              "an investor checking one number. The part runs the craft on one company. The Home Depot's sales equal "
+              "about a third of what the Census Bureau counts at building-material and garden stores, so the viewer "
+              "forecasts each quarter since 2015 three ways, using only what was public before the company reported: from "
+              "the filings alone (average miss 2.9%), from the Census data alone (2.7%, and too low after every "
+              "acquisition) and from both (1.9%, unbiased), because only the filings show a 53rd week and the companies "
+              "bought (SRS, GMS). On the data as published the day before the third quarter of fiscal 2026 was reported, "
+              "with only August out, the forecast missed by 1.3%, and the lazy forecast did better. Then the jobs (BLS: "
+              "362,000 financial analysts, 898,000 management analysts), the primer and the 10-K's items, the company "
+              "model (transactions times ticket: since 2016 the ticket did the growing), scuttlebutt and alternative "
+              "data (Indeed's postings against the official job openings), the law (Dirks, Regulation FD, Galleon, an "
+              "expert network's doctor), who pays for research (Merrill's e-mails, the $1.4bn settlement of 2003), how "
+              "forecasts are scored (an '80%' range that held two times in three; the Brier score; the series' own "
+              "calls), and a withdrawn study of machines beating analysts. Called it? confirms Hindenburg's claim about "
+              "Nikola's rolling truck from the SEC's complaint, scores the company's own guidance for 2023 (flat; sales "
+              "fell 3.0%) and gives 70% that The Home Depot's fourth-quarter sales top $39.1bn.",
+        handoff="Part 63 takes the same craft into six weeks and a data room: due diligence before buying a company.",
+        outside="Part 3's accounts, Part 7's market sizing and Part 44's investment banks; Economics, Built Part 57 "
+                "(nowcasting) and Part 64; Statistics, Built on forecast scoring and calibration.",
+        objectives={
+            "U": ["Describe the jobs that analyse companies and industries, and how who pays them shapes their work.",
+                  "Explain what a first report on an industry contains and where the answers are in a company's filings.",
+                  "Explain where the law draws the line between research and insider trading."],
+            "M": ["Forecast a company's quarter from public data and its filings, and score the forecast on held-out "
+                  "quarters.",
+                  "Build a retailer's sales from transactions and ticket, and run scenarios and sensitivities.",
+                  "Build a range from past errors and test how often it holds; compute a Brier score."],
+            "D": ["Score a short seller's claim and a company's guidance against the record, and make a dated, scorable "
+                  "forecast with a probability."],
+            "I": ["Read a 10-K's items, an earnings release's guidance and a measure's definition (comparable sales).",
+                  "Read an SEC litigation release, a Supreme Court syllabus and a regulation's text."],
+        },
+        results=[
+            ("The data", r"\hat S_t = \frac{S_{t-4}}{D_{t-4}}\cdot\frac{13}{w_{t-4}}\cdot D_t\cdot\frac{w_t}{13}"),
+            ("The data and the filings", r"\hat S_t = \rho_{t-4}\,\frac{\rho_{t-1}}{\rho_{t-5}}\,D_t\,\frac{w_t}{13},\quad "
+                                         r"\rho = \frac{S}{D}\cdot\frac{13}{w}"),
+            ("A retailer's sales", r"S = \text{transactions}\times\text{ticket} + \text{other sales}"),
+            ("The Brier score", r"B = \frac{1}{n}\sum_{i=1}^{n}(p_i - o_i)^2"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 62", "explainer/industry/data/rows_p62.py"),
+              ("The Works' analyst", "explainer/industry/works/analyst.py"),
+              ("Quarterly filings, public series and occupations", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

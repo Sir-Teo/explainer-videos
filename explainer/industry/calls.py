@@ -1069,6 +1069,29 @@ CALLS = [
          rule="World Steel Association, World Steel in Figures 2028 (or its first published annual figure): India's crude "
               "steel production in 2027; true if above 185 million tonnes",
          due="2028-02", ours=True),
+    Call(62, "Hindenburg Research", "2020-09-10",
+         "Nikola's 2018 video of its truck 'in motion' was faked: 'Nikola had the truck towed to the top of a hill on a remote "
+         "stretch of road and simply filmed it rolling down the hill.' (The report disclosed a short position.)",
+         "Hindenburg Research, 'Nikola: How to Parlay An Ocean of Lies Into a Partnership With the Largest Auto OEM in "
+         "America', 10 September 2020",
+         outcome="The SEC's complaint against Trevor Milton (29 July 2021) found the truck 'was towed to the top of an inclined "
+                 "stretch of road and then filmed rolling down the incline', three times; Nikola paid $125 million to settle "
+                 "(SEC, 21 December 2021); a jury found Milton guilty of securities and wire fraud on 14 October 2022 (Nikola, "
+                 "Form 10-K for 2022); Nikola filed for chapter 11 on 19 February 2025 (Form 8-K): right"),
+    Call(62, "The Home Depot", "2023-02-21",
+         "Fiscal 2023 guidance: 'Sales growth and comparable sales growth to be approximately flat compared to fiscal 2022.'",
+         "The Home Depot, earnings release of 21 February 2023 (exhibit 99.1 to Form 8-K)",
+         outcome="Fiscal 2023 sales were $152.7 billion, 'a decrease of 3.0%', and comparable sales fell 3.2% (earnings "
+                 "release of 20 February 2024): wrong, by three points"),
+    Call(62, "Industry, Built", "2026-12-02",
+         "The Home Depot's net sales in the fourth quarter of fiscal 2026 (to 31 January 2027) will be above $39.1 billion, "
+         "the figure its November guidance of about 4.5% growth for the year implies. Probability: 70%.",
+         "This series, Part 62, chapter 10; the Works' analyst forecasts $40.1 billion from the Census Bureau's sales at "
+         "building-material stores (up 4.8% on a year earlier in August and September); against: GMS is already in the "
+         "year-earlier quarter, and a quarter ahead the model's typical miss is about 4.5%",
+         rule="The Home Depot's earnings release for the fourth quarter of fiscal 2026 (Form 8-K, expected February 2027): "
+              "fourth-quarter net sales; true if above $39.1 billion",
+         due="2027-03", ours=True),
 ]
 
 

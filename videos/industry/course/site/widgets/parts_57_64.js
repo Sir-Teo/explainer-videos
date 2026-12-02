@@ -421,7 +421,119 @@
                 ["jobs cut in the three years after the boom", r.cut.toFixed(0) + "%"],
                 ["our company: share at the end; profit after the cost of capital", (100 * r.share).toFixed(0) + "%; " + (r.pv >= 0 ? "+" : "") + r.pv.toFixed(0)]];
       },
-      note: "The film's rule books: America (anyone enters, 9%, 10%, no subsidy, plants may close); Germany (anyone, 7%, 60%, none, close); Japan and Korea (incumbents only, 5%, 80%, 10%, no closing); China (local governments add plants, 4%, 40%, 25%, push 8%, no closing); India before 1991 (licences, 10%, 90%, none, no closing). Under China's rules capacity ends above what buyers would take even at cost and the price sinks to cost; under licences steel is scarce at twice its cost. Every input is an assumption of the Works.",
+      note: "The film's rule books: America (anyone enters, 9%, 10%, no subsidy, plants may close); Germany (anyone, 7%, 60%, none, close); Japan and Korea (incumbents only, 5%, 80%, 10%, no closing); China (local governments add plants, 4%, 40%, 25%, push 8%, no closing); India before 1991 (licences, 10%, 90%, none, no closing). Under China's rules capacity overshoots what buyers would take even at cost for years and the price sinks to cost; under licences steel is scarce at twice its cost. Every input is an assumption of the Works.",
+    });
+  };
+  W.quarter = function (el) {
+    // The Works' analyst (explainer/industry/works/analyst.py), ported: The Home Depot's quarterly net sales ($bn, from its
+    // Forms 10-Q and 10-K) and the Census Bureau's sales at building-material and garden stores over the same three months
+    // ($bn, FRED MRTSSM444USN, not seasonally adjusted); each row is [quarter end, weeks, sales, stores' sales].
+    var Q = [["2012-01-29", 13, 16.014, 61.057], ["2012-04-29", 13, 17.808, 68.119],
+             ["2012-07-29", 13, 20.570, 78.451], ["2012-10-28", 13, 18.130, 70.512],
+             ["2013-02-03", 14, 18.246, 63.311], ["2013-05-05", 13, 19.124, 69.904],
+             ["2013-08-04", 13, 22.522, 87.008], ["2013-11-03", 13, 19.470, 75.676],
+             ["2014-02-02", 13, 17.696, 65.169], ["2014-05-04", 13, 19.687, 72.495],
+             ["2014-08-03", 13, 23.811, 91.433], ["2014-11-02", 13, 20.516, 79.341],
+             ["2015-02-01", 13, 19.162, 69.071], ["2015-05-03", 13, 20.891, 75.607],
+             ["2015-08-02", 13, 24.829, 92.528], ["2015-11-01", 13, 21.819, 81.131],
+             ["2016-01-31", 13, 20.980, 73.253], ["2016-05-01", 13, 22.762, 82.586],
+             ["2016-07-31", 13, 26.472, 95.256], ["2016-10-30", 13, 23.154, 83.540],
+             ["2017-01-29", 13, 22.207, 75.110], ["2017-04-30", 13, 23.887, 82.371],
+             ["2017-07-30", 13, 28.108, 98.424], ["2017-10-29", 13, 25.026, 88.357],
+             ["2018-01-28", 13, 23.883, 79.025], ["2018-04-29", 13, 24.947, 85.267],
+             ["2018-07-29", 13, 30.463, 106.512], ["2018-10-28", 13, 26.302, 94.480],
+             ["2019-02-03", 14, 26.491, 84.755], ["2019-05-05", 13, 26.381, 88.884],
+             ["2019-08-04", 13, 30.839, 105.716], ["2019-11-03", 13, 27.223, 95.938],
+             ["2020-02-02", 13, 25.782, 85.937], ["2020-05-03", 13, 28.260, 94.739],
+             ["2020-08-02", 13, 38.053, 124.799], ["2020-11-01", 13, 33.536, 112.126],
+             ["2021-01-31", 13, 32.261, 101.621], ["2021-05-02", 13, 37.500, 122.000],
+             ["2021-08-01", 13, 41.118, 136.758], ["2021-10-31", 13, 36.820, 121.980],
+             ["2022-01-30", 13, 35.719, 115.502], ["2022-05-01", 13, 38.908, 127.953],
+             ["2022-07-31", 13, 43.792, 146.595], ["2022-10-30", 13, 38.872, 135.454],
+             ["2023-01-29", 13, 35.831, 118.938], ["2023-04-30", 13, 37.257, 123.781],
+             ["2023-07-30", 13, 42.916, 145.002], ["2023-10-29", 13, 37.710, 131.361],
+             ["2024-01-28", 13, 34.786, 114.219], ["2024-04-28", 13, 36.418, 122.619],
+             ["2024-07-28", 13, 43.175, 142.403], ["2024-10-27", 13, 40.217, 133.660],
+             ["2025-02-02", 14, 39.704, 115.103], ["2025-05-04", 13, 39.856, 121.882],
+             ["2025-08-03", 13, 45.277, 140.549], ["2025-11-02", 13, 41.352, 128.631],
+             ["2026-02-01", 13, 38.198, 115.171], ["2026-05-03", 13, 41.765, 127.073],
+             ["2026-08-02", 13, 47.861, 147.386], ["2026-11-01", 13, 43.398, null]];
+    var HOW = ["the filings alone", "the data alone", "the data and the filings"];
+    function wk(q, weeks) { return weeks ? q[1] : 13; }
+    function ratio(q, weeks) { return q[2] / q[3] * 13 / wk(q, weeks); }
+    function forecast(i, how, weeks) {
+      var q = Q[i], w = wk(q, weeks);
+      if (how === 0) {
+        var last = Q[i - 1], lastLy = Q[i - 5], ly = Q[i - 4];
+        var g = (last[2] / wk(last, weeks)) / (lastLy[2] / wk(lastLy, weeks));
+        return ly[2] / wk(ly, weeks) * g * w;
+      }
+      var r = ratio(Q[i - 4], weeks);
+      if (how === 2) r *= ratio(Q[i - 1], weeks) / ratio(Q[i - 5], weeks);
+      return r * q[3] * w / 13;
+    }
+    function quantile(s, p) {
+      var x = p * (s.length - 1), i = Math.floor(x), j = Math.min(i + 1, s.length - 1);
+      return s[i] + (s[j] - s[i]) * (x - i);
+    }
+    function band(errs, level) {
+      var s = errs.slice().sort(function (a, b) { return a - b; });
+      return [quantile(s, (1 - level) / 2), quantile(s, 1 - (1 - level) / 2)];
+    }
+    function yf(end) { return +end.slice(0, 4) + (+end.slice(5, 7) - 1) / 12 + (+end.slice(8, 10)) / 365; }
+    function run(v) {
+      var how = Math.round(v.how), weeks = v.weeks > 0.5, out = [];
+      for (var i = 5; i < Q.length; i++) {
+        if (Q[i][0] < "2015-01-01" || Q[i][3] === null) continue;
+        var f = forecast(i, how, weeks);
+        out.push({ end: Q[i][0], x: yf(Q[i][0]), actual: Q[i][2], forecast: f, error: 100 * (f / Q[i][2] - 1) });
+      }
+      var e = out.map(function (r) { return r.error; });
+      var mae = e.reduce(function (a, b) { return a + Math.abs(b); }, 0) / e.length;
+      var bias = e.reduce(function (a, b) { return a + b; }, 0) / e.length;
+      var worst = out.reduce(function (a, b) { return Math.abs(b.error) > Math.abs(a.error) ? b : a; });
+      var win = Math.round(v.window), lvl = v.level, hit = 0, n = 0, lo = [], hi = [], xs = [];
+      for (var k = win; k < out.length; k++) {
+        var b = band(e.slice(k - win, k), lvl), r = out[k];
+        lo.push(b[0]); hi.push(b[1]); xs.push(r.x);
+        if (r.forecast / (1 + b[1] / 100) <= r.actual && r.actual <= r.forecast / (1 + b[0] / 100)) hit++;
+        n++;
+      }
+      return { out: out, mae: mae, bias: bias, worst: worst, coverage: n ? hit / n : NaN, lo: lo, hi: hi, bx: xs, how: how };
+    }
+    QB.widget(el, {
+      title: "Forecast The Home Depot's quarter, and score yourself",
+      sub: "Each quarter since 2015 is forecast using only what was public before the company reported. Choose what the forecaster reads, whether it counts the weeks in each quarter from the company's fiscal calendar, and how its range is built from its own past misses. Then see how often the range held.",
+      panels: 2, height: 300, weights: [1.2, 1],
+      controls: [
+        { k: "how", label: "What the forecaster reads", min: 0, max: 2, step: 1, value: 2, fmt: function (x) { return HOW[Math.round(x)]; } },
+        { k: "weeks", label: "Count the weeks from the 10-K (a 53-week year's last quarter has 14)", min: 0, max: 1, step: 1, value: 1, fmt: function (x) { return x > 0.5 ? "yes" : "no: every quarter 13 weeks"; } },
+        { k: "level", label: "The range should hold this share of the time", min: 0.5, max: 0.95, step: 0.05, value: 0.8, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "window", label: "Past misses used to build each range", min: 8, max: 30, step: 1, value: 20, fmt: function (x) { return Math.round(x) + " quarters"; } },
+      ],
+      draw: function (g, v, s) {
+        var r = run(v), xs = r.out.map(function (o) { return o.x; });
+        var a = g[0].axes({ x: [2015, 2027], y: [15, 50], title: "Net sales each quarter, $bn", xlabel: "fiscal quarter ended",
+                            yfmt: function (y) { return y.toFixed(0); }, xfmt: function (x) { return x.toFixed(0); } });
+        a.line(xs, r.out.map(function (o) { return o.actual; }), { color: "#E8EAED", width: 2.2 });
+        a.line(xs, r.out.map(function (o) { return o.forecast; }), { color: "#F6C453", width: 1.8, dash: [5, 4] });
+        a.legend([["reported", "#E8EAED"], ["forecast: " + HOW[r.how], "#F6C453"]], { pos: "tl" });
+        var b = g[1].axes({ x: [2015, 2027], y: [-15, 25], title: "Forecast less reported, %, with the range", xlabel: "fiscal quarter ended",
+                            yfmt: function (y) { return (y > 0 ? "+" : "") + y.toFixed(0) + "%"; }, xfmt: function (x) { return x.toFixed(0); } });
+        b.hline(0, { color: "#9AA3B2" });
+        b.line(r.bx, r.lo, { color: "#7BD88F", width: 1.4, dash: [4, 3] });
+        b.line(r.bx, r.hi, { color: "#7BD88F", width: 1.4, dash: [4, 3] });
+        b.dots(xs, r.out.map(function (o) { return o.error; }), { color: "#F6C453", r: 3 });
+        s.r = r;
+      },
+      readout: function (v, s) {
+        var r = s.r;
+        return [["average miss, " + r.out.length + " quarters", r.mae.toFixed(1) + "%"],
+                ["bias (average error)", (r.bias >= 0 ? "+" : "") + r.bias.toFixed(1) + "%"],
+                ["worst quarter", (r.worst.error >= 0 ? "+" : "") + r.worst.error.toFixed(1) + "% (ended " + r.worst.end + ")"],
+                ["how often the " + (100 * v.level).toFixed(0) + "% range held", isNaN(r.coverage) ? "n/a" : (100 * r.coverage).toFixed(0) + "%"]];
+      },
+      note: "The film's forecasters: the filings alone (average miss 2.9%), the data alone (2.7%, too low after each acquisition) and both (1.9%). Turn the week count off and the 14-week quarters of fiscal 2018 and 2024, and the quarters after them, go wrong. The ranges come from each forecaster's own earlier misses; built from 20 quarters at 80%, they held about two times in three. The Census figures are today's revised ones, not those available at the time.",
     });
   };
 })();
