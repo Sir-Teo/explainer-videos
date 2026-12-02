@@ -422,6 +422,18 @@ def column_cards(cols) -> list:
         if any(b >= a for a, b in zip(ys, ys[1:])):
             return []
     cs = sorted(cs, key=lambda c: c.get_left()[0])
+    pad = 0.44   # room for the dots on the left and a margin on the right
+    if any(b.get_left()[0] - a.get_right()[0] < pad + 0.1 for a, b in zip(cs, cs[1:])):
+        # set too tight for a card each: spread the columns evenly across the frame first
+        widths = [c.width for c in cs]
+        spare = 13.3 - sum(widths) - pad * len(cs)
+        if spare < 0.08 * (len(cs) - 1):
+            return []
+        gap = min(spare / (len(cs) - 1), 0.6)
+        x = -(sum(widths) + pad * len(cs) + gap * (len(cs) - 1)) / 2
+        for c, w in zip(cs, widths):
+            c.shift(RIGHT * (x + 0.3 - c.get_left()[0]))
+            x += w + pad + gap
     top = max(c.get_top()[1] for c in cs) + 0.2
     bot = min(c.get_bottom()[1] for c in cs) - 0.2
     out = []

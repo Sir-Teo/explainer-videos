@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer.industry.beats import column_cards
+
 from videos.industry.industry17.common import *  # noqa: F403
 
 OFFSET = {"Toyota": UP, "Volkswagen": DOWN, "Stellantis": UP, "Honda": DOWN, "BYD": UP, "GM": UP, "Ford": DOWN,
@@ -78,6 +80,7 @@ class Landscape(VoiceoverScene):
         if note.width > 13:
             note.scale_to_fit_width(13)
         head = tx("The map of the business", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
+        cards = column_cards(list(g))
         with self.voiceover(
             "And the map of the business, by role. <bookmark mark='a'/> The volume makers, Japanese, German, Korean, "
             "American and French, each selling millions of cars a year. <bookmark mark='b'/> The luxury makers. "
@@ -86,7 +89,8 @@ class Landscape(VoiceoverScene):
             "make the costliest part of an electric car. <bookmark mark='f'/> And the dealers and the lenders. Who keeps "
             "what has been the subject of the whole film."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(note), FadeIn(ghost(*[b[0] for b in g], opacity=0.35)))
+            self.play(FadeIn(head), FadeIn(note), FadeIn(ghost(*[b[0] for b in g], opacity=0.35)),
+                      *[FadeIn(p_) for p_ in cards])
             for mk, box in zip("abcdef", g):
                 vo.wait_until(mk)
                 self.play(LaggedStart(*[FadeIn(x, shift=DOWN * 0.1) for x in box], lag_ratio=0.08), run_time=1.2)

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer.industry.beats import column_cards
+
 from videos.industry.industry18.common import *  # noqa: F403
 
 OFFSET = {"Airbus": RIGHT, "Boeing": DOWN, "Embraer": RIGHT, "GE Aerospace": UP, "RTX": DOWN, "Lockheed Martin": UL,
@@ -78,6 +80,7 @@ class Landscape(VoiceoverScene):
         if note.width > 13:
             note.scale_to_fit_width(13)
         head_ = tx("The map of the business", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
+        cards = column_cards(list(g))
         with self.voiceover(
             "And the map, by role. <bookmark mark='a'/> The airframers: the two giants, Brazil's Embraer, the turboprop "
             "maker ATR, and China's state-owned COMAC, which is building its own single-aisle jet. <bookmark mark='b'/> "
@@ -85,7 +88,8 @@ class Landscape(VoiceoverScene):
             "<bookmark mark='c'/> The makers of parts and structures. <bookmark mark='d'/> The lessors. "
             "<bookmark mark='e'/> America's defence primes, <bookmark mark='f'/> and Europe's."
         ) as vo:
-            self.play(FadeIn(head_), FadeIn(note), FadeIn(ghost(*[b[0] for b in g], opacity=0.35)))
+            self.play(FadeIn(head_), FadeIn(note), FadeIn(ghost(*[b[0] for b in g], opacity=0.35)),
+                      *[FadeIn(p_) for p_ in cards])
             for mk, box in zip("abcdef", g):
                 vo.wait_until(mk)
                 self.play(LaggedStart(*[FadeIn(x, shift=DOWN * 0.1) for x in box], lag_ratio=0.08), run_time=1.2)

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer.industry.beats import column_cards
+
 from videos.industry.industry19.common import *  # noqa: F403
 
 OFFSET = {"Caterpillar": UP, "Deere": DOWN, "CNH": DOWN, "AGCO": DOWN, "Cummins": UP, "Otis": DOWN, "Carrier": DOWN,
@@ -99,6 +101,7 @@ class Landscape(VoiceoverScene):
         if note.width > 13:
             note.scale_to_fit_width(13)
         head_ = tx("The map of the business", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
+        cards = column_cards(list(g))
         with self.voiceover(
             "And the map, by role. <bookmark mark='a'/> Construction and farm machines, American, Japanese, European and "
             "now Chinese. <bookmark mark='b'/> Automation: European, Japanese and American. <bookmark mark='c'/> The "
@@ -108,7 +111,8 @@ class Landscape(VoiceoverScene):
             "Kone in Europe, Sany and XCMG in China, so this film shows them by name only, and leaves their accounts for "
             "later parts."
         ) as vo:
-            self.play(FadeIn(head_), FadeIn(note), FadeIn(ghost(*[b[0] for b in g], opacity=0.35)))
+            self.play(FadeIn(head_), FadeIn(note), FadeIn(ghost(*[b[0] for b in g], opacity=0.35)),
+                      *[FadeIn(p_) for p_ in cards])
             for mk, box in zip("abcdef", g):
                 vo.wait_until(mk)
                 self.play(LaggedStart(*[FadeIn(x, shift=DOWN * 0.1) for x in box], lag_ratio=0.08), run_time=1.2)
