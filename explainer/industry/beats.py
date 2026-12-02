@@ -361,7 +361,7 @@ def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_tim
     (``.backdrop``) come up with the base."""
     marks = "abcdefghijklmnop"
     base = [b for b in (base if isinstance(base, (list, tuple)) else [base]) if b is not None]
-    space = _expand_cards(base, steps)
+    space = _expand_cards(base, steps) if after is None else None
     if space:
         mot = _motif(scene, say, space)
         if mot is not None:
