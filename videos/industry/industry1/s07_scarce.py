@@ -143,7 +143,9 @@ class Scarce(VoiceoverScene):
         line = VGroup()
         for yr, what, c in ((2010, "A4: its own processor", I.CHIP), (2025, "C1: its own modem", I.RF),
                             (2025, "N1: its own wireless chip", I.RF)):
-            line.add(VGroup(TB(str(yr), 26, c), T(what, 24, I.TEXT)).arrange(RIGHT, buff=0.3))
+            ic = draw.chip(0.55, c)
+            ic.scale_to_fit_height(0.5)
+            line.add(VGroup(ic, TB(str(yr), 26, c), T(what, 24, I.TEXT)).arrange(RIGHT, buff=0.3))
         line.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(UP * 1.4 + LEFT * 2.0)
         head = T("Apple has been replacing bought chips with its own", 24, I.DIM).next_to(line, UP, buff=0.35
                                                                                          ).align_to(line, LEFT)

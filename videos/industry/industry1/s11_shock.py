@@ -193,7 +193,16 @@ class Shock(VoiceoverScene):
                       T("the weakest third quarter since 2012 (Counterpoint)", 18, I.DIM)).arrange(DOWN, buff=0.06)
         prices = VGroup(TB("+20%", 40, I.MONEY), T("retail prices of smartphones in 2026", 20, I.TEXT),
                         T("(Counterpoint)", 18, I.DIM)).arrange(DOWN, buff=0.06)
-        top = VGroup(low, fall, prices).arrange(RIGHT, buff=0.7)
+        ring = VGroup(Circle(radius=0.32, stroke_color=I.EDGE, stroke_width=9),
+                      Arc(radius=0.32, start_angle=PI / 2, angle=-TAU * 0.65, stroke_color=I.MEMORY, stroke_width=9))
+        down = Triangle(fill_color=I.COST, fill_opacity=1, stroke_width=0).scale(0.28).rotate(PI)
+        up = Triangle(fill_color=I.MONEY, fill_opacity=1, stroke_width=0).scale(0.28)
+        low.add_to_back(ring)
+        fall.add_to_back(down)
+        prices.add_to_back(up)
+        for g in (low, fall, prices):
+            g.arrange(DOWN, buff=0.1)
+        top = VGroup(low, fall, prices).arrange(RIGHT, buff=0.7, aligned_edge=UP)
         top.scale_to_fit_width(min(top.width, 12.8)).move_to(UP * 1.4)
         win = VGroup(TB("Pulling away", 24, I.PROFIT), T("Samsung 23% and Apple 22% of Q3 shipments,", 19, I.TEXT),
                      T("both up: they bought memory early, sell dear phones", 19, I.TEXT)).arrange(DOWN, buff=0.06)
