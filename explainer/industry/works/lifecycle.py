@@ -14,8 +14,9 @@ would-be entrant stays out once its first-year output would be less than half th
 
 **Entry.**  Each year some would-be producers look at the market.  Each can make the product at a cost drawn around the
 entrants' best-practice cost, which falls slowly as know-how spreads.  It enters, small, if the price beats its cost by
-``entry_margin``.  Early on the price is high and many enter; as the incumbents grow and get cheaper the price falls
-below what newcomers can manage, entry stops, and the small, dear producers leave: the shakeout.
+``entry_margin``.  Early on many enter.  Entry stops first because a newcomer, starting small, cannot win the share it
+needs to keep dealers; then, as the incumbents grow and get cheaper, the price falls below what newcomers can manage at
+all.  The small, dear producers leave: the shakeout.
 
 ``industry`` runs a random industry; ``cohort`` runs a fixed list of entrants (Run it); ``per_mile`` is the arithmetic of
 a robotaxi mile against a driven one.

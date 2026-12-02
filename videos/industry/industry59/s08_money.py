@@ -69,7 +69,7 @@ class Money(VoiceoverScene):
         rows_ = [r for r in read("sec_birth") if r["ticker"] == "PL" and r["ocf"] not in ("", None)]
         pts = sorted((str(r["year_end"])[:10], float(r["ocf"])) for r in rows_)
         last_d, last_v = pts[-1]
-        items = [(d[:4] if d[5:7] != "01" else f"year to Jan {d[:4]}", 1000 * v, LIVE if v > 0 else DEAD, f"${1000 * v:,.0f}m")
+        items = [(d[:4] if d[5:7] != "01" else f"year to Jan {d[:4]}", 1000 * v, LIVE if v > 0 else DEAD, f"{'-' if v < 0 else ''}${abs(1000 * v):,.0f}m")
                  for d, v in pts[-4:]]
         rows = hbars(items, max_value=150, x0=0.4, top=1.5, row=0.9, length=5.0, size=18, bar_h=0.5)
         hd = tx("Planet Labs: cash from operations, by fiscal year", 21, WHITE, bold=True).to_edge(UP, buff=0.6)

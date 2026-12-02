@@ -22,14 +22,15 @@ class Cycle(VoiceoverScene):
         ser = {"producers": ({float(t): v for t, v in enumerate(C["firms"])}, NEW),
                "entering": ({float(t): v for t, v in enumerate(C["entry"])}, LIVE),
                "leaving": ({float(t): v for t, v in enumerate(C["exit"])}, DEAD)}
-        ch = line_chart(ser, x=(0, n - 1), y=(0, 80), xticks=[0, 10, 20, 30, 40, 50, 59], yticks=[0, 20, 40, 60, 80],
+        ch = line_chart(ser, x=(0, n - 1), y=(0, 80), xticks=[0, 10, 20, 30, 40, 50], yticks=[0, 20, 40, 60, 80],
                         xfmt=lambda v: f"year {v:.0f}", yfmt=lambda v: f"{v:.0f}", ylabel="the Works' industry: producers, entries and exits a year",
                         width=8.2, height=4.4, center=(-1.0, -0.35), nudge={"entering": 0.15, "leaving": -0.15})
         tag = estimate_tag("the Works: each year eight would-be entrants; every figure this series' assumption", size=12)
         beat(self,
              "<bookmark mark='a'/> Each year eight would-be producers look at the market and enter if they can make it for "
              f"less than the price. Over sixty years {C['entrants']} try. <bookmark mark='b'/> Entry is steady at first and "
-             f"stops after year {C['last_entry']}. <bookmark mark='c'/> Exits come later, in waves: the shakeout.",
+             f"stops after year {C['last_entry']}: by then a newcomer, starting small, can no longer win enough of the market "
+             "to keep dealers and buyers. <bookmark mark='c'/> Exits come later, in waves: the shakeout.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["producers"], ch.labels["producers"]),
                                           VGroup(ch.lines["entering"], ch.labels["entering"]),
                                           VGroup(ch.lines["leaving"], ch.labels["leaving"])])
@@ -56,17 +57,19 @@ class Cycle(VoiceoverScene):
                         width=8.2, height=4.2, center=(-1.0, -0.4))
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> Underneath is the price. It starts near a first entrant's cost and falls as the "
-             "producers grow and get cheaper, <bookmark mark='b'/> to the lowest cost the technology allows. Once the price "
-             "is below what any newcomer can manage, nobody new comes in: the door closes from the inside.",
+             "<bookmark mark='a'/> Underneath is the price. For twenty years it hovers near a first entrant's cost: demand "
+             "is racing ahead, and the crowd of small producers can only just keep up. <bookmark mark='b'/> Then the market's "
+             "growth slows, the survivors grow and get cheaper, and the price falls to the lowest cost the technology allows. "
+             "Once it is below what any newcomer can manage, nobody new would come in even if they could start big: the door "
+             "closes from the inside.",
              base=[ch.frame, tag], steps=[ch.lines["price"], VGroup()])
 
     def concentration(self):
         C = R["cycle"]
         T = C["top4_path"]
-        ser = {"the four largest producers' share": ({float(t): 100 * v for t, v in enumerate(T)}, CORE)}
+        ser = {"top four": ({float(t): 100 * v for t, v in enumerate(T)}, CORE)}
         ch = line_chart(ser, x=(0, len(T) - 1), y=(0, 100), xticks=[0, 10, 20, 30, 40, 50, 59], yticks=[0, 25, 50, 75, 100],
-                        xfmt=lambda v: f"year {v:.0f}", yfmt=lambda v: f"{v:.0f}%", ylabel="the Works' industry: share of output",
+                        xfmt=lambda v: f"year {v:.0f}", yfmt=lambda v: f"{v:.0f}%", ylabel="the Works' industry: the four largest producers' share of output",
                         width=8.2, height=4.2, center=(-1.0, -0.4))
         tag = estimate_tag("the Works", size=12)
         low = min(T[:25])
@@ -75,7 +78,7 @@ class Cycle(VoiceoverScene):
              f"largest fall to about {100 * low:.0f} per cent of output; <bookmark mark='b'/> after the shakeout they climb "
              f"back to about {100 * T[-1]:.0f}. The same industry is competitive in its youth and an oligopoly in its maturity, "
              "which is why a snapshot of either says little about the other.",
-             base=[ch.frame, tag], steps=[ch.lines["the four largest producers' share"], VGroup()])
+             base=[ch.frame, tag], steps=[VGroup(ch.lines["top four"], ch.labels["top four"]), VGroup()])
 
     def cohorts(self):
         S = R["cycle"]["survival"]
@@ -107,9 +110,10 @@ class Cycle(VoiceoverScene):
     def lesson_(self):
         lesson(self, "The life cycle, measured",
                [("birth, growth, shakeout, maturity", NEW),
-                ("entry stops when the price falls below newcomers' costs", CASH),
+                ("entry stops when newcomers can start neither big enough nor cheap enough", CASH),
                 ("early entrants survive far more often than late ones", LIVE),
                 ("the tyre industry, and others, followed the same path", CORE)],
                "So: <bookmark mark='a'/> an industry is born, grows, shakes out and matures. <bookmark mark='b'/> Entry stops "
-               "when the price falls below what newcomers can manage. <bookmark mark='c'/> Early entrants survive far more "
+               "when newcomers can start neither big enough to keep buyers nor cheap enough to beat the price. "
+               "<bookmark mark='c'/> Early entrants survive far more "
                "often than late ones. <bookmark mark='d'/> And the tyre industry, among others, followed the same path.")

@@ -79,7 +79,7 @@ class Called(VoiceoverScene):
             fit(m)
         why = bullets(["for: its reusable rockets and its own satellites keep its costs and its demand ahead",
                        "for: rivals' new rockets, Neutron among them, keep slipping",
-                       "against: its share has fallen two years running as China's launches grow",
+                       "against: its share has fallen two years running, while China's launches grow",
                        "against: a failure that grounds its rockets for months would cut it sharply"], size=15).move_to([0, -0.9, 0])
         rule = tx("scored on GCAT's orbital launch attempts for 2027: SpaceX's share of the summed payload mass", 15, GREY_B).to_edge(DOWN, buff=0.7)
         fit(rule)

@@ -22,6 +22,12 @@ AG = "https://ideas.repec.org/a/ucp/jlawec/v44y2001i1p161-77.html"
 AG_S = "Agarwal and Gort, 'First-Mover Advantage and the Speed of Competitive Entry, 1887-1986', Journal of Law and Economics (2001), abstract"
 AB = "https://ideas.repec.org/a/inm/ormnsc/v48y2002i8p1024-1041.html"
 AB_S = "Agarwal and Bayus, 'The Market Evolution and Sales Takeoff of Product Innovations', Management Science (2002), abstract"
+KD = "https://ideas.repec.org/a/inm/ormnsc/v53y2007i4p616-631.html"
+KD_S = "Klepper, 'Disagreements, Spinoffs, and the Evolution of Detroit as the Capital of the U.S. Automobile Industry', Management Science (2007), abstract"
+KSV = "https://ideas.repec.org/a/eee/juecon/v67y2010i1p15-32.html"
+KSV_S = "Klepper, 'The Origin and Growth of Industry Clusters: The Making of Silicon Valley and Detroit', Journal of Urban Economics (2010), abstract"
+BK = "https://ideas.repec.org/a/ecj/econjl/v119y2009i537p705-733.html"
+BK_S = "Buenstorf and Klepper, 'Heritage and Agglomeration: The Akron Tyre Cluster Revisited', Economic Journal (2009), abstract"
 PONY = EDGAR + "1969302/000110465926046406/pony-20251231x20f.htm"
 PONY_S = "Pony AI Inc., Form 20-F for 2025"
 WRD = EDGAR + "1867729/000110465926047323/wrd-20251231x20f.htm"
@@ -63,6 +69,14 @@ add(
     r("ag59.early", 33, "years", "average interval between a new product's commercial introduction and later competitors' entry "
       "'at the turn of the century' ('almost 33 years')", AG_S, AG, "c. 1900", kind="study"),
     r("ag59.late", 3.4, "years", "the same interval for innovations of 1967-86", AG_S, AG, "1967-1986", kind="study"),
+    r("kd59.four", 4, "firms", "the Detroit car cluster 'is attributed to four early successful entrants and the many successful "
+      "spinoffs they spawned in the Detroit area and not to conventional agglomeration economies'; every entrant 1895-1966",
+      KD_S, KD, "1895-1966", kind="study"),
+    r("ksv59.clusters", 1, "flag", "the clustering of cars in Detroit and integrated circuits in Silicon Valley: 'organizational "
+      "reproduction and heredity were the primary forces'", KSV_S, KSV, "the two industries' histories", kind="study"),
+    r("bk59.akron", 1, "flag", "the US tyre industry concentrated around 'Akron, Ohio, a small city with no compelling advantages "
+      "for tyre production', growing 'through a process of organisational reproduction and heredity rather than through "
+      "agglomeration economies'", BK_S, BK, "the industry's history", kind="study"),
     r("ab59.takeoff", 1, "flag", "'new firm entry dominates other factors in explaining observed sales takeoff times'", AB_S, AB,
       "2002", kind="study"),
 

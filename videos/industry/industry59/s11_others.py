@@ -59,13 +59,13 @@ class Others(VoiceoverScene):
 
     def quantum(self):
         M = R["money"]["IONQ"]
-        lines = [("quantum computers: revenue in the tens of millions, losses in the hundreds", BET),
+        lines = [("quantum computers: small revenue, losses several times larger", BET),
                  (f"IonQ, 2025: revenue {bn(M['rev25'], 2)}, operating loss {bn(-M['op25'], 2)}", BET),
                  ("several designs still compete: no dominant design yet", NEW),
                  ("in chapter three's terms, birth, before the crowd and the shakeout", CORE)]
         lines_beat(self,
-                   "<bookmark mark='a'/> Quantum computers are earlier still. The listed makers have revenue in the tens of "
-                   f"millions and losses in the hundreds: <bookmark mark='b'/> IonQ took in about {M['rev25'] * 1000:.0f} "
+                   "<bookmark mark='a'/> Quantum computers are earlier still. The listed makers' revenue is small and their "
+                   f"losses several times larger: <bookmark mark='b'/> IonQ, the largest, took in about {M['rev25'] * 1000:.0f} "
                    f"million dollars in 2025 and lost {-M['op25'] * 1000:.0f} million from operations. "
                    "<bookmark mark='c'/> Machines built on trapped ions, superconducting circuits and other ideas still "
                    "compete; there is no dominant design. <bookmark mark='d'/> In chapter three's terms, this is birth: before "
@@ -102,12 +102,12 @@ class Others(VoiceoverScene):
     def lesson_(self):
         O = R["others"]
         lesson(self, "Others in infancy, and the state at birth",
-               [(f"a new medicine category: ${O['zepbound'][2025] + O['mounjaro'][2025]:.0f}bn in 2025, inside one firm", NEW),
+               [(f"a new medicine category: ${O['zepbound'][2025] + O['mounjaro'][2025]:.1f}bn in 2025, inside one firm", NEW),
                 ("quantum computers: birth, before the crowd", BET),
                 ("air taxis: a regulator sets the date of birth", CORE),
                 ("the state as customer, funder, rule-maker and standard-setter", LIVE)],
                "So: <bookmark mark='a'/> a new category of medicine earned "
-               f"{O['zepbound'][2025] + O['mounjaro'][2025]:.0f} billion dollars in 2025 inside one company, with no crowd at "
+               f"{O['zepbound'][2025] + O['mounjaro'][2025]:.1f} billion dollars in 2025 inside one company, with no crowd at "
                "all. <bookmark mark='b'/> Quantum computers are at birth, before the crowd. <bookmark mark='c'/> Air taxis wait "
                "for a regulator. <bookmark mark='d'/> And the state is at every birth: customer, funder, rule-maker and "
                "standard-setter.")

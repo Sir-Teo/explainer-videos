@@ -31,17 +31,20 @@ class Young(VoiceoverScene):
                    lines, "this series' summary of Klepper, Experimental Capitalism (2016), and his papers on spin-offs")
 
     def clusters(self):
-        rows = [["industry", "where it gathered", "the series' part"],
-                ["cars", "Detroit", "Part 17"], ["tyres", "Akron, Ohio", "Part 17"],
-                ["chips", "Silicon Valley", "Part 15"], ["rockets, today", "Southern California, Texas, Florida", "this part"]]
-        t = ctable(rows, col_x=[-5.4, -2.6, 2.6], top=1.6, row_h=0.8, size=19, colors=[NEW, WHITE, GREY_A])
-        tag = estimate_tag("this series' summary; the historical clusters after Klepper", size=12)
+        rows = [["industry", "where it gathered", "the study"],
+                ["cars", "Detroit", "Klepper (2007, 2010)"],
+                ["tyres", "Akron, Ohio", "Buenstorf and Klepper (2009)"],
+                ["chips", "Silicon Valley", "Klepper (2010)"]]
+        t = ctable(rows, col_x=[-5.4, -2.6, 1.6], top=1.4, row_h=0.85, size=19, colors=[NEW, WHITE, GREY_A])
+        src = source("the three studies' abstracts via RePEc", size=12)
         beat(self,
-             "<bookmark mark='a'/> So cars gathered in Detroit, <bookmark mark='b'/> tyres in Akron, <bookmark mark='c'/> chips "
-             "in Silicon Valley, Part 15's subject, <bookmark mark='d'/> each around a few early leaders and the firms their "
-             "employees left to start. In this series' reading, today's rocket makers have their own clusters, around the "
-             "first company to succeed.",
-             base=[t[0], tag], steps=[t[1], t[2], t[3], t[4]])
+             "<bookmark mark='a'/> The record bears it out. Klepper traced every American car maker from 1895 to 1966 and "
+             f"put Detroit's dominance down to {int(get('kd59.four'))} early successful firms and the many successful "
+             "spin-offs they spawned nearby, not to any advantage of the place itself. <bookmark mark='b'/> Tyres gathered in "
+             "Akron, Ohio, a small city with, in Guido Buenstorf and Klepper's words, no compelling advantages for making "
+             "tyres, by the same process. <bookmark mark='c'/> And chips gathered in Silicon Valley, Part 15's subject, the "
+             "same way: firms begetting firms.",
+             base=[t[0], src], steps=[t[1], t[2], t[3]])
 
     def births(self):
         Y = R["young"]
@@ -89,7 +92,7 @@ class Young(VoiceoverScene):
         Y = R["young"]
         ser = {"still in business five years on": ({float(y): v for y, v in Y["surv5"].items()}, LIVE)}
         ch = line_chart(ser, x=(1980, 2018), y=(0, 70), xticks=[1980, 1990, 2000, 2010, 2018], yticks=[0, 20, 40, 60],
-                        xfmt=lambda v: f"{int(v)}", yfmt=lambda v: f"{v:.0f}%", ylabel="share of each year's new American firms",
+                        xfmt=lambda v: f"{int(v)}", yfmt=lambda v: f"{v:.0f}%", ylabel="share of each year's new American firms still in business five years on",
                         width=8.2, height=4.2, center=(-1.0, -0.4))
         src = source("US Census Bureau, Business Dynamics Statistics; this series' ratios of firms aged five to firms aged zero five years before", size=12)
         beat(self,

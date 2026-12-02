@@ -3008,7 +3008,8 @@ def gcat_launch():
     since 1957, counted by year and launching organization (attempts, successes and payload mass in tonnes), with the
     organization's short name, country code and class from GCAT's organizations table (B business, C civil government,
     D defence), and the attempts and payload whose flight or mission name is Starlink.  An orbital attempt is a launch
-    whose code begins 'O' (OS success, OF failure and their variants)."""
+    coded OS or OF (orbital success or failure) or DS or DF (to deep space, which passes through orbit); pad explosions
+    (OE) and pad aborts (OA) are not launches.  A success is OS or DS."""
     orgs = {}
     for line in _get(GCAT + "tables/orgs.tsv").decode("utf-8", "replace").splitlines():
         if line.startswith("#"):
@@ -3021,7 +3022,7 @@ def gcat_launch():
         if line.startswith("#"):
             continue
         f = line.split("\t")
-        if len(f) < 27 or not f[26].strip().startswith("O"):
+        if len(f) < 27 or f[26].strip()[:2] not in ("OS", "OF", "DS", "DF"):
             continue
         year, agency = f[2].strip()[:4], f[25].strip()
         try:
@@ -3030,7 +3031,7 @@ def gcat_launch():
             pay = 0.0
         a = agg.setdefault((int(year), agency), [0, 0, 0.0, 0, 0.0])
         a[0] += 1
-        a[1] += 1 if f[26].strip().startswith("OS") else 0
+        a[1] += 1 if f[26].strip()[:2] in ("OS", "DS") else 0
         a[2] += pay
         if "starlink" in (f[7] + f[8]).lower():
             a[3] += 1

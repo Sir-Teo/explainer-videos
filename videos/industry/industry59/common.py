@@ -21,7 +21,7 @@ PART = 59
 ASK = "How does a new industry begin, and why do most of its first companies die?"
 R = results()
 
-NEW, OLD, DEAD, LIVE, CASH, SPX, GREYED = "#F6C453", "#9AA3B2", "#E8554E", "#7BD88F", "#F2A65A", "#7EC8F5", "#5A6478"
+NEW, OLD, DEAD, LIVE, CASH, SPX, GREYED = "#F6C453", "#9AA3B2", "#E8554E", "#7BD88F", "#F2A65A", "#4FD1C5", "#5A6478"
 HEAD, CORE, BET, LOSS, GAIN = "#F6C453", "#7EC8F5", "#B58CFF", "#E8554E", "#7BD88F"
 
 

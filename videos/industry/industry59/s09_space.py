@@ -51,21 +51,23 @@ class Space(VoiceoverScene):
     def orgs(self):
         S = R["space"]
         last = S["last"]
-        items = [(str(y), S["orgs"][y], NEW if y >= 2020 else OLD, str(S["orgs"][y])) for y in (2000, 2005, 2010, 2015, 2020, 2023, 2025, last)]
+        items = [(str(y) if y < last else f"{y}, to 30 Nov", S["orgs"][y], NEW if y >= 2020 else OLD, str(S["orgs"][y]))
+                 for y in (2000, 2005, 2010, 2015, 2020, 2023, 2025, last)]
         rows = hbars(items, max_value=40, x0=-0.4, top=1.9, row=0.55, length=5.6, size=17, bar_h=0.34)
         hd = tx("Organizations making an orbital launch attempt, by year", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("GCAT (CC BY 4.0): distinct launching organizations; joint launches counted as one", size=12)
         beat(self,
              f"<bookmark mark='a'/> Yet the number of organizations trying is still rising: {S['orgs'][2015]} in 2015, "
              f"{S['orgs'][2025]} in 2025. <bookmark mark='b'/> Entry has not stopped. In the Works' terms, launch is in "
-             "its rush, with the price already falling below what most newcomers can manage: the shape that comes before a "
-             "shakeout.",
+             "its rush, with the leader's cost per kilogram, chapter five showed, already far below what most newcomers can "
+             "manage: the shape that comes before a shakeout.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:4]), VGroup(*rows[4:])])
 
     def china(self):
         S = R["space"]
         last = S["last"]
-        items = [(str(y), S["china"][y], DEAD if y < 2020 else NEW, str(S["china"][y])) for y in (2015, 2018, 2020, 2022, 2024, 2025, last)]
+        items = [(str(y) if y < last else f"{y}, to 30 Nov", S["china"][y], OLD if y < 2020 else NEW, str(S["china"][y]))
+                 for y in (2015, 2018, 2020, 2022, 2024, 2025, last)]
         rows = hbars(items, max_value=100, x0=-0.4, top=1.8, row=0.6, length=5.6, size=17, bar_h=0.36)
         hd = tx("Orbital launch attempts by Chinese organizations, state and private", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source(f"GCAT (CC BY 4.0): organizations with country code CN; {last} to 30 November", size=12)
