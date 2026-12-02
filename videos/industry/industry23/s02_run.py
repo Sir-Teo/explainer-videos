@@ -73,6 +73,22 @@ class Run(VoiceoverScene):
                                                          U["cost_far"] - U["clearance"], 100 * U["ratio_far"]),
                         font_size=48, color=PRICE).move_to([3.2, 1.0, 0])
         rl = tx("order until the last shirt has this chance of selling", 16, PRICE).next_to(ratio, DOWN, buff=0.25)
+        # the two outcomes to scale, and the chance the rule asks for
+        k_ = 0.085
+        gain = Rectangle(width=(U["price"] - U["cost_far"]) * k_, height=0.34, stroke_width=0, fill_color=GOOD, fill_opacity=0.9)
+        loss = Rectangle(width=(U["cost_far"] - U["clearance"]) * k_, height=0.34, stroke_width=0, fill_color=BAD, fill_opacity=0.9)
+        gain.next_to(left[1], RIGHT, buff=0.3)
+        loss.next_to(left[2], RIGHT, buff=0.3)
+        gain.grow = LEFT
+        loss.grow = LEFT
+        left.add(gain, loss)
+        W_ = 4.2
+        track = Rectangle(width=W_, height=0.3, stroke_color=GREY_B, stroke_width=1, fill_opacity=0).next_to(rl, DOWN, buff=0.3)
+        fill_ = Rectangle(width=W_ * U["ratio_far"], height=0.3, stroke_width=0, fill_color=PRICE, fill_opacity=0.85).align_to(track, LEFT).set_y(track.get_y())
+        fill_.grow = LEFT
+        tick = Line(track.get_corner(UL) + RIGHT * W_ * U["ratio_far"] + UP * 0.12, track.get_corner(DL) + RIGHT * W_ * U["ratio_far"] + DOWN * 0.12,
+                    stroke_color=WHITE, stroke_width=2)
+        rl2 = VGroup(track, fill_, tick, tx("chance the last shirt sells", 12, GREY_A).next_to(track, DOWN, buff=0.08))
         res = VGroup(tx(f"the best single early order: {q:.0f},000 shirts", 22, FAR, bold=True),
                      tx(f"{100 * C['p_short']:.1f}% chance of selling out; most seasons end with shirts in the sale", 17, GREY_A)
                      ).arrange(DOWN, buff=0.18).move_to([0, -1.9, 0])
@@ -86,7 +102,7 @@ class Run(VoiceoverScene):
              "buy in the morning. <bookmark mark='c'/> On this curve it means ordering "
              f"{q:.0f} thousand shirts, far more than the average, because a missed sale costs so much more than a "
              "shirt in the sale. You will rarely sell out; most seasons, you will have shirts to clear.",
-             base=[est], steps=[left, [ratio, rl], res])
+             base=[est], steps=[left, [ratio, rl, rl2], res])
 
     def three(self):
         U = R["run"]
