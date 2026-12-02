@@ -1111,6 +1111,39 @@ CALLS = [
          rule="The Home Depot's Form 10-K for fiscal 2026 (expected March 2027): true if it records no goodwill impairment "
               "charge for the year",
          due="2027-04", ours=True),
+    Call(64, "US Census Bureau", "2017",
+         "The 2017 National Population Projections, main series: 2,780,803 deaths in 2021, 2,811,336 in 2022, 2,843,763 "
+         "in 2023 and 2,878,325 in 2024, rising steadily as the population ages.",
+         "US Census Bureau, 2017 National Population Projections, projected deaths, main series (np2017_d3_mid.csv)",
+         outcome="The Bureau's own estimates (Vintages 2020 and 2024) counted 3,438,423 deaths in the year to June 2021, "
+                 "3,456,354 in 2022, 3,154,285 in 2023 and 3,086,925 in 2024: the projection was 19% too low in 2021 and "
+                 "still 7% too low in 2024; even in 2019, before the pandemic, it ran about 4% low: wrong"),
+    Call(64, "Industry, Built", "2026-12-02",
+         "The Census Bureau's Vintage 2027 estimates will count more than 3.1 million deaths in the United States in the "
+         "year to 30 June 2027. Probability: 60%.",
+         "This series, Part 64, chapter 10; reasoning: the Bureau's 2023 projection gives about 3.06 million for 2027 and "
+         "has run low (2.91 million projected for 2024 against 3.09 million estimated), and deaths grow with the "
+         "population's age; against: deaths fell from 3.46 million (2022) to 3.09 million (2024) as the pandemic faded",
+         rule="US Census Bureau, Vintage 2027 national population estimates, components of change (expected December "
+              "2027): deaths in the year to 30 June 2027; true if above 3,100,000",
+         due="2027-12", ours=True),
+    Call(64, "Industry, Built", "2026-12-02",
+         "Service Corporation International's comparable cremation rate for 2026 will be above 64.6%. Probability: 75%.",
+         "This series, Part 64, chapter 10; reasoning: the rate rose 0.5 points to 64.4% in 2025 and Carriage Services' "
+         "rose 0.9 points; against: the comparable set of homes changes each year, and a rise of 0.3 points or more is "
+         "needed",
+         rule="SCI's Form 10-K for 2026 (expected February 2027): the comparable cremation rate for 2026; true if above "
+              "64.6%",
+         due="2027-03", ours=True),
+    Call(64, "Industry, Built", "2026-12-02",
+         "The Federal Trade Commission will not publish an amended Funeral Rule (16 CFR Part 453) as a final rule in the "
+         "Federal Register during 2027. Probability: 85%.",
+         "This series, Part 64, chapter 10; reasoning: the advance notice came in November 2022 and the workshop in "
+         "September 2023, and by December 2026 no proposed rule had followed; a final rule needs a proposal and comments "
+         "first; against: a proposal could still come early in 2027",
+         rule="The Federal Register's documents of 2027 from the Federal Trade Commission: true if none is a final rule "
+              "amending 16 CFR Part 453",
+         due="2028-01", ours=True),
 ]
 
 

@@ -14,6 +14,7 @@ class Home(VoiceoverScene):
         self.year()
         self.against()
         self.leverage()
+        self.shift()
         self.fails()
         self.lesson_()
 
@@ -97,6 +98,26 @@ class Home(VoiceoverScene):
              "break-even is mostly profit, and every one lost to a rival comes straight out of it. That is why funeral "
              "homes fight for volume, and why a chain shares its vehicles and embalming across a city.",
              base=[ch.frame, tag, zero], steps=[VGroup(ch.lines["profit"], ch.labels["profit"]), mk, mk2])
+
+    def shift(self):
+        h = R["home"]["model"]
+        rows = [["cremation share", "revenue", "per funeral", "profit", "margin", "break-even"]]
+        for sh in (h.cremation, 0.75, 0.85):
+            y = W.home(replace(h, cremation=sh))
+            rows.append([f"{100 * sh:.0f}%", m(y["revenue"] / 1000, 2), f"${1000 * y['per_call']:,.0f}", m(y["profit"] / 1000, 2),
+                         f"{100 * y['margin']:.0f}%", f"{y['break_even']:.0f}"])
+        t = ctable(rows, col_x=[-6.0, -3.6, -1.4, 0.8, 2.9, 4.7], top=1.7, row_h=0.72, size=17,
+                   colors=[CREM, BURIAL, WHITE, LIVE, LIVE, DEAD])
+        y75, y85 = W.home(replace(h, cremation=0.75)), W.home(replace(h, cremation=0.85))
+        tag = estimate_tag("the Works' model funeral home, same funerals, same costs", size=12)
+        beat(self,
+             "<bookmark mark='a'/> Now run the same home with more cremations and nothing else changed. "
+             f"<bookmark mark='b'/> At {100 * h.cremation:.0f} per cent it keeps {R['home']['year']['profit'] / 1000:.2f} "
+             f"million. <bookmark mark='c'/> At 75 per cent, {y75['profit'] / 1000:.2f} million, and it needs "
+             f"{y75['break_even']:.0f} funerals to break even. At 85 per cent, {y85['profit'] / 1000:.2f} million. The "
+             "building, the vehicles and the staff cost the same whether the family chooses a viewing and a burial or a "
+             "simple cremation, so the shift falls almost wholly on profit.",
+             base=[tag, t[0]], steps=[VGroup(), t[1], VGroup(t[2], t[3])])
 
     def fails(self):
         lines = [("preneed: funerals sold years ahead, the money in trusts and insurance", NEW),

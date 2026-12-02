@@ -14,6 +14,7 @@ class Demand(VoiceoverScene):
         self.counted()
         self.pandemic()
         self.ahead()
+        self.revised()
         self.certain()
         self.lesson_()
 
@@ -68,6 +69,25 @@ class Demand(VoiceoverScene):
              "the ages at which most people die.",
              base=[ch.frame, src, ch.lines["estimates"], ch.labels["estimates"]],
              steps=[VGroup(ch.lines["projection (2023)"], ch.labels["projection (2023)"]), m30, m40])
+
+    def revised(self):
+        Dd = R["deaths"]
+        p17, p23 = Dd["p2017"], Dd["p2023"]
+        items = [(f"{y}: projected in 2017", p17[y] / 1e6, OLD, f"{p17[y] / 1e6:.2f}m") for y in (2030, 2040, 2050)]
+        items2 = [(f"{y}: projected in 2023", p23[y] / 1e6, NEW, f"{p23[y] / 1e6:.2f}m") for y in (2030, 2040, 2050)]
+        rows = hbars([x for pair in zip(items, items2) for x in pair], max_value=4.4, x0=0.6, top=2.0, row=0.62, length=4.6,
+                     size=16, bar_h=0.38)
+        hd = tx("Two projections, six years apart", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
+        src = source("US Census Bureau, 2017 and 2023 National Population Projections, main series", size=12)
+        up40 = 100 * (p23[2040] / p17[2040] - 1)
+        beat(self,
+             "<bookmark mark='a'/> Projections are revised, and the revisions are worth reading. The Bureau's 2017 "
+             f"projection had {p17[2030] / 1e6:.2f} million deaths in 2030 and {p17[2040] / 1e6:.2f} million in 2040. "
+             f"<bookmark mark='b'/> The 2023 projection raised both, to {p23[2030] / 1e6:.2f} and "
+             f"{p23[2040] / 1e6:.2f} million: about {up40:.0f} per cent more deaths in 2040 than it had expected six "
+             "years before. Both agree on the shape, a steady climb as the population ages, and differ on the level. A "
+             "report should show the range, not pick the forecast it likes.",
+             base=[hd, src, rows.axis], steps=[VGroup(*rows[0::2]), VGroup(*rows[1::2])])
 
     def certain(self):
         lines = [("for one person: impossible to forecast", OLD),

@@ -10,6 +10,7 @@ class Outro(VoiceoverScene):
         self.numbers()
         self.series()
         self.template()
+        self.next_()
         self.close()
 
     def recap(self):
@@ -74,6 +75,21 @@ class Outro(VoiceoverScene):
              "others. Start with the filings and the state's statistics, enter every figure with its source, build a "
              "model company and lay it beside the real ones, mark the gaps, and write down forecasts that can be scored.",
              base=[tag], steps=[c1, c2])
+
+    def next_(self):
+        C = R["called"]
+        lines = [("read the Register and the Filing Room as a reading list of primary sources", NEW),
+                 (f"watch the calls: {C['ours']} of ours, the first due in {C['first_due'][:4]}", LIVE),
+                 ("run the Works: every model company in the series is code you can change", CHECK),
+                 ("for the theory: Economics, Built; for the methods: Statistics, Built", OLD)]
+        lines_beat(self,
+                   "<bookmark mark='a'/> Where to go next. The Register and the Filing Room are a reading list: every "
+                   "figure in sixty-four parts, with the primary source it came from. <bookmark mark='b'/> The calls are "
+                   f"a scoreboard that starts filling in {C['first_due'][:4]}; some will be wrong, and the series will say "
+                   "so. <bookmark mark='c'/> The Works are code: every model company, from the smartphone to the funeral "
+                   "home, can be changed and run again. <bookmark mark='d'/> And for the theory behind the industries, "
+                   "and the methods behind the numbers, the sister series on economics and statistics.",
+                   lines, "this series' reading", title="Where to go next")
 
     def close(self):
         page = Rectangle(width=3.0, height=3.8, stroke_color="#9AA3B2", stroke_width=1.5, fill_color="#F4F6F8",

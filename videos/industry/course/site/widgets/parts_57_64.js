@@ -629,4 +629,64 @@
       note: "The film's cases: the seller's (1,700 offices a year growing 8%, 88% retention, the customer renewing and growing) earns about 16% at the $593m asked; the diligence base case (1,600 offices, 78%, the customer flat) about 5%; the downside (1,400 offices, 74%, the customer leaving) loses money and breaks the limit. The memo bids $400m with 5.0x of debt. Every input is an assumption of the Works, about an invented company.",
     });
   };
+
+  W.report = function (el) {
+    // The Works' report (explainer/industry/works/report.py), ported: Part 64's model funeral home, and the race between
+    // deaths and a rising share of cremations. Deaths grow evenly from the Census Bureau's estimate for 2024 (3.087m, the
+    // year to June) to its 2023 projection for 2040 (3.725m), about 1.2% a year, as in the film.
+    var D0 = 3.087, D40 = 3.725, DEATHS = [];
+    for (var i = 0; i <= 16; i++) DEATHS.push(D0 * Math.pow(D40 / D0, i / 16));
+    var STAFF = 6, WAGE = 62, MERCH = 0.22;
+    function home(calls, crem, pb, pc, fixed) {
+      var revenue = calls * ((1 - crem) * pb + crem * pc), merch = MERCH * revenue, labour = STAFF * WAGE;
+      var profit = revenue - merch - labour - fixed, perCall = revenue / calls;
+      return { revenue: revenue, perCall: perCall, profit: profit, margin: profit / revenue,
+               breakEven: (labour + fixed) / (perCall * (1 - MERCH)) };
+    }
+    QB.widget(el, {
+      title: "Run a funeral home, then run the race to 2040",
+      sub: "A model funeral home from Part 64: six staff at about $62k each with benefits, merchandise bought at 22% of revenue. Set how many funerals it handles, the share that are cremations, what a burial and a cremation bring in, and the cost of the building and vehicles. Then set how fast cremation rises and see whether the Census Bureau's projected deaths outrun it.",
+      panels: 2, height: 300, weights: [1, 1],
+      controls: [
+        { k: "calls", label: "Funerals a year", min: 100, max: 400, step: 5, value: 235, fmt: function (x) { return x.toFixed(0); } },
+        { k: "crem", label: "Share that are cremations", min: 0.4, max: 0.9, step: 0.01, value: 0.64, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "pb", label: "Revenue from a burial", min: 6.5, max: 11, step: 0.1, value: 9.0, fmt: function (x) { return "$" + x.toFixed(1) + "k"; } },
+        { k: "pc", label: "Revenue from a cremation", min: 2.5, max: 5, step: 0.1, value: 3.8, fmt: function (x) { return "$" + x.toFixed(1) + "k"; } },
+        { k: "fixed", label: "Building, vehicles, upkeep a year", min: 250, max: 450, step: 10, value: 330, fmt: function (x) { return "$" + x.toFixed(0) + "k"; } },
+        { k: "pace", label: "Cremation share's rise a year (the race)", min: 0, max: 2, step: 0.1, value: 0.5, fmt: function (x) { return "+" + x.toFixed(1) + " points"; } },
+      ],
+      draw: function (g, v, s) {
+        var xs = [], ys = [];
+        for (var c = 100; c <= 400; c += 10) { xs.push(c); ys.push(home(c, v.crem, v.pb, v.pc, v.fixed).profit / 1000); }
+        var h = home(v.calls, v.crem, v.pb, v.pc, v.fixed);
+        var a = g[0].axes({ x: [100, 400], y: [-0.6, 1.2], title: "Profit before head office, $m a year", xlabel: "funerals a year",
+                            yfmt: function (y) { return y.toFixed(1); }, xfmt: function (x) { return x.toFixed(0); } });
+        a.line(xs, ys, { color: "#7BD88F", width: 2.4 });
+        a.hline(0, { color: "#E8EAED" });
+        a.dots([v.calls], [h.profit / 1000], { color: "#F6C453", r: 5 });
+        if (h.breakEven >= 100 && h.breakEven <= 400) a.vline(h.breakEven, { color: "#E8554E" });
+        var yrs = [], dIdx = [], rIdx = [], p0 = home(v.calls, v.crem, v.pb, v.pc, v.fixed).perCall;
+        for (var k = 0; k < DEATHS.length; k++) {
+          var sh = Math.min(0.99, v.crem + v.pace * k / 100), p = (1 - sh) * v.pb + sh * v.pc;
+          yrs.push(2024 + k); dIdx.push(100 * DEATHS[k] / DEATHS[0]); rIdx.push(100 * DEATHS[k] * p / (DEATHS[0] * p0));
+        }
+        var b = g[1].axes({ x: [2024, 2040], y: [70, 140], title: "Index, 2024 = 100: deaths and the industry's revenue", xlabel: "year",
+                            yfmt: function (y) { return y.toFixed(0); }, xfmt: function (x) { return x.toFixed(0); } });
+        b.line(yrs, dIdx, { color: "#9AA3B2", width: 2.0 });
+        b.line(yrs, rIdx, { color: rIdx[rIdx.length - 1] >= 100 ? "#F6C453" : "#E8554E", width: 2.4 });
+        b.hline(100, { color: "#E8EAED" });
+        b.legend([["deaths (Census estimate to 2023 projection)", "#9AA3B2"], ["revenue at today's prices", "#F6C453"]], { pos: "tl" });
+        s.h = h; s.end = rIdx[rIdx.length - 1]; s.dEnd = dIdx[dIdx.length - 1];
+        s.cagr = 100 * (Math.pow(s.end / 100, 1 / 16) - 1);
+      },
+      readout: function (v, s) {
+        var h = s.h;
+        return [["revenue; per funeral", "$" + (h.revenue / 1000).toFixed(2) + "m; $" + (1000 * h.perCall).toFixed(0)],
+                ["profit before head office (margin)", (h.profit < 0 ? "-$" : "$") + Math.abs(h.profit / 1000).toFixed(2) + "m (" + (100 * h.margin).toFixed(0) + "%)"],
+                ["break-even", h.breakEven.toFixed(0) + " funerals a year"],
+                ["2040: deaths; revenue at today's prices", s.dEnd.toFixed(0) + "; " + s.end.toFixed(0) + " (" + (s.cagr >= 0 ? "+" : "") + s.cagr.toFixed(1) + "% a year)"]];
+      },
+      note: "The film's model: 234 funerals, 64.4% cremations (SCI's 2025 rates), $9.0k a burial and $3.8k a cremation, $330k of fixed costs: revenue $1.32m, 25% kept before head office, break-even at 159 funerals; each point of cremation share takes about $52 a funeral. Deaths grow from the Census Bureau's 2024 estimate to its 2023 projection for 2040; prices, staff and costs are this series' assumptions.",
+    });
+  };
 })();

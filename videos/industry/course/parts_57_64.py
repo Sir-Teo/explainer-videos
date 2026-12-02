@@ -314,4 +314,53 @@ PARTS = [
               ("The Works' diligence", "explainer/industry/works/diligence.py"),
               ("Health offices by industry and size, and dentists' revenue", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=64, level="U", widget="report", prereq=(2, 7, 62),
+        question="Can you take apart an industry the series never covered, starting from nothing?",
+        story="The last part runs the series' whole method, from a blank page, on an industry it had left out: death care, "
+              "the funeral homes and cemeteries through which nearly every one of America's 3.1 million deaths a year "
+              "passes. The sweep finds three listed companies (SCI, the largest, with 1,485 funeral homes and 500 "
+              "cemeteries; Carriage Services; Matthews International, which makes caskets and urns) and the state's "
+              "statistics: the Census Bureau's deaths and projections, its revenue survey and business counts, the BLS's "
+              "funeral prices and jobs, and the FTC's Funeral Rule; it records what it could not get. Demand is deaths: "
+              "2.51 million in 2011, 3.44 million in the pandemic year to mid-2021, 3.09 million in 2024, and a projected "
+              "3.7 million by 2040. Revenue is $22.6bn (2022), but per death, at constant funeral prices, it fell 15% from "
+              "2012 to 2019, while funeral prices rose 3.7% a year against 2.8% for all items since 1987. A model funeral "
+              "home of 234 funerals a year takes $1.32m, keeps 25% before head office (SCI's funeral homes 21%), has 71% "
+              "of its costs fixed and breaks even at 159 funerals; each point of cremation share takes $52 a funeral. "
+              "Forty-six per cent of funeral firms have fewer than five staff, nine large firms take 21% of receipts, and "
+              "SCI handles about 11% of deaths at an 11% return on capital. Deaths, not recessions, make the cycle. The "
+              "Board's ten rows are filled but one, value added, marked and bounded; the Census Bureau's 2017 projection "
+              "of deaths was 19% low in 2021; and the series leaves three calls on deaths, cremation and the Funeral Rule.",
+        handoff="This is the last part: the checklist, the Board, the Register and the calls stay in the repository, and the "
+                "method is yours to run on the next industry nobody has explained to you.",
+        outside="Every earlier part, above all Part 2's map of the economy, Part 7's market sizing and Part 62's analyst; "
+                "Economics, Built on industrial organization; Statistics, Built on demography's projections and their "
+                "errors.",
+        objectives={
+            "U": ["Describe how death care works: the process, the segments, preneed, and who owns the funeral homes.",
+                  "Explain why the industry's volume is predictable and its revenue per death is not.",
+                  "Explain how a report marks what it could not find instead of guessing."],
+            "M": ["Divide an industry's revenue by its customers at constant prices from the Census Bureau's survey, its "
+                  "deaths and the CPI.",
+                  "Build a model funeral home, find its break-even and the effect of a point of cremation share, and lay "
+                  "it beside the largest operator's filing.",
+                  "Fill the Board's ten rows from primary sources and bound the one that is missing."],
+            "D": ["Write a report on an industry the series never covered, with the checklist, the Board, a model company "
+                  "and three scored forecasts."],
+            "I": ["Read the Census Bureau's population estimates and projections, its Services Annual Survey and its "
+                  "Statistics of US Businesses.",
+                  "Read a death-care operator's Form 10-K and the FTC's Funeral Rule."],
+        },
+        results=[
+            ("Revenue per death, at constant prices", r"r_t = \frac{R_t / P_t}{D_t}\,P_{2022}"),
+            ("The mix", r"\frac{\partial\,\bar p}{\partial s} = -(p_b - p_c)"),
+            ("Break-even", r"Q^{*} = \frac{W + F}{\bar p\,(1-m)}"),
+            ("The race", r"g_R \approx g_D - \Delta s\,\frac{p_b - p_c}{\bar p}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 64", "explainer/industry/data/rows_p64.py"),
+              ("The Works' report", "explainer/industry/works/report.py"),
+              ("Deaths, death care's revenue, firms, prices and jobs", "explainer/industry/data/SOURCES.md")),
+    ),
 ]
