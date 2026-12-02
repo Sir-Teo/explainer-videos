@@ -127,11 +127,14 @@ def _mobs(step) -> list:
 def _backdrops(mobs) -> list:
     """Panels, tracks and stripes the builders hang on what they return: ``.backdrop`` is a function that draws one
     from the mobject's geometry as it stands when the beat starts (so a chart or table moved after it was built keeps
-    its backdrop underneath it).  Looked for two levels down."""
+    its backdrop underneath it).  Looked for two levels down; a table cell leads to its row's."""
     out, seen = [], set()
     for m in mobs:
         for x in [m] + list(getattr(m, "submobjects", [])) + [y for z in getattr(m, "submobjects", []) for y in
                                                              getattr(z, "submobjects", [])]:
+            r = getattr(x, "row_of", None)
+            if r is not None and callable(getattr(r, "backdrop", None)):
+                x = r
             b = getattr(x, "backdrop", None)
             if callable(b) and id(x) not in seen:
                 seen.add(id(x))
@@ -789,6 +792,7 @@ def table(rows, col_x, top: float = 2.0, row_h: float = 0.55, size: float = 16, 
         for j, (cell, x) in enumerate(zip(r, col_x)):
             col = (colors[i][j] if colors and colors[i] and colors[i][j] else (GREY_A if i == 0 else WHITE))
             t = tx(str(cell), size, col, bold=(i == 0 and bold_first))
+            t.row_of = g  # a beat that reveals a table column by column still finds each row's stripe and bars
             g.add(t.move_to([x, top - row_h * i, 0], aligned_edge=LEFT))
         out.add(g)
     if len(out) >= 3:
