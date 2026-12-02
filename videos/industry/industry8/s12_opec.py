@@ -117,12 +117,30 @@ class Opec(VoiceoverScene):
                    tx("from May: OPEC's output falls 6.0m b/d in a month", 17, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06),
             VGroup(tx("2026", 22, OPEC, bold=True), tx("war shuts in the Gulf's oil:", 17, WHITE),
                    tx(f"OPEC's liquids fall from {get('eia.steo.opec.2025'):.1f}m to {get('eia.steo.opec.2026'):.1f}m b/d (EIA)", 17, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06))
-        events.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0.8, -0.3, 0])
+        events.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([-3.2, -0.3, 0])
+        if events.width > 6.2:
+            events.scale_to_fit_width(6.2).move_to([-3.2, -0.3, 0])
+        # beside it, the price those decisions moved: WTI by month since 2013, each event marked as it is told
+        L = R["long"]
+        pts = {int(m[:4]) + (int(m[5:7]) - 0.5) / 12: v for m, v in zip(L["months"], L["nominal"]) if v is not None and m >= "2013-01"}
+        ax = Axes(x_range=[2013, 2027, 1], y_range=[0, 125, 25], x_length=5.4, y_length=3.6, tips=False,
+                  axis_config=dict(color=GREY_B, include_ticks=False)).move_to([3.55, -0.2, 0])
+        xs = sorted(pts)
+        price = VMobject(stroke_color=CRUDE, stroke_width=3).set_points_as_corners([ax.c2p(x, pts[x]) for x in xs])
+        ylab = VGroup(*[tx(f"${v}", 12, GREY_B).next_to(ax.c2p(2013, v), LEFT, buff=0.08) for v in (25, 50, 75, 100)])
+        xlab = VGroup(*[tx(str(y), 12, GREY_B).next_to(ax.c2p(y, 0), DOWN, buff=0.1) for y in (2014, 2016, 2020, 2026)])
+        head2 = tx("WTI crude, dollars a barrel, by month", 14, GREY_A).next_to(ax, UP, buff=0.12).align_to(ax, LEFT)
+
+        def at(t):
+            x = min(xs, key=lambda u: abs(u - t))
+            return VGroup(DashedLine(ax.c2p(x, 0), ax.c2p(x, pts[x]), stroke_color=OPEC, stroke_width=1.5, dash_length=0.06),
+                          Dot(ax.c2p(x, pts[x]), radius=0.07, color=OPEC))
+        marks = [at(t) for t in (2014.9, 2016.95, 2020.3, 2026.25)]
         line = Line(events.get_corner(UL) + LEFT * 0.4 + UP * 0.1, events.get_corner(DL) + LEFT * 0.4, stroke_color=OPEC,
                     stroke_width=3)
         dots = VGroup(*[Dot([line.get_x(), e.get_top()[1] - 0.15, 0], radius=0.08, color=OPEC) for e in events])
         src = source("EIA, International Energy Statistics; EIA, Today in Energy (September 2020); EIA, Short-Term Energy "
-                     "Outlook (November 2026)", size=13)
+                     "Outlook (November 2026); WTI (EIA via FRED)", size=13)
         with self.voiceover(
             "The same dilemma returned. <bookmark mark='a'/> When shale oil flooded the market after 2014, Saudi "
             "Arabia did not cut. It produced more, and the price halved. <bookmark mark='b'/> In 2016 OPEC began "
@@ -132,8 +150,10 @@ class Opec(VoiceoverScene):
             "single month. <bookmark mark='d'/> And in 2026 it was not a decision but a war that took OPEC's oil off "
             "the market. A cartel can choose to hold back. It cannot choose what happens to the strait."
         ) as vo:
-            self.play(FadeIn(src), Create(line))
+            self.play(FadeIn(src), Create(line), Create(ax), FadeIn(ylab), FadeIn(xlab), FadeIn(head2))
+            self.play(Create(price), run_time=1.6)
             for k, m in enumerate("abcd"):
                 vo.wait_until(m)
-                self.play(FadeIn(dots[k], scale=2), FadeIn(events[k], shift=RIGHT * 0.15))
+                self.play(FadeIn(dots[k], scale=2), FadeIn(events[k], shift=RIGHT * 0.15), Create(marks[k][0]),
+                          FadeIn(marks[k][1], scale=2))
         self.clear_scene()
