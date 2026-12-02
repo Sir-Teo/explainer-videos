@@ -4416,3 +4416,51 @@ def satellite(w: float = 1.6, body: str = "#C9D3E0", panel: str = "#1F78C8") -> 
     g = VGroup(wings, core, foil, lens)
     g.lens = lens
     return g
+
+
+def folder(w: float = 1.2, color: str = "#F6C453", label: str = "") -> VGroup:
+    """A document folder with a tab and, optionally, a label on its face (``g.label``)."""
+    h = 0.72 * w
+    tab = Polygon([-0.5 * w, 0.5 * h, 0], [-0.12 * w, 0.5 * h, 0], [-0.04 * w, 0.4 * h, 0], [-0.5 * w, 0.4 * h, 0],
+                  stroke_width=0, fill_color=interpolate_color(ManimColor(color), ManimColor("#000000"), 0.25), fill_opacity=1)
+    back = Rectangle(width=w, height=0.9 * h, stroke_width=0, fill_color=interpolate_color(ManimColor(color), ManimColor("#000000"), 0.25),
+                     fill_opacity=1).move_to([0, -0.05 * h, 0])
+    paper = Rectangle(width=0.86 * w, height=0.8 * h, stroke_width=0, fill_color="#E8EAED", fill_opacity=1).move_to([0, 0.0, 0])
+    front = Polygon([-0.5 * w, 0.28 * h, 0], [0.5 * w, 0.28 * h, 0], [0.5 * w, -0.5 * h, 0], [-0.5 * w, -0.5 * h, 0],
+                    stroke_width=0, fill_color=color, fill_opacity=1)
+    g = VGroup(tab, back, paper, front)
+    g.label = VGroup()
+    if label:
+        t = tx(label, max(10, int(20 * w)), "#10141C", bold=True)
+        if t.width > 0.85 * w:
+            t.scale_to_fit_width(0.85 * w)
+        t.move_to([0, -0.12 * h, 0])
+        g.label = t
+        g.add(t)
+    return g
+
+
+def slide(w: float = 2.4, title: str = "", bars=(1, 1.3, 1.7, 2.2, 2.9), color: str = "#7BD88F") -> VGroup:
+    """A presentation slide with a title bar and a chart whose bars rise to the right (``g.bars``, ``g.title``)."""
+    h = 0.62 * w
+    page = Rectangle(width=w, height=h, stroke_color="#9AA3B2", stroke_width=1.2, fill_color="#F4F6F8", fill_opacity=1)
+    bar = Rectangle(width=w, height=0.16 * h, stroke_width=0, fill_color="#1F3A5F", fill_opacity=1).move_to([0, 0.42 * h, 0])
+    bs = VGroup()
+    top = max(bars)
+    n = len(bars)
+    for i, v in enumerate(bars):
+        bh = 0.55 * h * v / top
+        bs.add(Rectangle(width=0.6 * w / n, height=bh, stroke_width=0, fill_color=color, fill_opacity=1).move_to(
+            [-0.36 * w + 0.72 * w * (i + 0.5) / n, -0.38 * h + bh / 2, 0]))
+    arrow = Arrow([-0.3 * w, -0.1 * h, 0], [0.38 * w, 0.24 * h, 0], buff=0, color="#E8554E", stroke_width=3,
+                  max_tip_length_to_length_ratio=0.12)
+    g = VGroup(page, bar, bs, arrow)
+    g.bars, g.title = bs, VGroup()
+    if title:
+        t = tx(title, max(10, int(9 * w)), "#FFFFFF", bold=True)
+        if t.width > 0.9 * w:
+            t.scale_to_fit_width(0.9 * w)
+        t.move_to(bar)
+        g.title = t
+        g.add(t)
+    return g

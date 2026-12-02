@@ -1,0 +1,29 @@
+# source: https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_6digitnaics_2022.txt (Statistics of US Businesses, 2022: United States, 6-digit NAICS, by enterprise employment size; payroll and receipts in $1,000)
+# retrieved: 2026-12-02
+naics,industry,size,firms,establishments,employment,payroll_k,receipts_k
+62,Health Care and Social Assistance,01: Total,693801,976418,21171232,1279490192,3328957116
+621,Ambulatory Health Care Services,01: Total,504777,678288,8401579,574519372,1411677957
+6211,Offices of Physicians,01: Total,145305,210756,2643587,268511283,641734008
+621111,Offices of Physicians (except Mental Health Specialists),01: Total,132899,197739,2582111,263986588,630858846
+621112,"Offices of Physicians, Mental Health Specialists",01: Total,12537,13017,61476,4524695,10875162
+6212,Offices of Dentists,01: Total,120488,136140,1031957,59579310,160195607
+621210,Offices of Dentists,01: Total,120488,136140,1031957,59579310,160195607
+621210,Offices of Dentists,02: <5,45904,46033,90058,5799243,19384992
+621210,Offices of Dentists,03: 5-9,42843,43172,291877,14879955,41008876
+621210,Offices of Dentists,04: 10-19,24748,26272,319048,17253155,45325354
+621210,Offices of Dentists,05: <20,113495,115477,700983,37932353,105719222
+621210,Offices of Dentists,06: 20-99,6486,10344,200052,12119284,30887419
+621210,Offices of Dentists,07: 100-499,369,2420,46904,3071570,7464605
+621210,Offices of Dentists,08: <500,120350,128241,947939,53123207,144071246
+621210,Offices of Dentists,09: 500+,138,7899,84018,6456103,16124361
+6213,Offices of Other Health Practitioners,01: Total,165423,195948,1144075,52921010,127984017
+621310,Offices of Chiropractors,01: Total,39298,40179,149574,5847513,16455783
+621320,Offices of Optometrists,01: Total,18708,22781,148762,6922408,20706354
+621330,Offices of Mental Health Practitioners (except Physicians),01: Total,38819,40885,218860,9479843,20889493
+621340,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",01: Total,31687,50883,464527,21868981,45314241
+621391,Offices of Podiatrists,01: Total,6639,7562,36787,1965166,5518101
+621399,Offices of All Other Miscellaneous Health Practitioners,01: Total,30454,33658,125565,6837099,19100045
+6214,Outpatient Care Centers,01: Total,28324,59802,1302312,92607241,226639882
+6215,Medical and Diagnostic Laboratories,01: Total,9025,19810,340619,24192375,77297015
+6216,Home Health Care Services,01: Total,28198,39117,1567910,56107073,113350417
+6219,Other Ambulatory Health Care Services,01: Total,11317,16715,371119,20601080,64477011

@@ -3107,6 +3107,45 @@ WB_REGIMES = {"FS.AST.PRVT.GD.ZS": "domestic credit to the private sector (% of 
               "NY.GDP.PCAP.PP.KD": "GDP per person, PPP (constant 2021 international $)",
               "NE.EXP.GNFS.ZS": "exports of goods and services (% of GDP)"}
 
+
+SUSB_HEALTH = ("62", "621", "6211", "621111", "621112", "6212", "621210", "6213", "621310", "621320", "621330", "621340",
+               "621391", "621399", "6214", "6215", "6216", "6219")
+
+
+def census_dental():
+    """Firms, establishments, employment, payroll and receipts of America's health offices in 2022, by industry, and of
+    offices of dentists by enterprise size (Statistics of US Businesses, national, 6-digit NAICS; payroll and receipts
+    in $1,000)."""
+    out = []
+    for line in _get(SUSB + "us_state_6digitnaics_2022.txt").decode("latin-1").splitlines()[1:]:
+        r = next(csv.reader([line]))
+        if len(r) < 14 or r[0] != "00" or r[1] not in SUSB_HEALTH:
+            continue
+        if r[2] != "01" and r[1] != "621210":
+            continue
+
+        def num(x):
+            try:
+                return int(x)
+            except ValueError:
+                return None
+        out.append([r[1], r[12], r[13], num(r[3]), num(r[4]), num(r[5]), num(r[7]), num(r[9])])
+    return _write("census_dental", ["naics", "industry", "size", "firms", "establishments", "employment", "payroll_k",
+                                    "receipts_k"], out,
+                  [SUSB + "us_state_6digitnaics_2022.txt (Statistics of US Businesses, 2022: United States, 6-digit "
+                          "NAICS, by enterprise employment size; payroll and receipts in $1,000)"])
+
+
+FRED_DILIGENCE = {"REVEF6212ALLEST": "Total revenue, offices of dentists, all establishments (millions of dollars, annual, "
+                                     "Census Services Annual Survey)",
+                  "REVEF621ALLEST": "Total revenue, ambulatory health care services, all establishments (millions of "
+                                    "dollars, annual)"}
+
+
+def fred_diligence():
+    return _fred_write("fred_diligence", FRED_DILIGENCE)
+
+
 ANALYST_COMPANIES = [(354950, "HD"), (60667, "LOW")]
 ANALYST_ITEMS = {"revenue": SEC_ITEMS["revenue"], "gross_profit": ["GrossProfit"], "operating_income": ["OperatingIncomeLoss"],
                  "net_income": ["NetIncomeLoss"]}
@@ -4703,7 +4742,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"census_dental": census_dental, "fred_diligence": fred_diligence, "sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
