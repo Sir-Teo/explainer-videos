@@ -88,4 +88,48 @@ PARTS = [
               ("The Works' group", "explainer/industry/works/group.py"),
               ("The SEC segment and company-facts extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=59, level="U", widget="shakeout", prereq=(4, 7, 47),
+        question="How does a new industry begin, and why do most of its first companies die?",
+        story="The part opens on launch: in 2025 thirty-seven organizations tried to reach orbit and made 329 attempts, "
+              "and one of them, SpaceX, made 52% of the launches and carried 84% of the mass, where in 2015 it made 7 of 87. "
+              "The viewer picks five of twenty entrants to a new industry in the Works: the five that survive fifty years "
+              "all entered early, none started cheapest, and the cheapest latecomer leaves in year 34; moved to year 2 it "
+              "would have taken 93% of the market. Run as a whole industry the Works rises to 50 producers in year 15 and "
+              "shakes out to 6, the top four with 92% of output, as Klepper and Simons found for American tyres; early "
+              "entrants survive about eight times as often as those of years ten to fourteen. Klepper's scale in process "
+              "improvement, the dominant design, first movers' head starts shrinking from 33 years to 3.4 (Agarwal and "
+              "Gort), spin-offs and clusters in Detroit, Akron and Silicon Valley, half of new American firms gone in five "
+              "years (the Business Dynamics Statistics), launch's cost per kilogram from $65,400 on the Shuttle to $2,600 "
+              "on Falcon 9, seven listed newborns losing about $12bn from operations on $2.2bn of revenue, robotaxi fleets "
+              "and a robotaxi mile costed at $1.17 against $1.65 driven, and a new medicine category worth $36.5bn to Eli "
+              "Lilly in 2025. Called it? scores Rocket Lab's and Joby's own dates, both missed; the series gives 65% that "
+              "SpaceX carries more than 75% of the world's payload mass in 2027.",
+        handoff="Part 60, decline, follows the other end of the curve: how an industry shrinks, who exits first, and "
+                "why the last producers can be the most profitable.",
+        outside="Part 4's cost curve, Part 7's S-curves and Part 47's venture capital; Economics, Built's parts on "
+                "industrial organization and innovation; Statistics, Built on survival analysis.",
+        objectives={
+            "U": ["Describe the stages of an industry's life cycle and the shakeout, with the evidence for them.",
+                  "Explain why early and large producers get cheaper fastest when process improvement pays per unit.",
+                  "Explain why most of a newborn industry's money comes from investors rather than customers."],
+            "M": ["Run an industry with entry, learning and exit, and measure survival by entry cohort.",
+                  "Compute five-year survival of new firms from counts of firms by age.",
+                  "Cost a robotaxi's paid mile from the vehicle, remote help, insurance, energy, upkeep and depot."],
+            "D": ["Score companies' own dates for new products against their later filings, and make a dated, "
+                  "scorable forecast."],
+            "I": ["Read a launch catalogue (GCAT) for attempts, successes and payload by organization.",
+                  "Read the Business Dynamics Statistics by firm age, and a newborn's accounts in its Forms 10-K and 20-F."],
+        },
+        results=[
+            ("Demand", r"Q_t = A_t\,p^{-\varepsilon},\quad A_t = \frac{A_{\max}}{1 + e^{-(t - t_m)/\tau}}"),
+            ("Process improvement", r"c_{t+1} = \underline{c} + (c_t - \underline{c})\,e^{-\ell \ln(1 + q_t)}"),
+            ("Entry", r"\text{enter if } p_t > (1 + m)\,c \ \text{ and } \ q_0 \ge \tfrac12\,s_t \textstyle\sum q"),
+            ("A robotaxi mile", r"\frac{\text{vehicle}}{\text{life miles}} + \frac{\text{wage}}{\text{cars per helper} \times \text{paid mph}} + \text{running costs}"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 59", "explainer/industry/data/rows_p59.py"),
+              ("The Works' life cycle", "explainer/industry/works/lifecycle.py"),
+              ("The GCAT, Business Dynamics Statistics and SEC extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]

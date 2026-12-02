@@ -1015,6 +1015,25 @@ CALLS = [
          rule="Meta Platforms, Form 10-K for 2027, segment information: Reality Labs' income (loss) from operations for 2027 "
               "and for 2026 as reported in that filing; true if the 2027 loss is smaller",
          due="2028-02", ours=True),
+    Call(59, "Rocket Lab", "2026-02-26",
+         "Of its new medium rocket: 'Neutron's first launch is now targeted for Q4 2026.'",
+         "Rocket Lab, Form 10-K for 2025, filed 26 February 2026",
+         outcome="Rocket Lab's Form 10-Q for the third quarter of 2026 (9 November 2026): 'we now expect Neutron's inaugural "
+                 "launch to occur in 2027': wrong on the date, within nine months (the rocket was announced in 2021)"),
+    Call(59, "Joby Aviation", "2024-02-27",
+         "'targeting commercial passenger operations in 2025'",
+         "Joby Aviation, Form 10-K for 2023, filed 27 February 2024",
+         outcome="The 10-K for 2024 moved it to '2025 or 2026', and the Form 10-Q for the third quarter of 2026 (5 November "
+                 "2026) was still 'targeting carrying our first passengers in 2026': wrong on the date"),
+    Call(59, "Industry, Built", "2026-12-02",
+         "In 2027 SpaceX will carry more than 75% of the payload mass put into orbit worldwide (GCAT: 2024 86%, 2025 84%, "
+         "2026 to 30 November 79%). Probability: 65%.",
+         "This series, Part 59, chapter 10; reasoning: reusable rockets and its own Starlink satellites keep its costs low "
+         "and its demand high, and rivals' new rockets keep slipping; against: its share has fallen two years running, "
+         "and one long grounding would cut it sharply",
+         rule="J. McDowell's GCAT launch list (launch.tsv), launches dated 2027 coded OS, OF, DS or DF: SpaceX's (agency "
+              "SPX) share of the summed OrbPay mass; true if above 75%",
+         due="2028-02", ours=True),
 ]
 
 

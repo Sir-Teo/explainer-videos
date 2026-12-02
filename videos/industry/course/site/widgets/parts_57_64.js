@@ -198,4 +198,92 @@
       note: "As in the film, with a 5-point premium and a $0.2bn head office: standing alone creates about $39bn, picking winners $51bn, spending everything $46bn and sharing by size almost nothing. Set the premium to zero and the group adds nothing; blur the head office's view and picking winners falls below standing alone (the widget's random draws differ from the film's). Every input is an assumption of the Works.",
     });
   };
+  W.shakeout = function (el) {
+    // The Works' life cycle (explainer/industry/works/lifecycle.py), ported: demand on an S-curve, would-be entrants each
+    // year, process improvement that pays more to bigger producers, exit after three years below cost or below the share
+    // needed to keep dealers.
+    var M = { years: 60, amax: 100, eps: 1.5, tmid: 18, tau: 5, c0: 1, sigma: 0.25, margin: 0.10, q0: 0.4, growth: 0.5,
+              exitLoss: 0.10, exitYears: 3, floor: 0.3 };
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function demand(t) { return M.amax / (1 + Math.exp(-(t - M.tmid) / M.tau)); }
+    function price(t, total) { return total <= 0 ? 5 * M.c0 : Math.min(5 * M.c0, Math.pow(demand(t) / total, 1 / M.eps)); }
+    function threshold(t, minShare) { return minShare * Math.min(1, Math.max(0, (t - M.tmid + 2 * M.tau) / (4 * M.tau))); }
+    function industry(v, seed) {
+      var rand = rng(seed), gauss = function () { var u1 = Math.max(rand(), 1e-12), u2 = rand(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); };
+      var firms = [], n = [], ent = [], ex = [], ps = [], top = [];
+      for (var t = 0; t < M.years; t++) {
+        var live = firms.filter(function (f) { return f.alive; }), tot = live.reduce(function (a, f) { return a + f.q; }, 0);
+        var pNow = price(t, tot), best = M.c0 * Math.pow(1 - v.spill, t), add = 0;
+        for (var k = 0; k < v.pool; k++) {
+          var c = best * Math.exp(M.sigma * gauss());
+          if (pNow > c * (1 + M.margin) && M.q0 >= 0.5 * threshold(t, v.minShare) * tot) {
+            firms.push({ c: c, q: M.q0, alive: true, entry: t, exit: null, bad: 0 }); add++;
+          }
+        }
+        live = firms.filter(function (f) { return f.alive; });
+        var before = live.length, total = live.reduce(function (a, f) { return a + f.q; }, 0), p = price(t, total), lo = M.floor * M.c0;
+        live.forEach(function (f) {
+          var m = (p - f.c) / p;
+          f.q *= Math.max(0.3, 1 + M.growth * Math.max(-0.5, Math.min(0.5, m)));
+          f.c = lo + (f.c - lo) * Math.exp(-v.learn * Math.log(1 + f.q));
+          var losing = p < f.c * (1 - M.exitLoss) || f.q < threshold(t, v.minShare) * total;
+          f.bad = losing ? f.bad + 1 : 0;
+          if (f.bad >= M.exitYears) { f.alive = false; f.exit = t; }
+        });
+        var after = firms.filter(function (f) { return f.alive; });
+        n.push(after.length); ent.push(add); ex.push(before - after.length); ps.push(p);
+        var qs = after.map(function (f) { return f.q; }).sort(function (a, b) { return b - a; });
+        var sq = qs.reduce(function (a, b) { return a + b; }, 0);
+        top.push(sq > 0 ? qs.slice(0, 4).reduce(function (a, b) { return a + b; }, 0) / sq : 0);
+      }
+      var peak = 0; n.forEach(function (x, i) { if (x > n[peak]) peak = i; });
+      return { n: n, ent: ent, ex: ex, price: ps, top: top, peak: n[peak], peakYear: peak, firms: firms };
+    }
+    QB.widget(el, {
+      title: "Run a new industry: the rush and the shakeout",
+      sub: "Each year some would-be producers look at the market and enter if they can make the product cheaply enough. Producers grow when the price beats their cost, and get cheaper faster the more they make. Change how much making more pays, how many try, how fast know-how spreads to newcomers, and the share a producer needs to keep dealers.",
+      panels: 2, height: 300, weights: [1.3, 1],
+      controls: [
+        { k: "learn", label: "Process improvement per unit of log output", min: 0, max: 0.06, step: 0.005, value: 0.03, fmt: function (x) { return x.toFixed(3); } },
+        { k: "pool", label: "Would-be entrants each year", min: 2, max: 16, step: 1, value: 8, fmt: function (x) { return x.toFixed(0); } },
+        { k: "spill", label: "Yearly fall in a newcomer's best cost (know-how spreading)", min: 0, max: 0.04, step: 0.005, value: 0.01, fmt: function (x) { return (100 * x).toFixed(1) + "%"; } },
+        { k: "minShare", label: "Share needed to keep dealers, once the market matures", min: 0, max: 0.08, step: 0.01, value: 0.04, fmt: function (x) { return (100 * x).toFixed(0) + "%"; } },
+        { k: "seed", label: "Random draw", min: 1, max: 20, step: 1, value: 1, fmt: function (x) { return "draw " + x.toFixed(0); } },
+      ],
+      draw: function (g, v, s) {
+        var r = industry(v, Math.round(v.seed)), ts = r.n.map(function (_, i) { return i; });
+        var hi = Math.max(20, Math.max.apply(null, r.n) * 1.15);
+        var a = g[0].axes({ x: [0, M.years - 1], y: [0, hi], title: "Producers, entries and exits a year", xlabel: "year",
+                            yfmt: function (y) { return y.toFixed(0); } });
+        a.line(ts, r.n, { color: "#F6C453", width: 2.4 });
+        a.line(ts, r.ent, { color: "#7BD88F", width: 1.6 });
+        a.line(ts, r.ex, { color: "#E8554E", width: 1.6 });
+        a.legend([["producers", "#F6C453"], ["entering", "#7BD88F"], ["leaving", "#E8554E"]], { pos: "tr" });
+        var tot = [0, 0, 0, 0], alive = [0, 0, 0, 0], runs = [];
+        for (var k = 1; k <= 20; k++) {
+          var rr = k === Math.round(v.seed) ? r : industry(v, k);
+          runs.push(rr);
+          rr.firms.forEach(function (f) { if (f.entry < 20) { tot[Math.floor(f.entry / 5)]++; if (f.alive) alive[Math.floor(f.entry / 5)]++; } });
+        }
+        var rate = tot.map(function (x, i) { return x ? 100 * alive[i] / x : 0; });
+        var b = g[1].axes({ x: [0.3, 4.7], y: [0, Math.max(20, Math.max.apply(null, rate) * 1.2)],
+                            title: "Still producing at year 60, by entry years (20 draws)",
+                            xfmt: function (x) { var i = Math.round(x) - 1; return Math.abs(x - Math.round(x)) < 0.01 && i >= 0 && i < 4 ? (5 * i) + "-" + (5 * i + 4) : ""; },
+                            yfmt: function (y) { return y.toFixed(0) + "%"; } });
+        b.bars([1, 2, 3, 4], rate, 0.6, { color: function (i) { return rate[i] >= 5 ? "#7BD88F" : "#E8554E"; } });
+        s.r = r; s.rate = rate;
+        s.avgPeak = runs.reduce(function (p, q) { return p + q.peak; }, 0) / runs.length;
+        s.avgLeft = runs.reduce(function (p, q) { return p + q.n[M.years - 1]; }, 0) / runs.length;
+      },
+      readout: function (v, s) {
+        var r = s.r, last = M.years - 1;
+        return [["this draw: peak producers", r.peak + " in year " + r.peakYear],
+                ["left at year 60; the four largest's share", r.n[last] + "; " + (100 * r.top[last]).toFixed(0) + "%"],
+                ["price at year 60 (1 = a first entrant's cost)", r.price[last].toFixed(2)],
+                ["20 draws: average peak / average left", s.avgPeak.toFixed(0) + " / " + s.avgLeft.toFixed(1)]];
+      },
+      note: "With the film's settings the Works' industry rises to about fifty producers in its mid-teens and shakes out to a handful, and entrants of the first five years survive several times as often as later ones (this widget's random draws differ from the film's). Set process improvement to zero and entering early stops paying; raise the know-how that spreads to newcomers and late entrants do better; set the dealer share to zero and the shakeout comes later and from the price alone. Every input is an assumption of the Works.",
+    });
+  };
 })();
