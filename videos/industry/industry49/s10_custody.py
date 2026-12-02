@@ -47,16 +47,18 @@ class Custody(VoiceoverScene):
     def fee(self):
         Cu = R["custody"]
         eq = VGroup(tx(f"{bn(Cu['stt_fees'], 2)} of servicing fees", 24, STOCK, bold=True), tx("/", 24, GREY_B),
-                    tx(f"{tn(Cu['stt'], 1)} held", 24, CUSTODY, bold=True)).arrange(RIGHT, buff=0.3).move_to([0, 0.9, 0])
-        res = tx(f"= about {Cu['bps'] / 100:.3f}% a year: ${Cu['per_million']:.0f} on every $1 million", 26, IN, bold=True).move_to([0, -0.3, 0])
-        note = tx("rough: some of the assets are administered rather than held, and fees vary by client", 16, GREY_A).to_edge(DOWN, buff=1.2)
+                    tx(f"{tn(Cu['stt'], 1)} held", 24, CUSTODY, bold=True)).arrange(RIGHT, buff=0.3).move_to([0, 2.3, 0])
+        res = tx(f"= about {Cu['bps'] / 100:.3f}% a year: ${Cu['per_million']:.0f} on every $1 million", 26, IN, bold=True).move_to([0, 1.4, 0])
+        sv = sliver(1_000_000, Cu["per_million"], "$1 million held at State Street", f"${Cu['per_million']:.0f} a year in fees",
+                    color=IN, width=10.5).move_to([0, -0.9, 0])
+        note = tx("rough: some of the assets are administered rather than held, and fees vary by client", 16, GREY_A).to_edge(DOWN, buff=0.85)
         src = source("State Street, Form 10-K for 2025; this series' arithmetic", size=12)
         beat(self,
              f"<bookmark mark='a'/> And the fee? State Street earned {Cu['stt_fees']:.1f} billion dollars of servicing fees in 2025 on "
              f"the {Cu['stt']:.0f} trillion. <bookmark mark='b'/> That is about one hundredth of one per cent a year: roughly "
              f"{Cu['per_million']:.0f} dollars on every million. <bookmark mark='c'/> A rough ratio, but the point stands: the "
              "smallest toll in this film, on the largest pile.",
-             base=[src], steps=[eq, res, note])
+             base=[src, sv.whole], steps=[eq, [res, sv.part, sv.zoomed], note])
 
     def growth(self):
         fees = {2023: get("st49.fees23"), 2024: get("st49.fees24"), 2025: get("st49.fees")}

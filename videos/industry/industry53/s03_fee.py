@@ -67,10 +67,22 @@ class Fee(VoiceoverScene):
         terms = VGroup(tx(f"{100 * m:.0f}%", 34, PROFIT, bold=True), tx("x", 26, GREY_B),
                        tx(f"£{F['rev_fee']:,.0f}k", 34, CLIENT, bold=True), tx("x", 26, GREY_B),
                        tx(f"{F['fee_per_member']:.1f}", 34, ASSOC, bold=True), tx("=", 26, GREY_B),
-                       tx(f"£{F['maister'] / 1000:.2f}m", 34, PARTNER, bold=True)).arrange(RIGHT, buff=0.3).move_to([0, 0.7, 0])
+                       tx(f"£{F['maister'] / 1000:.2f}m", 34, PARTNER, bold=True)).arrange(RIGHT, buff=0.55).move_to([0, 1.7, 0])
         names = VGroup(*[tx(t, 14, c).next_to(terms[i], DOWN, buff=0.3) for i, t, c in
                          ((0, "margin", PROFIT), (2, "revenue per fee earner", CLIENT), (4, "fee earners per member", ASSOC),
                           (6, "profit per member", PARTNER))])
+        # a picture under each term
+        r = 0.42
+        donut = VGroup(Circle(radius=r, stroke_color="#2A3140", stroke_width=10),
+                       Arc(radius=r, start_angle=PI / 2, angle=-TAU * m, stroke_color=PROFIT, stroke_width=10))
+        bills = VGroup(*[draw.note_bill(0.9, CLIENT).shift(UP * 0.12 * k + RIGHT * 0.06 * k) for k in range(4)])
+        n = round(F["fee_per_member"])
+        crowd = VGroup(draw.person(0.62, PARTNER), VGroup(*[draw.person(0.48, ASSOC) for _ in range(n)]).arrange_in_grid(
+            rows=2 if n > 6 else 1, buff=0.08)).arrange(DOWN, buff=0.12)
+        coins = draw.coin_stack(6, 0.2)
+        pics = [donut, bills, crowd, coins]
+        for p_, i in zip(pics, (0, 2, 4, 6)):
+            p_.scale_to_fit_height(min(p_.height, 1.6)).next_to(names[(0, 2, 4, 6).index(i)], DOWN, buff=0.35).set_x(terms[i].get_x())
         src = source("Clifford Chance LLP, financial statements for the year ended 30 April 2025; this series' arithmetic", size=12)
         beat(self,
              f"<bookmark mark='a'/> Put the pieces together. A margin of {100 * m:.0f} per cent, <bookmark mark='b'/> times "
@@ -79,8 +91,8 @@ class Fee(VoiceoverScene):
              f"{F['maister'] / 1000:.2f} million pounds a member. That identity is the whole business, and the consultant David "
              "Maister made it famous: profit per partner is margin, times what each person bills, times how many people each "
              "partner keeps busy.",
-             base=[src], steps=[VGroup(terms[0], names[0]), VGroup(terms[1:3], names[1]), VGroup(terms[3:5], names[2]),
-                                VGroup(terms[5:], names[3])])
+             base=[src], steps=[VGroup(terms[0], names[0], donut), VGroup(terms[1:3], names[1], bills),
+                                VGroup(terms[3:5], names[2], crowd), VGroup(terms[5:], names[3], coins)])
 
     def regions(self):
         F = R["fee"]

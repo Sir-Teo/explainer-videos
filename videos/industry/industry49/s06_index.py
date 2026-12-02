@@ -86,18 +86,20 @@ class Index(VoiceoverScene):
         I_ = R["index"]
         per = 10_000 * I_["ceiling_bps"] / 10_000
         eq = VGroup(tx(f"{bn(I_['msci_abf'], 2)} of asset-based fees", 22, STOCK, bold=True), tx("/", 22, GREY_B),
-                    tx(f"{tn(I_['etf_avg'] / 1000, 2)} of linked ETF assets on average", 22, INDEX, bold=True)).arrange(RIGHT, buff=0.3).move_to([0, 1.0, 0])
+                    tx(f"{tn(I_['etf_avg'] / 1000, 2)} of linked ETF assets on average", 22, INDEX, bold=True)).arrange(RIGHT, buff=0.3).move_to([0, 2.3, 0])
         if eq.width > 12.8:
             eq.scale_to_fit_width(12.8)
-        res = tx(f"= at most {I_['ceiling_bps'] / 100:.3f}% a year: about ${per:.2f} on every $10,000", 24, IN, bold=True).move_to([0, -0.2, 0])
-        note = tx("an upper bound: the fees also come from funds that are not ETFs", 16, GREY_A).to_edge(DOWN, buff=1.2)
+        res = tx(f"= at most {I_['ceiling_bps'] / 100:.3f}% a year: about ${per:.2f} on every $10,000", 24, IN, bold=True).move_to([0, 1.4, 0])
+        sv = sliver(10_000, per, "$10,000 invested in an ETF that tracks an MSCI index", f"${per:.2f} a year to MSCI", color=IN,
+                    width=10.5).move_to([0, -0.9, 0])
+        note = tx("an upper bound: the fees also come from funds that are not ETFs", 16, GREY_A).to_edge(DOWN, buff=0.85)
         src = source("MSCI, Form 10-K for 2025; this series' arithmetic", size=12)
         beat(self,
              "<bookmark mark='a'/> How big is the toll on each investor? Divide MSCI's asset-based fees by the average money in the "
              f"ETFs that track it. <bookmark mark='b'/> It comes to at most about {per:.0f} dollars a year on every ten thousand "
              "invested, and less in truth, because some of those fees come from other funds. <bookmark mark='c'/> A tiny toll, on "
              "trillions, that grows by itself whenever markets rise.",
-             base=[src], steps=[eq, res, note])
+             base=[src, sv.whole], steps=[eq, [res, sv.part, sv.zoomed], note])
 
     def lesson(self):
         lines = [("an index is a list, and funds pay to copy it", INDEX),

@@ -13,7 +13,7 @@ from explainer.industry.kit import *  # noqa: F403
 from explainer.industry.kit import chapter
 from explainer.voiceover import VoiceoverScene  # noqa: F401
 from explainer.industry.kit import IndustryScene as VoiceoverScene  # noqa: F401,F811,E402
-from explainer.industry.beats import flow, pictogram, sparkline, timeline  # noqa: F401
+from explainer.industry.beats import flow, pictogram, sliver, sparkline, timeline  # noqa: F401
 
 from .compute import results
 

@@ -60,7 +60,10 @@ class Called(VoiceoverScene):
     def junk(self):
         v = VGroup(tx("scored: badly wrong", 30, OUT, bold=True),
                    tx("the forecasts failed where the securities were most complex", 19, STOCK, bold=True),
-                   tx("and where issuers paid, and could choose which agency to pay", 19, STOCK, bold=True)).arrange(DOWN, buff=0.3).move_to([0, 0.4, 0])
+                   tx("and where issuers paid, and could choose which agency to pay", 19, STOCK, bold=True)).arrange(DOWN, buff=0.3).move_to([1.4, 0.6, 0])
+        stamp = draw.rating_stamp("AAA", 2.0, OUT).move_to([-4.6, 0.6, 0])
+        cross = VGroup(Line(stamp.get_corner(UL), stamp.get_corner(DR), stroke_color=OUT, stroke_width=8),
+                       Line(stamp.get_corner(UR), stamp.get_corner(DL), stroke_color=OUT, stroke_width=8))
         q = tx("the Commission blamed 'flawed computer models, the pressure from financial firms that paid for the ratings,", 14, GREY_A)
         q2 = tx("the relentless drive for market share' among other causes", 14, GREY_A)
         qq = VGroup(q, q2).arrange(DOWN, buff=0.05).to_edge(DOWN, buff=1.1)
@@ -70,19 +73,27 @@ class Called(VoiceoverScene):
              "complex, <bookmark mark='c'/> and where the issuers paid and could choose whom to pay, the rating shopping of chapter "
              "six. <bookmark mark='d'/> The Commission's own list of causes included flawed models, pressure from the firms that "
              "paid for the ratings, and the drive for market share.",
-             base=[src], steps=[v[0], v[1], v[2], qq])
+             base=[src, stamp], steps=[[v[0], cross], v[1], v[2], qq])
 
     def ours(self):
         C = R["called"]
         get("cme49.mix26")
         claim = VGroup(tx("Our call, 1 December 2026", 20, STOCK, bold=True),
                        tx(f"CME Group's average daily volume for 2027 will be {C['call']:.0f} million contracts or more.", 19, WHITE, bold=True),
-                       tx(f"Probability: {100 * C['prob']:.0f}%", 21, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 1.7, 0])
+                       tx(f"Probability: {100 * C['prob']:.0f}%", 21, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 2.3, 0])
         why = bullets([f"for: {C['adv'][2024]:.1f} million in 2024, {C['adv'][2025]:.1f} million in 2025, {C['adv26']:.1f} million in the first nine months of 2026",
                        "for: every product line grew in the first nine months of 2026",
                        f"against: volume follows volatility; a calm 2027 could fall back below {C['call']:.0f} million",
-                       f"against: the third quarter of 2026 ran at {get('cme49.q3'):.1f} million"], size=15).move_to([0, -0.9, 0])
-        rule = tx("scored on CME Group's Form 10-K for 2027: aggregate average daily volume", 15, GREY_B).to_edge(DOWN, buff=0.7)
+                       f"against: the third quarter of 2026 ran at {get('cme49.q3'):.1f} million"], size=15)
+        why.scale_to_fit_width(min(why.width, 7.4)).move_to([-2.6, -0.6, 0])
+        items = [("2024", C["adv"][2024], GREY_B, f"{C['adv'][2024]:.1f}m"), ("2025", C["adv"][2025], STOCK, f"{C['adv'][2025]:.1f}m"),
+                 ("2026, 9 months", C["adv26"], STOCK, f"{C['adv26']:.1f}m"), ("Q3 2026", get("cme49.q3"), OUT, f"{get('cme49.q3'):.1f}m")]
+        top = max(v for _, v, _, _ in items + [("", C["call"], "", "")]) * 1.1
+        bars = vbars(items, base_y=-2.4, height=2.9, width=0.62, gap=0.3, x0=2.6, max_value=top, size=13)
+        y_call = -2.4 + 2.9 * C["call"] / top
+        line = DashedLine([2.2, y_call, 0], [2.6 + 3 * 0.92 + 0.45, y_call, 0], stroke_color=WHITE, stroke_width=2, dash_length=0.08)
+        ll = tx(f"the call: {C['call']:.0f}m a day", 13, WHITE, bold=True).next_to(line, UP, buff=0.06).align_to(line, RIGHT)
+        rule = tx("scored on CME Group's Form 10-K for 2027: aggregate average daily volume", 15, GREY_B).to_edge(DOWN, buff=0.45)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
              f"Now ours, on the plainest toll in the film. <bookmark mark='a'/> We say CME's trading will average {C['call']:.0f} "
@@ -90,7 +101,7 @@ class Called(VoiceoverScene):
              f"averaged {C['adv'][2025]:.1f} million in 2025 and {C['adv26']:.1f} million in the first nine months of 2026. Against: "
              "volume rises with fear and falls with calm, and the third quarter of 2026 was quieter. <bookmark mark='c'/> CME's annual "
              "report for 2027 will settle it.",
-             base=[tag], steps=[claim, why, rule])
+             base=[tag], steps=[[claim, line, ll], [why, bars], rule])
 
     def path(self):
         C = R["called"]

@@ -22,19 +22,34 @@ class Levers(VoiceoverScene):
                        tx(f"{Lv['hours_per_lawyer']:,.0f} h", 32, TRAINEE, bold=True), tx("x", 24, GREY_B),
                        tx(f"{Lv['lawyers_per_partner']:.1f}", 32, ASSOC, bold=True), tx("=", 24, GREY_B),
                        tx(km(Lv['margin'] * Lv['rate'] * Lv['hours_per_lawyer'] * Lv['lawyers_per_partner']), 32, PARTNER,
-                          bold=True)).arrange(RIGHT, buff=0.25).move_to([0, 0.6, 0])
+                          bold=True)).arrange(RIGHT, buff=0.45).move_to([0, 1.7, 0])
         fit(terms)
         names = VGroup(*[tx(t, 14, c).next_to(terms[i], DOWN, buff=0.3) for i, t, c in
                          ((0, "margin", PROFIT), (2, "rate per billed hour", CLIENT), (4, "billed hours per lawyer", TRAINEE),
                           (6, "lawyers per partner", ASSOC), (8, "profit per partner", PARTNER))])
+        r = 0.4
+        donut = VGroup(Circle(radius=r, stroke_color="#2A3140", stroke_width=9),
+                       Arc(radius=r, start_angle=PI / 2, angle=-TAU * Lv["margin"], stroke_color=PROFIT, stroke_width=9))
+        tag_ = draw.price_tag(f"${Lv['rate']:,.0f}", 1.1, CLIENT)
+        clock = draw.billing_clock(1.1, fraction=min(0.95, Lv["hours_per_lawyer"] / 2400))
+        n = round(Lv["lawyers_per_partner"])
+        crowd = VGroup(draw.person(0.55, PARTNER), VGroup(*[draw.person(0.42, ASSOC) for _ in range(n)]).arrange_in_grid(
+            rows=2 if n > 5 else 1, buff=0.06)).arrange(DOWN, buff=0.1)
+        coins = draw.coin_stack(7, 0.18)
+        pics = [donut, tag_, clock, crowd, coins]
+        for p_, i, nm in zip(pics, (0, 2, 4, 6, 8), names):
+            p_.scale_to_fit_height(min(p_.height, 1.5))
+            if p_.width > 2.0:
+                p_.scale_to_fit_width(2.0)
+            p_.next_to(nm, DOWN, buff=0.35).set_x(terms[i].get_x())
         tag = estimate_tag("the Works' firm in its first year", size=12)
         beat(self,
              "<bookmark mark='a'/> Split the identity one step further and there are four levers. Margin: how much of each dollar "
              "is left. <bookmark mark='b'/> Rate: what an hour sells for. <bookmark mark='c'/> Utilization: how many hours each "
              "lawyer actually bills. <bookmark mark='d'/> Leverage: how many lawyers each partner has. <bookmark mark='e'/> In the "
              "Works' firm, they multiply to about two million dollars a partner. Pull any one and the product moves.",
-             base=[tag], steps=[VGroup(terms[0], names[0]), VGroup(terms[1:3], names[1]), VGroup(terms[3:5], names[2]),
-                                VGroup(terms[5:7], names[3]), VGroup(terms[7:], names[4])])
+             base=[tag], steps=[VGroup(terms[0], names[0], donut), VGroup(terms[1:3], names[1], tag_), VGroup(terms[3:5], names[2], clock),
+                                VGroup(terms[5:7], names[3], crowd), VGroup(terms[7:], names[4], coins)])
 
     def rate(self):
         Lv = R["levers"]

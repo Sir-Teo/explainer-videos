@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 
 import numpy as np
-from manim import (DL, DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, UR, Animation, AnimationGroup, Arc, Circle, Create,
+from manim import (DL, DOWN, DR, LEFT, ORIGIN, PI, RIGHT, TAU, UL, UP, UR, Animation, AnimationGroup, Arc, Circle, Create,
                    DashedLine, Dot, FadeIn, Triangle,
                    Flash, GrowFromCenter, GrowFromEdge, LaggedStart, Line, Polygon, Rectangle, RoundedRectangle,
                    ShowPassingFlash, VGroup, VMobject, WHITE, rate_functions)
@@ -866,4 +866,26 @@ def flow(labels, colors=None, width: float = 12.4, h: float = 0.8, size: float =
             parts.append(Arrow([x - bw / 2 - gap + 0.02, y, 0], [x - bw / 2 - 0.02, y, 0], buff=0, stroke_width=3,
                                color=GREY_B, max_tip_length_to_length_ratio=0.5, tip_length=0.14))
         g.add(VGroup(*parts))
+    return g
+
+
+def sliver(total: float, part: float, total_text: str, part_text: str, color=GOOD, base_color=GREY_B, width: float = 10.0,
+           h: float = 0.5, zoom: float = 2.6) -> VGroup:
+    """A small part of a large whole: a long bar for the whole, the part as a sliver at its right end, and a magnified
+    view of the sliver above it with its label, for a toll, a fee or a share too thin to see at true scale."""
+    bar = Rectangle(width=width, height=h, stroke_width=0, fill_color=base_color, fill_opacity=0.35)
+    w = max(width * part / total, 0.015)
+    sl = Rectangle(width=w, height=h, stroke_width=0, fill_color=color, fill_opacity=1).align_to(bar, RIGHT)
+    sl.grow = RIGHT
+    tl = tx(total_text, 15, GREY_A).next_to(bar, DOWN, buff=0.12).align_to(bar, LEFT)
+    box = RoundedRectangle(corner_radius=0.06, width=zoom, height=h * 1.6, stroke_color=color, stroke_width=2,
+                           fill_color=PANEL, fill_opacity=1)
+    box.next_to(bar, UP, buff=0.55).align_to(bar, RIGHT)
+    inner = Rectangle(width=min(zoom - 0.3, max(0.25, w * 60)), height=h, stroke_width=0, fill_color=color,
+                      fill_opacity=1).move_to(box).align_to(box, RIGHT).shift(LEFT * 0.15)
+    pl = tx(part_text, 16, color, bold=True).next_to(box, LEFT, buff=0.2)
+    lines = VGroup(Line(sl.get_corner(UL), box.get_corner(DL), stroke_color=color, stroke_width=1.2),
+                   Line(sl.get_corner(UR), box.get_corner(DR), stroke_color=color, stroke_width=1.2))
+    g = VGroup(VGroup(bar, tl), sl, VGroup(lines, box, inner, pl))
+    g.whole, g.part, g.zoomed = g[0], g[1], g[2]
     return g
