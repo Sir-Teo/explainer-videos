@@ -64,14 +64,22 @@ class Sweep(VoiceoverScene):
         S = R["sweep"]
         c = stat_cards([(f"{len(S['sources'])}", "sources read", CHECK),
                         (f"{S['jobs']}", "new extracts in the Filing Room", NEW),
-                        (f"{S['rows']}", "Register rows for this part", LIVE)], y=0.4, size=38, span=11.0)
+                        (f"{S['rows']}", "Register rows for this part", LIVE)], y=1.6, size=36, span=11.0)
+        kinds = [k.kind for k in S["sources"]]
+        docs = VGroup(*[draw.research_report(0.55, "10-K" if k == "filing" else "GOV", stamp=NEW if k == "filing" else CHECK)
+                        for k in kinds]).arrange(RIGHT, buff=0.18).move_to([-2.2, -0.6, 0])
+        if docs.width > 7.4:
+            docs.scale_to_fit_width(7.4)
+        rows = pictogram(S["rows"], total=S["rows"], cols=8, cell=0.32, color=LIVE).move_to([4.6, -0.75, 0])
+        lab1 = tx(f"{kinds.count('filing')} filings, {kinds.count('official')} official sources", 14, GREY_A).next_to(docs, DOWN, buff=0.2)
+        lab2 = tx("one square per Register row", 14, GREY_A).next_to(rows, DOWN, buff=0.2)
         src = source("explainer/industry/data: rows_p64.py and the Filing Room's SOURCES.md", size=12)
         beat(self,
              f"<bookmark mark='a'/> The sweep's harvest: {len(S['sources'])} sources read, <bookmark mark='b'/> "
              f"{S['jobs']} new data extracts saved with their licences, <bookmark mark='c'/> and {S['rows']} rows entered in "
              "the Register, each figure with its definition, its source and the date it describes. Nothing in the rest of "
              "this film is shown without one.",
-             base=[src], steps=list(c))
+             base=[src], steps=[[c[0], docs, lab1], c[1], [c[2], rows, lab2]])
 
     def lesson_(self):
         lesson(self, "The choice and the sweep",

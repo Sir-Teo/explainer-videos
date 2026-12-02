@@ -46,10 +46,26 @@ class Outro(VoiceoverScene):
              base=[src], steps=list(c1) + list(c2))
 
     def series(self):
+        from explainer.industry import ACTS
         S, C = R["sweep"], R["called"]
         c = stat_cards([("64", "parts", NEW), (f"{S['total_rows']:,}", "Register rows, each with a source and a date", CHECK),
                         (f"{S['extracts']}", "Filing Room extracts", OLD), (f"{C['ours']}", "of this series' own calls", LIVE)],
-                       y=0.6, size=34, span=12.6)
+                       y=1.7, size=32, span=12.6)
+        palette = ["#F6C453", "#C98A4B", "#7EC8F5", "#B58CFF", "#7BD88F", "#F2A65A", "#4FD1C5", "#F29AC1", "#8FB4FF",
+                   "#E8554E", "#C9D3E0"]
+        grid = VGroup()
+        for k, (num, name, a, b) in enumerate(ACTS):
+            col = palette[k % len(palette)]
+            for p in range(a, b + 1):
+                sq = RoundedRectangle(corner_radius=0.05, width=0.34, height=0.34, stroke_width=0, fill_color=col, fill_opacity=0.9)
+                lab = tx(str(p), 10, "#0E1117", bold=True).move_to(sq)
+                grid.add(VGroup(sq, lab))
+        grid.arrange_in_grid(rows=4, cols=16, buff=0.08).move_to([0, -0.9, 0])
+        keys = VGroup(*[VGroup(Square(0.16, stroke_width=0, fill_color=palette[k % len(palette)], fill_opacity=0.9),
+                               tx(f"{num} {name}", 11, GREY_A)).arrange(RIGHT, buff=0.08) for k, (num, name, a, b) in enumerate(ACTS)])
+        keys.arrange_in_grid(rows=2, buff=(0.3, 0.1)).next_to(grid, DOWN, buff=0.25)
+        if keys.width > 12.6:
+            keys.scale_to_fit_width(12.6)
         src = source("explainer/industry: the Register, the Filing Room, calls.py", size=12)
         beat(self,
              "<bookmark mark='a'/> That was the last of sixty-four parts. Across them, <bookmark mark='b'/> "
@@ -57,7 +73,7 @@ class Outro(VoiceoverScene):
              f"<bookmark mark='c'/> {S['extracts']} extracts of public data saved in the Filing Room; <bookmark mark='d'/> "
              f"and {C['ours']} forecasts of this series' own, each with a rule and a due date, the first due in "
              f"{C['first_due'][:4]}. Some will be wrong. They are written down so that everyone can see which.",
-             base=[src], steps=list(c))
+             base=[src, keys], steps=[[c[0], grid], c[1], c[2], c[3]])
 
     def template(self):
         g1 = VGroup(*[tx(f"{i}. {k}", 14, WHITE) for i, k in enumerate(W.CHECKLIST, 1)]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)

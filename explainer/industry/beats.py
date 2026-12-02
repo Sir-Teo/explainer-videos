@@ -585,3 +585,104 @@ def callout(ax, x, y, text: str, color, at, size: float = 14, radius: float = 0.
     g = VGroup(d, ln, lab)
     g.is_marker = True
     return g
+
+
+# ------------------------------------------------------------------------------------------------- compact graphics
+def pictogram(filled: float, total: int = 100, cols: int = 20, cell: float = 0.2, color=GOOD, empty=EDGE,
+              icon=None) -> VGroup:
+    """``filled`` of ``total`` as a grid of small squares (or icons from ``icon(size)``), filled first in ``color``:
+    a share you can count.  The filled cells are VGroup ``.on`` and are revealed one after another by :func:`beat`."""
+    rows = int(np.ceil(total / cols))
+    g, on, off = VGroup(), VGroup(), VGroup()
+    k = 0
+    for r in range(rows):
+        for c in range(cols):
+            if k >= total:
+                break
+            lit = k < round(filled)
+            if icon is not None:
+                m = icon(cell * 0.92).set_color(color if lit else empty)
+            else:
+                m = RoundedRectangle(corner_radius=cell * 0.15, width=cell * 0.82, height=cell * 0.82, stroke_width=0,
+                                     fill_color=color if lit else empty, fill_opacity=1)
+            m.move_to([c * cell, -r * cell, 0])
+            (on if lit else off).add(m)
+            k += 1
+    g.add(off, on)
+    g.on, g.off = on, off
+    return g.center()
+
+
+def sparkline(values: dict, color=GOOD, w: float = 2.2, h: float = 0.6, label: str = "", size: float = 13,
+              fmt=None) -> VGroup:
+    """A small line of ``values`` ({x: y}) with its last value written at the end, on a tile: a trend in a corner."""
+    xs = sorted(values)
+    ys = [values[x] for x in xs]
+    lo, hi = min(ys), max(ys)
+    span = (hi - lo) or 1.0
+    pts = [[(x - xs[0]) / ((xs[-1] - xs[0]) or 1) * w - w / 2, (y - lo) / span * h - h / 2, 0] for x, y in zip(xs, ys)]
+    ln = VMobject(stroke_color=color, stroke_width=2.5).set_points_as_corners(pts)
+    ln.is_line = True
+    end = Dot(pts[-1], radius=0.05, color=color)
+    fmt = fmt or (lambda v: f"{v:,.0f}")
+    lab = VGroup(tx(fmt(ys[-1]), size + 2, color, bold=True))
+    if label:
+        lab.add(tx(label, size - 1, GREY_A))
+    lab.arrange(DOWN, aligned_edge=LEFT, buff=0.04).next_to(VGroup(ln, end), RIGHT, buff=0.18)
+    body = VGroup(ln, end, lab)
+    tile = RoundedRectangle(corner_radius=0.08, width=body.width + 0.4, height=max(body.height, h) + 0.36,
+                            fill_color=PANEL, fill_opacity=1, stroke_color=EDGE, stroke_width=1).move_to(body)
+    tile.set_z_index(-1)
+    return VGroup(tile, body)
+
+
+def timeline(events, width: float = 12.0, size: float = 14, y: float = 0.0, colors=None) -> VGroup:
+    """Dated events on a horizontal line, spaced by date: ``events`` is [(year, label)] (year may be fractional).
+    Labels alternate above and below the line.  Each event is VGroup(dot, year, label) and is revealed in turn."""
+    ys = [e[0] for e in events]
+    lo, hi = min(ys), max(ys)
+    span = (hi - lo) or 1.0
+    line = Line([-width / 2, y, 0], [width / 2, y, 0], stroke_color=GREY_B, stroke_width=2)
+    g = VGroup()
+    for i, (yr, label) in enumerate(events):
+        col = colors[i] if colors else "#F6C453"
+        x = -width / 2 + 0.3 + (yr - lo) / span * (width - 0.6)
+        d = Dot([x, y, 0], radius=0.08, color=col)
+        up = i % 2 == 0
+        yl = tx(f"{yr:.0f}" if float(yr).is_integer() else str(yr), size + 1, col, bold=True)
+        lab = tx(label, size, WHITE)
+        if lab.width > 3.0:
+            lab.scale_to_fit_width(3.0)
+        stack = VGroup(yl, lab).arrange(DOWN, buff=0.06)
+        stack.next_to(d, UP if up else DOWN, buff=0.22)
+        tick = Line([x, y, 0], [x, y + (0.18 if up else -0.18), 0], stroke_color=col, stroke_width=1.5)
+        e = VGroup(d, tick, stack)
+        e.is_marker = True
+        g.add(e)
+    out = VGroup(line, g)
+    out.line, out.events = line, g
+    return out
+
+
+def flow(labels, colors=None, width: float = 12.4, h: float = 0.8, size: float = 15, y: float = 0.0) -> VGroup:
+    """Boxes joined by arrows, left to right: a process.  Each step is VGroup(box, label, arrow-in)."""
+    from manim import Arrow
+    n = len(labels)
+    gap = 0.45
+    bw = (width - gap * (n - 1)) / n
+    g = VGroup()
+    for i, lab in enumerate(labels):
+        col = colors[i] if colors else GREY_A
+        x = -width / 2 + bw / 2 + i * (bw + gap)
+        box = RoundedRectangle(corner_radius=0.08, width=bw, height=h, fill_color=PANEL, fill_opacity=1,
+                               stroke_color=col, stroke_width=2).move_to([x, y, 0])
+        t = tx(lab, size, col, bold=True)
+        if t.width > bw - 0.2:
+            t.scale_to_fit_width(bw - 0.2)
+        t.move_to(box)
+        parts = [box, t]
+        if i:
+            parts.append(Arrow([x - bw / 2 - gap + 0.02, y, 0], [x - bw / 2 - 0.02, y, 0], buff=0, stroke_width=3,
+                               color=GREY_B, max_tip_length_to_length_ratio=0.5, tip_length=0.14))
+        g.add(VGroup(*parts))
+    return g

@@ -36,17 +36,32 @@ class Board(VoiceoverScene):
 
     def gap(self):
         st = R["structure"]
+        pay, rec = st["deathcare"]["payroll"], st["deathcare"]["receipts"]
         c = stat_cards([("gap", "value added: not published for death care", DEAD),
-                        (f"${st['deathcare']['payroll']:.1f}bn", "payroll, 2022: a floor under it", CHECK),
-                        (f"${st['deathcare']['receipts']:.1f}bn", "receipts, 2022: a ceiling over it", OLD)], y=0.4, size=36, span=12.0)
+                        (f"${pay:.1f}bn", "payroll, 2022: a floor under it", CHECK),
+                        (f"${rec:.1f}bn", "receipts, 2022: a ceiling over it", OLD)], y=1.3, size=34, span=12.0)
+        L, x0, yb = 11.0, -5.5, -1.0
+        k = L / rec
+        track = Rectangle(width=L, height=0.5, stroke_width=0, fill_color="#151A23", fill_opacity=1).move_to([x0 + L / 2, yb, 0])
+        floor = Rectangle(width=pay * k, height=0.5, stroke_width=0, fill_color=CHECK, fill_opacity=0.9)
+        floor.move_to([x0 + pay * k / 2, yb, 0])
+        floor.grow = LEFT
+        band = Rectangle(width=(rec - pay) * k, height=0.5, stroke_width=0, fill_color=DEAD, fill_opacity=0.22)
+        band.move_to([x0 + pay * k + (rec - pay) * k / 2, yb, 0])
+        band.grow = LEFT
+        q = tx("value added lies somewhere in here", 15, DEAD, bold=True).move_to(band)
+        br = Brace(band, DOWN, buff=0.08, color=DEAD)
+        ticks = VGroup(*[VGroup(Line([x0 + v * k, yb - 0.32, 0], [x0 + v * k, yb + 0.32, 0], stroke_color=GREY_B, stroke_width=1.5),
+                                tx(t, 13, GREY_A).move_to([x0 + v * k, yb - 0.55, 0]))
+                         for v, t in ((0, "0"), (pay, f"${pay:.1f}bn"), (rec, f"${rec:.1f}bn"))])
         src = source("US Census Bureau, Statistics of US Businesses 2022 (NAICS 8122)", size=12)
         beat(self,
              "<bookmark mark='a'/> One row is a gap. Value added, the industry's share of the economy, is not published "
              "for an industry this small. A gap is not a failure if it is marked as one, and bounded. <bookmark mark='b'/> "
-             f"Value added is at least the payroll, {st['deathcare']['payroll']:.1f} billion dollars, <bookmark mark='c'/> "
-             f"and less than the receipts, {st['deathcare']['receipts']:.1f} billion. The true figure lies somewhere "
+             f"Value added is at least the payroll, {pay:.1f} billion dollars, <bookmark mark='c'/> "
+             f"and less than the receipts, {rec:.1f} billion. The true figure lies somewhere "
              "between, and a report should say so rather than guess.",
-             base=[src], steps=list(c))
+             base=[src, track, ticks[0]], steps=[c[0], [c[1], floor, ticks[1]], [c[2], ticks[2], band, q, br]])
 
     def checklist(self):
         rep = R["board"]["report"]

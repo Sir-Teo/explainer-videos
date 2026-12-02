@@ -36,10 +36,16 @@ class Called(VoiceoverScene):
                                           VGroup(ch.lines["projected in 2017"], ch.labels["projected in 2017"]), mk, mk2])
 
     def newer(self):
-        C = R["called"]
+        C, Dd = R["called"], R["deaths"]
         c = stat_cards([(f"{C['p23_2024'] / 1e6:.2f}m", "the 2023 projection, for 2024", NEW),
                         (f"{C['est'][2024] / 1e6:.2f}m", "the estimate for the year to mid-2024", OLD),
-                        (f"{C['p23_miss']:.1f}%", "the miss", DEAD)], y=0.4, size=36, span=12.0)
+                        (f"{C['p23_miss']:.1f}%", "the miss", DEAD)], y=1.5, size=34, span=12.0)
+        years = [2023, 2024]
+        items = []
+        for y in years:
+            items.append((f"{y}: projected (2023)", Dd["p2023"][y] / 1e6, NEW, f"{Dd['p2023'][y] / 1e6:.2f}m"))
+            items.append((f"{y}: estimated", Dd["est"][y] / 1e6, OLD, f"{Dd['est'][y] / 1e6:.2f}m"))
+        rows = hbars(items, max_value=3.4, x0=-0.6, top=-0.2, row=0.55, length=6.0, size=15, bar_h=0.36)
         src = source("US Census Bureau: 2023 National Population Projections; Vintage 2024 estimates", size=12)
         beat(self,
              "<bookmark mark='a'/> The newer projection, of 2023, does better, but not perfectly: "
@@ -47,7 +53,7 @@ class Called(VoiceoverScene):
              f"{C['est'][2024] / 1e6:.2f} million, <bookmark mark='c'/> {-C['p23_miss']:.0f} per cent low. A projection is a "
              "forecast, and the estimate is the count. That is why this report's own "
              "forecast below is scored against the Bureau's estimate, not its projection.",
-             base=[src], steps=list(c))
+             base=[src, rows.axis], steps=[[c[0], rows[0], rows[2]], [c[1], rows[1], rows[3]], c[2]])
 
     def ours(self):
         rows = [["this report's forecast", "probability", "scored by", "due"],

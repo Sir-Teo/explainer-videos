@@ -65,21 +65,51 @@ class Risks(VoiceoverScene):
         c = stat_cards([(f"{100 * (Y[2010]['revenue'] / Y[2009]['revenue'] - 1):+.0f}%", "SCI's revenue, 2010, after the "
                          "financial crisis", OLD),
                         (f"{sc['rev_jump']:+.0f}%", "2019 to 2021, the pandemic", DEAD),
-                        (f"{sc['rev_fall']:+.1f}%", "2022, deaths falling back", CHECK)], y=0.4, size=36, span=12.0)
+                        (f"{sc['rev_fall']:+.1f}%", "2022, deaths falling back", CHECK)], y=1.6, size=32, span=12.0)
+        yrs = [y for y in sorted(Y) if y > 2009]
+        ch = {y: 100 * (Y[y]["revenue"] / Y[y - 1]["revenue"] - 1) for y in yrs}
+        hi = {2010: OLD, 2020: DEAD, 2021: DEAD, 2022: CHECK}
+        bars = VGroup()
+        top = max(abs(v) for v in ch.values())
+        for i, y in enumerate(yrs):
+            v = ch[y]
+            h = 1.9 * abs(v) / top
+            x = -5.6 + i * 0.75
+            col = hi.get(y, "#3A4252")
+            r_ = Rectangle(width=0.5, height=max(h, 0.03), stroke_width=0, fill_color=col, fill_opacity=0.95)
+            r_.move_to([x, -1.2 + (h / 2 if v >= 0 else -h / 2), 0])
+            r_.grow = DOWN if v >= 0 else UP
+            bars.add(VGroup(r_, tx(f"{y % 100:02d}", 11, GREY_B).move_to([x, -1.2 - 1.9 * max(0, -min(ch.values())) / top - 0.25, 0])))
+        axis = Line([-6.0, -1.2, 0], [-5.6 + (len(yrs) - 1) * 0.75 + 0.4, -1.2, 0], stroke_color=GREY_B, stroke_width=1.5)
+        cap = tx("SCI's revenue, change on the year before, 2010-2025", 13, GREY_A).next_to(axis, UP, buff=2.05).align_to(axis, LEFT)
         src = source("SCI's company facts (SEC XBRL)", size=12)
         beat(self,
              "<bookmark mark='a'/> So the cycle here is not the economy's. Through the financial crisis, SCI's revenue "
              f"still grew: {100 * (Y[2010]['revenue'] / Y[2009]['revenue'] - 1):.0f} per cent in 2010. <bookmark mark='b'/> "
              "The great swing came from deaths, in the pandemic, <bookmark mark='c'/> and its reversal from deaths too. "
              "Recessions may change what families spend on a funeral; they do not change how many funerals there are.",
-             base=[src], steps=list(c))
+             base=[src, axis, cap, VGroup(*[b[1] for b in bars])],
+             steps=[[c[0], bars[0][0]], [c[1]] + [b[0] for b in bars[1:12]], [c[2]] + [b[0] for b in bars[12:]]])
 
     def trusts(self):
         c = stat_cards([(f"${get('sci64.backlog24'):.1f}bn", "SCI's preneed backlog, end of 2024", OLD),
-                        (f"${get('sci64.backlog'):.1f}bn", "end of 2025", NEW)], y=1.2, size=38, span=8.0)
+                        (f"${get('sci64.backlog'):.1f}bn", "end of 2025", NEW)], y=2.0, size=34, span=8.0)
+        rev = R["sci"]["revenue"]
+        yrs = get("sci64.backlog") / rev
+        blocks = VGroup()
+        for k in range(int(yrs) + 1):
+            frac = min(1.0, yrs - k)
+            b = Rectangle(width=2.2 * frac, height=0.42, stroke_width=0, fill_color=NEW, fill_opacity=0.85 - 0.12 * k)
+            blocks.add(b)
+        blocks.arrange(RIGHT, buff=0.06, aligned_edge=LEFT).move_to([-1.6, 0.35, 0])
+        labs = VGroup(*[tx(f"year {k + 1}", 11, "#0E1117", bold=True).move_to(b) for k, b in enumerate(blocks) if b.width > 0.8])
+        cap = tx(f"the backlog, in years of SCI's {R['sci']['last']} revenue (${rev:.1f}bn a year): about {yrs:.1f}", 14,
+                 GREY_A).next_to(blocks, UP, buff=0.15).align_to(blocks, LEFT)
+        for b in blocks:
+            b.grow = LEFT
         q = quote(["'The fair value of these investments and our earnings and investment gains and losses",
                    "on these securities and funds are affected by financial market conditions",
-                   "that are beyond our control'"], "SCI, Form 10-K for 2025, on its preneed trusts", size=16).move_to([0, -1.6, 0])
+                   "that are beyond our control'"], "SCI, Form 10-K for 2025, on its preneed trusts", size=16).move_to([0, -1.75, 0])
         beat(self,
              "<bookmark mark='a'/> One part of the business does follow the markets. SCI's backlog of funerals and "
              f"cemetery property sold ahead of need was {get('sci64.backlog24'):.1f} billion dollars at the end of 2024, "
@@ -88,7 +118,7 @@ class Risks(VoiceoverScene):
              "promised and not yet delivered. <bookmark mark='c'/> Much of the money behind it sits in trusts invested in "
              "securities, and the company warns that their value depends on markets it cannot control. A crash does not "
              "cancel funerals; it can leave less money to pay for the ones already sold.",
-             base=[], steps=list(c) + [q])
+             base=[cap], steps=[c[0], [c[1], blocks, labs], q])
 
     def risks(self):
         rows = [["risk", "what it does", "how likely, this report's reading"],

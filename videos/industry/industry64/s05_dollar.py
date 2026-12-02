@@ -54,8 +54,13 @@ class Dollar(VoiceoverScene):
         st = R["structure"]
         c = stat_cards([(f"{st['calls_per_home']:.0f}", "deaths a year per funeral home in America", OLD),
                         (f"{st['sci_calls']:.0f}", "funerals a year per SCI home", NEW),
-                        (f"{st['sci_calls'] / 365:.2f}", "a day", CHECK)], y=0.9, size=36, span=11.6)
-        h = draw.hearse(2.6).move_to([0, -1.9, 0])
+                        (f"{st['sci_calls'] / 365:.2f}", "a day", CHECK)], y=1.75, size=34, span=11.6)
+        days = pictogram(round(st["sci_calls"]), total=365, cols=37, cell=0.27, color=NEW).move_to([0.9, -1.0, 0])
+        cap = VGroup(tx("one year at an SCI home", 15, WHITE, bold=True),
+                     tx("each square a day;", 13, GREY_A),
+                     tx(f"{st['sci_calls']:.0f} lit, one per funeral", 13, NEW)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+        cap.next_to(days, LEFT, buff=0.35)
+        h = draw.hearse(1.6).next_to(cap, DOWN, buff=0.3).align_to(cap, LEFT)
         src = source("Census Bureau estimates (2024) and SUSB 2022; SCI, Form 10-K for 2025 (comparable services, locations)", size=12)
         beat(self,
              f"<bookmark mark='a'/> Next, the volume each home sees. With {R['deaths']['est'][2024] / 1e6:.1f} million deaths "
@@ -63,7 +68,7 @@ class Dollar(VoiceoverScene):
              f"year to share with its rivals. <bookmark mark='b'/> SCI's homes performed about {st['sci_calls']:.0f} "
              f"funerals each in 2025: <bookmark mark='c'/> {st['sci_calls'] / 365:.2f} a day. A funeral home is a building, "
              "vehicles and people on call day and night, used for less than one funeral a day.",
-             base=[src, h], steps=list(c))
+             base=[src, days.off, cap, h], steps=[c[0], [c[1], days.on], c[2]])
 
     def dollar(self):
         y = R["home"]["year"]
