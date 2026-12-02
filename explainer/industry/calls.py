@@ -994,6 +994,27 @@ CALLS = [
          rule="IMF PortWatch, Daily Chokepoint Transit Calls, Suez Canal, total transit calls: the mean of the monthly means "
               "for July-December 2027; true if below 60",
          due="2028-02", ours=True),
+    Call(58, "General Electric", "2021-11-09",
+         "GE will form three public companies: 'a tax-free spin-off of GE Healthcare ... in early 2023' and of the combined "
+         "Renewable Energy, Power and Digital business 'in early 2024'.",
+         "General Electric, press release of 9 November 2021 (exhibit 99.1 to Form 8-K)",
+         outcome="GE HealthCare separated on 3 January 2023 and GE Vernova on 2 April 2024 (GE's Forms 10-K): right, "
+                 "both on time"),
+    Call(58, "Honeywell International", "2025-02-06",
+         "Honeywell will separate its Automation and Aerospace Technologies businesses: 'The separation is targeted to be "
+         "completed in the second half of 2026.'",
+         "Honeywell International, Form 8-K of 6 February 2025 (Item 8.01)",
+         outcome="Honeywell completed the spin-off of Honeywell Aerospace on 29 June 2026 (Form 10-Q for the third quarter "
+                 "of 2026): right, two days early"),
+    Call(58, "Industry, Built", "2026-12-02",
+         "Meta's Reality Labs will report a smaller loss from operations in 2027 than in 2026 (Meta expected about "
+         "$18-19bn for 2026; 2025: $19.2bn). Probability: 60%.",
+         "This series, Part 58, chapter 10; reasoning: the loss fell slightly in January-September 2026 ($12.8bn against "
+         "$13.2bn) on lower costs, and the apps' profit fell as data-centre costs rose; against: the loss rose every year "
+         "from 2020 to 2025, and new devices may need more spending first",
+         rule="Meta Platforms, Form 10-K for 2027, segment information: Reality Labs' income (loss) from operations for 2027 "
+              "and for 2026 as reported in that filing; true if the 2027 loss is smaller",
+         due="2028-02", ours=True),
 ]
 
 

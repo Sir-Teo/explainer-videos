@@ -106,4 +106,96 @@
       note: "As in the film: stopped for 90 days, the PA12 plant costs about $110bn of cars, the car-chip plant $96bn, the leading-edge fabs $64bn; neon, the EUV toolmaker and the sea lane cost nothing, because buyers hold months of neon, installed EUV tools keep working, and ships go round. Give the buyers four times the stock, or halve the chokepoints' shares, and the loss vanishes. Every input is an assumption of the Works.",
     });
   };
+  // Part 58: the Works' group (explainer/industry/works/group.py): one pool of cash, four ways to allocate it.
+  W.holding = function (el) {
+    var U = [{ name: "soap brands", cap: 20, cy: 0.20, a: 0.10, s: 1.0, color: "#9FE0D0" },
+             { name: "cloud", cap: 10, cy: 0.10, a: 0.30, s: 4.0, color: "#7EC8F5" },
+             { name: "steel mill", cap: 15, cy: 0.12, a: 0.07, s: 2.0, color: "#9AA3B2" },
+             { name: "drug lab", cap: 8, cy: 0.05, a: 0.25, s: 2.0, color: "#B58CFF" },
+             { name: "hotels", cap: 10, cy: 0.10, a: 0.09, s: 3.0, color: "#F2A65A" }];
+    var RULES = ["alone", "pick", "socialist", "empire"];
+    var LABEL = { alone: "each standing alone", pick: "the group picks winners", socialist: "the group shares by size",
+                  empire: "the group spends it all" };
+    var COL = { alone: "#9AA3B2", pick: "#7BD88F", socialist: "#E8554E", empire: "#F2A65A" };
+    var R = 0.08;
+    function best(u, rate) { return u.a > rate ? u.s * Math.log(u.a / rate) : 0; }
+    function created(u, inv) { return (u.a * u.s * (1 - Math.exp(-inv / u.s)) - R * inv) / R; }
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function equalize(seen, money, floor) {
+      function need(l) { var n = 0; for (var i = 0; i < U.length; i++) if (seen[i] > l) n += U[i].s * Math.log(seen[i] / l); return n; }
+      var lam;
+      if (need(floor) <= money) lam = floor;
+      else { var lo = floor, hi = Math.max.apply(null, seen);
+        for (var k = 0; k < 100; k++) { var mid = 0.5 * (lo + hi); if (need(mid) > money) lo = mid; else hi = mid; } lam = 0.5 * (lo + hi); }
+      return { inv: seen.map(function (a, i) { return a > lam ? U[i].s * Math.log(a / lam) : 0; }), lam: lam };
+    }
+    function run(rule, w, head, noise) {
+      var caps = U.map(function (u) { return u.cap; }), value = 0, paid = 0, borrowedAll = 0, tot = [0, 0, 0, 0, 0];
+      var rand = rng(58), gauss = function () { var u1 = Math.max(rand(), 1e-12), u2 = rand(); return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); };
+      for (var t = 0; t < 10; t++) {
+        var cash = U.map(function (u, i) { return u.cy * caps[i]; }), inv, borrowed = 0, h = 0;
+        if (rule === "alone") {
+          inv = U.map(function (u, i) { var want = best(u, R); return cash[i] >= want ? want : Math.max(cash[i], best(u, R + w)); });
+          inv.forEach(function (x, i) { borrowed += Math.max(0, x - cash[i]); });
+        } else {
+          h = head;
+          var pool = Math.max(0, cash.reduce(function (p, q) { return p + q; }, 0) - head);
+          var seen = U.map(function (u) { return noise > 0 ? u.a * Math.exp(noise * gauss()) : u.a; });
+          if (rule === "socialist") { var tc = caps.reduce(function (p, q) { return p + q; }, 0); inv = caps.map(function (k) { return pool * k / tc; }); }
+          else if (rule === "empire") inv = equalize(seen, pool, 1e-6).inv;
+          else {
+            var e = equalize(seen, pool, R); inv = e.inv;
+            if (e.lam > R + w) { inv = inv.map(function (x, i) { return Math.max(x, seen[i] > R + w ? U[i].s * Math.log(seen[i] / (R + w)) : 0); });
+              borrowed = inv.reduce(function (p, q) { return p + q; }, 0) - pool; }
+          }
+        }
+        var disc = Math.pow(1 + R, -(t + 1));
+        inv.forEach(function (x, i) { value += created(U[i], x) * disc; tot[i] += x; });
+        value -= h * disc;
+        if (borrowed > 0) value -= w * borrowed / R * disc;
+        paid += cash.reduce(function (p, q) { return p + q; }, 0) - h - inv.reduce(function (p, q) { return p + q; }, 0) + borrowed;
+        borrowedAll += borrowed;
+        caps = caps.map(function (k, i) { return k + inv[i]; });
+      }
+      return { value: value, invested: tot, paid: paid, borrowed: borrowedAll };
+    }
+    function bn(x) { return (x < -0.05 ? "-$" : "$") + Math.abs(x).toFixed(1) + "bn"; }
+    QB.widget(el, {
+      title: "Run a group: one pool of cash, five businesses",
+      sub: "Soap brands with cash and few projects, a cloud business with projects and little cash, a steel mill, a drug lab and hotels. Choose how the head office allocates, what outside money costs a business standing alone, how well the head office knows its businesses, and what it costs.",
+      panels: 2, height: 300, weights: [1, 1.2],
+      controls: [
+        { k: "rule", label: "How the group allocates", min: 0, max: 3, step: 1, value: 1, fmt: function (x) { return LABEL[RULES[Math.round(x)]]; } },
+        { k: "w", label: "Premium on outside money, standing alone (points)", min: 0, max: 12, step: 1, value: 5, fmt: function (x) { return x.toFixed(0) + " points"; } },
+        { k: "noise", label: "How badly the head office misreads returns", min: 0, max: 1.5, step: 0.25, value: 0, fmt: function (x) { return x === 0 ? "exactly right" : x.toFixed(2) + " log points"; } },
+        { k: "head", label: "Head office cost ($bn a year)", min: 0, max: 1, step: 0.1, value: 0.2, fmt: function (x) { return "$" + x.toFixed(1) + "bn"; } },
+      ],
+      draw: function (g, v, s) {
+        var w = v.w / 100, res = {};
+        RULES.forEach(function (r) { res[r] = run(r, w, v.head, r === "pick" || r === "empire" ? v.noise : 0); });
+        var rule = RULES[Math.round(v.rule)], xs = [1, 2, 3, 4];
+        var vals = RULES.map(function (r) { return res[r].value; });
+        var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals.concat([10]));
+        var a = g[0].axes({ x: [0.3, 4.7], y: [lo * 1.1, hi * 1.15], title: "Value created in ten years ($bn)",
+                            xfmt: function (x) { var i = Math.round(x) - 1; return i >= 0 && i < 4 && Math.abs(x - Math.round(x)) < 0.01 ? RULES[i] : ""; },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        a.bars(xs, vals, 0.6, { color: function (i) { return RULES[i] === rule ? COL[RULES[i]] : "#5A6478"; } });
+        var b = g[1].axes({ x: [0.3, 5.7], y: [0, 80], title: "Invested over ten years ($bn): grey standing alone, colour " + rule,
+                            xfmt: function (x) { var i = Math.round(x) - 1; return i >= 0 && i < 5 && Math.abs(x - Math.round(x)) < 0.01 ? U[i].name : ""; },
+                            yfmt: function (y) { return y.toFixed(0); } });
+        b.bars(U.map(function (u, i) { return i + 0.82; }), res.alone.invested, 0.32, { color: function () { return "#5A6478"; } });
+        b.bars(U.map(function (u, i) { return i + 1.18; }), res[rule].invested, 0.32, { color: function (i) { return U[i].color; } });
+        s.res = res; s.rule = rule;
+      },
+      readout: function (v, s) {
+        var r = s.res[s.rule], al = s.res.alone;
+        return [["value created, " + LABEL[s.rule], bn(r.value)],
+                ["against each business standing alone", bn(al.value) + " (" + (r.value >= al.value ? "+" : "") + bn(r.value - al.value) + ")"],
+                ["paid out to owners over ten years", bn(r.paid)],
+                ["raised outside at the premium", bn(r.borrowed)]];
+      },
+      note: "As in the film, with a 5-point premium and a $0.2bn head office: standing alone creates about $39bn, picking winners $51bn, spending everything $46bn and sharing by size almost nothing. Set the premium to zero and the group adds nothing; blur the head office's view and picking winners falls below standing alone (the widget's random draws differ from the film's). Every input is an assumption of the Works.",
+    });
+  };
 })();

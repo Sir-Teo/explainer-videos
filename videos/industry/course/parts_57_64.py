@@ -46,4 +46,46 @@ PARTS = [
               ("The Works' world", "explainer/industry/works/world.py"),
               ("The FRED and PortWatch extracts", "explainer/industry/data/SOURCES.md")),
     ),
+    Part(
+        n=58, level="U", widget="holding", prereq=(3, 5, 47),
+        question="Why are some companies in twenty industries at once, and is that ever a good idea?",
+        story="The part opens with Meta read as two businesses: its apps earned $102bn of operating income in 2025 while "
+              "Reality Labs lost $19.2bn on $2.2bn of sales; over 2020-2025 the apps earned $391bn and Reality Labs lost "
+              "$83.6bn, funded without asking anyone. The viewer runs a group of five of the series' businesses for ten "
+              "years: standing alone they create $39bn, a head office that picks winners $51bn, one that spends everything "
+              "$46bn and one that shares by size almost nothing; with free outside money the group adds nothing, and an "
+              "ill-informed head office does worse than none. Sloan's General Motors, the conglomerate discount and selection "
+              "(Lang and Stulz; Campa and Kedia), Berkshire's decentralization and float, Danaher's system and spin-offs, "
+              "Amazon's cloud earning 57% of segment profit and taking 69% of its long-lived additions, Alphabet's Other "
+              "Bets, Alibaba and Sony, the European Commission's four fines on Google and America's search case, pyramids "
+              "that give a family control of a company in which it owns 13%, the giants' uses of cash and Apple's $903bn of "
+              "buybacks, and the break-ups of GE and Honeywell. Called it? scores GE's 2021 plan and Honeywell's 2025 plan, "
+              "both kept; the series gives 60% that Reality Labs loses less in 2027 than in 2026.",
+        handoff="Part 59, birth, asks how a new industry begins, and why most of its first companies die before a few "
+                "survivors take the market.",
+        outside="Part 3's accounts, Part 5's moats and Part 47's buyouts; Economics, Built's parts on the organization of "
+                "firms (Part 62: the diversification discount with selection) and industrial organization; Statistics, "
+                "Built on selection and causal inference.",
+        objectives={
+            "U": ["Explain why a group's head office can allocate money better or worse than the stock market.",
+                  "Read a company's segment table for who earns and who spends.",
+                  "Explain why a measured conglomerate discount need not mean diversification destroys value."],
+            "M": ["Value a year's investment against the cost of capital and allocate a pool of cash under four rules.",
+                  "Work out a family's control and claim on profits down a pyramid of holdings.",
+                  "Compute a company's uses of operating cash: capital spending, buybacks, dividends, acquisitions."],
+            "D": ["Score companies' announced break-up dates against their filings, and make a dated, scorable forecast."],
+            "I": ["Read segment information in Forms 10-K and 20-F, including inline XBRL, and a company's legal-matters note.",
+                  "Read a spin-off's announcement and the separation's record in later filings."],
+        },
+        results=[
+            ("A year's investment", r"V(I) = \frac{a s \left(1 - e^{-I/s}\right) - r I}{r},\quad I^*(r) = s \ln\frac{a}{r}"),
+            ("Winner-picking", r"a_i e^{-I_i/s_i} = \lambda \ \ \forall i,\quad \sum_i I_i = \text{pooled cash},\quad \lambda \ge r"),
+            ("Standing alone", r"I_i = \begin{cases} I^*(r) & C_i \ge I^*(r) \\ \max\big(C_i,\ I^*(r + w)\big) & \text{otherwise} \end{cases}"),
+            ("A pyramid", r"\text{claim} = \prod_k s_k,\quad \text{control while every } s_k > \tfrac12"),
+        ],
+        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        also=(("The Register's rows for Part 58", "explainer/industry/data/rows_p58.py"),
+              ("The Works' group", "explainer/industry/works/group.py"),
+              ("The SEC segment and company-facts extracts", "explainer/industry/data/SOURCES.md")),
+    ),
 ]
