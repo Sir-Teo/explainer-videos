@@ -400,6 +400,49 @@ def _chip(sign: int, color) -> VGroup:
     return VGroup(c, bar, bar.copy().rotate(PI / 2)) if sign > 0 else VGroup(c, bar)
 
 
+def column_cards(cols) -> list:
+    """Side-by-side columns of names, each a bold title over its list (the map of an industry by role): a panel behind
+    each column with an accent strip in the title's colour, and a dot in that colour by every name.  Returns [] unless
+    there are two or more such columns with their tops level."""
+    def _fs(m):
+        try:
+            return float(getattr(m, "font_size", 0) or 0)
+        except Exception:
+            return 0.0
+    cs = [c for c in cols if isinstance(c, VGroup) and len(c.submobjects) >= 2 and all(is_text(k) for k in c.submobjects)]
+    if len(cs) < 2 or len(cs) != len([c for c in cols if not isinstance(c, Animation)]):
+        return []
+    if max(c.get_top()[1] for c in cs) - min(c.get_top()[1] for c in cs) > 0.3:
+        return []
+    for c in cs:
+        fs = [_fs(k) for k in c.submobjects]
+        if not fs[0] or fs[0] < max(fs[1:]) + 1:
+            return []
+        ys = [k.get_center()[1] for k in c.submobjects]
+        if any(b >= a for a, b in zip(ys, ys[1:])):
+            return []
+    cs = sorted(cs, key=lambda c: c.get_left()[0])
+    top = max(c.get_top()[1] for c in cs) + 0.2
+    bot = min(c.get_bottom()[1] for c in cs) - 0.2
+    out = []
+    for i, c in enumerate(cs):
+        room = 0.3
+        x0 = c.get_left()[0] - room
+        x1 = c.get_right()[0] + 0.14
+        if i + 1 < len(cs):
+            x1 = min(x1, cs[i + 1].get_left()[0] - room - 0.08)
+        if x1 - x0 < c.width * 0.9:
+            return []
+        col = c.submobjects[0].get_color()
+        panel = RoundedRectangle(corner_radius=0.08, width=x1 - x0, height=top - bot, fill_color=PANEL, fill_opacity=1,
+                                 stroke_color=EDGE, stroke_width=1).move_to([(x0 + x1) / 2, (top + bot) / 2, 0])
+        strip = Rectangle(width=x1 - x0 - 0.16, height=0.06, stroke_width=0, fill_color=col, fill_opacity=1)
+        strip.move_to([(x0 + x1) / 2, top - 0.08, 0])
+        dots = VGroup(*[Dot(k.get_left() + LEFT * 0.14, radius=0.035, color=col).set_opacity(0.85) for k in c.submobjects[1:]])
+        out.append(VGroup(panel, strip, dots).set_z_index(-1))
+    return out
+
+
 def _call_dress(steps) -> tuple[list, list]:
     """A call is a beat with a line 'Probability: N%'.  When the claim and its reasons are text alone, the odds are
     drawn as a bar beside that line, each 'for:' and 'against:' reason gets a + or - chip, and the claim sits on a panel
@@ -501,7 +544,7 @@ def beat(scene, say: str, base=(), steps=(), ghost_opacity: float = 0.3, run_tim
         if mot is not None:
             base = base + [mot]
     pending = [m for s in steps for m in _mobs(s)]
-    extras = _backdrops(base + pending) + _list_cards(list(steps)) + called
+    extras = _backdrops(base + pending) + _list_cards(list(steps)) + called + column_cards(list(steps))
     state = {}
     with scene.voiceover(say) as vo:
         first = [FadeIn(b, shift=LEFT * 0.35) for b in extras + base]
