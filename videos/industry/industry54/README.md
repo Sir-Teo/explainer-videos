@@ -16,10 +16,10 @@ It opens with India's exports of computer services: about $5bn in 2000, $23bn in
 328,594 people in March 2026 and $20.2bn of revenue; 256,900 of Cognizant's 351,600 people work in India. From there it
 covers:
 
-- Run it: bid a fixed price for a project whose true effort is 1,000 person-months, against three rivals who each add 30% to
-  estimates that are off by about 20%. Matching them wins 24% of the contracts but keeps 2.7% on them, and 37% of the wins
-  lose money; a 40% markup earns the most per bid; billed by the hour, the same markup keeps 23%. With one bidder the winner
-  keeps 20%, with eight it loses 5%: the winner's curse;
+- Run it: choose a markup, then see how it fares; bid a fixed price for a project whose true effort is 1,000 person-months,
+  against three rivals who each add 30% to estimates that are off by about 20%. Matching them wins 24% of the contracts but
+  keeps 2.7% on them, and 37% of the wins lose money; a 40% markup earns the most per bid; billed by the hour, the same
+  markup keeps 23%. With one bidder the winner keeps 20%, with eight it loses 5%: the winner's curse;
 - the arbitrage: the median American software developer earned $135,980 in 2025, against about $31,300 of staff cost for
   each Infosys delivery professional; a blended team costs the Works about $48,600, 64% less; the rupee fell from 45 to 94 to
   the dollar between 2006 and 2026, 3.7% a year; America's income per person is 33 times India's, down from 62 in 2005;
@@ -33,7 +33,7 @@ covers:
   Infosys and 16% at Cognizant;
 - visas and politics: the H-1B cap by fiscal year (65,000, raised to 115,000 and 195,000 around 2000, and 65,000 since 2004,
   plus 20,000 for American master's graduates); the $100,000 fee of September 2025, and what it would do to the Works' margin
-  if every onsite engineer carried it;
+  if every onsite engineer carried it; universities and non-profit research institutes are exempt from the cap;
 - an intermission: computer-services exports since 2000 for Ireland, India, the United States, China, Israel and smaller
   exporters; India's share of the world's, 12.7% in 2005 and 13.9% in 2024;
 - call centres and back offices: American business-support jobs from 0.78 to 0.62 million since 2000; the listed process
@@ -44,11 +44,15 @@ covers:
 - platforms, cleaners and the machines: Upwork's $4.0bn of gross services volume and 18.7% take rate against agencies'
   spreads; Uber and DoorDash; Aramark and ABM at 2-3% margins; a business priced by the head;
 - the landscape, December 2026: revenue and five-year median margins of twenty-three companies; the decline of the old
-  infrastructure outsourcers, DXC and Kyndryl; exports by country; the map;
+  infrastructure outsourcers, DXC and Kyndryl; exports by country; beyond America and India, Randstad (EUR 23.1bn of revenue
+  in 2025), Recruit (JPY 3,697bn in the year to March 2026, Indeed and staffing in Japan, Europe, America and Australia),
+  both larger than ManpowerGroup, Teleperformance (EUR 10.2bn, larger than Concentrix) and Chinasoft International (CNY
+  17.0bn, 78,030 people, 57.9% of service revenue from five customers); the map;
 - *Called it?*: Blinder's 2007 ranking scored against the BLS's counts for 2004 and 2025: computer programmers -78%,
   telemarketers -86%, data entry keyers -59%, but software developers +152% and accountants +46%; and this series' call of
   70% that Infosys's revenue per employee rises again in fiscal 2027;
-- hours across a border: the answer, five numbers, and Part 55, sports and live entertainment.
+- hours across a border: the answer, what to carry away, and Part 55's question: how can rivals agree to share their
+  television money, and who pays for it?
 
 ## Build it
 
@@ -62,7 +66,8 @@ python -m pytest tests/industry                            # the Register and th
 
 Every figure is a row of the Register (`explainer/industry/data/rows_p54.py`) or comes from the Filing Room: the companies'
 accounts (`sec_out.csv`), the employment, recession and exchange-rate series (`fred_out.csv`), service exports and incomes by
-country (`wb_out.csv`) and the occupations Blinder ranked (`bls_offshore.csv`).
+country (`wb_out.csv`), the occupations Blinder ranked (`bls_offshore.csv`) and the Federal Reserve's H.10 monthly exchange rates
+(`fred_banks.csv`), averaged over each foreign firm's fiscal year.
 
 ## Chapters
 
@@ -78,9 +83,9 @@ country (`wb_out.csv`) and the occupations Blinder ranked (`bls_offshore.csv`).
 | 6 | Call centres and back offices | What is sold; American jobs; the firms; the Philippines; margins; customer service jobs; the lesson |
 | 7 | Staffing agencies | The spread; temporary jobs through recessions; their share; margins; two agencies; the Works' downturn; employers of record; the lesson |
 | 8 | Platforms, cleaners and the machines | Upwork; the middleman's cut; Uber and DoorDash; facilities; the machines; the lesson |
-| 9 | The landscape, December 2026 | Revenue; margins; the old outsourcers; exports by country; the map |
+| 9 | The landscape, December 2026 | Revenue; margins; the old outsourcers; exports by country; beyond America and India; the map |
 | 10 | Called it? | Blinder's claim; his index; the score; the verdict; two jobs that grew; this series' call; what to watch |
-| — | Hours across a border | The answer; five numbers; Part 55 |
+| — | Hours across a border | The answer; what to carry away; Part 55's question |
 
 ## What is computed, and from what
 
@@ -167,3 +172,6 @@ Every figure is in the Register (`explainer/industry/data/rows_p54.py`) or the F
   Reserve H.10 and the NBER recession indicator, via FRED.
 - 8 U.S.C. 1184(g).
 - Blinder, 'How Many U.S. Jobs Might Be Offshorable?', CEPS Working Paper 142 (March 2007).
+- Randstad, 'FY 2025: perform and transform' (February 2026); Recruit Holdings, 'Recruit Holdings Announces Full-Year 2025'
+  (15 May 2026); Teleperformance, FY 2025 results presentation (26 February 2026); Chinasoft International, annual results
+  announcement for 2025 (HKEX, 26 March 2026).

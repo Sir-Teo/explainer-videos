@@ -43,12 +43,13 @@ class Lockin(VoiceoverScene):
         tag = estimate_tag("the Works: everything else unchanged", size=12)
         ks = list(Cs)
         beat(self,
-             "What is staying worth? <bookmark mark='a'/> In the Works, if customers leave at four per cent of revenue a "
-             f"year, ARR after five years is {Cs[ks[0]] / 1e6:.0f} million dollars. <bookmark mark='b'/> At eight per cent, our "
-             f"company, {Cs[ks[1]] / 1e6:.0f} million. <bookmark mark='c'/> At twelve, {Cs[ks[2]] / 1e6:.0f}. "
-             f"<bookmark mark='d'/> At sixteen, {Cs[ks[3]] / 1e6:.0f}. The same sales team and the same product: the "
+             "What is staying worth? Run the Works' company four times, changing only how fast customers leave. "
+             f"<bookmark mark='a'/> If they leave at four per cent of revenue a year, ARR after five years is "
+             f"{Cs[ks[0]] / 1e6:.0f} million dollars. <bookmark mark='b'/> At eight per cent, the rate our company started "
+             "with, noticeably less. <bookmark mark='c'/> At twelve, less again. <bookmark mark='d'/> At sixteen, the "
+             "least. The same sales team and the same product: the "
              f"company that keeps its customers ends up {100 * (Cs[ks[0]] / Cs[ks[3]] - 1):.0f} per cent larger than the one "
-             "that loses them.",
+             "that loses them. Every switching cost on the last list is worth money to the seller.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def bundle(self):
@@ -62,8 +63,9 @@ class Lockin(VoiceoverScene):
              "Lock-in lets a seller sell more to the same people. <bookmark mark='a'/> Microsoft's count of paying business "
              f"users of Microsoft 365 grew {Pl['seats']} per cent in its last fiscal year. <bookmark mark='b'/> The revenue "
              "from them grew 17 per cent. <bookmark mark='c'/> The difference is more per user: Microsoft credits its AI "
-             "assistant, Copilot, and E5, its most expensive bundle. In this series' reading, email, documents, video calls and "
-             "security sold as one subscription make each extra piece cheap to add and each rival's single product hard to choose.",
+             "assistant, Copilot, and E5, its most expensive bundle. Selling email, documents, video calls and security as "
+             "one subscription makes each extra piece cheap to add, and makes a rival's single product a hard sell: the "
+             "customer would be paying twice for something it already has.",
              base=[src], steps=list(c) + [note])
 
     def open_(self):
@@ -76,7 +78,7 @@ class Lockin(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "Four more kinds of lock-in, in this series' reading. <bookmark mark='a'/> Platforms: whoever owns the operating "
+             "Four more kinds of lock-in. <bookmark mark='a'/> Platforms: whoever owns the operating "
              "system or the app store can charge everything that runs on it. <bookmark mark='b'/> Open source: code anyone may "
              "copy for free, which companies like MongoDB and GitLab sell as a hosted service with extras. "
              "<bookmark mark='c'/> The clouds, which host everyone else's software, and are Part 37. <bookmark mark='d'/> And "

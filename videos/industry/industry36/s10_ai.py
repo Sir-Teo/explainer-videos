@@ -21,11 +21,11 @@ class Ai(VoiceoverScene):
         hd = tx("Microsoft's additions to property and equipment, fiscal years to June", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Microsoft, Forms 10-K via SEC company facts (fiscal 2026: $115,948m)", size=12)
         beat(self,
-             "Look at what Microsoft spends on buildings and machines. <bookmark mark='a'/> In 2016, about "
-             f"{A['ms_capex'][2016]:.0f} billion dollars; by 2023, {A['ms_capex'][2023]:.0f} billion. <bookmark mark='b'/> Then "
-             f"{A['ms_capex'][2024]:.0f} billion, {A['ms_capex'][2025]:.0f} billion, and in the year to June 2026, "
+             "Look at what Microsoft spends on buildings and machines, what accountants call capital spending. "
+             f"<bookmark mark='a'/> In 2016, about {A['ms_capex'][2016]:.0f} billion dollars, and it rose steadily for "
+             "seven years. <bookmark mark='b'/> Then it took off. In the year to June 2026 it reached "
              f"{A['ms_capex'][2026]:.0f} billion: {100 * A['ms_capex_share'][2026]:.0f} cents of every dollar of revenue, much "
-             "of it data centres and the computers inside them.",
+             "of it data centres and the computers inside them. A company that once shipped discs now pours concrete.",
              base=[hd, src], steps=[VGroup(*[cols[i] for i, it in enumerate(items) if int(it[0]) < 2024]),
                                     VGroup(*[cols[i] for i, it in enumerate(items) if int(it[0]) >= 2024])])
 
@@ -76,9 +76,9 @@ class Ai(VoiceoverScene):
              "Oracle, the database company, has gone furthest. <bookmark mark='a'/> For years it spent one or two billion "
              f"dollars a year on equipment. In its latest year, {cap[2026]:.0f} billion, {100 * A['or_capex_share'][2026]:.0f} "
              "cents of every dollar of revenue. <bookmark mark='b'/> Its free cash flow, steady at twelve billion or so for "
-             f"years, turned negative: {fcf[2026]:.0f} billion dollars. In this series' reading, it is betting that the contracts "
-             "in its backlog will pay for the data centres: a software company turning itself into a builder of computing "
-             "plants.",
+             f"years, turned negative: {fcf[2026]:.0f} billion dollars. It is a bet that the contracts in its backlog will "
+             "pay for the data centres: a software company turning itself into a builder of computing plants, borrowing "
+             "to do it.",
              base=[ch.frame, zero, src], steps=[VGroup(ch.lines["capital spending"], ch.labels["capital spending"]),
                                                 VGroup(ch.lines["free cash flow"], ch.labels["free cash flow"])])
 
@@ -95,6 +95,7 @@ class Ai(VoiceoverScene):
              "And the unit of sale is shifting. <bookmark mark='a'/> Business software has long been priced by the seat: a fee "
              "for each person who uses it. <bookmark mark='b'/> If AI agents do work that people did, the seats shrink. "
              "<bookmark mark='c'/> Salesforce now describes its Agentforce product as digital labour for employees and "
-             "customers; in this series' reading, prices are moving toward charging by use or by result. <bookmark mark='d'/> In this series' "
-             "reading, the free copy is what made software so profitable; the costly answer may change who wins next.",
+             "customers. If a program does the work, it is natural to charge for the work done, by use or by result, rather "
+             "than for each person at a desk. <bookmark mark='d'/> Our own view: the free copy is what made software so "
+             "profitable, and the costly answer, paid for in chips and electricity every time, may change who wins next.",
              base=[head("Seats, agents and the unit of sale")], steps=list(g))

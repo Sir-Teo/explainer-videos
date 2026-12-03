@@ -41,9 +41,10 @@ class Space(VoiceoverScene):
                         width=8.2, height=4.4, center=(-1.0, -0.35), nudge={"share of launches": -0.12})
         src = source(f"GCAT (CC BY 4.0); {last} to 30 November; this series' shares", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Its share of the world's launches rose from a few per cent to about {S['spx_share'][2025]:.0f}; "
-             f"<bookmark mark='b'/> its share of the mass put into orbit, to {S['spx_pay_share'][2024]:.0f} per cent in 2024 and "
-             f"{S['spx_pay_share'][2025]:.0f} in 2025, and {S['spx_pay_share'][last]:.0f} so far in {last}. In the language of "
+             f"<bookmark mark='a'/> Its share of the world's launches rose from a few per cent to about {S['spx_share'][2025]:.0f} "
+             "per cent; "
+             f"<bookmark mark='b'/> its share of the mass put into orbit, to {S['spx_pay_share'][2025]:.0f} per cent in 2025, "
+             f"and {S['spx_pay_share'][last]:.0f} so far in {last}. In the language of "
              "chapter two, one firm got cheap first and grew, and the rest face its price.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["share of launches"], ch.labels["share of launches"]),
                                           VGroup(ch.lines["share of payload mass"], ch.labels["share of payload mass"])])

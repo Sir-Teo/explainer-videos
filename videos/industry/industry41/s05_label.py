@@ -84,8 +84,8 @@ class Label(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> On a standard royalty the artist never recoups. <bookmark mark='b'/> An artist with an "
              f"audience already can ask for a distribution deal, keeping half: the same album recoups and pays the artist "
-             f"{H['artist_total'] / 1e3:,.0f} thousand dollars, and the label still makes money. In this series' reading, that "
-             "is what the label's share buys: the money and the risk before anyone knows whether the album will work.",
+             f"{H['artist_total'] / 1e3:,.0f} thousand dollars, and the label still makes money. So the label's share buys "
+             "something specific: the money and the risk before anyone knows whether the album will work.",
              base=[hd, tag, t[0]], steps=[t[1], t[2]])
 
     def majors(self):
@@ -110,7 +110,7 @@ class Label(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a label lends against future hits and is repaid first. <bookmark mark='b'/> Many artists "
+             "The label, in four lines. <bookmark mark='a'/> A label lends against future hits and is repaid first. <bookmark mark='b'/> Many artists "
              "never recoup, and the label spreads that risk across many. <bookmark mark='c'/> An artist who already has an "
              "audience can keep far more. <bookmark mark='d'/> And a few labels and a few services set the terms for everyone.",
              base=[head("The label"), tag], steps=list(g))

@@ -25,10 +25,10 @@ class Machine(VoiceoverScene):
                         (f"${D['rev_per'] / 1000:,.0f}k", "revenue per employee, fiscal 2026", CLIENT)], y=0.6, size=38, span=12.4)
         src = source("Infosys, Form 20-F for fiscal 2026; this series' division", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Infosys employed {D['people']:,.0f} people in March 2026. <bookmark mark='b'/> "
-             f"{D['delivery']:,.0f} of them were engineers and trainees who do the work clients pay for. <bookmark mark='c'/> It "
-             f"took in about {D['rev_per'] / 1000:,.0f} thousand dollars a year for each person: less than a tenth of a top law firm's, "
-             "earned on the scale of a city.",
+             f"<bookmark mark='a'/> Infosys employed {D['people']:,.0f} people in March 2026. <bookmark mark='b'/> About "
+             "nineteen in twenty were engineers and trainees who do the work clients pay for; the rest sell, manage and keep "
+             f"the lights on. <bookmark mark='c'/> It took in about {D['rev_per'] / 1000:,.0f} thousand dollars a year for "
+             "each person: less than a tenth of what a top law firm bills for each lawyer, earned on the scale of a city.",
              base=[src], steps=list(c))
 
     def util(self):
@@ -55,9 +55,9 @@ class Machine(VoiceoverScene):
                        y=0.6, size=44, span=10)
         src = source("Infosys, Form 20-F for fiscal 2026; this series' arithmetic, assuming revenue moves with billed months", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Utilization slipped a point in fiscal 2026, from 85.5 to {D['util']:.1f} per cent. "
-             f"<bookmark mark='b'/> At Infosys's scale, if revenue moves with billed months, each point is worth about "
-             f"{E['util_point'] / 1e6:,.0f} million dollars a year. That is why these firms watch the bench as closely as they "
+             "<bookmark mark='a'/> Utilization slipped about a point in the latest year. <bookmark mark='b'/> At Infosys's "
+             f"scale, if revenue moves with billed months, each point is worth about {E['util_point'] / 1e6:,.0f} million "
+             "dollars a year. That is why these firms watch the bench, the engineers paid but not billed, as closely as they "
              "watch their order book.",
              base=[src], steps=list(c))
 
@@ -111,10 +111,10 @@ class Machine(VoiceoverScene):
                         (f"{D['ct_people']:,.0f}", "its people, December 2025", OFFSHORE)], y=0.6, size=38, span=12.4)
         src = source("Cognizant, Form 10-K for 2025 (15.9% attrition in 2024)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The machine churns. {D['ct_attr']:.1f} per cent of Cognizant's technology staff left of their "
-             f"own accord in 2025. <bookmark mark='b'/> It promoted about {D['ct_promoted']:,.0f} people. <bookmark mark='c'/> A "
-             "firm of this size must hire tens of thousands a year, many straight from college, just to stay the same size: the "
-             "pyramid of Part 53, a hundred times larger.",
+             f"<bookmark mark='a'/> The machine churns. {D['ct_attr']:.1f} per cent of Cognizant's technology staff left of "
+             f"their own accord in a year. <bookmark mark='b'/> It promoted about {D['ct_promoted']:,.0f} people. "
+             "<bookmark mark='c'/> A firm of this size must hire tens of thousands a year, many straight from college, just "
+             "to stay the same size: the pyramid of Part 53, a hundred times larger.",
              base=[src], steps=list(c))
 
     def compare(self):

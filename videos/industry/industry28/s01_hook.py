@@ -50,10 +50,9 @@ class Hook(VoiceoverScene):
         src = source("Delta, United, American, Southwest, JetBlue, Alaska, Frontier, Allegiant and Hawaiian; Forms 10-K via SEC company facts", size=12)
         beat(self,
              "And for its owners? <bookmark mark='a'/> Add up nine of America's listed airlines. From 2009 to 2019 they "
-             f"made money, as much as {P[2015][0]:.0f} billion dollars in 2015. <bookmark mark='b'/> In 2020 they lost "
-             f"{abs(P[2020][0]):.0f} billion. <bookmark mark='c'/> Over seventeen years they earned {R['hook']['total']:.0f} "
-             f"billion dollars on {R['hook']['total_rev'] / 1e3:.1f} trillion of revenue: about three cents in every dollar "
-             "a passenger paid.",
+             f"made money, as much as {P[2015][0]:.0f} billion dollars in 2015. <bookmark mark='b'/> In 2020 they lost more "
+             "than they had made in 2018 and 2019 together. <bookmark mark='c'/> Over seventeen years they kept about "
+             "three cents in every dollar a passenger paid.",
              base=[lab, src], steps=[VGroup(*cols[:11]), VGroup(*cols[11:12]), [VGroup(*cols[12:]), tot]])
 
     def title(self):

@@ -72,12 +72,14 @@ class Autonomy(VoiceoverScene):
         hd = tx("Cost per paid mile, before the platform's cut", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("this series' assumptions, with ranges in the Register", size=12)
         beat(self,
-             "<bookmark mark='a'/> Against that, a driven ride: the driver's pay, which this series takes at about "
-             f"{A['driver']:.2f} dollars a paid mile, <bookmark mark='b'/> and the driver's own car, {A['car']:.2f}. "
-             f"<bookmark mark='c'/> About {A['driven']:.2f} in all, <bookmark mark='d'/> against the robotaxi's "
+             "<bookmark mark='a'/> Against that, a driven ride. We assume the driver is paid about "
+             f"{A['driver']:.2f} dollars a paid mile, <bookmark mark='b'/> plus the driver's own car, "
+             f"<bookmark mark='c'/> about {A['driven']:.2f} in all, <bookmark mark='d'/> against the robotaxi's "
              f"{A['robotaxi']['total']:.2f}. On these assumptions the robotaxi is cheaper per mile; but the vehicle's price, "
              "how many cars one helper can watch and how many miles a car can sell in a day decide it, and each is still "
-             "uncertain. That is what an infant industry looks like: a cost curve that has not yet been proved.",
+             "uncertain. The driver's pay matters too: it is an American-style figure, and where drivers earn less, a "
+             "robotaxi has further to fall before it wins. That is what an infant industry looks like: a cost curve that has "
+             "not yet been proved.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def range_(self):
@@ -103,8 +105,9 @@ class Autonomy(VoiceoverScene):
                 (f"revenue still small: Pony.ai's ${A['rt25']:.0f}m in 2025, with losses", DEAD),
                 (f"a robotaxi mile at about ${A['robotaxi']['total']:.2f} against ${A['driven']:.2f} driven, on assumptions", LIVE),
                 ("the vehicle's cost and the helpers' ratio decide it", CORE)],
-               "So: <bookmark mark='a'/> robotaxi fleets are a few thousand cars, aiming to double within a year. "
+               "Where autonomy stands: <bookmark mark='a'/> robotaxi fleets are a few thousand cars, aiming to double within a "
+               "year. "
                f"<bookmark mark='b'/> Revenue is still small, {A['rt25']:.0f} million dollars for Pony.ai in 2025, and the "
-               f"losses large. <bookmark mark='c'/> On this series' assumptions a robotaxi mile costs about "
+               f"losses large. <bookmark mark='c'/> On our assumptions a robotaxi mile costs about "
                f"{A['robotaxi']['total']:.2f} dollars against {A['driven']:.2f} driven, <bookmark mark='d'/> and the vehicle's "
                "cost and how many cars one helper can watch decide whether that holds.")

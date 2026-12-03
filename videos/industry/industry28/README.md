@@ -4,12 +4,16 @@ Part 28 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the second of Act V, *Moving*. It asks: why has an industry that changed the world lost
 money over most of its history? It answers with Delta's Form 10-K for 2025 and its results releases of January, April, July
 and October 2026; the Forms 10-K for 2025 of Southwest, American and Spirit Aviation Holdings; the SEC company facts of
-seventeen airlines, lessors and a booking system; the Airline Deregulation Act of 1978 and the CARES Act of 2020; Ken
-Littlewood's rule of 1972; Berkshire Hathaway's letter for 2007; FRED's traffic, fuel, fare and employment series; and the
-Works' flight. The answer: an airline sells the most perishable thing there is, a seat on a departing flight, at a cost fixed
+seventeen airlines, lessors and a booking system; the Department of Transportation's Consumer Airfare Report; the Justice
+Department's 2013 complaint against the American-US Airways merger; the FAA's slot rules; the BLS's occupational wages;
+Sabre's Form 10-K and Amadeus's Global Report for 2025; the annual reports of Lufthansa, IAG, Air France-KLM, Air China,
+China Southern, China Eastern, Japan Airlines, Korean Air and Emirates, and India's DGCA traffic data; the Airline
+Deregulation Act of 1978 and the CARES Act of 2020; Ken Littlewood's rule of 1972; Berkshire Hathaway's letter for 2007;
+FRED's traffic, fuel, fare and employment series; and the Works' flight. The answer: an airline sells the most perishable thing there is, a seat on a departing flight, at a cost fixed
 in advance, so every airline is tempted to fill the last seat at any price; competition, unleashed in 1978, pushes the
-margin on a seat-mile towards zero; its second-largest cost is set by wars and oil markets; and most of the rest cannot be
-cut when the passengers stop coming. The airlines that do well have found money outside the seat, above all in the banks
+margin on a seat-mile towards zero, and the airlines that escape it do so with hubs they dominate, slots no newcomer can
+buy and mergers that leave fewer rivals; its second-largest cost is set by wars and oil markets; and most of the rest, the
+crews' contracts above all, cannot be cut when the passengers stop coming. The airlines that do well have found money outside the seat, above all in the banks
 that buy their miles, and the steadiest money is with whoever owns the planes and rents them out.
 
 It opens on Warren Buffett's line about Kitty Hawk, on American airline fares after inflation (down 43% from 2000 to 2025,
@@ -30,6 +34,16 @@ a dollar, with a loss of $35bn in 2020. From there it covers:
   benefits and $13,000 of profit-sharing; 91 cents of each dollar in costs, a net income of $5.0bn on $63.4bn; then 2020:
   planes 14% full in April, revenue down by three-fifths at Delta, United, American and Southwest with operating losses of
   $3.8-12.5bn, and up to $25bn of public money for passenger airlines' payrolls;
+- hubs and spokes: twelve cities joined by 66 nonstop routes or 11 through a hub; a connecting bank (illustrative); Delta's
+  four core hubs and coastal positions; the DOT's Table 6 (2025): the leading airline's share of local travellers on the
+  routes it leads (Delta 99% in Atlanta, American 94% in Charlotte, United 47% in Denver); Table 7's fare premiums by airport
+  (Salt Lake City +16%, Atlanta and Charlotte +15%, against Las Vegas -11%, Orlando -13% and Fort Lauderdale -15%); Dallas/Fort
+  Worth against Love Field and O'Hare against Midway; the Justice Department's Charlotte-Syracuse fares ($685 nonstop against
+  $375 and $395 connecting) and its quotation that legacy airlines 'generally respect the pricing of the non-stop carrier';
+- the crews: people 30% of Delta's operating costs and 38% of American's; 20% of Delta's employees in unions against 86% of
+  American's; the Railway Labor Act's road from an amendable contract to a strike; pilots' pay (median $232,140, May 2025),
+  flight attendants', mechanics' and every worker's (BLS OEWS); American's account of the pilot shortage; Delta's 2023 pilot
+  contract (+18% on day one, a $735m one-time payment, amendable at the end of 2026);
 - fuel and the war: jet fuel from $1.10 a gallon (2020) to $3.37 (2022) and $2.12 (2025); month by month, from $2.26 in
   February 2026 to $3.70 in March and $3.94 in May with Hormuz all but shut; Delta's all-in fuel from $2.30 in 2025 to an
   expected $4.30, $3.15 and $4.25 for the last three quarters of 2026; a $6bn rise in fuel costs against a $4.5bn pre-tax
@@ -39,16 +53,30 @@ a dollar, with a loss of $35bn in 2020. From there it covers:
   loyalty revenue up 18% in the third quarter of 2026;
 - an intermission: the load factor from 72% (2000) to 84% (2019); seat-miles flown and sold; passengers from 669m (2000) to
   927m (2019), 372m (2020) and 972m (2025); air transport jobs from 634k (2001) to 439k (2013) and 574k (2026);
+- selling the seat: the indirect path through agencies and a global distribution system (GDS) against the direct one;
+  Sabre's 308m air bookings and Amadeus's 485m agency air bookings in 2025, about $6 and $7 of distribution revenue a booking;
+  the airline's fee and the system's incentive payments to agencies; Delta's $2.5bn of selling costs against its $5.0bn net
+  income; surcharges, NDC and withheld fees;
 - low cost, and lower: operating margins since 2021 (Delta about 9%, Southwest 1.5%, JetBlue negative every year, Spirit
   -22.5% in 2024); Spirit's two bankruptcies and its fleet from 213 aircraft to 131; Southwest's bag fees and assigned seats,
   its fare from $178 to $190, passengers from 140m to 134m and load from 80.4% to 77.4%;
+- airports and slots: the FAA's definition of a slot, 'not a property right' yet bought, sold and leased since 1986; slots at
+  Reagan National valued at over $2m each (2013); the 80% use-it-or-lose-it rule; US Airways' 55% of Reagan National's slots
+  and, with American, 69%; the Justice Department's 'no alternatives to slots';
 - who owns the planes: AerCap's and Air Lease's median margins of 26% and 21% against Delta's 5.6%, United's 4.9% and
   Southwest's 1.8%; AerCap's $3.75bn of profit on $8.5bn of revenue against Delta's $5.0bn on $63.4bn;
-- the landscape, November 2026: the four largest American airlines with 87% of the revenue of eight; fifteen companies by
-  revenue and margin; the map of the business;
+- four airlines: nine major American airlines in 2005 and four after 2013, by the Justice Department's count; the mergers
+  from US Airways-America West to Alaska-Hawaiian; the four with 87% of the revenue of eight; capacity discipline; JetBlue
+  and Spirit blocked (2024); Delta's joint ventures with Air France-KLM and Virgin Atlantic, LATAM, Korean Air and, until 2025,
+  Aeromexico; China's three state-controlled groups with 63% of the country's passengers and Air China's five years of
+  losses; IndiGo's 64.5% of India's domestic passengers; Korean Air's 63.88% of Asiana; Emirates' 15 cents a dollar;
+- the landscape, November 2026: the four largest American airlines with 87% of the revenue of eight; the largest groups of
+  America, Europe, China, Japan, Korea and the Gulf by revenue in dollars and net margin (Delta $63.4bn and 7.9% to Japan
+  Airlines $13.4bn and 6.8%; Emirates 15.0%, China Eastern -1.2%), with India's market shares from the DGCA; fifteen
+  SEC-filing companies by revenue and five-year margin; the map of the business;
 - *Called it?*: the Deregulation Act's promise; Delta's 2026 forecast cut from $6.50-7.50 a share in January to $5.10-5.60 in
-  October; and this series' call that Gulf Coast jet fuel will average more than $3.00 a gallon over 2027 (40%);
-- perishable seats, fixed costs: the six answers.
+  October; and the film's call that Gulf Coast jet fuel will average more than $3.00 a gallon over 2027 (40%);
+- perishable seats, fixed costs: the seven answers, and a box leaving a warehouse for Part 29.
 
 ## Build it
 
@@ -61,7 +89,8 @@ python -m pytest tests/industry                            # the Register and th
 ```
 
 Every figure is a row of the Register (`explainer/industry/data/rows_p28.py`) or comes from the Filing Room: the companies'
-accounts (`sec_air.csv`) and FRED's traffic, fuel, fare, price and employment series (`fred_air.csv`).
+accounts (`sec_air.csv`), FRED's traffic, fuel, fare, price and employment series (`fred_air.csv`), and the Department of
+Transportation's Consumer Airfare Report, Tables 6 and 7 (`dot_routes.csv`, `dot_hubs.csv`).
 
 ## Chapters
 
@@ -71,14 +100,19 @@ accounts (`sec_air.csv`) and FRED's traffic, fuel, fare, price and employment se
 | 1 | Run it: sell one flight | The flight; two travellers; first come; one high fare; holding seats back; the result; overbooking; a dearer business fare; the lesson |
 | 2 | A seat-mile | The unit; the vocabulary; three airlines' margins; load factors; break-even loads; Southwest in numbers |
 | 3 | Where the dollar goes | Delta's costs; in full; per head; the profit; April 2020; revenue and losses in 2020; the rescue |
-| 4 | Fuel and the war | Jet fuel since 2000; the last year; Delta's fuel by quarter; the $6bn; fares in 2026; efficiency |
-| 5 | The bank in the airline | American Express and Delta; American's cards; the miles owed; how it works |
+| 4 | Hubs and spokes | The arithmetic of a hub; a bank; Delta's hubs; the leader's share; fare premiums; two-airport cities; the connection as competition; recap |
+| 5 | The crews | People's share of costs; unions; the Railway Labor Act; pay; the pilot shortage; Delta's 2023 contract; recap |
+| 6 | Fuel and the war | Jet fuel since 2000; the last year; Delta's fuel by quarter; the $6bn; fares in 2026; efficiency |
+| 7 | The bank in the airline | American Express and Delta; American's cards; the miles owed; how it works |
 | — | Intermission | Load factor; seat-miles; passengers; jobs |
-| 6 | Low cost, and lower | Margins since 2021; Spirit; Southwest changes course; why the cheapest lost |
-| 7 | Who owns the planes | Lessors' margins; the scale; why the lessor keeps more |
-| 8 | The landscape, November 2026 | The big four; revenue against margin; the map |
-| 9 | Called it? | The 1978 law; Delta's forecast; this series' call; what to watch |
-| — | Perishable seats, fixed costs | The six answers; Part 29, rail, trucks and parcels |
+| 8 | Selling the seat | Two paths; Sabre and Amadeus; the money; Delta's selling costs; the airlines push back; recap |
+| 9 | Low cost, and lower | Margins since 2021; Spirit; Southwest changes course; why the cheapest lost |
+| 10 | Airports and slots | What a slot is; property or not; use it or lose it; Reagan National in 2013; no way in; recap |
+| 11 | Who owns the planes | Lessors' margins; the scale; why the lessor keeps more |
+| 12 | Four airlines | The mergers; the four's share; JetBlue and Spirit; joint ventures; abroad; recap |
+| 13 | The landscape, November 2026 | The big four; the world's largest groups; revenue against margin; the map |
+| 14 | Called it? | The 1978 law; Delta's forecast; the film's call; what to watch |
+| — | Perishable seats, fixed costs | The seven answers; Part 29, rail, trucks and parcels |
 
 ## What is computed, and from what
 
@@ -144,6 +178,18 @@ reliable income, but at American it is also most of the margin between profit an
 - **Co-branded card:** a credit card issued by a bank with an airline's name, whose spending earns the airline's miles.
 - **Deferred revenue (of a loyalty programme):** money received for miles not yet spent, recognized when the miles are flown.
 - **Lessor:** a company that owns aircraft and rents them to airlines.
+- **Hub and spoke:** a network in which an airline flies travellers from many cities into one airport, the hub, where they
+  change planes for their destination.
+- **Bank (of flights):** a wave of flights timed to arrive at a hub together and leave together, so passengers can connect.
+- **Fare premium:** how far an airport's average fare sits above or below the national average, as the DOT reports it.
+- **Railway Labor Act:** the American law that governs bargaining at airlines and railways; contracts become
+  amendable rather than expiring, and a strike comes only after mediation and cooling-off periods.
+- **Global distribution system (GDS):** a shared booking system, such as Sabre or Amadeus, through which travel agents see and
+  book many airlines' flights.
+- **NDC (New Distribution Capability):** IATA's data standard that lets an airline send its own offers to agents.
+- **Slot:** the FAA's authority to land or take off once a day in a given hour or half-hour at a congested airport.
+- **Joint venture (airline):** partners that share revenue and plan prices and schedules together on routes where they have
+  antitrust immunity.
 - **Ultra-low-cost carrier:** an airline that sells the lowest fares and charges separately for bags, seats and everything else.
 
 ## Lab and interactive
@@ -171,3 +217,10 @@ Every figure is in the Register (`explainer/industry/data/rows_p28.py`) or the F
 - Ken Littlewood, 'Forecasting and control of passenger bookings', AGIFORS Symposium Proceedings 12 (1972), reprinted in the
   Journal of Revenue and Pricing Management 4(2), 2005.
 - Berkshire Hathaway, letter to shareholders for 2007.
+- US Department of Transportation, Domestic Airline Consumer Airfare Report, Tables 6 and 7 (data.transportation.gov).
+- United States v. US Airways Group and AMR Corporation, complaint (2013); 14 CFR part 93, subparts K and S (eCFR).
+- BLS, Occupational Employment and Wage Statistics, May 2025; the Forms 10-K for 2025 of United, JetBlue (2024) and Sabre;
+  Amadeus IT Group, Global Report 2025; IATA's New Distribution Capability page.
+- Annual reports for 2025 of Deutsche Lufthansa, International Airlines Group, Air France-KLM, Air China, China Southern and
+  China Eastern (HKEX); Japan Airlines (year to March 2026); Korean Air's business report (DART); the Emirates Group's Annual
+  Report 2025-26; India's DGCA domestic traffic data; the Federal Reserve's H.10 exchange rates (via FRED).

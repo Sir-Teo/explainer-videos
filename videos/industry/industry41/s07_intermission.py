@@ -23,8 +23,7 @@ class Intermission(VoiceoverScene):
         beat(self,
              "An intermission, with the Census Bureau's counts of what American firms take in. <bookmark mark='a'/> Promoters "
              f"of concerts, shows and sports events took in {lv[2002]:.0f} billion dollars in 2002 and {lv[max(lv)]:.0f} billion "
-             f"in {max(lv)}. <bookmark mark='b'/> Book publishers, {bk[2002]:.0f} billion then and {bk[max(bk)]:.0f} billion now, "
-             "flat for twenty years. <bookmark mark='c'/> Record companies fell by half and came back. <bookmark mark='d'/> And "
+             f"in {max(lv)}. <bookmark mark='b'/> Book publishers, about {bk[max(bk)]:.0f} billion, flat for twenty years. <bookmark mark='c'/> Record companies fell by half and came back. <bookmark mark='d'/> And "
              "the publishers of songs more than doubled, quietly.",
              base=[ch.frame, hd, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
@@ -51,7 +50,7 @@ class Intermission(VoiceoverScene):
         b = tx("not copyable", 20, LIVE, bold=True).next_to(st, DOWN, buff=0.3)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading, that is the thread of this film. <bookmark mark='a'/> A book, a recording or a song can "
+             "That is the thread of this film. <bookmark mark='a'/> A book, a recording or a song can "
              "be copied at no cost, so its price falls towards what the gatekeepers can hold it at. <bookmark mark='b'/> A night "
              "in a crowd cannot be copied, so the money of the music business has moved towards it.",
              base=[tag], steps=[VGroup(sh, a), VGroup(st, b)])

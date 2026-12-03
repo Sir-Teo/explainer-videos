@@ -23,8 +23,8 @@ class Hook(VoiceoverScene):
         beat(self,
              "When a bank in New York changes how its customers log in, the code may well be written, tested and run by "
              "engineers in Bengaluru or Pune. <bookmark mark='a'/> In 2000, India sold the rest of the world about "
-             f"{H['ind00']:.0f} billion dollars of computer services. <bookmark mark='b'/> By 2005, more than four times as "
-             f"much. <bookmark mark='c'/> In 2025, {H['ind25']:.0f} billion dollars: programming, testing and running other "
+             f"{H['ind00']:.0f} billion dollars of computer services. <bookmark mark='b'/> Five years later, more than four "
+             f"times as much. <bookmark mark='c'/> In 2025, {H['ind25']:.0f} billion dollars: programming, testing and running other "
              "companies' systems, done in India for clients mostly in America and Europe.",
              base=[ch.frame, src], steps=[VGroup(L["India's exports of computer services"], Lb["India's exports of computer services"]),
                                           m0, m1])

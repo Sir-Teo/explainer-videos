@@ -131,13 +131,26 @@ def results() -> dict:
         rev = get("ax48.rev") if tk == "AXP" else sec[tk][yy]["revenue"]
         ms = [100 * sec[tk][y]["opinc"] / sec[tk][y]["revenue"] for y in ys if yy - 4 <= y <= yy and sec[tk][y].get("opinc") is not None]
         comp.append(dict(ticker=tk, name=nm, group=grp, fy=yy, revenue=rev, margin=(float(np.median(ms)) if ms else None)))
-    R["landscape"] = dict(companies=comp)
+    # abroad: the leaders' own reports in euros, yen and rupees, converted at 2025 average rates (fx46.*)
+    eur, jpy, inr, cny = get("fx46.eur"), get("fx46.jpy"), get("fx46.inr"), get("fx46.cny")
+    world = [dict(name="Adyen", where="Netherlands", fy="2025", revenue=get("ady48.rev") * eur / 1000,
+                  margin=100 * get("ady48.ebitda") / get("ady48.rev"), measure="EBITDA"),
+             dict(name="PayPay", where="Japan", fy="to March 2026", revenue=get("ppy48.rev") * 1e6 / jpy / 1e9,
+                  margin=100 * get("ppy48.op") / get("ppy48.rev"), measure="operating"),
+             dict(name="Paytm", where="India", fy="to March 2026", revenue=get("ptm48.rev") * 1e7 / inr / 1e9,
+                  margin=100 * get("ptm48.ebitda") / get("ptm48.rev"), measure="EBITDA")]
+    china = dict(nb_n=get("pbc48.nb_n"), nb_val=get("pbc48.nb_val"), nb_usd=get("pbc48.nb_val") / cny, cards=get("pbc48.cards"),
+                 visa_n=nets["Visa"]["transactions"], visa_usd=nets["Visa"]["payments"] / 1000)
+    R["landscape"] = dict(companies=comp, world=world, china=china, adyen_vol=get("ady48.vol") * eur / 1000,
+                          paypay_users=get("ppy48.users"), paytm_pat=get("ptm48.pat") * 1e7 / inr / 1e6)
 
     # Called it?
     fy = R["instant"]["upi_fy"]
     growth = {y: 100 * (fy[y] / fy[y - 1] - 1) for y in (2024, 2025, 2026)}
     R["called"] = dict(target=get("up48.target"), growth=growth, avg_23_25=100 * ((fy[2025] / fy[2023]) ** 0.5 - 1),
-                       oct26=get("up48.oct26"), call=30.0, prob=0.60, fy=fy)
+                       oct26=get("up48.oct26"), call=30.0, prob=0.60, fy=fy,
+                       cy21=get("rbi48.cy21"), cy25=get("rbi48.cy25"), cagr=get("rbi48.cagr"),
+                       cagr_check=100 * ((get("rbi48.cy25") / get("rbi48.cy21")) ** 0.25 - 1))
     return R
 
 
@@ -159,6 +172,7 @@ def main():
     print("instant", R["instant"])
     print("edges", R["edges"])
     print("landscape", [(c["name"], c["fy"], round(c["revenue"], 2), c["margin"] and round(c["margin"], 1)) for c in R["landscape"]["companies"]])
+    print("world", R["landscape"]["world"], R["landscape"]["china"])
     print("called", R["called"])
 
 

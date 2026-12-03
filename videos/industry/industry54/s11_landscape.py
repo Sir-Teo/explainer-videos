@@ -12,6 +12,7 @@ class Landscape(VoiceoverScene):
         self.margins()
         self.legacy()
         self.exports()
+        self.world()
         self.map()
 
     def revenue(self):
@@ -72,6 +73,28 @@ class Landscape(VoiceoverScene):
              "<bookmark mark='a'/> Among countries, Ireland, India and the United States lead, then China and Israel, then "
              "Central Europe and the Philippines. Each of these flows is, underneath, a pyramid of people billed by the month.",
              base=[rows.axis, hd, src], steps=[rows])
+
+    def world(self):
+        W = R["world"]
+        col = {"Europe": TEMP, "Japan": "#FF8FB1", "America": GREY_B, "China": "#E8554E"}
+        items = [(n, v, col[g], bn(v, 1)) for n, v, g in W["rows"]]
+        rows = hbars(items, max_value=30, x0=0.9, top=1.95, row=0.72, length=5.2, size=16, bar_h=0.42)
+        hd = tx("Beyond America and India: revenue, US$ billion", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
+        note = tx(f"Chinasoft: {W['csi_people']:,.0f} people; {W['csi_top5']:.0f}% of service revenue from five customers", 14,
+                  "#E8554E").next_to(rows, DOWN, buff=0.4)
+        fit(note)
+        src = source("Randstad (Feb 2026); Recruit Holdings (15 May 2026); ManpowerGroup 10-K; Teleperformance (26 Feb 2026); "
+                     "Chinasoft International (HKEX, 26 Mar 2026); at H.10 rates averaged over each fiscal year", size=11)
+        beat(self,
+             "<bookmark mark='a'/> The biggest sellers of other people's hours are not all American or Indian. The largest "
+             "staffing agency in these accounts is Dutch: Randstad, which says it supported more than a million and a half "
+             "workers in 2025. <bookmark mark='b'/> Japan's Recruit is almost as large. It owns Indeed, the job-search site, as "
+             "well as staffing agencies in Japan, Europe, America and Australia. <bookmark mark='c'/> ManpowerGroup, the largest "
+             "American agency listed, is smaller than both. <bookmark mark='d'/> In call centres, France's Teleperformance is "
+             "larger than Concentrix, the biggest of the American ones. <bookmark mark='e'/> And China's IT services "
+             "firms mostly serve China. Chinasoft International counts Huawei, Tencent and Alibaba among its clients, and earns "
+             "well over half its service revenue from just five customers: the pyramid, built for a few giant buyers at home.",
+             base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], rows[3], VGroup(rows[4], note)])
 
     def map(self):
         names = [("India's IT firms", "Tata Consultancy Services, Infosys, HCLTech, Wipro, Tech Mahindra", OFFSHORE),

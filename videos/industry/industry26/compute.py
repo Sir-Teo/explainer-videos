@@ -183,7 +183,29 @@ def results() -> dict:
         r = sec[tk][y]
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in sec[tk] if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
         comp.append(dict(name=nm, group=grp, rev=r["revenue"], margin=float(np.median(mm)), fy=y, tk=tk))
-    R["landscape"] = dict(companies=comp)
+    # beyond America: the latest full year from each company's own report, in US dollars at 2025 average rates.
+    # 'core' is the company's own profit measure without revaluations of its buildings (None where buildings are carried at
+    # cost, as under Japanese GAAP and Ind AS, so reported profit already has none).
+    hkd, cny, jpy, inr = (get(f"p26.fx.{c}") for c in ("hkd", "cny", "jpy", "inr"))
+    eur, gbp = get("p26.fx.eur"), get("p26.fx.gbp")
+    world = [
+        dict(name="China Resources Land", home="mainland China", what="homes to sell; 98 malls", fy="2025",
+             rev=get("crl.rev") / cny / 1e3, margin=get("crl.net") / get("crl.rev"), core=get("crl.core") / get("crl.rev")),
+        dict(name="Mitsui Fudosan", home="Japan", what="offices, malls, homes to sell", fy="year to March 2026",
+             rev=get("mf.rev") / jpy / 1e3, margin=get("mf.net") / get("mf.rev"), core=None),
+        dict(name="Sun Hung Kai Properties", home="Hong Kong", what="homes to sell; offices, malls", fy="year to June 2026",
+             rev=get("shkp.rev") / hkd / 1e3, margin=get("shkp.net") / get("shkp.rev"), core=get("shkp.under") / get("shkp.rev")),
+        dict(name="Vonovia", home="Germany", what=f"{get('vna.flats') / 1e3:.0f},000 flats", fy="2025",
+             rev=get("vna.rev") * eur / 1e3, margin=get("vna.net") / get("vna.rev"), core=get("vna.adj") / get("vna.rev")),
+        dict(name="SEGRO", home="Britain, Europe", what="warehouses", fy="2025",
+             rev=get("sgro.rev") * gbp / 1e3, margin=get("sgro.net") / get("sgro.rev"), core=get("sgro.adj") / get("sgro.rev")),
+        dict(name="DLF", home="India", what="homes to sell; 2/3 of a rental arm", fy="year to March 2026",
+             rev=get("dlf.rev") * 1e7 / inr / 1e9, margin=get("dlf.net") / get("dlf.rev"), core=None,
+             jv=get("dlf.jv") / get("dlf.net")),
+    ]
+    vna = {k: {y: get(f"vna.{k}.{y}") / 1e3 for y in range(2021, 2026)} for k in ("fv", "profit", "rental")}
+    R["landscape"] = dict(companies=comp, world=world, vonovia=vna, dlf_rental=get("dlf.rental"),
+                          sgro_space=get("sgro.space"), mf_leasing=get("mf.leasing") / get("mf.rev"))
 
     R["called"] = dict(we_tam=get("we.tam"), we_rev=we, call=91.0, prob=0.55, q3=get("bxp.occ.2026q3"),
                        leased=get("bxp.leased.2026q3"), occ25=get("bxp.occ"), gmv=get("gmv.long"))

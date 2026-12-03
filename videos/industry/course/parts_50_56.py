@@ -193,7 +193,9 @@ PARTS = [
               "84.4% of its people's available months, did 23.2% of its effort onsite and earned 54% of revenue from fixed "
               "prices; its revenue per employee rose 4.2% a year from fiscal 2022. America caps new H-1B visas at 65,000 a "
               "year plus 20,000, and added a $100,000 fee in 2025. Temporary help jobs fell from 3.16 million in 2022 to 2.53 "
-              "million without a recession. Called it? scores Blinder's 2007 ranking: computer programmers (index 100) fell 78% "
+              "million without a recession. Beyond America and India, Randstad and Recruit outsell ManpowerGroup, "
+              "Teleperformance outsells Concentrix, and China's Chinasoft International earns 57.9% of its service revenue "
+              "from five customers. Called it? scores Blinder's 2007 ranking: computer programmers (index 100) fell 78% "
               "from 2004 to 2025 and telemarketers 86%, while software developers (74) grew 152%; the series gives 70% that "
               "Infosys's revenue per employee rises again in fiscal 2027.",
         handoff="Act IX ends with Part 55, sports and live entertainment: an industry whose product cannot be sent anywhere, run "

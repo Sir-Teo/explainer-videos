@@ -23,12 +23,12 @@ class Selling(VoiceoverScene):
                         width=8.6, height=4.3, center=(-1.0, -0.45))
         src = source("Salesforce, Forms 10-K via SEC company facts", size=12)
         beat(self,
-             f"<bookmark mark='a'/> For fifteen years Salesforce spent between {min(v for y, v in sm.items() if y <= 2022):.0f} and "
-             f"{max(sm.values()):.0f} cents of every dollar of revenue on sales and marketing, while its revenue grew from one "
-             f"billion dollars to over thirty. <bookmark mark='b'/> Its operating margin hovered near zero, between "
-             f"{min(om.values()):.0f} and {max(v for y, v in om.items() if y <= 2022):.0f} per cent. Then, from 2023, it cut "
-             f"selling to {sm[2025]:.0f} cents and the margin jumped to {om[2025]:.0f} per cent. In this series' reading, the "
-             "profit had been there all along, spent on winning the next customer.",
+             "<bookmark mark='a'/> For fifteen years Salesforce spent close to half of every dollar of revenue on sales and "
+             "marketing, while its revenue grew from one billion dollars to over thirty. <bookmark mark='b'/> Its operating "
+             "margin hovered near zero all that time, and critics called it a company that could not make money. Then, from "
+             f"2023, under pressure from investors, it cut selling to about a third of revenue, and the margin jumped to "
+             f"{om[2025]:.0f} per cent. Put another way, the profit had been there all along, spent on winning the next "
+             "customer.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["sales and marketing, % of revenue"], ch.labels["sales and marketing, % of revenue"]),
                                           VGroup(ch.lines["operating margin, %"], ch.labels["operating margin, %"])])
 

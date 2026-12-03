@@ -38,7 +38,7 @@ class Hook(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([1.8, 0.2, 0])
         src = source("Spotify, shareholder deck for the third quarter of 2026 (Form 6-K)", size=12)
         beat(self,
-             "The biggest of the renters is a Swedish company. <bookmark mark='a'/> In September, "
+             "One of the biggest renters is Spotify. <bookmark mark='a'/> In September 2026, "
              f"{H['q3mau']} million people used Spotify in a month, <bookmark mark='b'/> and {H['q3subs']} million of them paid "
              "for it. Every one of their plays is counted, and the count decides who gets paid.",
              base=[hp, src], steps=[c[:2], c[2:]])
@@ -57,7 +57,7 @@ class Hook(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([2.0, 0.2, 0])
         tag = estimate_tag("the Works: this series' illustration, from the shares in chapter two", size=12)
         beat(self,
-             "So what is one play worth? <bookmark mark='a'/> In the model this film builds, about half a cent goes to the "
+             "What, then, is one play worth? <bookmark mark='a'/> In the model this film builds, about half a cent goes to the "
              "owners of the rights, <bookmark mark='b'/> and less than a tenth of a cent reaches the artist who recorded it. A "
              "fraction of a cent, divided among people most listeners have never heard of. This film is about that division.",
              base=[coin, tag], steps=[VGroup(w1, c[:2]), VGroup(w2, c[2:])])

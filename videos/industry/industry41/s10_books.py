@@ -57,8 +57,8 @@ class Books(VoiceoverScene):
         beat(self,
              "One corner of publishing is very profitable. <bookmark mark='a'/> Academic publishers sell journals to "
              f"universities; at Wiley, research is {B['research']} per cent of revenue <bookmark mark='b'/> and keeps "
-             f"{B['wmargin']:.0f} cents of each dollar. In this series' reading, that is because the authors and reviewers are "
-             "paid by their universities rather than by the publisher, and libraries cannot easily do without the journals. <bookmark mark='c'/> And a new buyer has arrived: Wiley earned "
+             f"{B['wmargin']:.0f} cents of each dollar. One likely reason: the authors and reviewers are paid by their "
+             "universities rather than by the publisher, and libraries cannot easily do without the journals. <bookmark mark='c'/> And a new buyer has arrived: Wiley earned "
              f"{B['ai_r'] + B['ai_l']:.0f} million dollars last year licensing its books and papers to companies that train "
              "artificial intelligence on them. <bookmark mark='d'/> That is the subject of Part 42.",
              base=[src], steps=[c[0], c[1], c[2], note])
@@ -75,8 +75,8 @@ class Books(VoiceoverScene):
         tag = estimate_tag(f"the Works: $1bn a year shared among 200,000 artists, the k-th most played getting a share proportional to 1/k", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             "Now the creators, the musicians and writers and video makers who live on the platforms. In this series' reading, "
-             "their incomes follow a pattern found in many measures of popularity. <bookmark mark='a'/> In the Works, a billion dollars a year "
+             "Now the creators, the musicians and writers and video makers who live on the platforms. Model their incomes on a "
+             "pattern found in many measures of popularity, a power law, where a few names take most of the attention. <bookmark mark='a'/> In the Works, a billion dollars a year "
              "is shared among two hundred thousand artists, and the artist at rank k is played in proportion to one over k. "
              f"The top artist earns {cv[0] / 1e6:.0f} million dollars; the hundredth, {cv[2] / 1e3:,.0f} thousand; the "
              f"ten-thousandth, {cv[4]:,.0f} dollars.",
@@ -99,8 +99,8 @@ class Books(VoiceoverScene):
              f"<bookmark mark='b'/> {T['over_100000']:,} earn over a hundred thousand. <bookmark mark='c'/> {T['over_10000']:,} earn "
              f"over ten thousand, <bookmark mark='d'/> and {T['over_1000']:,} over a thousand. <bookmark mark='e'/> The top one "
              f"per cent take {100 * T['top1']:.0f} per cent of the money, and the artist in the middle earns {T['median']:,.0f} "
-             "dollars a year. In this series' reading, a platform that pays millions of creators is not the same as a platform "
-             "on which millions make a living.",
+             "dollars a year. A platform that pays millions of creators is not the same as a platform on which millions make a "
+             "living.",
              base=[rows.axis, hd, tag], steps=list(rows) + [note])
 
     def youtube(self):
@@ -126,7 +126,7 @@ class Books(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> books work like records, with advances, royalties and a few hits. <bookmark mark='b'/> "
+             "Books and creators, then. <bookmark mark='a'/> Books work like records, with advances, royalties and a few hits. <bookmark mark='b'/> "
              "The things that can be copied got cheaper, and the companies at the gates kept their share. <bookmark mark='c'/> "
              "Creators' incomes fall away steeply from the top. <bookmark mark='d'/> And a new buyer of words has arrived.",
              base=[head("Books and creators"), tag], steps=list(g))

@@ -45,7 +45,7 @@ class Customers(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Second, who stays. Group the offices by the year they signed, their cohort, and follow "
              f"each group. Of the offices won in 2021, {100 * r[0]:.0f} per cent were still customers a year later. "
-             "<bookmark mark='b'/> Of those won in 2022, a few fewer; in 2023, fewer again; and of 2024's, only about four "
+             "<bookmark mark='b'/> Of those won in 2022, a few points fewer; in 2023, fewer again; and of 2024's, only about four "
              "in five. Each new cohort leaves faster than the last. A deck that shows one churn figure for everybody "
              "cannot show this.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["2021"], ch.labels["2021"]),

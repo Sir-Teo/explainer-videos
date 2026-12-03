@@ -21,12 +21,11 @@ class Boom(VoiceoverScene):
         src = source("Eli Lilly and Company, Form 10-K 2025: Mounjaro revenue in and outside the US", size=12)
         beat(self,
              "And it is spreading. <bookmark mark='a'/> Mounjaro sold "
-             f"{Mj['ex24']:.1f} billion dollars outside America in 2024, <bookmark mark='b'/> and {Mj['ex']:.1f} billion "
-             f"in 2025, more than three times as much. <bookmark mark='c'/> In America it sold {Mj['us']:.1f} billion. "
-             "The boom that began in America is now spreading around the world. Its twin, Zepbound, the same molecule "
-             f"sold for obesity, is another matter: of its {Mj['zep']:.1f} billion dollars in 2025, {Mj['zep_us']:.1f} "
-             "billion came from America, where it is paid for by insurers and, a growing share, by patients themselves "
-             "through Lilly's own direct-to-patient platform.",
+             f"{Mj['ex24']:.1f} billion dollars outside America in 2024, <bookmark mark='b'/> and more than three "
+             f"times as much in 2025. <bookmark mark='c'/> In America it sold {Mj['us']:.1f} billion. Its twin, "
+             "Zepbound, the same molecule sold for obesity, is still almost wholly American: nearly all of its "
+             f"{Mj['zep']:.1f} billion dollars in 2025 came from America, where it is paid for by insurers and, a "
+             "growing share, by patients themselves through Lilly's own direct-to-patient platform.",
              base=[rows.axis, head("Mounjaro, in and outside the United States"), src], steps=[rows[0], rows[1], rows[2]])
 
     def lilly(self):
@@ -39,11 +38,12 @@ class Boom(VoiceoverScene):
         inj = draw.vial(1.4, LAB).move_to([-5.4, -1.2, 0])
         src = source("Eli Lilly and Company, Form 10-K 2025: revenue by product", size=12)
         beat(self,
-             "The newest blockbusters are a class of injected drugs for diabetes and for weight loss. "
-             "<bookmark mark='a'/> Lilly's version, tirzepatide, sold "
-             f"{t[2024]:.1f} billion dollars in 2024 <bookmark mark='b'/> and {t[2025]:.1f} billion in 2025. "
-             "<bookmark mark='c'/> Lilly's revenue rose forty-five per cent in a year. A protected drug that works for a "
-             "common condition can grow very fast indeed.",
+             "The newest blockbusters are a class of injected drugs for diabetes and for weight loss, which act like "
+             "hormones the gut releases after a meal. <bookmark mark='a'/> Lilly's version, tirzepatide, sold "
+             f"{t[2024]:.1f} billion dollars in 2024 <bookmark mark='b'/> and more than twice as much in 2025. "
+             "<bookmark mark='c'/> Lilly's whole revenue rose forty-five per cent in a year. A protected drug that "
+             "works for a common condition can grow very fast indeed: the patients are already there, waiting, and "
+             "the question is only how many can be supplied, and who will pay.",
              base=[rows.axis, inj, head("Eli Lilly: a boom in one molecule"), src], steps=[rows[0], rows[1], rev])
 
     def build(self):
@@ -62,9 +62,8 @@ class Boom(VoiceoverScene):
         beat(self,
              "A boom in a medicine is also a boom in factories. The molecule is cheap to make once a plant exists, but the "
              "plants take years to build and approve. <bookmark mark='a'/> Lilly spent "
-             f"{cx[2023]:.1f} billion dollars on property and equipment in 2023, {cx[2024]:.1f} billion in 2024 "
-             f"<bookmark mark='b'/> and {cx[2025]:.1f} billion in 2025, and says the figure will be meaningfully higher in "
-             f"the near term. <bookmark mark='c'/> Its report lists {Bd['sites']:.0f} new manufacturing sites, from North "
+             f"{cx[2023]:.1f} billion dollars on property and equipment in 2023, <bookmark mark='b'/> and more than "
+             "twice as much in 2025, and says the figure will be meaningfully higher in the near term. <bookmark mark='c'/> Its report lists {Bd['sites']:.0f} new manufacturing sites, from North "
              "Carolina to the Netherlands. <bookmark mark='d'/> Its stock of drugs and materials more than doubled in two "
              f"years, and it has signed supply contracts that could cost it up to about {Bd['commit']:.0f} billion dollars "
              "if demand falls short. A drug company that guesses demand wrong is left with empty plants; one that guesses it "
@@ -80,8 +79,8 @@ class Boom(VoiceoverScene):
         src = source("Eli Lilly and Company, Form 8-K of 29 October 2026 (third-quarter results)", size=12)
         beat(self,
              f"And the boom continues. <bookmark mark='a'/> In the third quarter of 2026 Lilly's revenue was "
-             f"{C['q3']:.1f} billion dollars, thirty-nine per cent more than a year earlier. <bookmark mark='b'/> It now "
-             f"expects {C['g2026_oct'][0]:.0f} to {C['g2026_oct'][1]:.0f} billion dollars for the year. "
-             "<bookmark mark='c'/> Lilly's own report notes lower realized prices for these drugs in America, and every "
-             "patent has its date. The same economics that make the boom will, one day, make the cliff.",
+             f"{C['q3']:.1f} billion dollars, more than a third higher than a year earlier. <bookmark mark='b'/> In "
+             "October it raised its forecast for the whole year again. <bookmark mark='c'/> Lilly's own report notes "
+             "lower realized prices for these drugs in America, and every patent has its date. The same economics "
+             "that make the boom will, one day, make the cliff.",
              base=[src], steps=[c[0], c[1], note])

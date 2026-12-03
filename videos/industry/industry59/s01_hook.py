@@ -36,10 +36,10 @@ class Hook(VoiceoverScene):
                        y=0.6, size=40, span=12.0)
         src = source("GCAT (orbital launch attempts and payload mass by organization); this series' shares", size=12)
         beat(self,
-             f"<bookmark mark='a'/> But one of them did most of it. In 2015 SpaceX made {H['spx15']} of the world's "
-             f"{H['att15']} orbital launches. <bookmark mark='b'/> In {H['year']} it made {H['spx_share']:.0f} per cent of "
-             f"them, <bookmark mark='c'/> and carried {H['spx_pay']:.0f} per cent of the mass put into orbit. A crowd rushing "
-             "in, and one company pulling away: the start of a pattern the history of industry has seen before.",
+             "<bookmark mark='a'/> But one of them did most of it. In 2015 SpaceX made only a handful of the world's orbital "
+             f"launches. <bookmark mark='b'/> In {H['year']} it made about half of them, <bookmark mark='c'/> and carried "
+             f"{H['spx_pay']:.0f} per cent of all the mass put into orbit. A crowd rushing in, and one company pulling away: "
+             "the start of a pattern the history of industry has seen before.",
              base=[src], steps=list(c))
 
     def curve(self):
@@ -51,9 +51,11 @@ class Hook(VoiceoverScene):
         m = marker(ch.ax, C["peak_year"], C["peak"], f"peak: {C['peak']}", NEW, side=UP)
         tag = estimate_tag("the Works (works/lifecycle.py): an illustration, every figure this series' assumption", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the pattern, drawn by the Works: a new industry from its first year. Producers rush "
-             f"in, <bookmark mark='b'/> to a peak of {C['peak']} in year {C['peak_year']}, then fall away until "
-             f"{C['survivors']} are left, making most of the output.",
+             "<bookmark mark='a'/> To see the pattern whole, we use the Works, the model companies earlier parts built in "
+             "code, whose numbers come from simulating how they operate. Here the Works grows a whole new industry from its "
+             f"first year. Producers rush in, <bookmark mark='b'/> to a peak of {C['peak']} in year {C['peak_year']}, then "
+             f"fall away until {C['survivors']} are left, making most of the output. Rockets are near the start of that "
+             "curve; cars and tyres went down it a century ago.",
              base=[ch.frame, tag], steps=[ch.lines["producers"], m])
 
     def tyres(self):

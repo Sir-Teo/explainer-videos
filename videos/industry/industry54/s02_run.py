@@ -47,7 +47,7 @@ class Run(VoiceoverScene):
         fit(note)
         tag = estimate_tag("the Works: one simulated contract; you also mark up 30%", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is one contract. Four estimates, each marked up. <bookmark mark='b'/> The two rivals who "
+             "<bookmark mark='a'/> Take one contract. Four estimates, each marked up. <bookmark mark='b'/> The two rivals who "
              "guessed high bid more than eight million and lose. <bookmark mark='c'/> The winner is the firm that guessed lowest. "
              f"It bid {win['bid']:.2f} million for work that will cost five, and planned on a margin of twenty-three per cent but "
              f"will make {100 * (win['bid'] - 5) / win['bid']:.0f}. The lowest guess wins, and the lowest guess is usually too low.",
@@ -85,11 +85,12 @@ class Run(VoiceoverScene):
         hd = tx("The winner's margin, everyone marking up 30%", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> Economists call this the winner's curse. With no rival, a thirty per cent markup earns about "
-             f"{100 * B[1]['margin_on_wins']:.0f} per cent. <bookmark mark='b'/> With one rival, the winner has usually "
+             "<bookmark mark='a'/> Economists call this the winner's curse. With no rival, a thirty per cent markup earns "
+             f"about {100 * B[1]['margin_on_wins']:.0f} per cent. <bookmark mark='b'/> With one rival, the winner has usually "
              f"underestimated, and earns {100 * B[2]['margin_on_wins']:.0f}. <bookmark mark='c'/> With three, "
-             f"{100 * B[4]['margin_on_wins']:.0f}. <bookmark mark='d'/> With seven, the winner loses money on average: the more "
-             "firms bid, the more surely the winner is the one who guessed lowest.",
+             f"{100 * B[4]['margin_on_wins']:.0f}. <bookmark mark='d'/> With seven, the winner loses money on average: the "
+             "more firms bid, the more surely the winner is the one who guessed lowest. Winning is itself bad news. It tells "
+             "you that every rival thought the work would take longer than you did.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def tm(self):

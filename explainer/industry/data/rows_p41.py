@@ -250,3 +250,6 @@ add(
     r2("tm41.music25", 26.726, "RMB billion", "'revenues generated from online music services increased by 22.9% from RMB21,742 million in "
        "2024 to RMB26,726 million (US$3,822 million) in 2025, mainly driven by an increase in music subscription revenues'", "FY2025"),
 )
+
+add(Row("wk41.cap", 5000, "plays a month", "option C of Run it: no account's plays count beyond this many a month under pro rata",
+        "this series' assumption", "", "", C2, "assumption", lo=2000, hi=10000, parts=P))

@@ -56,8 +56,8 @@ class Catalogue(VoiceoverScene):
         beat(self,
              "And like a bond, its price depends on interest rates. <bookmark mark='a'/> To a buyer who can borrow cheaply and "
              f"discounts at five per cent, the same catalogue is worth {mu[0.05]:.1f} times its revenue; to one who needs eleven "
-             f"per cent, {mu[0.11]:.1f} times. In this series' reading, that is why catalogue prices boomed when interest rates "
-             "were near zero, around 2020 and 2021, and cooled when rates rose.",
+             f"per cent, {mu[0.11]:.1f} times. So a catalogue is worth most when money is cheap: a fall in interest rates alone "
+             "can more than double what a buyer can afford to pay, without a single extra play.",
              base=[hd, tag], steps=[bars])
 
     def buyers(self):
@@ -95,7 +95,7 @@ class Catalogue(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a catalogue is a long, slowly growing stream of royalties. <bookmark mark='b'/> Its price "
+             "Old songs, then. <bookmark mark='a'/> A catalogue is a long, slowly growing stream of royalties. <bookmark mark='b'/> Its price "
              "moves with interest rates, like a bond's. <bookmark mark='c'/> And when a songwriter sells, they swap that "
              "uncertain future for money today, at a price set by what the buyer can borrow at.",
              base=[head("Old songs as bonds"), tag], steps=list(g))

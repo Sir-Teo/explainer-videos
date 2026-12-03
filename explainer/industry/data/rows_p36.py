@@ -4,6 +4,8 @@ The Forms 10-K of Microsoft and Atlassian (fiscal 2026, to June), Oracle (to May
 and Workday (to January 2026), Adobe (to November 2025), ServiceNow and Datadog (2025); Microsoft's 10-Q for the first
 quarter of fiscal 2027 and Salesforce's for the second quarter of fiscal 2027; Adobe's 10-K for fiscal 2013; Salesforce's
 investor-day exhibits of September 2021 and September 2022 (Forms 8-K).  Series are the Filing Room's SEC and FRED extracts.
+Added 2026-12-03 for the landscape beyond America: Kingdee's 2025 results announcement on HKEX, Trend Micro's annual
+report for 2025, Infosys's Form 20-F for fiscal 2026, and the Federal Reserve's H.10 yen rate.
 """
 
 from explainer.industry.register import Row, add
@@ -29,6 +31,17 @@ CRWD = SEC + "1535527/000153552726000010/crwd-20260131.htm"
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+C2 = "2026-12-03"  # rows added in the editing pass of December 2026: the landscape beyond America
+KDE = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031701448.pdf"
+TMIC = ("https://www.trendmicro.com/content/dam/trendmicro/global/en/about/investor-relations/shareholder-meetings/"
+        "annual-report-fiscal-year-2025.pdf")
+INFY = "https://www.sec.gov/Archives/edgar/data/1067491/000119312526270520/infy-20260331.htm"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
 
 
 def ms(key, value, unit, definition, fact="FY2026"):
@@ -145,4 +158,24 @@ add(
     wk("wk36.rnd", 40, "US$ million a year", "engineering at the start", 25, 70),
     wk("wk36.scale", 150, "US$ million", "extra product stock that doubles quality", 75, 300),
     wk("wk36.decay", 0.20, "a year", "yearly decay of the product stock", 0.1, 0.35),
+
+    # Beyond America: companies that do not appear in the Filing Room's extract, from their own results
+    r2("kd36.rev", 7.006036, "CNY billion", "Kingdee International Software Group's revenue, 2025",
+       "Kingdee, annual results announcement for 2025, HKEX, 17 March 2026, p. 1", KDE, "2025"),
+    r2("kd36.np", 0.092914, "CNY billion", "Kingdee's profit attributable to owners of the company, 2025 (a loss of "
+       "RMB 142m in 2024)", "Kingdee, annual results announcement for 2025, HKEX, 17 March 2026, p. 1", KDE, "2025"),
+    r2("kd36.cloud", 82.5, "% of revenue", "cloud services' share of Kingdee's revenue, 2025",
+       "Kingdee, annual results announcement for 2025, HKEX, 17 March 2026, p. 3", KDE, "2025"),
+    r2("tm36.sales", 275.984, "JPY billion", "Trend Micro's consolidated net sales, year to 31 December 2025",
+       "Trend Micro, annual report for fiscal year 2025, p. 2", TMIC, "2025"),
+    r2("tm36.np", 34.523, "JPY billion", "Trend Micro's net income attributable to owners of the parent, 2025",
+       "Trend Micro, annual report for fiscal year 2025, p. 2", TMIC, "2025"),
+    r2("if36.rev", 20.158, "US$ billion", "Infosys's revenues, fiscal 2026 (year to 31 March 2026)",
+       "Infosys, Form 20-F for fiscal 2026, Item 3", INFY, "FY to 2026-03-31"),
+    r2("if36.np", 3.316, "US$ billion", "Infosys's net profit, fiscal 2026", "Infosys, Form 20-F for fiscal 2026, Item 5",
+       INFY, "FY to 2026-03-31"),
+    r2("if36.staff", 328594, "employees", "Infosys's employees at 31 March 2026, of whom 310,887 delivered services to clients",
+       "Infosys, Form 20-F for fiscal 2026, Item 6", INFY, "2026-03-31"),
+    Row("fx36.jpy.2025", 149.5686, "JPY per US$", "annual average, 2025", "Federal Reserve H.10 via FRED (AEXJPUS)",
+        "https://fred.stlouisfed.org/series/AEXJPUS", "2025", C2, "official", parts=(36, 37, 38)),
 )

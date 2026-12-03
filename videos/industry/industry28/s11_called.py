@@ -60,12 +60,14 @@ class Called(VoiceoverScene):
         rule = tx("scored on the EIA's monthly Gulf Coast jet fuel price (FRED: MJFUELUSGULF), averaged over 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours, on the cost airlines cannot control. <bookmark mark='a'/> We say jet fuel on the American Gulf Coast "
-             f"will average more than {C['line']:.0f} dollars a gallon over 2027, and give it {100 * C['prob']:.0f} per cent: "
-             f"less likely than not. <bookmark mark='b'/> For: it averaged {C['jet26']:.2f} in 2026 so far, with the Strait of "
-             f"Hormuz all but shut. Against: it averaged {C['jet25']:.2f} in 2025; disruptions end, high prices bring out "
-             "more oil, and the tanker owner Frontline expects the Gulf's production to be restored. <bookmark mark='c'/> The "
-             "Energy Information Administration's monthly prices will settle it.",
+             "Last, a forecast of our own, on the one cost airlines cannot control. <bookmark mark='a'/> Will jet fuel on "
+             f"the American Gulf Coast average more than {C['line']:.0f} dollars a gallon over the whole of 2027? We think "
+             "it less likely than not: about four chances in ten. <bookmark mark='b'/> The case for a high price is this "
+             "year: the Strait of Hormuz all but shut, and fuel above three dollars in every month since March. The case against is "
+             "the year before, when it averaged near two, and the way oil markets mend: disruptions end, high prices bring "
+             "out more oil, and the tanker owner Frontline expects the Gulf's production to be restored. "
+             "<bookmark mark='c'/> At the start of 2028, the Energy Information Administration's monthly prices will show "
+             "whether we were right.",
              base=[tag], steps=[claim, why, rule])
         self.watch()
 

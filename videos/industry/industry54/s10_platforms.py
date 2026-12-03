@@ -21,9 +21,10 @@ class Platforms(VoiceoverScene):
                         (f"{P['take']:.1f}%", "of it kept by Upwork's marketplace (the take rate)", STOCK)], y=0.6, size=44, span=9.6)
         src = source("Upwork, Form 10-K for 2025 (gross services volume $4.01bn and a take rate of 18.0% in 2024)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> A labour platform is a staffing agency without the office. Clients paid freelancers "
-             f"{P['gsv'] / 1000:.1f} billion dollars through Upwork in 2025. <bookmark mark='b'/> Upwork kept {P['take']:.1f} per "
-             "cent: less than an agency's spread, for matching, payment and a guarantee, with no recruiter in between.",
+             "<bookmark mark='a'/> A labour platform is a staffing agency without the office. Clients paid freelancers "
+             f"{P['gsv'] / 1000:.1f} billion dollars through Upwork in 2025. <bookmark mark='b'/> Upwork kept {P['take']:.1f} "
+             "per cent: less than an agency's spread, for matching, payment and a guarantee, with no recruiter in between. "
+             "The freelancer, not the platform, finds the next job, pays for the laptop and carries the gap between contracts.",
              base=[src], steps=list(c))
 
     def spreads(self):

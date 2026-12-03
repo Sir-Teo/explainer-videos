@@ -30,7 +30,7 @@ class Dollar(VoiceoverScene):
              "<bookmark mark='b'/> The owners of the songs, the publishers and their writers, get the rate the United States' "
              f"Copyright Royalty Board sets, {D['rate26']} per cent this year. <bookmark mark='c'/> The rest, about half, goes "
              "to the owners of the recordings, the record labels. <bookmark mark='d'/> The label then pays its artist a royalty, "
-             f"which in this series' example is {100 * D['royalty']:.0f} per cent of what it receives: {sp[2][1]:.2f} dollars. "
+             f"which in our example is {100 * D['royalty']:.0f} per cent of what it receives: {sp[2][1]:.2f} dollars. "
              f"And the publisher typically shares its money with the songwriters.",
              base=[hd, tag], steps=[VGroup(bar[0], labs[0]), VGroup(bar[3], bar[4], labs[3], labs[4]), VGroup(bar[1], labs[1]),
                                     VGroup(bar[2], labs[2])])
@@ -97,7 +97,8 @@ class Dollar(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the service keeps about a third and the rights holders get the rest. "
+             "Four lines on the subscription's dollar. <bookmark mark='a'/> The service keeps about a third and the rights holders "
+             "get the rest. "
              "<bookmark mark='b'/> In America the songs get a rate set by a board of judges; the recordings get whatever the "
              "labels negotiate. <bookmark mark='c'/> The artist is paid by the label, out of the label's share. "
              "<bookmark mark='d'/> And a play is worth the pot divided by all the plays.",

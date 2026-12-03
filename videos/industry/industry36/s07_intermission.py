@@ -48,7 +48,7 @@ class Intermission(VoiceoverScene):
         src = source("BLS, all employees in computer systems design and related services (seasonally adjusted), via FRED", size=12)
         beat(self,
              f"<bookmark mark='a'/> And the people. In 1990 about {J[min(J)] / 1e3:.1f} million Americans worked in designing "
-             f"computer systems and related services; today about {J[max(J)] / 1e3:.1f} million. In this series' reading, much software is written not "
-             "by software companies but by programmers working for everyone else: banks, retailers, governments, and these "
-             "contractors.",
+             f"computer systems and related services; today about {J[max(J)] / 1e3:.1f} million. And these are only the "
+             "contractors, firms hired to build systems for others. Programmers also work inside banks, retailers and "
+             "governments, writing software that is never sold to anyone.",
              base=[ch.frame, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values())])

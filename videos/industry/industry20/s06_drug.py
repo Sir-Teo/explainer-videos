@@ -47,13 +47,14 @@ class Drug(VoiceoverScene):
         npv = tx(f"worth ${D['npv'] / 1e3:.1f}bn at launch, at a {100 * D['margin']:.0f}% margin and 10.5%", 16, PRICE, bold=True).move_to([0.6, 1.9, 0])
         tag = estimate_tag(f"the Works: ${D['peak'] / 1e3:.0f}bn peak after {D['ramp']} years, {D['excl']} years of exclusivity", size=12)
         beat(self,
-             "Here is an approved drug's life in our model. <bookmark mark='a'/> Sales climb for "
-             f"{D['ramp']} years as doctors learn to prescribe it, to a peak of {D['peak'] / 1e3:.0f} billion dollars a "
-             "year. <bookmark mark='b'/> They stay there as long as the drug is protected. <bookmark mark='c'/> Then its "
-             f"exclusivity ends, generic copies arrive, and sales fall away: to {100 * D['cliff'][0]:.0f} per cent in the "
-             f"first year and {100 * D['cliff'][1]:.0f} in the second. <bookmark mark='d'/> Discounted to the day of "
+             "Follow one approved drug through its life, in the Works. <bookmark mark='a'/> Sales climb for "
+             f"{D['ramp']} years as doctors learn to prescribe it, to a peak of {D['peak'] / 1e3:.0f} billion "
+             "dollars a year. <bookmark mark='b'/> They stay there as long as the drug is protected. "
+             "<bookmark mark='c'/> Then its exclusivity ends, generic copies arrive, and sales fall away: within two "
+             "years the drug sells about an eighth of what it did. <bookmark mark='d'/> Discounted to the day of "
              f"launch, that life is worth about {D['npv'] / 1e3:.1f} billion dollars: enough to pay for one approved "
-             "drug's share of the failures, with room to spare. A blockbuster pays for the misses.",
+             "drug's share of the failures, with room to spare. The industry calls a drug that sells more than a "
+             "billion dollars a year a blockbuster, and the blockbusters pay for the misses.",
              base=[ch.frame, tag], steps=[ramp, plateau, [loe, ll, drop], npv])
 
     def patent(self):

@@ -12,7 +12,8 @@ Items:
     traffic     the intermission's series: software investment, programmers' jobs, software prices
     platform    the platform layer: Microsoft's mix, self-serve against the field
     landscape   the companies by revenue and margin
-    called      Salesforce's $50 billion target against its result; this series' call on Microsoft Cloud
+    beyond      the leaders outside America, latest year in dollars (SAP, Kingdee, Trend Micro, Infosys)
+    called      Salesforce's $50 billion target against its result; the film's call on Microsoft Cloud
 """
 
 from __future__ import annotations
@@ -183,6 +184,17 @@ def results() -> dict:
                          growth=r40.get(nm, {}).get("growth")))
     R["landscape"] = dict(companies=comp, eur=eur.get(2025))
 
+    # beyond America: the latest year, in dollars (SAP from the Filing Room; the rest from their own results)
+    sap = sec["SAP"][last["SAP"]]
+    cny, jpy = get("fx34.cny.2025"), get("fx36.jpy.2025")
+    beyond = [("SAP", "Germany", "business applications", sap["revenue"], sap["profit"] / sap["revenue"]),
+              ("Kingdee", "China", "business applications", get("kd36.rev") / cny, get("kd36.np") / get("kd36.rev")),
+              ("Trend Micro", "Japan", "security software", get("tm36.sales") / jpy, get("tm36.np") / get("tm36.sales")),
+              ("Infosys", "India", "IT services and software", get("if36.rev"), get("if36.np") / get("if36.rev"))]
+    R["beyond"] = [dict(name=n, home=h, what=w, rev=float(rv), margin=float(m_)) for n, h, w, rv, m_ in beyond]
+    R["infosys"] = dict(staff=get("if36.staff"), per=get("if36.rev") * 1e9 / get("if36.staff"),
+                        ms_per=R["hook"]["rev"] * 1e9 / R["hook"]["staff"], cloud=get("kd36.cloud"))
+
     # Called it?
     crmh = {y: sec["CRM"][y]["revenue"] for y in sorted(sec["CRM"]) if y >= 2018}
     q1 = get("ms36.q1cloud")
@@ -220,6 +232,7 @@ def main():
           "ppi", T["ppi"][max(T["ppi"])], "cpi", round(T["cpi"][max(T["cpi"])], 1))
     print("platform", R["platform"])
     print("called", R["called"])
+    print("beyond", [(b["name"], round(b["rev"], 2), round(100 * b["margin"], 1)) for b in R["beyond"]], R["infosys"])
     print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 

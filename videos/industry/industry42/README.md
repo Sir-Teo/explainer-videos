@@ -97,7 +97,7 @@ series (`fred_ai.csv`).
 | 0 | Two graphics cards | 2012's network; Nvidia's data-centre sales; one quarter; the title |
 | 1 | Run it: price a model | The lab; the customers' choice; profit by price; the path; cost plus; the lead; the rival; the lesson |
 | 2 | The stack: where a dollar of AI goes | The layers; the flow; margins by layer; the buyers; the lesson |
-| 3 | Making a model | What a token is; how a model is made; training compute since 2017; DeepSeek-V3's footnote; the people; the lesson |
+| 3 | Making a model | Tokens up close; how a model is made; training compute since 2017; DeepSeek-V3's footnote; the people; the lesson |
 | 4 | Serving a model | Two kinds of cost; DeepSeek's day; cost against price; day and night; who is asking; the lesson |
 | 5 | The price of a token | The frontier; GPT-4-level ability; today's menu; output against input; the lesson |
 | 6 | The chip layer | Nvidia's revenue; its margin; inside the package; memory; the other designers; the lesson |

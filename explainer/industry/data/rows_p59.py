@@ -140,3 +140,25 @@ add(
     wk("wk59.call", 65, "percent", "this series' probability that SpaceX carries more than 75% of the world's orbital payload mass "
        "in 2027", 50, 80),
 )
+
+# Europe's young firms (Eurostat business demography), checked 2026-12-03
+C3 = "2026-12-03"
+EU_BD = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&lang=EN&geo=EU27_2020"
+         "&indic_sbs=ENT_SRVLR_BRTH_PC&nace_r2=B-S_X_O_S94&sinceTimePeriod=2015")
+EU_BD_S = ("Eurostat, business demography by size class (bd_size): survival rate, enterprises of each age in 2024 as a share "
+           "of births in their birth year; EU27, industry, construction and market services (dataset updated 23 October 2026)")
+
+
+def eu(key, value, age, size_label):
+    return Row(key, value, "percent", f"EU27 enterprises ({size_label}) still active at age {age} in 2024, as a share of "
+               "those born in their birth year", EU_BD_S, EU_BD, "2024", C3, "official", parts=P)
+
+
+add(
+    eu("eu59.srv.1", 80.52, 1, "all sizes, including those with no employees"),
+    eu("eu59.srv.2", 66.95, 2, "all sizes, including those with no employees"),
+    eu("eu59.srv.3", 57.18, 3, "all sizes, including those with no employees"),
+    eu("eu59.srv14.1", 87.59, 1, "one to four employees"),
+    eu("eu59.srv14.2", 75.83, 2, "one to four employees"),
+    eu("eu59.srv14.3", 65.27, 3, "one to four employees"),
+)

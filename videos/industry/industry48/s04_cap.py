@@ -13,7 +13,6 @@ class Cap(VoiceoverScene):
         self.durbin()
         self.networks()
         self.works()
-        self.lesson()
 
     def why(self):
         lines = VGroup(tx("one shop cannot refuse cards: its customers would go next door", 18, MERCH, bold=True),
@@ -58,11 +57,11 @@ class Cap(VoiceoverScene):
         note = tx(f"the covered banks handled {Cp['covered_share']:.0f}% of debit transactions", 18, STOCK, bold=True).to_edge(DOWN, buff=1.2)
         src = source("Federal Reserve Board, average debit card interchange fee by network (Regulation II), 2024", size=12)
         beat(self,
-             "The cap at work. <bookmark mark='a'/> Banks with less than ten billion dollars of assets are exempt, and in 2024 "
-             f"they received {Cp['exempt_pct']:.2f} per cent of an average debit purchase, about {Cp['exempt'] * 100:.0f} cents. "
-             f"<bookmark mark='b'/> Large banks, under the cap, received {Cp['covered_pct']:.2f} per cent, about "
-             f"{Cp['covered'] * 100:.0f} cents. <bookmark mark='c'/> And those large banks handled {Cp['covered_share']:.0f} per "
-             "cent of all debit transactions.",
+             "The cap at work, in the Federal Reserve's own count for 2024. <bookmark mark='a'/> Banks with less than ten "
+             "billion dollars of assets are exempt, and received about "
+             f"{Cp['exempt'] * 100:.0f} cents on an average debit purchase. <bookmark mark='b'/> Large banks, under the cap, "
+             "received less than half of that. <bookmark mark='c'/> And those large banks handled about three debit payments in "
+             "every five, so for most debit purchases the cap is the price.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
     def networks(self):
@@ -77,11 +76,11 @@ class Cap(VoiceoverScene):
         hd = tx("Debit interchange by network, share of the average purchase, 2024", 20, WHITE, bold=True).to_edge(UP, buff=0.35)
         src = source("Federal Reserve Board, Regulation II statistics, 2024", size=12)
         beat(self,
-             "<bookmark mark='a'/> On the two big networks the cap cuts the fee by more than half: Visa's from "
-             f"{D['Visa']['exempt_pct']:.2f} to {D['Visa']['covered_pct']:.2f} per cent, <bookmark mark='b'/> Mastercard's from "
-             f"{D['Mastercard']['exempt_pct']:.2f} to {D['Mastercard']['covered_pct']:.2f}. <bookmark mark='c'/> Discover's "
-             "small debit network keeps more. <bookmark mark='d'/> The PIN networks, which compete on price for the merchant, "
-             f"were already cheaper for the small banks, at {D['single-message (PIN) networks']['exempt_pct']:.2f} per cent.",
+             "<bookmark mark='a'/> On the two big networks the cap cuts the fee by more than half: on Visa to about a third of "
+             "what the small banks receive, <bookmark mark='b'/> on Mastercard to under two fifths. <bookmark mark='c'/> "
+             "Discover's small debit network keeps more. <bookmark mark='d'/> The PIN networks, where the cardholder types a "
+             "number and which compete on price for the merchant, were already cheaper for the small banks, at about two thirds "
+             "of a per cent.",
              base=[db.frame, key, hd, src], steps=list(db.rows))
 
     def works(self):
@@ -101,21 +100,6 @@ class Cap(VoiceoverScene):
              "<bookmark mark='a'/> What does a cap do in the Works? Without one, the issuer turns interchange into about "
              f"{100 * (U['best'] - U['params']['issuer_cost']):.2f} dollars of rewards on every hundred. <bookmark mark='b'/> Capped "
              "at half a per cent, below the issuer's costs, there is nothing left to give back. <bookmark mark='c'/> Card spending "
-             f"was {100 * U['at_best']['volume']:.0f} per cent of everything; <bookmark mark='d'/> with the cap, "
-             f"{100 * Cp['volume']:.0f}. <bookmark mark='e'/> Shops pay much less per card sale, cardholders lose their rewards, "
+             "was just over half of everything; <bookmark mark='d'/> with the cap, under a third. <bookmark mark='e'/> Shops pay much less per card sale, cardholders lose their rewards, "
              "and more people pay some other way. Who wins depends on what you count, which is why the argument never ends.",
              base=[axis, hd, tag], steps=list(rows) + [note])
-
-    def lesson(self):
-        lines = [("a single shop cannot refuse cards, so the fee survives", MERCH),
-                 ("America caps debit for large banks; Europe caps credit too", IN),
-                 ("under the cap, debit interchange fell to under half a per cent", ISSUER),
-                 ("a cap moves money from cardholders' rewards to shops", REWARD)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> a single shop cannot refuse cards, so the fee survives. <bookmark mark='b'/> America caps "
-             "debit interchange for large banks; Europe caps credit as well. <bookmark mark='c'/> Under the cap, debit interchange "
-             "is under half a per cent. <bookmark mark='d'/> And a cap moves money from cardholders' rewards to shops, and perhaps "
-             "on to shoppers, if competition makes the shops pass it on.",
-             base=[head("Interchange and its regulators"), tag], steps=list(g))

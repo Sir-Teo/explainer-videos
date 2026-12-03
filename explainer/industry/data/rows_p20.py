@@ -81,7 +81,7 @@ add(
       "$83 billion'", "Eli Lilly and Company, Form 8-K of 4 February 2026 (Exhibit 99, Q4 2025 results)",
       SEC + "59478/000005947826000008/q425lillysalesandearningsp.htm", "2026 (forecast)"),
     r("lly.guide2026.oct", 92.0, "US$ billion", "29 October 2026: raised 2026 revenue guidance 'to be in the range of $91.0 "
-      "to $92.0 billion'; third-quarter revenue $24.397bn, up 39%", "Eli Lilly and Company, Form 8-K of 29 October 2026 "
+      "to $92.0 billion' (the prior range, set after February's $80-83bn: $85-87bn); third-quarter revenue $24.397bn, up 39%", "Eli Lilly and Company, Form 8-K of 29 October 2026 "
       "(Exhibit 99, Q3 2026 results)", SEC + "59478/000005947826000104/q326lillysalesandearningsp.htm", "2026 (forecast)"),
     r("lly.q3.2026", 24.397, "US$ billion", "revenue in the third quarter of 2026, up 39% (Q3 2025: 17.601)", "Eli Lilly and "
       "Company, Form 8-K of 29 October 2026 (Exhibit 99)", SEC + "59478/000005947826000104/q326lillysalesandearningsp.htm",
@@ -161,6 +161,12 @@ add(
        "58.3% of its drug sales, and 24 of its Class 1 innovative drugs have been approved in China",
        "Jiangsu Hengrui Pharmaceuticals Co., Ltd., 2025 Annual Report (Chairman's Statement, p. 9; Management Discussion "
        "and Analysis, p. 13)", HENG25, "2025"),
+    r2("novo.wegovy", 79, "DKK billion", "Wegovy revenue, 2025, 'in its fifth year after launch, ... grew 36%, to DKK 79 "
+       "billion'; 'Novo Nordisk and Eli Lilly are the most significant companies measured by market share' in "
+       "anti-obesity medications; in the US Wegovy 'has been the leading anti-obesity medication for years measured by "
+       "total weekly prescriptions, but this position was overtaken by a competing GLP-1 based product in the beginning "
+       "of 2025'", "Novo Nordisk A/S, Form 20-F for 2025 (Item 4.B, Business overview)",
+       "https://www.sec.gov/Archives/edgar/data/353278/000035327826000012/nvo-20251231.htm", "2025"),
     Row("p20.fx.dkk", 6.6137, "DKK per USD", "Danish kroner to one US dollar, 2025 annual average (Federal Reserve H.10)",
         "FRED series AEXDNUS", FRED + "AEXDNUS", "2025", C2, "official", parts=P),
     Row("p20.fx.inr24", 83.6566, "INR per USD", "Indian rupees to one US dollar, 2024 annual average (Federal Reserve "

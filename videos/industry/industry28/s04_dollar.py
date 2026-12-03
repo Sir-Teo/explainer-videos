@@ -41,11 +41,12 @@ class Dollar(VoiceoverScene):
         rows = hbars(items, max_value=18, x0=-0.2, top=2.7, row=0.42, length=6.6, size=14, bar_h=0.28)
         src = source("Delta Air Lines, Form 10-K for 2025: operating expense", size=12)
         beat(self,
-             "In full: <bookmark mark='a'/> people and fuel, <bookmark mark='b'/> then the refinery Delta owns and the other "
-             "businesses it runs, the contractors who clean, cater and handle bags, the airports' landing fees and rents, "
-             "the regional airlines that fly its small planes, the commissions to travel agents and booking systems, the "
-             "wear on the aircraft, their maintenance, the meals, the profit-sharing paid to employees, and the rent on "
-             "aircraft it leases. <bookmark mark='c'/> Almost all of it is spent whether the planes are full or not.",
+             "Open the rest up and it runs to a dozen lines. <bookmark mark='a'/> People and fuel at the top. "
+             "<bookmark mark='b'/> Then the refinery and Delta's other businesses, the contractors who clean, cater and "
+             "handle bags, the airports' fees and rents, the regional airlines that fly its smaller planes, the commissions "
+             "for selling tickets, and the wear and repair of the aircraft. <bookmark mark='c'/> Ask of each line whether it "
+             "would shrink if tomorrow's planes flew half empty. Fuel would, a little, and so would the meals and the "
+             "commissions. Most of the rest would not.",
              base=[src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:11]), VGroup(*rows[11:])])
 
     def perhead(self):
@@ -57,10 +58,11 @@ class Dollar(VoiceoverScene):
                         (f"${1e9 * ps / D['emp'] / 1e3:,.0f}k", "a head, profit-sharing", GOOD)], y=0.4, size=34, span=12.4)
         tag = estimate_tag("this series' arithmetic from Delta's Form 10-K for 2025: totals divided by staff", size=12)
         beat(self,
-             f"Per person: <bookmark mark='a'/> {sal:.1f} billion dollars of pay and benefits, <bookmark mark='b'/> shared by "
-             f"about {D['emp']:,.0f} people, <bookmark mark='c'/> is roughly {1e9 * sal / D['emp'] / 1e3:,.0f} thousand "
-             "dollars each, counting pensions, health care and payroll taxes. <bookmark mark='d'/> On top, Delta paid "
-             f"{ps:.2f} billion in profit-sharing, about {1e9 * ps / D['emp'] / 1e3:,.0f} thousand a head. In a good year an "
+             "Per person: <bookmark mark='a'/> take Delta's whole bill for pay and benefits, <bookmark mark='b'/> divide it "
+             "among its staff, counted as full-time jobs, <bookmark mark='c'/> and each job costs roughly "
+             f"{1e9 * sal / D['emp'] / 1e3:,.0f} thousand dollars a year, counting pensions, health care and payroll taxes. "
+             "<bookmark mark='d'/> On top, in a good year, comes profit-sharing: about "
+             f"{1e9 * ps / D['emp'] / 1e3:,.0f} thousand a head in 2025. In a good year an "
              "airline's people take a large share of what is left; in a bad one, the costs stay.",
              base=[tag], steps=[c[0], c[1], c[2], c[3]])
 
@@ -73,11 +75,10 @@ class Dollar(VoiceoverScene):
         note = tx(f"net income: ${D['profit']:.1f}bn on ${D['revenue']:.1f}bn of revenue", 19, GOOD, bold=True).move_to([0, -1.8, 0])
         src = source("Delta Air Lines, Form 10-K for 2025 and SEC company facts", size=12)
         beat(self,
-             f"Against {D['revenue']:.1f} billion dollars of revenue, <bookmark mark='a'/> the costs took "
-             f"{100 * D['total'] / D['revenue']:.0f} cents of each dollar, <bookmark mark='b'/> leaving "
-             f"{100 * (1 - D['total'] / D['revenue']):.0f} cents of operating profit. <bookmark mark='c'/> After interest and "
-             f"tax, {D['profit']:.1f} billion: the best result of any large American airline that year, and still only about "
-             "eight cents on the dollar.",
+             "Set against what passengers and partners paid Delta, <bookmark mark='a'/> the costs took "
+             f"{100 * D['total'] / D['revenue']:.0f} cents of each dollar, <bookmark mark='b'/> leaving the rest as "
+             "operating profit. <bookmark mark='c'/> After interest and tax, about eight cents on the dollar: the best result "
+             "of any large American airline that year, and still a thin one.",
              base=[src], steps=[[bar[0], labs[0]], [bar[1], labs[1]], note])
 
     def april(self):
@@ -116,8 +117,8 @@ class Dollar(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         d = F["Delta"]
         beat(self,
-             f"What did it do to the money? <bookmark mark='a'/> Delta's revenue fell from {d['rev19']:.0f} billion dollars "
-             f"in 2019 to {d['rev20']:.0f} billion, and it lost {abs(d['op20']):.1f} billion before interest and tax. "
+             "What did it do to the money? <bookmark mark='a'/> Delta's revenue fell by almost two-thirds, and it lost "
+             f"{abs(d['op20']):.1f} billion dollars before interest and tax. "
              "<bookmark mark='b'/> United, American and Southwest the same: revenue down by three-fifths or more, and "
              "billions lost each. Fuel fell with the flying, but the aircraft, the airports, the debts and most of the "
              "people still had to be paid. That is what a fixed cost means.",
@@ -136,8 +137,8 @@ class Dollar(VoiceoverScene):
         beat(self,
              "And then the government stepped in. <bookmark mark='a'/> In March 2020 Congress set aside up to "
              f"{P['psp']:.0f} billion dollars for passenger airlines, to be used only to keep paying their workers, with more "
-             "for cargo airlines and contractors. <bookmark mark='b'/> That year American airlines carried "
-             f"{P['enplane'][2020]:.0f} million passengers, against {P['enplane'][2019]:.0f} million the year before. "
+             "for cargo airlines and contractors. <bookmark mark='b'/> That year American airlines carried two passengers "
+             "for every five they had carried the year before. "
              "<bookmark mark='c'/> An industry whose costs are fixed in advance could not shrink as fast as its customers "
              "vanished, so the taxpayer carried part of the fixed cost for a while. Some of the help came as loans, and "
              "Delta's report for 2025 records it repaying its payroll-support loans early.",

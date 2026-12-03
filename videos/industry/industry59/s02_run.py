@@ -35,9 +35,10 @@ class Run(VoiceoverScene):
         t2 = ctable([rows[0]] + rows[half:], col_x=[0.6, 1.4, 3.1, 4.8, 7], top=2.6, row_h=0.42, size=14, colors=[NEW, WHITE, CASH, CORE, WHITE])
         tag = estimate_tag("the Works (works/lifecycle.py): every figure this series' assumption; cost 1.00 is a typical first entrant's", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here are the twenty, A to T. <bookmark mark='b'/> The year each enters, from year zero to "
-             "year fourteen. Its starting cost per unit, where one is a typical first entrant's, so lower is better. And its "
-             "starting output. <bookmark mark='c'/> Pause, and pick your five.",
+             "<bookmark mark='a'/> The twenty, lettered A to T. <bookmark mark='b'/> For each, the year it enters, from year "
+             "zero to year fourteen; its starting cost per unit, where one is a typical first entrant's, so lower is better; "
+             "and its starting output. <bookmark mark='c'/> Would you back the early ones, the cheap ones or the big ones? "
+             "Pause the film, and pick the five you think will still be making it in fifty years.",
              base=[tag], steps=[VGroup(t1[0], t2[0]), VGroup(*t1[1:], *t2[1:]), VGroup()])
 
     def rules(self):
@@ -133,6 +134,6 @@ class Run(VoiceoverScene):
                 ("all five entered early; none started cheapest", LIVE),
                 ("the cheapest latecomer never caught the early leaders", DEAD),
                 ("and the survivors end as an oligopoly", CORE)],
-               "So: <bookmark mark='a'/> of twenty entrants, five survive fifty years. <bookmark mark='b'/> All five entered "
+               "How did your five do? <bookmark mark='a'/> Of twenty entrants, five survive fifty years. <bookmark mark='b'/> All five entered "
                "early, and none started cheapest. <bookmark mark='c'/> The cheapest latecomer never caught the leaders, who had "
                "grown and learned in the meantime. <bookmark mark='d'/> And the survivors end as an oligopoly.")

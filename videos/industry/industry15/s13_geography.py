@@ -210,13 +210,14 @@ class Geography(VoiceoverScene):
         head = tx("Chip sales by where the buyer is", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("World Semiconductor Trade Statistics, Spring 2026 forecast (sales by region)", size=13)
         a, b = Rg["am"]
+        assert b / a > 2 and all(Rg[k][0] < 0.25 * a for k in ("eu", "jp"))  # "more than doubling", "far behind"
+        assert all(b / a > Rg[k][1] / Rg[k][0] for k in Rg if k != "am")  # "the fastest growth of any region"
         with self.voiceover(
             "And where are chips bought? WSTS also counts sales by where the buyer is. <bookmark mark='a'/> In 2025 "
             f"buyers in Asia Pacific took the most, about ${Rg['ap'][0]:.0f} billion, then the Americas, "
-            f"${Rg['am'][0]:.0f} billion, Europe ${Rg['eu'][0]:.0f} billion, and Japan ${Rg['jp'][0]:.0f} billion. "
-            f"<bookmark mark='b'/> For 2026, its spring forecast had sales to the Americas up {100 * (b / a - 1):.0f} "
-            f"per cent, to ${b:.0f} billion, the fastest growth of any region, against {100 * (Rg['eu'][1] / Rg['eu'][0] - 1):.0f} "
-            f"per cent for Europe and {100 * (Rg['jp'][1] / Rg['jp'][0] - 1):.0f} for Japan. The chips are made mostly in "
+            f"${Rg['am'][0]:.0f} billion, with Europe and Japan far behind. "
+            f"<bookmark mark='b'/> For 2026, its spring forecast had sales to the Americas more than doubling, "
+            f"to ${b:.0f} billion, the fastest growth of any region. The chips are made mostly in "
             "Asia, and bought, more and more, wherever the data centres are being built."
         ) as vo:
             self.play(FadeIn(head), FadeIn(src), FadeIn(key), *[FadeIn(r_[0]) for r_ in rows], FadeIn(ghost(*[r_[1] for r_ in rows])))

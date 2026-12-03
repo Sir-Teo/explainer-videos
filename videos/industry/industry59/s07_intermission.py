@@ -40,9 +40,12 @@ class Intermission(VoiceoverScene):
                  (f"{len(S['stopped'])} have made no attempt in the last two years", DEAD),
                  (f"one, SpaceX, has reached orbit {S['new'][0]['successes']} times", SPX)]
         lines_beat(self,
-                   f"<bookmark mark='a'/> Of these {len(S['new'])}, {len(ok)} have reached orbit at least once. "
-                   f"<bookmark mark='b'/> {len(none)} never have. <bookmark mark='c'/> {len(S['stopped'])} have not tried for "
-                   f"two years or more. <bookmark mark='d'/> And one has reached orbit {S['new'][0]['successes']} times.",
+                   "<bookmark mark='a'/> Most of them have reached orbit at least once. "
+                   f"<bookmark mark='b'/> But {len(none)} never have, <bookmark mark='c'/> and {len(S['stopped'])} have not tried "
+                   "for two years or more: the first of the shakeout. <bookmark mark='d'/> And one has reached orbit "
+                   f"{S['new'][0]['successes']} times"
+                   + (", more than all the others together." if S['new'][0]['successes'] > sum(d['successes'] for d in S['new'][1:])
+                      else "."),
                    lines, "GCAT; this series' counts")
 
     def firsts(self):

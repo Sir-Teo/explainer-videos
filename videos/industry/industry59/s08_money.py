@@ -31,7 +31,8 @@ class Money(VoiceoverScene):
              f"{-M['JOBY']['opinc']:.1f} and {-M['ACHR']['opinc']:.1f} billion dollars from operations. "
              "<bookmark mark='c'/> Virgin Galactic, the space-tourism company, and QuantumScape, the battery maker, much the "
              "same. IonQ, the quantum-computer maker, and Pony.ai, the robotaxi company, have customers, but lost several "
-             "dollars for each dollar of sales. Investors, not customers, paid for all of it.",
+             "dollars for each dollar of sales. Investors, not customers, paid for all of it. All six file accounts with "
+             "America's securities regulator, Pony.ai from China among them, which is why their numbers can be read here.",
              base=[t[0], src], steps=[VGroup(*[r_[0] for r_ in t[1:]]), VGroup(*t[1][1:], *t[2][1:]), VGroup(*[VGroup(*r_[1:]) for r_ in t[3:]])])
 
     def compare(self):
@@ -44,11 +45,14 @@ class Money(VoiceoverScene):
         src = source("SEC company facts; this series' sums", size=12)
         total_loss = sum(-M[t]["opinc"] for t in ("JOBY", "ACHR", "SPCE", "QS", "IONQ", "RKLB", "PONY"))
         beat(self,
-             "<bookmark mark='a'/> Add Rocket Lab, the furthest along, which sold about "
-             f"{M['RKLB']['revenue']:.1f} billion dollars of launches and spacecraft over those years and still lost "
-             f"{-M['RKLB']['opinc']:.1f}. <bookmark mark='b'/> Together the seven lost about {total_loss:.0f} billion dollars "
-             f"from operations and took in {sum(M[t]['revenue'] for t in ('JOBY', 'ACHR', 'SPCE', 'QS', 'IONQ', 'RKLB', 'PONY')):.1f} "
-             "billion of revenue.",
+             "<bookmark mark='a'/> Add Rocket Lab, the furthest along, which over those years sold "
+             + ("more launches and spacecraft than the other six sold of anything, "
+                if M['RKLB']['revenue'] > sum(M[t]['revenue'] for t in ('JOBY', 'ACHR', 'SPCE', 'QS', 'IONQ', 'PONY'))
+                else "launches and spacecraft, ")
+             + f"and still lost money. <bookmark mark='b'/> Together the seven lost about {total_loss:.0f} billion dollars "
+             "from operations, about "
+             f"{total_loss / sum(M[t]['revenue'] for t in ('JOBY', 'ACHR', 'SPCE', 'QS', 'IONQ', 'RKLB', 'PONY')):.0f} times "
+             "what they took in from customers.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:-1]), rows[-1]])
 
     def ionq(self):

@@ -274,11 +274,19 @@ PARTS = [
               "to whoever comes first fills the plane and loses $5,028; holding 44 seats back by Littlewood's rule makes "
               "$5,457, and overbooking makes $6,975. Delta earned 21.26 cents a seat-mile and spent 19.31; Spirit earned "
               "9.51 and spent 11.43 and would have needed its planes 94% full. Delta's $57.5bn of costs were 30% people and "
-              "17% fuel; in April 2020 American planes were 14% full and Congress set aside $25bn for airline payrolls. In "
+              "17% fuel; in April 2020 American planes were 14% full and Congress set aside $25bn for airline payrolls. A hub "
+              "joins twelve cities with eleven routes instead of sixty-six; Delta leads the routes that carry 99% of "
+              "Atlanta's local travellers, and the DOT's fare premium is about 15% at Atlanta and Charlotte and below "
+              "zero where low-cost airlines fly. 86% of American's staff are in unions, bargaining under the Railway Labor "
+              "Act, and the median airline pilot earned $232,140 in 2025. In "
               "2026 the Strait of Hormuz closed, jet fuel went from $2.26 a gallon to $3.94, Delta absorbed a $6bn rise in "
               "fuel costs and fares rose a quarter. American Express paid Delta $8.2bn in 2025, more than its $5.0bn profit. "
-              "Spirit went bankrupt twice; Southwest began charging for bags; the lessors kept 21-26 cents of each dollar "
-              "against Delta's 5.6. Delta cut its 2026 forecast from $6.50-7.50 a share to $5.10-5.60, and the series gives "
+              "Booking systems such as Sabre take about $6 a booking, and Delta spent $2.5bn on selling. "
+              "Spirit went bankrupt twice; Southwest began charging for bags. A slot at Reagan National, 'not a property "
+              "right', was worth over $2m. The lessors kept 21-26 cents of each dollar against Delta's 5.6. Nine big "
+              "American airlines became four; abroad, China's three state groups carry 63% of its passengers, IndiGo 64.5% "
+              "of India's, and Emirates kept 15 cents a dollar, against IAG's 10 and Lufthansa's 3. Delta cut its 2026 "
+              "forecast from $6.50-7.50 a share to $5.10-5.60, and the film gives "
               "40% that Gulf Coast jet fuel averages more than $3.00 a gallon over 2027.",
         handoff="Part 29, rail, trucks and parcels, follows goods on land, from the freight train to the van at the door.",
         outside="Probability and expected value (the Poisson distribution); Part 3's accounts; Part 4's fixed costs; Part 5's "
@@ -287,13 +295,16 @@ PARTS = [
         objectives={
             "U": ["Explain why a perishable seat and a fixed cost tempt every airline to fill the last seat at any price.",
                   "Explain why an airline's profit depends on which travellers get which seats, not only on how full it is.",
-                  "Explain why the banks that buy miles and the lessors that own planes earn steadier money than airlines."],
+                  "Explain why the banks that buy miles and the lessors that own planes earn steadier money than airlines.",
+                  "Explain how hubs, slots and mergers let some airlines escape competition, and why labour costs stay fixed."],
             "M": ["Apply Littlewood's rule to find how many seats to protect for a higher fare.",
                   "Compute the expected cost and benefit of overbooking from a no-show rate and a bump payment.",
                   "Compute an airline's break-even load factor from its revenue and cost per seat-mile."],
             "D": ["Read an airline's changing forecast of its own year, and make and state a dated, scorable forecast."],
             "I": ["Read an airline's operating statistics: ASMs, RPMs, load factor, yield, PRASM, TRASM, CASM and CASM-ex.",
-                  "Read the BTS's traffic data and the EIA's jet fuel prices to follow the industry month by month."],
+                  "Read the BTS's traffic data and the EIA's jet fuel prices to follow the industry month by month.",
+                  "Read the DOT's Consumer Airfare Report for an airport's leading airline and its fare premium, and compare "
+                  "airline groups across regions in one currency."],
         },
         results=[
             ("Littlewood's rule", r"\text{protect } y \text{ while } P(D_{\text{high}} \ge y) > \frac{p_{\text{low}}}{p_{\text{high}}}"),
@@ -301,9 +312,9 @@ PARTS = [
             ("Break-even load", r"\text{LF}^{*} = \frac{\text{CASM}}{\text{TRASM} / \text{LF}}"),
             ("Overbooking", r"\max_{k}\ E[\text{revenue}(k)] - c_{\text{bump}}\,E[\max(0, \text{Bin}(n_k, 1 - q) - S)]"),
         ],
-        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7), I=(8,), D=(9,),
+        U=(0, 1, 2, 3, 4, 5, 6, 7, "s07_intermission", 8, 9, 10, 11, 12), I=(13,), D=(14,),
         also=(("The Register's rows for Part 28", "explainer/industry/data/rows_p28.py"),
               ("The flight", "explainer/industry/works/airline.py"),
-              ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
+              ("The SEC, FRED and DOT airfare extracts", "explainer/industry/data/SOURCES.md")),
     ),
 ]

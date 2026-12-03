@@ -52,12 +52,10 @@ class Called(VoiceoverScene):
                      "2018 ones; this series' arithmetic", size=12)
         d = {x["name"]: x for x in C["rows"]}
         beat(self,
-             "<bookmark mark='a'/> Here is what happened. <bookmark mark='b'/> Computer programmers fell "
-             f"{-d['computer programmers']['change']:.0f} per cent, telemarketers {-d['telemarketers']['change']:.0f}, data entry "
-             f"keyers {-d['data entry keyers']['change']:.0f}, medical transcriptionists {-d['medical transcriptionists']['change']:.0f}. "
-             f"<bookmark mark='c'/> But software developers grew {d['software developers and testers']['change']:.0f} per cent, "
-             f"accountants {d['accountants and auditors']['change']:.0f}, and systems analysts held steady, while all jobs grew "
-             f"{C['all']:.0f} per cent.",
+             "<bookmark mark='a'/> Here is what happened. <bookmark mark='b'/> Computer programmers fell by nearly "
+             "four-fifths, and telemarketers by even more; data entry keyers and medical transcriptionists by more than half. "
+             f"<bookmark mark='c'/> But software developers grew {d['software developers and testers']['change']:.0f} per "
+             f"cent, accountants by nearly half, and systems analysts held steady, while all jobs grew {C['all']:.0f} per cent.",
              base=[rows.axis, hd, src], steps=[VGroup(), VGroup(rows[0], rows[1], rows[2], rows[3]), VGroup(rows[4:], note)])
 
     def verdict(self):

@@ -82,11 +82,13 @@ class Cohorts(VoiceoverScene):
         tag = estimate_tag("the Works: sales and marketing over new ARR; gross margin 78%; net retention 102%", size=12)
         beat(self,
              "Put a price on a layer. <bookmark mark='a'/> In the Works, winning one dollar of new subscriptions costs "
-             f"{U['cac']:.2f} dollars of selling. <bookmark mark='b'/> In its first year that dollar brings in "
-             f"{L[1]:.2f} of gross profit: a loss. <bookmark mark='c'/> Over three years, {L[3]:.2f}, counting money later as "
-             f"worth less. <bookmark mark='d'/> Over ten, {L[10]:.2f}: {L[10] / U['cac']:.1f} times what it cost to win. The industry "
+             f"about {U['cac']:.2f} dollars of selling. <bookmark mark='b'/> In its first year that dollar brings in less "
+             "gross profit than it cost: a loss. <bookmark mark='c'/> Over three years it has more than paid for itself, "
+             "counting money that arrives later as worth less than money today. <bookmark mark='d'/> Over ten years it "
+             f"brings in {L[10] / U['cac']:.1f} times what it cost to win. The industry "
              "calls this the lifetime value against the cost of acquisition, and it is the whole argument for spending so "
-             "much on selling.",
+             "much on selling. It is also why a rise in churn frightens these companies: it shortens every customer's life, "
+             "and with it the whole calculation.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def big(self):
@@ -100,8 +102,8 @@ class Cohorts(VoiceoverScene):
         src = source("ServiceNow, Form 10-K for 2025; Snowflake, Form 10-K for fiscal 2026", size=12)
         beat(self,
              "So the prize is the big customer who keeps growing. <bookmark mark='a'/> ServiceNow had "
-             f"{Cc['now_big']} customers paying it more than five million dollars a year at the end of 2025, up from 420 two "
-             f"years earlier. <bookmark mark='b'/> Snowflake had {Cc['snow_big']} paying more than a million, up from 576 in a "
-             "year. In this series' reading, that is where the sales effort goes: turning a small first contract, often "
-             "one team's, into the whole company's.",
+             f"{Cc['now_big']} customers paying it more than five million dollars a year at the end of 2025, nearly half as many "
+             f"again as two years earlier. <bookmark mark='b'/> Snowflake had {Cc['snow_big']} paying more than a million, "
+             "up by more than a quarter in a year. The trade calls the method land and expand: sell a small first "
+             "contract, often to one team, and grow it until the whole company runs on the product.",
              base=[src, few, arr, many], steps=[c[0], c[1]])

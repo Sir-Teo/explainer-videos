@@ -93,6 +93,10 @@ def results() -> dict:
     R["run"] = dict(groups={k: dict(share=v[0], streams=v[1], mix=v[2]) for k, v in pool.groups.items()}, accounts=pool.accounts,
                     price=pool.price, rights=pool.rights, money=pool.accounts * pool.price * pool.rights, streams=st,
                     per_stream=pool.per_stream(), rules=rules, by_group={k: pool.by_group(k) for k in rules}, loops=loops)
+    # option C: pro rata, but no account's plays count beyond a monthly cap
+    cap = get("wk41.cap")
+    capped = pool.with_(groups={k: (v[0], min(v[1], cap), v[2]) for k, v in pool.groups.items()})
+    R["run"]["capped"] = dict(cap=cap, pay=capped.payouts("pro_rata"), per_stream=capped.per_stream())
 
     # a stream's dollar
     gm = {y: 1 - sec["SPOT"][y]["cost"] / sec["SPOT"][y]["revenue"] for y in sorted(sec["SPOT"]) if sec["SPOT"][y].get("cost")}

@@ -99,7 +99,8 @@ class Why(VoiceoverScene):
                 ("a dominant design moves competition to cost", CORE),
                 ("first movers' head starts have shrunk from decades to years", NEW),
                 ("the crowd builds the market that a few keep", CASH)],
-               "So: <bookmark mark='a'/> improvements pay most to the largest firms, so the large get cheaper fastest. "
+               "Why the shakeout, then? <bookmark mark='a'/> Improvements pay most to the largest firms, so the large get "
+               "cheaper fastest. "
                "<bookmark mark='b'/> Once a dominant design wins, competition moves to cost. <bookmark mark='c'/> A first "
                "mover's head start has shrunk from decades to a few years. <bookmark mark='d'/> And the crowd of entrants "
                "builds the market that only a few of them will keep.")

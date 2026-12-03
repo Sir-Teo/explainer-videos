@@ -53,9 +53,9 @@ class Staffing(VoiceoverScene):
         src = source("BLS Current Employment Statistics via FRED (TEMPHELPS); recessions shaded (NBER, USREC)", size=12)
         beat(self,
              "<bookmark mark='a'/> Temporary jobs are the economy's shock absorber. <bookmark mark='b'/> In each recession, "
-             "shaded, they fall early and hard: by a fifth after their peak in 2000, by a third after 2006, and by more than "
-             f"a third in the spring of 2020. <bookmark mark='c'/> Since a peak of {S['peak22']:.2f} million in 2022, they "
-             f"have fallen to {S['last']:.2f} million without a recession at all.",
+             "shaded, they fall early and hard: by a fifth around the dot-com bust, by a third in the financial crisis, and "
+             "by more than a third in the first weeks of the pandemic. <bookmark mark='c'/> Since their latest peak, in 2022, "
+             f"they have fallen to {S['last']:.2f} million without a recession at all.",
              base=[ch.frame, src], steps=[VGroup(L["temporary help jobs"], Lb["temporary help jobs"]), shade, VGroup()])
 
     def share(self):
@@ -97,8 +97,8 @@ class Staffing(VoiceoverScene):
         r = S["rhi"]
         beat(self,
              f"<bookmark mark='a'/> Robert Half's revenue rose to {max(r.values()):.1f} billion dollars in the hiring boom of "
-             f"2022 and fell to {r[2025]:.1f} billion in 2025. <bookmark mark='b'/> ManpowerGroup's has drifted down since "
-             f"2018, to {S['man'][2025]:.0f} billion.",
+             "2022, then fell by about a quarter. <bookmark mark='b'/> ManpowerGroup's has drifted down for years. When "
+             "clients stop hiring, an agency's revenue goes first, because a temporary worker is the easiest cost to cut.",
              base=[ch.frame, src], steps=[VGroup(L["Robert Half"], Lb["Robert Half"]), VGroup(L["ManpowerGroup"], Lb["ManpowerGroup"])])
 
     def works(self):
@@ -127,9 +127,9 @@ class Staffing(VoiceoverScene):
         src = source("SEC company facts (Insperity, Forms 10-K); the description is this series' summary of its 10-K", size=12)
         beat(self,
              "<bookmark mark='a'/> One more kind of agency rents out not workers but employment itself. Insperity becomes the "
-             "legal co-employer of small firms' staff, and runs their payroll, insurance and paperwork. Its revenue grew from "
-             f"{n[2016]:.1f} billion dollars in 2016 <bookmark mark='b'/> to {n[2025]:.1f} billion in 2025, on a margin of a few "
-             "per cent.",
+             "legal co-employer of small firms' staff: the client directs the work, and Insperity runs the payroll, the "
+             "health insurance and the paperwork, buying benefits at the scale of a large company. Its revenue more than "
+             f"doubled in a decade, <bookmark mark='b'/> to {n[2025]:.1f} billion dollars, on a margin of a few per cent.",
              base=[src], steps=[c[0], VGroup(c[1], note)])
 
     def lesson_(self):

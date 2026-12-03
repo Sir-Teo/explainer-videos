@@ -150,10 +150,9 @@ add(
         "FY2024-25"),
     upi("up48.fy26", 241.6, "billion", "UPI transactions, fiscal year 2025-26 ('over 24,162 crore', the Ministry of Finance, as reported)",
         "https://www.freepressjournal.in/business/upi-transaction-volume-rises-nearly-13000-fold-in-a-decade-to-over-24162-crore-govt", "FY2025-26"),
-    upi("up48.target", 50, "percent a year", "the Reserve Bank of India's Payments Vision 2025 (June 2022): UPI expected to grow at an average of "
-        "50% a year (as reported; the RBI's document could not be retrieved here)",
-        "https://www.outlookbusiness.com/banking/rbi-expects-upi-to-grow-at-50-cagr-imps-neft-at-20-debit-cards-usage-to-beat-credit-cards-news-203315",
-        "2022-06", source="Reserve Bank of India, Payments Vision 2025, as reported in the press"),
+    Row("up48.target", 50, "percent a year", "Payments Vision 2025 (June 2022), one of its ten expected outcomes: 'UPI to register average "
+        "annualised growth of 50% and IMPS / NEFT at 20%' (vision period to December 2025)", "Reserve Bank of India, Payments Vision 2025",
+        "https://www.rbi.org.in/Scripts/PublicationVisionDocuments.aspx?Id=1202", "2022-06", "2026-12-03", "official", parts=P),
     upi("up48.mdr", 1, "flag", "a merchant discount rate on select UPI transactions was due from 15 October 2026 and deferred until after Diwali",
         "https://www.freepressjournal.in/business/upi-transactions-fall-18-in-september-to-2407-billion-ahead-of-october-15-mdr-rollout", "2026-10"),
 
@@ -164,4 +163,57 @@ add(
     wk("wk48.m0", 2.5, "percent", "the merchant fee at which half of merchants accept cards", 1.0, 4.0),
     wk("wk48.u0", 30, "percent", "share of spending people put on cards where accepted, with no rewards", 10, 60),
     wk("wk48.u1", 4, "points per 0.1 point", "extra share of spending on cards for each 0.1 point of rewards", 1, 10),
+)
+
+
+# Primary sources added 2026-12-03: the RBI's own count of UPI, and the landscape outside America (the leaders' own reports
+# and the People's Bank of China's payment statistics).  Dollar conversions use the 2025 average rates in rows_p46 (fx46.*).
+C2 = "2026-12-03"
+RBI_PSR = "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23813"
+ADYEN = "https://www.adyen.com/press-and-media/adyen-publishes-h2-2025-financial-results-3pgu2"
+PAYPAY = "https://www.sec.gov/Archives/edgar/data/2080845/000119312526289382/payp-20260331.htm"
+PAYTM = "https://paytm.com/document/ir/financial-results/fy2025-26/Paytm_Earning-Release-Q4-FY-2026.pdf"
+PBOC = "https://www.pbc.gov.cn/en/3688241/3688663/3688681/5638391/2026030411230367263/2026030411225362669.pdf"
+
+
+def w(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+def rbi(key, value, unit, definition, fact):
+    return w(key, value, unit, definition, "Reserve Bank of India, Payment System Report, December 2025 (published May 2026), "
+             "paragraph 2.20", RBI_PSR, fact, kind="official")
+
+
+add(
+    rbi("rbi48.cy21", 38.73, "billion", "UPI transactions in calendar 2021 (3,873 crore; value Rs 72 lakh crore)", "CY2021"),
+    rbi("rbi48.cy25", 228.28, "billion", "UPI transactions in calendar 2025 (22,828 crore; value Rs 300 lakh crore; average ticket Rs 1,313)",
+        "CY2025"),
+    rbi("rbi48.cagr", 55.8, "percent a year", "compound annual growth of UPI transactions by volume, calendar 2021 to 2025 (43% by value)",
+        "CY2021-CY2025"),
+    w("ady48.rev", 2364.2, "EUR million", "Adyen net revenue, 2025 (up 18%, 21% at constant currency)", "Adyen, H2 2025 financial results "
+      "(press release and shareholder letter)", ADYEN, "FY2025"),
+    w("ady48.ebitda", 1245.7, "EUR million", "Adyen EBITDA, 2025: a 53% margin (50% in 2024)", "Adyen, H2 2025 financial results", ADYEN,
+      "FY2025"),
+    w("ady48.vol", 1394.3, "EUR billion", "Adyen processed volume, 2025 (point-of-sale EUR 311bn)", "Adyen, H2 2025 financial results", ADYEN,
+      "FY2025"),
+    w("ppy48.rev", 380662, "JPY million", "PayPay total revenue, year to 31 March 2026 (JPY 299,078m a year earlier; 61.5% from payment "
+      "settlement services)", "PayPay Corporation, Form 20-F for the year to 31 March 2026", PAYPAY, "FY2026 (to 2026-03-31)"),
+    w("ppy48.op", 80082, "JPY million", "PayPay operating profit, year to 31 March 2026", "PayPay Corporation, Form 20-F for the year to 31 "
+      "March 2026", PAYPAY, "FY2026 (to 2026-03-31)"),
+    w("ppy48.users", 73, "million", "PayPay registered users, 31 March 2026, 'accounting for 78% of smartphone users in Japan'; listed on the "
+      "Nasdaq Global Select Market on 12 March 2026", "PayPay Corporation, Form 20-F for the year to 31 March 2026", PAYPAY, "2026-03-31"),
+    w("ptm48.rev", 8437, "INR crore", "One 97 Communications (Paytm) revenue from operations, year to 31 March 2026 (up 22%)", "One 97 "
+      "Communications, Q4 FY2026 earnings release", PAYTM, "FY2026 (to 2026-03-31)"),
+    w("ptm48.ebitda", 502, "INR crore", "Paytm EBITDA, year to 31 March 2026: a 6% margin (a loss of INR 1,506 crore a year earlier); "
+      "profit after tax INR 552 crore, its first full year of profit", "One 97 Communications, Q4 FY2026 earnings release", PAYTM,
+      "FY2026 (to 2026-03-31)"),
+    w("ptm48.pat", 552, "INR crore", "Paytm profit after tax, year to 31 March 2026: 'first full year of profit'", "One 97 Communications, "
+      "Q4 FY2026 earnings release", PAYTM, "FY2026 (to 2026-03-31)"),
+    w("pbc48.nb_n", 1325.445, "billion", "online payment transactions processed by non-bank payment institutions in China, 2025",
+      "People's Bank of China, Payment System Report (2025)", PBOC, "FY2025", kind="official"),
+    w("pbc48.nb_val", 337.81, "CNY trillion", "value of those online payments, 2025", "People's Bank of China, Payment System Report (2025)",
+      PBOC, "FY2025", kind="official"),
+    w("pbc48.cards", 10.217, "billion", "bank cards in issue in China, end of 2025 (9.521 billion debit; 696 million credit and "
+      "debit-credit)", "People's Bank of China, Payment System Report (2025)", PBOC, "2025-12-31", kind="official"),
 )

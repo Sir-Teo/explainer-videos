@@ -22,10 +22,9 @@ class Streamer(VoiceoverScene):
         src = source("Spotify, Forms 20-F for 2018 to 2025", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             f"<bookmark mark='a'/> Spotify had {S['mau'][2016]} million monthly users at the end of 2016 and "
-             f"{S['mau'][2025]} million at the end of 2025. <bookmark mark='b'/> Its paying subscribers grew from "
-             f"{S['subs'][2016]} million to {S['subs'][2025]} million. The free users hear advertisements; the subscribers bring "
-             f"in {S['premium']} per cent of the money.",
+             "<bookmark mark='a'/> Spotify's monthly users grew about sixfold in nine years, to "
+             f"{S['mau'][2025]} million at the end of 2025. <bookmark mark='b'/> Its paying subscribers grew faster still, to "
+             f"{S['subs'][2025]} million. The free users hear advertisements; the subscribers bring in most of the money.",
              base=[ch.frame, src], steps=[VGroup(L["monthly users"], Lb["monthly users"]), VGroup(L["paying subscribers"], Lb["paying subscribers"])])
 
     def money(self):
@@ -39,11 +38,11 @@ class Streamer(VoiceoverScene):
         src = source("Spotify, Forms 20-F via SEC company facts", size=12)
         neg = [y for y in ys if S[y]["oi"] < 0]
         beat(self,
-             f"Growing was not the same as earning. <bookmark mark='a'/> Revenue rose from {S[ys[0]]['rev']:.1f} billion euros to "
-             f"{S[ys[-1]]['rev']:.1f} billion. <bookmark mark='b'/> Yet Spotify lost money in {len(neg)} of the {len(ys)} years, "
-             f"as late as {max(neg)}. Then in 2024 it earned {S[2024]['oi']:.2f} billion euros of operating income, and in 2025 "
-             f"{S[2025]['oi']:.2f} billion. In this series' reading it got there by raising prices, holding down its own costs "
-             "and keeping a larger share of each subscription.",
+             "Growing was not the same as earning. <bookmark mark='a'/> Revenue rose almost sixfold, to "
+             f"{S[ys[-1]]['rev']:.1f} billion euros. <bookmark mark='b'/> Yet Spotify lost money in {len(neg)} of the {len(ys)} "
+             f"years, as late as {max(neg)}. Then it turned, and in 2025 it earned {S[2025]['oi']:.1f} billion euros of operating "
+             "income. In the same years it kept a larger share of each subscription after paying for the music, the gross margin "
+             "of chapter two.",
              base=[hd, src], steps=[rev, bars])
 
     def arpu(self):
@@ -55,10 +54,10 @@ class Streamer(VoiceoverScene):
         src = source("Spotify, Form 20-F for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> The average subscriber paid {S['arpu']:.2f} euros a month in 2025, <bookmark mark='b'/> a "
-             f"little less than the {S['arpu24']:.2f} of the year before, because of exchange rates. <bookmark mark='c'/> "
-             "Subscriptions are nearly nine-tenths of revenue. <bookmark mark='d'/> In this series' reading, the average is low because family and student "
-             "plans split one price among several people, and because many subscribers live in countries where prices are set "
-             "lower.",
+             "little less than the year before, because of exchange rates. <bookmark mark='c'/> Subscriptions are nearly "
+             "nine-tenths of revenue. <bookmark mark='d'/> The average is far below a single American subscription, partly "
+             "because family and student plans split one price among several people, and partly because prices are set lower in "
+             "many countries.",
              base=[src], steps=[c[0], c[1], c[2], note])
 
     def quarter(self):
@@ -68,7 +67,7 @@ class Streamer(VoiceoverScene):
                        y=0.4, size=40, span=12)
         src = source("Spotify, shareholder deck for the third quarter of 2026 (Form 6-K)", size=12)
         beat(self,
-             f"The latest quarter: <bookmark mark='a'/> {S['q3rev']:.2f} billion euros of revenue, "
+             f"The latest quarter: <bookmark mark='a'/> {S['q3rev']:.1f} billion euros of revenue, "
              f"{100 * (S['q3rev'] / S['q3rev25'] - 1):.0f} per cent more than a year before, <bookmark mark='b'/> a gross "
              f"margin of {S['q3gm']:.1f} per cent, <bookmark mark='c'/> and {S['q3oi']:,.0f} million euros of operating income. "
              "The company in the middle has become profitable while still paying out two-thirds of its revenue.",
@@ -81,7 +80,7 @@ class Streamer(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a music streamer pays out about two-thirds of everything it takes in. <bookmark mark='b'/> "
-             "It took the largest one until 2024 to earn a steady profit. <bookmark mark='c'/> And in this series' reading, its "
+             "The streamer in brief. <bookmark mark='a'/> A music streamer pays out about two-thirds of everything it takes in. "
+             "<bookmark mark='b'/> It took the largest one until 2024 to earn a steady profit. <bookmark mark='c'/> And its "
              "margin is the running score of a negotiation with the labels that never ends.",
              base=[head("The streamer"), tag], steps=list(g))

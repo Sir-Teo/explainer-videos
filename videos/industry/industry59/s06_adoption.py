@@ -40,10 +40,12 @@ class Adoption(VoiceoverScene):
         src = source("Roberts, CSIS Aerospace Security (2022), via Our World in Data (inflation-adjusted dollars)", size=12)
         beat(self,
              f"<bookmark mark='a'/> Space shows the cost curve at work. The Space Shuttle cost about "
-             f"${A['Space Shuttle'][1]:,.0f} for each kilogram it could lift to low orbit; <bookmark mark='b'/> the Atlas V, "
-             f"${A['Atlas V'][1]:,.0f}. <bookmark mark='c'/> Rocket Lab's small Electron, ${A['Electron'][1]:,.0f}, because "
-             f"small rockets cost more per kilogram. <bookmark mark='d'/> SpaceX's Falcon 9, ${A['Falcon 9'][1]:,.0f}, and "
-             f"the Falcon Heavy ${A['Falcon Heavy'][1]:,.0f}: rockets whose first stages land and fly again.",
+             f"${A['Space Shuttle'][1]:,.0f} for each kilogram it could lift to low orbit. <bookmark mark='b'/> The Atlas V, a "
+             "conventional rocket thrown away after each flight, cost far less. <bookmark mark='c'/> Rocket Lab's small "
+             "Electron costs more per kilogram than either big rocket, because a small rocket spreads its fixed costs over "
+             "fewer kilograms. <bookmark mark='d'/> And SpaceX's Falcon 9 and Falcon Heavy, rockets whose first stages land "
+             f"and fly again, brought it down to ${A['Falcon 9'][1]:,.0f} and then ${A['Falcon Heavy'][1]:,.0f}. Each step down the cost curve opened "
+             "the market to customers who could not have paid the step before.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], VGroup(rows[3], rows[4])])
 
     def mass(self):
@@ -83,7 +85,7 @@ class Adoption(VoiceoverScene):
                 ("the cost curve bends it: launch fell from $65,000 to under $3,000 a kilogram", SPX),
                 ("cheaper launch made new customers, the launcher's own above all", NEW),
                 ("young firms die in the gap between enthusiasts and the mass market", DEAD)],
-               "So: <bookmark mark='a'/> demand follows an S-curve, and the entrants crowd its steep part. "
+               "In short: <bookmark mark='a'/> demand follows an S-curve, and the entrants crowd its steep part. "
                "<bookmark mark='b'/> The cost curve bends it: launch fell from about sixty-five thousand dollars a kilogram to "
                "under three thousand. <bookmark mark='c'/> Cheaper launch made new customers, the launcher's own above all. "
                "<bookmark mark='d'/> And young firms die in the gap between the enthusiasts and the mass market.")

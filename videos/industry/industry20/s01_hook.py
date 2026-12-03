@@ -19,12 +19,13 @@ class Hook(VoiceoverScene):
         fall = tx(f"{100 * H['lip_fall']:.0f}% in one year", 22, BAD, bold=True).next_to(bars_[2], RIGHT, buff=0.4)
         src = source("Pfizer Inc., Form 10-K 2012 (Exhibit 13, Financial Review): Lipitor revenues", size=12)
         beat(self,
-             "In 2010 Pfizer sold ten point seven billion dollars of one cholesterol pill, Lipitor. <bookmark mark='a'/> "
-             f"In 2011 it sold {lip[2011] / 1e3:.1f} billion. <bookmark mark='b'/> That November, Lipitor's exclusivity in "
-             "America ran out, and from May 2012 several generic makers sold the same molecule. <bookmark mark='c'/> In "
-             f"2012 Pfizer's Lipitor sales were {lip[2012] / 1e3:.1f} billion: {-100 * H['lip_fall']:.0f} per cent gone in "
-             "a year. Nothing about the pill had changed: the same molecule, made the same way, treating the same "
-             "patients. Only the law had changed, and with it the price.",
+             "In 2010 Pfizer sold almost eleven billion dollars of a single cholesterol pill, Lipitor. <bookmark mark='a'/> "
+             "The next year, a little less. <bookmark mark='b'/> That November, Lipitor's exclusivity in America ran "
+             "out: the law no longer let Pfizer alone sell it. From May 2012, several generic makers, companies that copy "
+             "a medicine once its protection ends, sold the same molecule. <bookmark mark='c'/> In 2012 Pfizer's "
+             f"Lipitor sales were {lip[2012] / 1e3:.1f} billion: {-100 * H['lip_fall']:.0f} per cent gone in a year. "
+             "Nothing about the pill had changed: the same molecule, made the same way, treating the same patients. Only "
+             "the law had changed, and with it the price.",
              base=[pills, src], steps=[VGroup(bars_[0], bars_[1]), note, [bars_[2], fall]])
 
     def today(self):
@@ -38,10 +39,10 @@ class Hook(VoiceoverScene):
         beat(self,
              "The same pattern runs the industry today. <bookmark mark='a'/> Eli Lilly's tirzepatide, sold as Mounjaro "
              f"for diabetes and Zepbound for obesity, brought in {t[2025]:.1f} billion dollars in 2025, more than twice "
-             f"the year before, and {H['lly_share']} per cent of all Lilly's revenue. <bookmark mark='b'/> Merck took "
-             f"{H['key_share']} per cent of its sales from one cancer drug, Keytruda, whose main American patent runs out "
-             f"in {H['key_us']}. <bookmark mark='c'/> A drug company is a handful of protected products, each with an "
-             "end date, and a search for the next ones.",
+             f"the year before and over half of all Lilly's revenue. <bookmark mark='b'/> Merck took almost half its "
+             "sales from one cancer drug, Keytruda, whose main American patent runs out in "
+             f"{H['key_us']}. <bookmark mark='c'/> A drug company is a handful of protected products, each with an "
+             "end date, and a search for the next ones before the dates arrive.",
              base=[src], steps=[c[0], c[1], caps])
 
     def title(self):

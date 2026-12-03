@@ -13,9 +13,12 @@ UNLABELLED = ("Rexford", "Regency", "Federal Realty", "Kilroy", "Douglas Emmett"
 class Landscape(VoiceoverScene):
     def construct(self):
         card(self, 9, "The landscape, November 2026", "Who owns, lends and earns the most?",
-             "Chapter nine. The landscape, as of November 2026. The owners of each kind of building, the managers, the "
-             "services firms and a lender, by size and by what they keep.", lit=("moat", "change"))
+             "Chapter nine. The landscape, as of November 2026. America's owners of each kind of building, its managers, "
+             "services firms and a lender, by size and by what they keep; then the largest owners and builders in China, "
+             "Hong Kong, Japan, India and Europe, and a lesson in how differently they count.", lit=("moat", "change"))
         self.scatter()
+        self.world()
+        self.revalue()
         self.map()
 
     def scatter(self):
@@ -44,7 +47,7 @@ class Landscape(VoiceoverScene):
                        for g in order]).arrange(RIGHT, buff=0.22).to_edge(UP, buff=0.95)
         if key.width > 13.2:
             key.scale_to_fit_width(13.2)
-        hd = tx("Property: size against what each company kept", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
+        hd = tx("Property in America: size against what each company kept", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("Forms 10-K via SEC company facts", size=12)
         un = tx("Unlabelled: " + ", ".join(UNLABELLED), 11, GREY_B).to_edge(DOWN, buff=0.08)
         if un.width > 13:
@@ -54,15 +57,16 @@ class Landscape(VoiceoverScene):
                  VGroup(groups["towers"], groups["data"], groups["health"]), groups["office"],
                  VGroup(groups["manager"], groups["services"], groups["lender"])]
         beat(self,
-             "Here is the industry in one picture. <bookmark mark='a'/> The warehouse and storage landlords sit at the top: "
-             f"Prologis kept about {100 * g['Prologis']['margin']:.0f} cents of each dollar over five years, Public Storage "
-             f"{100 * g['Public Storage']['margin']:.0f}. <bookmark mark='b'/> Shops and flats in the twenties and thirties, "
-             f"Simon higher with its gains. <bookmark mark='c'/> Towers about twenty, data centres and senior housing lower, "
-             "running businesses inside their buildings. <bookmark mark='d'/> The offices spread from a little above zero to "
-             f"well below it: Hudson Pacific {100 * g['Hudson Pacific']['margin']:.0f}, SL Green "
-             f"{100 * g['SL Green']['margin']:.0f}. <bookmark mark='e'/> And at the right, the biggest by revenue and the "
-             f"thinnest: CBRE and JLL at about three cents, with Blackstone, which earns fees on other people's buildings, at "
-             f"{100 * g['Blackstone']['margin']:.0f}.",
+             "Here is America's side of the industry in one picture: each company's revenue against what it kept of each "
+             "dollar over five years. <bookmark mark='a'/> The warehouse and storage landlords sit at the top, keeping almost "
+             "half of every dollar: their buildings are cheap to run, and their tenants pay many of the costs. "
+             "<bookmark mark='b'/> Shops and flats lower, mostly in the twenties and thirties, Simon higher with gains on "
+             "what it sold. <bookmark mark='c'/> Towers about twenty; data centres and senior housing lower, because they "
+             "run businesses inside their buildings. <bookmark mark='d'/> The offices spread from about twenty cents down "
+             f"to well below zero: Hudson Pacific lost {abs(100 * g['Hudson Pacific']['margin']):.0f} cents of each dollar. "
+             "<bookmark mark='e'/> And at the right, the biggest by revenue and the thinnest: CBRE and JLL keep about three "
+             "cents, because most of what they bill is the cost of people working in other owners' buildings. Blackstone, "
+             "which earns fees for managing other people's money, keeps about a fifth.",
              base=[pa, zero, xl, hd, key, src, un], steps=steps)
 
     def map(self):
@@ -81,14 +85,15 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.2, 0], aligned_edge=UL)
             g.add(box)
-        note = tx("Names only where this film has not measured them: Goodman, GLP, Segro, Mitsui Fudosan, Mitsubishi Estate, "
-                  "Brookfield, Unibail-Rodamco-Westfield, Link REIT, Scentre, Cellnex, Vonovia and Sun Hung Kai", 13, GREY_B).to_edge(DOWN, buff=0.6)
+        note = tx("Names only where this film has not measured them: Goodman, GLP, Mitsubishi Estate, Brookfield, "
+                  "Unibail-Rodamco-Westfield, Link REIT, Scentre and Cellnex", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The warehouse owners, American, Australian, Asian and British. "
-             "<bookmark mark='b'/> The office owners, in New York, Tokyo and Toronto. <bookmark mark='c'/> The shopping "
-             "centres, from Simon to Westfield and Hong Kong's Link. <bookmark mark='d'/> Towers and data centres. "
-             "<bookmark mark='e'/> Flats, storage and care homes. <bookmark mark='f'/> And the money and services around them. "
-             "Many of these report outside America's securities regulator, so this film shows them by name only.",
+             "Last, where the big names sit, by kind of building. <bookmark mark='a'/> Warehouse owners from America, "
+             "Australia, Asia and Britain. <bookmark mark='b'/> Office owners in New York, Tokyo and Toronto. "
+             "<bookmark mark='c'/> Shopping centres, from Simon to Westfield and Hong Kong's Link. <bookmark mark='d'/> The "
+             "masts and the server halls. <bookmark mark='e'/> Flats, storage "
+             "and care homes, with Vonovia's flats and Sun Hung Kai's towers. <bookmark mark='f'/> And the money and the "
+             "services around all of them. The names at the foot of the screen are ones this film has not measured.",
              base=[head("The map of the business"), note], steps=list(g))

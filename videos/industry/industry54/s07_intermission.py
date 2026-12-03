@@ -36,7 +36,8 @@ class Intermission(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> India's share of the world's computer-services exports was {E['ind_share05']:.1f} per cent "
              f"in 2005 <bookmark mark='b'/> and {E['ind_share24']:.1f} per cent in 2024: the market grew about sevenfold, and India "
-             "grew with it rather than taking it over.",
+             "grew with it rather than taking it over: other countries learned the same trade, and rich countries "
+             "kept buying more of it.",
              base=[src], steps=list(c))
 
     def small(self):

@@ -29,12 +29,16 @@ class Run(VoiceoverScene):
                 l_.scale_to_fit_width(11.6)
         tag = estimate_tag("the Works: every number is this series' assumption (explainer/industry/works/cards.py)", size=12)
         beat(self,
-             "Here is the game. <bookmark mark='a'/> On every card purchase, the merchant's bank pays the cardholder's bank a fee "
+             "Your network is one of the Works: companies built in code for these films, whose every number follows from rules "
+             "you can see, so that one price can be changed and the rest watched. Here is the game. <bookmark mark='a'/> On "
+             "every card purchase, the merchant's bank pays the cardholder's bank a fee "
              "set by the network: interchange. <bookmark mark='b'/> The cardholder's bank keeps enough for its costs and hands "
              "the rest back as rewards, <bookmark mark='c'/> which make people pay by card. <bookmark mark='d'/> The merchant pays "
              "interchange plus its own bank's margin and the network's fee, <bookmark mark='e'/> and refuses cards if the total "
              "is too high. <bookmark mark='f'/> You, the network, earn a small fee on every purchase, so you want as much card "
-             "spending as possible.",
+             "spending as possible. Where do you set it? Low, at half a per cent, so that every shop takes cards; high, at three "
+             "per cent, so that the banks can pay big rewards; or somewhere in between? Pause here and pick a number. Then we "
+             "will see what it does to each side.",
              base=[tag], steps=list(lines))
 
     def acceptance(self):
@@ -60,9 +64,9 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         P = R["run"]["params"]
         beat(self,
-             f"<bookmark mark='a'/> Now the cardholders. Below {100 * P['issuer_cost']:.1f} per cent the banks have nothing to give "
-             f"back, and people put only {100 * P['u0']:.0f} per cent of their spending on cards. Above it, every extra tenth of a "
-             "point becomes rewards, and card use climbs.",
+             f"<bookmark mark='a'/> Now the cardholders. Below {100 * P['issuer_cost']:.1f} per cent the banks need every cent "
+             "for their own costs and have nothing to give back, so people put less than a third of their spending on cards. "
+             "Above it, every extra tenth of a point becomes rewards, and card use climbs.",
              base=[ch.frame, tag], steps=[VGroup(L["spending put on cards, where accepted"], Lb["spending put on cards, where accepted"])])
 
     def volume(self):
@@ -78,9 +82,9 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              "<bookmark mark='a'/> Multiply the two: card spending is the share of shops that accept times the share of spending "
-             f"people put on cards. <bookmark mark='b'/> It peaks at an interchange of about {100 * b:.2f} per cent, where "
-             f"{100 * U['at_best']['acceptance']:.0f} per cent of merchants accept and people put {100 * U['at_best']['usage']:.0f} "
-             f"per cent of their spending on cards: {100 * U['at_best']['volume']:.0f} per cent of everything, paid by card.",
+             f"people put on cards. <bookmark mark='b'/> It peaks at an interchange of about {100 * b:.1f} per cent, where three "
+             "shops in four still accept and people put about two thirds of their spending on cards: just over half of "
+             "everything, paid by card.",
              base=[ch.frame, tag], steps=[VGroup(L["card spending, share of all spending"], Lb["card spending, share of all spending"]), mk])
 
     def extremes(self):
@@ -92,10 +96,11 @@ class Run(VoiceoverScene):
         hd = tx("Card spending at three interchange fees", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Set interchange too low, half a per cent, and the banks have no rewards to offer: "
-             f"{100 * U['low']['volume']:.0f} per cent of spending goes on cards. <bookmark mark='b'/> At the best fee, "
-             f"{100 * U['at_best']['volume']:.0f} per cent. <bookmark mark='c'/> Too high, three per cent, and most shops refuse: "
-             f"{100 * U['high']['volume']:.0f} per cent. The network's job is to find the middle, and to keep both sides on board.",
+             "<bookmark mark='a'/> So, your choice. If you picked half a per cent, every shop takes cards but the banks have no "
+             "rewards to offer, and fewer than a third of all purchases go on cards. <bookmark mark='b'/> If you picked the "
+             "middle, you found the peak. <bookmark mark='c'/> If you picked three per cent, the rewards are rich but most shops "
+             "refuse, and less than a tenth of spending goes on cards. The network's job is to find the middle, and to keep both "
+             "sides on board.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def lesson(self):
@@ -106,7 +111,8 @@ class Run(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> interchange is a price one side's bank pays the other's. <bookmark mark='b'/> It pays for "
+             "Four things the game shows. <bookmark mark='a'/> Interchange is a price one side's bank pays the other's. "
+             "<bookmark mark='b'/> It pays for "
              "the rewards that bring cardholders in. <bookmark mark='c'/> Merchants bear it, up to a point. <bookmark mark='d'/> And "
              "the network sets it to make the most card spending, which is not the same as the lowest price for anyone.",
              base=[head("Run it: set the interchange"), tag], steps=list(g))

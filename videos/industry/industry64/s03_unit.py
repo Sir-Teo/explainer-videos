@@ -46,7 +46,9 @@ class Unit(VoiceoverScene):
              "<bookmark mark='a'/> The segments. Funeral homes: about fifteen thousand of them in 2022. Cemeteries and "
              "crematories: about five thousand. <bookmark mark='b'/> Behind them, the "
              "makers of caskets, urns and memorials. And a segment the outsider does not expect: preneed, a funeral or a "
-             "grave bought years ahead, the money held in trusts or insurance policies until it is needed.",
+             "grave bought years ahead, the money held in trusts or insurance policies until it is needed. Why would "
+             "anyone buy a funeral early? The family makes its choices calmly and pays ahead; the operator wins the "
+             "customer years before any rival can, and holds the money until the day comes.",
              base=[src, t[0]], steps=[VGroup(t[1], t[2]), VGroup(t[3], t[4])])
 
     def unit_(self):

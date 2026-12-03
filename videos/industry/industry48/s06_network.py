@@ -25,9 +25,8 @@ class Network(VoiceoverScene):
         src = source("Visa, Form 10-K for fiscal 2026 (rivals' figures from The Nilson Report; UnionPay is not in Visa's chart)", size=12)
         beat(self,
              f"<bookmark mark='a'/> Visa's cards paid for {N_['Visa']['payments'] / 1000:.1f} trillion dollars of goods and "
-             f"services in 2025. <bookmark mark='b'/> Mastercard's, {N_['Mastercard']['payments'] / 1000:.1f} trillion. "
-             f"<bookmark mark='c'/> American Express, {N_['American Express']['payments'] / 1000:.1f} trillion. <bookmark mark='d'/> "
-             "Japan's JCB <bookmark mark='e'/> and Diners Club with Discover, now owned by Capital One, are far smaller. Of the "
+             "services in 2025. <bookmark mark='b'/> Mastercard's, about three fifths as much. <bookmark mark='c'/> American "
+             "Express, under two trillion. <bookmark mark='d'/> Japan's JCB <bookmark mark='e'/> and Diners Club with Discover, now owned by Capital One, are far smaller. Of the "
              f"payments in Visa's comparison, which leaves out China's UnionPay, Visa and Mastercard carry {share:.0f} per cent.",
              base=[rows.axis, hd, src], steps=list(rows))
 
@@ -45,8 +44,8 @@ class Network(VoiceoverScene):
         src = source("Visa, Form 10-K for fiscal 2026 (network comparison)", size=12)
         beat(self,
              f"<bookmark mark='a'/> Count the cards. <bookmark mark='b'/> Visa: {N_['Visa']['cards'] / 1000:.1f} billion, used "
-             f"{N_['Visa']['transactions']} billion times. <bookmark mark='c'/> Mastercard: {N_['Mastercard']['cards'] / 1000:.1f} "
-             f"billion. <bookmark mark='d'/> American Express: only {N_['American Express']['cards']} million cards, but each one "
+             f"{N_['Visa']['transactions']} billion times. <bookmark mark='c'/> Mastercard: about two thirds as many. "
+             f"<bookmark mark='d'/> American Express: only {N_['American Express']['cards']} million cards, but each one "
              f"carries far more spending: about {1000 * N_['American Express']['payments'] / N_['American Express']['cards']:,.0f} "
              "dollars a year, against a few thousand on a Visa card. <bookmark mark='e'/> A premium card for big spenders is the "
              "other way to build a network.",
@@ -62,12 +61,11 @@ class Network(VoiceoverScene):
         hd = tx("Visa's revenue, fiscal 2026", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Visa, Form 10-K for fiscal 2026", size=12)
         beat(self,
-             "What does Visa charge for? <bookmark mark='a'/> Service fees, set mainly on the dollar volume its cards carry: "
-             f"{L['service']:.1f} billion. <bookmark mark='b'/> Data processing, a fee on each transaction it authorizes, clears "
-             f"and settles: {L['data processing']:.1f} billion. <bookmark mark='c'/> International fees, on payments across borders "
-             f"and currencies: {L['international']:.1f} billion. <bookmark mark='d'/> Other services, {L['other']:.1f}. "
-             f"<bookmark mark='e'/> Then it pays {N_['incent']:.1f} billion back to banks and merchants as incentives to choose "
-             f"Visa. <bookmark mark='f'/> That leaves {N_['rev']:.1f} billion of net revenue.",
+             "What does Visa charge for? <bookmark mark='a'/> Service fees, set mainly on the dollar volume its cards carry. "
+             "<bookmark mark='b'/> Data processing, a fee on each transaction it authorizes, clears and settles: the largest "
+             "line. <bookmark mark='c'/> International fees, on payments across borders and currencies. <bookmark mark='d'/> "
+             f"And other services. <bookmark mark='e'/> Then it pays {N_['incent']:.1f} billion back to banks and merchants as "
+             f"incentives to choose Visa. <bookmark mark='f'/> That leaves {N_['rev']:.1f} billion of net revenue.",
              base=[hd, src], steps=list(w))
 
     def margins(self):
@@ -81,8 +79,8 @@ class Network(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> And Visa keeps most of it. Its operating income has been around sixty per cent of revenue or "
              f"more in most years since 2017: {N_['v_margin']:.0f} per cent in fiscal 2026. <bookmark mark='b'/> Mastercard's has been in the "
-             f"fifties: {N_['ma_margin']:.1f} per cent in 2025. By this series' reading, few large companies keep so much of each "
-             "dollar.",
+             f"fifties: {N_['ma_margin']:.0f} per cent in 2025. For comparison, BlackRock, the giant of Part 46, kept less than "
+             "half of Visa's share.",
              base=[ch.frame, src], steps=[VGroup(L["Visa"], Lb["Visa"]), VGroup(L["Mastercard"], Lb["Mastercard"])])
 
     def moat(self):
@@ -93,7 +91,7 @@ class Network(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, 0.0, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "Why so profitable? By this series' reading, four reasons. <bookmark mark='a'/> Every bank's Visa card works at every "
+             "Why so profitable? Four reasons stand out. <bookmark mark='a'/> Every bank's Visa card works at every "
              "shop that takes Visa: the network is the meeting point of both sides. <bookmark mark='b'/> A rival starts with no "
              "shops and no cardholders, the chicken and the egg again. <bookmark mark='c'/> The network lends nothing; the banks "
              "carry the credit risk and the fraud losses. <bookmark mark='d'/> And one more transaction through data centres "
@@ -108,7 +106,7 @@ class Network(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> two networks carry nine-tenths of the card payments in Visa's comparison. <bookmark mark='b'/> They charge on "
+             "The network, then. <bookmark mark='a'/> Two networks carry nine-tenths of the card payments in Visa's comparison. <bookmark mark='b'/> They charge on "
              "volume and on each transaction, and pay part of it back to win banks and merchants. <bookmark mark='c'/> They keep "
              "around sixty cents of each dollar of revenue as operating profit. <bookmark mark='d'/> And the two sides of the "
              "market make the network very hard to copy.",

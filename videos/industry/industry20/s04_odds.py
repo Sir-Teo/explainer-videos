@@ -21,11 +21,11 @@ class Odds(VoiceoverScene):
         src = source("BIO, Informa and QLS, Clinical Development Success Rates 2011-2020: Phase II success by disease area", size=12)
         beat(self,
              "Phase two is the great filter, and it is harder in some diseases than others. <bookmark mark='a'/> For "
-             f"blood disorders nearly half of drugs pass it, {p2['hematology']:.0f} per cent, and for metabolic diseases "
-             f"{p2['metabolic']:.0f}. <bookmark mark='b'/> For the brain, about a quarter; for cancer, "
-             f"{p2['oncology']:.0f} per cent; for the heart and blood vessels, {p2['cardiovascular']:.0f}; for urology "
-             f"only {p2['urology']:.0f}. Phase two is where a drug first has to prove that it helps patients, and in some "
-             "diseases that proof is much harder to find.",
+             "blood disorders nearly half of drugs pass it, and for metabolic diseases, such as diabetes, not many "
+             "fewer. <bookmark mark='b'/> For the brain, about a quarter; for cancer, about the same; for the heart "
+             "and blood vessels, about one in five; for urology, about one in seven. Phase two is where a drug first "
+             "has to prove that it helps patients, and in some diseases that proof is much harder to find. The brain, "
+             "for one, sits behind a barrier of tightly packed cells that keeps most molecules in the blood out.",
              base=[rows.axis, allp, al, head("Phase II success by disease area, 2011-2020"), src],
              steps=[VGroup(rows[0], rows[1], rows[2]), VGroup(*rows[3:])])
 
@@ -36,14 +36,14 @@ class Odds(VoiceoverScene):
         note = tx("the share of drugs that pass each stage, 2011-2020", 16, GREY_A).to_edge(UP, buff=0.9)
         src = source("BIO, Informa and QLS, Clinical Development Success Rates 2011-2020 (2021)", size=12)
         beat(self,
-             "Here is the share of drugs that pass each stage, from a study of thousands of development programmes "
-             f"between 2011 and 2020. <bookmark mark='a'/> About {100 * O['phases'][0][2]:.0f} per cent pass Phase one: "
-             "most new drugs are safe enough. <bookmark mark='b'/> Only "
-             f"{100 * O['phases'][1][2]:.0f} per cent pass Phase two. This is where a drug first has to show that it "
-             "works, and most do not. <bookmark mark='c'/> Of those that reach Phase three, "
-             f"{100 * O['phases'][2][2]:.0f} per cent succeed. <bookmark mark='d'/> And "
-             f"{100 * O['phases'][3][2]:.0f} per cent of the drugs submitted to the FDA are approved. Multiply them and "
-             f"you get {O['loa']} per cent.",
+             "How often does a drug pass each stage? The best count comes from BIO, the biotechnology industry's trade "
+             "association, which with two data firms followed thousands of development programmes from 2011 to 2020. "
+             "<bookmark mark='a'/> About half of drugs pass Phase one: most new molecules are safe enough. "
+             f"<bookmark mark='b'/> Only {100 * O['phases'][1][2]:.0f} per cent pass Phase two. This is where a drug "
+             "first has to show that it works, and most do not: a molecule can hit its target exactly as designed and "
+             "still not help the patient. <bookmark mark='c'/> Of those that reach Phase three, a little more than "
+             "half succeed, <bookmark mark='d'/> and about nine in ten of the drugs submitted to the FDA are "
+             f"approved. Multiply the four together and you get {O['loa']} per cent: about one drug in thirteen.",
              base=[note, src], steps=list(bars_))
 
     def areas(self):
@@ -54,11 +54,12 @@ class Odds(VoiceoverScene):
         src = source("BIO, Informa and QLS, Clinical Development Success Rates 2011-2020: likelihood of approval from Phase I",
                      size=12)
         beat(self,
-             "The odds differ by disease. <bookmark mark='a'/> Drugs for blood disorders were approved about "
-             f"{a['hematology']:.0f} per cent of the time, and drugs for rare diseases {a['rare diseases']:.0f} per cent. "
-             "<bookmark mark='b'/> Drugs for chronic, common diseases succeeded only "
-             f"{a['chronic, common diseases']:.1f} per cent of the time, and cancer drugs {a['oncology']:.1f}. Cancer was "
-             f"also the biggest group in the study, {O['onc_n']:,} of the drugs entering Phase one: the industry puts the "
-             "most effort where the odds are among the worst.",
+             "Put all the stages together and the odds differ by disease all the way through. <bookmark mark='a'/> Drugs "
+             "for blood disorders were approved about a quarter of the time, counting from Phase one, and drugs for rare "
+             "diseases about one time in six. <bookmark mark='b'/> Drugs for chronic, common diseases succeeded only "
+             "about one time in seventeen, and cancer drugs one in nineteen. Yet cancer was also the biggest group in "
+             f"the study, {O['onc_n']:,} of the drugs entering Phase one: the industry puts the most effort where the "
+             "odds are among the worst. Poor odds and great effort only make sense if the prize is great, and in "
+             "chapter seven we will see how great a cancer prize can be.",
              base=[rows.axis, head("Likelihood of approval from Phase I, 2011-2020"), src],
              steps=[VGroup(rows[0], rows[1], rows[2]), VGroup(rows[3], rows[4])])

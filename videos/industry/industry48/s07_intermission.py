@@ -40,8 +40,9 @@ class Intermission(VoiceoverScene):
         src = source("Federal Reserve, consumer credit (G.19), via FRED", size=12)
         beat(self,
              f"<bookmark mark='a'/> The interest on it has rarely been low: about {d[min(d)]:.0f} per cent in the mid-nineteen-"
-             f"nineties, under twelve per cent at its lowest, and {d[last]:.1f} per cent in the latest count. By this series' "
-             "reading, for many banks that issue cards this interest matters as much as interchange, or more.",
+             f"nineties, under twelve per cent at its lowest, and {d[last]:.1f} per cent in the latest count. For a bank that "
+             "issues cards, this interest is a second income beside interchange: at American Express, as chapter four showed, "
+             "net interest was almost half as large as everything the merchants paid.",
              base=[ch.frame, src], steps=[VGroup(L["interest rate on credit card plans"], Lb["interest rate on credit card plans"])])
 
     def delinquency(self):
@@ -97,7 +98,7 @@ class Intermission(VoiceoverScene):
         m = marker(ch.ax, y21, d[y21], f"{d[y21]:.1f}% in 2021", STOCK, side=UP)
         beat(self,
              f"<bookmark mark='a'/> Even against the size of the economy, cash grew: from {d[min(d)]:.1f} per cent of a year's GDP "
-             f"in 1980 <bookmark mark='b'/> to {d[y21]:.1f} per cent in 2021, before slipping to {d[last]:.1f}. By this series' "
-             "reading, people pay with cash less and less, but hold it more: much of it in large notes, some of it abroad, as a "
-             "store of value rather than a way to pay.",
+             f"in 1980 <bookmark mark='b'/> to {d[y21]:.1f} per cent in 2021, before slipping to {d[last]:.1f}. Paying is only "
+             "one use of money; keeping it is another. The Federal Reserve's count says how much cash exists, not who holds it "
+             "or why, but it shows plainly that cards have not made it disappear.",
              base=[ch.frame, tag], steps=[VGroup(L["currency over GDP"], Lb["currency over GDP"]), m])

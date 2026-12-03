@@ -21,10 +21,11 @@ class Run(VoiceoverScene):
         beat(self,
              "Now scale it up to a whole company. <bookmark mark='a'/> With the industry's odds, to get one drug "
              f"approved a company needs about {Pp['Phase I']:.0f} candidates entering Phase one, "
-             f"<bookmark mark='b'/> about {Pp['Phase II']:.0f} entering Phase two, <bookmark mark='c'/> about "
-             f"{Pp['Phase III']:.0f} entering Phase three, <bookmark mark='d'/> and one submission. "
-             "<bookmark mark='e'/> A company that wants two new drugs a year must keep twenty-five new candidates "
-             "entering the clinic every year, and must decide, at every stage, which ones to stop.",
+             "<bookmark mark='b'/> about half as many entering Phase two, <bookmark mark='c'/> about two entering "
+             "Phase three, <bookmark mark='d'/> and one submission. <bookmark mark='e'/> A company that wants two "
+             "new drugs a year must keep twenty-five new candidates entering the clinic every year, and must decide, at "
+             "every stage, which ones to stop. Most of a research director's job is saying no, and the earlier the "
+             "no, the cheaper it is.",
              base=[hd, tag], steps=list(bars_))
 
     def tree(self):
@@ -51,14 +52,20 @@ class Run(VoiceoverScene):
         vs = tx(f"worth going on: -${-U['small']:,.0f}m", 18, BAD, bold=True).next_to(small, RIGHT, buff=0.5)
         tag = estimate_tag("the Works: BIO's success rates, illustrative costs and markets, 10.5% cost of capital", size=12)
         beat(self,
-             "Your candidate drug has passed Phase II: it seems to work in a few hundred patients. The trial also told "
-             "you something about the market. <bookmark mark='a'/> There is a thirty per cent chance it is a big one, "
-             "three billion dollars of sales a year at its peak, <bookmark mark='b'/> and a seventy per cent chance it is a "
-             "small one, a hundred and fifty million. <bookmark mark='c'/> Phase III, the large trial that proves the drug "
-             f"to the regulator, costs {U['p3']:.0f} million dollars and succeeds about {100 * U['q3']:.0f} per cent of "
-             "the time. <bookmark mark='d'/> If the market is big, going on is worth about "
+             "This decision comes from the Works, the model companies built in code for these films; its drug maker takes "
+             "its odds from the industry's published success rates. Your candidate drug has passed Phase two: in a few hundred patients, "
+             "it seems to work. The results also show which patients it helps, and so how big its market will be. Before "
+             "they came in, the odds were these. "
+             "<bookmark mark='a'/> There is a thirty per cent chance the market is a big one, three billion dollars of "
+             "sales a year at its peak, <bookmark mark='b'/> and a seventy per cent chance it is a small one, a hundred "
+             "and fifty million. <bookmark mark='c'/> Phase three, the large trial that proves the drug to the "
+             f"regulator, costs {U['p3']:.0f} million dollars and succeeds a little more than half the time; nine "
+             "in ten of the drugs that pass it are then approved. So, your plan, made before the results are in. Do you "
+             "commit to running Phase three, whatever the market turns out to be? Or do you keep the right to stop if "
+             "the market proves small? "
+             "Pause here, and decide. <bookmark mark='d'/> If the market is big, going on is worth about "
              f"{U['big'] / 1e3:.1f} billion dollars today. <bookmark mark='e'/> If it is small, going on loses "
-             f"{-U['small']:.0f} million.",
+             f"{-U['small']:.0f} million: the trial costs more than the small market can repay.",
              base=[root, tag, odds], steps=[[a1, big], [a2, small], p3, vb, vs])
 
     def answer(self):
@@ -69,10 +76,13 @@ class Run(VoiceoverScene):
         note = tx("Each stage of a drug's development buys information, and the right to stop.", 19, WHITE, bold=True).move_to([0, -1.6, 0])
         tag = estimate_tag("the Works' Phase III decision", size=12)
         beat(self,
-             "So what is the candidate worth before you know? <bookmark mark='a'/> If you promise to run Phase III "
-             f"whatever the market, about {U['commit'] / 1e3:.2f} billion dollars. <bookmark mark='b'/> If you keep the "
-             f"right to stop when the market turns out small, {U['flexible'] / 1e3:.2f} billion. <bookmark mark='c'/> The "
-             f"difference, {U['option']:.0f} million dollars, is the value of the option to stop. <bookmark mark='d'/> "
-             "That is how drug companies think about their pipelines: every stage is a payment for information, and the "
-             "best decision a company makes is often to kill a drug early, before the expensive trial.",
+             "So what is the candidate worth before the results are in? <bookmark mark='a'/> If "
+             f"you promise to run Phase three whatever happens, about {U['commit'] / 1e3:.2f} billion dollars. "
+             "<bookmark mark='b'/> If you keep the right to stop when the market turns out small, "
+             f"{U['flexible'] / 1e3:.2f} billion. <bookmark mark='c'/> The difference, {U['option']:.0f} million "
+             "dollars, is what the freedom to stop is worth: in seven cases out of ten it spares you a trial that "
+             "would lose money. If you chose to keep that freedom, you chose the better plan; if you committed, you "
+             "gave it away for nothing. <bookmark mark='d'/> That is how drug companies think about their pipelines: "
+             "every stage is a payment for information, and the best decision a company makes is often to kill a drug "
+             "early, before the expensive trial.",
              base=[tag], steps=[c[0], c[1], c[2], note])

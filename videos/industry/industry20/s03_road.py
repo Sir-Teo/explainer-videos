@@ -35,14 +35,18 @@ class Road(VoiceoverScene):
         tot = tx(f"{O['years']:.1f} years on average from the first human test to approval", 18, WHITE, bold=True).next_to(blocks, UP, buff=0.35).shift(RIGHT * 1.5)
         src = source("BIO, Informa and QLS, Clinical Development Success Rates 2011-2020 (2021): average phase durations", size=12)
         beat(self,
-             "A medicine starts as a molecule that does something useful to a target in the body, found in a laboratory "
-             "and tested in cells and animals. Then come the human trials. <bookmark mark='a'/> Phase one gives the drug to "
-             f"a small group to see if it is safe: on average {phases[0][1]:.1f} years. <bookmark mark='b'/> Phase two "
-             f"tries it in patients to see if it works at all: {phases[1][1]:.1f} years. <bookmark mark='c'/> Phase three, "
-             "the longest and most expensive, tests it in large trials, against the best existing treatment or a placebo: "
-             f"{phases[2][1]:.1f} years. <bookmark mark='d'/> Then the regulator, America's Food and Drug Administration, "
-             f"reviews the evidence: {phases[3][1]:.1f} years. <bookmark mark='e'/> From the first person to approval: "
-             f"{O['years']:.1f} years on average, for the drugs that make it.",
+             "A medicine starts as a molecule that does something useful to a target in the body, a protein that drives a "
+             "disease, say, which the molecule blocks or switches on. It is found in a laboratory and tested in cells "
+             "and animals. Then come the human trials. <bookmark mark='a'/> Phase one gives the drug to a small group "
+             "of people to see whether it is safe, and what dose the body will tolerate. <bookmark mark='b'/> Phase "
+             "two tries it in patients who have the disease, to see whether it works at all; on average it takes the "
+             f"longest, {phases[1][1]:.1f} years. <bookmark mark='c'/> Phase three, the most expensive, tests it in "
+             "large trials, against the best existing treatment or against a placebo, a dummy treatment that lets the "
+             "trial separate the drug's effect from hope and chance. <bookmark mark='d'/> Then the regulator, "
+             "America's Food and Drug Administration, the FDA, reads the evidence, usually in a little over a year. "
+             f"<bookmark mark='e'/> From the first person to approval: {O['years']:.1f} years on average, for the "
+             "drugs that make it. A child born when its first volunteer took the pill would be in school by the time "
+             "a doctor could prescribe it.",
              base=[pre, src], steps=[[blocks[0], who[0]], [blocks[1], who[1]], [blocks[2], who[2]], [blocks[3], who[3]], tot])
 
     def funnel(self):
@@ -59,7 +63,7 @@ class Road(VoiceoverScene):
         src = source("BIO, Informa and QLS, Clinical Development Success Rates 2011-2020: phase transition success rates", size=12)
         beat(self,
              "Now follow a hundred candidate drugs into the clinic. <bookmark mark='a'/> A hundred begin Phase one. "
-             f"<bookmark mark='b'/> About {100 * reach[1]:.0f} pass into Phase two. <bookmark mark='c'/> Only about "
+             "<bookmark mark='b'/> About half pass into Phase two. <bookmark mark='c'/> Only about "
              f"{100 * reach[2]:.0f} survive Phase two, where most drugs are shown not to work well enough. "
              f"<bookmark mark='d'/> About {100 * reach[3]:.0f} finish Phase three and are submitted to the regulator, "
              f"<bookmark mark='e'/> and about {100 * reach[4]:.0f} are approved. Ninety-two of every hundred drugs tested "

@@ -39,10 +39,11 @@ dealers, the lottery, testing and inspection), and the choice: about 3.1 million
   margin; the jobs, from 31,090 funeral attendants (median $35,680) to 2,970 crematory operators;
 - the model company: a funeral home of 234 funerals, 64.4% cremations, $9.0k a burial and $3.8k a cremation, six staff
   and $330k of building and vehicles: $1.32m of revenue, 25% kept before head office; laid beside SCI and Carriage; 71% of
-  its costs fixed and a break-even at 159 funerals; what it leaves out (preneed, cemeteries, insurers' commissions,
-  clusters);
+  its costs fixed and a break-even at 159 funerals; Run it: guess how much profit goes if cremations rise to 75% and
+  85% (about 30% and 60%); what it leaves out (preneed, cemeteries, insurers' commissions, clusters);
 - an intermission: funeral prices since 1987 (3.7% a year against 2.8% for all items) and the Funeral Rule's general
-  price list, item by item, by telephone on request;
+  price list, item by item, by telephone on request; one candidate explanation of the gap, Baumol's cost disease,
+  named and left untested for want of public cost data;
 - structure, returns and the Map: 10,725 firms owning 15,375 funeral homes, 46% of them with fewer than five staff; nine
   firms of 500 or more employees with 14% of homes and 21% of receipts; SCI handling about 11% of deaths; 14 large
   cemetery firms with 39% of cemeteries' receipts; SCI's return on capital, a ten-year median of 11% (15% in 2021); its
@@ -58,11 +59,15 @@ dealers, the lottery, testing and inspection), and the choice: about 3.1 million
   receipts ($23.7bn); the fifteen items of the coverage checklist, each in a chapter; how death care reads against the
   rest;
 - Called it?: the Census Bureau's 2017 projection of deaths, about 4% low before the pandemic, 19% low in 2021 and 7% low
-  in 2024; the 2023 projection 5.7% low for 2024; this series' three calls: deaths above 3.1 million in the year to June
+  in 2024; the 2023 projection 5.7% low for 2024; our three calls: deaths above 3.1 million in the year to June
   2027 (60%), SCI's cremation rate above 64.6% in 2026 (75%), no amended Funeral Rule as a final rule in 2027 (85%); what
   this report cannot know;
 - the outro: death care in five lines and five numbers; the series in four (64 parts, the Register's rows, the Filing
-  Room's extracts, this series' own calls); the template; the end.
+  Room's extracts, our own calls); the template; the end: the next blank page is the viewer's.
+
+Structure and the Map, the state and the risks, what is changing, and Called it? rest on the latest filings, counts and
+notices: they are the part's dated chapters (`DATED` in `manifest.py`), re-rendered at each yearly refresh; the rest is
+durable.
 
 ## Build it
 
@@ -107,7 +112,7 @@ CPI for funeral expenses to 2022's prices, by the year's deaths. Structure is th
 enterprise employment size; SCI's share of deaths divides its comparable funerals of 2025 by the deaths of the year to
 June 2024. SCI's margins, capital intensity and return on capital (operating income after a 25% tax, over debt plus
 equity) come from its company facts. The model funeral home (`Home`) takes SCI's funerals per location and cremation rate,
-and this series' prices, merchandise share, staff, wage and fixed costs (`wk64.*`); `home` returns its year, `mix` what a
+and our prices, merchandise share, staff, wage and fixed costs (`wk64.*`); `home` returns its year, `mix` what a
 point of cremation share does to revenue per funeral and `volume_needed` the funerals that offset it. The race to 2040
 grows deaths from the 2024 estimate to the 2023 projection for 2040 and takes away the mix effect of a cremation share
 rising 0.5 points a year. The Board is a `Report` with ten rows and the fifteen checklist items, each mapped to the

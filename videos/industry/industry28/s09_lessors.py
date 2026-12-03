@@ -25,8 +25,8 @@ class Lessors(VoiceoverScene):
         beat(self,
              "Compare what the owners and the users of the same aircraft keep. <bookmark mark='a'/> AerCap, an aircraft "
              f"lessor, kept a median of {100 * L['aer']:.0f} cents of each dollar of "
-             f"revenue as profit from 2021 to 2025; Air Lease, {100 * L['al']:.0f}. <bookmark mark='b'/> The airlines that fly "
-             f"them: Delta {100 * L['dal']:.0f}, United {100 * L['ual']:.0f}, Southwest {100 * L['luv']:.0f}.",
+             "revenue as profit from 2021 to 2025, and Air Lease about a fifth. <bookmark mark='b'/> The airlines that fly "
+             f"them kept a few cents: Delta {100 * L['dal']:.0f}, the best of them, and Southwest under two.",
              base=[rows.axis, lab, planes, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:])])
 
     def scale(self):
@@ -54,7 +54,8 @@ class Lessors(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' reading; Part 18 covers the aircraft makers", size=12)
         beat(self,
-             "In this series' reading, <bookmark mark='a'/> an aircraft keeps its value for decades and can be flown by any "
+             "Why should the owner do better than the user? <bookmark mark='a'/> An aircraft keeps its value for decades "
+             "and can be flown by any "
              "airline anywhere, so the owner can always find another tenant. <bookmark mark='b'/> The lessor takes a fixed "
              "rent; the airline takes the fares, the fuel and the crews, all the risks of this film. <bookmark mark='c'/> And "
              "the aircraft makers of Part 18 have delivered fewer planes than airlines wanted, which makes every plane already "

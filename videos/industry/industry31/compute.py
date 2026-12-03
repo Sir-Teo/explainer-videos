@@ -141,14 +141,24 @@ def results() -> dict:
     R["online"] = dict(amzn={y: sec["AMZN"][y]["revenue"] for y in range(2015, last["AMZN"] + 1)},
                        wmt={y: sec["WMT"][y]["revenue"] for y in range(2015, last["WMT"] + 1)}, ocado=get("kr31.ocado"))
 
-    # landscape
+    # landscape: the SEC's filers (all report in dollars; five-year median margins) and, as rings, four grocers from
+    # outside the SEC's system, revenue at the Fed's 2025 average rates and a single year's margin
     comp = []
     for tk, (nm, grp) in NAMES.items():
         ys = sorted(sec[tk])
         y = ys[-1]
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in ys if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"], margin=float(np.median(mm)), fy=y, tk=tk))
-    R["landscape"] = dict(companies=comp)
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"], margin=float(np.median(mm)), fy=y, tk=tk, report=False,
+                         region="Latin America" if tk == "PSMT" else "North America"))
+    for key, nm, grp, region, rate in (("ad31", "Ahold Delhaize", "grocer", "Europe", get("fx.eur25")),
+                                       ("aeon31", "Aeon", "mass", "Japan", 1 / get("fx.jpy25")),
+                                       ("sunart31", "Sun Art", "mass", "China", 1 / get("fx.cny25")),
+                                       ("dmart31", "DMart", "grocer", "India", 1 / get("fx.inr25"))):
+        comp.append(dict(name=nm, group=grp, rev=get(f"{key}.rev") * rate, margin=get(f"{key}.net") / get(f"{key}.rev"), fy=2025,
+                         tk=key, report=True, region=region))
+    R["landscape"] = dict(companies=comp, ad_us=get("ad31.us") / get("ad31.rev"),
+                          sunart=(get("sunart31.rev22"), get("sunart31.rev")),
+                          aeon_fs=1 - get("aeon31.assets_xfs") / get("aeon31.assets"))
 
     R["called"] = dict(line=87.0, prob=0.55, members=R["club"]["members"])
     return R
@@ -174,7 +184,8 @@ def main():
           {y: round(T["cpi_a"][y] / T["cpi_a"][2019], 3) for y in (2022, 2025)})
     print("ecom last", max(T["ecom"]), T["ecom"][max(T["ecom"])], "jobs last", T["jobs"][max(T["jobs"])])
     print("online", {y: (round(R["online"]["amzn"][y]), round(R["online"]["wmt"].get(y, 0))) for y in range(2019, 2026)})
-    print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
+    print("landscape ($bn)", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"], c["region"])
+                                     for c in R["landscape"]["companies"]], key=lambda t: -t[1]), round(R["landscape"]["ad_us"], 3))
 
 
 if __name__ == "__main__":

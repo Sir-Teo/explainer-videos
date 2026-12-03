@@ -6,7 +6,8 @@ Items:
     hook        orbital launch in 2025: organizations attempting, SpaceX's share of attempts and of payload mass
     run         Run it: twenty entrants in the Works' new industry, and the five still producing fifty years on
     cycle       the Works' industry: producers, entry, exit and price by year; survival by entry year (many runs)
-    young       American firms: survival of each year's new firms to age five; death rates by age (Census BDS)
+    young       American firms: survival of each year's new firms to age five; death rates by age (Census BDS); EU27
+                survival to ages one to three (Eurostat)
     adoption    launch cost per kilogram by vehicle; orbital payload mass by year
     money       the newborns' accounts: revenue against operating losses and equity raised
     space       launches by year, SpaceX's shares, the organizations attempting orbit, and the new launch companies
@@ -163,7 +164,8 @@ def results() -> dict:
     death_old = 100 * sum(deaths[yr][k] for k in old) / sum(bds[yr][k] for k in old) if old else None
     R["young"] = dict(death=death, death_old=death_old, old_label="aged 21 and over" if old else "",
                       surv5=surv5, mean5=float(np.mean(list(surv5.values()))), last_year=yr, births=bds[yr][age[0]],
-                      path=path, path_year=yr - 5, births_path=bds[yr - 5][age[0]])
+                      path=path, path_year=yr - 5, births_path=bds[yr - 5][age[0]],
+                      eu={k: get(f"eu59.srv.{k}") for k in (1, 2, 3)}, eu14={k: get(f"eu59.srv14.{k}") for k in (1, 2, 3)})
 
     # launch cost
     lc = {r["vehicle"]: (int(r["year"]), float(r["cost_per_kg"]), r["launch_class"]) for r in read("owid_launch_cost")}

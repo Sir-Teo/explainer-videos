@@ -26,7 +26,10 @@ class Sweep(VoiceoverScene):
              "<bookmark mark='b'/> Service Corporation International, SCI, the largest, ran nearly fifteen hundred "
              "funeral homes and five hundred cemeteries at the end of 2025. <bookmark mark='c'/> Carriage Services ran about "
              "a tenth as many homes. <bookmark mark='d'/> And Matthews International makes caskets, urns, memorials and "
-             "cremation equipment. Everyone else, thousands of firms, files nothing public.",
+             "cremation equipment. Everyone else, thousands of firms, files nothing public. In each annual report, read "
+             "three parts first: the description of the business, which says what is sold and how; the note on segments, "
+             "which splits the revenue and the profit; and the risk factors, which list what the managers fear, in their "
+             "lawyers' words.",
              base=[src, icon], steps=[VGroup(), rows[0], rows[1], rows[2]])
 
     def official(self):

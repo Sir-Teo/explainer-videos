@@ -156,13 +156,14 @@ class Markets(VoiceoverScene):
         inc, minc = t1 - t0, m1 - m0
         verdict = VGroup(tx(f"forecast increase: ${inc:.0f}bn", 18, WHITE, bold=True),
                          tx(f"of which memory: ${minc:.0f}bn, {100 * minc / inc:.0f}%", 20, "#F2A65A", bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to([3.6, -2.6, 0])
+        assert m0 / t0 < 1 / 3 and 1.8 < t1 / t0 < 2.0  # "less than a third", "almost twice as much"
         head = tx("Where 2026's growth comes from", 22, WHITE, bold=True).to_edge(UP, buff=0.35)
         src = source("WSTS, Spring 2026 forecast (May 2026): 2025 sales and the 2026 forecast, total and memory", size=13)
         with self.voiceover(
             "One more split, and it explains this year. <bookmark mark='a'/> In 2025 the world bought about "
-            f"${t0:.0f} billion of chips, ${m0:.0f} billion of it memory. <bookmark mark='b'/> For 2026, WSTS's forecast of "
-            f"May was about ${t1:,.0f} billion, with memory at ${m1:.0f} billion. <bookmark mark='c'/> Of the forecast "
-            f"increase of ${inc:.0f} billion, about ${minc:.0f} billion, {100 * minc / inc:.0f} per cent, is memory. The "
+            f"${t0:.0f} billion of chips, and less than a third of it was memory. <bookmark mark='b'/> For 2026, WSTS's "
+            f"forecast of May was almost twice as much, with memory at ${m1:.0f} billion. <bookmark mark='c'/> Of the "
+            f"forecast increase, about {100 * minc / inc:.0f} per cent is memory. The "
             "boom of 2026 is, more than anything, a boom in the price of memory, the most cyclical chip of all."
         ) as vo:
             self.play(FadeIn(head), FadeIn(src), FadeIn(ghost(s25, s26, opacity=0.2)))

@@ -17,7 +17,8 @@ It opens with Meta read as two businesses: in 2025 its apps (Facebook, Instagram
 operating income and Reality Labs, the headsets and glasses, lost $19.2bn on $2.2bn of sales; over 2020-2025 the apps
 earned $391bn and Reality Labs lost $83.6bn. From there it covers:
 
-- Run it: one pool of cash. Five of the series' businesses (soap brands with $4bn of cash and $0.2bn of good projects, a
+- Run it: one pool of cash. The viewer, running the head office, ranks four rules for the cash (stand alone, pick
+  winners, spend it all, share by size) before any result is shown. Five of the series' businesses (soap brands with $4bn of cash and $0.2bn of good projects, a
   cloud business with $1bn of cash and $5.3bn of projects, a steel mill, a drug laboratory, hotels) over ten years. Standing
   alone, with outside money at 13%, they create $39.1bn; a head office that picks winners $50.5bn; one that spends all the
   cash $45.5bn; one that shares it by size $0.1bn, the soap brands and the steel mill destroying $21bn and $13bn;
@@ -54,6 +55,14 @@ earned $391bn and Reality Labs lost $83.6bn. From there it covers:
 - Called it?: GE's November 2021 plan (healthcare in early 2023, energy in early 2024: done 3 January 2023 and 2 April 2024)
   and Honeywell's February 2025 plan ('the second half of 2026': done 29 June 2026), right both times. This series' call:
   Meta's Reality Labs will lose less in 2027 than in 2026, at 60%.
+- the close sets up Part 59 on a launch pad: dozens of organizations trying for orbit in 2025, one company making about half
+  of the attempts.
+
+`DATED` in `manifest.py` (chapters re-rendered at a yearly refresh): the technology giants, the intermission, bundling and
+self-preferencing, capital allocation, spin-offs and break-ups, and Called it?. The part has no landscape chapter; its
+examples already span America (Meta, Alphabet, Amazon, Microsoft, Berkshire, GE, Honeywell, Danaher), China (Alibaba),
+Japan (Sony, the keiretsu), Korea (Samsung, the chaebol), India (the business houses), Europe (Holcim, the European
+Commission's cases) and state groups (Temasek).
 
 ## Build it
 
@@ -74,7 +83,7 @@ flows (`sec_giants.csv`, SEC company facts).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | One company, two businesses | Meta's two segments; six years summed; the multidivisional shape; giants in many industries; the questions; the title |
-| 1 | Run it: one pool of cash | Five businesses; the mismatch; standing alone; picking winners; four rules; where sharing loses; the lesson |
+| 1 | Run it: one pool of cash | Five businesses; the mismatch; the viewer's choice of rule; standing alone; picking winners; four rules; where sharing loses; the lesson |
 | 2 | The head office as a capital market | Sloan's GM; four waves; Stein's argument; outside money's price; the head office's knowledge; Amazon's segments and capital; the lesson |
 | 3 | The conglomerate discount | The method; Lang and Stulz; Campa and Kedia; a simulation; selection alone; the lesson |
 | 4 | When it works | Berkshire's structure; its segments; who funds whom; the float; Danaher's system; its spin-offs; the lesson |
@@ -85,7 +94,7 @@ flows (`sec_giants.csv`, SEC company facts).
 | 8 | Capital allocation | Four uses; seven giants; reinvest or pay out; Apple's buybacks; Berkshire's; the lesson |
 | 9 | Spin-offs and break-ups | GE's four businesses; eleven spin-offs; Honeywell's segments; why; how a spin-off works; the lesson |
 | 10 | Called it? | GE's plan; its dates; Honeywell's plan and date; the verdict; this series' call; what to watch |
-| — | The giants | The answer; five numbers; Part 59 |
+| — | The giants | The answer; five numbers; Part 59's launch pad |
 
 ## What is computed, and from what
 

@@ -28,7 +28,7 @@ class Live(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([3.8, 0.1, 0])
         src = source("Live Nation Entertainment, Form 10-K for 2025", size=12)
         beat(self,
-             "One company dominates live music. <bookmark mark='a'/> Live Nation promoted concerts for "
+             "One company stands at the centre of live music. <bookmark mark='a'/> Live Nation promoted concerts for "
              f"{L['fans']} million fans last year. <bookmark mark='b'/> Its Ticketmaster sold {L['tickets']} million tickets on "
              f"which it was paid a fee. <bookmark mark='c'/> And it owns, runs or books {L['venues']} venues. The promoter, the "
              "ticket seller and the hall are often the same company.",
@@ -41,10 +41,10 @@ class Live(VoiceoverScene):
         hd = tx("Live Nation's revenue by segment, 2025", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Live Nation Entertainment, Form 10-K for 2025", size=12)
         beat(self,
-             f"Split its revenue. <bookmark mark='a'/> Concerts bring in {S['Concerts'][0]:.1f} billion dollars, most of what "
-             f"fans pay for tickets to its shows. <bookmark mark='b'/> Ticketing, {S['Ticketing'][0]:.1f} billion: the fees, not "
-             f"the tickets' face value. <bookmark mark='c'/> And sponsorship and advertising, {S['Sponsorship & Advertising'][0]:.1f} "
-             "billion: the brands on the festival stage.",
+             f"Split its revenue. <bookmark mark='a'/> Concerts bring in {S['Concerts'][0]:.0f} billion dollars, most of what "
+             "fans pay for tickets to its shows. <bookmark mark='b'/> Ticketing brings in far less, because it counts only the "
+             "fees, not the tickets' face value. <bookmark mark='c'/> And sponsorship and advertising, the brands on the festival "
+             "stage, less again.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def margins(self):
@@ -134,7 +134,8 @@ class Live(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the concert is the part of music that cannot be copied, and the money has moved there. "
+             "Live, in three lines. <bookmark mark='a'/> The concert is the part of music that cannot be copied, and the money "
+             "has moved there. "
              "<bookmark mark='b'/> Promoting brings the volume; the tickets and the sponsors bring the profit. "
              "<bookmark mark='c'/> And one company owns many of the doors, which the courts are now deciding about.",
              base=[head("Live"), tag], steps=list(g))

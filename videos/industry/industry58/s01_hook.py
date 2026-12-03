@@ -22,9 +22,8 @@ class Hook(VoiceoverScene):
         m = marker(ch.ax, 2025, H["rl25"], bn(H["rl25"], 1), LOSS, side=DOWN)
         src = source("Meta Platforms, Forms 10-K for 2022 and 2025 (segment information, inline XBRL)", size=12)
         beat(self,
-             "Open Instagram or WhatsApp and you are inside one of the most profitable businesses ever built. Put on a Meta "
-             "headset and you are inside one of the most expensive bets. <bookmark mark='a'/> Here is one company, read "
-             "as two. Meta's apps, Facebook, Instagram, WhatsApp and Messenger, "
+             "Open Instagram or WhatsApp and you are inside a business that makes a fortune. Put on a Meta headset and you "
+             "are inside a bet that loses one. <bookmark mark='a'/> One company, read as two. Meta's apps, Facebook, Instagram, WhatsApp and Messenger, "
              f"earned {H['foa25']:.0f} billion dollars of operating income in 2025. <bookmark mark='b'/> In the same year its "
              f"other business, Reality Labs, the headsets and glasses, lost {-H['rl25']:.1f} billion, <bookmark mark='c'/> on "
              f"sales of only {H['rl_rev25']:.1f} billion.",

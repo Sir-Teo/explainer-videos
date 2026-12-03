@@ -21,13 +21,12 @@ class Price(VoiceoverScene):
         ms = [marker(ax, x, 0.5, lab, col, side=side, size=13) for x, lab, col, side in evs]
         src = source("Centers for Medicare & Medicaid Services: key milestones for the first cycle of negotiations", size=12)
         beat(self,
-             "The first negotiation ran for six months. <bookmark mark='a'/> Medicare sent its first offers on 1 "
+             "The first negotiation ran for six months. <bookmark mark='a'/> Medicare sent its first offers in "
              "February 2024, <bookmark mark='b'/> the companies answered with counteroffers within a month, "
              "<bookmark mark='c'/> and after three meetings for each drug, Medicare sent final offers in July for the "
-             "five where no price had yet been agreed. "
-             "<bookmark mark='d'/> By 1 August 2024 all ten prices were agreed, <bookmark mark='e'/> and they came into "
-             "force on 1 January 2026, a year and a half later. A new buyer had learned to bargain, and the sellers now plan "
-             "for it.",
+             "five where no price had yet been agreed. <bookmark mark='d'/> By the start of August all ten prices were "
+             "agreed, <bookmark mark='e'/> and they came into force a year and a half later. A new buyer had learned "
+             "to bargain, and the sellers now plan for it.",
              base=[pa, src], steps=ms)
 
     def who(self):
@@ -49,7 +48,7 @@ class Price(VoiceoverScene):
              "In America a medicine passes through several hands. <bookmark mark='a'/> The maker sells it to a "
              "wholesaler, <bookmark mark='b'/> who sells it to a pharmacy, <bookmark mark='c'/> which dispenses it to a "
              "patient whose insurer pays most of the bill, <bookmark mark='d'/> through a company that manages its drug "
-             "benefits. <bookmark mark='e'/> Makers pay discounts, called rebates, back to insurers, often in return for "
+             "benefits, a pharmacy benefit manager, which draws up the list of drugs the plan will cover. <bookmark mark='e'/> Makers pay discounts, called rebates, back to insurers, often in return for "
              "a good place on the insurer's list of covered drugs. <bookmark mark='f'/> So there are two prices: the list price, which makes the headlines, and "
              "the net price the maker keeps. For a protected drug with no rival, there is little to discount.",
              base=[g[0], src], steps=[[arrows[0], g[1]], [arrows[1], g[2]], [arrows[2], g[3]], [arrows[3], g[4]], [rb, rbl], lst])
@@ -67,9 +66,9 @@ class Price(VoiceoverScene):
              "For most of its history Medicare, America's insurer for the elderly, was not allowed to negotiate the prices "
              "of the drugs it covers. In 2022 Congress changed that for a few high-spending drugs without generic or "
              "biosimilar competition. <bookmark mark='a'/> The first round covered ten drugs, "
-             f"<bookmark mark='b'/> used by {M['users']:.1f} million people in 2023. <bookmark mark='c'/> Had the "
-             f"negotiated prices applied that year, Medicare says, it would have spent {M['saving']:.0f} billion dollars "
-             f"less, {M['pct']} per cent of its net spending on them. <bookmark mark='d'/> The prices took effect on 1 "
-             "January 2026. Drug companies now plan for a negotiated Medicare price on their biggest sellers, years "
-             "before their patents end.",
+             f"<bookmark mark='b'/> used by {M['users']:.1f} million people. <bookmark mark='c'/> Had the "
+             "negotiated prices applied in 2023, Medicare says, it would have spent about a fifth less on those ten "
+             "drugs. <bookmark mark='d'/> The prices took effect at the start of 2026. Drug companies now plan for a "
+             "negotiated Medicare price on their biggest sellers, years before their patents end: a second cliff, set "
+             "by a buyer rather than by a copier.",
              base=[src], steps=[c[0], c[1], c[2], when])

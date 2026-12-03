@@ -46,11 +46,12 @@ class Licence(VoiceoverScene):
         src = source("Adobe, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "Now the real one. <bookmark mark='a'/> Adobe, the maker of Photoshop, sold its programs as licences for "
-             "decades. Its revenue grew to "
+             "decades, in boxes and then as downloads. Its revenue grew to "
              f"{rev[2012]:.1f} billion dollars in 2012. <bookmark mark='b'/> Then it moved them to a subscription, Creative "
-             f"Cloud. In 2013 revenue fell to {rev[2013]:.1f} billion and operating income from {op[2012]:.1f} billion to "
-             f"{op[2013]:.1f}. Then the curve turned: revenue {rev[2019]:.0f} billion in 2019 and {rev[2025]:.0f} billion in "
-             f"2025, with operating income of {op[2025]:.1f} billion.",
+             "Cloud. In 2013 revenue fell, and operating income fell by about two-thirds: exactly the dip the Works "
+             "predicted. Then the curve turned. By 2025 revenue was more than five times its 2012 level, and operating "
+             f"income was {op[2025]:.1f} billion dollars. Investors who held on through the dip were paid for their "
+             "patience.",
              base=[ch.frame, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values()), mk])
 
     def year2013(self):
@@ -63,11 +64,11 @@ class Licence(VoiceoverScene):
         src = source("Adobe Systems, Form 10-K for fiscal 2013", size=12)
         beat(self,
              "Inside the dip, the numbers that mattered were moving the other way. <bookmark mark='a'/> In 2011, "
-             f"81 per cent of Adobe's revenue came from selling licences; by 2013, {L['prod13']} per cent. "
-             f"<bookmark mark='b'/> Paid Creative Cloud subscriptions went from 0.3 million to {L['cc13']:.1f} million in a "
-             f"year, <bookmark mark='c'/> and the recurring revenue they brought from 155 million dollars to {L['arr13']:.0f} "
-             "million. <bookmark mark='d'/> Adobe told its shareholders what it was doing: trading a sale today for revenue "
-             "recognized over the life of the subscription.",
+             "four-fifths of Adobe's revenue came from selling licences; by 2013, only three-fifths. "
+             "<bookmark mark='b'/> Paid Creative Cloud subscriptions more than quadrupled in a year, "
+             "<bookmark mark='c'/> and the recurring revenue they brought roughly quintupled. <bookmark mark='d'/> Adobe "
+             "told its shareholders what it was doing: trading a sale today for revenue recognized over the life of the "
+             "subscription. A company that warns its owners of a fall, and then delivers it, is rarer than it should be.",
              base=[src], steps=list(c) + [q])
 
     def now(self):
@@ -83,6 +84,7 @@ class Licence(VoiceoverScene):
              f"<bookmark mark='a'/> Today {100 * parts[0][1]:.0f} per cent of Adobe's revenue is subscriptions. "
              "<bookmark mark='b'/> Why do it? The customer pays less to start, so more of them start. The seller swaps a lumpy "
              "sale that must be made again with each new version for a stream that arrives every year without a new sale, "
-             "and can raise the price at renewal. In this series' reading, that stream is worth far more than the boxes it "
-             "replaced, which is why almost the whole industry made the same switch.",
+             "and can raise the price at renewal. A stream that renews itself is worth more to an owner than a pile of "
+             "one-off sales of the same size, because it can be counted on; that is why almost the whole industry made the "
+             "same switch.",
              base=[hd, src], steps=[VGroup(bar[0], labs[0], bar[1], labs[1]), note])

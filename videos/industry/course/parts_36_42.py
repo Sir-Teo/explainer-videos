@@ -136,14 +136,15 @@ PARTS = [
               "to Netflix, completion at $31.02 a share, and Fox's purchase of Roku. The viewer green-lights ten titles from "
               "thirty pitches whose returns are lognormal: chosen at random the slate breaks even and loses money six years in "
               "ten; chosen by judgment it returns about 63% a year, yet half the titles still lose money and the biggest brings "
-              "in about 30% of the year's revenue. A film is sold window by window and amortized against forecast revenue; "
+              "in about 30% of the year's revenue; making only the five rated best returns 99% on the money spent but earns "
+              "$298m a year against $378m for ten. A film is sold window by window and amortized against forecast revenue; "
               "bundling sixty channels earns 60% more than selling them alone and reaches 81% of viewers; Charter's video "
               "revenue fell from $16.4bn to $13.7bn. Netflix's margin rose from 13% (2019) to 29.5% (2025) and 34.6% in the "
               "third quarter of 2026, after it enforced one household per account. Disney earns $39.6bn from its parks; AMC "
               "pays studios 48% of ticket revenue and keeps 80 cents of each food dollar; the box office is a quarter below "
               "2019. A subscriber at $15 is worth $600 at 2.5% monthly churn. Netflix forecast +2.5m members for the first "
               "quarter of 2022 and lost 0.2m; the series gives 50% that its 2027 revenue reaches $57bn.",
-        handoff="Part 40, video games, follows the entertainment people play rather than watch.",
+        handoff="Part 40, video games, asks who decides what runs on the console under the television, and who takes the 30%.",
         outside="Part 4's fixed costs, Part 5's moats, Part 36's subscriptions; lognormal returns and portfolios; Economics, "
                 "Built's bundling and large bundles; churn and lifetime value.",
         objectives={
@@ -217,18 +218,20 @@ PARTS = [
         question="When a song is played, who is paid, and how much?",
         story="The part opens on the record business's fall and return in the Census Bureau's counts ($10.5bn in 2002, $5.0bn in "
               "2013, $11.8bn in 2022) and on Spotify's 788 million monthly users and 306 million subscribers. The viewer shares "
-              "out a month of a million subscribers' money: under pro rata a play is worth 0.56 cents and a jazz trio whose fans "
+              "out a month of a million subscribers' money, choosing first between pro rata, user-centric and pro rata with a "
+              "cap on any one account: under pro rata a play is worth 0.56 cents and a jazz trio whose fans "
               "are a quarter of subscribers gets $0.59m; under user-centric $2.08m, and a loop farm with 0.2% of accounts falls "
-              "from $0.45m to $0.01m. Of $11, the service keeps about $3.52 (Spotify's 32% gross margin), songs get the Copyright "
+              "from $0.45m to $0.01m; the cap stops the farm ($0.06m) but leaves the jazz trio at $0.62m. Of $11, the service keeps about $3.52 (Spotify's 32% gross margin), songs get the Copyright "
               "Royalty Board's 15.3%, and the artist about $1.16. Warner Music earned $5.99bn from recordings and $1.46bn from "
               "songs; its artist and repertoire costs are 35% of revenue; a Works deal leaves the label $922k ahead while the "
               "artist still owes $136k. Spotify lost money in seven of ten years before earning EUR 2.2bn in 2025. A catalogue "
               "is worth 19.7 times a year's revenue at 5% and 8.8 at 11%. Live Nation keeps 3% of concert revenue, 37% of "
               "ticketing and 64% of sponsorship; the United States settled in March 2026 and a jury found for the other states "
               "in April. Book publishers' revenue has been flat for twenty years; Wiley earned $49m licensing to AI companies. "
+              "China's Tencent Music ($4.6bn of revenue) earns about as much in a typical year as Warner Music. "
               "Spotify met all nine of its 2026 forecasts of users, subscribers and revenue; the series gives 55% that its 2027 "
               "gross margin reaches 34.5%.",
-        handoff="Part 42, artificial intelligence, follows the industry that has started paying for the words and music it learns from.",
+        handoff="Part 42, artificial intelligence, asks who is paid when a machine reads the book, and who pays for the machine.",
         outside="Part 5's moats, Part 36's subscriptions and Part 39's slates; copyright and compulsory licences; present values "
                 "and discount rates; power laws; Economics, Built's superstars and two-sided platforms.",
         objectives={

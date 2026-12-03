@@ -64,10 +64,10 @@ class Fees(VoiceoverScene):
                      "calculation", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             f"<bookmark mark='a'/> Across all American banks, fees and other income were a bit under a third of revenue in "
-             f"{F['y0']}. <bookmark mark='b'/> The share climbed for two decades, as banks sold mutual funds, insurance, "
-             f"mortgages they did not keep and advice, and peaked in {F['share_peak_y']}. Since then it has drifted back to about "
-             f"{F['share_last']:.0f} per cent, because when interest rates rose, the spread grew faster than the fees.",
+             f"<bookmark mark='a'/> Across all American banks, fees and other income were a little over a quarter of revenue in "
+             f"{F['y0']}. <bookmark mark='b'/> The share climbed for two decades and peaked in {F['share_peak_y']}, at about "
+             f"{F['share_peak']:.0f} per cent. Since then it has drifted back to about {F['share_last']:.0f} per cent; the latest "
+             f"fall came when interest rates rose in 2022 and the spread grew faster than the fees.",
              base=[ch.frame, src], steps=[VGroup(L["fees and other income"], Lb["fees and other income"]), pk])
 
     def pipes(self):

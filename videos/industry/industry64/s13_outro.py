@@ -23,7 +23,7 @@ class Outro(VoiceoverScene):
         for x in g:
             fit(x)
         beat(self,
-             "So, how does death care work? <bookmark mark='a'/> Its demand can be counted years ahead, because it is "
+             "How, then, does death care work? <bookmark mark='a'/> Its demand can be counted years ahead, because it is "
              "deaths, and the population is ageing. <bookmark mark='b'/> Its product is splitting in two, burial and "
              "cremation, at very different prices. <bookmark mark='c'/> It is a local business with mostly fixed costs, so "
              "volume decides profit. <bookmark mark='d'/> One large consolidator earns steady returns, and thousands of "
@@ -38,18 +38,18 @@ class Outro(VoiceoverScene):
                          (f"{st['sci_share']:.0f}%", "of deaths, the largest firm", NEW)], y=-1.3, size=32, span=9.0)
         src = source("Census Bureau (SAS, estimates, SUSB); BLS CPI; SCI, Form 10-K for 2025", size=12)
         beat(self,
-             f"Five numbers to keep. <bookmark mark='a'/> {rv['total22']:.1f} billion dollars of revenue; "
-             f"<bookmark mark='b'/> {Dd['est'][2024] / 1e6:.1f} million deaths a year; <bookmark mark='c'/> "
-             f"{get('sci64.cremation'):.0f} per cent cremations at the largest operator; <bookmark mark='d'/> "
-             f"{-rv['per_death_change']:.0f} per cent less revenue per death, at constant prices, in seven years; "
-             f"<bookmark mark='e'/> and {st['sci_share']:.0f} per cent of deaths handled by the largest firm.",
+             "And the report in five figures. <bookmark mark='a'/> About "
+             f"{rv['total22']:.0f} billion dollars of revenue a year; <bookmark mark='b'/> about three million deaths; "
+             "<bookmark mark='c'/> nearly two cremations in every three funerals at the largest operator; "
+             f"<bookmark mark='d'/> {-rv['per_death_change']:.0f} per cent less revenue per death, at constant prices, in "
+             "seven years; <bookmark mark='e'/> and one death in nine handled by the largest firm.",
              base=[src], steps=list(c1) + list(c2))
 
     def series(self):
         from explainer.industry import ACTS
         S, C = R["sweep"], R["called"]
         c = stat_cards([("64", "parts", NEW), (f"{S['total_rows']:,}", "Register rows, each with a source and a date", CHECK),
-                        (f"{S['extracts']}", "Filing Room extracts", OLD), (f"{C['ours']}", "of this series' own calls", LIVE)],
+                        (f"{S['extracts']}", "Filing Room extracts", OLD), (f"{C['ours']}", "of our own calls", LIVE)],
                        y=1.7, size=32, span=12.6)
         palette = ["#F6C453", "#C98A4B", "#7EC8F5", "#B58CFF", "#7BD88F", "#F2A65A", "#4FD1C5", "#F29AC1", "#8FB4FF",
                    "#E8554E", "#C9D3E0"]
@@ -130,7 +130,7 @@ class Outro(VoiceoverScene):
                    "so. <bookmark mark='c'/> The Works are code: every model company, from the smartphone to the funeral "
                    "home, can be changed and run again. <bookmark mark='d'/> And for the theory behind the industries, "
                    "and the methods behind the numbers, the sister series on economics and statistics.",
-                   lines, "this series' reading", title="Where to go next")
+                   lines, "our reading", title="Where to go next")
 
     def close(self):
         page = Rectangle(width=3.0, height=3.8, stroke_color="#9AA3B2", stroke_width=1.5, fill_color="#F4F6F8",
@@ -138,9 +138,10 @@ class Outro(VoiceoverScene):
         rep = draw.research_report(1.6, "64", stamp=NEW).move_to([3.8, 0.4, 0])
         arrow = Line([-2.0, 0.4, 0], [2.4, 0.4, 0], stroke_color=GREY_B, stroke_width=3)
         arrow.add_tip(tip_length=0.25)
-        end = tx("Industry, Built. Thank you for watching.", 26, NEW, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A blank page, and a report. Pick an industry that nobody has explained to you, and take it "
-                            "apart. Industry, Built ends here. Thank you for watching."):
+        end = tx("Industry, Built", 28, NEW, bold=True).move_to([0, -2.6, 0])
+        with self.voiceover("A blank page, and a report. Sixty-four times a page like this has been filled. The next "
+                            "one is yours: pick an industry that nobody has explained to you, and take it apart. Thank "
+                            "you for watching."):
             self.play(FadeIn(page), run_time=1.0)
             self.play(Create(arrow), FadeIn(rep, shift=LEFT * 0.3), run_time=1.5)
             self.play(FadeIn(end))

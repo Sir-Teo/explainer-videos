@@ -75,7 +75,8 @@ class Called(VoiceoverScene):
              f"cremation rate for 2026 above 64.6 per cent: {get('wk64.call_crem'):.0f} per cent, since it rose half a "
              f"point in 2025 and Carriage's rose almost a point. <bookmark mark='d'/> And no amended Funeral Rule in 2027: "
              f"{get('wk64.call_ftc'):.0f} per cent, since three years after the workshop there is not yet even a proposed "
-             "rule.",
+             "rule. A probability can be scored, as Part 62 showed: of the things we call at three in four, about three in "
+             "four should come true. Too many, and we were timid; too few, and we were sure of ourselves for no reason.",
              base=[tag, t[0]], steps=[VGroup()] + list(t[1:]))
 
     def unknown(self):

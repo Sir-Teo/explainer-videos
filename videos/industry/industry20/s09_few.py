@@ -19,9 +19,9 @@ class Few(VoiceoverScene):
         src = source("Pfizer Inc., Forms 10-K via SEC company facts: revenue, $bn", size=12)
         beat(self,
              "Even the biggest company's sales can swing. <bookmark mark='a'/> Pfizer's revenue was around forty to "
-             f"fifty billion dollars a year before the pandemic. <bookmark mark='b'/> In 2021 and 2022, the pandemic "
-             f"years, it jumped to {pf[2021]:.0f} and then {pf[2022]:.0f} billion. <bookmark mark='c'/> In 2023 it "
-             f"fell back to {pf[2023]:.0f}. A product can make a company, briefly, twice its size, and the drop afterwards "
+             "fifty billion dollars a year before the pandemic. <bookmark mark='b'/> In the pandemic years, 2021 and "
+             f"2022, it more than doubled, to {pf[2022]:.0f} billion at the peak. <bookmark mark='c'/> In 2023 it fell "
+             f"back to {pf[2023]:.0f}. A product can make a company, briefly, twice its size, and the drop afterwards "
              "looks like a cliff even without a patent ending.",
              base=[head("Pfizer's revenue, $bn"), src], steps=[VGroup(*bars_[:6]), VGroup(*bars_[6:8]), VGroup(*bars_[8:])])
 
@@ -40,15 +40,15 @@ class Few(VoiceoverScene):
                        tx(f"Lilly: Mounjaro and Zepbound, {H['lly_share']}% of 2025 revenue", 17, LAB, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to([2.6, 0.4, 0])
         src = source("Merck & Co., Inc. and Eli Lilly and Company, Forms 10-K 2025", size=12)
         beat(self,
-             "Take Merck. <bookmark mark='a'/> In 2025, "
-             f"{H['key_share']} per cent of its sales came from Keytruda, a cancer immunotherapy, "
-             f"{H['keytruda'] / 1e3:.1f} billion dollars. <bookmark mark='b'/> Its main American patent runs out in "
-             f"{H['key_us']}; in Europe, 2031, and in Japan, 2032 to 2033, so the cliff comes country by country, as "
-             "Lipitor's did. Merck has also won approval in America for Keytruda Qlex, the same antibody given as an "
-             "injection under the skin rather than a drip, a new form that patients may move to before the old one's date. "
-             f"<bookmark mark='c'/> And Lilly took {H['lly_share']} per cent of its revenue from one molecule "
-             "under two brand names. The biggest companies in the industry are, at any moment, a few drugs and a calendar, "
-             "and investors watch the calendar as closely as the sales.",
+             "Take Merck. <bookmark mark='a'/> In 2025 almost half its sales, "
+             f"{H['keytruda'] / 1e3:.1f} billion dollars, came from Keytruda, a cancer immunotherapy: a drug that helps "
+             "the patient's own immune system attack the tumour. <bookmark mark='b'/> Its main American patent runs "
+             f"out in {H['key_us']}, and in Europe and Japan a few years later, so the cliff comes country by country, "
+             "as Lipitor's did. Merck has also won approval in America for Keytruda Qlex, the same antibody given as "
+             "an injection under the skin rather than a drip, a new form that patients may move to before the old "
+             "one's date. <bookmark mark='c'/> And Lilly took more than half its revenue from one molecule under two "
+             "brand names. The biggest companies in the industry are, at any moment, a few drugs and a calendar, and "
+             "investors watch the calendar as closely as the sales.",
              base=[src], steps=[[pie, lab], facts[:2], facts[2]])
 
     def dates(self):
@@ -78,8 +78,9 @@ class Few(VoiceoverScene):
         src = source("Pfizer Inc., Form 10-K 2012; Merck & Co., Inc., Form 10-K 2025", size=12)
         beat(self,
              "Put the dates on one line. <bookmark mark='a'/> Lipitor's American exclusivity ended in 2011. "
-             f"<bookmark mark='b'/> Keytruda's main patent ends in {H['key_us']}, <bookmark mark='c'/> a little over a "
-             "year from now. <bookmark mark='d'/> A company in this position spends the years before the date building "
-             f"or buying the drugs that will replace it. One way is to buy them: in January 2026 Merck acquired Cidara, a "
-             f"biotech company with an experimental drug, for about {H['cidara']:.1f} billion dollars.",
+             f"<bookmark mark='b'/> Keytruda's main patent ends in {H['key_us']}, <bookmark mark='c'/> and today "
+             "sits only a short way before it. <bookmark mark='d'/> A company in this position spends the years "
+             "before the date building or buying the drugs that will replace it. One way is to buy them: in January "
+             f"2026 Merck acquired Cidara, a biotech company with an experimental drug, for about {H['cidara']:.1f} "
+             "billion dollars.",
              base=[pa, src, floor_], steps=[m1, m2, now, q])

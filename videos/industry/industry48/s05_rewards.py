@@ -12,7 +12,6 @@ class Rewards(VoiceoverScene):
         self.amex_out()
         self.who()
         self.capped()
-        self.lesson()
 
     def closed(self):
         ax = VGroup(draw.bank_building(1.8, color=NET, sign="AMEX"), tx("issuer, network and acquirer at once", 15, NET, bold=True)
@@ -61,7 +60,7 @@ class Rewards(VoiceoverScene):
         beat(self,
              f"Now set the merchants' {W['disc']:.1f} billion <bookmark mark='a'/> against what went back to cardholders. "
              f"<bookmark mark='b'/> Rewards cost {W['rewards']:.1f} billion: points, miles and cash back. <bookmark mark='c'/> "
-             f"Lounges, travel credits and other card member services cost {W['services']:.1f} billion more. "
+             "Lounges, travel credits and other card member services cost a third as much again. "
              f"<bookmark mark='d'/> Together that is {100 * share:.0f} per cent of what the merchants paid. In effect the shops "
              "fund the perks, and the cardholders' fees and interest fund much of the rest.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
@@ -100,22 +99,9 @@ class Rewards(VoiceoverScene):
             row.add(ic)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Now cap interchange at half a per cent. The card user loses the rewards but pays lower prices: "
-             f"their cost falls from {abs(a['card_user']):.0f} to {abs(b['card_user']):.0f} dollars a year, because in the Works "
-             f"far fewer people use cards and prices rise less. <bookmark mark='b'/> The cash payer gains most: from "
-             f"{abs(a['cash_user']):.0f} to {abs(b['cash_user']):.0f}. <bookmark mark='c'/> That is the whole argument over "
+             "<bookmark mark='a'/> Now cap interchange at half a per cent. The card user loses the rewards but pays lower prices, "
+             "and comes out a little ahead, because in the Works far fewer people use cards and prices rise less. "
+             "<bookmark mark='b'/> The cash payer gains most: the yearly cost of other people's card fees falls to about a "
+             "fifth of what it was. <bookmark mark='c'/> That is the whole argument over "
              "interchange in one picture, at least if shops pass their savings on, which is the part both sides dispute.",
              base=[db.frame, hd, tag], steps=list(db.rows) + [note])
-
-    def lesson(self):
-        lines = [("American Express gives back about two-thirds of its merchant fees", REWARD),
-                 ("rewards are paid for by merchants, and so by prices", MERCH),
-                 ("everyone pays the prices; only card users get the rewards", CASH),
-                 ("rewards are how a network wins cardholders, one side of its market", NET)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> American Express gives back about two-thirds of what merchants pay it. <bookmark mark='b'/> "
-             "Rewards are paid for by merchants, and so by prices. <bookmark mark='c'/> Everyone pays the prices; only card users "
-             "get the rewards. <bookmark mark='d'/> And rewards are how a card wins the cardholder side of its market.",
-             base=[head("Rewards, and who pays for them"), tag], steps=list(g))

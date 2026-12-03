@@ -25,9 +25,8 @@ class Cheap(VoiceoverScene):
         beat(self,
              "Since the pandemic the order has reversed. <bookmark mark='a'/> Delta, the full-service network airline, "
              f"kept about {100 * M['Delta'][2025]:.0f} cents of operating profit on each dollar in 2025. "
-             f"<bookmark mark='b'/> Southwest, about {100 * M['Southwest'][2025]:.1f}. <bookmark mark='c'/> JetBlue lost money "
-             f"every year from 2021. <bookmark mark='d'/> And Spirit lost {abs(100 * M['Spirit'][2024]):.0f} cents on every "
-             "dollar in 2024.",
+             "<bookmark mark='b'/> Southwest, long profitable, kept about one and a half. <bookmark mark='c'/> JetBlue lost money every year from 2021. <bookmark mark='d'/> And Spirit lost "
+             f"{abs(100 * M['Spirit'][2024]):.0f} cents on every dollar in 2024.",
              base=[ch.frame, zero, src], steps=[[ch.lines["Delta"], ch.labels["Delta"]], [ch.lines["Southwest"], ch.labels["Southwest"]],
                                                 [ch.lines["JetBlue"], ch.labels["JetBlue"]], [ch.lines["Spirit"], ch.labels["Spirit"]]])
 
@@ -62,9 +61,8 @@ class Cheap(VoiceoverScene):
         beat(self,
              "Even Southwest changed course. For decades it let every passenger check two bags free and board without an "
              "assigned seat. <bookmark mark='a'/> From May 2025 it charged for bags on most fares, and from January 2026 it "
-             f"assigned seats, sold in bundles. Its average fare rose from {f0:.0f} to {f1:.0f} dollars. "
-             f"<bookmark mark='b'/> It carried fewer passengers, {p1 / 1e3:.0f} million instead of {p0 / 1e3:.0f}, "
-             f"<bookmark mark='c'/> and its planes were less full, {l1:.1f} per cent against {l0:.1f}. Yet it reports that "
+             "assigned seats, sold in bundles. Its average fare rose by about twelve dollars. <bookmark mark='b'/> It "
+             "carried fewer passengers, <bookmark mark='c'/> and its planes were less full. Yet it reports that "
              f"more than {C['luv_q4']:.0f} per cent of 2025's operating income came in the fourth quarter, once the changes had "
              "taken hold: fewer passengers, each paying more.",
              base=[lab, src], steps=[d, e, g])
@@ -80,7 +78,8 @@ class Cheap(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "Why? In this series' reading, <bookmark mark='a'/> a low-cost airline's only advantage is its cost, and "
+             "Why did the cheapest lose? Our explanation has three parts. <bookmark mark='a'/> A low-cost airline's only "
+             "advantage is its cost, and "
              "wages, airport fees and fuel rose for everyone after 2021. <bookmark mark='b'/> The big airlines learned to sell "
              "bare seats, 'basic economy', at low-cost fares on the same planes they fly anyway, the Run it trick of selling "
              "one seat at two prices. <bookmark mark='c'/> And the big airlines had what the cheap ones lacked: business "

@@ -73,7 +73,7 @@ class Backlog(VoiceoverScene):
              "Lately the backlogs have exploded. <bookmark mark='a'/> Microsoft's commercial backlog was "
              f"{Cc['ms_rpo']:.0f} billion dollars at the end of June 2026, up 84 per cent in a year. <bookmark mark='b'/> "
              f"Oracle's was {Cc['or_rpo']:.0f} billion, up from 138 billion, <bookmark mark='c'/> almost ten times its revenue "
-             "for the year. Oracle says the jump came primarily from certain significant cloud contracts. In this series' "
-             "reading, most of it is not software at all but computing power for artificial intelligence, contracted years "
-             "ahead. Chapter eight, and Part 37, come back to it.",
+             "for the year. Oracle says the jump came primarily from certain significant cloud contracts. A cloud contract "
+             "is rented computing power, data centres full of chips contracted years ahead, rather than software in the "
+             "old sense. Chapter eight, and Part 37, come back to it.",
              base=[rows.axis, hd, note, src], steps=list(rows))

@@ -19,9 +19,10 @@ class Cliff(VoiceoverScene):
         src = source("US Food and Drug Administration: generic drug applications fully approved, 2021-2024", size=12)
         beat(self,
              "And the copies keep coming. <bookmark mark='a'/> The FDA fully approved "
-             f"{G[2021]} generic drug applications in 2021 and {G[2022]} in 2022, <bookmark mark='b'/> {G[2023]} in 2023 and "
-             f"{G[2024]} in 2024: more than ten for every new medicine. Generic makers compete on the cost of making "
-             "the pill and on being first to file, not on discovery.",
+             f"{G[2021]} generic drug applications in 2021, <bookmark mark='b'/> and more than seven hundred in each "
+             "year since: more than ten copies for every new medicine. Generic makers compete on the cost of making the "
+             "pill and on being first to file, not on discovery, and the landscape will show how thin, or how good, "
+             "that business can be.",
              base=[vials, head("Generic drug applications approved by the FDA"), src],
              steps=[VGroup(bars_[0], bars_[1]), VGroup(bars_[2], bars_[3])])
 
@@ -37,13 +38,15 @@ class Cliff(VoiceoverScene):
         src = source("US Food and Drug Administration, Generic Competition and Drug Prices (2019)", size=12)
         beat(self,
              "When exclusivity ends, other companies may sell the same molecule, once they show the regulator it works "
-             "the same way. The FDA studied what happens to prices. <bookmark mark='a'/> Start with the brand's price "
-             f"before competition as one hundred. <bookmark mark='b'/> With one generic maker, the generic price is "
-             f"{f[1]} per cent lower. <bookmark mark='c'/> With two, {f[2]} per cent. <bookmark mark='d'/> With four, "
-             f"{f[4]} per cent, <bookmark mark='e'/> and with six or more, more than {f[6]} per cent lower. Across all "
-             f"the drugs in the study, the median generic sold for {C['median']} per cent of the brand's old price. A pill "
-             "that sold for dollars sells for cents, because making it was always cheap; the price had been paying for "
-             "the discovery, not the manufacture.",
+             "the same way in the body. For a biologic, a large protein drug grown in living cells, a copy can only be "
+             "made closely alike, not identical, and is called a biosimilar. The FDA studied what happens to the prices "
+             "of ordinary generic drugs. <bookmark mark='a'/> Start with the brand's price before competition as one hundred. "
+             f"<bookmark mark='b'/> With one generic maker, the generic price is {f[1]} per cent lower. "
+             "<bookmark mark='c'/> With two, about half. <bookmark mark='d'/> With four, the price has fallen by "
+             f"four fifths, <bookmark mark='e'/> and with six or more, by more than {f[6]} per cent. Each new maker "
+             "undercuts the last, because the pill is the same and only the price differs. A pill that sold for dollars "
+             "sells for cents, because making it was always cheap; the price had been paying for the discovery, not the "
+             "manufacture.",
              base=[hd, tabs, src], steps=list(bars_))
 
     def lipitor(self):
@@ -63,6 +66,7 @@ class Cliff(VoiceoverScene):
              "Japan in June 2011, America in November, much of Europe the next spring. <bookmark mark='b'/> In America, "
              "competition from several generic makers began in May 2012, six months after exclusivity ended. "
              f"<bookmark mark='c'/> Pfizer's Lipitor sales went from "
-             f"{lip[2011] / 1e3:.1f} billion dollars to {lip[2012] / 1e3:.1f} billion in a year. What a company needs, "
-             "long before the date, is other drugs to take the old one's place.",
+             f"{lip[2011] / 1e3:.1f} billion dollars to {lip[2012] / 1e3:.1f} billion in a year. The cliff is not a slope "
+             "that a good sales force can climb: it is the law changing on a known date. What a company needs, long "
+             "before that date, is other drugs to take the old one's place.",
              base=[tl, src], steps=[VGroup(*marks[:3]), marks[3], bars_])

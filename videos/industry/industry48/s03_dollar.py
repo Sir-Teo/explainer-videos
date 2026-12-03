@@ -94,11 +94,11 @@ class Dollar(VoiceoverScene):
         hd = tx(f"Where the {usd(tot)} fee goes", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: the shares are this series' assumptions", size=12)
         beat(self,
-             f"Open up those {tot:.2f} dollars. <bookmark mark='a'/> The biggest piece, {Pu['rewards']:.2f}, goes back to you as "
-             f"points or cash back. <bookmark mark='b'/> Your bank keeps {Pu['issuer_keeps']:.2f} for fraud, credit losses and "
-             "running the card; together those two are the interchange. <bookmark mark='c'/> The shop's bank takes "
-             f"{Pu['acquirer']:.2f}. <bookmark mark='d'/> And the network, the company everyone has heard of, takes the smallest "
-             f"slice, {Pu['network']:.2f}.",
+             f"Open up those {tot:.2f} dollars. <bookmark mark='a'/> The biggest piece goes back to you, as points or cash "
+             "back. <bookmark mark='b'/> Your bank keeps a smaller piece for fraud, credit losses and running the card; together "
+             "those two are the interchange. <bookmark mark='c'/> The shop's bank takes a cut for signing up the shop and "
+             "carrying its risk. <bookmark mark='d'/> And the network, the company everyone has heard of, takes the smallest "
+             f"slice of all, {100 * Pu['network']:.0f} cents.",
              base=[hd, tag], steps=[VGroup(g[0], brace, bl), g[1], g[2], g[3]])
 
     def visa(self):
@@ -112,8 +112,8 @@ class Dollar(VoiceoverScene):
         beat(self,
              "Is the network's slice really that small? Take Visa's own numbers. <bookmark mark='a'/> Before the incentives it "
              f"pays to banks and big merchants to choose it, Visa's revenue comes to about {D['visa_gross']:.2f} cents per dollar "
-             f"paid on its cards. <bookmark mark='b'/> After them, about {D['visa_take']:.2f} cents. <bookmark mark='c'/> Per "
-             f"transaction, about {N_['per_txn']:.0f} cents. <bookmark mark='d'/> These are rough ratios: a fiscal year's revenue "
+             f"paid on its cards. <bookmark mark='b'/> After them, about a third of a cent. <bookmark mark='c'/> Per transaction, about "
+             f"{N_['per_txn']:.0f} cents. <bookmark mark='d'/> These are rough ratios: a fiscal year's revenue "
              "over a calendar year's volume. But the point holds. The interchange is the banks'; the network lives on a thin "
              "slice of an enormous flow.",
              base=[src], steps=list(c) + [note])
@@ -128,8 +128,8 @@ class Dollar(VoiceoverScene):
         note = tx("a wallet sits on top of the card system, and pays it", 18, STOCK, bold=True).to_edge(DOWN, buff=1.2)
         src = source("PayPal Holdings, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> A wallet adds a layer. PayPal handled {P_['tpv']:.2f} trillion dollars of payments in 2025 "
-             f"and took in revenue equal to {D['pp_take']:.2f} per cent of it. <bookmark mark='b'/> But {D['pp_exp']:.2f} per cent "
+             f"<bookmark mark='a'/> A wallet adds a layer. PayPal handled {P_['tpv']:.1f} trillion dollars of payments in 2025 "
+             f"and took in revenue equal to about {D['pp_take']:.1f} per cent of it. <bookmark mark='b'/> But nearly half of that "
              "went straight out again as transaction expense: what PayPal pays the card networks, the banks and others to move "
              "the money. <bookmark mark='c'/> A wallet sits on top of the card system, and pays it.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
@@ -142,7 +142,7 @@ class Dollar(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> five parties touch every card payment. <bookmark mark='b'/> The shop pays about two per "
+             "The hundred dollars, in short. <bookmark mark='a'/> Five parties touch every card payment. <bookmark mark='b'/> The shop pays about two per "
              "cent, most of it interchange. <bookmark mark='c'/> Interchange pays for your rewards and your bank's costs. "
              "<bookmark mark='d'/> And the network keeps a thin slice of an enormous flow.",
              base=[head("A hundred-dollar purchase"), tag], steps=list(g))

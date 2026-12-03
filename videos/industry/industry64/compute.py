@@ -14,7 +14,7 @@ Items:
     home       the model funeral home, against SCI
     board      the ten rows of the Board for death care
     report     the checklist's coverage
-    called     the Census Bureau's 2017 projection of deaths against the estimates; this series' calls
+    called     the Census Bureau's 2017 projection of deaths against the estimates; our calls
 """
 
 from __future__ import annotations

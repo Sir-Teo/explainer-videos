@@ -34,7 +34,7 @@ class Run(VoiceoverScene):
             fit(m, 7.2)
         tag = estimate_tag("the Works' firm (explainer/industry/works/partnership.py): this series' assumptions", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the Works' firm. The Works is our workshop of model companies, built in code with "
+             "<bookmark mark='a'/> Start with the Works' firm. The Works is our workshop of model companies, built in code with "
              "made-up people and realistic numbers, so that we can change one rule at a time and watch what happens. This one "
              "is a law firm in its steady state: about four hundred associates <bookmark mark='b'/> and a hundred partners. "
              "<bookmark mark='c'/> It hires eighty-two new lawyers a year. Each year fifteen per cent of the associates leave "

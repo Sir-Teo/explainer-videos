@@ -40,7 +40,9 @@ class Contracts(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Now let offshore pay rise {Dr['wage']:.0f} per cent a year while clients accept rate rises "
              f"of only {Dr['rates']:.0f}. If the rupee held steady, the Works' gross margin would fall from "
-             f"{100 * Dr['flat'][0]['margin']:.0f} per cent to almost nothing in ten years. The arbitrage would eat itself.",
+             f"{100 * Dr['flat'][0]['margin']:.0f} per cent to almost nothing in ten years. The arbitrage would eat itself. "
+             "That is the trap of any business built on a price gap: the gap is the profit, and the industry's own success, "
+             "by raising pay where it hires, narrows it.",
              base=[ch.frame, tag], steps=[VGroup(L["rupee steady"], Lb["rupee steady"])])
 
     def drift_rupee(self):
@@ -72,7 +74,7 @@ class Contracts(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> And that is what Infosys's last four years show. Revenue grew {C['rev_growth']:.1f} per "
              f"cent a year, <bookmark mark='b'/> employees only {C['people_growth']:.1f}. <bookmark mark='c'/> So revenue per "
-             f"employee rose {C['rpe_growth']:.1f} per cent a year, to about {C['rpe26'] / 1000:,.0f} thousand dollars. A "
+             f"employee rose {C['rpe_growth']:.1f} per cent a year: each person now brings in more. A "
              "business that once grew by hiring now grows by selling more per head.",
              base=[rows.axis, hd, src], steps=list(rows[:2]) + [VGroup(rows[2], note)])
 
@@ -86,10 +88,10 @@ class Contracts(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("SEC company facts (Infosys 20-F, Cognizant 10-K); Infosys fiscal 2026 from its 20-F text", size=12)
         beat(self,
-             "<bookmark mark='a'/> The two firms' revenue in dollars: Infosys more than doubled, from "
-             f"{D['infy_path'][2016]:.1f} billion in fiscal 2016 to {D['infy_path'][2026]:.1f} billion. <bookmark mark='b'/> "
-             "Cognizant, the larger in 2016, grew by about half. The easy growth, from moving work offshore for the first "
-             "time, looks spent; what is left is winning share from rivals and moving up to dearer work.",
+             "<bookmark mark='a'/> The two firms' revenue in dollars: Infosys more than doubled in a decade, to "
+             f"{D['infy_path'][2026]:.1f} billion. <bookmark mark='b'/> Cognizant, the larger of the two ten years ago, grew "
+             "by only about half. The easy growth, from moving work offshore for the first time, looks spent; what is left is "
+             "winning share from rivals and moving up to dearer work.",
              base=[ch.frame, src], steps=[VGroup(L["Infosys"], Lb["Infosys"]), VGroup(L["Cognizant"], Lb["Cognizant"])])
 
     def margins(self):

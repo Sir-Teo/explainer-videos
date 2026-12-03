@@ -5,9 +5,9 @@ Part 41 of a sixty-four-part series on how each industry works (see [the series 
 much? It answers with Spotify's Forms 20-F for 2018 to 2025 and its shareholder decks for 2026; Warner Music Group's 10-K
 for fiscal 2026; Live Nation's 10-K for 2025 and its 10-Q to September 2026; News Corp's 10-K for fiscal 2026
 (HarperCollins); Wiley's and Reservoir Media's 10-Ks for fiscal 2026; Sony's Form 20-F for the year to March 2026;
-Alphabet's 10-K for 2025; the Copyright Royalty Judges' Phonorecords IV determination; the Census Bureau's revenues of
+Alphabet's 10-K for 2025; Tencent Music's Form 20-F for 2025; the Copyright Royalty Judges' Phonorecords IV determination; the Census Bureau's revenues of
 record companies, music and book publishers and live promoters; the BLS's prices of concerts and books; the SEC company
-facts of sixteen companies; and the Works' music business. The answer: a play has no price of its own; it is a share of a
+facts of eighteen companies, Tencent Music's and Pearson's among them; and the Works' music business. The answer: a play has no price of its own; it is a share of a
 pot, and the rule for sharing it decides who gets what. The service keeps about a third; the owners of the recording and
 the song get the rest; the label lends against hits and is repaid before the artist; old songs are bonds priced by
 interest rates; and the money of music has moved to the one thing that cannot be copied, the night out.
@@ -16,11 +16,13 @@ It opens on the Census Bureau's count of American record companies' revenue ($10
 2022), on Spotify's 788 million monthly users and 306 million subscribers, and on what a play is worth. From there it
 covers:
 
-- Run it: share out a month of streams. A million subscribers at $11; 68% to rights holders, a pot of $7.48m; heavy
+- Run it: share out a month of streams. First a choice of rule: A, pro rata; B, user-centric; C, pro rata with no account
+  counted past 5,000 plays a month. A million subscribers at $11; 68% to rights holders, a pot of $7.48m; heavy
   listeners (a fifth, 4,000 plays a month), casual listeners, jazz fans (a quarter, 300 plays) and a loop farm (0.2% of
   accounts, 40,000 plays each). Under pro rata a play is worth 0.56 cents: the pop star gets $5.44m, the jazz trio $0.59m,
   sleep sounds $1.00m and the loop farm $0.45m. Under user-centric: $4.88m, $2.08m, $0.50m and $0.01m. Only 8% of the jazz
-  fans' money reaches the jazz trio under pro rata; at 2% of accounts the farm takes $2.92m;
+  fans' money reaches the jazz trio under pro rata; under C the farm falls to $0.06m and the jazz trio barely moves
+  ($0.62m); at 2% of accounts the farm takes $2.92m under pro rata. Only B pays the jazz fans' money to jazz;
 - a subscription's dollar: of $11, the service about $3.52 (Spotify's 32% gross margin), the songs the Copyright Royalty
   Board's 15.3%, the label $4.64 and the artist $1.16 at a 20% royalty; Spotify's gross margin from 14% (2016) to 32% (2025);
   a play worth 0.56 cents to the rights holders and about 0.09 cents to the artist; a million plays, about $870;
@@ -46,12 +48,15 @@ covers:
 - books and creators: HarperCollins' $2.29bn at a 12.5% EBITDA margin, 23% digital; book publishers' revenue flat for
   twenty years; Wiley's research arm at a 33.2% margin and $49m of AI licensing; the long tail of 200,000 artists, in
   which 78 earn over $1m, the top 1% take 64% and the median earns $782; YouTube's $40.4bn of advertising;
-- the landscape, November 2026: twelve listed companies by revenue and five-year median margin; operating income in
-  dollars; HarperCollins and Sony Music inside larger groups; the map;
+- the landscape, November 2026: fourteen listed companies by revenue and five-year median margin, China's Tencent
+  Music ($4.6bn, 22%, with its online music revenue up 22.9% in 2025 on subscriptions) and Britain's Pearson ($4.7bn, 14%)
+  among them; operating income in dollars (Tencent Music about $1.0bn in a typical year, beside Warner's $0.95bn);
+  HarperCollins and Sony Music inside larger groups; the map, with Korea's HYBE named;
 - *Called it?*: Spotify's forecasts for the first three quarters of 2026 against its results (all nine forecasts of users,
-  subscribers and revenue within 1%, all six of margin and profit beaten), and this series' call of 55% that Spotify's
+  subscribers and revenue within 1%, all six of margin and profit beaten), and our call of 55% that Spotify's
   2027 gross margin reaches 34.5%;
-- paid by the play: the answer, and Part 42, artificial intelligence.
+- paid by the play: the answer, and a machine that reads the book: who is paid, and who pays for the machine? Part 42,
+  artificial intelligence.
 
 ## Build it
 
@@ -71,7 +76,7 @@ accounts (`sec_music.csv`) and the Census Bureau's and BLS's series (`fred_music
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | A fraction of a cent | The record business's fall and return; Spotify's users; a play's worth; the title |
-| 1 | Run it: share out a month of streams | The month; the subscribers; the plays; pro rata; user-centric; the jazz fans' money; the loop farm; the lesson |
+| 1 | Run it: share out a month of streams | The month; the subscribers; the plays; A, B or C; pro rata; user-centric; the cap; the jazz fans' money; the loop farm; the lesson |
 | 2 | A subscription's dollar | The split; Spotify's margin; a play's worth; what plays add up to; the lesson |
 | 3 | Two copyrights in every track | Recording and song; Warner's recordings; Warner's songs; the Copyright Royalty Board; Sony; the lesson |
 | 4 | The label: a bank for artists | Artist and repertoire; a record deal; recoupment; better terms; the majors; the lesson |
@@ -81,8 +86,8 @@ accounts (`sec_music.csv`) and the Census Bureau's and BLS's series (`fred_music
 | 7 | Live: the ticket and the fee | The scale; segments; margins; a ticket; the pandemic; the courts; the lesson |
 | 8 | Books, and the long tail of creators | HarperCollins; flat revenue; Wiley; the long tail; the counts; YouTube; the lesson |
 | 9 | The landscape, November 2026 | Revenue against margin; inside larger groups; operating income in dollars; the map |
-| 10 | Called it? | Spotify's forecasts; the verdict; this series' call; the path; what to watch |
-| — | Paid by the play | The answer; Part 42, artificial intelligence |
+| 10 | Called it? | Spotify's forecasts; the verdict; our call; the path; what to watch |
+| — | Paid by the play | The answer; a machine reads the book: Part 42, artificial intelligence |
 
 ## What is computed, and from what
 
@@ -97,7 +102,10 @@ The catalogue earns $10m this year, 55% of it permanent and growing 4% a year, t
 forty years. The ticket's shares and fees are assumptions. The long tail shares $1bn among 200,000 artists in proportion
 to one over rank. Spotify's 2026 gross margin weights its three reported quarters and its fourth-quarter forecast by
 revenue. Margins in the landscape are medians of the last five fiscal years; Spotify's revenue is converted at its own
-rate of EUR 0.8828 per dollar.
+rate of EUR 0.8828 per dollar, Tencent Music's yuan and Pearson's pounds at FRED's 2025 averages of the Federal Reserve's
+rates. Tencent Music's 2025 figures are from its Form 20-F (the SEC extract ends at 2024); its operating profit, as it
+presents it, includes interest income and other gains (RMB2.6bn of other gains in 2025). Option C's cap of 5,000 plays a
+month is an assumption, above the heavy listeners' 4,000.
 
 ## Problems and solutions
 
@@ -161,8 +169,9 @@ Every figure is in the Register (`explainer/industry/data/rows_p41.py`) or the F
 - SEC EDGAR: Spotify's Forms 20-F for 2018, 2020, 2022, 2024 and 2025 and its shareholder decks for the first three
   quarters of 2026 (Forms 6-K, exhibit 99.1); Warner Music Group's Form 10-K for fiscal 2026; Live Nation's 10-K for 2025 and
   10-Q to 30 September 2026; News Corp's 10-K for fiscal 2026; John Wiley & Sons' and Reservoir Media's 10-Ks for fiscal 2026;
-  Sony's Form 20-F for the year to March 2026; Alphabet's 10-K for 2025 and 10-Q to 30 September 2026; the company facts of
-  sixteen companies.
+  Sony's Form 20-F for the year to March 2026; Alphabet's 10-K for 2025 and 10-Q to 30 September 2026; Tencent Music
+  Entertainment Group's Form 20-F for 2025; the company facts of eighteen companies, Tencent Music's and Pearson's among them.
+- FRED: the Federal Reserve's yuan and pound exchange rates (2025 averages).
 - Copyright Royalty Judges, *Determination of Royalty Rates and Terms for Making and Distributing Phonorecords (Phonorecords
   IV)*, 87 Fed. Reg. 80448 (30 December 2022), via govinfo.
 - FRED: the Census Bureau's revenues of integrated record production and distribution, music publishers, book publishers

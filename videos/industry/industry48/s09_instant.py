@@ -59,9 +59,10 @@ class Instant(VoiceoverScene):
         hd = tx("UPI payments a year (India's fiscal years, April to March)", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("NPCI, the RBI and India's Ministry of Finance, as reported in the press", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Year by year: {fy[2023]:.0f} billion payments in the year to March 2023, <bookmark mark='b'/> "
-             f"{fy[2024]:.0f} billion the next year, <bookmark mark='c'/> {fy[2025]:.0f} billion, <bookmark mark='d'/> and "
-             f"{fy[2026]:.0f} billion in the year to March 2026: almost three times as many in three years.",
+             f"<bookmark mark='a'/> Year by year, from {fy[2023]:.0f} billion payments in the year to March 2023, "
+             "<bookmark mark='b'/> through each year after, <bookmark mark='c'/> the count kept climbing, <bookmark mark='d'/> "
+             f"to {fy[2026]:.0f} billion in the year to March 2026: almost three times as many in three years. The Reserve Bank's "
+             "own report counts the calendar years: UPI grew by more than half every year, on average, from 2021 to 2025.",
              base=[hd, src], steps=list(bars))
 
     def pix(self):
@@ -88,7 +89,7 @@ class Instant(VoiceoverScene):
         src = source("press reports of the UPI fee's deferral, October 2026; this series' reading", size=12)
         beat(self,
              "<bookmark mark='a'/> The catch is money. Most UPI payments carry no fee for the merchant at all, <bookmark mark='b'/> "
-             "so the banks and the apps that run them earn little or nothing from each one, by this series' reading. "
+             "so whatever the banks and the apps that run them earn from UPI, it does not come from the shop. "
              "<bookmark mark='c'/> A fee on some UPI payments was due to start on the fifteenth of October 2026, and was put off "
              "until after Diwali, as reported. <bookmark mark='d'/> Who pays for a public payment system is a political choice, "
              "not a market price.",
@@ -103,8 +104,8 @@ class Instant(VoiceoverScene):
         div = Line([0, 2.0, 0], [0, -1.6, 0], stroke_color=GREY_B, stroke_width=2)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> So what does it mean for the card networks? By this series' reading, cards offer the merchant "
-             "a cost of about two per cent, and the cardholder rewards, credit and acceptance in almost every country. "
+             "<bookmark mark='a'/> So what does it mean for the card networks? Set the two side by side. Cards cost the merchant "
+             "about two per cent, and offer the cardholder rewards, credit and acceptance in almost every country. "
              "<bookmark mark='b'/> Account-to-account payments cost the merchant little or nothing, but give the shopper no "
              "rewards and no credit, and mostly work only at home. Where the state builds the rail and keeps it free, as in India "
              "and Brazil, the cards lose the everyday small payment; where it does not, the cards' two-sided machine is hard to "
@@ -119,7 +120,7 @@ class Instant(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a phone, a printed code and two bank accounts, and no card at all. <bookmark mark='b'/> "
+             "Account to account, then: <bookmark mark='a'/> a phone, a printed code and two bank accounts, and no card at all. <bookmark mark='b'/> "
              "India's UPI carries nearly as many payments a month as Visa does worldwide. <bookmark mark='c'/> Brazil's Pix grew "
              "almost six times in four years. <bookmark mark='d'/> And both are cheap for merchants because the state decided "
              "they should be.",

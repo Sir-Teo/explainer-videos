@@ -14,7 +14,6 @@ class Edges(VoiceoverScene):
         self.bnpl()
         self.affirm_growth()
         self.affirm_money()
-        self.lesson()
 
     def border(self):
         wm = draw.world_map(10.0, lon=(-130, 150), lat=(-40, 65)).move_to([0, 0.9, 0])
@@ -80,8 +79,8 @@ class Edges(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The other edge is credit at the till. Buy something for four hundred dollars, "
              "<bookmark mark='b'/> and a lender such as Affirm or Klarna pays the shop now and lets you pay in four parts over six "
-             "weeks, often with no interest. <bookmark mark='c'/> The shop pays the lender a fee, because by this series' reading "
-             "people who can spread the cost buy more and spend more; and longer plans charge the shopper interest.",
+             "weeks, often with no interest. <bookmark mark='c'/> The shop pays the lender a fee, because, the lenders tell "
+             "shops, people who can spread the cost buy more and spend more; and longer plans charge the shopper interest.",
              base=[tag], steps=[VGroup(price, item), VGroup(arr, parts), who])
 
     def affirm_growth(self):
@@ -93,9 +92,9 @@ class Edges(VoiceoverScene):
         src = source("Affirm Holdings, Form 10-K for the fiscal year to June 2026", size=12)
         h = E["af_hist"]
         beat(self,
-             f"<bookmark mark='a'/> Affirm financed {h[2024]:.1f} billion dollars of purchases in the year to June 2024, "
-             f"<bookmark mark='b'/> {h[2025]:.1f} billion the next year <bookmark mark='c'/> and {h[2026]:.1f} billion in the year "
-             f"to June 2026, for {get('af48.users'):.1f} million active consumers.",
+             f"<bookmark mark='a'/> Affirm financed {h[2024]:.0f} billion dollars of purchases in the year to June 2024, "
+             "<bookmark mark='b'/> more the next year, <bookmark mark='c'/> and almost twice as much in the year to June 2026, "
+             f"for about {get('af48.users'):.0f} million active consumers.",
              base=[hd, src], steps=list(bars[:2]) + [VGroup(bars[2], note)])
 
     def affirm_money(self):
@@ -111,23 +110,9 @@ class Edges(VoiceoverScene):
         note = tx(f"revenue {E['af_rate']:.1f}% of volume: a lender, not a network", 18, STOCK, bold=True).to_edge(DOWN, buff=0.8)
         src = source("Affirm Holdings, Form 10-K for the fiscal year to June 2026", size=12)
         beat(self,
-             f"How does it earn? <bookmark mark='a'/> Merchants paid it {get('af48.merch'):.2f} billion dollars, about "
-             f"{100 * get('af48.merch') / g:.1f} per cent of the volume. <bookmark mark='b'/> Shoppers on longer plans paid "
-             f"{get('af48.interest'):.2f} billion of interest. <bookmark mark='c'/> Selling loans to investors brought gains of "
-             f"{get('af48.gain'):.2f} billion. <bookmark mark='d'/> Against that it set aside {get('af48.prov'):.2f} billion for loans "
-             f"that will not be repaid <bookmark mark='e'/> and paid {get('af48.funding'):.2f} billion on its own borrowing. In all "
-             f"its revenue was {E['af_rate']:.1f} per cent of the volume: the arithmetic of a lender, with the risks of one.",
+             f"How does it earn? <bookmark mark='a'/> Merchants paid it about {100 * get('af48.merch') / g:.0f} per cent of the "
+             "volume. <bookmark mark='b'/> Shoppers on longer plans paid more than the merchants did, in interest. <bookmark mark='c'/> "
+             "Selling loans to investors brought gains. <bookmark mark='d'/> Against that it set money aside for loans that will "
+             "not be repaid, <bookmark mark='e'/> and paid interest on its own borrowing. In all its revenue was about "
+             f"{E['af_rate']:.0f} per cent of the volume: the arithmetic of a lender, with the risks of one.",
              base=[rows.axis, hd, src], steps=list(rows[:4]) + [VGroup(rows[4], note)])
-
-    def lesson(self):
-        lines = [("crossing a border means currency, two banks, two rule books", OUT),
-                 ("Western Union keeps about three cents of each dollar sent", STOCK),
-                 ("buy now, pay later is lending, paid for by merchants and borrowers", A2A),
-                 ("Affirm's volume almost doubled in two years", ISSUER)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> crossing a border means a currency, two banks and two rule books. <bookmark mark='b'/> "
-             "Western Union keeps about three cents of each dollar its customers send. <bookmark mark='c'/> Buy now, pay later is "
-             "lending, paid for by merchants and by borrowers. <bookmark mark='d'/> And Affirm's volume almost doubled in two years.",
-             base=[head("Across borders, and buy now, pay later"), tag], steps=list(g))

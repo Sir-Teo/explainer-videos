@@ -71,10 +71,10 @@ class Arbitrage(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("Federal Reserve H.10 via FRED (EXINUS); this series' average annual rate, 2006 to 2026", size=12)
         beat(self,
-             "<bookmark mark='a'/> Indian pay rises fast in rupees. But firms sell in dollars and pay in rupees, and the rupee "
-             f"has fallen: about {A['r06']:.0f} to the dollar in 2006, {A['r26']:.0f} in 2026, an average fall of "
-             f"{A['rupee_rate']:.1f} per cent a year. Each fall makes every Indian salary cheaper in dollars, and has quietly "
-             "kept the arbitrage open.",
+             "<bookmark mark='a'/> Indian pay rises fast in rupees. But the firms sell in dollars and pay in rupees, and the "
+             f"rupee has fallen: from about {A['r06']:.0f} to the dollar in 2006 to more than twice that now, a fall of nearly "
+             "four per cent a year on average. Each fall makes every Indian salary cheaper in dollars, and it has quietly "
+             "kept the arbitrage open for twenty years.",
              base=[ch.frame, src], steps=[VGroup(L["rupees per dollar"], Lb["rupees per dollar"])])
 
     def incomes(self):
@@ -84,10 +84,10 @@ class Arbitrage(VoiceoverScene):
                         (f"{A['gdppc_usa'] / A['gdppc_ind']:.0f}x", "the gap", STOCK)], y=0.6, size=40, span=12.4)
         src = source("World Bank, World Development Indicators (current US$)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Behind the pay gap is a gap in income: about {usd(A['gdppc_ind'])} per person in India in 2024, "
-             f"<bookmark mark='b'/> {usd(A['gdppc_usa'])} in America, <bookmark mark='c'/> a ratio of about "
-             f"{A['gdppc_usa'] / A['gdppc_ind']:.0f} to one. In 2005 it was {A['ratio05']:.0f} to one. The gap is closing, but over "
-             "decades, not years.",
+             f"<bookmark mark='a'/> Behind the pay gap is a gap in income: about {usd(A['gdppc_ind'])} per person in India in "
+             "2024, <bookmark mark='b'/> against more than thirty times as much in America. <bookmark mark='c'/> Twenty years "
+             "earlier the ratio was about sixty to one. The gap is closing, but over decades, not years, and while it lasts "
+             "an hour of Indian work will sell for far less than an hour of American work of the same quality.",
              base=[src], steps=list(c))
 
     def lesson_(self):

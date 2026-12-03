@@ -12,6 +12,7 @@ class Young(VoiceoverScene):
         self.clusters()
         self.births()
         self.path()
+        self.europe()
         self.deaths()
         self.over_time()
         self.lesson_()
@@ -55,8 +56,8 @@ class Young(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Most new firms are not in new industries at all. But "
              f"they show how hard birth is. In {Y['last_year']} about {Y['births'] / 1000:.0f} thousand new American employer "
-             f"firms were born. <bookmark mark='b'/> Of each year's new firms since 1980, on average about {Y['mean5']:.0f} per "
-             "cent were still in business five years later.",
+             f"firms were born. <bookmark mark='b'/> Of each year's new firms since 1980, on average a little under half were "
+             "still in business five years later.",
              base=[src], steps=list(c))
 
     def path(self):
@@ -73,6 +74,31 @@ class Young(VoiceoverScene):
              "are scarce: the first years are the deadliest.",
              base=[rows.axis, hd, src], steps=[rows[0], VGroup(*rows[1:])])
 
+    def europe(self):
+        Y = R["young"]
+        US, EU, E14 = Y["path"], Y["eu"], Y["eu14"]
+        items = [("America, after 1 year", US[1], CORE, f"{US[1]:.0f}%"), ("America, after 3 years", US[3], CORE, f"{US[3]:.0f}%"),
+                 ("EU, after 1 year", EU[1], NEW, f"{EU[1]:.0f}%"), ("EU, after 3 years", EU[3], NEW, f"{EU[3]:.0f}%"),
+                 ("EU, 1-4 staff, after 1 year", E14[1], CASH, f"{E14[1]:.0f}%"),
+                 ("EU, 1-4 staff, after 3 years", E14[3], CASH, f"{E14[3]:.0f}%")]
+        rows = hbars(items, max_value=110, x0=0.6, top=1.9, row=0.66, length=5.2, size=18, bar_h=0.42)
+        hd = tx("New firms still in business after one and three years", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
+        note = tx(f"America: employer firms born in {Y['path_year']}.  EU: every firm, including those with no employees, "
+                  "reaching each age in 2024.", 15, GREY_B).move_to([0, -2.35, 0])
+        fit(hd)
+        fit(note)
+        src = source("US Census Bureau, Business Dynamics Statistics; Eurostat, business demography (bd_size), EU27, "
+                     "industry, construction and market services", size=12)
+        beat(self,
+             "Is that just America? <bookmark mark='a'/> Here are America's firms born in "
+             f"{Y['path_year']} again, after one year and after three. <bookmark mark='b'/> Europe's statistics office, "
+             "Eurostat, counts every firm, including the many with no employees, which the American figures leave out. Of the "
+             "European Union's new firms, about four in five reach their first birthday, much as in America, and a little "
+             "more than half reach their third, a few points fewer. <bookmark mark='c'/> Count only European firms with one "
+             "to four employees, closer to America's employer firms, and more survive, about two in three after three years. "
+             "The levels differ with what is counted; the shape does not. Birth is hard on both sides of the Atlantic.",
+             base=[rows.axis, hd, note, src], steps=[VGroup(*rows[0:2]), VGroup(*rows[2:4]), VGroup(*rows[4:6])])
+
     def deaths(self):
         Y = R["young"]
         D = Y["death"]
@@ -82,8 +108,8 @@ class Young(VoiceoverScene):
         hd = tx(f"Share of American firms of each age that died in {Y['last_year']}", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("US Census Bureau, Business Dynamics Statistics: firm deaths and firms by age; this series' ratios", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Look at one year, {Y['last_year']}. About {D[1]:.0f} per cent of one-year-old firms died "
-             f"that year, {D[3]:.0f} per cent of three-year-olds, {D[5]:.0f} per cent of five-year-olds. "
+             f"<bookmark mark='a'/> Back to America, and one year, {Y['last_year']}. About {D[1]:.0f} per cent of one-year-old "
+             f"firms died that year, and fewer at each age after: {D[5]:.0f} per cent of five-year-olds. "
              f"<bookmark mark='b'/> Among firms twenty-one and older, about {Y['death_old']:.0f} per cent. Each year survived "
              "makes the next more likely; youth itself is the risk.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:-1]), rows[-1]])
@@ -97,16 +123,17 @@ class Young(VoiceoverScene):
         src = source("US Census Bureau, Business Dynamics Statistics; this series' ratios of firms aged five to firms aged zero five years before", size=12)
         beat(self,
              "<bookmark mark='a'/> And it has hardly changed in forty years: whichever year you start, roughly half of "
-             "America's new firms are gone within five. A new industry's first companies face that, and a shakeout on top.",
+             "America's new firms are gone within five. A new industry's first companies face those odds, and then a "
+             "shakeout on top.",
              base=[ch.frame, src], steps=[ch.lines["still in business five years on"]])
 
     def lesson_(self):
         lesson(self, "Where entrants come from, and how long they last",
                [("the best-prepared entrants come from related firms and leaders' spin-offs", NEW),
                 ("so new industries cluster around their first leaders", CASH),
-                ("about half of all new American firms are gone within five years", DEAD),
+                ("about half of new American firms are gone within five years; much the same in Europe", DEAD),
                 ("a new industry adds a shakeout to that", CORE)],
-               "So: <bookmark mark='a'/> the best-prepared entrants come from related industries and from the leaders' own "
-               "employees. <bookmark mark='b'/> So new industries cluster around their first leaders. <bookmark mark='c'/> "
-               "About half of all new American firms are gone within five years, <bookmark mark='d'/> and a new industry adds "
-               "a shakeout to that.")
+               "<bookmark mark='a'/> The best-prepared entrants come from related industries and from the leaders' own "
+               "employees, <bookmark mark='b'/> so new industries cluster around their first leaders. <bookmark mark='c'/> "
+               "About half of new American firms are gone within five years, and Europe's thin out at much the same pace, "
+               "<bookmark mark='d'/> and a new industry adds a shakeout to that.")

@@ -39,8 +39,8 @@ class Called(VoiceoverScene):
         tag = estimate_tag("this series' scoring", size=12)
         beat(self,
              "<bookmark mark='a'/> Scored: every forecast of users, subscribers and revenue landed within one per cent. "
-             "<bookmark mark='b'/> Every forecast of margin and profit was beaten. In this series' reading, that is what a "
-             "subscription business looks like from inside: next quarter's revenue is mostly this quarter's subscribers, and "
+             "<bookmark mark='b'/> Every forecast of margin and profit was beaten. That is what a subscription business looks "
+             "like from inside: next quarter's revenue is mostly this quarter's subscribers, and "
              "a company that beats its own forecasts every time is forecasting a little low on purpose.",
              base=[tag], steps=list(c))
 
@@ -50,19 +50,19 @@ class Called(VoiceoverScene):
                        tx(f"Spotify's gross margin for the full year 2027 will be at least {C['target']:.1f}%.", 21, WHITE, bold=True),
                        tx(f"Probability: {100 * C['prob']:.0f}%", 21, SERVICE, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([0, 1.7, 0])
         why = bullets([f"for: {C['gm23']}% in 2023, {C['gm25']}% in 2025, about {C['gm26']:.1f}% in 2026 with Q4's forecast of {C['g4gm']}%",
-                       "for: price rises and marketplace programs keep adding a point or so a year",
+                       "for: revenue growing faster than royalty costs, and marketplace programs, as its annual report says",
                        "against: Q3 2026 slipped back to 33.0%; new label deals, audiobooks and video creators cost money"],
                       size=16).move_to([0, -0.8, 0])
         rule = tx(f"scored on Spotify's Form 20-F for 2027: gross margin as reported, to one decimal; true if {C['target']:.1f}% or more", 15, GREY_B
                   ).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Spotify's gross margin for 2027 will be at least {C['target']:.1f} per "
-             f"cent, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the margin has risen from "
+             "And a forecast of our own, for the record. <bookmark mark='a'/> Spotify's gross margin for 2027 will be at least "
+             f"{C['target']:.1f} per cent; the chance, we judge, is {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the margin has risen from "
              f"{C['gm23']} per cent in 2023 to {C['gm25']} in 2025 and about {C['gm26']:.1f} this year, counting the company's own "
              f"forecast of {C['g4gm']} for the last quarter. Against: the third quarter slipped back, and every new deal with "
-             "the labels, every audiobook and every payment to video podcasters is a cost. <bookmark mark='c'/> Its annual "
-             "report for 2027 will settle it.",
+             "the labels, every audiobook and every payment to video podcasters is a cost. <bookmark mark='c'/> Spotify's "
+             "report for 2027 will show whether we were right.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):

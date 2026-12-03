@@ -70,7 +70,7 @@ class Loyalty(VoiceoverScene):
         tag = estimate_tag("this series' summary of a co-branded card programme", size=12)
         src = source("Delta Air Lines, results release of 9 October 2026", size=12)
         beat(self,
-             "How does it work? In this series' reading, <bookmark mark='a'/> a bank buys miles in bulk and hands them to "
+             "How does it work? <bookmark mark='a'/> A bank buys miles in bulk and hands them to "
              "people who spend on its card. <bookmark mark='b'/> The airline pays the miles back as seats, often seats that "
              "would otherwise have flown empty, which, as Run it showed, cost it almost nothing. <bookmark mark='c'/> And the "
              "bank's cash comes in every month. <bookmark mark='d'/> In the third quarter of 2026, a quarter of costly fuel, "

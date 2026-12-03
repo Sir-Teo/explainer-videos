@@ -212,3 +212,131 @@ add(
     r("gmv.us", 453.6, "US$ billion", "their extrapolation of the long-run fall in the value of all US office buildings",
       "Gupta, Mittal and Van Nieuwerburgh, NBER Working Paper 30526, September 2022", GMV, "long run (model)", kind="study"),
 )
+
+
+# ---------------------------------------------------------------------------------------------------- beyond America
+# Owners and developers outside America, from their own reports (latest full year), added 2026-12-03.  Converted to
+# dollars at the Federal Reserve's 2025 annual average rates (H.10), as Parts 23-25 do.
+C2 = "2026-12-03"
+SHKP26 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091000334.pdf"
+CRL25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033000055.pdf"
+MF26 = "https://www.mitsuifudosan.co.jp/english/corporate/ir/presentation/pdf/FR_BH2605e.pdf"
+DLF26 = "https://www.dlf.in/related-pdf/Intergarted-Filing-Financial-Consolidated-Q4FY26.pdf"
+DLF_CALL = "https://www.dlf.in/qu-result/Q4FY26-DLF-Earnings-transcript-2025-26.pdf"
+DCCDL = "https://www.dlf.in/dccdl/pdf/sustainability-report/DCCDL_Sustainability_Report_FY25_26.pdf"
+VNA_FS = ("https://report.vonovia.com/2025/q4/app/uploads/"
+          "Vonovia_SE_Annual_Report_2025-Consolidated-Financial-Statements.pdf")
+VNA_KEY = "https://report.vonovia.com/2025/q4/app/uploads/Vonovia-SE_Annual-Report_2025-Key-Figures.pdf"
+SGRO25 = "https://www.segro.com/media/xm5nnedv/fy25-press-release-full-version-final.pdf"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
+
+
+def fx26(key, value, unit, series, definition):
+    return r2(key, value, unit, f"{definition}, 2025 annual average (FRED {series}, Federal Reserve H.10)",
+              "Board of Governors of the Federal Reserve System, H.10 foreign exchange rates, via FRED",
+              f"https://fred.stlouisfed.org/series/{series}", "2025", "official")
+
+
+def co(source, url, fact):
+    def f(key, value, unit, definition, note=""):
+        return r2(key, value, unit, definition, source, url, fact, note=note)
+    return f
+
+
+shkp = co("Sun Hung Kai Properties Limited, 2025/26 annual results announcement (10 September 2026), consolidated income "
+          "statement", SHKP26, "year to 2026-06-30")
+crl = co("China Resources Land Limited, announcement of results for the year ended 31 December 2025 (30 March 2026)", CRL25,
+         "2025")
+mf = co("Mitsui Fudosan Co., Ltd., Financial Results and Business Highlights for FY2025 (May 2026), consolidated statements "
+        "of income", MF26, "year to 2026-03-31")
+dlf = co("DLF Limited, audited consolidated financial results for the year ended 31 March 2026 (integrated filing, board "
+         "meeting of 13 May 2026)", DLF26, "year to 2026-03-31")
+vna = co("Vonovia SE, Annual Report 2025: consolidated financial statements (income statement; segment information, Group "
+         "column)", VNA_FS, "2025")
+sgro = co("SEGRO plc, results for the year ended 31 December 2025 (20 February 2026), condensed group income statement",
+          SGRO25, "2025")
+
+
+def vna_key(key, y, value, definition):
+    return r2(f"{key}.{y}", value, "EUR million", f"{definition}, {y}", "Vonovia SE, Annual Report 2025: key figures, 2021-2025",
+              VNA_KEY, str(y))
+
+
+add(
+    fx26("p26.fx.hkd", 7.7956, "HKD per USD", "AEXHKUS", "Hong Kong dollars to one US dollar"),
+    fx26("p26.fx.cny", 7.1875, "CNY per USD", "AEXCHUS", "Chinese yuan to one US dollar"),
+    fx26("p26.fx.jpy", 149.5686, "JPY per USD", "AEXJPUS", "Japanese yen to one US dollar"),
+    fx26("p26.fx.inr", 87.1468, "INR per USD", "AEXINUS", "Indian rupees to one US dollar"),
+    fx26("p26.fx.eur", 1.1306, "USD per EUR", "AEXUSEU", "US dollars to one euro"),
+    fx26("p26.fx.gbp", 1.3192, "USD per GBP", "AEXUSUK", "US dollars to one pound sterling"),
+    # Sun Hung Kai Properties (Hong Kong): develops homes to sell, lets offices and malls
+    shkp("shkp.rev", 94194, "HKD million", "revenue, year to 30 June 2026 (HK$79,721m a year earlier)"),
+    shkp("shkp.net", 21426, "HKD million", "profit attributable to the Company's shareholders (reported, after a HK$366m fall "
+         "in the fair value of investment properties)"),
+    shkp("shkp.under", 22850, "HKD million", "underlying profit attributable to shareholders, excluding fair-value changes on "
+         "investment properties"),
+    shkp("shkp.rent", 24987, "HKD million", "gross rental income including joint ventures and associates (net rental income "
+         "HK$18,571m)"),
+    # China Resources Land (mainland China): developer and mall owner
+    crl("crl.rev", 281437.885, "CNY million", "revenue, 2025 (development RMB238.16bn, investment-property rental RMB25.44bn, "
+        "asset-light management RMB17.83bn)"),
+    crl("crl.net", 25417.534, "CNY million", "profit for the year attributable to owners of the Company (includes a RMB5.89bn "
+        "gain in the fair value of investment properties)"),
+    crl("crl.core", 22480, "CNY million", "core net profit: profit attributable to owners excluding revaluation gains on "
+        "investment properties (RMB22.48bn)"),
+    crl("crl.malls", 98, "malls", "shopping malls in operation at the end of 2025"),
+    # Mitsui Fudosan (Japan): offices, malls, logistics, homes; Japanese GAAP carries buildings at cost
+    mf("mf.rev", 2709747, "JPY million", "revenue from operations, year to 31 March 2026"),
+    mf("mf.net", 278684, "JPY million", "profit attributable to owners of parent, year to 31 March 2026"),
+    mf("mf.leasing", 936601, "JPY million", "leasing revenue, year to 31 March 2026"),
+    # DLF (India): homes to sell; its offices and malls sit in DCCDL, two-thirds owned, equity-accounted
+    dlf("dlf.rev", 8194.02, "INR crore", "revenue from operations, year to 31 March 2026 (consolidated, Ind AS)"),
+    dlf("dlf.net", 4414.68, "INR crore", "total profit for the period attributable to owners of the parent, year to 31 March "
+        "2026"),
+    dlf("dlf.jv", 1792.83, "INR crore", "share of profit of associates and joint ventures accounted for using the equity "
+        "method, year to 31 March 2026"),
+    r2("dlf.rental", 50, "million sq ft", "rental portfolio, 'at industry-leading occupancy of 95%'", "DLF Limited, Q4 FY26 "
+       "earnings call transcript (14 May 2026)", DLF_CALL, "2026-03-31"),
+    r2("dlf.gic", 1, "flag", "DCCDL, DLF's rental platform of offices and shops, is a partnership established in 2017 between "
+       "DLF Limited and a company owned by GIC, Singapore's sovereign wealth fund, 'where GIC holds a one-third stake in the "
+       "consolidated rental business'", "DLF Cyber City Developers Limited, Sustainability Report FY2025-26", DCCDL, "2026"),
+    # Vonovia (Germany): flats
+    vna("vna.rev", 6746.2, "EUR million", "segment revenue (continuing operations), Group total, 2025 (EUR7,080.5m in 2024)"),
+    vna("vna.net", 3723.0, "EUR million", "profit for the period attributable to Vonovia's shareholders, 2025 (2024: "
+        "EUR-896.0m); includes a EUR1,390.0m gain from fair-value adjustments of investment properties and a EUR1,586.5m "
+        "income-tax credit"),
+    r2("vna.adj", 1541.0, "EUR million", "adjusted earnings for the period attributable to Vonovia's shareholders, 2025 "
+       "(excludes valuation effects)", "Vonovia SE, Annual Report 2025: key figures", VNA_KEY, "2025"),
+    r2("vna.flats", 530979, "flats", "own apartments at the end of 2025", "Vonovia SE, Annual Report 2025: key figures",
+       VNA_KEY, "2025-12-31"),
+    *[vna_key("vna.fv", y, v, "income from fair-value adjustments of investment properties") for y, v in
+      ((2021, 7393.8), (2022, -1177.6), (2023, -10651.2), (2024, -1559.0), (2025, 1390.0))],
+    *[vna_key("vna.profit", y, v, "profit for the period") for y, v in
+      ((2021, 2440.5), (2022, -669.4), (2023, -6756.2), (2024, -962.3), (2025, 4185.5))],
+    *[vna_key("vna.rental", y, v, "adjusted EBITDA of the Rental segment") for y, v in
+      ((2021, 1778.5), (2022, 2254.3), (2023, 2401.7), (2024, 2385.7), (2025, 2445.0))],
+    # SEGRO (Britain and continental Europe): warehouses
+    sgro("sgro.rev", 726, "GBP million", "revenue, 2025 (GBP675m in 2024)"),
+    sgro("sgro.net", 551, "GBP million", "profit after tax, 2025 (includes GBP55m of realised and unrealised property gains "
+         "and GBP109m share of joint ventures' profit)"),
+    sgro("sgro.adj", 495, "GBP million", "Adjusted profit after tax, 2025, which excludes realised and unrealised property "
+         "gains"),
+    sgro("sgro.space", 117, "million sq ft", "space owned or managed (10.9 million square metres), valued at GBP22.0bn"),
+)
+
+# how each carries its buildings: at depreciated cost (America; Mitsui Fudosan) or at fair value, revalued through profit
+add(
+    r2("pld.cost", 1, "flag", "'Real estate assets are carried at depreciated cost'", "Prologis, Inc., Form 10-K for 2025",
+       PLD, "2025"),
+    shkp("shkp.fv", 1, "flag", "the statements are 'prepared under the historical cost convention except for investment "
+         "properties and certain financial instruments, which are measured at fair value'"),
+    crl("crl.fv", 1, "flag", "'prepared under the historical cost convention, except for investment properties and certain "
+        "financial instruments which have been measured at fair value'"),
+    vna("vna.ias40", 1, "flag", "investment properties are measured at fair value 'in accordance with IAS 40 in conjunction "
+        "with IFRS 13'; changes in fair value are recognised in profit"),
+    mf("mf.book", 1, "flag", "reports its rental properties at book value and shows their 'valuation gains' separately "
+       "('Trends in book value and valuation gains on rental properties')"),
+)

@@ -20,12 +20,12 @@ class Biotech(VoiceoverScene):
         vl = draw.vial(1.2, BIO).move_to([-5.6, 1.6, 0])
         src = source("Moderna, Inc., Forms 10-K via SEC company facts: revenue", size=12)
         beat(self,
-             "Moderna shows the whole arc. <bookmark mark='a'/> In 2019 it was a research company with "
-             f"{m[2019] * 1e3:.0f} million dollars of revenue and no product on sale. <bookmark mark='b'/> With its Covid "
-             f"vaccine it sold {m[2021]:.1f} billion dollars in 2021 and {m[2022]:.1f} billion in 2022. "
-             f"<bookmark mark='c'/> By 2025 it was down to {m[2025]:.1f} billion, and losing more than it sold. One "
-             "product can make a biotech company, and its decline can leave the company searching for the next one, "
-             "spending the cash the good years left behind on trials that may or may not succeed.",
+             "Moderna shows the whole arc. <bookmark mark='a'/> In 2019 it was a research company with almost no "
+             "revenue and no product on sale. <bookmark mark='b'/> With its Covid vaccine it sold "
+             f"{m[2021]:.1f} billion dollars in 2021, and a little more in 2022. <bookmark mark='c'/> By 2025 it was "
+             f"down to {m[2025]:.1f} billion, and losing more than it sold. One product can make a biotech company, "
+             "and its decline can leave the company searching for the next one, spending the cash the good years left "
+             "behind on trials that may or may not succeed.",
              base=[vl, head("Moderna's revenue"), src], steps=[VGroup(*bars_[:2]), VGroup(*bars_[2:4]), VGroup(*bars_[4:])])
 
     def winners(self):
@@ -39,13 +39,13 @@ class Biotech(VoiceoverScene):
                             tx(f"kept: {100 * mg[k]:.0f}% (median, 2021-2025)", 17, GOOD, bold=True).move_to([3.2, y, 0])))
         src = source("Forms 10-K via SEC company facts: research and development and net income over revenue", size=12)
         beat(self,
-             "The biotech companies that found protected products are among the most profitable companies in this series. "
-             f"<bookmark mark='a'/> Vertex, which sells medicines for cystic fibrosis, spends {100 * rd['Vertex']:.0f} per "
-             f"cent of its revenue on research and keeps {100 * mg['Vertex']:.0f} per cent as profit. "
-             f"<bookmark mark='b'/> Regeneron spends {100 * rd['Regeneron']:.0f} per cent on research and keeps "
-             f"{100 * mg['Regeneron']:.0f}. <bookmark mark='c'/> Amgen and Gilead, the older biotech companies, spend about "
-             "a fifth and keep about a fifth. <bookmark mark='d'/> Research is their biggest cost, and the protected "
-             "product pays for it with room to spare.",
+             "The biotech companies that found protected products are among the most profitable companies in medicine. "
+             "<bookmark mark='a'/> Vertex, which sells medicines for cystic fibrosis, spends about a third of its "
+             "revenue on research and keeps about another third as profit. <bookmark mark='b'/> Regeneron spends "
+             f"{100 * rd['Regeneron']:.0f} per cent on research and keeps {100 * mg['Regeneron']:.0f}. "
+             "<bookmark mark='c'/> Amgen and Gilead, the older biotech companies, spend about a fifth and keep about a "
+             "fifth. <bookmark mark='d'/> Research is their biggest cost, and the protected product pays for it with "
+             "room to spare.",
              base=[head("Biotech companies that made it"), src], steps=list(rows))
 
     def bought(self):
@@ -58,8 +58,9 @@ class Biotech(VoiceoverScene):
         src = source("Merck & Co., Inc., Form 10-K 2025", size=12)
         beat(self,
              "And many small companies end up inside big ones. <bookmark mark='a'/> A large company facing a patent date "
-             "needs new drugs; <bookmark mark='b'/> a small company with a promising one needs money for Phase three and "
-             "a sales force. <bookmark mark='c'/> So the large company buys it. <bookmark mark='d'/> Merck, with Keytruda's "
-             f"date approaching, acquired Cidara for about {B['cidara']:.1f} billion dollars in January 2026. Much of the "
-             "industry's invention happens in small companies; much of its selling, in large ones.",
+             "needs new drugs; <bookmark mark='b'/> a small company with a promising one needs money for Phase three "
+             "and a sales force. <bookmark mark='c'/> So the large company buys it, or buys the right to the drug "
+             "alone, a licence, paying some money up front and more as the drug passes each stage. "
+             "<bookmark mark='d'/> Merck's purchase of Cidara, with Keytruda's date approaching, is the first kind. "
+             "Much of the industry's invention happens in small companies; much of its selling, in large ones.",
              base=[src], steps=[big, small, [arr, al], ex])

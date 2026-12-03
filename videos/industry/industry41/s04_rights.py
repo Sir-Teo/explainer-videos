@@ -41,10 +41,10 @@ class Rights(VoiceoverScene):
         src = source("Warner Music Group, Form 10-K for fiscal 2026 (year to September)", size=12)
         beat(self,
              "Here is the recording side of the third-largest music company. <bookmark mark='a'/> Warner Music's recordings "
-             f"earned {Rr['rec']:.1f} billion dollars in its latest year, {Rr['digital']:.1f} billion of it from streaming and "
-             f"downloads. <bookmark mark='b'/> Physical records, mostly vinyl now, still brought in {1000 * Rr['physical']:.0f} "
-             f"million. <bookmark mark='c'/> Merchandise, concert shares and brand deals, {1000 * Rr['services']:.0f} million. "
-             f"<bookmark mark='d'/> And licences for films, adverts and games, {1000 * Rr['licensing']:.0f} million.",
+             f"earned {Rr['rec']:.1f} billion dollars in its latest year, two-thirds of it from streaming and downloads. "
+             "<bookmark mark='b'/> Physical records, mostly vinyl now, still brought in more than half a billion. "
+             "<bookmark mark='c'/> Merchandise, concert shares and brand deals, more still. <bookmark mark='d'/> And licences "
+             "for films, adverts and games, a little less than records.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def publishing(self):
@@ -58,11 +58,11 @@ class Rights(VoiceoverScene):
         note = tx(f"operating income: recordings {bn(Rr['recoi'], 2)}; songs {bn(Rr['puboi'], 2)}", 18, PROFIT, bold=True).to_edge(DOWN, buff=1.0)
         src = source("Warner Music Group, Form 10-K for fiscal 2026", size=12)
         beat(self,
-             f"The song side is smaller: {Rr['pub']:.2f} billion dollars. <bookmark mark='a'/> Most of it now comes from streaming "
-             f"services, {1000 * Rr['pubdigital']:.0f} million. <bookmark mark='b'/> Then from public performance, radio and venues "
+             f"The song side is smaller: {Rr['pub']:.1f} billion dollars. <bookmark mark='a'/> Most of it now comes from streaming "
+             "services. <bookmark mark='b'/> Then from public performance, radio and venues "
              f"and shops, <bookmark mark='c'/> and from placing songs in films and adverts, <bookmark mark='d'/> and a little "
-             f"from copies on discs. <bookmark mark='e'/> Recordings earned the company {Rr['recoi']:.2f} billion dollars of "
-             f"operating income, songs {1000 * Rr['puboi']:.0f} million.",
+             f"from copies on discs. <bookmark mark='e'/> Recordings earned the company {Rr['recoi']:.1f} billion dollars of "
+             f"operating income, songs {1000 * Rr['puboi']:.0f} million: per dollar of revenue, the songs kept almost as much.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
     def board(self):
@@ -90,10 +90,10 @@ class Rights(VoiceoverScene):
                   ).to_edge(DOWN, buff=1.0)
         src = source("Sony Group, Form 20-F for the year to March 2026", size=12)
         beat(self,
-             "Another of the three largest music companies tells the same story in yen. <bookmark mark='a'/> Sony earned "
-             f"{S['stream23']:,.0f} billion yen from streaming its recordings two years ago, <bookmark mark='b'/> "
-             f"{S['stream']:,.0f} billion in its latest year, <bookmark mark='c'/> and another {S['pub']:,.0f} billion from its "
-             "songs. <bookmark mark='d'/> Its music segment as a whole, "
+             "Another of the three largest music companies, in Japan, tells the same story in yen. <bookmark mark='a'/> Sony's "
+             "streaming income from its recordings <bookmark mark='b'/> grew by a fifth in two years, to "
+             f"{S['stream']:,.0f} billion yen, <bookmark mark='c'/> and its songs earned about half that. <bookmark mark='d'/> Its "
+             "music segment as a whole, "
              f"with its anime films and mobile games, earned {S['op']:,.0f} billion yen of operating income.",
              base=[src], steps=[c[0], c[1], c[2], note])
 
@@ -104,7 +104,7 @@ class Rights(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> every track has two owners, the recording's and the song's. <bookmark mark='b'/> The "
+             "Two copyrights, then. <bookmark mark='a'/> Every track has two owners, the recording's and the song's. <bookmark mark='b'/> The "
              "recordings earn more; the songs earn steadily, from every use of them. <bookmark mark='c'/> And in America the "
              "price of a song on a streaming service is set by judges.",
              base=[head("Two copyrights"), tag], steps=list(g))

@@ -17,3 +17,6 @@ SCENES = [
     ("s12_called", "Called", "10. Called it, and three forecasts"),
     ("s13_outro", "Outro", "Sixty-four parts"),
 ]
+
+# Chapters re-rendered at a yearly refresh (SYLLABUS §1.3); the rest are durable.
+DATED = ("s08_structure", "s09_risks", "s10_changing", "s12_called")

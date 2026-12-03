@@ -27,10 +27,11 @@ class Fuel(VoiceoverScene):
         m3 = marker(ch.ax, 2025.5, a[2025], f"2025: ${a[2025]:.2f}", ALL, side=DOWN)
         src = source("EIA, kerosene-type jet fuel, US Gulf Coast (monthly), via FRED", size=12)
         beat(self,
-             "Jet fuel's price, a gallon at a time. <bookmark mark='a'/> In 2020, with the planes grounded, it averaged "
-             f"{a[2020]:.2f} dollars. <bookmark mark='b'/> In 2022, after Russia invaded Ukraine, {a[2022]:.2f}. "
-             f"<bookmark mark='c'/> In 2025, {a[2025]:.2f}. Delta burned {R['fuel']['gallons'] / 1e3:.1f} billion gallons in "
-             "2025: every ten cents is more than four hundred million dollars.",
+             "Jet fuel's price, a gallon at a time, moves with the world's news. <bookmark mark='a'/> In 2020, with the "
+             "planes grounded, it fell to about a dollar. <bookmark mark='b'/> In 2022, after Russia invaded Ukraine, it "
+             "averaged more than three. <bookmark mark='c'/> By 2025 it had settled near two. An airline the size of Delta "
+             "burns over four billion gallons a year, so every ten cents on a gallon is more than four hundred million "
+             "dollars.",
              base=[ch.frame, src], steps=[[ch.lines["jet fuel"], m1], m2, m3])
 
     def spike(self):
@@ -45,8 +46,8 @@ class Fuel(VoiceoverScene):
         beat(self,
              "Now zoom in on the last year. <bookmark mark='a'/> Through the second half of 2025 and into February 2026, a "
              f"gallon cost a little over two dollars. <bookmark mark='b'/> In March 2026, with the Strait of Hormuz all but "
-             f"closed, it jumped to {M['2026-03']:.2f}, and by May to {M['2026-05']:.2f}: in two months, almost double. "
-             f"<bookmark mark='c'/> In August it was still {M['2026-08']:.2f}.",
+             f"closed, it jumped, and by May it was {M['2026-05']:.2f}: up by three-quarters in three months. "
+             "<bookmark mark='c'/> Through the summer it eased, then climbed again.",
              base=[lab, src], steps=[VGroup(*cols[:k]), VGroup(*cols[k:k + 3]), VGroup(*cols[k + 3:])])
 
     def year(self):
@@ -57,10 +58,11 @@ class Fuel(VoiceoverScene):
         lab = tx("Delta: all-in price of a gallon of fuel", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Delta Air Lines, Form 10-K for 2025 and results releases of April, July and October 2026", size=12)
         beat(self,
-             f"Now Delta's own fuel. <bookmark mark='a'/> In 2025 it paid {F['dal25']:.2f} dollars a gallon, all in. "
-             f"<bookmark mark='b'/> In April 2026, with war in the Gulf, it expected about {F['q2']:.2f} for the second "
-             f"quarter. <bookmark mark='c'/> By July, {F['q3']:.2f} for the third. <bookmark mark='d'/> In October, "
-             f"{F['q4']:.2f} again for the fourth.",
+             "Delta's own forecasts show the same shock from the inside. <bookmark mark='a'/> In 2025 it paid about "
+             f"{F['dal25']:.2f} dollars a gallon, all in. <bookmark mark='b'/> In April "
+             f"2026, with war in the Gulf, it expected about {F['q2']:.2f} for the second quarter. <bookmark mark='c'/> By "
+             "July it expected less. <bookmark mark='d'/> In October it was braced for the April price again: an "
+             "airline's fuel forecast is only as good as its guess about the war.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2], rows[3]])
 
     def hit(self):
@@ -86,7 +88,7 @@ class Fuel(VoiceoverScene):
         lab = tx("American airline fares in 2026, change from the same month of 2025 (consumer price index)", 16, GREY_A).to_edge(UP, buff=0.8)
         src = source("BLS, CPI-U for airline fares, not seasonally adjusted, via FRED", size=12)
         beat(self,
-             "Did the airlines pass it on? <bookmark mark='a'/> In January and February 2026, fares were a few per cent "
+             "Did the airlines pass it on? <bookmark mark='a'/> In January and February 2026, fares were only a little "
              f"above a year before. <bookmark mark='b'/> From March they climbed, and by May they were {F['2026-05']:.0f} per "
              f"cent higher than in May 2025. <bookmark mark='c'/> Through the summer they stayed more than a fifth higher. "
              "When every airline's main variable cost rises at once, they can all raise fares at once; what none of them can "
@@ -102,8 +104,8 @@ class Fuel(VoiceoverScene):
         plane = draw.plane(2.4).move_to([0, -2.0, 0])
         src = source("Southwest Airlines, Form 10-K for 2025", size=12)
         beat(self,
-             "The one defence an airline controls is the aircraft. <bookmark mark='a'/> Southwest flew "
-             f"{a:.1f} seat-miles on a gallon of fuel in 2022 <bookmark mark='b'/> and {b:.1f} in 2025, as newer, more "
-             f"efficient planes replaced old ones: {100 * (b / a - 1):.0f} per cent more for the same gallon. It takes years "
+             "The one defence an airline controls is the aircraft. <bookmark mark='a'/> In 2022 Southwest flew about "
+             f"{a:.0f} seat-miles on a gallon of fuel. <bookmark mark='b'/> By 2025, as newer, more efficient planes "
+             f"replaced old ones, it got {100 * (b / a - 1):.0f} per cent more from the same gallon. It takes years "
              "and billions of dollars, and it still leaves the airline exposed to the price.",
              base=[lab, plane, src], steps=[rows[0], rows[1]])

@@ -44,8 +44,8 @@ class Selling(VoiceoverScene):
              "three hundred million air bookings in 2025. <bookmark mark='b'/> Amadeus, based in Madrid, handled close to "
              "half a billion for travel agencies. <bookmark mark='c'/> Divide Sabre's distribution "
              "revenue by its bookings and it comes to about six dollars each; at Amadeus a little more. A few dollars on a "
-             "ticket sounds small, until you remember from chapter two that an airline's margin on a flight is a few hundred "
-             "dollars, if it is lucky.",
+             "ticket sounds small, until you remember from chapter two that Southwest kept only a few hundred dollars on a "
+             "typical flight.",
              base=[rack, src], steps=[c[0], c[1], c[2]])
 
     def money(self):

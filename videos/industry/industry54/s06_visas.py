@@ -47,9 +47,10 @@ class Visas(VoiceoverScene):
                            "requests", size=12)
         beat(self,
              "<bookmark mark='a'/> The cap is far below demand, so a lottery decides who may apply. <bookmark mark='b'/> Each "
-             "spring, many more employers register than there are visas. <bookmark mark='c'/> Outsourcing firms, technology "
-             "companies and universities all draw from the same pool. <bookmark mark='d'/> A winner may work for that "
-             "employer for up to six years.",
+             "spring, many more employers register than there are visas. <bookmark mark='c'/> Outsourcing firms and "
+             "technology companies draw from the same pool; universities and non-profit research institutes are exempt from "
+             "the cap. <bookmark mark='d'/> A winner may work for that employer for up to six years, and it is the employer "
+             "that files: a visa holder who wants to change jobs needs a new employer to file for them.",
              base=[pp, tag], steps=list(lines))
 
     def fee(self):

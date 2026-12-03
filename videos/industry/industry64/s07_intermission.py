@@ -36,8 +36,11 @@ class Intermission(VoiceoverScene):
         t = ctable(rows, col_x=[-6.0, 2.6], top=2.0, row_h=0.62, size=16, colors=[WHITE, CHECK])
         src = source("FTC Funeral Rule, 16 CFR Part 453 (eCFR, current text)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Why do funeral prices rise faster? This report cannot say for certain. But it can say "
-             "how prices are shown. The Federal Trade Commission's Funeral Rule, in its present form since 1994, requires a "
+             "<bookmark mark='a'/> Why do funeral prices rise faster? This report cannot say for certain. One candidate, "
+             "not tested here: a funeral is mostly people's time and a building, and services made of time tend to grow "
+             "dearer than goods, whose makers keep finding cheaper ways to make them. Economists call it Baumol's cost "
+             "disease. Testing it would need a funeral home's costs over decades, which no public source gives. What the "
+             "report can say is how prices are shown. The Federal Trade Commission's Funeral Rule, in its present form since 1994, requires a "
              "general price list, with each item priced on its own: <bookmark mark='b'/> the funeral "
              "director's basic services, the transfer, embalming, the viewing, the hearse, the caskets, and the simplest "
              "options, direct cremation and immediate burial. <bookmark mark='c'/> And prices must be given on the "

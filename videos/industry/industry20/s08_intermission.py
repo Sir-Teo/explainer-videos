@@ -19,11 +19,11 @@ class Intermission(VoiceoverScene):
         src = source("Federal Reserve, G.17: industrial production of pharmaceuticals and medicines (IPG3254S), annual "
                      "averages, via FRED", size=12)
         beat(self,
-             "Meanwhile, the factories. <bookmark mark='a'/> America's output of medicines, as the Federal Reserve "
-             f"measures it, grew more than fourfold from 1972 to {max(ip, key=ip.get)}, then fell by about a quarter to "
-             f"2019, <bookmark mark='b'/> and in 2025 stood at {Ou['x']:.1f} times its 1972 level. It moves in long swings "
-             "of its own rather than with each recession: people keep taking their medicines in a downturn, and in 2009, "
-             "when machinery orders fell by almost a third, medicine output fell six per cent.",
+             "Second, the factories. <bookmark mark='a'/> America's output of medicines, as the Federal Reserve "
+             f"measures it, grew more than fourfold from 1972 to {max(ip, key=ip.get)}, then fell by about a quarter, "
+             f"<bookmark mark='b'/> and in 2025 stood at {Ou['x']:.1f} times its 1972 level. It moves in long "
+             "swings of its own rather than with each recession: people keep taking their medicines in a downturn, and "
+             "in 2009, when machinery orders fell by almost a third, medicine output fell six per cent.",
              base=[ch.frame, src], steps=[ch.lines["output"], end])
 
     def prices(self):
@@ -40,9 +40,9 @@ class Intermission(VoiceoverScene):
         src = source("BLS, producer price index for pharmaceutical preparation manufacturing (PCU325412325412) and CPI-U, "
                      "annual averages, via FRED", size=12)
         beat(self,
-             "An intermission, and two pictures. First, prices. <bookmark mark='a'/> Since 1982 the prices American drug "
-             f"makers charge, as the Bureau of Labor Statistics measures them, have risen {P['ppi_x']:.1f} times, while "
-             f"consumer prices in general rose {P['cpi_x']:.1f} times. <bookmark mark='b'/> Against everything else, "
+             "An intermission, and three pictures. First, prices. <bookmark mark='a'/> Since 1982 the prices American "
+             "drug makers charge, as the Bureau of Labor Statistics measures them, have risen about eightfold, while "
+             "consumer prices in general rose a little over threefold. <bookmark mark='b'/> Against everything else, "
              f"medicines cost {rel[2025]:.1f} times what they did. The index mixes protected brands with cheap generics, "
              "so the average hides both the cliff and the boom.",
              base=[ch.frame, one, hd, src], steps=[ch.lines["drug makers' prices"], end])
@@ -55,8 +55,8 @@ class Intermission(VoiceoverScene):
         src = source("US Food and Drug Administration, Center for Drug Evaluation and Research: Novel Drug Approvals, 2021-2025",
                      size=12)
         beat(self,
-             "Second, the new medicines. <bookmark mark='a'/> Each year the FDA's drug centre approves a few dozen drugs "
-             f"with ingredients never sold in America before: {A[2021]} in 2021, {A[2022]} in 2022, <bookmark mark='b'/> "
-             f"{A[2023]} in 2023, {A[2024]} in 2024 and {A[2025]} in 2025. That is the whole industry's output of new "
+             "Third, the new medicines. <bookmark mark='a'/> Each year the FDA's drug centre approves a few dozen drugs "
+             f"with ingredients never sold in America before: {A[2021]} in 2021, fewer the next year, "
+             "<bookmark mark='b'/> and around fifty in each year since. That is the whole industry's output of new "
              "molecules: about fifty a year, each the survivor of a long funnel.",
              base=[caps, head("New drugs approved by the FDA each year"), src], steps=[VGroup(bars_[0], bars_[1]), VGroup(*bars_[2:])])

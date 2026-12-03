@@ -50,6 +50,11 @@ class Changing(VoiceoverScene):
     def race(self):
         Dd = R["deaths"]
         drag = 0.5 * R["home"]["volume"]
+        h, y = R["home"]["model"], R["home"]["year"]
+        more = h.calls * Dd["growth"] / 100
+        gain = more * y["per_call"]
+        cut = -0.5 * R["home"]["mix"]
+        loss = cut * (h.calls + more) / 1000
         items = [("deaths, projected 2024-40", Dd["growth"], OLD, f"{Dd['growth']:+.1f}% a year"),
                  ("cremation, +0.5 points a year", -drag, DEAD, f"{-drag:+.1f}% a year"),
                  ("revenue, at today's prices", Dd["growth"] - drag, LIVE, f"{Dd['growth'] - drag:+.1f}% a year")]
@@ -61,7 +66,11 @@ class Changing(VoiceoverScene):
              f"{Dd['growth']:.1f} per cent a year to 2040. <bookmark mark='b'/> If cremation keeps rising half a point a "
              f"year, as it did at SCI in 2025, it takes about {drag:.1f} per cent a year from revenue. <bookmark mark='c'/> "
              f"Net: about {Dd['growth'] - drag:.1f} per cent a year more revenue at today's prices. The deaths win, but "
-             "not by much.",
+             "not by much. Make it concrete with the model home. Next year's extra deaths bring it about "
+             f"{more:.0f} more funerals, worth some {gain:.0f} thousand dollars. Half a point more cremation takes about "
+             f"{cut:.0f} dollars from every funeral it does, some {loss:.0f} thousand in all. What is left is about "
+             f"{gain - loss:.0f} thousand dollars more, on a revenue of over a million: growth, but the kind a single bad "
+             "year can erase.",
              base=[hd, tag, rows.axis], steps=list(rows))
 
     def past(self):

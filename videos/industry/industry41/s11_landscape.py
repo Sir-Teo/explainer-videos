@@ -3,14 +3,16 @@ from __future__ import annotations
 from videos.industry.industry41.common import *  # noqa: F403
 
 OFFSET = {"Live Nation": UP, "Spotify": DOWN, "SiriusXM": UP, "Warner Music": UP, "iHeartMedia": DOWN, "B&N Education": DOWN,
-          "Wiley": UP, "Scholastic": LEFT, "Sphere": DOWN, "MSG Entertainment": UP, "Eventbrite": DOWN, "Reservoir": UP}
+          "Wiley": UP, "Scholastic": LEFT, "Sphere": DOWN, "MSG Entertainment": UP, "Eventbrite": DOWN, "Reservoir": UP,
+          "Tencent Music (China)": UP, "Pearson (UK)": DOWN}
 FLOOR = -0.32
 
 
 class Landscape(VoiceoverScene):
     def construct(self):
         card(self, 9, "The landscape, November 2026", "Who owns the rights, who sells access, and who keeps the most?",
-             "Chapter nine. The landscape, as of November 2026: the services, the rights owners, live music, radio and books.",
+             "Chapter nine. The landscape, as of November 2026: the services, the rights owners, live music, radio and books, "
+             "in America, Europe, China, Japan and Korea.",
              lit=("moat", "change"))
         self.scatter()
         self.private()
@@ -26,7 +28,7 @@ class Landscape(VoiceoverScene):
                            xticks=[lx(0.1), lx(0.3), lx(1), lx(3), lx(10), lx(30)], yticks=[-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3],
                            xfmt=lambda v: f"${10 ** v:g}bn", yfmt=lambda v: f"{100 * v:.0f}%",
                            ylabel="operating income per dollar of revenue, median of the last five years", size=13).move_to([-0.3, -0.5, 0])
-        xl = tx("revenue, latest fiscal year, $bn (log scale; Spotify converted from euros)", 13, GREY_B).next_to(pa.ax, DOWN, buff=0.45)
+        xl = tx("revenue, latest fiscal year, $bn (log scale; euros, yuan and pounds converted)", 13, GREY_B).next_to(pa.ax, DOWN, buff=0.45)
         groups: dict = {}
         for c in C:
             col = GROUP_COL[c["group"]]
@@ -40,18 +42,21 @@ class Landscape(VoiceoverScene):
                        for g in order if g in groups]).arrange(RIGHT, buff=0.25).to_edge(UP, buff=0.95)
         hd = tx("Music, live and books: size against what each company kept", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         zero = DashedLine(pa.ax.c2p(-1.0, 0), pa.ax.c2p(1.5, 0), color=GREY_B, stroke_width=1.5)
-        src = source("Forms 10-K and 20-F via SEC company facts (fiscal years as each company keeps them)", size=12)
+        src = source("Forms 10-K and 20-F via SEC company facts; Tencent Music's 20-F for 2025; yuan and pounds at FRED's 2025 averages", size=12)
         g = {c["name"]: c for c in C}
         pc = lambda n: 100 * g[n]["margin"]  # noqa: E731
         steps = [groups[k] for k in order if k in groups]
         beat(self,
-             "The listed side in one picture. <bookmark mark='a'/> Spotify, the biggest service, kept a median "
-             f"{pc('Spotify'):.0f} cent of each euro over five years, losing money in two of them. <bookmark mark='b'/> The owners "
+             "Start with the companies whose accounts can be read year after year. <bookmark mark='a'/> Spotify, the biggest "
+             f"service here, kept a median {pc('Spotify'):.0f} cent of each euro over five years, losing money in two of them. "
+             f"China's Tencent Music, a quarter of the size, kept {pc('Tencent Music (China)'):.0f}, and more in its latest "
+             "year, when its online music revenue grew by more than a fifth on subscriptions. <bookmark mark='b'/> The owners "
              f"of rights did better: Warner Music {pc('Warner Music'):.0f}, Reservoir {pc('Reservoir'):.0f}. <bookmark mark='c'/> "
              f"Live Nation, the largest by revenue, {pc('Live Nation'):.0f}; Madison Square Garden's venues "
              f"{pc('MSG Entertainment'):.0f}; Sphere, which runs a new kind of immersive venue, deep in loss. <bookmark mark='d'/> "
              f"Satellite radio, SiriusXM, {pc('SiriusXM'):.0f}, and broadcast radio about nothing. <bookmark mark='e'/> And the "
-             f"book publishers between.",
+             f"book publishers between, from Britain's Pearson, an education publisher, at {pc('Pearson (UK)'):.0f}, "
+             "to booksellers about break-even.",
              base=[pa, xl, hd, key, zero, src], steps=steps)
 
     def private(self):
@@ -70,30 +75,31 @@ class Landscape(VoiceoverScene):
 
     def dollars(self):
         C = {c["name"]: c for c in R["landscape"]["companies"]}
-        names = ["SiriusXM", "Live Nation", "Warner Music", "Spotify", "Wiley", "MSG Entertainment", "Reservoir", "Scholastic",
-                 "iHeartMedia", "Eventbrite", "Sphere"]
+        names = ["SiriusXM", "Live Nation", "Tencent Music (China)", "Warner Music", "Pearson (UK)", "Spotify", "Wiley",
+                 "MSG Entertainment", "Reservoir", "Scholastic", "iHeartMedia", "Eventbrite", "Sphere"]
         items = []
         for n in names:
             if n not in C:
                 continue
             v = C[n]["rev"] * C[n]["margin"]
             items.append((n, v, GROUP_COL[C[n]["group"]], f"{'-' if v < 0 else ''}${abs(v):.2f}bn"))
-        rows = hbars(items, max_value=1.8, x0=-0.4, top=2.4, row=0.5, length=5.2, size=14, bar_h=0.32)
+        rows = hbars(items, max_value=1.8, x0=-0.4, top=2.5, row=0.43, length=5.2, size=14, bar_h=0.28)
         hd = tx("Revenue times its five-year median margin, $bn: a typical year's operating income", 19, WHITE, bold=True).to_edge(UP, buff=0.35)
-        src = source("Forms 10-K and 20-F via SEC company facts; this series' calculation", size=12)
+        src = source("Forms 10-K and 20-F via SEC company facts; Tencent Music's 20-F; our calculation", size=12)
         beat(self,
-             "Count it in dollars. <bookmark mark='a'/> On a typical year's margin, SiriusXM and Live Nation each earn more than a "
-             "billion dollars of operating income, and Warner Music nearly as much. <bookmark mark='b'/> Spotify, on its five-year median, "
-             "about a fifth of that, though its latest year was far better. <bookmark mark='c'/> The rest earn tens of millions, "
-             "and the new arena loses hundreds.",
-             base=[rows.axis, hd, src], steps=[VGroup(*rows[:3]), VGroup(*rows[3:4]), VGroup(*rows[4:])])
+             "Now count it in dollars: revenue times a typical year's margin. <bookmark mark='a'/> SiriusXM and Live Nation each "
+             "earn more than a billion dollars of operating income. <bookmark mark='b'/> Tencent Music and Warner Music, about a "
+             "billion each, and Pearson more than half that. <bookmark mark='c'/> Spotify, on its five-year median, far less, "
+             "though its latest year was much better. <bookmark mark='d'/> The rest earn tens of millions, and the new arena "
+             "loses hundreds.",
+             base=[rows.axis, hd, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:5]), VGroup(*rows[5:6]), VGroup(*rows[6:])])
 
     def map(self):
         cols = [("Services", SERVICE, ["Spotify", "Apple Music", "YouTube", "Amazon Music", "Tencent Music"]),
                 ("Recordings and songs", LABEL, ["Universal Music", "Sony Music", "Warner Music", "Reservoir", "HYBE"]),
                 ("Live", LIVE, ["Live Nation", "CTS Eventim", "MSG Entertainment", "Sphere", "Eventbrite"]),
                 ("Radio", WRITER, ["SiriusXM", "iHeartMedia"]),
-                ("Books", BOOK, ["Penguin Random House", "HarperCollins", "Hachette", "Scholastic", "Wiley", "Amazon"]),
+                ("Books", BOOK, ["Penguin Random House", "HarperCollins", "Hachette", "Pearson", "Scholastic, Wiley", "Amazon"]),
                 ("Creators", CREATOR, ["YouTube", "Patreon", "Substack", "TikTok"])]
         gr = VGroup()
         for i, (title, col, names) in enumerate(cols):
@@ -102,12 +108,12 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.3, 0], aligned_edge=UL)
             gr.add(box)
-        note = tx("Names only where this film has not measured them: Apple, Amazon, Tencent Music, Universal, HYBE, CTS Eventim, "
+        note = tx("Names only where this film has not measured them: Apple, Amazon, Universal, HYBE, CTS Eventim, "
                   "Penguin Random House, Hachette, Patreon, Substack and TikTok", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The services, from Spotify to China's Tencent Music. <bookmark mark='b'/> The "
+             "Last, the whole business in one frame. <bookmark mark='a'/> The services, from Spotify to China's Tencent Music. <bookmark mark='b'/> The "
              "owners of recordings and songs, including Korea's HYBE. <bookmark mark='c'/> The promoters, ticket sellers and "
              "halls. <bookmark mark='d'/> Radio, which still pays for music. <bookmark mark='e'/> The book publishers, and the "
              "bookshop that is also a publisher. <bookmark mark='f'/> And the platforms where creators sell to their fans directly.",

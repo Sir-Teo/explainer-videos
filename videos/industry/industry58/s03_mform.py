@@ -55,8 +55,8 @@ class MForm(VoiceoverScene):
                    "it knows more. It can look inside a division in a way no outside investor can. <bookmark mark='b'/> So it "
                    "can move cash where it is needed without the premium outsiders charge for not knowing. "
                    "<bookmark mark='c'/> Against that: the managers at the top have interests of their own, size and peace "
-                   "among the divisions, <bookmark mark='d'/> and they know less than the divisions themselves, at the cost "
-                   "of a head office.",
+                   "among the divisions, <bookmark mark='d'/> and they know less than the divisions themselves. And the head "
+                   "office itself costs money every year, whether it adds anything or not.",
                    lines, "after Stein (1997), 'Internal Capital Markets and the Competition for Corporate Resources'")
 
     def wedge(self):
@@ -105,9 +105,9 @@ class MForm(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> A real internal capital market: Amazon's. Its cloud business, AWS, earned "
              f"{A['opinc']['AWS'][2022]:.0f} billion dollars of operating income in 2022, <bookmark mark='b'/> while its North "
-             f"American segment, the shops and the rest, lost {-A['opinc']['North America'][2022]:.1f} billion "
-             f"<bookmark mark='c'/> and its international segment {-A['intl_loss22']:.1f}. In 2025 AWS made {A['aws_share25']:.0f} per cent of the segments' operating income on "
-             f"{A['aws_rev_share25']:.0f} per cent of their sales.",
+             "American segment, the shops and the rest, lost money, <bookmark mark='c'/> and so did its international "
+             f"segment. The cloud paid for the shops that year. By 2025 AWS made {A['aws_share25']:.0f} per cent of the "
+             f"segments' operating income on only {A['aws_rev_share25']:.0f} per cent of their sales.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
     def amazon_capex(self):
@@ -121,7 +121,8 @@ class MForm(VoiceoverScene):
              "<bookmark mark='a'/> And the money follows. In 2025 Amazon added about "
              f"{A['capex']['AWS'][2025]:.0f} billion dollars of long-lived assets to AWS, data centres and their machines, "
              f"<bookmark mark='b'/> {A['aws_capex_share25']:.0f} per cent of the total. <bookmark mark='c'/> The two "
-             "shopping segments got the rest. One head office decided where it went.",
+             "shopping segments got the rest. No outside lender or shareholder voted on that split; one head office decided "
+             "where the money went, because it could see where the returns were.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def lesson_(self):

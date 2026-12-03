@@ -40,9 +40,10 @@ class Bpo(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("BLS Current Employment Statistics via FRED (CES6056140001)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In America, the industry that includes call centres employed about {B['s00']:.2f} million "
-             f"people in 2000 and about {B['s_last']:.2f} million in 2026, while the country's total employment grew by about "
-             "a fifth. Some of that work moved abroad, and some, it seems, moved into software.",
+             f"<bookmark mark='a'/> In America, the industry that includes call centres fell from about {B['s00']:.2f} million "
+             f"jobs in 2000 to about {B['s_last']:.2f} million, while the country's total employment grew by about a fifth. "
+             "Some of that work moved abroad, and some, it seems, moved into software: the phone menu, the chat window, the "
+             "self-service page.",
              base=[ch.frame, src], steps=[VGroup(L["business support services"], Lb["business support services"])])
 
     def firms(self):
@@ -67,10 +68,10 @@ class Bpo(VoiceoverScene):
         note = tx("call-centre work is counted mostly as other business services, so this understates it", 16, GREY_A).move_to([0, -1.2, 0])
         src = source("IMF balance-of-payments statistics via the World Bank; the note is this series' reading", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The Philippines, where English is an official language, sold {B['phl'][2005]:.1f} billion "
-             f"dollars of computer services in 2005 <bookmark mark='b'/> and {B['phl'][2025]:.1f} billion in 2025. "
-             "<bookmark mark='c'/> Its call centres are counted mostly elsewhere in the statistics, as business services, so the "
-             "real export is larger.",
+             "<bookmark mark='a'/> The Philippines, where English is an official language, sold less than a billion dollars "
+             f"of computer services in 2005 <bookmark mark='b'/> and {B['phl'][2025]:.1f} billion in 2025. "
+             "<bookmark mark='c'/> Its call centres are counted mostly elsewhere in the statistics, as business services, so "
+             "the real export is larger.",
              base=[src], steps=list(c) + [note])
 
     def margins(self):

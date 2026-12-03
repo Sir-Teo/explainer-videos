@@ -137,11 +137,11 @@ class Subsidies(VoiceoverScene):
 
     def india(self):
         I = R["subsidies"]["india"]
-        prog = stat_cards([(f"₹{I['crore']:,.0f} crore", f"programme of December 2021: about ${I['usd']:.1f}bn", REGION["India"]),
+        prog = stat_cards([(f"INR {I['crore']:,.0f} crore", f"programme of December 2021: about ${I['usd']:.1f}bn", REGION["India"]),
                            ("up to 50%", "of a fab's project cost", PRICE)], y=1.7, size=34, span=11.0)
         fab = draw.chip_fab(2.6, accent=REGION["India"]).move_to([-3.6, -1.1, 0])
         ft = VGroup(tx("Tata Electronics with PSMC, Dholera, Gujarat", 17, WHITE, bold=True),
-                    tx(f"approved February 2024: ₹{I['tata']:,.0f} crore, about ${I['tata_usd']:.1f}bn", 15, PRICE),
+                    tx(f"approved February 2024: INR {I['tata']:,.0f} crore, about ${I['tata_usd']:.1f}bn", 15, PRICE),
                     tx("28 nm; 50,000 wafer starts a month", 15, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.05).next_to(
             fab, RIGHT, buff=0.35)
         pk = VGroup(draw.chip(0.45, REGION["India"]), draw.chip(0.45, REGION["India"]), draw.chip(0.45, REGION["India"])).arrange(RIGHT, buff=0.15)
@@ -149,7 +149,7 @@ class Subsidies(VoiceoverScene):
         pkg = VGroup(pk, pt).arrange(RIGHT, buff=0.25).move_to([0.3, -2.75, 0])
         hd = head("India: a fab at Dholera")
         src = source("Press Information Bureau, Government of India: releases of 15 December 2021 and 29 February 2024; "
-                     "converted at ₹87 to the dollar (2025 average)", size=12)
+                     "converted at INR 87 to the dollar (2025 average)", size=12)
         beat(self,
              "<bookmark mark='a'/> And India. It has offered to pay up to half the cost of a fab, from "
              f"a programme of seventy-six thousand crore rupees, about {words(I['usd'])} billion dollars. "

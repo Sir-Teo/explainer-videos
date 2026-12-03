@@ -82,7 +82,8 @@ class Memory(VoiceoverScene):
             f"collapsed. <bookmark mark='b'/> Then ${M[2024]:.0f} billion, and ${M[2025]:.0f} billion in 2025. "
             "<bookmark mark='c'/> For 2026 the industry's own statisticians forecast more than "
             f"${M['2026f']:,.0f} billion, three and a half times as much, driven, they said, by AI infrastructure and the "
-            "high-bandwidth memory that feeds AI chips. In the first half of 2026 memory sales were up 305 per cent. "
+            "high-bandwidth memory that feeds AI chips. The first half of the year bore it out: memory sales were four "
+            "times those of a year before. "
             "If every maker builds new factories in a boom like this, the factories open together, and that is how a "
             "famine starts: the cycle of Part six."
         ) as vo:
