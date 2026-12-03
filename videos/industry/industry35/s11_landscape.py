@@ -53,7 +53,7 @@ class Landscape(VoiceoverScene):
              "revenue kept as net profit, the middle value of five years, so that one freak year does not decide a "
              "company's place. <bookmark mark='a'/> The hotel brands sit high. Choice and Wyndham "
              f"keep the most: Choice about {pc('Choice'):.0f} cents of each dollar. Marriott and Hilton look "
-             "lower only because the reimbursed payroll swells their revenue. <bookmark mark='b'/> The owners: Host sits "
+             "lower partly because the reimbursed payroll swells their revenue. <bookmark mark='b'/> The owners: Host sits "
              "level with Hilton on this measure, though it needs far more assets for each dollar of revenue, as chapter "
              "four showed, and Park keeps little. <bookmark mark='c'/> The online agents span the chart: Booking, Airbnb "
              "and Trip.com near the top, Expedia and Tripadvisor near the floor. <bookmark mark='d'/> The cruise lines are "

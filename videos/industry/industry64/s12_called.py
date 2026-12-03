@@ -48,9 +48,9 @@ class Called(VoiceoverScene):
         rows = hbars(items, max_value=3.4, x0=-0.6, top=-0.2, row=0.55, length=6.0, size=15, bar_h=0.36)
         src = source("US Census Bureau: 2023 National Population Projections; Vintage 2024 estimates", size=12)
         beat(self,
-             "<bookmark mark='a'/> The newer projection, of 2023, does better, but not perfectly: "
-             f"{C['p23_2024'] / 1e6:.2f} million deaths for 2024, <bookmark mark='b'/> against an estimate of "
-             f"{C['est'][2024] / 1e6:.2f} million, <bookmark mark='c'/> {-C['p23_miss']:.0f} per cent low. A projection is a "
+             "<bookmark mark='a'/> The newer projection, of 2023, does better, but not perfectly: about "
+             f"{C['p23_2024'] / 1e6:.1f} million deaths for 2024, <bookmark mark='b'/> against an estimate of about "
+             f"{C['est'][2024] / 1e6:.1f} million, <bookmark mark='c'/> some {-C['p23_miss']:.0f} per cent low. A projection is a "
              "forecast, and the estimate is the count. That is why this report's own "
              "forecast below is scored against the Bureau's estimate, not its projection.",
              base=[src, rows.axis], steps=[[c[0], rows[0], rows[2]], [c[1], rows[1], rows[3]], c[2]])
@@ -65,9 +65,10 @@ class Called(VoiceoverScene):
                  "Jan 2028"]]
         t = ctable(rows, col_x=[-6.5, 0.6, 2.4, 5.2], top=1.6, row_h=0.8, size=16, colors=[WHITE, NEW, OLD, CHECK])
         fit(t, 13.2)
-        tag = estimate_tag("this series' calls, entered in calls.py with the rule that will score them", size=12)
+        tag = estimate_tag("our calls, entered in calls.py with the rule that will score them", size=12)
         beat(self,
-             "<bookmark mark='a'/> Now ours, three of them, each with a probability and the document that will settle it. "
+             "<bookmark mark='a'/> Here are three forecasts of our own. Each has a probability, and a public document, "
+             "named today, decides whether it was right. "
              "<bookmark mark='b'/> Deaths in the year to June 2027 above 3.1 million: "
              f"{get('wk64.call_deaths'):.0f} per cent. The 2023 projection gives about "
              f"{R['called']['p23_2027'] / 1e6:.2f} million for 2027, and it has run low. <bookmark mark='c'/> SCI's "
@@ -88,7 +89,7 @@ class Called(VoiceoverScene):
                    "<bookmark mark='c'/> Market shares town by town, where competition actually happens. "
                    "<bookmark mark='d'/> And the states' licensing rules, which this sweep did not cover. Saying so is part "
                    "of the report.",
-                   lines, "this series' sweep log", title="What this report cannot know")
+                   lines, "our sweep log", title="What this report cannot know")
 
     def lesson_(self):
         C = R["called"]
@@ -97,7 +98,7 @@ class Called(VoiceoverScene):
                 ("even the best forecasts miss shocks", OLD),
                 ("three calls, each with a probability, a source and a date", NEW),
                 ("and a list of what could not be known", CHECK)],
-               f"So: <bookmark mark='a'/> the Bureau's projection of 2017 missed by {-C['miss'][2021]:.0f} per cent in the "
+               f"Called it, then. <bookmark mark='a'/> The Bureau's projection of 2017 missed by {-C['miss'][2021]:.0f} per cent in the "
                "pandemic. <bookmark mark='b'/> Even the best forecasts miss shocks. <bookmark mark='c'/> This report "
                "leaves three calls, each with a probability, a source that will settle it and a date. "
                "<bookmark mark='d'/> And a list of what it could not know.")

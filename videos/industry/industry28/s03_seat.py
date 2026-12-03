@@ -66,7 +66,7 @@ class Seat(VoiceoverScene):
              "Three airlines, three answers. <bookmark mark='a'/> Delta earned about two cents more on each seat-mile in "
              "2025 than it cost. <bookmark mark='b'/> Southwest, a quarter of a cent. <bookmark mark='c'/> Spirit, the "
              "cheapest of them, lost almost two cents on every seat it flew one mile. Two cents sounds like nothing; across "
-             "hundreds of billions of seat-miles it is the difference between Delta's profit and Spirit's bankruptcy.",
+             "billions of seat-miles it is the difference between Delta's profit and Spirit's bankruptcy.",
              base=[lab, src], steps=[rows[0], rows[1], rows[2]])
 
     def load(self):
@@ -116,7 +116,7 @@ class Seat(VoiceoverScene):
         src = source("Southwest Airlines, Form 10-K for 2025", size=12)
         beat(self,
              "To put the cents in human terms: <bookmark mark='a'/> Southwest's average fare in 2025 was "
-             f"{S['luv_fare']:.0f} dollars, <bookmark mark='b'/> for a flight about as long as Chicago to Atlanta. "
+             f"{S['luv_fare']:.0f} dollars, <bookmark mark='b'/> for an average flight of {S['luv_stage']:,.0f} miles. "
              "<bookmark mark='c'/> It carried well over a hundred million passengers <bookmark mark='d'/> on a fleet of some "
              "eight hundred aircraft, nearly four thousand departures a day. It kept about a quarter of a cent per seat-mile "
              "as operating profit: on a typical flight, a few hundred dollars.",

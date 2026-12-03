@@ -29,8 +29,7 @@ class Cruise(VoiceoverScene):
              f"{Cr['pax']:.0f} million passengers. <bookmark mark='b'/> Its occupancy was over a hundred per cent, which "
              "sounds impossible until you learn that the industry counts two people to a cabin, and families squeeze in a "
              "third and a fourth. <bookmark mark='c'/> And on an average day "
-             f"about {Cr['crew'] / 1e3:.0f} thousand crew were at work on its ships, from all over the world: a small "
-             "town's worth of cooks, cleaners, engineers and entertainers on every ship.",
+             f"about {Cr['crew'] / 1e3:.0f} thousand crew were at work on its ships, from all over the world: a village's worth of cooks, cleaners, engineers and entertainers on every ship.",
              base=[s, src], steps=list(c))
 
     def dollar(self):

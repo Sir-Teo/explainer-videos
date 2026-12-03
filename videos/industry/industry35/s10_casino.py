@@ -27,7 +27,7 @@ class Casino(VoiceoverScene):
         beat(self,
              f"In 2025 the casinos of the Las Vegas Strip won about {Cs['strip']:.0f} billion dollars from gamblers: the "
              "industry calls what it keeps after paying out winnings its win. <bookmark mark='a'/> More than half came "
-             "from slot machines, which kept a little under a tenth of every dollar put through them. "
+             "from slot machines, which kept about eight cents of every dollar put through them. "
              "<bookmark mark='b'/> The rest came from the tables, which kept a larger share of the chips players "
              "bought. <bookmark mark='c'/> Baccarat alone, the card game of the biggest gamblers, brought more than a "
              "third of the tables' win: a few very rich players matter a great deal.",

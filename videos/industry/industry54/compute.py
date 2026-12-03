@@ -213,6 +213,23 @@ def results() -> dict:
                           companies=comp_, wit=get("wi54.revenue") / 1000,
                           exports={c: (COUNTRIES[c], ict[c].get(2025) or ict[c].get(2024)) for c in COUNTRIES})
 
+    # beyond America: the largest staffing, call-centre and IT-services firms abroad, in dollars at the average of the Federal
+    # Reserve's H.10 monthly rates over each fiscal year (the Filing Room's fred_banks extract)
+    fx = _monthly(read("fred_banks"))
+
+    def rate(sid, y0, m0, y1, m1):
+        return float(np.mean([x for k, x in fx[sid].items() if y0 + (m0 - 1) / 12 - 1e-6 <= k <= y1 + (m1 - 1) / 12 + 1e-6]))
+
+    eur25, jpy26, cny25 = rate("EXUSEU", 2025, 1, 2025, 12), rate("EXJPUS", 2025, 4, 2026, 3), rate("EXCHUS", 2025, 1, 2025, 12)
+    man = sec["MAN"][max(sec["MAN"])]["revenue"]
+    R["world"] = dict(rows=[("Randstad (Netherlands), 2025", get("rand54.revenue") * eur25 / 1000, "Europe"),
+                            ("Recruit (Japan), to March 2026", get("rec54.revenue") * 1000 / jpy26 / 1000, "Japan"),
+                            ("ManpowerGroup (US), 2025", man, "America"),
+                            ("Teleperformance (France), 2025", get("tp54.revenue") * eur25 / 1000, "Europe"),
+                            ("Chinasoft International (China), 2025", get("csi54.revenue") / cny25 / 1000, "China")],
+                      eur25=eur25, jpy26=jpy26, cny25=cny25, rec_staffing=get("rec54.staffing") * 1000 / jpy26 / 1000,
+                      talent=get("rand54.talent"), csi_people=get("csi54.people"), csi_top5=get("csi54.top5"))
+
     # Called it?
     rows = []
     for name, key in BL_KEYS.items():

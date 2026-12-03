@@ -6,7 +6,7 @@ from videos.industry.industry42.common import *  # noqa: F403
 class Making(VoiceoverScene):
     def construct(self):
         card(self, 3, "Making a model", "What does it take to make a model, and why does the bill keep growing?",
-             "Chapter three. Making a model: what a token is, how a model learns, and what the learning costs.",
+             "Chapter three. Making a model: how a model learns from tokens, and what the learning costs.",
              lit=("make", "sold"))
         self.token()
         self.learn()
@@ -36,12 +36,11 @@ class Making(VoiceoverScene):
         tag = estimate_tag("an illustration: each model cuts text in its own way", size=12)
         src = source("OpenAI Help Center, 'What are tokens'; OpenAI, 18 July 2024", size=12)
         beat(self,
-             "Everything in this business is counted in tokens, so start there. <bookmark mark='a'/> A token is a piece of "
-             "text: a short word, or a part of a longer one, or a mark of punctuation. It is the unit a model reads and the "
-             "unit it writes. <bookmark mark='b'/> In English a token is about three quarters of a word, so a million tokens "
-             "come to about seven hundred and fifty thousand words: a shelf of novels. <bookmark mark='c'/> And that is how "
-             "the labs sell their models, by the million tokens, read in and written out, the way a power company sells by "
-             "the kilowatt-hour.",
+             "Everything in this business is counted in tokens, so look closer at the one from chapter one. "
+             "<bookmark mark='a'/> A token can be a short word, a part of a longer one, or a mark of punctuation: the unit a "
+             "model reads and the unit it writes. <bookmark mark='b'/> A million of them come to about seven hundred and "
+             "fifty thousand words, a shelf of novels. <bookmark mark='c'/> And the labs sell by the million tokens, read in "
+             "and written out, as a power company sells by the kilowatt-hour.",
              base=[tag, src], steps=[VGroup(chips, cap), VGroup(bk, c), meter])
 
     def learn(self):

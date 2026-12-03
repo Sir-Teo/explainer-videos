@@ -14,7 +14,7 @@ Items:
     catalogue   a catalogue valued as an annuity; Reservoir; Warner's fund; music publishers' revenue
     live        Live Nation's segments; a ticket's split; the antitrust case
     books       HarperCollins, Wiley, book publishers' revenue and book prices; creators and the long tail
-    landscape   the companies by revenue and margin
+    landscape   the companies by revenue and margin, Tencent Music (China) and Pearson (UK) among them
     called      Spotify's 2026 guidance against its results; this series' call
 """
 
@@ -36,7 +36,8 @@ OUT = Path(__file__).resolve().parents[3] / ".cache" / "industry41"
 NAMES = {"SPOT": ("Spotify", "streaming"), "WMG": ("Warner Music", "label"), "LYV": ("Live Nation", "live"),
          "RSVR": ("Reservoir", "label"), "SIRI": ("SiriusXM", "radio"), "IHRT": ("iHeartMedia", "radio"),
          "MSGE": ("MSG Entertainment", "live"), "SPHR": ("Sphere", "live"), "EB": ("Eventbrite", "live"),
-         "SCHL": ("Scholastic", "books"), "WLY": ("Wiley", "books"), "BNED": ("B&N Education", "books")}
+         "SCHL": ("Scholastic", "books"), "WLY": ("Wiley", "books"), "BNED": ("B&N Education", "books"),
+         "TME": ("Tencent Music (China)", "streaming"), "PSO": ("Pearson (UK)", "books")}
 
 
 def _annual(rows: list) -> dict:
@@ -185,8 +186,13 @@ def results() -> dict:
                       tails={e: {k: v for k, v in d.items() if k != "pay"} for e, d in lts.items()},
                       yt=get("yt41.ads"), yt24=get("yt41.ads24"), ytq3=get("yt41.q3"))
 
-    # landscape
+    # landscape; Tencent Music's 2025 from its Form 20-F (the extract ends at 2024); yuan and pounds at FRED's 2025 averages
     fx = get("sp41.fx")
+    if "TME" in sec and 2025 not in sec["TME"]:
+        sec["TME"][2025] = dict(ticker="TME", year_end="2025-12-31", currency="CNY", revenue=get("tm41.rev25"),
+                                operating_income=get("tm41.op25"))
+    cny = {int(str(r["month"])[:4]): r["value"] for r in read("fred_auto") if r["series"] == "AEXCHUS"}
+    gbp = float(np.mean([r["value"] for r in read("fred_pro") if r["series"] == "EXUSUK" and str(r["month"]).startswith("2025")]))
     comp = []
     for tk, (nm, grp) in NAMES.items():
         if tk not in sec:
@@ -198,12 +204,13 @@ def results() -> dict:
         if not mm:
             continue
         cur = sec[tk][yy]["currency"]
-        rev = sec[tk][yy]["revenue"] / fx if cur == "EUR" else sec[tk][yy]["revenue"]
-        if cur not in ("USD", "EUR"):
+        if cur not in ("USD", "EUR", "CNY", "GBP"):
             continue
+        rev = sec[tk][yy]["revenue"] * {"USD": 1.0, "EUR": 1 / fx, "CNY": 1 / cny.get(yy, cny[max(cny)]), "GBP": gbp}[cur]
         comp.append(dict(name=nm, group=grp, rev=rev, margin=float(np.median(mm)), fy=yy, tk=tk))
     R["landscape"] = dict(companies=comp, fx=fx, hc=get("hc41.rev"), hc_m=get("hc41.ebitda") / get("hc41.rev"),
-                          sony=get("so41.sales"), sony_op=get("so41.op"))
+                          sony=get("so41.sales"), sony_op=get("so41.op"), tme_music=get("tm41.music25"),
+                          rates=dict(cny=cny[2025], gbp=gbp))
 
     # Called it?
     G = {}

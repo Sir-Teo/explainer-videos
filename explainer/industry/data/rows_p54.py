@@ -127,3 +127,42 @@ add(
     wk("wk54.burden", 12, "percent", "payroll taxes and benefits as a share of pay", 8, 20),
     wk("wk54.fixed", 850, "US$ million a year", "the agency's offices, recruiters and systems", 400, 1500),
 )
+
+# Beyond America (checked 2026-12-03): the latest annual results of the largest staffing, call-centre and IT-services firms
+# outside America and India. Converted to dollars in compute.py at the average of the Federal Reserve's H.10 monthly rates over
+# each fiscal year (the Filing Room's fred_banks extract).
+C3 = "2026-12-03"
+RAND = "https://www.randstad.com/press/2026/fy-2025-perform-transform/"
+RAND_S = "Randstad N.V., 'FY 2025: perform and transform', results press release (February 2026)"
+REC = "https://file.recruit-holdings.com/files/en/Recruit_202603Q4_summary_en.pdf"
+REC_S = "Recruit Holdings Co., Ltd., 'Recruit Holdings Announces Full-Year 2025' (15 May 2026), summary table, p. 1"
+TP = "https://www.tp.com/media/tcab4o1d/tp-fy-2025-results-presentation.pdf"
+TP_S = "Teleperformance SE, FY 2025 results presentation (26 February 2026)"
+CSI = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032602214.pdf"
+CSI_S = ("Chinasoft International Ltd, annual results announcement for the year ended 31 December 2025 (HKEX, 26 March 2026), "
+         "'Revenue' and 'Customers'")
+OWN = "the company's own announcement of its annual results"
+
+
+def r3(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C3, kind, note=note, parts=P)
+
+
+add(
+    r3("rand54.revenue", 23077, "EUR million", "Randstad revenues, 2025 ('EUR 23,077m FY 2025 revenues')", RAND_S, RAND,
+       "FY2025 (to 2025-12-31)", kind="press", note=OWN),
+    r3("rand54.talent", 1.7, "million people", "workers ('talent') Randstad says it supported in 2025 ('over 1.7 million talent')",
+       RAND_S, RAND, "2025", kind="press", note=OWN),
+    r3("rec54.revenue", 3697.3, "JPY billion", "Recruit Holdings consolidated revenue, year to 31 March 2026 (HR Technology, "
+       "including Indeed, 1,458.4; Staffing 1,703.4; Marketing Matching Technologies the rest)", REC_S, REC,
+       "FY2025 (to 2026-03-31)"),
+    r3("rec54.staffing", 1703.4, "JPY billion", "Recruit's Staffing segment revenue, year to 31 March 2026 (Japan 846.8; Europe, "
+       "US and Australia 856.5)", REC_S, REC, "FY2025 (to 2026-03-31)"),
+    r3("tp54.revenue", 10209, "EUR million", "Teleperformance group revenue, 2025 ('EUR 10,209 million, up +1.3% like-for-like')",
+       TP_S, TP, "FY2025 (to 2025-12-31)", kind="press", note=OWN),
+    r3("csi54.revenue", 17027.414, "CNY million", "Chinasoft International revenue, 2025 (16,950.733 in 2024)", CSI_S, CSI,
+       "FY2025 (to 2025-12-31)"),
+    r3("csi54.people", 78030, "people", "Chinasoft International's employees at the end of 2025", CSI_S, CSI, "2025-12-31"),
+    r3("csi54.top5", 57.9, "percent", "share of Chinasoft's service revenue from its five largest customers, 2025 (66.0% from the top "
+       "ten); its named clients include Huawei, HSBC, Honor, Tencent, China Mobile and Alibaba", CSI_S, CSI, "FY2025"),
+)
