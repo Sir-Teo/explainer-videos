@@ -15,10 +15,12 @@ It opens on the bundle's reach (ESPN in 99 million homes in 2013; Disney's main 
 Netflix's growth from 30 million paying members in 2012 to 302 million in 2024, and on 2026's deals. From there it covers:
 
 - Run it: green-light a slate. Thirty pitches costing $60m each, money for ten; a title's revenue multiple is lognormal (the
-  median title earns 0.55x its cost, the average about 1x; 47% earn under half their cost, 2% over five times). Picked at
+  median title earns 0.55x its cost, the average about 1x; 47% earn under half their cost, 2% over five times). The viewer
+  chooses among three rules before seeing what they do: any ten, the ten rated best, or only the five rated best. Picked at
   random the slate returns about 2% a year and loses money in 59 years of 100; picked by judgment with an error as large
   as the spread of outcomes, 63% and 15 years in 100, yet 52% of titles still lose and the biggest title brings in about 30%
-  of the year's revenue. Better judgment returns up to 115%;
+  of the year's revenue. The five best-rated return 99% on the money spent but earn $298m a year against $378m for ten,
+  because the pitches rated sixth to tenth still earn more than they cost. Better judgment returns up to 115%;
 - one film, sold five times: the windows from cinema to library; a $300m film's revenue by window; amortization against
   forecast revenue; Netflix's $17.1bn of content added and $16.4bn amortized in 2025;
 - the bundle: two viewers and two channels; the Works' bundle earning 30% more than separate sale with twenty channels and
@@ -40,11 +42,12 @@ Netflix's growth from 30 million paying members in 2012 to 302 million in 2024, 
 - 2026, the great consolidation: Netflix's agreement for Warner Bros.' studios and HBO (December 2025), Paramount Skydance's
   winning bid (February 2026) and $2.8bn fee to Netflix, completion at $31.02 a share (October), Fox's purchase of Roku
   (November); the five-year margins of buyers and seller;
-- the landscape, November 2026: seventeen companies by revenue and five-year median margin; a typical year's operating
-  income in dollars; the map;
+- the landscape, November 2026: seventeen American companies and China's iQiyi (Form 20-F, in yuan at the Federal
+  Reserve's H.10 annual average) by revenue and five-year median margin; a typical year's operating income in dollars; the
+  map, with Tencent Video, the BBC, JioStar, Zee, CJ ENM and Toho named but not measured;
 - *Called it?*: Netflix's forecasts of +2.5 million members for the first quarter of 2022 and -2.0 million for the second,
   against -0.2 million and -1.0 million; and this series' call of 50% that Netflix's 2027 revenue reaches $57bn;
-- paid for by the hit: the answer, and Part 40, video games.
+- paid for by the hit: the answer, and the console under the television: Part 40, video games.
 
 ## Build it
 
@@ -64,7 +67,7 @@ accounts (`sec_media.csv`) and the BLS's series (`fred_media.csv`).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | The bundle and the binge | The bundle's reach then and now; Netflix's members; 2026's deals; the title |
-| 1 | Run it: green-light a slate | The pitches; the spread of returns; a random slate; judgment; what judgment is worth; the hit; the lesson |
+| 1 | Run it: green-light a slate | The pitches; the spread of returns; the choice; any ten; the ten best; the five best; what judgment is worth; the hit; the lesson |
 | 2 | One film, sold five times | The windows; revenue by window; amortization; a streamer's content |
 | 3 | The bundle | Two viewers; the Works' bundle; who buys; sport; the homes; Charter; the lesson |
 | 4 | The streamer | Revenue and profit; margins; content spending; the latest quarter; sharing; members added; people; the lesson |

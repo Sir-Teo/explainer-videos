@@ -7,11 +7,11 @@ Items:
     steel      crude steel by country, 1992-2025 (worldsteel), and China's share of the world
     run        Run it: one steel industry under five rule books (the Works' regimes)
     finance    how the five finance and organize industry: bank credit, manufacturing, industry jobs, exports (WDI)
-    america    America's steel, electric furnaces, and Nippon Steel's purchase of U. S. Steel
-    germany    Germany's steel and its boards
+    america    America's steel, electric furnaces, its steel tariffs, and Nippon Steel's purchase of U. S. Steel
+    germany    Germany's steel and its boards; thyssenkrupp Steel's 2025 restructuring agreement
     asia       Japan's and Korea's steel; POSCO; the HCI drive
-    china      China's steel and its demand
-    india      India's steel and demand, and worldsteel's forecast
+    china      China's steel and its demand; the State Council's 2016 order to cut capacity
+    india      India's steel and demand, worldsteel's forecast, and the National Steel Policy 2017
     converge   GDP per person against America's, 1990 and 2025
     table      the intermission's table
     called     Nippon Steel's closing date and worldsteel's India forecast against what happened; this series' call
@@ -24,7 +24,7 @@ import functools
 
 from explainer.industry.data.fetch import read
 from explainer.industry.data.tables import table
-from explainer.industry.register import get
+from explainer.industry.register import get, span
 from explainer.industry.works import regimes as G
 
 COUNTRIES = {"us": "America", "germany": "Germany", "japan": "Japan", "korea": "South Korea", "china": "China",
@@ -69,7 +69,7 @@ def results() -> dict:
     demand = [G.demand(m, t) / m.c for t in range(m.years)]
     cn = res["China"]["capacity"]
     after = range(m.boom_years, m.years)
-    R["run"] = dict(books=books, res=res, market=m, demand=demand,
+    R["run"] = dict(books=books, res=res, market=m, demand=demand, usd=get("wk61.usd"),
                     cn_over_years=sum(1 for t in after if cn[t] > demand[t]),
                     cn_over_peak=max(100 * (cn[t] / demand[t] - 1) for t in after),
                     in_ratio=res["India (licences)"]["cap_end"] / demand[-1])
@@ -100,7 +100,11 @@ def results() -> dict:
     # the countries
     eaf = {int(y): float(v) for y, v in table("worldsteel.eaf_share").items()}
     R["america"] = dict(eaf=eaf, steel=S["us"], price=get("x61.price"), ev=get("x61.ev"), expected=int(get("x61.expected")),
-                        closed=int(get("x61.closed")))
+                        closed=int(get("x61.closed")), tariff18=get("us61.s232_18"), tariff25=get("us61.s232_25"))
+    R["germany"] = dict(tk_jobs=get("tk61.jobs"), tk_ship=span("tk61.ship"))
+    R["policy_cn"] = dict(cut=span("cn61.cut"))
+    R["policy_in"] = dict(cap92=get("in61.cap92"), cap16=get("in61.cap16"), target=get("in61.target"),
+                          percap=get("in61.percap"))
     R["asia"] = dict(japan=S["japan"], korea=S["korea"], posco=get("pkx61.crude25"), posco_cap=get("pkx61.cap25"),
                      founded=int(get("pkx61.founded")))
     asu = {int(y): float(v) for y, v in table("worldsteel.china_asu").items()}

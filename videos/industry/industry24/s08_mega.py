@@ -39,11 +39,12 @@ class Mega(VoiceoverScene):
         lab = tx("cost overruns, in real terms", 15, GREY_A).to_edge(UP, buff=0.3)
         src = source("Flyvbjerg (2014), Table 2", size=12)
         beat(self,
-             "Some famous ones. <bookmark mark='a'/> The Sydney Opera House cost fourteen hundred per cent more than "
-             "planned; the Scottish Parliament building sixteen hundred. <bookmark mark='b'/> Boston's Big Dig, the "
-             f"tunnel under the city centre, {O['bigdig']:.0f} per cent; Denver's airport {O['denver']:.0f}; the Channel "
-             f"Tunnel {O['channel']:.0f}. Even the Brooklyn Bridge, {O['brooklyn']:.0f} per cent. The overruns are not "
-             "a modern disease, and they are not only public projects.",
+             "Some famous ones. <bookmark mark='a'/> The Sydney Opera House cost fifteen times what was planned, and "
+             "the Scottish Parliament building seventeen times: two buildings, not tunnels or railways. "
+             "<bookmark mark='b'/> Boston's Big Dig, the tunnel under the city centre, and "
+             "Denver's airport each cost about three times their budgets; even the Brooklyn Bridge cost twice its own. "
+             "The overruns are not a modern disease, and they are not only in one country, one kind of project or one "
+             "kind of government.",
              base=[rows.axis, lab, src], steps=[rows[:4], rows[4:]])
 
     def rail(self):
@@ -72,13 +73,17 @@ class Mega(VoiceoverScene):
         lab = tx("California's high-speed railway", 17, GREY_A).to_edge(UP, buff=0.5)
         src = source("California High-Speed Rail Authority, Business Plans of November 2008 and 2026", size=12)
         beat(self,
-             f"California's high-speed railway is the reference class in action. <bookmark mark='a'/> In 2008, the year "
-             f"voters approved {M['bond']:.0f} billion dollars of bonds for it, its plan put the line from Los Angeles and "
-             f"Anaheim to San Francisco at about {M['hsr08']} billion dollars. <bookmark mark='b'/> By the end of 2025 the "
-             f"authority had spent {M['spent']} billion. <bookmark mark='c'/> Its 2026 plan puts the first stretch, "
-             f"Merced to Bakersfield in the Central Valley, at {M['mb']} billion, done in {M['mb_done']}. "
-             f"<bookmark mark='d'/> The first phase, by a cheaper route using existing tracks, at {M['phase1']} billion, "
-             f"done in {M['p1_done']}, <bookmark mark='e'/> and, as first designed, {M['full']} billion.",
+             "California's high-speed railway shows what that record looks like from the inside. A reference class is "
+             "the record of past projects like the one being planned; it is what a forecast should be checked against. "
+             f"<bookmark mark='a'/> In 2008, the year voters approved {M['bond']:.0f} billion dollars of bonds for it, its "
+             f"plan put the whole line, Los Angeles and Anaheim to San Francisco, at about {M['hsr08']} billion dollars. "
+             f"<bookmark mark='b'/> By the end of 2025 the authority had spent {M['spent']} billion, and no passenger had "
+             "yet ridden it. <bookmark mark='c'/> Its 2026 plan puts just the first stretch, Merced to Bakersfield in the "
+             f"Central Valley, at a little more than the whole line was once meant to cost, done in {M['mb_done']}. "
+             "<bookmark mark='d'/> The first phase, by a cheaper route using existing tracks, at almost four times the "
+             f"2008 figure, done in {M['p1_done']}; <bookmark mark='e'/> and, as first designed, about seven times. Part "
+             "of the gap is eighteen years of inflation, but only part: that last figure is in today's dollars, and "
+             "even after allowing for inflation it is more than four times the promise of 2008.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2], rows[3], rows[4]])
 
     def why(self):

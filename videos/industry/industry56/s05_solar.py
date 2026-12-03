@@ -50,11 +50,13 @@ class Solar(VoiceoverScene):
         t = ctable(rows, col_x=[-6.2, 0.6, 2.6, 4.6], top=1.8, row_h=0.72, size=18, colors=[WHITE, SOLAR, SOLAR, COST])
         src = source("Daqo New Energy Corp., Form 20-F for 2025; SEC company facts", size=12)
         beat(self,
-             "<bookmark mark='a'/> Start at the top. Daqo, a polysilicon maker listed in New York with its plants in Xinjiang "
-             f"and Inner Mongolia, sold polysilicon for {S['asp'][2023]:.2f} dollars a kilogram in 2023 <bookmark mark='b'/> "
-             f"and {S['asp'][2025]:.2f} in 2025. <bookmark mark='c'/> It sold fewer tonnes too. <bookmark mark='d'/> Revenue fell "
-             f"from {S['dq'][2022]:.1f} billion dollars in 2022 to {S['dq'][2025]:.2f} billion, <bookmark mark='e'/> and a "
-             f"{S['dq_pre'][2022]:.1f}-billion profit became a loss.",
+             "<bookmark mark='a'/> Start at the top of the chain. Daqo, a polysilicon maker listed in New York with its plants in "
+             f"Xinjiang and Inner Mongolia, sold a kilogram of polysilicon for about {S['asp'][2023]:.0f} dollars in 2023 "
+             "<bookmark mark='b'/> and for less than half that two years later. <bookmark mark='c'/> It sold fewer tonnes too, "
+             "<bookmark mark='d'/> so its revenue fell to about a seventh of its peak, <bookmark mark='e'/> and a profit of about "
+             f"{S['dq_pre'][2022]:.0f} billion dollars in 2022 became a loss. When a whole industry builds for a boom at the same "
+             "time, the price falls until enough plants close, and the plants that close first are the ones with the highest "
+             "costs.",
              base=[t[0], src], steps=list(t[1:]))
 
     def jinko(self):
@@ -66,10 +68,10 @@ class Solar(VoiceoverScene):
         src = source("JinkoSolar Holding, Form 20-F for 2025; SEC company facts", size=12)
         beat(self,
              "<bookmark mark='a'/> The module makers fared the same. JinkoSolar, one of the largest, shipped about "
-             f"{S['jk_ship']:.0f} gigawatts of modules in 2025. Its "
-             f"revenue fell from {S['jk'][2023]:.0f} billion yuan in 2023 to {S['jk'][2025]:.0f} billion in 2025, "
-             f"<bookmark mark='b'/> and it lost {-S['jk_pre25']:.1f} billion yuan before tax. In this series' reading, factories "
-             "built for a boom kept producing, and prices fell faster than costs.",
+             f"{S['jk_ship']:.0f} gigawatts of modules in 2025, yet its revenue was little more than half of what it had been two "
+             f"years before, <bookmark mark='b'/> and it lost {-S['jk_pre25']:.1f} billion yuan before tax. Factories built for "
+             "a boom kept producing, because a factory that stops still has to pay for its machines and its loans; so the price "
+             "of a module fell faster than the cost of making one.",
              base=[rows.axis, hd, src], steps=[rows, loss])
 
     def first(self):
@@ -79,12 +81,11 @@ class Solar(VoiceoverScene):
                         (f"${S['module_2025']:.2f}", "the world's average module price, 2025", GREY_A)], y=0.4, size=40, span=12.0)
         src = source("First Solar, Form 10-K for 2025; IRENA via Our World in Data; this series' division", size=12)
         beat(self,
-             "<bookmark mark='a'/> In America the picture is different. First Solar makes a different kind of panel, thin film "
-             "on glass, without Chinese silicon. It sold "
-             f"{S['fs_sold']:.1f} gigawatts in 2025 <bookmark mark='b'/> and took in about {100 * S['fs_per_w']:.0f} cents a watt, "
-             f"<bookmark mark='c'/> more than twice the world's average module price of {100 * S['module_2025']:.0f} cents. "
-             "American tariffs on imported panels, and buyers who want American content for their own tax credits, hold the "
-             "price up.",
+             "<bookmark mark='a'/> In America the picture is different. First Solar makes a different kind of panel, a thin "
+             f"film on glass, with no Chinese silicon in it. It sold {S['fs_sold']:.1f} gigawatts in 2025 <bookmark mark='b'/> "
+             f"and took in about {100 * S['fs_per_w']:.0f} cents a watt, <bookmark mark='c'/> more than twice the world's average "
+             "module price. Why would anyone pay double? Because American tariffs on imported panels raise the price of the "
+             "alternative, and because buyers who use American-made parts earn larger tax credits of their own.",
              base=[src], steps=list(c))
 
     def credit(self):
@@ -97,12 +98,12 @@ class Solar(VoiceoverScene):
                         (mn(1000 * S["fs_pre"], 0), "its profit before tax, 2025", SOLAR)], y=-1.4, size=34, span=10.0)
         src = source("First Solar, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> And America pays its makers directly. The Inflation Reduction Act of 2022 created a credit "
-             f"for each part made in the country: <bookmark mark='b'/> {S['cell']:.0f} cents a watt for a cell, "
-             f"<bookmark mark='c'/> {S['module']:.0f} cents for a module. <bookmark mark='d'/> First Solar sold "
-             f"{S['credits']:,.0f} million dollars' worth of the credits it earned in 2025 to other companies, for cash, "
-             f"against a profit before tax of {1000 * S['fs_pre']:,.0f} million. Most of America's solar manufacturing profit, in "
-             "this reading, is the subsidy.",
+             "<bookmark mark='a'/> And America pays its makers directly. The Inflation Reduction Act of 2022 created a credit, "
+             "known by its section of the tax code as 45X, for each part made in the country: <bookmark mark='b'/> "
+             f"{S['cell']:.0f} cents a watt for a cell, <bookmark mark='c'/> {S['module']:.0f} cents for a module, more than half "
+             "the world price of a finished module. <bookmark mark='d'/> In 2025 First Solar sold the credits it had earned to "
+             f"other companies, for cash, for about {S['credits'] / 1000:.1f} billion dollars, and its whole profit before tax was "
+             "only a little more. For America's largest solar maker, the subsidy was worth nearly as much as the profit.",
              base=[t[0], src], steps=list(t[1:]) + [c])
 
     def balance(self):
@@ -115,11 +116,12 @@ class Solar(VoiceoverScene):
                         width=7.8, height=4.0, center=(-1.4, -0.45), nudge={"Enphase": 0.1, "SolarEdge": -0.1})
         src = source("SEC company facts (Forms 10-K); Nextpower's fiscal years end in March", size=12)
         beat(self,
-             "<bookmark mark='a'/> Further down the chain, the makers of inverters for rooftops rose and fell. "
-             f" Enphase's revenue rose to {S['enph'][2022]:.1f} billion dollars in 2022 and fell to "
-             f"{S['enph'][2024]:.1f} in 2024; <bookmark mark='b'/> SolarEdge's fell from {S['sedg'][2022]:.1f} to "
-             f"{S['sedg'][2024]:.1f}. <bookmark mark='c'/> Nextpower, formerly Nextracker, which makes trackers for large "
-             f"farms, grew every year, to {S['nxt'][2026]:.1f} billion.",
+             "<bookmark mark='a'/> Further down the chain, the makers of inverters for rooftops rose and fell with the boom in "
+             "home solar. Enphase's revenue grew about sevenfold from 2018 to 2022, then fell by almost half in two years; "
+             "<bookmark mark='b'/> SolarEdge's fell by more than two-thirds. <bookmark mark='c'/> Nextpower, formerly "
+             "Nextracker, which makes trackers for large farms, grew every year. The difference is the customer. A family can "
+             "put off a new roof of panels when loans get dearer; a utility's farm, planned for years and sold under contract, "
+             "goes ahead.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
     def lesson_(self):
@@ -128,7 +130,8 @@ class Solar(VoiceoverScene):
                 ("overcapacity took prices below cost: makers lost money", COST),
                 ("America pays its own makers per watt, and fences out imports", GOOD),
                 ("some of the cheapest power ever, from an industry that loses money", WIND)],
-               "So: <bookmark mark='a'/> solar's chain has five stages, and the first four are mostly in China. "
-               "<bookmark mark='b'/> Overcapacity took prices below cost, and the makers lost money. <bookmark mark='c'/> America "
-               "pays its own makers per watt and fences out imports. <bookmark mark='d'/> The result is some of the cheapest "
-               "power ever made, from an industry that mostly loses money making it.")
+               "<bookmark mark='a'/> Follow the chain and the paradox of solar is plain. Four of its five stages are mostly in "
+               "China, <bookmark mark='b'/> where too many factories took prices below cost. <bookmark mark='c'/> America pays "
+               "its own makers by the watt and fences out imports. <bookmark mark='d'/> The result is some of the cheapest power "
+               "ever made, from an industry that mostly loses money making it. Wind, the next chapter, has the same paradox, "
+               "except that there the makers losing money are American and European.")

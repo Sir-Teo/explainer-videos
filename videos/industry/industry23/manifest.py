@@ -18,3 +18,6 @@ SCENES = [
     ("s13_called", "Called", "11. Called it?"),
     ("s14_outro", "Outro", "Speed and the wait"),
 ]
+
+# Chapters re-rendered at a yearly refresh (SYLLABUS §1.3); the rest are durable.
+DATED = ("s12_landscape", "s13_called")

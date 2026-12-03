@@ -16,8 +16,8 @@ def nm_col(nm: float) -> str:
 
 class Geography(VoiceoverScene):
     def construct(self):
-        card(self, 11, "Geography and the state", "Why do governments care where chips are made?",
-             "Chapter eleven. Geography and the state.", lit=("moat", "change"))
+        card(self, 14, "Geography and the state", "Why do governments care where chips are made?",
+             "Chapter fourteen. Geography and the state.", lit=("moat", "change"))
         self.fabs()
         self.money()
         self.controls()
@@ -97,7 +97,7 @@ class Geography(VoiceoverScene):
                     tx("CHIPS Act, November 2024", 13, GREY_B)).arrange(DOWN, buff=0.05).move_to([-0.6, 2.25, 0])
         d2 = VGroup(tx(f"up to €{G['esmc']:.0f}bn of state aid", 19, PRICE, bold=True), tx("European Chips Act, December 2024", 13, GREY_B)).arrange(
             DOWN, buff=0.05).move_to([-0.6, -0.65, 0])
-        intel = tx(f"and Intel: {G['intel_shares']:.0f} million shares now held by the US government (chapter six)", 15, GREY_A).move_to([0, -3.1, 0])
+        intel = tx(f"and Intel: {G['intel_shares']:.0f} million shares now held by the US government (chapter seven)", 15, GREY_A).move_to([0, -3.1, 0])
         src = source("TSMC, Form 20-F 2025 (CHIPS Act and European Chips Act agreements); Intel, Form 10-K 2025", size=13)
         with self.voiceover(
             "Governments want those fabs at home, and they pay for them. <bookmark mark='a'/> In November 2024 America's "

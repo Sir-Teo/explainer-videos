@@ -22,10 +22,11 @@ class Intermission(VoiceoverScene):
         src = source("Bureau of Transportation Statistics, rail freight carloads and intermodal traffic, via FRED", size=12)
         beat(self,
              "An intermission, and four pictures of American freight. <bookmark mark='a'/> First, the railways' traffic. "
-             f"Carloads, the coal, grain, chemicals and cars that fill a wagon each, fell from about {a[2006] / 1e3:,.0f} "
-             f"thousand a month in 2006 to {a[2025] / 1e3:,.0f} thousand in 2025. <bookmark mark='b'/> Containers and "
-             f"trailers on trains grew from {b[2000] / 1e3:,.0f} thousand a month in 2000 to {b[2025] / 1e3:,.0f} thousand. "
-             "The railway is turning from a carrier of coal into a carrier of boxes.",
+             "Carloads, the coal, grain, chemicals and cars that fill a wagon each, have fallen by about "
+             f"{100 * (1 - a[2025] / a[2006]):.0f} per cent since their peak in 2006. <bookmark mark='b'/> Containers and "
+             "trailers riding on trains have grown by more than half since 2000, and now outnumber the carloads. The "
+             "railway is turning from a carrier of coal into a carrier of boxes, and a box can always go by road instead, "
+             "so the railways now compete with lorries for more of their freight than they used to.",
              base=[hd, ch.frame, src], steps=[VGroup(ch.lines["carloads"], ch.labels["carloads"]),
                                               VGroup(ch.lines["containers and trailers"], ch.labels["containers and trailers"])])
 
@@ -39,9 +40,9 @@ class Intermission(VoiceoverScene):
         m = marker(ch.ax, last, T["tonnage"][last], f"2026: {T['tonnage'][last]:.0f}", TRUCK, side=DOWN)
         src = source("American Trucking Associations' truck tonnage index, via the BTS and FRED", size=12)
         beat(self,
-             "Second, the trucks. <bookmark mark='a'/> The tonnage carried by American trucks rose by more than half from "
-             "2000 to 2019, fell in the recession of 2009 and the pandemic, <bookmark mark='b'/> and has moved "
-             "sideways since: lots of trucks, and not much more freight for them.",
+             "Second, the trucks. <bookmark mark='a'/> The tonnage carried by American trucks rose for two decades, with "
+             "dips in the financial crisis and the pandemic, <bookmark mark='b'/> and has moved sideways since: lots of "
+             "trucks, and not much more freight for them, which is the downcycle of chapter four seen from the road.",
              base=[ch.frame, src], steps=[ch.lines["truck tonnage"], m])
 
     def jobs(self):
@@ -56,11 +57,11 @@ class Intermission(VoiceoverScene):
         src = source("BLS, all employees by industry, via FRED", size=12)
         beat(self,
              "Third, the people. <bookmark mark='a'/> Trucking firms employ about "
-             f"{last['truck'] / 1e3:.1f} million Americans. <bookmark mark='b'/> Couriers and messengers, the parcel "
-             f"companies and their contractors, went from {first['couriers']:,.0f} thousand in 2000 to {last['couriers']:,.0f} "
-             f"thousand. <bookmark mark='c'/> The railways employ {last['rail']:,.0f} thousand, against "
-             f"{first['rail']:,.0f} thousand in 2000. More boxes and fewer coal trains, carried by fewer people: the "
-             "railway's version of productivity.",
+             f"{last['truck'] / 1e3:.1f} million Americans, more than any other kind of freight. <bookmark mark='b'/> "
+             "Couriers and messengers, the parcel companies and their contractors, have nearly doubled since 2000, and "
+             "most of them are the people who sort parcels and carry them to doors. <bookmark mark='c'/> The railways employ about a "
+             "quarter fewer people than in 2000, while the boxes on their trains have grown by half. Longer trains on busier lines, run "
+             "by fewer people: the railway's version of productivity.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["truck transportation"], ch.labels["truck transportation"]),
                                           VGroup(ch.lines["couriers and messengers"], ch.labels["couriers and messengers"]),
                                           VGroup(ch.lines["rail transportation"], ch.labels["rail transportation"])])
@@ -76,7 +77,8 @@ class Intermission(VoiceoverScene):
         m2 = marker(ch.ax, last, E[last], f"2026: ${E[last]:.0f}bn", PARCEL, side=LEFT)
         src = source("Census Bureau, quarterly e-commerce retail sales, via FRED", size=12)
         beat(self,
-             "And fourth, why the parcels multiplied. <bookmark mark='a'/> Americans bought about "
-             f"{E[min(E)]:.0f} billion dollars of goods online in the last quarter of 1999. <bookmark mark='b'/> By 2026 it "
-             f"was about {E[last]:.0f} billion a quarter, and almost every order ends in a parcel at a door.",
+             "And fourth, why the parcels multiplied. <bookmark mark='a'/> At the end of 1999 Americans bought a few "
+             "billion dollars of goods online a quarter. <bookmark mark='b'/> By 2026 it was about "
+             f"{E[last]:.0f} billion a quarter, and almost every order ends in a parcel at a door. The railway lost coal "
+             "and gained boxes; the parcel companies gained the whole of this curve.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["online retail sales"], m1), m2])

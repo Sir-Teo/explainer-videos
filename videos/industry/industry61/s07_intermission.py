@@ -22,8 +22,8 @@ class Intermission(VoiceoverScene):
         src = source("World Steel Association, Steel Statistical Yearbooks 2002, 2011, 2020; World Steel in Figures 2026", size=12)
         S = T["rows"]
         beat(self,
-             "An intermission, with the whole race in one table. <bookmark mark='a'/> Crude steel by country in 1992, "
-             "2000, 2010, 2019 and 2025. <bookmark mark='b'/> America, Germany and Japan end about where they began, or "
+             "An intermission, with the whole race in one table. <bookmark mark='a'/> Crude steel by country, at five "
+             "moments from 1992 to 2025. <bookmark mark='b'/> America, Germany and Japan end about where they began, or "
              f"lower. Korea more than doubled. India grew {S['india'][-1] / S['india'][0]:.0f}-fold and China "
              f"{S['china'][-1] / S['china'][0]:.0f}-fold.",
              base=[hd, src, t[0]], steps=[VGroup(*t[1:4]), VGroup(*t[4:])])

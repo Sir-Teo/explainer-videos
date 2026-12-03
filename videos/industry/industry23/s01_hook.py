@@ -28,8 +28,9 @@ class Hook(VoiceoverScene):
              f"through {H['stores']:,} shops in {H['markets']} markets and online, and its own report calls the trade it "
              "is in 'highly fragmented'. <bookmark mark='c'/> The other is Hermès, the Paris house, which made "
              f"{H['rms_rev'] / 1e3:.1f} billion euros of revenue in 2025, less than half as much, <bookmark mark='d'/> "
-             f"and kept {H['rms_margin']:.0f} cents of every euro as operating profit. Inditex kept about "
-             f"{R['fast']['ebit_margin']:.0f}. How can the smaller house keep so much more of each euro?",
+             f"and kept {H['rms_margin']:.0f} cents of every euro as operating profit, which is what is left after making "
+             "the goods and running the shops, before interest and tax. Inditex, famous for being good at its trade, kept "
+             "about half that share. How can the smaller house keep so much more of each euro it takes?",
              base=[src], steps=[[rail, left[0]], left[1], [bag, right[0]], right[1]])
 
     def seesaw(self):
@@ -47,13 +48,16 @@ class Hook(VoiceoverScene):
                       tx("the sale", 14, BAD).move_to([5.6, -0.05, 0]))
         src = source("Inditex, FY2025 results, Annex I: quarterly income statement", size=12)
         beat(self,
-             "Now watch Inditex's year, quarter by quarter. <bookmark mark='a'/> From February to April, the first quarter, "
-             f"it kept {H['q'][1][1]:.1f} per cent of its sales after the cost of the clothes. <bookmark mark='b'/> From May to "
-             f"July, {H['q'][2][1]:.1f}. <bookmark mark='c'/> From August to October, {H['q'][3][1]:.1f}. <bookmark mark='d'/> "
-             f"And from November to January, {H['q'][4][1]:.1f}. Up, down, up, down. The low quarters are the ones that close "
-             "a season, summer and then winter, when what did not sell is sold off at a lower price. Inditex does not break "
-             "its margin down that way, but the saw-tooth is there in its own table: <bookmark mark='e'/> every season, "
-             "somebody guessed how many of each thing people would buy, and every season, part of the guess was wrong.",
+             "Now watch Inditex's year, quarter by quarter, through one measure: how much of each euro of sales it keeps "
+             "after paying for the clothes themselves. Retailers call it the gross margin. <bookmark mark='a'/> In the "
+             f"spring quarter, February to April, it kept about {H['q'][1][1]:.0f} cents. <bookmark mark='b'/> In the summer "
+             "quarter, less. <bookmark mark='c'/> In the autumn, more again. <bookmark mark='d'/> And in the winter quarter, "
+             f"the least of the year, about {H['q'][4][1]:.0f}. Up, down, up, down. The low quarters are the ones that close "
+             "a season, summer and then winter, when what did not sell is sold off at a lower price. The shop is the same, "
+             "the staff are the same, the customers are the same; what changes is how many clothes are left over. Inditex "
+             "does not break its margin down that way, but the saw-tooth is there in its own table: <bookmark mark='e'/> "
+             "every season, somebody guessed how many of each thing people would buy, and every season, part of the "
+             "guess was wrong.",
              base=[lab, src, floor], steps=[[bars_[0], months[0]], [bars_[1], months[1]], [bars_[2], months[2]], [bars_[3], months[3]],
                                      tags])
 

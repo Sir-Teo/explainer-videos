@@ -24,12 +24,13 @@ class Books(VoiceoverScene):
                          (f"{B['margin']:.1f}%", "of revenue", IN)], y=-1.3, size=36, span=12.4)
         src = source("UnitedHealth Group, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> The largest American insurer is UnitedHealth. In 2025 it collected "
-             f"{B['premiums']:.0f} billion dollars of premiums <bookmark mark='b'/> and paid {B['claims']:.0f} billion of medical costs: "
-             f"<bookmark mark='c'/> {B['mcr']} cents of every premium dollar, what the industry calls the medical care ratio. "
-             f"<bookmark mark='d'/> With its other businesses its revenue was {B['rev']:.0f} billion, <bookmark mark='e'/> and its "
-             f"earnings from operations {B['ops']:.1f} billion: <bookmark mark='f'/> {B['margin']:.1f} cents on the revenue dollar. "
-             "An insurer is a very large business with a very thin margin.",
+             f"<bookmark mark='a'/> The largest American insurer is UnitedHealth. In 2025 it collected {B['premiums']:.0f} "
+             "billion dollars of premiums <bookmark mark='b'/> and paid out most of it as medical costs: <bookmark mark='c'/> "
+             f"{B['mcr']} cents of every premium dollar, a figure the industry calls the medical care ratio, or the loss "
+             "ratio. <bookmark mark='d'/> Add its other businesses, which we meet in chapter eight, <bookmark mark='e'/> take "
+             f"away all its costs, <bookmark mark='f'/> and it kept {B['margin']:.1f} cents on each dollar of revenue. An "
+             "insurer is a very large business with a very thin margin: a pipe through which hundreds of billions of dollars "
+             "flow on their way to doctors and hospitals.",
              base=[src], steps=list(c) + list(c2))
 
     def ratios(self):
@@ -42,10 +43,11 @@ class Books(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("Forms 10-K via SEC company facts (claims and premiums as tagged); this series' ratios", size=12)
         beat(self,
-             "<bookmark mark='a'/> That ratio is the number every insurer watches. <bookmark mark='b'/> For years it sat in the low to "
-             "high eighties. <bookmark mark='c'/> Then, as the companies' filings put it, the use and cost of care rose faster than the "
-             "premiums they had set a year ahead: <bookmark mark='d'/> "
-             f"UnitedHealth's went from {B['mcr23']} per cent in 2023 to {B['mcr']} in 2025, and Aetna's passed 93.",
+             "<bookmark mark='a'/> That ratio is the number every insurer watches, and investors watch it with them. "
+             "<bookmark mark='b'/> For years it sat in the eighties. <bookmark mark='c'/> Then, as the companies' filings put "
+             "it, the use and cost of care rose faster than the premiums they had set a year ahead. <bookmark mark='d'/> "
+             f"UnitedHealth's climbed from {B['mcr23']} to {B['mcr']} per cent in two years, and Aetna's passed 93, leaving "
+             "about seven cents of each premium dollar for everything else.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in ("Elevance", "Humana", "UnitedHealth", "CVS (Aetna)")])
 
     def floor(self):
@@ -64,10 +66,12 @@ class Books(VoiceoverScene):
         src = source("45 CFR 158.210 and 42 CFR 422.2410 (the medical loss ratio rules)", size=12)
         beat(self,
              "<bookmark mark='a'/> And the law puts a floor under it. Since the Affordable Care Act, an insurer selling to "
-             f"individuals and small employers must spend at least {F['small']} per cent of premiums on care, <bookmark mark='b'/> "
-             f"{F['large']} per cent for large employers, <bookmark mark='c'/> and {F['ma']} per cent in Medicare Advantage, or pay "
-             "back the difference. Administration, sales and profit must all fit in what is left. In this series' reading, that "
-             "makes a curious incentive: to earn more dollars, an insurer can let the claims, and so the premiums, grow.",
+             f"individuals and small employers must spend at least {F['small']} per cent of premiums on care, "
+             f"<bookmark mark='b'/> {F['large']} per cent for large employers, <bookmark mark='c'/> and the same in Medicare "
+             "Advantage, the private plans Medicare pays for, or pay back the difference to its customers. Administration, "
+             "sales and profit must all fit in what is left. Notice the curious incentive. A cap on the share of premiums an "
+             "insurer keeps is not a cap on the dollars it keeps: to earn more dollars, it can let the claims, and so the "
+             "premiums, grow.",
              base=[src], steps=list(bars))
 
     def overhead(self):
@@ -81,11 +85,12 @@ class Books(VoiceoverScene):
                         (bn(B["phi_admin"], 0), "administration and profit", MARKET)], y=2.6, size=28, span=12.4)
         src = source("CMS, National Health Expenditure Accounts, Table 20; this series' ratio", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Across all of America's private insurance, the national accounts put 2024's spending through it at "
-             f"{B['phi_total'] / 1000:.2f} trillion dollars, of which {B['phi_benefits']:.0f} billion paid for care and "
-             f"{B['phi_admin']:.0f} billion went to administration and profit. <bookmark mark='b'/> That non-medical share has stayed "
+             "<bookmark mark='a'/> Across all of America's private insurance, the national health accounts, the government's "
+             f"own tally of health spending, put 2024's premiums at {B['phi_total'] / 1000:.2f} trillion dollars, of which "
+             f"{B['phi_admin']:.0f} billion went to administration and profit. <bookmark mark='b'/> That share has stayed "
              f"between about {min(v for y, v in B['phi_nonmed'].items() if y >= 1970):.0f} and "
-             f"{max(v for y, v in B['phi_nonmed'].items() if y >= 1970):.0f} per cent for fifty years: {B['phi_nonmed'][2024]:.1f} per cent in 2024.",
+             f"{max(v for y, v in B['phi_nonmed'].items() if y >= 1970):.0f} per cent for fifty years. Through computerised "
+             "claims, the rise of managed care and the loss-ratio rule, the slice for running the system has hardly moved.",
              base=[ch.frame, src], steps=[c, VGroup(L["non-medical spending, share of premiums"], Lb["non-medical spending, share of premiums"])])
 
     def squeeze(self):
@@ -100,10 +105,10 @@ class Books(VoiceoverScene):
         src = source("Forms 10-K for 2025 of Elevance, Centene, Molina, Cigna and UnitedHealth", size=12)
         u = R["books"]
         beat(self,
-             "<bookmark mark='a'/> 2025 squeezed them all. <bookmark mark='b'/> Elevance, Centene, Molina and Cigna's health plans all "
-             f"paid out more of each premium dollar. A point of ratio is a lot of money: one point of UnitedHealth's premiums is "
-             f"{u['premiums'] / 100:.1f} billion dollars, and its operating earnings fell from {u['ops24']:.1f} billion in 2024 to "
-             f"{u['ops']:.1f} billion.",
+             "<bookmark mark='a'/> Then 2025 squeezed them all. <bookmark mark='b'/> Elevance, Centene, Molina and Cigna's "
+             "health plans all paid out more of each premium dollar. A point of that ratio sounds small, but on "
+             f"UnitedHealth's premiums one point is {u['premiums'] / 100:.1f} billion dollars. Its operating earnings fell "
+             f"from {u['ops24']:.0f} billion the year before to {u['ops']:.0f} billion.",
              base=[d.frame, hd, src], steps=[d.rows[:2], d.rows[2:]])
 
     def lesson(self):
@@ -114,7 +119,8 @@ class Books(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> an insurer pays out eighty to ninety cents of each premium dollar. <bookmark mark='b'/> The "
-             "law sets a floor under that share. <bookmark mark='c'/> Its margin is a few cents, on a very large base, "
-             "<bookmark mark='d'/> and because premiums are set a year ahead, a small error in forecasting costs is a large loss.",
+             "<bookmark mark='a'/> An insurer pays out eighty to ninety cents of each premium dollar. <bookmark mark='b'/> "
+             "The law sets a floor under that share. <bookmark mark='c'/> Its margin is a few cents, on a very large base, "
+             "<bookmark mark='d'/> and because premiums are set a year ahead, a small error in forecasting costs becomes a "
+             "large loss.",
              base=[head("An insurer's books"), tag], steps=list(g))

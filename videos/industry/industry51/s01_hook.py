@@ -19,9 +19,10 @@ class Hook(VoiceoverScene):
         src = source("Senate Finance Committee, 'Insulin: Examining the Factors Driving the Rising Cost of a Century Old Drug' (2021)",
                      size=12)
         beat(self,
-             "<bookmark mark='a'/> In March 2019 Eli Lilly told the Senate Finance Committee what it actually received for one "
-             f"Humalog KwikPen, an insulin pen. <bookmark mark='b'/> In 2015, about {H['pen15']} dollars. <bookmark mark='c'/> "
-             f"In 2018, about {H['pen18']}. Over the same three years, Lilly said, the pen's list price nearly doubled.",
+             "<bookmark mark='a'/> In March 2019 Eli Lilly told the Senate Finance Committee what it actually received for "
+             "one Humalog KwikPen, an insulin pen of the kind millions of people with diabetes carry every day. "
+             f"<bookmark mark='b'/> In 2015, about {H['pen15']} dollars. <bookmark mark='c'/> Three years later, about "
+             f"{H['pen18']}. Over the same years, Lilly said, the pen's list price nearly doubled.",
              base=[src], steps=[p, c[0], c[1]])
 
     def prices(self):
@@ -40,10 +41,12 @@ class Hook(VoiceoverScene):
             row.add(pen)
         src = source("Senate Finance Committee staff report (2021), from the makers' own data", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The list prices the Committee collected rose fast. A box of five Humalog mix pens listed at "
-             f"{H['wac13']:.0f} dollars in 2013 and {H['wac17']:.0f} in 2017; Sanofi's Lantus pens went from {H['lantus14']} to "
-             f"about {H['lantus19']}. <bookmark mark='b'/> Yet the makers' net prices, what they kept, were flat or falling. "
-             "Between the list price and the net price is a gap of hundreds of dollars a box, and someone collects it.",
+             "<bookmark mark='a'/> The Committee collected the list prices, the prices the makers publish, from which "
+             f"pharmacies and insurers start. They rose fast: a box of five Humalog mix pens listed at about {H['wac13']:.0f} "
+             f"dollars in 2013 and {H['wac17']:.0f} four years later, and Sanofi's Lantus pens climbed the same way. "
+             "<bookmark mark='b'/> Yet the makers' net prices, what they kept after paying everyone back, were flat or "
+             "falling. So a gap of hundreds of dollars a box opened between the list price and the net price. Someone "
+             "collects it, and the person at the pharmacy counter cannot see who.",
              base=[rows.frame, hd, src], steps=[rows.rows, lab])
 
     def chain(self):
@@ -64,10 +67,12 @@ class Hook(VoiceoverScene):
         pays = Arrow(plan.get_top(), pharm.get_bottom(), buff=0.2, color=PLAN, stroke_width=3)
         tag = estimate_tag("this series' explanation", size=12)
         beat(self,
-             "<bookmark mark='a'/> The pen travels from the maker to a wholesaler, to a pharmacy, to the patient. <bookmark mark='b'/> "
-             "The pharmacy is paid by an insurer or an employer, through a middleman most people have never heard of: the pharmacy "
-             "benefit manager. <bookmark mark='c'/> And then money flows backwards. The maker pays rebates to the benefit manager, "
-             "which keeps part and passes part to the insurer. The patient at the counter sees none of it.",
+             "<bookmark mark='a'/> The pen travels from the maker to a wholesaler, to a pharmacy, to the patient. "
+             "<bookmark mark='b'/> The pharmacy is paid by an insurer or an employer, through a middleman most people have "
+             "never heard of: the pharmacy benefit manager, a company that runs the drug side of a health plan. "
+             "<bookmark mark='c'/> And then money flows backwards. The maker pays rebates, discounts paid after the sale, to "
+             "the benefit manager, which keeps part and passes part to the insurer. The patient at the counter sees none of "
+             "it.",
              base=[tag], steps=[VGroup(row, arrows), VGroup(plan, pbm, pays), VGroup(reb, rl, pass_, pl)])
 
     def lilly(self):
@@ -79,10 +84,11 @@ class Hook(VoiceoverScene):
                   ).move_to([0, -1.4, 0])
         src = source("Eli Lilly, Form 10-K for 2025: revenue and reductions of net sales; this series' sum", size=12)
         beat(self,
-             f"<bookmark mark='a'/> It is not small. In 2025 Lilly reported {H['lly_rev']:.1f} billion dollars of revenue <bookmark mark='b'/> "
-             f"after taking off {H['lly_reb']:.1f} billion of rebates, discounts and returns. <bookmark mark='c'/> So its sales at "
-             f"list prices were roughly {H['lly_gross']:.0f} billion. <bookmark mark='d'/> About {H['lly_share']:.0f} cents of every "
-             "list-price dollar went back to insurers, benefit managers, governments and others.",
+             f"<bookmark mark='a'/> And it is not small. In 2025 Lilly reported {H['lly_rev']:.0f} billion dollars of revenue "
+             f"<bookmark mark='b'/> after taking off {H['lly_reb']:.0f} billion of rebates, discounts and returns. "
+             "<bookmark mark='c'/> Add them back and you have its sales at list prices. <bookmark mark='d'/> About "
+             f"{H['lly_share']:.0f} cents of every list-price dollar went back down the channel, to insurers, benefit "
+             "managers, governments and others.",
              base=[src], steps=[c[2], c[1], c[0], note])
 
     def title(self):

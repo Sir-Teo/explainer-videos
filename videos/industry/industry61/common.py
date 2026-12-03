@@ -22,6 +22,8 @@ from .compute import results  # noqa: F401
 PART = 61
 ASK = "Why does the same industry look so different from one country to the next?"
 R = results()
+FIRM = "Harbour Steel"        # Run it's company: the Works' incumbent, a quarter of the industry in year 0
+USD = R["run"]["usd"]         # dollars a tonne in one of the Works' price units (a quantity unit is a million tonnes)
 
 NEW, OLD, DEAD, LIVE, CASH, COAL, GREYED = "#F6C453", "#9AA3B2", "#E8554E", "#7BD88F", "#F2A65A", "#8A93A6", "#5A6478"
 HEAD, CORE, BET, LOSS, GAIN, TOB, PAPER = "#F6C453", "#7EC8F5", "#B58CFF", "#E8554E", "#7BD88F", "#C98A4B", "#E8EAED"

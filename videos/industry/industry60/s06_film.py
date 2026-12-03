@@ -22,10 +22,10 @@ class Film(VoiceoverScene):
         roll = draw.film_roll(1.0).move_to([-5.0, -1.9, 0])
         src = source("Eastman Kodak, Forms 10-K for 2001, 2005, 2008, 2011, 2017 and 2025; the company also sold businesses", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Kodak's sales were {F[2000]:.1f} billion dollars in 2000 and still {F[2005]:.1f} billion in "
-             f"2005. <bookmark mark='b'/> Then {F[2008]:.1f} billion in 2008, {F[2011]:.1f} in 2011, {F[2017]:.1f} in 2017 "
-             f"and {F[2025]:.2f} in 2025. Part of the fall came from businesses it sold, and the rest from a world buying "
-             "less of what it made.",
+             f"<bookmark mark='a'/> Kodak's sales were {F[2000]:.0f} billion dollars in 2000, and still as much in 2005: for "
+             "five years the cliff did not show. <bookmark mark='b'/> Then the bars shrink, and keep "
+             f"shrinking: by 2025, about {F[2025]:.0f} billion, less than a tenth of the peak. Part of the fall came from "
+             "businesses Kodak sold along the way, and the rest from a world buying less and less of what it made.",
              base=[rows.axis, hd, src, roll], steps=[VGroup(*rows[:2]), VGroup(*rows[2:])])
 
     def bankrupt(self):
@@ -47,9 +47,9 @@ class Film(VoiceoverScene):
                         width=8.2, height=4.2, center=(-1.0, -0.4))
         src = source("SEC company facts (Eastman Kodak's Forms 10-K)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Since then the smaller Kodak's revenue has drifted from {K[2014]['revenue']:.1f} billion "
-             f"dollars to {K[2025]['revenue']:.2f} billion, <bookmark mark='b'/> and its operating income has hovered around "
-             "nothing. In this series' reading it is a survivor of its own decline, not a winner of it.",
+             "<bookmark mark='a'/> Since then the smaller Kodak's revenue has kept drifting down, "
+             "<bookmark mark='b'/> and its operating income has hovered around nothing, some years a little above, some a "
+             "little below. Kodak survived its own decline; it did not win it.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["revenue"], ch.labels["revenue"]),
                                           VGroup(ch.lines["operating income"], ch.labels["operating income"])])
 
@@ -80,8 +80,9 @@ class Film(VoiceoverScene):
                  ("Fujifilm took the skills elsewhere; Kodak, for longer, defended the product", NEW),
                  ("a firm can leave a dying market without leaving what it is good at", CORE)]
         lines_beat(self,
-                   "<bookmark mark='a'/> Why the difference? In this series' reading, film is chemistry: thin coatings, pure "
-                   "chemicals and very clean factories. <bookmark mark='b'/> Those skills carry over to medicines, cell culture "
+                   "<bookmark mark='a'/> Why the difference? Our answer, and it is a judgement rather than a measurement: film "
+                   "is chemistry, made of thin coatings, pure chemicals and very clean factories. <bookmark mark='b'/> Those "
+                   "skills carry over to medicines, cell culture "
                    "and materials. <bookmark mark='c'/> Fujifilm took the skills to new markets; Kodak, for longer, defended "
                    "the old product. <bookmark mark='d'/> A firm can leave a dying market without leaving what it is good at.",
                    lines, "this series' reading")
@@ -93,7 +94,7 @@ class Film(VoiceoverScene):
                 ("the cliff took film in a few years", NEW),
                 ("Fujifilm moved its chemistry into medicine and materials", LIVE),
                 ("leave the product, keep the skills", CORE)],
-               f"So: <bookmark mark='a'/> Kodak went from {F[2005]:.1f} billion dollars of sales in 2005 to bankruptcy in 2012. "
+               f"Two firms, one cliff. <bookmark mark='a'/> Kodak went from {F[2005]:.0f} billion dollars of sales in 2005 to bankruptcy in 2012. "
                "<bookmark mark='b'/> The cliff took film in a few years. <bookmark mark='c'/> Fujifilm moved what it knew into "
                "medicine and materials. <bookmark mark='d'/> Leave the product; keep the skills.")
 

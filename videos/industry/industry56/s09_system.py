@@ -25,9 +25,9 @@ class System(VoiceoverScene):
         hd = tx("America's generating capacity, 2025 (net summer)", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("EIA, Electric Power Annual 2025, Table 4.3 (solar includes estimated small-scale capacity)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Start with what America has. In 2025, about {cap['Natural Gas']:.0f} gigawatts of gas plants. "
-             f"<bookmark mark='b'/> Solar, counting rooftops, had reached {cap['Estimated Total Solar']:.0f} gigawatts, more than "
-             f"coal's {cap['Coal']:.0f} or wind's {cap['Wind']:.0f}, and twice nuclear's {cap['Nuclear']:.0f}.",
+             "<bookmark mark='a'/> Start with what America has. In 2025 gas plants were still by far the largest kind of "
+             f"capacity, about {cap['Natural Gas']:.0f} gigawatts. <bookmark mark='b'/> Solar, counting rooftops, had become the "
+             "second: more than coal, more than wind, and about twice nuclear. Fifteen years ago it barely registered.",
              base=[rows.axis, hd, src], steps=[rows[:1], rows[1:]])
 
     def generation(self):
@@ -40,10 +40,11 @@ class System(VoiceoverScene):
         hd = tx("America's electricity generated, 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("EIA, Electric Power Annual 2025, Table 3.1.A (thousand MWh, shown in TWh)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Now what they produced. Gas still made the most, "
-             f"{g['Natural Gas']:,.0f} terawatt-hours. <bookmark mark='b'/> Nuclear, with half solar's capacity, made "
-             f"{g['Nuclear']:.0f}, twice solar's {g['Estimated Total Solar']:.0f}: capacity factors again. Solar made about "
-             f"{R['system']['solar_share']:.0f} per cent of America's electricity; wind and the other renewables about a ninth.",
+             "<bookmark mark='a'/> Now what they produced, which is a different ranking. Gas still made the most, about two-fifths "
+             "of the total. <bookmark mark='b'/> Nuclear, with half solar's capacity, made twice as much electricity: the "
+             f"capacity factors again. Solar made about {R['system']['solar_share']:.0f} per cent of America's electricity in "
+             "2025; wind and the other renewables about a ninth. Capacity is what was built; generation is what the customer "
+             "gets.",
              base=[rows.axis, hd, src], steps=[rows[:1], rows[1:]])
 
     def rooftops(self):
@@ -55,12 +56,11 @@ class System(VoiceoverScene):
         hd = tx("Two kinds of American solar, 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("EIA, Electric Power Annual 2025, Tables 3.1.A and 4.3 (small-scale figures are the EIA's estimates)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Solar comes in two sizes. Farms owned by utilities and developers made "
-             f"{g['Solar']:.0f} terawatt-hours from about {cap['Solar Photovoltaic']:.0f} gigawatts. <bookmark mark='b'/> Panels "
-             f"on homes, shops and car parks, about {cap['Small Scale Photovoltaic']:.0f} gigawatts, made about "
-             f"{g['Estimated Solar Photovoltaic']:.0f}: each kilowatt on a roof produced less, which in this series' reading is "
-             "because roofs face where the building faces while many farms turn to follow the sun. The EIA estimates the "
-             "rooftops' output, because their owners do not report it.",
+             "<bookmark mark='a'/> Solar comes in two sizes. Farms owned by utilities and developers made most of it. "
+             "<bookmark mark='b'/> Panels on homes, shops and car parks made about a quarter, and each kilowatt on a roof "
+             "produced less than a kilowatt in a field, partly because a roof faces wherever the building faces, while many farms "
+             "turn their panels to follow the sun across the sky. The EIA has to estimate the rooftops' output, because their "
+             "owners do not report it.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def seasons(self):
@@ -72,9 +72,9 @@ class System(VoiceoverScene):
         sun = draw.sun(0.4).move_to([5.6, 2.2, 0])
         src = source("EIA, Electric Power Annual 2025, Table 3.1.A, estimated total solar", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And the sun has seasons. American solar made about {M[0]:.0f} terawatt-hours in January 2025 "
-             f"and {max(M):.0f} in July: twice as much in summer as in winter, besides nothing at night. A grid that leans on "
-             "solar needs something for the evening, for winter and for cloudy weeks.",
+             "<bookmark mark='a'/> And the sun has seasons. American solar made about twice as much in July as in January, "
+             "besides nothing at all at night. A grid that leans on solar needs something else for the evening, for winter and "
+             "for a cloudy week, and whatever that is must be paid for even in the months it sits idle.",
              base=[hd, sun, src], steps=[bars])
 
     def missing(self):
@@ -89,10 +89,11 @@ class System(VoiceoverScene):
         tag = estimate_tag("this series' reading: what a plant's levelized cost leaves out", size=12)
         beat(self,
              "<bookmark mark='a'/> So the cost per megawatt-hour of a solar farm leaves things out. The grid must keep power "
-             "flowing when the sun does not shine: batteries for hours, gas plants or dams for days and seasons. "
-             "<bookmark mark='b'/> It needs new lines, because the best wind and sun are rarely where people live. "
-             "<bookmark mark='c'/> New plants wait years in queues to connect. <bookmark mark='d'/> And when every farm in a "
-             "region produces at noon, noon power gets cheap: the more solar a grid has, the less the next panel earns.",
+             "flowing when the sun does not shine, a job the industry calls firming: batteries for hours, gas plants or dams for "
+             "days and seasons. <bookmark mark='b'/> It needs new lines, because the best wind and sun are rarely where people "
+             "live. <bookmark mark='c'/> New plants wait years in queues to connect. <bookmark mark='d'/> And when every farm in a "
+             "region produces at noon, noon power gets cheap: the more solar a grid has, the less the next panel earns. None of "
+             "these costs appears in the levelized cost of the farm itself.",
              base=[py, tag], steps=list(lines))
 
     def lesson_(self):
@@ -101,7 +102,8 @@ class System(VoiceoverScene):
                 ("the sun sets daily and weakens in winter", GAS),
                 ("a grid pays for firming, wires and connections", WIND),
                 ("cheap panels make the rest of the system the costly part", BATT)],
-               "So: <bookmark mark='a'/> solar is America's second-largest kind of capacity, but makes under a tenth of its "
-               "power. <bookmark mark='b'/> The sun sets every day and weakens every winter. <bookmark mark='c'/> A grid pays for "
-               "firming, wires and connections. <bookmark mark='d'/> In this series' reading, the cheaper the panels, the larger "
-               "the share of the bill that is everything else.")
+               "<bookmark mark='a'/> The system, then: solar is America's second-largest kind of capacity, but makes under a "
+               "tenth of its power. <bookmark mark='b'/> The sun sets every day and weakens every winter, <bookmark mark='c'/> so "
+               "a grid pays for firming, wires and connections, <bookmark mark='d'/> and the cheaper the panels get, the larger "
+               "the share of the bill that is everything else. Wires and batteries can carry a car or a kitchen. The next "
+               "chapter turns to what they cannot easily reach.")

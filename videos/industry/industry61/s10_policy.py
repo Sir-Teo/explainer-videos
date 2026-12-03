@@ -27,7 +27,7 @@ class Policy(VoiceoverScene):
                    "Spillovers: one firm's trained workers and suppliers help the next. <bookmark mark='c'/> Coordination: a "
                    "steel mill needs a port, power and buyers all at once. <bookmark mark='d'/> And the argument against: "
                    "states pick badly, and the firms they favour learn to lobby rather than to compete.",
-                   lines, "this series' summary of the standard rationales and critiques")
+                   lines, "a summary of the standard arguments for and against")
 
     def tests(self):
         lines = [("Mill's test: the protected industry must become able to compete unaided", NEW),
@@ -39,7 +39,7 @@ class Policy(VoiceoverScene):
                    "its own. <bookmark mark='b'/> Charles Bastable's: what it earns later must repay what the protection cost. "
                    "<bookmark mark='c'/> To which experience adds a third: the help must be allowed to end. "
                    "<bookmark mark='d'/> Economics, Built works the tests through in its Part 66.",
-                   lines, "this series' summary; Economics, Built Part 66 (tradewar: Mill's and Bastable's tests)")
+                   lines, "Economics, Built Part 66 (tradewar: Mill's and Bastable's tests)")
 
     def evidence(self):
         q = quote(["'On the whole, the recent crop of papers offers", "a more positive take on industrial policy.'"],
@@ -79,17 +79,21 @@ class Policy(VoiceoverScene):
 
     def burned(self):
         res = R["run"]["res"]
-        lines = [(f"Run it, China's rules: capacity {res['China']['overcapacity']:.2f}x demand at cost after the boom; losses", CN),
-                 (f"Run it, licences: prices {res['India (licences)']['price_after'] / R['run']['market'].c:.0f}x cost; rents", IN),
-                 ("help that never ends keeps capacity that should close", DEAD),
+        lo, hi = R["policy_cn"]["cut"]
+        lines = [(f"Run it, China's rules: {FIRM} loses about ${abs(res['China']['pv']):.0f}bn", CN),
+                 (f"China, 2016: the state orders {lo:.0f}-{hi:.0f}m tonnes of its own capacity shut", DEAD),
+                 ("licences: steel at twice its cost, and rents for the licensed", IN),
                  ("the studies measure the winners more easily than the cost", OLD)]
         lines_beat(self,
                    "<bookmark mark='a'/> And where it burns money. In Run it, China's rules built far more steel than buyers "
-                   "wanted, and nobody earned on it. <bookmark mark='b'/> Licences made steel scarce and handed rents to the "
-                   "licensed. <bookmark mark='c'/> Help that never ends keeps alive capacity that should close. "
-                   "<bookmark mark='d'/> And, in this series' reading, studies measure the industries a policy grew more "
-                   "easily than what the subsidies cost everyone else.",
-                   lines, "the Works; this series' reading")
+                   f"wanted, and {FIRM} lost about {abs(res['China']['pv']):.0f} billion dollars on its share of it. "
+                   "<bookmark mark='b'/> In the real China, the state that had paid for the furnaces ordered "
+                   f"{lo:.0f} to {hi:.0f} million tonnes of them shut, and paid again to resettle the workers. "
+                   "<bookmark mark='c'/> Licences made steel scarce and handed the difference to the licensed. "
+                   "<bookmark mark='d'/> And there is a bias in the evidence itself: a study can count the industry a "
+                   "policy grew far more easily than it can count what the subsidies cost everyone else, so the winners "
+                   "are better measured than the bill.",
+                   lines, "the Works; Guofa [2016] No. 6")
 
     def lesson_(self):
         lesson(self, "Industrial policy, scored",
@@ -97,8 +101,8 @@ class Policy(VoiceoverScene):
                 ("the tests: stand alone (Mill), repay the cost (Bastable), and end", CASH),
                 ("the new studies: more positive, and context matters", LIVE),
                 ("Korea's drive and France's blockade built industries; neither proves the cost was worth it", KR)],
-               "So: <bookmark mark='a'/> the case for industrial policy is infant industries, spillovers and coordination. "
-               "<bookmark mark='b'/> The tests are whether the industry comes to stand alone, whether it repays the cost, and "
-               "whether the help ends. <bookmark mark='c'/> The newest studies are more positive than the old ones, with "
-               "context deciding. <bookmark mark='d'/> Korea's drive and France's blockade built industries; neither study "
-               "shows the cost was worth it.")
+               "<bookmark mark='a'/> The case for building an industry on purpose rests on infant industries, spillovers "
+               "and coordination. <bookmark mark='b'/> A policy passes if the industry comes to stand alone, if it repays "
+               "the cost, and if the help ends. <bookmark mark='c'/> The newest studies are kinder than the old ones, with "
+               "context deciding. <bookmark mark='d'/> Korea's drive and France's blockade both built industries; neither "
+               "study shows the cost was worth it.")

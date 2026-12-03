@@ -7,8 +7,8 @@ MEM = GROUP_COL["memory"]
 
 class Memory(VoiceoverScene):
     def construct(self):
-        card(self, 8, "Memory", "Why does the memory business swing from famine to feast?",
-             "Chapter eight. Memory.", lit=("change", "dollar"))
+        card(self, 10, "Memory", "Why does the memory business swing from famine to feast?",
+             "Chapter ten. Memory.", lit=("change", "dollar"))
         self.micron()
         self.market()
         self.spending()

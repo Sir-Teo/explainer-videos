@@ -68,7 +68,10 @@ def results() -> dict:
         if r.get("revenue") and r["revenue"] > 0:
             sec[r["ticker"]][str(r["year_end"])] = r
     fred = _series(read("fred_aero"))
-    eur = {int(m[:4]): v for m, v in _series(read("fred_auto"))["AEXUSEU"].items()}[2025]
+    fx = _series(read("fred_auto"))
+    eur = {int(m[:4]): v for m, v in fx["AEXUSEU"].items()}[2025]
+    cny = {int(m[:4]): v for m, v in fx["AEXCHUS"].items()}[2025]
+    krw = get("p18.fx.krw")
 
     def margins(tk, start=2010):
         return {_fy(e): r["profit"] / r["revenue"] for e, r in sec[tk].items() if r.get("profit") is not None and _fy(e) >= start}
@@ -215,7 +218,16 @@ def results() -> dict:
         r = sec[tk][max(sec[tk])]
         m5 = [v for y, v in margins(tk, 2021).items() if (2025 if tk == "GE" else 2021) <= y <= 2025]  # GE alone from 2024
         comp.append(dict(name=name, group=grp, rev=r["revenue"], margin=float(np.mean(m5)), year=str(_fy(max(sec[tk])))))
-    R["landscape"] = dict(companies=comp, eur=eur, q9=get("bq.deliv.9m"), q9_prev=get("bq.deliv.9m.2025"),
+    # beyond America and Europe: annual reports, revenue in the latest year at 2025's average exchange rates, margin
+    # averaged over five years (HAL: fiscal years to March, standalone; KAI: separate statements; AviChina: to owners)
+    comp += [dict(name="HAL (India)", group="defence", rev=get("hal.rev") / 100 / get("p18.fx.inr"), margin=get("hal.m5"),
+                  year="FY2025-26", region="India"),
+             dict(name="KAI (Korea)", group="defence", rev=get("kai.rev") / krw, margin=get("kai.m5"), year="2025",
+                  region="Korea"),
+             dict(name="AviChina", group="airframer", rev=get("avichina.rev") / cny / 1e3, margin=get("avichina.m5"),
+                  year="2025", region="China")]
+    R["landscape"] = dict(companies=comp, eur=eur, cny=cny, krw=krw, hal_orders=get("hal.orders"), q9=get("bq.deliv.9m"),
+                          q9_prev=get("bq.deliv.9m.2025"),
                           rate47=get("bq.rate.737"), cert10=get("bq.737.10"), x_first=get("bq.777x.first"),
                           backlog=get("bq.backlog"), bca9=get("bq.bca.op.9m"))
 

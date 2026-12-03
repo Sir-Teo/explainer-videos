@@ -31,11 +31,11 @@ class Hard(VoiceoverScene):
         tag = estimate_tag("the Works (transition.hydrogen): this series' assumptions", size=12)
         beat(self,
              "<bookmark mark='a'/> Hydrogen made by splitting water with clean electricity is the hope for steel, fertilizer and "
-             f"fuels. Making a kilogram takes about {H['kwh']:.0f} kilowatt-hours; at {get('wk56.h2_power'):.0f} dollars a "
-             f"megawatt-hour that is {h['electricity']:.2f} dollars of power. <bookmark mark='b'/> The electrolyser itself, paid off "
-             f"over its life and run half the time, adds {h['capital']:.2f}. <bookmark mark='c'/> About {h['total']:.2f} dollars a "
-             f"kilogram in all. <bookmark mark='d'/> Hydrogen made from natural gas costs about "
-             f"{H['grey']:.2f} in the Works, if nobody pays for its carbon.",
+             f"fuels. Making a kilogram takes about {H['kwh']:.0f} kilowatt-hours of electricity; at "
+             f"{get('wk56.h2_power'):.0f} dollars a megawatt-hour, that is about two dollars of power. <bookmark mark='b'/> The "
+             "electrolyser itself, paid off over its life and run half the time, adds about three more. <bookmark mark='c'/> "
+             f"About {h['total']:.2f} dollars a kilogram in all. <bookmark mark='d'/> Hydrogen made the usual way, from natural "
+             f"gas, costs about {H['grey']:.2f} in the Works, as long as nobody pays for the carbon it releases.",
              base=[ely, tag], steps=list(lines))
 
     def h2cases(self):
@@ -76,9 +76,10 @@ class Hard(VoiceoverScene):
         c.shift(RIGHT * 2.4)
         src = source("EIA, Electric Power Annual 2025; The Southern Company, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Nuclear is the other answer: power that runs day and night, without carbon. America's "
-             f"plants ran at {100 * H['nuc_cf']:.0f} per cent of their capacity in 2025. <bookmark mark='b'/> But new ones are very "
-             f"expensive: Vogtle cost about {H['vog_kw']:,.0f} dollars for each kilowatt.",
+             "<bookmark mark='a'/> Nuclear is the other answer: power that runs day and night, in every season, without "
+             f"carbon. America's plants ran at {100 * H['nuc_cf']:.0f} per cent of their capacity in 2025, better than any "
+             "other kind of plant. <bookmark mark='b'/> But new ones are very expensive: Vogtle, as chapter two showed, cost "
+             "almost ten thousand dollars for each kilowatt.",
              base=[re_, ct, src], steps=list(c))
 
     def average(self):
@@ -92,10 +93,12 @@ class Hard(VoiceoverScene):
         tag = estimate_tag("this series' arithmetic: build cost over capacity factor; solar's cost is the Works'", size=12)
         beat(self,
              "<bookmark mark='a'/> Compare like with like. A solar farm in the Works costs "
-             f"{get('wk56.sol_capex'):,.0f} dollars per kilowatt of capacity, <bookmark mark='b'/> but about "
-             f"{H['per_avg_sol']:,.0f} per kilowatt of power it actually delivers on average. <bookmark mark='c'/> Vogtle cost "
-             f"{H['vog_kw']:,.0f} per kilowatt, <bookmark mark='d'/> about {H['per_avg_nuc']:,.0f} per kilowatt delivered. "
-             "Still more than twice as much, though its power comes at night and in winter, which the solar farm's does not.",
+             f"{get('wk56.sol_capex'):,.0f} dollars per kilowatt of capacity, <bookmark mark='b'/> but since it runs at full "
+             "power only about a quarter of the time, it costs about four times that per kilowatt it actually delivers on "
+             "average. <bookmark mark='c'/> Vogtle cost almost ten thousand per kilowatt, <bookmark mark='d'/> and, running "
+             "nine-tenths of the time, a little over ten thousand per kilowatt delivered. Still more than twice as much, though "
+             "its power comes at night and in winter, which the solar farm's does not. Which is worth more depends on what else "
+             "the grid has: the system chapter's point again.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def nukecos(self):
@@ -109,10 +112,12 @@ class Hard(VoiceoverScene):
         src = source("SEC company facts (Forms 10-K)", size=12)
         beat(self,
              "<bookmark mark='a'/> In the industry today, the money is in the old plants. <bookmark mark='b'/> Constellation, "
-             f"which owns and runs many of America's existing reactors, earned {H['ceg_pre'][2024]:.1f} billion dollars before "
-             f"tax in 2024 and {H['ceg_pre'][2025]:.1f} billion in 2025. <bookmark mark='c'/> The designers of small reactors, "
+             "which owns and runs many of America's existing reactors, earned between two and a half and four and a half "
+             "billion dollars before tax in each year from 2023 to 2025. Its reactors were built decades ago, and they make, day and "
+             "night, the steady power the system chapter showed a grid needs. <bookmark mark='c'/> The designers of small reactors, "
              "NuScale <bookmark mark='d'/> and Oklo, have so far mostly spent money: their revenues are tiny and their losses "
-             "have grown every year.",
+             "have grown every year. Their bet is the learning curve from chapter two: that reactors built in factories, many "
+             "of the same design, will learn as panels did.",
              base=[t[0], src], steps=list(t[1:]))
 
     def lesson_(self):
@@ -121,7 +126,9 @@ class Hard(VoiceoverScene):
                 ("cheap power and a busy machine cannot both come from the sun", SOLAR),
                 ("new nuclear: steady and clean, and twice solar's cost per kilowatt delivered", NUC),
                 ("the profitable reactors today are the old ones", GAS)],
-               "So: <bookmark mark='a'/> hydrogen from water costs two to five dollars a kilogram in the Works, against about one "
-               "and a half from gas. <bookmark mark='b'/> Cheap power and a busy machine are hard to have together. "
-               "<bookmark mark='c'/> New nuclear is steady and clean, and costs more than twice as much per kilowatt delivered. "
-               "<bookmark mark='d'/> And the profitable reactors today are the old ones.")
+               "<bookmark mark='a'/> The hard cases are hard for a reason. Hydrogen from water costs two to five dollars a "
+               "kilogram in the Works, against about one and a half from gas, <bookmark mark='b'/> because cheap power and a "
+               "busy machine are hard to have together. <bookmark mark='c'/> New nuclear is steady and clean, and costs more "
+               "than twice as much per kilowatt delivered. <bookmark mark='d'/> The profitable reactors today are the old ones. "
+               "Which of these get built is, in the end, decided less by engineers than by governments, and that is where the "
+               "next chapter starts.")

@@ -24,10 +24,11 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts (wholesalers' fiscal years end in March, June and September 2026)", size=12)
         g = {c["ticker"]: c for c in C}
         beat(self,
-             f"<bookmark mark='a'/> By revenue these are among the largest companies in America. UnitedHealth took in "
-             f"{g['UNH']['revenue']:.0f} billion dollars; McKesson, the wholesaler of Part 33, {g['MCK']['revenue']:.0f} billion; CVS "
-             f"{g['CVS']['revenue']:.0f}; Cencora, Cigna and Cardinal between two and three hundred billion. <bookmark mark='b'/> Then "
-             "Elevance, Centene, Humana, Molina and Oscar, which live mostly on Medicaid, Medicare and the Marketplace.",
+             "<bookmark mark='a'/> By revenue these are among the largest companies in America. UnitedHealth took in "
+             f"{g['UNH']['revenue']:.0f} billion dollars; McKesson, the wholesaler of Part 33, and CVS are not far behind, and "
+             "Cencora, Cigna and Cardinal each pass two hundred billion. <bookmark mark='b'/> Then come Elevance, Centene, "
+             "Humana, Molina and Oscar, which live mostly on Medicaid, Medicare and the Marketplace. Revenue this large is "
+             "mostly other people's money passing through: the claims and the drugs.",
              base=[rows.axis, hd, key, src], steps=[rows[:6], rows[6:]])
 
     def margins(self):
@@ -38,10 +39,11 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts; this series' medians", size=12)
         g = {c["ticker"]: c for c in C}
         beat(self,
-             f"<bookmark mark='a'/> And among the thinnest margins in this series. UnitedHealth kept a median {g['UNH']['margin']:.1f} cents "
-             f"of pre-tax profit per revenue dollar over five years; Elevance {g['ELV']['margin']:.1f}; <bookmark mark='b'/> the "
-             f"wholesalers about one cent or less; Oscar lost money. Compare the sixty cents of Part 49's toll collectors: here, enormous "
-             "flows of money pass through, and a sliver stays.",
+             "<bookmark mark='a'/> And among the thinnest margins of any industry in these films. Over five years "
+             f"UnitedHealth kept a median {g['UNH']['margin']:.1f} cents of pre-tax profit per revenue dollar, and it is the "
+             "fattest bar here; <bookmark mark='b'/> the wholesalers kept about one cent or less, and Oscar lost money. "
+             "Compare the sixty cents of Part 49's toll collectors: here, enormous flows of money pass through, and a sliver "
+             "stays.",
              base=[rows.axis, hd, src], steps=[rows[:7], rows[7:]])
 
     def year(self):
@@ -53,9 +55,10 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts; this series' ratios", size=12)
         g = {c["ticker"]: c for c in C}
         beat(self,
-             f"<bookmark mark='a'/> And 2025 was a hard year for nearly all the insurers. UnitedHealth's pre-tax margin fell to "
-             f"{g['UNH']['last']:.1f} per cent; <bookmark mark='b'/> Centene, after writing down {get('cn51.goodwill'):.1f} billion dollars "
-             f"of goodwill, lost money; Humana, Molina and CVS kept barely a cent.",
+             "<bookmark mark='a'/> And 2025 was a hard year for nearly all the insurers. UnitedHealth's pre-tax margin fell "
+             f"to {g['UNH']['last']:.1f} per cent; <bookmark mark='b'/> Centene wrote down {get('cn51.goodwill'):.1f} billion "
+             "dollars of goodwill, the premium it had paid for companies it bought, and lost money; Humana, Molina and CVS "
+             "kept barely a cent.",
              base=[d.frame, hd, src], steps=[d.rows[:2], d.rows[2:]])
 
     def abroad(self):
@@ -80,11 +83,12 @@ class Landscape(VoiceoverScene):
         src = source("WHO Global Health Expenditure Database via the World Bank; 'private and other' is this series' arithmetic", size=12)
         u = P["USA"]
         beat(self,
-             "<bookmark mark='a'/> Abroad, governments and compulsory insurance pay most of the bill: in Japan, Britain and Germany "
-             f"around four-fifths. <bookmark mark='b'/> America is unusual among rich countries: its government, through Medicare, "
-             f"Medicaid and the rest, pays about {u['gov']:.0f} per cent, private insurance and other private payers {u['other']:.0f}, "
-             f"patients {u['oop']:.0f}. Switzerland is the other exception: everyone must buy cover from regulated private insurers, "
-             "which these figures count as private.",
+             "<bookmark mark='a'/> Abroad, governments and compulsory insurance pay most of the bill: in Japan, Britain and "
+             "Germany around four-fifths. <bookmark mark='b'/> America is the outlier among rich countries: its government, "
+             f"through Medicare, Medicaid and the rest, pays about {u['gov']:.0f} per cent, and private insurance and other "
+             "private payers most of the remainder. Switzerland is the other exception: everyone must buy cover from "
+             "regulated private insurers, which these figures count as private. And at the bottom of the chart, the poorer "
+             "giants: in China patients pay about a third of the bill themselves, at the counter, and in India more still.",
              base=[hd, key, src], steps=[rows[:9], rows[9:]])
 
     def map(self):
@@ -99,9 +103,10 @@ class Landscape(VoiceoverScene):
             fit(row)
         tag = estimate_tag("this series' map: descriptions are this series' reading; no figures shown", size=12)
         beat(self,
-             "<bookmark mark='a'/> Some of the largest payers file no American accounts. The Blue Cross and Blue Shield plans, many "
-             "of them non-profit, descend from the Baylor plan of Part 50. <bookmark mark='b'/> Kaiser Permanente is insurer, "
-             "hospitals and doctors in one. <bookmark mark='c'/> Germany's statutory funds are regulated non-profit insurers. "
-             "<bookmark mark='d'/> Ping An and Star Health sell private cover in China and India, where patients still pay much of "
-             "the bill themselves. <bookmark mark='e'/> And Britain's NHS is a single payer buying mostly from its own hospitals.",
+             "<bookmark mark='a'/> Some of the largest payers file no American accounts. The Blue Cross and Blue Shield "
+             "plans, many of them non-profit, descend from the Baylor plan of Part 50. <bookmark mark='b'/> Kaiser Permanente "
+             "is insurer, hospitals and doctors in one. <bookmark mark='c'/> Germany's statutory funds are regulated "
+             "non-profit insurers that most Germans must join. <bookmark mark='d'/> Ping An and Star Health sell private "
+             "health cover in China and India, alongside large public schemes. "
+             "<bookmark mark='e'/> And Britain's NHS is a single payer buying mostly from its own hospitals.",
              base=[tag], steps=list(g))

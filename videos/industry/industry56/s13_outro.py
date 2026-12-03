@@ -37,11 +37,11 @@ class Outro(VoiceoverScene):
                          (f"{C['ratio10']:.0f}x", "solar in 2025 over the 2010 outlook's projection", COST)], y=-1.3, size=30, span=9.6)
         src = source("OWID/IRENA; the Works; First Solar and Southern Company 10-Ks; EIA", size=12)
         beat(self,
-             f"Five numbers to keep. <bookmark mark='a'/> {H['lr']:.0f} per cent cheaper for each doubling of solar. "
-             f"<bookmark mark='b'/> {K['ratio']:.1f} times the cost when the money costs twelve per cent instead of four. "
-             f"<bookmark mark='c'/> {S['credits']:,.0f} million dollars of manufacturing credits for one American solar maker in "
-             f"one year. <bookmark mark='d'/> {R['hard']['vog_kw']:,.0f} dollars a kilowatt for America's newest reactors. "
-             f"<bookmark mark='e'/> And twenty times more solar than the 2010 outlook expected.",
+             "Five numbers to keep. <bookmark mark='a'/> About a quarter off the price of a module for each doubling of solar. "
+             "<bookmark mark='b'/> Almost twice the cost of the same farm when the money costs twelve per cent instead of four. "
+             "<bookmark mark='c'/> Almost one and a half billion dollars of manufacturing credits for one American solar maker in "
+             "one year. <bookmark mark='d'/> Almost ten thousand dollars a kilowatt for America's newest reactors. "
+             "<bookmark mark='e'/> And twenty times more solar than the 2010 outlook expected.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
@@ -49,8 +49,11 @@ class Outro(VoiceoverScene):
         b = draw.wind_turbine(1.8).move_to([0, -0.2, 0])
         c = draw.pylon(1.6).move_to([4.4, 0.2, 0])
         nxt = tx("Next: Part 57, Chokepoints", 26, SOLAR, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A panel, a turbine and a pylon: the cheap parts, the hard-won parts, and the part everyone now "
-                            "waits for. Next time, the single factories the whole world economy depends on: chokepoints."):
+        with self.voiceover("Every machine in this film, the panel, the cell, the turbine, the transformer, passes through a "
+                            "handful of factories, some of them in a single country. So what happens when one of those factories "
+                            "stops? In March 2012 a fire at one chemical plant in Germany's Ruhr gave the world's car makers an "
+                            "answer they had not expected. Next time: chokepoints, the single factories, countries and sea "
+                            "lanes the world economy depends on."):
             self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

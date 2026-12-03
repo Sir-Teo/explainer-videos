@@ -12,7 +12,11 @@ Items:
     traffic     the intermission's series: the number of banks, deposits and loans, the policy rate
     rates       what rising rates did to a book of bonds; Silicon Valley Bank's securities
     capital     capital rules and ratios
-    landscape   the banks by assets and return on assets
+    create      how a loan makes a deposit: deposits against currency and reserves (Federal Reserve)
+    fees        payments and fees, the other half of a bank's income (FDIC, JPMorgan, Fedwire)
+    net         the safety net: failures by year, deposit insurance, the fund, the stress test (FDIC, Federal Reserve)
+    world       banking systems compared: bank credit's share (BIS), state ownership, negative rates, India, staff
+    landscape   the largest banks of five regions by assets and return on assets, in dollars at H.10 rates
     called      Silicon Valley Bank's interest-rate forecasts; this series' call
 """
 
@@ -37,6 +41,26 @@ NAMES = {"JPM": ("JPMorgan Chase", "universal"), "BAC": ("Bank of America", "uni
          "COF": ("Capital One", "cards"), "ALLY": ("Ally", "cards"), "FITB": ("Fifth Third", "regional"), "KEY": ("KeyCorp", "regional"),
          "RF": ("Regions", "regional"), "MTB": ("M&T", "regional"), "HBAN": ("Huntington", "regional"), "CFG": ("Citizens", "regional"),
          "HSBC": ("HSBC", "foreign"), "UBS": ("UBS", "foreign")}
+
+# The landscape: the largest banks of five regions.  (ticker or Register prefix, name, region, currency, fiscal year end)
+# Figures from the Filing Room's SEC extract where its company facts carry the latest year, otherwise Register rows from the
+# banks' own annual reports and Forms 20-F.
+WORLD = [("JPM", "JPMorgan Chase", "america", "USD", "dec"), ("BAC", "Bank of America", "america", "USD", "dec"),
+         ("C", "Citigroup", "america", "USD", "dec"), ("WFC", "Wells Fargo", "america", "USD", "dec"),
+         ("cn43.icbc", "ICBC", "china", "CNY", "dec"), ("cn43.abc", "Agricultural Bank", "china", "CNY", "dec"),
+         ("cn43.ccb", "China Construction Bank", "china", "CNY", "dec"), ("cn43.boc", "Bank of China", "china", "CNY", "dec"),
+         ("HSBC", "HSBC", "europe", "USD", "dec"), ("eu43.bnp", "BNP Paribas", "europe", "EUR", "dec"),
+         ("SAN", "Santander", "europe", "EUR", "dec"), ("BCS", "Barclays", "europe", "GBP", "dec"),
+         ("UBS", "UBS", "europe", "USD", "dec"), ("ING", "ING", "europe", "EUR", "dec"),
+         ("MUFG", "MUFG", "japan", "JPY", "mar"), ("jp43.smfg", "SMFG", "japan", "JPY", "mar"),
+         ("MFG", "Mizuho", "japan", "JPY", "mar"), ("kr43.kb", "KB Financial", "korea", "KRW", "dec"),
+         ("kr43.shg", "Shinhan", "korea", "KRW", "dec"), ("kr43.wf", "Woori", "korea", "KRW", "dec"),
+         ("in43.sbi", "State Bank of India", "india", "INR", "mar"), ("in43.hdb", "HDFC Bank", "india", "INR", "mar"),
+         ("in43.ibn", "ICICI Bank", "india", "INR", "mar")]
+# local currency per dollar on the balance-sheet date (Register, H.10) and the H.10 monthly series for the year's average
+FX_END = {"CNY": "fx43.cny", "JPY": "fx43.jpy", "KRW": "fx43.krw", "INR": "fx43.inr", "EUR": "fx43.eur", "GBP": "fx43.gbp"}
+FX_AVG = {"CNY": ("EXCHUS", False), "JPY": ("EXJPUS", False), "KRW": ("EXKOUS", False), "INR": ("EXINUS", False),
+          "EUR": ("EXUSEU", True), "GBP": ("EXUSUK", True)}   # True: quoted in dollars per unit
 
 
 def _q(rows: list) -> dict:
@@ -137,18 +161,131 @@ def results() -> dict:
                         roa=get("jp43.roa"), roe=get("jp43.roe"), capital=get("jp43.cet1_capital"), rwa=get("jp43.rwa"),
                         excess=get("jp43.cet1_capital") - get("jp43.cet1_req") / 100 * get("jp43.rwa"), aoci=get("fr43.aoci"))
 
-    # landscape
+    # how a loan makes a deposit: money in America is mostly deposits
+    dep = {k: v / 1e3 for k, v in f["DPSACBM027SBOG"].items()}
+    cur = {k: v / 1e3 for k, v in f["MBCURRCIR"].items() if k >= min(dep)}
+    res = {k: v / 1e3 for k, v in f["TOTRESNS"].items() if k >= min(dep)}
+    t_dep, t_cur, t_res = max(dep), max(cur), max(res)
+    R["create"] = dict(dep=dep, cur=cur, res=res, dep_last=dep[t_dep], cur_last=cur[t_cur], res_last=res[t_res], t_dep=t_dep,
+                       t_cur=t_cur, loans_last=f["LOANS"][max(f["LOANS"])] / 1e3, ratio=dep[t_dep] / cur[t_cur],
+                       dep_share=100 * dep[t_dep] / (dep[t_dep] + cur[t_cur]), reserve_req=get("fr43.reserve_zero"),
+                       example=get("wk43.example"), quote=get("boe43.quote"))
+
+    # payments and fees: the other half
+    nii_y = {y: sum(v for k, v in f["QBPQYNTIY"].items() if int(k) == y) for y in range(1985, 2026)}
+    fee_y = {y: sum(v for k, v in f["QBPQYTNIY"].items() if int(k) == y) for y in range(1985, 2026)}
+    share = {y: 100 * fee_y[y] / (fee_y[y] + nii_y[y]) for y in nii_y if fee_y[y] + nii_y[y] > 0}
+    lines = dict(asset_management=get("jp43.fee_am"), investment_banking=get("jp43.fee_ib"), lending_and_deposits=get("jp43.fee_lending"),
+                 commissions=get("jp43.fee_comm"), cards=get("jp43.fee_card"))
+    R["fees"] = dict(share=share, share_last=share[max(share)], share_peak=max(share.values()), share_peak_y=max(share, key=share.get),
+                     share0=share[min(share)], y0=min(share), y1=max(share), fees_last=fee_y[max(share)] / 1e3,
+                     nii_last=nii_y[max(share)] / 1e3, jpm_nii=get("jp43.nii"), jpm_nonint=get("jp43.nonint"),
+                     jpm_rev=get("jp43.revenue"), jpm_lines=lines, jpm_other=get("jp43.nonint") - sum(lines.values()),
+                     fw_value=get("fw43.value"), fw_daily=get("fw43.daily"), fw_count=get("fw43.count"),
+                     fw_days=dep[t_dep] / get("fw43.daily"))
+
+    # the safety net
+    fail = {r["year"]: r for r in read("fdic_failures")}
+    hist = collections.defaultdict(dict)
+    for r in read("fdic_hist"):
+        hist[r["type"]][r["year"]] = r
+    peak_y = max(fail, key=lambda y: fail[y]["failures"])
+    R["net"] = dict(fail={y: r["failures"] for y, r in fail.items()}, fail_assets={y: r["assets"] / 1e6 for y, r in fail.items()},
+                    fail_cost={y: r["cost"] / 1e6 for y, r in fail.items()}, peak_y=peak_y, peak=fail[peak_y]["failures"],
+                    total=sum(r["failures"] for r in fail.values()),
+                    s_and_l=sum(fail[y]["failures"] for y in range(1984, 1993) if y in fail),
+                    crisis=sum(fail[y]["failures"] for y in range(2008, 2013) if y in fail),
+                    thirties=float(np.mean([fail[y]["failures"] for y in range(1934, 1942) if y in fail])),
+                    y23=fail.get(2023, {}).get("failures", 0), y23_assets=fail.get(2023, {}).get("assets", 0) / 1e6,
+                    y26=fail.get(2026, {}).get("failures", 0), last_y=max(fail),
+                    limit=get("fd43.limit"), limit1934=get("fd43.limit1934"), limit1980=get("fd43.limit1980"), dif=get("fd43.dif"),
+                    ratio=get("fd43.ratio"), problem=get("fd43.problem"), assess_q=get("fd43.assess_q"),
+                    special=get("fd43.special"), special_orgs=get("fd43.special_orgs"), special_bp=get("fd43.special_bp"),
+                    st_banks=get("st43.banks"), st_losses=get("st43.losses"), st_start=get("st43.cet1_start"),
+                    st_min=get("st43.cet1_min"), uninsured=get("fr43.uninsured"), banks_1934=hist["CB"][1934]["institutions"])
+
+    # banking systems compared
+    bis = collections.defaultdict(dict)
+    for r in read("bis_credit"):
+        bis[(r["economy"], r["lenders"])][r["quarter"]] = r["pct_gdp"]
+    econ = {"US": "America", "XM": "euro area", "GB": "Britain", "JP": "Japan", "KR": "Korea", "IN": "India", "CN": "China"}
+    q_last = max(bis[("US", "B")])
+    bank_share = {econ[e]: 100 * bis[(e, "B")][q_last] / bis[(e, "A")][q_last] for e in econ
+                  if q_last in bis[(e, "B")] and q_last in bis[(e, "A")]}
+    groups = {"america": ("JPM", "BAC", "C", "WFC"), "europe": ("HSBC", "SAN", "BCS", "ING", "UBS"), "japan": ("MUFG", "MFG")}
+    roa_y: dict = {}
+    for g, tks in groups.items():
+        by = collections.defaultdict(list)
+        for tk in tks:
+            for y, r in sec[tk].items():
+                fy = y - 1 if str(r["year_end"])[5:7] == "03" else y   # Japan's year to March is mostly the calendar year before
+                if r.get("profit") is not None and 2014 <= fy <= 2025:
+                    by[fy].append(100 * r["profit"] / r["assets"])
+        roa_y[g] = {y: float(np.mean(v)) for y, v in sorted(by.items()) if len(v) == len(tks)}
+    usd_cny = float(np.mean([v for k, v in f["EXCHUS"].items() if 2025 <= k < 2026]))
+    st_hist = {y: hist["CB"][y] for y in hist["CB"]}
+    br_peak_y = max(st_hist, key=lambda y: st_hist[y]["branches"] or 0)
+    R["world"] = dict(bank_share=bank_share, quarter=q_last, roa_y=roa_y,
+                      china_state={n: get(f"cn43.{k}_state") for n, k in (("ICBC", "icbc"), ("China Construction Bank", "ccb"),
+                                                                          ("Agricultural Bank", "abc"), ("Bank of China", "boc"))},
+                      icbc_nim=get("cn43.icbc_nim"), icbc_nim21=get("cn43.icbc_nim21"), icbc_roa=get("cn43.icbc_roa"),
+                      icbc_roa21=get("cn43.icbc_roa21"), inject=get("cn43.ccb_inject") + get("cn43.boc_inject"),
+                      inject_usd=(get("cn43.ccb_inject") + get("cn43.boc_inject")) / usd_cny,
+                      boj_neg=get("boj43.neg"), boj_end=get("boj43.end"), boj_rate=get("boj43.rate"), ecb_neg=get("ecb43.neg"),
+                      ecb_rate=get("ecb43.rate"), sbi_gov=get("in43.sbi_gov"), sbi_roa=get("in43.sbi_roa"),
+                      sbi_roa22=get("in43.sbi_roa22"), sbi_npa=get("in43.sbi_npa"), sbi_npa21=get("in43.sbi_npa21"),
+                      sbi_branches=get("in43.sbi_branches"), icbc_staff=get("cn43.icbc_staff"), abc_staff=get("cn43.abc_staff"),
+                      icbc_outlets=get("cn43.icbc_outlets"), jpm_staff=get("jp43.staff"),
+                      us_branches={y: r["branches"] for y, r in st_hist.items() if r["branches"]},
+                      us_staff={y: r["employees"] for y, r in st_hist.items() if r["employees"]},
+                      us_banks={y: r["institutions"] for y, r in st_hist.items()}, br_peak_y=br_peak_y,
+                      br_peak=st_hist[br_peak_y]["branches"], br_last=st_hist[max(st_hist)]["branches"],
+                      staff_last=st_hist[max(st_hist)]["employees"], banks_last=st_hist[max(st_hist)]["institutions"],
+                      hist_last=max(st_hist))
+
+    # landscape: the largest banks of five regions, in dollars at the Federal Reserve's H.10 rates (assets at the rate on the
+    # balance-sheet date, profits at the fiscal year's average of monthly rates); return on assets in each bank's own currency
+    def avg_rate(cur: str, fye: str) -> float:
+        series, inverse = FX_AVG[cur]
+        lo, hi = (2025.0, 2025.95) if fye == "dec" else (2025.25, 2026.2)
+        v = float(np.mean([x for k, x in f[series].items() if lo - 1e-6 <= k <= hi]))
+        return 1 / v if inverse else v
+
     comp = []
+    for key, nm, region, cur, fye in WORLD:
+        if "." in key:                       # Register rows: billions (or millions for China) of local currency
+            scale = 1e3 if region == "china" else 1.0
+            a_loc, p_loc = get(key + "_assets") / scale, get(key + "_profit") / scale
+            fy = 2025 if fye == "dec" else 2026
+        else:
+            yy = max(sec[key])
+            a_loc, p_loc, fy = sec[key][yy]["assets"], sec[key][yy]["profit"], yy
+        if cur == "USD":
+            a_usd, p_usd = a_loc, p_loc
+        else:
+            end = get(FX_END[cur])
+            a_usd = a_loc * end if cur in ("EUR", "GBP") else a_loc / end
+            p_usd = p_loc / avg_rate(cur, fye)
+        comp.append(dict(name=nm, region=region, group=region, currency=cur, assets=a_usd, profit=p_usd, roa=p_loc / a_loc, fy=fy,
+                         assets_local=a_loc, profit_local=p_loc, year_end="31 March" if fye == "mar" else "31 December"))
+    comp.sort(key=lambda c: -c["assets"])
+    regions = {}
+    for c in comp:
+        g = regions.setdefault(c["region"], dict(assets=0.0, profit=0.0, n=0))
+        g["assets"] += c["assets"]
+        g["profit"] += c["profit"]
+        g["n"] += 1
+    for g in regions.values():
+        g["roa"] = g["profit"] / g["assets"]
+    america = []
     for tk, (nm, grp) in NAMES.items():
-        if tk not in sec:
-            continue
-        ys = sorted(sec[tk])
-        yy = ys[-1]
-        rr = [sec[tk][k]["profit"] / sec[tk][k]["assets"] for k in ys if yy - 4 <= k <= yy and sec[tk][k].get("profit") is not None]
-        if not rr:
-            continue
-        comp.append(dict(name=nm, group=grp, assets=sec[tk][yy]["assets"], roa=float(np.median(rr)), profit=sec[tk][yy].get("profit"), fy=yy))
-    R["landscape"] = dict(companies=comp)
+        if tk in sec and grp != "foreign":
+            yy = max(sec[tk])
+            america.append(dict(name=nm, group=grp, assets=sec[tk][yy]["assets"], roa=sec[tk][yy]["profit"] / sec[tk][yy]["assets"]))
+    R["landscape"] = dict(companies=comp, regions=regions, america=america,
+                          fx={c: get(k) for c, k in FX_END.items()},
+                          fx_avg={c: avg_rate(c, "dec") for c in ("CNY", "KRW", "EUR", "GBP")} | {c + "_fy": avg_rate(c, "mar")
+                                                                                                  for c in ("JPY", "INR")})
 
     # Called it?
     est26 = sum(v for k, v in ni.items() if int(k) == 2026) / 1e3
@@ -182,7 +319,15 @@ def main():
     Ra = R["rates"]
     print("rates", {k: round(v, 1) for k, v in Ra["prices"].items()}, Ra["loss"])
     print("runs", [round(x, 2) for x in R["runs"]["queue"]])
-    print("landscape", sorted([(c["name"], round(c["assets"], 0), round(100 * c["roa"], 2)) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
+    print("landscape", [(c["name"], c["region"], round(c["assets"], 0), round(c["profit"], 1), round(100 * c["roa"], 2)) for c in R["landscape"]["companies"]])
+    print(" regions", {k: (round(v["assets"]), round(v["profit"], 1), round(100 * v["roa"], 2)) for k, v in R["landscape"]["regions"].items()})
+    print(" fx", R["landscape"]["fx"], {k: round(v, 3) for k, v in R["landscape"]["fx_avg"].items()})
+    print("create", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in R["create"].items() if not isinstance(v, dict)})
+    print("fees", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in R["fees"].items() if k != "share"})
+    print("net", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in R["net"].items() if not isinstance(v, dict)})
+    W = R["world"]
+    print("world", {k: round(v, 1) for k, v in W["bank_share"].items()}, W["quarter"], {g: {y: round(v, 2) for y, v in d.items()} for g, d in W["roa_y"].items()})
+    print(" world", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in W.items() if not isinstance(v, dict)})
     print("called", R["called"])
 
 

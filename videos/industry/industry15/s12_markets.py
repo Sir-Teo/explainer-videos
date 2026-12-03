@@ -13,8 +13,8 @@ PLAT = [("hpc", "high-performance computing", "#7EC8F5"), ("phone", "smartphones
 
 class Markets(VoiceoverScene):
     def construct(self):
-        card(self, 10, "Where the chips go", "Who buys eight hundred billion dollars of chips?",
-             "Chapter ten. Where the chips go.", lit=("sold", "change"))
+        card(self, 13, "Where the chips go", "Who buys eight hundred billion dollars of chips?",
+             "Chapter thirteen. Where the chips go.", lit=("sold", "change"))
         self.products()
         self.platforms()
         self.forecast()
@@ -54,7 +54,7 @@ class Markets(VoiceoverScene):
             f"${tot:.0f} billion of semiconductors, by the count of WSTS, the industry's own statisticians. "
             f"<bookmark mark='b'/> The biggest slice, about ${P['logic']:.0f} billion, was logic: chips that compute, from "
             "the accelerators in AI servers to the chips that run networks. <bookmark mark='c'/> Next came memory, about "
-            f"${P['memory']:.0f} billion: the business of booms and busts we met in chapter eight. <bookmark mark='d'/> "
+            f"${P['memory']:.0f} billion: the business of booms and busts we met in chapter ten. <bookmark mark='d'/> "
             f"Then three slices of about ${min(P[k] for k in ('analog', 'micro', 'discretes, opto, sensors')):.0f} to "
             f"${max(P[k] for k in ('analog', 'micro', 'discretes, opto, sensors')):.0f} billion each: the analog chips "
             "that handle power and signals, the microprocessors and microcontrollers, and a mixed bag of single "

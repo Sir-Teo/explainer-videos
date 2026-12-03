@@ -18,11 +18,14 @@ class Hook(VoiceoverScene):
                         (f"{H['fr']}%", "run by franchisees, not by McDonald's", OP)], y=-1.1, size=40, span=10)
         src = source("McDonald's, Form 10-K for 2025", size=12)
         beat(self,
-             "There were "
-             f"{H['rest']:,} McDonald's restaurants in the world at the end of 2025. <bookmark mark='a'/> You might think "
-             f"McDonald's runs them. <bookmark mark='b'/> It runs about one in twenty. The other {H['fr']} per cent are run by "
-             "franchisees: local business owners who bought the right to sell the burgers, hired the crew, and pay "
-             "McDonald's every month. So who owns a fast-food restaurant, and who makes the money?",
+             "Six o'clock on a weekday morning, at a highway exit. The lights of a McDonald's come on, the first of the crew "
+             "starts the grill, and a manager counts cash into the registers. The arches on the sign belong to one of the "
+             "best-known companies on earth. The fryers, the payroll, and the worry about whether lunch will be busy usually "
+             f"belong to someone else. <bookmark mark='a'/> There were {H['rest']:,} McDonald's restaurants in the world at the "
+             "end of 2025, and you might think McDonald's runs them. <bookmark mark='b'/> It runs about one in twenty. The "
+             f"other {H['fr']} per cent are run by franchisees: local business owners who bought the right to sell the "
+             "burgers, hired the crew, and pay McDonald's every month. So who owns a fast-food restaurant, and who makes the "
+             "money?",
              base=[rest, src], steps=[c[0], c[1]])
 
     def sales(self):
@@ -51,11 +54,12 @@ class Hook(VoiceoverScene):
         src = source("McDonald's, Form 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> The largest part of McDonald's revenue is rent: {H['rents']:.1f} billion dollars from "
-             f"franchisees in 2025. <bookmark mark='b'/> Royalties, a share of each restaurant's sales, were "
-             f"{H['royal']:.1f} billion. <bookmark mark='c'/> Its own restaurants sold {H['cosales']:.1f} billion. "
-             f"<bookmark mark='d'/> And its operating income was {H['op']:.1f} billion: {100 * H['op'] / H['rev']:.0f} cents of "
-             "every dollar of revenue, a margin you would expect of a software company, not a burger chain. The company "
-             "collects more in rent than in royalties.",
+             "franchisees in 2025. <bookmark mark='b'/> Royalties, a share of each restaurant's sales, come second. "
+             "<bookmark mark='c'/> The sales of the restaurants it runs itself, third. <bookmark mark='d'/> And its operating "
+             "income, what was left after running the whole business but before interest and tax, was "
+             f"{H['op']:.1f} billion, {100 * H['op'] / H['rev']:.0f} cents of every dollar of revenue: a margin you "
+             "would expect of a software company, not a burger chain. A hamburger company that collects more in rent than in "
+             "royalties is a puzzle worth taking apart.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], q])
 
     def history(self):
@@ -67,11 +71,12 @@ class Hook(VoiceoverScene):
                         ylabel="McDonald's, $bn a year", width=8.6, height=4.3, center=(-1.2, -0.45))
         src = source("McDonald's, Forms 10-K via SEC company facts", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Strangely, McDonald's revenue was larger in 2013, {max(rev.values()):.1f} billion dollars, "
-             f"than in 2025, {rev[2025]:.1f} billion. <bookmark mark='b'/> But its operating income rose from about "
-             f"{op[2013]:.0f} billion to {op[2025]:.0f} billion. In 2013 it ran {get('md34.co13'):,} of its own restaurants; by "
-             f"2025, about {round(get('md34.rest') * (100 - get('md34.fr')) / 100, -2):,.0f}. It handed thousands to franchisees: "
-             "it gave up their sales, and kept their rent and royalties.",
+             "<bookmark mark='a'/> Stranger still, McDonald's took in more revenue in 2013 than it did in 2025. "
+             f"<bookmark mark='b'/> Yet its operating income rose by about {100 * (op[2025] / op[2013] - 1):.0f} per cent. In "
+             "2013 it ran nearly seven thousand of its own restaurants; by 2025, only about "
+             f"{round(get('md34.rest') * (100 - get('md34.fr')) / 100, -2):,.0f}. It handed thousands of them to franchisees: "
+             "it gave up their sales, kept their rent and royalties, and let someone else pay the crew. Less revenue, more "
+             "profit. How that works is the story of this film.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["revenue"], ch.labels["revenue"]), VGroup(ch.lines["operating income"], ch.labels["operating income"])])
 
     def title(self):

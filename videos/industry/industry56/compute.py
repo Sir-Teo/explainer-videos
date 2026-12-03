@@ -220,8 +220,29 @@ def results() -> dict:
         yy = ys[-1]
         comp.append(dict(ticker=tk, name=nm, group=grp, fy=yy, revenue=sec[tk][yy]["revenue"], currency=sec[tk][yy]["currency"],
                          margin=m3(tk)))
+    # the leaders outside America, from their own reports, in US$ billion at 2025's average rates (H.10)
+    eur, cny, krw, jpy, inr = (get(f"fx56.{c}") for c in ("eur", "cny", "krw", "jpy", "inr"))
+    jk_pre = sec["JKS"][2025]["pretax"] if "JKS" in sec and 2025 in sec["JKS"] else None
+    abroad = [dict(region="China", name="CATL", makes="battery cells", rev=get("catl56.rev25") / cny,
+                   margin=100 * get("catl56.pre25") / get("catl56.rev25"), fy="2025"),
+              dict(region="China", name="JinkoSolar", makes="solar modules", rev=get("jk56.rev25") / cny,
+                   margin=100 * jk_pre / get("jk56.rev25") if jk_pre is not None else None, fy="2025"),
+              dict(region="Europe", name="Siemens Energy", makes="grid, gas and wind (Siemens Gamesa)", rev=get("enr56.rev25") * eur / 1000,
+                   margin=100 * get("enr56.pre25") / get("enr56.rev25"), fy="year to Sep 2025"),
+              dict(region="Europe", name="Vestas", makes="wind turbines", rev=get("vws56.rev25") * eur / 1000,
+                   margin=100 * get("vws56.pre25") / get("vws56.rev25"), fy="2025"),
+              dict(region="Korea", name="LG Energy Solution", makes="battery cells", rev=get("lges56.rev25") / krw,
+                   margin=100 * get("lges56.pre25") / get("lges56.rev25"), fy="2025"),
+              dict(region="Japan", name="Panasonic Energy", makes="battery cells (a segment)", rev=get("pana56.rev") / jpy,
+                   margin=100 * get("pana56.op") / get("pana56.rev"), fy="year to Mar 2026"),
+              dict(region="India", name="ReNew", makes="wind and solar farms, modules", rev=get("rnw56.rev") / inr / 1000,
+                   margin=100 * get("rnw56.pre") / get("rnw56.rev"), fy="year to Mar 2026")]
     R["landscape"] = dict(companies=comp, term=int(get("law56.term")), ira=int(get("law56.ira")), nee_capex=path("NEE", "capex", 2019),
-                          nee=path("NEE", start=2019))
+                          nee=path("NEE", start=2019), abroad=abroad,
+                          lges_op=get("lges56.op25") / krw, lges_ampc=get("lges56.ampc25") / krw,
+                          rnw_fin_share=100 * get("rnw56.fin") / get("rnw56.rev"), rnw_gw=get("rnw56.gw"),
+                          sgre_rev=get("enr56.sgre_rev") * eur / 1000, sgre_pro=get("enr56.sgre_pro") * eur / 1000,
+                          grid_rev=get("enr56.grid_rev") * eur / 1000, grid_pro=get("enr56.grid_pro") * eur / 1000)
 
     # Called it?
     aeo: dict = collections.defaultdict(dict)

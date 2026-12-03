@@ -18,11 +18,14 @@ class Hook(VoiceoverScene):
                         colors=("#B58CFF", "#7BD88F", "#C9D3E0", "#E8554E")).move_to([0, -1.4, 0])
         src = source("Public Law 96-448, 94 Stat. 1895 (govinfo)", size=12)
         beat(self,
-             "In October 1980 the United States Congress wrote down what it thought of its railways. <bookmark mark='a'/> "
-             "'Earnings by the railroad industry,' the law says, 'are the lowest of any transportation mode, and are "
-             "insufficient to generate funds for necessary capital improvements.' It expected a shortfall of sixteen to "
-             "twenty billion dollars by 1985. <bookmark mark='b'/> So it set the railways free to price their own "
-             "services, and the industry it described has become something very different.",
+             "On the fourteenth of October 1980 an American law opened with a verdict on the country's railways. Nearly "
+             "two-thirds of the nation's freight between cities, it found, already went some other way. "
+             "<bookmark mark='a'/> 'Earnings by the railroad industry,' the law says, 'are the lowest of any "
+             "transportation mode, and are insufficient to generate funds for necessary capital improvements.' Without "
+             "more money, it warned, the choice was 'further deterioration of the rail system' or more federal subsidy, "
+             "and it expected the railways to fall sixteen to twenty billion dollars short within five years. "
+             "<bookmark mark='b'/> So it set them free to price their own services and to give up the lines that lost "
+             "money. The industry that law described has become something very different.",
              base=[src], steps=[q, tr])
 
     def ratios(self):
@@ -37,11 +40,12 @@ class Hook(VoiceoverScene):
         rail = [k for k in cols if k not in ("Knight-Swift", "Werner")]
         beat(self,
              "Railways measure themselves by the operating ratio: how many cents of every dollar of revenue go on running "
-             "the business. Lower is better. <bookmark mark='a'/> In 2009 America's four big railways spent about "
-             f"seventy-five cents of each dollar. By 2025 Union Pacific spent {H['Union Pacific'][2025]:.1f}, keeping about "
-             "forty cents in every dollar before interest and tax. <bookmark mark='b'/> Now the lorries. Knight-Swift, "
-             f"which runs 'one of the country's largest truckload fleets', spent {H['Knight-Swift'][2025]:.0f} cents of each dollar in 2025, "
-             f"Werner {H['Werner'][2025]:.1f}.",
+             "the business. Lower is better. <bookmark mark='a'/> In 2009 America's four big railways each spent about "
+             f"seventy-five cents of every dollar. By 2025 Union Pacific spent {H['Union Pacific'][2025]:.0f}, keeping about "
+             "forty cents in every dollar before interest and tax. "
+             "<bookmark mark='b'/> Now the lorries, carrying much of the same freight on the roads beside the tracks. "
+             "Knight-Swift, which runs 'one of the country's largest truckload fleets', spent "
+             f"{H['Knight-Swift'][2025]:.0f} cents of each dollar in 2025, and Werner very nearly all of it.",
              base=[ch.frame, src], steps=[VGroup(*[VGroup(ch.lines[k], ch.labels[k]) for k in rail]),
                                          VGroup(*[VGroup(ch.lines[k], ch.labels[k]) for k in ("Knight-Swift", "Werner")])])
 
@@ -55,8 +59,9 @@ class Hook(VoiceoverScene):
         beat(self,
              "And count the firms. <bookmark mark='a'/> Freight rail in the United States is mostly four companies, each "
              "with a region of its own. <bookmark mark='b'/> The government's register of trucking companies that carry "
-             f"other people's goods across state lines lists {H['carriers']:,.0f} active firms. <bookmark mark='c'/> More "
-             f"than half of them, {H['one']:,.0f}, own a single truck.",
+             f"other people's goods across state lines lists {H['carriers']:,.0f} active firms. <bookmark mark='c'/> About "
+             "half of them own a single truck. Same freight, same country, same customers. One business is a handful of "
+             "regional giants that keep forty cents in the dollar; the other is a crowd that keeps almost nothing.",
              base=[trucks, src], steps=[c[0], c[1], c[2]])
 
     def title(self):

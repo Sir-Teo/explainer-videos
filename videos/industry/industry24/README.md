@@ -6,7 +6,8 @@ make, except a building? It answers with the Empire State Building's fact sheet;
 Authority's business plans of November 2008 and 2026; the National Audit Office's investigation of the collapse of
 Carillion (2018); Flyvbjerg's overview of megaprojects (2014); Ferrovial's Form 20-F for 2025; the Forms 10-K of Fluor,
 Quanta Services and Martin Marietta for 2025 and Quanta's third-quarter 2026 results; the SEC company facts of
-twenty-five contractors, engineers, materials companies, equipment renters and a concession owner; the Census Bureau's
+twenty-five contractors, engineers, materials companies, equipment renters and a concession owner; the 2025 annual results
+of China Railway Group and China Railway Construction (HKEX) and the results to March 2026 of Kajima and Larsen & Toubro; the Census Bureau's
 construction spending, the BLS's employment and producer prices (via FRED); BEA's real value added and prices by industry
 since 1947; and the Works' contractor. The answer: a building is sold before it is fully designed, by sealed bid, and the
 lowest bid is usually the most optimistic estimate, so builders keep a few cents of each dollar; the risk of a wrong
@@ -56,7 +57,11 @@ economy 2.02, construction 0.63. From there it covers:
 - the new boom: factories ($81bn to $214bn, 2019-2025) and power ($118bn to $172bn); Quanta's quarterly revenue from
   $7.63bn to $12.01bn and its backlog from $44.0bn to $63.7bn, 44% under master service agreements; margins at Comfort
   Systems, EMCOR and Sterling;
-- the landscape, November 2026: twenty-five companies by revenue and margin; and the map of the business;
+- the landscape, November 2026: twenty-nine companies by revenue and margin, in all five regions: twenty-five SEC filers
+  (American, with Ferrovial and CRH for Europe) and four Asian builders from their own reports, converted at FRED's 2025
+  H.10 averages: China Railway Group ($152bn of revenue, 2.1% net margin, $383bn of new contracts in 2025), China Railway
+  Construction ($143bn, 1.8%), Kajima ($20.5bn, 5.8%) and Larsen & Toubro ($32.8bn, 5.6%, a group that also owns IT
+  services and a lender); and the map of the business;
 - *Called it?*: the railway's forecasts of 2008 and 2026, the reference class (about one large project in ten on
   schedule) and this series' call that its trains will not carry fare-paying passengers between Merced and Bakersfield
   before 1 January 2034 (70%);
@@ -90,7 +95,7 @@ accounts (`sec_construction.csv`, with United Rentals from `sec_mach.csv`), FRED
 | 6 | Megaprojects | The iron law; famous overruns; rail and roads; California's railway; why |
 | 7 | Building the road, or owning it | Ferrovial's two margins; the 407 ETR; what it is worth; traffic risk; the order book |
 | 8 | The new boom: power and factories | Factories and power; Quanta's revenue and backlog; specialty contractors' margins |
-| 9 | The landscape, November 2026 | Revenue against margin; the map |
+| 9 | The landscape, November 2026 | Revenue against margin, America to China, Japan and India; the map |
 | 10 | Called it? | The railway's forecasts; the reference class; this series' call |
 | — | Every building a prototype | The five answers; Part 25, homes |
 
@@ -106,7 +111,10 @@ order book starts one $100m, twelve-month, 3%-margin job a month for two years. 
 added (chain-type quantity index, its 1947-1997 table linked at 1997 to the current release) over the BLS's annual average
 employment (construction, manufacturing; for the whole economy, real GDP over total nonfarm employment), 1970 = 1; prices
 are BEA's chain-type price indexes for value added. Margins are profit attributable to the parent over revenue, the median
-of the last five fiscal years; Ferrovial's revenue is converted at 2025's average dollar-euro rate. Spending is the annual
+of the last five fiscal years; Ferrovial's revenue is converted at 2025's average dollar-euro rate. The four Asian builders
+(China Railway Group, China Railway Construction, Kajima, Larsen & Toubro) are entered from their own reports for their
+latest year only (2025, or the year to March 2026), converted at FRED's 2025 H.10 averages (7.1875 yuan, 149.57 yen,
+87.15 rupees to the dollar). Spending is the annual
 average of the Census Bureau's seasonally adjusted annual rates. The 407 ETR's implied value is C$1.99bn / 0.0506.
 
 ## Problems and solutions
@@ -190,3 +198,6 @@ Every figure is in the Register (`explainer/industry/data/rows_p24.py`) or the F
   total nonfarm, average weekly hours in construction, producer prices for construction materials, new warehouse
   construction and lumber, and the CPI.
 - BEA: value added by industry and its components (2025); real value added and price indexes by industry, 1947-2025.
+- China Railway Group, results announcement for the year of 2025, and China Railway Construction, 2025 annual results
+  (HKEXnews, 30 March 2026); Kajima, consolidated financial statements for the year to March 2026 (14 May 2026); Larsen &
+  Toubro, Integrated Annual Report 2025-26 (ten-year highlights); FRED's H.10 annual averages for 2025.

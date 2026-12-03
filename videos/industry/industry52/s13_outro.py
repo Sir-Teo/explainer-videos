@@ -37,13 +37,11 @@ class Outro(VoiceoverScene):
                         y=-1.3, size=30, span=9.6)
         src = source("NCES Digest Tables 330.10, 331.20, 334.10, 303.10; Federal Reserve via FRED (SLOAS); NCES Projections to 2022", size=12)
         beat(self,
-             "Five numbers to keep. <bookmark mark='a'/> Public tuition went from "
-             f"{H['pub64']:.0f} dollars to {H['pub24']:,.0f}. <bookmark mark='b'/> Teaching is "
-             f"{100 * A['instruction'] / A['total']:.0f} per cent of what public colleges spend. <bookmark mark='c'/> "
-             f"{L['np_share']:.0f} per cent of new students at private colleges get a discount from the college. "
+             "What to carry away. <bookmark mark='a'/> After inflation, public tuition is several times what our student paid "
+             "in 1963. <bookmark mark='b'/> Teaching is only about a quarter of what public colleges spend. "
+             "<bookmark mark='c'/> Most new students at private colleges get a discount from the college itself. "
              f"<bookmark mark='d'/> Americans owe about {W['loans'][max(W['loans'])]:.1f} trillion dollars in student loans. "
-             f"<bookmark mark='e'/> And the official forecast of 2014 expected {C['proj22']:.1f} million students in 2022; there were "
-             f"{C['act22']:.1f}.",
+             "<bookmark mark='e'/> And the official forecast expected millions more students than came.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
@@ -51,8 +49,10 @@ class Outro(VoiceoverScene):
         b = draw.mortarboard(2.2).move_to([0, 0.4, 0])
         c = draw.diploma(2.4).move_to([4.2, 0.3, 0])
         nxt = tx("Next: Part 53, Professional Services", 26, STOCK, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A school, a cap and a diploma: two hundred and thirty-four dollars in 1963, and a queue today. Next time, "
-                            "the industries that sell expertise by the hour: law, accounting and consulting."):
+        with self.voiceover("Now an industry that sells nothing but people's time. Every year, in a London law firm, the partners find out "
+                            "what their year was worth: hundreds of millions of pounds, shared among a few hundred people, by a firm that "
+                            "owns no factory and whose every asset can walk out of the door tonight. How does it do it? Next time: law, "
+                            "accounting and consulting, the professional services."):
             self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

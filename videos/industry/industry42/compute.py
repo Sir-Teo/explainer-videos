@@ -14,7 +14,12 @@ Items:
     traffic     the intermission's series: computer investment, imports, jobs
     data        paying for data: licensing revenue
     china       export controls
-    landscape   the companies by revenue and margin
+    making      what a token is; training compute from 2017 to 2024; DeepSeek-V3's bill; the people who make models
+    serving     DeepSeek's published day of serving; Alphabet's tokens a minute
+    power       an accelerator's power, a gigawatt, the cluster's power bill; US data centres' electricity (LBNL)
+    open        open-weight licences; Meta's advertising
+    law         the copyright settlement; export-control rules; the EU's AI Act; China's filings; India's mission
+    landscape   the companies by revenue and margin; the leaders beyond America, converted at H.10 averages
     called      Nvidia's revenue outlooks against its results; this series' call
 """
 
@@ -142,6 +147,99 @@ def results() -> dict:
     R["china"] = dict(h20=get("nv42.h20"), h20rev=get("nv42.h20rev"), ds_in=get("ds42.pro_in"), ds_out=get("ds42.pro_out"),
                       flag_in=get("oa42.flag_in"), flag_out=get("oa42.flag_out"))
 
+    # what a token is, and making a model
+    R["making"] = dict(words=get("oa42.words_per_token"), pages=get("oa42.pages"), tf_days=get("tf42.days"),
+                       g3_flops=get("g342.flops"), g3_tokens=get("g342.tokens"), l3_flops=get("l342.flops"), l3_tokens=get("l342.tokens"),
+                       l3_hours=get("l342.hours"), v3_hours=get("ds42.v3_hours"), v3_cost=get("ds42.v3_cost"), v3_tokens=get("ds42.v3_tokens"),
+                       labelers=get("ig42.labelers"), small=get("ig42.small"), staff=get("nv42.staff"), staff_rd=get("nv42.staff_rd"),
+                       infy_staff=get("in42.staff"))
+    Mk = R["making"]
+    Mk["flops_x"] = Mk["l3_flops"] / Mk["g3_flops"]
+    Mk["tokens_x"] = Mk["l3_tokens"] / Mk["g3_tokens"]
+    Mk["l3_at2"] = Mk["l3_hours"] * get("ds42.v3_cost") / get("ds42.v3_hours")  # Llama's GPU-hours at DeepSeek's $2 an hour
+    Mk["hours_x"] = Mk["l3_hours"] / Mk["v3_hours"]
+    Mk["words_per_m"] = 1e6 * Mk["words"]
+    Mk["tf_flops"] = get("tf42.flops")
+    Mk["since17"] = Mk["l3_flops"] / Mk["tf_flops"]
+    Mk["nv_per"] = 1e9 * get("nv42.rev26") / Mk["staff"]
+    Mk["infy_per"] = 1e9 * get("in42.rev") / Mk["infy_staff"]
+
+    # serving: DeepSeek's published day, and Alphabet's tokens a minute
+    gpu_h = get("ds42.nodes") * 8 * 24
+    tok = get("ds42.in_tokens") + get("ds42.out_tokens")
+    R["serving"] = dict(nodes=get("ds42.nodes"), gpu_hours=gpu_h, cost=get("ds42.day_cost"), tin=get("ds42.in_tokens"),
+                        cache=get("ds42.cache"), tout=get("ds42.out_tokens"), rev=get("ds42.day_rev"), r1_out=get("ds42.r1_out"),
+                        per_m=1e6 * get("ds42.day_cost") / tok, per_m_out=1e6 * get("ds42.day_cost") / get("ds42.out_tokens"),
+                        per_gpu_h=tok / gpu_h, margin=get("ds42.day_rev") / get("ds42.day_cost") - 1,
+                        train_days=get("ds42.v3_cost") / get("ds42.day_cost"),
+                        tpm={2025.75: get("gg42.tpm_q325"), 2026.0: get("gg42.tpm_q425"), 2026.25: get("gg42.tpm_q126"),
+                             2026.5: get("gg42.tpm_q226"), 2026.75: get("gg42.tpm_q326")},
+                        app=get("gg42.app_users"), app_p=get("gg42.app_users_p"))
+    Sv = R["serving"]
+    Sv["per_day"] = Sv["tpm"][2026.75] * 60 * 24
+    Sv["tpm_x"] = Sv["tpm"][2026.75] / Sv["tpm"][2025.75]
+
+    # power
+    kw = get("l342.tdp") * get("lb42.pue")
+    Cl = R["cluster"]
+    R["power"] = dict(tdp=get("l342.tdp"), pue=get("lb42.pue"), kw=kw, per_gw=1e6 / kw, cluster_mw=Cl["gpus"] * kw / 1e3,
+                      price=get("ei42.ind"), per_hour=kw * get("ei42.ind") / 100, dep_hour=Cl["cost"] / (Cl["life"] * 8760),
+                      rent=Cl["rent"], train_gwh=get("l342.hours") * get("l342.tdp") / 1e6, home=get("ei42.home"),
+                      twh24=get("lb42.twh24"), share24=get("lb42.share24"), twh30=get("lb42.twh30"), share30=get("lb42.share30"),
+                      span30=span("lb42.twh30"), gw30=get("lb42.gw30"))
+    Pw = R["power"]
+    Pw["train_homes"] = Pw["train_gwh"] * 1e6 / Pw["home"]
+    Pw["homes24"] = Pw["twh24"] * 1e9 / Pw["home"]
+    Pw["cluster_bill"] = Pw["cluster_mw"] * 1e3 * 8760 * Pw["price"] / 100  # a year at full power, dollars
+
+    # open weights
+    R["open"] = dict(mau=get("ml42.mau"), ads=get("mt42.ads"), meta_rev=get("mt42.rev25"), share=get("mt42.ads") / get("mt42.rev25"))
+
+    # the rules
+    R["law"] = dict(settle=get("us42.settle"), works=get("us42.works"), per_work=get("us42.per_work"), fine=get("eu42.fine"),
+                    eu_flops=get("eu42.flops"), g3_flops=get("g342.flops"), l3_flops=get("l342.flops"), cn=get("cn42.filed"),
+                    india=get("ia42.outlay"), india_gpus=get("ia42.gpus"),
+                    rules=[(2022.78, "chips"), (2023.81, "widened"), (2025.04, "diffusion"), (2026.88, "remote")])
+
+    # beyond America: the Federal Reserve's H.10 monthly averages over each company's fiscal year
+    fxm: dict = collections.defaultdict(dict)
+    for r in read("fred_ai"):
+        if str(r["series"]).startswith("EX"):
+            fxm[r["series"]][str(r["month"])[:7]] = r["value"]
+
+    def fx(series, start, end):
+        v = [x for m, x in fxm[series].items() if start <= m <= end]
+        if len(v) != 12:
+            raise ValueError(f"{series}: {len(v)} months from {start} to {end}")
+        return float(np.mean(v))
+
+    cny26, cny25 = fx("EXCHUS", "2025-04", "2026-03"), fx("EXCHUS", "2025-01", "2025-12")
+    eur25, krw25, inr24 = fx("EXUSEU", "2025-01", "2025-12"), fx("EXKOUS", "2025-01", "2025-12"), fx("EXINUS", "2024-01", "2024-12")
+    ba, bd, asml, sap, infy = sec["BABA"][2026], sec["BIDU"][2025], sec["ASML"][2025], sec["SAP"][2025], sec["INFY"]
+    world = [
+        dict(name="Alibaba", region="China", what="shops, and China's largest cloud", fy="FY to Mar 2026", rev=ba["revenue"] / cny26,
+             margin=ba["operating_income"] / ba["revenue"]),
+        dict(name="Tencent", region="China", what="games, social apps, cloud", fy="2025", rev=get("tc42.rev") / cny25,
+             margin=get("tc42.op") / get("tc42.rev")),
+        dict(name="Baidu", region="China", what="search, cloud, its Ernie models", fy="2025", rev=bd["revenue"] / cny25,
+             margin=bd["operating_income"] / bd["revenue"]),
+        dict(name="ASML", region="Europe", what="the machines that print chips", fy="2025", rev=asml["revenue"] * eur25,
+             margin=asml["operating_income"] / asml["revenue"]),
+        dict(name="SAP", region="Europe", what="business software", fy="2025", rev=sap["revenue"] * eur25,
+             margin=sap["operating_income"] / sap["revenue"]),
+        dict(name="Samsung Electronics", region="Korea", what="memory, phones, a foundry", fy="2025", rev=1e3 * get("ss42.rev") / krw25,
+             margin=get("ss42.op") / get("ss42.rev")),
+        dict(name="SK hynix", region="Korea", what="memory, high-bandwidth memory", fy="2025", rev=1e3 * get("sk42.rev") / krw25,
+             margin=get("sk42.op") / get("sk42.rev")),
+        dict(name="Infosys", region="India", what="IT services", fy="FY to Mar 2026", rev=get("in42.rev"), margin=get("in42.op") / get("in42.rev")),
+    ]
+    R["regions"] = dict(world=world, fx=dict(cny26=cny26, cny25=cny25, eur25=eur25, krw25=krw25, inr24=inr24),
+                        ba_cloud=get("ba42.cloud") / cny26, ba_cloud_g=get("ba42.cloud") / get("ba42.cloud_p") - 1,
+                        ba_capex=get("ba42.capex") / cny26, ba_capex24=get("ba42.capex24"), ba_capex_x=get("ba42.capex") / get("ba42.capex24"),
+                        tc_capex=get("tc42.capex") / cny25, bd_impair=get("bd42.impair") / cny25,
+                        sk_g=get("sk42.rev") / get("sk42.rev24") - 1, india=get("ia42.outlay") * 1e7 / inr24 / 1e9,
+                        india_gpus=get("ia42.gpus"), infy_staff=get("in42.staff"), infy_rev=[(y, infy[y]["revenue"]) for y in sorted(infy)])
+
     # landscape
     comp_ = []
     for tk, (nm, grp) in NAMES.items():
@@ -193,6 +291,14 @@ def main():
     print("data", R["data"], "china", R["china"])
     print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
     print("called", R["called"])
+    print("making", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in R["making"].items()})
+    print("serving", {k: v for k, v in R["serving"].items()})
+    print("power", {k: v for k, v in R["power"].items()})
+    print("open", R["open"])
+    print("law", R["law"])
+    Rg = R["regions"]
+    print("regions", Rg["fx"], [(w["name"], round(w["rev"], 1), round(100 * w["margin"], 1)) for w in Rg["world"]],
+          {k: v for k, v in Rg.items() if k not in ("world", "fx")})
 
 
 if __name__ == "__main__":

@@ -176,7 +176,8 @@ def results() -> dict:
                      usps_pkgvol=get("usps29.pkgvol"), usps_fcm=get("usps29.fcm"), ppd=(get("usps29.ppd07"), get("usps29.ppd")),
                      dp=get("usps29.dp"), career=get("usps29.career"))
 
-    # landscape
+    # landscape: revenue in dollars at the H.10 annual average; companies outside the SEC's data from their own reports
+    usd_per = {"USD": 1.0, "CAD": 1 / get("fx.cad25"), "CNY": 1 / get("fx.cny25")}
     comp = []
     for tk, (nm, grp) in NAMES.items():
         if tk in ("YELL", "AUR") or not sec[tk]:
@@ -184,9 +185,16 @@ def results() -> dict:
         ys = sorted(sec[tk])
         y = ys[-1]
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in ys if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"], margin=float(np.median(mm)), fy=y, tk=tk,
-                         cur=sec[tk][y].get("currency", "USD")))
-    R["landscape"] = dict(companies=comp)
+        cur = sec[tk][y].get("currency", "USD")
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"] * usd_per[cur], margin=float(np.median(mm)), fy=y, tk=tk,
+                         cur=cur, report=False, region="China" if tk == "ZTO" else "North America"))
+    for key, nm, grp, region, rate in (("db29", "Deutsche Bahn", "rail", "Europe", get("fx.eur25")),
+                                       ("sf29", "SF Express", "parcel", "China", 1 / get("fx.cny25")),
+                                       ("ym29", "Yamato", "parcel", "Japan", 1 / get("fx.jpy25")),
+                                       ("dl29", "Delhivery", "parcel", "India", 1 / get("fx.inr25"))):
+        comp.append(dict(name=nm, group=grp, rev=get(f"{key}.rev") * rate, margin=get(f"{key}.net") / get(f"{key}.rev"),
+                         fy=2025, tk=key, cur="USD", report=True, region=region))
+    R["landscape"] = dict(companies=comp, sf_parcels=16.72, dl_shipments=1.05)
 
     # called
     R["called"] = dict(plan=get("aur29.plan"), launch=get("aur29.launch"), miles=get("aur29.miles"), target=get("aur29.target"),

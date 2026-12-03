@@ -26,11 +26,11 @@ class Owners(VoiceoverScene):
         f_ = O["funds"]
         beat(self,
              "Who owns American business? <bookmark mark='a'/> In 1980 mutual funds held about three per cent of the corporate "
-             f"shares in the Federal Reserve's accounts. By 2000 they held {f_[2000]:.0f} per cent, and with ETFs, "
-             f"{O['now']:.0f} per cent in the middle of 2026: a quarter of all the shares in the country's accounts. "
-             f"<bookmark mark='b'/> Households holding shares directly, in their own names, still own the most, about "
-             f"{O['hh_now']:.0f} per cent, but that share fell from {O['hh'][1980]:.0f} per cent in 1980 to "
-             f"{O['hh'][2010]:.0f} by 2010 as savers handed their shares to funds.",
+             "shares in the Federal Reserve's accounts. Twenty years later they held more than a fifth, and with ETFs they "
+             "hold about a quarter of all the shares in the country's accounts today. <bookmark mark='b'/> Households holding "
+             f"shares directly, in their own names, still own the most, about {O['hh_now']:.0f} per cent, but in 1980 they "
+             "owned three fifths. The difference is the story of this film: savers handed their shares to funds, and the "
+             "funds' managers became the owners on record.",
              base=[ch.frame, src], steps=[VGroup(L["mutual funds and ETFs"], Lb["mutual funds and ETFs"]),
                                           VGroup(L["households, directly"], Lb["households, directly"])])
 
@@ -44,10 +44,10 @@ class Owners(VoiceoverScene):
         mk = marker(ch.ax, 2021, M["index"][2021], "index funds ahead", INDEX, side=UP)
         src = source("ICI, 2025 Fact Book (Figure 2.6): domestic equity mutual funds and ETFs", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Within the funds, the balance has tipped. In 2014 active American stock funds owned "
-             f"{M['active'][2014]} per cent of the American stock market and index funds {M['index'][2014]}. "
-             f"<bookmark mark='b'/> By 2024 the active funds' share had fallen to {M['active'][2024]} and the index funds' had "
-             f"risen to {M['index'][2024]}. <bookmark mark='c'/> The lines crossed in 2021, by the funds' association's count.",
+             "<bookmark mark='a'/> Within the funds, the balance has tipped. In 2014 active American stock funds owned nearly "
+             "twice as much of the American stock market as index funds did. <bookmark mark='b'/> By 2024 the positions had "
+             f"reversed: index funds owned {M['index'][2024]} per cent of it, active ones {M['active'][2024]}. "
+             "<bookmark mark='c'/> The lines crossed in 2021, by the funds' association's count.",
              base=[ch.frame, src], steps=[VGroup(L["active stock funds"], Lb["active stock funds"]), VGroup(L["index stock funds"], Lb["index stock funds"]), mk])
 
     def everyone(self):
@@ -92,8 +92,8 @@ class Owners(VoiceoverScene):
              "<bookmark mark='a'/> The rules notice too. BlackRock's risk factors mention a 2025 clarification by the SEC: a "
              "shareholder with five per cent of a company who presses its management too hard may count as trying to influence "
              "control. <bookmark mark='b'/> Then it loses the short form a passive investor files, and must file the long one "
-             "an activist files. In this series' reading, the largest index managers are now big enough owners that how "
-             "loudly they speak is a legal question.",
+             "an activist files. The largest index managers are now big enough owners that how loudly they speak to a "
+             "company is a legal question.",
              base=[src], steps=[q, note])
 
     def pensions(self):
@@ -107,8 +107,8 @@ class Owners(VoiceoverScene):
         src = source("Federal Reserve, Financial Accounts of the United States (Z.1), via FRED", size=12)
         beat(self,
              "<bookmark mark='a'/> Behind many of those votes stand the asset owners: pension funds, endowments, the funds "
-             "that sovereign states keep. America's pensions alone held "
-             f"{T['pens']:.1f} trillion dollars in mid-2026. <bookmark mark='b'/> Many hire consultants to choose their managers "
+             "that sovereign states keep. America's pensions alone held about "
+             f"{T['pens']:.0f} trillion dollars in mid-2026. <bookmark mark='b'/> Many hire consultants to choose their managers "
              "<bookmark mark='c'/> and hand the money to several of them, active and index, paying the lowest fees in the "
              f"industry, as BlackRock's three hundredths of a per cent showed. <bookmark mark='d'/> They are the industry's "
              "biggest and most demanding customers.",
@@ -122,7 +122,8 @@ class Owners(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> funds own about a quarter of the shares in America's accounts. <bookmark mark='b'/> Index "
+             "Who owns, then, and who votes. <bookmark mark='a'/> Funds own about a quarter of the shares in America's "
+             "accounts. <bookmark mark='b'/> Index "
              "funds now own more of the market than active ones. <bookmark mark='c'/> A few managers cast the votes of a great "
              "many shares, and are learning to share them. <bookmark mark='d'/> And behind them stand the pension funds and "
              "other owners who hire them, at the lowest fees of all.",

@@ -24,10 +24,11 @@ class Boom(VoiceoverScene):
         src = source("Census Bureau, value of construction put in place, via FRED", size=12)
         beat(self,
              "Start with what is being built. <bookmark mark='a'/> In 2019 America spent "
-             f"{S['manufacturing'][2019]:.0f} billion dollars building factories; in 2025, {S['manufacturing'][2025]:.0f} "
-             f"billion. <bookmark mark='b'/> On power plants and power lines, {S['power'][2019]:.0f} billion in 2019 and "
-             f"{S['power'][2025]:.0f} billion in 2025. Much of that work is wiring, piping and heavy electrical gear: the "
-             "kind of work the specialty contractors in this chapter do.",
+             f"{S['manufacturing'][2019]:.0f} billion dollars building factories; by 2025, more than two and a half times "
+             "as much. <bookmark mark='b'/> On power plants and power lines, about half as much again as in 2019. Much of "
+             "that work is wiring, piping and heavy electrical gear, the kind of work the specialty contractors in this "
+             "chapter do, not the pouring of concrete. The boom is not in builders as a whole; it is in the trades "
+             "that make a building work.",
              base=[rows.axis, lab, src], steps=[rows[:2], rows[2:]])
 
     def quanta(self):
@@ -44,7 +45,8 @@ class Boom(VoiceoverScene):
              "and data centres. <bookmark mark='a'/> In the third quarter of 2025 its revenue was "
              f"{a:.2f} billion dollars. <bookmark mark='b'/> A year later, {b:.2f} billion: up "
              f"{100 * (b / a - 1):.0f} per cent in a year, some of it from businesses it bought. Its own report credits "
-             "the demand for electricity from data centres, factories and reshoring.",
+             "the demand for electricity from data centres, factories and reshoring, production brought back to "
+             "America from abroad.",
              base=[lab, pylon, src], steps=[rows[0], rows[1]])
 
     def backlog(self):
@@ -79,9 +81,11 @@ class Boom(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         f, e, s = sec["FIX"], sec["EME"], sec["STRL"]
         beat(self,
-             "And some contractors' margins have widened. <bookmark mark='a'/> Comfort Systems kept "
-             f"{f[2019]:.1f} cents of each dollar in 2019 and {f[2025]:.1f} in 2025. EMCOR went from {e[2019]:.1f} to "
-             f"{e[2025]:.1f}, and Sterling from {s[2019]:.1f} to {s[2025]:.1f}. In this series' reading, when demand "
-             "outruns the supply of skilled crews, the firms that have the crews can charge for them: the same story as "
-             "the cranes and the quarries in chapter two.",
+             "And some contractors' margins have widened. <bookmark mark='a'/> Comfort Systems, a mechanical and "
+             f"electrical contractor, kept about {f[2019]:.0f} cents of each dollar in 2019 and {f[2025]:.0f} in 2025. "
+             "EMCOR and Sterling roughly doubled and tripled theirs. That is rare in this business, and the likely reason "
+             "is the one from chapter two, turned around. There, the money went to whoever owned something the builder "
+             "could not do without: the quarry, the crane. Here, the scarce thing is people. When demand outruns the "
+             "supply of skilled electricians and pipefitters, the firms that already employ them can choose their jobs "
+             "and price them.",
              base=[ch.frame, src], steps=[[ch.lines[k] for k in ch.lines] + [ch.labels[k] for k in ch.labels]])

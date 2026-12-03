@@ -49,11 +49,11 @@ class Capital(VoiceoverScene):
         s4, s12 = K["lc"][0.04]["solar"]["total"], K["lc"][0.12]["solar"]["total"]
         g4, g12 = K["lc"][0.04]["gas"]["total"], K["lc"][0.12]["gas"]["total"]
         beat(self,
-             "<bookmark mark='a'/> Now change the cost of capital. <bookmark mark='b'/> At four per cent the solar farm's power "
-             f"costs {s4:.0f} dollars a megawatt-hour; at twelve, {s12:.0f}: {K['ratio']:.1f} times as much. "
-             f"<bookmark mark='c'/> A gas plant, which spends more on fuel than on concrete, goes only from {g4:.0f} to {g12:.0f}. "
-             "<bookmark mark='d'/> And a nuclear plant at Vogtle's price is the most sensitive of all: "
-             f"{K['lc'][0.04]['nuclear']['total']:.0f} dollars at four per cent, {K['lc'][0.12]['nuclear']['total']:.0f} at twelve.",
+             "<bookmark mark='a'/> Now change only the cost of capital: the yearly return that lenders and owners demand for "
+             "tying up their money in the farm. <bookmark mark='b'/> At four per cent a year the solar farm's power costs about "
+             f"{s4:.0f} dollars a megawatt-hour; at twelve, almost twice as much. <bookmark mark='c'/> A gas plant, which spends "
+             "more on fuel than on concrete, rises by only about two-fifths. <bookmark mark='d'/> And a nuclear plant at "
+             "Vogtle's price is the most sensitive of all: from a much higher start, its power doubles in cost too.",
              base=[ch.frame, tag], steps=[VGroup()] + [VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
     def split_(self):
@@ -67,9 +67,11 @@ class Capital(VoiceoverScene):
         tag = estimate_tag(f"the Works; gas at ${get('wk56.gas_price'):.1f} per MMBtu and {get('wk56.gas_heat'):.1f} MMBtu per MWh", size=12)
         beat(self,
              "<bookmark mark='a'/> Split the cost into its parts and the reason is plain. <bookmark mark='b'/> At four per cent, "
-             "solar's capital share is already most of its cost; <bookmark mark='c'/> gas's is a fraction, with fuel the larger "
-             "part. <bookmark mark='d'/> Triple the interest rate and solar's capital cost more than doubles, <bookmark mark='e'/> "
-             "while gas barely notices. Cheap money favours the technologies that cost the most up front.",
+             "paying back the capital is already most of solar's cost; <bookmark mark='c'/> for gas it is a fraction, and fuel "
+             "is the larger part. <bookmark mark='d'/> Triple the interest rate and solar's capital cost more than doubles, "
+             "<bookmark mark='e'/> while gas barely notices. Think of it as buying thirty years of electricity in advance, with "
+             "borrowed money: the more of the price you pay on day one, the more the interest rate matters. Cheap money favours "
+             "the technologies that cost the most up front.",
              base=[t[0], tag], steps=list(t[1:]))
 
     def rates(self):
@@ -81,10 +83,11 @@ class Capital(VoiceoverScene):
                         width=8.0, height=4.0, center=(-1.2, -0.45))
         src = source("Federal Reserve H.15 and Moody's via FRED (GS10, BAA)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And money stopped being cheap. America's ten-year government bond yielded as little as "
-             f"{K['gs_low']:.1f} per cent in 2020 and 2021, and close to {K['gs_high']:.0f} per cent by 2023. "
-             "<bookmark mark='b'/> Companies borrowing at investment grade paid more again. In this series' reading, projects whose prices were fixed "
-             "when money was cheap, offshore wind farms above all, were left unprofitable when it was built at the new rates.",
+             "<bookmark mark='a'/> And money stopped being cheap. America's ten-year government bond, the benchmark for long "
+             f"loans, paid under one per cent in 2020 and close to {K['gs_high']:.0f} per cent by 2023. <bookmark mark='b'/> "
+             "Companies that borrow at investment grade, the safer end of the corporate market, paid more again. Projects whose "
+             "selling prices had been fixed in contracts while money was cheap, offshore wind farms above all, now had to be "
+             "built with dear money, and for some of them the sums stopped adding up.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
     def places(self):
@@ -107,7 +110,8 @@ class Capital(VoiceoverScene):
                 ("so their costs move with interest rates; gas's move with fuel", GAS),
                 ("tripling the rate nearly doubles solar's cost", SOLAR),
                 ("cheap money, as much as cheap panels, built the boom", WIND)],
-               "So: <bookmark mark='a'/> solar, wind and nuclear are paid for before they produce anything. <bookmark mark='b'/> "
-               "Their costs move with interest rates; gas's move with the price of fuel. <bookmark mark='c'/> Tripling the rate "
-               "nearly doubles solar's cost. <bookmark mark='d'/> In this series' reading, cheap money did as much as cheap "
-               "panels to build the boom of the 2010s.")
+               "In short: <bookmark mark='a'/> solar, wind and nuclear are paid for before they produce anything, "
+               "<bookmark mark='b'/> so their costs move with interest rates, while gas's move with the price of fuel. "
+               "<bookmark mark='c'/> Tripling the rate nearly doubles solar's cost. <bookmark mark='d'/> Our own judgement is "
+               "that cheap money did as much as cheap panels to build the boom of the 2010s, and that its end explains much of "
+               "what went wrong for the makers in the next two chapters.")

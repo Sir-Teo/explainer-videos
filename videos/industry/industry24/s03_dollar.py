@@ -27,11 +27,12 @@ class Dollar(VoiceoverScene):
         crane = draw.tower_crane(1.6).move_to([-5.2, 2.4, 0]).scale(0.7)
         src = source("Census Bureau, value of construction put in place, annual average of seasonally adjusted rates, via FRED", size=12)
         beat(self,
-             f"Start with the size of it. <bookmark mark='a'/> In 2025 America spent about {D['spend']:.2f} trillion "
-             f"dollars on construction. About {S['residential'][y]:,.0f} billion went on homes, new ones and improvements "
-             f"to old ones, <bookmark mark='b'/> and {S['nonresidential'][y]:,.0f} billion on everything else: factories, "
-             f"offices, warehouses, schools, roads and power lines. <bookmark mark='c'/> Governments paid for about "
-             f"{S['public'][y]:,.0f} billion of it: most roads, schools and water works are public jobs.",
+             f"Start with the size of it. <bookmark mark='a'/> In 2025 America spent about {D['spend']:.1f} trillion "
+             "dollars on construction. About two fifths "
+             "went on homes, new ones and improvements to old ones, <bookmark mark='b'/> and the rest on everything "
+             "else: factories, offices, warehouses, schools, roads and power lines. <bookmark mark='c'/> Governments paid "
+             "for about a quarter of it: most roads, schools and water works are public jobs, which is why so much of this "
+             "film is about tenders and public budgets.",
              base=[crane, src], steps=[[bar[0], labs[0]], [bar[1], labs[1]], pub])
 
     def pay(self):
@@ -43,8 +44,9 @@ class Dollar(VoiceoverScene):
         src = source("BEA, value added by industry and its components, 2025", size=12)
         beat(self,
              "Construction is still mostly people's time. <bookmark mark='a'/> Of the value construction added to the "
-             f"American economy in 2025, {D['va']:.2f} trillion dollars, {D['comp']} per cent was paid to the people who "
-             f"work in it. <bookmark mark='b'/> Across the whole economy the share is {D['all_comp']} per cent. A factory "
+             f"American economy in 2025, its value added, the sales left after paying for materials bought from other "
+             f"industries, almost two thirds was paid to the people who work in it. <bookmark mark='b'/> Across the "
+             "whole economy the share is about half. A factory "
              "spreads its people over many identical products; a building site starts again, by hand, every time.",
              base=[rows.axis, lab, src], steps=[rows[0], [rows[1], hats]])
 
@@ -58,11 +60,11 @@ class Dollar(VoiceoverScene):
         beat(self,
              "Now follow a dollar down the chain. <bookmark mark='a'/> The general contractors, who take on the whole "
              f"job and hire everyone else, have kept about {100 * G['general']:.0f} cents of each dollar as profit. The "
-             f"specialty contractors, the electricians, mechanical and pipeline firms, about {100 * G['trade']:.0f}. "
-             f"<bookmark mark='b'/> The engineers, who sell hours of design rather than buildings, about "
-             f"{100 * G['engineer']:.0f}. <bookmark mark='c'/> The companies that rent out the cranes, lifts and "
-             f"diggers, about {100 * G['rental']:.0f}, and the makers of cement, concrete and crushed stone, about "
-             f"{100 * G['materials']:.0f}. The money is not with the builder; it is with whoever owns something the "
+             "specialty contractors, the electricians, mechanical and pipeline firms, about the same. "
+             "<bookmark mark='b'/> The engineers, who sell hours of design rather than buildings, a little more. "
+             "<bookmark mark='c'/> The companies that rent out the cranes, lifts and diggers, and the makers of cement, "
+             f"concrete and crushed stone, keep four or five times as much: around {100 * G['materials']:.0f} cents. "
+             "The money is not with the builder; it is with whoever owns something the "
              "builder cannot do without.",
              base=[rows.axis, lab, src], steps=[rows[:2], rows[2:4], rows[4:]])
 
@@ -78,13 +80,14 @@ class Dollar(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         beat(self,
              "Why do the materials companies keep so much? <bookmark mark='a'/> Martin Marietta and Vulcan sell crushed "
-             f"stone, sand and gravel, and kept {100 * comp['Martin Marietta']['margin']:.0f} and "
-             f"{100 * comp['Vulcan Materials']['margin']:.0f} cents of each dollar; Eagle, a cement maker, "
-             f"{100 * comp['Eagle Materials']['margin']:.0f}. Martin Marietta's own report gives the reason: how far stone "
+             f"stone, sand and gravel, and Martin Marietta kept {100 * comp['Martin Marietta']['margin']:.0f} cents of "
+             "each dollar; Eagle, a cement maker, a little more. Stone is about the cheapest thing a builder buys by "
+             "the tonne, so why is it so profitable? Martin Marietta's own report gives the reason: how far stone "
              "travels by truck is limited, 'because the cost of transporting processed aggregates to customers is high "
              "relative to the price of the product itself'. A quarry close to a growing city has few rivals within "
-             "reach, the kind of local moat Part 5 described. <bookmark mark='b'/> CRH, the largest, about "
-             f"{100 * comp['CRH']['margin']:.0f}.",
+             "reach, the kind of local moat Part 5 described: a moat is anything that keeps rivals from competing a "
+             "profit away, and here it is simply distance. <bookmark mark='b'/> CRH, the largest, keeps "
+             "less, but still several times a builder's margin.",
              base=[rows.axis, lab, pile, truck, src], steps=[rows[:3], rows[3:]])
 
     def rental(self):
@@ -98,10 +101,10 @@ class Dollar(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         beat(self,
              "And the machines. <bookmark mark='a'/> Many builders rent their diggers, lifts and cranes rather than own "
-             f"them, for the weeks a site needs them. The largest renter, United Rentals, took in {u['rev']:.1f} billion "
+             f"them, for the weeks a site needs them. The largest renter, United Rentals, took in {u['rev']:.0f} billion "
              f"dollars in 2025, <bookmark mark='b'/> and has kept about {100 * u['margin']:.0f} cents of each dollar as "
-             f"profit, five times what a general contractor keeps. <bookmark mark='c'/> Herc, a smaller rival, about "
-             f"{100 * h['margin']:.0f}. The renter owns the fleet and keeps it busy across hundreds of sites; the builder "
+             "profit, five times what a general contractor keeps. <bookmark mark='c'/> Herc, a smaller rival, keeps "
+             "less, but still far more than the builders it rents to. The renter owns the fleet and keeps it busy across hundreds of sites; the builder "
              "pays for each machine only while it works.",
              base=[exc, crane, src], steps=[c[0], c[1], c[2]])
 

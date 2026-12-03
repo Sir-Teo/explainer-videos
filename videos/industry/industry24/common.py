@@ -26,9 +26,10 @@ R = results()
 BUILD, MAKE, ALL, PRICE, GOOD, BAD, YOU, RIVAL, CASH, PROFIT = ("#F6C453", "#7EC8F5", "#C9D3E0", "#F6C453", "#7BD88F",
                                                                 "#E8554E", "#F6C453", "#9AA3B2", "#7BD88F", "#F2A65A")
 GROUP_COL = {"trade": "#F6C453", "general": "#F2A65A", "engineer": "#7EC8F5", "materials": "#B58CFF", "rental": "#7BD88F",
-             "concession": "#F2A7B5"}
+             "concession": "#F2A7B5", "asia": "#E8554E"}
 GROUP_NAME = {"trade": "specialty contractors", "general": "general contractors", "engineer": "engineers",
-              "materials": "materials", "rental": "equipment rental", "concession": "concessions"}
+              "materials": "materials", "rental": "equipment rental", "concession": "concessions",
+              "asia": "Asia's builders"}
 
 
 def card(scene, n, title: str, question: str, say: str, lit=()):

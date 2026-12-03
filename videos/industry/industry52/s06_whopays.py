@@ -22,10 +22,10 @@ class Whopays(VoiceoverScene):
         src = source("NCES, Digest of Education Statistics 2023, Tables 333.10 and 303.10; BLS CPI via FRED; this series' arithmetic", size=12)
         sr = W["sa_real"]
         beat(self,
-             f"<bookmark mark='a'/> States pay for public colleges out of taxes. In 2007-08 they paid about {sr[2008]:,.0f} dollars per "
-             f"student, in today's money. <bookmark mark='b'/> After the financial crisis that fell to about {sr[2012]:,.0f}, "
-             "and tuition rose to fill the gap. <bookmark mark='c'/> By 2021-22 it had recovered to about "
-             f"{sr[2022]:,.0f}, but tuition did not come back down.",
+             f"<bookmark mark='a'/> States pay for public colleges out of taxes. In 2007-08 they paid about {sr[2008]:,.0f} "
+             "dollars per student, in today's money. <bookmark mark='b'/> After the financial crisis that fell by more than a "
+             "quarter, and tuition rose to fill the gap. <bookmark mark='c'/> By 2021-22 the states had restored most of the "
+             "cut, but tuition did not come back down.",
              base=[hd, src], steps=[bars[0], bars[1], bars[2:]])
 
     def nominal(self):
@@ -36,10 +36,10 @@ class Whopays(VoiceoverScene):
         hd = tx("The same, in dollars of each year", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("NCES, Digest of Education Statistics 2023, Tables 333.10 and 303.10; this series' arithmetic", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In the dollars of each year, the story sounds different: {sa[2008]:,.0f} per student in 2007-08, "
-             f"<bookmark mark='b'/> {sa[2012]:,.0f} at the bottom, <bookmark mark='c'/> and {sa[2022]:,.0f} in 2021-22, a record. "
-             "A state budget can say it pays more than ever, and be right, while per student and after inflation it pays less than "
-             "before the crisis.",
+             "<bookmark mark='a'/> In the dollars of each year, the story sounds different. <bookmark mark='b'/> The fall "
+             f"looks smaller, <bookmark mark='c'/> and by 2021-22 the payment per student, about {sa[2022]:,.0f} dollars, is a "
+             "record. A state budget can say it pays more than ever, and be right, while per student and after inflation it "
+             "pays less than before the crisis.",
              base=[hd, src], steps=[bars[0], bars[1], bars[2:]])
 
     def loans(self):
@@ -52,9 +52,9 @@ class Whopays(VoiceoverScene):
         src = source("Federal Reserve, G.19 consumer credit: student loans owned and securitized, via FRED", size=12)
         k = sorted(W["loans"])
         beat(self,
-             f"<bookmark mark='a'/> The rest is borrowed, mostly from the federal government. Student loans outstanding were "
-             f"{W['loans'][k[0]]:.2f} trillion dollars in 2006 and {W['loans'][k[-1]]:.2f} trillion by the end of 2024: a student "
-             "pays for a degree with the earnings of the person they will become.",
+             "<bookmark mark='a'/> The rest is borrowed, mostly from the federal government. Student loans outstanding grew "
+             f"from {W['loans'][k[0]]:.2f} trillion dollars in 2006 to {W['loans'][k[-1]]:.2f} trillion by the end of 2024: a "
+             "student pays for a degree with the earnings of the person they will become.",
              base=[ch.frame, src], steps=[VGroup(L["student loans outstanding"], Lb["student loans outstanding"])])
 
     def borrowers(self):
@@ -66,9 +66,9 @@ class Whopays(VoiceoverScene):
         hd = tx("New full-time students taking a student loan, 2022-23", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("NCES, Digest of Education Statistics 2024, Table 331.20", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Who borrows? At for-profit colleges, {W['loan_fp']:.0f} per cent of new full-time students took a "
-             f"loan in 2022-23. <bookmark mark='b'/> At private non-profits, {W['loan_np']:.0f} per cent. <bookmark mark='c'/> Across all "
-             f"colleges, {W['loan_all']:.0f} per cent, down from {W['loan_all19']:.0f} per cent in 2018-19.",
+             f"<bookmark mark='a'/> Who borrows? At for-profit colleges, {W['loan_fp']:.0f} per cent of new full-time students "
+             "took a loan in 2022-23. <bookmark mark='b'/> At private non-profits, about half. <bookmark mark='c'/> Across "
+             "all colleges, fewer than two in five, down from more than two in five just before the pandemic.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def abroad(self):
@@ -81,10 +81,10 @@ class Whopays(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' map; no figures shown", size=12)
         beat(self,
-             "<bookmark mark='a'/> Other countries split the bill differently. <bookmark mark='b'/> England and Australia lend the "
-             "tuition and collect it as a share of the graduate's income, only above a threshold. <bookmark mark='c'/> Germany and the "
-             "Nordic countries charge little or nothing and pay from taxes. <bookmark mark='d'/> America mixes grants, state money, "
-             "family savings and loans.",
+             "<bookmark mark='a'/> Other countries split the bill differently. <bookmark mark='b'/> England and Australia "
+             "lend the tuition and collect it as a share of the graduate's income, only above a threshold, so a graduate who "
+             "earns little repays little. <bookmark mark='c'/> Germany and the Nordic countries charge little or nothing and "
+             "pay from taxes. <bookmark mark='d'/> America mixes grants, state money, family savings and loans.",
              base=[tag], steps=list(g))
 
     def lesson(self):
@@ -95,8 +95,10 @@ class Whopays(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading; the evidence on the last line is debated", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> when states cut, tuition rose, and did not fall back when they restored. <bookmark mark='b'/> "
-             "Students borrow against their future earnings, <bookmark mark='c'/> and for-profit students most of all. "
-             "<bookmark mark='d'/> And in this series' reading, though economists still argue over how much, easy federal loans let "
-             "colleges raise their prices.",
+             "So: <bookmark mark='a'/> when states cut, tuition rose, and did not fall back when they restored. "
+             "<bookmark mark='b'/> Students borrow against their future earnings, <bookmark mark='c'/> and for-profit "
+             "students most of all. <bookmark mark='d'/> And economists still argue over how far easy federal loans have let "
+             "colleges raise their prices: some studies find that a good part of each extra dollar of loans reappears as "
+             "tuition, others find little effect. The idea is old enough to have a name, the Bennett hypothesis, after a "
+             "secretary of education who made the charge in 1987.",
              base=[head("Who pays"), tag], steps=list(g))

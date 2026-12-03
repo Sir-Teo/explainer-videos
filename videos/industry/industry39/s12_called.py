@@ -36,8 +36,8 @@ class Called(VoiceoverScene):
         mk = marker(ch.ax, 2022, R["hook"]["mem"][2022], "2022: the stall", LOSS, side=DR)
         src = source("Netflix, Forms 10-K for 2018 to 2024", size=12)
         beat(self,
-             "What happened next is the better lesson. <bookmark mark='a'/> In this series' reading, the forecasts were wrong "
-             "because many of Netflix's potential customers were already watching on someone else's account. "
+             "What happened next is the better lesson. <bookmark mark='a'/> The forecasts were wrong because many of the "
+             "customers Netflix was counting on were already watching on someone else's account. "
              f"<bookmark mark='b'/> Once it enforced its one-household rule, members rose from {C['m21']:.0f} million at the end of 2021 to "
              f"{C['m24']:.0f} million three years later. A missed forecast exposed the next source of growth.",
              base=[ch.frame, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values()), mk])
@@ -54,12 +54,13 @@ class Called(VoiceoverScene):
         rule = tx(f"scored on Netflix's Form 10-K for 2027: revenues as reported; true if ${C['target']:.0f}bn or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py; the 2026 estimate is this series' arithmetic", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Netflix's revenue reaches at least {C['target']:.0f} billion dollars in "
-             f"2027, and give it {100 * C['prob']:.0f} per cent: a coin toss. <bookmark mark='b'/> It grew "
-             f"{100 * C['g25']:.0f} per cent in 2025 and {100 * C['g_ytd']:.0f} per cent in the first nine months of 2026, which "
-             f"puts this year near {C['est26']:.0f} billion; 2027 then needs about {100 * C['need']:.0f} per cent, about this "
-             f"year's pace. But growth slowed to {100 * C['g_q3']:.0f} per cent in the latest quarter, and the library it tried to "
-             "buy went to a rival. <bookmark mark='c'/> Netflix's annual report for 2027 will settle it.",
+             "This series' own forecast is about money rather than members, since Netflix no longer publishes the count. "
+             f"<bookmark mark='a'/> Netflix's revenue will reach at least {C['target']:.0f} billion dollars in 2027. We put the "
+             f"odds at even, {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For it: revenue grew "
+             f"{100 * C['g_ytd']:.0f} per cent in the first nine months of this year, which puts 2026 near {C['est26']:.0f} "
+             f"billion, so 2027 needs about {100 * C['need']:.0f} per cent more, a little slower than this year's pace. Against it: growth "
+             f"slowed to {100 * C['g_q3']:.0f} per cent in the latest quarter, and the library Netflix tried to buy went to a "
+             "rival. <bookmark mark='c'/> The test is the revenue in Netflix's annual report for 2027, right or wrong.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):
@@ -70,8 +71,8 @@ class Called(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "Three things to watch. <bookmark mark='a'/> Churn: whether the new bundles keep people from cancelling. "
-             "<bookmark mark='b'/> Advertising: how much of streaming's revenue comes from the cheaper plans with ads, the "
-             "subject of the last part. <bookmark mark='c'/> And the merged groups: whether a bigger library is enough to catch "
-             "the leader.",
+             "Three things will decide it, and the industry with it. <bookmark mark='a'/> Churn: whether the new bundles keep "
+             "people from cancelling. <bookmark mark='b'/> Advertising: how much of streaming's revenue comes from the cheaper "
+             "plans with ads, the subject of Part 38. <bookmark mark='c'/> And the merged groups: whether a bigger library is "
+             "enough to catch the leader.",
              base=[tag], steps=[g[:2], g[2], g[3]])

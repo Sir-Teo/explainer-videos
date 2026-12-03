@@ -44,10 +44,11 @@ class Pbm(VoiceoverScene):
                   ).move_to([0, -1.5, 0])
         src = source("FTC, Pharmacy Benefit Managers, interim staff report (July 2024)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In 2023 American pharmacies filled about {P['rx']} billion prescriptions. <bookmark mark='b'/> "
-             f"The three largest benefit managers processed nearly {P['top3']} per cent of them, <bookmark mark='c'/> and the six largest "
-             f"manage {P['top6']} per cent of claims, the Federal Trade Commission found. <bookmark mark='d'/> The three are owned by "
-             "the insurers of chapter two: CVS, Cigna and UnitedHealth.",
+             f"<bookmark mark='a'/> In 2023 American pharmacies filled about {P['rx']} billion prescriptions, around twenty "
+             "for every person in the country. <bookmark mark='b'/> The three largest benefit managers processed nearly "
+             f"{P['top3']} per cent of them, <bookmark mark='c'/> and the six largest almost all, the Federal Trade Commission "
+             "found. <bookmark mark='d'/> All three of the biggest are owned by health insurers: CVS, which owns Aetna; "
+             "Cigna; and UnitedHealth.",
              base=[src], steps=list(c) + [note])
 
     def volume(self):
@@ -59,9 +60,10 @@ class Pbm(VoiceoverScene):
                   15, GREY_A).to_edge(DOWN, buff=1.2)
         src = source("The Cigna Group, CVS Health and UnitedHealth Group, Forms 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Each handles about two billion claims a year. Express Scripts, {P['claims']['Express Scripts (Cigna)']:,} "
-             f"million; <bookmark mark='b'/> CVS Caremark, {P['claims']['CVS Caremark']:,.0f} million; <bookmark mark='c'/> Optum Rx, "
-             f"{P['claims']['Optum Rx (UnitedHealth)']:,} million, each counted its own way.",
+             "<bookmark mark='a'/> Each of the three handles around two billion claims a year, <bookmark mark='b'/> every one "
+             "of them a moment at a pharmacy counter when a computer checks, in seconds, whether the drug is covered and what "
+             "the patient owes. <bookmark mark='c'/> Each company counts its claims its own way, so the bars are close "
+             "cousins rather than twins.",
              base=[rows.axis, hd, src, note], steps=list(rows))
 
     def margins(self):
@@ -76,11 +78,12 @@ class Pbm(VoiceoverScene):
         src = source("UnitedHealth, CVS Health and Cigna, Forms 10-K for 2025 (Cigna's are adjusted revenue and pre-tax adjusted income)", size=12)
         beat(self,
              "<bookmark mark='a'/> How much do they keep? <bookmark mark='b'/> Optum Rx took in "
-             f"{P['margins']['Optum Rx'][0]:.0f} billion dollars and earned {P['margins']['Optum Rx'][1]:.1f} billion; "
-             "<bookmark mark='c'/> CVS's health services business, mostly Caremark, about the same profit on more revenue; "
-             "<bookmark mark='d'/> Cigna's "
-             "Evernorth a little more revenue, <bookmark mark='e'/> and its benefit services alone under three cents on the dollar. "
-             "The revenue counts every drug that passes through; what the benefit manager keeps is a few per cent of it.",
+             f"{P['margins']['Optum Rx'][0]:.0f} billion dollars and earned {P['margins']['Optum Rx'][1]:.1f} billion, under "
+             "five cents on the dollar; <bookmark mark='c'/> CVS's health services business, mostly Caremark, about the same "
+             "profit on more revenue; <bookmark mark='d'/> Cigna's Evernorth a little more revenue, <bookmark mark='e'/> and "
+             "its benefit services alone under three cents on the dollar. The revenue counts every drug that passes through; "
+             "what the benefit manager keeps is a few per cent of it. A thin slice of a very wide river is still billions of "
+             "dollars.",
              base=[t[0], src, note], steps=[VGroup()] + list(t[1:]))
 
     def rebates(self):
@@ -93,9 +96,10 @@ class Pbm(VoiceoverScene):
         src = source("MedPAC, Report to the Congress, March 2026, chapter 13", size=12)
         beat(self,
              "<bookmark mark='a'/> The rebates are the heart of it. In Medicare's drug programme alone, which covers "
-             f"{P['pd_enr']} million people, makers paid about {P['reb14']} billion dollars of rebates in 2014 <bookmark mark='b'/> "
-             f"and about {P['reb24']} billion in 2024, <bookmark mark='c'/> growing seventeen per cent a year, far faster than "
-             "spending on the drugs.",
+             f"{P['pd_enr']} million people, makers paid about {P['reb14']} billion dollars of rebates in 2014 "
+             f"<bookmark mark='b'/> and about {P['reb24']} billion ten years later, <bookmark mark='c'/> growing seventeen per "
+             "cent a year, far faster than spending on the drugs. When the price of a place on the list grows faster than the "
+             "drugs on it, the list has become a market of its own.",
              base=[src], steps=[bars[0], bars[1], txt])
 
     def lesson(self):

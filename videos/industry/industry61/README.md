@@ -2,56 +2,74 @@
 
 Part 61 of a sixty-four-part series on how each industry works (see [the series plan](../README.md) and
 [the syllabus](../SYLLABUS.md)), the last of Act X, *Systems*. It asks: why does the same industry look so different from
-one country to the next? It answers with one industry, steel, in America, Germany, Japan, Korea, China and India: the
-World Steel Association's yearbooks and *World Steel in Figures*; the World Bank's indicators for the six economies;
-POSCO's Form 20-F; Nippon Steel's and U. S. Steel's merger announcement and completion; Germany's co-determination laws
-of 1951 and 1976; worldsteel's October 2024 outlook; the abstracts of Lane (2025), Juhász (2018) and Juhász, Lane and
-Rodrik (2024); and the Works' regimes. The answer: the same furnace sits inside different rule books. Where the money
-comes from, how workers are treated, who may build and what the state wants decide how much gets built, at what price,
-who earns on it and who carries the slumps; states can build an industry on purpose, as Korea's did, though whether it
-repays the cost is harder to judge; and while incomes converge, the rule books do not.
+one country to the next? It answers with one industry, steel, in America, Germany, Japan, Korea, China and India (six countries in five chapters:
+Japan and Korea share one, as they shared a model): the World Steel Association's yearbooks and *World Steel in Figures*;
+the World Bank's indicators for the six economies; POSCO's Form 20-F; Nippon Steel's and U. S. Steel's merger announcement
+and completion, the presidential orders of 3 January and 13 June 2025 and the letter of 20 November 2025 in the Federal
+Register; the Section 232 steel tariffs (Proclamations 9705 and 10947); Germany's co-determination laws of 1951 and 1976
+and thyssenkrupp Steel's restructuring agreement of 1 December 2025; China's State Council order of 1 February 2016 to cut
+steel capacity; India's National Steel Policy 2017; worldsteel's October 2024 outlook; the abstracts of Lane (2025),
+Juhász (2018) and Juhász, Lane and Rodrik (2024); and the Works' regimes. The answer: the same furnace sits inside
+different rule books. Where the money comes from, how workers are treated, who may build and what the state wants decide
+how much gets built, at what price, who earns on it and who carries the slumps; states can build an industry on purpose,
+as Korea's did, though whether it repays the cost is harder to judge; and while incomes converge, the rule books do not
+(though they can be bought and sold with the furnaces).
 
-It opens on the furnace and the race: China made 81 million tonnes of crude steel in 1992, 1,065 million in 2020 (more
-than the rest of the world together) and 961 million in 2025, 52% of the world's; India rose from 18 million to 165
-million, second only to China; America, Japan and Germany were flat or lower. From there it covers:
+It opens in Pittsburgh on 20 November 2025, with the President's letter to U. S. Steel: 'I, President Donald J. Trump,
+hold the Class G Preferred Stock (Golden Share) in U.S. Steel.' Nippon Steel, Japan's largest steelmaker, agreed to buy
+U. S. Steel in December 2023; President Biden prohibited the sale on 3 January 2025; his successor allowed it on conditions
+on 13 June; it closed on 18 June with one golden share issued to the government, which named a director in November. The
+puzzle: why would the country best known for leaving industry to markets take a say over a steelmaker, bought by a firm
+that grew up with main banks and a ministry, next to a Korean steelmaker its government founded, when the furnace is the
+same everywhere? Then the race: China from about as much steel as America in 1992 to more than half the world's; India to
+second place. From there it covers:
 
-- Run it: one company, five rule books. A steel industry in a fifteen-year building boom followed by a 30% slump, run
-  under America's rules (9% capital, easy layoffs, free entry, plants may close), Germany's (7%, harder layoffs),
-  Japan's and Korea's (5% capital, jobs for life, capacity only for incumbents, a 10% subsidy, no closing), China's (4%,
-  a 25% subsidy, local governments adding plants regardless, no closing) and India's licences (10%, almost no new
-  capacity). Under China's rules capacity after the boom averages 1.07 times what buyers would take even at cost (for
-  ten years it is more, by up to 26%), the price averages 0.61 against a cost of 0.60, and our company, a quarter of the industry at the start, ends with 4% and loses money; under
-  licences capacity is half of demand, the price 1.23, and the incumbent earns a fortune; under Japan's and Korea's the
-  company keeps a quarter of a bigger industry, cuts 3% of jobs in the slump (America: 11%) and earns less than its cheap
-  capital costs;
+- Run it: you run Harbour Steel, a quarter of a fast-building country's steel industry (steel costs $600 a tonne to make, a
+  tonne of yearly capacity $2,000 to build), through a fifteen-year boom and a 30% slump, and choose a rule book for each of
+  three goals: the richest owners, the most and cheapest steel, the safest jobs. America's rules (9% capital, easy layoffs,
+  free entry, plants may close), Germany's (7%, harder layoffs), Japan's and Korea's (5%, jobs for life, capacity only for
+  incumbents, a 10% subsidy, no closing), China's (4%, a 25% subsidy, local governments adding mills regardless) and India's
+  licences (10%, almost no new capacity). Licences make the owners richest (about $90bn over the cost of capital) at every
+  buyer's expense; China's rules give the most steel at about $610 a tonne while Harbour Steel loses about $19bn; licences
+  and Japan's and Korea's rules keep the jobs (3% cut in the slump, against 11% under America's). No rule book wins all
+  three;
 - what differs: credit to the private sector at about twice output in America, China and Japan and 44% in India;
-  manufacturing at 27% of Korea's output and 25% of China's against 11% of America's; exports at 46% of Korea's output and
-  40% of Germany's against 11% of America's; industry's share of jobs falling in the rich countries and rising in China
-  and India;
-- America: output flat for thirty years while electric furnaces went from 38% to 71% of its steel; Nucor's first mini mill
-  (1969) and thin-slab casting (1989); America's rule book; Nippon Steel's $55 a share, $14.9bn purchase of U. S. Steel,
-  completed on 18 June 2025;
-- Germany: the European Union's largest steelmaker; the 1951 law giving coal and steel boards eleven members, five on each
-  side and one more; the 1976 law giving every company with more than 2,000 employees equal numbers of shareholders' and
-  workers' members; exports at 40% of output;
+  manufacturing at about a quarter of Korea's and China's output against a tenth of America's; exports near half of Korea's
+  and Germany's output against a tenth of America's; industry's share of jobs falling in the rich countries and rising in
+  China and India;
+- America: output flat for thirty years while electric furnaces went from 38% to 71% of its steel, because investors moved
+  the money; Nucor's first mini mill (1969) and thin-slab casting (1989); cheap layoffs and bankruptcy; the state's tool the
+  border: a 25% Section 232 tariff in March 2018, raised to 50% in June 2025; Nippon Steel's $55 a share, $14.9bn purchase
+  and the golden share;
+- Germany: the 1951 law giving coal and steel boards eleven members, five on each side and one more; the 1976 law giving
+  every company with more than 2,000 employees equal numbers; thyssenkrupp Steel's plan to cut or outsource about 11,000
+  jobs and ship 8.7-9 million tonnes, agreed with IG Metall on 1 December 2025 to run to 2030, 'without compulsory
+  redundancies': a decline that is negotiated;
 - Japan and Korea: POSCO, established by the Korean government on 1 April 1968 and more than 70% state-owned until 1988,
   making 38.6 million tons in 2025; credit, export targets and protection; Lane's finding that Korea's 1973-1979 heavy and
   chemical industry drive promoted the targeted industries and that the gains lasted; Japan's main banks, groups, lifetime
-  employment and MITI;
+  employment and MITI; Run it's bill for patience;
 - an intermission: crude steel by country in 1992, 2000, 2010, 2019 and 2025, and coils drawn in proportion;
-- China: output and share of the world; state banks and competing local governments, in this series' summary; credit
-  from 110% to 194% of output; use at home falling from 954 million tonnes in 2021 to 796 million in 2025 while the mills
-  made 961 million;
-- India: licences until 1991; output from 18 million tonnes to 165 million, up 10% in 2025; use at home 133, 148 and 160
-  million tonnes in 2023-2025; thin credit and a manufacturing share unchanged since 1970;
+- China: output and share of the world; state banks and competing local governments; the State Council's order of
+  1 February 2016 to close 100-150 million tonnes of capacity in five years, approve no new mills and end 'local
+  protection', with a fund to resettle the workers (output still rose to its 2020 peak); credit from 110% to 194% of
+  output; use at home falling from 954 million tonnes in 2021 to 796 million in 2025 while the mills made 961 million;
+- India: licences until 1991; capacity of 22 million tonnes in 1991-92 and 122 million in 2015-16, much of it borrowed, and
+  a target of 300 million by 2030-31 (National Steel Policy 2017; 61 kg of steel a person against a world 208); output
+  from 18 million tonnes to 165 million, up 10% in 2025; use at home 133, 148 and 160 million tonnes in 2023-2025; thin
+  credit and a manufacturing share unchanged since 1970;
 - industrial policy, scored: the arguments and Mill's and Bastable's tests; Juhász, Lane and Rodrik's 'more positive
   take'; Korea's drive; the Napoleonic blockade's cotton mills, an advantage that faded 'up to the second half of the
-  nineteenth century, but not later'; where policy burns money;
+  nineteenth century, but not later'; where policy burns money, and why studies measure winners better than the bill;
 - convergence, or not: Korea's income from 32% to 72% of America's (PPP), China's from 4% to 33%, India's from 5% to 13%,
-  Japan's down from 81% to 63%; industry's share of jobs converging; institutions not;
+  Japan's down from 81% to 63%; industry's share of jobs converging; institutions not, though America took a golden share;
 - Called it?: the merger's expected close in the second or third quarter of 2024 (closed June 2025: wrong by about a
-  year); worldsteel's 8.0% for India's demand in 2024 and 2025 (11.4% and 8.0%: too low, then right). This series' call:
-  India will make more than 185 million tonnes of crude steel in 2027, at 65%.
+  year); worldsteel's 8.0% for India's demand in 2024 and 2025 (11.4% and 8.0%: too low, then right). Our call: India
+  will make more than 185 million tonnes of crude steel in 2027, at 65%;
+- the outro returns to Pittsburgh, and asks whether $55 a share was too much: who is paid to answer questions like that
+  (Part 62, *The Analyst*).
+
+Chapters 7 (the intermission), 8 (China), 9 (India) and 10 (Called it?) are marked dated in the manifest (SYLLABUS §1.3).
 
 ## Build it
 
@@ -72,19 +90,19 @@ transcribed table (`explainer/industry/data/tables.py`: `worldsteel.us_long`, `w
 
 | # | Chapter | What it does |
 |---|---|---|
-| 0 | Same furnace, five industries | The furnace; China against the world; the others; 2025; the units; the questions; the title |
-| 1 | Run it: one company, five rule books | The market; the rule books; capacity; prices; jobs; the company; the lesson |
+| 0 | Same furnace, five industries | The letter in Pittsburgh; how a Japanese company came to own U. S. Steel; the puzzle; the furnace; China against the world; the others; six countries in five places; the title |
+| 1 | Run it: one company, five rule books | Harbour Steel's market; the rule books and three choices; capacity; prices; jobs; the owners; no rule book wins all three |
 | 2 | What differs | Four levers; credit; credit over time; manufacturing; exports; industry's jobs; the lesson |
-| 3 | America | Output; electric furnaces; Nucor; America's rule book; Nippon Steel's purchase; a reading; the lesson |
-| 4 | Germany | Output; the 1951 board; the 1976 law; what it changes; exports; jobs; the lesson |
+| 3 | America | Output; electric furnaces; Nucor; America's rule book; the tariffs; Nippon Steel's purchase; the golden share; the lesson |
+| 4 | Germany | Output; the 1951 board; the 1976 law; thyssenkrupp Steel's agreement; what it changes; exports; jobs; the lesson |
 | 5 | Japan and Korea | Output; POSCO; how the state did it; Lane's study; Japan's system; credit; Run it; the lesson |
 | — | Intermission | Steel by country in five years; a reading; coils in proportion |
-| 6 | China | Output; share of the world; how; credit; use at home; Run it; the lesson |
-| 7 | India | Output; licences and 1991; use at home; money; jobs and income; Run it; the lesson |
+| 6 | China | Output; share of the world; how; the State Council's 2016 order; credit; use at home; Run it; the lesson |
+| 7 | India | Output; licences and 1991; the National Steel Policy; use at home; money; jobs and income; Run it; the lesson |
 | 8 | Industrial policy, scored | The arguments; the tests; the new evidence; Korea; the blockade; where it burns money; the lesson |
 | 9 | Convergence, or not | Incomes; multiples; industry's share of jobs; moving rule books; what does not converge; the lesson |
-| 10 | Called it? | The deal's date; worldsteel's India forecast; what happened; the verdict; this series' call; what to watch |
-| — | Same furnace, different countries | The answer; five numbers; Act XI |
+| 10 | Called it? | The deal's date; worldsteel's India forecast; what happened; the verdict; our call; what to watch |
+| — | Same furnace, different countries | Back to Pittsburgh and the answer; four things to keep; was $55 too much? (Part 62) |
 
 ## What is computed, and from what
 
@@ -168,7 +186,12 @@ Every figure is in the Register (`explainer/industry/data/rows_p61.py`), the tab
   NY.GDP.PCAP.PP.KD.
 - SEC EDGAR: POSCO Holdings' Form 20-F for 2025; U. S. Steel's Forms 8-K of 18 December 2023 (with the joint press
   release) and 18 June 2025.
-- Montan-Mitbestimmungsgesetz (1951), section 4; Mitbestimmungsgesetz (1976), sections 1 and 7 (gesetze-im-internet.de).
+- Federal Register: Order of January 3, 2025 (90 FR 2605); Order of June 13, 2025 (90 FR 26185); Letter of November 20,
+  2025 (90 FR 54223); Proclamation 9705 of March 8, 2018 (83 FR 11625); Proclamation 10947 of June 3, 2025 (90 FR 24199).
+- Montan-Mitbestimmungsgesetz (1951), section 4; Mitbestimmungsgesetz (1976), sections 1 and 7 (gesetze-im-internet.de);
+  thyssenkrupp Steel Europe, press release of 1 December 2025.
+- State Council of the People's Republic of China, Guofa [2016] No. 6 (gov.cn); Ministry of Steel, Government of India,
+  National Steel Policy 2017 (Gazette of India, 8 May 2017).
 - Lane, 'Manufacturing Revolutions: Industrial Policy and Industrialization in South Korea', Quarterly Journal of
   Economics (2025); Juhász, 'Temporary Protection and Technology Adoption: Evidence from the Napoleonic Blockade', American
   Economic Review (2018); Juhász, Lane and Rodrik, 'The New Economics of Industrial Policy', Annual Review of Economics

@@ -7,8 +7,8 @@ COLS = {"TXN": "#7EC8F5", "ADI": "#7BD88F", "NXPI": "#B58CFF", "MCHP": "#F6C453"
 
 class Trailing(VoiceoverScene):
     def construct(self):
-        card(self, 9, "Analog, power and the trailing edge", "What about the chips that are not at the frontier?",
-             "Chapter nine. Analog, power and the trailing edge.", lit=("make", "change"))
+        card(self, 11, "Analog, power and the trailing edge", "What about the chips that are not at the frontier?",
+             "Chapter eleven. Analog, power and the trailing edge.", lit=("make", "change"))
         self.shortage()
         self.margins()
 

@@ -42,11 +42,15 @@ profit, 44% by its own adjusted measure. From there it covers:
   $5.9tn of investors' money and $13.9tn of assets; BlackRock's alternatives; 25,155 private equity funds (Part 47);
 - the owners of everything: funds' share of America's shares, from 3% in 1980 to a quarter; index funds overtaking active
   in 2021; votes, Investor Choice and the SEC's 2025 guidance; pension funds and their consultants;
-- the landscape, November 2026: revenue and five-year median margins of eighteen listed firms; BlackRock, T. Rowe Price,
-  Franklin and Invesco since 2019; the private firms; the world;
+- the landscape, November 2026: revenue and five-year median margins of eighteen listed American firms; BlackRock, T. Rowe
+  Price, Franklin and Invesco since 2019; the private firms; and the leaders outside America from their own annual reports,
+  in dollars at the 2025 H.10 averages: UBS's wealth and asset management divisions, Amundi and Schroders for Europe, E Fund
+  for China (through GF Securities' accounts), Nomura's investment management division for Japan and HDFC Asset
+  Management for India, whose 78% operating margin is the highest on the map;
 - *Called it?*: Bogle's index fund, scored right; Buffett's ten-year bet, 125.8% against 2.8% to 87.7%; and this series' call
   of 80% that T. Rowe Price reports net outflows for 2027;
-- a small fee on a large sum: the answer, and Part 47, private equity and venture capital.
+- a small fee on a large sum: the answer; and 1976 again, the year KKR was founded on the opposite idea, which sets up Part
+  47, private equity and venture capital.
 
 ## Build it
 
@@ -70,14 +74,14 @@ bet year by year) or comes from the Filing Room: the managers' accounts (`sec_am
 | 0 | Eleven million dollars | The first index fund; fifty years later; BlackRock; the puzzle; the title |
 | 1 | Run it: keep your fee | The firm; the rival; the first year; assets; profits; totals; a crash; the customer; the lesson |
 | 2 | The arithmetic: assets times a fee | The formula; BlackRock's bridge; T. Rowe Price's; the fee; the dollar; 2022; the lesson |
-| 3 | Beating the market | Sharpe; costs; thirty years; a scorecard; three yardsticks; luck; why people pay; the lesson |
+| 3 | Beating the market | Sharpe; costs; thirty years; a scorecard; three yardsticks; luck; why people pay |
 | 4 | Indexing: scale and a fee near zero | The share; fees; scale; clients; asset classes; lending; concentration; the lesson |
-| 5 | The ETF: a better wrapper | The wrapper; the plumbing; the price; tax; growth; flows; advisers; the lesson |
+| 5 | The ETF: a better wrapper | The wrapper; the plumbing; the price; tax; growth; flows; advisers |
 | — | Intermission | America's pools of savings; the world; jobs; the jar |
 | 6 | Distribution: who sells the funds | The chain; Schwab; its cash; Morgan Stanley; advisers; defaults; prices; the lesson |
-| 7 | Hedge funds and alternatives | A hedge fund; two and twenty; the take; layers; Form PF; leverage; alternatives; the lesson |
+| 7 | Hedge funds and alternatives | A hedge fund; two and twenty; the take; layers; Form PF; leverage; alternatives |
 | 8 | The owners of everything | Funds' share; index against active; one slice of everything; votes; the rules; pensions; the lesson |
-| 9 | The landscape, November 2026 | Revenue; margins; growth; the private firms; the world |
+| 9 | The landscape, November 2026 | Revenue; margins; growth; the private firms; the leaders of Europe, China, Japan and India |
 | 10 | Called it? | Bogle's bet; scored; Buffett's bet; the path; the score; this series' call; the path; what to watch |
 | — | A small fee on a large sum | The answer; Part 47, private equity and venture capital |
 
@@ -93,7 +97,11 @@ long-term base fees over long-term assets at the year's end. Morgan Stanley's fe
 management revenue over the average of fee-based assets at the start and end of 2025. Funds' share of America's shares is
 mutual funds' and ETFs' corporate equities over all sectors' corporate equities in the Federal Reserve's accounts. The
 landscape's margins are medians of operating income (pre-tax income where operating income is not tagged) over revenue for
-the last five fiscal years.
+the last five fiscal years. The managers outside America are shown for their latest fiscal year (2025, or the year to March
+2026 for Nomura and HDFC), converted at the Federal Reserve's H.10 annual averages for 2025, each margin on the measure its
+report gives: Amundi's gross operating income, Schroders' adjusted operating profit, UBS's divisions' and Nomura's pre-tax
+profit, HDFC's operating profit, and E Fund's profit after tax (the only profit GF Securities discloses for it).
+Chapters 9 and 10 are marked `DATED` in `manifest.py`: a yearly refresh re-renders them; the rest are durable.
 
 ## Problems and solutions
 
@@ -166,5 +174,9 @@ Every figure is in the Register (`explainer/industry/data/rows_p46.py`), the tab
 - Investment Company Institute, *2025 Investment Company Fact Book* (the fund industry's association).
 - SEC Division of Investment Management, *Private Funds Statistics*, third quarter of 2025 (from Form PF).
 - Berkshire Hathaway, Chairman's letter for 2017 (the bet's final scorecard).
+- Outside America: UBS Group's fourth quarter 2025 report; Amundi's Universal Registration Document 2025; Schroders' Annual
+  Report and Accounts 2025; Nomura Holdings' Form 20-F for the year to March 2026; GF Securities' 2025 Annual Report (E
+  Fund, an associate); HDFC Asset Management's results release of 16 April 2026; the Federal Reserve's H.10 exchange
+  rates.
 - FRED: the Federal Reserve's financial accounts for mutual funds, ETFs, money market funds, pension funds, corporate equities
   and households; the BLS's employment in securities, funds and investments.

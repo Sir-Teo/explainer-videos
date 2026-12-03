@@ -6,8 +6,9 @@ from videos.industry.industry51.common import *  # noqa: F403
 class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: price a health plan", "One premium for everyone. Who buys?",
-             "Chapter one. Run it. You run a health plan in a town of twenty thousand people. The law says you must charge them all "
-             "the same premium and take anyone who applies. Price the plan.", lit=("dollar", "change"))
+             "Chapter one. Run it. You run a health plan in a town of twenty thousand people. The law says you must charge "
+             "them all the same premium and take anyone who applies. You will make two decisions: the price, and one way to "
+             "keep healthy people buying.", lit=("dollar", "change"))
         self.town()
         self.first()
         self.spiral()
@@ -28,11 +29,15 @@ class Run(VoiceoverScene):
         rows = hbars(items, max_value=40, x0=0.4, top=0.0, row=0.8, length=5.0, size=17, bar_h=0.45)
         tag = estimate_tag("the Works: a simulated town (explainer/industry/works/healthplan.py)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Your town has {U['n']:,} people. Each expects to spend, on average, about "
-             f"{U['mean']:,.0f} dollars a year on care, but they differ enormously. <bookmark mark='b'/> In a year, the costliest one "
-             f"per cent run up about {100 * U['conc']['top1']:.0f} per cent of all the claims, <bookmark mark='c'/> the costliest five per "
-             f"cent about {100 * U['conc']['top5']:.0f} per cent, <bookmark mark='d'/> and the cheapest half only "
-             f"{100 * U['conc']['bottom50']:.0f} per cent. And each person knows something about which group they are likely to be in.",
+             "<bookmark mark='a'/> Meet the town. It lives in the Works, the model businesses and markets built in code for "
+             f"these films, where every figure comes from simulated people and their claims. Its {U['n']:,} people each expect "
+             f"to spend, on average, about {U['mean']:,.0f} dollars a year on care, but they differ enormously. "
+             "<bookmark mark='b'/> In a year, the costliest one person in a hundred runs up about "
+             f"{100 * U['conc']['top1']:.0f} per cent of all the claims; <bookmark mark='c'/> the costliest one in twenty, "
+             "nearly a third; <bookmark mark='d'/> and the cheapest half of the town, together, about as much as that "
+             "costliest one per cent. And each person knows something about which group they are likely to be in. So, your "
+             "first decision. Do you charge the town's average cost plus your running costs, which pays its way if everyone "
+             "buys? Something lower, to win members? Or something higher, to be safe? Pause, and pick a price.",
              base=[tag, rows.axis], steps=[people, rows[0], rows[1], rows[2]])
 
     def first(self):
@@ -44,11 +49,12 @@ class Run(VoiceoverScene):
         loss = tx(f"a loss of {usd(p0['avg_cost'] - p0['premium'])} on every member", 22, OUT, bold=True).move_to([0, -1.4, 0])
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Start by charging the town's average cost, claims plus {U['admin']:.0f} dollars of administration: "
-             f"{p0['premium']:,.0f} dollars a year. <bookmark mark='b'/> At that price {100 * p0['share']:.0f} per cent of the town "
-             "buys. Who? The people who expect to need it. <bookmark mark='c'/> Their average cost is "
-             f"{p0['avg_cost']:,.0f} dollars, <bookmark mark='d'/> so you lose {p0['avg_cost'] - p0['premium']:,.0f} dollars on every "
-             "member. The healthy stayed away.",
+             "<bookmark mark='a'/> Suppose you chose the fair-looking price: the town's average cost, claims plus "
+             f"{U['admin']:.0f} dollars of administration, {p0['premium']:,.0f} dollars a year. <bookmark mark='b'/> At that "
+             f"price only {100 * p0['share']:.0f} per cent of the town buys. Who? The people who expect to need it. "
+             "<bookmark mark='c'/> Their average cost is well above the town's, <bookmark mark='d'/> so you lose "
+             f"{p0['avg_cost'] - p0['premium']:,.0f} dollars on every member. The healthy stayed away. A lower price only "
+             "loses more. A higher one, as the next years show, chases the same problem upwards.",
              base=[tag], steps=[c[0], c[1], c[2], loss])
 
     def spiral(self):
@@ -67,11 +73,13 @@ class Run(VoiceoverScene):
         m2 = marker(c2.ax, n, share[n], f"{share[n]:.0f}%", PATIENT, side=UP)
         tag = estimate_tag("the Works: each year's premium is last year's average cost of the buyers", size=12)
         beat(self,
-             "<bookmark mark='a'/> So next year you charge what your members cost. <bookmark mark='b'/> The price goes up, the "
-             "healthiest of your members leave, and the ones who stay cost more again. Year after year: "
-             f"{path[0]['premium']:,.0f}, {path[1]['premium']:,.0f}, {path[2]['premium']:,.0f} dollars. <bookmark mark='c'/> Here it "
-             f"settles at about {path[-1]['premium']:,.0f} dollars, with {100 * path[-1]['share']:.0f} per cent of the town insured. "
-             "Economists call this adverse selection; with less to hold the healthy in, the spiral can run all the way down.",
+             "<bookmark mark='a'/> So next year you charge what your members actually cost. <bookmark mark='b'/> The price "
+             "goes up, the healthiest of your members decide the plan is no longer worth it and leave, and the ones who stay "
+             "cost more again. Each year's price is chasing last year's sicker pool. <bookmark mark='c'/> Here the chase "
+             f"settles at about {path[-1]['premium']:,.0f} dollars, with {100 * path[-1]['share']:.0f} per cent of the town "
+             "insured. Economists call this adverse selection: the buyers who stay are, on average, the ones a seller would "
+             "least like to have. With less to hold the healthy in, the spiral can run all the way down, until nobody can buy "
+             "cover at any price.",
              base=[c1.frame, c2.frame, tag], steps=[VGroup(c1.lines["premium"], c1.labels["premium"]),
                                                     VGroup(c2.lines["insured"], c2.labels["insured"]), VGroup(m1, m2)])
 
@@ -89,11 +97,16 @@ class Run(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("After Einav and Finkelstein's picture of adverse selection; the curves are the Works'", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the whole market in one picture. The blue curve is demand: lower the price and more of the "
-             "town buys. <bookmark mark='b'/> The red curve is what those buyers cost on average. It slopes the same way, because "
-             "the first to buy are the sickest. <bookmark mark='c'/> A market where premiums follow costs settles where the curves "
-             "cross: a high price and a small, sick pool, even though most of the town would happily pay what an average person "
-             "costs.",
+             "<bookmark mark='a'/> Here is the whole market in one picture, drawn the way the economists Liran Einav and Amy "
+             "Finkelstein draw it. The blue curve is demand: lower the price and more of the town buys. <bookmark mark='b'/> "
+             "The red curve is what those buyers cost on average. It slopes the same way, because the first to buy are the "
+             "sickest, and each cheaper price brings in someone healthier. <bookmark mark='c'/> A market where premiums "
+             "follow costs settles where the curves cross: a high price and a small, sick pool, even though most of the town "
+             "would happily pay what an average person costs. Nobody behaved badly. Each person made a sensible choice, and "
+             "together their choices emptied the pool. Now your second decision: one way to hold the healthy in. A penalty of "
+             f"a thousand dollars for going without. A subsidy of {U['subsidy']:,.0f} dollars a member, paid by taxpayers. A "
+             "two-thousand-dollar deductible, which cuts the premium. Or a narrow network of cheaper hospitals, which cuts it "
+             "too. Pause, and pick one.",
              base=[ch.frame, src], steps=[VGroup(L["demand: the price at which this share buys"], Lb["demand: the price at which this share buys"]),
                                           VGroup(L["average cost of those who buy"], Lb["average cost of those who buy"]), eq])
 
@@ -110,11 +123,14 @@ class Run(VoiceoverScene):
         hd = tx("Where the market settles: share of the town insured, at what premium", 21, WHITE, bold=True).to_edge(UP, buff=0.4)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> What holds the healthy in? <bookmark mark='b'/> A penalty for going without helps a little. "
-             f"<bookmark mark='c'/> A subsidy of {U['subsidy']:,.0f} dollars a member helps a lot: {100 * Lv['subsidy']['share']:.0f} per "
-             f"cent insured at a premium of {Lv['subsidy']['premium']:,.0f}. <bookmark mark='d'/> Add a narrow network of cheaper "
-             "hospitals and the premium falls further. <bookmark mark='e'/> But a high deductible, <bookmark mark='f'/> or a narrow "
-             "network alone, drives the healthy away: they lose value, and the sick still buy.",
+             "<bookmark mark='a'/> Here is what each choice does. <bookmark mark='b'/> The penalty helps a little: a few more "
+             f"people buy. <bookmark mark='c'/> The subsidy helps a lot: {100 * Lv['subsidy']['share']:.0f} per cent insured, "
+             f"at a premium of {Lv['subsidy']['premium']:,.0f}, because once healthier people find the plan worth buying, the "
+             "pool's average cost falls, and the premium with it. <bookmark mark='d'/> Add a narrow network of cheaper "
+             "hospitals to the subsidy and the premium falls further. <bookmark mark='e'/> But a high deductible on its own, "
+             "<bookmark mark='f'/> or a narrow network alone, makes things worse: the healthy lose something they valued and "
+             "leave, while the sick, who need cover whatever its shape, still buy. The tools that work make the plan a better "
+             "deal for the healthy; the ones that fail make it a worse one.",
              base=[rows.axis, hd, tag], steps=[rows[0], rows[1], rows[2], rows[3], rows[4], rows[5]])
 
     def ends(self):
@@ -130,11 +146,11 @@ class Run(VoiceoverScene):
         src = source("The Works; CMS, Health Insurance Exchanges 2026 Open Enrollment Report (Table 5 and key findings); Centene, Form 10-K for 2025", size=12)
         beat(self,
              "<bookmark mark='a'/> Now take the subsidy away. In the Works, the share insured falls from "
-             f"{100 * U['helped'][-1]['share']:.0f} to {100 * a[-1]['share']:.0f} per cent, and the premium of those who remain rises "
-             f"from {U['helped'][-1]['premium']:,.0f} to {a[-1]['premium']:,.0f} dollars. <bookmark mark='b'/> This is not only a "
-             "model. America's enhanced subsidies for individual plans expired at the end of 2025. The average premium before the tax "
-             f"credit rose from {T['prem25']:.0f} to {T['prem']:.0f} dollars a month, and sign-ups fell from {T['sel25']:.1f} to "
-             f"{T['sel']:.1f} million; insurers warned that the people left would be sicker.",
+             f"{100 * U['helped'][-1]['share']:.0f} to {100 * a[-1]['share']:.0f} per cent, and those who remain pay about "
+             f"{a[-1]['premium']:,.0f} dollars. <bookmark mark='b'/> This is not only a model. America's enhanced subsidies "
+             "for individual plans expired at the end of 2025. The average premium before the tax credit rose from "
+             f"{T['prem25']:.0f} to {T['prem']:.0f} dollars a month, and sign-ups fell by about {T['sel25'] - T['sel']:.1f} "
+             "million; insurers warned that the people left would be sicker. The town's spiral is the market's real worry.",
              base=[src], steps=[c, real])
 
     def lesson(self):
@@ -145,7 +161,7 @@ class Run(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> one premium for everyone attracts the people who need it most. <bookmark mark='b'/> Premiums "
-             "follow the sick, and the healthy leave. <bookmark mark='c'/> Subsidies and penalties hold the healthy in. "
-             "<bookmark mark='d'/> And an insurer's real product, in this series' reading, is the pool it manages to keep.",
+             "<bookmark mark='a'/> One premium for everyone attracts the people who need it most. <bookmark mark='b'/> "
+             "Premiums follow the sick, and the healthy leave. <bookmark mark='c'/> Subsidies and penalties hold the healthy "
+             "in. <bookmark mark='d'/> And what an insurer really sells, in the end, is the pool it manages to keep.",
              base=[head("Run it: price a health plan"), tag], steps=list(g))

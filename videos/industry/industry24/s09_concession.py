@@ -27,13 +27,15 @@ class Concession(VoiceoverScene):
         road = draw.toll_road(3.0).scale(0.7).move_to([-4.6, -1.8, 0])
         src = source("Ferrovial SE, Form 20-F for 2025: income statement by business segment", size=12)
         beat(self,
-             "Ferrovial, a European infrastructure group that reports to America's securities regulator, does both. "
-             "<bookmark mark='a'/> Its construction arm "
+             "Ferrovial, a European infrastructure group that reports to America's securities regulator, does "
+             "both. <bookmark mark='a'/> Its construction arm "
              f"had {cr / 1e3:.2f} billion euros of revenue in 2025 and kept {100 * co / cr:.1f} per cent as operating "
-             f"profit: a builder's margin. <bookmark mark='b'/> Its toll roads had {hr / 1e3:.2f} billion euros of revenue "
-             f"and kept {100 * ho / hr:.0f} per cent. Same company, same engineers. The difference is what each one sells: "
-             "the construction arm sells a road once; the motorway company owns the road and sells every trip on it, "
-             "for decades.",
+             "profit, the profit from the business itself before interest and tax: a builder's margin. "
+             "<bookmark mark='b'/> Its toll roads took in less than a fifth as much, and kept more than half of it. "
+             "Same company, same engineers. The difference is what each one sells: the construction arm sells a road "
+             "once; the motorway company owns the road and sells every trip on it, for decades. The arrangement has a "
+             "name, a concession: a government lets a company build or take over a road, a bridge or an airport, and "
+             "collect what its users pay, for a fixed number of years, before it is handed back.",
              base=[lab, hat, road, src], steps=[rows[0], rows[1]])
 
     def road(self):
@@ -44,10 +46,10 @@ class Concession(VoiceoverScene):
                         (f"{K['stake']}%", "Ferrovial's share of it", PRICE)], y=-1.0, size=38, span=12)
         src = source("Ferrovial SE, Form 20-F for 2025", size=12)
         beat(self,
-             "Its prize is a road in Toronto: the 407 Express Toll Route. <bookmark mark='a'/> In 2025 it took in "
-             f"{rev:,.0f} million Canadian dollars, up eighteen per cent, mostly because tolls were raised in February, "
-             f"<bookmark mark='b'/> and made a net profit of {net:,.0f} million: {100 * net / rev:.0f} cents of every "
-             f"dollar. <bookmark mark='c'/> Ferrovial owns {K['stake']} per cent of it.",
+             "Its prize is a road in Toronto: the 407 Express Toll Route. <bookmark mark='a'/> In 2025 it took in about two billion Canadian dollars, up eighteen per cent, mostly "
+             f"because tolls were raised in February, <bookmark mark='b'/> and kept {100 * net / rev:.0f} cents of every "
+             f"dollar as net profit. <bookmark mark='c'/> Ferrovial owns almost half of it. A road like that is a "
+             "builder's dream: the work is done, and the money keeps coming.",
              base=[road, src], steps=[c[0], c[1], c[2]])
 
     def price(self):
@@ -91,6 +93,8 @@ class Concession(VoiceoverScene):
         beat(self,
              "And the building side? <bookmark mark='a'/> At the end of 2025 Ferrovial's construction arm had "
              f"{K['book']:.1f} billion euros of work signed and not yet done, about two years of its revenue, "
-             f"<bookmark mark='b'/> {K['public']} per cent of it for governments and other public bodies. Building is "
-             "the work; owning is the return.",
+             "<bookmark mark='b'/> five sixths of it for governments and other public bodies. Put the two halves "
+             "together and the design of the group is plain: the construction arm keeps a pipeline of public work, "
+             "thin but steady, and the concessions turn a little of that work into an income that lasts. Building is the work; "
+             "owning is the return.",
              base=[src], steps=[c[0], [c[1], note]])

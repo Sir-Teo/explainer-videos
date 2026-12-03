@@ -33,7 +33,9 @@ class Run(VoiceoverScene):
                 l_.scale_to_fit_width(9.0)
         tag = estimate_tag("the Works: every number is this series' assumption (explainer/industry/works/fund.py)", size=12)
         beat(self,
-             f"Here is your firm. <bookmark mark='a'/> It manages {Fm['aum0']:.0f} billion dollars of other people's savings and "
+             "Your firm is one of the Works: model companies built in code for these films, each run from its own operations, "
+             "so that every number it reports can be traced to a rule you can see. "
+             f"<bookmark mark='a'/> It manages {Fm['aum0']:.0f} billion dollars of other people's savings and "
              f"charges {pct(Fm['fee'])} of it every year: six dollars on each thousand. <bookmark mark='b'/> Its costs are "
              f"portfolio managers, analysts and systems, about {1000 * Fm['fixed']:.0f} million dollars a year however much it "
              f"manages, plus {pct(Fm['variable'])} of the assets for administration and the platforms that sell its funds. "
@@ -60,10 +62,11 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              f"<bookmark mark='a'/> The rival is an index fund. It charged {pct(Fm['rival'])}; this year it halves that to "
-             f"{pct(Fm['rival_cut'])}. <bookmark mark='b'/> You have three choices. Keep your fee, and lose "
-             f"{-100 * U['outs'][10][0.006]['flow_rate']:.1f} per cent of your assets a year to the gap. <bookmark mark='c'/> Trim "
-             f"it to 0.45 per cent, and lose {-100 * U['outs'][10][0.0045]['flow_rate']:.1f} per cent. <bookmark mark='d'/> Or cut "
-             "it to 0.30 per cent, and the outflow stops: the new money just balances the customers who still leave.",
+             f"{pct(Fm['rival_cut'])}. <bookmark mark='b'/> You have three choices, and each has a price in customers. Keep your "
+             f"fee, and lose {-100 * U['outs'][10][0.006]['flow_rate']:.1f} per cent of your assets a year to the gap. "
+             "<bookmark mark='c'/> Trim it to 0.45 per cent, and lose half as many. <bookmark mark='d'/> Or cut it to 0.30 per "
+             "cent, and the outflow stops: the new money just balances the customers who still leave. Your board wants profit, "
+             "and it will judge you over ten years. Which do you choose? Pause here, and pick one before the years run.",
              base=[idx_, old, hd, bars.axis, tag], steps=[VGroup(cross, new)] + list(bars))
 
     def year_one(self):
@@ -84,9 +87,10 @@ class Run(VoiceoverScene):
         beat(self,
              "Start with the first year, on the same hundred billion. <bookmark mark='a'/> At 0.60 per cent you take in 600 "
              "million dollars and keep 250 of it. <bookmark mark='b'/> At 0.45, the revenue falls by a quarter but the costs do "
-             "not move, so the profit falls by three fifths, to 100 million. <bookmark mark='c'/> At 0.30, you lose money. "
-             f"<bookmark mark='d'/> At this size, the lowest fee that covers your costs is {pct(U['lowest'])}: seven times the "
-             "index fund's new price. You cannot match it; the question is only how much to give up.",
+             "not move, so the profit falls by three fifths. <bookmark mark='c'/> At 0.30, you lose money: the cut gives away "
+             "more than the whole profit. <bookmark mark='d'/> At this size the lowest fee that covers your costs is "
+             f"{pct(U['lowest'])}, seven times the index fund's new price. You cannot match the index fund, whatever you choose; "
+             "the only question is how much to give up, and for what.",
              base=[hd, t[0], tag], steps=[t[1], t[2], t[3], note])
 
     def assets(self):
@@ -102,8 +106,9 @@ class Run(VoiceoverScene):
         beat(self,
              "Now let twenty years run. <bookmark mark='a'/> Keep your fee and your assets still grow, slowly, to "
              f"{o[0.006]['aum']:.0f} billion: the market adds more each year than your customers take away. "
-             f"<bookmark mark='b'/> Trim it and you reach {o[0.0045]['aum']:.0f}. <bookmark mark='c'/> Cut it and you have "
-             f"{o[0.003]['aum']:.0f} billion, three times where you started. On size, cutting wins easily.",
+             "<bookmark mark='b'/> Trim it and you end in between. <bookmark mark='c'/> Cut it and you have "
+             f"{o[0.003]['aum']:.0f} billion, three times where you started. If you chose to cut, this is your moment: on size, "
+             "cutting wins easily, and the league tables of fund managers rank by size.",
              base=[ch.frame, tag], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def profits(self):
@@ -119,9 +124,10 @@ class Run(VoiceoverScene):
         beat(self,
              "But you are paid on profit, not size. <bookmark mark='a'/> Keeping the fee earns the most every single year, "
              f"rising to {1000 * o[0.006]['last']:.0f} million in year twenty. <bookmark mark='b'/> Trimming starts far lower and "
-             f"catches up only slowly, to {1000 * o[0.0045]['last']:.0f} million. <bookmark mark='c'/> Cutting loses money at "
-             f"first and earns {1000 * o[0.003]['last']:.0f} million by the end. The fee is charged on the whole stock of savings "
-             "every year; the customers who leave are a few per cent of it a year.",
+             "catches up only slowly. <bookmark mark='c'/> Cutting loses money at first and, even at the end, earns about half "
+             "what keeping does. Why does the shrinking firm earn the most? Because the fee is charged on the whole stock of "
+             "savings every year, while the customers who leave take only a few per cent of it a year. A slow leak from a "
+             "full jar still leaves a full jar for a long time.",
              base=[ch.frame, zero, tag], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def totals(self):
@@ -141,10 +147,10 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works (no discounting: a dollar in year twenty counts as much as one today)", size=12)
         o10, o20 = U["outs"][10], U["outs"][20]
         beat(self,
-             f"<bookmark mark='a'/> Add it up. Over ten years, keeping the fee makes {o10[0.006]['profit']:.1f} billion dollars; "
-             f"trimming {o10[0.0045]['profit']:.1f}; cutting loses money. <bookmark mark='b'/> Over twenty years: "
-             f"{o20[0.006]['profit']:.1f}, {o20[0.0045]['profit']:.1f} and {o20[0.003]['profit']:.1f}. Keeping wins over any "
-             "horizon a board looks at, even though it ends with the smallest firm.",
+             f"<bookmark mark='a'/> Add it up. Over ten years, keeping the fee makes {o10[0.006]['profit']:.1f} billion dollars, "
+             "nearly twice what trimming makes, and cutting loses money. <bookmark mark='b'/> Over twenty years the gap narrows, "
+             "but it does not close. Keeping wins over any horizon a board looks at, even though it ends with the smallest "
+             "firm. If you kept your fee, you chose what most of the industry has chosen.",
              base=[tag], steps=[VGroup(b10, h1), VGroup(b20, h2)])
 
     def crash(self):
@@ -160,10 +166,10 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              "One more test. <bookmark mark='a'/> Let the market fall thirty per cent in the third year. Keeping the fee still "
-             f"makes {C['outs'][0.006]['profit']:.1f} billion over the decade, <bookmark mark='b'/> trimming "
-             f"{C['outs'][0.0045]['profit']:.2f}, <bookmark mark='c'/> and cutting loses {-C['outs'][0.003]['profit']:.2f}. "
-             "<bookmark mark='d'/> A fall in the market cuts every firm's revenue at once while its costs stay put. The lower "
-             "your fee, the closer you already are to that edge.",
+             f"makes {C['outs'][0.006]['profit']:.1f} billion over the decade, <bookmark mark='b'/> trimming less than half as "
+             "much, <bookmark mark='c'/> and cutting loses money. <bookmark mark='d'/> A fall in the market cuts every firm's "
+             "revenue at once, because the fee is a share of the assets, while the analysts and the systems cost what they "
+             "cost. The lower your fee, the closer you already are to that edge.",
              base=[rows.axis, hd, tag], steps=list(rows) + [note])
 
     def investor(self):
@@ -180,10 +186,11 @@ class Run(VoiceoverScene):
         tag = estimate_tag("this series' calculation", size=12)
         beat(self,
              "Now look from the other side of the table. <bookmark mark='a'/> Ten thousand dollars earning six per cent a year "
-             f"for thirty years, with no fee, becomes {inv[0.0]:,.0f} dollars. <bookmark mark='b'/> In the index fund it becomes "
-             f"{inv[Fm['rival_cut']]:,.0f}. <bookmark mark='c'/> In your fund, {inv[Fm['fee']]:,.0f}. <bookmark mark='d'/> Your "
-             f"customer pays {gap:,.0f} dollars for the same market. That is the money your firm keeps by keeping its fee, and "
-             "the reason your customers keep leaving.",
+             f"for thirty years, with no fee at all, becomes about {round(inv[0.0], -3):,.0f} dollars. <bookmark mark='b'/> The "
+             "index fund's fee barely dents it. <bookmark mark='c'/> Yours takes a visible slice. <bookmark mark='d'/> Your "
+             f"customer pays {gap:,.0f} dollars more than the index fund's customer, for exactly the same market: about "
+             f"{100 * gap / inv[Fm['rival_cut']]:.0f} per cent of their savings. That is the money your firm keeps by keeping its "
+             "fee, and the reason your customers keep leaving.",
              base=[rows.axis, hd, tag], steps=list(rows) + [note])
 
     def lesson(self):
@@ -194,10 +201,10 @@ class Run(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So, the lesson of the run. <bookmark mark='a'/> A fund manager's fee is charged on the whole stock of savings, "
+             "What the run teaches. <bookmark mark='a'/> A fund manager's fee is charged on the whole stock of savings, "
              "every year. <bookmark mark='b'/> Its customers leave only a few per cent a year, so keeping the fee pays for a long "
              "time. <bookmark mark='c'/> And an active manager cannot match an index fund anyway: its costs alone are more than "
-             "the index fund's whole fee. <bookmark mark='d'/> So, in this series' reading, the average fee falls less because managers "
-             "cut than because customers move to cheaper funds; the fund industry's own association, in chapter four, puts the "
-             "decline partly down to exactly that.",
+             "the index fund's whole fee. <bookmark mark='d'/> So the industry's average fee falls less because managers cut "
+             "than because customers, slowly, move to cheaper funds; the fund industry's own association, in chapter four, "
+             "puts the decline partly down to exactly that.",
              base=[head("Run it: keep your fee"), tag], steps=list(g))

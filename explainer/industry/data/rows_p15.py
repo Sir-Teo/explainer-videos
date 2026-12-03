@@ -226,3 +226,242 @@ add(
     tsm("tsm.tool_life", 5, "years", "useful life over which TSMC depreciates its machinery and equipment (buildings: "
         "10-20 years)"),
 )
+
+# --- the chapters added in December 2026: the people, packaging and test, the price, the subsidy race; the landscape's
+# other regions.  Checked 2026-12-03.
+C2 = "2026-12-03"
+ASE20F = "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm"
+AMKR = "https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/amkr-20251231.htm"
+MU26 = "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+TXN = "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm"
+CHIPSACT = "https://www.govinfo.gov/content/pkg/PLAW-117publ167/html/PLAW-117publ167.htm"
+PL11921 = "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+EUIP = "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_23_4518/IP_23_4518_EN.pdf"
+ECA = "https://eca.europa.eu/ECAPublications/SR-2025-12/SR-2025-12_EN.pdf"
+NEDO = "https://www.nedo.go.jp/content/800059304.pdf"
+CCB = "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0527/2024052700375.pdf"
+PIB21 = "https://pib.gov.in/PressReleasePage.aspx?PRID=1781723"
+PIB24 = "https://pib.gov.in/PressReleasePage.aspx?PRID=2010132"
+SIAWF = "https://www.semiconductors.org/wp-content/uploads/2023/07/SIA_July2023_ExecSummary.pdf"
+SKH = "https://news.skhynix.com/sk-hynix-announces-fy25-financial-results/"
+SSQ = "https://news.samsung.com/global/samsung-electronics-announces-"
+SMIC = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032601294.pdf"
+TEL = "https://www.tel.com/ir/library/report/pjuomj00000000tf-att/fy26q4tanshin-e.pdf"
+IFX = "https://www.infineon.com/row/public/documents/corporate/investors/annual-reports/2025/2025-annual-report-v01-00-en.pdf"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, parts=P, **kw)
+
+
+def tsm2(key, value, unit, definition, fact="2025", **kw):
+    return r2(key, value, unit, definition, "Taiwan Semiconductor Manufacturing Co., Form 20-F 2025", TSM20F, fact, **kw)
+
+
+def ase(key, value, unit, definition, fact="2025", **kw):
+    return r2(key, value, unit, definition, "ASE Technology Holding Co., Form 20-F 2025", ASE20F, fact, **kw)
+
+
+def amkr(key, value, unit, definition, fact="2025", **kw):
+    return r2(key, value, unit, definition, "Amkor Technology, Form 10-K 2025", AMKR, fact, **kw)
+
+
+def mu(key, value, unit, definition, fact="FY2026 (to 3 September 2026)", **kw):
+    return r2(key, value, unit, definition, "Micron Technology, Form 10-K for fiscal 2026", MU26, fact, **kw)
+
+
+add(
+    # the people (TSMC's Form 20-F, Item 6, 'Employees')
+    *[tsm2(f"tsm.staff.{k}", v, "employees", f"full-time employees at 31 December 2025: {name}")
+      for k, v, name in (("managers", 9582, "managers"), ("prof", 44690, "professionals"),
+                         ("assist", 11368, "assistant engineers and clericals"), ("tech", 24917, "technicians"))],
+    tsm2("tsm.staff.phd", 3.6, "% of employees", "PhDs in the educational makeup at 31 December 2025 (masters 49.8%, "
+         "university bachelors 29.7%, college degrees 7.0%, others 9.9%)"),
+    tsm2("tsm.staff.masters", 49.8, "% of employees", "masters in the educational makeup at 31 December 2025"),
+    *[tsm2(f"tsm.staff.loc.{k}", v, "employees", f"full-time employees at 31 December 2025 at {name}")
+      for k, v, name in (("hsinchu", 33507, "Hsinchu Science Park"), ("south", 24702, "Southern Taiwan Science Park"),
+                         ("central", 8830, "Central Taiwan Science Park"), ("taoyuan", 2413, "Taoyuan City, Taiwan"),
+                         ("miaoli", 3985, "Miaoli County, Taiwan"), ("kaohsiung", 4756, "Kaohsiung Nanzih Technology Industrial Park"),
+                         ("taipei", 14, "Taipei City"), ("china", 4402, "China"), ("namerica", 5290, "North America"),
+                         ("europe", 209, "Europe"), ("japan", 2447, "Japan"), ("korea", 2, "Korea"))],
+    tsm2("tsm.bonus.perf", 103.073, "NT$ billion", "employees' business performance bonus in relation to 2025 profits "
+         "(US$3,286 million); an equal cash profit-sharing bonus of NT$103,073 million is paid in July 2026"),
+    tsm2("tsm.bonus.cash", 103.073, "NT$ billion", "employees' cash profit sharing bonus in relation to 2025 profits"),
+    tsm2("tsm.ecosystem", 1, "quote", "'An important aspect of our business operation is an ecosystem of interconnected "
+         "semiconductor fabs, employees and suppliers ... we are able to temporarily reassign thousands of our engineers and "
+         "other relevant personnel from one manufacturing site to another' (Item 3, risk factors)"),
+    tsm2("tsm.abroad_costs", 1, "quote", "challenges of global expansion: 'higher costs associated with the construction of "
+         "new fabs, establishing supply chains for various materials in different locations, sustaining our current level "
+         "of productivity ... and recruiting and retaining talent'"),
+    tsm2("tsm.wafer_share", 86, "% of net revenue", "wafer sales' share of net revenue in 2025; 'the rest ... was mainly "
+         "derived from packaging and testing services, mask making, design, and royalty income'"),
+    tsm2("tsm.pricing", 1, "quote", "'We establish pricing levels for specific periods of time with our customers, some of "
+         "which are subject to adjustment during the course of that period to take into account market conditions'"),
+    *[tsm2(f"tsm.grants.{y}", v, "NT$ billion", f"government grants received in {y} (TSMC Arizona, ESMC, JASM and TSMC "
+           "Nanjing, from the US, Germany, Japan and China; note 30)", fact=str(y))
+      for y, v in ((2023, 47.5459), (2024, 75.1643), (2025, 76.2588))],
+    tsm2("tsm.capex.twd.2023", 949.8168, "NT$ billion", "payments for acquisition of property, plant and equipment",
+         fact="2023"),
+    tsm2("tsm.capex.twd.2024", 956.0065, "NT$ billion", "payments for acquisition of property, plant and equipment",
+         fact="2024"),
+    tsm2("tsm.capex.twd.2025", 1272.4105, "NT$ billion", "payments for acquisition of property, plant and equipment"),
+    tsm2("tsm.48d", 25, "%", "'TSMC Arizona is also eligible to apply for a 25% investment grant for its qualified "
+         "investments' (note 30)"),
+    # the United States: chipmaking jobs and the shortfall
+    r2("sia.wf.now", 345000, "jobs", "the US semiconductor industry's workforce in 2023 (design and manufacturing), "
+       "projected to reach about 460,000 by 2030 (+114,800)", "SIA and Oxford Economics, 'Chipping Away' (July 2023), "
+       "executive summary", SIAWF, "2023", "tracker"),
+    r2("sia.wf.2030", 460000, "jobs", "projected US semiconductor workforce at the end of the decade", "SIA and Oxford "
+       "Economics, 'Chipping Away' (July 2023)", SIAWF, "2030 projection", "tracker"),
+    r2("sia.wf.gap", 67000, "jobs", "projected new jobs at risk of going unfilled at current degree completion rates (58% "
+       "of new jobs; 39% technicians, 35% four-year engineers and computer scientists, 26% master's or PhD engineers)",
+       "SIA and Oxford Economics, 'Chipping Away' (July 2023)", SIAWF, "2030 projection", "tracker"),
+    # packaging and test
+    ase("ase.rev", 645.3877, "NT$ billion", "operating revenues (US$20,573.4 million)"),
+    ase("ase.rev.usd", 20.5734, "$ billion", "operating revenues in US dollars (the 20-F's convenience translation)"),
+    ase("ase.pkg", 308.3426, "NT$ billion", "packaging revenues (gross margin 22.1%)"),
+    ase("ase.test", 71.9002, "NT$ billion", "testing revenues (gross margin 31.0%)"),
+    ase("ase.ems", 257.1927, "NT$ billion", "EMS (electronic manufacturing services) revenues (gross margin 9.2%)"),
+    ase("ase.gm.pkg", 22.1, "%", "packaging gross margin"),
+    ase("ase.gm.test", 31.0, "%", "testing gross margin"),
+    ase("ase.gm", 17.7, "%", "gross margin, whole group"),
+    ase("ase.labour", 11.3, "% of revenue", "labour's share of operating revenues (raw materials 48.4%, depreciation "
+        "9.6%)"),
+    ase("ase.staff", 105947, "employees", "employees at 31 December 2025 (direct labour 52,173; Taiwan 67,870; China "
+        "19,020)"),
+    ase("ase.staff.direct", 52173, "employees", "direct labour at 31 December 2025"),
+    ase("ase.staff.taiwan", 67870, "employees", "employees in Taiwan at 31 December 2025"),
+    amkr("amkr.rev", 6.707981, "$ billion", "net sales"),
+    amkr("amkr.gm", 14.0, "%", "gross margin (2024: 14.8%; 2023: 14.5%)"),
+    amkr("amkr.staff", 30800, "employees", "employees at 31 December 2025, about 95% in Asia-Pacific, 4% in Europe, 1% in "
+         "the United States, across 12 countries"),
+    amkr("amkr.asia", 95, "% of employees", "share of employees in the Asia-Pacific region"),
+    amkr("amkr.chips", 407, "$ million", "CHIPS Act direct funding awarded by the Commerce Department in December 2024 for "
+         "the Arizona Facility, under construction since the second half of 2025", fact="2024-12"),
+    amkr("amkr.interposer", 1, "quote", "'2.5D technology, which utilizes high density silicon interposers to enable the "
+         "integration of high-performance chips, such as high bandwidth memory and graphics processors, into a single "
+         "package'"),
+    amkr("amkr.prices", 1, "quote", "risk factor: 'the historical downward pressure on the prices of our packaging and "
+         "test services'; 'we typically do not have long-term contracts that permit us to impose price adjustments'"),
+    # the price
+    mu("mu.asp.range", 200, "%", "'Over the past five fiscal years, annual percentage changes in DRAM and NAND average "
+       "selling prices have ranged from an increase of approximately 200% to a decrease of approximately 50%'"),
+    mu("mu.asp.dram", 180, "%", "approximate increase in DRAM average selling prices in fiscal 2026 (bit shipments up in "
+       "the mid-20% range; NAND prices up about 200%)"),
+    mu("mu.gm.2026", 81, "%", "gross margin, fiscal 2026"),
+    mu("mu.gm.2025", 40, "%", "gross margin, fiscal 2025", fact="FY2025"),
+    mu("mu.gm.2024", 22, "%", "gross margin, fiscal 2024", fact="FY2024"),
+    mu("mu.dram.rev", 100.68, "$ billion", "DRAM revenue, fiscal 2026 (2025: $28.58 billion; 2024: $17.60 billion)"),
+    mu("mu.sca", 1, "quote", "strategic customer agreements from the third quarter of fiscal 2026: 'take-or-pay agreements, "
+       "with binding commitments for specific volumes over the multi-year contract terms ... the majority ... having "
+       "pricing that is subject to minimum and maximum bands'"),
+    r2("txn.products", 80000, "products", "'more than 80,000 products'; 'over 100,000 customers'; about half of revenue "
+       "from customers outside the largest 50; more than 80% of 2025 revenue direct, including TI.com",
+       "Texas Instruments, Form 10-K 2025", TXN, "2025"),
+    r2("txn.customers", 100000, "customers", "customers ('over 100,000')", "Texas Instruments, Form 10-K 2025", TXN, "2025"),
+    r2("txn.direct", 80, "% of revenue", "share of 2025 revenue sold direct, including TI.com ('more than 80%')",
+       "Texas Instruments, Form 10-K 2025", TXN, "2025"),
+    r2("txn.gm", 57.0, "%", "gross profit as a percentage of revenue, 2025 (2024: 58.1%)", "Texas Instruments, Form 10-K "
+       "2025", TXN, "2025"),
+    r2("nvda.gm.2025", 75.0, "%", "gross margin, fiscal 2025 (to January 2025)", "NVIDIA Corporation, Form 10-K FY2026",
+       NVDA, "FY2025"),
+    # the subsidy race
+    r2("us.chips.fund", 50, "$ billion", "appropriations to the CHIPS for America Fund, fiscal 2022-2026 ($24bn, $7bn, "
+       "$6.3bn, $6.1bn, $6.6bn; CHIPS Act of 2022, sec. 102)", "CHIPS Act of 2022, Public Law 117-167 (9 August 2022)",
+       CHIPSACT, "2022-08-09", "official"),
+    r2("us.chips.mfg", 39, "$ billion", "of the Fund, for manufacturing incentives (section 9902 of Public Law 116-283): "
+       "$19bn in fiscal 2022 and $5bn a year for 2023-2026", "CHIPS Act of 2022, Public Law 117-167", CHIPSACT,
+       "2022-08-09", "official"),
+    r2("us.48d", 25, "%", "advanced manufacturing investment credit (26 USC 48D) as enacted", "CHIPS Act of 2022, Public "
+       "Law 117-167, sec. 107", CHIPSACT, "2022-08-09", "official"),
+    r2("us.48d.2026", 35, "%", "the credit raised from 25 to 35 percent for property placed in service after 31 December "
+       "2025", "Public Law 119-21 (4 July 2025), sec. 70308", PL11921, "2025-07-04", "official"),
+    r2("eu.chips.target", 20, "% of world market", "the Chips Act's aim 'to double its current global market share to 20% "
+       "in 2030'", "European Commission, press release IP/23/4518 (21 September 2023)", EUIP, "2023-09-21", "official"),
+    r2("eu.chips.budget", 3.3, "€ billion", "EU funds for the Chips for Europe Initiative, 'expected to be matched by funds "
+       "from Member States'", "European Commission, press release IP/23/4518", EUIP, "2023-09-21", "official"),
+    r2("eu.chips.policy", 43, "€ billion", "'a minimum of €43 billion in policy-driven investments matched by a commensurate "
+       "amount of private investment', at least €86 billion in all", "European Court of Auditors, special report 12/2025, "
+       "para. 05", ECA, "2025-04", "official"),
+    r2("eu.chips.forecast", 11.7, "% of world market", "'It is currently predicted that its share will be only 11.7 % by "
+       "2030' (a forecast in a study contracted by the Commission)", "European Court of Auditors, special report 12/2025, "
+       "para. 07 and 91", ECA, "2030 forecast", "official"),
+    r2("jp.nedo.budget", 2170.6, "¥ billion", "budget of the Specified Semiconductor Funding Program, FY2022-FY2030, "
+       "subsidies of up to half under the 5G Promotion Act; certified plans of TSMC and JASM, Kioxia and Micron",
+       "NEDO, 'Specified Semiconductor Funding Program' project sheet", NEDO, "FY2022-2030", "official"),
+    r2("cn.bigfund3", 344, "RMB billion", "registered capital of China Integrated Circuit Industry Investment Fund Phase "
+       "III, 'jointly established by 19 institutions including the Ministry of Finance', paid in within ten years",
+       "China Construction Bank, HKEX announcement of 27 May 2024", CCB, "2024-05", "filing"),
+    r2("in.ism", 76000, "₹ crore", "outlay of India's programme for semiconductors and display manufacturing ('>10 billion "
+       "USD'), with fiscal support of up to 50% of a fab's project cost", "Press Information Bureau, Government of India, 15 "
+       "December 2021", PIB21, "2021-12-15", "official"),
+    r2("in.tata", 91000, "₹ crore", "investment in Tata Electronics' fab with PSMC at Dholera, Gujarat: 50,000 wafer starts "
+       "a month, 28 nm, approved 29 February 2024", "Press Information Bureau, 29 February 2024", PIB24, "2024-02-29",
+       "official"),
+    r2("fx.inr.2025", 87.1468, "₹ per $", "Indian rupees to one US dollar, 2025 annual average (Federal Reserve H.10, "
+       "FRED AEXINUS)", "FRED, AEXINUS", "https://fred.stlouisfed.org/series/AEXINUS", "2025", "official"),
+    r2("smic.capex", 8.4035, "$ billion", "payments for property, plant and equipment, intangible assets and land-use "
+       "rights, 2025 (revenue US$9,326.8 million)", "SMIC, announcement of 2025 annual results (HKEX, 26 March 2026)", SMIC,
+       "2025"),
+    # the landscape's other regions
+    r2("skh.rev", 97.1467, "₩ trillion", "revenue, 2025 (operating profit ₩47.2063 trillion)", "SK hynix, 'SK hynix "
+       "Announces FY25 Financial Results' (28 January 2026)", SKH, "2025"),
+    r2("skh.ni", 42.9479, "₩ trillion", "net profit, 2025", "SK hynix, FY25 results (28 January 2026)", SKH, "2025"),
+    r2("ss.ds.rev", 130.1, "₩ trillion", "Device Solutions (chips) Division revenue, 2025: the sum of its four quarters "
+       "(25.1, 27.9, 33.1 and 44.0)", "Samsung Electronics, quarterly results releases for 2025", SSQ + "fourth-quarter-and-"
+       "fy-2025-results", "2025"),
+    r2("ss.ds.op", 24.9, "₩ trillion", "Device Solutions Division operating profit, 2025: the sum of its four quarters (1.1, "
+       "0.4, 7.0 and 16.4)", "Samsung Electronics, quarterly results releases for 2025", SSQ + "fourth-quarter-and-"
+       "fy-2025-results", "2025"),
+    r2("smic.rev", 9.326799, "$ billion", "revenue, 2025 (2021-2024: $5.443bn, $7.273bn, $6.322bn, $8.030bn)", "SMIC, "
+       "announcement of 2025 annual results (HKEX)", SMIC, "2025"),
+    r2("smic.ni", 0.685131, "$ billion", "profit for the year attributable to owners of the company, 2025", "SMIC, 2025 "
+       "annual results", SMIC, "2025"),
+    *[r2(f"smic.{k}.{y}", v, "$ billion", f"{name}, {y} (five-year summary)", "SMIC, 2025 annual results", SMIC, str(y))
+      for k, name, vals in (("rev", "revenue", (5.443112, 7.273284, 6.321560, 8.029921)),
+                            ("ni", "profit attributable to owners", (1.701803, 1.817942, 0.902526, 0.492748)))
+      for y, v in zip((2021, 2022, 2023, 2024), vals)],
+    r2("tel.rev", 2443.533, "¥ billion", "net sales, year to 31 March 2026", "Tokyo Electron, summary of consolidated "
+       "financial results for the year ended 31 March 2026", TEL, "FY to 2026-03"),
+    r2("tel.ni", 574.454, "¥ billion", "net income attributable to owners of parent, year to 31 March 2026", "Tokyo "
+       "Electron, results for the year ended 31 March 2026", TEL, "FY to 2026-03"),
+    r2("ifx.rev", 14.662, "€ billion", "revenue, fiscal 2025 (to 30 September 2025)", "Infineon Technologies, Annual Report "
+       "2025", IFX, "FY to 2025-09"),
+    r2("ifx.ni", 1.015, "€ billion", "profit for the period, fiscal 2025", "Infineon Technologies, Annual Report 2025", IFX,
+       "FY to 2025-09"),
+)
+add(
+    *[r2(f"sia.wf.gap.{k}", v, "% of unfilled jobs", f"share of the projected 67,000 unfilled jobs that are {name}",
+         "SIA and Oxford Economics, 'Chipping Away' (July 2023), executive summary", SIAWF, "2030 projection", "tracker")
+      for k, v, name in (("tech", 39, "technicians (certificates or two-year degrees)"),
+                         ("eng", 35, "four-year engineers and computer scientists"),
+                         ("adv", 26, "engineers with master's degrees or PhDs"))],
+    r2("sia.wf.gap.share", 58, "% of new jobs", "share of the projected new jobs at risk of going unfilled",
+       "SIA and Oxford Economics, 'Chipping Away' (July 2023)", SIAWF, "2030 projection", "tracker"),
+    tsm2("tsm.staff.loc.namerica.2023", 2668, "employees", "full-time employees in North America at 31 December 2023",
+         fact="2023"),
+    mu("mu.asp.low", -50, "%", "the low end of the five-year range of annual changes in DRAM and NAND average selling "
+       "prices ('a decrease of approximately 50%')"),
+    mu("mu.asp.nand", 200, "%", "approximate increase in NAND average selling prices in fiscal 2026"),
+)
+add(
+    amkr("amkr.adv", 82.8, "% of net sales", "'Advanced Products' (flip chip, memory, wafer-level processing and related test) "
+         "in 2025 net sales of $6,708 million (2023: 77.4%); 'Mainstream Products' (wirebond, power) the rest"),
+    amkr("amkr.capital", 1, "quote", "'Test equipment is generally a more capital-intensive activity than packaging'; "
+         "'the wafers that we receive from our customers are generally consigned to us'"),
+    r2("eca.deadweight", 1, "quote", "'a risk of deadweight, by which public investment does not actually generate "
+       "additional activity and innovation' (para. 92); the strategy 'is very unlikely to be sufficient' to reach the 20% "
+       "target", "European Court of Auditors, special report 12/2025", ECA, "2025-04", "official"),
+    r2("jp.nedo.spent", 831.1, "¥ billion", "actual expenditure of the Specified Semiconductor Funding Program in FY2022-"
+       "FY2025 (¥60.7bn, ¥288.5bn, ¥259.0bn, ¥222.9bn); budgeted for FY2026-2029: ¥1,333.2bn", "NEDO, 'Specified "
+       "Semiconductor Funding Program' project sheet", NEDO, "FY2022-2025", "official"),
+    r2("in.morigaon", 48, "million chips a day", "capacity of Tata Semiconductor Assembly and Test's unit at Morigaon, "
+       "Assam (₹27,000 crore), approved with the Dholera fab and CG Power's unit at Sanand (₹7,600 crore)",
+       "Press Information Bureau, 29 February 2024", PIB24, "2024-02-29", "official"),
+)
+add(
+    r2("eca.commission_share", 10, "% of public funding", "'the majority of these funds consist of the industry's own "
+       "resources or member state budgets, with the Commission being responsible for just a small part (approximately 10 % "
+       "of public funding) of the total'", "European Court of Auditors, special report 12/2025, executive summary",
+       ECA, "2025-04", "official"),
+)

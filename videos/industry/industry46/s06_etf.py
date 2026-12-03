@@ -14,7 +14,6 @@ class Etf(VoiceoverScene):
         self.growth()
         self.flows()
         self.advisers()
-        self.lesson()
 
     def wrapper(self):
         mf = VGroup(RoundedRectangle(width=3.6, height=2.4, corner_radius=0.15, stroke_color=ACTIVE, stroke_width=3, fill_opacity=0),
@@ -117,10 +116,10 @@ class Etf(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("Federal Reserve, Financial Accounts of the United States (Z.1), via FRED", size=12)
         beat(self,
-             f"<bookmark mark='a'/> America's mutual funds held {E['mf'][1995]:.1f} trillion dollars in 1995 and "
-             f"{E['mf'][2025]:.1f} trillion at the end of 2025, by the Federal Reserve's count. <bookmark mark='b'/> ETFs, which "
-             f"barely existed in 1995, held {E['etf'][2010]:.1f} trillion in 2010 and {E['etf'][2025]:.1f} trillion by the end "
-             "of 2025. Since 2020 they have added more than the mutual funds have.",
+             "<bookmark mark='a'/> America's mutual funds grew more than tenfold between 1995 and 2025, to "
+             f"{E['mf'][2025]:.0f} trillion dollars by the Federal Reserve's count. <bookmark mark='b'/> ETFs, which barely "
+             f"existed in 1995, reached {E['etf'][2025]:.0f} trillion. Since 2020 they have added more than the mutual funds "
+             "have: the newer wrapper is taking most of the growth, though the older one still holds more.",
              base=[ch.frame, src], steps=[VGroup(L["mutual funds"], Lb["mutual funds"]), VGroup(L["ETFs"], Lb["ETFs"])])
 
     def flows(self):
@@ -148,21 +147,8 @@ class Etf(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> And the ETF changed who pays the salesman. Many mutual funds pay the advisers and brokers "
              "who sell them, out of the fund's fee. An ETF generally pays them nothing; the investor pays the adviser directly. "
-             "<bookmark mark='b'/> In this series' reading, that is why advisers who charge their clients a fee for advice "
-             "became the ETF's best customers: the fund became the cheap part, and the advice became the product. Which is "
-             "chapter six.",
+             "<bookmark mark='b'/> That goes a long way to explain why advisers who charge their clients a fee for advice "
+             "became the ETF's best customers: the fund became the cheap part, and the advice became the product. A better "
+             "wrapper, then: traded all day, kept honest by the dealers, gentle at tax time, and no longer paying the "
+             "salesman. Which raises the question of who the salesman is, and what he now charges. That is chapter six.",
              base=[src], steps=[q, note])
-
-    def lesson(self):
-        lines = [("an ETF is a fund whose shares trade on an exchange all day", ETF),
-                 ("big dealers create and redeem shares, which keeps the price honest", WEALTH),
-                 ("in America it rarely hands its holders a tax bill", IN),
-                 ("money is moving from mutual funds into ETFs, index and active", INDEX)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> an ETF is a fund whose shares trade on an exchange, all day. <bookmark mark='b'/> Big "
-             "dealers create and redeem its shares, which keeps the price close to the basket's value. <bookmark mark='c'/> In "
-             "America it rarely hands its holders a tax bill. <bookmark mark='d'/> And money is moving from mutual funds into "
-             "ETFs, index and active alike.",
-             base=[head("The ETF: a better wrapper"), tag], steps=list(g))

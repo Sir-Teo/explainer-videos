@@ -80,8 +80,9 @@ class Defence(VoiceoverScene):
         src = source("Forms 10-K of the six companies (net income over revenue, latest fiscal year), via SEC company facts",
                      size=12)
         beat(self,
-             "So what does a defence prime earn? <bookmark mark='a'/> Here are six of America's largest defence "
-             "contractors in their latest year: profit margins between five and ten per cent. <bookmark mark='b'/> Over "
+             "So what does a defence prime earn? A prime is the contractor that answers to the government for a whole "
+             "weapon, and hires everyone else beneath it. <bookmark mark='a'/> Six of America's largest kept between five "
+             "and ten cents of each dollar of sales in their latest year. <bookmark mark='b'/> Over "
              "the decade they stayed in a narrow band, mostly between five and eleven per cent, while Boeing's swung from "
              "plus ten to minus twenty. Their buyer's budget does not follow the business cycle. The price of that "
              "steadiness is a ceiling: a buyer who pays costs plus a fee, and can see those costs, does not let the "

@@ -26,9 +26,9 @@ class Split(VoiceoverScene):
         beat(self,
              "Look at the two kinds of McDonald's revenue. <bookmark mark='a'/> On every dollar a franchisee pays it, "
              f"McDonald's keeps {100 * Sp['fr_margin']:.0f} cents after the cost of the property it rents to them. "
-             f"<bookmark mark='b'/> On every dollar of food it sells in its own restaurants, it keeps {100 * Sp['co_margin']:.0f} "
-             f"cents. Franchised margins were {Sp['frmargin']:.1f} billion dollars in 2025, company-operated "
-             f"{Sp['comargin']:.1f} billion: nine-tenths of all McDonald's restaurant margin came from restaurants it does not run.",
+             f"<bookmark mark='b'/> On every dollar of food it sells in its own restaurants, it keeps {100 * Sp['co_margin']:.0f}. "
+             "Nine-tenths of all McDonald's restaurant profit came from restaurants it does not run, because a franchisee's "
+             "dollar arrives with the food, the crew and the risk already paid for by someone else.",
              base=[rows.axis, hd, note, src], steps=[rows[0], rows[1]])
 
     def ops(self):
@@ -51,7 +51,7 @@ class Split(VoiceoverScene):
              base=[rows.axis, hd, key, src], steps=[VGroup(*rows[:5]), VGroup(*rows[5:])])
 
     def why(self):
-        g = VGroup(tx("Why franchise, in this series' reading", 22, WHITE, bold=True),
+        g = VGroup(tx("Why franchise", 22, WHITE, bold=True),
                    tx("capital: the franchisee pays for the kitchen, so the brand can grow faster", 18, OP),
                    tx("effort: an owner watching the till works harder than a salaried manager", 18, GOOD),
                    tx("local knowledge: hiring, landlords and councils are local problems", 18, MASTER),
@@ -80,8 +80,8 @@ class Split(VoiceoverScene):
              f"buildings, turns each dollar of assets into only {M[chr(77) + 'cDonald' + chr(39) + 's']['turns']:.2f} dollars of "
              "revenue a year; Restaurant Brands and Wendy's are similar. <bookmark mark='b'/> Yum and Wingstop, about one. "
              f"<bookmark mark='c'/> Domino's, {M[chr(68) + 'omino' + chr(39) + 's']['turns']:.1f}, because its revenue includes the "
-             "supplies it sells. In this series' reading, McDonald's high margin is partly a property company's margin, "
-             "earned on a great deal of land.",
+             "supplies it sells. So McDonald's high margin is partly a property company's margin, earned on a great deal of "
+             "land: a landlord's return, not only a cook's.",
              base=[rows.axis, hd, src, tag], steps=[VGroup(*rows[:3]), VGroup(rows[3], rows[4]), rows[5]])
 
     def chipotle(self):

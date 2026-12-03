@@ -25,11 +25,11 @@ class Called(VoiceoverScene):
         verdict = tx(f"scored: losses every year to 2023; ${ni[2024] * 1e3:.0f}m profit in 2024, ${ni[2025] * 1e3:.0f}m in 2025", 18, GOOD, bold=True).to_edge(DOWN, buff=0.7)
         src = source("DoorDash, prospectus (Form 424B4, 2020) and Forms 10-K via SEC company facts", size=12)
         beat(self,
-             "First, a company's own words. <bookmark mark='a'/> When DoorDash listed its shares in December 2020, it told "
-             f"investors it had a history of losses, {C['loss19']:.0f} million dollars in 2019 alone, and might not stay "
-             "profitable even if it got there. <bookmark mark='b'/> Its revenue then grew more than fifteen-fold, "
-             f"<bookmark mark='c'/> but the losses continued until 2023. <bookmark mark='d'/> In 2024 it made "
-             f"{ni[2024] * 1e3:.0f} million and in 2025 {ni[2025] * 1e3:.0f} million. The warning was honest, and the "
+             "First, a forecast a company made about itself. <bookmark mark='a'/> When DoorDash listed its shares in December "
+             f"2020, it told investors it had a history of losses, {C['loss19']:.0f} million dollars in 2019 alone, and might "
+             "never stay profitable even if it got there. <bookmark mark='b'/> Its revenue then grew more than fifteen-fold, "
+             "<bookmark mark='c'/> but the losses went on for three more years. <bookmark mark='d'/> Then the line crossed "
+             f"zero: a small profit in 2024, and {ni[2025] * 1e3:.0f} million dollars in 2025. The warning was honest, and the "
              "doubters were wrong too: delivery did become profitable, but only at enormous scale, on about a cent of every "
              "dollar it carries.",
              base=[src], steps=[q, VGroup(ch.frame, zero, ch.lines["revenue, $bn"], ch.labels["revenue, $bn"]),
@@ -48,12 +48,14 @@ class Called(VoiceoverScene):
         rule = tx(f"scored on McDonald's Form 10-K for 2027: restaurants at year-end; true if {C['target']:,} or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> McDonald's has set itself a target of {C['target']:,} restaurants by the end of "
-             f"2027. We say it will fall short, and give it only {100 * C['prob']:.0f} per cent of making it. "
-             f"<bookmark mark='b'/> It added {rs[2024] - rs[2023]:,} restaurants in 2024 and {rs[2025] - rs[2024]:,} in 2025, "
-             f"and expects about {C['net26']:,} in 2026. That would leave about {C['need27']:,} to add in 2027 alone, more than "
-             "in any of those years. <bookmark mark='c'/> McDonald's annual report for 2027 will settle it, and we will score "
-             "the call when it is published.",
+             "Our own forecast is about a promise McDonald's made to itself. <bookmark mark='a'/> It has set a target of "
+             f"{C['target']:,} restaurants by the end of 2027, which it calls the fastest growth in its history. Fast enough? "
+             "<bookmark mark='b'/> It added fewer than two thousand restaurants in each of the last two years, and expects "
+             f"about {C['net26']:,} in 2026. That would leave about {C['need27']:,} to add in 2027 alone, more than in any year "
+             "so far, and openings abroad wait on licensees' capital and on local economies. We think it "
+             f"falls short, and put the chance that it makes it at {100 * C['prob']:.0f} per cent. <bookmark mark='c'/> The "
+             "restaurant count in McDonald's annual report for 2027 decides it, and the score will be posted when that report "
+             "is out.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

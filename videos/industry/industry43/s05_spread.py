@@ -5,8 +5,8 @@ from videos.industry.industry43.common import *  # noqa: F403
 
 class Spread(VoiceoverScene):
     def construct(self):
-        card(self, 3, "The spread and the deposit franchise", "How does a bank earn money on money?",
-             "Chapter three. The spread: what a bank earns on its loans, less what it pays its depositors.", lit=("dollar", "moat"))
+        card(self, 4, "The spread and the deposit franchise", "How does a bank earn money on money?",
+             "Chapter four. The spread: what a bank earns on its loans, less what it pays its depositors.", lit=("dollar", "moat"))
         self.flows()
         self.nim()
         self.beta()

@@ -26,8 +26,9 @@ class Batteries(VoiceoverScene):
         tag = estimate_tag("DOE's pack costs (Fact of the Week #1354) times a 60 kWh pack: this series' arithmetic", size=12)
         beat(self,
              "<bookmark mark='a'/> A typical electric car carries a battery of about sixty kilowatt-hours. At 2008's cost, in "
-             f"today's money, that pack alone would have cost about {B['bat'][2008] * 60 / 1000:,.0f} thousand dollars. "
-             f"<bookmark mark='b'/> At 2023's, about {B['pack_ev']:,.1f} thousand: a tenth as much.",
+             f"today's money, that pack alone would have cost about {B['bat'][2008] * 60 / 1000:,.0f} thousand dollars, a sum "
+             "that would have put the car beyond almost every buyer. <bookmark mark='b'/> At 2023's cost, about a tenth as much. "
+             "That fall, more than anything, is what made the electric car something ordinary buyers could consider.",
              base=[car, bp, tag], steps=list(c))
 
     def share(self):
@@ -42,10 +43,11 @@ class Batteries(VoiceoverScene):
                      marker(ch.ax, 2025, B["share_us"], f"United States {B['share_us']:.0f}%", US, side=LEFT))
         src = source("IEA, Global EV Outlook 2026, via Our World in Data (electric-car-sales-share), CC BY 4.0", size=12)
         beat(self,
-             "<bookmark mark='a'/> Cheaper packs made the cars sell. Electric cars, battery and plug-in hybrid, were about one "
-             f"new car in forty sold worldwide in 2018 and {B['share_last']:.0f} per cent in {B['ev_year']}. <bookmark mark='b'/> "
-             f"In China, {B['share_cn']:.0f} per cent; in Europe {B['share_eu']:.0f}; in the United States {B['share_us']:.0f}. "
-             f"There were about {B['stock'] / 1e6:.0f} million on the world's roads.",
+             "<bookmark mark='a'/> Cheaper packs made the cars sell. Electric cars, counting plug-in hybrids, were about one "
+             f"new car in forty sold worldwide in 2018, and one in four by {B['ev_year']}. <bookmark mark='b'/> The split by "
+             "country is stark: more than half of new cars in China, more than a quarter in Europe, one in ten in the United "
+             f"States. There were about {B['stock'] / 1e6:.0f} million on the world's roads, and each one is a battery, a set of "
+             "motors and a charging cable that did not exist in the old car's chain.",
              base=[ch.frame, src], steps=[ch.lines["world"], pts])
 
     def lithium(self):
@@ -57,11 +59,11 @@ class Batteries(VoiceoverScene):
                         width=7.6, height=4.0, center=(-1.6, -0.45))
         src = source("SEC company facts (Albemarle's Forms 10-K; SQM's Forms 20-F, to 2024)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Upstream, the miners rode a boom and a bust. Albemarle, a large American lithium producer, "
-             f"took in {B['alb'][2021]:.1f} billion dollars in 2021 and {B['alb'][2023]:.1f} billion in 2023, as lithium prices "
-             f"soared, then {B['alb'][2025]:.1f} billion in 2025. <bookmark mark='b'/> Chile's SQM went from "
-             f"{B['sqm'][2021]:.1f} to {B['sqm'][2022]:.1f} billion and back to {B['sqm'][2024]:.1f}. Albemarle's lithium sales "
-             f"were {get('alb56.es25'):,.0f} million dollars in 2025, and its report says they depend 'strongly' on lithium prices.",
+             "<bookmark mark='a'/> Upstream, the miners rode a boom and a bust. Lithium is the metal the cells cannot do "
+             "without, and when every car maker wanted it at once its price soared. Albemarle, a large American producer, almost "
+             "tripled its revenue between 2021 and 2023, then lost almost half of it by 2025. <bookmark mark='b'/> Chile's SQM, "
+             "one of the world's largest, rode the same wave up and down. Albemarle's own report says its lithium sales depend "
+             "'strongly' on the price of lithium, which no single miner sets: the price is the business.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
     def makers(self):
@@ -71,10 +73,9 @@ class Batteries(VoiceoverScene):
         hd = tx("Tesla's revenue (cars, energy storage, services)", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("SEC company facts (Tesla's Forms 10-K)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The best-known maker of electric cars grew fast and then stopped. Tesla's revenue rose from "
-             f"{B['tsla'][2020]:.0f} billion dollars in 2020 to {B['tsla'][2023]:.0f} billion in 2023, and slipped to "
-             f"{B['tsla'][2025]:.0f} billion in 2025. In this series' reading, the cars now compete on price, like the panels "
-             "before them, and Part 17 showed where the cheapest are made.",
+             "<bookmark mark='a'/> The best-known maker of electric cars grew fast and then stopped. Tesla's revenue tripled "
+             "from 2020 to 2023 and has slipped a little since. Electric cars now compete on price, as the panels did before "
+             "them, and Part 17 showed where the cheapest are made.",
              base=[rows.axis, hd, src], steps=[rows])
 
     def storage(self):
@@ -86,11 +87,12 @@ class Batteries(VoiceoverScene):
         bp = draw.battery(1.2, BATT, 0.8).move_to([0, -1.6, 0])
         src = source("EIA, Electric Power Annual 2025; SEC company facts (Fluence's Forms 10-K)", size=12)
         beat(self,
-             "<bookmark mark='a'/> The same cells now go onto the grid. For a century the grid's storage was water pumped "
-             f"uphill: America has about {cap.get('Hydroelectric Pumped Storage', 0):.0f} gigawatts of it. <bookmark mark='b'/> "
-             "Batteries in shipping containers are the new kind; Fluence, which builds them, took in "
+             "<bookmark mark='a'/> The same cells now go onto the grid. For a century the grid's storage was water: pumped "
+             "uphill into a reservoir when power was cheap, and let down through turbines when it was dear. America has about "
+             f"{cap.get('Hydroelectric Pumped Storage', 0):.0f} gigawatts of it. <bookmark mark='b'/> Batteries in shipping "
+             "containers are the new kind; Fluence, which builds them, took in "
              f"{B['flnc'][max(B['flnc'])]:.1f} billion dollars in its latest year. They hold a few hours of power, enough to "
-             "move the midday sun into the evening.",
+             "move the midday sun into the evening, which is exactly the gap that solar opens.",
              base=[bp, src], steps=list(c))
 
     def lesson_(self):
@@ -99,6 +101,8 @@ class Batteries(VoiceoverScene):
                 ("cheaper packs sold the cars: a quarter of new cars worldwide", WIND),
                 ("lithium boomed and bust with them", "#C9D3E0"),
                 ("and the same cells now store the grid's sunshine for the evening", SOLAR)],
-               "So: <bookmark mark='a'/> a battery pack fell ninety per cent in fifteen years. <bookmark mark='b'/> Cheaper packs "
-               "sold the cars, a quarter of new cars worldwide in 2025. <bookmark mark='c'/> Lithium boomed and bust with them. "
-               "<bookmark mark='d'/> And the same cells now store the grid's midday sunshine for the evening.")
+               "<bookmark mark='a'/> The battery repeated solar's story: a pack fell ninety per cent in fifteen years, "
+               "<bookmark mark='b'/> the cheaper packs sold the cars, <bookmark mark='c'/> the metal behind them boomed and "
+               "bust, <bookmark mark='d'/> and the same cells now carry the grid's midday sunshine into the evening. Which raises "
+               "the question the next chapter asks: how much of a whole power system can run on sun, wind and a few hours of "
+               "storage?")

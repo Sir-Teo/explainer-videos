@@ -49,8 +49,8 @@ class Hook(VoiceoverScene):
              f"year. Up to 2018 it earned between five and ten billion dollars a year. <bookmark mark='b'/> Then two crashes "
              "of its 737 MAX, a worldwide grounding, a pandemic that emptied the skies, a door panel blown out in flight "
              f"and a strike: from 2019 to 2024 Boeing lost {-losses:.0f} billion dollars in all. <bookmark mark='c'/> In 2025 "
-             f"it was back in profit, {ni[2025]:.1f} billion, while its airliner business itself still lost "
-             f"{-H['bca_op'] / 1e3:.1f} billion.",
+             "it was back in profit, while its airliner business itself still lost "
+             f"{-H['bca_op'] / 1e3:.1f} billion. A duopoly, and one of its two members spent six years losing money.",
              base=[axis, head("Boeing's net income, 2014-2025"), src],
              steps=[VGroup(*bars_[:5]), VGroup(*bars_[5:11]), bars_[11]])
 
@@ -68,11 +68,11 @@ class Hook(VoiceoverScene):
         beat(self,
              "And there is a second puzzle, inside the airliner. <bookmark mark='a'/> The engines on it are made by a "
              "handful of companies, the largest of them GE Aerospace. <bookmark mark='b'/> In 2025 GE's commercial engine "
-             f"business sold {E['equipment'] / 1e3:.1f} billion dollars of new engines, <bookmark mark='c'/> and "
-             f"{E['services'] / 1e3:.1f} billion of spare parts and servicing for the engines already flying. "
-             "<bookmark mark='d'/> The money is in the years after the sale. GE's own report counts delivering more new "
-             "engines as a drag on its profit; why a business would sell its product for so little is one of the threads "
-             "of this film.",
+             f"business sold {E['equipment'] / 1e3:.1f} billion dollars of new engines, <bookmark mark='c'/> and about "
+             "three times as much in spare parts and servicing for the engines already flying. <bookmark mark='d'/> The "
+             "money is in the years after the sale. GE's own report counts delivering more new engines as a drag on its "
+             "profit. Why would a business sell its product for so little, and hope to be paid later? That is the second "
+             "thread of this film.",
              base=[src], steps=[eng, [pie[0], labs[0]], [pie[1], labs[1]], note])
 
     def title(self):

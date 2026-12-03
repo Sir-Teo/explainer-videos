@@ -46,7 +46,7 @@ class Driverless(VoiceoverScene):
 
     def maths(self):
         U = R["run"]
-        g = VGroup(tx("What a driverless truck would change, in this series' reading", 21, WHITE, bold=True),
+        g = VGroup(tx("What a driverless truck would change", 21, WHITE, bold=True),
                    tx("the cost a mile falls by whatever the driver's share of it is", 18, SKY),
                    tx("the truck can run nearly all day, so its fixed costs spread over more miles", 18, GOOD),
                    tx("but the trip home is still empty unless someone finds a load: Run it's network still wins", 18, RAIL)
@@ -56,10 +56,12 @@ class Driverless(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "What would it change? In this series' reading, <bookmark mark='a'/> the cost of a mile falls by whatever the "
-             "driver's share of it is. <bookmark mark='b'/> A truck without a driver need not stop for rest, so its tractor "
-             "and trailer are paid for over more miles. <bookmark mark='c'/> But it still has to come home, so the network "
-             "that finds it a load still wins. The likely winners are the companies with the most freight in the most "
-             "places, which is why Aurora's first customers are large carriers and brokers. And until the trucks run in "
-             "thousands, not dozens, the half a million firms of chapter four have nothing to fear from them.",
+             "Go back to the truck in Run it and take the driver out. <bookmark mark='a'/> The cost of a mile falls by "
+             "whatever the driver's share of it was: the wages, the benefits, the hiring. <bookmark mark='b'/> A "
+             "truck without a driver need not stop for the legal rest a driver must take, so its tractor and trailer are "
+             "paid for over more miles a day. <bookmark mark='c'/> But it still has to come home, and an empty mile with "
+             "no driver is still an empty mile, so the network that finds it a load still wins. The likely winners are "
+             "the companies with the most freight in the most places, and Aurora's first customers are indeed large "
+             "carriers and brokers. Until the trucks run in thousands, not dozens, the half a million firms of chapter "
+             "four have little to fear from them.",
              base=[tag], steps=[g[:2], g[2], g[3]])

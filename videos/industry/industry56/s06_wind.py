@@ -27,8 +27,10 @@ class Wind(VoiceoverScene):
         src = source("IRENA and the Energy Institute via Our World in Data (cumulative-installed-wind-energy-capacity-gigawatts)", size=12)
         beat(self,
              f"<bookmark mark='a'/> The world had about {W['wcap'][2000]:.0f} gigawatts of wind turbines in 2000. "
-             f"<bookmark mark='b'/> By 2025, {W['wcap'][2025]:,.0f}. Onshore wind became, with solar, the cheapest new "
-             f"electricity in many places: IRENA puts its average at {W['lcoe_on'][2025] * 1000:.0f} dollars a megawatt-hour in 2025.",
+             "<bookmark mark='b'/> By 2025 it had more than seventy times as much, and the machines themselves grew larger with "
+             "each generation, because a longer blade catches more wind. Onshore wind became, with solar, the cheapest "
+             "new electricity in many places: IRENA puts the average for a new onshore farm at about "
+             f"{W['lcoe_on'][2025] * 1000:.0f} dollars a megawatt-hour in 2025.",
              base=[ch.frame, t, src], steps=[ch.lines["wind capacity"], m])
 
     def gev(self):
@@ -42,10 +44,12 @@ class Wind(VoiceoverScene):
         src = source("GE Vernova Inc., Form 10-K for 2025", size=12)
         beat(self,
              "<bookmark mark='a'/> Yet look at the largest American maker. GE Vernova's wind business took in about nine to "
-             f"ten billion dollars a year from 2023 to 2025. <bookmark mark='b'/> Before interest, tax and depreciation it lost "
-             f"{-W['windeb'][2023]:,.0f} million dollars in 2023 and about {-W['windeb'][2025]:,.0f} million in 2025: "
-             "<bookmark mark='c'/> a margin of minus six to minus ten per cent. In this series' reading, turbines are sold years "
-             "before they are built, at prices fixed before the steel and the interest rate are known.",
+             "ten billion dollars a year from 2023 to 2025. <bookmark mark='b'/> Even before paying interest, tax and the wear "
+             "on its factories, a measure the industry calls EBITDA, it lost money every year: about a billion dollars in 2023, "
+             "and more than half a billion in 2025. <bookmark mark='c'/> For every hundred dollars of turbines sold, six to ten "
+             "dollars lost. The reason is in the contract. Turbines are sold years before they are built, at prices fixed before "
+             "anyone knows what the steel, the shipping and the interest rate will cost, and when all three rose at once the "
+             "maker paid the difference.",
              base=[t[0], src], steps=list(t[1:]))
 
     def offshore(self):
@@ -54,13 +58,21 @@ class Wind(VoiceoverScene):
         c = stat_cards([(mn(W["offshore23"]), "GE Vernova's offshore wind revenue, 2023", OFFSHORE),
                         (mn(W["offshore25"]), "in 2025", COST)], y=0.6, size=44, span=8.0)
         c.shift(RIGHT * 1.6)
-        note = tx("it cites project delays and fewer nacelles produced", 17, GREY_A).move_to([1.6, -1.2, 0])
-        src = source("GE Vernova Inc., Form 10-K for 2025", size=12)
+        L = R["landscape"]
+        note = VGroup(tx("it cites project delays and fewer nacelles produced", 17, GREY_A),
+                      tx(f"Europe: Siemens Gamesa, year to Sep 2025: revenue ${L['sgre_rev']:.1f}bn, "
+                         f"loss before special items ${-L['sgre_pro']:.1f}bn", 17, COST, bold=True)
+                      ).arrange(DOWN, buff=0.22).move_to([1.6, -1.5, 0])
+        for m in note:
+            fit(m, 9.4)
+        src = source("GE Vernova Inc., Form 10-K for 2025; Siemens Energy, Earnings Release Q4 FY2025 (euros at the 2025 H.10 average)", size=12)
         beat(self,
              "<bookmark mark='a'/> Offshore wind, the largest and most expensive turbines, set in the sea, shrank fastest. "
-             f"GE Vernova's offshore revenue was {W['offshore23']:,.0f} million dollars in 2023 <bookmark mark='b'/> and "
-             f"{W['offshore25']:,.0f} million in 2025, as projects were delayed and it built fewer machines. Offshore wind's "
-             "costs, the second chapter showed, stopped falling, just as the money to build it grew dearer.",
+             "GE Vernova's offshore revenue more than halved between 2023 <bookmark mark='b'/> and 2025, as projects were delayed "
+             "and it built fewer machines. Europe's largest turbine maker tells the same story: Siemens Gamesa, the wind arm of "
+             "Germany's Siemens Energy, lost about one and a half billion dollars before special items in its year to September "
+             "2025, on revenue of under twelve billion. Offshore wind's costs, the second chapter showed, stopped falling just as "
+             "the money to build it grew dearer.",
              base=[ot, note, src], steps=list(c))
 
     def grid(self):
@@ -73,14 +85,15 @@ class Wind(VoiceoverScene):
         rows = hbars(items, max_value=7000, x0=0.6, top=1.8, row=0.8, length=5.0, size=16, bar_h=0.45)
         py = draw.pylon(1.4).move_to([-5.6, -2.4, 0])
         hd = tx("The rest of GE Vernova", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
-        src = source("GE Vernova Inc., Form 10-K for 2025", size=12)
+        src = source("GE Vernova Inc., Form 10-K for 2025; Siemens Energy, Earnings Release Q4 FY2025 (Grid Technologies)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Meanwhile the same company's grid business, transformers, switchgear and high-voltage links, "
-             f"grew from {W['grid23']:,.0f} million dollars of revenue in 2023 <bookmark mark='b'/> to {W['grid25']:,.0f} "
-             f"million in 2025. <bookmark mark='c'/> Its gas turbine and power business earned {W['poweb']:,.0f} million "
-             f"<bookmark mark='d'/> and its electrification arm {W['eleceb']:,.0f} million, <bookmark mark='e'/> while wind lost "
-             "money. Every new solar farm, wind farm and data centre needs a connection, and in this series' reading the "
-             "equipment to make one has become the scarce part.",
+             "<bookmark mark='a'/> Meanwhile the same company's grid business, which makes transformers, switchgear and "
+             "high-voltage links, <bookmark mark='b'/> grew its revenue by two-thirds in two years. <bookmark mark='c'/> Its gas "
+             "turbine and power business earned close to three billion dollars before interest, tax and depreciation, "
+             "<bookmark mark='d'/> and its electrification arm well over one billion, <bookmark mark='e'/> while wind lost money. "
+             "Across the Atlantic the pattern repeats: Siemens Energy's grid business grew by more than a fifth in a year, at an "
+             "operating margin of about sixteen per cent, while its wind arm lost. Every new solar farm, wind farm and data centre "
+             "needs a connection to the grid, and the businesses that make the connections are growing fastest of all.",
              base=[rows.axis, hd, py, src], steps=list(rows))
 
     def factors(self):
@@ -95,10 +108,11 @@ class Wind(VoiceoverScene):
         src = source("EIA, Electric Power Annual 2025, Table 4.8.B", size=12)
         beat(self,
              "<bookmark mark='a'/> One more number explains much of the rest. A kilowatt of capacity is not a kilowatt of "
-             f"output. American nuclear plants ran at {100 * cf['nuclear']['cf']:.0f} per cent of their full power over 2025, "
-             f"wind farms at {100 * cf['wind']['cf']:.0f} per cent, solar farms at {100 * cf['solar']['cf']:.0f}: the wind drops "
-             "and the sun sets. So a gigawatt of solar delivers about a quarter of what a gigawatt of nuclear does, and the "
-             "grid must find the rest elsewhere.",
+             "output, and the industry measures the gap with the capacity factor: what a plant actually produced over a year, "
+             "as a share of what it would have produced at full power all year. American nuclear plants ran at "
+             f"{100 * cf['nuclear']['cf']:.0f} per cent over 2025, wind farms at about a third, solar farms at about a quarter: "
+             "the wind drops and the sun sets. So a gigawatt of solar delivers about a quarter of what a gigawatt of nuclear "
+             "does, and the grid must find the rest elsewhere.",
              base=[rows.axis, hd, src], steps=[rows])
 
     def lesson_(self):
@@ -107,7 +121,8 @@ class Wind(VoiceoverScene):
                 ("but its Western makers have lost money, offshore most of all", COST),
                 ("the scarce, profitable equipment is the grid's", GOOD),
                 ("and a kilowatt of wind or sun is far less than a kilowatt of output", SOLAR)],
-               "So: <bookmark mark='a'/> onshore wind is among the cheapest new power. <bookmark mark='b'/> Its largest American "
-               "maker has still lost money on it, offshore most of all. <bookmark mark='c'/> The scarce and profitable equipment "
-               "is the grid's: transformers and connections. <bookmark mark='d'/> And a kilowatt of wind or sun is far less than "
-               "a kilowatt of steady output.")
+               "So, four things about wind. <bookmark mark='a'/> It is among the cheapest new power. <bookmark mark='b'/> Its "
+               "largest Western makers, in America and in Europe, have still lost money making it, offshore most of all. "
+               "<bookmark mark='c'/> The profitable equipment is the grid's: transformers and connections. <bookmark mark='d'/> "
+               "And a kilowatt of wind or sun is far less than a kilowatt of steady output, which is why the intermission's "
+               "gigawatts need reading with care.")

@@ -33,8 +33,9 @@ class Parcels(VoiceoverScene):
              "First, the idea behind every parcel network. <bookmark mark='a'/> Ten cities that each send parcels to all "
              f"the others need {L[10]['direct']} lanes, most of them carrying a few boxes in a half-empty truck. "
              f"<bookmark mark='b'/> Send everything through one hub, and you need {L[10]['hub']}, every one of them full. "
-             f"With forty cities, it is {L[40]['direct']:,} against {L[40]['hub']}. The parcel's journey is longer, but every "
-             "truck and plane in the network is full, which is Run it's lesson again: fill the trip.",
+             "With forty cities the gap is far wider, well over a thousand lanes against fewer than a hundred. The parcel's "
+             "journey is longer, since a box from one town to the next may travel hundreds of miles to the hub and back, "
+             "but every truck and plane in the network is full, which is Run it's lesson again: fill the trip.",
              base=[dots, tag], steps=[VGroup(direct, l1), VGroup(hub, l2)])
 
     def scale(self):
@@ -46,10 +47,12 @@ class Parcels(VoiceoverScene):
         tag = estimate_tag(f"UPS's US domestic parcels alone: about ${P['ups_day_rev'] / 1e6:.0f}m of revenue a working day (this series' arithmetic)", size=12)
         src = source("Forms 10-K of UPS (2025) and FedEx (fiscal 2026)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> UPS delivered about {P['ups_adv'] / 1e6:.1f} million parcels a working day in 2025, "
-             f"<bookmark mark='b'/> at {P['ups_rpp']:.2f} dollars each. <bookmark mark='c'/> FedEx, {P['fdx_adv'] / 1e6:.1f} "
-             f"million a day in its year to May 2026, <bookmark mark='d'/> at {P['fdx_yield']:.2f}. In America alone, UPS's "
-             f"domestic parcels brought in about {P['ups_day_rev'] / 1e6:.0f} million dollars every working day.",
+             "Now the scale. <bookmark mark='a'/> UPS delivered about "
+             f"{P['ups_adv'] / 1e3:.1f} million parcels on an average working day in 2025, <bookmark mark='b'/> and was "
+             "paid about fourteen and a half dollars for each. <bookmark mark='c'/> FedEx delivered somewhat fewer, "
+             "<bookmark mark='d'/> for about two dollars more each. Put another way, UPS's American parcels alone brought "
+             f"in about {P['ups_day_rev'] / 1e6:.0f} million dollars every working day, and almost all of that has to be "
+             "earned again the next day, one doorstep at a time.",
              base=[boxes, tag, src], steps=[c[0], c[1], c[2], c[3]])
 
     def margins(self):
@@ -62,10 +65,12 @@ class Parcels(VoiceoverScene):
         u, f = P["UPS"], P["FedEx"]
         fb = max(f, key=f.get)
         beat(self,
-             f"<bookmark mark='a'/> UPS kept {u[2021]:.0f} cents of operating profit per dollar in the parcel boom of 2021, "
-             f"and {u[2025]:.0f} in 2025. <bookmark mark='b'/> FedEx kept at most {f[fb]:.0f} cents, in {fb}, and "
-             f"{f[2026]:.0f} in its latest year. Between a railway's forty cents and a trucker's three: networks with hubs and buildings, "
-             "but with a driver at every door.",
+             "And what they keep. <bookmark mark='a'/> UPS kept about "
+             f"{u[2021]:.0f} cents of operating profit per dollar in the parcel boom of 2021, and about {u[2025]:.0f} in "
+             f"2025. <bookmark mark='b'/> FedEx has kept less, never more than about {f[fb]:.0f}. That puts the parcel "
+             "networks between a railway's forty cents and a trucker's three, which is just where their costs put them: "
+             "hubs and buildings that others cannot easily copy, like the railway, but a paid driver at every door, like "
+             "the trucker.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["UPS"], ch.labels["UPS"]), VGroup(ch.lines["FedEx"], ch.labels["FedEx"])])
 
     def people(self):
@@ -95,10 +100,12 @@ class Parcels(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         src = source("United Parcel Service, Form 10-K for 2025; FedEx, Form 10-K for fiscal 2026", size=12)
         beat(self,
-             "Then both changed shape. <bookmark mark='a'/> Amazon was UPS's largest customer, "
-             f"{P['amazon']:.1f} per cent of its revenue in 2025, and UPS chose to carry less of it: a planned cut of half by "
-             f"June 2026. <bookmark mark='b'/> It closed {P['buildings']:.0f} buildings in 2025 and cut about "
-             f"{P['positions']:,.0f} operational positions. <bookmark mark='c'/> Volume fell seven per cent and revenue per "
-             "parcel rose six and a half: fewer, better-paying parcels. <bookmark mark='d'/> And on 1 June 2026 FedEx gave "
-             "its shareholders its part-load trucking business, FedEx Freight, as a separate company.",
+             "Then both changed shape. <bookmark mark='a'/> Amazon was UPS's largest customer, about a tenth of its "
+             "revenue, and UPS chose to carry less of it, planning to halve that volume by the middle of 2026. Why turn "
+             "away your biggest customer? Run it suggests the answer: what matters is not how much freight you carry, but "
+             "whether what it pays covers what it costs to carry. <bookmark mark='b'/> UPS closed "
+             f"{P['buildings']:.0f} buildings in 2025 and cut about {P['positions']:,.0f} operational positions. "
+             "<bookmark mark='c'/> Its volume fell, and its revenue per parcel rose: fewer, better-paying parcels. "
+             "<bookmark mark='d'/> And in June 2026 FedEx handed its shareholders its part-load trucking business, FedEx "
+             "Freight, as a separate company, keeping a fifth of the shares.",
              base=[src], steps=[g[:2], g[2], g[3], g[4]])

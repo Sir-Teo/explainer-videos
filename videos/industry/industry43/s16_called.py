@@ -5,8 +5,8 @@ from videos.industry.industry43.common import *  # noqa: F403
 
 class Called(VoiceoverScene):
     def construct(self):
-        card(self, 10, "Called it?", "What did the failed bank say rising rates would do to it, and what do we say about next year?",
-             "Chapter ten. Called it? What Silicon Valley Bank told its investors rising rates would do to its income; and our "
+        card(self, 14, "Called it?", "What did the failed bank say rising rates would do to it, and what do we say about next year?",
+             "Chapter fourteen. Called it? What Silicon Valley Bank told its investors rising rates would do to its income; and our "
              "call on the whole industry's profit.", lit=("change",))
         self.theirs()
         self.verdict()

@@ -27,10 +27,11 @@ class Intermission(VoiceoverScene):
         hd = tx("Intermission: what America is building", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("Census Bureau, value of construction put in place (annual averages of SAAR), via FRED", size=12)
         beat(self,
-             "An intermission, and three pictures of what America builds. <bookmark mark='a'/> First, homes against "
-             f"everything else. Spending on homes peaked in {pk} and fell to {S['residential'][lo]:.0f} billion dollars "
-             f"by {lo}, in the housing crash that Part 25 is about. <bookmark mark='b'/> Everything else held up far "
-             f"better, and by 2025 reached {S['nonresidential'][2025]:,.0f} billion.",
+             "An intermission, and three pictures of what America builds, with no argument to follow: just look. "
+             f"<bookmark mark='a'/> First, homes against everything else. Spending on homes peaked in {pk} and then more "
+             "than halved, in the housing crash that Part 25 is about. <bookmark mark='b'/> Everything else, offices, "
+             "roads, factories, power, dipped far less, and has climbed in almost every year since. Homes swing; the "
+             "rest grinds on.",
              base=[hd, ch.frame, src], steps=[[ch.lines["homes"], ch.labels["homes"], m],
                                               [ch.lines["everything else"], ch.labels["everything else"]]])
 
@@ -44,9 +45,9 @@ class Intermission(VoiceoverScene):
         src = source("Census Bureau, value of construction put in place by type, via FRED", size=12)
         beat(self,
              "Second, by kind of building. <bookmark mark='a'/> The standout is factories: spending on new manufacturing "
-             f"plants went from {f[2021]:.0f} billion dollars in 2021 to {f[2024]:.0f} billion in 2024, almost three "
-             f"times as much, before easing to {f[2025]:.0f} in 2025. <bookmark mark='b'/> Power, highways, "
-             "offices and shops each grew more steadily.",
+             f"plants almost tripled in three years, to {f[2024]:.0f} billion dollars in 2024, before easing in 2025. "
+             "A line that had barely moved for six years does not jump like that by itself; chapter eight looks at who "
+             "is doing that work. <bookmark mark='b'/> Power, highways, offices and shops each grew more steadily.",
              base=[ch.frame, src], steps=[[ch.lines["factories"], ch.labels["factories"]],
                                           [ch.lines[NAME[k]] for k in COL if k != "manufacturing"] +
                                           [ch.labels[NAME[k]] for k in COL if k != "manufacturing"]])
@@ -65,7 +66,7 @@ class Intermission(VoiceoverScene):
         beat(self,
              "Third, construction's own line, close up. <bookmark mark='a'/> Output per worker has wandered up and down "
              "with the building cycle, and the trend is down: "
-             f"its lowest point here is {lo}, at {j[lo]:.2f} times its 1970 level, and 2025 is at "
-             f"{P['per']['construction'][2025]:.2f}. Every recession and recovery has moved the line, and none has "
-             "turned it around.",
+             f"by 2025 it stood at about {P['per']['construction'][2025]:.2f} of its 1970 level, close to its lowest. "
+             "Every recession and recovery has moved the line, and none has turned it around. Hold that line in mind "
+             "through the next chapter, where the projects are the biggest of all.",
              base=[ch.frame, one, src], steps=[[ch.lines["construction"], m]])

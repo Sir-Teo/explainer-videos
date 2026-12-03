@@ -34,8 +34,8 @@ class Sport(VoiceoverScene):
              f"Take a dollar of NIKE's sales in the year to May 2026. <bookmark mark='a'/> About {100 * D['make']:.0f} cents "
              "paid for the product: mostly what NIKE paid for the goods, landed, plus its warehouses and the costs of "
              "designing them. <bookmark mark='b'/> "
-             f"About {100 * D['demand']:.0f} cents went on what NIKE calls demand creation: advertising, and the contracts "
-             f"with athletes and teams. <bookmark mark='c'/> About {100 * D['other']:.0f} cents ran its own shops, its "
+             "About a dime went on what NIKE calls demand creation: advertising, and the contracts "
+             "with athletes and teams. <bookmark mark='c'/> About a quarter ran its own shops, its "
              f"websites, its offices and its people. <bookmark mark='d'/> And {100 * D['net']:.0f} cents was left as profit. "
              "It was a poor year by NIKE's standards, but the shape is the business: the factory gets a little over half, "
              "and the rest is the brand and the selling.",
@@ -52,9 +52,9 @@ class Sport(VoiceoverScene):
         src = source("NIKE, Inc., Forms 10-K via SEC company facts", size=12)
         beat(self,
              "NIKE's sales grew for most of a decade. <bookmark mark='a'/> They peaked at "
-             f"{B['nke_rev'][pk]:.1f} billion dollars in the year to May {pk}, <bookmark mark='b'/> and fell to "
-             f"{B['nke_rev'][2025]:.1f} billion the next year, and {B['nke_rev'][2026]:.1f} the year after. In this series' "
-             "reading, part of the fall was a choice that went wrong, and NIKE's own figures show the choice.",
+             f"{B['nke_rev'][pk]:.1f} billion dollars in the year to May {pk}, <bookmark mark='b'/> then fell by about a "
+             "tenth, and stayed there. Part of the fall, we think, was a choice that went wrong, and NIKE's own figures "
+             "show the choice.",
              base=[ch.frame, src], steps=[[ch.lines["NIKE"], m1], m2])
 
     def channels(self):
@@ -70,14 +70,15 @@ class Sport(VoiceoverScene):
         w24, d24 = C[2024]
         w26, d26 = C[2026]
         beat(self,
-             "For years NIKE pushed to sell more through its own shops and apps, and less through other people's shops. "
-             f"<bookmark mark='a'/> In fiscal 2024 it sold {w24 / 1e3:.1f} billion dollars through other shops and "
-             f"{d24 / 1e3:.1f} billion directly. <bookmark mark='b'/> In fiscal 2025 both fell. <bookmark mark='c'/> In "
-             f"fiscal 2026 the direct business fell again, to {d26 / 1e3:.1f} billion, and the wholesale business grew back "
-             f"to {w26 / 1e3:.1f}. <bookmark mark='d'/> NIKE's 2026 report describes 'reinvesting in wholesale "
-             "distribution'. Our reading: selling direct keeps the margin a retailer would take, but it also leaves the "
-             "brand carrying all of the stock and all of the guessing, and away from the shops where many of its "
-             "customers still bought their shoes.",
+             "For years NIKE pushed to sell more through its own shops and apps, which it calls direct, and less through "
+             "other people's shops, which the trade calls wholesale. <bookmark mark='a'/> In fiscal 2024 it sold "
+             f"{w24 / 1e3:.1f} billion dollars through other shops and {d24 / 1e3:.1f} billion directly. "
+             "<bookmark mark='b'/> In fiscal 2025 both fell. <bookmark mark='c'/> In fiscal 2026 the direct business fell "
+             "again, while the wholesale business grew back. <bookmark mark='d'/> NIKE's 2026 report describes "
+             "'reinvesting in wholesale distribution'. Why turn back? Selling direct keeps the margin a retailer would "
+             "take, but it also leaves the brand carrying all of the stock and all of the guessing, and away from the "
+             "shops where many of its customers still bought their shoes. A sports shop that stocks NIKE also stocks its "
+             "rivals, and a brand that pulls back from those shelves leaves more room on them for the rest.",
              base=[rows.axis, lab, src], steps=[rows[:2], rows[2:4], rows[4:], q])
 
     def challengers(self):
@@ -95,10 +96,10 @@ class Sport(VoiceoverScene):
         src = source("Forms 10-K and 20-F via SEC company facts; each fiscal year placed at the year it ends in (On reports "
                      "in Swiss francs, by calendar year; its latest is 2025)", size=12)
         beat(self,
-             "Meanwhile, smaller brands grew around it. <bookmark mark='a'/> NIKE's sales in its latest year were about "
-             f"{nke[2026]:.1f} times those of the year ending in 2019. <bookmark mark='b'/> Lululemon's were "
-             f"{lulu[2026]:.1f} times; Deckers, owner of HOKA and UGG, {deck[2026]:.1f} times; and On, the Swiss running "
-             f"brand, {on[2025]:.0f} times by 2025, from a small start. Lululemon's report says it does not own or operate "
+             "Meanwhile, smaller brands grew around it. <bookmark mark='a'/> NIKE's sales in its latest year were only "
+             "about a fifth above those of the year ending in 2019. <bookmark mark='b'/> Lululemon's more than tripled; "
+             "Deckers, owner of HOKA and UGG, nearly tripled; and On, the Swiss running brand, grew more than tenfold "
+             "by 2025, from a small start. Lululemon's report says it does not own or operate "
              "any factories at all. The contract factory that made NIKE a giant works for its challengers too.",
              base=[ch.frame, src], steps=[[ch.lines["NIKE"], ch.labels["NIKE"]],
                                           [ch.lines[k] for k in ("Lululemon", "Deckers (HOKA, UGG)", "On")] +

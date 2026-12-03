@@ -63,12 +63,14 @@ class Called(VoiceoverScene):
         rule = tx("scored on the Authority's own reports at the end of 2033", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> We say California's high-speed trains will not carry fare-paying passengers "
-             f"between Merced and Bakersfield before the first of January {C['call_year']}: at least a year behind the "
-             f"plan's first full year of service. We give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the "
-             "reference class, a project that has slipped before, and the track, the electrification and the trains all "
-             f"still to come: a contract of up to {get('hsr26.track'):.1f} billion dollars for the track and power was only "
-             f"put out to bid in November 2025. Against: {get('hsr26.cvs.done'):.0f} of the {get('hsr26.cvs'):.0f} miles "
-             "of the Central Valley's guideway are built and ready for rail. <bookmark mark='c'/> The Authority's "
-             "own reports will settle it, and the call stays in the log either way.",
+             "Our turn, with a number attached. <bookmark mark='a'/> California's high-speed trains will not carry "
+             f"fare-paying passengers between Merced and Bakersfield before the first of January {C['call_year']}: at "
+             "least a year behind the plan's own first full year of service. The chance we put on that is "
+             f"{100 * C['prob']:.0f} per cent, which means that on calls like this one we expect to be wrong about three "
+             "times in ten. <bookmark mark='b'/> Why so confident? The reference class, a project that has slipped "
+             "before, and the track, the electrification and the trains all still to come: a contract of up to "
+             f"{get('hsr26.track'):.1f} billion dollars for the track and power was only put out to bid in November 2025. "
+             "Why not more confident? Two thirds of the Central Valley's guideway, the structure the track "
+             "will be laid on, is built and ready for rail. <bookmark mark='c'/> The Authority's own reports will show who "
+             "was right, and the call stays in the log either way.",
              base=[tag], steps=[claim, why, rule])

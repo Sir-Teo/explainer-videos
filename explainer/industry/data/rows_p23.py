@@ -290,3 +290,57 @@ add(
       "https://www.ilo.org/resource/statement/employment-injury-insurance-bangladesh-bridging-social-security-cases",
       "2013-04-24", kind="official"),
 )
+
+# The landscape beyond America and Europe (added 2026-12-03): Japan, China and India from the companies' own reports,
+# converted to US dollars at 2025's annual average rate (Federal Reserve H.10 via FRED; fiscal years not ending in
+# December are converted at the same 2025 rate).
+C2 = "2026-12-03"
+FR26 = "https://www.fastretailing.com/eng/ir/financial/summary.html"
+ANTA25 = "https://manager.wisdomir.com/files/394/2026/0409/20260409170152_39658497_en.pdf"
+SZ25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033000295.pdf"
+TITAN26 = ("https://www.titancompany.in/sites/default/files/2026-05/"
+           "Q4FY26%20-%20Financial%20results%20Uploaded.pdf")
+
+
+def fx(key, value, unit, series, what):
+    return Row(key, value, unit, f"{what}, 2025 annual average (Federal Reserve H.10)", f"FRED series {series}",
+               f"https://fred.stlouisfed.org/series/{series}", "2025", C2, "official", parts=P)
+
+
+add(
+    fx("p23.fx.jpy", 149.5686, "JPY per USD", "AEXJPUS", "Japanese yen to one US dollar"),
+    fx("p23.fx.cny", 7.1875, "CNY per USD", "AEXCHUS", "Chinese yuan to one US dollar"),
+    fx("p23.fx.inr", 87.1468, "INR per USD", "AEXINUS", "Indian rupees to one US dollar"),
+    Row("fr.rev", 3963.3, "JPY billion", "Fast Retailing (UNIQLO, GU, Theory) consolidated revenue, FY2026 ('FY2026 revenue: "
+        "3.9633 trillion yen (+16.6% year on year)')", "Fast Retailing Co., Ltd., Results Summary for FY2026, announced "
+        "8 October 2026", FR26, "FY2026 (to 2026-08-31)", C2, parts=P),
+    Row("fr.net", 542.5, "JPY billion", "profit attributable to owners of the parent, FY2026 ('542.5 billion yen (+25.3%)')",
+        "Fast Retailing Co., Ltd., Results Summary for FY2026, announced 8 October 2026", FR26, "FY2026 (to 2026-08-31)",
+        C2, parts=P),
+    Row("anta.rev", 80219, "RMB million", "ANTA Sports Products (ANTA, FILA, DESCENTE, KOLON SPORT) revenue, 2025",
+        "ANTA Sports Products Limited, Annual Report 2025, financial highlights (PDF p. 12)", ANTA25, "2025", C2, parts=P),
+    Row("anta.net", 13588, "RMB million", "profit attributable to equity shareholders, 2025 (2024: RMB 15,596 million, "
+        "which included one-off gains)", "ANTA Sports Products Limited, Annual Report 2025, financial highlights (PDF p. 12)",
+        ANTA25, "2025", C2, parts=P),
+    Row("sz.rev", 30993.7, "RMB million", "Shenzhou International (knitwear contract manufacturer) revenue, 2025 "
+        "('approximately RMB30,993,732,000, representing an increase of approximately 8.1%')", "Shenzhou International "
+        "Group Holdings Limited, preliminary announcement of the annual results for 2025, highlights (p. 1)", SZ25, "2025",
+        C2, parts=P),
+    Row("sz.net", 5825.3, "RMB million", "profit attributable to owners of the parent, 2025 (approximately RMB5,825,262,000)",
+        "Shenzhou International Group Holdings Limited, preliminary announcement of the annual results for 2025", SZ25,
+        "2025", C2, parts=P),
+    Row("sz.gm", 26.3, "percent", "gross profit margin, 2025 ('approximately 26.3% ... a decrease of 1.8 percentage points')",
+        "Shenzhou International Group Holdings Limited, preliminary announcement of the annual results for 2025, highlights",
+        SZ25, "2025", C2, parts=P),
+    Row("sz.top3", 74.4, "percent", "share of revenue from the three customers that each bought 10% or more (Customers A, B "
+        "and C: RMB 9,080, 7,532 and 6,434 million of 30,994 million); this series' arithmetic from the note on major "
+        "customers", "Shenzhou International Group Holdings Limited, preliminary announcement of the annual results for "
+        "2025, information about major customers", SZ25, "2025", C2, parts=P),
+    Row("titan.rev", 87584, "INR crore", "Titan Company (Tanishq, Titan watches) consolidated revenue from operations, FY2026: "
+        "sale of products and services 76,797 plus other operating revenues 10,787 (jewellery 79,660 of segment revenue)",
+        "Titan Company Limited, audited consolidated financial results for the year ended 31 March 2026", TITAN26,
+        "FY2026 (to 2026-03-31)", C2, parts=P),
+    Row("titan.net", 5073, "INR crore", "consolidated profit for the year attributable to owners, FY2026",
+        "Titan Company Limited, audited consolidated financial results for the year ended 31 March 2026", TITAN26,
+        "FY2026 (to 2026-03-31)", C2, parts=P),
+)

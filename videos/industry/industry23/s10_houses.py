@@ -25,10 +25,9 @@ class Houses(VoiceoverScene):
         src = source("Kering, full-year results 2023 and 2025; Hermès International, full-year results 2023 to 2025", size=12)
         beat(self,
              "Two houses, four years. <bookmark mark='a'/> In 2022 Hermès's revenue was "
-             f"{H[2022][0] / 1e3:.1f} billion euros, and it has grown every year since, to {H[2025][0] / 1e3:.1f}. "
+             f"{H[2022][0] / 1e3:.1f} billion euros, and it has grown every year since. "
              f"<bookmark mark='b'/> In 2022 Gucci, the largest brand of the French group Kering, was not far behind, at "
-             f"{G[2022][0] / 1e3:.1f} billion. Then it fell: {G[2023][0] / 1e3:.1f} billion in 2023, {G[2024][0] / 1e3:.1f} "
-             f"in 2024, {G[2025][0] / 1e3:.1f} in 2025. In three years Gucci lost more than two fifths of its sales, "
+             f"{G[2022][0] / 1e3:.1f} billion. Then it fell, and fell again, every year. In three years Gucci lost more than two fifths of its sales, "
              "in the same market in which Hermès grew by more than a third.",
              base=[ch.frame, src], steps=[[ch.lines["Hermès"], ch.labels["Hermès"]], [ch.lines["Gucci"], ch.labels["Gucci"]]])
 
@@ -40,9 +39,9 @@ class Houses(VoiceoverScene):
         src = source("Kering, full-year results 2023 and 2025", size=12)
         beat(self,
              f"And the profit fell faster than the sales. <bookmark mark='a'/> Gucci earned {G[2022][1] / 1e3:.1f} billion "
-             f"euros of operating profit in 2022, <bookmark mark='b'/> {G[2023][1] / 1e3:.1f} in 2023, "
-             f"<bookmark mark='c'/> {G[2024][1] / 1e3:.1f} in 2024 <bookmark mark='d'/> and {G[2025][1] / 1e3:.2f} in 2025: "
-             f"a margin of {R['fickle']['gucci_margin']} per cent, down from more than a third. A luxury house's costs are "
+             "euros of operating profit in 2022, <bookmark mark='b'/> a little less in 2023, "
+             "<bookmark mark='c'/> half as much in 2024, <bookmark mark='d'/> and under one billion in 2025: "
+             f"a margin of {R['fickle']['gucci_margin']:.0f} per cent, down from more than a third. A luxury house's costs are "
              "mostly its shops, its staff, its shows and its advertising, and they do not shrink as fast as its sales.",
              base=[lab, src], steps=[bars_[0], bars_[1], bars_[2], bars_[3]])
 
@@ -56,7 +55,7 @@ class Houses(VoiceoverScene):
         src = source("Kering, 2025 full-year results", size=12)
         beat(self,
              "Why does a fall hurt a luxury house so much? <bookmark mark='a'/> Partly because it sells mostly in its own "
-             f"shops: {F['gucci_retail']:.0f} per cent of Gucci's 2025 revenue. <bookmark mark='b'/> Our reading: a house "
+             f"shops: {F['gucci_retail']:.0f} per cent of Gucci's 2025 revenue. <bookmark mark='b'/> A house "
              "that owns its shops controls its prices and its image, but it also pays the rent, the staff and the stock "
              "whether the shop is busy or not, and a sale would cheapen the very thing it sells. The rule that protects "
              "luxury on the way up is the one that hurts on the way down.",
@@ -73,10 +72,9 @@ class Houses(VoiceoverScene):
         c24, c26 = F["coach"][2024], F["coach"][2026]
         beat(self,
              "It happens lower down too, between brands sold side by side in the same malls. <bookmark mark='a'/> Coach's "
-             f"sales rose from {c24 / 1e3:.1f} billion dollars in fiscal 2024 to {c26 / 1e3:.1f} billion in fiscal 2026, up "
-             f"{100 * (c26 / c24 - 1):.0f} per cent, with its owner saying it was aiming at young shoppers just entering the "
-             f"market. Over the same two years Kate Spade fell from {F['kate'][0] / 1e3:.2f} billion to "
-             f"{F['kate'][1] / 1e3:.2f}, and Michael Kors from {F['mk'][0] / 1e3:.1f} to {F['mk'][1] / 1e3:.1f}. Coach and "
+             f"sales rose by {100 * (c26 / c24 - 1):.0f} per cent in two years, to {c26 / 1e3:.1f} billion dollars in fiscal "
+             "2026, with its owner saying it was aiming at young shoppers just entering the market. Over the same two "
+             "years Kate Spade and Michael Kors each lost about a fifth of their sales. Coach and "
              "Kate Spade are even made in the same countries, mainly Vietnam, Cambodia and the Philippines. Same kind of "
              "bag, same kind of shop; different fortunes.",
              base=[lab, src], steps=[db])

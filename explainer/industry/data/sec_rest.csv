@@ -1,5 +1,5 @@
 # source: https://data.sec.gov/api/xbrl/companyfacts/ (Forms 10-K, 20-F and 40-F; billions of the reporting currency; tags in order of preference: revenue: Revenue/Revenues/RevenueFromContractWithCustomerExcludingAssessedTax/SalesRevenueNet/SalesRevenueGoodsNet/RevenueFromContractsWithCustomers/RevenueFromContractWithCustomerIncludingAssessedTax; cost: CostOfSales/CostOfRevenue/CostOfGoodsAndServicesSold/CostOfGoodsSold/CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization; operating_income: ProfitLossFromOperatingActivities/OperatingIncomeLoss; profit: ProfitLossAttributableToOwnersOfParent/ProfitLoss/NetIncomeLoss/ProfitLoss; rnd: ResearchAndDevelopmentExpense/ResearchAndDevelopmentExpense/ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost; capex: PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities/PaymentsToAcquirePropertyPlantAndEquipment/PaymentsToAcquireProductiveAssets; inventory: Inventories/InventoryNet; assets: Assets/Assets; marketing: SellingAndMarketingExpense/MarketingExpense/MarketingAndAdvertisingExpense/AdvertisingExpense/SellingExpense; ocf: NetCashProvidedByUsedInOperatingActivities/CashFlowsFromUsedInOperatingActivities)
-# retrieved: 2026-11-28
+# retrieved: 2026-12-03
 ticker,year_end,currency,revenue,cost,operating_income,profit,rnd,capex,inventory,assets,marketing,ocf
 MCD,2009-12-31,USD,22.7447,,6.841,4.551,,1.9521,0.1062,30.2249,,5.751
 MCD,2010-12-31,USD,24.0746,,7.4731,4.9463,,2.1355,0.1099,31.9752,,6.3416
@@ -402,3 +402,11 @@ DASH,2022-12-31,USD,6.583,3.588,-1.124,-1.365,0.829,0.176,,9.789,1.682,0.367
 DASH,2023-12-31,USD,8.635,4.589,-0.579,-0.558,1.003,0.123,,10.839,1.876,1.673
 DASH,2024-12-31,USD,10.722,5.542,-0.038,0.123,1.168,0.104,,12.845,2.037,2.132
 DASH,2025-12-31,USD,13.717,6.738,0.723,0.935,1.431,0.257,,19.659,2.476,2.431
+LKNCY,2018-12-31,CNY,0.840695,,-1.598006,-1.619152,,1.005659,0.150015,3.485076,0.746018,-1.310694
+LKNCY,2019-12-31,CNY,3.024934,,-3.212115,-3.160507,,1.570989,0.385544,9.762261,0.812592,-2.16697
+LKNCY,2020-12-31,CNY,4.033418,,-2.587268,-5.60299,,0.822333,0.275568,9.322399,0.462112,-2.376832
+LKNCY,2021-12-31,CNY,7.965323,,-0.539054,0.578653,,0.173217,0.59334,12.31249,0.336855,0.123447
+LKNCY,2022-12-31,CNY,13.292982,,1.156179,0.488246,,0.781676,1.206467,10.480397,0.570122,0.019818
+LKNCY,2023-12-31,CNY,24.903166,,3.020423,2.844037,,2.75022,2.204,18.291978,1.286523,2.900425
+LKNCY,2024-12-31,CNY,34.474814,,3.570069,2.955709,,2.301791,2.500205,23.125926,1.920305,4.229272
+LKNCY,2025-12-31,CNY,49.288095,,5.072935,3.600382,,2.623694,2.966506,30.301584,2.595705,6.091062

@@ -52,9 +52,9 @@ class Intermission(VoiceoverScene):
         lab = tx("Inditex's sales, each quarter of the year to January 2026", 16, GREY_A).to_edge(UP, buff=0.75)
         src = source("Inditex, FY2025 results, Annex I", size=12)
         beat(self,
-             "Third, the calendar. <bookmark mark='a'/> Inditex's sales from February to April were "
-             f"{H['q'][1][0] / 1e3:.1f} billion euros; from May to July, {H['q'][2][0] / 1e3:.1f}; from August to October, "
-             f"{H['q'][3][0] / 1e3:.1f}. <bookmark mark='b'/> And from November to January, with Christmas and the winter "
-             f"sales, {H['q'][4][0] / 1e3:.1f}. The biggest quarter by sales is the one with the lowest margin, which is what "
-             "the opening of this film would lead you to expect.",
+             "Third, the calendar. <bookmark mark='a'/> Inditex's sales rise from spring to summer, "
+             "and hold up through the autumn. <bookmark mark='b'/> And from November to January, with Christmas and the winter "
+             f"sales, they are the highest of all, {H['q'][4][0] / 1e3:.1f} billion euros. The biggest quarter by sales "
+             "is the one with the lowest margin, which is what the opening of this film would lead you to expect: the "
+             "busiest weeks of the year are also the weeks when the season's mistakes are sold off.",
              base=[lab, src], steps=[[VGroup(*bars_[:3]), VGroup(*months[:3])], [bars_[3], months[3]]])

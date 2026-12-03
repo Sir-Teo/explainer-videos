@@ -11,7 +11,8 @@ class Germany(VoiceoverScene):
         self.output()
         self.montan()
         self.law1976()
-        self.why()
+        self.thyssen()
+        self.changes()
         self.exports()
         self.jobs()
         self.lesson_()
@@ -26,10 +27,11 @@ class Germany(VoiceoverScene):
         m = marker(ch.ax, pk, S[pk], f"{pk}: {S[pk]:.1f}", DE, side=UP)
         src = source("World Steel Association, Steel Statistical Yearbooks and World Steel in Figures", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Germany is the European Union's largest steelmaker. It made {S[1992]:.0f} million tonnes in 1992, "
-             f"<bookmark mark='b'/> {S[pk]:.0f} million at its peak in {pk}, and {S[2025]:.0f} million in 2025: a slow "
-             "decline, with no collapse and no boom.",
-             base=[ch.frame, src], steps=[ch.lines["Germany"], m])
+             "<bookmark mark='a'/> Germany is the European Union's largest steelmaker, and its line looks nothing like "
+             f"China's or India's. It made about {S[1992]:.0f} million tonnes in 1992, <bookmark mark='b'/> a little more "
+             f"at its peak in {pk}, and about {S[2025]:.0f} million in 2025: a long, slow decline, with no collapse and no "
+             "boom. Why so slow? The answer is in who sits on a German steel company's board.",
+            base=[ch.frame, src], steps=[ch.lines["Germany"], m])
 
     def montan(self):
         seats = VGroup()
@@ -59,19 +61,40 @@ class Germany(VoiceoverScene):
              "for union representatives.",
              base=[src], steps=list(c))
 
-    def why(self):
-        lines = [("closing a plant is negotiated on the board, not announced to it", LIVE),
-                 ("layoffs are slower; short-time work spreads the cuts", OLD),
-                 ("investment plans have to carry the workers' side", NEW),
-                 ("Run it: Germany's rules cut fewer jobs in the slump than America's", DE)]
+    def thyssen(self):
+        G = R["germany"]
+        lo, hi = G["tk_ship"]
+        c = stat_cards([(f"{G['tk_jobs']:,.0f}", "jobs to be cut or outsourced at thyssenkrupp Steel", DEAD),
+                        (f"{lo:.1f}-{hi:.0f}m", "tonnes a year it will still ship", DE),
+                        ("1 Dec 2025", "the plan signed with the IG Metall union, to run to 2030", LIVE)],
+                       y=0.6, size=34, span=12.4)
+        src = source("thyssenkrupp Steel Europe, press release of 1 December 2025", size=12)
+        beat(self,
+             "<bookmark mark='a'/> How do we know the boards matter? Watch a German steelmaker shrink. In November 2024 "
+             "thyssenkrupp Steel, the country's largest, said it would cut or outsource about eleven thousand jobs, "
+             "<bookmark mark='b'/> and keep only enough capacity to ship about nine million tonnes a year. "
+             "<bookmark mark='c'/> It then took a year to agree with the union how: a 'reconciliation of interests', a "
+             "social plan, and a collective agreement running to 2030, signed on the first of December 2025. The "
+             "company's head of personnel was blunt that there would be 'a lot of lay-offs'. But, he said, 'without "
+             "compulsory redundancies': the jobs go by outsourcing and by people who agree to leave, not by dismissal.",
+             base=[src], steps=list(c))
+
+    def changes(self):
+        lines = [("a closure is negotiated on the board, not announced to it", LIVE),
+                 ("outsourcing and voluntary departures first; dismissals last, or never", OLD),
+                 ("the firm carries more of the slump; the workers less", NEW),
+                 (f"in Run it: {R['run']['res']['Germany']['slump_job_cut']:.0f}% of jobs cut in the slump, "
+                  f"America {R['run']['res']['America']['slump_job_cut']:.0f}%", DE)]
         lines_beat(self,
-                   "<bookmark mark='a'/> What it changes, in this series' reading. Closing a plant is negotiated on the "
-                   "board rather than announced to it. <bookmark mark='b'/> Layoffs come more slowly, and hours are cut before "
-                   "jobs. <bookmark mark='c'/> Investment plans need the workers' side to carry them. <bookmark mark='d'/> In "
-                   "Run it's terms, Germany's rules cut "
-                   f"{R['run']['res']['Germany']['slump_job_cut']:.0f} per cent of jobs in the slump against America's "
-                   f"{R['run']['res']['America']['slump_job_cut']:.0f}.",
-                   lines, "this series' reading; the Works")
+                   "<bookmark mark='a'/> That is what co-determination changes. A closure is negotiated with the people who "
+                   "will lose their jobs, sitting on the same board as the owners. <bookmark mark='b'/> Outsourcing "
+                   "and people who agree to leave come first, dismissals last, or never. <bookmark mark='c'/> So the company "
+                   "carries more of the slump, paying for workers it would rather not keep, and the workers carry less. "
+                   "<bookmark mark='d'/> Run it found the same: Germany's rules cut about "
+                   f"{R['run']['res']['Germany']['slump_job_cut']:.0f} per cent of the jobs in the slump, against "
+                   f"{R['run']['res']['America']['slump_job_cut']:.0f} under America's. The cut still comes. It comes "
+                   "slowly, and by agreement.",
+                   lines, "a summary of the two laws and thyssenkrupp's agreement; the Works")
 
     def exports(self):
         F = R["finance"]
@@ -80,11 +103,11 @@ class Germany(VoiceoverScene):
                         (f"{F['us']['exports'][1]:.0f}%", "America's exports, for comparison", US)], y=0.6, size=38, span=12.0)
         src = source("World Bank, World Development Indicators", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Germany sells abroad: {F['germany']['exports'][1]:.0f} per cent of its output is "
-             f"exported, <bookmark mark='b'/> and manufacturing makes {F['germany']['manuf'][1]:.1f} per cent of it. "
-             f"<bookmark mark='c'/> America exports {F['us']['exports'][1]:.0f} per cent. In this series' reading, German "
-             "steel goes into cars, machines and trucks sold all over the world, so it rises and falls with the world's "
-             "orders.",
+             "<bookmark mark='a'/> The customers explain the rest. German steel is sold to companies that sell to the "
+             f"world: Germany exports "
+             f"{F['germany']['exports'][1]:.0f} per cent of its output, <bookmark mark='b'/> and manufacturing makes a far "
+             f"larger share of it than in America. <bookmark mark='c'/> America exports about a tenth. So German steel rises "
+             "and falls with the world's orders for cars, machines and lorries, not with building at home.",
              base=[src], steps=list(c))
 
     def jobs(self):
@@ -93,9 +116,9 @@ class Germany(VoiceoverScene):
                         (f"{F['germany']['jobs'][1]:.0f}%", f"in {F['germany']['jobs'][0]}", DE)], y=0.6, size=40, span=8.0)
         src = source("World Bank, World Development Indicators (modelled ILO estimates)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Industry's share of German jobs fell from {F['germany']['jobs91']:.0f} per cent in 1991 "
-             f"<bookmark mark='b'/> to {F['germany']['jobs'][1]:.0f} per cent. In this series' reading, co-determination "
-             "slowed the decline of steelmaking; it did not stop it.",
+             "<bookmark mark='a'/> And the slow decline shows in the jobs. In 1991 more than a third of German workers were "
+             f"in industry; <bookmark mark='b'/> now about a quarter are. The boards slowed the decline of steelmaking. They "
+             "did not stop it.",
              base=[src], steps=list(c))
 
     def lesson_(self):
@@ -104,8 +127,9 @@ class Germany(VoiceoverScene):
                [("since 1951, coal and steel boards have as many workers as owners", LIVE),
                 ("since 1976, so do the boards of all large companies, nearly", OLD),
                 ("slower layoffs; a slow decline rather than a collapse", DE),
-                (f"steel: {S[1992]:.0f}m tonnes in 1992, {S[2025]:.0f}m in 2025", NEW)],
-               "So: <bookmark mark='a'/> since 1951 Germany's coal and steel companies have had as many workers as owners on "
-               "their boards; <bookmark mark='b'/> since 1976, nearly so for all large companies. <bookmark mark='c'/> The "
-               "result, in this series' reading, is slower layoffs and a slow decline rather than a collapse. "
-               f"<bookmark mark='d'/> German steel: {S[1992]:.0f} million tonnes in 1992, {S[2025]:.0f} million in 2025.")
+                ("thyssenkrupp Steel, 2025: a deep cut, agreed with the union", NEW)],
+               "<bookmark mark='a'/> Germany gave its workers as many seats as the owners on the boards of its coal and "
+               "steel companies in 1951, <bookmark mark='b'/> and equal numbers on the boards of all its large companies in "
+               "1976. "
+               "<bookmark mark='c'/> The result is a decline that is negotiated: slower layoffs, and a slow fall in output "
+               "rather than a collapse. <bookmark mark='d'/> When thyssenkrupp Steel had to shrink, it shrank by agreement.")

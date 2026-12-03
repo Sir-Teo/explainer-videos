@@ -5,8 +5,8 @@ from videos.industry.industry15.common import *  # noqa: F403
 
 class Split(VoiceoverScene):
     def construct(self):
-        card(self, 6, "Fabless and foundry", "Why did most chip companies stop making their own chips?",
-             "Chapter six. Fabless and foundry.", lit=("moat", "dollar"))
+        card(self, 7, "Fabless and foundry", "Why did most chip companies stop making their own chips?",
+             "Chapter seven. Fabless and foundry.", lit=("moat", "dollar"))
         self.diagram()
         self.customers()
         self.nvidia()

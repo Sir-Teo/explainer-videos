@@ -5,8 +5,8 @@ from videos.industry.industry15.common import *  # noqa: F403
 
 class Tools(VoiceoverScene):
     def construct(self):
-        card(self, 7, "The tools", "Who sells the shovels in this gold rush?",
-             "Chapter seven. The tools.", lit=("moat", "make"))
+        card(self, 8, "The tools", "Who sells the shovels in this gold rush?",
+             "Chapter eight. The tools.", lit=("moat", "make"))
         self.asml()
         self.others()
         self.upstream()

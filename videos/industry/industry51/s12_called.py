@@ -6,8 +6,8 @@ from videos.industry.industry51.common import *  # noqa: F403
 class Called(VoiceoverScene):
     def construct(self):
         card(self, 10, "Called it?", "In 2010 Medicare's actuaries forecast who would be insured in 2019. How close were they?",
-             "Chapter ten. Called it? A month after the Affordable Care Act became law, the government's health actuaries forecast "
-             "who would be insured in 2019. We score them, then make our own call.", lit=("change",))
+             "Chapter ten. Called it? A month after the Affordable Care Act became law, the government's health actuaries "
+             "forecast who would be insured in 2019. We score them, then make a forecast of our own.", lit=("change",))
         self.forecast()
         self.score()
         self.verdict()
@@ -47,12 +47,12 @@ class Called(VoiceoverScene):
         t = table(rows, col_x=[-4.6, 0.2, 3.4], top=1.8, row_h=0.72, size=19, colors=cols)
         src = source("CMS Office of the Actuary (2010); CMS, National Health Expenditure Accounts, Table 22 (Medicaid includes CHIP)", size=12)
         beat(self,
-             "<bookmark mark='a'/> CMS's own national accounts now give the answer. <bookmark mark='b'/> Medicare: "
-             f"{p['medicare']} million forecast, {a['medicare']} million actual. <bookmark mark='c'/> Medicaid and children's cover: "
-             f"{p['medicaid']} against {a['medicaid']:.1f}, close, even though the Supreme Court later let states refuse the expansion. "
-             f"<bookmark mark='d'/> Employer coverage: {p['esi']} forecast, {a['esi']} actual; employers did not drop it. "
-             f"<bookmark mark='e'/> The Exchanges: {p['marketplace']} million forecast, {a['marketplace']} million actual, under a third. "
-             f"<bookmark mark='f'/> And the uninsured: {p['unins']} million forecast, {a['unins']} million actual.",
+             "<bookmark mark='a'/> CMS's own national accounts now give the answer. <bookmark mark='b'/> Medicare: forecast "
+             "and actual almost the same. <bookmark mark='c'/> Medicaid and children's cover: close, even though the Supreme "
+             "Court later let states refuse the expansion. <bookmark mark='d'/> Employer coverage: higher than forecast; "
+             f"employers did not drop it. <bookmark mark='e'/> The Exchanges: {p['marketplace']} million forecast, "
+             f"{a['marketplace']} million actual, under a third. <bookmark mark='f'/> And the uninsured: {p['unins']} million "
+             f"forecast, {a['unins']} million actual.",
              base=[t[0], src], steps=list(t[1:]) + [VGroup()])
 
     def verdict(self):
@@ -87,13 +87,13 @@ class Called(VoiceoverScene):
         rule = tx("scored on CMS's National Health Expenditure Accounts for 2026 (expected December 2027): the uninsured", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py; Molina's 10-K on the 2025 law", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say the number of uninsured Americans in 2026, as CMS's accounts first report it, "
-             f"will be {C['call']:.0f} million or more, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it "
-             f"rose from {u[2023]:.1f} to {u[2024]:.1f} million in 2024, and in 2026 the enhanced subsidies expired and Marketplace "
-             f"sign-ups fell. Against: Medicaid's post-pandemic recheck had already cut its rolls in 2024, its new work requirements "
-             f"begin only from {C['work']}, and "
-             "many people kept a plan at a higher price. <bookmark mark='c'/> The accounts for 2026, due at the end of 2027, will "
-             "settle it.",
+             "Our own forecast, written down so it can be checked. <bookmark mark='a'/> The number of uninsured Americans in "
+             f"2026, as CMS's accounts first report it, will be {C['call']:.0f} million or more. We put the chance at "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the count rose from {u[2023]:.1f} to {u[2024]:.1f} "
+             "million in 2024, and in 2026 the enhanced subsidies expired and Marketplace sign-ups fell. Against: Medicaid's "
+             f"post-pandemic recheck had already cut its rolls by 2024, its new work requirements begin only from {C['work']}, "
+             "and many people kept a plan at a higher price. <bookmark mark='c'/> The first accounts for 2026 are due at the "
+             "end of 2027, and we will score the call then, whichever way it falls.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):
@@ -108,8 +108,8 @@ class Called(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("CMS, National Health Expenditure Accounts, Table 22; CMS Office of the Actuary (2010); this series' call", size=12)
         beat(self,
-             "<bookmark mark='a'/> The path so far. <bookmark mark='b'/> The 2010 forecast for 2019 sits below what happened. "
-             "<bookmark mark='c'/> Our call is the dashed line.",
+             "<bookmark mark='a'/> Here is the count since the 1980s. <bookmark mark='b'/> The actuaries' point for 2019 sits "
+             "well below where the line actually went. <bookmark mark='c'/> The dashed line is where we think it goes next.",
              base=[ch.frame, src], steps=[VGroup(L["uninsured"], Lb["uninsured"]), f19, VGroup(tgt, tl)])
 
     def watch(self):

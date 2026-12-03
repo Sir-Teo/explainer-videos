@@ -32,11 +32,11 @@ class Two(VoiceoverScene):
                   "in 2024", 15, GREY_A).next_to(key, UP, buff=0.15)
         src = source("Airbus SE, Annual Reports 2025; The Boeing Company, Form 10-K 2025", size=12)
         beat(self,
-             "First, the size of the two. <bookmark mark='a'/> In 2025 Airbus delivered "
-             f"{T['ab']} airliners, {100 * T['share_ab']:.0f} per cent of the two makers' total. <bookmark mark='b'/> Boeing "
-             f"delivered {T['ba']}. <bookmark mark='c'/> Boeing is climbing back: it delivered {T['ba_hist'][2023]} in "
-             f"2023 and only {T['ba_hist'][2024]} in 2024, the year of the door plug and the strike, while Airbus delivered "
-             f"{T['ab_hist'][2024]}.",
+             "First, how the two divide the market. <bookmark mark='a'/> Today the larger of the two is Airbus, the "
+             f"European one, with {100 * T['share_ab']:.0f} per cent of the pair's deliveries in 2025. <bookmark mark='b'/> Boeing built the rest. <bookmark mark='c'/> And Boeing "
+             "is climbing back from a deep hole. In 2024, the year of the door plug and the strike, it delivered fewer than "
+             "half as many airliners as Airbus. A duopoly does not mean two equals: it means two survivors, and either can "
+             "stumble.",
              base=[key, src], steps=[[a, la], [b, lb], hist])
 
     def waits(self):
@@ -50,11 +50,12 @@ class Two(VoiceoverScene):
         src = source("Airbus SE, Annual Report 2025 (backlog); The Boeing Company, Form 10-K 2025 (undelivered units under "
                      "firm orders)", size=12)
         beat(self,
-             "Now the queue. Divide each maker's unfilled orders by what it delivered in a year. <bookmark mark='a'/> "
-             f"Airbus had {T['ab_backlog']:,} aircraft on order at the end of 2025: {T['ab_years']:.0f} years of work at "
-             f"2025's pace. <bookmark mark='b'/> Boeing had {T['ba_backlog']:,}: about {T['ba_years']:.0f} years. "
-             f"<bookmark mark='c'/> For a 787 the wait is nearly {T['y787']:.0f} years, <bookmark mark='d'/> and for a 737 "
-             f"about {T['y737']:.0f}. In most industries a decade's queue invites a competitor. Here it has not.",
+             "Now the queue. Divide each maker's unfilled orders by what it delivers in a year, and you get how long a "
+             "new customer would wait. <bookmark mark='a'/> Airbus's orders would keep its factories busy for "
+             f"{T['ab_years']:.0f} years at 2025's pace. <bookmark mark='b'/> Boeing's for about as long. "
+             f"<bookmark mark='c'/> An airline ordering a 787 today waits nearly {T['y787']:.0f} years, "
+             "<bookmark mark='d'/> and for a 737 a little less. Imagine a car dealer telling you your car would come in "
+             "ten years' time. In most industries a queue like that invites a competitor. Here it has not.",
              base=[rows.axis, note, src], steps=[rows[0], rows[1], rows[2], rows[3]])
 
     def entrant(self):
@@ -75,15 +76,15 @@ class Two(VoiceoverScene):
         first = tx(f"the newcomer's first: ${P['first']:.0f}m", 15, BAD, bold=True).next_to(inc, DOWN, buff=0.2)
         tag = estimate_tag("the Works' programme, its price varied; illustrative", size=12)
         beat(self,
-             "Why not? Go back to the learning curve. <bookmark mark='a'/> In our model, a maker that has built "
-             f"{T['inc_n']:,} of a type, as Boeing had built of the 737, makes each new one for about "
-             f"{T['inc_cost']:.0f} million dollars. A newcomer's first costs {P['first']:.0f} million. "
-             f"<bookmark mark='b'/> If airlines go on paying {P['price']:.0f} million, the newcomer's programme is worth "
-             f"{e[110]:.0f} billion. <bookmark mark='c'/> But the incumbents can cut their price far below that and still "
-             "make money. At eighty million a jet, the newcomer's programme loses "
+             "Why not? Go back to the learning curve. <bookmark mark='a'/> In the Works, a maker that has built thousands "
+             "of a type, as Boeing has of the 737, makes each new one for about "
+             f"{T['inc_cost']:.0f} million dollars. A newcomer starts at the top of the curve, where its first costs four "
+             f"times the price. <bookmark mark='b'/> If airlines go on paying {P['price']:.0f} million, the newcomer's "
+             "programme is still worth something. <bookmark mark='c'/> But the incumbents can cut their price far below "
+             "that and still make money. At eighty million a jet, the newcomer's programme loses "
              f"{-e[80]:.0f} billion. <bookmark mark='d'/> Its value falls with every dollar off the price, and it needs about "
              f"{be} million just to break even. The incumbents' past output is the moat: a newcomer has to pay for the "
-             "learning they already paid for.",
+             "learning they already paid for, and the incumbents can make it pay twice by cutting prices while it learns.",
              base=[ch.frame, zero, tag], steps=[[inc, first], m110, m80, ch.lines["entrant"]])
 
     def others(self):

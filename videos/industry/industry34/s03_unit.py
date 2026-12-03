@@ -30,14 +30,12 @@ class Unit(VoiceoverScene):
         src = source("McDonald's and Chipotle, Forms 10-K for 2025; Darden, Form 10-K for fiscal 2026", size=12)
         mc = Un["McDonald's company stores"]
         beat(self,
-             "<bookmark mark='a'/> At the restaurants McDonald's runs itself, food and paper took "
-             f"{100 * mc['food']:.0f} cents of each dollar in 2025, the crew {100 * mc['labour']:.0f}, rent and everything else "
-             f"{100 * mc['occupancy']:.0f}, leaving {100 * mc['margin']:.0f} cents. <bookmark mark='b'/> Chipotle, which runs its "
-             f"restaurants itself, kept {100 * Un['Chipotle']['margin']:.0f} cents: its labour is lighter, its food much the same. "
-             f"<bookmark mark='c'/> Darden, which runs Olive Garden and other sit-down chains, kept about "
-             f"{100 * Un['Darden']['margin']:.0f} cents before marketing, depreciation and its head office, with labour the biggest "
-             "cost of all. Food and labour together, which the trade calls prime cost, take between fifty-five and sixty-two "
-             "cents in all three.",
+             "<bookmark mark='a'/> At the restaurants McDonald's runs itself, food and paper took nearly a third of each "
+             "dollar in 2025, the crew nearly another third, and rent and everything else most of the rest, leaving about "
+             f"{100 * mc['margin']:.0f} cents. <bookmark mark='b'/> Chipotle, which also runs its own restaurants, kept about a "
+             "quarter: its food costs much the same, but its labour takes less of each dollar. <bookmark mark='c'/> Darden, "
+             "which runs Olive Garden and other sit-down chains, kept about a fifth before marketing, depreciation and its "
+             "head office, with labour the biggest cost of all.",
              base=[key, src], steps=[rows[0], rows[1], rows[2]])
 
     def prime(self):
@@ -49,10 +47,11 @@ class Unit(VoiceoverScene):
         burgers = VGroup(*[draw.burger(0.7) for _ in range(5)]).arrange(RIGHT, buff=0.4).move_to([0, -2.1, 0])
         src = source("McDonald's, Chipotle and Darden, Forms 10-K", size=12)
         beat(self,
-             "<bookmark mark='a'/> Prime cost at McDonald's company restaurants: "
-             f"{items[0][1]:.0f} cents. <bookmark mark='b'/> At Chipotle, {items[1][1]:.0f}. <bookmark mark='c'/> At Darden, "
-             f"{items[2][1]:.0f}. Every restaurant manager watches this number weekly: a few points of waste in the kitchen or "
-             "an hour too many on the rota, and the margin is gone.",
+             "Add food and labour together and you have what the trade calls prime cost: the two costs a manager can change "
+             f"this week. <bookmark mark='a'/> At McDonald's own restaurants it took {items[0][1]:.0f} cents of each dollar, "
+             "<bookmark mark='b'/> at Chipotle a little less, <bookmark mark='c'/> at Darden a little more. Everything else, "
+             "the rent, the equipment, the head office, is fixed for years at a time. So every restaurant manager watches "
+             "prime cost weekly: a few points of waste in the kitchen or an hour too many on the rota, and the margin is gone.",
              base=[rows.axis, hd, burgers, src], steps=[rows[0], rows[1], rows[2]])
 
     def auv(self):
@@ -64,10 +63,10 @@ class Unit(VoiceoverScene):
         src = source("McDonald's (franchised sales over franchised restaurants), Chipotle and Wingstop, Forms 10-K for 2025", size=12)
         beat(self,
              "And how much does one restaurant sell? <bookmark mark='a'/> A franchised McDonald's in America, about "
-             f"{X['auv'] / 1e6:.1f} million dollars a year. <bookmark mark='b'/> A Chipotle, {X['cmg_ars']:.1f} million, down a "
-             f"little in 2025. <bookmark mark='c'/> A Wingstop, {X['wing_auv']:.1f} million. "
-             "The fixed costs of a restaurant, the manager, the rent, the equipment, are much the same whatever it "
-             "sells, so a brand that can push more sales through each one wins twice.",
+             f"{X['auv'] / 1e6:.1f} million dollars a year. <bookmark mark='b'/> A Chipotle, about three-quarters of that, down "
+             "a little in 2025. <bookmark mark='c'/> A Wingstop, about half. The fixed costs of a restaurant, the manager, the "
+             "rent, the equipment, are much the same whatever it sells, so a brand that can push more sales through each one "
+             "wins twice: more revenue, spread over the same fixed costs.",
              base=[rs, src], steps=[c[0], c[1], c[2]])
 
     def sitdown(self):

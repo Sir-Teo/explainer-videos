@@ -8,6 +8,7 @@ Series are the Filing Room's SEC and FRED extracts.
 from explainer.industry.register import Row, add
 
 C = "2026-11-28"
+C2 = "2026-12-03"  # rows added in the editing pass of December 2026
 P = (34,)
 SEC = "https://www.sec.gov/Archives/edgar/data/"
 MCD = SEC + "63908/000006390826000035/mcd-20251231.htm"
@@ -24,6 +25,10 @@ DASH_IPO = SEC + "1792789/000119312520313884/d752207d424b4.htm"
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
 
 
 def mcd(key, value, unit, definition, fact="2025"):
@@ -134,6 +139,67 @@ add(
       "maintain or increase profitability in the future'; 'We incurred a net loss of $667 million ... in the year ended December 31, 2019'",
       "DoorDash, prospectus (Form 424B4), December 2020", DASH_IPO, "2020-12"),
     r("da34.loss19", 667, "US$ million", "net loss, 2019 (revenue $885m)", "DoorDash, prospectus (Form 424B4), December 2020", DASH_IPO, "2019"),
+
+    # Beyond America: the landscape's leaders in Japan, India, China and Europe (annual reports and results), and the
+    # exchange rates that put them in dollars (Federal Reserve H.10 via FRED: the annual average, or the average of the
+    # monthly averages over a fiscal year that is not a calendar year)
+    r2("zs34.sales", 1264.053, "JPY billion", "consolidated sales, fiscal year to 31 March 2026 (1,136,684 million yen a year before); "
+      "net profit 45,812 million yen (39,290 million); Sukiya, 'Japan's leading gyudon chain ... approximately 2,000 restaurants in Japan', "
+      "and Hama-sushi", "Zensho Holdings, Financial Highlights (consolidated accounts), updated 25 June 2026",
+      "https://www.zensho.co.jp/en/ir/finance/highlight.html", "FY2025 (to 2026-03-31)"),
+    r2("zs34.np", 45.812, "JPY billion", "net profit attributable to owners, fiscal year to 31 March 2026",
+      "Zensho Holdings, Financial Highlights (consolidated accounts), updated 25 June 2026",
+      "https://www.zensho.co.jp/en/ir/finance/highlight.html", "FY2025 (to 2026-03-31)"),
+    r2("zs34.stores", 14947, "stores", "group restaurants at the end of March 2026; 20,626 full-time employees (and, on average, 76,437 temporary "
+      "employees in the year)", "Zensho Holdings, Corporate Outline", "https://www.zensho.co.jp/en/company/outline/", "2026-03-31"),
+    r2("wf34.sales", 26.2556, "INR billion", "sales, fiscal year to 31 March 2026 (24,911.9 million rupees a year before); 'the company that owns and "
+      "operates McDonald's restaurants in West and South India'; food and paper 30.1%, payroll and benefits 10.7%, royalty 4.8%, other operating "
+      "expenses 34.1%, restaurant operating margin 20.3% of sales; PAT 323.3 million rupees (1.2%); 478 restaurants; comparable average unit "
+      "volume 60.1 million rupees; 'Everyday Value Meals at ₹99'", "Westlife Foodworld, Q4 FY26 earnings presentation (Financials, p. 16; FY26 highlights, p. 4) and press release, 7 May 2026",
+      "https://www.westlife.co.in/wp-content/uploads/2026/05/Q4FY26-WFL-Earnings-Presentation.pdf", "FY2026 (to 2026-03-31)"),
+    r2("wf34.pat", 0.3233, "INR billion", "profit after tax, fiscal year to 31 March 2026", "Westlife Foodworld, Q4 FY26 earnings presentation, p. 16",
+      "https://www.westlife.co.in/wp-content/uploads/2026/05/Q4FY26-WFL-Earnings-Presentation.pdf", "FY2026 (to 2026-03-31)"),
+    r2("wf34.payroll", 10.7, "percent", "payroll and benefits as a share of sales, fiscal year to 31 March 2026 (food and paper 30.1%)",
+      "Westlife Foodworld, Q4 FY26 earnings presentation, p. 16",
+      "https://www.westlife.co.in/wp-content/uploads/2026/05/Q4FY26-WFL-Earnings-Presentation.pdf", "FY2026 (to 2026-03-31)"),
+    r2("wf34.royalty", 4.8, "percent", "royalty as a share of sales, fiscal year to 31 March 2026", "Westlife Foodworld, Q4 FY26 earnings presentation, p. 16",
+      "https://www.westlife.co.in/wp-content/uploads/2026/05/Q4FY26-WFL-Earnings-Presentation.pdf", "FY2026 (to 2026-03-31)"),
+    r2("wf34.units", 478, "restaurants", "restaurants at 31 March 2026, in 78 cities (48 opened in the year)", "Westlife Foodworld, Q4 FY26 "
+       "press release, 7 May 2026", "https://www.westlife.co.in/wp-content/uploads/2026/05/Q4FY26-WFL-Press-Release.pdf", "2026-03-31"),
+    r2("wf34.auv", 60.1, "INR million", "comparable average unit volume, trailing twelve months to March 2026", "Westlife Foodworld, Q4 FY26 earnings "
+      "presentation, p. 4", "https://www.westlife.co.in/wp-content/uploads/2026/05/Q4FY26-WFL-Earnings-Presentation.pdf", "FY2026 (to 2026-03-31)"),
+    r2("sw34.rev", 230.54, "INR billion", "revenue from operations, fiscal year to 31 March 2026 (23,054 crore rupees); loss for the year 4,154 crore "
+      "rupees; food delivery's adjusted EBITDA positive in every quarter, quick commerce's negative", "Swiggy, Q4 FY2026 shareholders' letter "
+      "(reconciliations, p. 16)", "https://www.swiggy.com/corporate/wp-content/uploads/2026/05/Q4-FY2026-Shareholder-letter.pdf",
+      "FY2026 (to 2026-03-31)"),
+    r2("sw34.np", -41.54, "INR billion", "loss for the year, fiscal year to 31 March 2026 (4,154 crore rupees)", "Swiggy, Q4 FY2026 shareholders' "
+      "letter (reconciliations, p. 16)", "https://www.swiggy.com/corporate/wp-content/uploads/2026/05/Q4-FY2026-Shareholder-letter.pdf",
+      "FY2026 (to 2026-03-31)"),
+    r2("mt34.rev", 364.854746, "CNY billion", "revenues, 2025 (337,591.6 million yuan in 2024); loss for the year 23,354.2 million yuan against a "
+      "profit of 35,808.3 million in 2024; the Core Local Commerce segment's operating profit fell from 52.4 billion yuan to a loss of 6.9 "
+      "billion 'due to the intensified industry competition'", "Meituan, announcement of the results for the year ended 31 December 2025 "
+      "(HKEX, 26 March 2026)", "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf", "2025"),
+    r2("mt34.np", -23.354194, "CNY billion", "loss for the year, 2025", "Meituan, announcement of the results for the year ended 31 December 2025",
+      "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf", "2025"),
+    r2("mt34.np24", 35.808322, "CNY billion", "profit for the year, 2024", "Meituan, announcement of the results for the year ended 31 December 2025",
+      "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf", "2024"),
+    r2("sx34.rev", 23.963, "EUR billion", "revenues, fiscal year to 31 August 2026 (24,074 million euros a year before); net profit (group share) 304 "
+      "million euros (695 million); 43 countries; 443,000 employees", "Sodexo, Fiscal 2026 results, press release of 23 October 2026",
+      "https://edge.sitecorecloud.io/sodexofrance1-sodexocorpsites-prod-e74c/media/Project/Sodexo-Corp/Global/Documents/investors/"
+      "Regulated-Information/Financial-PR/2026/pr-sodexo-fiscal-2026-results.pdf", "FY2026 (to 2026-08-31)"),
+    r2("sx34.np", 0.304, "EUR billion", "net profit (group share), fiscal year to 31 August 2026", "Sodexo, Fiscal 2026 results, press release "
+      "of 23 October 2026", "https://edge.sitecorecloud.io/sodexofrance1-sodexocorpsites-prod-e74c/media/Project/Sodexo-Corp/Global/Documents/"
+      "investors/Regulated-Information/Financial-PR/2026/pr-sodexo-fiscal-2026-results.pdf", "FY2026 (to 2026-08-31)"),
+    Row("fx34.cny.2025", 7.1875, "CNY per US$", "annual average, 2025", "Federal Reserve H.10 via FRED (AEXCHUS)",
+        "https://fred.stlouisfed.org/series/AEXCHUS", "2025", C2, "official", parts=(34, 35, 36, 37, 38)),
+    Row("fx34.jpy.fy25", 150.7397, "JPY per US$", "average of the monthly averages, April 2025 to March 2026 (a Japanese fiscal year)",
+        "Federal Reserve H.10 via FRED (EXJPUS)", "https://fred.stlouisfed.org/series/EXJPUS", "2025-04 to 2026-03", C2, "official",
+        parts=(34, 35, 36, 37, 38)),
+    Row("fx34.inr.fy26", 88.3731, "INR per US$", "average of the monthly averages, April 2025 to March 2026 (an Indian fiscal year)",
+        "Federal Reserve H.10 via FRED (EXINUS)", "https://fred.stlouisfed.org/series/EXINUS", "2025-04 to 2026-03", C2, "official",
+        parts=(34, 35, 36, 37, 38)),
+    Row("fx34.eur.sep26", 1.1640, "US$ per EUR", "average of the monthly averages, September 2025 to August 2026 (Sodexo's fiscal year)",
+        "Federal Reserve H.10 via FRED (EXUSEU)", "https://fred.stlouisfed.org/series/EXUSEU", "2025-09 to 2026-08", C2, "official", parts=(34,)),
 
     # The Works
     wk("wk34.ad", 0.04, "share of sales", "a franchisee's advertising fund contribution", 0.03, 0.06),

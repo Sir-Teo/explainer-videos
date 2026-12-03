@@ -80,13 +80,15 @@ class Making(VoiceoverScene):
                        tx("twin aisle: 787, 777, 767, A350, A330: long flights, fewer built", 15, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.08).to_edge(DOWN, buff=0.75)
         src = source("The Boeing Company, Form 10-K 2025; Airbus SE, Annual Report 2025: deliveries by model", size=12)
         beat(self,
-             "What comes off those lines? Here are 2025's deliveries, model by model. <bookmark mark='a'/> Boeing delivered "
-             f"{M['ba']['737']} 737s, {M['ba']['787']} 787 Dreamliners, {M['ba']['777']} 777s and {M['ba']['767']} 767s, "
-             "a jet whose line also builds the US Air Force's KC-46 tanker. <bookmark mark='b'/> Airbus delivered "
-             f"{M['ab']['a320']} of its A320 family, {M['ab']['a220']} A220s, {M['ab']['a350']} A350s and "
-             f"{M['ab']['a330']} A330s. <bookmark mark='c'/> The single-aisle jets dominate: {100 * single_b:.0f} per cent of "
-             f"Boeing's deliveries and {100 * single_a:.0f} per cent of Airbus's. They fly short and medium routes; the "
-             "bigger twin-aisle jets fly the long ones, cost more each, and are built in far smaller numbers.",
+             "What comes off those lines? Each maker builds a handful of models, and one of them towers over the rest. "
+             f"<bookmark mark='a'/> At Boeing it is the 737: {M['ba']['737']} of them in 2025, against fewer than a hundred "
+             "of each of its bigger jets. One of those, the 767, shares its line with the US Air Force's "
+             "tanker. <bookmark mark='b'/> At Airbus it is the A320 family, which outsells every other model it makes put "
+             "together more than three times over. <bookmark mark='c'/> These are the single-aisle jets, and they are "
+             f"{100 * single_a:.0f} per cent of Airbus's deliveries. They fly the short and medium routes. "
+             "The twin-aisle jets, with two aisles and room for three hundred or more, fly the long "
+             "routes. They cost more each and are built in far smaller numbers, so the money a maker can count on comes "
+             "from its single-aisle line.",
              base=[hd, hb.axis, ha.axis, src], steps=[hb, ha, kinds])
 
     def rates(self):
@@ -112,11 +114,12 @@ class Making(VoiceoverScene):
         src = source("The Boeing Company, Form 10-K 2025 and Form 10-Q, third quarter of 2026; Airbus SE, Annual Report 2025",
                      size=12)
         beat(self,
-             "The pace of the line is the industry's most watched number. <bookmark mark='a'/> At the end of 2025 Boeing "
-             f"was building {M['rate737']} 737s a month, about two every working day, up from fewer than thirty-eight at the "
-             "start of the year. Since the door plug, Boeing may raise the 737's rate only with the agreement of the FAA, "
-             f"America's air safety regulator. <bookmark mark='b'/> In the spring of 2026 it began moving to {M['rate47']}. "
-             "<bookmark mark='c'/> Airbus builds more. It aims to make seventy-five A320s a month, "
-             "<bookmark mark='d'/> and says the limit is not its own factories but an engine supplier. The bottleneck in "
-             "this industry is often a part that only one company can make.",
+             "The pace of the line, the rate, is the industry's most watched number, because every aircraft on the line "
+             "is money already spent and not yet paid. <bookmark mark='a'/> At the end of 2025 Boeing was building "
+             f"{M['rate737']} 737s a month, about two every working day. Since the door plug, it may raise that rate only "
+             "with the agreement of the FAA, America's air safety regulator. <bookmark mark='b'/> In the spring of 2026 it "
+             "began moving up a step. <bookmark mark='c'/> Airbus builds more, and aims for seventy-five A320s a month, "
+             "<bookmark mark='d'/> but it says the limit is not its own factories: it is an engine supplier. The "
+             "bottleneck in this industry is often a part that only one company can make, and that is a thread to keep "
+             "hold of.",
              base=[src], steps=[[cal, lb], [extra, lb2], [acal, la], q])

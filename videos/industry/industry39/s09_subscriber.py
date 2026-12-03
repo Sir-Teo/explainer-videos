@@ -23,8 +23,9 @@ class Subscriber(VoiceoverScene):
         tag = estimate_tag("the Works: this series' assumptions", size=12)
         beat(self,
              f"<bookmark mark='a'/> Say a service signs {S['adds'] / 1e6:.0f} million new subscribers a month. "
-             f"<bookmark mark='b'/> And each month {100 * S['churn']:.1f} per cent of those it has cancel. <bookmark mark='c'/> "
-             "The level settles where the outflow matches the inflow.",
+             f"<bookmark mark='b'/> And each month {100 * S['churn']:.1f} per cent of those it has cancel, a share the industry "
+             "calls churn. <bookmark mark='c'/> The level settles where the outflow matches the inflow: the bath fills until "
+             "the water running out of the plughole equals the water coming in from the tap.",
              base=[tub, tag], steps=[tap, drain, water])
 
     def steady(self):
@@ -36,10 +37,10 @@ class Subscriber(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         st = S["steady"]
         beat(self,
-             f"<bookmark mark='a'/> If 1.5 per cent leave a month, the service settles at {st[0.015] / 1e6:.0f} million. "
-             f"<bookmark mark='b'/> At two per cent, {st[0.02] / 1e6:.0f} million. <bookmark mark='c'/> At 2.5, "
-             f"{st[0.025] / 1e6:.0f} million. <bookmark mark='d'/> At 3.5, {st[0.035] / 1e6:.0f} million. <bookmark mark='e'/> At "
-             f"five, {st[0.05] / 1e6:.0f} million. Halving the leaving doubles the service, without signing a single extra person.",
+             f"<bookmark mark='a'/> If one and a half per cent leave a month, the service settles at {st[0.015] / 1e6:.0f} "
+             "million. <bookmark mark='b'/> <bookmark mark='c'/> <bookmark mark='d'/> As more leave, the level falls, "
+             f"<bookmark mark='e'/> to {st[0.05] / 1e6:.0f} million when one in twenty leaves each month. Halving the leaving "
+             "doubles the service, without signing a single extra person.",
              base=[rows.axis, hd, tag, eq], steps=list(rows))
 
     def worth(self):
@@ -51,10 +52,10 @@ class Subscriber(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              f"And what is a subscriber worth? At {S['price']} dollars a month, <bookmark mark='a'/> one who stays for an "
-             f"average of five and a half years brings in about {L[0.015]:,.0f} dollars. <bookmark mark='b'/> At 2.5 per cent "
-             f"churn, {L[0.025]:,.0f}. <bookmark mark='c'/> At five per cent, {L[0.05]:,.0f}. In this series' reading, this is why streamers release some "
-             "series weekly, raise prices slowly, and sell their services together: anything that keeps people from leaving is "
-             "worth more than anything that brings new ones in.",
+             f"average of five and a half years brings in about {L[0.015]:,.0f} dollars. <bookmark mark='b'/> One who stays "
+             f"about three years, {L[0.025]:,.0f}. <bookmark mark='c'/> One who leaves inside two years, half that again. That, "
+             "we think, is why streamers release some series one episode a week, raise prices slowly, and sell their services "
+             "together: anything that keeps people from leaving is worth more than anything that brings new ones in.",
              base=[tag], steps=[c[0], c[1], c[2], note])
 
     def netflix(self):
@@ -65,8 +66,8 @@ class Subscriber(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Netflix's own number: in 2024 it took in about "
              f"{S['arm24']:.2f} dollars a month for each paying member, averaged across the world, from the cheapest plan with "
-             "advertising to the dearest without. <bookmark mark='b'/> A modest price, multiplied by three hundred million "
-             "members, is how a library that costs billions becomes affordable.",
+             "advertising to the dearest without. <bookmark mark='b'/> No single member pays for much of the library. A modest "
+             "price, multiplied by three hundred million members, is how a library that costs billions becomes affordable.",
              base=[src], steps=[c, note])
 
     def bundles(self):
@@ -77,5 +78,6 @@ class Subscriber(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> And so the bundle returns. Disney now sells Disney+, Hulu and ESPN together, as one "
              "subscription, <bookmark mark='b'/> for the same reason the cable company did: a bundle evens out what different "
-             "people want, and a subscriber who pays for three services is less likely to cancel all three.",
+             "people want, and a subscriber who pays for three services is less likely to cancel all three. It is chapter "
+             "three's arithmetic again, rebuilt by the companies that took the old bundle apart.",
              base=[src], steps=[q, tvs])

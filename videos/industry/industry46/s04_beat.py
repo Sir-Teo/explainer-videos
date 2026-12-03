@@ -14,7 +14,6 @@ class Beat(VoiceoverScene):
         self.medians()
         self.luck()
         self.why()
-        self.lesson()
 
     def arithmetic(self):
         mkt = Rectangle(width=10.0, height=1.1, stroke_width=0, fill_color=MARKET, fill_opacity=0.6).move_to([0, 1.5, 0])
@@ -85,10 +84,11 @@ class Beat(VoiceoverScene):
         src = source("T. Rowe Price Group, Form 10-K for 2025 (Morningstar data, periods to December 2025)", size=12)
         beat(self,
              "What about one manager? T. Rowe Price publishes its own scorecard in its annual report, which few firms do. "
-             f"<bookmark mark='a'/> Over one year, {sc[1]} per cent of its American stock funds beat the median index fund of the "
-             f"same kind. <bookmark mark='b'/> Over three years, {sc[3]}. <bookmark mark='c'/> Over five, {sc[5]}. "
-             f"<bookmark mark='d'/> Over ten, {sc[10]}. A well-regarded firm with a long record, publishing its own numbers: "
-             "fewer than half of its stock funds beat a cheap index fund over any of these periods.",
+             f"<bookmark mark='a'/> Over one year, only {sc[1]} per cent of its American stock funds beat the median index fund "
+             "of the same kind. <bookmark mark='b'/> Over three years, <bookmark mark='c'/> five <bookmark mark='d'/> and ten, "
+             "the share is a little higher, but it never reaches half. This is a well-regarded firm with a long record, publishing its "
+             "own numbers, and most of its stock funds lost to a cheap index fund over every one of these periods. Ask why "
+             "it publishes them at all, and the next chart is the answer.",
              base=[half, hl, hd, src], steps=list(bars))
 
     def medians(self):
@@ -105,9 +105,10 @@ class Beat(VoiceoverScene):
              "The same report shows why both sides can claim victory. <bookmark mark='a'/> Against index funds, under half. "
              f"<bookmark mark='b'/> Against the median of all funds, which includes the expensive active ones, "
              f"{S['median_eq'][10]} per cent of its stock funds came out ahead over ten years: better than a coin. "
-             f"<bookmark mark='c'/> Against the bare benchmark index, which pays no fees at all, its stock portfolios won "
-             f"{S['bench_eq'][1]} per cent of the time over one year and {S['bench_eq'][10]} over ten. <bookmark mark='d'/> A good "
-             "active manager beats other active managers. Beating the index after fees is the hard part.",
+             "<bookmark mark='c'/> Against the bare benchmark index, which pays no fees at all, its stock portfolios won "
+             f"just {S['bench_eq'][1]} per cent of the time over one year, and still fewer than half over ten. "
+             "<bookmark mark='d'/> So a good active manager beats other active managers, and can say so truthfully. Beating "
+             "the index after fees is the hard part, and it is the comparison a saver actually faces.",
              base=[t[0], src], steps=[t[1], t[2], t[3], note])
 
     def luck(self):
@@ -122,10 +123,11 @@ class Beat(VoiceoverScene):
         beat(self,
              "And the managers who do beat the market for years on end? <bookmark mark='a'/> Give a thousand managers no skill "
              "whatever: each year, each has an even chance of beating the market, like a coin toss. <bookmark mark='b'/> After "
-             f"one year, {Lk['streak'][1]} have beaten it. <bookmark mark='c'/> After five years in a row, {Lk['streak'][5]} "
-             f"still have, by luck alone, and each has a five-year record to advertise. <bookmark mark='d'/> After seven, "
-             f"{Lk['streak'][7]}; after nine, {Lk['streak'][9]}. In a field of thousands of funds, a run of good years proves "
-             "very little.",
+             "one year, about half have beaten it. <bookmark mark='c'/> After five years in a row, "
+             f"{Lk['streak'][5]} still have, by luck alone, and each has a five-year record to put in its advertisements. "
+             "<bookmark mark='d'/> After seven, a handful; after nine, one or two. In a field of thousands of real funds, "
+             "a run of good years proves very little, and the funds that advertise their records are the lucky survivors of "
+             "a much larger field.",
              base=[hd, tag, xl], steps=[coins, bars[0], VGroup(*bars[1:5]), VGroup(*bars[5:])])
 
     def why(self):
@@ -137,24 +139,12 @@ class Beat(VoiceoverScene):
                     head="Why money still pays for active management", head_color=ACTIVE).move_to([0, 0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So why do people still pay? <bookmark mark='a'/> In this series' reading there are five reasons. "
+             "So why do people still pay? <bookmark mark='a'/> There are five reasons, some better than others. "
              "<bookmark mark='b'/> Some managers do have skill, and the hope of finding one is worth paying for. "
              "<bookmark mark='c'/> Many funds are sold by advisers who are paid, one way or another, by the funds they sell. "
              "<bookmark mark='d'/> Most savers never move their money, as the Run it assumed. <bookmark mark='e'/> Some markets "
              "are hard to index: small companies, loans, private businesses. <bookmark mark='f'/> And a manager who keeps a "
-             "client from selling at the bottom of a crash may be worth the fee on its own.",
+             "client from selling at the bottom of a crash may be worth the fee on its own. Notice that only the first of the "
+             "five is about beating the market. The rest are about selling, habit and nerves, and the alternative to all of "
+             "them is a fund that does not try at all.",
              base=[tag], steps=list(g))
-
-    def lesson(self):
-        lines = [("before costs, active managers as a group earn the market", MARKET),
-                 ("after costs, they must earn less, by the fee", ACTIVE),
-                 ("even good managers beat the index less than half the time", STOCK),
-                 ("long winning streaks are what luck alone produces", HEDGE)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> before costs, active managers as a group earn the market's return. "
-             "<bookmark mark='b'/> After costs they must earn less, by the fee. <bookmark mark='c'/> Even a good manager, on its "
-             "own count, beats a cheap index fund less than half the time. <bookmark mark='d'/> And long winning streaks are "
-             "exactly what luck alone produces.",
-             base=[head("Beating the market"), tag], steps=list(g))

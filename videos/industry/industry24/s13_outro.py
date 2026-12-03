@@ -39,7 +39,11 @@ class Outro(VoiceoverScene):
         brg = draw.bridge(4.0).move_to([3.2, -0.6, 0])
         nxt = tx("Next: Part 25, Homes", 26, PRICE, bold=True).move_to([0, -2.8, 0])
         with self.voiceover("A building is still made the way the Empire State Building was: once, on one plot, by a crowd of "
-                            "firms that each bid for their slice. Next time: homes, the largest thing most people ever buy.") as vo:
+                            "firms that each bid for their slice. But the buildings most people care about are not towers or "
+                            "railways. They are houses. Picture two Americans buying the same kind of new house, five years "
+                            "apart. The house has barely changed, yet the second buyer pays far more every month. Is that the "
+                            "builder, the land under the house, or the loan that paid for it? Next time: homes, the largest "
+                            "thing most people ever buy, and where its price really comes from.") as vo:
             self.play(LaggedStart(*[FadeIn(f) for f in frame.floors], lag_ratio=0.05), FadeIn(frame[0]), run_time=2)
             self.play(FadeIn(crane), FadeIn(brg), run_time=1.0)
             self.play(FadeIn(nxt))

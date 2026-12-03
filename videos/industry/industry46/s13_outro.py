@@ -32,9 +32,12 @@ class Outro(VoiceoverScene):
         jar = draw.fund_jar(2.2, fill=0.85, color=INDEX).move_to([-3.0, 0.2, 0])
         cert = draw.certificate(2.8, color=INDEX, title="FIRST INDEX INVESTMENT TRUST").move_to([3.0, 0.4, 0])
         nxt = tx("Next: Part 47, Private Equity and Venture Capital", 26, STOCK, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A jar with a small tap, and a certificate from 1976 for eleven million dollars that became the larger "
-                            "part of an industry. Next time, the managers who charge the most of all, and buy whole companies "
-                            "with the money: private equity and venture capital."):
+        with self.voiceover("Go back to 1976 one last time. In the same year that Bogle's fund raised its eleven million dollars "
+                            "by promising to charge as little as it could, three men in New York founded a firm on the opposite "
+                            "idea. It would charge some of the highest fees in finance, buy whole companies rather than slices "
+                            "of them, and pay for them largely with money the companies themselves would owe. Twelve years later "
+                            "it bought the maker of Oreos and Camel cigarettes. How do you buy a company with its own money, and "
+                            "why does anyone let you? Next time: private equity and venture capital."):
             self.play(LaggedStart(FadeIn(jar), FadeIn(cert), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

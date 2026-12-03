@@ -42,11 +42,12 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts; this series' medians of 2021-2025 (Franklin: fiscal years to September 2026)", size=12)
         g = {c["ticker"]: c for c in C}
         beat(self,
-             f"<bookmark mark='a'/> On margins, the business is good almost everywhere. Over five years, the median year at "
-             f"BlackRock kept {g['BLK']['margin']:.0f} cents of each revenue dollar as operating profit; T. Rowe Price "
-             f"{g['TROW']['margin']:.0f}; Victory Capital {g['VCTR']['margin']:.0f}; Schwab, before tax, {g['SCHW']['margin']:.0f}. <bookmark mark='b'/> At the bottom are "
-             f"the firms in the middle of the industry, neither giant nor boutique: Invesco, {g['IVZ']['margin']:.0f}; Franklin, "
-             f"{g['BEN']['margin']:.0f}; and LPL, whose revenue mostly passes straight through to its advisers.",
+             "<bookmark mark='a'/> On margins, the business is good almost everywhere. In a typical year of the last five, "
+             f"BlackRock kept about {g['BLK']['margin']:.0f} cents of each revenue dollar as operating profit, and smaller "
+             "specialists such as Victory Capital did better still. <bookmark mark='b'/> At the bottom are the firms in the "
+             "middle of the industry, neither giant nor boutique: Invesco and Franklin, at about "
+             f"{(g['IVZ']['margin'] + g['BEN']['margin']) / 2:.0f} cents; and LPL, whose revenue mostly passes straight through "
+             "to the independent advisers it serves.",
              base=[rows.axis, hd, note, src], steps=[rows[:9], rows[9:]])
 
     def growth(self):
@@ -67,8 +68,9 @@ class Landscape(VoiceoverScene):
              f"<bookmark mark='a'/> Over six years the giant pulled away. BlackRock's revenue rose {b['BlackRock'] - 100:.0f} per "
              f"cent from 2019 to 2025, helped by its acquisitions. <bookmark mark='b'/> T. Rowe Price's rose "
              f"{b['T. Rowe Price'] - 100:.0f} per cent, riding the market while losing customers. <bookmark mark='c'/> Franklin "
-             f"grew by buying Legg Mason in July {get('bn46.legg')}. <bookmark mark='d'/> Invesco's revenue barely moved. In this series' reading, the "
-             "middle of the industry is shrinking toward its two ends: the giants and the specialists.",
+             f"grew by buying Legg Mason in July {get('bn46.legg')}. <bookmark mark='d'/> Invesco's revenue barely moved. The "
+             "middle of the industry is being squeezed toward its two ends: the giants, cheap because they are huge, and the "
+             "specialists, dear because they do something an index cannot.",
              base=[ch.frame, src], steps=[VGroup(L[nm], Lb[nm]) for nm in ("BlackRock", "T. Rowe Price", "Franklin Resources", "Invesco")])
 
     def private(self):
@@ -89,19 +91,34 @@ class Landscape(VoiceoverScene):
              base=[tag], steps=list(g))
 
     def world(self):
-        names = [("Amundi", "France: Europe's largest listed fund house", ETF), ("UBS", "Switzerland: wealth management for the rich of the world", WEALTH),
-                 ("Schroders, St. James's Place", "Britain: an old active house; advisers who sell their own funds", ACTIVE),
-                 ("Nomura Asset Management", "Japan: index funds for the new tax-free savings accounts", INDEX),
-                 ("E Fund", "China: one of the largest of a young fund industry", HEDGE),
-                 ("SBI Funds", "India: monthly savings plans from a state bank", FEE)]
-        g = VGroup(*[VGroup(tx(n, 17, c, bold=True), tx(d, 14, GREY_A)).arrange(RIGHT, buff=0.3) for n, d, c in names]
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 0.1, 0])
-        tag = estimate_tag("this series' map: descriptions are this series' reading; these firms do not file with the SEC", size=12)
+        W = R["landscape"]["world"]
+        rows = [["manager", "home", "revenue", "margin", "margin measured"]]
+        cols = [[None] * 5]
+        for w in W:
+            rows.append([w["name"], w["home"] + ("*" if w["fy"] != "2025" else ""), f"${w['revenue']:.1f}bn", f"{w['margin']:.0f}%",
+                         w["basis"]])
+            col = {"Switzerland": WEALTH, "France": ETF, "Britain": ACTIVE, "China": HEDGE, "Japan": INDEX, "India": FEE}[w["home"]]
+            cols.append([col, GREY_A, WHITE, WHITE, GREY_B])
+        t = table(rows, col_x=[-6.4, -2.2, 0.2, 2.2, 3.9], top=2.3, row_h=0.56, size=16, colors=cols)
+        hd = tx("Outside America: the leaders' own accounts, latest fiscal year, in dollars", 20, WHITE, bold=True).to_edge(UP, buff=0.35)
+        note = tx("* year to March 2026.  Converted at the Federal Reserve's H.10 average for 2025.  E Fund's figures are from GF "
+                  "Securities, a 22.65% owner, which gives its profit after tax only", 11, GREY_B).to_edge(DOWN, buff=0.75)
+        src = source("UBS, 4Q25 report; Amundi, Universal Registration Document 2025; Schroders, Annual Report 2025; GF Securities, "
+                     "2025 Annual Report; Nomura, Form 20-F; HDFC AMC, results of 16 April 2026", size=11)
+        g = {w["name"]: w for w in W}
+        hdfc = g["HDFC Asset Management"]
         beat(self,
-             "<bookmark mark='a'/> Outside America, the map changes again. In France, Amundi. <bookmark mark='b'/> In Switzerland, "
-             "UBS, which since taking over Credit Suisse manages the money of a great share of the world's rich. "
-             "<bookmark mark='c'/> In Britain, Schroders and St. James's Place. <bookmark mark='d'/> In Japan, Nomura and its "
-             "rivals, selling index funds into new tax-free savings accounts. <bookmark mark='e'/> In China, E Fund among a young "
-             "industry's leaders, <bookmark mark='f'/> and in India, SBI Funds, where millions now save a fixed sum into funds "
-             "every month. These firms file no accounts with the SEC, so this film shows their names and not their numbers.",
-             base=[tag], steps=list(g))
+             "Outside America the map changes, and these figures come from each firm's own annual report, turned into dollars "
+             "at the average exchange rate of 2025. <bookmark mark='a'/> In Europe, the largest money business belongs to a "
+             "Swiss bank. UBS, which took over Credit Suisse in 2023, earned about "
+             f"{g['UBS Global Wealth Management']['revenue']:.0f} billion dollars from looking after the wealth of rich "
+             "families, more than BlackRock's whole revenue; its fund arm is far smaller. Amundi, in France, is Europe's largest "
+             "listed fund house, and Schroders, in Britain, one of its oldest. <bookmark mark='b'/> In China, E Fund leads a "
+             "young fund industry. It is not listed, so its figures come from the accounts of GF Securities, one of its owners. "
+             "<bookmark mark='c'/> In Japan, Nomura, whose savers have been moving money into index funds through new "
+             "tax-free accounts. <bookmark mark='d'/> And in India, HDFC Asset Management, one of the fund houses that "
+             "millions of Indians now pay into by a fixed sum every month. Look at its margin: about "
+             f"{hdfc['margin']:.0f} cents of operating profit on each rupee of revenue. India's regulator caps what a fund may "
+             "charge, yet its fund houses are among the most profitable anywhere, because in a young market the money arrives "
+             "by itself, every month, and the costs of handling it barely grow.",
+             base=[hd, t[0], note, src], steps=[VGroup(*t[1:5]), t[5], t[6], t[7]])

@@ -6,7 +6,7 @@ monopolies, and the next a market of half a million firms? It answers with the F
 UPS, Old Dominion, Knight-Swift, J.B. Hunt and Aurora; Union Pacific's 10-Q for the third quarter of 2026; FedEx's 10-K
 for fiscal 2026; Aurora's 10-K for 2021 and its third-quarter 2026 letter; Yellow's last 10-K and its bankruptcy filing;
 the Postal Service's report on Form 10-K for fiscal 2025; the Staggers Rail Act of 1980; FMCSA's register of motor
-carriers; the SEC company facts of twenty-five railways, parcel, trucking, logistics and driverless-truck companies;
+carriers; the SEC company facts of twenty-five railways, parcel, trucking, logistics and driverless-truck companies; Deutsche Bahn's integrated report for 2025, S.F. Holding's annual report for 2025, Yamato Holdings' audited statements and Delhivery's published results for the year to March 2026, and ZTO's 20-F for 2025;
 FRED's freight traffic, price, employment and fuel series; and the Works' lane, trucking market, railway and route. The
 answer: every freight business is about filling the trip, and the firm with the most freight in the most places fills
 it best. A railway owns its track, so the traffic it adds costs little and nobody can lay a second line beside it; a
@@ -19,7 +19,8 @@ four big railways' operating ratios falling from about 75% in 2009 to 60-68% in 
 rose to 97-100%, and on 533,278 active for-hire interstate trucking firms, 272,151 of them with one truck. From there it
 covers:
 
-- Run it: price a lane. In the Works a truck costs $2.05 a mile before fuel and 56 cents of diesel ($3.66 a gallon at
+- Run it: price a lane. The viewer chooses: take the load and drive home empty, hold out for a rate that pays the round
+  trip, or take it and wait for a cheap load home. In the Works a truck costs $2.05 a mile before fuel and 56 cents of diesel ($3.66 a gallon at
   6.5 miles a gallon): $2.61 a mile driven, loaded or empty. A load from Chicago to Atlanta, 720 miles at J.B. Hunt's
   $2.84 a loaded mile, pays $2,048 against $1,882 of cost; driving home empty, the round trip costs $3,763, a loss of
   $1,716, and the load out would have to pay $5.23 a mile. A load home at $1.60 a mile, found six times in ten after a
@@ -50,7 +51,12 @@ covers:
   in 2007, 1.8m new addresses, $80.5bn of revenue and a $9.0bn loss;
 - the truck without a driver: Aurora's promise of late 2023 and launch in April 2025; 500,000 driverless miles, 20+
   trucks, $3m of revenue and a $901m operating loss; its aim of 1,000 trucks by the end of 2027;
-- the landscape, November 2026: twenty-three companies by revenue and margin, and the map of the business;
+- the landscape, November 2026: twenty-seven companies by revenue (in dollars at the Federal Reserve's 2025 average
+  rates) and margin, across all five regions: North America's railways, parcel, truckload, part-load, broker and
+  logistics companies and China's ZTO from their SEC filings, and, from their own reports, Deutsche Bahn (a loss on its
+  continuing business in 2025 after an impairment of its long-distance trains), SF Express, Yamato and Delhivery; ZTO's
+  network-partner model, which leaves pickup and delivery to over 6,000 partners, explains its margin; and the map of
+  the business;
 - *Called it?*: the Staggers Act's purpose; Aurora's dates; and this series' call that Union Pacific completes its purchase
   of Norfolk Southern by 31 December 2027 (40%);
 - who owns the road: the five answers.
@@ -74,7 +80,7 @@ companies' accounts (`sec_freight.csv`) and FRED's traffic, price, employment, f
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | The lowest earnings of any mode | The Staggers Act's finding; railways' and truckers' operating ratios; the firms; the title |
-| 1 | Run it: price a lane | The truck's cost; the load out; the trip home; a load home; the network; the lesson |
+| 1 | Run it: price a lane | The truck's cost; the load out; the three choices; the trip home; a load home; the network; the lesson |
 | 2 | A mile, a hundredweight, a parcel | Four units; intermodal against truckload; a part load; a parcel |
 | 3 | The railway: a road you own | Union Pacific; density; rail prices since 1981; the four; captive shippers |
 | 4 | Half a million trucking firms | The census; a truck's year; margins; prices; the Works' market |
@@ -83,7 +89,7 @@ companies' accounts (`sec_freight.csv`) and FRED's traffic, price, employment, f
 | 6 | The parcel networks | Hubs; scale; margins; people; Amazon and FedEx Freight |
 | 7 | The last mile | The Works' route; the cost by density; the Postal Service |
 | 8 | The truck without a driver | Aurora's promise and launch; where it stands; what it would change |
-| 9 | The landscape, November 2026 | Revenue against margin; the map |
+| 9 | The landscape, November 2026 | Revenue against margin in five regions; the map |
 | 10 | Called it? | The Staggers Act; Aurora's dates; this series' call |
 | — | Who owns the road | The five answers; Part 30, telecoms |
 
@@ -101,7 +107,8 @@ expenses (revenue times its operating ratio), route miles and revenue ton-miles,
 The route costs $65 an hour for eight hours; each stop takes 1.5 minutes plus the drive from the last at 20 miles an
 hour, and takes 1.4 parcels. Operating ratios are operating expenses over revenue (one minus operating income over
 revenue); BNSF's revenue is its operating expenses plus operating income. Landscape margins are net income over revenue,
-the median of the last five fiscal years. Real rail prices are the PPI for line-haul railroads over the CPI, annual
+the median of the last five fiscal years (for the four companies outside the SEC's data, the latest year, drawn as
+rings); revenue is converted to dollars at the H.10 annual average for 2025. Real rail prices are the PPI for line-haul railroads over the CPI, annual
 averages, 1981 = 1. The carrier census counts FMCSA's active, interstate, authorized-for-hire records by power units, as
 queried on 27 November 2026.
 

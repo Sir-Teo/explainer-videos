@@ -26,10 +26,28 @@ YELL8K = SEC + "716006/000119312523204370/d483482d8k.htm"
 USPS = "https://about.usps.com/what/financials/10k-reports/fy2025.pdf"
 STAGGERS = "https://www.govinfo.gov/content/pkg/STATUTE-94/pdf/STATUTE-94-Pg1895.pdf"
 FMCSA = "https://data.transportation.gov/resource/az4n-8mr2.json"
+C2 = "2026-12-03"
+DB25 = "https://ibir.deutschebahn.com/2025/en/combined-management-report/business-development/income-situation/income-development/"
+SF25 = "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900571.pdf"
+YM26 = ("https://www.yamato-hd.co.jp/english/investors/library/financialstatements/pdf/"
+        "financial-statements-with-independent-auditors-report_2026_03.pdf")
+DL26 = "https://nsearchives.nseindia.com/corporate/DELHIVERYLTD_18052026115409_FinalInitmationNewspapersd.pdf"
 
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    """A row checked on 2026-12-03 (the landscape's companies outside North America)."""
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+def fx(key, value, unit, series):
+    """The dollar's annual average rate for 2025 (Federal Reserve H.10), shared by Parts 29-33's landscapes."""
+    return Row(key, value, unit, f"annual average exchange rate, 2025 (FRED series {series})", "Federal Reserve, H.10 foreign "
+               "exchange rates, annual average, via FRED", f"https://fred.stlouisfed.org/series/{series}", "2025", "2026-12-03",
+               "official", parts=(29, 30, 31, 32, 33))
 
 
 def unp(key, value, unit, definition, fact="2025"):
@@ -180,7 +198,9 @@ add(
     # The law
     r("stag.findings", 1, "flag", "Staggers Rail Act, section 2: 'earnings by the railroad industry are the lowest of any transportation "
       "mode and are insufficient to generate funds for necessary capital improvements'; 'by 1985, there will be a capital "
-      "shortfall ... of between $16,000,000,000 and $20,000,000,000'", "Public Law 96-448, 94 Stat. 1895, 14 October 1980",
+      "shortfall ... of between $16,000,000,000 and $20,000,000,000'; 'nearly two-thirds of the Nation's intercity freight is "
+      "transported by modes of transportation other than railroad'; failure to raise earnings 'will result in either further "
+      "deterioration of the rail system or the necessity for additional Federal subsidy'", "Public Law 96-448, 94 Stat. 1895, 14 October 1980",
       STAGGERS, "1980-10-14", kind="official"),
 
     r("stag.goals", 1, "flag", "Staggers Rail Act, section 3: 'The purpose of this Act is to provide for the restoration, maintenance, "
@@ -206,4 +226,47 @@ add(
     wk("wk29.dwell", 1.5, "minutes", "time at each delivery stop", 1.0, 2.5),
     wk("wk29.speed", 20.0, "miles an hour", "average speed between stops", 12.0, 30.0),
     wk("wk29.pps", 1.4, "packages", "packages delivered at each stop", 1.1, 2.0),
+
+    # The landscape beyond North America (checked 2026-12-03): each company's own annual report or results, converted to
+    # dollars at the Federal Reserve's H.10 annual average for the calendar year most of the fiscal year falls in
+    r2("db29.rev", 26.985, "EUR billion", "Deutsche Bahn Group revenues, 2025 (continuing operations; DB Schenker sold)",
+      "Deutsche Bahn, Integrated Report 2025: income development", DB25, "2025"),
+    r2("db29.net", -2.304, "EUR billion", "Deutsche Bahn Group net loss for the year from continuing operations, 2025 (net profit "
+      "of EUR 5.349bn including the gain on selling DB Schenker; an impairment of EUR 1.4bn, mainly at DB Long-Distance)",
+      "Deutsche Bahn, Integrated Report 2025: income development", DB25, "2025"),
+    r2("sf29.rev", 308.226647, "RMB billion", "S.F. Holding revenue, 2025 (RMB 207.2bn in 2021)",
+      "S.F. Holding, Annual Report 2025, key accounting data (p. 10)", SF25, "2025"),
+    r2("sf29.net", 11.117216, "RMB billion", "S.F. Holding profit attributable to owners of the company, 2025; 16.72bn parcels",
+      "S.F. Holding, Annual Report 2025, key accounting data (p. 10)", SF25, "2025"),
+    r2("ym29.rev", 1865.675, "JPY billion", "Yamato Holdings operating revenues, year to 31 March 2026",
+      "Yamato Holdings, consolidated financial statements with independent auditor's report, FY2026 (p. 3)", YM26,
+      "FY2026 (to 2026-03-31)"),
+    r2("ym29.net", 13.662, "JPY billion", "Yamato Holdings profit attributable to owners of the parent, year to 31 March 2026 "
+      "(JPY 37.9bn a year earlier); operating profit JPY 28.3bn",
+      "Yamato Holdings, consolidated financial statements with independent auditor's report, FY2026 (p. 3)", YM26,
+      "FY2026 (to 2026-03-31)"),
+    r2("dl29.rev", 105.08, "INR billion", "Delhivery revenue from operations, year to 31 March 2026 (Rs 10,508 crore); 105 crore "
+      "(1.05 billion) shipments delivered", "Delhivery, statement of consolidated audited results for the year ended 31 March "
+      "2026, as published (NSE filing of 18 May 2026)", DL26, "FY2026 (to 2026-03-31)"),
+    r2("dl29.net", 1.53, "INR billion", "Delhivery net profit after tax and exceptional items, year to 31 March 2026 (Rs 153 crore)",
+      "Delhivery, statement of consolidated audited results for the year ended 31 March 2026, as published (NSE filing of "
+      "18 May 2026)", DL26, "FY2026 (to 2026-03-31)"),
+    r2("zto29.partners", 6000, "network partners", "'As of December 31, 2025, we had over 6,000 network partners'; 'Our network "
+       "partners primarily provide pickup and last-mile delivery services through the outlets managed by them'; the outlets "
+       "'are not owned by us'; over 31,000 pickup and delivery outlets", "ZTO Express (Cayman), Form 20-F for 2025",
+       "https://www.sec.gov/Archives/edgar/data/1677250/000110465926044613/zto-20251231x20f.htm", "2025-12-31"),
+    r2("db29.why", 1, "flag", "'The main reasons for the impairment are changes in the infrastructure and market conditions, mainly "
+       "due to the longer period of the corridor modernizations and a significantly more slowly recovering punctuality'",
+       "Deutsche Bahn, IR news of 27 March 2026 (results for 2025)",
+       "https://ir.deutschebahn.com/fileadmin/Deutsch/2026/20260327_IR-News_e_BPK.pdf", "2026-03-27"),
+    fx("fx.eur25", 1.1306, "US$ per euro", "AEXUSEU"),
+    fx("fx.cny25", 7.1875, "yuan per US$", "AEXCHUS"),
+    fx("fx.jpy25", 149.5686, "yen per US$", "AEXJPUS"),
+    fx("fx.inr25", 87.1468, "rupees per US$", "AEXINUS"),
+    fx("fx.cad25", 1.3973, "Canadian dollars per US$", "AEXCAUS"),
+    fx("fx.krw25", 1421.3963, "won per US$", "AEXKOUS"),
+    fx("fx.gbp25", 1.3192, "US$ per pound", "AEXUSUK"),
+    fx("fx.mxn25", 19.2052, "pesos per US$", "AEXMXUS"),
+    fx("fx.chf25", 0.8305, "Swiss francs per US$", "AEXSZUS"),
+    fx("fx.sek25", 9.8060, "kronor per US$", "AEXSDUS"),
 )

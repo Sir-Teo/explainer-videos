@@ -34,12 +34,15 @@ class Programme(VoiceoverScene):
         beat(self,
              "Start with the cost of building one aircraft. <bookmark mark='a'/> The first one off a new line is "
              "astonishingly expensive: workers are learning the job, tools are being adjusted, and parts are redone. In "
-             f"this film's model the first costs {P['first']:.0f} million dollars to build, against a price of "
+             f"the Works' programme the first costs {P['first']:.0f} million dollars to build, against a price of "
              f"{P['price']:.0f} million. <bookmark mark='b'/> But each time the number built doubles, the next one costs "
              f"{100 * P['learning']:.0f} per cent of what it did. This is the learning curve, which an engineer at an "
-             f"American aircraft maker, T. P. Wright, published in {get('wright.1936')}. The second costs {P['unit'][2]:.0f} million. "
-             f"<bookmark mark='c'/> From about the {P['cross']:.0f}th aircraft on, each costs less to build than it sells "
-             f"for, <bookmark mark='d'/> and the thousandth costs {P['unit'][1000]:.0f} million.",
+             f"American aircraft maker, T. P. Wright, published in {get('wright.1936')}, after watching the hours needed "
+             "to build each aeroplane fall as the count rose. Nobody decides it. The riveter finds a better order of "
+             "work, the jig is redesigned, the supplier stops sending parts that do not fit. "
+             "<bookmark mark='c'/> Somewhere past the hundredth aircraft, each one finally costs less to build than it "
+             "sells for, <bookmark mark='d'/> and by the thousandth it costs little more than half its price. The "
+             "profit of an airliner is made at the far end of the line.",
              base=[pa, xl, tag, price], steps=[first, [curve, n2], cross, late])
 
     def valley(self):
@@ -68,9 +71,11 @@ class Programme(VoiceoverScene):
              "<bookmark mark='b'/> Then deliveries begin, slowly, and the early aircraft cost more to build than they sell "
              f"for, so the hole keeps deepening, to {-P['trough']:.0f} billion dollars. <bookmark mark='c'/> Only when the line is up to speed and down its learning curve does the cash "
              f"come back. The programme breaks even in year {P['be']['year']}, after {P['be']['units']:,.0f} aircraft. "
-             "<bookmark mark='d'/> After that it makes money for decades. Discounted at eight per cent a year, the whole "
-             f"bet is worth {P['npv']:.1f} billion dollars today: positive, but small against a hole of "
-             f"{-P['trough']:.0f} billion.",
+             "<bookmark mark='d'/> After that it makes money for decades. But money fifteen years away is worth less "
+             "than money today, so discount it at eight per cent a year, roughly what investors ask of a company like "
+             f"this, and the whole bet is worth {P['npv']:.1f} billion dollars today: positive, but small against the hole "
+             "it had to dig. A maker that launches a new airliner is betting more than it earns in years on a payoff its "
+             "managers may not be around to see.",
              base=[ch.frame, zero, tag], steps=[[dev, m_dev], [ramp, m_tr], [rest, m_be], npv])
 
     def slow(self):
@@ -89,10 +94,11 @@ class Programme(VoiceoverScene):
              "Everything rests on that learning curve. <bookmark mark='a'/> With costs falling to eighty-two per cent "
              "at each doubling, the programme pays. <bookmark mark='b'/> Change one number: suppose each doubling cuts "
              "costs only to ninety per cent. Then the aircraft never get cheap enough, every delivery loses money, and "
-             f"the programme sinks to {P['cum_slow'][30]:.0f} billion dollars after thirty years. <bookmark mark='c'/> A "
-             f"difference of eight points turns a bet worth {P['npv']:.0f} billion into a loss of {-P['slow']:.0f} "
-             "billion. <bookmark mark='d'/> That is why a maker would rather keep improving an old design, whose learning "
-             f"is already paid for, than start again. For comparison, Boeing's whole airliner business spent "
-             f"{P['rnd'] / 1e3:.1f} billion dollars on research and development in 2025.",
+             "after thirty years the programme is still sinking. <bookmark mark='c'/> A difference of eight points turns "
+             f"a bet worth {P['npv']:.0f} billion into a loss of {-P['slow']:.0f} billion. Nobody knows the learning rate "
+             "of a new aircraft until the factory has built a few hundred of them, long after the money is spent. "
+             "<bookmark mark='d'/> That is why a maker would rather keep improving an old design, whose learning is "
+             "already paid for, than start again. Boeing's whole airliner business spends a little over two billion "
+             "dollars a year on research and development, a tenth of what one new airliner costs to design.",
              base=[ch.frame, zero, tag], steps=[[ch.lines["learning 82%"], ch.labels["learning 82%"]],
                                               [ch.lines["learning 90%"], ch.labels["learning 90%"]], res, rnd])

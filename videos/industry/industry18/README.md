@@ -5,7 +5,8 @@ Part 18 of a sixty-four-part series on how each industry works (see [the series 
 airliners, and why does the engine maker sell at a loss? It answers with the annual reports of Boeing (2025, and those of
 2005, 2011 and 2013 for its forecasts), its 10-Q for the third quarter of 2026, Airbus's 2025 annual report (its ESEF
 filing), the 10-Ks of GE Aerospace, RTX, Lockheed Martin and TransDigm and the 20-F of AerCap; the SEC company facts of
-fifteen aerospace and defence companies; the WTO's summaries of the two subsidy disputes, DS316 and DS353; the Census
+fifteen aerospace and defence companies; the annual reports of Hindustan Aeronautics (2025-26), AviChina (2025) and Korea
+Aerospace Industries (its 2026 sustainability report's financial summary); the WTO's summaries of the two subsidy disputes, DS316 and DS353; the Census
 Bureau's orders and shipments of aircraft since 1992 and America's defence spending since 1947 (via FRED); SIPRI's
 military expenditure database; and the Works' airliner programme, engine, launch aid and the Run it duel. The answer: a
 new airliner costs tens of billions and years before its first delivery, and pays back only after about a thousand
@@ -67,7 +68,10 @@ and $25.0bn of spare parts and servicing. From there it covers:
 - the world's defence budgets: SIPRI's top ten in 2025 (the US $929bn, China $335bn, Russia $158bn), the world's $2.77
   trillion; real growth from 2021 to 2025 (Ukraine more than elevenfold, Russia +131%, Germany +78%, China +28%, the US
   flat); spending as a share of GDP (Ukraine 39.6%, Russia 7.5%, the US 3.1%);
-- the landscape, November 2026: the companies by revenue and five-year average margin, the map of the business, and
+- the landscape, November 2026: the companies by revenue and five-year average margin, America and Europe joined by
+  China's AviChina (about 3 cents in the dollar to its owners), Korea's KAI (about 5) and India's state-owned HAL (about
+  24, the most of anyone, from a government buyer that its own report says may move from nomination to competitive
+  tenders); the map of the business by role, with Asia's makers (AVIC, COMAC, HAL, KAI, Mitsubishi Heavy, Hanwha); and
   Boeing's position at the end of September 2026 (475 deliveries in nine months, rate 47, the 737-7 and 737-10 certified,
   the 777-9 still expected in 2027, a $745bn backlog);
 - *Called it?*: Boeing's 787 (targeted for 2008, delivered 2011) and 777X (expected in 2020, now 2027), and this series'
@@ -124,7 +128,12 @@ and until its new product arrives a maker sells its old one. Backlog years divid
 Net margins are profit attributable to the parent over revenue from the companies' filings, by fiscal year (TransDigm's
 ends in September; Lockheed's and L3Harris's near the turn of the year); the landscape averages 2021-2025, except Airbus
 (2025, converted at the Federal Reserve's average rate of US$1.13 to the euro) and GE Aerospace (2025, its first full year
-alone). Aircraft orders and shipments are sums of the Census Bureau's seasonally adjusted monthly values. US defence
+alone). HAL's margin averages its fiscal years to March 2022-2026 (standalone, from its ten-year table), KAI's the
+2021-2025 margins of its separate statements as its report gives them, and AviChina's its profit attributable to owners
+over revenue, 2021-2025 (much of its subsidiaries' profit belongs to their other shareholders); their revenue is the latest
+year's at 2025's average exchange rates (Federal Reserve H.10: 87.15 rupees, 1,421 won and 7.19 yuan to the dollar).
+Mitsubishi Heavy (whose aircraft, defence and space work is one segment of a larger group) and Hanwha Aerospace are
+named on the map but not measured in this edition; with KAI, Korea stands for the Japan-and-Korea region. Aircraft orders and shipments are sums of the Census Bureau's seasonally adjusted monthly values. US defence
 spending is the BEA's national defense consumption expenditures and gross investment, an annual average of quarterly rates,
 deflated by the CPI-U (the BLS published no October 2025 CPI, so 2025 averages eleven months). SIPRI's figures are in
 constant 2024 dollars.

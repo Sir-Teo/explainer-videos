@@ -15,6 +15,7 @@ class Landscape(VoiceoverScene):
         self.law()
         self.revenue()
         self.margins()
+        self.abroad()
         self.map()
 
     def law(self):
@@ -62,15 +63,48 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K, 20-F and 40-F via SEC company facts; this series' medians", size=12)
         g = {c["ticker"]: c for c in C}
         beat(self,
-             f"<bookmark mark='a'/> The margins split the industry in two. Chile's SQM, over its lithium boom years, kept "
-             f"{g['SQM']['margin']:.0f} cents of pre-tax profit on the dollar; First Solar, with its credits, "
-             f"{g['FSLR']['margin']:.0f}; NextEra {g['NEE']['margin']:.0f}; the tracker maker {g['NXT']['margin']:.0f}; the "
-             "nuclear operators and suppliers fourteen to nineteen. <bookmark mark='b'/> Below the line: Canadian Solar and the "
-             "polysilicon maker Daqo, SolarEdge, Albemarle in the lithium bust, the rooftop installer Sunrun, and the makers of "
-             "chargers, fuel cells and small reactors, several of them losing more than they sell. In this "
-             "series' reading, the money is in owning regulated assets and protected factories, not in making the commodity "
-             "parts.",
+             "<bookmark mark='a'/> The margins split the industry in two. At the top, keeping a fifth or more of each dollar "
+             "as profit before tax: Chile's SQM over its lithium boom years, First Solar with its credits, NextEra, which owns "
+             "a regulated utility and farms sold under long contracts, and the tracker maker Nextpower, with the nuclear "
+             "operators and suppliers close behind. <bookmark mark='b'/> Below the line: Canadian Solar and the polysilicon "
+             "maker Daqo, SolarEdge, Albemarle in the lithium bust, the rooftop installer Sunrun, and the makers of chargers, "
+             "fuel cells and small reactors, several of them losing more than they sell. The pattern is plain: the money is in "
+             "owning regulated assets and protected factories, not in making the parts that anyone can buy from China.",
              base=[rows.axis, hd, src], steps=[rows[:9], rows[9:]])
+
+    def abroad(self):
+        L = R["landscape"]
+        A = L["abroad"]
+        rows = [["region", "company", "what it makes", "revenue", "kept before tax"]]
+        for c in A:
+            m = f"{c['margin']:.0f}%" if c["margin"] is not None else "n/a"
+            rows.append([c["region"], c["name"], c["makes"], f"${c['rev']:.1f}bn", m + (" *" if c["name"] == "Panasonic Energy" else "")])
+        t = ctable(rows, col_x=[-6.5, -4.6, -1.7, 2.6, 4.6], top=2.3, row_h=0.52, size=15,
+                   colors=[GREY_A, WHITE, GREY_A, SOLAR, GOOD])
+        hd = tx("The leaders outside America, latest fiscal year, in US dollars", 20, WHITE, bold=True).to_edge(UP, buff=0.35)
+        foot = tx("* Panasonic's Energy segment reports operating profit, not profit before tax; converted at 2025's average exchange rates",
+                  12, GREY_B).to_edge(DOWN, buff=0.62)
+        fit(foot)
+        src = source("CATL and Vestas Annual Reports 2025; Siemens Energy results FY2025; LG Energy Solution 2025 accounts; Panasonic "
+                     "results FY2026; JinkoSolar and ReNew Forms 20-F; FRED H.10 annual averages", size=11)
+        cat, jks, enr, vws, lg, pan, rnw = A
+        beat(self,
+             "<bookmark mark='a'/> None of that covers most of the world's equipment, because most of its makers are not "
+             "listed in America. So here are the leaders of the other regions, from their own reports, in dollars. In China, "
+             f"CATL, the largest maker of battery cells, took in about {cat['rev']:.0f} billion dollars in 2025 and kept about a "
+             "fifth of it as profit before tax, <bookmark mark='b'/> while JinkoSolar, like the rest of China's solar makers, "
+             "lost money. Both make the kind of product that learns fastest, by the million in factories; but the battery "
+             "leader keeps a fifth of what it sells, while the panel makers have handed their savings on to their customers. "
+             "<bookmark mark='c'/> In "
+             "Europe, Siemens Energy, whose grid business grew while its wind arm lost money, <bookmark mark='d'/> and Vestas, "
+             "which calls itself the market leader in onshore wind, each kept five or six cents in the dollar. <bookmark mark='e'/> In Korea, "
+             "LG Energy Solution kept less than two. Its operating profit was smaller than the American manufacturing credit it "
+             "booked for cells made in its American plants: without that subsidy it would have lost money making batteries. "
+             "<bookmark mark='f'/> In Japan, Panasonic's battery business kept about seven. <bookmark mark='g'/> And in India, "
+             f"ReNew, which owns about {L['rnw_gw']:.0f} gigawatts of wind and solar farms and now makes its own panels, kept "
+             "about ten cents in the dollar, after almost half of its revenue went on finance costs, the interest and charges "
+             "on its debt: chapter three's cost of capital, in one company's accounts.",
+             base=[t[0], hd, foot, src], steps=list(t[1:]))
 
     def map(self):
         names = [("Solar", "LONGi, Tongwei, JinkoSolar, Trina, JA Solar, Canadian Solar, First Solar", SOLAR),
@@ -85,9 +119,11 @@ class Landscape(VoiceoverScene):
             fit(row)
         tag = estimate_tag("this series' map: names are this series' selection; no figures shown", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the map, including the many makers not listed in America. Solar's largest makers, most "
-             "of them Chinese. <bookmark mark='b'/> Wind's, European and Chinese. <bookmark mark='c'/> Batteries', led by "
-             "China's CATL and BYD and Korea's and Japan's makers. <bookmark mark='d'/> The grid's equipment makers. "
-             "<bookmark mark='e'/> The developers who own the farms. <bookmark mark='f'/> And the builders and operators of "
-             "reactors.",
+             "<bookmark mark='a'/> Put the leading names on one page, listed or not, and the geography is plain. Solar's "
+             "largest makers are nearly all Chinese, with First Solar the American exception. <bookmark mark='b'/> Wind's are "
+             "European and Chinese. <bookmark mark='c'/> Batteries are led by China's CATL and BYD, with Korea's and Japan's "
+             "makers behind them. <bookmark mark='d'/> The grid's equipment comes from Europe, Japan and America. "
+             "<bookmark mark='e'/> The developers who own the farms are spread across every region, from "
+             "Spain's Iberdrola to India's Adani Green. <bookmark mark='f'/> And reactors are designed and built by a few state-backed champions in France, "
+             "Russia and Korea, with America's Westinghouse.",
              base=[tag], steps=list(g))

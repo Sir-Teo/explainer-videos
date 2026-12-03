@@ -11,6 +11,7 @@ class China(VoiceoverScene):
         self.output()
         self.share()
         self.how()
+        self.council()
         self.credit()
         self.demand()
         self.run_()
@@ -26,9 +27,10 @@ class China(VoiceoverScene):
         m = marker(ch.ax, pk, C[pk], f"{pk}: {C[pk]:,.0f}", CN, side=UP)
         src = source("World Steel Association, Steel Statistical Yearbooks and World Steel in Figures", size=12)
         beat(self,
-             f"<bookmark mark='a'/> China made {C[1992]:.0f} million tonnes of steel in 1992 and {C[2000]:.0f} million in 2000. "
-             f"Then it built: {C[2005]:.0f} million in 2005, {C[2010]:.0f} million in 2010, <bookmark mark='b'/> and "
-             f"{C[pk]:,.0f} million in {pk}. Since then output has eased, to {C[2025]:.0f} million in 2025.",
+             f"<bookmark mark='a'/> In 1992 China made about {C[1992]:.0f} million tonnes of steel, as much as America. Then "
+             "it built. By 2010 it made eight times as much, as the country laid railways and roads and put up flats by the "
+             f"million. <bookmark mark='b'/> Output peaked in {pk}, at more than a billion tonnes, and "
+             "has eased since.",
              base=[ch.frame, src], steps=[ch.lines["China"], m])
 
     def share(self):
@@ -40,8 +42,8 @@ class China(VoiceoverScene):
                         width=8.2, height=4.2, center=(-1.0, -0.4))
         src = source("World Steel Association; this series' shares", size=12)
         beat(self,
-             f"<bookmark mark='a'/> As a share of the world: {Sh[2000]:.0f} per cent in 2000, {Sh[2010]:.0f} per cent in "
-             f"2010, <bookmark mark='b'/> and more than half since 2020: {Sh[2025]:.0f} per cent in 2025.",
+             "<bookmark mark='a'/> As a share of the world, China went from about one tonne in seven in 2000 "
+             f"<bookmark mark='b'/> to more than half since 2020. One country now makes more steel than all the others together.",
              base=[ch.frame, src], steps=[ch.lines["China's share"], VGroup()])
 
     def how(self):
@@ -50,12 +52,32 @@ class China(VoiceoverScene):
                  ("land, power and loans came cheap to the favoured", CASH),
                  ("a few national champions, and many private mills", OLD)]
         lines_beat(self,
-                   "<bookmark mark='a'/> How, in this series' summary. State-owned banks lent for steel mills, and for the "
-                   "railways, flats and factories that used their steel. <bookmark mark='b'/> Local governments competed for "
-                   "mills, which brought jobs, taxes and growth that officials were judged on. <bookmark mark='c'/> Land, "
-                   "power and loans came cheap to the favoured. <bookmark mark='d'/> The result was a few state-owned national "
-                   "champions alongside many private mills, built faster than any plan could have coordinated.",
-                   lines, "this series' summary; Juhász, Lane and Rodrik (2024) for the literature")
+                   "<bookmark mark='a'/> How did it happen? The standard account runs like this. "
+                   "State-owned banks lent for steel mills, and for the railways, flats and factories that used their steel. "
+                   "<bookmark mark='b'/> Local governments competed for mills, which brought jobs, taxes and the growth that "
+                   "officials were judged on. <bookmark mark='c'/> Land, power and loans came cheap to the favoured. "
+                   "<bookmark mark='d'/> The result was a few state-owned national champions alongside many private mills, "
+                   "built faster than any single plan could have coordinated, and more of them than anyone needed.",
+                   lines, "a summary; Juhász, Lane and Rodrik (2024) for the literature")
+
+    def council(self):
+        P = R["policy_cn"]
+        lo, hi = P["cut"]
+        q = quote(["'From 2016, in five years, cut crude steel capacity", f"by a further {lo:.0f} to {hi:.0f} million tonnes ...",
+                   "No region or department may approve new steel", "capacity under any name or in any way.'"],
+                  "State Council, Guofa [2016] No. 6, 1 February 2016 (our translation)", size=20, width=8.4
+                  ).move_to([1.4, 0.5, 0])
+        bf = draw.blast_furnace(2.4).move_to([-5.0, -0.3, 0])
+        src = source("State Council of the People's Republic of China, Opinions on Resolving Overcapacity in the Steel Industry (2016)", size=12)
+        beat(self,
+             "<bookmark mark='a'/> How do we know it was more than anyone needed? Because the state said so. On the first "
+             "of February 2016 China's State Council ordered the industry to close "
+             f"{lo:.0f} to {hi:.0f} million tonnes of capacity in five years, and forbade any region to approve a new mill "
+             "'under any name or in any way'. It told officials to end 'improper government intervention in the market and "
+             "local protection of enterprises', and set up a fund to resettle the workers. The government whose banks and "
+             f"towns had built the furnaces was now paying to shut them. Yet output kept rising for four more years, to its "
+             "peak in 2020: the order closed the smallest furnaces first, and output from the rest kept growing.",
+             base=[src], steps=[VGroup(q, bf)])
 
     def credit(self):
         F = R["finance"]["china"]
@@ -64,9 +86,9 @@ class China(VoiceoverScene):
                         (f"{F['manuf'][1]:.1f}%", "manufacturing's share of China's output", NEW)], y=0.6, size=38, span=12.0)
         src = source("World Bank, World Development Indicators", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Lending to China's firms and households rose from {F['credit00']:.0f} per cent of a "
-             f"year's output in 2000 <bookmark mark='b'/> to {F['credit'][1]:.0f} per cent. <bookmark mark='c'/> And "
-             f"manufacturing is still {F['manuf'][1]:.1f} per cent of China's output, more than twice America's share.",
+             "<bookmark mark='a'/> The money shows in the national numbers. Lending to China's firms and households went "
+             f"from about one year's output in 2000 <bookmark mark='b'/> to almost two. <bookmark mark='c'/> And "
+             "manufacturing is still about a quarter of China's output, more than twice its share in America.",
              base=[src], steps=list(c))
 
     def demand(self):
@@ -77,26 +99,27 @@ class China(VoiceoverScene):
         src = source("World Steel Association, World Steel in Figures 2026 (apparent steel use)", size=12)
         C = R["china"]["steel"]
         beat(self,
-             f"<bookmark mark='a'/> Now the building is slowing. China used {A[2021]:.0f} million tonnes of finished steel at "
-             f"home in 2021, <bookmark mark='b'/> and {A[2025]:.0f} million in 2025. Its mills made {C[2025]:.0f} million "
-             "tonnes of crude steel that year. The difference has to go somewhere: abroad, or into stock, and other "
-             "countries' steelmakers and governments watch the exports closely.",
+             "<bookmark mark='a'/> Now the building is slowing, and the furnaces have not caught up. China used about "
+             f"{A[2021]:.0f} million tonnes of finished steel at home in 2021, <bookmark mark='b'/> and about "
+             f"{A[2025]:.0f} million in 2025, a fall of a sixth in four years. Its mills still made {C[2025]:.0f} million "
+             "tonnes of crude steel. The difference has to go somewhere: into stock, or abroad, which is why every other "
+             "steelmaking country in this film now watches China's exports, and why America's tariff speaks of the world's "
+             "'excess capacity'.",
              base=[rows.axis, hd, src], steps=[VGroup(rows[0]), VGroup(*rows[1:])])
 
     def run_(self):
         r = R["run"]["res"]["China"]
         c = R["run"]["market"].c
         cc = stat_cards([(f"{r['overcapacity']:.2f}", "capacity against what buyers would take at cost, average after the boom", CN),
-                         (f"{r['price_after']:.2f}", f"the price after the boom (cost: {c:.2f})", DEAD),
-                         (f"{100 * r['own_share_end']:.0f}%", "our company's share at the end", OLD)], y=0.6, size=36, span=12.4)
+                         (f"${USD * r['price_after']:,.0f}", f"a tonne after the boom (cost: ${USD * c:,.0f})", DEAD),
+                         (f"{100 * r['own_share_end']:.0f}%", f"{FIRM}'s share at the end", OLD)], y=0.6, size=36, span=12.4)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Run it showed the same shape. Under China's rules, capacity after the boom "
-             f"averaged {r['overcapacity']:.2f} times what buyers would take even at cost, <bookmark mark='b'/> the price "
-             f"averaged {r['price_after']:.2f}, "
-             f"almost the {c:.2f} it costs to make, <bookmark mark='c'/> and our company, swamped by subsidized entrants, "
-             f"ended with {100 * r['own_share_end']:.0f} per cent of the industry. Cheap steel for the country; losses for "
-             "the steelmakers.",
+             "<bookmark mark='a'/> Run it showed the same shape. Under China's rules, capacity after the boom ran ahead of "
+             "what buyers would take even at cost, <bookmark mark='b'/> steel sold for barely more than it cost to make, "
+             f"<bookmark mark='c'/> and {FIRM}, swamped by subsidized newcomers, ended with a sliver of the industry. Cheap "
+             "steel for the country's builders; losses for its steelmakers; and a bill that lands, in the end, on the banks "
+             "that lent for the furnaces.",
              base=[tag], steps=list(cc))
 
     def lesson_(self):
@@ -106,7 +129,7 @@ class China(VoiceoverScene):
                 (f"{H['share25']:.0f}% of the world's steel in 2025", NEW),
                 ("state banks, competing local governments, cheap inputs", CASH),
                 ("more steel than it uses at home now: the surplus goes abroad or into stock", DEAD)],
-               f"So: <bookmark mark='a'/> China went from {H['china92']:.0f} million tonnes of steel to {H['china_peak']:,.0f} "
-               f"million. <bookmark mark='b'/> It makes {H['share25']:.0f} per cent of the world's steel. "
-               "<bookmark mark='c'/> State banks, competing local governments and cheap inputs built it. "
-               "<bookmark mark='d'/> And now it makes more than it uses at home, so the surplus goes abroad or into stock.")
+               "<bookmark mark='a'/> China multiplied its steel output more than tenfold in under thirty years, "
+               "<bookmark mark='b'/> and now makes more than half the world's steel. <bookmark mark='c'/> State banks, "
+               "competing local governments and cheap inputs built it, and in 2016 the state itself ordered part of it shut. "
+               "<bookmark mark='d'/> It now makes more than it uses at home, and the surplus goes abroad or into stock.")

@@ -30,10 +30,10 @@ class Called(VoiceoverScene):
         names = list(ser)
         beat(self,
              "<bookmark mark='a'/> Each grey line is one outlook's path for American solar. The 2010 outlook saw it levelling "
-             f"off near {C['aeo'][2010][2020]:.0f} billion kilowatt-hours a year. <bookmark mark='b'/> Each later outlook started "
-             "higher, and each again bent towards a plateau. <bookmark mark='c'/> Even the 2016 and 2020 outlooks, which "
-             "expected a boom, expected less than came. <bookmark mark='d'/> What happened is the gold line: "
-             f"{C['a25']:.0f} billion kilowatt-hours in 2025, and still rising steeply.",
+             "off almost at once, at a small fraction of what came. <bookmark mark='b'/> Each later outlook started higher, and "
+             "each again bent towards a plateau, as if the growth of the last few years would be the last. "
+             "<bookmark mark='c'/> Even the later outlooks, which expected a boom, expected less than came. "
+             "<bookmark mark='d'/> What happened is the gold line, still rising steeply in 2025.",
              base=[ch.frame, src], steps=[VGroup(*[VGroup(ch.lines[n], ch.labels[n]) for n in names[:1]]),
                                           VGroup(*[VGroup(ch.lines[n], ch.labels[n]) for n in names[1:3]]),
                                           VGroup(*[VGroup(ch.lines[n], ch.labels[n]) for n in names[3:5]]),
@@ -50,7 +50,8 @@ class Called(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Outlook by outlook: the 2010 edition's figure for 2025 was out by a factor of "
              f"{C['ratio10']:.0f}. <bookmark mark='b'/> The 2015 edition's by a factor of almost seven. <bookmark mark='c'/> The "
-             f"2020 edition, five years before the date, was still {100 * (1 - 1 / C['ratio20']):.0f} per cent short.",
+             f"2020 edition, five years before the date, was still {100 * (1 - 1 / C['ratio20']):.0f} per cent short. None of them "
+             "was ever too high.",
              base=[t[0], src], steps=[VGroup(*t[1:3]), VGroup(*t[3:6]), VGroup(*t[6:], foot)])
 
     def verdict(self):
@@ -63,11 +64,12 @@ class Called(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' verdict", size=12)
         beat(self,
-             "<bookmark mark='a'/> The verdict: wrong every time, and always in the same direction. <bookmark mark='b'/> The "
-             "outlooks are not meant as bets; they assume the laws in force when they are written. "
-             "<bookmark mark='c'/> But costs kept falling faster than the modellers assumed, and capacity followed the costs. "
-             "<bookmark mark='d'/> In this series' reading, a forecast that misses in one direction for ten years running is "
-             "underweighting something, and here it was the learning curve.",
+             "<bookmark mark='a'/> The verdict: wrong every time, and always in the same direction. <bookmark mark='b'/> To be "
+             "fair, the outlooks are not meant as bets; they assume the laws in force when they are written, and new subsidies "
+             "came along. <bookmark mark='c'/> But costs also kept falling faster than the modellers assumed, and capacity "
+             "followed the costs. <bookmark mark='d'/> A forecast that misses in one direction for ten years running is "
+             "underweighting something, and here it was the learning curve from the opening of this film: each outlook treated "
+             "the price as something that would settle, when the price kept falling because people kept buying.",
              base=[tag], steps=list(g))
 
     def ours(self):
@@ -86,12 +88,13 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say American solar will generate more than {C['threshold']:.0f} billion "
-             f"kilowatt-hours in 2026, {C['need']:.0f} per cent more than in 2025, and give it {100 * C['prob']:.0f} per cent. "
-             f"<bookmark mark='b'/> For: it grew {C['grow'][2024]:.0f} and {C['grow'][2025]:.0f} per cent in the last two years, "
-             "and developers are racing the credits' deadline. Against: it grew only "
-             f"{C['grow'][2023]:.0f} per cent in 2023, and weather, curtailment and trade rules can all slow it. "
-             "<bookmark mark='c'/> The EIA's figures for 2026 will settle it early in 2027.",
+             "Then a forecast of our own, with its date on it, so that it can be scored like the EIA's. <bookmark mark='a'/> "
+             f"American solar will generate more than {C['threshold']:.0f} billion kilowatt-hours in 2026, about a fifth more "
+             f"than in 2025. We put the chance at {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> In its favour: output grew "
+             "by more than a quarter in each of the last two years, and developers are racing to finish projects before the "
+             "credits end. Against it: growth was slower in 2023, and weather, trade rules and curtailment, when grid operators "
+             "order farms to switch off because the wires are full, can all hold it back. <bookmark mark='c'/> When the EIA "
+             "publishes its estimate for the year, early in 2027, we will mark it right or wrong here.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

@@ -32,8 +32,9 @@ class Ltl(VoiceoverScene):
              "shippers and bring them to a service center, a long building with dozens of doors. <bookmark mark='b'/> "
              "There they are sorted and packed into full trailers bound for another service center, near where they are "
              "going, <bookmark mark='c'/> and delivered from there. Every shipment is handled several times, and the "
-             f"network needs buildings everywhere. <bookmark mark='d'/> Old Dominion had {L['sc']:.0f} of them at the end "
-             f"of 2025, handling {L['spd']:,.0f} shipments a day.",
+             f"network needs buildings near every city it serves. <bookmark mark='d'/> Old Dominion had {L['sc']:.0f} of "
+             "them at the end of 2025, handling tens of thousands of shipments a day. It is the trick of Run it again: "
+             "many half-full trucks turned into a few full ones, with a building doing the matching.",
              base=[src], steps=[VGroup(shippers[:3], pick, sc[0]), VGroup(trunk, tl, sc[1]), VGroup(shippers[3:], drop), c])
 
     def price(self):
@@ -44,11 +45,12 @@ class Ltl(VoiceoverScene):
         lab = tx("Old Dominion, 2025 against 2024", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Old Dominion Freight Line, Form 10-K for 2025", size=12)
         beat(self,
-             "Watch what that network allows in a bad year. <bookmark mark='a'/> In 2025 Old Dominion carried 9.1 per cent "
-             "fewer tons <bookmark mark='b'/> and 7.8 per cent fewer shipments. <bookmark mark='c'/> Yet it was paid 3.9 "
-             "per cent more for each hundred pounds, <bookmark mark='d'/> and 2.4 per cent more for each shipment. A "
-             "In this series' reading, a truckload carrier in a falling market cuts its price to keep its trucks moving; a "
-             "part-load network with few rivals can hold its price and carry less.",
+             "Watch what that network allows in a bad year. <bookmark mark='a'/> In 2025 Old Dominion carried about a "
+             "tenth fewer tons <bookmark mark='b'/> and fewer shipments. <bookmark mark='c'/> Yet it was paid more for "
+             "each hundred pounds, <bookmark mark='d'/> and more for each shipment. A truckload carrier in a falling "
+             "market has to cut its price to keep its trucks moving, because the next one-truck firm will. A part-load "
+             "network with few rivals can hold its price and carry less, because the shipper's alternatives are other "
+             "networks with the same buildings to pay for.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2], rows[3]])
 
     def old(self):
@@ -61,11 +63,13 @@ class Ltl(VoiceoverScene):
         end = tx("Chapter 11, 6 August 2023", 15, BAD, bold=True).move_to(ch.ax.c2p(2022.6, 91.5))
         src = source("Forms 10-K via SEC company facts; Yellow Corporation, Forms 10-K for 2022 and 8-K of 7 August 2023", size=12)
         beat(self,
-             "Two companies with the same kind of network. <bookmark mark='a'/> Old Dominion, 'a single integrated, "
-             f"union-free organization' that opened a net 35 service centers in ten years, spent {L['odfl'][2016]:.0f} cents of each dollar in 2016 and "
-             f"{L['odfl'][2022]:.0f} in 2022. <bookmark mark='b'/> Yellow, once one of the largest, spent "
-             f"{L['yell'][2019]:.0f} or more in most years. <bookmark mark='c'/> On 6 August 2023 it filed for bankruptcy; "
-             f"about {L['yell_emp']:,.0f} people had worked there at the end of 2022.",
+             "Two companies with the same kind of network, and opposite fates. <bookmark mark='a'/> Old Dominion, which "
+             "calls itself 'a single integrated, union-free organization', opened a net thirty-five service centers in ten years, "
+             f"and brought its operating ratio down from about {L['odfl'][2016]:.0f} cents to about "
+             f"{L['odfl'][2022]:.0f}. <bookmark mark='b'/> Yellow, once one of the largest, spent nearly every dollar it "
+             "earned, year after year, leaving little to renew its buildings or its fleet. <bookmark mark='c'/> On "
+             f"6 August 2023 it filed for bankruptcy; about {L['yell_emp']:,.0f} people had worked there. The same kind "
+             "of network made one company and broke the other: buildings only pay when enough freight runs through them.",
              base=[ch.frame, hund, src], steps=[VGroup(ch.lines["Old Dominion"], ch.labels["Old Dominion"]),
                                                 VGroup(ch.lines["Yellow"], ch.labels["Yellow"]), end])
 
@@ -77,9 +81,10 @@ class Ltl(VoiceoverScene):
         lab = tx("operating profit per dollar of revenue, 2025: less than truckload against truckload", 16, GREY_A).to_edge(UP, buff=0.6)
         tag = estimate_tag("Forms 10-K via SEC company facts; the reading is this series'", size=12)
         beat(self,
-             "And the result, in a soft year. <bookmark mark='a'/> The part-load carriers kept "
-             f"{M['Old Dominion'][2025]:.0f}, {M['Saia'][2025]:.0f} and {M['XPO'][2025]:.0f} cents of each dollar in 2025. "
-             f"<bookmark mark='b'/> The truckload carriers, {M['Knight-Swift'][2025]:.0f}, {M['Schneider'][2025]:.0f} and "
-             f"{M['Werner'][2025]:.1f}. In this series' reading, the buildings are the moat: anyone can buy a truck, but "
-             "hundreds of service centers near every city take many years to assemble.",
+             "And the result, in a soft year. <bookmark mark='a'/> The part-load carriers kept between "
+             f"{min(M[k][2025] for k in ('Old Dominion', 'Saia', 'XPO')):.0f} and "
+             f"{max(M[k][2025] for k in ('Old Dominion', 'Saia', 'XPO')):.0f} cents of each dollar as operating profit. "
+             "<bookmark mark='b'/> The truckload carriers kept a few cents at most. The buildings are the moat, the "
+             "advantage a rival cannot easily cross: anyone can buy a truck, but hundreds of service centers near every "
+             "city take many years and a great deal of land to assemble.",
              base=[rows.axis, lab, tag], steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])

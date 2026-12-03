@@ -7,7 +7,7 @@ H1C, Q3C = "#7EC8F5", "#B58CFF"
 
 class Called(VoiceoverScene):
     def construct(self):
-        card(self, 13, "Called it?", "Who saw the boom coming?", "Chapter thirteen. Called it?", lit=("change",))
+        card(self, 17, "Called it?", "Who saw the boom coming?", "Chapter seventeen. Called it?", lit=("change",))
         self.moore()
         self.market()
 
@@ -111,7 +111,7 @@ class Called(VoiceoverScene):
                        tx(f"Probability: {100 * C['prob']:.0f}%", 26, PRICE, bold=True),
                        tx("Checked against WSTS's full-year figure in early 2027", 14, GREY_A)).arrange(DOWN, buff=0.1).move_to([0, 2.2, 0])
         why = VGroup(tx(f"For: sales grew more than a fifth a quarter for three quarters running; a fourth quarter {100 * C['q4_growth']:.0f}% above the third is enough", 14, GOOD),
-                     tx("Against: memory booms end abruptly (chapter eight); buyers who stocked up early stop ordering", 14, BAD)).arrange(
+                     tx("Against: memory booms end abruptly (chapter ten); buyers who stocked up early stop ordering", 14, BAD)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.06).move_to([0, 0.55, 0])
         src2 = source("WSTS Q2 2026 release; SIA, 3 November 2026 (third quarter, 'more than 20% quarter-to-quarter for the third "
                       "consecutive quarter')", size=13)
@@ -120,7 +120,7 @@ class Called(VoiceoverScene):
             f"${C['threshold'] / 1000:.1f} trillion for the year, the fourth quarter has to bring in about "
             f"${C['q4_needed']:.0f} billion: {100 * C['q4_growth']:.0f} per cent more than the third. <bookmark mark='b'/> "
             "Sales have grown by more than a fifth a quarter for three quarters running, so we think it will. Against us: "
-            "memory booms end abruptly, as chapter eight showed, and buyers who stocked up early can stop ordering all at "
+            "memory booms end abruptly, as chapter ten showed, and buyers who stocked up early can stop ordering all at "
             f"once. <bookmark mark='c'/> We give it {100 * C['prob']:.0f} per cent, and we will check it against WSTS's "
             "first full-year figure, due early in 2027, right or wrong."
         ) as vo:

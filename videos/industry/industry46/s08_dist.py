@@ -42,11 +42,11 @@ class Dist(VoiceoverScene):
         hd = tx("Charles Schwab: a platform", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("The Charles Schwab Corporation, Form 10-K for 2025", size=12)
         beat(self,
-             "Take the largest of the platforms in this film's filings. <bookmark mark='a'/> Charles Schwab held "
-             f"{D['assets']:.1f} trillion dollars of its clients' assets at the end of 2025, <bookmark mark='b'/> in "
-             f"{D['accounts']:.1f} million active brokerage accounts, besides 5.7 million workplace retirement accounts. "
-             f"<bookmark mark='c'/> New money in 2025 was {D['nna']:.0f} billion dollars, about five per cent of what it held "
-             "at the start: more than most fund managers' entire assets.",
+             "Take the largest of the platforms in this film's filings. <bookmark mark='a'/> Charles Schwab held nearly "
+             f"{D['assets']:.0f} trillion dollars of its clients' assets at the end of 2025, <bookmark mark='b'/> in about "
+             f"{D['accounts']:.0f} million brokerage accounts. <bookmark mark='c'/> New money in 2025 alone was about half a "
+             "trillion dollars, five per cent of what it held at the start: more than most fund managers' entire assets. A "
+             "platform does not need to pick a single stock to gather more money than the stock pickers.",
              base=[hd, src], steps=list(c))
 
     def cash(self):
@@ -83,8 +83,9 @@ class Dist(VoiceoverScene):
              "Now an adviser, at scale. <bookmark mark='a'/> Morgan Stanley's wealth management business looked after "
              f"{D['clients'] / 1000:.1f} trillion dollars of clients' money at the end of 2025. <bookmark mark='b'/> "
              f"{D['feebased'] / 1000:.2f} trillion of it sat in accounts that pay a fee on their assets every year for advice. "
-             f"<bookmark mark='c'/> Its asset management revenue came to about {D['fee_rate']:.2f} per cent of those accounts, "
-             "by this series' arithmetic: more than the average active fund's fee, on top of whatever funds the account holds.",
+             "<bookmark mark='c'/> Divide its asset management revenue by those accounts, and the charge comes to about "
+             f"{D['fee_rate']:.2f} per cent a year: more than the average active fund's fee, on top of whatever funds the "
+             "account holds.",
              base=[hd, src], steps=list(c))
 
     def advisers(self):
@@ -104,8 +105,8 @@ class Dist(VoiceoverScene):
              f"<bookmark mark='a'/> Of that business's {D['rev']:.1f} billion dollars of revenue in 2025, "
              f"<bookmark mark='b'/> {100 * D['comp'] / D['rev']:.0f} per cent went on pay, including the financial advisers "
              f"who hold the client relationships, <bookmark mark='c'/> and {100 * D['pretax'] / D['rev']:.0f} per cent was left "
-             "as profit before tax. In this series' reading, the scarce thing in wealth management is a person the client "
-             "trusts, and the pay follows that person.",
+             "as profit before tax. The scarce thing in wealth management is a person the client trusts, and the pay follows "
+             "that person: an adviser who moves to a rival firm can often take the clients along.",
              base=[hd, src], steps=[bar, labs[:2], labs[2]])
 
     def defaults(self):
@@ -143,8 +144,8 @@ class Dist(VoiceoverScene):
         beat(self,
              "Put the prices side by side. <bookmark mark='a'/> The index fund costs five hundredths of a per cent. "
              "<bookmark mark='b'/> The average active fund, sixty-four hundredths. <bookmark mark='c'/> And advice on the account "
-             "that holds them, at one large firm, about seventy-three hundredths. In this series' reading, as the fund became a "
-             "commodity, the margin moved along the chain to whoever owns the relationship with the saver.",
+             "that holds them, at one large firm, about seventy-three hundredths. As the fund became a commodity, the margin "
+             "moved along the chain to whoever owns the relationship with the saver.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def lesson(self):
@@ -155,7 +156,8 @@ class Dist(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> between the saver and the fund stand advisers and platforms. <bookmark mark='b'/> Platforms "
+             "The chain, then. <bookmark mark='a'/> Between the saver and the fund stand advisers and platforms. "
+             "<bookmark mark='b'/> Platforms "
              "earn as much on their clients' idle cash as on funds. <bookmark mark='c'/> Advice is charged on assets, like the "
              "fund, and often at a higher rate. <bookmark mark='d'/> And the default in a retirement plan is the best salesman "
              "of all.",

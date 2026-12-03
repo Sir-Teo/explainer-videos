@@ -26,10 +26,10 @@ class Newspapers(VoiceoverScene):
         src = source("Pew Research Center (Editor & Publisher; Alliance for Audited Media; Pew's estimates from 2015)", size=12)
         news = draw.newspaper(1.2).move_to([5.4, 1.4, 0])
         beat(self,
-             f"<bookmark mark='a'/> Americans bought more daily newspapers every decade until {pk}, when "
-             f"{N['weekday'][pk]:.0f} million were sold on a weekday. <bookmark mark='b'/> Then the number fell, slowly at "
-             f"first, then faster: to {N['weekday'][ys[-1]]:.0f} million in {ys[-1]}. A third of "
-             "the peak, and many of those copies digital.",
+             f"<bookmark mark='a'/> Americans bought more and more daily newspapers until {pk}, when "
+             f"{N['weekday'][pk]:.0f} million were sold on an average weekday. <bookmark mark='b'/> Then the number fell, "
+             "slowly at first, then faster, to a third of the peak, and many of those copies are now read on a screen. "
+             "Readers left their paper the way people leave a habit: gradually.",
              base=[ch.frame, src, news], steps=[ch.lines["weekday copies"], m])
 
     def real(self):
@@ -44,9 +44,10 @@ class Newspapers(VoiceoverScene):
         src = source("Pew Research Center, deflated by the CPI (FRED CPIAUCSL); this series' arithmetic", size=12)
         beat(self,
              "<bookmark mark='a'/> The money tells it faster. In today's dollars, newspaper advertising peaked in "
-             f"{pk} at about {N['ads_real'][pk]:.0f} billion dollars a year. <bookmark mark='b'/> By {ys[-1]} it was "
-             f"{N['ads_real'][ys[-1]]:.0f} billion. In this series' reading, classified advertisements for jobs, cars and "
-             "homes moved to websites that did them better, and display advertising followed readers' attention online.",
+             f"{pk} at about {N['ads_real'][pk]:.0f} billion dollars a year. <bookmark mark='b'/> Twenty-two years later it "
+             "was about a ninth of that. Advertisers did not leave gradually. The small advertisements for jobs, cars and "
+             "homes, called classifieds, went to websites that were searchable and cheap, and the big display advertisements "
+             "followed readers' attention online. And advertising had paid for most of the newsroom.",
              base=[ch.frame, src], steps=[ch.lines["advertising, $bn of 2025"], m])
 
     def mcclatchy(self):
@@ -58,10 +59,12 @@ class Newspapers(VoiceoverScene):
         hd = tx("McClatchy's revenue, $bn", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("The McClatchy Company, Form 10-K for 2008 (selected financial data) and SEC company facts", size=12)
         beat(self,
-             f"<bookmark mark='a'/> McClatchy bought Knight Ridder in 2006 and more than doubled: revenue of {rev[2005]:.2f} billion dollars in 2005, {rev[2007]:.2f} billion in 2007. "
-             f"<bookmark mark='b'/> Then the advertising went. By 2019 revenue was {rev[2019]:.2f} billion, it still owed "
-             f"{N['mni_debt'] * 1000:.0f} million dollars of long-term debt, and in February 2020 it went into bankruptcy. It "
-             "had bought at the top of a cliff.",
+             "<bookmark mark='a'/> Back to McClatchy, from the opening. Buying Knight Ridder in 2006 more than doubled its "
+             f"revenue, to {rev[2007]:.1f} billion dollars in 2007. <bookmark mark='b'/> Then the advertising went. By 2019 "
+             "its revenue had fallen by more than two-thirds, yet it still owed "
+             f"{N['mni_debt'] * 1000:.0f} million dollars of long-term debt, and in February 2020 it went into bankruptcy. "
+             "Debt is a fixed cost too: it does not shrink when the sales do. McClatchy had bought at the top of a cliff, "
+             "and partly with borrowed money.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:])])
 
     def chains(self):
@@ -74,10 +77,11 @@ class Newspapers(VoiceoverScene):
         m = marker(ch.ax, 2020, N["gci"][2020], "after the 2019 combination", CORE, side=UP)
         src = source("SEC company facts (Gannett's and Lee Enterprises' Forms 10-K); Gannett's Form 10-K for 2019", size=12)
         beat(self,
-             "<bookmark mark='a'/> The survivors became consolidators. In November 2019 New Media bought Gannett, took its "
-             f"name and ran {int(get('gci60.dailies'))} daily papers; <bookmark mark='b'/> revenue jumped to "
-             f"{N['gci'][2020]:.1f} billion dollars in 2020, and has fallen every year since, to {N['gci'][2025]:.1f} billion "
-             "in 2025. Lee's path has the same shape. Buying rivals cuts costs once; it does not stop the decline.",
+             "<bookmark mark='a'/> The survivors became consolidators: companies that buy up other papers and share one set "
+             "of costs among them. In November 2019 New Media bought Gannett, took its name and ran "
+             f"{int(get('gci60.dailies'))} daily papers. <bookmark mark='b'/> Its revenue jumped with the purchase, then fell "
+             "every year after it, by about a third in five years. Lee's path has the same shape. Buying rivals cuts costs "
+             "once; it does not stop the decline.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["Gannett"], ch.labels["Gannett"], ch.lines["Lee"], ch.labels["Lee"]), m])
 
     def times(self):
@@ -90,9 +94,9 @@ class Newspapers(VoiceoverScene):
              "<bookmark mark='a'/> One paper went the other way. The New York Times ended 2025 with "
              f"{get('nyt60.subs'):.2f} million subscribers, <bookmark mark='b'/> {get('nyt60.digital'):.2f} million of them "
              "paying only for digital, for news, games, recipes and product reviews. <bookmark mark='c'/> Its revenue, "
-             f"{N['nyt'][2025]:.2f} billion dollars, was above its 2009 level, and it aims at {get('nyt60.aim'):.0f} million "
-             "subscribers by the end of 2027. In this series' reading, a national brand could charge readers; most local "
-             "papers could not.",
+             f"{N['nyt'][2025]:.1f} billion dollars, was above its 2009 level, and it aims at {get('nyt60.aim'):.0f} million "
+             "subscribers by the end of 2027. What it sold was a national brand, read across the country and beyond it. A "
+             "local paper has far fewer possible readers, and most local papers could not get enough of them to pay.",
              base=[src], steps=list(c))
 
     def lesson_(self):
@@ -103,7 +107,7 @@ class Newspapers(VoiceoverScene):
                 ("advertisers left fast: nearly nine-tenths of the money gone", DEAD),
                 ("buying rivals cut costs once; McClatchy bought at the top", CORE),
                 ("one national paper made readers pay; most local ones could not", LIVE)],
-               "So: <bookmark mark='a'/> the readers left slowly, <bookmark mark='b'/> and the advertisers fast, taking "
+               "<bookmark mark='a'/> The readers left slowly, <bookmark mark='b'/> and the advertisers fast, taking "
                "nearly nine-tenths of the money in today's dollars. <bookmark mark='c'/> Consolidation cut costs once, and "
                "McClatchy bought at the top. <bookmark mark='d'/> One national paper made readers pay; most local papers could "
                "not.")

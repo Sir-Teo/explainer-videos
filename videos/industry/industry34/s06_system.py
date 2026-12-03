@@ -25,9 +25,9 @@ class System(VoiceoverScene):
         beat(self,
              "Domino's makes the dough. It runs 22 regional dough centres in America that make dough and deliver food and other "
              f"supplies to substantially all its American stores. <bookmark mark='a'/> In 2025 that supply business sold "
-             f"{Sy['supply']:.1f} billion dollars, {100 * Sy['supply'] / Sy['dpz_rev']:.0f} per cent of Domino's revenue. "
-             f"<bookmark mark='b'/> Royalties and fees from its American franchisees were only {Sy['dpz_royal'] * 1e3:.0f} million. "
-             f"<bookmark mark='c'/> The supply business earned about {100 * Sy['scinc'] / Sy['supply']:.0f} cents on the dollar: "
+             f"{Sy['supply']:.1f} billion dollars, more than half of Domino's revenue. <bookmark mark='b'/> Royalties and fees "
+             "from its American franchisees came to less than a quarter of that. <bookmark mark='c'/> The supply business "
+             f"earned about {100 * Sy['scinc'] / Sy['supply']:.0f} cents on the dollar: "
              "a wholesaler's margin from Part 33, on a captive customer base, with the pizza made the same everywhere.",
              base=[rows.axis, hd, pz, src], steps=[rows[0], rows[1], note])
 
@@ -57,8 +57,7 @@ class System(VoiceoverScene):
         beat(self,
              "And the system is a set of rules. <bookmark mark='a'/> A franchisee follows the franchisor's menu, recipes, "
              "kitchen layout and suppliers, which is what makes a meal taste the same in every town, <bookmark mark='b'/> "
-             "and what keeps a drive-through queue moving. <bookmark mark='c'/> In this series' reading, the rules are the "
-             "product: a customer trusts a sign on a strange road because the system makes the restaurant behind it "
+             "and what keeps a drive-through queue moving. <bookmark mark='c'/> The rules are the product: a customer trusts a sign on a strange road because the system makes the restaurant behind it "
              "predictable, and every franchisee pays for that trust and benefits from it.",
              base=[tag], steps=[rs, cars, g])
 

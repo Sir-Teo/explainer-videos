@@ -6,8 +6,9 @@ from videos.industry.industry52.common import *  # noqa: F403
 class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: price a class", "One price for everyone, or a high price and a lot of aid?",
-             "Chapter one. Run it. You set the price of a private college with a thousand places and six thousand applicants. You "
-             "want money, and you want a strong class, because the rankings reward it.", lit=("dollar", "moat"))
+             "Chapter one. Run it. You set the price of a private college with a thousand places and six thousand applicants. "
+             "You want money, and you want a strong class, because the rankings reward it. You can have more of one only by "
+             "giving up some of the other, unless you find a cleverer way to price.", lit=("dollar", "moat"))
         self.applicants()
         self.oneprice()
         self.frontier()
@@ -25,10 +26,14 @@ class Run(VoiceoverScene):
                    tx(f"educating one student costs you {usd(U['cost'])} a year", 18, OUT)).arrange(DOWN, buff=0.25).move_to([0, -0.6, 0])
         tag = estimate_tag("the Works: a simulated class (explainer/industry/works/university.py)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> {U['n']:,} students apply for {U['seats']:,} places. <bookmark mark='b'/> They differ in ability "
-             "and in what their families earn, <bookmark mark='c'/> and what a year at your college is worth to each of them rises with "
-             f"both. <bookmark mark='d'/> Teaching a student costs you about {U['cost']:,.0f} dollars a year. When more want to come "
-             "than you have places, you take the ablest.",
+             "<bookmark mark='a'/> The college lives in the Works, the simulated companies these films build in code, so "
+             f"every applicant here is a made-up student with an ability and a family income. {U['n']:,} of them apply for "
+             f"{U['seats']:,} places. <bookmark mark='b'/> They differ in ability and in what their families earn, "
+             "<bookmark mark='c'/> and what a year at your college is worth to each of them rises with both. "
+             f"<bookmark mark='d'/> Teaching a student costs you about {U['cost']:,.0f} dollars a year. When more want to come "
+             "than you have places, you take the ablest. Now choose how to price. One price for everyone, as a shop does? A "
+             "high list price, with aid for each family that cannot pay it? Or that list price with aid for the ablest "
+             "students, whatever their families earn? Pause, and pick one.",
              base=[tag], steps=[crowd, g[0], VGroup(g[1], g[2]), g[3]])
 
     def oneprice(self):
@@ -46,10 +51,10 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         b, ch = U["schemes"]["one price, $52,500"], U["schemes"]["one price, $35,000"]
         beat(self,
-             "<bookmark mark='a'/> First, charge everyone the same. As you raise the price, revenue rises, up to about "
-             f"{b['revenue'] / 1e6:.0f} million dollars at {b['list']:,.0f} a year. <bookmark mark='b'/> But the class gets weaker: "
-             "the able students from poorer families can no longer come, and you fill the places with whoever can pay. At "
-             f"{b['list']:,.0f} dollars, {100 * b['poor_share']:.0f} per cent of the class comes from a lower-income family.",
+             "<bookmark mark='a'/> If you picked one price for all: as you raise it, revenue rises, up to about "
+             f"{b['revenue'] / 1e6:.0f} million dollars at {b['list']:,.0f} a year. <bookmark mark='b'/> But the class gets "
+             "weaker: the able students from poorer families can no longer come, and you fill the places with whoever can "
+             "pay. At that price almost no one in the class comes from a lower-income family.",
              base=[c1.frame, c2.frame, hd, tag], steps=[VGroup(c1.lines["revenue"], c1.labels["revenue"]),
                                                         VGroup(c2.lines["ability"], c2.labels["ability"])])
 
@@ -69,10 +74,11 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         n = S["list and need-based aid"]
         beat(self,
-             "<bookmark mark='a'/> Plot the class you get against the money you get. A single price gives you this curve: more of one "
-             f"means less of the other. <bookmark mark='b'/> Now publish a list price of {U['list']:,.0f} dollars and give aid to every "
-             f"family that cannot pay it, down to half its income. You get {n['revenue'] / 1e6:.1f} million dollars and a class as "
-             "strong as at a single price of 35 thousand, above the curve. <bookmark mark='c'/> Add some merit aid and you buy a "
+             "<bookmark mark='a'/> Plot the class you get against the money you get. A single price gives you this curve: "
+             "more of one means less of the other. <bookmark mark='b'/> If you picked the high list price with aid for need, "
+             f"you publish {U['list']:,.0f} dollars and bring every family that cannot pay it down to half its income. You get "
+             f"{n['revenue'] / 1e6:.1f} million dollars and a class as strong as at a single price of 35 thousand: a point "
+             "above the curve, which no single price can reach. <bookmark mark='c'/> And if you added merit aid, you buy a "
              "slightly stronger class for a little less money.",
              base=[ch.frame, tag], steps=[VGroup(L["one price for all"], Lb["one price for all"]), m1, m2])
 
@@ -90,11 +96,13 @@ class Run(VoiceoverScene):
         tag = estimate_tag(f"the Works: the list price is {usd(U['list'])}; need-based aid down to {100 * U['efc']:.0f}% of family income", size=12)
         n = S["list and need-based aid"]
         beat(self,
-             "<bookmark mark='a'/> Side by side. <bookmark mark='b'/> One price at 35 thousand. <bookmark mark='c'/> One price at the "
-             f"revenue-maximizing 52 thousand. <bookmark mark='d'/> The list price with need-based aid: {n['revenue'] / 1e6:.1f} million, "
-             f"a strong class, {100 * n['poor_share']:.0f} per cent from lower-income families, and only {100 * n['paying_list']:.0f} per "
-             f"cent paying the list price; the average discount is {100 * n['discount']:.0f} per cent. <bookmark mark='e'/> With merit "
-             "aid added, nobody pays the list. <bookmark mark='f'/> With merit aid alone, the class is rich and the discount smaller.",
+             "<bookmark mark='a'/> Here are all the choices side by side. <bookmark mark='b'/> One price at 35 thousand fills "
+             "the class with able students and loses money. <bookmark mark='c'/> One price at the revenue-maximizing 52 "
+             "thousand earns the most and gets the weakest, richest class. <bookmark mark='d'/> The list price with "
+             f"need-based aid earns a little less, keeps a strong class, and brings in {100 * n['poor_share']:.0f} per cent "
+             "from lower-income families; only about one student in four pays the list price. <bookmark mark='e'/> With merit "
+             "aid added, nobody pays the list. <bookmark mark='f'/> With merit aid alone, the class is smaller and richer, "
+             "and the discount smaller too.",
              base=[t[0], tag], steps=[VGroup()] + list(t[1:]))
 
     def merit(self):
@@ -106,10 +114,11 @@ class Run(VoiceoverScene):
                         (f"{100 * a['poor_share']:.0f}% to {100 * b['poor_share']:.0f}%", "lower-income students", AID)], y=0.5, size=36, span=12.4)
         tag = estimate_tag("the Works; why colleges pay it is this series' reading", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Merit aid buys a stronger class, <bookmark mark='b'/> at a cost of {(a['revenue'] - b['revenue']) / 1e6:.1f} "
-             "million dollars a year, <bookmark mark='c'/> and some of the places go from poorer students to abler, richer ones. Why "
-             "pay it? Because rankings reward the class's test scores, and a higher ranking draws more applicants willing to pay. In "
-             "this series' reading, merit aid is a bid for position.",
+             "<bookmark mark='a'/> Merit aid buys a stronger class, <bookmark mark='b'/> at a cost of "
+             f"{(a['revenue'] - b['revenue']) / 1e6:.1f} million dollars a year, <bookmark mark='c'/> and some of the places "
+             "go from poorer students to abler, richer ones. Why pay it? Because rankings reward the class's test scores, and "
+             "a higher ranking draws more applicants willing to pay. Merit aid is a bid for position: money spent to look "
+             "better next year.",
              base=[tag], steps=list(c))
 
     def cheap(self):
@@ -121,11 +130,12 @@ class Run(VoiceoverScene):
                         (f"-${loss / 1e6:.0f}m", f"against costs of ${U['cost'] / 1000:.0f},000 a student", OUT)], y=0.5, size=36, span=12.4)
         tag = estimate_tag("the Works; who fills the gap is this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> One more try: charge everyone twenty thousand dollars. Nearly five thousand want to come, and you "
-             f"pick the ablest class of all. <bookmark mark='b'/> But tuition brings in only {c_['revenue'] / 1e6:.0f} million "
-             f"dollars, <bookmark mark='c'/> and teaching a thousand students costs {c_['enrolled'] * U['cost'] / 1e6:.0f} million. "
-             "Someone else must pay the difference: a state, for a public university, or an endowment and donors, for a rich private "
-             "one. A cheap, selective college is a subsidized college.",
+             "<bookmark mark='a'/> One more choice you might have made: charge everyone twenty thousand dollars. Nearly five "
+             "thousand want to come, and you pick the ablest class of all. <bookmark mark='b'/> But tuition brings in only "
+             f"{c_['revenue'] / 1e6:.0f} million dollars, <bookmark mark='c'/> and teaching a thousand students costs "
+             f"{c_['enrolled'] * U['cost'] / 1e6:.0f} million. Someone else must pay the difference: a state, for a public "
+             "university, or an endowment and donors, for a rich private one. A cheap, selective college is a subsidized "
+             "college.",
              base=[tag], steps=list(c))
 
     def lesson(self):
@@ -138,8 +148,8 @@ class Run(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a college sells a place in a class, and the class itself is part of the product. "
-             "<bookmark mark='b'/> A high list price with aid charges each family closer to what it can pay, <bookmark mark='c'/> so "
-             "few pay the list and the average discount is large. <bookmark mark='d'/> And merit aid is a bid for the students who "
-             "lift the ranking.",
+             "<bookmark mark='a'/> A college sells a place in a class, and the class itself is part of the product. "
+             "<bookmark mark='b'/> A high list price with aid charges each family closer to what it can pay, "
+             "<bookmark mark='c'/> so few pay the list and the average discount is large. <bookmark mark='d'/> And merit aid "
+             "is a bid for the students who lift the ranking.",
              base=[head("Run it: price a class"), tag], steps=list(g))

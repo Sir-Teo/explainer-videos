@@ -33,12 +33,15 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works (explainer/industry/works/transition.py): this series' assumptions", size=12)
         _ = qmax
         beat(self,
-             f"<bookmark mark='a'/> Take electrolysers, the machines that split water into hydrogen. In the Works one costs "
-             f"{T['cost']:,.0f} dollars a kilowatt today, and about {T['cum']:.0f} gigawatts have ever been built. Each doubling "
-             f"cuts the cost by {T['rate']:.0f} per cent. <bookmark mark='b'/> Suppose it competes, without help, at "
-             f"{T['target']:,.0f} dollars. <bookmark mark='c'/> Then it reaches that price after about {T['parity']:.0f} gigawatts. "
-             "<bookmark mark='d'/> Someone has to pay the difference on every machine until then: the shaded area, about "
-             f"{T['buydown']:.0f} billion dollars. Economists call it the learning investment.",
+             "<bookmark mark='a'/> Take electrolysers, the machines that split water into hydrogen. To keep the arithmetic "
+             "honest, this film runs it on the Works: the series' model companies and technologies, built in code, with every "
+             f"assumption written down and given a range. In the Works an electrolyser costs {T['cost']:,.0f} dollars a kilowatt "
+             f"today, about {T['cum']:.0f} gigawatts have ever been built, and each doubling of that total cuts the cost by "
+             f"{T['rate']:.0f} per cent. <bookmark mark='b'/> Suppose hydrogen from it could compete, without help, once the "
+             f"machine costs {T['target']:,.0f} dollars. <bookmark mark='c'/> On that curve it gets there after about "
+             f"{T['parity']:.0f} gigawatts, more than a hundred times what exists. <bookmark mark='d'/> Until then someone has to "
+             f"pay the difference on every machine sold: the shaded area, about {T['buydown']:.0f} billion dollars. Economists "
+             "call it the learning investment, the price of buying a technology down its curve until it can stand alone.",
              base=[ch.frame, tag], steps=[ch.lines["cost"], tgt, par, VGroup(area, lab)])
 
     def four(self):
@@ -66,10 +69,14 @@ class Run(VoiceoverScene):
         note = tx(f"all four: {bn(U['total'])}; your budget: {bn(U['budget'], 0)}", 19, COST, bold=True).to_edge(DOWN, buff=1.0)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Here is each learning investment. Offshore wind, about {U['techs'][0]['buydown']:.0f} billion "
-             f"dollars; grid batteries {U['techs'][1]['buydown']:.0f}; electrolysers {U['techs'][2]['buydown']:.0f}; small reactors "
-             f"{U['techs'][3]['buydown']:.0f}, if they learn as assumed. <bookmark mark='b'/> All four together would take "
-             f"{U['total']:.0f} billion. You have {U['budget']:.0f}.",
+             "<bookmark mark='a'/> Work out the shaded area for each, and the four bills differ less than the technologies do. "
+             f"Small reactors are the cheapest to carry, about {U['techs'][3]['buydown']:.0f} billion dollars, if they learn as "
+             "assumed; the other three cost between "
+             f"{min(t['buydown'] for t in U['techs'][:3]):.0f} and {max(t['buydown'] for t in U['techs'][:3]):.0f} billion "
+             f"each. <bookmark mark='b'/> All four together would take about {U['total']:.0f} billion, and you have "
+             f"{U['budget']:.0f}. So you must choose. Spread the money across all four, so that each moves some way down its "
+             "curve? Or back one or two, and if so, which? Pause the film here and make your choice; the next minute shows what "
+             "each plan buys.",
              base=[rows.axis, hd, tag], steps=[rows, note])
 
     def equal(self):
@@ -79,9 +86,10 @@ class Run(VoiceoverScene):
         hd = tx("Split evenly: $25bn each", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: share of the gap between today's cost and parity that the money closes", size=12)
         beat(self,
-             "<bookmark mark='a'/> Split it evenly and nothing gets there. <bookmark mark='b'/> Small reactors come closest, "
-             f"{100 * P[3]['share']:.0f} per cent of the way; electrolysers {100 * P[2]['share']:.0f}; batteries and offshore "
-             "wind about a third. Four technologies subsidized, none able to stand alone.",
+             "<bookmark mark='a'/> If you spread it evenly, a quarter to each, nothing gets there. <bookmark mark='b'/> Small "
+             "reactors come closest, almost all the way; electrolysers about two-thirds; batteries and offshore wind about a "
+             "third. Four technologies are subsidized and none of them can stand alone yet, so next year the bill starts again, "
+             "and every machine sold in the meantime still needs its gap paid.",
              base=[rows.axis, hd, tag], steps=[VGroup(), rows])
 
     def choose(self):
@@ -94,11 +102,12 @@ class Run(VoiceoverScene):
         t = ctable(rows, col_x=[-6.4, -2.4, 1.6], top=1.4, row_h=0.85, size=17, colors=[WHITE, GOOD, GREY_B])
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> Concentrate instead. <bookmark mark='b'/> Small reactors and batteries together cost about "
-             "eighty-four billion and both reach parity. <bookmark mark='c'/> Or offshore wind and small reactors, about "
-             "ninety-eight. <bookmark mark='d'/> Or all of it on electrolysers, which reach parity with thirty billion to "
-             "spare. With money that cannot buy everything, the cheapest learning investments go first, and those are the "
-             "technologies early on steep curves with a small gap to close.",
+             "<bookmark mark='a'/> If you backed one or two, your money did something. <bookmark mark='b'/> Small reactors and "
+             "batteries together cost about eighty-four billion, and both reach parity, the point where they compete with no "
+             "help. <bookmark mark='c'/> Offshore wind and small reactors, about ninety-eight. <bookmark mark='d'/> Or all of it "
+             "on electrolysers, which reach parity with thirty billion to spare. With money that cannot buy everything, the "
+             "cheapest learning investments go first, and those are the technologies early on steep curves with a small gap to "
+             "close. A curve that is steep but long, like offshore wind's slow one, eats the budget.",
              base=[t[0], tag], steps=list(t[1:]))
 
     def nolearn(self):
@@ -120,14 +129,13 @@ class Run(VoiceoverScene):
                         (str(U["hist_half"]), "the year by which half of it had been spent", WIND)], y=0.5, size=40, span=12.4)
         tag = estimate_tag("this series' arithmetic on IRENA's and Nemet's prices and capacity (inflation-adjusted, via OWID)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Solar has already paid its learning investment, and the data show how much. Multiply each "
-             "year's new capacity by that year's module price, and the world has spent about "
+             "<bookmark mark='a'/> Solar has already paid its learning investment, and the data show roughly how much. Multiply "
+             "each year's new capacity by that year's module price, and the world has spent about "
              f"{U['hist_spend']:.0f} billion dollars on modules since 1975, in today's money. <bookmark mark='b'/> About "
-             f"{U['hist_learn']:.0f} billion of that was paid above the price modules sell for now: the cost of learning. In "
-             "this series' reading it was borne by electricity customers, taxpayers and investors in many countries, "
-             "Germany, Japan, China and America among them. "
+             "two-thirds of it was paid above the price modules sell for now: that was the cost of learning, and it was paid by "
+             "electricity customers, taxpayers and investors in many countries, Germany, Japan, China and America among them. "
              f"<bookmark mark='c'/> Half of all the money had been spent by {U['hist_half']}, when panels still cost several "
-             "times today's price.",
+             "times today's price. The first buyers paid the most and got the least; everyone after them got the curve.",
              base=[tag], steps=list(c))
 
     def lesson_(self):
@@ -136,7 +144,8 @@ class Run(VoiceoverScene):
                 ("the cheapest to buy down: steep curves, early, a small gap", H2),
                 ("spread thin, money carries nothing to parity", GREY_A),
                 ("and it all rests on a learning rate no one knows in advance", NUC)],
-               "So: <bookmark mark='a'/> subsidy pays the gap between today's cost and the price that competes. "
-               "<bookmark mark='b'/> The cheapest technologies to carry are early on steep curves, with a small gap to close. "
-               "<bookmark mark='c'/> Spread thin, money carries nothing all the way. <bookmark mark='d'/> And every choice rests "
-               "on a learning rate nobody knows in advance.", tag="this series' reading of the Works")
+               "What the game teaches: <bookmark mark='a'/> a subsidy pays the gap between today's cost and the price that "
+               "competes, <bookmark mark='b'/> so the cheapest technologies to carry are early on steep curves, with a small gap "
+               "to close. <bookmark mark='c'/> Spread thin, money carries nothing all the way. <bookmark mark='d'/> And every "
+               "choice rests on a learning rate nobody knows in advance, which is why the next chapter measures the real ones.",
+               tag="this series' reading of the Works")

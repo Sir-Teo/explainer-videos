@@ -199,7 +199,25 @@ def results() -> dict:
                          op_is_pretax=pretax, growth=(100 * (rr["revenue"] / sec[tk][y0]["revenue"] - 1) if y0 else None)))
     rev = {tk: {y: sec[tk][y]["revenue"] for y in sec[tk] if 2019 <= y <= 2025 and sec[tk][y].get("revenue")}
            for tk in ("BLK", "TROW", "BEN", "IVZ")}
-    R["landscape"] = dict(companies=comp, rev=rev, blk_aum26=get("bq46.aum") / 1000, tr_aum26=get("tq46.aum"))
+    # outside America: each manager's own annual report, in dollars at the 2025 H.10 average (revenue in US$ billion)
+    eur, gbp, jpy, cny, inr = get("fx46.eur"), get("fx46.gbp"), get("fx46.jpy"), get("fx46.cny"), get("fx46.inr")
+    world = [
+        dict(name="UBS Global Wealth Management", home="Switzerland", fy="2025", revenue=get("ubs46.gwm_rev") / 1000,
+             margin=100 * get("ubs46.gwm_pbt") / get("ubs46.gwm_rev"), basis="pre-tax"),
+        dict(name="Amundi", home="France", fy="2025", revenue=get("am46.rev") * eur / 1000,
+             margin=100 * get("am46.goi") / get("am46.rev"), basis="operating"),
+        dict(name="Schroders", home="Britain", fy="2025", revenue=get("sdr46.rev") * gbp / 1000,
+             margin=100 * get("sdr46.op") / get("sdr46.rev"), basis="operating"),
+        dict(name="UBS Asset Management", home="Switzerland", fy="2025", revenue=get("ubs46.am_rev") / 1000,
+             margin=100 * get("ubs46.am_pbt") / get("ubs46.am_rev"), basis="pre-tax"),
+        dict(name="E Fund", home="China", fy="2025", revenue=get("efd46.rev") / cny / 1000,
+             margin=100 * get("efd46.profit") / get("efd46.rev"), basis="after tax"),
+        dict(name="Nomura Investment Mgmt", home="Japan", fy="to March 2026", revenue=get("nmr46.rev") / jpy / 1000,
+             margin=100 * get("nmr46.pbt") / get("nmr46.rev"), basis="pre-tax"),
+        dict(name="HDFC Asset Management", home="India", fy="to March 2026", revenue=get("hdfc46.rev") / inr / 1000,
+             margin=100 * get("hdfc46.op") / get("hdfc46.rev"), basis="operating"),
+    ]
+    R["landscape"] = dict(companies=comp, rev=rev, blk_aum26=get("bq46.aum") / 1000, tr_aum26=get("tq46.aum"), world=world)
 
     # Called it?
     yrs = table("bf46.bet")

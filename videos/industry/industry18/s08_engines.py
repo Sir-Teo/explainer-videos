@@ -57,11 +57,12 @@ class Engines(VoiceoverScene):
              "Now the business. GE Aerospace, which sells engines for both Boeing's and Airbus's jets, builds its engine "
              f"for single-aisle jets, the LEAP, with France's Safran, in a fifty-fifty company called CFM. <bookmark mark='a'/> GE counts about {E['base']:,} of its commercial "
              f"engines in service around the world. <bookmark mark='b'/> In 2025 it delivered {E['engines']:,} new ones, "
-             f"{E['leap']:,} of them LEAPs. The fleet already flying is about twenty times a year's "
-             f"new engines. <bookmark mark='c'/> And here is the money: {E['equipment'] / 1e3:.1f} billion dollars from "
-             f"selling new engines, <bookmark mark='d'/> {E['services'] / 1e3:.1f} billion from spare parts and servicing "
-             f"for the fleet, <bookmark mark='e'/> and a profit of {E['profit'] / 1e3:.1f} billion. GE says that "
-             "delivering more new engines held its profit back.",
+             "most of them LEAPs. So the fleet already flying is about twenty times a year's new engines, and every one "
+             "of them needs parts and overhauls for as long as it flies. <bookmark mark='c'/> That is where the money "
+             "comes from. Selling new engines brought in one slice, <bookmark mark='d'/> and spare parts and servicing for "
+             "the fleet three times as much, <bookmark mark='e'/> for a profit of "
+             f"{E['profit'] / 1e3:.1f} billion dollars. GE says that delivering more new engines held its profit back: "
+             "each new engine is sold for less than it costs, and only later becomes a customer.",
              base=[key, src], steps=[[dots, l1], [new, l2], eq, sv, pr])
 
     def razor(self):
@@ -81,15 +82,17 @@ class Engines(VoiceoverScene):
                        tx("the engine ever brings in", 16, ENGINE, bold=True)).arrange(DOWN, buff=0.05).move_to(ch.ax.c2p(18.5, -2.0))
         tag = estimate_tag(f"the Works: {E['hours']:,.0f} flight hours a year at ${E['per_hour']:.0f} an hour, a 35% service margin, 8% discount", size=12)
         beat(self,
-             "Why sell new engines so cheaply? Here is one engine in our model. <bookmark mark='a'/> It costs "
-             f"{E['cost']:.0f} million dollars to build and sells for {E['price']:.0f} million, a loss of "
-             f"{-cum[0]:.0f} million on the day it is delivered. <bookmark mark='b'/> Then it flies about three thousand "
-             "hours a year, and every hour wears it a little. The airline pays its maker for parts and shop visits, by the "
-             "hour, for decades. <bookmark mark='c'/> Even discounted at eight per cent a year, the servicing pays back the "
-             f"loss in year {life['payback_years']}, <bookmark mark='d'/> and after {E['years']} years the engine is worth "
+             "Why sell new engines so cheaply? Follow one engine in the Works. <bookmark mark='a'/> It costs "
+             f"{E['cost']:.0f} million dollars to build and sells for {E['price']:.0f} million: a loss on the day it is "
+             "delivered. <bookmark mark='b'/> Then it flies about three thousand hours a year, and every hour wears it a "
+             "little. The airline pays the maker for parts and shop visits, often under a contract the industry calls "
+             "power by the hour: so much for every hour the engine flies, with the maker keeping it fit. "
+             "<bookmark mark='c'/> Even discounted at eight per cent a year, the servicing pays back the loss in year "
+             f"{life['payback_years']}, <bookmark mark='d'/> and after twenty-five years the engine is worth "
              f"{cum[25]:.1f} million to its maker. <bookmark mark='e'/> Servicing brings in "
-             f"{100 * life['service_share']:.0f} per cent of all the money. Selling the engine cheaply buys twenty-five "
-             "years of servicing, and every engine sold today is a customer for decades.",
+             f"{100 * life['service_share']:.0f} per cent of all the money. Think of a printer sold cheaply for the ink, "
+             "except that the ink lasts twenty-five years and few others are allowed to make it. Every engine sold today "
+             "is a customer for decades.",
              base=[ch.frame, zero, tag], steps=[sale, ch.lines["engine"], pay, end, share])
 
     def wrong(self):

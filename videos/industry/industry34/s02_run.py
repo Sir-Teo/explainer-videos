@@ -11,8 +11,10 @@ class Run(VoiceoverScene):
         self.store()
         self.dollar()
         self.payback()
+        self.bet()
         self.risks()
         self.sales()
+        self.fee_choice()
         self.switch()
         self.lesson()
 
@@ -24,7 +26,9 @@ class Run(VoiceoverScene):
                         (k(b["profit"]), "left for you a year", GOOD)], y=-1.6, size=36, span=11)
         tag = estimate_tag("the Works: a franchised restaurant with the average sales of a U.S. franchised McDonald's (explainer/industry/works/franchise.py)", size=12)
         beat(self,
-             "Here is your restaurant. <bookmark mark='a'/> It sells about "
+             "Picture yourself about to sign a franchise agreement. Your restaurant stands in the Works, the model companies "
+             "built in code for these films, where every number follows from how the business runs. <bookmark mark='a'/> It "
+             "sells about "
              f"{U['auv'] / 1e6:.1f} million dollars a year: McDonald's franchisees' sales in America, divided by their "
              f"restaurants. <bookmark mark='b'/> You put in {U['store']['invest'] / 1e6:.1f} million of your own for the "
              "kitchen, the seats and the signs; the franchisor owns or leases the land and building. "
@@ -48,12 +52,12 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: food and crew are McDonald's company-store shares; rent and royalties its take on franchised sales; "
                            "the rest this series' assumptions", size=12)
         beat(self,
-             f"Follow a dollar. <bookmark mark='a'/> {100 * parts[0][1]:.0f} cents buys the food and the paper, "
-             f"<bookmark mark='b'/> {100 * parts[1][1]:.0f} pays the crew and managers. <bookmark mark='c'/> "
+             "Follow a dollar across your counter. <bookmark mark='a'/> Food and paper take nearly a third of it, "
+             "<bookmark mark='b'/> and the crew and managers nearly another third. <bookmark mark='c'/> About "
              f"{100 * parts[2][1]:.0f} cents goes to the franchisor as rent and royalties, <bookmark mark='d'/> four into the "
              "shared advertising fund, <bookmark mark='e'/> ten to the power company, the repairer, the card companies and the "
-             f"insurer, <bookmark mark='f'/> and three to the delivery apps. <bookmark mark='g'/> About {100 * parts[6][1]:.0f} "
-             "cents is yours.",
+             "insurer, <bookmark mark='f'/> and three to the delivery apps. <bookmark mark='g'/> What is left, about "
+             f"{100 * parts[6][1]:.0f} cents, is yours: less than a tenth of everything that crosses the counter.",
              base=[hd, tag], steps=[VGroup(bar[i], labs[i]) for i in range(7)])
 
     def payback(self):
@@ -85,14 +89,15 @@ class Run(VoiceoverScene):
         t = table(rows, col_x=[-6.2, -1.0, 1.6, 3.8], top=1.9, row_h=0.72, size=18, colors=cols)
         tag = estimate_tag("the Works: managers and minimum crews do not shrink with sales", size=12)
         beat(self,
-             "Now the dangers. <bookmark mark='a'/> In a normal year you keep "
-             f"{100 * U['base']['margin']:.1f} cents a dollar. <bookmark mark='b'/> If sales fall ten per cent, your managers and "
-             f"minimum crew still cost the same, and profit falls to {U['drop10']['profit'] / 1e3:.0f} thousand. "
-             f"<bookmark mark='c'/> If wages rise a fifth, it falls to {U['wage20']['profit'] / 1e3:.0f} thousand, and paying "
-             f"back your investment takes {U['wage20']['payback']:.0f} years. <bookmark mark='d'/> If twice as many orders come "
-             f"through delivery apps, their commission takes {U['base']['profit'] / 1e3 - U['apps30']['profit'] / 1e3:.0f} "
-             f"thousand of it. <bookmark mark='e'/> And if the franchisor charged fifteen per cent instead of "
-             f"{100 * U['take']:.1f}, you would keep {U['fee15']['profit'] / 1e3:.0f} thousand.",
+             "Here is what each one does to your year. <bookmark mark='a'/> A normal year, the one you planned for. "
+             "<bookmark mark='b'/> Sales ten per cent lower take away about "
+             f"{(U['base']['profit'] - U['drop10']['profit']) / 1e3:.0f} thousand dollars, because the managers and the minimum "
+             "crew still cost the same. <bookmark mark='c'/> Wages a fifth higher take away "
+             f"{(U['base']['profit'] - U['wage20']['profit']) / 1e3:.0f} thousand, nearly two-thirds of your profit, and stretch "
+             f"your payback to {U['wage20']['payback']:.0f} years. <bookmark mark='d'/> Twice as many app orders cost you a "
+             "little more than the fall in sales, <bookmark mark='e'/> and the higher fee a little less. If you picked wages, "
+             "you have seen the shape of the business: labour is nearly a third of every dollar, and because the franchisor "
+             "takes its share from sales, not from profit, every rise in costs lands on you alone.",
              base=[t[0], tag], steps=[t[1], t[2], t[3], t[4], t[5]])
 
     def switch(self):
@@ -111,12 +116,12 @@ class Run(VoiceoverScene):
         tag = estimate_tag(f"the Works: {U['pool']:.0f} would-be franchisees a year; each opens if the store pays back within their own "
                            f"patience (median {U['patience']:.0f} years)", size=12)
         beat(self,
-             "Now switch sides. You are the franchisor, with a thousand restaurants and a choice of fee. "
              "<bookmark mark='a'/> Charge more and every restaurant pays you more, but each one pays back its owner more "
              "slowly, and fewer people sign up to open the next. <bookmark mark='b'/> Over ten years the network grows "
-             f"fastest at low fees, and your profit is highest at about {best:.1f} per cent. <bookmark mark='c'/> That is close "
-             f"to the {100 * U['take']:.1f} per cent McDonald's collected from its franchisees' sales in 2025; with this "
-             "series' assumptions about franchisees' patience it is a coincidence, not a proof, but it shows the trade: the "
+             f"fastest at low fees, and your profit is highest at about {best:.1f} per cent. At eight per cent and at sixteen "
+             f"you end up with about the same, a quarter less than the best. <bookmark mark='c'/> The best fee sits close to "
+             f"the {100 * U['take']:.1f} per cent McDonald's collected from its franchisees' sales in 2025. The Works had to "
+             "guess how patient would-be owners are, so the match is a coincidence, not a proof; but it shows the trade. The "
              "fee is bounded by what an owner will accept to open the next store.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["stores after ten years, thousands"], ch.labels["stores after ten years, thousands"]),
                                          VGroup(ch.lines["ten years' profit, $bn"], ch.labels["ten years' profit, $bn"], m1), m2])
@@ -130,11 +135,11 @@ class Run(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
         tag = estimate_tag("this series' summary of the Works' franchise", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the franchisee carries the investment, the crew and the risk of a bad year. "
-             "<bookmark mark='b'/> The franchisor takes a share of sales, good year or bad, on someone else's capital. "
-             "<bookmark mark='c'/> The owner's few cents can vanish with a fall in sales, a rise in wages or a shift to the "
-             "apps. <bookmark mark='d'/> And the franchisor's fee is limited by one thing: someone has to want to open the "
-             "next restaurant.",
+             "A year on both sides of the counter teaches four things. <bookmark mark='a'/> The franchisee carries the "
+             "investment, the crew and the risk of a bad year. <bookmark mark='b'/> The franchisor takes a share of sales, good "
+             "year or bad, on someone else's capital. <bookmark mark='c'/> The owner's few cents can vanish with a fall in "
+             "sales, a rise in wages or a shift to the apps. <bookmark mark='d'/> And the franchisor's fee is limited by one "
+             "thing: someone has to want to open the next restaurant.",
              base=[tag], steps=[g[:2], g[2], g[3], g[4]])
 
     def sales(self):
@@ -154,3 +159,35 @@ class Run(VoiceoverScene):
              "crew and the building do not. That is why franchisees care more than anyone about the brand's advertising and "
              "where the next restaurant opens: a new one too close takes sales from theirs.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["profit"], m1), m2])
+
+    def bet(self):
+        U = R["run"]
+        g = VGroup(tx("Before you sign: which would hurt you most?", 22, WHITE, bold=True),
+                   tx("A.  sales ten per cent below normal", 18, BAD),
+                   tx("B.  wages a fifth higher", 18, LABC),
+                   tx("C.  twice as many orders through the delivery apps", 18, APPS),
+                   tx(f"D.  a fee of 15% of sales instead of {100 * U['take']:.1f}%", 18, FR)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
+        tag = estimate_tag("the Works: one restaurant, one year", size=12)
+        beat(self,
+             "Before you sign, a choice. Four things could go wrong in your first year. <bookmark mark='a'/> Sales could "
+             "come in ten per cent below normal. <bookmark mark='b'/> Wages could rise by a fifth. <bookmark mark='c'/> Twice "
+             "as many of your orders could arrive through the delivery apps, which take a fifth of each one. "
+             "<bookmark mark='d'/> Or the franchisor could charge fifteen per cent of sales instead of about thirteen. Which "
+             "would hurt you most? Pause the film, pick one, and hold on to it.",
+             base=[tag], steps=[g[:2], g[2], g[3], g[4]])
+
+    def fee_choice(self):
+        g = VGroup(tx("You own the brand: what fee do you set?", 22, WHITE, bold=True),
+                   tx("8% of sales: owners earn their money back fast, and queue to open", 18, OP),
+                   tx("12% of sales: each restaurant pays you half as much again", 18, FR),
+                   tx("16% of sales: each restaurant pays you double, if anyone opens one", 18, BAD)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
+        tag = estimate_tag("the Works: a franchisor with 1,000 restaurants, for ten years", size=12)
+        beat(self,
+             "Now switch sides. You own the brand, with a thousand restaurants, and you set the fee every new owner pays, as "
+             "a share of sales. <bookmark mark='a'/> At eight per cent, owners earn their money back fast and queue to open. "
+             "<bookmark mark='b'/> At twelve, each restaurant pays you half as much again, but fewer people sign. "
+             "<bookmark mark='c'/> At sixteen, each one pays you double, if anyone still wants to open one. Which fee earns "
+             "you the most over ten years? Choose before the chart appears.",
+             base=[tag], steps=[g[:2], g[2], g[3]])

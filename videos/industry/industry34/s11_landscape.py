@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from videos.industry.industry34.common import *  # noqa: F403
 
-OFFSET = {"Starbucks": UP, "McDonald's": UP, "DoorDash": DOWN, "Darden": DOWN, "Chipotle": UP, "Yum China": LEFT, "Restaurant Brands": UP,
+OFFSET = {"Starbucks": UP, "McDonald's": UP, "DoorDash": DOWN, "Darden": DOWN, "Chipotle": UP, "Yum China": UP, "Restaurant Brands": UP,
           "Yum! Brands": DOWN, "Texas Roadhouse": UP, "Brinker": RIGHT, "Domino's": UP, "Arcos Dorados": UP, "Bloomin' Brands": DOWN,
           "Cheesecake Factory": LEFT, "Cracker Barrel": RIGHT, "Wendy's": UP, "Papa John's": RIGHT, "Dutch Bros": RIGHT,
           "Jack in the Box": UP, "Krispy Kreme": DOWN, "Shake Shack": DOWN, "Cava": UP, "First Watch": DOWN, "Dine Brands": UP,
-          "Wingstop": UP, "Sweetgreen": RIGHT, "Portillo's": LEFT, "El Pollo Loco": LEFT}
+          "Wingstop": UP, "Sweetgreen": RIGHT, "Portillo's": LEFT, "El Pollo Loco": LEFT, "Luckin Coffee": DOWN}
 FLOOR = -0.08
 
 
@@ -14,9 +14,11 @@ class Landscape(VoiceoverScene):
     def construct(self):
         card(self, 9, "The landscape, November 2026", "Who runs the restaurants, and who keeps the most?",
              "Chapter nine. The landscape, as of November 2026: franchisors, chains that run their own restaurants, sit-down "
-             "groups, master franchisees and the delivery app, by size and by what they keep.", lit=("moat", "change"))
+             "groups, master franchisees and the delivery apps, in America and beyond it, by size and by what they keep.",
+             lit=("moat", "change"))
         self.scatter()
         self.profits()
+        self.beyond()
         self.map()
 
     def scatter(self):
@@ -48,24 +50,25 @@ class Landscape(VoiceoverScene):
         pc = lambda n: 100 * g[n]["margin"]  # noqa: E731
         MC = "McDonald's"
         beat(self,
-             "The whole industry in one picture. <bookmark mark='a'/> The franchisors are on top: McDonald's kept a median "
-             f"{pc(MC):.0f} cents of each dollar of revenue over five years, Restaurant Brands {pc('Restaurant Brands'):.0f}, Yum "
-             f"{pc('Yum! Brands'):.0f}, Wingstop {pc('Wingstop'):.0f}. <bookmark mark='b'/> The chains that run their own "
-             f"restaurants keep less: Chipotle {pc('Chipotle'):.0f}, Starbucks {pc('Starbucks'):.0f}, and the young fast-casual "
-             f"chains next to nothing. <bookmark mark='c'/> The sit-down groups, one to nine. <bookmark mark='d'/> The master "
-             f"franchisees, Arcos Dorados {pc('Arcos Dorados'):.0f} and Yum China {pc('Yum China'):.0f}. <bookmark mark='e'/> "
-             "And DoorDash, below the line over five years, only now crossing it. Owning the brand and the land beats "
-             "running the kitchen.",
+             "The whole industry in one picture: each company's size along the bottom, and up the side what it kept of each "
+             "dollar of revenue as profit, the middle of its last five years. <bookmark mark='a'/> The franchisors sit on top. "
+             f"McDonald's kept about {pc(MC):.0f} cents of each dollar, a level no chain that cooks for its own customers comes "
+             "near. <bookmark mark='b'/> The chains that run their own restaurants keep less: Chipotle about "
+             f"{pc('Chipotle'):.0f} cents, China's Luckin Coffee a little less, and the young fast-casual chains next to nothing. "
+             "<bookmark mark='c'/> The sit-down groups, with their waiters and big dining rooms, a few cents. "
+             "<bookmark mark='d'/> The master franchisees, who run other companies' brands in whole countries, a few cents more. "
+             "<bookmark mark='e'/> And DoorDash, below the line over five years and only now crossing it. Owning the brand and "
+             "the land beats running the kitchen.",
              base=[pa, xl, hd, key, zero, src],
              steps=[groups["franchisor"], groups["operator"], groups["full"], groups["master"], groups["delivery"]])
 
     def map(self):
         cols = [("Franchisors", FR, ["McDonald's", "Yum! Brands", "Restaurant Brands", "Domino's", "Wingstop", "Wendy's", "Papa John's"]),
-                ("Run their own", OP, ["Starbucks", "Chipotle", "Shake Shack", "Sweetgreen", "Cava", "Luckin", "Haidilao"]),
+                ("Run their own", OP, ["Starbucks", "Chipotle", "Shake Shack", "Cava", "Luckin (China)", "Haidilao (China)", "Zensho (Japan)"]),
                 ("Sit-down", FULL, ["Darden", "Texas Roadhouse", "Brinker", "Bloomin' Brands", "Cheesecake Factory"]),
-                ("Master franchisees", MASTER, ["Arcos Dorados", "Yum China", "Jubilant FoodWorks", "Jollibee"]),
-                ("Delivery", APPS, ["DoorDash", "Uber Eats", "Meituan", "Zomato", "Swiggy"]),
-                ("Contract catering", ALL, ["Compass", "Sodexo", "Aramark"])]
+                ("Master franchisees", MASTER, ["Arcos Dorados", "Yum China", "Westlife (India)", "Jubilant FoodWorks (India)", "Jollibee"]),
+                ("Delivery", APPS, ["DoorDash", "Uber Eats", "Meituan (China)", "Zomato (India)", "Swiggy (India)"]),
+                ("Contract catering", ALL, ["Compass (Britain)", "Sodexo (France)", "Aramark"])]
         gr = VGroup()
         for i, (title, col, names) in enumerate(cols):
             box = VGroup(tx(title, 16, col, bold=True), *[tx(n, 13, WHITE) for n in names]).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
@@ -73,16 +76,18 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.2, 0], aligned_edge=UL)
             gr.add(box)
-        note = tx("Names only where this film has not measured them: Luckin, Haidilao, Jubilant FoodWorks, Jollibee, Uber Eats, Meituan, "
-                  "Zomato, Swiggy, Compass, Sodexo and Aramark", 13, GREY_B).to_edge(DOWN, buff=0.6)
+        note = tx("Names only where this film has not measured them: Haidilao, Jubilant FoodWorks, Jollibee, Uber Eats, Zomato, Compass "
+                  "and Aramark", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The franchisors. <bookmark mark='b'/> The chains that run their own "
-             "restaurants, including China's Luckin coffee and Haidilao hot pot. <bookmark mark='c'/> The sit-down groups. "
-             "<bookmark mark='d'/> The master franchisees. <bookmark mark='e'/> The delivery apps, from DoorDash to China's "
-             "Meituan and India's Zomato and Swiggy. <bookmark mark='f'/> And the contract caterers, who run the canteens of "
-             "offices, schools and hospitals.",
+             "Put every name on one page and the business sorts itself into six kinds of company. <bookmark mark='a'/> "
+             "Franchisors, who own the brands and often the land. <bookmark mark='b'/> Chains that run their own restaurants, "
+             "including China's Luckin coffee and Haidilao hot pot. <bookmark mark='c'/> Sit-down groups. "
+             "<bookmark mark='d'/> Master franchisees, who carry an American brand into a country or a continent. "
+             "<bookmark mark='e'/> Delivery apps, from DoorDash to China's Meituan and India's Zomato and Swiggy. "
+             "<bookmark mark='f'/> And the contract caterers, who run the canteens of offices, schools and hospitals, and are "
+             "Europe's largest food-service companies.",
              base=[head("The map of the business"), note], steps=list(gr))
 
     def profits(self):
@@ -103,3 +108,37 @@ class Landscape(VoiceoverScene):
              "One burger brand that mostly collects rent earns more than the whole of the next two chains that cook for "
              "their customers themselves.",
              base=[rows.axis, hd, src], steps=[rows[0], VGroup(rows[1], rows[2]), VGroup(*rows[3:])])
+
+    def beyond(self):
+        B = R["beyond"]
+        col = {"master": MASTER, "operator": OP, "delivery": APPS, "catering": ALL}
+        rows = [["", "home", "what it does", "revenue", "profit per $"]]
+        cols = [None]
+        for b in B:
+            c = col[b["group"]]
+            rows.append([b["name"], b["home"], b["what"], f"${b['rev']:.1f}bn", f"{100 * b['margin']:.1f}c"])
+            cols.append([c, GREY_A, GREY_A, c, GOOD if b["margin"] > 0 else BAD])
+        t = table(rows, col_x=[-6.7, -3.4, -1.25, 3.2, 5.0], top=2.35, row_h=0.56, size=15, colors=cols)
+        hd = head("Beyond America: the leaders, latest fiscal year, in dollars", 20)
+        src = source("Forms 10-K and 20-F via SEC company facts; Meituan's 2025 results; Zensho's financial highlights; Sodexo's fiscal 2026 "
+                     "results; Westlife's and Swiggy's FY26 results; converted at H.10 average rates", size=11)
+        by = {b["name"]: b for b in B}
+        idx = {b["name"]: i + 1 for i, b in enumerate(B)}
+        china = VGroup(*[t[idx[n]] for n in ("Yum China", "Luckin Coffee", "Meituan")])
+        india = VGroup(t[idx["Westlife Foodworld"]], t[idx["Swiggy"]])
+        mt0, mt1 = R["westlife"]["mt_swing"]
+        beat(self,
+             "Outside America the same kinds of company appear, beside champions of their own; this table puts each one's latest "
+             "year in dollars. <bookmark mark='a'/> In China, KFC and Pizza Hut belong to Yum China. A homegrown coffee chain, "
+             "Luckin, has grown to the size of a large American chain. And Meituan, a delivery app with nearly four times "
+             f"DoorDash's revenue, swung from a profit of {mt0:.0f} billion yuan in 2024 to a loss in 2025, in what it called "
+             "intensified industry competition, paying out discounts to diners and incentives to couriers to keep them. "
+             f"<bookmark mark='b'/> In Japan, Zensho runs nearly {round(R['westlife']['zs_stores'], -3) / 1e3:.0f} thousand "
+             "restaurants, from Sukiya's beef bowls to Hama-sushi, and keeps a few cents of each dollar. "
+             "<bookmark mark='c'/> Europe's biggest food-service companies run canteens under contract; France's Sodexo kept "
+             "about a cent. <bookmark mark='d'/> In India, McDonald's runs through local franchisees such as Westlife, and "
+             "Swiggy, a delivery app, is still losing money: its restaurant deliveries pay their way, its fast grocery "
+             "deliveries do not yet. <bookmark mark='e'/> And Arcos Dorados runs McDonald's across Latin America. The pattern "
+             "from America holds everywhere: the brand's owner keeps the most, and those who cook, deliver or serve under "
+             "contract keep a few cents, or lose them.",
+             base=[t[0], hd, src], steps=[china, t[idx["Zensho"]], t[idx["Sodexo"]], india, t[idx["Arcos Dorados"]]])

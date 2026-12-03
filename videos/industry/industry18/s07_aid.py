@@ -40,14 +40,15 @@ class Aid(VoiceoverScene):
         beat(self,
              "For decades Airbus's new models were part-financed by its home governments, France, Germany, Spain and "
              "Britain, through what is called launch aid: loans for developing a new airliner, on what a World Trade "
-             "Organization panel later found were non-commercial terms. In our model the loan is repaid out "
-             "of each aircraft sold. <bookmark mark='a'/> A successful programme without aid digs a "
+             "Organization panel later found were non-commercial terms: cheaper than a bank would lend, and repaid only if the "
+             "aircraft sold. In the Works the loan is repaid out of each aircraft delivered. <bookmark mark='a'/> A successful programme without aid digs a "
              f"hole of {-h['trough']:.0f} billion dollars. <bookmark mark='b'/> With governments lending a third of the "
              f"development, the hole is {-h['trough_aid']:.0f} billion, and the loan is repaid in full from deliveries. "
              f"<bookmark mark='c'/> Now a flop, selling only {f['rate']} a year: without aid the maker ends "
-             f"{-f['end']:.0f} billion down. <bookmark mark='d'/> With aid, it loses {-f['end_aid']:.0f} billion and the "
+             f"{-f['end']:.0f} billion down. <bookmark mark='d'/> With aid, its own loss is far smaller, and the "
              f"governments lose the {A['loan'] - f['repaid']:.0f} billion that was never repaid. Launch aid does not "
-             "only lend money. It moves the risk of a flop from the maker to the taxpayer.",
+             "only lend money. It moves the risk of a flop from the maker to the taxpayer, and a maker that knows a flop "
+             "costs it less will launch more boldly.",
              base=[base_line, note, tag], steps=[hit_no, hit_aid, flop_no, flop_aid])
 
     def cases(self):
@@ -75,7 +76,7 @@ class Aid(VoiceoverScene):
              "the first case concluded that without the subsidies Airbus could not have brought its jets to market as and "
              "when it did. <bookmark mark='d'/> Each side won its case. After fifteen years of rulings and appeals, arbitrators "
              f"let America put tariffs on {A['ds316'] / 1e3:.1f} billion dollars of European goods a year, and Europe on "
-             f"{A['ds353'] / 1e3:.1f} billion of American ones.",
+             "about half as much of American ones. Goods with nothing to do with aircraft paid for a quarrel about aeroplanes.",
              base=[src], steps=[left, right, q, bars_])
 
     def peace(self):
@@ -93,8 +94,8 @@ class Aid(VoiceoverScene):
 
         beat(self,
              "The tariffs became a bargaining chip. <bookmark mark='a'/> In 2025 new American tariffs reached aircraft and "
-             f"their parts for some months, and Airbus booked about {A['tariff_charge']:.1f} billion euros of charges for "
-             f"them. <bookmark mark='b'/> Then, on 1 September {A['tariff']}, Airbus reports, a US-EU trade agreement "
+             "their parts for some months, and Airbus booked charges for them. <bookmark mark='b'/> Then, on 1 September "
+             f"{A['tariff']}, Airbus reports, a US-EU trade agreement "
              "restored tariff-free trade in aircraft and parts. The subsidy fight was never settled by a ruling. Each "
              "side's factories depend on parts from the other's, and both found it cheaper to stop.",
              base=[a, b, wall, wl, src], steps=[cost, ok], after=lift)

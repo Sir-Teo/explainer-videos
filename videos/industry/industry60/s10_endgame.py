@@ -37,11 +37,13 @@ class Endgame(VoiceoverScene):
         hd = tx("Three producers, the same costs, one shrinking market", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works (decline.exit_order): every figure this series' assumption", size=12)
         beat(self,
-             "<bookmark mark='a'/> The Works' version. Three producers with the same costs: Ajax, with capacity for "
-             f"{E['firms'][0][1]:.0f} million units a year, Brill with {E['firms'][1][1]:.0f} million and Cole with "
-             f"{E['firms'][2][1]:.0f}. Each pays a dollar a year for every unit of capacity it keeps, whether it uses it or "
-             f"not. Demand shrinks {100 * E['decline']:.0f} per cent a year, and the price is whatever clears the market. <bookmark mark='b'/> Soon the market cannot pay all three. Who should leave first? Pause, and "
-             "guess.",
+             "<bookmark mark='a'/> Put it to the test with three model firms, built like Run it's company. They have the "
+             f"same costs and differ only in size: Ajax can make {E['firms'][0][1]:.0f} million units a year, Brill "
+             f"{E['firms'][1][1]:.0f} million and Cole {E['firms'][2][1]:.0f}. Each pays a dollar a year for every unit of "
+             "capacity it keeps, used or not, as a mill pays for its upkeep. Demand shrinks "
+             f"{100 * E['decline']:.0f} per cent a year, and the price is whatever clears the market. <bookmark mark='b'/> "
+             "Soon the market cannot pay all three. Which one should leave first: the biggest, the smallest, or the one in "
+             "the middle? Make your guess before the next picture.",
              base=[rows.axis, hd, tag], steps=[VGroup(*rows), VGroup()])
 
     def horizons(self):
@@ -53,11 +55,12 @@ class Endgame(VoiceoverScene):
         hd = tx("How long each could last alone", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> Ghemawat and Nalebuff's insight: ask how long each could last if it were alone. A big "
+             "<bookmark mark='a'/> Two economists, Pankaj Ghemawat and Barry Nalebuff, found the trick: ask how long each "
+             "could last if it were alone. A big "
              "producer pays to keep a lot of capacity, so it needs a big market to cover its costs, and its time runs out "
-             "first: Ajax alone would be profitable "
-             f"until year {A['Ajax']}, Brill until year {A['Brill']}, and little Cole until year {A['Cole']}. "
-             "<bookmark mark='b'/> So in a war of attrition Cole can always outlast Ajax, and Ajax knows it.",
+             f"first. Ajax, alone, would stop making money in year {A['Ajax']}; little Cole could carry on until year "
+             f"{A['Cole']}. <bookmark mark='b'/> So in a war of attrition, a contest of who can bear the losses longer, Cole "
+             "can always outlast Ajax, and Ajax knows it. Fighting on only postpones a defeat it can see coming.",
              base=[rows.axis, hd, tag], steps=[VGroup(*rows), VGroup()])
 
     def order(self):
@@ -68,11 +71,11 @@ class Endgame(VoiceoverScene):
                         (f"year {X['Cole']}", "and Cole, the smallest, last", LIVE)], y=0.6, size=36, span=12.4)
         tag = estimate_tag("the Works; after Ghemawat and Nalebuff (1985), abstract via RePEc", size=12)
         beat(self,
-             "<bookmark mark='a'/> So the largest leaves first, as soon as the market cannot carry everyone: Ajax in year "
-             f"{X['Ajax']}. <bookmark mark='b'/> Brill goes in year {X['Brill']}, <bookmark mark='c'/> and Cole, the "
-             f"smallest, keeps the market to itself until year {X['Cole']}. In their words, survivability is inversely "
-             f"related to size. Only a large enough cost advantage reverses it: give Ajax costs a fifth of Cole's, and Cole "
-             f"leaves first, in year {E['cheap']['exit'][E['firms'][2][0]]}.",
+             "<bookmark mark='a'/> So if you guessed the biggest, you were right: Ajax leaves first, in year "
+             f"{X['Ajax']}, as soon as the market cannot carry everyone. <bookmark mark='b'/> Brill goes next, "
+             "<bookmark mark='c'/> and Cole, the smallest, keeps the market to itself for decades. In Ghemawat and "
+             "Nalebuff's words, survivability is inversely related to size. Only a large enough cost advantage reverses it: "
+             "give Ajax costs a fifth of Cole's, and Cole leaves first.",
              base=[tag], steps=list(c))
 
     def other(self):
@@ -87,11 +90,10 @@ class Endgame(VoiceoverScene):
         hd = tx("Discounted profits, $ million: two exit orders", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> Compare the order most people guess, smallest first. The industry as a whole earns less: "
-             f"about {E['total_small']:,.0f} million dollars against {E['total_gn']:,.0f}, because the survivor is a firm "
-             "too big for the market that is left. <bookmark mark='b'/> But Ajax would do far better: "
-             f"{s['Ajax']:,.0f} million instead of {g['Ajax']:,.0f}. In this series' reading, that is why large incumbents "
-             "try to make the small leave first, by price wars or by buying them.",
+             "<bookmark mark='a'/> Now play it the way many people guess, smallest first. The industry as a whole earns "
+             "less, because the survivor is a firm too big for the market that is left. <bookmark mark='b'/> But Ajax "
+             "itself would earn about twice as much. That gives a big firm every reason to push the small ones out first: "
+             "by a price war they cannot afford, or by buying them.",
              base=[rows.axis, hd, tag], steps=[VGroup(rows[0], rows[1]), VGroup(rows[2], rows[3])])
 
     def evidence(self):
@@ -114,7 +116,7 @@ class Endgame(VoiceoverScene):
                  ("the last one standing: Altria, earning more on a shrinking volume", TOB),
                  ("and the state, when no one else will: pensions and clean-up", OLD)]
         lines_beat(self,
-                   "<bookmark mark='a'/> Who buys a declining business? Consolidators, who can cut the costs that two "
+                   "<bookmark mark='a'/> Who buys a declining business, then? Consolidators, who can cut the costs that two "
                    f"companies duplicate: New Media bought Gannett and ran {int(get('gci60.dailies'))} daily papers. "
                    "<bookmark mark='b'/> Harvesters, who buy to cut and collect. <bookmark mark='c'/> And the last one standing, "
                    "who prices the decline, as Altria has. <bookmark mark='d'/> When nobody will buy, what is left falls to "
@@ -127,7 +129,7 @@ class Endgame(VoiceoverScene):
                 ("with equal costs the largest firm should leave first", DEAD),
                 ("in practice the big shrink plant by plant and the small exit", COAL),
                 ("consolidators and last-ones-standing can make decline pay", LIVE)],
-               "So: <bookmark mark='a'/> there are four ways to play a declining industry. <bookmark mark='b'/> With equal "
+               "<bookmark mark='a'/> There are four ways to play a declining industry. <bookmark mark='b'/> With equal "
                "costs, theory says the largest firm should leave first, because the smallest can always outlast it. "
                "<bookmark mark='c'/> In practice the big shrink plant by plant and the small exit. <bookmark mark='d'/> And "
                "consolidators and the last one standing can make decline pay.")

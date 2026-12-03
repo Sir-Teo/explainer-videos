@@ -63,11 +63,11 @@ class Factory(VoiceoverScene):
         beat(self,
              "And price pressure runs down the chain. <bookmark mark='a'/> Tapestry lists among its risks 'pressure from "
              "retailers to reduce the costs of products'. <bookmark mark='b'/> The shopper wants a lower price; the "
-             "retailer presses the brand; the brand presses the factory; and, in this series' reading, the factory, whose "
-             "largest cost it can change is labour, presses the people at the machines. <bookmark mark='c'/> And the "
-             "factories compete with each other "
-             f"for the brands' orders: NIKE's shoes came from {M['fw_makers']:.0f} contractors and its clothes from "
-             f"{M['ap_makers']:.0f}, and an order can move to another factory, or another country, next season.",
+             "retailer presses the brand; the brand presses the factory; and the factory, whose cloth and thread are "
+             "priced by the world market, has one large cost left that it can squeeze: the people at the machines. "
+             "<bookmark mark='c'/> And the factories compete with each other for the brands' orders. A brand with "
+             "dozens of contractors can move an order to another factory, or another country, next season, and every "
+             "factory owner knows it.",
              base=[src], steps=[q, [chain, arrows], note])
 
     def tariffs(self):
@@ -81,8 +81,10 @@ class Factory(VoiceoverScene):
              "Last, the governments. In 2025 America raised its tariffs and ended the exemption for small parcels, both of "
              "which Lululemon's report names. <bookmark mark='a'/> On 20 February 2026 the Supreme Court "
              "ruled that the tariffs imposed under the emergency powers law were unauthorized, and NIKE booked "
-             f"{B['ieepa'] / 1e3:.2f} billion dollars it expects to get back. <bookmark mark='b'/> Lululemon's margin fell "
-             f"{B['lulu'][0] - B['lulu'][1]:.1f} points in 2025, mostly, it says, from tariffs and markdowns. "
-             "<bookmark mark='c'/> The tariff is paid by the brand when its goods arrive; whether it can pass it on to "
-             "shoppers, or back to its factories, is the question every one of these companies answered differently.",
+             "almost a billion dollars it expects to get back. <bookmark mark='b'/> Lululemon's margin fell "
+             "by almost three points in 2025, mostly, it says, from tariffs and markdowns. A tariff is a tax on goods as "
+             "they cross the border, and it is paid by the importer, which here means the brand. "
+             "<bookmark mark='c'/> Whether the brand can pass it on to shoppers, or back to its factories, is the "
+             "question every one of these companies answered differently: the ones with names people pay extra for "
+             "could raise prices, and the ones selling on price had to find the money somewhere down the chain.",
              base=[src], steps=[c[0], c[1], note])

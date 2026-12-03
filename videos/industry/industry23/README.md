@@ -61,7 +61,10 @@ business that clears what did not sell at the end of each season. From there it 
 - the factory's side: Rana Plaza, 24 April 2013, at least 1,132 killed and more than 2,500 injured; NIKE's code of conduct
   and Tapestry's audits; 'pressure from retailers to reduce the costs of products'; NIKE's $0.99bn of tariffs expected back
   after the Supreme Court's ruling of 20 February 2026;
-- the landscape, November 2026: twenty-seven companies by revenue and margin; and the map of the business;
+- the landscape, November 2026: thirty-one companies by revenue and margin, from America, Europe, Japan (Fast Retailing,
+  FY2026 to August 2026), China (Anta Sports; Shenzhou, the knitwear maker, which kept 26.3% as gross margin and sold
+  74% of its output to three customers) and India (Titan, FY2026 to March 2026); and the map of the business by kind and
+  by region;
 - *Called it?*: Inditex's guidance of a stable gross margin (57.8-58.8%) for 2026, its first half at 58.7%, what the second
   half needs (58.3% for 58.5% on the year) and this series' call that FY2026 will reach 58.5% or more (55%);
 - speed and the wait: the five answers.
@@ -109,8 +112,10 @@ newsvendor level at $16; expectations over what the first weeks reveal use 64-po
 is chosen by bounded scalar search. Days of stock are 365 × inventory / cost of sales in the latest fiscal year (TJX's and
 Gap's cost of sales include buying and occupancy; NIKE's inventory is its 10-K's $7.5bn; Inditex's cost of sales is the sum
 of its four quarters). Margins in the landscape are profit attributable to the parent over revenue, the median of the last
-five fiscal years for companies filing with the SEC and 2025 alone for Inditex (to January 2026), Hermès, LVMH and Kering,
-whose revenue is converted at 2025's average dollar-euro rate (On's at the dollar-franc rate). SEC figures are keyed by the
+five fiscal years for companies filing with the SEC and the latest year alone for Inditex (to January 2026), Hermès, LVMH
+and Kering (2025), Fast Retailing (to August 2026), Anta and Shenzhou (2025) and Titan (to March 2026), from their own
+reports, whose revenue is converted at 2025's average dollar rate for each currency (Federal Reserve H.10; On's at the
+dollar-franc rate). SEC figures are keyed by the
 calendar year each fiscal year ends in; most retailers' years end in late January or early February. The off-price index
 leaves out the pandemic year ending early 2021. Clothing exports are HS chapters 61 and 62, exports to the world as each
 country reported them (Vietnam to 2023; Bangladesh's last report in the extract is for 2018). Consumer prices and jobs are

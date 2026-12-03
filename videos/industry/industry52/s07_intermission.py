@@ -22,11 +22,11 @@ class Intermission(VoiceoverScene):
         src = source("NCES, Digest of Education Statistics 2024, Table 303.10", size=12)
         beat(self,
              "An intermission, with three-quarters of a century of American students. <bookmark mark='a'/> "
-             f"{T['total'][1947]:.1f} million in 1947, as veterans came home; then the baby boom and the opening of public colleges "
-             f"across the country. <bookmark mark='b'/> Most of the growth was public. <bookmark mark='c'/> Private colleges grew more "
-             f"slowly: in 1947 about half of all students were at public colleges, and by 2023 "
-             f"{100 * T['public'][2023] / T['total'][2023]:.0f} per cent were. <bookmark mark='d'/> Enrolment peaked in 2010 at "
-             f"{T['total'][2010]:.1f} million and was {T['total'][2023]:.1f} million in 2023.",
+             f"{T['total'][1947]:.1f} million in 1947, as veterans came home; then the baby boom, and the opening of public "
+             "colleges across the country. <bookmark mark='b'/> Most of the growth was public. <bookmark mark='c'/> Private "
+             "colleges grew more slowly: at first about half of all students were at public colleges, and by 2023 "
+             f"{100 * T['public'][2023] / T['total'][2023]:.0f} per cent were. <bookmark mark='d'/> Enrolment peaked in 2010 "
+             "and has drifted down since.",
              base=[ch.frame, hd, src], steps=[VGroup(L["all students"], Lb["all students"]), VGroup(L["public colleges"], Lb["public colleges"]),
                                               VGroup(L["private colleges"], Lb["private colleges"]), pk])
 
@@ -44,10 +44,9 @@ class Intermission(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("NCES, Digest of Education Statistics 2023, Table 317.10", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The number of colleges rose for decades, <bookmark mark='b'/> to {i[pk]:,.0f} in {pk - 1}-{str(pk)[2:]}, "
-             f"and then fell to {i[max(i)]:,.0f} by {max(i) - 1}-{str(max(i))[2:]}. <bookmark mark='c'/> Split them: public "
-             f"colleges barely changed in number, {T['inst_public'][pk]:,.0f} then and {T['inst_public'][max(i)]:,.0f} now. "
-             f"<bookmark mark='d'/> The private count fell from {T['inst_private'][pk]:,.0f} to {T['inst_private'][max(i)]:,.0f}, as "
+             f"<bookmark mark='a'/> The number of colleges rose for decades, <bookmark mark='b'/> to a peak of {i[pk]:,.0f} in "
+             f"{pk - 1}-{str(pk)[2:]}, and has fallen by about {i[pk] - i[max(i)]:,.0f} since. <bookmark mark='c'/> Split "
+             "them: public colleges barely changed in number. <bookmark mark='d'/> Almost the whole fall was private, as "
              "small private colleges, many of them for-profit, merged or closed.",
              base=[ch.frame, src], steps=[VGroup(L["degree-granting institutions"], Lb["degree-granting institutions"]), m,
                                          VGroup(L["public"], Lb["public"]), VGroup(L["private"], Lb["private"])])

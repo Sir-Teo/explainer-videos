@@ -13,7 +13,7 @@ Items:
     traffic     the intermission's series: restaurant sales, menu prices, jobs and wages
     delivery    DoorDash: orders, take and profit
     abroad      master franchisees and the global systems
-    landscape   the companies by revenue and margin
+    landscape   the companies by revenue and margin; the leaders outside America (Japan, India, China, Europe)
     called      DoorDash's prospectus against its results; this series' call on McDonald's 50,000 restaurants
 """
 
@@ -40,7 +40,8 @@ NAMES = {"MCD": ("McDonald's", "franchisor"), "YUM": ("Yum! Brands", "franchisor
          "PTLO": ("Portillo's", "operator"), "LOCO": ("El Pollo Loco", "operator"), "DNUT": ("Krispy Kreme", "operator"),
          "DRI": ("Darden", "full"), "TXRH": ("Texas Roadhouse", "full"), "EAT": ("Brinker", "full"), "CAKE": ("Cheesecake Factory", "full"),
          "BLMN": ("Bloomin' Brands", "full"), "CBRL": ("Cracker Barrel", "full"), "FWRG": ("First Watch", "full"),
-         "ARCO": ("Arcos Dorados", "master"), "YUMC": ("Yum China", "master"), "DASH": ("DoorDash", "delivery")}
+         "ARCO": ("Arcos Dorados", "master"), "YUMC": ("Yum China", "master"), "DASH": ("DoorDash", "delivery"),
+         "LKNCY": ("Luckin Coffee", "operator")}
 
 
 def _monthly(rows: list) -> dict:
@@ -52,6 +53,14 @@ def _monthly(rows: list) -> dict:
 
 def _ym(p: str) -> float:
     return int(p[:4]) + (int(p[5:7]) - 0.5) / 12
+
+
+MASTER_, OPER_, APPS_, CATER_ = "master", "operator", "delivery", "catering"
+
+
+def fx(currency: str, year: int) -> float:
+    """Units of ``currency`` per dollar in ``year`` (H.10's annual average, from the Register)."""
+    return 1.0 if currency == "USD" else get(f"fx34.{currency.lower()}.{year}")
 
 
 def _fy(end: str) -> int:
@@ -166,8 +175,31 @@ def results() -> dict:
         ys = sorted(sec[tk])
         y = ys[-1]
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in ys if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"], margin=float(np.median(mm)), fy=y, tk=tk))
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"] / fx(sec[tk][y]["currency"], y), margin=float(np.median(mm)),
+                         fy=y, tk=tk))
     R["landscape"] = dict(companies=comp)
+
+    # the leaders outside America, latest fiscal year, in dollars (Japan's and India's years end in March, Sodexo's in August)
+    def latest(tk):
+        y = last[tk]
+        r = sec[tk][y]
+        return r["revenue"] / fx(r["currency"], y), r["profit"] / r["revenue"]
+    inr, jpy = get("fx34.inr.fy26"), get("fx34.jpy.fy25")
+    beyond = [("Yum China", "China", "KFC and Pizza Hut, licensed from Yum", *latest("YUMC"), MASTER_),
+              ("Luckin Coffee", "China", "coffee shops, its own and partners'", *latest("LKNCY"), OPER_),
+              ("Meituan", "China", "delivery and local-services app", get("mt34.rev") / get("fx34.cny.2025"),
+               get("mt34.np") / get("mt34.rev"), APPS_),
+              ("Zensho", "Japan", "Sukiya beef bowls, Hama-sushi", get("zs34.sales") / jpy, get("zs34.np") / get("zs34.sales"), OPER_),
+              ("Sodexo", "France", "canteens: offices, schools, hospitals", get("sx34.rev") * get("fx34.eur.sep26"),
+               get("sx34.np") / get("sx34.rev"), CATER_),
+              ("Westlife Foodworld", "India", "McDonald's in West and South India", get("wf34.sales") / inr,
+               get("wf34.pat") / get("wf34.sales"), MASTER_),
+              ("Swiggy", "India", "delivery and quick-commerce app", get("sw34.rev") / inr, get("sw34.np") / get("sw34.rev"), APPS_),
+              ("Arcos Dorados", "Latin America", "McDonald's master franchisee", *latest("ARCO"), MASTER_)]
+    R["beyond"] = [dict(name=n, home=h, what=w, rev=float(rv), margin=float(m), group=gp) for n, h, w, rv, m, gp in beyond]
+    R["westlife"] = dict(payroll=get("wf34.payroll"), royalty=get("wf34.royalty"), auv=get("wf34.auv") * 1e6 / inr / 1e6,
+                         units=get("wf34.units"), pat=get("wf34.pat") / get("wf34.sales"),
+                         mt_swing=(get("mt34.np24"), get("mt34.np")), zs_stores=get("zs34.stores"))
 
     rest = {2023: get("md34.rest23"), 2024: get("md34.rest24"), 2025: get("md34.rest")}
     end26 = get("md34.rest") + get("md34.net26")

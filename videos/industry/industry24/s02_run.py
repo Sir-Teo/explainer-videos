@@ -33,12 +33,16 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([0.4, -1.3, 0])
         est = estimate_tag("the Works: an illustrative tender", size=12)
         beat(self,
-             f"Here is a job: a building that will really cost {U['cost']:.0f} million dollars to put up. "
-             "<bookmark mark='a'/> Nobody knows that number exactly. Each bidder prices the drawings, the steel, the "
+             "You run a building contractor in the Works, the model companies we build in code, whose accounts are "
+             "computed from the jobs they win and the work they do. A job comes up for tender: a building that will "
+             f"really cost {U['cost']:.0f} million dollars to put up. <bookmark mark='a'/> Nobody knows that number "
+             "exactly. Each bidder prices the drawings, the steel, the "
              f"concrete and the hours, and each estimate is off by about {100 * U['sd']:.0f} per cent, sometimes high, "
              f"sometimes low. <bookmark mark='b'/> Your four rivals add {100 * U['rival_markup']:.0f} per cent to their "
              "estimates for profit and risk. <bookmark mark='c'/> The client opens the envelopes and the lowest price "
-             "wins, and is paid what it bid.",
+             "wins, and is paid what it bid. Five jobs like this come up this year. What do you add to your estimate? "
+             "Two per cent, to win often; eight, like everyone else; or fifteen, to be safe on whatever you win. Pause, "
+             "pick one, and hold on to it while we watch a tender being won.",
              base=[bp, hats, names, est], steps=[facts[:2], facts[2], facts[3]])
 
     def example(self):
@@ -54,7 +58,7 @@ class Run(VoiceoverScene):
                   f"${bids[win] - 100:.1f}m, not the $8m it added", 18, PRICE, bold=True).move_to([0, -1.9, 0])
         est = estimate_tag("the Works: one tender, with illustrative estimates", size=12)
         beat(self,
-             "Watch one tender. <bookmark mark='a'/> Everyone adds eight per cent to their own estimate. You estimated "
+             "First, one tender as it happens. <bookmark mark='a'/> Everyone adds eight per cent to their own estimate. You estimated "
              "101 million and bid 109. <bookmark mark='b'/> The rival who estimated 96, four per cent too low, bids "
              f"{bids[win]:.1f} and wins. <bookmark mark='c'/> It meant to add eight million dollars of profit, and it will "
              f"make {bids[win] - 100:.1f}, because its estimate was the lowest, and the lowest estimate is usually too low. "
@@ -77,8 +81,9 @@ class Run(VoiceoverScene):
         est = estimate_tag("the Works: five bidders, estimates off by 5%, all adding 8%", size=12)
         beat(self,
              "Now every tender at once. <bookmark mark='a'/> Each bidder's estimate is right on average: as often too "
-             "high as too low. <bookmark mark='b'/> But the estimates that win are not. They sit to the left, too low, "
-             f"by {abs(100 * C['mean_won']):.1f} per cent on average. Economists call this the winner's curse: whoever "
+             "high as too low. <bookmark mark='b'/> But the estimates that win are not. They sit to the left: on "
+             f"average, the winner has guessed the cost {abs(100 * C['mean_won']):.0f} per cent too low. Economists call "
+             "this the winner's curse: whoever "
              "wins an auction for something of uncertain value has probably overestimated what it is worth, or here, "
              "underestimated what it will cost.",
              base=[ch.frame, zero, key, xl, est], steps=[ch.lines["every bidder's estimate"], [ch.lines["the winning estimate"], m]])
@@ -95,14 +100,13 @@ class Run(VoiceoverScene):
         tbl = table(rows, col_x=[-5.8, -1.6, 1.4, 4.2], top=1.4, row_h=0.8, size=19, colors=[None] + cols)
         est = estimate_tag("the Works: five tenders, expected values", size=12)
         beat(self,
-             "So, how much to add? Three choices over the year's five tenders. <bookmark mark='a'/> Add two per cent and "
-             f"you win about {Ch['0.02']['wins']:.1f} of the five jobs, but lose {abs(Ch['0.02']['profit']):.1f} million "
-             f"dollars: on the work you win, a margin of {100 * Ch['0.02']['margin']:.1f} per cent. You win because you "
-             "are cheapest, and you are cheapest because you guessed low. <bookmark mark='b'/> Add eight, like everyone "
-             f"else, and you win one job in five on average and make {Ch['0.08']['profit']:.1f} million: a margin of "
-             f"{100 * Ch['0.08']['margin']:.1f} per cent on what you won, not eight. <bookmark mark='c'/> Add fifteen and "
-             f"you keep {100 * Ch['0.15']['margin']:.1f} per cent on the rare job you win, but most years you win "
-             "nothing at all.",
+             "Now your choice, over the year's five tenders. <bookmark mark='a'/> If you added two per cent, you win "
+             f"about half of them, and lose {abs(Ch['0.02']['profit']):.1f} million dollars: busy all year, and poorer "
+             "at the end of it. You win because you are cheapest, and you are cheapest because you guessed low. "
+             "<bookmark mark='b'/> If you added eight, like everyone else, you win one job in five on average and make "
+             f"{Ch['0.08']['profit']:.1f} million: a margin of {100 * Ch['0.08']['margin']:.1f} per cent on what you "
+             "won, not eight. <bookmark mark='c'/> If you added fifteen, you keep about four per cent on the rare job you "
+             "win, still far less than you added, and most years you win nothing at all, and a builder with no work still has staff and yards to pay for.",
              base=[tbl[0], est], steps=[tbl[1], tbl[2], tbl[3]])
 
     def curve(self):
@@ -119,11 +123,12 @@ class Run(VoiceoverScene):
         xl = tx("what you add to your estimate", 14, GREY_B).next_to(ch.ax, DOWN, buff=0.45)
         est = estimate_tag("the Works' tender", size=12)
         beat(self,
-             "The whole curve. <bookmark mark='a'/> Below about four per cent you lose money on average, however many "
+             "Here is every markup from nothing to twenty per cent. <bookmark mark='a'/> Below about four per cent you "
+             "lose money on average, however many "
              "jobs you win. <bookmark mark='b'/> The best markup here is about "
-             f"{100 * B['markup']:.0f} per cent, winning {100 * B['win']:.0f} per cent of tenders and keeping "
-             f"{100 * B['margin']:.1f} per cent of the revenue. Above it, you win too rarely to make up for the margin. "
-             f"At {100 * B['markup']:.0f} per cent, about a third of the jobs you do win still lose money.",
+             f"{100 * B['markup']:.0f} per cent, winning about one tender in five and keeping less than two per cent "
+             "of the revenue. Above it, you win too rarely to make up for the margin. And even at the best markup, more than a "
+             "quarter of the jobs you do win still lose money: the curse does not go away, you only price it in.",
              base=[ch.frame, zero, xl, est], steps=[ch.lines["profit per tender"], m])
 
     def answer(self):
@@ -136,7 +141,7 @@ class Run(VoiceoverScene):
         note = tx("The lowest bid wins, so the winner is usually the one who guessed lowest.", 20, WHITE, bold=True).move_to([0, -1.4, 0])
         est = estimate_tag("the Works' tender; SEC company facts for the real contractors", size=12)
         beat(self,
-             "So the answer. <bookmark mark='a'/> Bid low and you fill your order book with losses. <bookmark mark='b'/> "
+             "So which was right? <bookmark mark='a'/> Bid low and you fill your order book with losses. <bookmark mark='b'/> "
              f"Bid like everyone else and the eight per cent you add becomes about {100 * Ch['0.08']['margin']:.0f} per "
              f"cent in your accounts. <bookmark mark='c'/> And real American general contractors have kept about "
              f"{100 * G['general']:.0f} cents of each dollar of revenue as profit over the last five years. "

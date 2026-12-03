@@ -45,7 +45,7 @@ class Accounting(VoiceoverScene):
              "If the early aircraft cost far more than their price, does every early delivery show a loss? Not at Boeing. "
              "<bookmark mark='a'/> Boeing uses program accounting. It estimates how many aircraft a programme will "
              "build, the accounting quantity, and what all of them will cost, and books each delivery at the programme's "
-             f"average. <bookmark mark='b'/> In our model the average over fifteen hundred aircraft is {avg:.0f} million "
+             f"average. <bookmark mark='b'/> In the Works' programme the average over fifteen hundred aircraft is {avg:.0f} million "
              "dollars. <bookmark mark='c'/> The early aircraft cost more than that, and the excess is not counted as a "
              "loss: it is carried on the balance sheet as deferred production costs, <bookmark mark='d'/> to be paid back "
              "by the cheaper aircraft built later. <bookmark mark='e'/> Boeing's 777X, not yet delivered, already carried "
@@ -78,14 +78,15 @@ class Accounting(VoiceoverScene):
         src = source("The Boeing Company, Form 10-K 2025 and Form 10-Q, third quarter of 2026: accounting quantities, "
                      "deliveries and firm orders at 31 December 2025", size=12)
         beat(self,
-             "Here are Boeing's accounting quantities at the end of 2025, set against what it had delivered and what "
-             f"was on firm order. <bookmark mark='a'/> For the 737, {A['aq']['737']:,} aircraft, fewer than the "
-             f"{A['cum']['737'] + A['undel']['737']:,} already delivered or ordered: Boeing counts only the production it "
-             "can estimate reliably. <bookmark mark='b'/> The 787 is the same. <bookmark mark='c'/> The original 777 is "
-             f"almost finished. <bookmark mark='d'/> The 777X is different: an accounting quantity of {A['aq']['777x']}, "
-             f"against {A['undel']['777x']} orders and no deliveries. Boeing raised it by a hundred and fifty in 2025, so its "
-             f"estimate of the programme's margin counts on {A['aq']['777x'] - A['undel']['777x']} aircraft that nobody has "
-             "ordered yet.",
+             "So how far ahead does Boeing look? Its accounting quantities, set against what it has delivered and what "
+             f"is on firm order, give the answer. <bookmark mark='a'/> For the 737 the quantity is {A['aq']['737']:,} "
+             "aircraft, fewer than it has already delivered and has on order: Boeing counts only the production it can "
+             "estimate reliably, which is the cautious way round. <bookmark mark='b'/> The 787 is the same. "
+             "<bookmark mark='c'/> The original 777 is almost finished. <bookmark mark='d'/> The 777X runs the other way: "
+             f"an accounting quantity of {A['aq']['777x']}, more than its orders, and not one delivered. Boeing raised it "
+             "by a hundred and fifty in 2025, so the margin it books on the programme counts on aircraft that nobody has "
+             "ordered yet. A bigger accounting quantity spreads the early losses more thinly, and makes every delivery "
+             "look more profitable.",
              base=[key, src], steps=[rows[0], rows[1], rows[2], rows[3]])
 
     def reach(self):
@@ -108,9 +109,11 @@ class Accounting(VoiceoverScene):
              "whole expected loss over the accounting quantity is booked at once. This is a reach-forward loss. "
              "<bookmark mark='a'/> Boeing launched the 777X in 2013, <bookmark mark='b'/> promising its first delivery in "
              f"{A['x_target']}. <bookmark mark='c'/> In its latest report, first delivery is expected in {A['x_first']}, "
-             "seven years late, after certification delays and an engine durability problem. <bookmark mark='d'/> The "
-             f"delays added to costs, and Boeing booked reach-forward losses on the 777X of {A['rf777x'][2024]:.1f} billion "
-             f"dollars in 2024 and {A['rf777x'][2025]:.1f} billion in 2025, all of it for aircraft not yet delivered.",
+             "seven years late, after certification delays and an engine durability problem. <bookmark mark='d'/> Every "
+             "year of delay is another year of engineers, test flights and parked, unfinished aircraft, and the price "
+             "was agreed long ago. In 2024 and 2025 together Boeing booked "
+             f"{A['rf777x'][2024] + A['rf777x'][2025]:.1f} billion dollars of reach-forward losses on the 777X, all of it "
+             "for aircraft not yet delivered.",
              base=[pa, src], steps=[launch, target, [now, arr], [bars_, bl]])
 
     def losses(self):
@@ -123,11 +126,12 @@ class Accounting(VoiceoverScene):
         src = source("The Boeing Company, Form 10-K 2025 and Form 10-Q, third quarter of 2026: Commercial Airplanes, loss from "
                      "operations", size=12)
         beat(self,
-             "Put it together and here is Boeing's airliner business, the part that makes the jets. "
-             f"<bookmark mark='a'/> It lost {-A['bca'][2023] / 1e3:.1f} billion dollars in 2023, "
-             f"<bookmark mark='b'/> {-A['bca'][2024] / 1e3:.1f} billion in 2024, a year with a door plug, the FAA's cap "
-             f"and a strike of {get('ba.strike.2024'):.0f} days that halted most airliner production, <bookmark mark='c'/> and {-A['bca'][2025] / 1e3:.1f} billion in 2025, most of that the 777X. "
-             f"<bookmark mark='d'/> In the first nine months of 2026 the loss narrowed to {-A['q9'] / 1e3:.1f} billion, as "
-             "deliveries rose. A business with ten years of orders lost money on its airliners in every period shown.",
+             "Put it together, and this is Boeing's airliner business, the part that makes the jets. "
+             "<bookmark mark='a'/> It lost money in 2023. <bookmark mark='b'/> It lost far more in 2024, a year with a door "
+             f"plug, the FAA's cap and a strike of {get('ba.strike.2024'):.0f} days that halted most airliner production. "
+             "<bookmark mark='c'/> It lost almost as much again in 2025, most of that on the 777X. <bookmark mark='d'/> In "
+             f"the first nine months of 2026 the loss narrowed to {-A['q9'] / 1e3:.1f} billion dollars, as deliveries rose. "
+             "A business with ten years of orders lost money on its airliners in every period shown. An order book is "
+             "only as good as the cost of filling it, and the prices in it were agreed years before the costs arrived.",
              base=[rows.axis, head("Boeing Commercial Airplanes: loss from operations"), src],
              steps=[rows[0], rows[1], rows[2], rows[3]])

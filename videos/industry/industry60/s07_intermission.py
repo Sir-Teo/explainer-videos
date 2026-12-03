@@ -21,12 +21,11 @@ class Intermission(VoiceoverScene):
                      "2025 dollars by the CPI; this series' arithmetic", size=12)
         beat(self,
              "An intermission, with a table of endings. <bookmark mark='a'/> Nine things America once had more of, each with "
-             "the year it peaked, the peak, the latest figure and the fall since. <bookmark mark='b'/> Newspaper advertising "
-             f"down {T[0]['fall']:.0f} per cent in real terms; daily copies down {T[1]['fall']:.0f}; cigarettes "
-             f"{T[2]['fall']:.0f}; department store sales {T[3]['fall']:.0f}; coal {T[4]['fall']:.0f}, and the jobs mining it "
-             f"{T[5]['fall']:.0f}. Kodak's sales down {T[6]['fall']:.0f} per cent. Blockbuster had lost "
-             f"{T[7]['fall']:.0f} per cent of its stores by January 2010, eight months before it filed for bankruptcy; Sears and Kmart "
-             f"{T[8]['fall']:.0f} per cent of theirs.",
+             "the year it peaked, the peak, the latest figure and the fall since. Take your time with the last column. "
+             "<bookmark mark='b'/> Most of them lost between half and nine-tenths of what they were. Kodak's sales fell "
+             "furthest, by more than nine-tenths. Blockbuster's stores fell least, by under a third, but that count is from "
+             "January 2010, eight months before the company filed for bankruptcy. A company can fail long before its last "
+             "shop closes.",
              base=[hd, src, tb[0]], steps=[VGroup(*tb[1:4]), VGroup(*tb[4:])])
 
     def read(self):
@@ -39,9 +38,9 @@ class Intermission(VoiceoverScene):
                    "<bookmark mark='a'/> Every one of these was a large business at its peak. "
                    "<bookmark mark='b'/> The fastest falls were the cliffs: film and newspaper advertising. "
                    "<bookmark mark='c'/> The slowest, cigarettes, left its owners the richest. <bookmark mark='d'/> And in "
-                   f"coal the jobs fell further than the output, {T[5]['fall']:.0f} per cent against {T[4]['fall']:.0f}: in "
-                   "this series' reading, the mines that kept going needed fewer people for each ton.",
-                   lines, "this series' reading of the table")
+                   f"coal the jobs fell further than the output, {T[5]['fall']:.0f} per cent against {T[4]['fall']:.0f}, which "
+                   "means the mines that kept going dug more coal for every worker. The machines stayed; the people went.",
+                   lines, "the film's reading of the table")
 
     def objects(self):
         g = VGroup(draw.newspaper(1.1), draw.film_roll(0.9), draw.cigarette_pack(0.75), draw.vhs(1.4), draw.desk_phone(1.3)

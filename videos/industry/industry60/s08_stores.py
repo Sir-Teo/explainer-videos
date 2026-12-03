@@ -21,10 +21,10 @@ class Stores(VoiceoverScene):
                        y=0.6, size=36, span=12.4)
         src = source("Sears Holdings, Forms 10-K for the years to February 2008 and February 2018; Form 8-K of 15 October 2018", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In February 2008 Sears Holdings ran {get('shld60.stores07'):,.0f} Sears and Kmart stores in "
-             f"the United States. <bookmark mark='b'/> Ten years later, {get('shld60.stores17'):,.0f}. "
-             "<bookmark mark='c'/> In October 2018 it filed for bankruptcy. In this series' reading, a company that once "
-             "sold to the whole country by catalogue lost to the companies that did it online.",
+             "<bookmark mark='a'/> In February 2008 Sears Holdings, the company that owned both Sears and Kmart, ran "
+             f"{get('shld60.stores07'):,.0f} stores in the United States. <bookmark mark='b'/> Ten years later it ran fewer "
+             "than a third as many. <bookmark mark='c'/> In October 2018 it filed for bankruptcy. It had shrunk store by "
+             "store, until what was left could no longer carry its debts.",
              base=[src], steps=list(c))
 
     def department(self):
@@ -38,11 +38,10 @@ class Stores(VoiceoverScene):
                         width=8.2, height=4.2, center=(-1.0, -0.4), nudge={"Kohl's": -0.1, "J.C. Penney": -0.2})
         src = source("SEC company facts (Forms 10-K); fiscal years end around 1 February of the next year", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Sears Holdings' revenue went from {St['shld'][2009]:.0f} billion dollars to "
-             f"{St['shld'][max(St['shld'])]:.0f} billion before it failed; J.C. Penney's from {St['jcp'][2009]:.0f} billion "
-             f"to bankruptcy in May {int(get('jcp60.ch11'))}. <bookmark mark='b'/> Macy's and Kohl's held their sales roughly "
-             "level in dollars, which is a fall after inflation. In this series' reading the squeezed middle does not all "
-             "die; it shrinks into its best locations.",
+             "<bookmark mark='a'/> Sears Holdings' revenue fell by almost two-thirds before it failed. J.C. Penney's fell "
+             f"by about two-fifths before its own bankruptcy, in May {int(get('jcp60.ch11'))}. <bookmark mark='b'/> Macy's "
+             "and Kohl's held their sales roughly level in dollars, which is a fall once prices are counted. The squeezed "
+             "middle does not all die. Some of it shrinks, and carries on.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["Sears Holdings"], ch.labels["Sears Holdings"], ch.lines["J.C. Penney"],
                                                  ch.labels["J.C. Penney"]),
                                           VGroup(ch.lines["Macy's"], ch.labels["Macy's"], ch.lines["Kohl's"], ch.labels["Kohl's"])])
@@ -58,10 +57,10 @@ class Stores(VoiceoverScene):
         src = source("Blockbuster Inc., Forms 10-K for 2004 and 2009", size=12)
         beat(self,
              f"<bookmark mark='a'/> Blockbuster rented films from about {get('bb60.stores04'):,.0f} stores at the end of 2004, "
-             f"and took {get('bb60.rev04'):.1f} billion dollars that year. <bookmark mark='b'/> By January 2010 it had "
-             f"{get('bb60.stores09'):,.0f} stores and {get('bb60.rev09'):.1f} billion of revenue, and was losing money. In "
-             "this series' reading, discs by post, then streaming, and kiosks in supermarkets took the business a store at "
-             "a time. It filed for bankruptcy on 23 September 2010; chapter ten scores the warning it gave first.",
+             f"and took {get('bb60.rev04'):.0f} billion dollars that year. <bookmark mark='b'/> Five years later it had lost "
+             "a third of its revenue and was losing money. Rivals mailed films to people's homes, then streamed them, and "
+             "put rental machines in supermarkets, and the shop lost its customers one at a time. Blockbuster filed for "
+             "bankruptcy on the twenty-third of September 2010. Chapter ten scores the warning it gave first.",
              base=[hd, src, tape, rows.axis], steps=[VGroup(rows[0], c[0]), VGroup(rows[1], c[1])])
 
     def landlines(self):
@@ -74,11 +73,11 @@ class Stores(VoiceoverScene):
         hd = tx("American adults", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("NCHS, National Health Interview Survey early release on wireless substitution, July-December 2024, Table 1", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And the wire. In the second half of 2024, {get('cdc60.wless24'):.1f} per cent of American "
-             f"adults lived in homes with only mobile phones, up from {get('cdc60.wless22'):.1f} two years before. "
-             f"<bookmark mark='b'/> Just {get('cdc60.land24'):.1f} per cent lived with a landline at all, against "
-             f"{get('cdc60.land22'):.1f} per cent in 2022. The government's health survey tracks it because people without "
-             "landlines were once hard to reach by telephone survey.",
+             "<bookmark mark='a'/> And the wire. By the second half of 2024, almost four American adults in five lived in "
+             "homes with only mobile phones. <bookmark mark='b'/> Only about one in five still lived with a landline at "
+             "all, down from more than a quarter two years before. The government's health survey keeps count because "
+             "people without landlines were once hard to reach by telephone survey: a dying product can break the tools "
+             "that measure everything else.",
              base=[hd, src, phone, rows.axis], steps=[VGroup(rows[0], rows[1]), VGroup(rows[2], rows[3])])
 
     def lesson_(self):
@@ -87,8 +86,8 @@ class Stores(VoiceoverScene):
                 ("the squeezed middle shrinks into its best locations", CORE),
                 ("Blockbuster said so in its annual report six months before it failed", NEW),
                 (f"only {get('cdc60.land24'):.0f}% of American adults still have a landline at home", OLD)],
-               "So: <bookmark mark='a'/> the shops die with the products: Sears and Kmart went from "
-               f"{get('shld60.stores07'):,.0f} stores to {get('shld60.stores17'):,.0f}, then to bankruptcy. "
+               "<bookmark mark='a'/> When a product dies, the shops that sold it go too: Sears and Kmart lost more than "
+               "two-thirds of their stores, then went bankrupt. "
                "<bookmark mark='b'/> The survivors shrink into their best locations. <bookmark mark='c'/> Blockbuster warned "
                "its investors six months before it failed. <bookmark mark='d'/> And only about a fifth of American adults "
                "still have a landline at home.")

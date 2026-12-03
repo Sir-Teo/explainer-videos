@@ -22,6 +22,7 @@ from .compute import results  # noqa: F401
 PART = 60
 ASK = "What does a dying industry look like from the inside, and can it be a good business?"
 R = results()
+FIRM = "Larkfield Press"  # Run it's company: one of the Works' model firms, a group of regional daily papers and their presses
 
 NEW, OLD, DEAD, LIVE, CASH, COAL, GREYED = "#F6C453", "#9AA3B2", "#E8554E", "#7BD88F", "#F2A65A", "#8A93A6", "#5A6478"
 HEAD, CORE, BET, LOSS, GAIN, TOB, PAPER = "#F6C453", "#7EC8F5", "#B58CFF", "#E8554E", "#7BD88F", "#C98A4B", "#E8EAED"
@@ -47,7 +48,7 @@ def ctable(rows, col_x, top: float = 2.0, row_h: float = 0.55, size: float = 16,
     return table(rows, col_x=col_x, top=top, row_h=row_h, size=size, colors=cc)
 
 
-def lesson(scene, title: str, lines, say: str, tag: str = "this series' reading"):
+def lesson(scene, title: str, lines, say: str, tag: str = "the film's summary"):
     g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
     for m in g:
         fit(m)

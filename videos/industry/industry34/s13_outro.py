@@ -31,11 +31,13 @@ class Outro(VoiceoverScene):
              base=[head("A landlord with a menu")], steps=list(g))
 
     def close(self):
-        rs = draw.restaurant(3.4).move_to([-2.4, 0.3, 0])
-        bg = draw.burger(1.4).move_to([2.8, 0.2, 0])
+        rs = draw.restaurant(3.0).move_to([-3.0, 0.3, 0])
+        ht = draw.hotel(2.0, floors=12, cols=6).move_to([2.8, 0.5, 0])
         nxt = tx("Next: Part 35, Travel and Hotels", 26, FR, bold=True).move_to([0, -2.4, 0])
-        with self.voiceover("A restaurant and a burger. Next time: travel and hotels, where the brand on the building is "
-                            "often not the owner either."):
-            self.play(LaggedStart(FadeIn(rs), FadeIn(bg), lag_ratio=0.3), run_time=2.0)
+        with self.voiceover("Now take the same idea and make it forty storeys tall. In October 1993 one hotel company split "
+                            "itself in two: one half kept the buildings and the debt, the other kept the name and the "
+                            "contracts to run them. Which half would you rather have owned? Next time: travel and hotels, "
+                            "where the name over the door is usually not the owner either."):
+            self.play(LaggedStart(FadeIn(rs), FadeIn(ht), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

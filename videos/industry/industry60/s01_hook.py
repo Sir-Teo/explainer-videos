@@ -21,9 +21,9 @@ class Hook(VoiceoverScene):
         lb = tx(f"2025: {H['ship25']:.1f} billion", 20, DEAD, bold=True).next_to(b, UP, buff=0.25)
         src = source("Altria Group, Forms 10-K for 2015 and 2025: US cigarette shipment volume", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In 2015 Altria, which makes Marlboro for America, shipped {H['ship15']:.0f} billion "
-             f"cigarettes. <bookmark mark='b'/> In 2025 it shipped {H['ship25']:.1f} billion: half as many in ten years, and "
-             f"{get('mo60.fall25'):.0f} per cent fewer than the year before. By any count this is an industry dying.",
+             f"<bookmark mark='a'/> In 2015 Altria, the company that sells Marlboro in America, shipped {H['ship15']:.0f} "
+             f"billion cigarettes. <bookmark mark='b'/> In 2025 it shipped {H['ship25']:.0f} billion: half as many in ten years, "
+             f"and {get('mo60.fall25'):.0f} per cent fewer than the year before. By any measure this is an industry dying.",
              base=[src], steps=[VGroup(la, a), VGroup(lb, b)])
 
     def money(self):
@@ -34,11 +34,10 @@ class Hook(VoiceoverScene):
                        y=0.6, size=36, span=12.4)
         src = source("SEC company facts (Altria's Forms 10-K): operating income and dividends paid", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And yet. Altria's operating income was {H['op15']:.1f} billion dollars in 2015 "
-             f"<bookmark mark='b'/> and {H['op25']:.1f} billion in 2025, having peaked at {H['op_peak']:.1f} in "
-             f"{H['op_peak_year']}. <bookmark mark='c'/> Its dividends grew from {H['div15']:.1f} to {H['div25']:.1f} billion "
-             f"a year; over those eleven years it paid its owners {H['div_sum']:.0f} billion dollars. Half the cigarettes, more "
-             "of the money.",
+             "<bookmark mark='a'/> And yet the money went the other way. Altria's profit from its operations was "
+             f"{H['op15']:.0f} billion dollars in 2015, <bookmark mark='b'/> and about {H['op25']:.0f} billion in 2025: each "
+             "pack earned more as there were fewer of them. <bookmark mark='c'/> And it paid its owners a bigger dividend "
+             f"every year, {H['div_sum']:.0f} billion dollars over those eleven years. Half the cigarettes, more of the money.",
              base=[src], steps=list(c))
 
     def papers(self):
@@ -73,17 +72,18 @@ class Hook(VoiceoverScene):
              base=[src], steps=list(c))
 
     def units(self):
-        lines = [("the unit: a year of remaining cash flow", NEW),
+        lines = [("the yardstick: years of cash flow left", NEW),
                  ("how many more years like this one does the business have?", CORE),
-                 ("the dollar: a declining firm's dollar, with nowhere to be reinvested", CASH),
-                 ("so it goes to owners, to a successor, or to a buyer", LIVE)]
+                 ("little worth building inside it, so the cash goes out", CASH),
+                 ("to the owners, into a successor, or with the business to a buyer", LIVE)]
         lines_beat(self,
-                   "<bookmark mark='a'/> This part counts in a sombre unit: a year of remaining cash flow. "
-                   "<bookmark mark='b'/> How many more years like this one does the business have, counting the later, smaller "
-                   "ones as fractions? <bookmark mark='c'/> And its dollar is a declining firm's dollar, earned in a business "
-                   "where there is nothing worth reinvesting in. <bookmark mark='d'/> So it goes to the owners, into a "
-                   "successor, or to whoever buys the business.",
-                   lines, "this series' units for the part")
+                   "<bookmark mark='a'/> How do you value a business like these? Not by its growth: there is none. "
+                   "<bookmark mark='b'/> Count instead how many more years like this one it has left, with the later, smaller "
+                   "years counted as fractions of this one. That count is this film's yardstick. <bookmark mark='c'/> Then ask "
+                   "where the cash should go. A shrinking business has little worth building inside it, so the money goes out. "
+                   "<bookmark mark='d'/> To the owners, into a successor product, or, with the business itself, to whoever "
+                   "will buy it. In a few minutes you will have to choose between them.",
+                   lines, "the film's yardstick")
 
     def question(self):
         lines = VGroup(tx("what does an industry look like as it dies?", 21, NEW, bold=True),
@@ -94,9 +94,9 @@ class Hook(VoiceoverScene):
             fit(m)
         tag = estimate_tag("the questions of this part", size=12)
         beat(self,
-             "<bookmark mark='a'/> So this part asks what an industry looks like as it dies: newspapers, film, department "
-             "stores, video rental, landlines, coal. <bookmark mark='b'/> Why the incumbents, who usually see it coming, so "
-             "often fail. <bookmark mark='c'/> And when decline is a good business, and for whom.",
+             "<bookmark mark='a'/> So this film asks what an industry looks like as it dies: newspapers, film, department "
+             "stores, video rental, landlines, coal. <bookmark mark='b'/> Why the incumbents, the firms that already own the "
+             "market, so often fail even when they see it coming. <bookmark mark='c'/> And when decline is a good business, and for whom.",
              base=[tag], steps=list(lines))
 
     def title(self):

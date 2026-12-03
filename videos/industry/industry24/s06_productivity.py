@@ -27,12 +27,11 @@ class Productivity(VoiceoverScene):
         src = source("BLS employment via FRED; BEA real value added by industry, 1970 to 2025", size=12)
         beat(self,
              "Two numbers make the picture. <bookmark mark='a'/> Since 1970 the number of people working in American "
-             f"construction has grown from {j['construction'][0] / 1e3:.1f} million to {j['construction'][1] / 1e3:.1f} "
-             f"million, <bookmark mark='b'/> while manufacturing jobs fell from {j['manufacturing'][0] / 1e3:.1f} million "
-             f"to {j['manufacturing'][1] / 1e3:.1f}. <bookmark mark='c'/> Over the same years construction's real output, "
-             f"its value added after allowing for prices, grew {P['real']['construction']:.1f} times, and manufacturing's "
-             f"{P['real']['manufacturing']:.1f} times. More than twice the workers, for less than one and a half times the "
-             "output.",
+             f"construction has more than doubled, to {j['construction'][1] / 1e3:.1f} million, <bookmark mark='b'/> "
+             "while manufacturing jobs fell by more than a quarter. <bookmark mark='c'/> Over the same years construction's "
+             "real output, its value added after allowing for prices, grew by less than half, and manufacturing's "
+             "quadrupled. More than twice the workers, for less than one and a half times the output. Factories did more "
+             "with fewer people; building sites did a little more with many more.",
              base=[rows.axis, src], steps=[rows[:2], rows[2:], out])
 
     def prices(self):
@@ -45,9 +44,9 @@ class Productivity(VoiceoverScene):
         src = source("BEA, chain-type price indexes for value added by industry, 1947-2025 linked at 1997", size=12)
         beat(self,
              "And the other side of the same coin is the price. <bookmark mark='a'/> The price of what manufacturing "
-             f"produces has risen {P['price']['manufacturing'][2025]:.1f} times since 1970; prices across the whole "
-             f"economy {P['price']['all'][2025]:.1f} times. <bookmark mark='b'/> The price of what construction produces "
-             f"has risen {P['price']['construction'][2025]:.0f} times. When an industry's output per worker does not grow, "
+             "produces has roughly tripled since 1970, while prices across the whole economy rose more than six times. "
+             "<bookmark mark='b'/> The price of what construction produces has risen "
+             f"{P['price']['construction'][2025]:.0f} times. When an industry's output per worker does not grow, "
              "while everyone else's pay does, what it makes gets dearer, year after year. That is the answer to this film's "
              "question, in one chart: what factories make has risen in price far less than prices in general, and what "
              "builders make far more.",
@@ -62,8 +61,8 @@ class Productivity(VoiceoverScene):
         src = source("BLS, producer price index for materials and components for construction, and CPI-U, via FRED", size=12)
         beat(self,
              "Part of it lately is materials. <bookmark mark='a'/> The prices builders pay for materials and components "
-             f"rose {100 * (M['ppi'][2022] - 1):.0f} per cent between 2019 and 2022, <bookmark mark='b'/> against "
-             f"{100 * (M['cpi'][2022] - 1):.0f} per cent for consumer prices, and they have not come back down. But "
+             f"rose {100 * (M['ppi'][2022] - 1):.0f} per cent between 2019 and 2022, <bookmark mark='b'/> three times as "
+             "fast as consumer prices, and they have not come back down. But "
              "materials only explain the last few years. The long fall in output per worker began decades earlier.",
              base=[ch.frame, src], steps=[[ch.lines["construction materials"], ch.labels["construction materials"]],
                                           [ch.lines["consumer prices"], ch.labels["consumer prices"]]])

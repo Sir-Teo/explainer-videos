@@ -25,7 +25,8 @@ class Contract(VoiceoverScene):
         t = table(rows, col_x=[-6.4, 0.4], top=1.8, row_h=0.8, size=18, colors=cols)
         src = source("McDonald's, Form 10-K for 2025", size=12)
         beat(self,
-             "Here is McDonald's conventional franchise, as its annual report describes it. <bookmark mark='a'/> The "
+             "Here is McDonald's standard arrangement, which it calls a conventional franchise, as its annual report "
+             "describes it. <bookmark mark='a'/> The "
              "franchisee pays for the equipment, the seating, the signs and the decor; McDonald's owns or leases the land "
              "and the building. <bookmark mark='b'/> The franchisee hires the crew and buys the food; McDonald's provides the "
              "name, the menu and the system. <bookmark mark='c'/> The franchisee pays rent and royalties as a share of sales. "
@@ -58,8 +59,9 @@ class Contract(VoiceoverScene):
         beat(self,
              "And the property is the point. <bookmark mark='a'/> In the markets it runs directly, McDonald's owns about "
              f"{Ct['land']:.0f} per cent of the land under its restaurants <bookmark mark='b'/> and {Ct['bldg']:.0f} per cent of "
-             "the buildings, and leases the rest on long terms. In this series' reading, that is why the system lasts: a "
-             "franchisee who leaves loses the site, and the brand never has to find a new corner on a busy road.",
+             "the buildings, and leases the rest on long terms. That is what holds the system together: a franchisee who "
+             "leaves loses the site, and the brand never has to find a new corner on a busy road. The best corner in town "
+             "stays McDonald's, whoever is frying the potatoes.",
              base=[lot, rs, src], steps=[c[0], c[1]])
 
     def others(self):
@@ -91,6 +93,6 @@ class Contract(VoiceoverScene):
              "Notice what McDonald's does not earn. <bookmark mark='a'/> New franchisees paid it only "
              f"{get('md34.initial') * 1e3:.0f} million dollars of initial fees in 2025, <bookmark mark='b'/> against "
              f"{Ct['rents'] + Ct['royal']:.1f} billion of rent and royalties. A sound franchisor makes its money from its "
-             "franchisees' sales year after year, not from selling them the franchise; in this series' reading, a system that "
-             "lives on opening fees is a warning sign, because it profits whether or not the restaurants do.",
+             "franchisees' sales year after year, not from selling them the franchise. A system that lives on opening fees "
+             "is a warning sign, because it profits whether or not the restaurants do.",
              base=[note, rs, src], steps=[c[0], c[1]])

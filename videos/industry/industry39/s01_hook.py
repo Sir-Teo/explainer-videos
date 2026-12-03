@@ -19,11 +19,12 @@ class Hook(VoiceoverScene):
         src = source("The Walt Disney Company, Forms 10-K for fiscal 2013 and 2026 (Nielsen Media Research estimates)", size=12)
         beat(self,
              "Picture an American living room around 2010: a cable box, a hundred channels, and a family that watches a "
-             "handful of them. In this series' reading, for decades American television ran on that one arrangement, the "
-             "cable bundle: every channel was paid either way. <bookmark mark='a'/> In 2013, by Disney's own "
-             f"count, {H['espn13']} million American homes paid for ESPN, whether or not anyone in them watched sport. "
-             f"<bookmark mark='b'/> In 2026, each of Disney's main channels reaches about {H['subs26']} million. What happened "
-             "to the living room?",
+             "handful of them. For decades American television ran on that box. It sold a bundle: the family paid one bill, "
+             "and the cable company passed a few dollars of it to every channel in the package, watched or not. "
+             "<bookmark mark='a'/> When Disney counted in 2013, "
+             f"{H['espn13']} million American homes paid for ESPN, its sports channel, whether or not anyone in them watched "
+             f"sport. <bookmark mark='b'/> Today each of Disney's main channels reaches about {H['subs26']} million. Close to "
+             "half the homes have gone. What happened to the living room?",
              base=[tvs, src], steps=list(c))
 
     def streamer(self):
@@ -33,11 +34,10 @@ class Hook(VoiceoverScene):
                         ylabel="paid streaming memberships at year end", width=8.4, height=4.2, center=(-1.0, -0.45))
         src = source("Netflix, Forms 10-K for 2012 to 2024 (it stopped reporting members in 2025)", size=12)
         beat(self,
-             "Meanwhile a company that had rented DVDs by post was streaming films over the internet, and in 2013 it told "
-             f"shareholders it was investing in series of its own. <bookmark mark='a'/> Netflix had {M[2012]:.0f} million paying "
-             "members at the end "
-             f"of 2012 and {M[2024]:.0f} million at the end of 2024, when it stopped counting them in public. What it built "
-             "pulled the bundle apart.",
+             "Meanwhile a company that had rented DVDs by post was sending films down the internet instead, and in 2013 it "
+             f"told shareholders it would make series of its own. <bookmark mark='a'/> Netflix had {M[2012]:.0f} million paying "
+             f"members at the end of 2012, and ten times as many, {M[2024]:.0f} million, at the end of 2024, when it stopped "
+             "publishing the count. What it built pulled the bundle apart.",
              base=[ch.frame, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values())])
 
     def deals(self):
@@ -51,9 +51,10 @@ class Hook(VoiceoverScene):
         beat(self,
              "And this year the old and the new collided. <bookmark mark='a'/> In December 2025 Netflix agreed to buy the "
              "studios of Warner Bros. and HBO. <bookmark mark='b'/> Two months later Paramount Skydance outbid it for the whole "
-             f"company, and Netflix was paid a {H['fee']} billion dollar fee to walk away. <bookmark mark='c'/> In October the "
-             f"deal closed, at {H['wbd']:.2f} dollars a share in cash. <bookmark mark='d'/> In November Fox completed its purchase "
-             "of Roku, the streaming-device and television-software company.",
+             f"company, and Netflix was paid {H['fee']} billion dollars to walk away. <bookmark mark='c'/> In October the deal "
+             "closed, for cash. <bookmark mark='d'/> And in November Fox, the owner of the Fox network and Fox News, completed "
+             "its purchase of Roku, whose boxes and software sit between millions of Americans and their television screens. "
+             "The people who make the programmes are buying the doors to the living room.",
              base=[head("2026"), src], steps=list(lines))
 
     def title(self):

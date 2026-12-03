@@ -22,9 +22,12 @@ class Listnet(VoiceoverScene):
         hd = tx("First-time, full-time students who got a grant from their own college, 2022-23", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("NCES, Digest of Education Statistics 2024, Table 331.20", size=12)
         beat(self,
-             f"<bookmark mark='a'/> At private non-profit colleges, {L['np_share']:.0f} per cent of new full-time students received a "
-             f"grant from the college itself in 2022-23: a discount off the list price. <bookmark mark='b'/> At public colleges, "
-             f"{L['pub_share']:.0f} per cent. <bookmark mark='c'/> At for-profit colleges, {L['fp_share']:.0f} per cent.",
+             f"<bookmark mark='a'/> At private non-profit colleges, {L['np_share']:.0f} per cent of new full-time students "
+             "received a grant from the college itself in 2022-23: a discount off the list price, which colleges call "
+             "institutional aid. <bookmark mark='b'/> At public colleges, about half. <bookmark mark='c'/> At for-profit "
+             "colleges, about a quarter. How does a college know what each family can pay? It asks. The aid forms every "
+             "applicant fills in report the family's income and savings, which is information most sellers can only dream of "
+             "having about their customers.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def size(self):
@@ -38,11 +41,11 @@ class Listnet(VoiceoverScene):
                   ).to_edge(DOWN, buff=1.2)
         src = source("NCES, Digest of Education Statistics 2024, Tables 330.10 and 331.20 (2022-23); this series' ratio", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And the grants are large. Average private non-profit tuition was {L['np_tuition']:,.0f} dollars; "
-             f"<bookmark mark='b'/> the average grant from the college, {L['np_avg']:,.0f}. <bookmark mark='c'/> At public colleges, "
-             f"tuition of {L['pub_tuition']:,.0f} <bookmark mark='d'/> and grants of {L['pub_avg']:,.0f}, on top of state and federal "
-             f"aid. The sticker price is a starting point; at private colleges a typical grant is about "
-             f"{100 * L['np_avg'] / L['np_tuition']:.0f} per cent of it.",
+             f"<bookmark mark='a'/> And the grants are large. Average private non-profit tuition was {L['np_tuition']:,.0f} "
+             f"dollars; <bookmark mark='b'/> the average grant from the college, {L['np_avg']:,.0f}, about two-thirds of it. "
+             "<bookmark mark='c'/> At public colleges, tuition is far lower, <bookmark mark='d'/> and so are the college's "
+             "own grants, which come on top of state and federal aid. The sticker price is a starting point, and at a private "
+             "college the typical student pays a long way below it.",
              base=[rows.axis, src], steps=[rows[0], rows[1], rows[2], VGroup(rows[3], note)])
 
     def works(self):
@@ -54,12 +57,12 @@ class Listnet(VoiceoverScene):
         cmp_ = tx(f"one price of $52,500 for all: {100 * f['poor_share']:.0f}% from families under $60,000", 19, GREY_A).move_to([0, -1.2, 0])
         tag = estimate_tag("the Works' college (Run it): this series' assumptions", size=12)
         beat(self,
-             "<bookmark mark='a'/> Run it's college shows how this works. With a list price of seventy thousand dollars and grants "
-             f"that bring each family down to what it can pay, the average student gets {100 * a['discount']:.0f} per cent off. "
-             f"<bookmark mark='b'/> Only {100 * a['paying_list']:.0f} per cent pay the list price: the families who can. "
-             f"<bookmark mark='c'/> And {100 * a['poor_share']:.0f} per cent of the class come from families earning under sixty "
-             f"thousand dollars. <bookmark mark='d'/> Charge everyone the same fifty-two and a half thousand instead, and "
-             f"{100 * f['poor_share']:.0f} per cent do. The high sticker price is what pays for the grants.",
+             "<bookmark mark='a'/> Go back to Run it's college. With a list price of seventy thousand dollars and grants that "
+             f"bring each family down to what it can pay, the average student gets {100 * a['discount']:.0f} per cent off. "
+             "<bookmark mark='b'/> Only about one in four pays the list price: the families who can. <bookmark mark='c'/> And "
+             f"{100 * a['poor_share']:.0f} per cent of the class come from families earning under sixty thousand dollars. "
+             "<bookmark mark='d'/> Charge everyone the same fifty-two and a half thousand instead, and almost none do. The "
+             "high sticker price is what pays for the grants: the rich family's full fare funds the poor family's discount.",
              base=[tag], steps=list(c) + [cmp_])
 
     def trend(self):
@@ -73,9 +76,10 @@ class Listnet(VoiceoverScene):
         a, n = L["all_share_path"], L["np_share_path"]
         src = source("NCES, Digest of Education Statistics 2024, Table 331.20 (academic years ending in spring)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And the discount has spread. In 2000-01, {a[2001]:.0f} per cent of new full-time students at all "
-             f"colleges got a grant from their college; in 2022-23, {a[2023]:.0f} per cent. <bookmark mark='b'/> At private non-profits, "
-             f"from {n[2001]:.0f} to {n[2023]:.0f} per cent. List prices rose, and so did the share of students who do not pay them.",
+             "<bookmark mark='a'/> And the discount has spread. At all colleges, the share of new full-time students with a "
+             f"grant from their own college rose from {a[2001]:.0f} to {a[2023]:.0f} per cent in two decades. "
+             "<bookmark mark='b'/> At private non-profits it has passed four in five. List prices rose, and so did the share "
+             "of students who do not pay them.",
              base=[ch.frame, src], steps=[VGroup(L_["all colleges"], Lb["all colleges"]), VGroup(L_["private non-profit"], Lb["private non-profit"])])
 
     def lesson(self):
@@ -88,7 +92,8 @@ class Listnet(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> most private students pay well below the list price. <bookmark mark='b'/> The list price sorts "
-             "families: those who can pay it, do. <bookmark mark='c'/> The discount grows as the list price grows, <bookmark mark='d'/> "
-             "so the sticker overstates what most families pay; in the Works, only those who can afford it pay it in full.",
+             "So: <bookmark mark='a'/> most private students pay well below the list price. <bookmark mark='b'/> The list "
+             "price sorts families: those who can pay it, do. <bookmark mark='c'/> The discount grows as the list price "
+             "grows, <bookmark mark='d'/> so the sticker overstates what most families pay; in the Works, only those who can "
+             "afford it pay it in full.",
              base=[head("List price, net price"), tag], steps=list(g))

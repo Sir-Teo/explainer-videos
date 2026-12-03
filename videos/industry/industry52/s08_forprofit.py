@@ -23,10 +23,10 @@ class Forprofit(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("NCES, Digest of Education Statistics 2024, Table 303.10", size=12)
         beat(self,
-             "<bookmark mark='a'/> For-profit colleges, owned by investors, grew fast after 2000, mostly online, mostly for adults "
-             f"working while they studied. <bookmark mark='b'/> Enrolment peaked in {F['peak']} at {F['peak_v']:.1f} million students, "
-             f"then halved, to {F['last']:.1f} million by {F['last_y']}; in this series' reading, as regulators and courts examined their "
-             "recruiting, their students' debts and their graduates' earnings.",
+             "<bookmark mark='a'/> For-profit colleges, owned by investors, grew fast after 2000, mostly online, mostly for "
+             f"adults working while they studied. <bookmark mark='b'/> Enrolment peaked in {F['peak']} at {F['peak_v']:.1f} "
+             f"million students, then halved by {F['last_y']}, while regulators and courts examined their recruiting, their "
+             "students' debts and their graduates' earnings.",
              base=[ch.frame, src], steps=[VGroup(L["students at for-profit colleges"], Lb["students at for-profit colleges"]), m])
 
     def rule(self):
@@ -40,10 +40,10 @@ class Forprofit(VoiceoverScene):
                   ).move_to([0, -1.8, 0])
         src = source("34 CFR 668.28 (the 90/10 rule); NCES, Digest of Education Statistics 2024, Table 331.20", size=12)
         beat(self,
-             "<bookmark mark='a'/> Their customers mostly pay with federal grants and loans. So the law sets a limit: <bookmark mark='b'/> "
-             f"a for-profit college must earn at least {F['ninety']:.0f} per cent of its revenue from somewhere other than federal "
-             f"student aid. <bookmark mark='c'/> And its students borrow more: {F['loan_fp']:.0f} per cent of new full-time students, "
-             f"against {F['loan_np']:.0f} per cent at private non-profits.",
+             "<bookmark mark='a'/> Their customers mostly pay with federal grants and loans. So the law sets a limit, known "
+             f"as the ninety-ten rule: <bookmark mark='b'/> a for-profit college must earn at least {F['ninety']:.0f} per cent "
+             "of its revenue from somewhere other than federal student aid. <bookmark mark='c'/> And its students borrow "
+             f"more: {F['loan_fp']:.0f} per cent of new full-time students, against about half at private non-profits.",
              base=[src, bar], steps=[VGroup(fed, l1), VGroup(oth, l2), note])
 
     def perdoceo(self):
@@ -54,7 +54,8 @@ class Forprofit(VoiceoverScene):
         src = source("SEC company facts (Perdoceo Education, Forms 10-K)", size=12)
         beat(self,
              f"<bookmark mark='a'/> One of the largest groups, Perdoceo, took in {F['prdo09']:.1f} billion dollars in 2009. "
-             f"<bookmark mark='b'/> In 2025, {F['prdo25']:.2f} billion: less than half the size, and profitable.",
+             "<bookmark mark='b'/> By 2025 it was less than half that size, and profitable: smaller, cheaper to run, and "
+             "online.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def partner(self):
@@ -67,11 +68,12 @@ class Forprofit(VoiceoverScene):
         note = tx(f"GCE's revenue, 2025: {bn(F['lope'], 2)}; operating income {bn(F['lope_op'], 2)}", 17, WHITE).to_edge(DOWN, buff=1.0)
         src = source("Grand Canyon Education, Form 10-K for 2025; SEC company facts", size=12)
         beat(self,
-             "<bookmark mark='a'/> The model that replaced many of them splits the college in two. Grand Canyon University is a "
-             "non-profit. <bookmark mark='b'/> A listed company, Grand Canyon Education, runs its marketing, technology, counselling "
-             f"and back office, <bookmark mark='c'/> in return for {F['gcu_share']:.0f} per cent of the university's tuition and fee "
-             f"revenue. In 2025 that company took in {F['lope']:.1f} billion dollars and kept {F['lope_op']:.2f} billion as operating "
-             "income. Other universities buy similar services for their online programmes.",
+             "<bookmark mark='a'/> The model that replaced many of them splits the college in two. Grand Canyon University is "
+             "a non-profit. <bookmark mark='b'/> A listed company, Grand Canyon Education, runs its marketing, technology, "
+             f"counselling and back office, <bookmark mark='c'/> in return for {F['gcu_share']:.0f} per cent of the "
+             f"university's tuition and fee revenue. That company took in about {F['lope']:.1f} billion dollars in 2025 and "
+             "kept roughly a quarter of it as operating income. Other universities buy similar services for their online "
+             "programmes, from firms the trade calls online programme managers.",
              base=[src], steps=[u, c, VGroup(arr, lab, lab2, note)])
 
     def lesson(self):
@@ -84,8 +86,8 @@ class Forprofit(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> for-profit colleges live on federal student aid, up to ninety per cent of their revenue. "
-             "<bookmark mark='b'/> Their students borrow most, and their enrolment halved after 2010. <bookmark mark='c'/> The survivors "
-             "are smaller, online and profitable, <bookmark mark='d'/> and service companies now take a share of non-profits' tuition "
-             "instead.",
+             "<bookmark mark='a'/> For-profit colleges live on federal student aid, up to ninety per cent of their revenue. "
+             "<bookmark mark='b'/> Their students borrow most, and their enrolment halved after 2010. <bookmark mark='c'/> "
+             "The survivors are smaller, online and profitable, <bookmark mark='d'/> and service companies now take a share "
+             "of non-profits' tuition instead.",
              base=[head("For-profit colleges"), tag], steps=list(g))

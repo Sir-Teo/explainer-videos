@@ -23,7 +23,8 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So why is one freight business a set of regional monopolies and the next a market of half a million firms? "
+             "Why, then, is one freight business a set of regional monopolies and the next a market of half a million "
+             "firms? "
              "<bookmark mark='a'/> Because every freight business is about filling the trip, and the firm with the most "
              "freight in the most places fills it best. <bookmark mark='b'/> A railway owns its road, so traffic it adds "
              "costs little and nobody can lay a second track beside it. <bookmark mark='c'/> A truck uses the public road, "
@@ -37,8 +38,12 @@ class Outro(VoiceoverScene):
         s = draw.semi(2.4, cab_color=TRUCK).move_to([3.6, -0.4, 0])
         v = draw.van(1.4, color=PARCEL).move_to([-3.4, -0.6, 0])
         nxt = tx("Next: Part 30, Telecoms", 26, RAIL, bold=True).move_to([0, -2.4, 0])
-        with self.voiceover("A train, a truck and a van, each filling its trip. Next time: telecoms, the companies that carry "
-                            "everything and capture so little of what it is worth."):
+        with self.voiceover("Go back to that Congress of 1980, looking at railways that could not pay for their own "
+                            "track. It set them free, and the track became the most valuable thing they owned. Now picture "
+                            "another network, of masts and cables instead of rails, that carries almost everything people "
+                            "watch, say and buy. Its owners paid fortunes for it, and the traffic on it never stops "
+                            "growing. Why, then, do they keep so little of what it is worth, while the companies "
+                            "whose videos and messages ride on it keep so much? Next time, Part thirty: telecoms."):
             self.play(LaggedStart(FadeIn(tr), FadeIn(s), FadeIn(v), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

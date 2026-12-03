@@ -23,10 +23,12 @@ class Public(VoiceoverScene):
                      tx("and usually adds extras: drugs, dental, lower cost sharing", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([3.2, 0.6, 0])
         src = source("MedPAC, Report to the Congress, March 2026, chapter 12: share of eligible beneficiaries", size=12)
         beat(self,
-             "<bookmark mark='a'/> Medicare, the government's insurance for people over sixty-five, can be taken two ways: from the "
-             "government directly, or through a private insurer's Medicare Advantage plan, which Medicare pays a sum per member, "
-             f"adjusted for risk. <bookmark mark='b'/> In 2018, {P['share18']} per cent of those eligible chose a private plan. "
-             f"<bookmark mark='c'/> In 2025, {P['share']} per cent.",
+             "<bookmark mark='a'/> Medicare, the government's insurance for people over sixty-five, can be taken two ways: "
+             "from the government directly, or through a private insurer's Medicare Advantage plan, which Medicare pays a "
+             "fixed sum per member each month, adjusted for risk. The plans compete for members with extras such as dental "
+             f"and vision cover. <bookmark mark='b'/> In 2018, {P['share18']} per cent of those eligible chose a private plan. "
+             f"<bookmark mark='c'/> In 2025, {P['share']} per cent: more than half of Medicare's members are now in a plan run "
+             "by an insurer.",
              base=[src], steps=[txt, bars[0], bars[1]])
 
     def size(self):
@@ -37,10 +39,11 @@ class Public(VoiceoverScene):
                          (f"${P['over_bn']}bn", "the difference, in a year", OUT)], y=-1.3, size=36, span=10)
         src = source("MedPAC, Report to the Congress, March 2026, chapter 12", size=12)
         beat(self,
-             f"<bookmark mark='a'/> That is {P['enr']} million people <bookmark mark='b'/> and {P['pay']} billion dollars a year paid "
-             f"to {P['orgs']} insurers. <bookmark mark='c'/> MedPAC, Congress's adviser, estimates that Medicare will pay "
-             f"{P['over']} per cent more for these members in 2026 than they would cost in traditional Medicare, <bookmark mark='d'/> "
-             f"about {P['over_bn']} billion dollars, mostly through the coding and selection of chapter three.",
+             f"<bookmark mark='a'/> That is {P['enr']} million people <bookmark mark='b'/> and {P['pay']} billion dollars a "
+             f"year paid to private insurers. <bookmark mark='c'/> And MedPAC reckons Medicare will pay {P['over']} per cent "
+             "more for these members in 2026 than they would cost in traditional Medicare, <bookmark mark='d'/> mostly "
+             "through the coding and selection of chapter three. The private plans are popular with members, and dearer for "
+             "taxpayers.",
              base=[src], steps=[c[0], VGroup(c[1], c[2]), c2[0], c2[1]])
 
     def humana(self):
@@ -51,9 +54,10 @@ class Public(VoiceoverScene):
         hd = tx("Medicare Advantage members", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Humana and UnitedHealth Group, Forms 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Two insurers lead. Humana is almost entirely a Medicare business; <bookmark mark='b'/> after costs "
-             f"rose it shed members, from {P['hum24']:.2f} million individual Medicare Advantage members to {P['hum']:.2f} million in "
-             f"2025. <bookmark mark='c'/> UnitedHealthcare served {P['uhc_ma']:.1f} million.",
+             "<bookmark mark='a'/> Two insurers lead. Humana is almost entirely a Medicare business; <bookmark mark='b'/> "
+             "when costs rose it chose to shrink rather than keep members at a loss, and its individual Medicare Advantage "
+             f"members fell from {P['hum24']:.1f} million to {P['hum']:.1f} million in a year. <bookmark mark='c'/> "
+             f"UnitedHealthcare, the largest, served about {P['uhc_ma']:.1f} million.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def medicaid(self):
@@ -69,12 +73,12 @@ class Public(VoiceoverScene):
         dl = tx("medical costs over premiums, 2024 to 2025", 13, GREY_A).next_to(d, DOWN, buff=0.15)
         src = source("CMS, National Health Expenditure Accounts, Table 22; Centene and Molina, Forms 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Medicaid, the programme for people on low incomes, is run by the states, and many of them pay "
-             "private insurers, Centene and Molina among them, a monthly sum per member to manage it. Enrolment swelled during the "
-             f"pandemic, when states kept people enrolled, to {max(P['medicaid'].values()):.0f} million, then fell as they checked "
-             "eligibility again. "
-             "<bookmark mark='b'/> For the Medicaid insurers that left sicker members on the rolls while the states' rates lagged: "
-             f"Centene's ratio rose from {P['cnc24']} to {P['cnc']} per cent, Molina's from {P['moh24']} to {P['moh']}.",
+             "<bookmark mark='a'/> Medicaid, the programme for people on low incomes, is run by the states, and many of them "
+             "pay private insurers, Centene and Molina among them, a monthly sum per member to manage it. Enrolment swelled "
+             f"during the pandemic, when states were required to keep people enrolled, to {max(P['medicaid'].values()):.0f} "
+             "million, then fell as they checked eligibility again. <bookmark mark='b'/> Those who left were mostly the "
+             "healthier members, and the states' rates lagged behind the costs of those who stayed: Centene's ratio climbed "
+             f"to {P['cnc']} per cent, and Molina's to {P['moh']}.",
              base=[ch.frame, src], steps=[VGroup(L["Medicaid enrolment"], Lb["Medicaid enrolment"]), VGroup(d, dl)])
 
     def lesson(self):
@@ -87,8 +91,8 @@ class Public(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the government pays insurers a sum per member to run much of its health care. "
-             "<bookmark mark='b'/> Over half of Medicare's members now choose a private plan. <bookmark mark='c'/> Risk scores and "
-             "selection make those members dearer to Medicare. <bookmark mark='d'/> And in Medicaid, rates set by states a year "
-             "ahead can squeeze the insurers when costs move faster.",
+             "<bookmark mark='a'/> The government pays insurers a sum per member to run much of its health care. "
+             "<bookmark mark='b'/> Over half of Medicare's members now choose a private plan, <bookmark mark='c'/> and risk "
+             "scores and selection make those members dearer to Medicare. <bookmark mark='d'/> In Medicaid, rates set by "
+             "states a year ahead can squeeze the insurers when costs move faster.",
              base=[head("Medicare and Medicaid, run by insurers"), tag], steps=list(g))

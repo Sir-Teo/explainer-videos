@@ -21,10 +21,9 @@ class Intermission(VoiceoverScene):
         s = C["solar"]
         beat(self,
              "An intermission, with the world's solar panels. <bookmark mark='a'/> China had almost none in 2010; by "
-             f"{C['year']} it had {s['China'][C['year']]:,.0f} gigawatts. <bookmark mark='b'/> The European Union, which led "
-             f"the first boom, {s['European Union (27)'][C['year']]:,.0f}. <bookmark mark='c'/> The United States, "
-             f"{s['United States'][C['year']]:,.0f}. <bookmark mark='d'/> India, {s['India'][C['year']]:,.0f}, <bookmark mark='e'/> "
-             f"and Japan, {s['Japan'][C['year']]:,.0f}.",
+             f"{C['year']} it had more than a thousand gigawatts, more than the next four on this chart together. "
+             "<bookmark mark='b'/> The European Union, which led the first boom, is second, <bookmark mark='c'/> the United "
+             "States third, <bookmark mark='d'/> then India, <bookmark mark='e'/> and Japan.",
              base=[ch.frame, hd, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in cols])
 
     def wind(self):
@@ -37,10 +36,8 @@ class Intermission(VoiceoverScene):
         src = source("IRENA via Our World in Data (cumulative-installed-wind-energy-capacity-gigawatts), CC BY 4.0", size=12)
         w = C["wind"]
         beat(self,
-             f"<bookmark mark='a'/> Wind followed the same path more slowly: China {w['China'][C['year']]:,.0f} gigawatts in "
-             f"{C['year']}, <bookmark mark='b'/> the European Union {w['European Union (27)'][C['year']]:,.0f}, "
-             f"<bookmark mark='c'/> the United States {w['United States'][C['year']]:,.0f} <bookmark mark='d'/> and India "
-             f"{w['India'][C['year']]:,.0f}.",
+             "<bookmark mark='a'/> Wind followed the same path more slowly, with China again far ahead, <bookmark mark='b'/> "
+             "the European Union second, <bookmark mark='c'/> the United States third <bookmark mark='d'/> and India fourth.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in cols])
 
     def share(self):

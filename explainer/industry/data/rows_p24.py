@@ -179,3 +179,50 @@ add(
     r("pwr.q3.prev", 7.63, "US$ billion", "Quanta's revenues in the third quarter of 2025",
       "Quanta Services, Inc., Form 8-K of 29 October 2026 (Exhibit 99.1)", PWRQ, "Q3 2025"),
 )
+
+# The landscape beyond America and Europe (added 2026-12-03): China, Japan and India from the companies' own reports,
+# converted to US dollars at 2025's annual average rate (Federal Reserve H.10 via FRED; fiscal years to March 2026 are
+# converted at the same 2025 rate).
+C2 = "2026-12-03"
+CRG25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033002262.pdf"
+CRCC25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033002188.pdf"
+KAJ25 = "https://www.kajima.co.jp/english/ir/finance/pdf/20260514-fs.pdf"
+LT26 = "https://investors.larsentoubro.com/upload/AnnualRep/FY2026AnnualRepLNTIARFY2026.pdf"
+
+
+def fx24(key, value, unit, series, what):
+    return Row(key, value, unit, f"{what}, 2025 annual average (Federal Reserve H.10)", f"FRED series {series}",
+               f"https://fred.stlouisfed.org/series/{series}", "2025", C2, "official", parts=P)
+
+
+add(
+    fx24("p24.fx.jpy", 149.5686, "JPY per USD", "AEXJPUS", "Japanese yen to one US dollar"),
+    fx24("p24.fx.cny", 7.1875, "CNY per USD", "AEXCHUS", "Chinese yuan to one US dollar"),
+    fx24("p24.fx.inr", 87.1468, "INR per USD", "AEXINUS", "Indian rupees to one US dollar"),
+    Row("crg.rev", 1093494, "RMB million", "China Railway Group revenue, 2025 (infrastructure construction 950,091)",
+        "China Railway Group Limited, results announcement for the year of 2025 (HKEX 00390), financial highlights",
+        CRG25, "2025", C2, parts=P),
+    Row("crg.net", 22892, "RMB million", "profit for the year attributable to owners of the company, 2025 (down 17.9%)",
+        "China Railway Group Limited, results announcement for the year of 2025", CRG25, "2025", C2, parts=P),
+    Row("crg.new", 2750.9, "RMB billion", "new contracts secured in 2025 ('RMB2,750.9 billion')",
+        "China Railway Group Limited, results announcement for the year of 2025", CRG25, "2025", C2, parts=P),
+    Row("crcc.rev", 1029784.5, "RMB million", "China Railway Construction Corporation revenue, 2025 (RMB 1,029,784,460 "
+        "thousand, down 3.5%)", "China Railway Construction Corporation Limited, 2025 annual results announcement (HKEX "
+        "01186), major accounting data", CRCC25, "2025", C2, parts=P),
+    Row("crcc.net", 18362.6, "RMB million", "net profit attributable to shareholders of the listed company, 2025 (RMB "
+        "18,362,618 thousand)", "China Railway Construction Corporation Limited, 2025 annual results announcement",
+        CRCC25, "2025", C2, parts=P),
+    Row("kaj.rev", 3067275, "JPY million", "Kajima Corporation consolidated revenues, fiscal year to 31 March 2026 "
+        "('FY2025')", "Kajima Corporation, consolidated financial statements for FY2025 (14 May 2026), highlights",
+        KAJ25, "FY2025 (to 2026-03-31)", C2, parts=P),
+    Row("kaj.net", 177334, "JPY million", "net income attributable to owners of the parent, fiscal year to 31 March 2026",
+        "Kajima Corporation, consolidated financial statements for FY2025 (14 May 2026), highlights", KAJ25,
+        "FY2025 (to 2026-03-31)", C2, parts=P),
+    Row("lt.rev", 285874, "INR crore", "Larsen & Toubro consolidated gross revenue from operations, 2025-26 (the group "
+        "includes IT services and financial services as well as engineering and construction)", "Larsen & Toubro Limited, "
+        "Integrated Annual Report 2025-26, consolidated financials: 10-year highlights (PDF p. 43)", LT26,
+        "FY2026 (to 2026-03-31)", C2, parts=P),
+    Row("lt.net", 16084, "INR crore", "consolidated profit attributable to the owners of the company, including exceptional "
+        "items, 2025-26", "Larsen & Toubro Limited, Integrated Annual Report 2025-26, consolidated financials: 10-year "
+        "highlights (PDF p. 43)", LT26, "FY2026 (to 2026-03-31)", C2, parts=P),
+)

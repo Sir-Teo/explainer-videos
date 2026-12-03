@@ -4,7 +4,7 @@
 
 Items:
     hook        the bundle's reach then and now; Netflix's members; 2026's deals
-    run         the Run it studio: a slate of ten from thirty pitches (the Works)
+    run         the Run it studio: a slate of ten from thirty pitches, or five (the Works)
     windows     a film sold five times, and amortized against its forecast revenue
     bundle      why selling channels together raised revenue (the Works), and what is left of it
     netflix     the streamer: members, revenue, margins, content spending, the sharing crackdown
@@ -35,7 +35,10 @@ NAMES = {"NFLX": ("Netflix", "streamer"), "DIS": ("Disney", "group"), "CMCSA": (
          "PARA": ("Paramount", "group"), "FOXA": ("Fox", "group"), "CHTR": ("Charter", "pipe"), "ROKU": ("Roku", "pipe"),
          "SIRI": ("SiriusXM", "audio"), "AMC": ("AMC Entertainment", "cinema"), "CNK": ("Cinemark", "cinema"), "IMAX": ("IMAX", "cinema"),
          "LION": ("Lionsgate", "studio"), "NXST": ("Nexstar", "broadcast"), "SBGI": ("Sinclair", "broadcast"), "GTN": ("Gray", "broadcast"),
-         "AMCX": ("AMC Networks", "group"), "FUBO": ("Fubo", "pipe")}
+         "AMCX": ("AMC Networks", "group"), "FUBO": ("Fubo", "pipe"), "IQ": ("iQiyi (China)", "streamer")}
+# foreign filers in the landscape, converted at the Federal Reserve's H.10 annual average for the fiscal year (Filing Room:
+# fred_auto holds AEXCHUS); margins need no conversion
+FX = {"CNY": "AEXCHUS"}
 
 
 def _monthly(rows: list) -> dict:
@@ -63,6 +66,7 @@ def _rebase(s: dict, start: str) -> dict:
 def results() -> dict:
     R: dict = {}
     f = _monthly(read("fred_media"))
+    fx = {s_: {int(m[:4]): v for m, v in d.items()} for s_, d in _monthly(read("fred_auto")).items() if s_ in FX.values()}
     sec: dict = collections.defaultdict(dict)
     for r in read("sec_media"):
         if not r.get("revenue"):
@@ -89,7 +93,7 @@ def results() -> dict:
     R["run"] = dict(slate=dict(pitches=S.pitches, n=S.slate, budget=S.budget, mu=S.mu, sigma=S.sigma, noise=S.noise,
                                median=S.median_multiple(), mean=S.mean_multiple()),
                     rules=rules, noise={nz: S.with_(noise=nz).run("judgment") for nz in (0.5, 1.0, 2.0, 3.0, 5.0)},
-                    dist=_dist(S))
+                    dist=_dist(S), half=S.with_(slate=S.slate // 2).run("judgment"))
 
     # windows and amortization
     w = studio.windows(300.0)
@@ -146,9 +150,12 @@ def results() -> dict:
         ys = sorted(sec[tk])
         yy = ys[-1]
         mm = [sec[tk][k]["operating_income"] / sec[tk][k]["revenue"] for k in ys if yy - 4 <= k <= yy and sec[tk][k].get("operating_income") is not None]
-        if not mm or sec[tk][yy]["currency"] != "USD":
+        cur = sec[tk][yy]["currency"]
+        if not mm or (cur != "USD" and cur not in FX):
             continue
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][yy]["revenue"], margin=float(np.median(mm)), fy=yy, tk=tk))
+        rate = 1.0 if cur == "USD" else fx[FX[cur]][yy]
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][yy]["revenue"] / rate, margin=float(np.median(mm)), fy=yy, tk=tk,
+                         currency=cur, rate=rate))
     R["landscape"] = dict(companies=comp)
 
     # Called it?
@@ -179,6 +186,8 @@ def main():
     print("slate", U["slate"])
     for k, v in U["rules"].items():
         print(k, round(v["ret"], 3), round(v["p_loss"], 3), round(v["top_share"], 3), round(v["losers"], 3), round(v["profit"] / 1e6), [round(x, 2) for x in v["avg_sorted"]])
+    h = U["half"]
+    print("half", round(h["ret"], 3), round(h["p_loss"], 3), round(h["top_share"], 3), round(h["profit"] / 1e6), [round(x, 2) for x in h["avg_sorted"]])
     print("noise", {k: (round(v["ret"], 3), round(v["p_loss"], 3)) for k, v in U["noise"].items()})
     print("dist", {k: round(v, 3) for k, v in U["dist"].items()})
     print("windows", R["windows"])

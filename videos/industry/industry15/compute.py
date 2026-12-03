@@ -9,14 +9,18 @@ Items:
     node        TSMC's wafer revenue by node, 2023-2025 and the third quarter of 2026
     yield       yield against die size and defect density; dies per wafer; cost per good die (the Works)
     fab         TSMC's capital spending, capacity, shipments, revenue per wafer and margins
+    people      TSMC's staff by job, degree and place, and its bonus pool; US chipmaking jobs and pay (BLS); SIA's shortfall
     split       TSMC's customers; Intel Foundry's losses; Nvidia's Data Center revenue
     tools       ASML's EUV monopoly; the equipment and design-software makers' revenue (SEC)
+    packaging   the packagers ASE and Amkor against TSMC: revenue per employee, margins, where they work
     history     US output and producer prices of semiconductors since 1967-72 (FRED); transistors per chip since 1971
     memory      world memory sales (WSTS); Micron's quarters since 2008 (SEC)
     trailing    the analog and power makers' margins (SEC); the 2021 shortage; TSMC's mature nodes
+    pricing     four ways a chip is priced: the foundry's contract, memory's market, the analog catalogue, the margin ladder
     markets     what chips go into: TSMC's platforms, Nvidia, WSTS by product
     geography   export controls and subsidies; sales by region (WSTS)
-    landscape   the listed chip companies by group
+    subsidies   the subsidy race: America, Europe, Japan, China and India at 2025 exchange rates; TSMC's grants
+    landscape   the listed chip companies by group; the leaders with no American filings, by region
     called      Moore's law against transistor counts; WSTS's Autumn 2025 forecast against 2026; this series' call
 """
 
@@ -202,6 +206,92 @@ def results() -> dict:
                           rules=[(get(k), k) for k in ("bis.2022", "bis.2023", "bis.2024", "bis.2025", "bis.2026h200",
                                                        "bis.2026remote")], h20_lic=get("nvda.h20.lic"))
 
+    # --- the people (chapter 6) ---------------------------------------------------------------------------------------------------
+    fx = {}
+    for name, s_ in (("fred_elec", "AEXKOUS"), ("fred_elec", "AEXJPUS"), ("fred_elec", "AEXTAUS"), ("fred_auto", "AEXCHUS"),
+                     ("fred_soft", "AEXUSEU")):
+        fx[s_] = {int(str(r["month"])[:4]): r["value"] for r in read(name) if r["series"] == s_}
+    twd, krw, jpy, cny, eur = (fx[k][2025] for k in ("AEXTAUS", "AEXKOUS", "AEXJPUS", "AEXCHUS", "AEXUSEU"))
+    inr = get("fx.inr.2025")
+    b = _monthly(read("bls_chips"))
+    jobs = _annual(b["CES3133441301"])
+    last_m = max(b["CES3133441301"])
+    pay = {k: _annual(b[s_]) for k, s_ in (("chipmaking", "CES3133441303"), ("all manufacturing", "CES3000000003"),
+                                            ("all private jobs", "CES0500000003"))}
+    staff = get("tsm.staff")
+    taiwan = sum(get(f"tsm.staff.loc.{k}") for k in ("hsinchu", "south", "central", "taoyuan", "miaoli", "kaohsiung", "taipei"))
+    bonus = get("tsm.bonus.perf") + get("tsm.bonus.cash")
+    peak = max(jobs, key=jobs.get)
+    R["people"] = dict(func={"technicians": get("tsm.staff.tech"), "assistant engineers and clerks": get("tsm.staff.assist"),
+                             "professionals": get("tsm.staff.prof"), "managers": get("tsm.staff.managers")},
+                       staff=staff, phd=get("tsm.staff.phd"), masters=get("tsm.staff.masters"),
+                       postgrad=get("tsm.staff.phd") + get("tsm.staff.masters"),
+                       places={"Taiwan": taiwan, "North America": get("tsm.staff.loc.namerica"), "China": get("tsm.staff.loc.china"),
+                               "Japan": get("tsm.staff.loc.japan"), "Europe": get("tsm.staff.loc.europe")},
+                       taiwan_share=taiwan / staff, na23=get("tsm.staff.loc.namerica.2023"),
+                       bonus_twd=bonus, bonus_share=bonus / prof_twd[2025], bonus_each=bonus * 1e9 / twd / staff,
+                       jobs=jobs, peak=(peak, jobs[peak]), last=(last_m, b["CES3133441301"][last_m]),
+                       pay={k: v[2025] for k, v in pay.items()}, women=_annual(b["CES3133441310"])[2025] / jobs[2025],
+                       sia=dict(now=get("sia.wf.now"), y2030=get("sia.wf.2030"), gap=get("sia.wf.gap"),
+                                share=get("sia.wf.gap.share"),
+                                split={"technicians": get("sia.wf.gap.tech"), "four-year engineers": get("sia.wf.gap.eng"),
+                                       "master's and PhD engineers": get("sia.wf.gap.adv")}))
+    R["people"]["pay_ratio"] = R["people"]["pay"]["chipmaking"] / R["people"]["pay"]["all manufacturing"]
+
+    # --- packaging and test (chapter 9) ---------------------------------------------------------------------------------------------
+    tsm_usd = get("tsm.rev.2025.usd")
+    R["packaging"] = dict(ase_rev=get("ase.rev.usd"), ase_mix={"packaging": get("ase.pkg"), "testing": get("ase.test"),
+                                                                "electronics assembly": get("ase.ems")},
+                          ase_staff=get("ase.staff"), ase_direct=get("ase.staff.direct"), ase_taiwan=get("ase.staff.taiwan"),
+                          ase_labour=get("ase.labour"), amkr_rev=get("amkr.rev"), amkr_staff=get("amkr.staff"),
+                          amkr_asia=get("amkr.asia"), amkr_chips=get("amkr.chips"), us=get("tsm.us_invest"),
+                          amkr_adv=get("amkr.adv"),
+                          per_staff={"TSMC": tsm_usd * 1e9 / staff, "ASE": get("ase.rev.usd") * 1e9 / get("ase.staff"),
+                                     "Amkor": get("amkr.rev") * 1e9 / get("amkr.staff")},
+                          gm={"TSMC": get("tsm.gm.2025"), "ASE, testing": get("ase.gm.test"),
+                              "ASE, packaging": get("ase.gm.pkg"), "Amkor": get("amkr.gm")},
+                          wafer_share=get("tsm.wafer_share"), tsm_other=tsm_usd * (1 - get("tsm.wafer_share") / 100))
+
+    # --- who sets the price (chapter 12) ----------------------------------------------------------------------------------------------
+    R["pricing"] = dict(wafer_share=get("tsm.wafer_share"), per_wafer=R["fab"]["per_wafer_usd"],
+                        mu_range=(get("mu.asp.range"), get("mu.asp.low")), mu_dram=get("mu.asp.dram"),
+                        mu_nand=get("mu.asp.nand"),
+                        mu_gm={"fiscal 2024": get("mu.gm.2024"), "fiscal 2025": get("mu.gm.2025"), "fiscal 2026": get("mu.gm.2026")},
+                        mu_dram_rev=get("mu.dram.rev"),
+                        txn=dict(products=get("txn.products"), customers=get("txn.customers"), direct=get("txn.direct"),
+                                 gm=get("txn.gm")),
+                        nvda_gm=(get("nvda.gm.2025"), get("nvda.gm")),
+                        ladder=[("Micron, fiscal 2026", "memory", get("mu.gm.2026")), ("Nvidia, fiscal 2026", "fabless", get("nvda.gm")),
+                                ("TSMC, 2025", "foundry", get("tsm.gm.2025")), ("Texas Instruments, 2025", "integrated", get("txn.gm")),
+                                ("ASML, 2025", "equipment", get("asml.gm")), ("ASE testing, 2025", "packaging", get("ase.gm.test")),
+                                ("ASE packaging, 2025", "packaging", get("ase.gm.pkg")), ("Amkor, 2025", "packaging", get("amkr.gm"))])
+
+    # --- the subsidy race (chapter 15) ------------------------------------------------------------------------------------------------
+    grants = sum(get(f"tsm.grants.{y}") for y in (2023, 2024, 2025))
+    capex3 = sum(get(f"tsm.capex.twd.{y}") for y in (2023, 2024, 2025))
+    R["subsidies"] = dict(us=dict(fund=get("us.chips.fund"), mfg=get("us.chips.mfg"), credit=(get("us.48d"), get("us.48d.2026")),
+                                  tsm=get("tsm.chips_grant"), amkr=get("amkr.chips") / 1000),
+                          eu=dict(target=get("eu.chips.target"), budget=get("eu.chips.budget"), policy=get("eu.chips.policy"),
+                                  forecast=get("eu.chips.forecast"), esmc=get("tsm.esmc_aid")),
+                          jp=dict(yen=get("jp.nedo.budget"), usd=get("jp.nedo.budget") / jpy),
+                          cn=dict(rmb=get("cn.bigfund3"), usd=get("cn.bigfund3") / cny, smic_capex=get("smic.capex"),
+                                  smic_rev=get("smic.rev"), smic_share=get("smic.capex") / get("smic.rev")),
+                          india=dict(crore=get("in.ism"), usd=get("in.ism") * 1e7 / inr / 1e9, tata=get("in.tata"),
+                                     tata_usd=get("in.tata") * 1e7 / inr / 1e9),
+                          fx=dict(eur=eur, jpy=jpy, cny=cny, inr=inr, twd=twd, krw=krw),
+                          tsm_grants=grants, tsm_grants_usd=grants / twd, tsm_capex3=capex3, grant_share=grants / capex3)
+    S = R["subsidies"]
+    S["us"]["other"] = S["us"]["fund"] - S["us"]["mfg"]
+    S["eu"]["commission"] = get("eca.commission_share")
+    S["jp"]["spent"] = get("jp.nedo.spent")
+    S["jp"]["spent_share"] = get("jp.nedo.spent") / get("jp.nedo.budget")
+    S["india"]["morigaon"] = get("in.morigaon")
+    S["tsm_capex25"] = get("tsm.capex.2025.usd")
+    S["tsm_capex_share"] = R["fab"]["capex_share"][2025]
+    # what each region committed, in billions of dollars at 2025 average rates (not like for like: grants, credits, equity)
+    S["pledged"] = {"America": S["us"]["mfg"], "Europe": S["eu"]["policy"] * eur, "Japan": S["jp"]["usd"],
+                    "China": S["cn"]["usd"], "India": S["india"]["usd"]}
+
     # --- landscape ------------------------------------------------------------------------------------------------------------------
     comp = []
     for gname, tks in GROUPS.items():
@@ -224,6 +314,21 @@ def results() -> dict:
                 rev_usd, year = rows[ys[-1]]["revenue"], ys[-1][:4]
             comp.append(dict(ticker=tk, group=gname, revenue=rev_usd, year=year, margin5=float(np.mean(ms))))
     R["landscape"] = dict(companies=comp, asml_rev=get("asml.rev"))
+    # the leaders with no American filings, at 2025 average exchange rates (Samsung's chip division: operating margin)
+    smic5 = [get(f"smic.ni.{y}") / get(f"smic.rev.{y}") for y in (2021, 2022, 2023, 2024)] + [get("smic.ni") / get("smic.rev")]
+    R["landscape"]["others"] = [
+        dict(name="Samsung, chips", region="Korea", revenue=get("ss.ds.rev") * 1000 / krw, margin=get("ss.ds.op") / get("ss.ds.rev"),
+             what="memory and foundry", note="operating"),
+        dict(name="SK hynix", region="Korea", revenue=get("skh.rev") * 1000 / krw, margin=get("skh.ni") / get("skh.rev"),
+             what="memory", note=""),
+        dict(name="Tokyo Electron", region="Japan", revenue=get("tel.rev") / jpy, margin=get("tel.ni") / get("tel.rev"),
+             what="equipment", note=""),
+        dict(name="Infineon", region="Europe", revenue=get("ifx.rev") * eur, margin=get("ifx.ni") / get("ifx.rev"),
+             what="power and car chips", note=""),
+        dict(name="SMIC", region="China", revenue=get("smic.rev"), margin=get("smic.ni") / get("smic.rev"),
+             what="foundry", note=""),
+    ]
+    R["landscape"]["smic5"] = float(np.mean(smic5))
 
     # --- called -------------------------------------------------------------------------------------------------------------------
     R["called"] = dict(target=get("moore.1965.target"), chip75=get("moore.1975.chip"), tr=tr,
@@ -257,6 +362,16 @@ def main():
     print("memory", {k: round(v, 1) for k, v in R["memory"]["wsts"].items()}, R["memory"]["mu_low"], R["memory"]["mu_last"])
     print("trailing", {k: round(100 * v.get(2025, float('nan')), 1) for k, v in R["trailing"]["margins"].items()}, R["trailing"]["mature"])
     print("tools", R["tools"]["companies"])
+    p = R["people"]
+    print("people", {k: round(v) for k, v in p["pay"].items()}, round(p["pay_ratio"], 2), p["peak"], p["last"], round(p["taiwan_share"], 3),
+          round(p["bonus_share"], 3), round(p["bonus_each"]), round(p["women"], 3), round(p["postgrad"], 1))
+    k = R["packaging"]
+    print("packaging", {a: round(v) for a, v in k["per_staff"].items()}, k["gm"], round(k["tsm_other"], 1))
+    s_ = R["subsidies"]
+    print("subsidies", {a: round(v, 1) for a, v in s_["pledged"].items()}, round(s_["grant_share"], 3), round(s_["tsm_grants_usd"], 2),
+          round(s_["cn"]["smic_share"], 2), round(s_["india"]["tata_usd"], 1))
+    print("others", [(o["name"], round(o["revenue"], 1), round(100 * o["margin"], 1)) for o in R["landscape"]["others"]],
+          round(R["landscape"]["smic5"], 3))
     print("landscape", [(c["ticker"], round(c["revenue"], 1), round(100 * c["margin5"], 1)) for c in R["landscape"]["companies"]])
     print("called", {k: v for k, v in R["called"].items() if k != "tr"})
 

@@ -15,7 +15,7 @@ Items:
     brands      NIKE's channels and margin; Lululemon; Levi's
     luxury      Hermès since 2022; LVMH's business groups; Coach and Kate Spade
     fickle      Gucci against Hermès; Coach, Kate Spade and Michael Kors
-    landscape   the companies by revenue and margin
+    landscape   the companies by revenue and margin: America (SEC), Europe, Japan, China and India (own reports)
     called      Inditex's gross margin guidance; this series' call
 """
 
@@ -168,7 +168,15 @@ def results() -> dict:
                              ("Kering (Gucci)", "luxury", get("ker.rev"), get("ker.net"))):
         # European houses report in euros: one year (2025) only, at the year's average dollar rate
         comp.append(dict(name=nm, group=grp, rev=rv * eur, margin=net / rv, fy=2025, tk=nm, europe=True))
-    R["landscape"] = dict(companies=comp, eur=eur, chf=chf)
+    # Japan, China and India, from their own reports, at 2025's average dollar rates (one year each, like Europe's)
+    jpy, cny, inr = get("p23.fx.jpy"), get("p23.fx.cny"), get("p23.fx.inr")
+    for nm, grp, rv, net, fy, reg in (("Fast Retailing (Uniqlo)", "store", get("fr.rev") / jpy, get("fr.net") / jpy, 2026, "Japan"),
+                                      ("Anta Sports", "sport", get("anta.rev") / 1e3 / cny, get("anta.net") / 1e3 / cny, 2025, "China"),
+                                      ("Shenzhou (maker)", "maker", get("sz.rev") / 1e3 / cny, get("sz.net") / 1e3 / cny, 2025, "China"),
+                                      ("Titan (Tanishq)", "luxury", get("titan.rev") / 100 / inr, get("titan.net") / 100 / inr, 2026,
+                                       "India")):
+        comp.append(dict(name=nm, group=grp, rev=rv, margin=net / rv, fy=fy, tk=nm, region=reg))
+    R["landscape"] = dict(companies=comp, eur=eur, chf=chf, sz_gm=get("sz.gm"), sz_top3=get("sz.top3"))
 
     g = get("itx.gm")
     q = {k: (get(f"itx.q{k}.sales"), get(f"itx.q{k}.gm")) for k in (1, 2, 3, 4)}

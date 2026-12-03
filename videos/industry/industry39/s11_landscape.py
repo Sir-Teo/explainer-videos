@@ -4,7 +4,7 @@ from videos.industry.industry39.common import *  # noqa: F403
 
 OFFSET = {"Comcast": UP, "Disney": DOWN, "Charter": UP, "Netflix": UP, "Warner Bros. Discovery": DOWN, "Paramount": LEFT,
           "SiriusXM": UP, "Fubo": DOWN, "Nexstar": UP, "AMC Entertainment": DOWN, "Roku": UP, "Sinclair": LEFT, "Cinemark": DOWN,
-          "Gray": RIGHT, "Lionsgate": DOWN, "AMC Networks": LEFT, "IMAX": UP}
+          "Gray": RIGHT, "Lionsgate": DOWN, "AMC Networks": LEFT, "IMAX": UP, "iQiyi (China)": RIGHT}
 FLOOR = -0.2
 
 
@@ -40,18 +40,22 @@ class Landscape(VoiceoverScene):
                        for g in order if g in groups]).arrange(RIGHT, buff=0.25).to_edge(UP, buff=0.95)
         hd = tx("Media: size against what each company kept", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         zero = DashedLine(pa.ax.c2p(-0.5, 0), pa.ax.c2p(2.2, 0), color=GREY_B, stroke_width=1.5)
-        src = source("Forms 10-K via SEC company facts (Paramount to 2024; Comcast and Charter include broadband)", size=12)
+        src = source("Forms 10-K and 20-F via SEC company facts (Paramount to 2024; Comcast and Charter include broadband; "
+                     "iQiyi in yuan at the Federal Reserve's H.10 annual average)", size=12)
         g = {c["name"]: c for c in C}
         pc = lambda n: 100 * g[n]["margin"]  # noqa: E731
         steps = [groups[k] for k in ("streamer", "group", "pipe", "broadcast", "cinema") if k in groups]
         steps.append(VGroup(*[groups[k] for k in ("studio", "audio") if k in groups]))
         beat(self,
-             "The whole business in one picture. <bookmark mark='a'/> Netflix kept a median "
-             f"{pc('Netflix'):.0f} cents of each dollar over five years, and more each year. <bookmark mark='b'/> The media groups: "
-             f"Disney {pc('Disney'):.0f} and Comcast {pc('Comcast'):.0f}, both with parks and, for Comcast, broadband; Warner "
-             f"Bros. Discovery below zero. <bookmark mark='c'/> The distributors, Charter at {pc('Charter'):.0f} on the strength of "
-             f"broadband, Roku and Fubo below zero. <bookmark mark='d'/> The local broadcasters, Nexstar at {pc('Nexstar'):.0f}. "
-             f"<bookmark mark='e'/> The cinemas, near or below zero. <bookmark mark='f'/> And a studio and an audio company.",
+             "The whole business in one picture: each company's size along the bottom, and up the side the share of each "
+             "dollar it kept as operating income in a typical year. <bookmark mark='a'/> Netflix kept "
+             f"{pc('Netflix'):.0f} cents, and more each year; China's iQiyi, which files its accounts in America, "
+             f"about {pc('iQiyi (China)'):.0f}. <bookmark mark='b'/> The media groups: Disney and Comcast a "
+             "little less, both with parks and, for Comcast, broadband; Warner Bros. Discovery below zero. "
+             "<bookmark mark='c'/> The distributors: Charter higher still, on the strength of broadband; Roku and Fubo below "
+             "zero. <bookmark mark='d'/> The local broadcasters, with their fees from every cable bill: Nexstar near the top. "
+             "<bookmark mark='e'/> The cinemas, near or below zero. <bookmark mark='f'/> And a studio, and an audio company "
+             "from the next part but one.",
              base=[pa, xl, hd, key, zero, src], steps=steps)
 
     def dollars(self):
@@ -66,10 +70,10 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts; this series' calculation (Comcast and Charter include broadband)", size=12)
         beat(self,
              "Count it in dollars. <bookmark mark='a'/> On a typical year's margin, Comcast earns about "
-             f"{items[0][1]:.0f} billion dollars of operating income and Disney about {items[1][1]:.0f}, both with businesses beyond "
-             f"the screen: broadband and parks. <bookmark mark='b'/> Charter, a cable company, {items[2][1]:.0f}. Netflix, "
-             f"{items[3][1]:.0f}, and rising. <bookmark mark='c'/> The rest, far behind. In this series' reading, the money in "
-             "media now sits with whoever owns the pipe, the parks, or the largest library.",
+             f"{items[0][1]:.0f} billion dollars of operating income and Disney a little less, both with businesses beyond the "
+             "screen: broadband and parks. <bookmark mark='b'/> Then Charter, a cable company, and then Netflix, about "
+             f"{items[3][1]:.0f} billion and rising. <bookmark mark='c'/> The rest, far behind. The money in media now sits with "
+             "whoever owns the pipe into the home, the parks, or the largest library.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:4]), VGroup(*rows[4:])])
 
     def map(self):
@@ -92,8 +96,10 @@ class Landscape(VoiceoverScene):
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The streamers, including the giants for whom video is a sideline. "
-             "<bookmark mark='b'/> The media groups, fewer after 2026. <bookmark mark='c'/> The distributors. "
-             "<bookmark mark='d'/> The broadcasters. <bookmark mark='e'/> The cinemas. <bookmark mark='f'/> And abroad, India's "
-             "JioStar, Korea's CJ ENM, Japan's Toho, each with an industry of its own.",
+             "Last, who is who. <bookmark mark='a'/> The streamers, including the giants for whom video is a sideline: Amazon, "
+             "Apple, and YouTube, and in China Tencent Video and iQiyi. <bookmark mark='b'/> The media groups, fewer after "
+             "2026. <bookmark mark='c'/> The companies that carry the bundle into the home. <bookmark mark='d'/> The "
+             "broadcasters, among them Europe's public ones, like the BBC, paid for by a licence fee or a grant rather than by "
+             "advertising. <bookmark mark='e'/> The cinemas. <bookmark mark='f'/> And the industries of their own abroad: "
+             "India's JioStar and Zee, Korea's CJ ENM, Japan's Toho.",
              base=[head("The map of the business"), note], steps=list(gr))

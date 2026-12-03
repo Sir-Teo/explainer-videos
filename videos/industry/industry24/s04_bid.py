@@ -64,9 +64,9 @@ class Bid(VoiceoverScene):
         src = source("Fluor Corporation, Form 10-K for 2025: backlog by contract type", size=12)
         beat(self,
              "So Fluor has been changing what it signs. <bookmark mark='a'/> At the end of 2024, "
-             f"{100 * C['share24']:.0f} per cent of the work it had won and not yet done was on reimbursable terms. "
-             f"<bookmark mark='b'/> At the end of 2025, {100 * C['share']:.0f} per cent, out of "
-             f"{(C['reimb'] + C['lump']) / 1e3:.1f} billion dollars. <bookmark mark='c'/> Its strategy, in its own words, "
+             f"{100 * C['share24']:.0f} per cent of the work it had won and not yet done, its backlog, was on "
+             "reimbursable terms: cost plus a fee. <bookmark mark='b'/> At the end of 2025, a little more again, four "
+             "dollars in every five. <bookmark mark='c'/> Its strategy, in its own words, "
              "is 'focusing on reimbursable terms and only considering fixed-price contracts' where it has a strong "
              "position. A contractor that has been burned by fixed prices stops offering them.",
              base=[src], steps=[[bar24, l24, t24, lk], [bar25, l25, t25], q])
@@ -81,10 +81,11 @@ class Bid(VoiceoverScene):
         beat(self,
              "What does a wrong estimate look like in the accounts? <bookmark mark='a'/> In 2025 Fluor booked "
              f"{C['adj']:.0f} million dollars of cost growth on three infrastructure projects, from design errors by "
-             "subcontractors, rising prices and delays. <bookmark mark='b'/> It reversed "
-             f"{C['santos']:.0f} million dollars of revenue after a court ruled against it over a project in Australia it "
-             "had finished ten years earlier. <bookmark mark='c'/> And it still had "
-             f"{C['lossbook']:.0f} million dollars of work to do on old projects it already knew would lose money. A "
+             "subcontractors, rising prices and delays. <bookmark mark='b'/> It handed back several hundred million "
+             "dollars of revenue it had already counted, after a court ruled against it over a project in Australia it "
+             "had finished ten years earlier. <bookmark mark='c'/> And it still had hundreds of millions of dollars of "
+             "work to do on old projects it already knew would lose money: work it must finish, at a loss, because it "
+             "signed for it. A "
              "building contract can stay open long after the building does.",
              base=[src], steps=[c[0], c[1], c[2]])
 
@@ -107,8 +108,8 @@ class Bid(VoiceoverScene):
         src = source("Tutor Perini Corporation, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "And some years it is the whole company. <bookmark mark='a'/> Tutor Perini, a contractor for large civil and "
-             f"building projects, lost {abs(100 * T[2019]):.1f} cents on each dollar of revenue in 2019, "
-             f"<bookmark mark='b'/> made a little in 2020 and 2021, <bookmark mark='c'/> and lost money again in 2022, "
-             f"2023 and 2024, before a profit of {100 * T[2025]:.1f} cents in 2025. On fixed-price work, one bad "
+             f"building projects, lost {abs(100 * T[2019]):.0f} cents on each dollar of revenue in 2019, "
+             "<bookmark mark='b'/> made a little in 2020 and 2021, <bookmark mark='c'/> and lost money again for three "
+             "years running, before a small profit in 2025. On fixed-price work, one bad "
              "estimate on one large job can wipe out years of thin profits on all the others.",
              base=[axis, lab, src], steps=[bars_[0], bars_[1:3], bars_[3:]])

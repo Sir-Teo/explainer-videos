@@ -31,7 +31,9 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([1.6, -0.9, 0])
         est = estimate_tag("the Works: an illustrative style and season", size=12)
         beat(self,
-             f"Here is the shirt. <bookmark mark='a'/> It will sell for {U['price']:.0f} dollars, and on average about "
+             "You are the buyer, and this is your shirt. It lives in the Works, the model businesses we build in code for "
+             "every part, whose accounts come out of what they physically do: what they order, what each piece costs, "
+             f"what sells. <bookmark mark='a'/> The shirt will sell for {U['price']:.0f} dollars, and on average about "
              f"{U['mean'] / 1e3:.0f} thousand people will want one. But that is only an average. <bookmark mark='b'/> You can "
              f"order now, months ahead, from a factory on the other side of the world, for {U['cost_far']:.0f} dollars a "
              f"shirt, shipping included. <bookmark mark='c'/> Or you can wait until the first weeks of the season have "
@@ -56,10 +58,12 @@ class Run(VoiceoverScene):
         beat(self,
              "Months ahead, this is all you know. <bookmark mark='a'/> Demand could be anywhere along this curve: most "
              "likely somewhere below the average, because a few styles become hits and most do not, <bookmark mark='b'/> "
-             f"with the average itself at {U['mean'] / 1e3:.0f} thousand. <bookmark mark='c'/> In eight seasons out of ten "
+             "with the average itself where the dashed line is. <bookmark mark='c'/> In eight seasons out of ten "
              f"the shirt will sell somewhere between {C['p10'] / 1e3:.0f} thousand and {C['p90'] / 1e3:.0f} thousand. A "
-             f"forecast that wide is normal for a new style: here the error is {100 * U['cv_far']:.0f} per cent of the "
-             "average.",
+             "forecast that wide is normal for a new style. So you have three ways to buy. Everything now, cheaply, from "
+             "far away. Everything later, from nearby, once the first weeks have shown you how it sells. Or some now, and "
+             "the rest chased later if it turns out to be a hit. Which would you choose, and how many would you order up "
+             "front? Pause here and decide; then we will run all three, over every way the season can turn out.",
              base=[ch.frame, est], steps=[ch.lines["demand"], [mean, ml], [band, bl]])
 
     def order(self):
@@ -94,7 +98,7 @@ class Run(VoiceoverScene):
                      ).arrange(DOWN, buff=0.18).move_to([0, -1.9, 0])
         est = estimate_tag("the Works: the newsvendor's rule", size=12)
         beat(self,
-             "So how many do you order? Think about the last shirt. <bookmark mark='a'/> If it sells, you make "
+             "Start with the early order, and how big to make it. Think about the last shirt. <bookmark mark='a'/> If it sells, you make "
              f"{U['price'] - U['cost_far']:.0f} dollars on it. If it ends up in the sale, you lose "
              f"{U['cost_far'] - U['clearance']:.0f}. <bookmark mark='b'/> So it is worth ordering as long as the last shirt "
              f"has at least a {100 * U['ratio_far']:.1f} per cent chance of selling: twenty-eight dollars to gain against "
@@ -113,8 +117,8 @@ class Run(VoiceoverScene):
         est = estimate_tag("the Works: expected values over every way the season can turn out", size=12)
         b = Ch["chase"]
         beat(self,
-             "Now the three ways to buy. <bookmark mark='a'/> All early, from far away, at the best quantity: on average "
-             f"the season earns {Ch['far']['profit'] / 1e6:.2f} million dollars. <bookmark mark='b'/> All late, from "
+             "Now your choice, run over thousands of seasons. <bookmark mark='a'/> All early, from far away, at the best "
+             f"quantity: on average the season earns {Ch['far']['profit'] / 1e6:.2f} million dollars. <bookmark mark='b'/> All late, from "
              "nearby, after the first weeks have shown how the shirt is selling: you order much closer to what people "
              f"want, but every shirt costs four dollars more, and you earn {Ch['near']['profit'] / 1e6:.2f} million, less "
              f"than the early order. <bookmark mark='c'/> Or both: order {b['base'] / 1e3:.0f} thousand early and cheaply, "
@@ -135,13 +139,13 @@ class Run(VoiceoverScene):
         est = estimate_tag("the Works' season", size=12)
         src = source("Inditex, FY2025 results", size=12)
         beat(self,
-             "Where does the difference come from? <bookmark mark='a'/> The early order buys "
-             f"{Ch['far']['ordered'] / 1e3:.0f} thousand shirts and sends {Ch['far']['cleared'] / 1e3:.0f} thousand of "
-             "them, on average, to the sale. <bookmark mark='b'/> The late order sends only "
-             f"{Ch['near']['cleared'] / 1e3:.0f} thousand to the sale, but pays more for every shirt. <bookmark mark='c'/> "
-             f"The chase sends {Ch['chase']['cleared'] / 1e3:.0f} thousand, turns away the fewest customers, and keeps a "
-             f"gross margin of {100 * Ch['chase']['gm']:.1f} per cent, against {100 * Ch['far']['gm']:.1f} for the early "
-             f"order. <bookmark mark='d'/> Inditex's gross margin in its last full year was {R['hook']['gm']} per cent. "
+             "Where does the difference come from? <bookmark mark='a'/> The early order is a big bet placed blind, so "
+             "a large pile of it ends, on average, in the sale. <bookmark mark='b'/> The late order hardly ever over-buys, "
+             "so far less goes to the sale, but it pays the nearby factory's higher price on every single shirt. "
+             "<bookmark mark='c'/> The chase gets the best of both: the cheap base carries the ordinary season, and the "
+             "dear shirts are bought only when the season has proved it wants them. It turns away the fewest customers, "
+             f"and keeps a gross margin of {100 * Ch['chase']['gm']:.0f} per cent, the highest of the three. "
+             f"<bookmark mark='d'/> Inditex's gross margin in its last full year was {R['hook']['gm']} per cent. "
              "The Works' numbers are made up; the shape is not. Being able to wait and see is worth paying for, as long "
              "as you only pay for it on part of the order.",
              base=[est, src], steps=[tbl[:2], tbl[2:3], tbl[3:], note])
@@ -159,8 +163,8 @@ class Run(VoiceoverScene):
         good[1].shift(RIGHT * 1.4)
         est = estimate_tag("the Works' season", size=12)
         beat(self,
-             "The whole problem is the forecast. <bookmark mark='a'/> Here is what the best early order earns as the "
-             "forecast gets worse. <bookmark mark='b'/> For this shirt, with an error of sixty per cent, "
+             "The whole problem is the forecast. <bookmark mark='a'/> This line shows what the best early order earns as "
+             "the forecast gets worse. <bookmark mark='b'/> For this shirt, with an error of sixty per cent, "
              f"{pts[60]:.2f} million. <bookmark mark='c'/> For a plain basic whose demand is known within twenty per cent, "
              f"{pts[20]:.2f} million, with no need to chase at all. That is why basics, plain T-shirts, socks, jeans in "
              "the usual sizes, can be bought far away and early, and why the fashionable lines are the ones worth making "
@@ -175,7 +179,7 @@ class Run(VoiceoverScene):
         note = tx("A markdown is the price of a wrong guess; speed is a way to guess less.", 20, WHITE, bold=True).move_to([0, -1.4, 0])
         est = estimate_tag("the Works' season", size=12)
         beat(self,
-             f"So the answer. <bookmark mark='a'/> Buying everything early is cheap but blind. <bookmark mark='b'/> Buying "
+             f"How did your choice do? <bookmark mark='a'/> Buying everything early is cheap but blind. <bookmark mark='b'/> Buying "
              f"everything late is informed but dear. <bookmark mark='c'/> Buying a base early and chasing the hits beats "
              f"both, by about {100 * (Ch['chase']['profit'] / Ch['far']['profit'] - 1):.0f} per cent here. "
              "<bookmark mark='d'/> Every shirt in the sale is the cost of a guess that was wrong. The rest of the industry "

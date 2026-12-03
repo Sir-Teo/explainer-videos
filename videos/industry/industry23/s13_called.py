@@ -24,11 +24,12 @@ class Called(VoiceoverScene):
         src = source("Inditex, FY2025 results and interim 1H2026 results", size=12)
         beat(self,
              "Inditex gives one forecast a year that matters here. <bookmark mark='a'/> With its results in March 2026 it "
-             f"said it expected 'a stable gross margin', within half a point either way of the previous year's "
-             f"{C['base']} per cent: somewhere between {C['lo']:.1f} and {C['hi']:.1f}. <bookmark mark='b'/> That is the "
-             "year it was measuring against. <bookmark mark='c'/> In the first half of 2026 it reported "
-             f"{C['h1']} per cent, {100 * (C['h1'] - C['h1_prev']):.0f} basis points better than a year before, and "
-             "repeated the forecast unchanged.",
+             "said it expected 'a stable gross margin', within half a point either way of the previous year's "
+             f"{C['base']} per cent. <bookmark mark='b'/> That is the year it was measuring against. "
+             f"<bookmark mark='c'/> In the first half of 2026 it reported {C['h1']} per cent, "
+             f"{100 * (C['h1'] - C['h1_prev']):.0f} basis points better than a year before, a basis point being a "
+             "hundredth of a percentage point, and it repeated the forecast unchanged. A company that sets its own target "
+             "and then beats it in the first half is either cautious or expecting a hard winter.",
              base=[pa, src], steps=[[band, bl], base, h1])
 
     def need(self):
@@ -41,10 +42,10 @@ class Called(VoiceoverScene):
         tag = estimate_tag(f"this series' arithmetic: the second half's sales grow {100 * C['growth']:.1f}%, as the first half's did", size=12)
         beat(self,
              f"What would it take for the full year to reach {C['call']} per cent? <bookmark mark='a'/> The first half is "
-             f"in, at {C['h1']}. <bookmark mark='b'/> The second half of 2025, which holds the winter sale, ran at "
-             f"{C['h2_gm25']:.1f}. <bookmark mark='c'/> If the second half's sales grow as the first half's did, the second "
+             "in. <bookmark mark='b'/> The second half is always the weaker one, because it holds the winter sale. "
+             "<bookmark mark='c'/> If the second half's sales grow as the first half's did, the second "
              f"half of 2026 would need {C['need']:.1f} per cent: about the same as last year's. Not much to ask, unless the "
-             "winter sale is deeper than last year's.",
+             "winter sale is deeper than last year's: unless, that is, this winter's guess turns out worse than the last.",
              base=[rows.axis, floor, tag], steps=[rows[0], rows[1], rows[2]])
 
     def ours(self):
@@ -58,10 +59,11 @@ class Called(VoiceoverScene):
         rule = tx("scored on Inditex's FY2026 results, due March 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Inditex's gross margin for the year to January 2027 will be "
-             f"{C['call']} per cent or more, and give it {100 * C['prob']:.0f} per cent: a little better than even. "
-             "<bookmark mark='b'/> For: a first half up forty basis points, and a business built to guess less. Against: "
-             "the half still to come holds the winter sale, when last year's margin fell to its lowest, and its own forecast "
-             f"puts {C['call']} per cent near the top of the range. <bookmark mark='c'/> Inditex's results in March 2027 "
-             "will settle it, and the call stays in the log either way.",
+             "Our own forecast, then, written down where it can be checked. <bookmark mark='a'/> Inditex's gross margin "
+             f"for the year to January 2027 will be {C['call']} per cent or more. We put the chance at "
+             f"{100 * C['prob']:.0f} per cent, a little better than even. <bookmark mark='b'/> In its favour: a first "
+             "half already ahead of last year, and a business built to guess less. Against it: the half still to come "
+             "holds the winter sale, when last year's margin fell to its lowest, and the company's own forecast puts that "
+             "figure near the top of its range. <bookmark mark='c'/> The results due in March 2027 decide it, and we will "
+             "keep the call on the record whichever way it goes.",
              base=[tag], steps=[claim, why, rule])

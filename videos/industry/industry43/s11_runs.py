@@ -5,8 +5,8 @@ from videos.industry.industry43.common import *  # noqa: F403
 
 class Runs(VoiceoverScene):
     def construct(self):
-        card(self, 7, "Runs: why it ends in a day", "Why does everyone take their money out at once?",
-             "Chapter seven. Runs. Why, when a bank is in doubt, its depositors all leave at once.", lit=("moat", "change"))
+        card(self, 9, "Runs: why it ends in a day", "Why does everyone take their money out at once?",
+             "Chapter nine. Runs. Why, when a bank is in doubt, its depositors all leave at once.", lit=("moat", "change"))
         self.counter()
         self.paid()
         self.insured()

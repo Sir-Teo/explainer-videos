@@ -31,13 +31,16 @@ class Run(VoiceoverScene):
                 "on each", 19, GREY_A).to_edge(DOWN, buff=0.85)
         tag = estimate_tag("the Works' duel: illustrative numbers", size=13)
         beat(self,
-             "You make single-aisle airliners, the hundred-and-fifty to two-hundred-seat jets that fly most of the world's "
-             "flights, and so does one rival. Fuel is an airline's biggest bill it can choose to cut, and new engines are "
-             "on offer. <bookmark mark='a'/> You can design a new airliner around them: in this model, twenty billion "
-             "dollars, seven years to the first delivery, and twenty per cent less fuel. <bookmark mark='b'/> Or you can "
-             "hang the new engines on the airliner you already build: three billion, four years, fourteen per cent. "
-             "<bookmark mark='c'/> Airlines buy whichever burns less fuel, so a few per cent moves a lot of orders. And "
-             "your rival faces the same choice, at the same time.",
+             "You make single-aisle airliners, the jets of a hundred and fifty to two hundred seats, with one aisle down "
+             "the middle, that fly most of the world's flights. So does one rival. The game is played in the Works, the "
+             "model companies this film builds in code, so that every figure follows from how the business runs rather "
+             "than from anyone's accounts. Fuel is the biggest bill an airline can choose to cut, and a new generation of "
+             "engines is on offer. <bookmark mark='a'/> You can design a whole new airliner around them: twenty billion "
+             "dollars, seven years to the first delivery, and a fifth less fuel. <bookmark mark='b'/> Or you can hang the "
+             "new engines on the airliner you already build, which the industry calls re-engining: three billion, four "
+             "years, and fourteen per cent less fuel. <bookmark mark='c'/> Airlines buy whichever burns less, so a few "
+             "points of fuel move a lot of orders. Your rival faces the same choice at the same moment, and you will not "
+             "see its answer until yours is made. A new plane, or new engines? Pause here, and make your choice.",
              base=[tag], steps=[cards[0], cards[1], mk])
 
     def _matrix(self, T, x0=-3.0, y0=0.1):
@@ -65,14 +68,15 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works' duel: value today of each programme, illustrative", size=12)
         rr, nr, rn, nn = (T[k] for k in ("reengine|reengine", "new|reengine", "reengine|new", "new|new"))
         beat(self,
-             "Here are the four outcomes, each programme's value today. <bookmark mark='a'/> If you both re-engine, you "
-             f"split the market and each programme is worth about {rr[0]:.0f} billion dollars. <bookmark mark='b'/> If you "
-             "design a new plane while the rival re-engines, the rival's re-engined jet arrives three years before yours and "
-             f"takes the orders in between: your programme is worth {nr[0]:.0f} billion, the rival's {nr[1]:.0f}. "
-             "<bookmark mark='c'/> The mirror image if the rival goes new. <bookmark mark='d'/> And if you both go new, you "
-             f"both spend twenty billion and wait seven years, for {nn[0]:.0f} billion each. <bookmark mark='e'/> Whatever "
-             "the rival does, re-engining is your better reply. In 2010 and 2011 the real duopoly made exactly this choice: "
-             "Airbus put new engines on its A320 and Boeing on its 737, which became the 737 MAX.",
+             "Now what each choice is worth: every box is a programme's value today, yours and your rival's. "
+             f"<bookmark mark='a'/> If you both re-engine, you split the market and each programme is worth about "
+             f"{rr[0]:.0f} billion dollars. <bookmark mark='b'/> If you go new while the rival re-engines, its jet "
+             "arrives three years before yours and takes the orders in between, and you both end with less than if you "
+             "had matched. <bookmark mark='c'/> The mirror image if the rival goes new. <bookmark mark='d'/> And if you "
+             "both go new, you both spend twenty billion and wait seven years, for "
+             f"{nn[0]:.0f} billion each. <bookmark mark='e'/> Whatever the rival does, re-engining is the better reply. "
+             "If you chose new engines, you chose as the real makers did: in 2010 and 2011 Airbus put new engines on its "
+             "A320 and Boeing on its 737, which became the 737 MAX. The cheap, fast answer won twice.",
              base=[frame, tag], steps=[cells[("reengine", "reengine")][1], cells[("new", "reengine")][1],
                                       cells[("reengine", "new")][1], cells[("new", "new")][1], verdict])
 
@@ -89,7 +93,8 @@ class Run(VoiceoverScene):
              "Now change one number. <bookmark mark='a'/> Suppose the new airliner saves twenty-three per cent of fuel and "
              f"the re-engined one thirteen. <bookmark mark='b'/> Now a new plane is the better reply whatever the rival "
              f"does, so both build one, and both end with {nn[0]:.0f} billion instead of the {rr[0]:.0f} they would have had "
-             "by both re-engining. <bookmark mark='c'/> Two makers watch each other, and a few points of fuel decide whether "
-             "they launch twenty-billion-dollar bets. That is the shape of the whole industry, and the chapters that follow "
-             "fill in the numbers.",
+             "by both re-engining. Each did the sensible thing, and together they did the expensive one. "
+             "<bookmark mark='c'/> Two makers watch each other, and a few points of fuel decide whether they launch "
+             "twenty-billion-dollar bets. Why a bet that size, why only two players, and who in the end collects: the "
+             "chapters that follow open the game up.",
              base=[frame, tag], steps=[[c[1] for c in cells.values()][:2], [c[1] for c in cells.values()][2:], verdict])

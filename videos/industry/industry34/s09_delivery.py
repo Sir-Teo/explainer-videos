@@ -24,8 +24,8 @@ class Delivery(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> In 2025 DoorDash carried {D['orders'] / 1e3:.1f} billion orders, <bookmark mark='b'/> worth "
              f"{D['gov']:.0f} billion dollars: meals from restaurants, groceries and other goods. "
-             f"<bookmark mark='c'/> It kept {D['nrm']:.1f} per cent of that as revenue: commissions from the restaurants and "
-             "fees from the customers, after paying the couriers.",
+             "<bookmark mark='c'/> It kept about thirteen cents of each of those dollars as revenue: commissions from the "
+             "restaurants and fees from the customers, after paying the couriers.",
              base=[ph, src], steps=[c[0], c[1], c[2]])
 
     def split(self):
@@ -37,11 +37,10 @@ class Delivery(VoiceoverScene):
         hd = tx("DoorDash's net income: bars are its share of revenue, labels the dollars", 20, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("DoorDash, prospectus (2020) and Forms 10-K via SEC company facts", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Delivery was not a profitable business for a long time. DoorDash lost {abs(ni[2019]):.2f} "
-             f"billion dollars in 2019 <bookmark mark='b'/> and kept losing money for four more years, {abs(ni[2022]):.1f} billion "
-             f"in 2022. <bookmark mark='c'/> It turned a profit in 2024 for the first time in the years shown, "
-             f"{ni[2024] * 1e3:.0f} million, and "
-             f"{ni[2025] * 1e3:.0f} million in 2025: under a cent for every dollar of orders it carried.",
+             "<bookmark mark='a'/> Delivery was not a profitable business for a long time. DoorDash lost money in every year "
+             f"from 2018 to 2023, <bookmark mark='b'/> {abs(ni[2022]):.1f} billion dollars in 2022 alone, even as its revenue "
+             "multiplied. <bookmark mark='c'/> It turned a profit in 2024, its first in the years shown, and "
+             f"in 2025 made {ni[2025] * 1e3:.0f} million: under a cent for every dollar of orders it carried.",
              base=[rows.axis, hd, src], steps=[rows[0], VGroup(*rows[1:5]), VGroup(*rows[5:])])
 
     def store(self):
@@ -57,9 +56,9 @@ class Delivery(VoiceoverScene):
         beat(self,
              "For the restaurant, an app order is a mixed blessing. <bookmark mark='a'/> In the Works, with fifteen per cent of "
              f"sales through apps at a {100 * U['store']['commission']:.0f} per cent commission, the apps take "
-             f"{b['apps'] / 1e3:.0f} thousand dollars a year from a store that keeps {b['profit'] / 1e3:.0f} thousand. "
-             "<bookmark mark='b'/> If those orders double without bringing new customers, the commission doubles and the "
-             f"owner keeps {a30['profit'] / 1e3:.0f} thousand. A twenty per cent fee on a business with a nine per cent margin "
+             f"{b['apps'] / 1e3:.0f} thousand dollars a year, about a third as much as the owner keeps. "
+             "<bookmark mark='b'/> If those orders double without bringing new customers, the commission doubles too, and "
+             "the owner loses nearly a third of the year's profit. A twenty per cent fee on a business with a nine per cent margin "
              "pays only if the orders are truly extra, and the fight over who keeps the customer is the real one.",
              base=[t[0], van, tag], steps=[t[1], t[2]])
 

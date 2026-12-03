@@ -221,3 +221,57 @@ add(
     r("wto.ds353.claim", 19.1, "US$ billion", "the subsidies the European Communities alleged to Boeing, 1989-2006 ($10.4bn "
       "of them NASA R&D)", "World Trade Organization, dispute DS353, summary", WTO + "ds353_e.htm", "2005", "official"),
 )
+
+
+# --- the landscape beyond America and Europe (added 2026-12-03): companies' own annual reports --------------------------
+C2 = "2026-12-03"
+HAL26 = "https://hal-india.co.in/backend/eechoogn/2026/07/HAL_AR-2025-26.pdf"
+KAI26 = "https://www.koreaaero.com/EN/data_file/2026_KAI_Sustainability_Report_ENG.pdf"
+AVIC25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042200287.pdf"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    r2("hal.rev", 33090, "INR crore", "revenue from operations (net), standalone, year to 31 March 2026 (Rs 33,08,979 "
+       "lakh in the Directors' Report's financial highlights)", "Hindustan Aeronautics Limited, Annual Report 2025-26 "
+       "(Financial Highlights, ten-year table, pp. 22-23)", HAL26, "FY2025-26 (to 2026-03-31)"),
+    r2("hal.pat", 9076, "INR crore", "profit after tax, standalone, year to 31 March 2026 (Rs 9,07,567 lakh)",
+       "Hindustan Aeronautics Limited, Annual Report 2025-26 (Financial Highlights, pp. 22-23)", HAL26,
+       "FY2025-26 (to 2026-03-31)"),
+    r2("hal.m5", 0.243, "share of revenue", "profit after tax over revenue from operations, average of the five years "
+       "FY2021-22 to FY2025-26 (PAT 5,087, 5,811, 7,595, 8,317, 9,076 on revenue 24,620, 26,928, 30,381, 30,981, 33,090, "
+       "Rs crore; margins 20.7, 21.6, 25.0, 26.8, 27.4%)", "Hindustan Aeronautics Limited, Annual Report 2025-26 "
+       "(ten-year Financial Highlights, pp. 22-23)", HAL26, "FY2021-22 to FY2025-26"),
+    r2("hal.orders", 254538, "INR crore", "order book at 31 March 2026 (Rs 2,54,53,848 lakh); the Government of India holds 71.64% "
+       "of the shares; the outlook speaks of '7-8 "
+       "years of revenue visibility', and its threats include a 'change in preference of regular customers by moving from "
+       "nomination to competitive procurement'", "Hindustan Aeronautics Limited, Annual Report 2025-26 (Directors' Report; "
+       "Management Discussion and Analysis)", HAL26, "2026-03-31"),
+    r2("kai.rev", 3690, "KRW billion", "revenue, consolidated, 2025 ('KRW 3.69 trillion'; operating income KRW 269.1 "
+       "billion)", "Korea Aerospace Industries, 2026 Sustainability Report (Company Profile, Financial Summary, as of 31 "
+       "December 2025, consolidated)", KAI26, "2025"),
+    r2("kai.ni", 187.3, "KRW billion", "net income, consolidated, 2025", "Korea Aerospace Industries, 2026 Sustainability "
+       "Report (Company Profile, Financial Summary)", KAI26, "2025"),
+    r2("kai.m5", 0.0476, "share of revenue", "net income over revenue, separate financial statements, average of 2021-2025 "
+       "(the report's profit margins 2.9, 4.5, 6.1, 5.0, 5.3%); KAI is a 'Tier 1 partner' of Boeing, Airbus and Embraer, "
+       "and maker of the KT-1, T-50, KF-21 and Surion, 236 of its aircraft exported to nine countries",
+       "Korea Aerospace Industries, 2026 Sustainability Report (Shareholder Return Policy table; Company Profile)", KAI26,
+       "2021-2025"),
+    r2("avichina.rev", 89442, "RMB million", "revenue, 2025 (China Accounting Standards); helicopters (Z and AC series), "
+       "trainers (L15, K8, CJ6), general-purpose aircraft and avionics; controlled by AVIC", "AviChina Industry & "
+       "Technology Company Limited, 2025 Annual Report (Financial Highlights, p. 4)", AVIC25, "2025"),
+    r2("avichina.ni", 1765, "RMB million", "net profit attributable to owners of the parent, 2025 (net profit including "
+       "minority shareholders RMB 4,842.8 million)", "AviChina Industry & Technology Company Limited, 2025 Annual Report "
+       "(Financial Highlights, p. 4; consolidated income statement)", AVIC25, "2025"),
+    r2("avichina.m5", 0.0296, "share of revenue", "net profit attributable to owners of the parent over revenue, average of "
+       "2021-2025 (2,369/60,296, 2,216/63,639, 2,447/84,725, 2,187/86,971, 1,765/89,442, RMB million); much of its "
+       "subsidiaries' profit belongs to their other shareholders", "AviChina Industry & Technology Company Limited, 2025 "
+       "Annual Report (five-year Financial Highlights, p. 4)", AVIC25, "2021-2025"),
+    Row("p18.fx.inr", 87.1468, "INR per USD", "Indian rupees to one US dollar, 2025 annual average (Federal Reserve H.10)",
+        "FRED series AEXINUS", "https://fred.stlouisfed.org/series/AEXINUS", "2025", C2, "official", parts=P),
+    Row("p18.fx.krw", 1421.3963, "KRW per USD", "South Korean won to one US dollar, 2025 annual average (Federal Reserve "
+        "H.10)", "FRED series AEXKOUS", "https://fred.stlouisfed.org/series/AEXKOUS", "2025", C2, "official", parts=P),
+)

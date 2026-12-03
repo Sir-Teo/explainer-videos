@@ -38,9 +38,11 @@ class Outro(VoiceoverScene):
         a = draw.plane(4.0, AIRBUS).move_to([-8.5, 1.2, 0])
         b = draw.plane(4.0, BOEING).move_to([8.5, -0.6, 0]).flip(UP)
         nxt = tx("Next: Part 19, Machinery", 26, PRICE, bold=True).move_to([0, -2.4, 0])
-        with self.voiceover("The story of an industry where two companies share a market, one wrong bet can cost a "
-                            "decade, and the money is made long after the sale. Next time: machinery, the industry that "
-                            "makes the machines that make everything else.") as vo:
+        with self.voiceover("Now walk away from the window, and take the lift down to the trains. The company that "
+                            "built that lift sold it once, perhaps thirty years ago, and has been paid to look after it "
+                            "ever since. It is the engine maker's trick without the loss on the sale, and the same trick "
+                            "runs through the diggers, tractors and factory robots of the world. Next time: machinery. How "
+                            "do the companies that make the machines earn more from them after the sale than at it?") as vo:
             self.play(a.animate.move_to([8.5, 1.2, 0]), b.animate.move_to([-8.5, -0.6, 0]), run_time=6, rate_func=linear)
             self.play(FadeIn(nxt))
         self.clear_scene()

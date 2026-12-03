@@ -46,11 +46,11 @@ class Differs(VoiceoverScene):
         F = R["finance"]
         rows, hd = self._bars("credit", "Domestic credit to the private sector, % of GDP", lambda v: f"{v:.0f}%", 220)
         beat(self,
-             f"<bookmark mark='a'/> Start with money. Lending to private firms and households is about "
-             f"{F['us']['credit'][1]:.0f} per cent of a year's output in America, {F['japan']['credit'][1]:.0f} in Japan "
-             f"and {F['germany']['credit'][1]:.0f} in Germany. <bookmark mark='b'/> In Korea it is "
-             f"{F['korea']['credit'][1]:.0f}, in China {F['china']['credit'][1]:.0f}, and in India only "
-             f"{F['india']['credit'][1]:.0f}: an Indian firm that wants to build a mill has far less borrowed money to draw on.",
+             "<bookmark mark='a'/> Start with the money, because a steel mill is mostly money: furnaces, rolling mills, a "
+             "port, years before the first tonne is sold. In America and Japan, lending to private firms and households "
+             "comes to about twice a year's output; in Germany, to less than one year's. "
+             f"<bookmark mark='b'/> China's is close to America's. India's is {F['india']['credit'][1]:.0f} per "
+             "cent: an Indian firm that wants to build a mill has far less borrowed money to draw on.",
              base=[rows.axis, hd, source("World Bank, World Development Indicators (FS.AST.PRVT.GD.ZS)", size=12)],
              steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
@@ -64,23 +64,21 @@ class Differs(VoiceoverScene):
         hd = tx("Credit to the private sector, % of GDP, then and now", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("World Bank, World Development Indicators", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And it moves. Korea's credit went from {F['korea']['credit00']:.0f} per cent of output "
-             f"in 2000 to {F['korea']['credit'][1]:.0f}; China's from {F['china']['credit00']:.0f} to "
-             f"{F['china']['credit'][1]:.0f}. <bookmark mark='b'/> India's, from {F['india']['credit00']:.0f} to "
-             f"{F['india']['credit'][1]:.0f}. In China, credit and steel mills grew together: the mills made "
-             f"{R['steel']['series']['china'][2000]:.0f} million tonnes in 2000 and {R['steel']['series']['china'][2024]:,.0f} "
-             "million in 2024.",
+             "<bookmark mark='a'/> And it moves. Since 2000 Korea's credit has more than doubled, and China's has almost "
+             "doubled. <bookmark mark='b'/> India's has grown too, from a low base. In China, credit and steel mills grew "
+             f"together: the mills made about {R['steel']['series']['china'][2000]:.0f} million tonnes in 2000 and more "
+             "than a billion in 2024. Cheap loans became furnaces.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:4]), VGroup(*rows[4:])])
 
     def manufacturing(self):
         F = R["finance"]
         rows, hd = self._bars("manuf", "Manufacturing, % of GDP", lambda v: f"{v:.1f}%", 32)
         beat(self,
-             f"<bookmark mark='a'/> Then what the economy makes. Manufacturing is {F['us']['manuf'][1]:.1f} per cent of "
-             f"America's output, {F['germany']['manuf'][1]:.1f} of Germany's and {F['japan']['manuf'][1]:.1f} of Japan's. "
-             f"<bookmark mark='b'/> It is {F['korea']['manuf'][1]:.1f} per cent of Korea's and {F['china']['manuf'][1]:.1f} "
-             f"of China's: these are factory economies. And {F['india']['manuf'][1]:.1f} per cent of India's, which, as "
-             "Part 54 showed, sells services to the world.",
+             "<bookmark mark='a'/> Next, what the economy makes, because that is who buys the steel. Manufacturing is about "
+             "a tenth of America's output, and less than a fifth of Germany's and Japan's. <bookmark mark='b'/> It is about "
+             "a quarter of Korea's and China's: these are factory economies, hungry for steel. And India's share is barely "
+             "above America's, because India, as Part 54 showed, grew by selling services to the world before it built "
+             "factories.",
              base=[rows.axis, hd, source("World Bank, World Development Indicators (NV.IND.MANF.ZS); latest year each", size=12)],
              steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
@@ -88,10 +86,9 @@ class Differs(VoiceoverScene):
         F = R["finance"]
         rows, hd = self._bars("exports", "Exports of goods and services, % of GDP", lambda v: f"{v:.0f}%", 50)
         beat(self,
-             f"<bookmark mark='a'/> And who they sell to. America exports {F['us']['exports'][1]:.0f} per cent of what it "
-             f"makes, Japan {F['japan']['exports'][1]:.0f}. <bookmark mark='b'/> Germany exports "
-             f"{F['germany']['exports'][1]:.0f} per cent and Korea {F['korea']['exports'][1]:.0f}. In this series' reading, "
-             "their steel mills serve carmakers and shipyards that sell to the world.",
+             "<bookmark mark='a'/> And who they sell to. America exports about a tenth of what it makes; its steel serves a "
+             "huge home market. <bookmark mark='b'/> Germany and Korea export not far short of half. Their mills serve "
+             "carmakers and shipyards that sell to the world, so their steel rises and falls with the world's orders.",
              base=[rows.axis, hd, source("World Bank, World Development Indicators (NE.EXP.GNFS.ZS); latest year each", size=12)],
              steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
@@ -105,11 +102,10 @@ class Differs(VoiceoverScene):
         hd = tx("Industry's share of all jobs", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("World Bank, World Development Indicators (SL.IND.EMPL.ZS, modelled ILO estimates)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Industry's share of jobs fell in the rich countries: from {F['germany']['jobs91']:.0f} "
-             f"to {F['germany']['jobs'][1]:.0f} per cent in Germany, {F['japan']['jobs91']:.0f} to "
-             f"{F['japan']['jobs'][1]:.0f} in Japan. <bookmark mark='b'/> It rose in China, from {F['china']['jobs91']:.0f} "
-             f"to {F['china']['jobs'][1]:.0f}, and in India, from {F['india']['jobs91']:.0f} to {F['india']['jobs'][1]:.0f}. "
-             "Industrial work moved east.",
+             "<bookmark mark='a'/> Finally the workers. Since 1991 industry's share of jobs has fallen in the rich "
+             "countries, in Germany and Japan by about a third. <bookmark mark='b'/> It has risen in China and India. "
+             "Industrial work moved east, and with it the question of who carries a slump: workers who can be laid off, "
+             "or firms that must keep them.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:4]), VGroup(*rows[4:])])
 
     def lesson_(self):
@@ -118,7 +114,7 @@ class Differs(VoiceoverScene):
                 ("credit: about twice output in America, China and Japan; under half in India", CASH),
                 ("Korea and China are factory economies; India grew on services first", LIVE),
                 ("industry's jobs moved from the rich countries to Asia", CORE)],
-               "So: <bookmark mark='a'/> owners, lenders, workers and the state differ by country. <bookmark mark='b'/> "
-               "Credit is about twice output in America, China and Japan, and under half in India. <bookmark mark='c'/> Korea "
-               "and China are factory economies; India grew on services first. <bookmark mark='d'/> And industry's jobs "
-               "moved from the rich countries to Asia.")
+               "<bookmark mark='a'/> Four things differ: owners, lenders, workers and the state. <bookmark mark='b'/> "
+               "The money is plentiful in America, China and Japan, and scarce in India. <bookmark mark='c'/> Korea and "
+               "China are factory economies; India grew on services first. <bookmark mark='d'/> And the factory jobs moved "
+               "from the rich countries to Asia. Each country's steel industry grew inside its own mix.")

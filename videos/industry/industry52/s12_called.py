@@ -6,8 +6,8 @@ from videos.industry.industry52.common import *  # noqa: F403
 class Called(VoiceoverScene):
     def construct(self):
         card(self, 10, "Called it?", "In 2014 the government's statisticians forecast college enrolment to 2022. How close were they?",
-             "Chapter ten. Called it? In 2014 the national education statisticians projected how many students American colleges "
-             "would have in 2022. We score them, then make our own call.", lit=("change",))
+             "Chapter ten. Called it? In 2014 the national education statisticians projected how many students American "
+             "colleges would have in 2022. We score them, then make a forecast of our own.", lit=("change",))
         self.forecast()
         self.path()
         self.verdict()
@@ -25,10 +25,10 @@ class Called(VoiceoverScene):
             fit(m)
         src = source("NCES, Projections of Education Statistics to 2022 (2014), Table 20 and text", size=12)
         beat(self,
-             "<bookmark mark='a'/> Every year the National Center for Education Statistics projects enrolment ten years ahead, and "
-             "colleges, states and lenders plan with its numbers. In 2014 it wrote that college enrolment would rise "
-             f"{C['growth']:.0f} per cent, <bookmark mark='b'/> to 24 million, by 2022. <bookmark mark='c'/> Its table put fall 2022 "
-             f"at {C['proj22']:.1f} million students.",
+             "<bookmark mark='a'/> Every year the National Center for Education Statistics, the federal government's "
+             "education statisticians, projects enrolment ten years ahead, and colleges, states and lenders plan with its "
+             f"numbers. In 2014 it wrote that college enrolment would rise {C['growth']:.0f} per cent <bookmark mark='b'/> by "
+             f"2022, <bookmark mark='c'/> to about {C['proj22']:.0f} million students.",
              base=[src], steps=[g[0], VGroup(g[1], g[2]), g[3]])
 
     def path(self):
@@ -44,11 +44,10 @@ class Called(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("NCES, Digest of Education Statistics 2024, Table 303.10; Projections of Education Statistics to 2022, Table 20", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is what happened. Enrolment had already peaked in 2010. <bookmark mark='b'/> The projection "
-             f"assumed it would keep growing. <bookmark mark='c'/> For 2017 it expected {C['proj17']:.1f} million; there were "
-             f"{C['act17']:.1f}. <bookmark mark='d'/> In fall 2022 there were {C['act22']:.1f} million students, "
-             f"{C['proj22'] - C['act22']:.1f} million fewer than projected. Enrolment rose again in 2023, to {C['act23']:.1f} million, "
-             "still far below the line.",
+             "<bookmark mark='a'/> Here is what happened. Enrolment had already peaked in 2010. <bookmark mark='b'/> The "
+             "projection assumed it would keep growing. <bookmark mark='c'/> Instead it kept falling, <bookmark mark='d'/> "
+             f"and in fall 2022 there were {C['act22']:.1f} million students, about {C['proj22'] - C['act22']:.0f} million "
+             "fewer than projected. Even after a rise the next year, it stays far below the line.",
              base=[ch.frame, src], steps=[VGroup(L["actual"], Lb["actual"]), VGroup(L["projected in 2014"], Lb["projected in 2014"]), m17, m22])
 
     def verdict(self):
@@ -62,11 +61,11 @@ class Called(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' verdict and reading", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Scored: wrong, by {miss:.0f} per cent. <bookmark mark='b'/> The projection started from 2011, the "
-             "top of a boom in enrolment. <bookmark mark='c'/> In this series' reading, people go back to college when jobs are "
-             "scarce, as they were after 2008, and leave when jobs return. <bookmark mark='d'/> A projection that started from the "
-             "recession's crowd of students carried that crowd forward. The lesson for anyone running a college: a forecast built "
-             "from the last few years is a forecast that the last few years continue.",
+             f"<bookmark mark='a'/> Scored: wrong, by {miss:.0f} per cent. <bookmark mark='b'/> The projection started from "
+             "2011, the top of a boom in enrolment. <bookmark mark='c'/> People go back to college when jobs are scarce, as "
+             "they were after 2008, and leave when jobs return. <bookmark mark='d'/> A projection that started from the "
+             "recession's crowd of students carried that crowd forward. The lesson for anyone running a college: a forecast "
+             "built from the last few years is a forecast that the last few years continue.",
              base=[tag], steps=list(g))
 
     def ours(self):
@@ -83,12 +82,12 @@ class Called(VoiceoverScene):
         rule = tx("scored on the BLS's December 2027 indexes (CUSR0000SEEB against CPIAUCSL), published January 2028", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> We say that in the twelve months to December 2027 the government's price index for "
-             "tuition, school fees and childcare will rise faster than all consumer prices, and give it "
-             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it did in {C['wins']} of the last {C['years']} years, and "
-             f"was just ahead in the year to September 2026, {C['tu26']:.1f} per cent against {C['cp26']:.1f}. Against: it lost in "
-             "the inflation of 2021 to 2023, and its lead has been small for a decade. <bookmark mark='c'/> The December 2027 "
-             "indexes, published in January 2028, will settle it.",
+             "Our own forecast, so you can hold us to it. <bookmark mark='a'/> In the twelve months to December 2027, the "
+             "government's price index for tuition, school fees and childcare will rise faster than all consumer prices. We "
+             f"put that at {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it did in {C['wins']} of the last "
+             f"{C['years']} years, and was just ahead in the year to September 2026. Against: it lost in the inflation of 2021 "
+             "to 2023, and its lead has been small for a decade. <bookmark mark='c'/> The December 2027 indexes come out in "
+             "January 2028, and we will score the call then, right or wrong.",
              base=[tag], steps=[claim, why, rule])
 
     def record(self):
@@ -104,8 +103,8 @@ class Called(VoiceoverScene):
         src = source("BLS consumer price indexes via FRED (CUSR0000SEEB, CPIAUCSL); this series' arithmetic", size=12)
         beat(self,
              "<bookmark mark='a'/> Here is the record behind the call, year by year. <bookmark mark='b'/> Before 2016 tuition "
-             f"prices led all prices by {min(early):.0f} to {max(early):.0f} points a year. <bookmark mark='c'/> Since then the lead "
-             "has been under a point, and in the inflation of 2021 to 2023 all prices rose faster. That narrowing is why we say "
+             "prices led all prices by several points a year. <bookmark mark='c'/> Since then the lead has been under a "
+             "point, and in the inflation of 2021 to 2023 all prices rose faster. That narrowing is why we say "
              f"{100 * C['prob']:.0f} per cent and not ninety.",
              base=[ch.frame, src], steps=[VGroup(L["tuition, fees and childcare"], Lb["tuition, fees and childcare"]),
                                          VGroup(L["all items"], Lb["all items"]), VGroup()])

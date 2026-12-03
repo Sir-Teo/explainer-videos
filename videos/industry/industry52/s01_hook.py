@@ -33,9 +33,10 @@ class Hook(VoiceoverScene):
                   ).move_to([0, -1.5, 0])
         src = source("NCES, Digest of Education Statistics 2024, Table 330.10 (average undergraduate tuition and fees)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In 2023-24 the average public college charged {H['pub24']:,.0f} dollars a year. <bookmark mark='b'/> "
-             f"Private non-profit colleges charged {H['np24']:,.0f}, <bookmark mark='c'/> or {H['cost_np24']:,.0f} with a room and meals. "
-             f"<bookmark mark='d'/> After inflation, public tuition is {H['pub24_real'] / H['pub64_real']:.1f} times what it was.",
+             f"<bookmark mark='a'/> In 2023-24 the average public college charged {H['pub24']:,.0f} dollars a year. "
+             "<bookmark mark='b'/> Private non-profit colleges charged nearly five times as much, <bookmark mark='c'/> and "
+             "more again with a room and meals. <bookmark mark='d'/> After inflation, public tuition is "
+             f"{H['pub24_real'] / H['pub64_real']:.1f} times what our student paid.",
              base=[src], steps=list(c) + [note])
 
     def since2000(self):
@@ -47,11 +48,11 @@ class Hook(VoiceoverScene):
                          (usd(H["cost_pub24"]), "public, with room and board", STATE)], y=-1.3, size=34, span=9)
         src = source("NCES, Digest of Education Statistics 2024, Table 330.10", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Even this century: in 1999-2000 private non-profit tuition averaged {H['np00']:,.0f} dollars, "
-             f"<bookmark mark='b'/> {H['np00_real']:,.0f} in today's money. <bookmark mark='c'/> Now it is {H['np24']:,.0f}: "
-             f"{100 * (H['np24'] / H['np00_real'] - 1):.0f} per cent more after inflation in under twenty-five years. "
-             f"<bookmark mark='d'/> At public four-year colleges tuition averages {H['pub4_24']:,.0f}, <bookmark mark='e'/> and "
-             f"{H['cost_pub24']:,.0f} with a room and meals.",
+             "<bookmark mark='a'/> Nor has the rise slowed this century. In 1999-2000 private non-profit tuition averaged "
+             f"{H['np00']:,.0f} dollars, <bookmark mark='b'/> about {H['np00_real']:,.0f} in today's money. "
+             f"<bookmark mark='c'/> Now it is {H['np24']:,.0f}, {100 * (H['np24'] / H['np00_real'] - 1):.0f} per cent more "
+             "after inflation, in under twenty-five years. <bookmark mark='d'/> Public four-year colleges charge far less, "
+             "<bookmark mark='e'/> though a room and meals more than double their bill.",
              base=[src], steps=list(c) + list(c2))
 
     def index(self):

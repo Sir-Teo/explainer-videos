@@ -30,7 +30,7 @@ class Bundle(VoiceoverScene):
              "for sport and one for news; a news reader the reverse. <bookmark mark='b'/> Sold separately, the best you can do "
              "is nine dollars a channel: eighteen dollars, and each viewer gets one channel. <bookmark mark='c'/> Sold "
              "together for ten dollars, both buy: twenty dollars, and everyone gets both. The bundle evens out what different "
-             "people want.",
+             "people want, and the seller collects the difference.",
              base=[tag, t[0]], steps=[VGroup(t[1], t[2]), n1, n2])
 
     def works(self):
@@ -46,7 +46,9 @@ class Bundle(VoiceoverScene):
              "Scale it up in the Works: thousands of viewers, each caring about only three channels in ten. <bookmark mark='a'/> "
              "Sold one by one, each channel earns about the same however many there are. <bookmark mark='b'/> Sold as one "
              f"bundle, the more channels, the more each earns: with {ks[-1]} channels, {B[ks[-1]]['bundle'] / B[ks[-1]]['separate'] - 1:.0%} "
-             "more in all. The more channels in the bundle, the more predictable the total any viewer will pay.",
+             "more in all. Why? What one viewer will pay for one channel is hard to guess. What a viewer will pay for sixty "
+             "channels added together is much steadier, so a single price can capture more of it. It is the law of averages, "
+             "working for the seller.",
              base=[ch.frame, xl, tag], steps=[VGroup(L["sold one by one"], Lb["sold one by one"]), VGroup(L["sold as one bundle"], Lb["sold as one bundle"])])
 
     def served(self):
@@ -57,10 +59,10 @@ class Bundle(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              "And a bigger bundle reaches more people. <bookmark mark='a'/> With five channels, about "
-             f"{100 * B[5]['served']:.0f} per cent of viewers buy at the best price. <bookmark mark='b'/> With twenty, "
-             f"{100 * B[20]['served']:.0f}. <bookmark mark='c'/> With sixty, {100 * B[60]['served']:.0f}: nearly every home, paying "
-             "for every channel, including the ones it never watches. In this series' reading, that arrangement made cable "
-             "channels some of the most profitable businesses in entertainment.",
+             f"{100 * B[5]['served']:.0f} per cent of viewers buy at the best price. <bookmark mark='b'/> With twenty, more than "
+             f"half. <bookmark mark='c'/> With sixty, {100 * B[60]['served']:.0f} per cent: nearly every home, paying for every "
+             "channel, including the ones it never watches. That is how a cable channel with a small audience could still be "
+             "a fine business: it was paid by every home in the bundle, watching or not.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def sport(self):
@@ -72,8 +74,8 @@ class Bundle(VoiceoverScene):
         note = tx("sport is watched live: the one thing a recording or a library cannot replace", 18, GREY_B).to_edge(DOWN, buff=0.9)
         src = source("The Walt Disney Company, Form 10-K for fiscal 2026", size=12)
         beat(self,
-             "At the heart of the bundle was sport. <bookmark mark='a'/> ESPN was the most expensive channel in most packages, "
-             f"in this series' reading, and still brings Disney {S['sports']:.1f} billion dollars a year. <bookmark mark='b'/> "
+             "At the heart of the bundle was sport. <bookmark mark='a'/> ESPN, Disney's sports channels, still brings in "
+             f"{S['sports']:.1f} billion dollars a year. <bookmark mark='b'/> "
              "Sport is watched live, by people who will pay to see it as it happens; a library cannot replace it. That is why "
              "sports rights became the last thing holding the bundle together, and why the streamers have begun to buy them too.",
              base=[ball, src], steps=[c, note])
@@ -87,9 +89,10 @@ class Bundle(VoiceoverScene):
         src = source("The Walt Disney Company, Forms 10-K for fiscal 2013 and 2026 (Nielsen); Comcast, Form 10-K for 2025", size=12)
         beat(self,
              "Then streaming let people choose. <bookmark mark='a'/> In 2013, ESPN reached "
-             f"{Bd['espn13']} million American homes. <bookmark mark='b'/> In 2026 Disney's main channels each reach about "
-             f"{Bd['subs26']} million. <bookmark mark='c'/> Comcast ended 2025 with {Bd['cmcsa']} million television customers, 1.3 "
-             "million fewer than a year before.",
+             f"{Bd['espn13']} million American homes. <bookmark mark='b'/> Today Disney's main channels each reach about "
+             f"{Bd['subs26']} million. <bookmark mark='c'/> And Comcast, the cable and broadband company, lost more than a "
+             "million television customers in 2025 alone. Each of those homes cancelled one bill, and in doing so stopped "
+             "paying dozens of channels at once.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def charter(self):
@@ -98,11 +101,13 @@ class Bundle(VoiceoverScene):
                         (f"${Bd['prog'][1]:.1f}bn", f"its programming costs in 2025, down from ${Bd['prog'][0]:.1f}bn", STOCK)], y=0.4, size=40, span=12)
         src = source("Charter Communications, Form 10-K for 2025", size=12)
         beat(self,
-             "The distributors feel it on both sides. <bookmark mark='a'/> Charter, the cable company behind Spectrum, took in "
-             f"{Bd['chtr'][2023]:.1f} billion dollars from television in 2023 <bookmark mark='b'/> and {Bd['chtr'][2025]:.1f} "
-             f"billion in 2025. <bookmark mark='c'/> It paid the channels {Bd['prog'][1]:.1f} billion, down from "
-             f"{Bd['prog'][0]:.1f}: fewer homes, so fewer fees to pass on. Every home that leaves the bundle takes a few dollars "
-             "a month from dozens of channels at once.",
+             "The distributors, the cable and satellite companies that send the bundle into the home, feel it on both sides. "
+             "<bookmark mark='a'/> Charter, the cable company behind Spectrum, took in "
+             f"{Bd['chtr'][2023]:.1f} billion dollars from television in 2023, <bookmark mark='b'/> and "
+             f"{100 * (1 - Bd['chtr'][2025] / Bd['chtr'][2023]):.0f} per cent less two years later. <bookmark mark='c'/> But it "
+             "also paid the channels less, the fees the industry calls programming costs: fewer homes, so fewer fees to pass "
+             "on. A distributor is a toll collector. It keeps a margin on each bill and passes the rest to the channels, so "
+             "every home that leaves takes a few dollars a month from dozens of channels at once.",
              base=[src], steps=list(c))
 
     def lesson(self):
@@ -113,8 +118,8 @@ class Bundle(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a bundle evens out what different people want and charges for it all. "
+             "<bookmark mark='a'/> A bundle evens out what different people want, and charges for all of it. "
              "<bookmark mark='b'/> Every home paid for every channel. <bookmark mark='c'/> Streaming let people choose, and the "
-             "bundle's homes have nearly halved. <bookmark mark='d'/> And in this series' reading, the streamers are now "
-             "rebuilding bundles of their own, selling several services together, because the arithmetic has not changed.",
+             "bundle has lost nearly half its homes. <bookmark mark='d'/> Now the streamers are building bundles of their own, "
+             "selling several services together, because the arithmetic has not changed.",
              base=[head("The bundle: what it did"), tag], steps=list(g))

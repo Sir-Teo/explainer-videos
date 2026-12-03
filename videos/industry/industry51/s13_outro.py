@@ -31,8 +31,11 @@ class Outro(VoiceoverScene):
         b = draw.pill_bottle(1.9).move_to([0, 0.3, 0])
         p = draw.insulin_pen(3.2).move_to([4.0, 0.3, 0])
         nxt = tx("Next: Part 52, Education", 26, STOCK, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A card, a bottle and a pen: twenty-four dollars a pen for its maker, and a great deal more along the way. "
-                            "Next time, an industry paid for mostly by governments and families: education."):
+        with self.voiceover("Back to the counter where we began. Lilly kept about twenty-four dollars a pen; the rest of the list price was "
+                            "shared out along the way, among companies the patient never meets. Now picture a different counter: a student "
+                            "arriving at a state university in 1963, paying a couple of hundred dollars a year in tuition. Her granddaughter "
+                            "is quoted many times that, even after inflation, and it is another list price that few people pay in full. Why "
+                            "does a degree keep getting dearer? Next time: education."):
             self.play(LaggedStart(FadeIn(c), FadeIn(b), FadeIn(p), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

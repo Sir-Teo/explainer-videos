@@ -24,11 +24,10 @@ class Cinema(VoiceoverScene):
         hd = tx("US and Canadian box office", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Comscore, as reported in AMC Entertainment's Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> American and Canadian cinemas sold {B[2016]:.1f} billion dollars of tickets in 2016 "
-             f"<bookmark mark='b'/> and {B[2019]:.1f} billion in 2019. <bookmark mark='c'/> In 2020, with cinemas closed, "
-             f"{B[2020]:.1f} billion. <bookmark mark='d'/> <bookmark mark='e'/> <bookmark mark='f'/> The recovery reached "
-             f"{B[2023]:.1f} billion in 2023, <bookmark mark='g'/> and stalled at {B[2024]:.1f} billion in 2024, nearly a quarter "
-             "below where it was before.",
+             "<bookmark mark='a'/> <bookmark mark='b'/> Before the pandemic, American and Canadian cinemas sold about "
+             f"{B[2019]:.1f} billion dollars of tickets a year. <bookmark mark='c'/> In 2020, with cinemas closed, barely a "
+             "fifth of that. <bookmark mark='d'/> <bookmark mark='e'/> <bookmark mark='f'/> The recovery came year by year, "
+             f"<bookmark mark='g'/> and stalled in 2024 at {B[2024]:.1f} billion, nearly a quarter below where it was before.",
              base=[hd, src], steps=list(bars))
 
     def attendance(self):
@@ -40,9 +39,9 @@ class Cinema(VoiceoverScene):
         src = source("Comscore, as reported in AMC Entertainment's Form 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> Measured in visits, the fall is steeper: {Cn['att19']:,} million tickets in 2019, "
-             f"<bookmark mark='b'/> {Cn['att24']} million in 2024, close to four in ten fewer. Prices rose to make up some of the "
-             "difference. The audience that has not come back is, in this series' reading, watching the same films at home a "
-             "few weeks later.",
+             f"<bookmark mark='b'/> {Cn['att24']} million in 2024, close to four in ten fewer. Higher prices made up some of the "
+             "difference. Where did the missing audience go? Most likely to the sofa, where the same films now arrive on a "
+             "streaming service a few weeks after they open.",
              base=[src], steps=[VGroup(crowd1, l1), VGroup(crowd2, l2)])
 
     def ticket(self):
@@ -56,8 +55,8 @@ class Cinema(VoiceoverScene):
         beat(self,
              f"Where does the ticket go? AMC, which calls itself the world's largest cinema company, charged {Cn['ticket']:.2f} dollars "
              f"on average in 2025. <bookmark mark='a'/> It paid the studios {100 * share:.0f} per cent of its ticket revenue as "
-             "film rent, a share set in each film's licence. <bookmark mark='b'/> It kept the "
-             "rest, and from that it pays for the building, the staff and the screens.",
+             "film rent: the studio's share of every ticket, set film by film in each licence. <bookmark mark='b'/> It kept "
+             "the rest, and from that it pays for the building, the staff and the screens.",
              base=[hd, src], steps=[VGroup(bar[0], l1), VGroup(bar[1], l2)])
 
     def popcorn(self):
@@ -70,8 +69,9 @@ class Cinema(VoiceoverScene):
         src = source("AMC Entertainment, Form 10-K for 2025", size=12)
         beat(self,
              "Now the counter. <bookmark mark='a'/> For each dollar of popcorn, drinks and sweets AMC sold in 2025, the food "
-             f"itself cost {100 * share:.0f} cents. <bookmark mark='b'/> The other {100 * (1 - share):.0f} cents were left to pay "
-             "for everything else. The studio takes much of the ticket; the cinema keeps nearly all of the popcorn.",
+             f"itself cost {100 * share:.0f} cents. <bookmark mark='b'/> The rest was left to pay for everything else. The "
+             "studio takes much of the ticket; the cinema keeps nearly all of the popcorn. In a sense a cinema is a snack bar "
+             "with a very expensive advertisement attached.",
              base=[hd, src], steps=[VGroup(bar[0], l1), VGroup(bar[1], l2)])
 
     def patron(self):
@@ -80,10 +80,10 @@ class Cinema(VoiceoverScene):
                         (f"{Cn['top3']}%", "of the box office taken by the three largest chains", STOCK)], y=0.4, size=40, span=11)
         src = source("AMC Entertainment, Form 10-K for 2025 (the share from Comscore)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> So a visitor paid AMC about {Cn['ticket']:.2f} dollars for a seat <bookmark mark='b'/> and "
-             f"{Cn['perpatron']:.2f} at the counter: the counter brings in almost two-thirds as much as the seat and far more of "
-             f"the profit. <bookmark mark='c'/> And three chains, AMC, Regal and Cinemark, take {Cn['top3']} per cent of the "
-             "American box office between them.",
+             "<bookmark mark='a'/> So a visitor paid AMC for a seat, <bookmark mark='b'/> and another "
+             f"{Cn['perpatron']:.2f} dollars at the counter: almost two-thirds as much again, and far more of the profit. "
+             f"<bookmark mark='c'/> And three chains, AMC, Regal and Cinemark, take {Cn['top3']} per cent of the American box "
+             "office between them.",
              base=[src], steps=list(c))
 
     def premium(self):
@@ -94,9 +94,10 @@ class Cinema(VoiceoverScene):
         src = source("AMC Entertainment, Form 10-K for 2025; IMAX via SEC company facts", size=12)
         beat(self,
              "The cinemas' answer to the home screen is a bigger one. <bookmark mark='a'/> AMC says it ran "
-             f"{Cn['imax']} per cent of the American market for IMAX, the giant-screen format. <bookmark mark='b'/> IMAX itself "
-             f"took in {1e3 * Cn['imax_rev']:.0f} million dollars in 2025 <bookmark mark='c'/> and kept {1e3 * Cn['imax_op']:.0f} million as "
-             "operating income, selling an experience a living room cannot match, at a higher price per seat.",
+             f"{Cn['imax']} per cent of the American market for IMAX, the giant-screen format with its own cameras, projectors "
+             f"and sound. <bookmark mark='b'/> IMAX itself took in {1e3 * Cn['imax_rev']:.0f} million dollars in 2025 "
+             f"<bookmark mark='c'/> and kept about a fifth of it as operating income, selling an experience a living room "
+             "cannot match, at a higher price per seat.",
              base=[src], steps=list(c))
 
     def amc(self):
@@ -108,6 +109,7 @@ class Cinema(VoiceoverScene):
         src = source("AMC Entertainment, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "<bookmark mark='a'/> AMC made a small operating profit every year before 2020, lost four billion dollars when the "
-             "cinemas closed, and has run at a loss or close to it every year since. Fewer visits spread the same buildings "
-             "over less revenue: the fixed-cost lesson again, played backwards.",
+             "cinemas closed, and has run at a loss or close to it every year since. A cinema's costs are mostly fixed: the "
+             "lease, the screens, the staff on a Saturday night. Fewer visits spread the same buildings over less revenue. It "
+             "is the streamer's lesson, played backwards.",
              base=[ch.frame, zero, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values())])

@@ -22,11 +22,11 @@ class Top(VoiceoverScene):
         hd = tx("Research, 2021-22", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("NCES, Digest of Education Statistics 2023, Tables 333.10, 334.10 and 334.30", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Universities are also America's laboratories. Public universities spent {A['pub_exp']['research']:.0f} "
-             f"billion dollars on research in 2021-22, <bookmark mark='b'/> private ones {A['pnp_exp']['research']:.0f} billion, "
-             f"<bookmark mark='c'/> paid largely by federal grants: {A['pub_rev']['fed_grants']:.0f} billion to public universities "
-             "alone. In this series' reading, research is what the rankings and the best faculty reward, and part of each grant pays "
-             "for the buildings and administration around it.",
+             "<bookmark mark='a'/> Universities are also America's laboratories. Public universities spent "
+             f"{A['pub_exp']['research']:.0f} billion dollars on research in 2021-22, <bookmark mark='b'/> private ones "
+             f"{A['pnp_exp']['research']:.0f} billion, <bookmark mark='c'/> paid largely by federal grants. Research is what "
+             "the global rankings and the best faculty reward, and each federal grant also pays a share towards the buildings "
+             "and administration around it, a charge universities call indirect costs, or overhead.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def hospitals(self):
@@ -37,9 +37,11 @@ class Top(VoiceoverScene):
                          "of all their revenue", STOCK)], y=0.4, size=36, span=12.4)
         src = source("NCES, Digest of Education Statistics 2023, Tables 333.10 and 333.40; this series' share", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And many run hospitals, the business of Part 50: {A['pub_rev']['hospital']:.0f} billion dollars of "
-             f"revenue at public universities <bookmark mark='b'/> and {A['pnp_rev']['hospital']:.0f} billion at private ones, "
-             f"<bookmark mark='c'/> about a sixth of everything they took in.",
+             f"<bookmark mark='a'/> And many run hospitals, the business of Part 50: {A['pub_rev']['hospital']:.0f} billion "
+             f"dollars of revenue at public universities <bookmark mark='b'/> and {A['pnp_rev']['hospital']:.0f} billion at "
+             "private ones, <bookmark mark='c'/> about a sixth of everything they took in. A teaching hospital is where "
+             "medical students learn and researchers test new treatments, and in many university towns it is also the largest "
+             "employer.",
              base=[src], steps=list(c))
 
     def expand(self):
@@ -53,10 +55,11 @@ class Top(VoiceoverScene):
                   colors=[None, [WHITE, COLLEGE, IN], [WHITE, STUDENT, OUT], [WHITE, AID, AID]])
         tag = estimate_tag("the Works: the same list price and aid, half as many places again", size=12)
         beat(self,
-             "<bookmark mark='a'/> So why don't the most famous universities grow? Go back to the Works. Add five hundred places to "
-             f"the college. <bookmark mark='b'/> Revenue rises, from {a['revenue'] / 1e6:.0f} to {b['revenue'] / 1e6:.0f} million "
-             f"dollars. <bookmark mark='c'/> But the class's average ability falls from {a['ability']:.2f} to {b['ability']:.2f}, and "
-             "the rankings, which measure the class, punish it.",
+             "<bookmark mark='a'/> So why don't the most famous universities grow? Go back to the Works. Add five hundred "
+             f"places to the college. <bookmark mark='b'/> Revenue rises by about {(b['revenue'] - a['revenue']) / 1e6:.0f} "
+             "million dollars a year. <bookmark mark='c'/> But the class's average ability falls, and the rankings, which "
+             "measure the class, punish it. More money, and a worse product: the college would be selling a less exclusive "
+             "place.",
              base=[t[0], tag], steps=[VGroup(), t[1], VGroup(t[2], t[3])])
 
     def scarcity(self):
@@ -68,9 +71,11 @@ class Top(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> In this series' reading, what a famous university sells is partly its scarcity: "
-             "<bookmark mark='b'/> the classmates, the alumni, the signal a degree sends to an employer. <bookmark mark='c'/> Grow too "
-             "fast and each is worth less. <bookmark mark='d'/> So the queue gets longer, and the price of a place in it rises.",
+             "<bookmark mark='a'/> What a famous university sells is partly its scarcity: <bookmark mark='b'/> the "
+             "classmates, the alumni, the signal a degree sends to an employer. The economist Gordon Winston pointed out the "
+             "oddity: in higher education the customers are also an input. Students learn from one another, so the best "
+             "colleges compete for the best students, and pay for them with aid. <bookmark mark='c'/> Grow too fast and each "
+             "of these is worth less. <bookmark mark='d'/> So the queue gets longer, and the price of a place in it rises.",
              base=[tag], steps=list(g))
 
     def lesson(self):

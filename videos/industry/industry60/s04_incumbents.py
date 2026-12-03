@@ -32,11 +32,11 @@ class Incumbents(VoiceoverScene):
         src = source(f"Pew Research Center: advertising revenue and digital's share ({sh[y0]:.0f}% in {y0}, {sh[y1]:.0f}% in "
                      f"{y1}); this series' split", size=12)
         beat(self,
-             "<bookmark mark='a'/> Newspapers saw the internet coming and went online. Look at what it paid. In "
-             f"{y0} they sold about {p0:.1f} billion dollars of print advertising; by {y1}, {p1:.1f} billion. "
-             f"<bookmark mark='b'/> Their digital advertising, the replacement, was about {d0:.1f} billion in {y0} and "
-             f"{d1:.1f} billion in {y1}. Digital's share rose from {sh[y0]:.0f} to {sh[y1]:.0f} per cent of a total that kept "
-             "shrinking: the new dollars never came close to the old.",
+             "<bookmark mark='a'/> Newspapers saw the internet coming, and went online. Look at what it paid. Between "
+             f"{y0} and {y1} their print advertising fell from about {p0:.0f} billion dollars a year to about {p1:.0f}. "
+             "<bookmark mark='b'/> Their digital advertising, the replacement, hardly grew at all: about four and a half "
+             "billion at the start and at the end. Digital's share of the total rose, but only because the total shrank "
+             "around it. The new dollars never came close to replacing the old.",
              base=[rows.axis, hd, src], steps=[VGroup(rows[0], rows[1]), VGroup(rows[2], rows[3])])
 
     def dimes(self):
@@ -59,10 +59,10 @@ class Incumbents(VoiceoverScene):
                         (f"{100 * F['ops00'] / F['sales'][2000]:.0f}%", "of every sales dollar", LIVE)], y=0.6, size=36, span=12.4)
         src = source("Eastman Kodak, Form 10-K for 2001 (summary of operating data)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In 2000 Kodak sold {F['sales'][2000]:.1f} billion dollars of goods "
-             f"<bookmark mark='b'/> and earned {F['ops00']:.1f} billion from its operations, <bookmark mark='c'/> "
-             f"{100 * F['ops00'] / F['sales'][2000]:.0f} cents of every dollar. In this series' reading, a business that "
-             "good is very hard to abandon for one that is not yet a business at all.",
+             f"<bookmark mark='a'/> Or look at Kodak in 2000. It sold {F['sales'][2000]:.0f} billion dollars of goods, "
+             "<bookmark mark='b'/> and earned more than two billion from its operations: <bookmark mark='c'/> about "
+             f"{100 * F['ops00'] / F['sales'][2000]:.0f} cents of every dollar it took. Film was a business that good. It is "
+             "very hard to abandon for one that is not yet a business at all.",
              base=[src], steps=list(c))
 
     def dilemma(self):
@@ -111,7 +111,8 @@ class Incumbents(VoiceoverScene):
                 ("so the incumbent's own numbers argue for waiting", NEW),
                 ("its organization is built for the old product", PAPER),
                 ("the survivors moved, charged differently, or priced the decline", LIVE)],
-               "So: <bookmark mark='a'/> the new product usually earns less per customer than the old one. "
+               "Why incumbents fail, in four lines. <bookmark mark='a'/> The new product usually earns less per customer "
+               "than the old one. "
                "<bookmark mark='b'/> The incumbent's own numbers argue for waiting. <bookmark mark='c'/> Its organization is "
                "built for the old product. <bookmark mark='d'/> The survivors moved into something else, found a new way to "
                "charge, or priced the decline.")

@@ -28,8 +28,8 @@ class Called(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> First, Bogle's. The first index fund was itself a forecast: <bookmark mark='b'/> that a fund "
              "which did not try to beat the market, run at the lowest possible cost, would over time do better than most funds "
-             "that tried. <bookmark mark='c'/> The market's verdict in 1976 was {raised} million dollars raised against a target of "
-             "{target}, and, in the company's word, scepticism.".format(raised=f"{C['raised']:.1f}", target=f"{C['target']:.0f}"),
+             "that tried. <bookmark mark='c'/> The market's verdict in 1976 was eleven million dollars raised against a target "
+             "of a hundred and fifty, and, in the company's word, scepticism. Fifty years is long enough to score it.",
              base=[src], steps=[cert, claim, rec])
 
     def bogle_score(self):
@@ -111,8 +111,8 @@ class Called(VoiceoverScene):
              f"<bookmark mark='a'/> The final score: the index fund gained {fin['S&P']:.1f} per cent over the ten years, "
              f"<bookmark mark='b'/> the best of the funds of funds {fin['C']:.1f}, and the worst {fin['D']:.1f} before it was "
              "wound up. <bookmark mark='c'/> Scored: Buffett, by a wide margin. The charity, which had expected a million dollars, "
-             f"received {C['prize']:,}. In this series' reading, the hedge funds' managers may well have been skilful; the fees "
-             "were the larger force.",
+             f"received more than {C['prize'] / 1e6:.1f} million. The hedge funds' managers may well have been skilful; the "
+             "fees were the larger force, and they were charged every year, win or lose.",
              base=[rows.axis, hd, src], steps=[rows[:1], rows[1:], verdict])
 
     def ours(self):
@@ -127,12 +127,12 @@ class Called(VoiceoverScene):
         rule = tx("scored on T. Rowe Price's Form 10-K for 2027: net cash flows for the year below zero", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say the slow bleed of the Run it continues: T. Rowe Price will report net "
-             f"outflows for 2027, and we give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it has lost money, net, "
-             f"every year since 2022, and {-C['flows26']:.1f} billion dollars in the first nine months of 2026, and the tide "
-             "from active to index has not turned. Against: its target-date funds still take money in, it sells ETFs too, "
-             "and a few good years of performance can change flows fast. <bookmark mark='c'/> Its annual report for 2027 will "
-             "settle it.",
+             "Our own forecast, dated the twenty-ninth of November 2026. <bookmark mark='a'/> The slow bleed of the Run it goes "
+             "on: T. Rowe Price will report net outflows for 2027, more money leaving than arriving. Our odds: "
+             f"{100 * C['prob']:.0f} in a hundred. <bookmark mark='b'/> For: it has lost money, net, every year since 2022, and "
+             "the tide from active to index has not turned. Against: its target-date funds still take money in, it sells ETFs "
+             "too, and a few good years of performance can change flows fast. <bookmark mark='c'/> The firm's own annual "
+             "report, early in 2028, will show whether we were right.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):
@@ -144,10 +144,11 @@ class Called(VoiceoverScene):
         hd = tx("T. Rowe Price: net cash flows by year", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("T. Rowe Price Group, Forms 10-K for 2022 and 2025 and Form 10-Q to September 2026", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Here is the path: {-fl[2022]:.0f} billion dollars out in 2022, {-fl[2023]:.0f} in 2023, "
-             f"{-fl[2024]:.0f} in 2024, {-fl[2025]:.0f} in 2025, <bookmark mark='b'/> and {-C['flows26']:.1f} in the first nine "
-             f"months of this year. <bookmark mark='c'/> Meanwhile its assets stood at {C['aum26']:,.0f} billion in September, "
-             "more than at the end of 2025, because markets rose. The call is about customers, not markets.",
+             "<bookmark mark='a'/> The record so far: money out in every year since 2022, between about forty and eighty "
+             f"billion dollars a year, <bookmark mark='b'/> and {-C['flows26']:.1f} billion more in the first nine months of "
+             f"this year. <bookmark mark='c'/> Meanwhile its assets rose, to nearly {C['aum26'] / 1000:.1f} trillion dollars in "
+             "September, because markets rose. So read the call carefully: it is about customers, not markets, and a rising "
+             "market can hide a shrinking business for a long time.",
              base=[rows.axis, hd, src], steps=[rows[:4], rows[4:], q])
 
     def watch(self):

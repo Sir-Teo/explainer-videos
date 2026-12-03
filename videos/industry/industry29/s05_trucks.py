@@ -22,11 +22,13 @@ class Trucks(VoiceoverScene):
         xl = tx("trucks in the fleet", 15, GREY_B).next_to(cols, DOWN, buff=0.5)
         src = source("FMCSA Company Census File via data.transportation.gov, counted by this series on 27 November 2026", size=12)
         beat(self,
-             f"Here are the {T['total']:,.0f} trucking firms by size. <bookmark mark='a'/> {T['sizes'][0][1]:,.0f} report one "
-             f"truck, and {T['sizes'][1][1]:,.0f} two to five. <bookmark mark='b'/> About {T['sizes'][2][1] + T['sizes'][3][1]:,.0f} run "
-             f"between six and a hundred. <bookmark mark='c'/> Only {T['sizes'][4][1] + T['sizes'][5][1]:,.0f} run more "
-             "than a hundred. The scale is logarithmic: each step up is ten times the last. Nothing stops the next firm "
-             "starting tomorrow, and nothing stops the last one leaving.",
+             "Here are those half a million firms by size. <bookmark mark='a'/> Most are tiny: one truck, or two to five, "
+             "very often a driver who owns the cab and finds loads one at a time. <bookmark mark='b'/> Tens of thousands "
+             f"run between six and a hundred trucks. <bookmark mark='c'/> Only about {T['sizes'][4][1] + T['sizes'][5][1]:,.0f} "
+             "run more than a hundred. The scale is logarithmic, each step up ten times the last, so the columns on the "
+             "left tower over the right even more than they seem to. Nothing stops the next firm starting tomorrow: a "
+             "commercial driving licence, a tractor, insurance and a federal registration number are enough. And nothing "
+             "stops the last one leaving.",
              base=[lab, xl, src], steps=[VGroup(*cols[:2]), VGroup(*cols[2:4]), VGroup(*cols[4:])])
 
     def truck(self):
@@ -38,11 +40,12 @@ class Trucks(VoiceoverScene):
         src = source("Knight-Swift Transportation, Form 10-K for 2025: Truckload segment", size=12)
         beat(self,
              "Inside one of the big ones. <bookmark mark='a'/> Each of Knight-Swift's "
-             f"{K['tractors']:,.0f} truckload tractors brought in about {K['revpt']:,.0f} dollars in 2025, before fuel "
-             f"surcharges. <bookmark mark='b'/> Each drove about {K['miles']:,.0f} miles, <bookmark mark='c'/> "
-             f"{K['empty']:.1f} per cent of them empty. <bookmark mark='d'/> And the segment spent {K['op']:.0f} cents of "
-             "every dollar it earned. Even with the scale to keep its empty miles down, the large carrier competes with "
-             "the one-truck firm on price, load by load.",
+             f"{K['tractors']:,.0f} truckload tractors brought in about two hundred thousand dollars in 2025, before fuel "
+             f"surcharges. <bookmark mark='b'/> Each drove about {K['miles']:,.0f} miles, more than three times round the "
+             "earth, <bookmark mark='c'/> about one mile in seven of them empty. <bookmark mark='d'/> And the segment "
+             f"spent {K['op']:.0f} cents of every dollar it earned. Even with the scale to keep its empty miles down, the "
+             "large carrier competes with the one-truck firm on price, load by load, because a shipper can hand any load "
+             "to anyone with a trailer.",
              base=[s, src], steps=[c[0], c[1], c[2], c[3]])
 
     def margins(self):
@@ -56,11 +59,11 @@ class Trucks(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         k, h = M["Knight-Swift"], M["Heartland"]
         beat(self,
-             "Now the profits of the large truckload carriers. <bookmark mark='a'/> In 2021 and 2022, when trucks were "
-             f"scarce and rates high, Knight-Swift kept about {k[2021]:.0f} cents of operating profit "
-             f"on each dollar and Heartland {h[2022]:.0f}. <bookmark mark='b'/> By 2025, Knight-Swift kept "
-             f"{k[2025]:.0f} cents, and Heartland lost {abs(h[2025]):.0f}. Knight-Swift calls it 'a prolonged downcycle', "
-             "beginning in 2023, as shoppers turned from goods back to services.",
+             "Now the profits of the large truckload carriers. <bookmark mark='a'/> In the boom after the pandemic, when "
+             "trucks were scarce and rates high, these carriers kept roughly ten to twenty cents of operating profit on "
+             "each dollar. <bookmark mark='b'/> Three years later most kept a few cents, and Heartland lost "
+             f"{abs(h[2025]):.0f}. Knight-Swift calls it 'a prolonged downcycle'. It began in 2023, as shoppers turned "
+             "from buying goods back to spending on services, and the goods they no longer bought no longer needed trucks.",
              base=[ch.frame, zero, src], steps=[VGroup(*[VGroup(ch.lines[n], ch.labels[n]) for n in ("Knight-Swift", "Heartland")]),
                                                 VGroup(*[VGroup(ch.lines[n], ch.labels[n]) for n in ("Schneider", "Werner")])])
 
@@ -79,12 +82,13 @@ class Trucks(VoiceoverScene):
         m4 = marker(ch.ax, lm, T["ppi_tl"][lm], f"Oct 2026: {T['ppi_tl'][lm]:.0f}", BAD, side=LEFT)
         src = source("BLS, PPI for general freight trucking, long-distance truckload, via FRED", size=12)
         beat(self,
-             "The same story in prices. <bookmark mark='a'/> The government's index of long-distance truckload prices "
-             f"stood at {a[2019]:.0f} in 2019. <bookmark mark='b'/> In {pk} it averaged {a[pk]:.0f}, "
-             f"{100 * (a[pk] / a[2019] - 1):.0f} per cent higher. <bookmark mark='c'/> By 2025 it had fallen back to "
-             f"{a[2025]:.0f}. <bookmark mark='d'/> In 2026, with diesel dearer after the Gulf war, it jumped again, to "
-             f"{T['ppi_tl'][lm]:.0f} in October. Carriers pass most of a rise in fuel on to shippers through surcharges, as "
-             "Knight-Swift says it does.",
+             "The same story in prices, from the government's index of what long-distance truckload carriers charge. "
+             f"<bookmark mark='a'/> Fairly flat before the pandemic. <bookmark mark='b'/> Then, by {pk}, about "
+             f"{100 * (a[pk] / a[2019] - 1):.0f} per cent higher. <bookmark mark='c'/> Then most of the way back down, as "
+             "the trucks bought in the boom chased too little freight. <bookmark mark='d'/> In 2026 it jumped once more, "
+             "for a different reason: diesel, dearer after the war in the Gulf. That rise is not a boom. Carriers pass most "
+             "of a rise in fuel straight on to shippers through surcharges, as Knight-Swift says it does, so the price "
+             "climbs while the margin does not.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["truckload prices"], m1), m2, m3, m4])
 
     def cycle(self):
@@ -105,7 +109,8 @@ class Trucks(VoiceoverScene):
         m2 = marker(ch.ax, tr, r[tr], f"month {tr}: ${r[tr]:.2f}", TRUCK, side=DOWN)
         tag = estimate_tag(f"the Works: demand 15% above trend for 20 months; new trucks arrive {C['entry']} months after the money; they leave slowly", size=12)
         beat(self,
-             "Why does it swing so hard? The Works has a market of trucks to show it. <bookmark mark='a'/> Demand jumps for "
+             "Why does it swing so hard? The Works has a model market of trucks to show it. Watch the spot rate, the price "
+             "of a load booked today rather than under a contract for the year. <bookmark mark='a'/> Demand jumps for "
              "twenty months, and with too few trucks the spot rate leaps, "
              f"<bookmark mark='b'/> to {r[pk]:.2f} dollars a mile. <bookmark mark='c'/> High rates pull in new trucks, which "
              f"take about {C['entry']} months to arrive, and by then the boom is ending. <bookmark mark='d'/> Now there are "

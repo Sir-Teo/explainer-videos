@@ -39,9 +39,9 @@ class Outlive(VoiceoverScene):
         src = source("SEC company facts (Peabody's Forms 10-K): revenue and asset retirement obligations", size=12)
         beat(self,
              f"<bookmark mark='a'/> Over the years the revenue has gone up and down. "
-             f"<bookmark mark='b'/> The clean-up bill has not: {C['btu_aro'][ys[0]] * 1000:.0f} million dollars in {ys[0]}, "
-             f"{C['btu_aro'][ys[-1]] * 1000:.0f} million in {ys[-1]}. A mine is dug once and restored once, whatever coal "
-             "sells for in between.",
+             "<bookmark mark='b'/> The clean-up bill, which accountants call an asset retirement obligation, has not. It "
+             "rose to about three-quarters of a billion dollars by 2014 and has stayed there since, while the revenue that "
+             "must pay it halved. A mine is dug once and restored once, whatever coal sells for in between.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["revenue"], ch.labels["revenue"]),
                                           VGroup(ch.lines["clean-up owed"], ch.labels["clean-up owed"])])
 
@@ -80,10 +80,10 @@ class Outlive(VoiceoverScene):
         hd = tx("Run it's business, harvested: its value today", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works (decline.harvest), with the liability varied", size=12)
         beat(self,
-             "<bookmark mark='a'/> Back to Run it. With nothing owed at closure, the harvested business is worth "
-             f"{L[0.0]:.2f} billion dollars. <bookmark mark='b'/> With the half-billion we assumed, {L[0.5]:.2f}; with one and "
-             f"a half billion, {L[1.5]:.2f}. Twenty years away, a large bill looks small today. That is exactly why such "
-             "debts are easy to leave to whoever owns the business last, and why they so often end with the state.",
+             f"<bookmark mark='a'/> Back to {FIRM}, harvested. With nothing owed at closure, it is worth about "
+             f"{L[0.0]:.2f} billion dollars today. <bookmark mark='b'/> Triple the bill to one and a half billion and it is "
+             f"still worth {L[1.5]:.2f}. A bill twenty years away looks small today. That is exactly why such debts are easy "
+             "to leave to whoever owns the business last, and why they so often end with the state.",
              base=[rows.axis, hd, tag], steps=[VGroup(rows[0]), VGroup(*rows[1:])])
 
     def people(self):
@@ -96,7 +96,7 @@ class Outlive(VoiceoverScene):
         lines_beat(self,
                    f"<bookmark mark='a'/> And the people. American coal mining employed about {C['jobs'][min(C['jobs'])]:.0f} "
                    f"thousand people in {min(C['jobs'])} and {C['jobs_last'][1]:.0f} thousand in {C['jobs_last'][0][:4]}. "
-                   "<bookmark mark='b'/> In this series' reading, a mine or a mill is often the largest employer in its town, "
+                   "<bookmark mark='b'/> A mine or a mill is often the largest employer in its town, "
                    "<bookmark mark='c'/> and when it closes the shops, the tax base and the schools feel it. "
                    "<bookmark mark='d'/> The workers' skills fit the old industry best, which is why its decline falls on them "
                    "harder than on its shareholders, who can sell in a day.",
@@ -108,6 +108,7 @@ class Outlive(VoiceoverScene):
                 ("a liability can be moved, but rarely made to disappear", COAL),
                 ("debts due at closure keep dying businesses open too long", CASH),
                 ("workers and towns carry more of a decline than shareholders", OLD)],
-               "So: <bookmark mark='a'/> pensions and clean-up do not shrink with the sales. <bookmark mark='b'/> A liability "
+               "What outlives the business, in short. <bookmark mark='a'/> Pensions and clean-up do not shrink with the "
+               "sales. <bookmark mark='b'/> A liability "
                "can be moved, but rarely made to disappear. <bookmark mark='c'/> Debts due at closure keep dying businesses "
                "open too long. <bookmark mark='d'/> And workers and towns carry more of a decline than shareholders do.")

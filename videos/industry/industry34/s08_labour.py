@@ -25,10 +25,10 @@ class Labour(VoiceoverScene):
         src = source("BLS, average hourly earnings of all employees in leisure and hospitality; Department of Labor, federal minimum wage; via FRED", size=12)
         beat(self,
              "<bookmark mark='a'/> The federal minimum wage has been 7.25 dollars an hour since 2009. <bookmark mark='b'/> But "
-             f"the average hourly pay of workers in hotels, restaurants and leisure rose from {a0:.2f} dollars in 2006 to "
-             f"{A[k19]:.2f} at the end of 2019 and {a1:.2f} in 2026: up {100 * (a1 / A[k19] - 1):.0f} per cent in under seven "
-             "years. In this series' reading, restaurants compete for the same workers as warehouses and shops, and the "
-             "federal floor stopped mattering long ago.",
+             "the average hourly pay of workers in hotels, restaurants and leisure has more than doubled in twenty years, to "
+             f"about {a1:.0f} dollars, and rose by {100 * (a1 / A[k19] - 1):.0f} per cent in the years after 2019 alone. "
+             "Restaurants compete for the same workers as warehouses and shops, and the federal floor now sits far below what "
+             "the industry pays on average.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["federal minimum wage"], ch.labels["federal minimum wage"]),
                                          VGroup(ch.lines["average hourly pay, leisure and hospitality"], ch.labels["average hourly pay, leisure and hospitality"])])
 
@@ -44,8 +44,8 @@ class Labour(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> At McDonald's own restaurants, crew and managers cost "
              f"{100 * Un[MC]['labour']:.0f} cents of each dollar of sales. "
-             f"<bookmark mark='b'/> At Chipotle, {100 * Un['Chipotle']['labour']:.0f}. <bookmark mark='c'/> At Darden's sit-down "
-             f"restaurants, with waiters and cooks, {100 * Un['Darden']['labour']:.0f}: the largest single cost. A restaurant "
+             "<bookmark mark='b'/> At Chipotle, about a quarter. <bookmark mark='c'/> At Darden's sit-down restaurants, with "
+             "waiters and cooks, nearly a third: the largest single cost. A restaurant "
              "can buy cheaper ingredients only so far; the hours on the rota are where the margin is won or lost.",
              base=[rows.axis, hd, crew, src], steps=[rows[0], rows[1], rows[2]])
 
@@ -70,9 +70,8 @@ class Labour(VoiceoverScene):
              f"profit falls from {prof[0]:.0f} thousand dollars to {w20:.0f} thousand. <bookmark mark='b'/> If the owner can "
              f"raise prices enough to cover the extra wages, about {base.labour * 20:.0f} per cent, and customers keep coming, profit "
              f"falls only to {pr[near(pr, 20)]:.0f} thousand, because the franchisor's fees and the apps take their share of the "
-             "higher prices too. In this "
-             "series' reading, the restaurant prices of the intermission suggest that much of the wage rise was passed on to "
-             "diners, and the question for every chain is how much more customers will bear.",
+             "higher prices too. The restaurant prices of the intermission suggest that much of the wage rise was passed on "
+             "to diners, and the question for every chain is how much more customers will bear.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["prices unchanged"], ch.labels["prices unchanged"]),
                                          VGroup(ch.lines["prices raised to cover the wage rise"], ch.labels["prices raised to cover the wage rise"])])
 

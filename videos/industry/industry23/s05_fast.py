@@ -26,11 +26,13 @@ class Fast(VoiceoverScene):
         z = F["concepts"]["zara"] / 1e3
         beat(self,
              f"Inditex runs {get('itx.formats')} chains of shops, and one of them is most of the business. <bookmark mark='a'/> Zara, with "
-             f"Zara Home and the cheaper Lefties, sold {z:.1f} billion euros of the group's {R['hook']['sales']:.1f} "
-             f"billion: {100 * z / R['hook']['sales']:.0f} per cent. <bookmark mark='b'/> The others, Bershka, Stradivarius, "
-             "Pull and Bear, Massimo Dutti and the lingerie chain Oysho, are each one to three billion. The group is "
-             f"Spanish, and two thirds of what it sells is sold in Europe: {get('itx.spain')} per cent in Spain and "
-             f"{get('itx.europe')} per cent in the rest of Europe, close to where it can make clothes quickly.",
+             f"Zara Home and the cheaper Lefties, made {100 * z / R['hook']['sales']:.0f} per cent of the group's sales. "
+             "<bookmark mark='b'/> The others, Bershka, Stradivarius, "
+             "Pull and Bear, Massimo Dutti and the lingerie chain Oysho, are each a fraction of Zara's size, aimed at "
+             "different ages and purses, all run on the same system. The group is "
+             "Spanish, and about two thirds of what it sells is sold in Europe, in Spain and the rest of the continent, "
+             "close to the nearby factories where it can make clothes quickly. A shirt made a truck's drive away can be in "
+             "the shops while the trend it follows is still a trend.",
              base=[rows.axis, lab, src], steps=[rows[:1], rows[1:]])
 
     def model(self):
@@ -66,9 +68,9 @@ class Fast(VoiceoverScene):
         src = source("Inditex, FY2025 results: operating working capital at 31 January 2026", size=12)
         beat(self,
              "Speed also changes where the money sits. <bookmark mark='a'/> At the end of January 2026 Inditex had "
-             f"{F['inventory']:.1f} billion euros of clothes in its shops and warehouses, and was owed about "
-             f"{F['receivables']:.1f} billion. <bookmark mark='b'/> But it owed its suppliers and others "
-             f"{F['payables']:.1f} billion. <bookmark mark='c'/> The difference, {-F['owc']:.1f} billion euros, is money "
+             "clothes in its shops and warehouses, and money owed to it, worth a few billion euros. "
+             "<bookmark mark='b'/> But it owed its suppliers and others far more than that. <bookmark mark='c'/> The "
+             f"difference, {-F['owc']:.1f} billion euros, is what accountants call negative working capital: money "
              "the business does not have to find: customers pay at the till, and the bills to suppliers fall due later. "
              "A company whose stock turns in about seventy days, and which pays later than that, is in effect lent its "
              "working money by the people it buys from.",
@@ -85,10 +87,10 @@ class Fast(VoiceoverScene):
         beat(self,
              "And it pays. <bookmark mark='a'/> In the year to January 2026 Inditex kept "
              f"{R['hook']['gm']} per cent of its sales after the cost of the clothes, <bookmark mark='b'/> "
-             f"{F['ebit_margin']} per cent after running its shops, paying its staff and moving the clothes, "
-             f"<bookmark mark='c'/> and made {F['net']:.1f} billion euros of net income. <bookmark mark='d'/> It did that "
-             f"from {R['hook']['stores']:,} shops and online, and expected its selling space to grow by about "
-             f"{F['space']} per cent in 2026: still opening, in a trade it calls highly fragmented.",
+             f"about a fifth after running its shops, paying its staff and moving the clothes, "
+             f"<bookmark mark='c'/> and made {F['net']:.1f} billion euros of net income, the profit left after "
+             "interest and tax. <bookmark mark='d'/> And it is still opening shops, in a trade it calls highly "
+             "fragmented: even the largest clothes seller in the world sells only a small slice of the world's clothes.",
              base=[src], steps=[c[0], c[1], c[2], stores])
 
     def half(self):
@@ -100,9 +102,9 @@ class Fast(VoiceoverScene):
         note = tx(f"sales +{100 * (s1 / s0 - 1):.1f}%; gross margin +{100 * (g1 - g0):.0f} basis points", 20, GOOD, bold=True).move_to([0, -1.6, 0])
         src = source("Inditex, interim 1H2026 results (1 February to 31 July 2026)", size=12)
         beat(self,
-             "The latest half-year. <bookmark mark='a'/> From February to July 2025 Inditex sold "
-             f"{s0:.1f} billion euros at a gross margin of {g0} per cent. <bookmark mark='b'/> In the same months of 2026, "
-             f"{s1:.1f} billion, at {g1} per cent. <bookmark mark='c'/> Sales up {100 * (s1 / s0 - 1):.1f} per cent, "
-             f"{get('itx.h1.cc')} per cent at constant exchange rates, "
-             "and the margin a little higher. Chapter eleven makes a forecast out of that margin.",
+             "How is it doing now? <bookmark mark='a'/> In the first half of its 2025 year, February to July, Inditex "
+             f"kept {g0} per cent of its sales as gross margin. <bookmark mark='b'/> In the same months of 2026 it kept "
+             f"{g1}. <bookmark mark='c'/> Sales grew by almost a twelfth, more once the stronger euro is taken out, and the "
+             "margin edged up. For a business that lives by guessing less, a margin creeping up in the half that holds the "
+             "summer sale is the sign that the guessing is going well. Chapter eleven makes a forecast out of it.",
              base=[src], steps=[rows[0], rows[1], note])

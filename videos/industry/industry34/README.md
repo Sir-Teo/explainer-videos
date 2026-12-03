@@ -4,14 +4,16 @@ Part 34 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the fourth of Act VI, *Selling*. It asks: who actually owns a fast-food restaurant, and
 who is making the money? It answers with the Forms 10-K for 2025 of McDonald's, Chipotle, Wingstop, Domino's, Yum! Brands
 and DoorDash and for fiscal 2026 of Darden; McDonald's 10-Q for the third quarter of 2026; Arcos Dorados's annual report on Form 20-F for 2025; DoorDash's 2020
-prospectus; the SEC company facts of twenty-eight restaurant companies and DoorDash; the Census Bureau's retail sales at
+prospectus; the SEC company facts of twenty-eight restaurant companies, Luckin Coffee and DoorDash; the 2025 and fiscal 2026
+results of Meituan, Zensho, Sodexo, Westlife Foodworld and Swiggy; the Census Bureau's retail sales at
 restaurants and grocery stores, the BLS's food prices, restaurant jobs and leisure wages, and the federal minimum wage;
 and the Works' restaurant and franchisor. The answer: usually a local owner, who paid for the kitchen, hires the crew and
 keeps a few cents of each dollar; the brand collects about thirteen cents of every franchised dollar, most of it as rent,
 and keeps most of that, on restaurants it did not build; the owner carries the risk of wages, bad years and the apps; and
 the brand's fee is limited by its need for the next owner. McDonald's is a landlord with a menu.
 
-It opens on McDonald's 45,356 restaurants at the end of 2025, 95% run by franchisees; on franchisees' $129.7bn of sales
+It opens on a McDonald's at a highway exit at six in the morning, whose sign belongs to one company and whose fryers and
+payroll usually belong to another; on McDonald's 45,356 restaurants at the end of 2025, 95% run by franchisees; on franchisees' $129.7bn of sales
 against McDonald's own $26.9bn of revenue; on its $10.4bn of rent, $6.0bn of royalties and $9.7bn of company-restaurant
 sales, and an operating income of $12.4bn, 46 cents a dollar; and on revenue that was larger in 2013 than in 2025 while its
 operating income rose, as it handed restaurants to franchisees. From there it covers:
@@ -19,9 +21,11 @@ operating income rose, as it handed restaurants to franchisees. From there it co
 - Run it: a franchise for a year. In the Works, a restaurant sells $3.99m a year (McDonald's American franchisees' sales
   over their restaurants) on $1.5m of the owner's money. 31 cents of each dollar buy food and paper, 30 pay crew and
   managers, 12.7 go to the franchisor, 4 to the advertising fund, 10 to other costs and 3 to delivery apps, leaving 9.3
-  cents, $371k, a payback of about four years. Sales 10% lower leave $262k; wages a fifth higher $132k (payback 11 years);
-  twice the delivery orders $252k; a 15% take $279k. As franchisor of a thousand restaurants choosing its fee, with this
-  series' assumptions about franchisees' patience, the ten-year profit peaks near 12.5%;
+  cents, $371k, a payback of about four years. The viewer is asked to choose which of four dangers would hurt most before
+  seeing them: sales 10% lower leave $262k; wages a fifth higher $132k (payback 11 years); twice the delivery orders $252k;
+  a 15% take $279k. Then, as franchisor of a thousand restaurants, the viewer picks a fee of 8%, 12% or 16% before the chart:
+  with the Works' assumptions about franchisees' patience, the ten-year profit peaks near 12.5%, and 8% and 16% both end
+  about a quarter lower;
 - one restaurant's dollar: McDonald's company restaurants keep 14.7 cents after food (31.0), labour (30.0) and occupancy
   and other costs (24.3), Chipotle 25.4, Darden 21.7 before marketing and its head office; prime cost from 55 to 62
   cents; Darden's sit-down restaurants against a Chipotle's $3.1m and a Wingstop's $2.0m;
@@ -46,12 +50,18 @@ operating income rose, as it handed restaurants to franchisees. From there it co
   losses from 2018 ($667m in 2019, $1.4bn in 2022) to profits of $123m (2024) and $935m (2025); the Works' $120k of
   commissions;
 - the world's franchisees: Yum's 63,000 restaurants, 97% franchised; Domino's 22,100; Arcos Dorados's 2,520 in Latin
-  America; Yum China's $11.8bn of revenue and its 3% licence fee; who keeps more, the brand or its biggest franchisees;
-- the landscape, November 2026: twenty-eight companies by revenue and five-year median net margin; profit in dollars; the
-  map of the business;
+  America; Yum China's $11.8bn of revenue and its 3% licence fee; India's McDonald's through Westlife Foodworld (478
+  restaurants selling about $0.68m a year each, payroll 10.7 cents of each dollar against 30 at McDonald's own restaurants,
+  a 4.8% royalty); who keeps more, the brand or its biggest franchisees;
+- the landscape, November 2026: twenty-nine companies (Luckin Coffee among them) by revenue and five-year median net
+  margin; profit in dollars; beyond America, the leaders' latest year in dollars: Yum China, Luckin and Meituan (China;
+  Meituan swung from a profit of 35.8 billion yuan in 2024 to a loss of 23.4 billion in 2025), Zensho (Japan), Sodexo
+  (France), Westlife and Swiggy (India) and Arcos Dorados (Latin America); the map of the business, with every region's
+  names. Korea is covered by Japan's company alone: no Korean restaurant group is measured;
 - *Called it?*: DoorDash's 2020 prospectus and its warning of losses against its later profits; and this series' call
   that McDonald's falls short of 50,000 restaurants at the end of 2027 (25% that it makes it); what to watch;
-- a landlord with a menu: the answer, and Part 35, travel and hotels.
+- a landlord with a menu: the answer, and Part 35's question: in October 1993 a hotel company split into a half that kept
+  the buildings and a half that kept the name; which would you rather have owned?
 
 ## Build it
 
@@ -72,7 +82,7 @@ grocery stores).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | Whose burger? | McDonald's restaurants; franchisees' sales against its revenue; rent, royalties and margin; 2013 against 2025; the title |
-| 1 | Run it: a franchise for a year | The restaurant; its dollar; payback; the dangers; sales as the lever; the franchisor's fee; the lesson |
+| 1 | Run it: a franchise for a year | The restaurant; its dollar; payback; choose the worst danger, then see them; sales as the lever; choose the fee, then see it; the lesson |
 | 2 | One restaurant's dollar | Three chains' restaurant costs; prime cost; sit-down restaurants; sales per restaurant |
 | 3 | The contract and the land | The conventional franchise; rent and royalties; the property; initial fees; other systems |
 | 4 | Why franchise | Franchised against company margins; franchisors against operators; asset turns; Chipotle; the reasons |
@@ -80,8 +90,8 @@ grocery stores).
 | — | Intermission | Restaurant sales; restaurants against grocers; prices; jobs |
 | 6 | A third of every dollar | Wages and the minimum; labour shares; the rota; a wage rise with and without higher prices |
 | 7 | The app in the middle | DoorDash's orders; one order; losses to profit; the restaurant's side |
-| 8 | The world's franchisees | The systems abroad; master franchisees; brand against franchisee; the map |
-| 9 | The landscape, November 2026 | Revenue against margin; profit in dollars; the map |
+| 8 | The world's franchisees | The systems abroad; master franchisees; India's McDonald's; brand against franchisee; the map |
+| 9 | The landscape, November 2026 | Revenue against margin; profit in dollars; beyond America; the map |
 | 10 | Called it? | DoorDash's prospectus; this series' call; what to watch |
 | — | A landlord with a menu | The answer; Part 35, travel and hotels |
 
@@ -97,7 +107,12 @@ with a thousand restaurants; each year four hundred would-be franchisees conside
 payback is within their own patience, lognormal around five years with a log spread of 0.35; the franchisor keeps its fees
 less the cost of the property it leases (McDonald's franchised margin against its rent and royalties, 16%) and $60m a year of
 overhead. With prices raised to cover a wage rise, revenue rises by the extra labour cost and the fees, advertising and apps
-take their shares of it. Margins in the landscape are medians of the last five fiscal years.
+take their shares of it. Margins in the landscape's chart are medians of the last five fiscal years; the table beyond
+America gives each company's latest fiscal year, converted to dollars at the Federal Reserve's H.10 average rate for that
+year (for fiscal years that are not calendar years, the average of the monthly rates over the fiscal year).
+
+`manifest.py` marks the dated chapters (the landscape and *Called it?*), re-rendered at a yearly refresh; the rest are
+durable.
 
 ## Problems and solutions
 
@@ -172,6 +187,10 @@ Every figure is in the Register (`explainer/industry/data/rows_p34.py`) or the F
   Domino's, Chipotle, Starbucks, Darden, Wingstop, Papa John's, Wendy's, Jack in the Box, Shake Shack, Sweetgreen, Cava,
   Texas Roadhouse, Brinker, Dine Brands, Arcos Dorados, Yum China, Dutch Bros, the Cheesecake Factory, Bloomin' Brands,
   Cracker Barrel, Portillo's, El Pollo Loco, First Watch, Krispy Kreme and DoorDash.
+- Outside America: Luckin Coffee's Form 20-F (SEC company facts); Meituan's announcement of its 2025 results (HKEX, 26
+  March 2026); Zensho Holdings' financial highlights and corporate outline; Sodexo's fiscal 2026 results (23 October 2026);
+  Westlife Foodworld's Q4 FY26 earnings presentation and press release (7 May 2026); Swiggy's Q4 FY2026 shareholders'
+  letter; and the Federal Reserve's H.10 exchange rates via FRED.
 - McDonald's Form 10-Q for the third quarter of 2026, for the restaurants it expects to add in 2026 (its 10-K for 2025
   gives the target of 50,000 by the end of 2027 and the loyalty goals).
 - FRED: the Census Bureau's retail sales of food services and drinking places and of grocery stores; the BLS's consumer

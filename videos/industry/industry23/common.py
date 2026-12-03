@@ -26,7 +26,7 @@ R = results()
 FAST, LUX, SPORT, OFF, DEPT, BRANDC, PRICE, GOOD, BAD, CLEAR = ("#7EC8F5", "#F2A65A", "#7BD88F", "#B58CFF", "#9AA3B2",
                                                                 "#F2A7B5", "#F6C453", "#7BD88F", "#E8554E", "#C9D3E0")
 FAR, NEAR, CHASE = ("#9AA3B2", "#7EC8F5", "#F6C453")
-GROUP_COL = {"sport": SPORT, "brand": BRANDC, "luxury": LUX, "store": FAST, "off": OFF, "dept": DEPT}
+GROUP_COL = {"sport": SPORT, "brand": BRANDC, "luxury": LUX, "store": FAST, "off": OFF, "dept": DEPT, "maker": BAD}
 LEATHER = "#C8752E"
 
 

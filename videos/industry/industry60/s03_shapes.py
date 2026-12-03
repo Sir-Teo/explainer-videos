@@ -27,11 +27,11 @@ class Shapes(VoiceoverScene):
         src = source("Federal Reserve G.17 (tobacco output); Pew (newspaper advertising); Census Bureau (department store "
                      "sales); EIA (coal); money deflated by the CPI", size=12)
         beat(self,
-             "<bookmark mark='a'/> Four declines, each drawn against its own peak. American cigarette output, which peaked "
-             f"in {S['cigarettes']['peak']}. <bookmark mark='b'/> Newspaper advertising, in today's dollars, which peaked in "
-             f"{S['newspaper advertising']['peak']}. <bookmark mark='c'/> Department store sales, peaking in "
-             f"{S['department stores']['peak']}. <bookmark mark='d'/> And the coal America mines, which peaked in "
-             f"{S['coal']['peak']}. The same end, four different shapes.",
+             "<bookmark mark='a'/> Four declines on one chart, each drawn against its own best year, so that industries of "
+             "very different sizes can be compared. America's output of cigarettes and other tobacco, which peaked in the 1970s. "
+             "<bookmark mark='b'/> Newspaper advertising, measured in today's dollars. <bookmark mark='c'/> Department store "
+             "sales. <bookmark mark='d'/> And the coal America mines. The same end, four different shapes, and the shape "
+             "decides how much time a business has, and what it can do with it.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[k], ch.labels[k]) for k in cols])
 
     def erosion(self):
@@ -43,11 +43,10 @@ class Shapes(VoiceoverScene):
                        y=0.6, size=36, span=12.4)
         src = source("Federal Reserve, industrial production: tobacco manufacturing (FRED IPG3122S); this series' arithmetic", size=12)
         beat(self,
-             "<bookmark mark='a'/> The first shape is slow erosion. American cigarette output has been falling for half a "
-             f"century; it peaked in {S['peak']}. <bookmark mark='b'/> It is "
-             f"{S['fall']:.0f} per cent lower now. <bookmark mark='c'/> A few per cent a year, predictable, with customers "
-             "who find it hard to stop: in this series' reading, the kind of decline a business can plan around, and raise its "
-             "prices through.",
+             "<bookmark mark='a'/> The first shape is slow erosion. America's tobacco output has been falling for half a "
+             f"century, since {S['peak']}. <bookmark mark='b'/> It is about two-thirds lower now. <bookmark mark='c'/> But it "
+             "took decades, not years, and its customers find it hard to stop. A decline like that can be planned around: "
+             "prices raised year after year, as Altria did, and capacity cut as the volumes fall.",
              base=[src], steps=list(c))
 
     def cliff(self):
@@ -60,10 +59,10 @@ class Shapes(VoiceoverScene):
         src = source("Eastman Kodak, Forms 10-K for 2005 and 2011; Pew Research Center", size=12)
         beat(self,
              "<bookmark mark='a'/> The second shape is a cliff: a substitute that is simply better arrives, and the old "
-             f"product goes in a few years. Kodak sold {F['sales'][2005]:.1f} billion dollars of goods in 2005. "
-             f"<bookmark mark='b'/> In 2011, {F['sales'][2011]:.1f} billion. <bookmark mark='c'/> Newspaper "
-             f"advertising fell {100 * (1 - N['ads'][2010] / N['ads'][2005]):.0f} per cent in the five years after 2005. "
-             "Nothing a manager does in a cliff changes its slope; only what is left at the bottom.",
+             f"product goes within a few years. Kodak sold {F['sales'][2005]:.0f} billion dollars of goods in 2005. "
+             "<bookmark mark='b'/> Six years later, less than half as much. <bookmark mark='c'/> Newspaper advertising lost "
+             "almost half its money in the five years after 2005. In a cliff nothing a manager does changes the slope; what "
+             "a manager can change is what is left at the bottom, and who owns it.",
              base=[src], steps=list(c))
 
     def squeeze(self):
@@ -77,11 +76,11 @@ class Shapes(VoiceoverScene):
         hd = tx("American retail sales a year, $bn of 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Census Bureau, monthly retail trade (FRED RSDSELD, RSNSR), deflated by the CPI; this series' sums", size=12)
         beat(self,
-             "<bookmark mark='a'/> The third is a squeeze from the sides. Department stores sold about "
-             f"{St['dept'][y0]:.0f} billion dollars of goods in {y0}, in today's money, and about {St['dept'][y1]:.0f} billion "
-             f"in {y1}. <bookmark mark='b'/> Over the same years sellers without shops, online and by catalogue, went from "
-             f"{St['nonstore'][y0]:.0f} to {St['nonstore'][y1]:.0f} billion. In this series' reading, discounters took the "
-             "price-minded below and specialists and websites the rest: the middle had nowhere to go.",
+             "<bookmark mark='a'/> The third is a squeeze from the sides. In today's money, department stores sold about "
+             f"{St['dept'][y0]:.0f} billion dollars of goods in {y0}, and less than a third as much a quarter of a century "
+             "later. <bookmark mark='b'/> Over the same years sellers without shops, online and by catalogue, grew about "
+             "fivefold. Shoppers who wanted the lowest price had discounters; those who wanted choice had specialist shops "
+             "and, more and more, websites. The store in the middle had less to offer either.",
              base=[rows.axis, hd, src], steps=[VGroup(rows[0], rows[1]), VGroup(rows[2], rows[3])])
 
     def policy(self):
@@ -105,9 +104,9 @@ class Shapes(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> And a fifth shape, rarer: the revival. Vinyl records were overtaken long ago by other ways "
              f"of selling music. <bookmark mark='b'/> In 2025 Americans' vinyl records sold {get('riaa60.vinyl'):.2f} billion "
-             "dollars' worth at wholesale, the nineteenth year of growth in a row. In this series' reading they sell as a "
-             "thing to own rather than the way to hear music: a product can outlive its function as a luxury, a hobby or a "
-             "ritual.",
+             "dollars' worth at wholesale, the nineteenth year of growth in a row. Streaming is cheaper and easier, so a "
+             "record is bought for something else: an object to own, a hobby, a ritual. A product can outlive its function "
+             "by becoming one of those.",
              base=[src], steps=[v, c])
 
     def lesson_(self):
@@ -116,7 +115,7 @@ class Shapes(VoiceoverScene):
                 ("a cliff: a better substitute, a few years (film, newspaper advertising)", DEAD),
                 ("a squeeze: rivals below and beside take the middle (department stores)", CORE),
                 ("policy: the state sets the date (Britain's coal power)", COAL)],
-               "So: <bookmark mark='a'/> decline comes as slow erosion, which a business can plan around, "
+               "Four shapes, then. <bookmark mark='a'/> Decline comes as slow erosion, which a business can plan around, "
                "<bookmark mark='b'/> as a cliff, when something better arrives, <bookmark mark='c'/> as a squeeze from cheaper "
                "and more specialized rivals, <bookmark mark='d'/> or by policy. And now and then a dead product comes back as "
                "something else.")

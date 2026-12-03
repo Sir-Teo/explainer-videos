@@ -15,8 +15,8 @@ ORDER = [("foundry", "a"), ("fabless", "b"), ("memory", "c"), ("integrated", "d"
 
 class Landscape(VoiceoverScene):
     def construct(self):
-        card(self, 12, "The landscape, November 2026", "Who designs, who makes, who sells the tools?",
-             "Chapter twelve. The landscape, November 2026.", lit=("sold", "moat", "change"))
+        card(self, 16, "The landscape, November 2026", "Who designs, who makes, who sells the tools?",
+             "Chapter sixteen. The landscape, November 2026.", lit=("sold", "moat", "change"))
         self.bubbles()
         self.watch()
 

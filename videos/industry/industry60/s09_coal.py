@@ -28,9 +28,9 @@ class Coal(VoiceoverScene):
         src = source("EIA, Monthly Energy Review, Table 6.1 (coal production and consumption)", size=12)
         beat(self,
              f"<bookmark mark='a'/> America mined more coal almost every year from the 1960s to {pk}, when it dug "
-             f"{C['production'][pk]:,.0f} million short tons. "
-             f"<bookmark mark='b'/> In 2025 it mined {C['production'][2025]:.0f} million, and used less still at home; the rest "
-             "went abroad.",
+             f"{C['production'][pk]:,.0f} million short tons, the American ton of two thousand pounds. "
+             "<bookmark mark='b'/> By 2025 it mined less than half as much, and burned less still at home; the rest went "
+             "abroad. Unlike a newspaper, a coal mine cannot follow its customers anywhere: it is where the coal is.",
              base=[ch.frame, src, pit], steps=[VGroup(ch.lines["mined"], ch.labels["mined"], ch.lines["used in America"],
                                                       ch.labels["used in America"]), m])
 
@@ -40,12 +40,12 @@ class Coal(VoiceoverScene):
                  ("rules on air pollution raised the cost of old plants", OLD),
                  ("and old plants closed rather than pay to be refitted", DEAD)]
         lines_beat(self,
-                   "<bookmark mark='a'/> Why? In this series' reading, and Part 13's: cheap natural gas from shale took power "
-                   "stations' orders after 2008. <bookmark mark='b'/> Wind and solar took more, with no fuel to buy. "
-                   "<bookmark mark='c'/> Rules on air pollution raised the cost of keeping old plants running, "
-                   "<bookmark mark='d'/> and many of the old plants closed rather than pay. Coal is a cost-curve decline: it "
-                   "did not stop working; something got cheaper.",
-                   lines, "this series' reading; Part 13 on electricity")
+                   "<bookmark mark='a'/> Why? Part 13 told it from the power station's side. Cheap natural gas, from shale "
+                   "rock, took power stations' orders after 2008. <bookmark mark='b'/> Wind and solar took more, with no fuel "
+                   "to buy. <bookmark mark='c'/> Rules on air pollution raised the cost of keeping old coal plants running, "
+                   "<bookmark mark='d'/> and many of them closed rather than pay. This is a different kind of decline from "
+                   "film's. Coal did not stop working, and nothing better did the same job; its rivals simply got cheaper.",
+                   lines, "Part 13 on electricity")
 
     def jobs(self):
         C = R["coal"]
@@ -58,9 +58,8 @@ class Coal(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> The jobs went first and furthest. About {C['jobs'][ys[0]]:.0f} thousand people worked in "
              f"American coal mining in {ys[0]}. <bookmark mark='b'/> In October {C['jobs_last'][0][:4]}, "
-             f"{C['jobs_last'][1]:.0f} thousand. For years the jobs fell while the tonnage grew; in this series' reading, "
-             "machines and the great surface mines of the West replaced underground crews in the East. Then both fell "
-             "together.",
+             f"{C['jobs_last'][1]:.0f} thousand. For years the jobs fell while the tonnage grew: each miner was digging more, "
+             "with bigger machines in bigger mines. Then both fell together.",
              base=[ch.frame, src], steps=[ch.lines["coal-mining jobs"], VGroup()])
 
     def peabody(self):
@@ -71,10 +70,11 @@ class Coal(VoiceoverScene):
         hd = tx("Peabody Energy, revenue, $bn", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("SEC company facts (Peabody's Forms 10-K); Form 8-K of 13 April 2016", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Peabody, which called itself the world's largest private-sector coal company, sold "
-             f"{rev[2011]:.1f} billion dollars of coal in 2011, the year it bought Macarthur Coal in Australia. "
-             f"<bookmark mark='b'/> On 13 April 2016, in a falling market, it filed for bankruptcy. It came out smaller, and sold {rev[2025]:.1f} billion "
-             "in 2025.",
+             "<bookmark mark='a'/> Peabody, which called itself the world's largest private-sector coal company, sold about "
+             f"{rev[2011]:.0f} billion dollars of coal in 2011, the year it bought Macarthur Coal in Australia. "
+             "<bookmark mark='b'/> Five years later, on the thirteenth of April 2016, in a falling market, it filed for "
+             "bankruptcy. It came out smaller, and in 2025 sold about half what it had sold in 2011. Like McClatchy, it had "
+             "made a big purchase near the top.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
     def now(self):
@@ -100,7 +100,7 @@ class Coal(VoiceoverScene):
                 ("a cost-curve decline: gas, wind and solar got cheaper", NEW),
                 (f"jobs fell furthest: {C['jobs'][min(C['jobs'])]:.0f}k to {C['jobs_last'][1]:.0f}k", DEAD),
                 ("the largest miner went bankrupt in the fall", OLD)],
-               f"So: <bookmark mark='a'/> American coal production has fallen by more than half since {C['peak']}. "
+               f"Coal, then. <bookmark mark='a'/> American production has fallen by more than half since {C['peak']}. "
                "<bookmark mark='b'/> It is a cost-curve decline: its rivals got cheaper. <bookmark mark='c'/> The jobs fell "
                "furthest. <bookmark mark='d'/> And the largest private miner went bankrupt five years after its last big "
                "purchase.")

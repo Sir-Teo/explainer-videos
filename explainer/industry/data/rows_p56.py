@@ -134,3 +134,69 @@ add(
     # this series' call
     wk("wk56.call", 470, "TWh", "the threshold of this series' call on US solar generation in 2026", 430, 520),
 )
+
+# The leaders outside America (added at the landscape's widening, 2026-12-03): each company's own annual report or results
+# release, converted to dollars at the Federal Reserve's H.10 annual average for 2025 (FRED's AEX series).
+C3 = "2026-12-03"
+CATL = "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0310/2026031000039.pdf"
+CATL_S = "Contemporary Amperex Technology Co., Limited (CATL), Annual Report 2025 (HKEX, 10 March 2026)"
+VWS = "https://mb.cision.com/Main/18886/4302973/3918542.pdf"
+VWS_S = "Vestas Wind Systems A/S, Annual Report 2025 (5 February 2026), consolidated income statement"
+ENR = "https://assets.omterra.com/dam/cefb2e68-55c7-4d86-a913-b3950053facc/Earnings-Release-Q4-FY25-pdf_Original%20file.pdf"
+ENR_S = "Siemens Energy AG, Earnings Release Q4 FY 2025 (13 November 2025; fiscal year to 30 September 2025)"
+LGES = "https://www.lgensol.com/upload/file/download/2025_LGES_Audit_Report_ConFS_ENG.pdf"
+LGES_S = "LG Energy Solution, Ltd., consolidated financial statements for 2025 with the auditor's report (5 March 2026)"
+PANA = "https://news.panasonic.com/uploads/tmg_block_page_image/file/38977/en260512-10-1.pdf"
+PANA_S = "Panasonic Holdings Corporation, Consolidated Financial Results for Fiscal 2026, ended 31 March 2026 (12 May 2026)"
+RNW = SEC + "1848763/000119312526325073/rnw-20260331.htm"
+RNW_S = "ReNew Energy Global plc, Form 20-F for the year to 31 March 2026"
+FRED = "https://fred.stlouisfed.org/series/"
+
+
+def r3(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C3, kind, note=note, parts=P)
+
+
+add(
+    r3("catl56.rev25", 423.701834, "RMB billion", "CATL's operating revenue, 2025 (362.0 in 2024)", CATL_S, CATL, "FY2025",
+       note="Section II, Financial Highlights, p. 6"),
+    r3("catl56.pre25", 89.526545, "RMB billion", "CATL's total profit (profit before income tax), 2025", CATL_S, CATL, "FY2025",
+       note="Section IX, Five-Year Financial Highlights, p. 301"),
+    r3("vws56.rev25", 18822, "EUR million", "Vestas's revenue, 2025", VWS_S, VWS, "FY2025", note="income statement, p. 135"),
+    r3("vws56.pre25", 1039, "EUR million", "Vestas's profit before tax, 2025", VWS_S, VWS, "FY2025", note="income statement, p. 135"),
+    r3("enr56.rev25", 39077, "EUR million", "Siemens Energy's revenue, fiscal 2025", ENR_S, ENR, "FY2025 (to 2025-09-30)",
+       note="consolidated statements of income; preliminary figures as released"),
+    r3("enr56.pre25", 2213, "EUR million", "Siemens Energy's income before income taxes, fiscal 2025", ENR_S, ENR, "FY2025 (to 2025-09-30)"),
+    r3("enr56.grid_rev", 11305, "EUR million", "Siemens Energy's Grid Technologies revenue, fiscal 2025 (9,280 in 2024)", ENR_S, ENR,
+       "FY2025 (to 2025-09-30)"),
+    r3("enr56.grid_pro", 1791, "EUR million", "Grid Technologies' profit before special items, fiscal 2025 (15.8% margin)", ENR_S, ENR,
+       "FY2025 (to 2025-09-30)"),
+    r3("enr56.sgre_rev", 10375, "EUR million", "Siemens Gamesa's (wind turbines) revenue, fiscal 2025", ENR_S, ENR, "FY2025 (to 2025-09-30)"),
+    r3("enr56.sgre_pro", -1364, "EUR million", "Siemens Gamesa's loss before special items, fiscal 2025 (-1,781 in 2024)", ENR_S, ENR,
+       "FY2025 (to 2025-09-30)"),
+    r3("lges56.rev25", 23671.759, "KRW billion", "LG Energy Solution's revenue, 2025 (25,619.6 in 2024)", LGES_S, LGES, "FY2025",
+       note="consolidated statements of profit or loss"),
+    r3("lges56.pre25", 414.124, "KRW billion", "LG Energy Solution's profit before income tax, 2025", LGES_S, LGES, "FY2025"),
+    r3("lges56.op25", 1346.120, "KRW billion", "LG Energy Solution's operating profit, 2025", LGES_S, LGES, "FY2025"),
+    r3("lges56.ampc25", 1646.811, "KRW billion", "other operating income, 2025: the US advanced manufacturing production credit for cells "
+       "and modules made and sold in America (note 21)", LGES_S, LGES, "FY2025"),
+    r3("pana56.rev", 984.2, "JPY billion", "Panasonic's Energy segment sales (batteries), fiscal 2026 (873.2 a year earlier)", PANA_S, PANA,
+       "FY2026 (to 2026-03-31)", note="segment results, p. 7"),
+    r3("pana56.op", 69.8, "JPY billion", "Panasonic's Energy segment operating profit, fiscal 2026 (120.2 a year earlier)", PANA_S, PANA,
+       "FY2026 (to 2026-03-31)", note="segment results, p. 7; segments report operating profit, not profit before tax"),
+    r3("rnw56.rev", 132196, "INR million", "ReNew's revenue, year to 31 March 2026 (97,063 a year earlier)", RNW_S, RNW,
+       "FY2026 (to 2026-03-31)", note="consolidated statement of profit or loss"),
+    r3("rnw56.pre", 13620, "INR million", "ReNew's profit before tax, year to 31 March 2026", RNW_S, RNW, "FY2026 (to 2026-03-31)"),
+    r3("rnw56.fin", 60278, "INR million", "ReNew's finance costs, year to 31 March 2026", RNW_S, RNW, "FY2026 (to 2026-03-31)"),
+    r3("rnw56.gw", 12.8, "GW", "ReNew's commissioned capacity of wind and solar farms, 18 May 2026", RNW_S, RNW, "2026-05-18"),
+    r3("fx56.eur", 1.1306, "US$ per euro", "annual average, 2025 (Federal Reserve H.10)", "FRED AEXUSEU", FRED + "AEXUSEU", "2025",
+       kind="official"),
+    r3("fx56.cny", 7.1875, "yuan per US$", "annual average, 2025 (Federal Reserve H.10)", "FRED AEXCHUS", FRED + "AEXCHUS", "2025",
+       kind="official"),
+    r3("fx56.krw", 1421.3963, "won per US$", "annual average, 2025 (Federal Reserve H.10)", "FRED AEXKOUS", FRED + "AEXKOUS", "2025",
+       kind="official"),
+    r3("fx56.jpy", 149.5686, "yen per US$", "annual average, 2025 (Federal Reserve H.10); applied to Panasonic's year to March 2026",
+       "FRED AEXJPUS", FRED + "AEXJPUS", "2025", kind="official"),
+    r3("fx56.inr", 87.1468, "rupees per US$", "annual average, 2025 (Federal Reserve H.10); applied to ReNew's year to March 2026",
+       "FRED AEXINUS", FRED + "AEXINUS", "2025", kind="official"),
+)

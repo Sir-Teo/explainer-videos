@@ -22,11 +22,11 @@ class Intermission(VoiceoverScene):
         hd = tx("Intermission: who covers America, 1987-2024", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("CMS, National Health Expenditure Accounts, Table 22 (people may have more than one kind of coverage)", size=12)
         beat(self,
-             "An intermission, with thirty-seven years of the national accounts. <bookmark mark='a'/> Employer coverage has been "
-             f"the backbone throughout: {T['employer'][1987]:.0f} million people in 1987, {T['employer'][2024]:.0f} million in 2024. "
-             f"<bookmark mark='b'/> Medicaid grew from {T['medicaid'][1987]:.0f} to {T['medicaid'][2024]:.0f} million, "
-             f"<bookmark mark='c'/> Medicare with the ageing of the country, to {T['medicare'][2024]:.0f} million, <bookmark mark='d'/> "
-             f"and plans bought directly, now mostly through the Marketplace, to {T['direct'][2024]:.0f} million.",
+             "An intermission, with thirty-seven years of the national accounts. <bookmark mark='a'/> Employer coverage has "
+             f"been the backbone throughout, rising from {T['employer'][1987]:.0f} to {T['employer'][2024]:.0f} million "
+             f"people. <bookmark mark='b'/> Medicaid grew more than fourfold, to {T['medicaid'][2024]:.0f} million, "
+             "<bookmark mark='c'/> Medicare grew with the ageing of the country, <bookmark mark='d'/> and plans bought "
+             "directly, now mostly through the Marketplace, found a place of their own.",
              base=[ch.frame, hd, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def uninsured(self):
@@ -40,10 +40,10 @@ class Intermission(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("CMS, National Health Expenditure Accounts, Table 22", size=12)
         beat(self,
-             "<bookmark mark='a'/> The uninsured rose for twenty years, <bookmark mark='b'/> to "
-             f"{T['uninsured'][2010]:.0f} million in 2010. The Affordable Care Act's Marketplaces and Medicaid expansion opened in "
-             f"2014; <bookmark mark='c'/> by 2023 the count was {T['uninsured'][2023]:.0f} million, before rising again to "
-             f"{T['uninsured'][2024]:.0f} million in 2024 as Medicaid's rolls were checked.",
+             f"<bookmark mark='a'/> The uninsured rose for twenty years, <bookmark mark='b'/> to {T['uninsured'][2010]:.0f} "
+             "million in 2010. The Affordable Care Act's Marketplaces and Medicaid expansion opened in 2014, and the count "
+             "fell by almost half; <bookmark mark='c'/> it reached its low in 2023, then rose again as the states checked "
+             "Medicaid's rolls.",
              base=[ch.frame, src], steps=[VGroup(L["uninsured"], Lb["uninsured"]), m1, m2])
 
     def market(self):
@@ -58,9 +58,8 @@ class Intermission(VoiceoverScene):
                         (usd(T["net"]), "average paid after credits", PATIENT)], y=2.5, size=28, span=12)
         src = source("CMS, National Health Expenditure Accounts, Table 22; CMS, 2026 Open Enrollment Report (Table 5)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The Marketplace itself: {T['marketplace'][2014]:.1f} million people in its first year, "
-             f"{T['marketplace'][2024]:.1f} million in 2024 after larger subsidies came in 2021. <bookmark mark='b'/> For 2026, "
-             f"{T['sel']} million signed up. <bookmark mark='c'/> The average plan cost {T['prem']} dollars a month; the average tax "
-             f"credit, for those who got one, was {T['aptc']}; after credits, people paid {T['net']} dollars on average. The "
-             "government pays most of the premium; the insurer runs the plan.",
+             f"<bookmark mark='a'/> The Marketplace itself began with {T['marketplace'][2014]:.1f} million people and grew "
+             f"fastest after larger subsidies came in 2021. <bookmark mark='b'/> For 2026, {T['sel']} million signed up. "
+             f"<bookmark mark='c'/> The average plan cost {T['prem']} dollars a month, but after the tax credit people paid "
+             f"about {T['net']} on average. The government pays most of the premium; the insurer runs the plan.",
              base=[ch.frame, src], steps=[VGroup(L["Marketplace enrolment"], Lb["Marketplace enrolment"]), s26, c])

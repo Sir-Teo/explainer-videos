@@ -31,9 +31,10 @@ class Backlog(VoiceoverScene):
         src = source("Airbus SE, Annual Report 2025: orders and deliveries since the start, backlog at 31 December 2025", size=12)
         beat(self,
              f"Since its first airliner, Airbus has taken orders for {tot:,} aircraft from four hundred and fifty-five "
-             f"customers. <bookmark mark='a'/> It has delivered {L['ab_deliv']:,} of them. <bookmark mark='b'/> The other "
-             f"{L['ab_backlog']:,} are still to be built. <bookmark mark='c'/> A third of everything Airbus has ever sold is "
-             "still in the queue. Who is in it? Airlines, and a kind of company most passengers never hear of.",
+             "customers. <bookmark mark='a'/> About two-thirds have been delivered. <bookmark mark='b'/> The rest are still "
+             "to be built. <bookmark mark='c'/> A third of everything Airbus has ever sold is still in the queue, and a "
+             "place in that queue is worth something: it is a delivery slot years ahead, which can be traded, leased out "
+             "or sold. Who holds the places? Airlines, and a kind of company most passengers never hear of.",
              base=[frame, top, src], steps=[[d, ld], [b, lb], share])
 
     def lessor(self):
@@ -56,8 +57,9 @@ class Backlog(VoiceoverScene):
              "book, <bookmark mark='b'/> and rents them to airlines for years at a time, collecting rent each month. The "
              "airline gets a new jet without finding a hundred million dollars, and can hand it back. "
              f"<bookmark mark='c'/> AerCap, which calls itself the global leader in aircraft leasing, owned "
-             f"{L['owned']:,} aircraft at the end of 2025, with {L['order']} more on order, and earned {L['em']} per cent "
-             "of its lease revenue from airlines in emerging markets.",
+             f"{L['owned']:,} aircraft at the end of 2025, with hundreds more on order, and earned {L['em']} per cent "
+             "of its lease revenue from airlines in emerging markets, the airlines least able to pay for a fleet up front. "
+             "The lessor is a bank that owns the thing it lends against.",
              base=[maker, lessor, airline, src], steps=[[a1, a1l], [a2, a2l, a3, a3l], stats])
 
     def scarce(self):
@@ -76,10 +78,11 @@ class Backlog(VoiceoverScene):
         src = source("AerCap Holdings, Forms 20-F, via SEC company facts; Form 20-F 2025", size=12)
         beat(self,
              "Leasing is usually a steady business: AerCap earned around a fifth of its revenue as profit for years. "
-             "<bookmark mark='a'/> The swings come from outside. In 2022 it wrote off the jets it could not get back from "
-             f"Russian airlines; <bookmark mark='b'/> in 2025 it recovered {L['russia']:.1f} billion dollars from its "
-             "insurers, after a London court ruled in its favour. <bookmark mark='c'/> But look at what a decade's queue "
-             f"does to the value of an old jet. In 2025 AerCap sold {L['sold']} aircraft averaging fifteen years old, for "
-             f"{L['proceeds']:.1f} billion dollars, {L['gain']:,} million more than its own books said they were worth. "
-             "When new jets are years away, a used one that can fly tomorrow is worth more.",
+             "<bookmark mark='a'/> The swings come from outside. In 2022, after sanctions on Russia, it wrote off the jets "
+             "it could not get back from Russian airlines; <bookmark mark='b'/> in 2025 it recovered "
+             f"{L['russia']:.1f} billion dollars from its insurers, after a London court ruled in its favour. "
+             "<bookmark mark='c'/> But look at what a decade's queue does to the value of an old jet. In 2025 AerCap sold "
+             f"{L['sold']} aircraft averaging fifteen years old, for {L['gain']:,} million dollars more than its own books "
+             "said they were worth. Normally an aircraft loses value every year it flies. When new jets are years away, a "
+             "used one that can fly tomorrow is worth more than the books expect.",
              base=[ch.frame, ch.lines["AerCap"], src], steps=[r22, r25, sale])

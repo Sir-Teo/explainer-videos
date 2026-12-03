@@ -20,10 +20,11 @@ class Intermission(VoiceoverScene):
         src = source("Federal Reserve, Financial Accounts of the United States (Z.1), via FRED (total financial assets)", size=12)
         beat(self,
              "An intermission, with the Federal Reserve's accounts of the pools that asset managers fish in. "
-             f"<bookmark mark='a'/> America's pension funds held {T['pens']:.1f} trillion dollars in the middle of 2026, "
-             f"<bookmark mark='b'/> its mutual funds {T['mf']:.1f} trillion, <bookmark mark='c'/> its ETFs {T['etf']:.1f} "
-             f"trillion, <bookmark mark='d'/> and its money market funds, the funds that hold cash, {T['mmf']:.1f} trillion. "
-             "Much of the pension money is itself handed to the same managers to run.",
+             f"<bookmark mark='a'/> America's pension funds held the largest pool, about {T['pens']:.0f} trillion dollars in the "
+             "middle of 2026, <bookmark mark='b'/> its mutual funds a little less, <bookmark mark='c'/> its ETFs about half as "
+             "much, <bookmark mark='d'/> and its money market funds, the funds that hold cash, the smallest of the four. Much "
+             "of the pension money is itself handed to the same managers to run, so the pools overlap more than the bars "
+             "suggest.",
              base=[rows.axis, hd, src], steps=list(rows[:1]) + [rows[1], rows[2], VGroup(rows[3], note)])
 
     def world(self):
@@ -59,6 +60,6 @@ class Intermission(VoiceoverScene):
         note = tx("a small tap on a very large jar", 20, STOCK, bold=True).to_edge(DOWN, buff=1.2)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> In this series' reading, that is the whole industry in one picture: <bookmark mark='b'/> a "
-             "small tap on a very large jar, opened a little every year.",
+             "<bookmark mark='a'/> That is the whole industry in one picture: <bookmark mark='b'/> a small tap on a very large "
+             "jar, opened a little every year, by a workforce that grows far more slowly than the jar.",
              base=[tag], steps=[jar, note])

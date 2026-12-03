@@ -30,7 +30,7 @@ class Suppliers(VoiceoverScene):
         src = source("Forms 10-K of TransDigm Group, HEICO, The Boeing Company and Spirit AeroSystems (to 2024), via SEC "
                      "company facts", size=12)
         beat(self,
-             "Here are the profit margins of four companies in the chain since 2015. <bookmark mark='a'/> Boeing's "
+             "Take four companies in the chain, and what each kept of its sales since 2015. <bookmark mark='a'/> Boeing's "
              "swung from ten per cent to losses. <bookmark mark='b'/> Spirit AeroSystems, which built Boeing's 737 "
              "fuselages, did worse: from 2020 it lost money every year, a third of its revenue in 2024. "
              "<bookmark mark='c'/> Now two parts makers. TransDigm kept a margin near twenty per cent through the "
@@ -64,9 +64,10 @@ class Suppliers(VoiceoverScene):
              "that aircraft's whole life there is one approved source. <bookmark mark='c'/> TransDigm's annual report "
              f"says about {prop:.0f} per cent of its sales are its own proprietary products, and about {after:.0f} per "
              "cent come from the aftermarket: replacement parts, over the twenty-five to thirty year life of an aircraft. "
-             "<bookmark mark='d'/> Boeing's own report says many major components are bought from a single source. A "
-             "single approved source of a part the airline must replace is a business with very few competitors, and "
-             "TransDigm says it buys such businesses to earn what it calls private equity-like returns.",
+             "<bookmark mark='d'/> Now think like an airline. A grounded jet costs it the fares it would have flown, "
+             "every day it sits, so a valve that costs a few thousand dollars is not worth haggling over. A single "
+             "approved source of a part the airline must replace is a business with very few competitors, and TransDigm "
+             "says it buys such businesses to earn what it calls private equity-like returns.",
              base=[plane, src], steps=[[parts, pl], star, [c, q], sole])
 
     def spirit(self):

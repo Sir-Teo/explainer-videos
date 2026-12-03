@@ -31,10 +31,10 @@ class Cash(VoiceoverScene):
         est = estimate_tag(f"the Works: paid {C['receive_lag']} months after the work, pays {C['pay_lag']} months after, "
                            f"{100 * C['retention']:.0f}% held back to the end, a {100 * C['margin']:.0f}% margin", size=12)
         beat(self,
-             f"Take one job: a hundred million dollars of work over twelve months, at a {100 * C['margin']:.0f} per cent "
-             f"margin. Each month the contractor bills for the work done and is paid {C['receive_lag']} months later, "
-             f"with {100 * C['retention']:.0f} per cent held back until the end. It pays its own subcontractors and "
-             f"suppliers {C['pay_lag']} months after the work. <bookmark mark='a'/> So while the job runs, cash comes in "
+             "Back to the Works, and the contractor's bank account. Take one job: a hundred million dollars of work over "
+             f"twelve months, at a {100 * C['margin']:.0f} per cent margin. Each month the contractor bills for the work "
+             "done and is paid a couple of months later, with a small slice, the retention, held back until the end to "
+             "make sure the job is finished. It pays its own subcontractors and suppliers a month later still. <bookmark mark='a'/> So while the job runs, cash comes in "
              f"before it goes out: at the peak, about {cum[pk]:.0f} million dollars of other people's money is sitting in "
              f"its bank account. <bookmark mark='b'/> When the job ends, the suppliers are paid, the retention comes "
              f"back, and what is left is the profit: {cum[20]:.0f} million.",
@@ -58,11 +58,11 @@ class Cash(VoiceoverScene):
         est = estimate_tag("the Works: the same jobs, one a month for two years", size=12)
         beat(self,
              "Now a whole order book. <bookmark mark='a'/> The contractor wins one such job a month. Its profit builds "
-             f"slowly, but its cash builds fast: by month {p} it holds about {cash[p]:.0f} million dollars, against "
-             f"{prof[p]:.0f} million of profit earned. The difference is money owed to suppliers that has not yet fallen "
+             f"slowly, but its cash builds fast: after two years it holds about {cash[p]:.0f} million dollars, far "
+             "more than the profit it has earned. The difference is money owed to suppliers that has not yet fallen "
              "due. <bookmark mark='b'/> Then it stops winning. <bookmark mark='c'/> Over the next eight months its profit "
-             f"keeps rising, to {prof[p + 8]:.0f} million, while its cash falls to {cash[p + 8]:.0f} million, as the bills "
-             "for the old work come in and no new work pays in advance. A growing contractor looks rich; a contractor "
+             "keeps rising, while its cash drains away below it, as the bills for the old work come in and no new work pays in "
+             "advance. A growing contractor looks rich; a contractor "
              "that stops growing finds out how much of that cash was never its own.",
              base=[ch.frame, est, key], steps=[[ch.lines[k] for k in ch.lines], [stop, sl], drop])
 
@@ -76,8 +76,8 @@ class Cash(VoiceoverScene):
         beat(self,
              "Something like it happened, on a vast scale, to Carillion. <bookmark mark='a'/> In 2016 this British "
              f"construction and services company had {K['revenue']:.1f} billion pounds of revenue, "
-             f"<bookmark mark='b'/> about {K['staff']:,.0f} people, <bookmark mark='c'/> and about {K['contracts']:.0f} "
-             "contracts with the British government and other public bodies: building and running hospitals, schools, "
+             "<bookmark mark='b'/> tens of thousands of staff, <bookmark mark='c'/> and hundreds of contracts with the "
+             "British government and other public bodies: building and running hospitals, schools, "
              "prisons, roads and railways. Its 2016 accounts, published in March 2017, showed it profitable and solvent.",
              base=[src], steps=[c[0], c[1], [c[2], what]])
 
@@ -128,7 +128,7 @@ class Cash(VoiceoverScene):
              "advance payments on new contracts at the expense of future profitability'. New work brought in cash up "
              "front. <bookmark mark='b'/> Carillion was also paying its suppliers late: on average 45 days after the "
              "invoice in early 2017, with almost a third of invoices paid more than 60 days later. "
-             f"<bookmark mark='c'/> And it carried {K['pension']:.1f} billion pounds of pension liabilities. In this "
-             "series' reading, it is the Works' order book in real life: cash that looked like strength was money "
-             "owed to others, and when the new contracts went bad there was nothing behind it.",
+             f"<bookmark mark='c'/> And it carried {K['pension']:.1f} billion pounds of pension liabilities. Put beside "
+             "the model, it is the Works' order book in real life: cash that looked like strength was money owed to "
+             "others, and when the new contracts went bad there was nothing behind it.",
              base=[src], steps=[q, pay, pen])

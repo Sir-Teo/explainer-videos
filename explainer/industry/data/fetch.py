@@ -1547,7 +1547,35 @@ def owid_chips():
                    "Trend Data' (2022), via Our World in Data, CC BY 4.0)"])
 
 
-FOREIGN_CHIPS = [(1046179, "TSM", "ifrs-full", "TWD"), (1033767, "UMC", "ifrs-full", "TWD"), (1709048, "GFS", "ifrs-full", "USD"),
+BLS_CHIPS = {"CES3133441301": ("ce.data.31a.ManufacturingDurableGoods.Employment",
+                               "All employees, semiconductor and related device manufacturing (thousands, SA)"),
+             "CES3133441310": ("ce.data.31a.ManufacturingDurableGoods.Employment",
+                               "Women employees, semiconductor and related device manufacturing (thousands, SA)"),
+             "CES3133441303": ("ce.data.31b.ManufacturingDurableGoods.AllEmployeeHoursAndEarnings",
+                               "Average hourly earnings of all employees, semiconductor and related device manufacturing ($, SA)"),
+             "CES3000000003": ("ce.data.30b.Manufacturing.AllEmployeeHoursAndEarnings",
+                               "Average hourly earnings of all employees, manufacturing ($, SA)"),
+             "CES0500000003": ("ce.data.05b.TotalPrivate.AllEmployeeHoursAndEarnings",
+                               "Average hourly earnings of all employees, total private ($, SA)")}
+
+
+def bls_chips():
+    """Monthly employment and pay in American chipmaking for Part 15 (BLS Current Employment Statistics flat files):
+    all and women employees in semiconductor and related device manufacturing (NAICS 334413) since 1972, and the
+    average hourly earnings of all its employees since 2006 beside manufacturing's and the private economy's."""
+    base = "https://download.bls.gov/pub/time.series/ce/"
+    out = []
+    for f in sorted({v[0] for v in BLS_CHIPS.values()}):
+        for line in _get(base + f).decode().splitlines()[1:]:
+            p = [x.strip() for x in line.split("\t")]
+            if len(p) >= 4 and p[0] in BLS_CHIPS and p[2].startswith("M") and p[2] != "M13" and p[3]:
+                out.append([p[0], f"{p[1]}-{p[2][1:]}", float(p[3])])
+    out.sort()
+    return _write("bls_chips", ["series", "month", "value"], out,
+                  [base + " (" + "; ".join(f"{k} {v[1]}" for k, v in BLS_CHIPS.items()) + ")"])
+
+
+FOREIGN_CHIPS =[(1046179, "TSM", "ifrs-full", "TWD"), (1033767, "UMC", "ifrs-full", "TWD"), (1709048, "GFS", "ifrs-full", "USD"),
                  (937966, "ASML", "us-gaap", "EUR"), (932787, "STM", "us-gaap", "USD"),
                  # Part 16: electronics
                  (313838, "SONY", "ifrs-full", "JPY"), (1290109, "LPL", "ifrs-full", "KRW"), (1122411, "ASX", "ifrs-full", "TWD")]
@@ -2242,6 +2270,58 @@ def fred_air():
     return _fred_write("fred_air", FRED_AIR)
 
 
+DOT_DATA = "https://data.transportation.gov/resource/"
+DOT_FARES_SRC = ("US Department of Transportation, Office of the Secretary, Domestic Airline Consumer Airfare Report "
+                 "(airlines' ticket data reported to the BTS), {t}, data.transportation.gov dataset {d}")
+
+
+def _dot_rows(dataset: str, where: str, fields: str) -> list[dict]:
+    """Every row of a DOT open-data (Socrata) dataset matching ``where``, paged."""
+    import urllib.parse
+
+    out: list = []
+    while True:
+        q = urllib.parse.urlencode({"$select": fields, "$where": where, "$order": ":id", "$limit": 50000,
+                                    "$offset": len(out)})
+        page = json.loads(_get(f"{DOT_DATA}{dataset}.json?{q}"))
+        out += page
+        if len(page) < 50000:
+            return out
+
+
+def dot_hubs():
+    """Table 7 of the Consumer Airfare Report, 'Fare Premiums for Select Cities', each airport and quarter from 2024:
+    passengers in its markets among the top 1,000 city pairs, the share of them in markets with low-cost service, the
+    average fare and the percent fare premium (discount), as fractions."""
+    f = "year,quarter,cityname,apt,totalfaredpax,totalperlfmkts,totalavghubfare,totalperprem"
+    rows = [[r.get(k, "") for k in f.split(",")] for r in _dot_rows("d6nc-s8v6", "year >= '2024'", f)]
+    return _write("dot_hubs", ["year", "quarter", "city", "airport", "passengers", "lcc_share", "fare", "premium"],
+                  sorted(rows, key=lambda r: (r[0], r[1], r[3])), [DOT_FARES_SRC.format(t="Table 7", d="d6nc-s8v6")])
+
+
+def dot_routes():
+    """Table 6 of the Consumer Airfare Report (contiguous-state city-pair markets averaging at least 10 passengers a day),
+    summed for each city, year and the carrier with the largest share of each of its markets: markets, passengers a day
+    (quarters averaged), passengers a day weighted by that carrier's share, and passenger-weighted sums of the fare and
+    the distance.  Carrier 'ALL' is the city's total.  Markets are directionless; each counts for both its cities."""
+    f = "year,quarter,city1,city2,nsmiles,passengers,fare,carrier_lg,large_ms"
+    acc: dict = {}
+    for r in _dot_rows("yj5y-b2ir", "year >= '2024'", f):
+        p = float(r["passengers"]) / 4  # quarterly averages of passengers a day: four quarters make the year's average
+        for city in (r["city1"], r["city2"]):
+            for c in (r["carrier_lg"], "ALL"):
+                a = acc.setdefault((r["year"], city, c), [0, 0.0, 0.0, 0.0, 0.0])
+                a[0] += 1
+                a[1] += p
+                a[2] += p * float(r["large_ms"]) if c != "ALL" else 0.0
+                a[3] += p * float(r["fare"])
+                a[4] += p * float(r["nsmiles"])
+    rows = [[y, city, c, a[0], round(a[1], 3), round(a[2], 3), round(a[3], 1), round(a[4], 1)]
+            for (y, city, c), a in sorted(acc.items())]
+    return _write("dot_routes", ["year", "city", "carrier", "markets", "pax_day", "pax_day_x_share", "pax_x_fare",
+                                 "pax_x_miles"], rows, [DOT_FARES_SRC.format(t="Table 6", d="yj5y-b2ir")])
+
+
 GROCERY_COMPANIES = [(104169, "WMT", "USD"), (909832, "COST", "USD"), (56873, "KR", "USD"), (1646972, "ACI", "USD"),
                      (27419, "TGT", "USD"), (29534, "DG", "USD"), (935703, "DLTR", "USD"), (1531152, "BJ", "USD"),
                      (1575515, "SFM", "USD"), (105418, "WMK", "USD"), (50493, "IMKTA", "USD"), (1771515, "GO", "USD"),
@@ -2280,14 +2360,16 @@ REST_COMPANIES = [(63908, "MCD", "USD"), (1041061, "YUM", "USD"), (1618756, "QSR
                   (1477815, "SG", "USD"), (1639438, "CAVA", "USD"), (1289460, "TXRH", "USD"), (703351, "EAT", "USD"),
                   (49754, "DIN", "USD"), (1508478, "ARCO", "USD"), (1673358, "YUMC", "USD"), (1866581, "BROS", "USD"),
                   (887596, "CAKE", "USD"), (1546417, "BLMN", "USD"), (1067294, "CBRL", "USD"), (1871509, "PTLO", "USD"),
-                  (1606366, "LOCO", "USD"), (1789940, "FWRG", "USD"), (1857154, "DNUT", "USD"), (1792789, "DASH", "USD")]
+                  (1606366, "LOCO", "USD"), (1789940, "FWRG", "USD"), (1857154, "DNUT", "USD"), (1792789, "DASH", "USD"),
+                  (1767582, "LKNCY", "CNY")]
 
 
 def sec_rest():
     """Annual figures of restaurant franchisors and chains (quick service, coffee, pizza, fast casual and full service),
-    two master franchisees (Arcos Dorados and Yum China) and DoorDash, from their Forms 10-K and 20-F (SEC company facts),
-    in billions of dollars, with ``sec_ecom``'s items.  Darden's fiscal years end in late May, Starbucks's around the end of
-    September, Jack in the Box's around the end of September, Cracker Barrel's around the end of July."""
+    two master franchisees (Arcos Dorados and Yum China), China's Luckin Coffee and DoorDash, from their Forms 10-K and
+    20-F (SEC company facts), in billions of the reporting currency (dollars; Luckin in yuan), with ``sec_ecom``'s items.
+    Darden's fiscal years end in late May, Starbucks's around the end of September, Jack in the Box's around the end of
+    September, Cracker Barrel's around the end of July."""
     items = _ecom_items()
     return _write("sec_rest", ["ticker", "year_end", "currency"] + list(items),
                   _sec_table(REST_COMPANIES, items), [_sec_source(items)])
@@ -4637,14 +4719,22 @@ BANK_COMPANIES = [(19617, "JPM", "USD"), (70858, "BAC", "USD"), (72971, "WFC", "
                   (713676, "PNC", "USD"), (92230, "TFC", "USD"), (927628, "COF", "USD"), (40729, "ALLY", "USD"),
                   (35527, "FITB", "USD"), (91576, "KEY", "USD"), (1281761, "RF", "USD"), (36270, "MTB", "USD"),
                   (49196, "HBAN", "USD"), (759944, "CFG", "USD"), (1089113, "HSBC", "USD"), (1610520, "UBS", "USD"),
-                  (719739, "SIVB", "USD")]
+                  (719739, "SIVB", "USD"),
+                  # the foreign banks that file Forms 20-F, in their own currencies (Part 43's landscape)
+                  (67088, "MUFG", "JPY"), (1022837, "SMFG", "JPY"), (1335730, "MFG", "JPY"), (1445930, "KB", "KRW"),
+                  (1263043, "SHG", "KRW"), (1264136, "WF", "KRW"), (1144967, "HDB", "INR"), (891478, "SAN", "EUR"),
+                  (312069, "BCS", "GBP"), (842180, "BBVA", "EUR"), (1039765, "ING", "EUR")]
 
 
 def sec_banks():
     """Annual figures of America's largest banks, its regionals, a card lender (Capital One), an online bank (Ally), Silicon
-    Valley Bank until it failed, and two foreign banks that report in dollars (HSBC, UBS), from their Forms 10-K and 20-F
-    (SEC company facts), with ``sec_travel``'s items.  Banks tag revenue in different ways, so the part uses profit and
-    assets (return on assets) rather than operating margins."""
+    Valley Bank until it failed, two foreign banks that report in dollars (HSBC, UBS), and the foreign banks that file
+    Forms 20-F in their own currencies (MUFG, SMFG and Mizuho in yen, their years ending in March; KB, Shinhan and Woori in
+    won; HDFC Bank in rupees, its years ending in March; Santander, BBVA and ING in euros; Barclays in pounds), from their
+    Forms 10-K and 20-F (SEC company facts), with ``sec_travel``'s items.  Banks tag revenue in different ways, so the part
+    uses profit and assets (return on assets) rather than operating margins.  Company facts can lag a 20-F by months (in
+    November 2026 they held SMFG's, the Korean banks' and HDFC Bank's figures only to the year before their latest 20-F);
+    the part enters the latest year from the filing itself as Register rows."""
     items = _travel_items()
     return _write("sec_banks", ["ticker", "year_end", "currency"] + list(items), _sec_table(BANK_COMPANIES, items), [_sec_source(items)])
 
@@ -4665,18 +4755,84 @@ FRED_BANKS = {"QBPBSTAS": "FDIC-insured institutions: total assets ($ thousand, 
               "SNDR": "National rate on savings deposits (percent, monthly; FDIC)",
               "GS10": "10-year Treasury constant maturity rate (percent, monthly; Federal Reserve)",
               "DPSACBM027SBOG": "Deposits, all commercial banks ($ billion, monthly, SA; Federal Reserve H.8)",
-              "LOANS": "Loans and leases in bank credit, all commercial banks ($ billion, monthly, SA; Federal Reserve H.8)"}
+              "LOANS": "Loans and leases in bank credit, all commercial banks ($ billion, monthly, SA; Federal Reserve H.8)",
+              # money: currency against deposits and reserves (Part 43's chapter on how a loan makes a deposit)
+              "MBCURRCIR": "Currency in circulation ($ billion, monthly; Federal Reserve H.3/H.4.1)",
+              "TOTRESNS": "Reserves of depository institutions ($ billion, monthly; Federal Reserve H.3)",
+              # H.10 monthly averages, to put foreign banks' profits in dollars at the fiscal year's average rate
+              "EXCHUS": "Chinese yuan renminbi to one US dollar (monthly average; Federal Reserve H.10)",
+              "EXJPUS": "Japanese yen to one US dollar (monthly average; Federal Reserve H.10)",
+              "EXKOUS": "South Korean won to one US dollar (monthly average; Federal Reserve H.10)",
+              "EXINUS": "Indian rupees to one US dollar (monthly average; Federal Reserve H.10)",
+              "EXUSEU": "US dollars to one euro (monthly average; Federal Reserve H.10)",
+              "EXUSUK": "US dollars to one British pound (monthly average; Federal Reserve H.10)",
+              "EXSZUS": "Swiss francs to one US dollar (monthly average; Federal Reserve H.10)"}
 
 
 def fred_banks():
     return _fred_write("fred_banks", FRED_BANKS)
 
 
+def fdic_hist():
+    """America's banks year by year since 1934 from the FDIC's BankFind historical summary (all states and territories):
+    commercial banks (CB) and savings institutions (SI), with the number of institutions, branches, employees and total
+    assets ($ thousand)."""
+    import json
+
+    url = ("https://banks.data.fdic.gov/api/summary?filters=STNAME:%22All%20States%20and%20Territories%22"
+           "&fields=YEAR,CB_SI,BANKS,BRANCHES,NUMEMP,ASSET&sort_by=YEAR&sort_order=ASC&limit=1000&format=json")
+    rows = sorted([[int(d["YEAR"]), d["CB_SI"], d.get("BANKS"), d.get("BRANCHES"), d.get("NUMEMP"), d.get("ASSET")]
+                   for d in (x["data"] for x in json.loads(_get(url))["data"])])
+    return _write("fdic_hist", ["year", "type", "institutions", "branches", "employees", "assets"], rows,
+                  ["https://banks.data.fdic.gov/api/summary (FDIC BankFind Suite, historical bank data; CB commercial "
+                   "banks, SI savings institutions; assets in $ thousand)"])
+
+
+def fdic_failures():
+    """Every failure and assisted transaction of an FDIC-insured institution since 1934 from the FDIC's BankFind failures
+    list, counted by year, with the failed banks' assets and the estimated cost to the insurance funds ($ thousand)."""
+    import json
+
+    url = ("https://banks.data.fdic.gov/api/failures?fields=FAILYR,QBFASSET,COST&sort_by=FAILDATE&sort_order=ASC"
+           "&limit=10000&format=json")
+    by = {}
+    for d in (x["data"] for x in json.loads(_get(url))["data"]):
+        y = by.setdefault(int(d["FAILYR"]), [0, 0.0, 0.0])
+        y[0] += 1
+        y[1] += float(d.get("QBFASSET") or 0)
+        y[2] += float(d.get("COST") or 0)
+    rows = [[y, n, round(a), round(c)] for y, (n, a, c) in sorted(by.items())]
+    return _write("fdic_failures", ["year", "failures", "assets", "cost"], rows,
+                  ["https://banks.data.fdic.gov/api/failures (FDIC BankFind Suite, bank failures and assistance "
+                   "transactions since 1934; assets and estimated cost in $ thousand)"])
+
+
+BIS_CREDIT = "US+XM+GB+JP+KR+CN+IN"
+
+
+def bis_credit():
+    """Credit to the private non-financial sector from all lenders (A) and from banks (B), as a percentage of GDP, at
+    market value and adjusted for breaks (BIS total credit statistics, quarterly), for America, the euro area, Britain,
+    Japan, Korea, China and India: the share that comes from banks tells a bank-based system from a market-based one."""
+    import io
+
+    url = (f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.{BIS_CREDIT}.P.A+B.M.770.A"
+           "?format=csv&startPeriod=2000-Q1")
+    rows = [[d["BORROWERS_CTY"], d["TC_LENDERS"], d["TIME_PERIOD"], float(d["OBS_VALUE"])]
+            for d in csv.DictReader(io.StringIO(_get(url).decode())) if d.get("OBS_VALUE")]
+    return _write("bis_credit", ["economy", "lenders", "quarter", "pct_gdp"], rows,
+                  ["https://stats.bis.org (BIS total credit statistics, WS_TC: credit to the private non-financial "
+                   "sector, % of GDP; lenders A all sectors, B banks)"])
+
+
 AI_COMPANIES = [(1045810, "NVDA", "USD"), (2488, "AMD", "USD"), (1730168, "AVGO", "USD"), (723125, "MU", "USD"),
                 (1046179, "TSM", "TWD"), (1835632, "MRVL", "USD"), (1596532, "ANET", "USD"), (1375365, "SMCI", "USD"),
                 (1571996, "DELL", "USD"), (1674101, "VRT", "USD"), (789019, "MSFT", "USD"), (1652044, "GOOGL", "USD"),
                 (1018724, "AMZN", "USD"), (1326801, "META", "USD"), (1341439, "ORCL", "USD"), (1769628, "CRWV", "USD"),
-                (1513845, "NBIS", "USD"), (1321655, "PLTR", "USD")]
+                (1513845, "NBIS", "USD"), (1321655, "PLTR", "USD"),
+                # beyond America (Forms 20-F, reporting currency): China, Europe, India
+                (1577552, "BABA", "CNY"), (1329099, "BIDU", "CNY"), (937966, "ASML", "EUR"), (1000184, "SAP", "EUR"),
+                (1067491, "INFY", "USD")]
 
 
 def sec_ai():
@@ -4692,7 +4848,11 @@ def sec_ai():
 FRED_AI = {"B935RC1Q027SBEA": "Private fixed investment: computers and peripheral equipment ($ billion, SAAR; BEA)",
            "B852RC1Q027SBEA": "Imports of goods: computers, peripherals and parts ($ billion, SAAR; BEA)",
            "CES5051800001": "All employees: computing infrastructure providers, data processing, web hosting and related services (thousands, SA; BLS)",
-           "GDP": "Gross domestic product ($ billion, SAAR; BEA)"}
+           "GDP": "Gross domestic product ($ billion, SAAR; BEA)",
+           "EXCHUS": "Chinese yuan to one US dollar (monthly average; Federal Reserve H.10)",
+           "EXUSEU": "US dollars to one euro (monthly average; Federal Reserve H.10)",
+           "EXKOUS": "South Korean won to one US dollar (monthly average; Federal Reserve H.10)",
+           "EXINUS": "Indian rupees to one US dollar (monthly average; Federal Reserve H.10)"}
 
 
 def fred_ai():
@@ -4875,7 +5035,7 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-
+# --- the Board (SYLLABUS §2.6): the same ten rows for every industry ---------------------------------------------------
 def bea_va_lines():
     """Value added by industry in current dollars (BEA's TVA105-A), every line of the table, 2005-2025: the Board's value
     added, its share of GDP and its fall in the last two downturns.  Line numbers are those of ``bea_real.csv``, so a line's real growth sits beside it."""
@@ -4944,13 +5104,15 @@ def damodaran_board():
                                "sector' and 'Capital expenditures by sector', US companies, data of January 2026)"])
 
 
-JOBS = {"bea_va_lines": bea_va_lines, "susb_naics": susb_naics, "damodaran_board": damodaran_board, "sec_deathcare": sec_deathcare, "census_deaths": census_deaths, "census_deathcare": census_deathcare, "bls_funeral": bls_funeral, "fred_deathcare": fred_deathcare, "census_dental": census_dental, "fred_diligence": fred_diligence, "sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+JOBS = {"bea_va_lines": bea_va_lines, "susb_naics": susb_naics, "damodaran_board": damodaran_board, "sec_deathcare": sec_deathcare, "census_deaths": census_deaths, "census_deathcare": census_deathcare, "bls_funeral": bls_funeral, "fred_deathcare": fred_deathcare, "census_dental": census_dental, "fred_diligence": fred_diligence, "sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "dot_hubs": dot_hubs, "dot_routes": dot_routes, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,
         "sec_aero": sec_aero, "fred_aero": fred_aero, "sipri_milex": sipri_milex, "census_auto": census_auto, "sec_auto": sec_auto, "fred_auto": fred_auto, "owid_ev": owid_ev, "comtrade_cars": comtrade_cars,
         "sec_pharma": sec_pharma, "fred_pharma": fred_pharma, "sec_mach": sec_mach, "fred_mach": fred_mach, "owid_robots": owid_robots, "comtrade_mach": comtrade_mach,
-        "eia_aeo17": eia_aeo17, "comtrade_us_m": comtrade_us_m, "bls_elec": bls_elec, "fred_elec": fred_elec, "comtrade_us": comtrade_us, "fred_chips": fred_chips, "owid_chips": owid_chips, "sec_foreign": sec_foreign, "wb_water": wb_water, "bls_water": bls_water, "fred_waste": fred_waste, "epa_msw": epa_msw, "eia_930": eia_930, "eia_mer": eia_mer, "fred_power": fred_power, "owid_elec": owid_elec, "owid_chem": owid_chem, "fred_chem": fred_chem, "eia_ngl": eia_ngl, "eurostat_chem": eurostat_chem, "usgs_heavy": usgs_heavy, "fred_heavy": fred_heavy, "owid_co2": owid_co2, "ers_food_dollar": ers_food_dollar, "ers_costs": ers_costs, "ers_farm_income": ers_farm_income, "owid_ag": owid_ag, "fred_food": fred_food, "ne_land": ne_land, "usgs_ds140": usgs_ds140, "fred_metals": fred_metals, "sec_ifrs": sec_ifrs, "eia_gas": eia_gas, "eia_petroleum": eia_petroleum, "eia_intl": eia_intl, "eia_pump": eia_pump, "fred_energy": fred_energy, "fred_market": fred_market, "owid_tech": owid_tech, "sec_quarterly": sec_quarterly, "fred_cycle": fred_cycle, "esef_maersk": esef_maersk, "damodaran_roc": damodaran_roc, "census_conc": census_conc, "eia_power": eia_power, "fred_pay": fred_pay, "bea_real": bea_real, "sec_annual": sec_annual, "fred_prices": fred_prices, "census_susb": census_susb, "bea_va": bea_va, "wb_mfg_usd": wb_mfg_usd, "bea_hist": bea_hist, "bea_io": bea_io, "fred_jobs": fred_jobs, "wb_shares": wb_shares}
+        "eia_aeo17": eia_aeo17, "comtrade_us_m": comtrade_us_m, "bls_elec": bls_elec, "fred_elec": fred_elec, "comtrade_us": comtrade_us, "fred_chips": fred_chips, "owid_chips": owid_chips, "bls_chips": bls_chips,"sec_foreign": sec_foreign, "wb_water": wb_water, "bls_water": bls_water, "fred_waste": fred_waste, "epa_msw": epa_msw, "eia_930": eia_930, "eia_mer": eia_mer, "fred_power": fred_power, "owid_elec": owid_elec, "owid_chem": owid_chem, "fred_chem": fred_chem, "eia_ngl": eia_ngl, "eurostat_chem": eurostat_chem, "usgs_heavy": usgs_heavy, "fred_heavy": fred_heavy, "owid_co2": owid_co2, "ers_food_dollar": ers_food_dollar, "ers_costs": ers_costs, "ers_farm_income": ers_farm_income, "owid_ag": owid_ag, "fred_food": fred_food, "ne_land": ne_land, "usgs_ds140": usgs_ds140, "fred_metals": fred_metals, "sec_ifrs": sec_ifrs, "eia_gas": eia_gas, "eia_petroleum": eia_petroleum, "eia_intl": eia_intl, "eia_pump": eia_pump, "fred_energy": fred_energy, "fred_market": fred_market, "owid_tech": owid_tech, "sec_quarterly": sec_quarterly, "fred_cycle": fred_cycle, "esef_maersk": esef_maersk, "damodaran_roc": damodaran_roc, "census_conc": census_conc, "eia_power": eia_power, "fred_pay": fred_pay, "bea_real": bea_real, "sec_annual": sec_annual, "fred_prices": fred_prices, "census_susb": census_susb, "bea_va": bea_va, "wb_mfg_usd": wb_mfg_usd, "bea_hist": bea_hist, "bea_io": bea_io, "fred_jobs": fred_jobs, "wb_shares": wb_shares}
+JOBS.update({"fdic_hist": fdic_hist, "fdic_failures": fdic_failures, "bis_credit": bis_credit})  # Part 43
+
 
 if __name__ == "__main__":
     names = list(JOBS) if "--all" in sys.argv else sys.argv[1:]

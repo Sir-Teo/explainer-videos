@@ -39,11 +39,12 @@ class Stack(VoiceoverScene):
         hd = tx(f"UnitedHealth's businesses, 2025 revenue: together {bn(S['unh_rev'], 0)}", 22, WHITE, bold=True).to_edge(UP, buff=0.4)
         src = source("UnitedHealth Group, Form 10-K for 2025: segment revenues and eliminations", size=12)
         beat(self,
-             f"<bookmark mark='a'/> UnitedHealth is the clearest case. Its insurer, UnitedHealthcare, took in {S['unh']['UnitedHealthcare']:.0f} "
-             f"billion dollars in 2025. <bookmark mark='b'/> Optum Health, its doctors and clinics, {S['unh']['Optum Health']:.0f} billion. "
-             f"<bookmark mark='c'/> Optum Insight, data and services, {S['unh']['Optum Insight']:.0f} billion. <bookmark mark='d'/> Optum Rx, "
-             f"its benefit manager, {S['unh']['Optum Rx']:.0f} billion. <bookmark mark='e'/> But {S['unh_elim']:.0f} billion dollars of "
-             "that was one UnitedHealth business selling to another: the insurer paying its own doctors and its own benefit manager.",
+             "<bookmark mark='a'/> UnitedHealth is the clearest case. Its insurer, UnitedHealthcare, took in "
+             f"{S['unh']['UnitedHealthcare']:.0f} billion dollars in 2025. <bookmark mark='b'/> Then come Optum Health, its "
+             "doctors and clinics; <bookmark mark='c'/> Optum Insight, which sells data, software and services to hospitals "
+             "and insurers; <bookmark mark='d'/> and Optum Rx, its benefit manager. <bookmark mark='e'/> But "
+             f"{S['unh_elim']:.0f} billion dollars of all that was one UnitedHealth business selling to another: the insurer "
+             "paying its own doctors and its own benefit manager, at prices set inside the company.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def earnings(self):
@@ -57,12 +58,12 @@ class Stack(VoiceoverScene):
         note = tx("when one link is squeezed, another may still earn", 20, STOCK, bold=True).to_edge(DOWN, buff=1.3)
         src = source("UnitedHealth Group, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In a bad year the links behave differently. <bookmark mark='b'/> The insurer earned {S['uhc_ops']:.1f} "
-             f"billion dollars, down from {S['uhc_ops24']:.1f} the year before. <bookmark mark='c'/> The benefit manager earned "
-             f"{S['rx_ops']:.1f} billion, up from {S['rx_ops24']:.1f}. <bookmark mark='d'/> The doctors' business went from "
-             f"{S['health_ops24']:.1f} billion of earnings to a small loss. "
-             "<bookmark mark='e'/> In this series' reading, that is one reason to own every link: when one is squeezed, another may "
-             "still earn.",
+             "<bookmark mark='a'/> In a bad year the links behave differently. <bookmark mark='b'/> The insurer's earnings "
+             "fell by about two-fifths. <bookmark mark='c'/> The benefit manager's rose. <bookmark mark='d'/> The doctors' "
+             f"business went from {S['health_ops24']:.1f} billion dollars of earnings to a small loss. <bookmark mark='e'/> "
+             "That is one reason to own every link: when one is squeezed, another may still earn. It is also why the payments "
+             "between them draw scrutiny. A dollar the insurer pays its own doctors counts as care under the loss-ratio rule, "
+             "but the profit on it stays in the family.",
              base=[t[0], src], steps=[t[1], t[2], t[3], note])
 
     def cvs(self):
@@ -73,10 +74,10 @@ class Stack(VoiceoverScene):
         hd = tx("CVS Health's businesses, 2025 revenue", 22, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("CVS Health, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> CVS Health is built the same way: Aetna, the insurer, {S['cvs']['Health Care Benefits (Aetna)']:.0f} "
-             f"billion dollars; <bookmark mark='b'/> Caremark, the benefit manager, {S['cvs']['Health Services (Caremark)']:.0f} billion; "
-             f"<bookmark mark='c'/> the pharmacies, {S['cvs']['Pharmacy and Consumer Wellness']:.0f} billion; <bookmark mark='d'/> and "
-             f"{S['cvs_elim']:.0f} billion of sales inside the group. Cigna owns Express Scripts and its specialty pharmacies.",
+             "<bookmark mark='a'/> CVS Health is built the same way: Aetna, the insurer; <bookmark mark='b'/> Caremark, the "
+             "benefit manager, the biggest of the three by revenue; <bookmark mark='c'/> and the pharmacies, "
+             f"<bookmark mark='d'/> with {S['cvs_elim']:.0f} billion dollars of sales inside the group. Cigna owns Express "
+             "Scripts and its specialty pharmacies.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def pharmacies(self):
@@ -91,11 +92,11 @@ class Stack(VoiceoverScene):
                       tx(f"CVS's stores dispensed about {S['retail']}% of US retail prescriptions in 2025, among about {S['us']:,} pharmacies", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1).to_edge(DOWN, buff=0.9)
         src = source("CVS Health, Forms 10-K for 2021 and 2025; Walgreens Boots Alliance, Form 10-K for fiscal 2024 and 8-K of 28 August 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The pharmacy counter itself is shrinking. CVS had more than {S['stores21']:,} stores at the end of "
-             f"2021 <bookmark mark='b'/> and about {S['stores']:,} at the end of 2025. <bookmark mark='c'/> Its benefit manager served "
-             f"{S['pbm21']} million plan members <bookmark mark='d'/> and now {S['pbm']} million. Walgreens planned to close twelve to "
-             "thirteen hundred stores, and in August 2025 was bought out of the stock market for eleven dollars forty-five a share. "
-             "Squeezed between benefit managers that set what pharmacies are paid, the chains are retreating.",
+             f"<bookmark mark='a'/> The pharmacy counter itself is shrinking. CVS had more than {S['stores21']:,} stores at "
+             f"the end of 2021 <bookmark mark='b'/> and about {S['stores']:,} four years later. <bookmark mark='c'/> Its "
+             f"benefit manager's plan members fell too, <bookmark mark='d'/> to {S['pbm']} million. Walgreens planned to close "
+             "twelve to thirteen hundred stores, and in August 2025 was bought out of the stock market for eleven dollars "
+             "forty-five a share. Squeezed by benefit managers that set what pharmacies are paid, the chains are retreating.",
              base=[src], steps=[rows[0], rows[1], rows[2], VGroup(rows[3], note)])
 
     def lesson(self):

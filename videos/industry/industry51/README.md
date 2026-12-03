@@ -16,7 +16,8 @@ It opens with Eli Lilly telling the Senate Finance Committee in 2019 that it kep
 about $24 in 2018, while the pen's list price nearly doubled. In 2025 Lilly reported $65.2bn of revenue after $62.1bn of
 rebates, discounts and returns: about 49 cents of each list-price dollar went back down the channel. From there it covers:
 
-- Run it: price a health plan for a town of 20,000 people who must all pay the same. At the town's average cost of $7,752, 61%
+- Run it: price a health plan for a town of 20,000 people who must all pay the same; the viewer picks a price, then one
+  way to hold the healthy in (a penalty, a subsidy, a deductible or a narrow network), before seeing what each does. At the town's average cost of $7,752, 61%
   buy, and they cost $9,958; repricing each year to the buyers' cost settles at $12,118 with 35% insured. A $3,000 subsidy holds
   74% at $9,151, a $1,000 penalty 45%; a deductible or a narrow network alone drives the healthy away. When the subsidy ends the
   market falls back, as America's did in 2026, when the enhanced subsidies expired, the average premium before tax credits rose

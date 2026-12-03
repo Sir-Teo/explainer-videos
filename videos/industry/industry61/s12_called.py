@@ -82,11 +82,12 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say India will make more than {C['threshold']} million tonnes of crude steel "
-             f"in 2027, against {C['india25']:.0f} million in 2025, and give it {100 * C['prob']:.0f} per cent. "
-             f"<bookmark mark='b'/> For: it needs about {C['need']:.0f} per cent a year, less than it has been growing. "
-             "Against: building could slow, cheap imports could take the market, and new mills can be late. "
-             "<bookmark mark='c'/> worldsteel's figures will settle it early in 2028.",
+             "<bookmark mark='a'/> And a forecast of our own, written down on the second of December 2026: India will make "
+             f"more than {C['threshold']} million tonnes of crude steel in 2027, up from {C['india25']:.0f} million in 2025. "
+             f"The odds we put on it: {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> Why so confident? It needs only "
+             "about six per cent growth a year, less than India has managed lately. Why not more? Building could slow, "
+             "cheap steel from China could take the market, and new mills are often late. <bookmark mark='c'/> The World "
+             "Steel Association's figure for 2027, out early in 2028, decides it.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

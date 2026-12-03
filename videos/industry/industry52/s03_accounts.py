@@ -26,12 +26,12 @@ class Accounts(VoiceoverScene):
         hd = tx(f"Public universities' revenue, 2021-22: {bn(A['total'], 0)}", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("NCES, Digest of Education Statistics 2023, Table 333.10", size=12)
         beat(self,
-             f"<bookmark mark='a'/> America's public colleges took in {A['total']:.0f} billion dollars in 2021-22. The two largest sources "
-             f"were almost equal: {A['state_approp']:.0f} billion from state governments <bookmark mark='b'/> and {A['tuition']:.0f} "
-             f"billion of tuition. <bookmark mark='c'/> Then their hospitals, {A['hospital']:.0f} billion. <bookmark mark='d'/> The "
-             f"federal government added about {A['fed_nonop'] + A['fed_grants']:.0f} billion, half as grants for students and half for "
-             "research, <bookmark mark='e'/> and the rest came from dormitories, dining halls and stadiums, <bookmark mark='f'/> gifts, "
-             "<bookmark mark='g'/> and, that year, investment losses.",
+             f"<bookmark mark='a'/> America's public colleges took in {A['total']:.0f} billion dollars in 2021-22. The two "
+             "largest sources were almost equal: money from state governments <bookmark mark='b'/> and tuition, about "
+             f"{A['tuition']:.0f} billion each. <bookmark mark='c'/> Then came their hospitals. <bookmark mark='d'/> The "
+             f"federal government added about {A['fed_nonop'] + A['fed_grants']:.0f} billion, half as grants for students and "
+             "half for research, <bookmark mark='e'/> and the rest came from dormitories, dining halls and stadiums, "
+             "<bookmark mark='f'/> gifts, <bookmark mark='g'/> and, that year, investment losses.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], VGroup(rows[3], rows[4]), rows[5], rows[6], rows[7]])
 
     def pub_out(self):
@@ -45,10 +45,11 @@ class Accounts(VoiceoverScene):
         hd = tx(f"Public universities' spending, 2021-22: {bn(A['total'], 0)}", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("NCES, Digest of Education Statistics 2023, Table 334.10; this series' shares", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Where did it go? Teaching, the thing a student pays for, was {A['instruction']:.0f} billion dollars, "
-             f"{100 * A['instruction'] / A['total']:.0f} per cent. <bookmark mark='b'/> Hospitals and research together took about as much. "
-             "<bookmark mark='c'/> Administration, the libraries and computing that support teaching, housing and dining, aid, student "
-             "services: each a slice. A university is several businesses under one name.",
+             f"<bookmark mark='a'/> Where did it go? Teaching, the thing a student pays for, was {A['instruction']:.0f} "
+             f"billion dollars, about {100 * A['instruction'] / A['total']:.0f} per cent. <bookmark mark='b'/> Hospitals and "
+             "research together took about as much. <bookmark mark='c'/> Administration, the libraries and computing that "
+             "support teaching, housing and dining, aid, student services: each a slice. A university is several businesses "
+             "under one name, and the student's tuition is only one of the ways they are paid for.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1:3], rows[3:]])
 
     def pnp(self):
@@ -61,11 +62,12 @@ class Accounts(VoiceoverScene):
                          (bn(r["investment"], 0), "investment return that year", OUT)], y=-1.0, size=34, span=9)
         src = source("NCES, Digest of Education Statistics 2023, Tables 333.40 and 334.30", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Private non-profit colleges get no state appropriation to speak of. They live on tuition, "
+             "<bookmark mark='a'/> Private non-profit colleges get no state appropriation to speak of. They live on tuition, "
              f"{r['tuition']:.0f} billion dollars after their own discounts, <bookmark mark='b'/> on gifts and grants, "
-             f"{r['gifts_grants']:.0f} billion, <bookmark mark='c'/> and on federal money, {r['federal']:.0f} billion. "
-             f"<bookmark mark='d'/> Teaching was {100 * e['instruction'] / e['total']:.0f} per cent of their spending. <bookmark mark='e'/> "
-             "And their endowments swing the totals: in 2021-22 markets fell, and investment returns were negative.",
+             "<bookmark mark='c'/> and on federal money, those two together almost as much again. <bookmark mark='d'/> "
+             f"Teaching was {100 * e['instruction'] / e['total']:.0f} per cent of their spending. <bookmark mark='e'/> And "
+             "their endowments, the invested gifts of the past, swing the totals: in 2021-22 markets fell, and investment "
+             "returns were negative.",
              base=[src], steps=list(c) + list(c2))
 
     def per_student(self):
@@ -77,8 +79,11 @@ class Accounts(VoiceoverScene):
         src = source("NCES, Digest of Education Statistics 2023, Tables 333.10, 333.40 and 303.10 (fall 2021); this series' ratio", size=12)
         beat(self,
              f"<bookmark mark='a'/> Divide by students. Public colleges took in about {pu:,.0f} dollars per student enrolled, "
-             f"<bookmark mark='b'/> private non-profits about {pn:,.0f}, counting their hospitals and research. Either way, well "
-             "above the average list tuition: a college is not paid for by its students alone.",
+             f"<bookmark mark='b'/> private non-profits about {pn:,.0f}, counting their hospitals and research. Either way, "
+             "well above the average list tuition: a college is not paid for by its students alone. That is the first oddity "
+             "of this industry. In most businesses the customer pays more than the product costs to make; here the typical "
+             "student pays less, and someone else, a state, a donor long dead, a federal agency or a hospital patient, makes "
+             "up the rest.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def share(self):
@@ -92,9 +97,9 @@ class Accounts(VoiceoverScene):
         src = source("NCES, Digest of Education Statistics 2023, Tables 334.10 and 334.30; this series' shares (years ending in spring)", size=12)
         i = C["inst"]
         beat(self,
-             f"<bookmark mark='a'/> And teaching's share is shrinking. At public universities it fell from {i[2010]:.0f} per cent of "
-             f"spending in 2009-10 to {i[2022]:.0f} per cent in 2021-22. <bookmark mark='b'/> At private non-profits, from "
-             f"{C['inst_np'][2010]:.0f} to {C['inst_np'][2022]:.0f}. Hospitals, research and services grew faster.",
+             f"<bookmark mark='a'/> And teaching's share is shrinking. At public universities it fell from {i[2010]:.0f} per "
+             f"cent of spending to {i[2022]:.0f} per cent in twelve years. <bookmark mark='b'/> At private non-profits it fell "
+             "too. Hospitals, research and services grew faster.",
              base=[ch.frame, src], steps=[VGroup(L["public"], Lb["public"]), VGroup(L["private non-profit"], Lb["private non-profit"])])
 
     def lesson(self):
@@ -107,8 +112,8 @@ class Accounts(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> public universities live on the state and on tuition, about equally. <bookmark mark='b'/> "
-             "Private ones on tuition, gifts and their endowments. <bookmark mark='c'/> Teaching is about a quarter of what they "
-             "spend, <bookmark mark='d'/> because a university is several businesses at once: a school, a laboratory, a hospital, a "
-             "hotel and sometimes a stadium.",
+             "<bookmark mark='a'/> Public universities live on the state and on tuition, about equally. <bookmark mark='b'/> "
+             "Private ones live on tuition, gifts and their endowments. <bookmark mark='c'/> Teaching is about a quarter of "
+             "what they spend, <bookmark mark='d'/> because a university is several businesses at once: a school, a "
+             "laboratory, a hospital, a hotel and sometimes a stadium.",
              base=[head("A university's accounts"), tag], steps=list(g))

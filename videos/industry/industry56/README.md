@@ -5,7 +5,9 @@ Part 56 of a sixty-four-part series on how each industry works (see [the series 
 and who is making the equipment? It answers with IRENA's and Nemet's module prices and capacity, IRENA's levelized costs
 and installed capacity by country (via Our World in Data); the Department of Energy's battery pack costs; the EIA's Annual
 Energy Outlooks of 2010 to 2020 and its Electric Power Annual 2025; First Solar's, GE Vernova's, Southern Company's and
-Albemarle's Forms 10-K for 2025 and JinkoSolar's and Daqo's Forms 20-F; the SEC company facts of twenty-six makers,
+Albemarle's Forms 10-K for 2025 and JinkoSolar's, Daqo's and ReNew's Forms 20-F; CATL's and Vestas's annual reports for 2025,
+Siemens Energy's results for fiscal 2025, LG Energy Solution's audited accounts for 2025 and Panasonic's results for fiscal
+2026; the SEC company facts of twenty-six makers,
 developers and suppliers; 26 U.S.C. 45Y as amended in July 2025; interest rates via FRED; and the Works' learning curves,
 power plants and electrolyser. The answer: the parts made in factories by the million have learned, solar a quarter
 cheaper for every doubling and batteries a sixth, so most of the cost is a learning investment paid early and the price
@@ -33,7 +35,9 @@ of American solar in 2025; 393 billion came. From there it covers:
   against $1,581m of pre-tax profit (4 cents a watt for a cell, 7 for a module); Enphase, SolarEdge and Nextpower;
 - wind and the grid's equipment: world wind capacity from 17 GW in 2000 to 1,291 GW in 2025; GE Vernova's wind segment
   EBITDA of -$1,033m in 2023 and -$598m in 2025 on about $9bn of revenue, offshore revenue from $1,455m to $652m, while
-  grid revenue rose from $3,955m to $6,620m; capacity factors of 91% for nuclear, 34% for wind and 24% for solar;
+  grid revenue rose from $3,955m to $6,620m; in Europe, Siemens Gamesa's loss before special items of €1.36bn on €10.4bn
+  of revenue in fiscal 2025 against Siemens Energy's grid business, up a fifth at a 16% margin; capacity factors of 91%
+  for nuclear, 34% for wind and 24% for solar;
 - an intermission: solar capacity by country (China 1,202 GW in 2025, the EU 368, the US 211, India 136, Japan 92) and wind
   (China 641 GW); China's half of both; world solar ten times its 2015 level;
 - batteries and cars: a 60 kWh pack at $85,000 in 2008 and $8,300 in 2023; electric cars at 25% of new car sales worldwide in
@@ -45,7 +49,11 @@ of American solar in 2025; 393 billion came. From there it covers:
   a solar farm; Constellation's profits and the small-reactor developers' losses;
 - policy and the landscape in December 2026: the Inflation Reduction Act (2022) and its July 2025 amendment, which ends the
   production credit for wind and solar projects started after 4 July 2026 unless in service by the end of 2027; revenue
-  and median pre-tax margins of twenty-four listed companies; the map;
+  and median pre-tax margins of twenty-four listed companies; then the leaders outside America from their own reports, in
+  dollars at 2025's H.10 averages: CATL ($59bn, 21% kept before tax), JinkoSolar (a 14% loss), Siemens Energy ($44bn, 6%),
+  Vestas ($21bn, 6%), LG Energy Solution ($17bn, 2%, its operating profit smaller than the American production credit it
+  booked), Panasonic's Energy segment ($6.6bn, 7% operating) and India's ReNew ($1.5bn, 10%, with finance costs 46% of
+  revenue), so the landscape covers America, China, Europe, Japan and Korea, and India; the map;
 - Called it?: every EIA outlook from 2010 to 2020 projected less American solar in 2025 than came, from 19 billion kWh in
   the 2010 edition (twenty times short) to 312 billion in the 2020 edition (21% short). This series' call: American solar
   generation in 2026 above 470 billion kWh, at 60%.
@@ -70,18 +78,18 @@ the companies' accounts (`sec_transition.csv`) and interest rates (`fred_transit
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | Twenty-two doublings | Fifty years of modules; the fitted rate; the outlooks; one machine; the title |
-| 1 | Run it: buy a technology down its curve | The learning investment; four technologies; their buydowns; even split; concentrate; no learning; solar's bill; the lesson |
+| 1 | Run it: buy a technology down its curve | The learning investment; four technologies; their buydowns and the choice (pause and pick); even split; concentrate; no learning; solar's bill; the lesson |
 | 2 | Learning curves, measured | Levelized costs; battery packs; their learning rate; Vogtle; rates compared; the lesson |
 | 3 | The cost of capital | A solar farm; costs against rates; the split; interest rates; three costs of money; the lesson |
 | 4 | Solar's chain | The five stages; polysilicon; modules; First Solar; the 45X credit; inverters and trackers; the lesson |
-| 5 | Wind, and the grid's equipment | Wind capacity; GE Vernova's wind; offshore; the grid business; capacity factors; the lesson |
+| 5 | Wind, and the grid's equipment | Wind capacity; GE Vernova's wind; offshore, with Siemens Gamesa; the grid business, with Siemens Energy's; capacity factors; the lesson |
 | — | Intermission | Solar capacity by country; wind; China's half |
 | 6 | Batteries and cars | A pack's cost; electric cars' share; lithium; Tesla; grid storage; the lesson |
 | 7 | The system | Capacity; generation; rooftops; seasons; what is left out; the lesson |
 | 8 | Hard cases: hydrogen and nuclear | A kilogram of hydrogen; its cases; Plug Power; nuclear; a kilowatt delivered; the nuclear companies; the lesson |
-| 9 | Policy and the landscape, December 2026 | The credits and their end; revenue; margins; the map |
+| 9 | Policy and the landscape, December 2026 | The credits and their end; revenue; margins; the leaders outside America (China, Europe, Korea, Japan, India); the map |
 | 10 | Called it? | The outlooks' fan; outlook by outlook; the verdict; this series' call; what to watch |
-| — | Rebuilding the machine | The answer; five numbers; Part 57 |
+| — | Rebuilding the machine | The answer; five numbers; one fire in the Ruhr as Part 57's question |
 
 ## What is computed, and from what
 

@@ -29,11 +29,12 @@ class Hook(VoiceoverScene):
         beat(self,
              "Look at the solar panels on a neighbour's roof. They are the end of one of the steepest price falls in the "
              "history of manufacturing. "
-             f"<bookmark mark='a'/> In {H['y0']} a solar module cost about {H['p0']:.0f} dollars a watt in today's money, and the "
-             f"whole world had installed about half a megawatt. <bookmark mark='b'/> In {H['y1']} a module cost "
-             f"{100 * H['p1']:.0f} cents a watt, and the world had installed {H['c1'] / 1e6:.1f} terawatts, four million times "
-             "as much. <bookmark mark='c'/> On scales like these, where each step is ten times the last, the path is "
-             "almost a straight line.",
+             f"<bookmark mark='a'/> In {H['y0']} a solar module, the glass-fronted panel that turns light into current, cost "
+             f"about {H['p0']:.0f} dollars a watt in today's money, and the whole world had installed about half a megawatt, "
+             "less than one small solar farm today. <bookmark mark='b'/> Fifty years later a module costs about a tenth of a "
+             "dollar a watt, and the world has installed millions of times as much. <bookmark mark='c'/> On scales like these, "
+             "where each step is ten times the last, the path is almost a straight line: the more panels the world had built, "
+             "the cheaper the next one was.",
              base=[ch.frame, src], steps=[m0, m1, ch.lines["solar modules"]])
 
     def fit_(self):
@@ -46,11 +47,13 @@ class Hook(VoiceoverScene):
         fit(note)
         tag = estimate_tag(f"this series' least-squares fit of log price on log capacity (R² {H['r2']:.2f})", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Fit a line, and every time the world's solar capacity has doubled, the price of a module has "
-             f"fallen by about {H['lr']:.0f} per cent. <bookmark mark='b'/> Capacity has doubled about {H['doublings']:.0f} times "
-             f"since {H['y0']}. <bookmark mark='c'/> Twenty-two steps of a quarter each take a price down by "
-             f"{H['fall']:.1f} per cent. The pattern is called a learning curve: the more a factory makes, the better it gets at "
-             "making it.",
+             "<bookmark mark='a'/> Fit a line through those points and it says something simple: every time the world's solar "
+             f"capacity doubled, the price of a module fell by about a quarter, {H['lr']:.0f} per cent. <bookmark mark='b'/> And "
+             "capacity has doubled again and again, about twenty-two times in fifty years. <bookmark mark='c'/> Take a quarter "
+             "off twenty-two times and almost nothing is left: the price has fallen by more than ninety-nine per cent. The "
+             "pattern is called a learning curve. The more a whole industry makes, the better its factories get at making it: "
+             "bigger plants, thinner slices of silicon, fewer wasted steps and a thousand small fixes. An American engineer, "
+             "Theodore Wright, found the same rule in aircraft factories in the nineteen-thirties.",
              base=[note, tag], steps=list(c))
 
     def forecasts(self):
@@ -61,11 +64,12 @@ class Hook(VoiceoverScene):
         hd = tx("America's solar generation in 2025, as the EIA projected it", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("EIA, Annual Energy Outlooks 2010-2020 (Table 16) and Electric Power Annual 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> The rule was known for decades, and forecasters kept expecting it to stop. America's Energy "
-             f"Information Administration projected in its {list(C['f25'])[0]} outlook that the country would generate about "
-             f"{C['f25'][2010]:.0f} billion kilowatt-hours from the sun in 2025. <bookmark mark='b'/> Later outlooks raised the "
-             f"figure again and again. <bookmark mark='c'/> What happened: {C['a25']:.0f} billion. Chapter ten checks every "
-             "outlook.",
+             "<bookmark mark='a'/> The rule was known for decades, and the experts kept expecting it to stop. In "
+             f"{list(C['f25'])[0]}, America's Energy Information Administration, the government's own statisticians of energy, "
+             "projected how much electricity the country would make from the sun in 2025. <bookmark mark='b'/> Each later "
+             "outlook raised the figure, and each was still too low. <bookmark mark='c'/> What came was about twenty times the "
+             "first projection. Why careful forecasters missed by so much, in the same direction, year after year, is a question "
+             "this film comes back to at the end.",
              base=[rows.axis, hd, src], steps=[rows[:1], rows[1:4], rows[4:]])
 
     def system(self):

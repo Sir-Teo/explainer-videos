@@ -27,8 +27,9 @@ class Hook(VoiceoverScene):
              "In March 1930, on Fifth Avenue in New York, builders broke ground for the Empire State Building. "
              "<bookmark mark='a'/> On the first of May 1931, President Hoover pressed a button in Washington and the "
              f"building opened: {H['days']} days after the ground was broken. <bookmark mark='b'/> It has {H['floors']} "
-             f"floors. <bookmark mark='c'/> At its fastest, its steel frame rose {H['stories']} storeys a week, and the "
-             f"whole thing took more than {H['hours']} million hours of work.",
+             f"floors. <bookmark mark='c'/> At its fastest, its steel frame rose {H['stories']} storeys a week, with "
+             "different trades working on different floors at the same time. By its owners' account the building was "
+             "complete a full month before the opening ceremony, and, they say, nothing of its size has been built faster since.",
              base=[frame.floors[0], VGroup(frame[0]), src],
              steps=[[c[0], *frame.floors[1:12]], [c[1], *frame.floors[12:24], crane], [c2[0], *frame.floors[24:]], c2[1]])
 
@@ -44,11 +45,12 @@ class Hook(VoiceoverScene):
         beat(self,
              "Now a project of our own century. <bookmark mark='a'/> In November 2008 California's high-speed rail "
              f"authority said its line from Los Angeles to San Francisco would cost about {H['hsr08']} billion dollars. "
-             f"<bookmark mark='b'/> Its 2026 plan puts the first phase at {H['phase1']:.1f} billion, using existing tracks "
-             f"for part of the way, with completion in {H['p1_done']}. <bookmark mark='c'/> Built as first designed, "
-             f"{H['full']:.1f} billion. <bookmark mark='d'/> The first stretch, in the Central Valley, between Merced and "
-             f"Bakersfield, is now due in {H['mb_done']}. Some of those numbers are in dollars of different years; none of "
-             "the difference is small.",
+             "<bookmark mark='b'/> Its 2026 plan puts the first phase at almost four times that, even using existing "
+             "tracks for part of the way, and finished more than thirty years after the vote. <bookmark mark='c'/> Built "
+             f"as first designed, {H['full']:.0f} billion. <bookmark mark='d'/> The first stretch, in the Central Valley, "
+             "between Merced and Bakersfield, runs far from both Los Angeles and San Francisco, and is still years from "
+             "carrying a passenger. "
+             "Some of those numbers are in dollars of different years; none of the difference is small.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2], note])
 
     def output(self):
@@ -62,11 +64,11 @@ class Hook(VoiceoverScene):
         src = source("BEA, real value added by industry (chain-type quantity indexes, 1947-2025, linked at 1997); BLS "
                      "employment via FRED; whole economy: real GDP per nonfarm job", size=12)
         beat(self,
-             "And the strangest picture in this series. <bookmark mark='a'/> Since 1970, what an American factory worker "
+             "And the strangest picture of all. <bookmark mark='a'/> Since 1970, what an American factory worker "
              f"produces, measured in real terms, has grown {P['per']['manufacturing'][2025]:.1f} times. "
-             f"<bookmark mark='b'/> Across the whole economy, about {P['per']['all'][2025]:.0f} times. "
+             "<bookmark mark='b'/> Across the whole economy, about twice as much. "
              "<bookmark mark='c'/> In construction it has fallen: by this measure, a construction worker in 2025 "
-             f"produced {P['per']['construction'][2025]:.2f} of what one produced in 1970. By this measure construction "
+             "produced less than one did in 1970, with power tools, cranes and computers that did not exist then. By this measure construction "
              "has gone backwards while most of the economy moved forward, and this film is about why.",
              base=[ch.frame, one, src], steps=[[ch.lines["manufacturing"], ch.labels["manufacturing"]],
                                                [ch.lines["whole economy"], ch.labels["whole economy"]],

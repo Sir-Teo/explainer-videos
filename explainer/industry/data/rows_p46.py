@@ -226,3 +226,77 @@ add(
     wk("wk46.fixed", 0.20, "US$ billion", "costs a year that do not scale with assets: portfolio managers, analysts, systems", 0.05, 0.50),
     wk("wk46.variable", 0.15, "percent", "costs per dollar of assets: distribution, administration, custody", 0.05, 0.30),
 )
+
+
+# The managers outside America (checked 2026-12-03), from their own annual reports, converted to dollars at the Federal
+# Reserve's H.10 annual average for 2025 (for a fiscal year to March 2026, the calendar year most of it falls in).
+C2 = "2026-12-03"
+AMUNDI = "https://about.amundi.com/files/nuxeo/dl/8c36b51c-1cc9-4c59-933e-e8931540c334"
+UBS4Q = ("https://www.ubs.com/content/dam/assets/cc/investor-relations/quarterlies/2025/4q25/"
+         "full-report-ubs-group-consolidated-4q25.pdf")
+SDR = "https://mybrand.schroders.com/m/2362b70df2dc8667/original/Annual-Report-FY25-CFO-statement.pdf"
+NMR = SEC + "1163653/000119312526277134/d116282d20f.htm"
+GF = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041600468.pdf"
+HDFC = "https://files.hdfcfund.com/s3fs-public/2026-04/Press%20Release%20-%20Q4%20FY26.pdf"
+
+
+def w(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+def fx(key, value, unit, series):
+    """The dollar's annual average rate for 2025 (Federal Reserve H.10), shared by Parts 46-50's landscapes."""
+    return Row(key, value, unit, f"annual average exchange rate, 2025 (FRED series {series})", "Federal Reserve, H.10 foreign "
+               "exchange rates, annual average, via FRED", f"https://fred.stlouisfed.org/series/{series}", "2025", C2,
+               "official", parts=(46, 47, 48, 49, 50))
+
+
+add(
+    fx("fx46.eur", 1.1306, "US$ per euro", "AEXUSEU"),
+    fx("fx46.gbp", 1.3192, "US$ per pound", "AEXUSUK"),
+    fx("fx46.chf", 0.8305, "Swiss francs per US$", "AEXSZUS"),
+    fx("fx46.jpy", 149.5686, "yen per US$", "AEXJPUS"),
+    fx("fx46.cny", 7.1875, "yuan per US$", "AEXCHUS"),
+    fx("fx46.inr", 87.1468, "rupees per US$", "AEXINUS"),
+    fx("fx46.krw", 1421.3963, "won per US$", "AEXKOUS"),
+    w("am46.rev", 3341.676, "EUR million", "Amundi net revenues, 2025: net revenues from commissions and other client activities "
+      "(EUR 3,282.5m), net financial income (92.9m) and other net income (-33.7m); EUR 2,380bn under management at the end of 2025",
+      "Amundi, Universal Registration Document 2025, section 6.2.1 (consolidated income statement)", AMUNDI, "FY2025"),
+    w("am46.goi", 1446.281, "EUR million", "Amundi gross operating income, 2025 (net revenues less general operating expenses of "
+      "EUR 1,895.4m; before cost of risk, associates and a EUR 402m gain on other assets)",
+      "Amundi, Universal Registration Document 2025, section 6.2.1 (consolidated income statement)", AMUNDI, "FY2025"),
+    w("ubs46.gwm_rev", 25960, "US$ million", "UBS Global Wealth Management total revenues, 2025 (invested assets US$4,753bn at "
+      "31 December 2025)", "UBS Group, fourth quarter 2025 report (Global Wealth Management)", UBS4Q, "FY2025"),
+    w("ubs46.gwm_pbt", 5207, "US$ million", "UBS Global Wealth Management business division operating profit before tax, 2025, as "
+      "reported", "UBS Group, fourth quarter 2025 report (Global Wealth Management)", UBS4Q, "FY2025"),
+    w("ubs46.am_rev", 3156, "US$ million", "UBS Asset Management total revenues, 2025; invested assets US$2,098bn, of which "
+      "US$1,040bn passive; gross margin on invested assets 16 basis points", "UBS Group, fourth quarter 2025 report (Asset "
+      "Management)", UBS4Q, "FY2025"),
+    w("ubs46.am_pbt", 719, "US$ million", "UBS Asset Management business division operating profit before tax, 2025, as reported",
+      "UBS Group, fourth quarter 2025 report (Asset Management)", UBS4Q, "FY2025"),
+    w("sdr46.rev", 2589.8, "GBP million", "Schroders adjusted net operating income, 2025 (net operating revenue GBP 2,504.3m plus "
+      "its share of joint ventures' and associates' profits); AUM including joint ventures GBP 823.7bn",
+      "Schroders, Annual Report and Accounts 2025, Chief Financial Officer's statement", SDR, "FY2025"),
+    w("sdr46.op", 756.6, "GBP million", "Schroders adjusted operating profit, 2025 (adjusted cost-to-income ratio 71%; statutory "
+      "profit before tax GBP 673.8m)", "Schroders, Annual Report and Accounts 2025, Chief Financial Officer's statement", SDR,
+      "FY2025"),
+    w("nmr46.rev", 258516, "JPY million", "Nomura Holdings, Investment Management division net revenue, year to 31 March 2026 "
+      "(business revenue JPY 223,699m; investment gains, including on its stake in American Century, JPY 34,817m); "
+      "assets under management JPY 136.9 trillion at 31 March 2026", "Nomura Holdings, Form 20-F for the year to 31 March 2026 "
+      "(Operating Results of Investment Management)", NMR, "FY2026 (to 2026-03-31)"),
+    w("nmr46.pbt", 88297, "JPY million", "Nomura Holdings, Investment Management division income before income taxes, year to 31 "
+      "March 2026", "Nomura Holdings, Form 20-F for the year to 31 March 2026 (Operating Results of Investment Management)", NMR,
+      "FY2026 (to 2026-03-31)"),
+    w("efd46.rev", 13539.0, "CNY million", "E Fund Management total revenue, 2025 (summarised financial information of a material "
+      "associate); public funds under management RMB 2,570.54bn at the end of 2025, RMB 1,817.9bn excluding money market funds, "
+      "first in China", "GF Securities, 2025 Annual Report (note 24, investments in associates; E Fund is 22.65% owned)", GF,
+      "FY2025"),
+    w("efd46.profit", 3806.211, "CNY million", "E Fund Management profit for the year, 2025 (after tax; the associate's operating "
+      "profit is not disclosed)", "GF Securities, 2025 Annual Report (note 24, investments in associates)", GF, "FY2025"),
+    w("hdfc46.rev", 41185, "INR million", "HDFC Asset Management revenue from operations, year to 31 March 2026; quarterly average "
+      "AUM INR 9,275bn in January-March 2026, an 11.4% share of India's mutual funds", "HDFC Asset Management Company, press "
+      "release of 16 April 2026 (results for the year to 31 March 2026)", HDFC, "FY2026 (to 2026-03-31)", kind="filing"),
+    w("hdfc46.op", 32114, "INR million", "HDFC Asset Management operating profit, year to 31 March 2026 (profit before tax, with "
+      "other income, INR 37,101m)", "HDFC Asset Management Company, press release of 16 April 2026", HDFC,
+      "FY2026 (to 2026-03-31)"),
+)

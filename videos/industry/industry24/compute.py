@@ -14,7 +14,7 @@ Items:
     carillion   the collapse of Carillion (NAO)
     contracts   Fluor's contract mix and charges; Quanta's backlog
     concession  Ferrovial: building against owning the road
-    landscape   the companies by revenue and margin
+    landscape   the companies by revenue and margin: America and Europe (SEC), China, Japan and India (own reports)
     called      the railway's dates against the reference class; this series' call
 """
 
@@ -150,6 +150,15 @@ def results() -> dict:
     for c in comp:
         g[c["group"]].append(c["margin"])
     R["chain"] = {k: float(np.median(v)) for k, v in g.items()}
+    # Asia's builders, from their own reports (latest year only; not in the American chain medians above)
+    jpy, cny, inr = get("p24.fx.jpy"), get("p24.fx.cny"), get("p24.fx.inr")
+    for nm, rv, net, fy, reg in (("China Railway Group", get("crg.rev") / 1e3 / cny, get("crg.net") / 1e3 / cny, 2025, "China"),
+                                 ("China Railway Construction", get("crcc.rev") / 1e3 / cny, get("crcc.net") / 1e3 / cny, 2025,
+                                  "China"),
+                                 ("Kajima", get("kaj.rev") / 1e3 / jpy, get("kaj.net") / 1e3 / jpy, 2026, "Japan"),
+                                 ("Larsen & Toubro", get("lt.rev") / 100 / inr, get("lt.net") / 100 / inr, 2026, "India")):
+        comp.append(dict(name=nm, group="asia", rev=rv, margin=net / rv, fy=fy, tk=nm, region=reg))
+    R["landscape"]["crg_new"] = get("crg.new") / cny
 
     R["called"] = dict(mb_done=get("hsr26.mb.done"), call_year=2034, prob=0.70, share=get("fly.share"), rail=get("fly.rail"))
     return R

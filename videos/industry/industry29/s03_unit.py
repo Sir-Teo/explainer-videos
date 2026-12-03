@@ -27,12 +27,14 @@ class Unit(VoiceoverScene):
                                              (p, f"${Un['ups']:.2f}", "a parcel in America", PARCEL))])
         src = source("Forms 10-K for 2025 of Union Pacific, J.B. Hunt, Old Dominion and UPS", size=12)
         beat(self,
-             "Four ways to sell moving things. <bookmark mark='a'/> Union Pacific earned "
-             f"{Un['rail_tm']:.1f} cents for each ton it carried a mile in 2025. <bookmark mark='b'/> J.B. Hunt's trucks "
-             f"earned {Un['tl_mile']:.2f} dollars for each mile with a full trailer. <bookmark mark='c'/> Old Dominion, "
-             "which carries loads too small to fill a truck, earned "
-             f"{Un['ltl_cwt']:.2f} for every hundred pounds. <bookmark mark='d'/> And UPS earned {Un['ups']:.2f} for each "
-             "parcel it delivered in America. Each unit fits its business, and the businesses are very different.",
+             "Each kind of freight is sold by the unit that matches what it costs. <bookmark mark='a'/> A railway sells "
+             "the ton-mile, one ton carried one mile, because its costs grow with weight and distance: Union Pacific "
+             f"earned about {Un['rail_tm']:.1f} cents for each one. <bookmark mark='b'/> A truckload carrier sells the "
+             "loaded mile, because its truck costs the same whatever is in the trailer. <bookmark mark='c'/> A part-load "
+             "carrier, which fills each trailer with several customers' pallets, sells by the hundredweight, a hundred "
+             "pounds, because space in a shared trailer is what it is rationing. <bookmark mark='d'/> And a parcel company "
+             "sells the piece, because its largest cost, as we will see, is the moment a driver walks up to a door. Four "
+             "units for four different businesses, and the differences between them are the plan of this film.",
              base=[src], steps=[VGroup(tr, labs[0]), VGroup(s, labs[1]), VGroup(t, labs[2]), VGroup(p, labs[3])])
 
     def container(self):
@@ -48,10 +50,11 @@ class Unit(VoiceoverScene):
         beat(self,
              "The same box can go two ways. J.B. Hunt sells both, so its numbers compare like with like. "
              f"<bookmark mark='a'/> A container on a train, with a truck to collect it and another to deliver it, earned "
-             f"about {Un['int_mile']:.2f} dollars a mile in 2025. <bookmark mark='b'/> A trailer pulled the whole way by a "
-             f"truck, {Un['tl_mile']:.2f}. <bookmark mark='c'/> The train is cheaper by about two-fifths a mile, but slower, "
-             f"and the trucks at each end cost the same however far it goes. So rail wins the long hauls, "
-             f"{Un['int_haul']:,.0f} miles on average, and the truck the shorter ones, {Un['tl_haul']:,.0f}.",
+             f"about {Un['int_mile']:.2f} dollars a mile. <bookmark mark='b'/> A trailer pulled the whole way by a truck, "
+             f"{Un['tl_mile']:.2f}. <bookmark mark='c'/> The train is about two-fifths cheaper a mile, because one crew "
+             "pulls a long line of boxes, but it is slower, and the trucks at each end cost the same however far the box "
+             "goes. So the train wins the long hauls, well over a thousand miles on average, and the truck the shorter "
+             "ones, a few hundred. The shipper is choosing between a cheap mile and a fast door.",
              base=[lab, src, rows.axis], steps=[VGroup(tr, rows[0]), VGroup(s, rows[1]), hauls])
 
     def part(self):
@@ -64,10 +67,11 @@ class Unit(VoiceoverScene):
         src = source("Old Dominion Freight Line, Form 10-K for 2025", size=12)
         beat(self,
              "Between the full truck and the parcel is the part load, too big for a parcel company and too small to fill "
-             f"a trailer. <bookmark mark='a'/> Old Dominion's average shipment in 2025 weighed {Un['ltl_wps']:,.0f} pounds: "
-             f"a few pallets. <bookmark mark='b'/> It travelled {Un['ltl_haul']:,.0f} miles <bookmark mark='c'/> and paid "
-             f"about {Un['ltl_rps']:,.0f} dollars. Several customers share each trailer, so somebody has to collect the "
-             "pallets, sort them and load them in the right order, and that takes buildings. Chapter five comes back to them.",
+             f"a trailer. <bookmark mark='a'/> Old Dominion's average shipment in 2025 weighed {Un['ltl_wps']:,.0f} pounds, "
+             "a few pallets of goods for a shop or a workshop. <bookmark mark='b'/> It travelled nearly a thousand miles "
+             f"<bookmark mark='c'/> and paid about {Un['ltl_rps']:,.0f} dollars. Several customers share each trailer, so "
+             "somebody has to collect the pallets, sort them and load them in the right order, and that takes buildings. "
+             "Chapter five comes back to them.",
              base=[src], steps=[VGroup(t, boxes), c[0], VGroup(c[1], c[2])])
 
     def piece(self):
@@ -79,10 +83,9 @@ class Unit(VoiceoverScene):
         lab = tx("revenue per package", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Forms 10-K of FedEx (fiscal 2026) and UPS (2025); the Postal Service's report on Form 10-K for fiscal 2025 (revenue over pieces)", size=12)
         beat(self,
-             f"And the parcel. <bookmark mark='a'/> FedEx earned {Un['fdx']:.2f} dollars for a ground package in America, "
-             f"<bookmark mark='b'/> UPS {Un['ups']:.2f} for a domestic one. <bookmark mark='c'/> The Postal Service took about "
-             f"{Un['usps']:.2f} a piece for its shipping and packages, a mix that runs from Priority Mail to Ground "
-             "Advantage and Parcel Select. A "
-             "parcel's price depends on its weight and speed, but most of its cost, as chapter seven shows, is in the last "
-             "few hundred yards.",
+             "And the parcel. <bookmark mark='a'/> FedEx <bookmark mark='b'/> and UPS each took in twelve to thirteen "
+             "dollars for a package delivered in America. <bookmark mark='c'/> The Postal Service took less than five "
+             "dollars a piece across its shipping services, a mix that runs from Priority Mail to Ground Advantage and "
+             "Parcel Select. A parcel's price depends on its weight and speed, but most of its cost, as chapter seven "
+             "shows, is in the last few hundred yards.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2]])

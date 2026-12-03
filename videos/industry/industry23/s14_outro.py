@@ -39,9 +39,13 @@ class Outro(VoiceoverScene):
                        draw.tshirt(1.0, color=LUX)).arrange(RIGHT, buff=0.5).move_to([0, 0.6, 0])
         nxt = tx("Next: Part 24, Construction", 26, PRICE, bold=True).move_to([0, -2.4, 0])
         with self.voiceover("Clothes are cheap to make and expensive to guess: the whole industry, from the chain in Spain "
-                            "to the workshop in Charente and the factory in Vietnam, is organised around that one fact. Next "
-                            "time: construction, how the buildings and roads around us get built, and why it is so hard to "
-                            "build them faster.") as vo:
+                            "to the workshop in Charente and the factory in Vietnam, is organised around that one fact. "
+                            "A shirt now costs less, against everything else we buy, than it did in 1990. Now walk off "
+                            "the shopping street and look up at the crane over the next block. By the government's own "
+                            "measure, the people putting up that building produce less, each of them, than builders did "
+                            "in 1970, while a factory worker produces several times more. And in 1930 and 1931 New York put "
+                            "up the Empire State Building in about thirteen months. Why has almost everything become cheaper to make, except a building? Next "
+                            "time: construction.") as vo:
             self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.2) for c in items], lag_ratio=0.2), run_time=2)
             self.play(items.animate.scale(1.1), run_time=1.0)
             self.play(FadeIn(nxt))

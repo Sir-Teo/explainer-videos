@@ -25,10 +25,10 @@ class Rail(VoiceoverScene):
         beat(self,
              "Take Union Pacific, which connects twenty-three states in the western two-thirds of America. "
              f"<bookmark mark='a'/> It operates {Rl['route']:,.0f} miles of route and owns most of it. "
-             f"<bookmark mark='b'/> In 2025 it carried {Rl['rtm']:.0f} billion ton-miles: a ton of freight moved a mile, "
-             f"four hundred and twenty-seven billion times. <bookmark mark='c'/> It did it with about "
-             f"{Rl['emp']:,.0f} people. A trucker shares the public road with everyone; a railway pays for every mile of its "
-             "own, whether one train runs on it a day or fifty.",
+             f"<bookmark mark='b'/> In a year it carried {Rl['rtm']:.0f} billion ton-miles, each one a ton of freight moved "
+             f"one mile. <bookmark mark='c'/> It did it with about {Rl['emp']:,.0f} people. A trucker shares the public road "
+             "with everyone, and pays for it through fuel taxes and tolls; a railway builds, signals and repairs every mile "
+             "of its own, whether one train runs on it a day or fifty.",
              base=[tr, track, src], steps=[c[0], c[1], c[2]])
 
     def density(self):
@@ -45,14 +45,16 @@ class Rail(VoiceoverScene):
         m3 = marker(ch.ax, Rl["be"] / 1e6, 100 * Rl["rate"], f"break-even: {Rl['be'] / 1e6:.1f}m", GOOD, side=UP)
         tag = estimate_tag("the Works, calibrated to Union Pacific's 2025 accounts; 40% of its costs taken as fixed with the track (this series' assumption)", size=12)
         beat(self,
-             "Here is why that matters. <bookmark mark='a'/> Suppose two-fifths of a railway's costs come with the track "
-             "itself, whatever runs on it. Then the cost of a ton-mile falls steeply as traffic grows. "
-             f"<bookmark mark='b'/> On Union Pacific's network, about {Rl['density'] / 1e6:.0f} million ton-miles a year "
-             f"pass over each mile of route, and a ton-mile costs about {100 * Rl['avg']:.1f} cents, against "
-             f"{100 * Rl['rate']:.1f} cents of revenue. <bookmark mark='c'/> On a quiet branch line with one million, it "
-             f"would cost about {100 * Rl['at1']:.0f} cents. <bookmark mark='d'/> Below about "
-             f"{Rl['be'] / 1e6:.0f} million, a line loses money at today's prices. The Staggers Act of 1980 rewrote the "
-             "rules for selling and abandoning such lines.",
+             "Here is why owning the road matters. <bookmark mark='a'/> Suppose two-fifths of a railway's costs come with "
+             "the track itself: the rails, the signals, the bridges and the gangs who maintain them, whatever runs over "
+             "them. Every extra train then shares the same track bill, and the cost of a ton-mile falls steeply as traffic "
+             f"grows. <bookmark mark='b'/> Union Pacific's network carries about {Rl['density'] / 1e6:.0f} million "
+             "ton-miles a year over each mile of route, and the Works' version of it, a model railway calibrated to its "
+             f"accounts, moves a ton-mile there for about {100 * Rl['avg']:.1f} cents, well under what it is paid. "
+             "<bookmark mark='c'/> Put the same railway on a quiet branch line carrying a million, and the ton-mile costs "
+             f"about {100 * Rl['at1']:.0f} cents. <bookmark mark='d'/> Below about {Rl['be'] / 1e6:.0f} million, a line "
+             "loses money at today's prices. That is why the freedom to give up thin lines mattered to the railways as "
+             "much as the freedom to set their prices.",
              base=[ch.frame, price, pl, tag], steps=[ch.lines["cost a ton-mile"], m1, m2, m3])
 
     def prices(self):
@@ -68,10 +70,12 @@ class Rail(VoiceoverScene):
         m2 = marker(ch.ax, last, real[last], f"{last}: x{real[last]:.2f}", RAIL, side=UP)
         src = source("BLS, PPI for line-haul railroads and CPI-U, annual averages, via FRED", size=12)
         beat(self,
-             "What did freedom do to prices? <bookmark mark='a'/> After inflation, the prices railways charged fell for two "
-             f"decades, to {100 * (1 - real[lo]):.0f} per cent below 1981's by {lo}. "
-             f"<bookmark mark='b'/> Then they rose again, to about {100 * (1 - real[last]):.0f} per cent below 1981's in "
-             f"{last}. The shippers got cheaper freight first, and the railways their profits later.",
+             "What did freedom do to prices? <bookmark mark='a'/> After inflation, the prices railways charged fell for "
+             f"two decades, by about {100 * (1 - real[lo]):.0f} per cent. The density curve suggests why: as traffic "
+             "gathered on the busiest lines, a ton-mile cost less to move, and where a shipper had a lorry or a second "
+             "railway to turn to, part of the saving went to it. <bookmark mark='b'/> Then prices rose again, though "
+             f"they are still about {100 * (1 - real[last]):.0f} per cent below where they started. The shippers got "
+             "cheaper freight first, and the railways their profits later.",
              base=[ch.frame, src], steps=[ch.lines["rail rates after inflation"], VGroup(m1, m2)])
 
     def four(self):
@@ -82,12 +86,12 @@ class Rail(VoiceoverScene):
         lab = tx("operating ratio, 2025: costs per dollar of revenue", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Forms 10-K for 2025 via SEC company facts", size=12)
         beat(self,
-             "Today's four. <bookmark mark='a'/> Union Pacific spent "
-             f"{H['Union Pacific'][2025]:.0f} cents of each dollar in 2025, Norfolk Southern {H['Norfolk Southern'][2025]:.0f}, "
-             f"BNSF, owned by Berkshire Hathaway, {H['BNSF'][2025]:.0f}, and CSX {H['CSX'][2025]:.0f}. "
-             f"<bookmark mark='b'/> A truckload carrier, {H['Knight-Swift'][2025]:.0f}. The railway's advantage is the "
-             "lesson of Run it at enormous scale: one crew moving a long train of containers on track that is already "
-             "paid for.",
+             "The four big railways today, BNSF among them, which Berkshire Hathaway owns. <bookmark mark='a'/> In 2025 "
+             f"each spent between {min(H[k][2025] for k in ('Union Pacific', 'Norfolk Southern', 'BNSF', 'CSX')):.0f} and "
+             f"{max(H[k][2025] for k in ('Union Pacific', 'Norfolk Southern', 'BNSF', 'CSX')):.0f} cents of every dollar on "
+             f"running the business. <bookmark mark='b'/> A large truckload carrier spent {H['Knight-Swift'][2025]:.0f}. "
+             "The railway's advantage is the lesson of Run it at enormous scale: one crew moving a long train on track that "
+             "is already paid for, with no rival track beside it.",
              base=[rows.axis, lab, src], steps=[VGroup(*rows[:4]), rows[4]])
 
     def captive(self):
@@ -99,10 +103,11 @@ class Rail(VoiceoverScene):
                    tx("and must approve any merger of railways", 18, BAD)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, -1.2, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "The catch is the shipper with no choice. <bookmark mark='a'/> The Surface Transportation Board still oversees "
-             "rates on some rail traffic, the abandonment of lines and the control of railways. <bookmark mark='b'/> In this "
-             "series' reading, a coal mine or a chemical plant served by only one railway is a captive customer, "
-             "<bookmark mark='c'/> so the regulator can still be asked whether its rate is reasonable, "
-             "<bookmark mark='d'/> and must approve any merger. Chapter ten returns to the biggest one proposed in a "
-             "generation.",
+             "The catch is the shipper with no choice. <bookmark mark='a'/> The Surface Transportation Board, the federal "
+             "regulator of railways, still oversees rates on some rail traffic, the abandonment of lines and the control "
+             "of railways. <bookmark mark='b'/> A coal mine or a chemical plant on one railway's line is what the trade "
+             "calls a captive shipper: there is no second track, and lorries cannot carry its tonnage at any sensible "
+             "price. <bookmark mark='c'/> Such a shipper can still ask the board whether its rate is reasonable, "
+             "<bookmark mark='d'/> and any merger of railways needs the board's approval. Chapter ten returns to the "
+             "biggest one proposed in a generation.",
              base=[tag], steps=[q, g[0], g[1], g[2]])

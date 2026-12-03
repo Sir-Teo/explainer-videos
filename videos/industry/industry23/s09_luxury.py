@@ -32,8 +32,8 @@ class Luxury(VoiceoverScene):
         src = source("Hermès International, 2025 full-year results: revenue, cost of sales, recurring operating income", size=12)
         beat(self,
              f"Take a euro of Hermès's revenue in 2025. <bookmark mark='a'/> About {100 * (1 - gm):.0f} cents paid for making "
-             f"what it sold. <bookmark mark='b'/> About {100 * (gm - roi):.0f} cents ran its shops, paid its staff and its "
-             f"marketing. <bookmark mark='c'/> And {100 * roi:.0f} cents was left as operating profit. <bookmark mark='d'/> "
+             "what it sold. <bookmark mark='b'/> Roughly as much again ran its shops, paid its staff and its "
+             "marketing. <bookmark mark='c'/> And {100 * roi:.0f} cents was left as operating profit. <bookmark mark='d'/> "
              f"Compare NIKE, where making the product took {100 * R['dollar']['make']:.0f} cents of each dollar. Hermès "
              f"sells what it makes for about {1 / (1 - gm):.1f} times what it cost to make.",
              base=[bag, src], steps=[[bar[0], labs[0]], [bar[1], labs[1]], [bar[2], labs[2]], nk])
@@ -46,11 +46,12 @@ class Luxury(VoiceoverScene):
         lab = tx("Hermès's revenue, and the share kept as recurring operating profit", 16, GREY_A).to_edge(UP, buff=0.6)
         src = source("Hermès International, full-year results releases for 2023, 2024 and 2025", size=12)
         beat(self,
-             f"And it has been growing. <bookmark mark='a'/> Hermès's revenue was {L[2022][0] / 1e3:.1f} billion euros in 2022, "
-             f"<bookmark mark='b'/> {L[2023][0] / 1e3:.1f} billion in 2023, <bookmark mark='c'/> {L[2024][0] / 1e3:.1f} in "
-             f"2024 <bookmark mark='d'/> and {L[2025][0] / 1e3:.1f} in 2025, and in every one of those years it kept "
-             "between forty and forty-two cents of each euro as operating profit. In 2025 LVMH's revenue fell five per cent "
-             f"and Kering's {100 * (1 - get('ker.rev') / get('ker.rev.2024')):.0f}; Hermès's went on rising.",
+             f"And it has been growing. <bookmark mark='a'/> Hermès's revenue was {L[2022][0] / 1e3:.1f} billion euros in 2022. "
+             "<bookmark mark='b'/> It grew the next year, <bookmark mark='c'/> and the next, <bookmark mark='d'/> and the "
+             f"next, to {L[2025][0] / 1e3:.1f} billion in 2025, and in every one of those years it kept "
+             "between forty and forty-two cents of each euro as operating profit. In 2025, a hard year for luxury, LVMH's "
+             f"revenue fell five per cent and Kering's {100 * (1 - get('ker.rev') / get('ker.rev.2024')):.0f}; Hermès's "
+             "went on rising.",
              base=[lab, src], steps=[[bars_[i], margins[i]] for i in range(4)])
 
     def workshops(self):
@@ -65,11 +66,12 @@ class Luxury(VoiceoverScene):
              "How does it decide how many to make? Hermès does not publish that, but it does say what limits it. "
              f"<bookmark mark='a'/> Its {L['workshops']:.0f}th leather goods workshop opened in Charente in September 2025, "
              "and more are planned for 2026, 2027 and 2028. <bookmark mark='b'/> "
-             f"{L['inhouse']:.0f} per cent of what it sells is made in its own or exclusive workshops, <bookmark mark='c'/> "
-             f"and {L['france']:.0f} per cent is made in France. <bookmark mark='d'/> It says its leather goods grew "
+             "More than half of what it sells is made in its own or exclusive workshops, <bookmark mark='c'/> "
+             "and three quarters of it in France. <bookmark mark='d'/> It says its leather goods grew "
              f"{L['leather_g']} per cent in 2025, 'driven by the strong desirability of the collections and the increase "
-             "in production capacities'. Our reading: the sales grow about as fast as the workshops can be built and "
-             "staffed. The house sells what it can make, not everything it could sell.",
+             "in production capacities'. Put those together: the sales grow about as fast as the workshops can be built "
+             "and staffed with craftspeople. The house sells what it can make, not everything it "
+             "could sell, and the customers who cannot have a bag this year are the reason the bag is worth having.",
              base=[src], steps=[row, c[0], c[1], c[2]])
 
     def leather(self):
@@ -85,8 +87,8 @@ class Luxury(VoiceoverScene):
              "is inside luxury. <bookmark mark='a'/> Its fashion and leather goods, Louis Vuitton, Dior and the rest, sold "
              f"{f[0] / 1e3:.1f} billion euros in 2025 and kept {100 * f[1] / f[0]:.0f} per cent as operating profit. "
              "<bookmark mark='b'/> Wines and spirits, watches and jewellery, Sephora's shops and the perfumes kept between "
-             "nine and nineteen per cent. Our reading: perfume and make-up carry luxury names but are made in large numbers "
-             "and sold in many other people's shops; a bag from the house's own workshop, sold in the house's own shop, is "
+             "nine and nineteen per cent. The difference is in how each is made and sold. Perfume and make-up carry "
+             "luxury names but are made in large numbers and sold in many other people's shops; a bag from the house's own workshop, sold in the house's own shop, is "
              "where luxury's margins are.",
              base=[rows.axis, lab, src], steps=[rows[:1], rows[1:]])
 
@@ -101,9 +103,9 @@ class Luxury(VoiceoverScene):
                      "10-K for fiscal 2026; Inditex, FY2025 results", size=12)
         beat(self,
              "Further down the price ladder, the same rule. <bookmark mark='a'/> Coach, an American leather brand sold at "
-             f"a fraction of Hermès's prices, kept {L['coach_gm']} per cent of its sales after the cost of its goods in "
-             f"the year to June 2026. Its handbags alone sold {L['coach_bags'] / 1e3:.1f} billion dollars. "
-             f"<bookmark mark='b'/> Kate Spade, its sister brand, {L['kate_gm']}. <bookmark mark='c'/> NIKE, "
-             f"{get('nke.gm.2026')}. <bookmark mark='d'/> Inditex, {R['hook']['gm']}. The more a product is a name, and "
+             f"a fraction of Hermès's prices, kept {L['coach_gm']:.0f} per cent of its sales after the cost of its goods in "
+             "the year to June 2026: more than three dollars of every four. <bookmark mark='b'/> Kate Spade, its sister "
+             "brand, sold in the same malls, kept less. <bookmark mark='c'/> NIKE, which sells a shoe as much as a name, "
+             "kept well under half. <bookmark mark='d'/> Inditex, in between. The more a product is a name, and "
              "the less it is a piece of cloth, the more of its price is margin.",
              base=[rows.axis, lab, bag, src], steps=[rows[0], rows[1], rows[2], rows[3]])

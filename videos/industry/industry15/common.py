@@ -15,6 +15,7 @@ from explainer.industry.register import get, span  # noqa: F401
 from explainer.voiceover import VoiceoverScene  # noqa: F401
 from explainer.industry.kit import IndustryScene as VoiceoverScene  # noqa: F401,F811,E402
 from explainer.industry.beats import flow, pictogram, sliver, sparkline, timeline  # noqa: F401
+from explainer.industry.beats import beat, column_cards, head, hbars, line_chart, marker, quote, stat_cards, vbars  # noqa: F401
 
 from .compute import results
 
@@ -45,3 +46,20 @@ def ghost(*mobs, opacity=0.15) -> VGroup:
     g = VGroup(*[m.copy() for m in mobs])
     g.set_opacity(opacity)
     return g
+
+
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+         "eighteen nineteen").split()
+_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def words(n: float) -> str:
+    """A whole number under a thousand, rounded, as the narrator says it ('fifty-seven')."""
+    n = int(round(n))
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        t, o = divmod(n, 10)
+        return _TENS[t - 2] + ("" if o == 0 else "-" + _ONES[o])
+    h, rest = divmod(n, 100)
+    return _ONES[h] + " hundred" + ("" if rest == 0 else " and " + words(rest))

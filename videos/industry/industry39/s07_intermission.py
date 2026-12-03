@@ -22,8 +22,9 @@ class Intermission(VoiceoverScene):
         beat(self,
              "An intermission, and three pictures. <bookmark mark='a'/> Prices in general have about doubled since 2000. "
              f"<bookmark mark='b'/> The price of a pay-television subscription rose faster: {T['cable'][max(T['cable'])] - 100:.0f} "
-             "per cent. In this series' reading, every year the channels raised their fees, the distributors passed them on, "
-             "and every year more households decided the bundle was not worth it.",
+             "per cent. Year after year the channels raised their fees, the distributors passed them on, and year after year "
+             "more households decided the bundle was not worth it. A bundle that grows dearer as it is watched less is a "
+             "bundle waiting for an alternative.",
              base=[ch.frame, hd, src], steps=[VGroup(L["all consumer prices"], Lb["all consumer prices"]),
                                               VGroup(L["cable, satellite and live streaming TV"], Lb["cable, satellite and live streaming TV"])])
 
@@ -35,10 +36,10 @@ class Intermission(VoiceoverScene):
                         width=8.6, height=4.3, center=(-1.0, -0.45))
         src = source("BLS, employment in motion picture and video industries (NAICS 5121), via FRED", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The people who make and show films: about {J[min(J)]:.0f} thousand Americans in 1987, and "
-             f"about {J[max(J)]:.0f} thousand in 2025, down from {J[2018]:.0f} thousand in 2018. It fell in the pandemic, when "
-             "cinemas closed, recovered, and fell again from 2023; in this series' reading, the second fall came with the "
-             "writers' and actors' strikes of that year and the end of the streaming boom's spending.",
+             "<bookmark mark='a'/> The people who make and show films. Their number grew for three decades, to about "
+             f"{J[2018]:.0f} thousand Americans in 2018. It fell in the pandemic, when cinemas closed, recovered, and fell again "
+             f"from 2023, to about {J[max(J)]:.0f} thousand. The second fall came with the writers' and actors' strikes of that "
+             "year, and with the end of the streaming services' race to outspend one another.",
              base=[ch.frame, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values())])
 
     def stations(self):
@@ -49,10 +50,10 @@ class Intermission(VoiceoverScene):
         src = source("BLS, producer price index for television broadcasting stations, and CPI-U, via FRED", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             "<bookmark mark='a'/> And the local television station, which sells advertising and collects fees from the cable "
-             f"companies that carry it: its prices, as the Bureau of Labor Statistics measures them, are where they were in "
-             f"2001, {T['tv'][max(T['tv'])]:.0f} against 100, <bookmark mark='b'/> while prices in general rose "
-             f"{T['cpi01'][max(T['cpi01'])] - 100:.0f} per cent.",
+             "<bookmark mark='a'/> And the local television station, which sells advertising and collects a fee from each "
+             "cable company for the right to carry it, a fee the industry calls retransmission consent. Its prices, as the "
+             "Bureau of Labor Statistics measures them, are where they were in 2001, <bookmark mark='b'/> while prices in "
+             "general nearly doubled. The station's audience shrank with the bundle, and its advertisers had new places to go.",
              base=[ch.frame, src], steps=[VGroup(L["TV stations' prices"], Lb["TV stations' prices"]), VGroup(L["all consumer prices"], Lb["all consumer prices"])])
 
     def scale(self):
@@ -64,7 +65,6 @@ class Intermission(VoiceoverScene):
         src = source("Comscore via AMC Entertainment's Form 10-K for 2025; Netflix, Form 10-K for 2024", size=12)
         beat(self,
              f"<bookmark mark='a'/> Last, scale. In 2024 every cinema in America and Canada together sold {B[2024]:.1f} billion "
-             f"dollars of tickets. <bookmark mark='b'/> Netflix alone took in {H[2024][0]:.0f} billion dollars that year, around "
-             f"the world: {H[2024][0] / B[2024]:.1f} times as much. The audience did not stop watching films; it moved where it "
-             "watches them.",
+             f"dollars of tickets. <bookmark mark='b'/> Netflix alone, around the world, took in {H[2024][0] / B[2024]:.1f} "
+             "times as much. The audience did not stop watching films; it moved where it watches them.",
              base=[rows.axis, hd, src], steps=list(rows))

@@ -29,11 +29,11 @@ class Index(VoiceoverScene):
                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to([4.2, 0.6, 0])
         src = source("Investment Company Institute, 2025 Investment Company Fact Book (Figure 2.5)", size=12)
         beat(self,
-             "<bookmark mark='a'/> In 2010, index funds held nineteen per cent of the money in America's long-term mutual funds "
-             f"and ETFs. <bookmark mark='b'/> By 2015, {I['share'][2015]}. <bookmark mark='c'/> By 2020, {I['share'][2020]}. "
+             "<bookmark mark='a'/> In 2010, index funds held about a fifth of the money in America's long-term mutual funds "
+             "and ETFs. <bookmark mark='b'/> Five years later, more than a quarter. <bookmark mark='c'/> By 2020, two fifths. "
              f"<bookmark mark='d'/> At the end of 2024, {I['share'][2024]} per cent: for the first time, more than half, of a "
-             f"pool that had grown from {I['lt'][2010]:.1f} trillion dollars to {I['lt'][2024]:.1f} trillion. Bogle's eleven "
-             "million dollars had become the larger part of the industry.",
+             f"pool that had itself grown more than {I['lt'][2024] / I['lt'][2010]:.0f} times over. Bogle's eleven million "
+             "dollars had become the larger part of the industry.",
              base=[half, hl, note, src], steps=[VGroup(bars[i], tot[i]) for i in range(4)])
 
     def fees(self):
@@ -57,11 +57,11 @@ class Index(VoiceoverScene):
         src = source("ICI, 2025 Fact Book (Figure 6.4); Vanguard, 50 years, 50 facts (the 500 fund's first and current expense ratios)", size=12)
         beat(self,
              "And the price has fallen. <bookmark mark='a'/> In 2000, the average dollar in an actively managed American stock "
-             f"fund paid {er['active'][2000]:.2f} per cent a year; by 2024, {er['active'][2024]:.2f}. <bookmark mark='b'/> In an "
-             f"index stock fund, from {er['index'][2000]:.2f} to {er['index'][2024]:.2f}: five cents on a hundred dollars. "
-             f"<bookmark mark='c'/> Bogle's own fund began at {I['vg0']:.2f} per cent and now charges {I['vg_etf']:.2f} for its "
-             "ETF shares. Part of the fall, the funds' association says, is investors moving to the cheapest funds, exactly as "
-             "the Run it's customers did.",
+             f"fund paid about one per cent a year; by 2024, {er['active'][2024]:.2f}. <bookmark mark='b'/> In an index stock "
+             f"fund the fall was steeper, from about a quarter of a per cent to {er['index'][2024]:.2f}: five cents on a "
+             "hundred dollars. <bookmark mark='c'/> Bogle's own fund now charges three hundredths for its ETF shares. Part of "
+             "the fall, the funds' association says, is investors moving to the cheapest funds, exactly as the Run it's "
+             "customers did. The price of owning the whole market has fallen close to the cost of keeping the records.",
              base=[d.frame, hd, src], steps=[VGroup(d.rows[i], vals[i]) for i in range(3)])
 
     def scale(self):
@@ -105,11 +105,12 @@ class Index(VoiceoverScene):
         src = source("BlackRock, Form 10-K for 2025; fee per dollar: this series' calculation (fee share / asset share x the average)", size=12)
         beat(self,
              "BlackRock's annual report shows how unequal the money is. <bookmark mark='a'/> Big institutions' index accounts, "
-             "pension funds and the like, were 29 per cent of its long-term assets and brought in just six per cent of its "
-             "fees: by this series' arithmetic, about three hundredths of a per cent. <bookmark mark='b'/> ETFs: 42 per cent of "
-             "assets, 45 of fees. <bookmark mark='c'/> Institutions' active mandates: 19 and 24. <bookmark mark='d'/> And retail "
-             "funds, sold to individuals through advisers: ten per cent of the assets, a quarter of the fees, about a third "
-             "of a per cent. The giant's revenue comes from its smallest clients.",
+             "pension funds and the like, were nearly three tenths of its long-term assets and brought in just six per cent "
+             "of its fees, which works out at about three hundredths of a per cent. <bookmark mark='b'/> ETFs earned roughly "
+             "in proportion to their assets, <bookmark mark='c'/> and the institutions' active mandates a little more. "
+             "<bookmark mark='d'/> And retail funds, sold to individuals through advisers: a tenth of the assets, a quarter of "
+             "the fees, about a third of a per cent. The giant's revenue comes disproportionately from its smallest clients, "
+             "who are the least able to haggle and the least likely to move.",
              base=[hd, hb, src], steps=list(g))
 
     def classes(self):
@@ -138,9 +139,9 @@ class Index(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> By asset class the same pattern. Shares were 61 per cent of its long-term assets, "
              "<bookmark mark='b'/> and half its fees. <bookmark mark='c'/> Alternatives, private credit, infrastructure and "
-             "hedge funds, were three per cent of the assets and seventeen per cent of the fees. In this series' reading, that "
-             "is why BlackRock bought an infrastructure investor, GIP, in 2024 and a private credit firm, HPS, in 2025: the "
-             "cheap business brings the scale; the dear one brings the margin.",
+             "hedge funds, were three per cent of the assets and seventeen per cent of the fees. That helps explain why "
+             "BlackRock bought an infrastructure investor, GIP, in 2024 and a private credit firm, HPS, in 2025: the cheap "
+             "business brings the scale; the dear one brings the margin.",
              base=[hd, src], steps=[VGroup(a, la, labs[:4]), VGroup(f_, lf, labs[4:]), note])
 
     def lending(self):
@@ -170,10 +171,10 @@ class Index(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("ICI, 2025 Fact Book (Figure 2.10)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Scale wins, so the industry concentrates. In 2005 the five largest fund families managed "
-             f"{T[5][2005]} per cent of America's mutual fund and ETF assets; by 2024, {T[5][2024]} per cent. "
-             f"<bookmark mark='b'/> The largest ten, {T[10][2024]}. <bookmark mark='c'/> The largest twenty-five, {T[25][2024]}. The "
-             "families squeezed are the middle-sized ones, too big to be a boutique and too small to be cheap.",
+             "<bookmark mark='a'/> Scale wins, so the industry concentrates. In 2005 the five largest fund families managed "
+             f"about a third of America's mutual fund and ETF assets; by 2024, {T[5][2024]} per cent. <bookmark mark='b'/> Add "
+             f"the next five, <bookmark mark='c'/> and the next fifteen, and twenty-five firms hold {T[25][2024]} per cent. "
+             "The families squeezed are the middle-sized ones, too big to be a boutique and too small to be cheap.",
              base=[ch.frame, src], steps=[VGroup(L["largest 5"], Lb["largest 5"]), VGroup(L["largest 10"], Lb["largest 10"]),
                                           VGroup(L["largest 25"], Lb["largest 25"])])
 
@@ -185,7 +186,7 @@ class Index(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> index funds now hold more than half of America's long-term fund money. "
+             "In short. <bookmark mark='a'/> Index funds now hold more than half of America's long-term fund money. "
              "<bookmark mark='b'/> Their costs barely grow with size, so the biggest fund can be the cheapest. "
              "<bookmark mark='c'/> The cheapest clients bring the scale; the dearest bring the profit. <bookmark mark='d'/> And "
              "the industry concentrates in a few giant firms.",

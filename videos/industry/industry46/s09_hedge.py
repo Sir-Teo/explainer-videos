@@ -14,7 +14,6 @@ class Hedge(VoiceoverScene):
         self.formpf()
         self.leverage()
         self.alts()
-        self.lesson()
 
     def what(self):
         g = bullets(["a private fund, for institutions and the wealthy", "it can bet on falls as well as rises (short selling)",
@@ -51,9 +50,9 @@ class Hedge(VoiceoverScene):
         tag = estimate_tag("this series' arithmetic", size=12)
         beat(self,
              "<bookmark mark='a'/> Because the two per cent is charged whatever happens, the fees take more of a poor year. In a "
-             f"four per cent year they take {H['take'][0.04]:.0f} per cent of what the fund earned; <bookmark mark='b'/> in an "
-             f"eight per cent year, {H['take'][0.08]:.0f}; <bookmark mark='c'/> in a twelve per cent year, "
-             f"{H['take'][0.12]:.0f}. The manager shares the good years and is paid through the bad.",
+             "four per cent year they take three fifths of what the fund earned; <bookmark mark='b'/> in an eight per cent "
+             "year, two fifths; <bookmark mark='c'/> in a twelve per cent year, a third. The manager shares the good years and "
+             "is paid through the bad, so the investor carries the risk and the manager keeps a floor.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def layers(self):
@@ -86,7 +85,7 @@ class Hedge(VoiceoverScene):
         beat(self,
              "How big is the business? Hedge funds publish little, but larger American advisers must report to the SEC on a "
              "confidential form, Form PF, and the SEC publishes the totals. <bookmark mark='a'/> In the third quarter of 2025 "
-             f"there were {H['n']:,} hedge funds in its count. <bookmark mark='b'/> Their investors' money came to "
+             "there were nearly ten thousand hedge funds in its count. <bookmark mark='b'/> Their investors' money came to "
              f"{H['nav']:.1f} trillion dollars. <bookmark mark='c'/> What they held came to {H['gav']:.1f} trillion.",
              base=[hd, src], steps=list(c))
 
@@ -102,8 +101,8 @@ class Hedge(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Divide one by the other: <bookmark mark='b'/> for each dollar of their investors' money, "
              f"hedge funds held about {H['lev']:.1f} dollars of assets. <bookmark mark='c'/> They borrow, they use derivatives "
-             "that need little cash down, and they sell short. In this series' reading, that is why the regulators collect these "
-             "numbers: when borrowed bets go wrong together, the lenders lose too.",
+             "that need little cash down, and they sell short. That is why the regulators collect these numbers, under rules "
+             "written after the crisis of 2008: when borrowed bets go wrong together, the lenders lose too.",
              base=[src], steps=[VGroup(nav, l1), VGroup(gav, l2), note])
 
     def alts(self):
@@ -121,19 +120,7 @@ class Hedge(VoiceoverScene):
              f"{H['pm_fees']:.2f} billion dollars of fees, <bookmark mark='c'/> and performance fees another {H['perf']:.2f} "
              "billion. <bookmark mark='d'/> The best-known hedge fund firms, Bridgewater, Citadel, Millennium, are private, and "
              f"show up only in the regulators' totals. <bookmark mark='e'/> And there are {H['pe_n']:,} private equity funds in "
-             "the same count: the subject of Part 47.",
+             "the same count: the subject of Part 47. The pattern of this chapter is the pattern of the whole industry, "
+             "stretched to its limit: a small share of the assets, a large share of the fees, and a fee that is paid whether "
+             "or not the investor wins.",
              base=[src], steps=list(c) + [names, pe])
-
-    def lesson(self):
-        lines = [("hedge funds charge on assets and on gains: two and twenty", HEDGE),
-                 ("the fixed fee takes most of a poor year's return", OUT),
-                 ("layers of fees compound: a fund of funds halves the return", WEALTH),
-                 ("alternatives are a small share of assets and a large share of fees", FEE)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> hedge funds charge on assets and on gains. <bookmark mark='b'/> The fixed fee takes most of "
-             "a poor year's return. <bookmark mark='c'/> Layers of fees compound, and a fund of funds can halve what the money "
-             "earned. <bookmark mark='d'/> And alternatives are a small share of the industry's assets and a large share of its "
-             "fees.",
-             base=[head("Hedge funds and alternatives"), tag], steps=list(g))

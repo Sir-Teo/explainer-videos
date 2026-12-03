@@ -65,9 +65,10 @@ class Chain(VoiceoverScene):
              "<bookmark mark='c'/> and the yarn knitted or woven into fabric, then dyed. <bookmark mark='d'/> The fabric is "
              "cut into pieces and sewn, still mostly by people at sewing machines, <bookmark mark='e'/> packed, shipped, "
              "<bookmark mark='f'/> and hung on a rail. Each step can happen in a different country. <bookmark mark='g'/> "
-             f"Lululemon's 2025 report says its fabric came from about {get('lulu.fabric.suppliers')} suppliers, "
-             f"{get('lulu.taiwan')} per cent of it from Taiwan and {get('lulu.fabric.cn')} per cent from mainland China, and "
-             "then went to other factories, in other countries, to be sewn.",
+             f"Lululemon's 2025 report says its fabric came from about {get('lulu.fabric.suppliers')} suppliers, a third of it from Taiwan, and "
+             "then went to other factories, in other countries, to be sewn. The expensive, technical step, the stretchy "
+             "fabric, stays where the chemistry and the big machines are; the step that needs many hands goes where "
+             "hands are cheap.",
              base=[src], steps=[stages[0], [arrows[0], stages[1]], [arrows[1], stages[2]], [arrows[2], stages[3]],
                                 [arrows[3], stages[4]], [arrows[4], stages[5]], lulu])
 
@@ -86,12 +87,12 @@ class Chain(VoiceoverScene):
         beat(self,
              "NIKE calls itself the largest seller of athletic footwear and apparel in the world, and it makes almost none "
              "of it. <bookmark mark='a'/> In May 2026 "
-             f"NIKE's shoes came from {M['fw_factories']:.0f} factories in {M['fw_countries']:.0f} countries, run by "
-             f"{M['fw_makers']:.0f} independent manufacturers. <bookmark mark='b'/> Its clothes came from "
-             f"{M['ap_factories']:.0f} factories in {M['ap_countries']:.0f} countries, run by {M['ap_makers']:.0f}. "
-             f"Behind them stood {M['tier2']:.0f} main suppliers of materials. <bookmark mark='c'/> NIKE owns none of "
-             "them: its report says nearly all its products are made by independent contractors, outside the United "
-             "States. What NIKE owns is the design, the name and the customers.",
+             f"NIKE's shoes came from {M['fw_factories']:.0f} factories, run by just {M['fw_makers']:.0f} independent manufacturers. "
+             "<bookmark mark='b'/> Its clothes came from several times as many factories, spread over more countries, "
+             "because a shirt is simpler to make than a running shoe and many more firms can make it. "
+             "<bookmark mark='c'/> NIKE owns none of them: its report says nearly all its products are made by "
+             "independent contractors, outside the United States. What NIKE owns is the design, the name and the "
+             "customers. The factories own the machines, hire the people and carry the risk of an empty order book.",
              base=[shoe, shirt, src], steps=[left, right, own])
 
     def shares(self):
@@ -105,13 +106,12 @@ class Chain(VoiceoverScene):
         top = tx(f"four contractors made {M['fw_top4']:.0f}% of the shoes", 18, WHITE, bold=True).move_to([-3.4, -1.6, 0])
         src = source("NIKE, Inc., Form 10-K for fiscal 2026", size=12)
         beat(self,
-             "And where? <bookmark mark='a'/> Of NIKE's shoes, "
-             f"{M['fw']['Vietnam']:.0f} per cent were made in Vietnam, {M['fw']['Indonesia']:.0f} per cent in Indonesia, "
-             f"and only {M['fw']['China']:.0f} per cent in China. <bookmark mark='b'/> Of its clothes, "
-             f"{M['ap']['Vietnam']:.0f} per cent in Vietnam, {M['ap']['Cambodia']:.0f} in Cambodia, {M['ap']['China']:.0f} in "
-             f"China. <bookmark mark='c'/> And the shoes are concentrated: four contractors made about {M['fw_top4']:.0f} per "
-             f"cent of them, while the six largest clothing contractors made about {get('nke.ap.top6')} per cent of the "
-             "clothes, spread over many more factories.",
+             "And where are they? <bookmark mark='a'/> Not, mostly, in China. Half of NIKE's shoes came from "
+             "Vietnam, and most of the rest from Indonesia, with China a distant third. <bookmark mark='b'/> The clothes "
+             "follow the same path, Vietnam first, then Cambodia and China. <bookmark mark='c'/> And the shoes are "
+             f"concentrated: four contractors made about {M['fw_top4']:.0f} per cent of them. A running shoe needs "
+             "moulds, glues and lines that take years to set up, so a brand sticks with the few firms that can do it; "
+             "clothes are spread over many more, smaller makers.",
              base=[h1, h2, src], steps=[[fw.axis, fw], [ap.axis, ap], top])
 
     def exports(self):
@@ -125,8 +125,8 @@ class Chain(VoiceoverScene):
         beat(self,
              "Now the countries as a whole. <bookmark mark='a'/> In 2023 China exported "
              f"{E['China']:.0f} billion dollars of clothes, more than the next five on this list together. <bookmark mark='b'/> "
-             f"Vietnam {E['Vietnam']:.0f} billion; Italy, the luxury maker, {E['Italy']:.0f}; Turkey {E['Turkey']:.0f}; India "
-             f"{E['India']:.0f}; Cambodia {E['Cambodia']:.0f}. Bangladesh, a large exporter, is missing because its last report "
+             "Then Vietnam, Italy, the luxury maker, Turkey, India and Cambodia: cheap hands, or a famous name, or a short "
+             "drive to Europe's shops. Bangladesh, a large exporter, is missing only because its last report "
              "to the UN database in this extract is for 2018. <bookmark mark='c'/> This map was drawn partly by a rule change. "
              "Before 1995 much of the clothing that poorer countries sold to richer ones was held to quotas, negotiated "
              "country by country, so orders were spread by quota as well as by cost. Under the WTO's Agreement on Textiles "
@@ -145,11 +145,11 @@ class Chain(VoiceoverScene):
         m = marker(ch.ax, pk, X["China"][pk], f"{pk}: ${X['China'][pk]:.0f}bn", BAD, side=UP)
         src = source("UN Comtrade, HS 61 and 62, exports to the world as reported; Vietnam has reported to 2023", size=12)
         beat(self,
-             "Over time. <bookmark mark='a'/> China's clothing exports rose to "
-             f"{X['China'][pk]:.0f} billion dollars in {pk}, and have not grown since: {X['China'][2025]:.0f} billion in 2025. "
-             f"<bookmark mark='b'/> Vietnam's tripled between 2010 and 2023, its latest report, to {X['Vietnam'][2023]:.0f} "
-             "billion. Italy's, Turkey's and India's grew more slowly. NIKE's report shows the result for one company rather "
-             f"than the reasons: China now makes only {R['made']['fw']['China']:.0f} per cent of its shoes.",
+             "Over time. <bookmark mark='a'/> China's clothing exports peaked in "
+             f"{pk}, and have not grown since. Its wages rose, its factories moved up to dearer goods, and buyers began to "
+             "worry about having every order in one country. <bookmark mark='b'/> Vietnam's tripled between 2010 and 2023, "
+             "its latest report. Italy's, Turkey's and India's grew more slowly. NIKE's report shows the result for one "
+             f"company rather than the reasons: China now makes only {R['made']['fw']['China']:.0f} per cent of its shoes.",
              base=[ch.frame, src], steps=[[ch.lines["China"], ch.labels["China"], m],
                                           [ch.lines[k] for k in ("Vietnam", "Italy", "Turkey", "India")] +
                                           [ch.labels[k] for k in ("Vietnam", "Italy", "Turkey", "India")]])
@@ -166,7 +166,7 @@ class Chain(VoiceoverScene):
         beat(self,
              "And the other side of that move. <bookmark mark='a'/> In 1990, "
              f"{M['jobs90']:.0f} thousand Americans worked making clothes. <bookmark mark='b'/> By 2025, "
-             f"{M['jobs25']:.0f} thousand: fewer than one in ten of those jobs is left. The sewing went abroad; the design, "
+             "fewer than one in ten of those jobs was left. The sewing went abroad; the design, "
              "the brands and the shops stayed, and NIKE, with its four hundred contract factories and none of its own, is "
              "what that looks like from the inside.",
              base=[ch.frame, src], steps=[[ch.lines["jobs"], a], b])

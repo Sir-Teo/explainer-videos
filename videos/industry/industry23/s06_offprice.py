@@ -28,7 +28,7 @@ class OffPrice(VoiceoverScene):
         est = estimate_tag("the Works' season", size=12)
         beat(self,
              "Go back to the Works' season. <bookmark mark='a'/> The buyer who ordered everything early ends an average "
-             f"season with about {U['far']['cleared'] / 1e3:.0f} thousand shirts nobody bought at full price. The Works "
+             f"season with about {U['far']['cleared'] / 1e3:.0f} thousand shirts nobody bought at full price. Our model shop "
              "put them in its own sale. <bookmark mark='b'/> Not every brand or shop wants to clear its mistakes in its own "
              "windows, and the space is needed for next season. <bookmark mark='c'/> So there is a "
              "business that buys those clothes, and others like them, and sells them on, cheaply, in shops of its own.",
@@ -47,9 +47,9 @@ class OffPrice(VoiceoverScene):
         beat(self,
              "The largest is TJX, owner of TJ Maxx, Marshalls, HomeGoods and, in Europe, TK Maxx. <bookmark mark='a'/> It "
              f"says it buys from about {O['vendors']:,.0f} vendors, thousands of them new each year: makers, brands and "
-             f"other retailers. <bookmark mark='b'/> It sells at prices it says are generally {O['lo']:.0f} to "
-             f"{O['hi']:.0f} per cent below what full-price shops charge for the same things, <bookmark mark='c'/> from "
-             f"{O['stores']:,.0f} stores, and thinks it has room for about {O['potential']:,.0f}. <bookmark mark='d'/> And it "
+             "other retailers. <bookmark mark='b'/> It sells at prices it says are generally a fifth to three fifths "
+             "below what full-price shops charge for the same things, <bookmark mark='c'/> from thousands of stores, and "
+             "thinks it has room for many more. <bookmark mark='d'/> And, strangest of all for a clothes shop, it "
              "never holds a sale. Its buyers buy through the year, much of it for the season that is already under way: "
              "they are buying after the guess has been made, from whoever guessed wrong.",
              base=[src], steps=[c[0], c[1], c[2], q])
@@ -66,9 +66,9 @@ class OffPrice(VoiceoverScene):
                      "year shown; the pandemic year ending early 2021 left out", size=12)
         beat(self,
              "And it has grown while the shops whose mistakes it sells have not. <bookmark mark='a'/> Since the year "
-             f"ending early 2015, TJX's sales have grown {O['TJX'][2026]:.1f} times, Ross's {O['Ross'][2026]:.1f} times, "
-             f"Burlington's {O['Burlington'][2026]:.1f} times. <bookmark mark='b'/> Over the same years Macy's sales fell to "
-             f"{O[MAC][2026]:.2f} of what they were and Kohl's to {O[KOH][2026]:.2f}. Two things in this film "
+             "ending early 2015, the three off-price chains have each roughly doubled their sales, Burlington by more. "
+             "<bookmark mark='b'/> Over the same years Macy's and Kohl's each lost about a fifth of theirs. Two things "
+             "in this film "
              "press on the department store from either side: brands selling more in their own shops and on their own "
              "websites, and off-price shops selling the same brands for less.",
              base=[ch.frame, one, src], steps=[[ch.lines[k] for k in ("TJX", "Ross", "Burlington")] + [ch.labels[k] for k in ("TJX", "Ross", "Burlington")],
@@ -82,11 +82,12 @@ class OffPrice(VoiceoverScene):
         lab = tx("net sales, fiscal years ending early in each year", 15, GREY_A).to_edge(UP, buff=0.5)
         src = source("Forms 10-K via SEC company facts", size=12)
         beat(self,
-             "In dollars. <bookmark mark='a'/> In the year ending early 2015, TJX sold "
-             f"{O['TJX'][0]:.0f} billion dollars of goods; in the year ending January 2026, {O['TJX'][1]:.0f} billion. "
-             f"<bookmark mark='b'/> Macy's went from {O[MAC][0]:.0f} billion to {O[MAC][1]:.0f}. "
-             f"<bookmark mark='c'/> Kohl's from {O[KOH][0]:.0f} to {O[KOH][1]:.0f}. TJX now sells more than "
-             "Macy's and Kohl's together.",
+             "In dollars, the change is starker. <bookmark mark='a'/> In the year ending early 2015, TJX and Macy's "
+             f"were about the same size. In the year to January 2026, TJX sold {O['TJX'][1]:.0f} billion dollars of goods. "
+             "<bookmark mark='b'/> Macy's, the most famous department store in America, sold well under half that, "
+             "<bookmark mark='c'/> and Kohl's less again. TJX now sells more than Macy's and Kohl's together. The "
+             "department store sells the brands' clothes at full price and holds the sale itself; the off-price shop "
+             "buys the same brands' leftovers and never has to hold one.",
              base=[rows.axis, lab, src], steps=[rows[:2], rows[2:4], rows[4:]])
 
     def margin(self):
@@ -104,10 +105,9 @@ class OffPrice(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts; The TJX Companies, Inc., Form 10-K for fiscal 2026", size=12)
         beat(self,
              "The off-price shops do not make fat margins on each item. <bookmark mark='a'/> TJX has kept about "
-             f"{100 * comp['TJX']['margin']:.0f} cents of each dollar as net income, Ross about "
-             f"{100 * comp['Ross']['margin']:.0f}, Burlington less. <bookmark mark='b'/> Macy's and Kohl's, about "
-             f"{100 * comp[MAC]['margin']:.0f} and {100 * comp[KOH]['margin']:.0f}. <bookmark mark='c'/> After "
+             f"{100 * comp['TJX']['margin']:.0f} cents of each dollar as net income, Ross about the same, Burlington less. "
+             "<bookmark mark='b'/> Macy's and Kohl's, a few cents at most. <bookmark mark='c'/> After "
              f"paying for its goods, its buyers and its shops, TJX has {100 - O['cost']:.0f} cents of each dollar left, and "
-             f"still earns {O['pretax']} cents before tax: a thin margin, turned fast, on a very large and growing pile of "
+             "still earns a little over a dime of it before tax: a thin margin, turned fast, on a very large and growing pile of "
              "other people's mistakes.",
              base=[rows.axis, lab, src], steps=[rows[:3], rows[3:], note])

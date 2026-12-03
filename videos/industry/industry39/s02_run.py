@@ -10,8 +10,10 @@ class Run(VoiceoverScene):
              "have the money to make ten.", lit=("unit", "dollar"))
         self.pitches()
         self.spread()
+        self.choose()
         self.random()
         self.judgment()
+        self.half()
         self.skill()
         self.hits()
         self.lesson()
@@ -24,14 +26,15 @@ class Run(VoiceoverScene):
         c = tx(f"each costs about ${Sl['budget'] / 1e6:.0f}m to make and market; the budget makes {Sl['n']}", 20, WHITE, bold=True).move_to([0, -1.6, 0])
         tag = estimate_tag("the Works: a studio's slate; every input is this series' assumption (explainer/industry/works/studio.py)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Here are the {Sl['pitches']} pitches: films and series, each with a script, a director, "
-             f"perhaps a star. <bookmark mark='b'/> Each costs about {Sl['budget'] / 1e6:.0f} million dollars to make and to "
-             f"market, and you can afford {Sl['n']}. You must choose before anyone has seen a frame.",
+             "<bookmark mark='a'/> Here are the thirty pitches: films and series, each with a script, a director, perhaps a "
+             f"star. <bookmark mark='b'/> Each costs about {Sl['budget'] / 1e6:.0f} million dollars to make and to market, and "
+             "you can afford ten. You must choose before anyone has seen a frame, as every studio must, every year. Your "
+             "studio lives in the Works, the model companies this series builds in code, where every assumption is written "
+             "down and every result can be run again.",
              base=[tag], steps=[cards, c])
 
     def spread(self):
         D = R["run"]["dist"]
-        Sl = R["run"]["slate"]
         bands = [("earns under half its cost", D["0-0.5"], FLOP), ("half to all of it", D["0.5-1"], CABLE),
                  ("one to two times", D["1-2"], PROFIT), ("two to five times", D["2-5"], HIT), ("over five times", D["5-1000000000.0"], STOCK)]
         items = [(n, 100 * v, c, f"{100 * v:.0f}%") for n, v, c in bands]
@@ -40,18 +43,43 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: lognormal multiples; the median title earns 0.55x, the average about 1x", size=12)
         beat(self,
              "First, what a title earns, as a multiple of what it cost. <bookmark mark='a'/> Almost half earn back less than "
-             f"half their cost. <bookmark mark='b'/> A quarter earn back some of it. <bookmark mark='c'/> One in six earns up to "
-             f"double. <bookmark mark='d'/> One in ten earns two to five times. <bookmark mark='e'/> And about {100 * D['5-1000000000.0']:.0f} "
-             f"in a hundred earn more than five times. The median title earns {Sl['median']:.2f} times its cost; the average, "
-             "pulled up by the few hits, about one.",
+             "half their cost. <bookmark mark='b'/> A quarter earn back some of it. <bookmark mark='c'/> One in six earns up to "
+             "double. <bookmark mark='d'/> One in ten earns two to five times. <bookmark mark='e'/> And about "
+             f"{100 * D['5-1000000000.0']:.0f} in a hundred earn more than five times. So the typical title loses money, and "
+             "the average title only just breaks even, because a rare giant pulls the average up. Hollywood has a saying for "
+             "it: nobody knows anything.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
-    def _slate_bars(self, avg, col, y):
+    def choose(self):
+        opts = [("A", "Make any ten", "if nobody knows anything, why pretend?", CABLE),
+                ("B", "Make the ten you rate best", "read every script; your ratings will often be wrong", PROFIT),
+                ("C", "Make only the five you rate best", "the surest bets; keep half the money", HIT)]
+        cards = VGroup()
+        for k, (L, t, sub, col) in enumerate(opts):
+            box = RoundedRectangle(corner_radius=0.12, width=3.8, height=2.6, stroke_color=col, stroke_width=2.5,
+                                   fill_color="#1F2633", fill_opacity=1)
+            txt = VGroup(tx(L, 40, col, bold=True), tx(t, 18, WHITE, bold=True), tx(sub, 13, GREY_A)).arrange(DOWN, buff=0.18)
+            if txt.width > 3.5:
+                txt.scale_to_fit_width(3.5)
+            cards.add(VGroup(box, txt.move_to(box)))
+        cards.arrange(RIGHT, buff=0.35).move_to([0, 0.2, 0])
+        ask = tx("Pause, and choose", 22, STOCK, bold=True).to_edge(DOWN, buff=1.0)
+        hd = tx("Thirty pitches, money for ten: how will you choose?", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             "Now decide, before you see what happens. <bookmark mark='a'/> You could make any ten: if nobody knows anything, "
+             "why pretend? <bookmark mark='b'/> You could read every script, rate them all, and make the ten you like best, "
+             "knowing that your ratings will often be wrong. <bookmark mark='c'/> Or you could make only the five you like "
+             "most, the surest bets, and keep the other half of the money. <bookmark mark='d'/> Spread the risk, trust your "
+             "judgment, or concentrate it. Pause here, and pick one.",
+             base=[hd, tag], steps=[cards[0], cards[1], cards[2], ask])
+
+    def _slate_bars(self, avg, col, y, x0: float = -3.4):
         bars = VGroup()
         for k, m in enumerate(avg):
             h = min(m, 6.5) * 0.45
             b = Rectangle(width=0.6, height=max(h, 0.03), stroke_width=0, fill_color=col if m >= 1 else FLOP, fill_opacity=0.9)
-            b.move_to([-3.4 + 0.75 * k, y + b.height / 2, 0])
+            b.move_to([x0 + 0.75 * k, y + b.height / 2, 0])
             bars.add(b)
         line = DashedLine([-3.9, y + 0.45, 0], [4.0, y + 0.45, 0], color=GREY_B, stroke_width=1.5)
         lab = tx("break-even", 13, GREY_B).next_to(line, RIGHT, buff=0.1)
@@ -60,29 +88,46 @@ class Run(VoiceoverScene):
     def random(self):
         r = R["run"]["rules"]["random"]
         g = self._slate_bars(r["avg_sorted"], PROFIT, -2.2)
-        hd = tx("Ten titles picked at random, best to worst (average over 4,000 years)", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
+        hd = tx("A: any ten titles, best to worst (average over 4,000 years)", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
         st = tx(f"return {100 * r['ret']:+.0f}% a year; a losing year {100 * r['p_loss']:.0f} times in 100", 20, LOSS, bold=True).move_to([0, 2.0, 0])
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "Suppose you chose at random. <bookmark mark='a'/> Line the ten titles up from best to worst, averaged over four "
-             f"thousand years of luck: the best earns about {r['avg_sorted'][0]:.1f} times its cost, and seven of the ten lose "
-             f"money. <bookmark mark='b'/> The slate about breaks even, and {100 * r['p_loss']:.0f} years in a hundred you lose "
-             "money overall.",
+             "Here is what each choice does, averaged over four thousand years of luck. First, any ten. <bookmark mark='a'/> "
+             "Line the ten titles up from best to worst: the best earns a few times its cost, and seven of the ten lose money. "
+             f"<bookmark mark='b'/> The slate about breaks even, and in {100 * r['p_loss']:.0f} years out of a hundred you lose "
+             "money overall. Spreading the risk is not enough when most of what you spread it over loses.",
              base=[hd, tag], steps=[g, st])
 
     def judgment(self):
         r = R["run"]["rules"]["judgment"]
         g = self._slate_bars(r["avg_sorted"], PROFIT, -2.2)
-        hd = tx("Ten titles picked by your judgment, best to worst", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
+        hd = tx("B: the ten you rate best, best to worst", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
         st = tx(f"return {100 * r['ret']:+.0f}% a year; a losing year {100 * r['p_loss']:.0f} times in 100; "
                 f"{100 * r['losers']:.0f}% of titles still lose", 19, PROFIT, bold=True).move_to([0, 2.0, 0])
         tag = estimate_tag("the Works: you rate each pitch with an error as large as the spread of outcomes", size=12)
         beat(self,
-             "Now use your judgment. You rate every pitch, with errors as large as the differences between them, and make "
-             f"the ten you like best. <bookmark mark='a'/> The best title now earns about {r['avg_sorted'][0]:.1f} times its cost. "
+             "Second, the ten you rate best, with errors in your ratings as large as the real differences between the "
+             f"pitches. <bookmark mark='a'/> The best title now earns about {r['avg_sorted'][0]:.1f} times its cost. "
              f"<bookmark mark='b'/> The slate returns {100 * r['ret']:.0f} per cent a year and loses money only "
-             f"{100 * r['p_loss']:.0f} years in a hundred. But half of the titles you chose still lose money. Good judgment "
-             "does not avoid flops; it raises the odds that the slate contains a hit.",
+             f"{100 * r['p_loss']:.0f} years in a hundred. Yet half of the titles you chose still lose money. Good judgment does "
+             "not avoid flops; it raises the odds that the slate contains a hit.",
+             base=[hd, tag], steps=[g, st])
+
+    def half(self):
+        h = R["run"]["half"]
+        r = R["run"]["rules"]["judgment"]
+        g = self._slate_bars(h["avg_sorted"], HIT, -2.2, x0=-1.6)
+        hd = tx("C: only the five you rate best", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
+        st = tx(f"return {100 * h['ret']:+.0f}% on the money spent; profit ${h['profit'] / 1e6:.0f}m a year against "
+                f"${r['profit'] / 1e6:.0f}m for ten", 19, HIT, bold=True).move_to([0, 2.0, 0])
+        tag = estimate_tag("the Works: the same judgment, half the slate; the other half of the budget earns nothing", size=12)
+        beat(self,
+             "Third, only the five you like most. <bookmark mark='a'/> Each title you make is, on average, a better one, and "
+             f"the slate returns {100 * h['ret']:.0f} per cent on the money it uses. <bookmark mark='b'/> But in dollars it "
+             f"earns less: about {h['profit'] / 1e6:.0f} million a year, against {r['profit'] / 1e6:.0f} million for ten, "
+             "because the pitches you rated sixth to tenth still earn more than they cost, on average, and you left them "
+             "unmade. If you chose B, the arithmetic is on your side: make every project you can afford that should, on "
+             "average, earn back its cost.",
              base=[hd, tag], steps=[g, st])
 
     def skill(self):
@@ -95,12 +140,11 @@ class Run(VoiceoverScene):
         ks = list(Nz)
         beat(self,
              "How much is judgment worth? <bookmark mark='a'/> A studio that could judge pitches almost perfectly would return "
-             f"{100 * Nz[ks[0]]['ret']:.0f} per cent a year. <bookmark mark='b'/> With half the Works' error, "
-             f"{100 * Nz[1.0]['ret']:.0f}. <bookmark mark='c'/> With the Works' error, {100 * Nz[2.0]['ret']:.0f}. <bookmark mark='d'/> "
-             f"With more, {100 * Nz[3.0]['ret']:.0f}. <bookmark mark='e'/> With judgment that is nearly a coin toss, "
-             f"{100 * Nz[ks[-1]]['ret']:.0f}. "
-             "In this series' reading, this is why studios pay so much for the few producers and executives with a record of "
-             "hits, and why the record is so hard to tell from luck.",
+             f"about {100 * Nz[ks[0]]['ret']:.0f} per cent a year. <bookmark mark='b'/> As its errors grow, <bookmark mark='c'/> "
+             "to yours, <bookmark mark='d'/> and beyond, the return falls, <bookmark mark='e'/> and with judgment that is nearly "
+             f"a coin toss it is about {100 * Nz[ks[-1]]['ret']:.0f}. That gap is why studios pay so much for the few producers "
+             "and executives with a record of hits, and why such a record is so hard to tell from luck, when even a good "
+             "judge's slate is full of flops.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def hits(self):
@@ -112,7 +156,7 @@ class Run(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> In a typical year, the single biggest title brings in {100 * r['top_share']:.0f} per cent of "
              f"the slate's revenue. <bookmark mark='b'/> Across all titles, the top tenth earn {100 * D['top10_share']:.0f} per "
-             "cent of the money. The hit pays for the slate, and the studio's real product is the portfolio.",
+             "cent of the money. The hit pays for the slate. What a studio really sells is the portfolio.",
              base=[tag], steps=list(c))
 
     def lesson(self):
@@ -122,7 +166,8 @@ class Run(VoiceoverScene):
                  ("and needs enough titles for the hits to arrive", DIS)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
-             "So: <bookmark mark='a'/> most titles lose money, and a few earn many times their cost. <bookmark mark='b'/> "
+             "<bookmark mark='a'/> Most titles lose money, and a few earn many times their cost. <bookmark mark='b'/> "
              "Judgment raises the odds of a hit, but cannot remove the flops. <bookmark mark='c'/> A studio's product is its "
-             "portfolio, <bookmark mark='d'/> and it needs enough titles each year for the hits to arrive. Scale, again.",
+             "portfolio, <bookmark mark='d'/> and it needs enough titles each year for the hits to arrive. Hold on to that "
+             "last point: scale comes back in every chapter of this film.",
              base=[head("Run it: what the slate taught")], steps=list(g))

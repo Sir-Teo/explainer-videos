@@ -5,8 +5,8 @@ from videos.industry.industry43.common import *  # noqa: F403
 
 class Credit(VoiceoverScene):
     def construct(self):
-        card(self, 4, "Credit: the losses that come later", "What does a bank's product really cost?",
-             "Chapter four. Credit. A bank's main cost is the money it lends and never gets back, and it learns that cost late.",
+        card(self, 6, "Credit: the losses that come later", "What does a bank's product really cost?",
+             "Chapter six. Credit. A bank's main cost is the money it lends and never gets back, and it learns that cost late.",
              lit=("make", "change"))
         self.story()
         self.history()

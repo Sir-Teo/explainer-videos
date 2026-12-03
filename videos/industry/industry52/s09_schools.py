@@ -23,11 +23,11 @@ class Schools(VoiceoverScene):
         note = tx(f"{100 * S['k12_instr'] / S['k12_current']:.0f}% of current spending is instruction", 18, GREY_A).move_to([1.8, -1.6, 0])
         src = source("NCES, Digest of Education Statistics, Tables 236.10 (2023) and 203.10 (2024); this series' ratio", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The largest part of the industry is not a market at all. America's public schools spent "
-             f"{S['k12_total']:.0f} billion dollars in {S['k12_year'] - 1}-{str(S['k12_year'])[2:]}, <bookmark mark='b'/> on "
-             f"{S['k12_enrol']:.0f} million pupils, <bookmark mark='c'/> about {S['per_pupil']:,.0f} dollars each a year in running "
-             f"costs, <bookmark mark='d'/> {100 * S['k12_instr'] / S['k12_current']:.0f} per cent of it on teaching. Around them "
-             "are markets for textbooks, tests, buses and software.",
+             "<bookmark mark='a'/> The largest part of the industry is not a market at all. America's public schools spent "
+             f"about {S['k12_total']:.0f} billion dollars in a year, <bookmark mark='b'/> on {S['k12_enrol']:.0f} million "
+             f"pupils, <bookmark mark='c'/> about {S['per_pupil']:,.0f} dollars each in running costs, <bookmark mark='d'/> "
+             "some three-fifths of it on teaching. Around them are markets for textbooks, tests, buses and software, sold to "
+             "school boards rather than to the families who use them.",
              base=[src, sch], steps=list(c) + [note])
 
     def apps(self):
@@ -42,10 +42,10 @@ class Schools(VoiceoverScene):
                    tx(f"Coursera: about {S['learners']} million learners", 16, STUDENT, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([3.9, -1.2, 0])
         src = source("SEC company facts; Duolingo and Coursera, Forms 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Learning apps sell to individuals. Duolingo's revenue went from {S['duol'][2020]:.2f} billion dollars "
-             f"in 2020 to {S['duol'][2025]:.2f} billion in 2025. <bookmark mark='b'/> It had {S['dau']} million daily users and "
-             f"{S['subs']} million paying subscribers. Coursera served about {S['learners']} million learners, but has yet to make a "
-             "steady profit.",
+             "<bookmark mark='a'/> Learning apps sell to individuals. Duolingo's revenue passed a billion dollars in 2025, "
+             f"more than six times what it was five years before. <bookmark mark='b'/> It had {S['dau']} million daily users "
+             f"and {S['subs']} million paying subscribers. Coursera served about {S['learners']} million learners, but has yet "
+             "to make a steady profit. Once an app is built, one more learner costs almost nothing.",
              base=[ch.frame, src], steps=[VGroup(L["Duolingo's revenue"], Lb["Duolingo's revenue"]), c])
 
     def chegg(self):
@@ -60,9 +60,10 @@ class Schools(VoiceoverScene):
                   ).move_to([3.4, 0.4, 0])
         src = source("SEC company facts; Chegg, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Technology also destroys. Chegg sold homework help to students: {S['chegg'][2021]:.2f} billion dollars "
-             f"of revenue in 2021, {S['chegg'][2025]:.2f} billion in 2025. <bookmark mark='b'/> Its own explanation: Google's AI answers "
-             "and students using generative AI took its traffic and its subscribers.",
+             "<bookmark mark='a'/> Technology also destroys. Chegg sold homework help to students, and its revenue halved "
+             "between 2021 and 2025. <bookmark mark='b'/> Its own explanation: Google's AI answers and students using "
+             "generative AI took its traffic and its subscribers. A business built on answering questions met a machine that "
+             "answers them free.",
              base=[ch.frame, src], steps=[VGroup(L["Chegg's revenue"], Lb["Chegg's revenue"]), q])
 
     def china(self):
@@ -81,11 +82,11 @@ class Schools(VoiceoverScene):
             fit(m, 6.2)
         src = source("SEC company facts (Forms 20-F); New Oriental, Form 20-F for the year to May 2022", size=12)
         beat(self,
-             "<bookmark mark='a'/> And governments can abolish a market. On 24 July 2021 China's leadership barred companies from "
-             "for-profit tutoring in school subjects for children in compulsory education. New Oriental shut that "
-             f"business by the end of the year; its staff fell from {S['emp21']:,} to {S['emp22']:,}. <bookmark mark='b'/> Its revenue "
-             f"fell from {S['edu'][2021]:.1f} billion dollars to {S['edu'][2022]:.1f} billion, then rebuilt on other courses to "
-             f"{S['edu'][2026]:.1f} billion.",
+             "<bookmark mark='a'/> And governments can abolish a market. On 24 July 2021 China's leadership barred companies "
+             "from for-profit tutoring in school subjects for children in compulsory education. New Oriental shut that "
+             "business by the end of the year, and its staff fell by nearly half. <bookmark mark='b'/> Its revenue fell by "
+             f"more than a quarter, then rebuilt on other courses, to {S['edu'][2026]:.1f} billion dollars, above where it "
+             "began.",
              base=[ch.frame, src], steps=[VGroup(L["New Oriental"], Lb["New Oriental"], L["TAL Education"], Lb["TAL Education"]), c])
 
     def lesson(self):
@@ -96,7 +97,7 @@ class Schools(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> most education is public schools, paid by taxes. <bookmark mark='b'/> Apps can reach tens of "
-             "millions at almost no cost per user. <bookmark mark='c'/> Artificial intelligence can take a business's customers in "
-             "two years, <bookmark mark='d'/> and a government can close a market overnight.",
+             "<bookmark mark='a'/> Most education is public schools, paid by taxes. <bookmark mark='b'/> Apps can reach tens "
+             "of millions at almost no cost per user. <bookmark mark='c'/> Artificial intelligence can take a business's "
+             "customers in two years, <bookmark mark='d'/> and a government can close a market overnight.",
              base=[head("Schools, apps and tutors"), tag], steps=list(g))

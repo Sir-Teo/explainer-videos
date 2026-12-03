@@ -44,12 +44,13 @@ class Arith(VoiceoverScene):
         note = tx("the axis starts at $10tn", 12, GREY_B).to_edge(DOWN, buff=0.75).shift(LEFT * 4.6)
         src = source("BlackRock, Form 10-K for 2025 (component changes in AUM)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Here is BlackRock's jar in 2025. It began the year at {A['start'] / 1000:.2f} trillion "
-             f"dollars. <bookmark mark='b'/> Clients added {A['flows']:.0f} billion. <bookmark mark='c'/> But the markets added {A['market']:.0f} billion, more than twice as much. "
-             f"<bookmark mark='d'/> A weaker dollar added {A['fx']:.0f} billion of foreign assets in dollar terms, "
-             f"<bookmark mark='e'/> buying other firms {A['acq']:.0f} billion, <bookmark mark='f'/> and money returned from private "
-             f"funds took {-A['real']:.0f} billion away. <bookmark mark='g'/> It ended at {A['end'] / 1000:.2f} trillion. Six "
-             "dollars in every ten of the growth were the market's.",
+             f"<bookmark mark='a'/> Here is BlackRock's jar in 2025. It began the year at {A['start'] / 1000:.1f} trillion "
+             f"dollars. <bookmark mark='b'/> Clients added {A['flows']:.0f} billion of new money. <bookmark mark='c'/> But the "
+             "markets added more than twice as much, without anyone at BlackRock lifting a finger. Then three smaller "
+             "things: <bookmark mark='d'/> a weaker dollar made its foreign assets worth more in dollars, <bookmark mark='e'/> "
+             "it bought other firms, <bookmark mark='f'/> and some money was handed back to the investors in its private funds. "
+             f"<bookmark mark='g'/> It ended at {A['end'] / 1000:.1f} trillion. Six dollars in every ten of the growth were the "
+             "market's: in a good year, a fund manager's revenue rises whether or not anyone chose it.",
              base=[hd, note, src], steps=list(wf))
 
     def trow(self):
@@ -63,9 +64,10 @@ class Arith(VoiceoverScene):
         beat(self,
              "Now an active manager. T. Rowe Price, of Baltimore, has picked stocks since 1937. <bookmark mark='a'/> It began "
              f"2025 with {A['start']:,.0f} billion dollars. <bookmark mark='b'/> Its clients took out {-A['flows']:.0f} billion, "
-             f"net. <bookmark mark='c'/> The markets added {A['market']:.0f} billion. <bookmark mark='d'/> <bookmark mark='e'/> "
-             f"It ended the year with {A['end']:,.0f} billion, up {100 * (A['end'] / A['start'] - 1):.0f} per cent, while losing "
-             "customers. This is the Run it's keeper, in real life.",
+             "net. <bookmark mark='c'/> The markets put back nearly four times as much. <bookmark mark='d'/> <bookmark mark='e'/> "
+             f"It ended the year up {100 * (A['end'] / A['start'] - 1):.0f} per cent, while losing customers. This is the Run "
+             "it's keeper, in real life: a firm can shrink in customers and still grow in dollars, for as long as the market "
+             "keeps rising.",
              base=[hd, note, src], steps=list(wf))
 
     def fee(self):
@@ -79,13 +81,13 @@ class Arith(VoiceoverScene):
                         (f"{A['staff']:,}", "associates", GREY_A)], y=-1.3, size=32, span=12.6)
         src = source("T. Rowe Price Group, Form 10-K for 2025; this series' multiplication", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The multiplication, for T. Rowe: about {avg:,.0f} billion dollars of average assets, times "
-             f"an average fee of {A['fee']:.1f} basis points, a basis point being a hundredth of a per cent, gives "
-             f"{A['fee_rev']:.1f} billion dollars of fees. <bookmark mark='b'/> With its other income, net revenues were "
-             f"{A['rev']:.2f} billion. <bookmark mark='c'/> Its costs were {A['opex']:.2f} billion, <bookmark mark='d'/> leaving "
-             f"{A['opinc']:.2f} billion of operating income, {100 * A['opinc'] / A['rev']:.0f} cents on the dollar, "
-             f"<bookmark mark='e'/> earned by {A['staff']:,} people: about {1000 * A['rev'] / A['staff']:.2f} million dollars of "
-             "revenue each.",
+             f"<bookmark mark='a'/> The multiplication, for T. Rowe: about {avg / 1000:.1f} trillion dollars of average assets, "
+             f"times an average fee of {A['fee']:.0f} basis points, a basis point being a hundredth of a per cent, gives "
+             f"{A['fee_rev']:.1f} billion dollars of fees. <bookmark mark='b'/> Add some other income, <bookmark mark='c'/> take "
+             f"away the costs, <bookmark mark='d'/> and {100 * A['opinc'] / A['rev']:.0f} cents of each revenue dollar were left "
+             "as operating income. <bookmark mark='e'/> And look how few people it takes: fewer than eight thousand, so each "
+             "brought in nearly a million dollars of revenue. A business that multiplies a small fee by a trillion dollars "
+             "needs people to choose the investments, not people in proportion to the money.",
              base=[src], steps=[eq, cap] + list(c))
 
     def dollar(self):
@@ -110,8 +112,9 @@ class Arith(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> And where does a dollar of fees go? Take BlackRock's {get('bk46.rev'):.1f} billion dollars "
              f"of 2025 revenue. <bookmark mark='b'/> {100 * get('bk46.comp') / tot:.0f} cents went to its people, the largest cost "
-             "by far. Then distribution, the payments to the platforms and advisers who sell its funds; the direct costs of "
-             "running the funds; offices and systems; and the accounting costs of the firms it bought. <bookmark mark='c'/> "
+             "by far: in this industry the product is judgement, and judgement is paid in salaries and bonuses. Then "
+             "distribution, the payments to the platforms and advisers who sell its funds; the direct costs of running the "
+             "funds; offices and systems; and the accounting costs of the firms it bought. <bookmark mark='c'/> "
              f"{100 * get('bk46.opinc') / tot:.0f} cents were left as operating profit.",
              base=[hd, src], steps=[bar, labs, note])
 
@@ -126,11 +129,10 @@ class Arith(VoiceoverScene):
         src = source("T. Rowe Price Group, Forms 10-K for 2022 (assets) and SEC company facts (revenue, operating income)", size=12)
         beat(self,
              "The multiplication also works in reverse. <bookmark mark='a'/> In 2022 stocks and bonds fell together, and T. "
-             f"Rowe's assets fell from {A['aum21']:,.0f} to {A['aum22']:,.0f} billion dollars, by a quarter. "
-             "<bookmark mark='b'/> Revenue fell less, because fees are charged through the year on falling assets. "
-             f"<bookmark mark='c'/> Operating income fell by more than a third, from {A['op21']:.2f} to {A['op22']:.2f} billion: "
-             "the people, the offices and the systems cost the same in a bad year. That is operating leverage, and it runs both "
-             "ways.",
+             "Rowe's assets fell by a quarter. <bookmark mark='b'/> Revenue fell less, because fees are charged through the year "
+             "on assets that fell gradually. <bookmark mark='c'/> Operating income fell by more than a third: the people, the "
+             "offices and the systems cost the same in a bad year. That is operating leverage, the way fixed costs magnify "
+             "every change in revenue, and it runs both ways.",
              base=[rows.axis, hd, src, note], steps=list(rows))
 
     def lesson(self):
@@ -141,7 +143,8 @@ class Arith(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> revenue is assets times a fee, a fraction of one per cent a year. <bookmark mark='b'/> "
+             "Four rules to carry through the rest of the film. <bookmark mark='a'/> Revenue is assets times a fee, a fraction "
+             "of one per cent a year. <bookmark mark='b'/> "
              "Markets, not clients, do most of the growing. <bookmark mark='c'/> The largest cost is people, and the profit is "
              "what is left. <bookmark mark='d'/> And because the costs are fixed, the profits swing harder than the markets do.",
              base=[head("The arithmetic: assets times a fee"), tag], steps=list(g))

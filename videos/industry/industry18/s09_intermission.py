@@ -29,13 +29,13 @@ class Intermission(VoiceoverScene):
         beat(self,
              "An intermission, and one picture from America's monthly survey of manufacturers: the value of new orders "
              "for civil aircraft and parts, year by year since 1993. <bookmark mark='a'/> Orders swing wildly. They "
-             f"soared to {o[2007]:.0f} billion dollars in 2007 and collapsed to {o[2009]:.0f} billion in 2009, in the "
-             f"financial crisis. <bookmark mark='b'/> In 2019, with the 737 MAX grounded, they fell to {o[2019]:.0f} "
-             f"billion. <bookmark mark='c'/> And in 2025 they reached a record {o[2025]:.0f} billion. "
-             "<bookmark mark='d'/> Now the shipments, what the factories actually delivered. They barely flinch. The "
-             "backlog turns a wild market into a steady one: an airline that cancels in a bad year leaves a gap that "
-             "another airline, waiting in the queue, fills. <bookmark mark='e'/> And the defence orders run steadier "
-             "still, because their buyer plans in budgets, not in booms.",
+             "soared before the financial crisis, then all but vanished in 2009, when airlines stopped buying almost "
+             "overnight. <bookmark mark='b'/> They vanished again in 2019, with the 737 MAX grounded and its orders "
+             "cancelled. <bookmark mark='c'/> And in 2025 they reached a record "
+             f"{o[2025]:.0f} billion dollars. <bookmark mark='d'/> Now the shipments, what the factories actually "
+             "delivered. They barely flinch. The backlog turns a wild market into a steady one: an airline that cancels in "
+             "a bad year leaves a gap that another airline, waiting in the queue, fills. <bookmark mark='e'/> And the "
+             "defence orders run steadier still, because their buyer plans in budgets, not in booms.",
              base=[ch.frame, head_, src],
              steps=[ch.lines["orders"], m09, m19, [m25, ch.labels["orders"]], [ch.lines["shipments"], ch.labels["shipments"]],
                     [ch.lines["defence orders"], ch.labels["defence orders"]]])
@@ -70,9 +70,9 @@ class Intermission(VoiceoverScene):
         src = source("US Census Bureau, M3 survey, via FRED (ANAPNO): nondefense aircraft and parts, new orders", size=12)
         beat(self,
              "Zoom in to single months since 2018. <bookmark mark='a'/> Each bar is one month's new orders, net of "
-             f"cancellations. <bookmark mark='b'/> In {n_neg} of these months the number was below zero: more orders "
-             f"cancelled than placed. The worst was {name(lo[0])}, with the 737 MAX grounded and the pandemic emptying "
-             f"the skies. <bookmark mark='c'/> The best single month, {name(hi[0])}, brought {hi[1] / 1e3:.0f} billion "
-             f"dollars, {100 * share:.0f} per cent of that year's orders. The order book is lumpy because airlines buy "
-             "in fleets.",
+             "cancellations. <bookmark mark='b'/> In some months the number was below zero: more orders cancelled than "
+             f"placed. The worst was {name(lo[0])}, with the 737 MAX grounded and the pandemic emptying the skies. "
+             f"<bookmark mark='c'/> The best single month brought {100 * share:.0f} per cent of its whole year's orders. "
+             "The order book is lumpy because airlines buy in fleets, dozens of aircraft at a time, often announced "
+             "together at an air show.",
              base=[pa, zero, src], steps=[bars_, mlo, mhi])

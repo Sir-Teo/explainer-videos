@@ -24,11 +24,11 @@ class Landscape(VoiceoverScene):
         g = {c["ticker"]: c for c in C}
         tot, pub = sum(c["revenue"] for c in C), R["accounts"]["pub_rev"]["total"]
         beat(self,
-             "<bookmark mark='a'/> The listed education companies are small next to the public system. The largest is New Oriental, "
-             f"{g['EDU']['revenue']:.1f} billion dollars, then Graham Holdings, which owns Kaplan, then TAL, Bright Horizons' "
-             "childcare centres and Stride's online schools. <bookmark mark='b'/> The college operators, the apps and McGraw Hill's "
-             f"textbooks take in about two billion each or less. All sixteen together, about {tot:.0f} billion dollars: less than a "
-             f"tenth of what America's public colleges took in, {pub:.0f} billion.",
+             "<bookmark mark='a'/> The listed education companies are small next to the public system. The largest is China's "
+             f"New Oriental, with {g['EDU']['revenue']:.1f} billion dollars; then Graham Holdings, which owns Kaplan; then "
+             "TAL, also from China; Bright Horizons' childcare centres and Stride's online schools. <bookmark mark='b'/> The "
+             "college operators, the apps and McGraw Hill's textbooks take in about two billion each or less. All sixteen "
+             f"together come to about {tot:.0f} billion dollars: less than a tenth of what America's public colleges took in.",
              base=[rows.axis, hd, key, src], steps=[rows[:6], rows[6:]])
 
     def margins(self):
@@ -39,10 +39,9 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K and 20-F via SEC company facts; this series' medians (Perdoceo: too few comparable years)", size=12)
         g = {c["ticker"]: c for c in C}
         beat(self,
-             f"<bookmark mark='a'/> Margins vary widely. Grand Canyon Education kept a median {g['LOPE']['margin']:.0f} cents of "
-             f"pre-tax profit per revenue dollar, Laureate's universities {g['LAUR']['margin']:.0f}, Stride "
-             f"{g['LRN']['margin']:.0f}, New Oriental {g['EDU']['margin']:.0f}. <bookmark mark='b'/> At the bottom, Coursera lost "
-             "money, and Chegg, TAL and McGraw Hill earned almost nothing. In this series' reading, the most profitable sell degrees "
+             f"<bookmark mark='a'/> Margins vary widely. Grand Canyon Education kept a median {g['LOPE']['margin']:.0f} cents "
+             "of pre-tax profit per revenue dollar, the most here. <bookmark mark='b'/> At the bottom, Coursera lost money, "
+             "and Chegg, TAL and McGraw Hill earned almost nothing. The pattern is telling: the most profitable sell degrees "
              "and contracts that customers keep for years; the apps sell subscriptions that are easy to cancel.",
              base=[rows.axis, hd, src], steps=[rows[:7], rows[7:]])
 
@@ -56,10 +55,10 @@ class Landscape(VoiceoverScene):
         u, s_, j = W["USA"], W["SWE"], W["JPN"]
         k = order.index("USA") + 1
         beat(self,
-             f"<bookmark mark='a'/> Abroad, governments pay for most schooling everywhere. Sweden spends {s_['spend']:.1f} per cent of "
-             f"GDP on education, Finland and Britain about six. <bookmark mark='b'/> The United States spends {u['spend']:.1f} per cent "
-             f"of public money, in the middle of the pack, and in this series' reading adds more private money for college than most. "
-             f"Japan spends {j['spend']:.1f} per cent.",
+             f"<bookmark mark='a'/> Abroad, governments pay for most schooling everywhere. Sweden spends {s_['spend']:.1f} per "
+             "cent of its national income, its GDP, on education, Finland and Britain about six. <bookmark mark='b'/> The "
+             "United States is in the middle of the pack for public money, and unlike most it adds a great deal of private "
+             f"money for college. Japan's public spending is lower, about {j['spend']:.1f} per cent.",
              base=[rows.axis, hd, src], steps=[rows[:k - 1], rows[k - 1:]])
 
     def tertiary(self):
@@ -90,9 +89,9 @@ class Landscape(VoiceoverScene):
             fit(row)
         tag = estimate_tag("this series' map: descriptions are this series' reading; no figures shown", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the map. Britain's and Australia's research universities have come to depend on the fees of "
-             "foreign students. <bookmark mark='b'/> India has public institutes so selective that a private industry exists to "
-             "prepare for their entrance exams. <bookmark mark='c'/> China's leading universities are funded and ranked by the state. "
-             "<bookmark mark='d'/> Publishers and testing companies sell to all of them, <bookmark mark='e'/> and in America student "
-             "lenders and servicers manage the debts.",
+             "<bookmark mark='a'/> Each region has its own model. Britain's and Australia's research universities have come "
+             "to depend on the fees of foreign students. <bookmark mark='b'/> India has public institutes so selective that a "
+             "private industry exists to prepare students for their entrance exams. <bookmark mark='c'/> China's leading "
+             "universities are funded and ranked by the state. <bookmark mark='d'/> Publishers and testing companies sell to "
+             "all of them, <bookmark mark='e'/> and in America student lenders and servicers manage the debts.",
              base=[tag], steps=list(g))

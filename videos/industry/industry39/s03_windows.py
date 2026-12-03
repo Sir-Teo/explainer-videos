@@ -27,11 +27,12 @@ class Windows(VoiceoverScene):
             ticks.add(VGroup(d, lab))
         tag = estimate_tag("this series' illustration of the usual order of windows", size=12)
         beat(self,
-             "In this series' reading of the industry's usual order: <bookmark mark='a'/> first the cinemas, which have the film "
-             "alone for some weeks. <bookmark mark='b'/> Then rental and sale for the home. <bookmark mark='c'/> Then pay "
-             "television and streaming services, which license it for a period. <bookmark mark='d'/> Then free television, "
+             "The usual order runs like this. <bookmark mark='a'/> First the cinemas, which have the film to themselves for "
+             "some weeks. <bookmark mark='b'/> Then rental and sale for the home. <bookmark mark='c'/> Then pay television and "
+             "streaming services, which license it for a set period. <bookmark mark='d'/> Then free television, "
              "<bookmark mark='e'/> and then the library, sold again and again for decades. Each window charges more for being "
-             "earlier, and each customer pays according to how impatient they are.",
+             "earlier. It is pricing by patience: the fan who must see it on the first night pays the most, and the viewer "
+             "who will wait a few years pays almost nothing, and the studio collects from both.",
              base=[line, tag], steps=list(ticks))
 
     def shares(self):
@@ -44,10 +45,11 @@ class Windows(VoiceoverScene):
         tag = estimate_tag("the Works: this series' assumed shares of a film's revenue by window", size=12)
         beat(self,
              f"Take a film the Works expects to earn {tot:.0f} million dollars over its life. <bookmark mark='a'/> "
-             f"{W[0][2]:.0f} million from cinemas. <bookmark mark='b'/> {W[1][2]:.0f} from homes buying or renting it. "
-             f"<bookmark mark='c'/> {W[2][2]:.0f} from pay television and streaming. <bookmark mark='d'/> {W[3][2]:.0f} from free "
-             f"television. <bookmark mark='e'/> And {W[4][2]:.0f} from the library over the years that follow. The cinema run is "
-             "the advertisement for everything after it.",
+             f"{W[0][2]:.0f} million from cinemas, the largest single share. <bookmark mark='b'/> Less from homes buying or "
+             "renting it. <bookmark mark='c'/> Nearly as much as the cinemas from pay television and streaming. "
+             "<bookmark mark='d'/> A little from free television. <bookmark mark='e'/> And from the library, small cheques "
+             f"for years that add up to {W[4][2]:.0f} million. The cinema run is rarely where the money is made. It is the "
+             "advertisement for everything after it.",
              base=[hd, tag], steps=[VGroup(bar[k], labs[k]) for k in range(len(W))])
 
     def amortize(self):
@@ -60,12 +62,14 @@ class Windows(VoiceoverScene):
         note = tx("each year's charge = cost x that year's share of the forecast revenue", 18, GREY_B).to_edge(DOWN, buff=0.9)
         tag = estimate_tag("the Works: the individual-film-forecast method", size=12)
         beat(self,
-             f"How do the accounts cope? The film cost {Wd['cost']:.0f} million dollars, paid before release. The studio charges "
-             "that cost against profit in proportion to the revenue it expects. <bookmark mark='a'/> In the first year the "
-             f"film earns {A[0][1][0]:.0f} of its forecast {sum(a[0] for _, a in A):.0f} million, so "
-             f"{A[0][1][1]:.0f} million of its cost is charged that year. <bookmark mark='b'/> <bookmark mark='c'/> The rest "
-             "follows the later windows. <bookmark mark='d'/> If the forecast is too rosy, the cost sits on the balance sheet "
-             "too long, and a write-off follows when the truth arrives.",
+             "How do the accounts cope with a cost paid years before most of the money comes in? The film cost "
+             f"{Wd['cost']:.0f} million dollars, all spent before release. The studio does not charge it against profit at "
+             "once. It spreads it, which accountants call amortization, in proportion to the revenue it expects. "
+             f"<bookmark mark='a'/> In the first year the film earns most of its forecast, so {A[0][1][1]:.0f} million of its "
+             "cost is charged that year. <bookmark mark='b'/> <bookmark mark='c'/> The rest follows the later windows. "
+             "<bookmark mark='d'/> The catch is the forecast. If it is too rosy, the cost sits on the balance sheet too long, "
+             "profits look better than they are, and a write-off follows when the truth arrives. Reading a studio's accounts "
+             "means asking whose forecast they rest on.",
              base=[hd, tag, t[0]], steps=[t[1], t[2], t[3], note])
 
     def streaming(self):
@@ -78,5 +82,6 @@ class Windows(VoiceoverScene):
              "A streamer works the same arithmetic on a larger scale. <bookmark mark='a'/> Netflix added "
              f"{N['adds']:.1f} billion dollars of films and series to its balance sheet in 2025, <bookmark mark='b'/> and charged "
              f"{N['amort']:.1f} billion of content against its revenue. <bookmark mark='c'/> But it has collapsed the windows: "
-             "its own service is the first window and the last, everywhere at once.",
+             "its own service is the first window and the last, everywhere at once. It gives up the cinema's first-night "
+             "price and the years of resale, and asks for a modest fee every month instead.",
              base=[src], steps=[c[0], c[1], note])

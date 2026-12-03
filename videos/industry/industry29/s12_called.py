@@ -72,13 +72,14 @@ class Called(VoiceoverScene):
         rule = tx("scored on Union Pacific's announcements: true if the acquisition is completed by 31 December 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. In July 2025 Union Pacific agreed to buy Norfolk Southern for one of its shares and "
-             f"{C['price']:.2f} dollars in cash for each Norfolk Southern share, to make the first railway from coast to "
-             "coast, more than fifty thousand miles of route across forty-three states. <bookmark mark='a'/> We say it will be completed by the end of 2027, and give it "
-             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the shareholders approved, the Surface "
-             "Transportation Board accepted the revised application in May 2026 and set a schedule, and the companies "
-             "expect to finish in the second half of 2027. Against: the board rejected the first application as "
-             "incomplete, other parties have asked it to dismiss the case, and in this series' reading a review of this "
-             "size, with conditions to negotiate, can easily run into 2028. <bookmark mark='c'/> Union Pacific's "
-             "announcements will settle it.",
+             "Last, a forecast of our own, logged today so that it can be checked. In July 2025 Union Pacific agreed to "
+             f"buy Norfolk Southern for one of its shares and {C['price']:.2f} dollars in cash for each Norfolk Southern "
+             "share, to make the first railway from coast to coast, more than fifty thousand miles of route across "
+             "forty-three states. <bookmark mark='a'/> Will the purchase be complete by the end of 2027? We put it at "
+             f"{100 * C['prob']:.0f} per cent: more likely late than on time. <bookmark mark='b'/> In its favour: the "
+             "shareholders approved, the Surface Transportation Board accepted the revised application in May 2026 and "
+             "set a schedule, and the companies expect to finish in the second half of 2027. Against it: the board "
+             "rejected the first application as incomplete, other parties have asked it to dismiss the case, and a review "
+             "this large, with conditions to negotiate, can easily run into 2028. <bookmark mark='c'/> The test is "
+             "simple: either Union Pacific announces that the deal has closed by the last day of 2027, or it does not.",
              base=[tag], steps=[claim, why, rule])

@@ -23,10 +23,13 @@ class Costs(VoiceoverScene):
             fit(m, 6.2)
         tag = estimate_tag("this series' explanation, after William Baumol's 'cost disease'", size=12)
         beat(self,
-             "<bookmark mark='a'/> The first explanation is the economist William Baumol's. A lecture or a seminar takes about as many "
-             "teacher-hours per student as it did fifty years ago. <bookmark mark='b'/> A factory makes far more per worker-hour every "
-             "decade. Yet the teacher's wage has to keep up with the factory worker's, or teachers would leave. So teaching gets dearer "
-             "relative to goods, every year, without anyone doing anything wrong.",
+             "<bookmark mark='a'/> The first explanation is the economist William Baumol's. In 1966 he and William Bowen made "
+             "it about the performing arts: a string quartet needs four players for as long as it did two centuries ago. A "
+             "lecture or a seminar, likewise, takes about as many teacher-hours per student as it did fifty years ago. "
+             "<bookmark mark='b'/> A factory makes far more per worker-hour every decade. Yet the teacher's wage has to keep "
+             "up with the factory worker's, or teachers would leave. So teaching gets dearer relative to goods, every year, "
+             "without anyone doing anything wrong. Economists call it the cost disease, and it afflicts every service that is "
+             "mostly a person's time: a haircut, a nurse's shift, a live concert.",
              base=[tag], steps=[VGroup(board, l1), VGroup(fac, l2)])
 
     def chart(self):
@@ -38,10 +41,10 @@ class Costs(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         tag = estimate_tag(f"the Works: goods' productivity grows {get('wk52.prod'):.0f}% a year; teaching's does not", size=12)
         beat(self,
-             f"<bookmark mark='a'/> With productivity in goods growing two per cent a year, the relative price of a year of teaching "
-             f"rises {b['relative'][-1]:.1f} times in forty years. Baumol's effect alone could explain a good part of the rise in "
-             f"tuition. But not all of it: public tuition rose {C['real_mult_pub']:.1f} times after inflation in sixty years, and the "
-             "rise was faster than the effect would predict in the 1980s, 1990s and 2000s.",
+             "<bookmark mark='a'/> With productivity in goods growing two per cent a year, the relative price of a year of "
+             "teaching more than doubles in forty years. Baumol's effect alone could explain a good part of the rise in "
+             f"tuition. But not all of it: public tuition rose {C['real_mult_pub']:.1f} times after inflation in sixty years, "
+             "faster than the effect would predict through the 1980s, 1990s and 2000s. Something else was pushing too.",
              base=[ch.frame, tag], steps=[VGroup(L["price of a year of teaching, relative to goods"], Lb["price of a year of teaching, relative to goods"])])
 
     def functions(self):
@@ -57,10 +60,11 @@ class Costs(VoiceoverScene):
         src = source("NCES, Digest of Education Statistics 2023, Table 334.10; this series' growth rates", size=12)
         t = G["total"]
         beat(self,
-             f"<bookmark mark='a'/> The second explanation: colleges spend more on everything around teaching. Between 2009-10 and "
-             f"2021-22 public universities' spending rose {100 * (t[1] / t[0] - 1):.0f} per cent. <bookmark mark='b'/> Teaching rose "
-             f"{100 * (G['instruction'][1] / G['instruction'][0] - 1):.0f} per cent, the slowest of the big items; support for students "
-             "and faculty, administration and aid all rose faster, and hospitals most of all.",
+             "<bookmark mark='a'/> The second explanation: colleges spend more on everything around teaching. In the twelve "
+             f"years to 2021-22, public universities' spending rose {100 * (t[1] / t[0] - 1):.0f} per cent. "
+             f"<bookmark mark='b'/> Teaching rose {100 * (G['instruction'][1] / G['instruction'][0] - 1):.0f} per cent, the "
+             "slowest of the big items; support for students and faculty, administration and aid all rose faster, and "
+             "hospitals most of all.",
              base=[rows.axis, hd, src], steps=[rows[:-1], rows[-1]])
 
     def bowen(self):
@@ -73,10 +77,12 @@ class Costs(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' summary of an argument made by the economist Howard Bowen (1980)", size=12)
         beat(self,
-             "<bookmark mark='a'/> The third explanation is the economist Howard Bowen's, from 1980, as this series reads it: <bookmark mark='b'/> "
-             "a college does not try to make a profit. It tries to be excellent, and excellence is relative to other colleges. "
-             "<bookmark mark='c'/> So it raises all the money it can, <bookmark mark='d'/> and spends all it raises: on faculty, "
-             "buildings, services and aid. The price is set by what families and governments will pay, not by what teaching costs.",
+             "<bookmark mark='a'/> The third explanation comes from a different Bowen, the economist Howard Bowen, who in "
+             "1980 put it as a set of laws. <bookmark mark='b'/> A college does not try to make a profit. It tries to be "
+             "excellent, and excellence is measured against other colleges, so no amount of money is ever enough. "
+             "<bookmark mark='c'/> So it raises all the money it can, <bookmark mark='d'/> and spends all it raises: on "
+             "faculty, buildings, services and aid. Then the price is set by what families and governments will pay, not by "
+             "what teaching costs.",
              base=[tag], steps=list(g))
 
     def jobs(self):
@@ -90,10 +96,10 @@ class Costs(VoiceoverScene):
         src = source("BLS, Current Employment Statistics, via FRED (state government education is mostly public universities)", size=12)
         last = {k: v[max(v)] for k, v in J.items()}
         beat(self,
-             "<bookmark mark='a'/> Education is people. Local governments employ "
-             f"{last['local government education']:.1f} million in schools; <bookmark mark='b'/> state governments "
-             f"{last['state government education']:.1f} million, most of them at public universities; <bookmark mark='c'/> private "
-             f"schools and colleges {last['private educational services']:.1f} million, more than twice as many as in 1990.",
+             f"<bookmark mark='a'/> Education is people. Local governments employ {last['local government education']:.1f} "
+             f"million in schools; <bookmark mark='b'/> state governments {last['state government education']:.1f} million, "
+             "most of them at public universities; <bookmark mark='c'/> private schools and colleges more than twice as many "
+             "as in 1990. Whatever else a college buys, most of its money goes on people's time.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in ("local government education", "state government education",
                                                                        "private educational services")])
 
@@ -107,8 +113,8 @@ class Costs(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> teaching's productivity barely grows, so its relative price rises. <bookmark mark='b'/> Colleges "
-             "have added more around teaching than in it. <bookmark mark='c'/> And prestige-seeking colleges spend what they can raise. "
-             "<bookmark mark='d'/> In this series' reading all three are at work, and the second and third explain the part Baumol "
-             "cannot.",
+             "<bookmark mark='a'/> Teaching's productivity barely grows, so its relative price rises. <bookmark mark='b'/> "
+             "Colleges have added more around teaching than in it. <bookmark mark='c'/> And prestige-seeking colleges spend "
+             "what they can raise. <bookmark mark='d'/> Our own reading of the evidence: all three are at work, and the "
+             "second and third explain the part Baumol cannot.",
              base=[head("Why costs rise"), tag], steps=list(g))

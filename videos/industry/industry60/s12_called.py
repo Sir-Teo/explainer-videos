@@ -28,11 +28,11 @@ class Called(VoiceoverScene):
                                "what happened": -0.25})
         src = source("EIA, Annual Energy Outlooks 2006-2020, Reference case, Table 15; Monthly Energy Review, Table 6.1", size=12)
         beat(self,
-             "<bookmark mark='a'/> Every year America's Energy Information Administration publishes an outlook. In 2006 it "
-             f"projected coal production rising to {C['proj'][2006][2025]:,.0f} million short tons by 2025. "
-             "<bookmark mark='b'/> In 2010 and 2014 it still expected growth, more gently. <bookmark mark='c'/> By 2018 it "
-             f"had cut its view to about {C['proj'][2018][2025]:,.0f}, <bookmark mark='d'/> and in 2020 to "
-             f"{C['proj'][2020][2025]:,.0f}. <bookmark mark='e'/> What happened: {C['production'][2025]:.0f} million in 2025.",
+             "<bookmark mark='a'/> Every year America's Energy Information Administration, the government's own energy "
+             "statisticians, publishes an outlook for the decades ahead. In 2006 it projected coal production rising to "
+             f"about {C['proj'][2006][2025]:,.0f} million short tons by 2025. <bookmark mark='b'/> In 2010 and 2014 it still "
+             "expected growth, more gently. <bookmark mark='c'/> By 2018 it had cut its view sharply, "
+             "<bookmark mark='d'/> and in 2020 it cut it again. <bookmark mark='e'/> And this is what happened.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[f"outlook of {ed}"], ch.labels[f"outlook of {ed}"]) for ed in cols] +
                                          [VGroup(ch.lines["what happened"], ch.labels["what happened"])])
 
@@ -46,8 +46,8 @@ class Called(VoiceoverScene):
              f"<bookmark mark='a'/> The 2006 outlook expected {Cl['proj25'][2006]:,.0f} million tons in 2025. "
              f"<bookmark mark='b'/> America mined {Cl['act25']:.0f} million, about a third. <bookmark mark='c'/> The 2020 "
              f"outlook, made after the fall had begun, said {Cl['proj25'][2020]:.0f}, within two per cent. A model built on "
-             "the past extends the past; in this series' reading, the decline came from a rival fuel that got cheaper than "
-             "the 2006 outlook assumed.",
+             "the past extends the past. Coal's fall came from a rival fuel that got cheap after 2008, as the coal chapter "
+             "showed, and a forecast made in 2006 had no past to extend for that.",
              base=[src], steps=list(c))
 
     def blockbuster(self):
@@ -94,12 +94,13 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> We say American coal production in 2027 will be below 2025's "
-             f"{Cl['threshold']:.0f} million short tons, and give it {100 * Cl['prob']:.0f} per cent. <bookmark mark='b'/> For: "
-             f"the first ten months of {Cl['ytd_year']} ran {abs(chg):.1f} per cent {'below' if chg < 0 else 'above'} the year "
-             "before, and gas, wind and solar still undercut old coal plants. Against: the government is using executive "
-             "orders and emergency powers to keep plants open, and electricity demand is rising. <bookmark mark='c'/> The "
-             "Energy Information Administration's own numbers will settle it in early 2028.",
+             "Our own call, then, made on the second of December 2026. <bookmark mark='a'/> American coal production in "
+             f"2027 will be lower than 2025's {Cl['threshold']:.0f} million short tons, and we put the chance at "
+             f"{100 * Cl['prob']:.0f} per cent. <bookmark mark='b'/> For it: the first ten months of {Cl['ytd_year']} ran "
+             f"{abs(chg):.0f} per cent {'below' if chg < 0 else 'above'} the year before, and gas, wind and solar still "
+             "undercut old coal plants. Against it: the government is using executive orders and emergency powers to keep "
+             "plants open, and electricity demand is rising. <bookmark mark='c'/> The same statisticians' monthly review "
+             "for 2027, out early in 2028, decides it.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

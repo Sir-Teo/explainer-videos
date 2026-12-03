@@ -20,10 +20,9 @@ class Intermission(VoiceoverScene):
         src = source("Census Bureau, retail sales of food services and drinking places (seasonally adjusted), via FRED", size=12)
         beat(self,
              f"An intermission, and three pictures. <bookmark mark='a'/> Americans spent about {S[1992]:.0f} billion dollars at "
-             f"restaurants and bars in 1992 and {S[2010]:.0f} billion in 2010. <bookmark mark='b'/> {S[2019]:.0f} billion in 2019, "
-             f"then {S[2020]:.0f} billion in 2020, when dining rooms closed. <bookmark mark='c'/> In 2025, "
-             f"{S[2025] / 1e3:.2f} trillion: more than they spent at grocery stores, which Part 31 put at about nine hundred "
-             "billion.",
+             "restaurants and bars in 1992, and more than twice as much by 2010, with only a small dip in the recession of 2009. "
+             "<bookmark mark='b'/> It kept climbing until 2020, when dining rooms closed and it fell by about a sixth. <bookmark mark='c'/> In 2025, just over a "
+             "trillion dollars: more than they spent at grocery stores, which Part 31 put at about nine hundred billion.",
              base=[hd, lab, src], steps=[VGroup(*cols[:3]), VGroup(*cols[3:5]), cols[5]])
 
     def prices(self):
@@ -35,10 +34,10 @@ class Intermission(VoiceoverScene):
         f_, h_, c_ = T["fafh"][max(T["fafh"])], T["fah"][max(T["fah"])], T["cpi"][max(T["cpi"])]
         src = source("BLS, CPI-U for food away from home, food at home and all items, via FRED", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Prices in general rose about {c_ - 100:.0f} per cent from the end of 2019 to late 2026. "
-             f"<bookmark mark='b'/> Food bought for home rose {h_ - 100:.0f} per cent. <bookmark mark='c'/> Food bought ready "
-             f"to eat, at restaurants and from takeaways, rose {f_ - 100:.0f} per cent, the most of the three. A restaurant's "
-             "price carries its wages as well as its ingredients.",
+             f"<bookmark mark='a'/> From the end of 2019 to late 2026, prices in general rose about {c_ - 100:.0f} per cent. "
+             "<bookmark mark='b'/> Food bought for home rose a little more. <bookmark mark='c'/> Food bought ready to eat, at "
+             f"restaurants and from takeaways, rose most of all, about {f_ - 100:.0f} per cent. A restaurant's price carries "
+             "its wages as well as its ingredients, and wages are the cost that rose fastest.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["all consumer prices"], ch.labels["all consumer prices"]),
                                          VGroup(ch.lines["food at home"], ch.labels["food at home"]),
                                          VGroup(ch.lines["food away from home"], ch.labels["food away from home"])])
@@ -55,9 +54,10 @@ class Intermission(VoiceoverScene):
         m2 = marker(ch.ax, last, J[last], f"2026: {J[last] / 1e3:.1f}m", LABC, side=DOWN + LEFT)
         src = source("BLS, all employees in food services and drinking places, via FRED", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In April 2020 restaurant employment fell to {J[k20] / 1e3:.1f} million. "
-             f"<bookmark mark='b'/> In 2026 about {J[last] / 1e3:.1f} million Americans work in restaurants and bars, one of the "
-             "largest groups of workers in the country.",
+             f"<bookmark mark='a'/> In April 2020 restaurant employment fell to {J[k20] / 1e3:.1f} million, roughly half of "
+             "what it had been weeks before. <bookmark mark='b'/> It has since climbed back, to about "
+             f"{J[last] / 1e3:.1f} million Americans in restaurants and bars in 2026, one of the largest groups of workers in the "
+             "country.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["restaurants and bars"], m1), m2])
 
     def versus(self):
@@ -70,8 +70,8 @@ class Intermission(VoiceoverScene):
         cross = min((y for y in ys if T["sales"][y] > T["grocery"][y]), default=None)
         src = source("Census Bureau, retail sales of food services and drinking places and of grocery stores, via FRED", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Set restaurants beside grocery stores. In 1992 Americans spent {T['grocery'][1992]:.0f} billion "
-             f"dollars at grocery stores and {T['sales'][1992]:.0f} billion eating out. <bookmark mark='b'/> Restaurants "
+             "<bookmark mark='a'/> Set restaurants beside grocery stores. In 1992 Americans spent far more at the grocer's "
+             "than eating out. <bookmark mark='b'/> Restaurants "
              f"overtook the grocers in {cross}, fell back when the pandemic closed dining rooms, and have pulled ahead again since. "
              "Americans now spend more at restaurants and bars than at grocery stores.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["grocery stores"], ch.labels["grocery stores"]),

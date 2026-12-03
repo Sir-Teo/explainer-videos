@@ -275,3 +275,225 @@ add(
     wk("wk42.wacc", 0.10, "per year", "return required on the capital spent", 0.07, 0.14),
     wk("wk42.margin", 0.5, "share", "share of revenue left after running costs to repay the capital", 0.3, 0.7),
 )
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# Added 2026-12-03 for the chapters on making and serving a model, power, open weights and the rules, and for the
+# landscape beyond America.  Every figure read from the source named; dates are the facts' own.
+C2 = "2026-12-03"
+ARX = "https://arxiv.org/abs/"
+GG = SEC + "1652044/"
+DSINF = ("https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/"
+         "day_6_one_more_thing_deepseekV3R1_inference_system_overview.md")
+DSINFS = "DeepSeek, 'Day 6: One More Thing, DeepSeek-V3/R1 Inference System Overview', 1 March 2025"
+LCARD = "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md"
+LCARDS = "Meta, Llama 3.1 model card"
+LBNL = "https://www.osti.gov/biblio/3374245"
+LBNLS = ("Shehabi and others, 'United States Data Center Energy Usage Report: 2025 Update', Lawrence Berkeley National "
+         "Laboratory, LBNL-2001758, June 2026")
+EIA56 = "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a"
+EUAI = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+EUAIS = "Regulation (EU) 2024/1689 (the Artificial Intelligence Act), Official Journal of 12 July 2024"
+BARTZ = "https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709."
+FR = "https://www.federalregister.gov/documents/"
+BABA26 = SEC + "1577552/000119312526231755/baba-20260331.htm"
+BIDU25 = SEC + "1329099/000119312526109289/d38065d20f.htm"
+INFY26 = SEC + "1067491/000119312526270520/infy-20260331.htm"
+META25 = SEC + "1326801/000162828026003942/meta-20251231.htm"
+TC25 = "https://static.www.tencent.com/uploads/2026/03/18/bd32d8ee320b72f0d72d545fd2d65851.pdf"
+SS25 = "https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results"
+SK25 = "https://news.skhynix.com/sk-hynix-announces-fy25-financial-results/"
+OWN = "the company's own published page, read directly"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
+
+
+def gg(key, value, definition, acc, file, fact):
+    return r2(key, value, "tokens a minute", definition, f"Alphabet, Form 8-K, exhibit 99.1 ({fact})", GG + acc + "/" + file, fact)
+
+
+add(
+    # what a token is
+    r2("oa42.words_per_token", 0.75, "words per token", "'one token generally corresponds to ~4 characters of text for common English "
+       "text. This translates to roughly ¾ of a word (so 100 tokens ~= 75 words)'", "OpenAI Help Center, 'What are tokens and how to "
+       "count them?'", "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them", "2026", kind="press", note=OWN),
+    r2("oa42.pages", 2500, "pages", "'a million tokens' likened to '2500 pages in a standard book'", "OpenAI, 'GPT-4o mini: advancing "
+       "cost-efficient intelligence', 18 July 2024", OAMINI, "2024-07-18", kind="press", note=OWN),
+    r2("oa42.chatgpt", 2022.91, "year", "ChatGPT released to the public, 30 November 2022", "OpenAI, 'Introducing ChatGPT'",
+       "https://openai.com/index/chatgpt/", "2022-11-30", kind="press", note=OWN),
+
+    # making a model
+    r2("tf42.days", 3.5, "days", "the big Transformer 'trained for 300,000 steps (3.5 days)' on 'one machine with 8 NVIDIA P100 GPUs'",
+       "Vaswani and others, 'Attention Is All You Need', NeurIPS 2017", ARX + "1706.03762", "2017", kind="study"),
+    r2("tf42.flops", 2.3e19, "floating-point operations", "training cost of the big Transformer, table 2", "Vaswani and others, "
+       "'Attention Is All You Need', NeurIPS 2017", ARX + "1706.03762", "2017", kind="study"),
+    r2("g342.flops", 3.14e23, "floating-point operations", "total compute to train GPT-3 175B (3.64E+03 petaflop/s-days), table D.1",
+       "Brown and others, 'Language Models are Few-Shot Learners', NeurIPS 2020", ARX + "2005.14165", "2020", kind="study"),
+    r2("g342.tokens", 300e9, "tokens", "tokens GPT-3 was trained on", "Brown and others, 'Language Models are Few-Shot Learners', NeurIPS "
+       "2020", ARX + "2005.14165", "2020", kind="study"),
+    r2("l342.flops", 3.8e25, "floating-point operations", "'our flagship language model was pre-trained using 3.8 x 10^25 FLOPs, almost "
+       "50x more than the largest version of Llama 2'", "Llama Team, AI at Meta, 'The Llama 3 Herd of Models', 2024", ARX + "2407.21783",
+       "2024", kind="study"),
+    r2("l342.tokens", 15e12, "tokens", "Llama 3.1 'was pretrained on ~15 trillion tokens of data from publicly available sources'",
+       LCARDS, LCARD, "2024-07", kind="study"),
+    r2("l342.hours", 30.84e6, "GPU-hours", "training time of Llama 3.1 405B on H100-80GB GPUs (TDP 700W); 39.3 million for all three "
+       "sizes", LCARDS, LCARD, "2024-07", kind="study"),
+    r2("l342.tdp", 0.7, "kW", "thermal design power of each H100-80GB used, 700W", LCARDS, LCARD, "2024-07", kind="study"),
+    r2("ds42.v3_hours", 2.788e6, "GPU-hours", "H800 GPU-hours for DeepSeek-V3's full training (pre-training 2,664K, context extension "
+       "119K, post-training 5K); excludes 'costs associated with prior research and ablation experiments'", "DeepSeek-AI, 'DeepSeek-V3 "
+       "Technical Report', 2024", ARX + "2412.19437", "2024-12", kind="study"),
+    r2("ds42.v3_cost", 5.576e6, "US$", "DeepSeek-V3's training cost 'assuming the rental price of the H800 GPU is $2 per GPU hour'",
+       "DeepSeek-AI, 'DeepSeek-V3 Technical Report', 2024", ARX + "2412.19437", "2024-12", kind="study"),
+    r2("ds42.v3_tokens", 14.8e12, "tokens", "tokens DeepSeek-V3 was pre-trained on", "DeepSeek-AI, 'DeepSeek-V3 Technical Report', 2024",
+       ARX + "2412.19437", "2024-12", kind="study"),
+    r2("ig42.labelers", 40, "people", "'we hired a team of about 40 contractors on Upwork and through ScaleAI' to write and rank answers",
+       "Ouyang and others, 'Training language models to follow instructions with human feedback', 2022", ARX + "2203.02155", "2022",
+       kind="study"),
+    r2("ig42.small", 1.3e9, "parameters", "'outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, "
+       "despite having 100x fewer parameters'", "Ouyang and others, 'Training language models to follow instructions with human "
+       "feedback', 2022", ARX + "2203.02155", "2022", kind="study"),
+    r2("nv42.staff", 42000, "employees", "'approximately 42,000 employees in 38 countries; 31,000 were engaged in research and "
+       "development'", "NVIDIA, Form 10-K for fiscal 2026", NV26, "2026-01-25"),
+    r2("nv42.staff_rd", 31000, "employees", "Nvidia's employees engaged in research and development", "NVIDIA, Form 10-K for fiscal 2026",
+       NV26, "2026-01-25"),
+    r2("in42.staff", 328594, "employees", "Infosys's employees at 31 March 2026", "Infosys, Form 20-F for fiscal 2026", INFY26, "2026-03-31"),
+
+    # serving a model: DeepSeek's day, 12:00 27 February to 12:00 28 February 2025 (UTC+8)
+    r2("ds42.nodes", 226.75, "nodes", "average inference nodes over the 24 hours (peak 278), each of 8 H800 GPUs", DSINFS, DSINF,
+       "2025-02-27/28", kind="study", note="the company's own unaudited figures"),
+    r2("ds42.day_cost", 87072, "US$ a day", "'the total daily cost is $87,072', at $2 per H800 GPU-hour", DSINFS, DSINF, "2025-02-27/28",
+       kind="study", note="the company's own unaudited figures"),
+    r2("ds42.in_tokens", 608e9, "tokens", "input tokens in the 24 hours, of which 342 billion (56.3%) hit the on-disk cache", DSINFS, DSINF,
+       "2025-02-27/28", kind="study", note="the company's own unaudited figures"),
+    r2("ds42.cache", 342e9, "tokens", "input tokens served from the cache", DSINFS, DSINF, "2025-02-27/28", kind="study",
+       note="the company's own unaudited figures"),
+    r2("ds42.out_tokens", 168e9, "tokens", "output tokens in the 24 hours", DSINFS, DSINF, "2025-02-27/28", kind="study",
+       note="the company's own unaudited figures"),
+    r2("ds42.day_rev", 562027, "US$ a day", "'theoretical total daily revenue' if every token were billed at R1's prices; actual revenue "
+       "is lower (V3 is cheaper, the web and app are free, night-time discounts)", DSINFS, DSINF, "2025-02-27/28", kind="study",
+       note="the company's own unaudited figures; theoretical revenue"),
+    r2("ds42.r1_out", 2.19, "US$ per million tokens", "DeepSeek-R1's output price at the time (input $0.55, or $0.14 on a cache hit)",
+       DSINFS, DSINF, "2025-02", kind="study", note="the company's own unaudited figures"),
+    gg("gg42.tpm_q325", 7e9, "'our first party models, like Gemini, now process 7 billion tokens per minute, via direct API use by our "
+       "customers'", "000165204425000087", "googexhibit991q32025.htm", "Q3 2025"),
+    gg("gg42.tpm_q425", 10e9, "'over 10 billion tokens per minute via direct API use by our customers'", "000165204426000012",
+       "googexhibit991q42025.htm", "Q4 2025"),
+    gg("gg42.tpm_q126", 16e9, "'more than 16 billion tokens per minute via direct API use by our customers, up 60% from last quarter'",
+       "000165204426000043", "googexhibit991q12026.htm", "Q1 2026"),
+    gg("gg42.tpm_q226", 22e9, "'Gemini models now process 22 billion API tokens per minute'", "000165204426000066",
+       "googexhibit991q22026.htm", "Q2 2026"),
+    gg("gg42.tpm_q326", 32e9, "'our first-party model APIs are now processing nearly 32 billion tokens per minute, more than four times "
+       "what we processed a year ago'", "000165204426000080", "googexhibit991q32026.htm", "Q3 2026"),
+    r2("gg42.app_users", 1e9, "users", "'the Gemini app has reached one billion users' (650 million monthly active users a year before)",
+       "Alphabet, Form 8-K, exhibit 99.1 (Q3 2026)", GG + "000165204426000080/googexhibit991q32026.htm", "Q3 2026"),
+    r2("gg42.app_users_p", 650e6, "monthly active users", "'The Gemini App now has over 650 million monthly active users'",
+       "Alphabet, Form 8-K, exhibit 99.1 (Q3 2025)", GG + "000165204425000087/googexhibit991q32025.htm", "Q3 2025"),
+
+    # power
+    r2("lb42.twh24", 192, "TWh", "US data centres' electricity use in 2024, 4.7% of US consumption", LBNLS, LBNL, "2024", kind="official"),
+    r2("lb42.share24", 4.7, "percent", "data centres' share of US electricity consumption, 2024", LBNLS, LBNL, "2024", kind="official"),
+    r2("lb42.twh30", 649, "TWh", "Reference Case for 2030 (scenarios from 521 to 843 TWh)", LBNLS, LBNL, "2030", kind="official",
+       lo=521, hi=843),
+    r2("lb42.share30", 11.8, "percent", "data centres' share of forecast US electricity in 2030, Reference Case (9.5% to 15.3%)", LBNLS,
+       LBNL, "2030", kind="official", lo=9.5, hi=15.3),
+    r2("lb42.gw30", 148, "GW", "grid interconnection capacity needed to serve data centres in 2030, Reference Case, assuming 50% average "
+       "utilization; 17.4 GW a year added from 2024", LBNLS, LBNL, "2030", kind="official"),
+    r2("lb42.pue", 1.45, "ratio", "national average power usage effectiveness in 2024 (1.55 in 2018): a facility's total power over its "
+       "computers' power", LBNLS, LBNL, "2024", kind="official"),
+    r2("ei42.ind", 9.52, "US cents per kWh", "average retail price of electricity to industrial customers, United States, September 2026 "
+       "(8.90 a year before; commercial 14.27)", "EIA, Electric Power Monthly, table 5.6.A, released 24 November 2026", EIA56, "2026-09",
+       kind="official"),
+    r2("ei42.home", 10791, "kWh a year", "average annual electricity consumption of a US residential utility customer, 2022",
+       "EIA, 'How much electricity does an American home use?'", "https://www.eia.gov/tools/faqs/faq.php?id=97&t=3", "2022",
+       kind="official"),
+
+    # open weights
+    r2("ml42.mau", 700e6, "monthly active users", "Llama 3.1 licence: a company with more than 700 million monthly active users must "
+       "request a licence from Meta", "Meta, Llama 3.1 Community License Agreement, 23 July 2024",
+       "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE", "2024-07-23", kind="press", note=OWN),
+    r2("mt42.ads", 196.175, "US$ bn", "Meta's advertising revenue, 2025 (of total revenue $200,966m); 'substantially all of our revenue "
+       "from advertising'", "Meta Platforms, Form 10-K for 2025", META25, "2025"),
+    r2("mt42.rev25", 200.966, "US$ bn", "Meta's total revenue, 2025", "Meta Platforms, Form 10-K for 2025", META25, "2025"),
+    r2("ds42.r1_date", 2025.05, "year", "DeepSeek-R1 released 20 January 2025 under the MIT licence, 'on par with OpenAI-o1', with "
+       "distillation allowed", "DeepSeek, 'DeepSeek-R1 Release', 20 January 2025", "https://api-docs.deepseek.com/news/news250120",
+       "2025-01-20", kind="press", note=OWN),
+    r2("oa42.oss", 2025.59, "year", "OpenAI's gpt-oss-120b and gpt-oss-20b, its first open-weight language models since GPT-2, released "
+       "5 August 2025 under the Apache 2.0 licence", "OpenAI, 'Introducing gpt-oss', 5 August 2025",
+       "https://openai.com/index/introducing-gpt-oss/", "2025-08-05", kind="press", note=OWN),
+
+    # the rules
+    r2("us42.bartz", 2025.48, "year", "order on fair use, 23 June 2025: training on books was 'exceedingly transformative and was a fair "
+       "use'; pirated library copies were not excused", "Bartz v. Anthropic PBC, No. 3:24-cv-05417-WHA (N.D. Cal.), docket 231",
+       BARTZ + "231.0.pdf", "2025-06-23", kind="official"),
+    r2("us42.settle", 1.5e9, "US$", "proposed class settlement of at least $1.5 billion for about 500,000 works, about $3,000 a work",
+       "Bartz v. Anthropic PBC, No. 3:24-cv-05417-WHA (N.D. Cal.), motion for preliminary approval, docket 362, 5 September 2025",
+       BARTZ + "362.0_1.pdf", "2025-09-05", kind="official"),
+    r2("us42.works", 500000, "works", "books covered by the proposed settlement", "Bartz v. Anthropic PBC, docket 362", BARTZ + "362.0_1.pdf",
+       "2025-09-05", kind="official"),
+    r2("us42.per_work", 3000, "US$", "settlement per work, about", "Bartz v. Anthropic PBC, docket 362", BARTZ + "362.0_1.pdf",
+       "2025-09-05", kind="official"),
+    r2("bis42.r22", 2022.78, "year", "first controls on advanced computing chips and chip-making items for China, 13 October 2022 "
+       "(87 FR 62186)", "Bureau of Industry and Security, Federal Register",
+       FR + "2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor",
+       "2022-10-13", kind="official"),
+    r2("bis42.r23", 2023.81, "year", "the controls widened, 25 October 2023 (88 FR 73458)", "Bureau of Industry and Security, Federal Register",
+       FR + "2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and",
+       "2023-10-25", kind="official"),
+    r2("bis42.r25", 2025.04, "year", "'Framework for Artificial Intelligence Diffusion', 15 January 2025 (90 FR 4544): licences by "
+       "tier of country", "Bureau of Industry and Security, Federal Register",
+       FR + "2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion", "2025-01-15", kind="official"),
+    r2("bis42.r26", 2026.88, "year", "'Addressing Remote Access to Advanced Semiconductors', 19 November 2026 (91 FR 74970): controls on "
+       "data centres abroad that serve Chinese-headquartered firms; formally rescinds the AI Diffusion rule",
+       "Bureau of Industry and Security, Federal Register",
+       FR + "2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors", "2026-11-19", kind="official"),
+    r2("eu42.fine", 7, "percent of worldwide turnover", "the highest fines: up to EUR 35 million or 7% of worldwide annual turnover, "
+       "whichever is higher (article 99(3))", EUAIS, EUAI, "2024-07-12", kind="official"),
+    r2("eu42.flops", 1e25, "floating-point operations", "training compute above which a general-purpose model is presumed to have "
+       "'high impact capabilities' (article 51(2))", EUAIS, EUAI, "2024-07-12", kind="official"),
+    r2("eu42.gpai", 2025.58, "year", "obligations for providers of general-purpose AI models apply from 2 August 2025; prohibitions from "
+       "2 February 2025; most of the rest from 2 August 2026 (article 113)", EUAIS, EUAI, "2024-07-12", kind="official"),
+    r2("cn42.date", 2023.62, "year", "Interim Measures for the Management of Generative AI Services in force 15 August 2023: content must "
+       "'adhere to the core socialist values' (article 4); services that can shape opinion need a security assessment and an "
+       "algorithm filing (article 17)", "Cyberspace Administration of China and six other agencies, order no. 15, 10 July 2023",
+       "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm", "2023-08-15", kind="official"),
+    r2("cn42.filed", 1234, "services", "the last serial number on the regulator's list of filed generative AI services, 27 October 2026 "
+       "(attachment 1 of the September-October 2026 list)", "Cyberspace Administration of China, filed generative AI services",
+       "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm", "2026-10-27", kind="official"),
+    r2("ia42.outlay", 10371.92, "crore rupees", "IndiaAI Mission approved 7 March 2024 with an outlay of Rs 10,371.92 crore over five "
+       "years, including compute of 10,000 or more GPUs", "Press Information Bureau, Government of India, release 2012355",
+       "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012355", "2024-03-07", kind="official"),
+    r2("ia42.gpus", 38000, "GPUs", "'more than 38 thousand GPUs' onboarded for subsidised use under the IndiaAI Mission",
+       "Press Information Bureau, Government of India, release 2245069", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2245069",
+       "2026-03-25", kind="official"),
+
+    # beyond America (local currency; converted in compute.py at the Federal Reserve's H.10 averages)
+    r2("ba42.cloud", 158.132, "RMB bn", "Alibaba's Cloud Intelligence revenue, fiscal year to 31 March 2026 (118.028 a year before)",
+       "Alibaba Group, Form 20-F for fiscal 2026", BABA26, "FY2026"),
+    r2("ba42.cloud_p", 118.028, "RMB bn", "Alibaba's Cloud Intelligence revenue, fiscal 2025", "Alibaba Group, Form 20-F for fiscal 2026",
+       BABA26, "FY2025"),
+    r2("ba42.capex", 126.063, "RMB bn", "Alibaba's capital expenditures, fiscal 2026 (32.087 in fiscal 2024, 85.972 in fiscal 2025)",
+       "Alibaba Group, Form 20-F for fiscal 2026", BABA26, "FY2026"),
+    r2("ba42.capex24", 32.087, "RMB bn", "Alibaba's capital expenditures, fiscal 2024", "Alibaba Group, Form 20-F for fiscal 2026", BABA26,
+       "FY2024"),
+    r2("bd42.impair", 16.2, "RMB bn", "Baidu's impairment of long-lived assets in 2025, behind its operating loss of RMB 5.8bn",
+       "Baidu, Form 20-F for 2025", BIDU25, "2025"),
+    r2("tc42.rev", 751.766, "RMB bn", "Tencent's revenues, 2025", "Tencent Holdings, 2025 annual results announcement, 18 March 2026",
+       TC25, "2025"),
+    r2("tc42.op", 241.562, "RMB bn", "Tencent's operating profit (IFRS), 2025", "Tencent Holdings, 2025 annual results announcement, 18 "
+       "March 2026", TC25, "2025"),
+    r2("tc42.capex", 79.198, "RMB bn", "Tencent's capital expenditure, 2025", "Tencent Holdings, 2025 annual results announcement, 18 "
+       "March 2026", TC25, "2025"),
+    r2("ss42.rev", 333.6, "KRW tn", "Samsung Electronics' revenue, 2025", "Samsung Electronics, fourth quarter and 2025 results, 29 January "
+       "2026", SS25, "2025"),
+    r2("ss42.op", 43.6, "KRW tn", "Samsung Electronics' operating profit, 2025", "Samsung Electronics, fourth quarter and 2025 results, "
+       "29 January 2026", SS25, "2025"),
+    r2("sk42.rev", 97.1467, "KRW tn", "SK hynix's revenue, 2025 (66.1930 in 2024)", "SK hynix, 2025 results, 28 January 2026", SK25, "2025"),
+    r2("sk42.op", 47.2063, "KRW tn", "SK hynix's operating profit, 2025 (23.4673 in 2024)", "SK hynix, 2025 results, 28 January 2026", SK25,
+       "2025"),
+    r2("sk42.rev24", 66.193, "KRW tn", "SK hynix's revenue, 2024", "SK hynix, 2025 results, 28 January 2026", SK25, "2024"),
+    r2("in42.rev", 20.158, "US$ bn", "Infosys's revenues, fiscal year to 31 March 2026 (operating profit $4,085m, 20.3%)",
+       "Infosys, Form 20-F for fiscal 2026", INFY26, "FY2026"),
+    r2("in42.op", 4.085, "US$ bn", "Infosys's operating profit, fiscal 2026", "Infosys, Form 20-F for fiscal 2026", INFY26, "FY2026"),
+)
