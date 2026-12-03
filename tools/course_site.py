@@ -74,6 +74,9 @@ def narration_words(path: Path, cls: str) -> int:
         for call in ast.walk(node):
             if not isinstance(call, ast.Call):
                 continue
+            if isinstance(call.func, ast.Name) and call.func.id in ("board_beat", "across_beat"):
+                words += 150   # Industry, Built's Board beats write their script from data: about 150 words
+                continue
             if isinstance(call.func, ast.Attribute) and (call.func.attr == "voiceover" or call.func.attr.endswith("_voiceover")) and call.args:
                 arg = call.args[0]
             elif isinstance(call.func, ast.Name) and call.func.id in NARRATING and len(call.args) > NARRATING[call.func.id]:

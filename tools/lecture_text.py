@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 BOOKMARK = re.compile(r"<bookmark[^>]*/>")
 GAP_OPEN, GAP_CLOSE = "\x02", "\x03"  # a computed value inside a paragraph: GAP_OPEN expression GAP_CLOSE
+COMPUTED_SCRIPTS = ("board_beat", "across_beat")  # beats that write their script from data (tools/lecture_length.py)
 NARRATING = {"rows_scene": 3, "beat": 1, "lines_beat": 1}  # helpers that speak a script passed as this positional argument (also tools/lecture_length.py)
 CHAPTER_CARDS = {"card_section": 3, "chapter": 3}  # helpers that open a chapter: (scene, n, title, question)
 NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
@@ -115,10 +116,17 @@ def _call_name(call: ast.Call) -> str:
     return f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
 
 
-def _spoken(call: ast.Call, consts: dict) -> Paragraph | None:
+def _spoken(call: ast.Call, consts: dict, path: Path | None = None) -> Paragraph | None:
     """The paragraph a call speaks, if it narrates."""
     name = _call_name(call)
     arg = None
+    if name in COMPUTED_SCRIPTS and path is not None:  # a beat that writes its own script (Industry, Built's Board)
+        from lecture_length import computed_script  # noqa: PLC0415
+        close = next((k.value for k in call.keywords if k.arg == "close"), None)
+        text = computed_script(name, path)
+        if close is not None:
+            text += " " + (_text(close, consts) or "")
+        return Paragraph(_clean(text))
     if name.endswith("voiceover") and isinstance(call.func, ast.Attribute):
         arg = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg == "text"), None)
     elif name in NARRATING and len(call.args) > NARRATING[name]:
@@ -194,7 +202,7 @@ def scene_paragraphs(path: Path, cls: str) -> list[Paragraph]:
                 if id(node) in seen:
                     continue
                 seen.add(id(node))
-                p = _spoken(node, consts)
+                p = _spoken(node, consts, path)
                 if p:
                     out.append(p)
             elif (isinstance(node.value, ast.Name) and node.value.id == "self" and node.attr in methods

@@ -51,6 +51,15 @@ KIT_SPEECH = {"ask": ("say", "reveal"), "predict": ("narration",), "reveal": ("n
               "chapter": ("said",)}
 KIT_PAUSE = {"ask": 12, "predict": 10, "checkpoint": 16, "wrong_idea": 5, "chapter": 6, "title": 16}
 NARRATING = {"rows_scene": 3, "beat": 1, "lines_beat": 1}  # scene helpers that speak a script passed as this positional argument
+COMPUTED_SCRIPTS = ("board_beat", "across_beat")  # Industry, Built: beats whose narration is written from the Board
+
+
+def computed_script(name: str, path: Path) -> str:
+    """The narration of a beat that writes its own script (``board_beat(self, PART)``, ``across_beat(self)``)."""
+    from explainer.industry import board_scene
+    if name == "board_beat":
+        return board_scene.board_say(int(re.search(r"industry(\d+)", str(path)).group(1)))
+    return board_scene.across_say()
 
 
 def narration_words(path: Path, cls: str) -> int:
@@ -71,6 +80,9 @@ def narration_words(path: Path, cls: str) -> int:
                             elif isinstance(sub, ast.FormattedValue):
                                 words += 3
                 words += KIT_PAUSE.get(call.func.attr, 0)
+                continue
+            if isinstance(call.func, ast.Name) and call.func.id in COMPUTED_SCRIPTS:
+                words += len(BOOKMARK.sub(" ", computed_script(call.func.id, path)).split())
                 continue
             if isinstance(call.func, ast.Attribute) and (call.func.attr == "voiceover" or call.func.attr.endswith("_voiceover")) and call.args:
                 arg = call.args[0]
