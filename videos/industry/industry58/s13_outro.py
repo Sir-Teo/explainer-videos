@@ -38,20 +38,23 @@ class Outro(VoiceoverScene):
         src = source("Forms 10-K of Meta, Amazon and Apple; the Works", size=12)
         beat(self,
              f"Five numbers to keep. <bookmark mark='a'/> {H['rl_cum']:.0f} billion dollars lost by Meta's Reality Labs in six "
-             f"years, paid by its apps. <bookmark mark='b'/> {U['value']['pick'] - U['value']['alone']:.0f} billion added in the "
-             f"Works by a head office that picks winners. <bookmark mark='c'/> {A['aws_share25']:.0f} per cent of Amazon's "
-             f"segment profit from its cloud. <bookmark mark='d'/> {C['aapl_bb_cum']:.0f} billion of Apple shares bought back "
-             f"since 2013. <bookmark mark='e'/> And {100 * R['groups']['levels'][3]['claim']:.1f} per cent: a family's share of "
-             "the profits of a company it fully controls, three steps down a pyramid.",
+             "years, paid for by its apps. <bookmark mark='b'/> What a head office that picks winners adds in the Works, over "
+             "standing alone. <bookmark mark='c'/> Most of Amazon's segment profit, from its cloud. <bookmark mark='d'/> "
+             f"{C['aapl_bb_cum']:.0f} billion dollars of Apple shares bought back since 2013. <bookmark mark='e'/> And a "
+             "family's share of the profits of a company it fully controls, three steps down a pyramid: about an eighth.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
-        a = draw.office_tower(1.3).move_to([-4.4, 0.4, 0])
-        b = draw.org_chart(4, w=4.4, labels=["core", "bet", "bet", "bet"]).move_to([0, 0.3, 0])
-        c = draw.factory(1.8).move_to([4.4, 0.2, 0])
+        a = draw.rocket(2.6).move_to([-3.6, 0.3, 0])
+        b = draw.rocket(1.9).move_to([-1.2, 0.0, 0])
+        c = draw.rocket(1.5).move_to([1.0, -0.2, 0])
+        d = draw.rocket(1.2).move_to([3.0, -0.35, 0])
         nxt = tx("Next: Part 59, Birth", 26, HEAD, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A head office, one core and its bets. Next time, how a whole new industry begins, and why most of "
-                            "its first companies die: birth."):
-            self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
+        with self.voiceover("This film was about giants that already exist. The next starts before any giant does, on a "
+                            "launch pad. In 2025, dozens of organizations tried to put something into orbit: space agencies, "
+                            "old aerospace firms and a crowd of young companies. One company made about half of all the "
+                            "attempts. Why does a new industry draw a crowd, and why do most of the crowd die? Next time: "
+                            "birth."):
+            self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), FadeIn(d), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

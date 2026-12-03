@@ -18,6 +18,7 @@ class Landscape(VoiceoverScene):
              "casinos and parks, by size and by what they keep.", lit=("moat", "change"))
         self.scatter()
         self.profits()
+        self.beyond()
         self.map()
 
     def scatter(self):
@@ -48,18 +49,17 @@ class Landscape(VoiceoverScene):
         g = {c["name"]: c for c in C}
         pc = lambda n: 100 * g[n]["margin"]  # noqa: E731
         beat(self,
-             "The whole industry in one picture. <bookmark mark='a'/> The hotel brands sit high: Choice kept a median "
-             f"{pc('Choice'):.0f} cents of each dollar over five years, Wyndham {pc('Wyndham'):.0f}, IHG {pc('IHG'):.0f}, "
-             f"Hilton {pc('Hilton'):.0f} and Marriott {pc('Marriott'):.0f}, the last two held down by the reimbursed payroll in "
-             f"their revenue. <bookmark mark='b'/> The owners: Host {pc('Host Hotels'):.0f}, level with Hilton on this measure, "
-             "though it needs far more assets for each dollar of revenue, as chapter four showed; "
-             f"Park {pc('Park Hotels'):.0f}. "
-             f"<bookmark mark='c'/> The online agents span the chart: Booking {pc('Booking'):.0f}, Airbnb {pc('Airbnb'):.0f}, "
-             f"Trip.com {pc('Trip.com'):.0f}, but Expedia {pc('Expedia'):.0f} and Tripadvisor next to nothing. "
-             "<bookmark mark='d'/> The cruise lines, large, with five years that include the pandemic's losses. "
-             "<bookmark mark='e'/> The casino "
-             "companies, from Las Vegas Sands at the top to the online bookmakers still below the line. "
-             "<bookmark mark='f'/> And the parks and timeshare companies in between.",
+             "The whole industry in one picture: size along the bottom, and up the side the share of each dollar of "
+             "revenue kept as net profit, the middle value of five years, so that one freak year does not decide a "
+             "company's place. <bookmark mark='a'/> The hotel brands sit high. Choice and Wyndham "
+             f"keep the most: Choice about {pc('Choice'):.0f} cents of each dollar. Marriott and Hilton look "
+             "lower only because the reimbursed payroll swells their revenue. <bookmark mark='b'/> The owners: Host sits "
+             "level with Hilton on this measure, though it needs far more assets for each dollar of revenue, as chapter "
+             "four showed, and Park keeps little. <bookmark mark='c'/> The online agents span the chart: Booking, Airbnb "
+             "and Trip.com near the top, Expedia and Tripadvisor near the floor. <bookmark mark='d'/> The cruise lines are "
+             "large, and their five years include the pandemic's losses. <bookmark mark='e'/> The casino companies run from "
+             "Las Vegas Sands down to the online bookmakers, still below the line. <bookmark mark='f'/> And the parks and "
+             "timeshare companies sit in between.",
              base=[pa, xl, hd, key, zero, src],
              steps=[groups["brand"], groups["owner"], groups["agent"], groups["cruise"], groups["casino"], groups["park"]])
 
@@ -82,10 +82,38 @@ class Landscape(VoiceoverScene):
              "rest; Carnival's median year is still a small loss. The middle of the market, where the traveller is found, earns more than the buildings.",
              base=[rows.axis, hd, src], steps=[rows[0], VGroup(rows[1], rows[2]), VGroup(*rows[3:])])
 
+    def beyond(self):
+        B = R["beyond"]
+        rows = [["", "home", "what it does", "revenue", "profit per $"]]
+        cols = [None]
+        for b in B:
+            c = GROUP_COL[b["group"]]
+            rows.append([b["name"], b["home"], b["what"], f"${b['rev']:.1f}bn", f"{100 * b['margin']:.1f}c"])
+            cols.append([c, GREY_A, GREY_A, c, GOOD if b["margin"] > 0 else BAD])
+        t = table(rows, col_x=[-6.7, -3.0, -0.9, 3.4, 5.2], top=2.2, row_h=0.62, size=15, colors=cols)
+        hd = head("Beyond America: leaders elsewhere, latest fiscal year, in dollars", 20)
+        src = source("Forms 20-F via SEC company facts; Accor's 2025 results; H.I.S.'s results to October 2025; Galaxy "
+                     "Entertainment's 2025 results (HKEX); converted at H.10 average rates", size=11)
+        idx = {b["name"]: i + 1 for i, b in enumerate(B)}
+        Rm = R["beyond_rooms"]
+        beat(self,
+             "Most of the companies on that chart are American, because it is built from the filings made to America's "
+             "securities regulator. Here are leaders elsewhere, each one's latest year turned into dollars. "
+             f"<bookmark mark='a'/> In Europe, France's Accor, with about {Rm['accor'] / 1e3:.0f} thousand rooms, half as "
+             "many as Marriott, and Britain's IHG: brands, like their American rivals, though Accor keeps less of each "
+             "dollar. <bookmark mark='b'/> In China, H World's hotel brands keep about a fifth of each dollar, and so does "
+             "Macao's Galaxy Entertainment, a casino company. <bookmark mark='c'/> In Japan, H.I.S., a travel agency that "
+             "sells package tours, flights and hotels, keeps barely a cent of each dollar. <bookmark mark='d'/> India's "
+             "MakeMyTrip, an online agent, keeps several times as much. The pattern from America holds abroad: the names "
+             "that find the guest keep more than the businesses that carry the costs.",
+             base=[t[0], hd, src],
+             steps=[VGroup(t[idx["Accor"]], t[idx["IHG"]]), VGroup(t[idx["H World"]], t[idx["Galaxy Entertainment"]]),
+                    t[idx["H.I.S."]], t[idx["MakeMyTrip"]]])
+
     def map(self):
         cols = [("Hotel brands", BRAND, ["Marriott", "Hilton", "IHG", "Hyatt", "Accor", "Wyndham", "Choice", "Jin Jiang", "H World", "OYO"]),
                 ("Owners", OWNER, ["Host Hotels", "Park Hotels", "Apple Hospitality", "Indian Hotels", "pension and property funds"]),
-                ("Online travel", AGENT, ["Booking", "Expedia", "Airbnb", "Trip.com", "MakeMyTrip", "Tripadvisor", "Google"]),
+                ("Travel agents", AGENT, ["Booking", "Expedia", "Airbnb", "Trip.com", "MakeMyTrip", "H.I.S.", "Tripadvisor", "Google"]),
                 ("Cruise", CRUISE, ["Carnival", "Royal Caribbean", "Norwegian", "MSC"]),
                 ("Casinos and betting", CASINO, ["Las Vegas Sands", "MGM", "Wynn", "Caesars", "Galaxy", "Flutter", "DraftKings"]),
                 ("Parks", PARK, ["Disney", "Comcast's Universal", "Oriental Land", "Six Flags", "United Parks", "Merlin"])]
@@ -96,14 +124,17 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.3, 0], aligned_edge=UL)
             gr.add(box)
-        note = tx("Names only where this film has not measured them: Accor, Jin Jiang, OYO, Indian Hotels, Google, MSC, Galaxy, Comcast's "
+        note = tx("Names only where this film has not measured them: Jin Jiang, OYO, Indian Hotels, Google, MSC, Comcast's "
                   "Universal, Oriental Land and Merlin", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The hotel brands, from Marriott to France's Accor, China's Jin Jiang and H "
-             "World, and India's OYO. <bookmark mark='b'/> The owners: listed property trusts, India's Indian Hotels, and the "
-             "pension and property funds behind most buildings. <bookmark mark='c'/> The online agents, with Google's travel "
-             "search above them all. <bookmark mark='d'/> Four cruise companies. <bookmark mark='e'/> The casino operators of "
-             "Macao, Las Vegas and Singapore, and the online bookmakers. <bookmark mark='f'/> And the parks.",
+             "Last, the names to know, measured or not. <bookmark mark='a'/> The hotel brands, from Marriott to France's "
+             "Accor, China's Jin Jiang and H World, and India's OYO. <bookmark mark='b'/> The owners: listed property "
+             "trusts, India's Indian Hotels, and the pension and property funds behind most buildings. "
+             "<bookmark mark='c'/> The travel agents, from Japan's H.I.S. to the online giants, with Google's travel search "
+             "above them all. <bookmark mark='d'/> Four cruise companies, which between them hold most of the world's "
+             "cruise berths. <bookmark mark='e'/> The casino operators of Macao, Las Vegas and Singapore, and the "
+             "online bookmakers. <bookmark mark='f'/> And the parks, among them Japan's Oriental Land, which owns and runs "
+             "Tokyo Disney Resort.",
              base=[head("The map of the business"), note], steps=list(gr))

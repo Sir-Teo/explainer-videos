@@ -23,8 +23,8 @@ class Hook(VoiceoverScene):
              f"<bookmark mark='a'/> In {H['founded']} a new firm was founded, named for its three founders, Kohlberg, Kravis "
              "and Roberts: KKR. Its annual report says it pioneered the leveraged buyout: buying a whole company largely with borrowed money, which "
              f"the company itself then repays. <bookmark mark='b'/> Its first fund put {f['commit']} million dollars to work. "
-             f"<bookmark mark='c'/> It paid back {f['value']} million, <bookmark mark='d'/> {f['moic']:.1f} times the money: "
-             f"{f['net']:.1f} per cent a year for its investors, after the firm's fees.",
+             "<bookmark mark='c'/> By the time it had sold everything, it had paid back <bookmark mark='d'/> "
+             f"{f['moic']:.0f} times the money, about {f['net']:.0f} per cent a year after the firm's fees.",
              base=[src], steps=[firm, bars[0], bars[1], lab])
 
     def rjr(self):
@@ -53,7 +53,7 @@ class Hook(VoiceoverScene):
         src = source("RJR Nabisco Holdings, Form 10-K for 1993 (1992's interest 'decreased 32% from 1991')", size=12)
         beat(self,
              "<bookmark mark='a'/> The debt did not belong to KKR. It belonged to RJR Nabisco, which paid the interest: about "
-             f"{Dt['int91']:.1f} billion dollars in 1991, by this series' arithmetic from its filings; <bookmark mark='b'/> "
+             f"{Dt['int91']:.1f} billion dollars in 1991, as worked out from its filings; <bookmark mark='b'/> "
              f"{Dt['int92']:.2f} billion in 1992, after refinancing. <bookmark mark='c'/> Five years after the purchase it still "
              f"owed {Dt['debt93']:.1f} billion. <bookmark mark='d'/> That is the trick at the heart of this film: the company "
              "pays for its own purchase.",

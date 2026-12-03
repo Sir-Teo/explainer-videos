@@ -6,7 +6,9 @@ capture so little of what it is worth? It answers with the Forms 10-K for 2025 o
 Comcast, American Tower, EchoStar and AST SpaceMobile; the 10-Qs for the third quarter of 2026 of AT&T, Charter and Comcast;
 Verizon's 10-K for 2020 and AT&T's for 2021 on the C-Band auction; DISH Network's 10-K for 2019; the SEC company facts of
 thirty-four carriers, cable, tower, satellite and equipment companies and three companies whose services run over the
-networks; FRED's telephone prices and telecom jobs; and the Works' auction, subscriber and tower. The answer: the
+networks; China Mobile's annual results for 2025 (HKEX), KDDI's financial statements summary and Bharti Airtel's audited
+results (NSE) for the year to March 2026; FRED's telephone prices and telecom jobs and the Federal Reserve's 2025 exchange
+rates; and the Works' auction, subscriber and tower. The answer: the
 carriers pay up front for airwaves sold like land; three networks sell nearly the same thing to customers who leave for a
 better price; the network is never finished; the scarce pieces, the airwaves and the tower sites, belong to governments
 and landlords; and the value of what travels over the pipe belongs to whoever made it, not to whoever carried it.
@@ -16,10 +18,11 @@ and Netflix, from $100bn to $649bn; on their operating margins (Meta 41%, Alphab
 19-21%); and on telephone service, 7% cheaper in dollars than in 1998 and 53% cheaper after inflation. From there it covers:
 
 - Run it: bid for spectrum. Eight blocks are sold by a rising clock at one price for all. Your blocks are worth $9.5bn,
-  $9.0bn, $7.0bn and $6.5bn; three rivals have their own values. Bidding for every block worth the price, demand falls to
-  eight only at $6.75bn a block: you win three and keep $5.25bn. Asking for two, the rivals' demand alone falls to six at
-  $4.75bn: you win two and keep $9.00bn, every rival is better off, and the auction raises $38bn instead of $54bn. What a
-  government auctioneer can do about it;
+  $9.0bn, $7.0bn and $6.5bn; three rivals have their own values. The choice, posed before the clock starts: ask for all
+  four honestly, cap yourself at three, or ask for two. Bidding honestly, demand falls to eight only at $6.75bn a block:
+  you win three and keep $5.25bn. Capped at three, the clock stops at $6.25bn: the same three blocks, and $6.75bn kept.
+  Asking for two, the rivals' demand alone falls to six at $4.75bn: you win two and keep $9.00bn, every rival is better
+  off, and the auction raises $38bn instead of $54bn (demand reduction). What a government auctioneer can do about it;
 - a subscriber: Verizon's consumer accounts paid $147.31 a month for 2.95 lines (T-Mobile's $148.97); Verizon sold $25.5bn
   of phones that cost it $29.0bn; churn of 0.92% a month means about nine years' stay and, at a 45% margin and $600 to win
   an account (assumptions), a lifetime worth of about $6,605; lines per account rising from 2.84 to 2.95 as accounts fell;
@@ -30,23 +33,28 @@ and Netflix, from $100bn to $649bn; on their operating margins (Meta 41%, Alphab
   Alphabet's $91bn and Meta's $70bn;
 - invisible land: low, mid and millimetre-wave bands; Verizon's $45.5bn of C-Band licences in 2021 and AT&T's $25.5bn of
   acquisitions; EchoStar's sales to AT&T ($22.65bn, closed 28 July 2026) and SpaceX (about $20bn); its $15.0bn of revenue
-  and $17.7bn operating loss in 2025, after it 'terminated' its 5G network;
+  and $17.7bn operating loss in 2025, nearly all of it $17.6bn of impairments and exit costs, after it 'terminated' its 5G
+  network;
 - the landlord of the air: American Tower's 149,686 sites, 42,224 in the US and Canada, earning $124k a site a year against
   $20.6k of costs; 80 cents of segment operating profit per dollar; the Works' tower returning 8%, 23% and 38% a year with
   one, two and three tenants; its segments abroad; its operating margin of 46% against T-Mobile's 21%, with T-Mobile, AT&T
   and Verizon 18%, 17% and 14% of its revenue;
 - an intermission: telephone prices against all prices since 1997; telecom jobs from 1.46 million (2001) to 559,000 (2026);
-  the five largest carriers' revenue; Lumen's from $21.5bn (2019) to $12.4bn (2025);
+  the five largest carriers' revenue; Lumen's from $21.5bn (2019) to $12.4bn (2025), and its fibre business sold to AT&T
+  ($5.76bn, closed 2 February 2026);
 - three networks: T-Mobile's revenue from $32.5bn (2015) to $88.3bn (2025) after the Sprint merger of 1 April 2020; its
   142.4m customers; churn and revenue per account side by side; three operating margins converging on a fifth;
 - the wire to the home: Comcast down 711,000 broadband customers and Charter 403,000 in 2025; Verizon's fixed wireless up
   693,000 and AT&T Internet Air 875,000; the stocks (Comcast 31.3m, Charter 29.7m, AT&T fibre 10.4m); Charter's 11.8m mobile
-  lines on Verizon's network; Verizon-Frontier, AT&T-Lumen, Charter-Cox and T-Mobile-UScellular;
+  lines on Verizon's network; Verizon-Frontier (closed 20 January 2026), AT&T-Lumen (2 February 2026), Charter-Cox
+  (19 August 2026) and T-Mobile-UScellular (1 August 2025);
 - what runs over the pipe: the two sets of revenue as bars and company by company; Verizon's 12 cents of capital spending
   per dollar against Netflix's 1.5; Ericsson and Nokia; AST SpaceMobile ($71m of revenue, $1.06bn of capital spending),
   Iridium and SpaceX; this series' reading of why the pipe captures so little;
-- the landscape, November 2026: twenty-three companies by revenue and margin; Vodafone's revenue from EUR 49.8bn to
-  EUR 37.4bn; the map of the business;
+- the landscape, November 2026: twenty-nine companies in all five regions by revenue in dollars and net margin, among
+  them China Mobile ($146bn, 13%, with 1,005 million mobile customers), KDDI ($41bn, 12%), Bharti Airtel ($24bn, 13%), SK
+  Telecom, KT, América Móvil, Vodafone, Telefónica, Ericsson and Nokia; Vodafone's revenue from EUR 49.8bn to EUR 37.4bn;
+  the map of the business, with Deutsche Telekom's 52.8% of T-Mobile US;
 - *Called it?*: DISH's 2019 commitment to a fourth network against its abandonment in 2025; and this series' call that
   Comcast will report fewer domestic broadband customers at the end of 2027 than at the end of 2026 (80%); what to watch;
 - essential, costly, alike: the five answers.
@@ -69,7 +77,7 @@ accounts (`sec_tel.csv`) and FRED's price and employment series (`fred_tel.csv`)
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | The pipe and what runs through it | Revenue of the carriers and of Alphabet, Meta and Netflix; margins; phone prices; the title |
-| 1 | Run it: bid for spectrum | The rules; the values; where values come from; honest bidding; the rounds; holding back; everyone gains; the seller; the lesson |
+| 1 | Run it: bid for spectrum | The rules; the values; where values come from; the choice; honest bidding; the rounds; the three choices compared; everyone gains; the seller; the lesson |
 | 2 | A subscriber | The bill; the phone; a lifetime; lines per account; churn |
 | 3 | The network | The path of a call; Verizon's dollar; capital spending; people; the giants' spending |
 | 4 | Invisible land | Bands; C-Band; EchoStar's sales; its loss |
@@ -78,7 +86,7 @@ accounts (`sec_tel.csv`) and FRED's price and employment series (`fred_tel.csv`)
 | 6 | Three networks | T-Mobile's rise; customers; churn and revenue alike; margins |
 | 7 | The wire to the home | Flows; stocks; cable's mobile lines; the deals |
 | 8 | What runs over the pipe | Revenue as bars; company by company; capital intensity; equipment; space; the reading |
-| 9 | The landscape, November 2026 | Revenue against margin; Vodafone; the map |
+| 9 | The landscape, November 2026 | Revenue in dollars against margin, five regions; Vodafone; the map |
 | 10 | Called it? | DISH's fourth network; this series' call; what to watch |
 | — | Essential, costly, alike | The five answers; Part 31, grocery and mass retail |
 
@@ -90,8 +98,10 @@ up to its cap, and every winner pays the price at which the blocks wanted first 
 values are this series' illustration. A subscriber's worth is ARPA times a margin of 45% over the monthly churn, less $600
 to win the account (assumptions; ARPA and churn are Verizon's 2025 Consumer figures), without discounting. A tower costs
 $300k, earns $45k a year a tenant (assumptions) and costs American Tower's 2025 U.S. & Canada segment operating expenses per
-site to run. Operating margins are operating income over revenue; landscape margins are net income over revenue, the median
-of the last five fiscal years, for companies reporting in dollars, euros and Canadian dollars. Real telephone prices are the
+site to run. Operating margins are operating income over revenue. In the landscape, revenue is the latest fiscal year's,
+converted to dollars at the Federal Reserve's 2025 annual average rates (H.10, via FRED); margins are net income over
+revenue, the median of the last five fiscal years for the SEC's filers (filled dots), and the latest year alone for China
+Mobile, KDDI and Bharti Airtel (profit attributable to owners of the parent, from their own exchange filings; rings). Real telephone prices are the
 CPI for telephone services over the CPI for all items, annual averages, 1998 = 1.
 
 ## Problems and solutions
@@ -141,6 +151,9 @@ ends 2027 with fewer than it ends 2026 with needs only that the loss continue.
 - **MVNO:** a mobile virtual network operator, which sells service on another company's network.
 - **Tower company:** a company that owns towers and rents space on them to carriers.
 - **Co-location:** more than one carrier's antennas on the same tower.
+- **Depreciation:** the yearly charge in the accounts for the wear and ageing of the network already built.
+- **Capital spending:** cash paid now for things that last years: towers, radios, fibre, buildings.
+- **Surplus:** what a bidder is left with, the value of what it won less what it paid.
 
 ## Lab and interactive
 
@@ -159,6 +172,10 @@ Every figure is in the Register (`explainer/industry/data/rows_p30.py`) or the F
   SpaceMobile; the Forms 10-Q for the third quarter of 2026 of AT&T, Charter and Comcast; Verizon's Form 10-K for 2020 and
   AT&T's for 2021; DISH Network's Form 10-K for 2019; the company facts of Verizon, AT&T, T-Mobile, Comcast, Charter, Cable
   One, Lumen, Frontier, TDS, EchoStar, American Tower, Crown Castle, SBA, Vodafone, Telefónica, BCE, Rogers, Telus,
-  Millicom, Nokia, Ericsson, Iridium, Viasat, AST SpaceMobile, Alphabet, Meta and Netflix.
+  Millicom, América Móvil, SK Telecom, KT, Nokia, Ericsson, Iridium, Viasat, AST SpaceMobile, Alphabet, Meta and
+  Netflix.
 - FRED: the BLS's CPI for telephone services and all items, employment in telecommunications, and PPIs for wired and
-  wireless carriers.
+  wireless carriers; the Federal Reserve's H.10 annual average exchange rates for 2025.
+- Exchange filings: China Mobile, announcement of annual results for 2025 (HKEX, 26 March 2026); KDDI, Financial Statements
+  Summary for the Year ended March 31, 2026 (12 May 2026); Bharti Airtel, audited consolidated results for the year ended
+  31 March 2026 (NSE, 13 May 2026).

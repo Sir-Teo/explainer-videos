@@ -70,10 +70,11 @@ class Machine(VoiceoverScene):
         hd = tx("The Works' delivery firm: one person, one year", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: Infosys's onsite share and utilization; rates and costs are this series' assumptions", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In the Works, one delivery person bills about {usd(d['revenue'])} a year, at a blended "
-             f"{usd(d['rate'])} an hour. <bookmark mark='b'/> They cost {usd(d['cost'])}. <bookmark mark='c'/> That leaves a gross "
-             f"margin of {100 * d['margin']:.0f} per cent. Infosys's own cost of sales was "
-             f"{R['delivery']['cos']:.0f} per cent of revenue, a gross margin of about thirty.",
+             f"<bookmark mark='a'/> In the Works' firm, one delivery person bills about {usd(d['revenue'])} a year, at a "
+             "blended rate of about forty-four dollars an hour. <bookmark mark='b'/> They cost the firm about three-quarters "
+             f"of that. <bookmark mark='c'/> That leaves a gross margin of {100 * d['margin']:.0f} per cent: what is left "
+             "after paying the people who do the work, before the managers, offices and sales. Infosys's own cost of sales "
+             f"was {R['delivery']['cos']:.0f} per cent of revenue, a gross margin of about thirty.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def costs(self):

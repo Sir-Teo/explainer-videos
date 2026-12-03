@@ -4,14 +4,17 @@ Part 15 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the first of Act III, *Making*. It asks: why do the most advanced chips come from so few
 factories? It answers with Gordon Moore's articles of 1965 and 1975; TSMC's Form 20-F for 2025 and its results for the
 third quarter of 2026; the annual reports of ASML, Nvidia, Intel, Micron, the analog makers, the toolmakers and the
-design-software companies; General Motors' 10-K for 2021; the Federal Reserve's industrial production of semiconductors
-and the BLS's producer prices since 1967; Karl Rupp's microprocessor counts via Our World in Data; the World
-Semiconductor Trade Statistics' forecasts and the Semiconductor Industry Association's monthly sales; the Bureau of
-Industry and Security's export rules in the Federal Register; and the Works' fab. The answer: Moore's doubling made each
+design-software companies; the packagers ASE and Amkor; General Motors' 10-K for 2021; the Federal Reserve's industrial
+production of semiconductors and the BLS's producer prices since 1967, and its counts of chipmaking jobs and pay; Karl
+Rupp's microprocessor counts via Our World in Data; the World Semiconductor Trade Statistics' forecasts and the
+Semiconductor Industry Association's monthly sales and workforce study; the Bureau of Industry and Security's export rules
+in the Federal Register; the CHIPS Act and the subsidy programmes of Europe, Japan, China and India; the accounts of
+Samsung, SK hynix, SMIC, Tokyo Electron and Infineon; and the Works' fab. The answer: Moore's doubling made each
 transistor cheaper by making each factory dearer; a fab costs the same full or empty and its newest process yields badly
 at first, so only a maker with the whole world's orders can fill one; the foundry model gave TSMC most of those orders;
-the machines that print the finest layers come from one company; and governments now pay to have the factories at home
-and decide who may buy what they make.
+the machines that print the finest layers come from one company; the engineers, suppliers and packagers a fab needs
+gather around it, which keeps the industry in a few places; and governments now pay to have the factories at home and
+decide who may buy what they make.
 
 It opens with Moore's four-page article of April 1965: the number of components on the most economical chip had doubled
 every year, and by 1975 would be 65,000. Then Hsinchu, 1987: a company that would make other companies' chips and design
@@ -33,6 +36,12 @@ none of its own; in 2025 TSMC made 12,682 products for 534 customers and took in
   $52-56bn planned for 2026; $165bn planned in America; about 88% of its capacity used in 2025; revenue per wafer from
   NT$180,000 (2023) to NT$254,000 (2025, about $8,100); gross margin from 54.4% to 59.9%, and 66.4% in the third
   quarter of 2026; 90,557 employees at the end of 2025 (76,478 two years before), about $1.3 million of revenue each;
+- the people in the fab: TSMC's staff by job (24,917 technicians, 11,368 assistant engineers and clerks, 44,690
+  professionals, 9,582 managers), 53% with a master's degree or PhD; an hour of American chipmaking paid $56.69 in 2025
+  against $35.45 in manufacturing (BLS); TSMC's bonuses for 2025, NT$206bn, about 12% of its profit; American chipmaking
+  jobs from 113,000 (1972) to a peak of 292,000 (2001) and about 182,000 in September 2026; SIA's projected shortfall of
+  67,000 workers by 2030, 39% of them technicians; 86% of TSMC's people in Taiwan, North America nearly doubled in two
+  years, and the 'ecosystem' its filing gives as the reason;
 - fabless and foundry: the split; TSMC's largest customer 19% of revenue, the second 17%, the ten largest 78%; Nvidia,
   which owns no fab, from $6.9bn of revenue in fiscal 2017 to $215.9bn in fiscal 2026, $193.7bn of it for data centres;
   Intel's foundry, which lost $7.1bn, $13.3bn and $10.3bn in 2023-2025 with $307m of outside revenue in 2025, and the US
@@ -41,6 +50,11 @@ none of its own; in 2025 TSMC made 12,682 products for 534 customers and took in
   EUV lithography systems', with one supplier of optics; Applied Materials, Lam Research, KLA, Synopsys and Cadence, each
   keeping at least 19% of revenue as profit; and the money followed upstream: Nvidia's $62bn cost of making $216bn
   of chips and systems (wafers, memory, packaging, assembly), TSMC's $121bn of revenue and $41bn of spending on tools;
+- packaging and test: the back end (probe, saw, attach and wire, seal, test); the outsourced packagers ASE and Amkor,
+  about $194,000 and $218,000 of revenue per employee against TSMC's $1.3 million; gross margins of 22% (ASE's
+  packaging), 31% (its testing) and 14% (Amkor) against TSMC's 60%, and Amkor's 'downward pressure' on prices; the AI
+  accelerator's package (processor dies, high-bandwidth memory, a silicon interposer; TSMC's CoWoS) and TSMC's $17bn of
+  revenue beyond wafers; 95% of Amkor's people in Asia, its Arizona plant and TSMC's two planned American packaging plants;
 - an intermission: America's output of semiconductors about 5,089 times larger in 2025 than in 1972, and their producer
   price down about 98% after inflation since 1967; transistors per microprocessor from 2,308 (1971) to 58 billion (2021),
   doubling about every 2.0 years;
@@ -51,13 +65,26 @@ none of its own; in 2025 TSMC made 12,682 products for 534 customers and took in
 - the trailing edge: General Motors on the 2021 shortage; 19% of TSMC's wafer revenue from 28 nm and older; the net
   margins of Texas Instruments, Analog Devices, NXP, Microchip, onsemi and STMicroelectronics, 2015-2025, from Texas
   Instruments' 44% in 2022 to three of the six keeping under 3% in 2025;
+- who sets the price: four ways (the foundry's contract, memory's market, the analog catalogue, the scarce
+  accelerator); wafers 86% of TSMC's revenue and its pricing 'for specific periods of time'; Micron's yearly price
+  changes from +200% to -50% over five years, DRAM prices up about 180% in fiscal 2026 and its gross margin from 22% to
+  81% in two years; its take-or-pay contracts with price bands; Texas Instruments' 80,000 products, 100,000 customers and
+  57% gross margin; the gross-margin ladder from Micron and Nvidia down to the packagers;
 - where the chips go: $795.6bn of chips in 2025 by product (logic $300bn, memory $230bn, analog $87bn, micro $85bn, the
   rest $95bn); TSMC's revenue by platform, high-performance computing from 43% (2023) to 58% (2025) and 68% in the third
   quarter of 2026; of WSTS's forecast rise of $716bn in 2026, $574bn (80%) is memory;
 - geography and the state: TSMC's sixteen fabs, eleven in Taiwan including the three making its 2 and 3 nm chips, and
   Arizona's Fab 21 at 5 nm; CHIPS Act grants of up to $6.6bn and €5bn of German state aid; America's export rules from
   October 2022 to November 2026; WSTS's sales by region, the Americas forecast to rise 112% in 2026;
-- the landscape, November 2026: the listed chip companies by revenue and five-year margin, and what to watch;
+- the subsidy race: America's CHIPS Act ($50bn fund, $39bn of it for plants; a 25% investment credit raised to 35% from
+  2026); Europe's Chips Act (a 20% share target, at least €43bn of 'policy-driven investment', and the European Court of
+  Auditors' forecast of 11.7%); Japan's ¥2.17 trillion fund paying up to half (TSMC's JASM, Kioxia, Micron), about 38%
+  paid out by March 2026; China's third Big Fund (RMB344bn) and SMIC spending 90% of its revenue on plant; India's
+  ₹76,000 crore programme and the Tata-PSMC fab at Dholera (28 nm, 50,000 wafers a month); the programmes side by side
+  against TSMC's $41bn of spending in 2025; TSMC's grants, about 6% of its spending on plant in 2023-2025; deadweight;
+- the landscape, November 2026: the listed chip companies by revenue and five-year margin; the leaders with no American
+  filings by region (Samsung's chip division and SK hynix in Korea, ASML and Infineon in Europe, Tokyo Electron in
+  Japan, SMIC in China; India has no chipmaker of that size yet); and what to watch;
 - *Called it?*: Moore's 1965 forecast (right, then revised); WSTS's December 2025 forecast of $975bn for 2026, passed by
   September at $1.22 trillion; and this series' call that 2026's sales, as WSTS first reports them, will exceed $1.8
   trillion (65%).
@@ -76,7 +103,9 @@ Every figure is a row of the Register (`explainer/industry/data/rows_p15.py`), a
 (`explainer/industry/data/tables.py`: TSMC's fabs) or comes from the Filing Room: FRED's industrial production, capacity
 utilization and producer prices for semiconductors (`fred_chips.csv`), Our World in Data's transistor counts
 (`owid_chips.csv`), the foreign filers' accounts (`sec_foreign.csv`: TSMC, UMC, GlobalFoundries, ASML,
-STMicroelectronics), the BLS's CPI (`bls_water.csv`) and the companies' 10-Ks (`sec_annual.csv`, `sec_quarterly.csv`).
+STMicroelectronics), the BLS's CPI (`bls_water.csv`), the BLS's employment and hourly earnings in chipmaking,
+manufacturing and all private jobs (`bls_chips.csv`), FRED's exchange rates (`fred_elec.csv`, `fred_auto.csv`,
+`fred_soft.csv`) and the companies' 10-Ks (`sec_annual.csv`, `sec_quarterly.csv`).
 
 ## Chapters
 
@@ -88,15 +117,19 @@ STMicroelectronics), the BLS's CPI (`bls_water.csv`) and the companies' 10-Ks (`
 | 3 | The node | What a node's name means; TSMC's revenue by process |
 | 4 | Yield | Random defects; big dies against small; the learning curve |
 | 5 | The fab | TSMC's spending; utilization; revenue per wafer; its people |
-| 6 | Fabless and foundry | The split; TSMC's customers; Nvidia; Intel's foundry |
-| 7 | The tools | ASML; the other toolmakers and the design software; the money followed upstream |
+| 6 | The people in the fab | TSMC's staff by job and degree; American pay and jobs; the shortfall; why fabs cluster |
+| 7 | Fabless and foundry | The split; TSMC's customers; Nvidia; Intel's foundry |
+| 8 | The tools | ASML; the other toolmakers and the design software; the money followed upstream |
+| 9 | Packaging and test | The back end; the packagers' revenue per head and margins; the accelerator's package; where |
 | — | Intermission | Fifty years of cheaper chips; Moore's law itself |
-| 8 | Memory | Micron's quarters; world memory sales; spending through the cycle |
-| 9 | Analog, power and the trailing edge | The car and the shortage; the analog makers' margins |
-| 10 | Where the chips go | Sales by product; TSMC's revenue by platform; where 2026's growth comes from |
-| 11 | Geography and the state | TSMC's fabs on the map; subsidies; export rules; sales by region |
-| 12 | The landscape, November 2026 | The listed chip companies; what to watch |
-| 13 | Called it? | Moore's forecast; WSTS's forecast for 2026; this series' call |
+| 10 | Memory | Micron's quarters; world memory sales; spending through the cycle |
+| 11 | Analog, power and the trailing edge | The car and the shortage; the analog makers' margins |
+| 12 | Who sets the price | Four ways; the foundry's contract; memory's swing and take-or-pay bands; the catalogue; the margin ladder |
+| 13 | Where the chips go | Sales by product; TSMC's revenue by platform; where 2026's growth comes from |
+| 14 | Geography and the state | TSMC's fabs on the map; subsidies; export rules; sales by region |
+| 15 | The subsidy race | America, Europe, Japan, China, India; side by side; does the money work? |
+| 16 | The landscape, November 2026 | The listed chip companies; the leaders abroad, by region; what to watch |
+| 17 | Called it? | Moore's forecast; WSTS's forecast for 2026; this series' call |
 | — | The factory of factories | The funnel; the answers; Part 16, electronics |
 
 ## What is computed, and from what
@@ -111,7 +144,15 @@ October 2025 value is missing); Moore's doubling time fits a line to the logarit
 income (or profit for the year) over revenue; the landscape averages them over each company's last five fiscal years,
 and sizes TSMC by its 20-F's dollar translation and UMC at about NT$32 to the dollar. Micron's quarters are revenue and
 operating income for three months, the fourth fiscal quarter being the year less the first three. The quarters needed for
-the call add WSTS's first-half sales to SIA's third quarter.
+the call add WSTS's first-half sales to SIA's third quarter. Pay and jobs are annual averages of the BLS's monthly
+series (2026's latest month is shown on its own). TSMC's bonus pool adds its two bonuses for 2025 and divides by net
+income and by year-end staff at the 2025 average exchange rate. Revenue per employee divides revenue by year-end staff.
+The subsidy programmes, the Big Fund and the landscape's foreign companies are converted at FRED's 2025 annual average
+rates (Tokyo Electron's year to March 2026 and Infineon's to September 2025 at the same rates); Samsung's chip division
+is the sum of its four 2025 quarters and its margin is operating profit. TSMC's grant share adds its government grants
+for 2023-2025 and divides by its payments for property, plant and equipment over the same years, in NT$.
+
+Chapters 13 to 17 (`DATED` in `manifest.py`) are re-rendered at each yearly refresh; the rest are durable.
 
 ## Problems and solutions
 
@@ -171,6 +212,12 @@ to within a few weeks a doubling for half a century.
 - **Trailing edge:** older, written-off processes making chips that do not need the smallest features: analog, power,
   microcontrollers.
 - **WSTS:** World Semiconductor Trade Statistics, the industry's own count of chip sales, by product and region.
+- **Back end:** everything after the fab: probing, sawing, attaching and wiring, packaging and final test.
+- **OSAT:** an outsourced semiconductor assembly and test company, such as ASE or Amkor.
+- **High-bandwidth memory (HBM):** stacks of DRAM chips wired through, placed beside a processor to feed it data fast.
+- **Interposer:** a thin slice of silicon with very fine wiring on which a processor and its memory sit side by side.
+- **Gross margin:** what is left of a dollar of sales after the direct cost of making what was sold.
+- **Take-or-pay contract:** the buyer commits to a volume and pays for it whether or not it takes delivery.
 
 ## Lab and interactive
 
@@ -198,3 +245,13 @@ or the Filing Room (`explainer/industry/data/SOURCES.md`). The main ones:
 - Federal Reserve, industrial production and capacity utilization (G.17); Bureau of Labor Statistics, producer and
   consumer price indexes (via FRED and the BLS).
 - Karl Rupp, Microprocessor Trend Data, via Our World in Data.
+- The people: TSMC's Form 20-F 2025 (Item 6); BLS Current Employment Statistics for NAICS 334413, manufacturing and
+  total private; Semiconductor Industry Association and Oxford Economics, *Chipping Away* (July 2023), executive summary.
+- Packaging and price: ASE Technology's Form 20-F 2025; Amkor's, Texas Instruments' Forms 10-K 2025; Micron's Form 10-K
+  for fiscal 2026.
+- Subsidies: CHIPS Act of 2022 (Public Law 117-167) and Public Law 119-21, sec. 70308; European Commission, press release
+  IP/23/4518 (21 September 2023); European Court of Auditors, special report 12/2025; NEDO, Specified Semiconductor
+  Funding Program; China Construction Bank's HKEX announcement of 27 May 2024; Press Information Bureau (India), 15
+  December 2021 and 29 February 2024; FRED's annual exchange rates for 2025.
+- The landscape abroad: SK hynix's FY25 results; Samsung Electronics' quarterly results for 2025; SMIC's 2025 annual
+  results (HKEX); Tokyo Electron's results for the year to March 2026; Infineon's Annual Report 2025.

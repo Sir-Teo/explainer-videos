@@ -38,9 +38,12 @@ class Outro(VoiceoverScene):
         house = draw.house(1.6, color="#F2D0A4").move_to([1.6, 0.6, 0])
         key = draw.house_key(1.4).move_to([4.6, 0.8, 0])
         nxt = tx("Next: Part 26, Property", 26, PRICE, bold=True).move_to([0, -2.4, 0])
-        with self.voiceover("A plot, a frame, a house and a key: four things bought with four different kinds of money. Next "
-                            "time: property, the offices, shops and warehouses that companies rent, and the investors who own "
-                            "them.") as vo:
+        with self.voiceover("A house is bought by a family, with a loan, to live in. Now picture a different kind of building: an "
+                            "office tower in a big American city, bought in 2019 with borrowed money, full of tenants. By 2026 "
+                            "a third of its floors are empty, the rent coming in has fallen, and the loan falls due. The "
+                            "building has not changed at all. So what is it worth, and who loses when its value falls below "
+                            "the loan? Next time: property, the offices, shops and warehouses that companies rent, and the "
+                            "investors who own them.") as vo:
             self.play(LaggedStart(FadeIn(lot), FadeIn(frame), FadeIn(house), FadeIn(key), lag_ratio=0.4), run_time=2.4)
             self.play(FadeIn(nxt))
         self.clear_scene()

@@ -78,7 +78,7 @@ def run(seed=0):
             f"{100 * T['Zillow'][2025][1]:+.1f}% / {100 * T['Compass'][2025][1]:+.1f}% / {100 * T['Opendoor'][2025][1]:+.1f}% / "
             f"{100 * T['Home Depot'][2026][1]:+.1f}%")
     for c in sorted(R["landscape"]["companies"], key=lambda c: -c["margin"])[:5]:
-        lab.row(f"landscape: {c['name']} ({c['group']}), FY{c['fy']}", f"${c['rev']:.1f}bn; median margin {100 * c['margin']:.1f}%")
+        lab.row(f"landscape: {c['name']} ({c['group']}), FY{c['fy']}", f"${c['rev']:.1f}bn; net margin {100 * c['margin']:.1f}% (SEC filers: five-year median)")
     cl = R["called"]
     lab.row(f"this series' call: D.R. Horton closes fewer than {cl['call']:,} homes in fiscal 2027",
             f"probability {100 * cl['prob']:.0f}% (guidance {cl['g27_homes'][0]:,}-{cl['g27_homes'][1]:,})")

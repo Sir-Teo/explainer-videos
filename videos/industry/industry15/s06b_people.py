@@ -41,13 +41,11 @@ class People(VoiceoverScene):
         beat(self,
              f"Chapter five counted about {words(P['staff'] / 1000)} thousand people at TSMC. Who are they? "
              f"<bookmark mark='a'/> About {words(P['func']['technicians'] / 1000)} thousand are technicians, who run and "
-             "mend the machines in shifts around the clock. <bookmark mark='b'/> About one in "
-             "eight are assistant engineers and clerks. <bookmark mark='c'/> The largest group, about half of everyone, are "
-             "engineers and other professionals, who tune each step a wafer passes through and hunt down the causes of "
-             "defects. <bookmark mark='d'/> Nearly "
-             f"{words(P['func']['managers'] / 1000)} thousand are managers. <bookmark mark='e'/> And more than half of all "
-             "of them hold a master's degree or a doctorate. A fab is a factory where the typical worker has a "
-             "postgraduate degree.",
+             "mend the machines around the clock. <bookmark mark='b'/> One in eight are assistant engineers and clerks. "
+             "<bookmark mark='c'/> The largest group, half of everyone, are engineers and other professionals, who tune "
+             "each step a wafer passes through. <bookmark mark='d'/> About one in "
+             f"{words(P['staff'] / P['func']['managers'])} is a manager. <bookmark mark='e'/> And more than half of all "
+             "of them hold a master's degree or a doctorate: a factory where the typical worker has a postgraduate degree.",
              base=[hd, src, key], steps=[VGroup(groups[0], legend[0]), VGroup(groups[1], legend[1]),
                                          VGroup(groups[2], legend[2]), VGroup(groups[3], legend[3]), degree])
 
@@ -63,9 +61,8 @@ class People(VoiceoverScene):
         beat(self,
              "The pay follows the skill. <bookmark mark='a'/> An hour of work in American chipmaking paid about "
              f"{words(P['pay']['chipmaking'])} dollars in 2025, <bookmark mark='b'/> against about "
-             f"{words(P['pay']['all manufacturing'])} across all of manufacturing <bookmark mark='c'/> and "
-             f"{words(P['pay']['all private jobs'])} across all private jobs. That is about {P['pay_ratio']:.1f} times the "
-             "factory average.",
+             f"{words(P['pay']['all manufacturing'])} across all of manufacturing, <bookmark mark='c'/> and much the same "
+             "across all private jobs: chipmaking pays more than half as much again as the average factory.",
              base=[hd, src, rows.axis, chip], steps=list(rows))
 
     def bonus(self):
@@ -80,12 +77,11 @@ class People(VoiceoverScene):
         src = source("TSMC, Form 20-F 2025 (business performance bonus and cash profit sharing for 2025, NT$103.1bn each); "
                      "converted at NT$31.2 to the dollar (2025 average)", size=12)
         beat(self,
-             "TSMC also shares its profits with its staff. <bookmark mark='a'/> For 2025 it set aside about "
-             f"{P['bonus_twd']:.0f} billion Taiwan dollars in bonuses. "
-             f"<bookmark mark='b'/> That is about one dollar in every {words(1 / P['bonus_share'])} of the year's profit. "
-             f"<bookmark mark='c'/> Shared out equally, which it is not, it would come to about {words(P['bonus_each'] / 1000)} "
-             "thousand US dollars for each employee, on top of pay. People who know why a yield has fallen are hard to "
-             "replace, and keeping them is part of the cost of making chips.",
+             "TSMC also shares its profits. <bookmark mark='a'/> For 2025 it set aside about "
+             f"{P['bonus_twd']:.0f} billion Taiwan dollars in bonuses, <bookmark mark='b'/> about one dollar in every "
+             f"{words(1 / P['bonus_share'])} of the year's profit: <bookmark mark='c'/> about "
+             f"{words(P['bonus_each'] / 1000)} thousand US dollars a head, if it were shared equally, which it is not. "
+             "Engineers who know why a yield has fallen are hard to replace.",
              base=[hd, src, coins], steps=list(cards))
 
     def america(self):
@@ -105,11 +101,11 @@ class People(VoiceoverScene):
                      f"latest month {lm})", size=12)
         fall = 1 - lv / pv
         beat(self,
-             "In America the story runs the other way. <bookmark mark='a'/> The government has counted the people "
-             "employed making semiconductors since 1972; their number grew for three decades, <bookmark mark='b'/> to "
-             f"a peak of about {words(pv)} thousand in {py}. <bookmark mark='c'/> Then it fell, by about "
-             f"{100 * fall:.0f} per cent to the latest month, even as American companies sold more chips than ever. Much of "
-             "the making moved to the foundries of Asia, as the next chapter explains.",
+             "America's chipmaking jobs tell another story. <bookmark mark='a'/> The government has counted chipmaking jobs "
+             "since 1972; they grew for three decades, <bookmark mark='b'/> to a peak of about "
+             f"{words(pv)} thousand in {py}. <bookmark mark='c'/> Then they fell, by about {100 * fall:.0f} per cent to "
+             "the latest month, even as American companies sold more chips than ever. Much of the making moved to the "
+             "foundries of Asia, as the next chapter explains.",
              base=[ch.frame, hd, src], steps=[VGroup(ch.lines["chipmaking jobs"], first), peak, now])
 
     def shortfall(self):
@@ -129,13 +125,13 @@ class People(VoiceoverScene):
         src = source("Semiconductor Industry Association and Oxford Economics, 'Chipping Away' (July 2023), executive summary; "
                      "a trade group's projection, not a count", size=12)
         beat(self,
-             "Can America find the people for the fabs it is now building? <bookmark mark='a'/> A 2023 study for the "
-             "Semiconductor Industry Association, the chipmakers' trade group, expects the whole "
-             f"industry, designers included, to grow from about {S['now'] / 1000:.0f} thousand workers to about "
-             f"{S['y2030'] / 1000:.0f} thousand by 2030. <bookmark mark='b'/> At the rate students now finish the right "
-             f"degrees, about {words(S['gap'] / 1000)} thousand of the new jobs, more than half, could go unfilled. "
-             "<bookmark mark='c'/> And the biggest gap is not in doctors of physics. It is in technicians, with two-year "
-             "degrees and certificates. It is a lobby's projection, but the shape is telling.",
+             "Can America staff the fabs it is now building? <bookmark mark='a'/> A study for the Semiconductor "
+             "Industry Association, the chipmakers' trade group, expects the industry, designers included, to grow from "
+             f"about {S['now'] / 1000:.0f} thousand workers to about {S['y2030'] / 1000:.0f} thousand by 2030. "
+             "<bookmark mark='b'/> At the rate students now finish the right degrees, about "
+             f"{words(S['gap'] / 1000)} thousand of the new jobs, more than half, could go unfilled. <bookmark mark='c'/> "
+             "The biggest gap is not in doctors of physics but in technicians, with two-year degrees. It is a lobby's "
+             "projection, but the shape is telling.",
              base=[hd, src, split.axis, sl], steps=[bars, gap, VGroup(*split)])
 
     def cluster(self):
@@ -155,10 +151,10 @@ class People(VoiceoverScene):
         src = source("TSMC, Form 20-F 2025 (Item 6: employees by location)", size=12)
         beat(self,
              f"Which is why fabs cluster. <bookmark mark='a'/> About {100 * P['taiwan_share']:.0f} per cent of TSMC's people "
-             "work in Taiwan, most of them in three science parks. <bookmark mark='b'/> North America is the biggest group "
-             "outside, and it has nearly doubled in two years. <bookmark mark='c'/> TSMC's filing explains the pull of "
-             "home: fabs, staff and suppliers so close together that it can lend thousands of engineers from one site to "
-             "another. <bookmark mark='d'/> Abroad, it warns, everything costs more, the people included.",
+             "work in Taiwan, most in three science parks. <bookmark mark='b'/> North America is the biggest group outside, "
+             "and has nearly doubled in two years. <bookmark mark='c'/> TSMC's filing explains the pull of home: fabs, "
+             "staff and suppliers so close that it can lend thousands of engineers from one site to another. "
+             "<bookmark mark='d'/> Abroad, it warns, everything costs more, the people included.",
              base=[hd, src, rows.axis], steps=[rows[0], VGroup(*rows[1:]), q1, q2])
 
     def lesson(self):
@@ -168,8 +164,8 @@ class People(VoiceoverScene):
                  ("people, suppliers and fabs sit close together, so the industry clusters", GOOD)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.1, 0])
         beat(self,
-             "Four things to take from the fab floor. <bookmark mark='a'/> Fabs are run by engineers, and highly "
-             "schooled ones. <bookmark mark='b'/> They are paid well, and share in the profit. <bookmark mark='c'/> The "
-             "worker America may lack most is the technician. <bookmark mark='d'/> And because the people, the suppliers "
-             "and the fabs work best close together, the industry gathers in a few places.",
+             "Four things to take from the fab floor. <bookmark mark='a'/> Fabs are run by engineers, and highly schooled "
+             "ones. <bookmark mark='b'/> They are well paid, and share the profit. <bookmark mark='c'/> The worker America "
+             "may lack most is the technician. <bookmark mark='d'/> And people, suppliers and fabs work best close "
+             "together, so the industry gathers in a few places.",
              base=[head("The people in the fab")], steps=list(g))

@@ -137,7 +137,22 @@ def results() -> dict:
         r = sec[tk][y]
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in sec[tk] if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
         comp.append(dict(name=nm, group=grp, rev=r["revenue"], margin=float(np.median(mm)), fy=y, tk=tk))
-    R["landscape"] = dict(companies=comp)
+    # Beyond America: KE Holdings from its Forms 20-F (yuan, five-year median like the rest); the others from their own
+    # reports, latest year only, converted at FRED's 2025 H.10 averages.
+    cny, jpy, inr, gbp = get("p25.fx.cny"), get("p25.fx.jpy"), get("p25.fx.inr"), get("p25.fx.gbp")
+    if sec["BEKE"]:
+        y = max(sec["BEKE"])
+        mm = [sec["BEKE"][k]["profit"] / sec["BEKE"][k]["revenue"] for k in sec["BEKE"] if y - 4 <= k <= y]
+        comp.append(dict(name="KE Holdings", group="world", rev=sec["BEKE"][y]["revenue"] / cny, margin=float(np.median(mm)),
+                         fy=y, tk="BEKE", region="China"))
+    for nm, rv, net, fy, reg in (("China Vanke", get("vanke.rev") / cny, get("vanke.net") / cny, 2025, "China"),
+                                 ("China Overseas Land", get("coli.rev") / cny, get("coli.net") / cny, 2025, "China"),
+                                 ("Sekisui House", get("sekisui.rev") / 1e3 / jpy, get("sekisui.net") / 1e3 / jpy, 2026, "Japan"),
+                                 ("Barratt Redrow", get("br.rev") / 1e3 * gbp, get("br.net") / 1e3 * gbp, 2026, "Europe"),
+                                 ("Lodha", get("lodha.rev") / 1e3 / inr, get("lodha.net") / 1e3 / inr, 2026, "India")):
+        comp.append(dict(name=nm, group="world", rev=rv, margin=net / rv, fy=fy, tk=nm, region=reg))
+    R["landscape"] = dict(companies=comp, vanke_due=get("vanke.due"), vanke_cash=get("vanke.cash"),
+                          sekisui_abroad=get("sekisui.overseas") / get("sekisui.rev"))
 
     R["called"] = dict(g26_rev=(get("dhi.g26.rev.lo"), get("dhi.g26.rev.hi")), g26_homes=(get("dhi.g26.homes.lo"), get("dhi.g26.homes.hi")),
                        a26=(get("dhi.rev"), get("dhi.closed")), a25=get("dhi.closed.2025"),

@@ -19,12 +19,14 @@ class Hook(VoiceoverScene):
                        tx("the model company", 17, CHECK, bold=True), tx("the Map, dated", 17, LIVE, bold=True),
                        tx("the Board", 17, LIVE, bold=True), tx("three forecasts with dates", 17, CASH, bold=True)
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([2.6, 0.0, 0])
-        tag = estimate_tag("this series' method", size=12)
+        tag = estimate_tag("our method", size=12)
         beat(self,
              "<bookmark mark='a'/> Sixty-three parts in, here is the test of everything before it: a blank page, and an "
              "industry this series has not covered. <bookmark mark='b'/> The film is the report being made, in the order "
-             "the series works: the sweep of sources, the Register, the unit and the process, where the money goes, a "
-             "model company laid beside the filings, the Map with its date, the Board, and forecasts with dates on them.",
+             "the films have always worked: the sweep of sources; the Register, the ledger where every figure is kept with "
+             "its source; the unit and the process; where the money goes; a model company laid beside the filings; the "
+             "Map of who owns what, with its date; the Board, the ten rows on which every industry is compared; and "
+             "forecasts with dates on them.",
              base=[tag], steps=[page, lines])
 
     def candidates(self):
@@ -53,7 +55,8 @@ class Hook(VoiceoverScene):
         tag = estimate_tag("the candidates named in the series' plan (SYLLABUS, open decisions)", size=12)
         beat(self,
              "<bookmark mark='a'/> The plan named five candidates the series had left out: shipbuilding, funeral services, "
-             "farm-equipment dealers, the lottery, and testing and inspection. <bookmark mark='b'/> This report takes "
+             "farm-equipment dealers, the lottery, and testing and inspection. Which would you take apart, and why? Pick "
+             "one before the film does. <bookmark mark='b'/> This report takes "
              "funeral services, with the cemeteries that go with them: death care.",
              base=[tag, hd], steps=[tiles, [ring, chosen, *dims]])
 
@@ -66,10 +69,10 @@ class Hook(VoiceoverScene):
         icons.move_to([0, -1.8, 0])
         src = source("Census Bureau: population estimates (Vintage 2024), Services Annual Survey, Statistics of US Businesses 2022", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Why it, and why it was left out. About {Dd['est'][2024] / 1e6:.1f} million Americans "
-             "die each year, and nearly every one of those deaths passes through this industry. <bookmark mark='b'/> Yet "
-             f"it is small: about {Rv['total22']:.0f} billion dollars of revenue a year, <bookmark mark='c'/> spread over "
-             f"some {R['structure']['funeral']['estab']:,} funeral homes, most of them family firms. Small, local, "
+             "<bookmark mark='a'/> Why it, and why it was left out. About three million Americans die each year, and "
+             "nearly every one of those deaths passes through this industry. <bookmark mark='b'/> Yet it is small: about "
+             f"{Rv['total22']:.0f} billion dollars of revenue a year, <bookmark mark='c'/> spread over some fifteen "
+             "thousand funeral homes, most of them family firms. Small, local, "
              "unglamorous, and almost entirely about one thing that cannot be forecast for anyone and can be forecast very "
              "well for everyone: deaths.",
              base=[src, icons], steps=list(c))
@@ -84,7 +87,7 @@ class Hook(VoiceoverScene):
                    "and its date. <bookmark mark='b'/> A model funeral home is built and laid beside the largest operator's "
                    "filings. <bookmark mark='c'/> The Board's ten rows are filled, or marked as gaps where no primary source "
                    "exists. <bookmark mark='d'/> And three forecasts are written down, with the rules that will score them.",
-                   lines, "this series' method, applied")
+                   lines, "our method, applied")
 
     def title(self):
         card_ = part_title(PART, ASK)

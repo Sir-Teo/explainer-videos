@@ -5,8 +5,8 @@ from videos.industry.industry42.common import *  # noqa: F403
 
 class Chips(VoiceoverScene):
     def construct(self):
-        card(self, 4, "The chip layer", "Why does one chip designer keep so much of the money?",
-             "Chapter four. The chip layer: the designer that keeps most of the money, and the memory that became the bottleneck.",
+        card(self, 6, "The chip layer", "Why does one chip designer keep so much of the money?",
+             "Chapter six. The chip layer: the designer that keeps most of the money, and the memory that became the bottleneck.",
              lit=("moat", "made"))
         self.revenue()
         self.margin()
@@ -42,8 +42,9 @@ class Chips(VoiceoverScene):
              f"<bookmark mark='a'/> And it kept more of each dollar as it grew: a gross margin of about {gm[2016]:.0f} per cent "
              f"a decade ago, {gm[2025]:.0f} per cent two years ago. <bookmark mark='b'/> Last year's dipped to {gm[2026]:.0f}, "
              "partly because of a charge of four and a half billion dollars when it could no longer sell a chip designed for "
-             "China. In this series' reading, a manufacturer with margins like a software company's is one whose customers have "
-             "no ready substitute: its chips, its networking and the software developers have written for them over many years.",
+             "China. A manufacturer with margins like a software company's is one whose customers have no ready substitute. "
+             "Nvidia's moat is not one chip but three things together: its chips, the networking that joins thousands of them "
+             "into one machine, and the software that developers have written for them over many years.",
              base=[ch.frame, src], steps=[VGroup(L["Nvidia's gross margin"], Lb["Nvidia's gross margin"]), mk])
 
     def package(self):
@@ -73,8 +74,8 @@ class Chips(VoiceoverScene):
              "<bookmark mark='a'/> Micron's unit that sells memory to the big clouds took in "
              f"{Ch['cmbu24']:.1f} billion dollars two years ago <bookmark mark='b'/> and {Ch['cmbu']:.1f} billion in the year to "
              f"September. <bookmark mark='c'/> The whole company went from {Ch['mu25']:.0f} billion <bookmark mark='d'/> to "
-             f"{Ch['mu']:.0f} billion in one year. In this series' reading, demand for memory for AI pulled up the price of "
-             "memory of every kind.",
+             f"{Ch['mu']:.0f} billion in one year. AI's appetite for memory lifted the whole company, not only the part "
+             "that sells to the clouds.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def rivals(self):

@@ -24,8 +24,9 @@ class Chain(VoiceoverScene):
                   17, PRICE, bold=True).move_to([1.2, -1.2, 0])
         src = source("Compass, Inc., Form 10-K for 2025", size=12)
         beat(self,
-             "For decades an American seller's agent offered part of the commission to whichever agent brought the "
-             "buyer, and the offer sat in the shared listing service that every agent searched. <bookmark mark='a'/> "
+             "For decades an American seller's agent offered part of the commission, the fee paid when the house sells, "
+             "to whichever agent brought the buyer, and the offer sat in the shared listing service, the database of "
+             "homes for sale that every agent in an area searched. <bookmark mark='a'/> "
              "Sellers sued, arguing that this kept commissions high. To settle, the National Association of Realtors "
              "agreed to change the rules from August 2024: no offers of buyer-agent pay in the listings, and a written "
              "agreement on the buyer's agent's fee before any viewing. <bookmark mark='b'/> The large brokerages settled "
@@ -43,11 +44,12 @@ class Chain(VoiceoverScene):
         src = source("Zillow Group and Compass, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "The businesses around the transaction have found it hard to make money. <bookmark mark='a'/> Zillow, the "
-             f"listings website, lost {abs(100 * T['Zillow'][2021][1]):.0f} cents on each dollar of revenue in 2021, "
-             f"and only reached a small profit, {100 * T['Zillow'][2025][1]:.1f} cents, in 2025. Compass, a large "
-             f"brokerage, lost money every year from 2021 to 2025, though less each year: "
-             f"{100 * T['Compass'][2025][1]:.1f} cents in 2025. Agents are paid commissions; the firms around them keep "
-             "little.",
+             f"listings website, lost about a quarter of every dollar of revenue in 2021, and only reached a small "
+             "profit, under a cent on the dollar, in 2025. Compass, a large brokerage, lost money every year from 2021 "
+             "to 2025, though less in each of the last three. Why so little? In 2025 about "
+             f"{get('comp.commissions'):.0f} cents of every dollar Compass took in went straight back out as commissions "
+             "to its agents, who are independent contractors rather than employees. The brokerage has to attract and "
+             "keep them, and pays for the offices, the software and the brand out of what is left.",
              base=[ch.frame, zero, src], steps=[[ch.lines[k] for k in ch.lines] + [ch.labels[k] for k in ch.labels]])
 
     def ibuyer(self):
@@ -60,8 +62,9 @@ class Chain(VoiceoverScene):
         beat(self,
              "And one company tried to replace the whole chain with an algorithm. <bookmark mark='a'/> Opendoor buys "
              "homes directly from sellers, fixes them up and resells them. Its revenue jumped to "
-             f"{T[2022][0]:.1f} billion dollars in 2022, then fell to {T[2025][0]:.1f} billion by 2025, as the market "
-             "slowed. <bookmark mark='b'/> It lost money in every one of those years. A house is a costly thing "
+             f"about {T[2022][0]:.0f} billion dollars in 2022, then fell by more than two thirds by 2025, as the market "
+             "slowed. <bookmark mark='b'/> It lost money in every one of those years, and in 2025 almost thirty cents on "
+             "each dollar. A house is a costly thing "
              "to hold in inventory when prices can fall, the same lesson as the builders' land.",
              base=[lab, src], steps=[bars_, note])
 
@@ -80,7 +83,10 @@ class Chain(VoiceoverScene):
         lab = tx("UWM, a large mortgage lender: net income per dollar of revenue", 16, GREY_A).to_edge(UP, buff=0.8)
         src = source("UWM Holdings, Forms 10-K via SEC company facts", size=12)
         beat(self,
-             f"The lenders who make the loans keep little too. <bookmark mark='a'/> UWM, a large wholesale lender, kept {100 * U[2021][1]:.1f} cents of each dollar of revenue in 2021, when refinancing "
-             f"boomed, <bookmark mark='b'/> lost money in 2023, and kept under one cent in 2024 and 2025. The lender earns "
-             "on the volume of loans it makes and sells on; when rates rise, the volume goes.",
+             "The lenders who make the loans keep little too. <bookmark mark='a'/> UWM, which says it is America's "
+             "largest mortgage lender by loans closed, and which lends only through independent mortgage brokers, kept "
+             f"about {100 * U[2021][1]:.0f} cents of each "
+             "dollar of revenue in 2021, when refinancing boomed, <bookmark mark='b'/> lost money in 2023, and kept under "
+             "one cent in 2024 and 2025. The lender earns on the volume of loans it makes and sells on; when rates rise, "
+             "the volume goes.",
              base=[axis, lab, src], steps=[bars_[0], bars_[1:]])

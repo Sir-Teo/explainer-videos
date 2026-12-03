@@ -9,10 +9,12 @@ class Run(VoiceoverScene):
              "Chapter one. Run it. You own a hotel with two hundred rooms and a famous name over the door. Every night you "
              "choose a price, and every night the rooms you do not sell are gone for ever.", lit=("unit", "dollar"))
         self.hotel()
+        self.rate_choice()
         self.one_rate()
         self.months()
         self.dollar()
         self.owner()
+        self.brand_choice()
         self.brand()
         self.lesson()
 
@@ -27,15 +29,17 @@ class Run(VoiceoverScene):
             (f"{100 * (H['royalty'] + H['programme']):.0f}%", "of room revenue to the brand", BRAND),
             (f"{100 * H['commission']:.0f}%", "commission on rooms sold by online agents", AGENT))]).arrange(DOWN, aligned_edge=LEFT, buff=0.32)
         c.move_to([2.6, 0.2, 0])
-        tag = estimate_tag("the Works: a 200-room branded hotel; demand, costs and fees are this series' assumptions "
+        tag = estimate_tag("the Works: a 200-room branded hotel; demand, costs and fees are assumptions "
                            "(explainer/industry/works/hotel.py)", size=12)
         beat(self,
-             f"Here is your hotel. <bookmark mark='a'/> {H['rooms']} rooms. <bookmark mark='b'/> It cost "
-             f"{H['invest'] * H['rooms'] / 1e6:.0f} million dollars to build, {H['invest'] / 1e3:.0f} thousand a room, and you "
-             f"borrowed {100 * H['debt']:.0f} per cent of it. <bookmark mark='c'/> A brand lets you use its name, its booking "
+             "The hotel is in the Works, the set of model companies built in code for these films: its numbers come from "
+             "running it night by night, guest by guest, not from anyone's accounts, so we can change one thing and watch "
+             f"the rest move. <bookmark mark='a'/> It has {H['rooms']} rooms. <bookmark mark='b'/> It cost "
+             f"{H['invest'] * H['rooms'] / 1e6:.0f} million dollars to build, and you borrowed most of it. "
+             "<bookmark mark='c'/> A brand lets you use its name, its booking "
              f"system and its loyalty programme for {100 * (H['royalty'] + H['programme']):.0f} per cent of your room revenue. "
-             f"<bookmark mark='d'/> And a quarter of your rooms are sold by online agents, who keep {100 * H['commission']:.0f} "
-             "per cent of each booking.",
+             "<bookmark mark='d'/> And a quarter of your rooms are sold by online agents, the travel websites, who keep a "
+             "commission on each booking.",
              base=[h, tag], steps=list(c))
 
     def one_rate(self):
@@ -53,13 +57,32 @@ class Run(VoiceoverScene):
                     marker(ch.ax, 220, hi["ebitda"] / 1e6, f"$220: {100 * hi['occupancy']:.0f}% full, {m(hi['ebitda'])}", GREY_A, side=DOWN))
         tag = estimate_tag("the Works: one rate for every night of the year; profit after the brand, the agents and running costs", size=12)
         beat(self,
-             "First, charge one rate every night of the year. <bookmark mark='a'/> The cheaper the room, the fuller the hotel: "
-             f"the blue line. And profit, the green line, rises and then falls. <bookmark mark='b'/> At 150 dollars you are "
-             f"{100 * lo['occupancy']:.0f} per cent full but make only {lo['ebitda'] / 1e6:.2f} million, because every extra room "
-             f"sold costs cleaning and laundry and earns little. <bookmark mark='c'/> At {mid['rates'][0]:.0f} dollars, "
-             f"{100 * mid['occupancy']:.0f} per cent full, you make the most: {mid['ebitda'] / 1e6:.2f} million. "
-             f"<bookmark mark='d'/> At 220 you are barely half full, and profit falls again.",
+             "Here is every rate from cheap to dear. <bookmark mark='a'/> The cheaper the room, the fuller the hotel: "
+             "the blue line. And profit, the green line, rises and then falls. <bookmark mark='b'/> The cheap rate fills "
+             "almost every room and earns the least of your three choices, because every extra guest needs a cleaner, "
+             "clean sheets and hot water, and pays little towards the staff and the mortgage you carry anyway. "
+             f"<bookmark mark='c'/> The middle rate, {mid['rates'][0]:.0f} dollars, makes the most: about "
+             f"{mid['ebitda'] / 1e6:.1f} million before interest. "
+             "<bookmark mark='d'/> The dear rate leaves the hotel barely half full, and profit falls again: an empty "
+             "room pays nothing at all. The best price is neither the one that fills the house nor the one that makes "
+             "each guest pay most.",
              base=[ch.frame, tag], steps=[VGroup(*ch.lines.values(), *ch.labels.values()), mk[0], mk[1], mk[2]])
+
+    def rate_choice(self):
+        g = VGroup(tx("One rate for every night of the year. Which earns the most?", 22, WHITE, bold=True),
+                   tx("A.  $150: the hotel is busy almost every night", 18, GREY_A),
+                   tx("B.  $180: the middle of the market", 18, GOOD),
+                   tx("C.  $220: a smarter hotel's price, and some empty rooms", 18, BRAND)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.4, 0])
+        h = draw.hotel(1.3, floors=8, seed=9).move_to([5.4, -2.2, 0])
+        tag = estimate_tag("the Works: one rate all year; profit before interest", size=12)
+        beat(self,
+             "Your first decision is the price, and to begin with you may set only one, for every night of the year. "
+             "<bookmark mark='a'/> Charge 150 dollars and the hotel is busy almost every night. "
+             "<bookmark mark='b'/> Charge 180, the middle of the market. <bookmark mark='c'/> Or charge 220, the price of a "
+             "smarter hotel, and accept some empty rooms. Which earns you the most over a year? Stop the film here and "
+             "choose.",
+             base=[h, tag], steps=[g[:2], g[2], g[3]])
 
     def months(self):
         U = R["run"]
@@ -75,12 +98,14 @@ class Run(VoiceoverScene):
                         (f"{100 * M['occupancy']:.0f}%", f"full, against {100 * F['occupancy']:.0f}%", OWNER)], y=-3.05, size=24, span=9)
         tag = estimate_tag("the Works: the best rate month by month, for a seasonal demand index (an assumption)", size=12)
         beat(self,
-             "But demand is not the same all year. Summer brings nearly twice the guests of a winter week. <bookmark mark='a'/> So "
-             f"price each month separately: {min(M['rates']):.0f} dollars in the quiet winter months, {max(M['rates']):.0f} in "
-             "July, when the hotel would otherwise sell out and turn people away. <bookmark mark='b'/> The year's profit rises "
-             f"to {M['ebitda'] / 1e6:.2f} million, and the hotel is fuller too, {100 * M['occupancy']:.0f} per cent instead of "
-             f"{100 * F['occupancy']:.0f}. This is revenue management, which Part 28 met at the airlines: the same room sold "
-             "at different prices to fill a fixed capacity that cannot be stored.",
+             "But demand is not the same all year. A summer week brings nearly twice the guests of a winter one. "
+             "<bookmark mark='a'/> So now you may "
+             f"price each month separately: about {min(M['rates']):.0f} dollars in the quiet winter months, about "
+             f"{max(M['rates']):.0f} in July, when one rate would sell out the hotel and turn people away. "
+             "<bookmark mark='b'/> The year's profit rises, and the hotel is fuller too. Cheaper winters bring guests "
+             "who would have stayed at home; dearer summers charge the guests who would have come anyway. This is revenue "
+             "management, which Part 28 met at the airlines: the same room sold at different prices to fill a fixed "
+             "capacity that cannot be stored.",
              base=[ch.frame, tag], steps=[VGroup(*ch.lines.values(), *ch.labels.values()), c])
 
     def dollar(self):
@@ -101,13 +126,13 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: the year priced month by month", size=12)
         steps = [VGroup(bar[i], labs[i]) for i in range(len(parts))]
         beat(self,
-             f"Follow a dollar of the hotel's revenue. <bookmark mark='a'/> {100 * parts[0][1]:.0f} cents go on running it: "
+             "Follow a dollar of the hotel's revenue. <bookmark mark='a'/> About half goes on running it: "
              "the housekeepers and the front desk, the laundry, the power and the property tax. <bookmark mark='b'/> A few "
-             f"cents on the breakfast and parking it sells. <bookmark mark='c'/> {100 * parts[2][1]:.0f} cents to the brand. "
-             f"<bookmark mark='d'/> {100 * parts[3][1]:.0f} to the online agents and the card companies. <bookmark mark='e'/> "
-             f"{100 * parts[4][1]:.0f} into a reserve for the refurbishment every hotel needs every few years. "
-             f"<bookmark mark='f'/> {100 * parts[5][1]:.0f} cents of interest to the bank. <bookmark mark='g'/> And "
-             f"{100 * parts[6][1]:.0f} cents for you, the owner.",
+             "cents on the breakfast and parking it sells. <bookmark mark='c'/> Nearly a tenth to the brand. "
+             "<bookmark mark='d'/> Some more to the online agents and the card companies. <bookmark mark='e'/> "
+             "A little into a reserve for the refurbishment every hotel needs every few years, new carpets, new beds, "
+             "new bathrooms. <bookmark mark='f'/> A large slice of interest to the bank. <bookmark mark='g'/> And "
+             f"what is left, about {100 * parts[6][1]:.0f} cents, for you, the owner.",
              base=[hd, tag], steps=steps)
 
     def owner(self):
@@ -120,10 +145,11 @@ class Run(VoiceoverScene):
         note = tx("the brand's fees arrive whether or not the owner earns anything", 18, GREY_B).move_to([0, -1.8, 0])
         tag = estimate_tag("the Works: before income tax and before any change in the building's value", size=12)
         beat(self,
-             f"<bookmark mark='a'/> That is about {M['cash'] / 1e6:.1f} million dollars a year. <bookmark mark='b'/> On the "
-             f"{M['equity'] / 1e6:.1f} million of your own money in the building, <bookmark mark='c'/> "
-             f"{100 * M['yield_']:.1f} per cent a year, before tax, and before the building rises or falls in value. "
-             f"<bookmark mark='d'/> Now notice the order of payment. The brand's {M['fees'] / 1e6:.2f} million comes off the top "
+             f"<bookmark mark='a'/> That is about {M['cash'] / 1e6:.1f} million dollars a year. <bookmark mark='b'/> Set it "
+             "against the money you put into the building yourself, <bookmark mark='c'/> "
+             f"and it is about {100 * M['yield_']:.0f} per cent a year, before tax, and before the building rises or falls "
+             "in value: respectable, not lavish. "
+             "<bookmark mark='d'/> Now notice the order of payment. The brand's fee comes off the top "
              "of the room revenue, every month, in good years and bad. You get what is left after the bank. A fall in "
              "occupancy that the brand barely notices can wipe out your year.",
              base=[tag], steps=[c[0], c[1], c[2], note])
@@ -139,13 +165,31 @@ class Run(VoiceoverScene):
                   16, GREY_B).move_to([0, -1.6, 0])
         tag = estimate_tag("the Works: an independent hotel's lower demand and higher agent share are assumptions, with ranges", size=12)
         beat(self,
-             "Is the brand worth it? Take its name off the door. <bookmark mark='a'/> With the brand, the hotel makes "
-             f"{Mb['ebitda'] / 1e6:.2f} million dollars a year before interest, after paying the brand {Mb['fees'] / 1e6:.2f} "
-             f"million. <bookmark mark='b'/> On your own you pay no fees, but in this series' assumptions fewer travellers find "
-             f"you, and you sell {100 * U['hotel']['ota_indep']:.0f} per cent of your rooms through online agents at their "
-             f"commission instead of a quarter. To fill the hotel you cut the rate, to {Mi['adr']:.0f} dollars, and you make "
-             f"{Mi['ebitda'] / 1e6:.2f} million. <bookmark mark='c'/> The brand pays for itself, just: what it sells is demand.",
+             "Here is how the two hotels compare. <bookmark mark='a'/> With the brand, the hotel makes "
+             f"about {Mb['ebitda'] / 1e6:.1f} million dollars a year before interest, after paying every cent of the fee. "
+             "<bookmark mark='b'/> On your own you pay no fees, but we assume fewer travellers find "
+             "you, and you sell half your rooms through the online agents, at their "
+             "commission, instead of a quarter. To fill the hotel you cut the rate, and you make "
+             f"about {Mi['ebitda'] / 1e6:.1f} million. <bookmark mark='c'/> The brand pays for itself, just: what it sells is "
+             "demand, guests who would not have found you. If you took the name off the door, you saved the fee and lost "
+             "more than the fee in rooms.",
              base=[rows.axis, hd, tag], steps=[rows[0], rows[1], note])
+
+    def brand_choice(self):
+        U = R["run"]
+        Mb = U["monthly"]
+        g = VGroup(tx("Keep the name over the door, or take it down?", 22, WHITE, bold=True),
+                   tx(f"Keep it: pay the brand about {m(Mb['fees'], 1)} a year, and its guests find you", 18, BRAND),
+                   tx("Take it down: no fees, but you must find your own guests", 18, OWNER)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([0, 0.5, 0])
+        h = draw.hotel(1.3, floors=8, seed=12).move_to([5.4, -2.2, 0])
+        tag = estimate_tag("the Works: the same hotel, priced month by month", size=12)
+        beat(self,
+             "One more decision, the one every hotel owner faces when the contract comes up for renewal. "
+             "<bookmark mark='a'/> Keep the brand, and pay it close to a million dollars a year, whatever kind of year you "
+             "have. <bookmark mark='b'/> Or take its name off the door, keep the fee, and find your own guests through the "
+             "travel websites and a website of your own. Which hotel makes more money? Pause, decide, then carry on.",
+             base=[h, tag], steps=[g[:2], g[2]])
 
     def lesson(self):
         lines = [("a room-night cannot be stored: price it to fill, not to the last dollar", OWNER),
@@ -157,7 +201,7 @@ class Run(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So: <bookmark mark='a'/> a hotel sells nights that cannot be kept, so it prices to fill its rooms. "
+             "What did the year teach? <bookmark mark='a'/> A hotel sells nights that cannot be kept, so it prices to fill its rooms. "
              "<bookmark mark='b'/> Demand changes by month and by night, and the rate follows it. <bookmark mark='c'/> The "
              "brand is paid first, as a share of revenue; the owner gets what is left after the bank. <bookmark mark='d'/> And "
              "the brand is worth its fee only if it brings guests the owner could not have found alone.",

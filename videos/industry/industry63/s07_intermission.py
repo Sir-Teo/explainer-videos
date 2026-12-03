@@ -24,7 +24,7 @@ class Intermission(VoiceoverScene):
         for row in g:
             row[1].move_to([row[0].get_right()[0] + 0.5 + row[1].width / 2, row[1].get_center()[1], 0])
         hd = tx("Intermission: six weeks, one plan", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
-        tag = estimate_tag("this series' sketch of a diligence timetable", size=12)
+        tag = estimate_tag("our sketch of a diligence timetable", size=12)
         beat(self,
              "An intermission, to see the six weeks as a plan. <bookmark mark='a'/> Week one: read the data room and write "
              "down what must be true. Week two: size the market. Week three: the customers, by revenue, by cohort and on "
@@ -43,8 +43,8 @@ class Intermission(VoiceoverScene):
         hd = tx("Halfway: the deck against the data room", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Halfway through, the scorecard. The {M['deck']:.1f} billion dollar market is about "
-             f"{M['bottom_up']:.2f} billion, and the company has {M['share']:.0f} per cent of it. The {R['deck']['churn']:.0f} "
-             f"per cent churn is {C['new_churn']:.0f} for the newest offices. <bookmark mark='b'/> The ten thousand "
-             f"practices include one customer paying {C['concentration']['top']:.0f} per cent. And the earnings are next.",
+             "<bookmark mark='a'/> Halfway through, the scorecard. The deck's eight-billion-dollar market is under one "
+             "billion, and the company already has about a tenth of it. The deck's churn, one office in fourteen a year, "
+             "is more than one in five for the newest offices. <bookmark mark='b'/> The ten thousand practices include one "
+             "customer paying a fifth of the revenue. Three of the deck's claims have fallen; the earnings are next.",
              base=[hd, tag, t[0]], steps=[VGroup(t[1], t[2]), VGroup(t[3], t[4])])

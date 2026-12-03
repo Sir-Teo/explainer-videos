@@ -7,7 +7,7 @@ class Called(VoiceoverScene):
     def construct(self):
         card(self, 10, "Called it?", "Did the break-ups happen when the companies said they would?",
              "Chapter ten. Called it? Two of America's oldest conglomerates announced their break-ups with dates attached. "
-             "Here is what they said, and what happened.", lit=("change",))
+             "What did they say, and what happened?", lit=("change",))
         self.ge()
         self.ge_done()
         self.honeywell()
@@ -61,8 +61,9 @@ class Called(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' verdict", size=12)
         beat(self,
-             "<bookmark mark='a'/> The verdict: right, both times, and Honeywell slightly early. <bookmark mark='b'/> In this "
-             "series' reading, break-ups are easier to promise and keep than most corporate plans: <bookmark mark='c'/> "
+             "<bookmark mark='a'/> The verdict: right, both times, and Honeywell slightly early. <bookmark mark='b'/> And our "
+             "verdict on the larger point: break-ups are easier to promise and keep than most corporate plans. "
+             "<bookmark mark='c'/> "
              "nothing is sold, so no buyer can walk away and no competition authority needs to approve. <bookmark mark='d'/> "
              "Compare Part 57, where a promised factory ran years late: building is harder than dividing.",
              base=[tag], steps=list(g))
@@ -83,11 +84,12 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> We say Meta's Reality Labs will lose less in 2027 than in 2026, and give it "
-             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: its loss fell slightly in the first nine months of "
-             "2026, on lower costs, and the apps' profit fell as the costs of data centres rose, so every dollar at "
-             "the top is contested. Against: the loss rose every year from 2020 to 2025, and new devices may need more "
-             "spending first. <bookmark mark='c'/> Meta's annual report for 2027 will settle it.",
+             "Then a forecast of our own, about the company this film began with. <bookmark mark='a'/> Meta's Reality Labs "
+             f"will lose less in 2027 than in 2026. We put the chance at {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> "
+             "For it: the loss fell slightly in the first nine months of 2026, on lower costs, and the apps' profit fell as "
+             "the costs of data centres rose, so every dollar at the top is contested. Against it: the loss rose every year "
+             "from 2020 to 2025, and new devices may need more spending before they pay. <bookmark mark='c'/> The test is "
+             "Meta's annual report for 2027, which will set the two years side by side.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

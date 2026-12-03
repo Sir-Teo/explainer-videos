@@ -64,7 +64,7 @@ class Hook(VoiceoverScene):
         src = source(f"US Census Bureau via ALFRED (MRTSSM444USN as published on {U['vintage']}); The Home Depot, "
                      "Form 8-K of 17 November 2026", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the craft on one company and one quarter. The Home Depot reported its third "
+             "<bookmark mark='a'/> Watch the craft at work on one company and one quarter. The Home Depot reported its third "
              "quarter, August to October 2026, on the seventeenth of November. <bookmark mark='b'/> By the day before, the "
              "Census Bureau had published what all of America's building-material and garden stores sold in August. "
              "<bookmark mark='c'/> September's figure came out only after the company reported, <bookmark mark='d'/> and "
@@ -75,14 +75,14 @@ class Hook(VoiceoverScene):
         U = R["run"]
         miss = 100 * (U["nowcast"] / U["now_actual"] - 1)
         nmiss = 100 * (U["naive_now"] / U["now_actual"] - 1)
-        c = stat_cards([(bn(U["nowcast"], 1), f"this series' forecast, from August alone ({miss:+.1f}%)", BOTH),
+        c = stat_cards([(bn(U["nowcast"], 1), f"our forecast, from August alone ({miss:+.1f}%)", BOTH),
                         (bn(U["now_actual"], 1), "what The Home Depot reported", ACTUAL),
                         (bn(U["naive_now"], 1), f"last year, grown at last quarter's rate ({nmiss:+.1f}%)", NAIVE)],
                        y=0.4, size=36, span=12.4)
         tag = estimate_tag("the Works (works/analyst.py), on the data as published on 16 November 2026", size=12)
         beat(self,
-             f"<bookmark mark='a'/> From August, last year's pattern and the company's own filings, this series' model "
-             f"forecast sales of {U['nowcast']:.1f} billion dollars. <bookmark mark='b'/> The company reported "
+             "<bookmark mark='a'/> From August, last year's pattern and the company's own filings, our model, a few lines "
+             f"of code fed only what was public, forecast sales of {U['nowcast']:.1f} billion dollars. <bookmark mark='b'/> The company reported "
              f"{U['now_actual']:.1f} billion: a miss of {abs(miss):.1f} per cent. <bookmark mark='c'/> And the laziest "
              f"forecast there is, last year's quarter grown at last quarter's rate, said {U['naive_now']:.1f} billion, and "
              f"missed by only {abs(nmiss):.1f} per cent. One quarter proves nothing either way; chapter one scores "
@@ -90,16 +90,17 @@ class Hook(VoiceoverScene):
              base=[tag], steps=list(c))
 
     def units(self):
-        lines = [("the unit: one forecast, and its error", NEW),
-                 ("the dollar: who pays for the analysis", CASH),
+        lines = [("what is measured: a forecast, and how far it missed", NEW),
+                 ("who pays for the analysis, and what that does to it", CASH),
                  ("the analyst's tools: filings, data, people, a model", CORE),
                  ("and the law on what an analyst may know", DEAD)]
         lines_beat(self,
-                   "<bookmark mark='a'/> This part's unit is one forecast and its error. <bookmark mark='b'/> Its dollar is "
-                   "the money that pays for analysis, and what that money does to it. <bookmark mark='c'/> Its tools are the "
-                   "filings, public data, conversations and a model. <bookmark mark='d'/> And it has a boundary drawn by the "
-                   "law: what an analyst may know, and from whom.",
-                   lines, "this series' units for the part")
+                   "<bookmark mark='a'/> So this film measures one thing above all: a forecast, and how far it missed. "
+                   "<bookmark mark='b'/> It follows the money that pays for analysis, because who pays shapes what gets "
+                   "written. <bookmark mark='c'/> It opens the analyst's toolbox: the filings, public data, conversations and "
+                   "a model. <bookmark mark='d'/> And it walks the line the law draws around what an analyst may know, and "
+                   "from whom.",
+                   lines, "the film's yardsticks")
 
     def question(self):
         lines = VGroup(tx("who is paid to understand industries?", 20, NEW, bold=True),

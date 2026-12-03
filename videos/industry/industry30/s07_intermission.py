@@ -20,10 +20,11 @@ class Intermission(VoiceoverScene):
         last = max(T["tel"])
         src = source("BLS, CPI-U for telephone services and all items, via FRED", size=12)
         beat(self,
-             "An intermission, and three pictures. <bookmark mark='a'/> Since the end of 1997, prices in general have "
-             f"roughly doubled. <bookmark mark='b'/> The price of telephone service, by the government's index, stood at "
-             f"{T['tel'][last]:.0f} in late 2026, against 100 then. It is one of the few things Americans buy that costs less "
-             "in dollars than it did a generation ago.",
+             "An intermission: four pictures, and no questions. <bookmark mark='a'/> Since the end of 1997, prices in "
+             "general have roughly doubled. <bookmark mark='b'/> The price of telephone service, by the government's "
+             f"index, stood at {T['tel'][last]:.0f} in late 2026, against a hundred then. It is one of the few things "
+             "Americans buy that costs less in dollars than it did a generation ago, and the phone in question now does "
+             "rather more.",
              base=[hd, ch.frame, src], steps=[VGroup(ch.lines["all consumer prices"], ch.labels["all consumer prices"]),
                                               VGroup(ch.lines["telephone services"], ch.labels["telephone services"])])
 
@@ -39,9 +40,8 @@ class Intermission(VoiceoverScene):
         m2 = marker(ch.ax, last, J[last], f"2026: {J[last]:,.0f}k", CABLE, side=UP)
         src = source("BLS, all employees in telecommunications, via FRED", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In {int(pk)}, about {J[pk] / 1e3:.2f} million Americans worked in telecommunications. "
-             f"<bookmark mark='b'/> By 2026, {J[last]:,.0f} thousand: fewer than two in five of them, carrying vastly more "
-             "traffic over networks that need fewer hands.",
+             f"<bookmark mark='a'/> In {int(pk)}, nearly one and a half million Americans worked in telecommunications. <bookmark mark='b'/> By 2026, fewer than two "
+             "in five as many, carrying vastly more traffic over networks that need fewer hands.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["telecommunications jobs"], m1), m2])
 
     def copper(self):
@@ -51,10 +51,10 @@ class Intermission(VoiceoverScene):
         lab = tx("Lumen Technologies: revenue, $bn", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Lumen Technologies, Forms 10-K via SEC company facts", size=12)
         beat(self,
-             "And a fourth picture, of the old wires. <bookmark mark='a'/> Lumen, one of the old local telephone companies, "
-             f"took in {L[2015]:.1f} billion dollars in 2015 and {L[2019]:.1f} billion in 2019. <bookmark mark='b'/> By 2025, "
-             f"{L[2025]:.1f} billion, and a loss, and AT&T had agreed to buy its mass-market fibre business. In this series' "
-             "reading, copper telephone lines are the one part of this industry shrinking for good.",
+             "And a fourth picture, of the old wires. <bookmark mark='a'/> Lumen, one of the old local telephone "
+             f"companies, took in about {L[2019]:.0f} billion dollars in 2019. <bookmark mark='b'/> By 2025, about "
+             f"{L[2025]:.0f} billion, with a loss, and in February 2026 it sold its fibre lines to homes to AT&T. The copper "
+             "telephone line, the network the whole industry grew from, is the one part of it shrinking for good.",
              base=[lab, src], steps=[VGroup(*cols[:2]), VGroup(*cols[2:])])
 
     def stack(self):
@@ -66,8 +66,8 @@ class Intermission(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts; AT&T, Form 10-K for 2021; T-Mobile, Form 10-K for 2025 (the Sprint merger of 1 April 2020)", size=12)
         beat(self,
              "And the five biggest American carriers' revenue over ten years. <bookmark mark='a'/> Verizon, flat. AT&T, "
-             f"down from {Rv['AT&T'][2019]:.0f} billion in 2019 to {Rv['AT&T'][2025]:.0f}, after it separated its "
-             f"television business, DIRECTV, in 2021 and agreed to combine WarnerMedia with Discovery. Comcast and Charter, slowly rising. <bookmark mark='b'/> T-Mobile, nearly tripled, from "
-             f"{Rv['T-Mobile'][2015]:.0f} billion to {Rv['T-Mobile'][2025]:.0f}, largely by buying Sprint in 2020.",
+             "down by nearly a third since 2019, after it separated its television business, DIRECTV, in 2021 and agreed "
+             "to combine WarnerMedia with Discovery: a telephone company stepping back out of films and television. Comcast and Charter, slowly rising. <bookmark mark='b'/> T-Mobile, "
+             "nearly tripled, largely by buying Sprint in 2020.",
              base=[ch.frame, src], steps=[VGroup(*[VGroup(ch.lines[k], ch.labels[k]) for k in ("Verizon", "AT&T", "Comcast", "Charter")]),
                                          VGroup(ch.lines["T-Mobile"], ch.labels["T-Mobile"])])

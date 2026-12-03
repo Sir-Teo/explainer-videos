@@ -34,11 +34,13 @@ class Run(VoiceoverScene):
             fit(m, 7.2)
         tag = estimate_tag("the Works' firm (explainer/industry/works/partnership.py): this series' assumptions", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the Works' firm, in its steady state: about four hundred associates <bookmark mark='b'/> "
-             "and a hundred partners. <bookmark mark='c'/> It hires eighty-two new lawyers a year. Each year fifteen per cent of "
-             "the associates leave of their own accord. After eight years, the firm makes nineteen per cent of those still there "
-             "partners, and the rest leave: up or out. Partners retire at five per cent a year. Clients pay by the hour, more for "
-             "seniors, most for partners.",
+             "<bookmark mark='a'/> Here is the Works' firm. The Works is our workshop of model companies, built in code with "
+             "made-up people and realistic numbers, so that we can change one rule at a time and watch what happens. This one "
+             "is a law firm in its steady state: about four hundred associates <bookmark mark='b'/> and a hundred partners. "
+             "<bookmark mark='c'/> It hires eighty-two new lawyers a year. Each year fifteen per cent of the associates leave "
+             "of their own accord. After eight years, the firm makes nineteen per cent of those still there partners, and the "
+             "rest leave: up or out. Partners retire at five per cent a year. Clients pay by the hour, more for seniors, most "
+             "for partners.",
              base=[tag], steps=[VGroup(bottom, lb), VGroup(top, lt), rules])
 
     def funnel(self):
@@ -69,11 +71,11 @@ class Run(VoiceoverScene):
         fit(ppp)
         tag = estimate_tag("the Works' firm in its first year", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In a year the firm bills about {b['revenue'] / 1e6:.0f} million dollars. <bookmark mark='b'/> "
-             f"Associates' pay takes {b['salaries'] / 1e6:.0f} million. <bookmark mark='c'/> Offices, secretaries, technology and "
-             f"insurance take {b['overhead'] / 1e6:.0f} million. <bookmark mark='d'/> That leaves {b['profit'] / 1e6:.0f} million "
-             f"for the hundred partners: <bookmark mark='e'/> about {b['ppp'] / 1e6:.1f} million dollars each. Its clients want "
-             f"{100 * b['util']:.0f} per cent of the hours its lawyers could bill.",
+             f"<bookmark mark='a'/> In a year the firm bills about {b['revenue'] / 1e6:.0f} million dollars. "
+             "<bookmark mark='b'/> Associates' pay takes about a quarter of it. <bookmark mark='c'/> Offices, secretaries, "
+             f"technology and insurance take about a third. <bookmark mark='d'/> That leaves {b['profit'] / 1e6:.0f} million "
+             f"for the hundred partners: <bookmark mark='e'/> about {b['ppp'] / 1e6:.1f} million dollars each. And there is "
+             f"slack: clients want only {100 * b['util']:.0f} per cent of the hours its lawyers could bill.",
              base=[rows.axis, tag], steps=list(rows) + [ppp])
 
     def policies(self):
@@ -85,14 +87,19 @@ class Run(VoiceoverScene):
                   colors=[WHITE, PARTNER, ASSOC, CLIENT, PROFIT])
         tag = estimate_tag("the Works' firm, five years on; clients' demand grows 2% a year", size=12)
         beat(self,
-             "<bookmark mark='a'/> Now choose. Run the firm for five years under five policies, with clients' demand growing two "
-             "per cent a year. <bookmark mark='b'/> As before, the work grows into the firm's spare hours and profit per partner "
-             f"rises to {km(P['as before'][-1]['ppp'])}. <bookmark mark='c'/> Promote sixty per cent instead of nineteen, and "
-             f"there are {P['promote 60%'][-1]['partners']:.0f} partners sharing the profit: {km(P['promote 60%'][-1]['ppp'])} each. "
-             f"<bookmark mark='d'/> Promote only ten per cent and each partner gets {km(P['promote 10%'][-1]['ppp'])}. "
-             f"<bookmark mark='e'/> Hire sixty a year and the firm runs out of hands. <bookmark mark='f'/> Hire a hundred and "
-             f"twenty and clients use only {100 * P['hire 120 a year'][-1]['util']:.0f} per cent of their hours: profit per "
-             f"partner falls to {km(P['hire 120 a year'][-1]['ppp'])}.",
+             "<bookmark mark='a'/> Now the firm is yours. Clients' demand will grow two per cent a year, and for five years "
+             "you set the policy. You can carry on as before. You can promote sixty per cent of each class instead of "
+             "nineteen, to keep your best people. You can promote only ten per cent. Or you can change the intake: hire sixty "
+             "a year instead of eighty-two, to save on salaries, or a hundred and twenty, to be ready for growth. Which "
+             "policy leaves each partner richest after five years? Pause here, and pick one. <bookmark mark='b'/> Carry on as "
+             "before, and the work grows into the firm's spare hours: profit per partner rises to "
+             f"{km(P['as before'][-1]['ppp'])}. <bookmark mark='c'/> Promote sixty per cent, and there are "
+             f"{P['promote 60%'][-1]['partners']:.0f} partners sharing the profit: {km(P['promote 60%'][-1]['ppp'])} each. "
+             f"<bookmark mark='d'/> Promote only ten per cent and each partner gets {km(P['promote 10%'][-1]['ppp'])}, the "
+             "most of all, for now. <bookmark mark='e'/> Hire sixty a year and the firm runs out of hands, and profit per "
+             "partner ends below carrying on. <bookmark mark='f'/> Hire a hundred and twenty and clients use only "
+             f"{100 * P['hire 120 a year'][-1]['util']:.0f} per cent of their hours: profit per partner falls to "
+             f"{km(P['hire 120 a year'][-1]['ppp'])}.",
              base=[t[0], tag], steps=[VGroup()] + list(t[1:]))
 
     def paths(self):

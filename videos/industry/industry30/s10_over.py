@@ -26,9 +26,10 @@ class Over(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         beat(self,
              "Back to the opening picture, as bars. <bookmark mark='a'/> In 2015 the three carriers took in about three "
-             f"times as much as Alphabet, Meta and Netflix together: {a[2015]:.0f} billion against {b[2015]:.0f}. "
-             f"<bookmark mark='b'/> In 2025, {a[2025]:.0f} against {b[2025]:.0f}. The services that need the network now "
-             "earn almost twice what the networks do.",
+             "times as much as Alphabet, Meta and Netflix together. <bookmark mark='b'/> By 2025 the order had flipped: "
+             "the services that need the network now take in almost twice what the networks do. In ten years the "
+             "carriers added a few tens of billions of dollars of revenue; the three services added more than half a "
+             "trillion.",
              base=[key, src], steps=[VGroup(*cols[:2]), VGroup(*cols[2:])])
 
     def six(self):
@@ -39,10 +40,12 @@ class Over(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts", size=12)
         beat(self,
              "Company by company. <bookmark mark='a'/> Alphabet alone took in "
-             f"{Rv['Alphabet']:.0f} billion dollars in 2025, nearly three times Verizon's {Rv['Verizon']:.0f}. Meta, "
-             f"{Rv['Meta']:.0f}. <bookmark mark='b'/> The carriers, between {Rv['T-Mobile']:.0f} and {Rv['Verizon']:.0f} "
-             "billion each. Their money comes from what people do over the networks, not from carrying it, and it scales "
-             "across every network in the world at once.",
+             f"{Rv['Alphabet']:.0f} billion dollars in 2025, nearly three times Verizon's revenue, and Meta half again "
+             "as much as Verizon. <bookmark mark='b'/> The carriers took in between about ninety and a hundred and forty "
+             "billion each. The services' money comes from what people do over the networks, advertising beside a "
+             "search or a feed, a subscription to a film library, not from carrying it, and it scales across every "
+             "network in the world at once. A carrier sells to the people inside its own country's borders; Alphabet "
+             "sells to the people on all of them.",
              base=[rows.axis, lab, src], steps=[VGroup(*[r for r, (k, *_ ) in zip(rows, items) if k in ("Alphabet", "Meta", "Netflix")]),
                                                 VGroup(*[r for r, (k, *_ ) in zip(rows, items) if k not in ("Alphabet", "Meta", "Netflix")])])
 
@@ -58,9 +61,10 @@ class Over(VoiceoverScene):
         beat(self,
              "Here is the asymmetry in one comparison. <bookmark mark='a'/> Verizon spent about "
              f"{100 * v[0] / v[1]:.0f} cents of every dollar it took in on its network. <bookmark mark='b'/> Netflix, whose "
-             f"films travel over those networks, spent about {100 * nc / nr:.1f} cents of each of its "
-             f"{nr:.0f} billion dollars on property and equipment. It rents servers and relies on everyone else's pipes; "
-             "the pipe owners carry the films and must keep building to do so.",
+             f"films travel over those networks, spent about {100 * nc / nr:.1f} cents of each dollar on property and "
+             "equipment. Its big spending goes on the films and series themselves, not on equipment, and the "
+             "pipes it relies on belong to everyone else. The pipe owners carry the films, and must keep "
+             "building to do so.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1]])
 
     def equipment(self):
@@ -73,11 +77,13 @@ class Over(VoiceoverScene):
         lab = tx("revenue of the two Western radio-network makers that file with the SEC, each in its own currency", 16, GREY_A).to_edge(UP, buff=0.8)
         src = source("Ericsson and Nokia, Forms 20-F via SEC company facts", size=12)
         beat(self,
-             "The makers of the radio equipment have not done much better. <bookmark mark='a'/> Ericsson's revenue was "
-             f"about {E['ERIC'][2015]:.0f} billion Swedish kronor in 2015 <bookmark mark='b'/> and {E['ERIC'][2025]:.0f} "
-             f"billion in 2025. <bookmark mark='c'/> Nokia's, {E['NOK'][2019]:.1f} billion euros in 2019 "
-             f"<bookmark mark='d'/> and {E['NOK'][2025]:.1f} in 2025. In this series' reading, carriers buy a new "
-             "generation of radios about once a decade, and as little as they can in between.",
+             "The makers of the radio equipment, the antennas and the boxes at the foot of each tower, have not done "
+             "much better. <bookmark mark='a'/> Ericsson, the Swedish maker, took in about "
+             f"{E['ERIC'][2015]:.0f} billion kronor in 2015, <bookmark mark='b'/> and less in 2025, without allowing for "
+             "inflation. <bookmark mark='c'/> Nokia, the Finnish one, took in about twenty-three billion euros in 2019 "
+             "<bookmark mark='d'/> and about twenty in 2025. Their customers are the carriers, and the carriers buy a "
+             "new generation of radios about once a decade, and as little as they can in between. When the carriers' "
+             "money is tight, so is theirs.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2], rows[3]])
 
     def space(self):
@@ -89,15 +95,16 @@ class Over(VoiceoverScene):
         src = source("AST SpaceMobile, Form 10-K for 2025; AST SpaceMobile and Iridium via SEC company facts; EchoStar, Form 10-K for 2025", size=12)
         beat(self,
              "And a new kind of network is being built over everyone's heads. <bookmark mark='a'/> AST SpaceMobile, which "
-             f"is putting up satellites to connect, in its own words, 'standard, unmodified, off-the-shelf mobile phones', took in {1e3 * ar:.0f} million dollars in "
-             f"2025 <bookmark mark='b'/> and spent {ac:.2f} billion building. <bookmark mark='c'/> Iridium, the oldest "
-             f"satellite-phone network, took in {N['irdm']:.2f} billion. <bookmark mark='d'/> And SpaceX agreed to pay about "
-             "twenty billion dollars for spectrum on the ground. Whether space becomes a fourth network, or a fifth, is "
-             "the open question of the decade.",
+             "is putting up satellites to connect, in its own words, 'standard, unmodified, off-the-shelf mobile "
+             f"phones', took in {1e3 * ar:.0f} million dollars in 2025 <bookmark mark='b'/> and spent more than a "
+             "billion building: the pay-first order again, at its most extreme. <bookmark mark='c'/> Iridium, which "
+             "runs a satellite-phone network, took in under a billion. <bookmark mark='d'/> And "
+             "SpaceX agreed to pay about twenty billion dollars for EchoStar's airwaves. Whether space becomes a fourth network, or only a backup for the three on the ground, is "
+             "one of the open questions of the decade.",
              base=[src], steps=[c[0], c[1], c[2], c[3]])
 
     def reading(self):
-        g = VGroup(tx("Why the pipe captures so little, in this series' reading", 21, WHITE, bold=True),
+        g = VGroup(tx("Why the pipe captures so little: our reading", 21, WHITE, bold=True),
                    tx("the network is costly and must be rebuilt every generation", 18, BAD),
                    tx("three networks offer nearly the same thing, so they compete on price", 18, WIRELESS),
                    tx("the services that use the network sell to the whole world over everyone's pipes", 18, OVER),
@@ -106,9 +113,10 @@ class Over(VoiceoverScene):
         for r_ in g:
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading of the chapters so far", size=12)
         beat(self,
-             "Why? In this series' reading, <bookmark mark='a'/> a network is costly and must be rebuilt every generation. "
+             "Why, then? Put the chapters together. <bookmark mark='a'/> A network is costly and must be rebuilt every "
+             "generation. "
              "<bookmark mark='b'/> Three networks sell nearly the same thing, so they compete on price. "
              "<bookmark mark='c'/> The services that use the network sell to the whole world over every carrier's pipes "
              "at once, so no carrier can charge them for being essential. <bookmark mark='d'/> And the scarce inputs, the "

@@ -80,13 +80,14 @@ class Stores(VoiceoverScene):
              base=[src], steps=[q, note])
 
     def lesson(self):
-        lines = [("the 30% survived every challenge to its level", STORE),
+        lines = [("in Epic's case, the 30% itself survived", STORE),
                  ("the fight moved to whether players may be told about another way to pay", LOSS),
-                 ("in this series' reading, the door is the business", STOCK)]
+                 ("the door is the business", STOCK)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading: <bookmark mark='a'/> the thirty per cent itself has survived every challenge to its "
-             "level. <bookmark mark='b'/> The fight has moved to whether players may be told about another way to pay. "
+             "What the courts settled, and what they did not. <bookmark mark='a'/> In Epic's case, the thirty per cent itself "
+             "survived: the court did not set what Apple may charge inside the app. <bookmark mark='b'/> The fight moved to "
+             "whether players may be told about another way to pay. "
              "<bookmark mark='c'/> And the lesson, as with Google's search in Part 38, is that the door is the business.",
              base=[head("The stores and the courts"), tag], steps=list(g))

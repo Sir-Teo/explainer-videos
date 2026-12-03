@@ -27,10 +27,10 @@ class Demand(VoiceoverScene):
                         height=4.2, center=(-0.8, -0.4))
         src = source("US Census Bureau, population estimates: components of change (Vintages 2020 and 2024)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Every industry in this series had to ask how many customers there will be. Here the "
+             "<bookmark mark='a'/> Every industry before this one had to ask how many customers there will be. Here the "
              "Census Bureau answers each year, from death certificates, in its estimates of the population. "
-             f"<bookmark mark='b'/> In the year to June 2011, {Dd['est'][2011] / 1e6:.2f} million Americans died. By 2019 it "
-             f"was {Dd['est'][2019] / 1e6:.2f} million: about {Dd['trend']:.1f} per cent more each year, steady as a clock, "
+             "<bookmark mark='b'/> In the year to June 2011, about two and a half million Americans died. By 2019 it was "
+             f"{Dd['est'][2019] / 1e6:.2f} million: almost two per cent more each year, steady as a clock, "
              "because the population is both larger and older.",
              base=[ch.frame, src], steps=[VGroup(), VGroup(ch.lines["deaths a year"], ch.labels["deaths a year"])])
 
@@ -44,10 +44,10 @@ class Demand(VoiceoverScene):
         mk2 = marker(ch.ax, 2024, Dd["est"][2024] / 1e6, f"{Dd['est'][2024] / 1e6:.2f}m", OLD, side=DOWN)
         src = source("US Census Bureau, population estimates (Vintages 2020 and 2024)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Then the pandemic. <bookmark mark='b'/> In the year to June 2021, "
-             f"{Dd['est'][2021] / 1e6:.2f} million died, {Dd['jump']:.0f} per cent more than two years before; in the year to "
-             f"June 2022, {Dd['est'][2022] / 1e6:.2f} million. <bookmark mark='c'/> Since then the count has fallen back, to "
-             f"{Dd['est'][2024] / 1e6:.2f} million in the year to June 2024, still well above the old path. For a funeral "
+             "<bookmark mark='a'/> Then the pandemic. <bookmark mark='b'/> In the year to June 2021, nearly three and a "
+             "half million died, a fifth more than two years before, and as many again the next year. "
+             "<bookmark mark='c'/> Since then the count has fallen back, to about "
+             f"{Dd['est'][2024] / 1e6:.1f} million in the year to June 2024, still well above the old path. For a funeral "
              "home, that meant two years of far more work than usual.",
              base=[ch.frame, src], steps=[VGroup(), VGroup(ch.lines["deaths a year"], mk), mk2])
 
@@ -64,7 +64,7 @@ class Demand(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> And ahead? The Bureau's projections of 2023 have deaths rising again: "
              f"<bookmark mark='b'/> {Dd['y2030'] / 1e6:.1f} million a year by 2030, <bookmark mark='c'/> "
-             f"{Dd['y2040'] / 1e6:.1f} million by 2040, about {Dd['growth']:.1f} per cent a year from 2024, and close to "
+             f"{Dd['y2040'] / 1e6:.1f} million by 2040, a little over one per cent a year from 2024, and close to "
              "four million by 2050. The reason is age: the large generations born after the Second World War are reaching "
              "the ages at which most people die.",
              base=[ch.frame, src, ch.lines["estimates"], ch.labels["estimates"]],
@@ -82,10 +82,10 @@ class Demand(VoiceoverScene):
         up40 = 100 * (p23[2040] / p17[2040] - 1)
         beat(self,
              "<bookmark mark='a'/> Projections are revised, and the revisions are worth reading. The Bureau's 2017 "
-             f"projection had {p17[2030] / 1e6:.2f} million deaths in 2030 and {p17[2040] / 1e6:.2f} million in 2040. "
-             f"<bookmark mark='b'/> The 2023 projection raised both, to {p23[2030] / 1e6:.2f} and "
-             f"{p23[2040] / 1e6:.2f} million: about {up40:.0f} per cent more deaths in 2040 than it had expected six "
-             "years before. Both agree on the shape, a steady climb as the population ages, and differ on the level. A "
+             f"projection had about {p17[2030] / 1e6:.1f} million deaths in 2030 and {p17[2040] / 1e6:.1f} million in "
+             "2040. <bookmark mark='b'/> The 2023 projection raised both, by some eighty thousand deaths a year: about "
+             f"{up40:.0f} per cent more deaths in 2040 than it had expected six years before. Both agree on the shape, a "
+             "steady climb as the population ages, and differ on the level. A "
              "report should show the range, not pick the forecast it likes.",
              base=[hd, src, rows.axis], steps=[VGroup(*rows[0::2]), VGroup(*rows[1::2])])
 
@@ -101,7 +101,7 @@ class Demand(VoiceoverScene):
                    "<bookmark mark='d'/> What can go wrong is a pandemic, a large change in how long people live, or a "
                    "change in the population itself, through migration. Chapter ten checks how well the Bureau's last "
                    "projection but one did.",
-                   lines, "this series' reading")
+                   lines, "our reading")
 
     def lesson_(self):
         Dd = R["deaths"]

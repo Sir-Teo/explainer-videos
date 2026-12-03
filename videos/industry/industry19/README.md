@@ -4,7 +4,8 @@ Part 19 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the fifth of Act III, *Making*. It asks: how do the companies that make the machines earn
 more from them after the sale than at it? It answers with the annual reports of Otis, Caterpillar, Deere, United Rentals,
 Honeywell and 3M, Caterpillar's and Honeywell's reports for the third quarter of 2026 and GE Aerospace's for 2025; the SEC
-company facts of twenty-three machinery, building-equipment, automation and rental companies; the Census Bureau's
+company facts of twenty-three machinery, building-equipment, automation and rental companies; the annual reports of
+Komatsu, Kubota, Sany Heavy Industry and Kone; the Census Bureau's
 machinery orders and shipments, the BEA's equipment investment, the Federal Reserve's machinery output and the BLS's jobs
 and farm-machinery prices (via FRED); the International Federation of Robotics' press releases of 2022, 2024 and 2026 and
 its installations by country (via the AI Index and Our World in Data); UN Comtrade's exports of excavators and robots; and
@@ -30,7 +31,7 @@ $78bn in September 2026; and on the 5 million industrial robots now at work. Fro
   fall 44% in a crash year while its service revenue falls 2%, ending with service 62% of revenue and 89% of profit;
 - dealers, lenders and the rental yard: Caterpillar's 150 dealers serving 190 countries, Deere's 2,050 dealer locations in
   the US and Canada; financing 13.8% of Deere's revenue and 5.3% of Caterpillar's; United Rentals' 1.1 million machines
-  costing $22.5bn new, 1,768 locations, about 15% of North American rental, and margins of 10% to 20% since 2015;
+  costing $22.5bn new, 1,768 locations, about 15% of North American rental, and margins of roughly 10% to 20% since 2015;
 - reading the cycle: machinery book-to-bill, 0.90 in 2009; Caterpillar's operating profit from $13.07bn to $11.15bn in
   2025 (volume +$1.22bn, price -$0.82bn, costs, mostly tariffs, -$2.15bn); the Supreme Court's ruling of 20 February 2026
   on the IEEPA tariffs, which had cost Caterpillar about $1.0bn, and $2.2bn of tariff costs still expected in 2026;
@@ -43,9 +44,12 @@ $78bn in September 2026; and on the 5 million industrial robots now at work. Fro
   against Japan's 151,321, at about $34,000 each against $51,000;
 - the conglomerates come apart: GE HealthCare (January 2023) and GE Vernova (April 2024); Solventum from 3M (April 2024);
   Solstice (October 2025) and Honeywell Aerospace (June 2026) from Honeywell; GE Vernova's $38.1bn of revenue;
-- the landscape, November 2026: twenty companies by revenue and median margin, and the map of the business;
+- the landscape, November 2026: twenty-two companies by revenue and median margin, four of them from beyond America and
+  measured from their own annual reports (Komatsu 9.2%, Kubota 7.6%, Sany 6.9%, Kone 8.7%), with Sany's 63% of revenue
+  from abroad, Kubota's control of India's Escorts and Kone's two thirds of sales from service and modernization; and the
+  map of the business;
 - *Called it?*: the IFR's forecasts (570,000 for 2022 against 552,946; 541,000 for 2024 against about 542,000; mid to upper
-  single-digit growth to 2025, about 660,000 to 740,000, against a little over 600,000) and this series' call that 2026's
+  single-digit growth to 2025, about 660,000 to 740,000, against a little over 600,000) and our own call that 2026's
   installations will come in below the IFR's 655,000 (55%);
 - after the sale: the five answers.
 
@@ -78,8 +82,8 @@ installations (`owid_robots.csv`) and UN Comtrade's exports (`comtrade_mach.csv`
 | 7 | Automation: the robots | Installations by country; robot density |
 | 8 | China's makers | Excavator exports by value and by count |
 | 9 | The conglomerates come apart | GE, 3M and Honeywell; why |
-| 10 | The landscape, November 2026 | Revenue against margin; the map of the business |
-| 11 | Called it? | The IFR's forecasts; this series' call |
+| 10 | The landscape, November 2026 | Revenue against margin, America, Japan, China and Europe; the map of the business |
+| 11 | Called it? | The IFR's forecasts; our call |
 | — | After the sale | The five answers; Part 20, pharmaceuticals |
 
 ## What is computed, and from what
@@ -91,7 +95,13 @@ maker's new-machine demand follows a trend of 2% a year, an eight-year sine wave
 machine sells for 1, at a 5% margin, works 15 years and earns 12% of its price a year in parts and service at a 25%
 margin; the shares are over years 15 to 39, after the installed base has filled. Margins are profit attributable to the
 parent over revenue from the companies' filings, by fiscal year; the landscape uses the median of 2021-2025, which a
-single year's one-off gain or loss (Emerson's 87% margin in 2023, 3M's loss in 2023) cannot move. Machinery
+single year's one-off gain or loss (Emerson's 87% margin in 2023, 3M's loss in 2023) cannot move. Four companies come
+from their own reports and are converted at 2025's average exchange rates (Federal Reserve H.10 via FRED: 149.57 yen,
+7.19 yuan, $1.131 a euro): Komatsu (net income attributable over net sales, fiscal years to March 2022-2026, from its
+results presentations), Kubota (profit to owners over revenue, 2021-2025, Kubota Report 2026), Sany (profit to owners
+over revenue, 2022-2025, the four IFRS years in its first Hong Kong annual report) and Kone (net income over sales,
+2021-2025, Annual Review 2025). No Indian maker's own accounts are read in this edition; India appears through
+Escorts Kubota, a subsidiary inside Kubota's figures, and on the map. Machinery
 orders and shipments are sums of the Census Bureau's seasonally adjusted monthly values; equipment investment and GDP are
 annual averages of quarterly rates; the CPI averages eleven months in 2025 (the BLS published no October 2025 CPI). Robot
 installations are the IFR's, via the AI Index Report 2026 and Our World in Data to 2024 and its press release for 2025
@@ -160,7 +170,7 @@ means 2025 was about 655,000 / 1.09 = 601,000, consistent with the IFR's 'more t
 - `python -m videos.industry.labs 19`: Otis's segments; the tender and its attach threshold; Caterpillar's segments and
   Deere's lines; equipment investment, orders and shipments; the installed base through a cycle; dealers, lenders and
   United Rentals; book-to-bill and the profit bridge; output and jobs; robots and density; excavator exports; the
-  separations; and the forecasts, with this series' call.
+  separations; and the forecasts, with our own call.
 - The interactive (course site): the tender. Set the bids, the value of servicing and the attach rate, and see the four
   outcomes, the equilibrium and the attach rate above which the makers fight for the sale.
 
@@ -179,3 +189,6 @@ Every figure is in the Register (`explainer/industry/data/rows_p19.py`) or the F
 - International Federation of Robotics: press releases of 13 October 2022, 24 September 2024, 24 September 2026 and 12
   November 2026; installations by country via the AI Index Report 2026 and Our World in Data.
 - UN Comtrade: exports of HS 842952 and 847950 by China, Japan, Germany, South Korea and the United States.
+- Annual reports: Komatsu, Business Results for FY2022, FY2023 and FY2025 (presentations); Kubota, Kubota Report 2026;
+  Sany Heavy Industry, 2025 Annual Report (HKEX); KONE, Annual Review 2025.
+- FRED: the Federal Reserve's H.10 annual exchange rates for 2025 (yen, yuan and euro).

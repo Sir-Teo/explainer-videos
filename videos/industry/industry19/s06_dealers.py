@@ -47,12 +47,13 @@ class Dealers(VoiceoverScene):
         src = source("Deere & Company, Form 10-K fiscal 2025; Caterpillar Inc., Form 10-K 2025", size=12)
         beat(self,
              "Machines are expensive, and many buyers borrow to pay for them. So both companies run their own banks. "
-             f"<bookmark mark='a'/> Deere's financing brought in {D['de_fin']:.1f} billion dollars in 2025, "
-             f"{100 * D['de_fin'] / D['de_rev']:.0f} per cent of its revenue; <bookmark mark='b'/> Caterpillar's "
-             f"{D['cat_fp']:.1f} billion, lending both to the owners and to the dealers. Caterpillar's report notes that its "
-             "loans to dealers have not historically seen large swings in losses, thanks to its close working "
-             "relationships with them: the dealer network and the bank support each other. <bookmark mark='c'/> The dealers' own stocks matter too: when they "
-             "build inventory the maker's sales run ahead of what owners buy, and when they cut it, behind.",
+             f"<bookmark mark='a'/> Deere's financing brought in {100 * D['de_fin'] / D['de_rev']:.0f} cents of every "
+             "dollar of its revenue in 2025; <bookmark mark='b'/> Caterpillar's, a smaller share, came from lending both "
+             "to the owners and to the dealers. Caterpillar's report notes that its loans to dealers have not "
+             "historically seen large swings in losses, thanks to its close working relationships with them: the dealer "
+             "network and the bank support each other. <bookmark mark='c'/> The dealers' own stocks matter too: when "
+             "they build inventory the maker's sales run ahead of what owners buy, and when they cut it, behind. A maker "
+             "can report a strong quarter simply because its dealers were filling their yards.",
              base=[rows.axis, coin, head("The makers' banks"), src], steps=[rows[0], rows[1], note])
 
     def rental(self):
@@ -72,7 +73,7 @@ class Dealers(VoiceoverScene):
              "And many machines are never bought by the people who use them. <bookmark mark='a'/> United Rentals, which "
              f"calls itself the world's largest equipment rental company, owns about {U['units'] / 1e6:.1f} million "
              f"machines and tools that cost {U['oec']:.0f} billion dollars new, and rents them from {U['loc']:,} "
-             f"locations. <bookmark mark='b'/> It has kept between ten and twenty cents of each dollar of revenue as "
+             f"locations. <bookmark mark='b'/> It has kept roughly ten to twenty cents of each dollar of revenue as "
              "profit every year since 2015. A builder who needs a lift for six weeks rents one; the rental company buys machines by the "
              f"thousand, keeps them busy, and sells the old ones on, so its fleet is only about {U['age'] / 12:.0f} years "
              "old on average. Every machine it buys still needs parts and service, and the rental company, not the "

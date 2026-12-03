@@ -28,9 +28,10 @@ class Customers(VoiceoverScene):
         tag = estimate_tag("the Works: the target's customer ledger", size=12)
         beat(self,
              "<bookmark mark='a'/> First, who pays. The customer list has more than ten thousand offices, which sounds "
-             f"diversified. But ranked by revenue, one customer, a dental service organization, paid {share[2021.0]:.0f} "
-             f"per cent in 2021 and {share[2025.0]:.0f} per cent in 2025. <bookmark mark='b'/> Its contract comes up for "
-             "renewal in 2026. Every buyer of a company asks for the revenue by customer; this is why.",
+             "diversified. But rank the revenue by customer. One customer, a dental service organization, a company that "
+             "owns a chain of offices, paid about one dollar in twelve in 2021 and more than one in five in 2025. "
+             "<bookmark mark='b'/> Its contract comes up for renewal in 2026. Every buyer of a company asks for the "
+             "revenue by customer; this is why.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["the largest customer's share of revenue"], mk), VGroup(end, el)])
 
     def cohort_curves(self):
@@ -44,9 +45,9 @@ class Customers(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Second, who stays. Group the offices by the year they signed, their cohort, and follow "
              f"each group. Of the offices won in 2021, {100 * r[0]:.0f} per cent were still customers a year later. "
-             f"<bookmark mark='b'/> Of those won in 2022, {100 * r[1]:.0f}; in 2023, {100 * r[2]:.0f}; and in 2024, only "
-             f"{100 * r[3]:.0f}. Each new cohort leaves faster than the last. A deck that shows one churn figure for "
-             "everybody cannot show this.",
+             "<bookmark mark='b'/> Of those won in 2022, a few fewer; in 2023, fewer again; and of 2024's, only about four "
+             "in five. Each new cohort leaves faster than the last. A deck that shows one churn figure for everybody "
+             "cannot show this.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["2021"], ch.labels["2021"]),
                                           VGroup(*[VGroup(ch.lines[k], ch.labels[k]) for k in ("2022", "2023", "2024")])])
 
@@ -58,11 +59,10 @@ class Customers(VoiceoverScene):
         hd = tx("Share of an office cohort lost in its first year", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works (2025's cohort: expected)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Put as first-year churn: {100 * (1 - t.first_retain[0]):.0f} per cent of 2021's new "
-             "offices left within a year; of 2025's, "
-             f"about {100 * (1 - t.first_retain[-1]):.0f} per cent are expected to. <bookmark mark='b'/> The deck's "
-             f"{d['churn']:.0f} per cent is true for all offices together, because the loyal old ones are most of them. "
-             "But the future is made of new cohorts.",
+             "<bookmark mark='a'/> Put it the other way round, as churn, the share that leaves. About one in twelve of "
+             "2021's new offices left within their first year; of 2025's, more than one in five are expected to. "
+             f"<bookmark mark='b'/> The deck's single figure, {d['churn']:.0f} per cent, is true for all offices together, "
+             "because the loyal old ones are most of them. But the future is made of new cohorts.",
              base=[hd, tag, rows.axis], steps=[VGroup(*rows[:-1]), rows[-1]])
 
     def calls(self):
@@ -90,6 +90,6 @@ class Customers(VoiceoverScene):
                 ("follow cohorts: each new one leaves faster", CASH),
                 ("a pooled churn rate hides both", SELLER),
                 ("call the customers who left; they say why", CHECK)],
-               "So: <bookmark mark='a'/> rank the revenue by customer, and here one pays a fifth. <bookmark mark='b'/> "
+               "Four habits, then. <bookmark mark='a'/> Rank the revenue by customer, and here one pays a fifth. <bookmark mark='b'/> "
                "Follow the cohorts, and each new one leaves faster. <bookmark mark='c'/> A single churn rate for everybody "
                "hides both. <bookmark mark='d'/> And call the customers who left: they are the ones who will say why.")

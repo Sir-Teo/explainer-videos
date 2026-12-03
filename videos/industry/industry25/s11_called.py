@@ -24,12 +24,12 @@ class Called(VoiceoverScene):
         l27 = tx(f"October 2026: {C['g27_homes'][0]:,.0f}-{C['g27_homes'][1]:,.0f} homes in fiscal 2027", 15, PRICE).next_to(b27, DOWN, buff=0.15)
         src = source("D.R. Horton, Inc., Forms 8-K of 28 October 2025 and 29 October 2026", size=12)
         beat(self,
-             f"D.R. Horton first. <bookmark mark='a'/> In October 2025 it expected to close {C['g26_homes'][0]:,.0f} to "
-             f"{C['g26_homes'][1]:,.0f} homes in fiscal 2026, and revenue of {C['g26_rev'][0]} to {C['g26_rev'][1]} billion "
-             f"dollars. <bookmark mark='b'/> It closed {C['a26'][1]:,.0f}, below the range, for {C['a26'][0]} billion, also "
-             f"below. <bookmark mark='c'/> For fiscal 2027 it expects {C['g27_homes'][0]:,.0f} to {C['g27_homes'][1]:,.0f} "
-             f"homes and {C['g27_rev'][0]:.0f} to {C['g27_rev'][1]:.0f} billion dollars: a lower range, set with mortgage "
-             "rates rising.",
+             "D.R. Horton first. Every October it tells investors how many homes it expects to close in the coming year, "
+             "as a range. <bookmark mark='a'/> In October 2025 it expected to close "
+             f"{C['g26_homes'][0]:,.0f} to {C['g26_homes'][1]:,.0f} homes in fiscal 2026. <bookmark mark='b'/> It closed "
+             f"{C['a26'][1]:,.0f}, below the bottom of the range, and its revenue fell short too. <bookmark mark='c'/> For "
+             "fiscal 2027 it expects fewer again, a range a few thousand homes lower, set with mortgage rates rising. A "
+             "builder's forecast is a forecast of its buyers' loans.",
              base=[pa, src], steps=[[b26, l26], a26, [b27, l27]])
 
     def fannie(self):
@@ -47,7 +47,7 @@ class Called(VoiceoverScene):
         src = source("Fannie Mae, Form 10-K for 2025; Freddie Mac rates via FRED", size=12)
         beat(self,
              "Then Fannie Mae. <bookmark mark='a'/> In February 2026 it forecast that Americans would take out "
-             f"{b:.2f} trillion dollars of new home loans in 2026, a quarter more than in 2025, mostly because more "
+             f"about {b:.1f} trillion dollars of new home loans in 2026, a quarter more than in 2025, mostly because more "
              "owners would refinance at lower rates. <bookmark mark='b'/> Mortgage rates did fall a little in early 2026, "
              "then rose through the summer and passed seven per cent in October. Fannie Mae's own count for 2026 will "
              "come with its next annual report.",
@@ -95,11 +95,13 @@ class Called(VoiceoverScene):
         rule = tx("scored on D.R. Horton's fiscal 2027 results, due October 2027", 14, GREY_B).to_edge(DOWN, buff=0.4)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say D.R. Horton will close fewer than {C['call']:,.0f} homes in fiscal "
-             f"2027, the middle of its own range, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it "
-             f"fell short of last year's range, its orders in the last quarter fell seven per cent, and mortgage rates "
-             "have risen above seven. Against: it has already cut its range, and it closed "
-             f"{C['a26'][1]:,.0f} homes in a year it called challenging. <bookmark mark='c'/> Its results next October will "
-             "settle it, and the call stays in the log either way.",
+             "Our own forecast, then, where it can be checked. <bookmark mark='a'/> D.R. Horton will close fewer than "
+             f"{C['call']:,.0f} homes in fiscal 2027, the middle of its own range. We put the chance at "
+             f"{100 * C['prob']:.0f} per cent: more likely than not, but far from sure. <bookmark mark='b'/> Why below the "
+             "middle? It fell short of last year's range, its orders in the last quarter fell seven per cent, and "
+             "mortgage rates have risen above seven. Why only a little more likely than not? It has already cut its "
+             "range once, and it closed more than eighty-four thousand homes in a year it called challenging. "
+             "<bookmark mark='c'/> The company's results next October will show who was right, and the call stays in "
+             "the log either way.",
              base=[tag, axis, labs, fl], steps=[[claim, b25, g26, g26l, b26, g27, g27l, line, ll], [why, house], rule])
 

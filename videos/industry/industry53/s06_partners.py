@@ -24,10 +24,10 @@ class Partners(VoiceoverScene):
                                                                                                           buff=0.3).move_to([0, -1.4, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> A professional firm's assets go home every evening. <bookmark mark='b'/> Its clients trust a "
-             "person, and follow that person if they move. <bookmark mark='c'/> Its know-how is in people's heads. "
-             "<bookmark mark='d'/> So, in this series' reading, it makes sense for the people who could walk out to own the firm: "
-             "a partnership ties the best of them to it with a share of the profit and a vote.",
+             "<bookmark mark='a'/> A professional firm's assets go home every evening. <bookmark mark='b'/> Its clients trust "
+             "a person, and follow that person if they move. <bookmark mark='c'/> Its know-how is in people's heads. "
+             "<bookmark mark='d'/> So it makes sense for the people who could walk out to own the firm: a partnership ties "
+             "the best of them to it with a share of the profit and a vote.",
              base=[tag], steps=[VGroup(cases, door), lines[0], lines[1], lines[2]])
 
     def votes(self):
@@ -90,11 +90,11 @@ class Partners(VoiceoverScene):
         note = tx("no Big Four network, and no large law firm, is listed in the United States", 17, GREY_A).to_edge(DOWN, buff=1.0)
         src = source("SEC company facts (Forms 10-K); the last line is this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> Some professional firms do sell shares. Accenture is the largest, then engineers like Jacobs "
-             "and AECOM, government consultants like Booz Allen, and advisers like Gartner and FTI. <bookmark mark='b'/> But no "
-             "Big Four network and no large law firm is listed in America. Auditors must be independent of the companies they "
-             "check, and American rules limit who may own a law firm: in this series' reading, rules as much as economics keep "
-             "them partnerships.",
+             "<bookmark mark='a'/> Some professional firms do sell shares. Accenture is the largest, then engineers like "
+             "Jacobs and AECOM, government consultants like Booz Allen, and advisers like Gartner and FTI. "
+             "<bookmark mark='b'/> But no Big Four network and no large law firm is listed in America. Auditors must be "
+             "independent of the companies they check, and American rules limit who may own a law firm. Rules, as much as "
+             "economics, keep them partnerships.",
              base=[rows.axis, hd, src], steps=[rows, note])
 
     def lesson(self):

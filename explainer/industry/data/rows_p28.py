@@ -231,6 +231,8 @@ add(
     doj("doj13.dca.us", 55, "percent", "share of the slots at Reagan National held by US Airways (paragraph 10)"),
     doj("doj13.dca.both", 69, "percent", "share of Reagan National's slots the combined airline would hold, and it 'would have a "
         "monopoly on 63% of the nonstop routes served out of the airport' (paragraph 10)"),
+    doj("doj13.dca.routes", 63, "percent", "share of Reagan National's nonstop routes on which the combined airline would have a "
+        "monopoly (paragraph 10)"),
     doj("doj13.capacity", 1, "flag", "'Legacy airlines have taken advantage of increasing consolidation to exercise \u201ccapacity "
         "discipline\u201d ... restraining growth or reducing established service' (paragraph 59)"),
     dal25("dl28.hubs", 1, "flag", "'Our network is centered around core hubs in Atlanta, Detroit, Minneapolis-St. Paul and Salt Lake "
@@ -254,6 +256,9 @@ add(
     r2("dl28.pwa23.lump", 735, "US$ million", "the one-time payment to pilots on ratification, March 2023", "Delta Air Lines, Form "
        "10-K for 2023", DAL23, "2023-03"),
     aal("aal28.union", 86, "percent", "share of about 139,100 full-time equivalent employees represented by unions, 31 December 2025"),
+    aal("aal28.rla", 1, "flag", "'the RLA requires that a carrier maintain the existing terms and conditions of employment "
+        "following the amendable date through a multi-stage and usually lengthy series of bargaining processes overseen by the "
+        "NMB'"),
     aal("aal28.fte", 139100, "people", "active full-time equivalent employees, 31 December 2025"),
     aal("aal28.labour", 38, "percent", "mainline and regional salaries, wages and benefits as a share of total operating expenses, "
         "2025: 'our largest expense'"),
@@ -264,6 +269,14 @@ add(
         "increased training requirements and other factors have caused a shortage of pilots'; 'Commencing in 2013, the time and "
         "cost commitment required to become licensed to fly commercial aircraft has increased'; the shortage 'has been most acute "
         "for regional airlines'"),
+    aal("aal28.hubs", 1, "flag", "'our hubs in Charlotte, Chicago, Dallas/Fort Worth, Los Angeles, Miami, New York, Philadelphia, "
+        "Phoenix and Washington, D.C.'"),
+    r2("ual28.hubs", 1, "flag", "United's hubs at Chicago O'Hare, Denver, Houston (George Bush Intercontinental), Los Angeles, "
+       "Newark, San Francisco and Washington Dulles", "United Airlines Holdings, Form 10-K for 2025",
+       SEC + "100517/000010051726000023/ual-20251231.htm", "2025-12-31"),
+    r2("sw28.airports", 1, "flag", "Southwest's low-cost strategy includes 'service to and from many secondary or downtown airports "
+       "such as Dallas Love Field, Houston Hobby, Chicago Midway, Baltimore-Washington International'; 'core stations (such as "
+       "Denver or Chicago-Midway)'", "Southwest Airlines, Form 10-K for 2025", LUV, "2025-12-31"),
     aal("aal28.usairways", 2013, "year", "goodwill 'in connection with the 2013 merger with US Airways Group, Inc.'"),
     oes("oes25.pilot.emp", 103560, "people", "employment: airline pilots, copilots and flight engineers (53-2011)"),
     oes("oes25.pilot.med", 232140, "US$ a year", "median annual wage: airline pilots, copilots and flight engineers"),
@@ -289,12 +302,24 @@ add(
        "Amadeus IT Group, Global Report 2025, Air Distribution chapter", AMAD_DIS, "2025"),
     r2("amadeus28.rev", 3119, "EUR million", "Amadeus's Air Distribution revenue, 2025 (group revenue EUR 6,517 million)",
        "Amadeus IT Group, Global Report 2025, profile and corporate performance", AMAD_PRO, "2025"),
+    r2("iata.ndc", 1, "flag", "'New Distribution Capability (NDC) is a data exchange format based on Offer and Order management "
+       "processes for airlines to create and distribute relevant offers to the customer regardless of the distribution channel'; "
+       "'The NDC Standard enhances the capability of communications between airlines and travel agents'",
+       "International Air Transport Association, Distribution with Offers & Orders (NDC), programme page",
+       "https://www.iata.org/en/programs/airline-distribution/retailing/ndc/", "2026-12", kind="official"),
+    r2("sabre28.buyers", 1, "flag", "Sabre's travel buyers include 'online travel agencies (OTAs), offline travel agencies, travel "
+       "management companies (TMCs), and corporate travel departments'; 'Our airline and agency customers are in various phases "
+       "of adopting NDC strategies'", "Sabre Corporation, Form 10-K for 2025", SABR, "2025"),
+    r2("amadeus28.hq", 1, "flag", "Amadeus's headquarters: Madrid", "Amadeus IT Group, Global Report 2025, profile",
+       AMAD_PRO, "2025"),
     dal25("dl28.agents", 1, "flag", "'Many of our tickets are sold by travel agents, and fares are subject to commissions, overrides "
           "and discounts paid to travel agents, brokers and wholesalers'"),
 
     # slots
     faa("faa.slot", 1, "flag", "'Slot means the operational authority to conduct one IFR landing or takeoff operation each day "
         "during a specific hour or 30 minute period at one of the High Density Traffic Airports'", "93.213(a)(2)"),
+    faa("faa.slot.1985", 1, "flag", "'Each air carrier and commuter operator holding a permanent slot on December 16, 1985 ... shall be "
+        "allocated those slots subject to withdrawal under the provisions of this subpart'", "93.215(a)"),
     faa("faa.slot.sale", 1, "flag", "'effective April 1, 1986, slots may be bought, sold or leased for any consideration and any "
         "time period'", "93.221(a)"),
     faa("faa.slot.property", 1, "flag", "'Slots do not represent a property right but represent an operating privilege subject to "
@@ -322,6 +347,9 @@ add(
     world("cn28.state", 1, "flag", "each is controlled by a state-owned holding company: Air China by CNAHC, China Southern by "
           "China Southern Air Holding ('a state-owned enterprise'), China Eastern by CEA Holding ('a state-owned enterprise')",
           "annual reports for 2025 of Air China, China Southern and China Eastern (HKEX)", CSA, "2025"),
+    *[world(f"airchina28.ni.{y}", v, "CNY million", f"Air China loss attributable to shareholders, {y}", "Air China, annual report "
+            "for 2025 (HKEX), five-year summary", CA, str(y)) for y, v in ((2021, -16635), (2022, -38617), (2023, -1038),
+                                                                            (2024, -233))],
     world("airchina28.ni.hist", 1, "flag", "loss attributable to shareholders: RMB 16,635m in 2021, 38,617m in 2022, 1,038m in "
           "2023, 233m in 2024 and 1,788m in 2025", "Air China, annual report for 2025 (HKEX), five-year summary", CA, "2021-2025"),
     world("ek28.owner", 1, "flag", "Emirates is owned by the Investment Corporation of Dubai; the dirham is fixed at 3.67 to the US "

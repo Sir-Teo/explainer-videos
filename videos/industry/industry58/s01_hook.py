@@ -62,7 +62,8 @@ class Hook(VoiceoverScene):
         t = ctable(rows, col_x=[-6.2, -3.1], top=2.3, row_h=0.72, size=16, colors=[HEAD, WHITE])
         src = source("Forms 10-K and 20-F (segment notes): Alphabet, Amazon, Berkshire Hathaway 2025; Sony and Alibaba to March 2026", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the largest companies on earth are each in several of this series' industries. "
+             "<bookmark mark='a'/> And many of the largest companies on earth each span several of the industries earlier "
+             "parts have filmed. "
              "<bookmark mark='b'/> Alphabet sells search ads, rents out cloud computers and runs driverless taxis. "
              "<bookmark mark='c'/> Amazon is a shop and a cloud computing business. <bookmark mark='d'/> Berkshire Hathaway insures, "
              "runs a railroad and owns power companies and factories. <bookmark mark='e'/> Sony makes games, music, films and "

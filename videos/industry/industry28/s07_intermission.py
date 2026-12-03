@@ -23,9 +23,9 @@ class Intermission(VoiceoverScene):
         src = source("Bureau of Transportation Statistics, load factor, US air carriers, via FRED", size=12)
         beat(self,
              "An intermission, and three pictures of the whole American industry. <bookmark mark='a'/> In 2000, airlines "
-             f"filled {a[2000]:.0f} per cent of their seats. <bookmark mark='b'/> By 2019, {a[2019]:.0f}: two decades of "
-             "better forecasting, pricing and scheduling, Run it's tools at scale. Then the pandemic emptied the planes for a "
-             "year.",
+             "filled about seven seats in every ten they flew. <bookmark mark='b'/> By 2019 they filled more than eight: "
+             "two decades of better forecasting, pricing and scheduling, Run it's tools at scale. Then the pandemic emptied "
+             "the planes for a year.",
              base=[hd, ch.frame, src], steps=[[ch.lines["load factor"], m1], m2])
 
     def seats(self):
@@ -37,10 +37,9 @@ class Intermission(VoiceoverScene):
         a, p = T["asm"], T["rpm"]
         src = source("Bureau of Transportation Statistics, available seat-miles and revenue passenger-miles, via FRED", size=12)
         beat(self,
-             "The same story in seat-miles. <bookmark mark='a'/> The grey line is the seats airlines flew, "
-             f"{12 * a[2025] / 1e6 / 1e3:.2f} trillion seat-miles in 2025, against {12 * a[2000] / 1e6:,.0f} billion in 2000. "
-             "<bookmark mark='b'/> The blue line is the seats they sold. The gap between them is the empty seats, and it has "
-             "narrowed: the industry grew, and filled what it grew.",
+             "The same story in seat-miles. <bookmark mark='a'/> The grey line is the seats airlines flew: about half as many "
+             "again in 2025 as in 2000. <bookmark mark='b'/> The blue line is the seats they sold, which grew faster. The gap "
+             "between them is the empty seats, and it has narrowed: the industry grew, and filled what it grew.",
              base=[ch.frame, src], steps=[[ch.lines["seat-miles flown"], ch.labels["seat-miles flown"]],
                                           [ch.lines["seat-miles sold"], ch.labels["seat-miles sold"]]])
 
@@ -51,9 +50,10 @@ class Intermission(VoiceoverScene):
         lab = tx("passengers boarded on American airlines' scheduled flights, a year", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Bureau of Transportation Statistics, enplanements (monthly totals summed), via FRED", size=12)
         beat(self,
-             f"Second, passengers. <bookmark mark='a'/> About {E[2000]:.0f} million boardings in 2000, "
-             f"{E[2019]:.0f} million in 2019, <bookmark mark='b'/> {E[2020]:.0f} million in 2020, <bookmark mark='c'/> and "
-             f"{E[2025]:.0f} million in 2025, just below 2024's {E[2024]:.0f} million, the most since this record began in 2000.",
+             "Second, passengers. <bookmark mark='a'/> Boardings on American airlines grew by more than a third between 2000 "
+             "and 2019. <bookmark mark='b'/> In 2020 they fell by three-fifths. <bookmark mark='c'/> By 2024 they were higher "
+             f"than ever in this record, and in 2025, at {E[2025]:.0f} million, only a little lower: the pandemic "
+             "took a year from the airlines' traffic, not a decade.",
              base=[lab, src], steps=[VGroup(*cols[:2]), VGroup(*cols[2:3]), VGroup(*cols[3:])])
 
     def jobs(self):
@@ -75,8 +75,8 @@ class Intermission(VoiceoverScene):
         beat(self,
              "And third, the people. <bookmark mark='a'/> Air transport employed about "
              f"{J[pk]:.0f} thousand Americans in {int(pk)}. <bookmark mark='b'/> By {int(lo)}, {J[lo]:.0f} thousand. "
-             f"<bookmark mark='c'/> In 2026, {J[last]:.0f} thousand: fewer people than in {int(pk)}, carrying "
-             f"{E[2025]:.0f} million passengers a year instead of {E[2000]:.0f} million. By this series' arithmetic, each "
-             f"job carried about {1e3 * E[2000] / j00:,.0f} passengers in 2000 and about {1e3 * E[2025] / j25:,.0f} in 2025: "
+             f"<bookmark mark='c'/> In 2026, {J[last]:.0f} thousand: fewer people than at the peak, carrying far more "
+             f"passengers. Divide one by the other, and each job carried about {1e3 * E[2000] / j00:,.0f} passengers in 2000 "
+             f"and about {1e3 * E[2025] / j25:,.0f} in 2025: "
              "bigger planes, fuller flights, machines at check-in and the booking done by the passengers themselves.",
              base=[ch.frame, src], steps=[[ch.lines["air transportation jobs"], m1], m2, m3])

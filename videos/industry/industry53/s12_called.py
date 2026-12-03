@@ -96,12 +96,12 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours, on the same question. <bookmark mark='a'/> We say that the government's count of paralegals and legal "
-             f"assistants for May 2027 will be higher than May 2025's {C['para25']:,.0f}, and give it "
+             "Our own call, on the same question. <bookmark mark='a'/> We think the government's count of paralegals and "
+             f"legal assistants for May 2027 will be higher than May 2025's {C['para25']:,.0f}, and we put that at "
              f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the count rose in every survey we show, by seven per "
              "cent in the latest year, and the legal industry is still growing. Against: language models now do the drafting, "
              "summarising and document review that paralegals do, and firms may hire fewer juniors of every kind. "
-             "<bookmark mark='c'/> The survey for May 2027, published in 2028, will settle it.",
+             "<bookmark mark='c'/> The answer comes with the survey for May 2027, published in 2028.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):
@@ -114,9 +114,8 @@ class Called(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("BLS, Occupational Employment and Wage Statistics (May 2013, 2019, 2024, 2025)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Here is the path: {C['para13'] / 1000:.0f} thousand in 2013, {C['para19'] / 1000:.0f} "
-             f"thousand in 2019, {C['para25'] / 1000:.0f} thousand in 2025. <bookmark mark='b'/> To win, the line must still be "
-             "above this bar in May 2027.",
+             f"<bookmark mark='a'/> The count has risen in every survey since 2013, to {C['para25'] / 1000:.0f} thousand in "
+             "2025. <bookmark mark='b'/> To win, the line must still be above this bar in May 2027.",
              base=[ch.frame, src], steps=[VGroup(L["paralegals and legal assistants"], Lb["paralegals and legal assistants"]), bar])
 
     def watch(self):

@@ -75,7 +75,7 @@ class Machines(VoiceoverScene):
         VGroup(left, right).arrange(RIGHT, buff=1.2, aligned_edge=UP).move_to([0, 0.0, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> What a language model changes, in this series' reading. It reads a long filing in "
+             "<bookmark mark='a'/> What does a language model change? Our judgement, for what it is worth: it reads a long filing in "
              "seconds and finds the paragraph about the fifty-third week. It drafts the primer, writes the code for a "
              "model and a back-test, and compares a hundred filings at once. The slow, cheap parts of the job get fast and "
              "cheaper. <bookmark mark='b'/> What it does not do: know what nobody wrote down, stand in a store, or hear the "
@@ -100,10 +100,10 @@ class Machines(VoiceoverScene):
                                 max_tip_length_to_length_ratio=0.3) for i in (0, 1, 2, 4, 5, 6)])
         down = Arrow(boxes[3].get_bottom(), boxes[4].get_top(), buff=0.05, stroke_width=3, color=GREY_B,
                      max_tip_length_to_length_ratio=0.03)
-        hd = tx("This series' method, as a procedure anyone can run", 21, NEW, bold=True).to_edge(UP, buff=0.6)
+        hd = tx("The films' method, as a procedure anyone can run", 21, NEW, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("this series' standard (SYLLABUS 1.2-1.3), restated", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is this series' own method, restated as a procedure anyone can run, with or "
+             "<bookmark mark='a'/> So here is the method behind these films, restated as a procedure anyone can run, with or "
              "without a machine. Sweep the sources: the latest filings and the official statistics first. Enter every "
              "figure you will use in a register, with its source and the date it describes. Keep the data you use, with "
              "its licence. Find the unit and the few drivers that move it. <bookmark mark='b'/> Build a model, and lay it "
@@ -131,7 +131,7 @@ class Machines(VoiceoverScene):
                 ("a model makes reading, drafting and coding fast", LIVE),
                 ("it does not know what nobody wrote, or carry the call", OLD),
                 ("so the rules matter more: source, back-test, call, score", NEW)],
-               "So: <bookmark mark='a'/> the best-known evidence that machines beat analysts was withdrawn for checking. "
+               "<bookmark mark='a'/> The best-known evidence that machines beat analysts was withdrawn for checking. "
                "<bookmark mark='b'/> Language models make the reading, drafting and coding fast. <bookmark mark='c'/> They "
                "do not know what nobody wrote down, and they do not carry the call. <bookmark mark='d'/> So the rules of "
                "the craft matter more than ever: source every number, back-test, write the call down, and score it.")

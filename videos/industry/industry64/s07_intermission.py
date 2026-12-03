@@ -19,10 +19,9 @@ class Intermission(VoiceoverScene):
         src = source("US Bureau of Labor Statistics, CPI-U: funeral expenses (CUUR0000SEGD02) and all items, annual averages", size=12)
         beat(self,
              "An intermission, for one picture: the price of a funeral. <bookmark mark='a'/> Since the Bureau of Labor "
-             f"Statistics began pricing funeral expenses in {p['base']}, prices in general have risen to "
-             f"{p['all'][p['last']] / 100:.1f} times their level, about {p['all_growth']:.1f} per cent a year. "
-             f"<bookmark mark='b'/> Funerals have risen to {p['funeral'][p['last']] / 100:.1f} times, about "
-             f"{p['fun_growth']:.1f} per cent a year. The gap is almost a point a year, for nearly forty years.",
+             f"Statistics began pricing funeral expenses in {p['base']}, prices in general have nearly tripled. "
+             "<bookmark mark='b'/> Funerals have risen almost fourfold. The gap is almost a point a year, for nearly "
+             "forty years.",
              base=[hd, src, ch.frame], steps=[VGroup(ch.lines["all items"], ch.labels["all items"]),
                                               VGroup(ch.lines["funeral expenses"], ch.labels["funeral expenses"])])
 

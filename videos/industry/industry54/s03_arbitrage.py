@@ -38,10 +38,11 @@ class Arbitrage(VoiceoverScene):
         hd = tx("American median pay, May 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("BLS, Occupational Employment and Wage Statistics, May 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And the American side of the gap is a ladder. Software developers, {usd(P['software developers and testers'])}; "
-             f"systems analysts, {usd(P['computer systems analysts'])}; programmers, {usd(P['computer programmers'])}; "
-             f"<bookmark mark='b'/> support specialists, {usd(P['computer support specialists'])}; customer service "
-             f"representatives, {usd(P['customer service representatives'])}. Every rung of it can be bought abroad for less.",
+             "<bookmark mark='a'/> And the American side of the gap is a ladder. Software developers earn about "
+             f"{usd(P['software developers and testers'])}; systems analysts and programmers about a hundred thousand dollars. "
+             "<bookmark mark='b'/> Support specialists earn about three-quarters of that, and customer service "
+             f"representatives {usd(P['customer service representatives'])}. Every rung of the ladder can be bought abroad for "
+             "less.",
              base=[rows.axis, hd, src], steps=[rows[:3], rows[3:]])
 
     def blend(self):
@@ -54,10 +55,11 @@ class Arbitrage(VoiceoverScene):
         src = source("Infosys 20-F (onsite share of effort, fiscal 2026); BLS OEWS; the Works' costs are this series' assumptions",
                      size=12)
         beat(self,
-             f"<bookmark mark='a'/> A project mixes the two. At Infosys, {get('in54.onsite'):.0f} per cent of the effort is done "
-             "onsite, by people who meet the client and cost about as much as Americans. <bookmark mark='b'/> The rest is done "
-             f"offshore. <bookmark mark='c'/> In the Works, the blend costs about {usd(B['blend'])} a person: "
-             f"{100 * B['saving']:.0f} per cent less than an American team. Even after the firm's margin, the client saves.",
+             f"<bookmark mark='a'/> A project mixes the two. At Infosys, {get('in54.onsite'):.0f} per cent of the effort is "
+             "done onsite, by people who meet the client and cost about as much as Americans. <bookmark mark='b'/> The rest "
+             "is done offshore. <bookmark mark='c'/> Now take the Works, our model firms written in code, whose costs we set "
+             f"ourselves, guided by the firms' accounts. There the blend costs about {usd(B['blend'])} a person: {100 * B['saving']:.0f} per "
+             "cent less than an American team. Even after the firm's margin, the client saves.",
              base=[src], steps=list(c))
 
     def rupee(self):

@@ -65,12 +65,14 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: 20,000 simulated contracts; profit per bid as a share of the true cost", size=12)
         a10, a30, a40, a60 = M[0.1], M[0.3], M[0.4], M[0.6]
         beat(self,
-             "<bookmark mark='a'/> Now play it twenty thousand times. <bookmark mark='b'/> Mark up only ten per cent and you win "
-             f"{100 * a10['win_rate']:.0f} per cent of contracts, and lose money on {100 * a10['loss_share']:.0f} per cent of "
-             f"those. <bookmark mark='c'/> Match your rivals' thirty per cent: you win a quarter, and keep only "
-             f"{100 * a30['margin_on_wins']:.1f} per cent on them. <bookmark mark='d'/> Forty per cent: fewer wins, a "
-             f"{100 * a40['margin_on_wins']:.1f} per cent margin, and the best profit per bid. <bookmark mark='e'/> Sixty per cent: "
-             f"you win {100 * a60['win_rate']:.0f} per cent, <bookmark mark='f'/> and at eighty almost nothing.",
+             "<bookmark mark='a'/> Now play it twenty thousand times, and the markup is your choice. Ten per cent, to win "
+             "often? Thirty, like your rivals? Or forty, sixty, even eighty, to win rarely but well? Pause here, and pick the "
+             "markup you would bid. <bookmark mark='b'/> Mark up only ten per cent and you win about half the contracts, and "
+             f"lose money on {100 * a10['loss_share']:.0f} per cent of those. <bookmark mark='c'/> Match your rivals' thirty "
+             f"per cent: you win a quarter, and keep only {100 * a30['margin_on_wins']:.1f} per cent on them. "
+             f"<bookmark mark='d'/> Forty per cent: fewer wins, a {100 * a40['margin_on_wins']:.1f} per cent margin, and the "
+             f"best profit per bid. <bookmark mark='e'/> Sixty per cent: you win {100 * a60['win_rate']:.0f} per cent, "
+             "<bookmark mark='f'/> and at eighty almost nothing.",
              base=[t[0], tag], steps=[VGroup()] + list(t[1:])[:4] + [t[5]])
 
     def curse(self):

@@ -6,10 +6,12 @@ from videos.industry.industry58.common import *  # noqa: F403
 class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: one pool of cash", "Who should get the money, and who should decide?",
-             "Chapter one. Run it. The Works owns five of the series' model businesses. Each earns cash; each has projects "
-             "it could invest in. The question is who gets the money, and who decides.", lit=("dollar",))
+             "Chapter one. Run it. The Works, the model companies earlier parts built in code and ran, lend us five "
+             "businesses, now under one owner. Each earns cash; each has projects it could invest in. You decide who gets the "
+             "money.", lit=("dollar",))
         self.businesses()
         self.mismatch()
+        self.choose()
         self.alone()
         self.pick()
         self.rules()
@@ -27,8 +29,9 @@ class Run(VoiceoverScene):
             t[i][0].set_color(UNIT_COLORS[u["name"]])
         tag = estimate_tag("the Works (works/group.py): every figure is this series' assumption, with ranges in the Register", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here they are. Soap brands, a cloud business, a steel mill, a drug laboratory and a hotel "
-             "chain. <bookmark mark='b'/> Each has capital and earns cash on it every year. <bookmark mark='c'/> Each has "
+             "<bookmark mark='a'/> Meet the five: soap brands, a cloud business, a steel mill, a drug laboratory and a hotel "
+             "chain, each a model of a business earlier parts filmed. <bookmark mark='b'/> Each has capital, the money already "
+             "sunk in it, and earns cash on it every year. <bookmark mark='c'/> Each has "
              "projects: the first dollar invested returns this much a year, and every further dollar a little less. "
              "<bookmark mark='d'/> The last column says how much each could usefully invest this year, if money cost eight "
              "per cent: projects up to that point return more than eight.",
@@ -45,11 +48,31 @@ class Run(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Look at the mismatch. The soap brands throw off about "
              f"{U['soap brands']['cash']:.0f} billion dollars a year <bookmark mark='b'/> and have good uses for only "
-             f"{U['soap brands']['best']:.1f} billion. <bookmark mark='c'/> The cloud business earns about "
-             f"{U['cloud']['cash']:.0f} billion <bookmark mark='d'/> and could usefully invest "
-             f"{U['cloud']['best']:.1f}. Cash is where the old businesses are; projects are where the new ones are. That "
-             "mismatch is the whole reason the question exists.",
+             f"{U['soap brands']['best']:.1f} billion. <bookmark mark='c'/> The cloud business is the other way round: it "
+             "earns far less than it could use, <bookmark mark='d'/> with five times as much worth investing as it makes. "
+             "Cash is where the old businesses are; projects are where the new ones are. That mismatch is the whole reason "
+             "the question exists.",
              base=[tag], steps=list(c))
+
+    def choose(self):
+        names = [u["name"] for u in R["run"]["units"]]
+        chart = draw.org_chart(n=len(names), w=8.6, labels=names).move_to([0, 1.9, 0])
+        for b, n in zip(chart.boxes, names):
+            b[0].set_stroke(UNIT_COLORS[n])
+            b[1].set_color(UNIT_COLORS[n])
+        opts = VGroup(*[tx(f"{i}. {RULE_NAMES[k]}", 19, RULE_COLORS[k], bold=True)
+                        for i, k in enumerate(("alone", "pick", "empire", "socialist"), start=1)]
+                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, -1.25, 0])
+        tag = estimate_tag("the Works: ten years; you choose the rule", size=12)
+        beat(self,
+             "<bookmark mark='a'/> You run the head office, and you must choose a rule for the cash. One: let each business "
+             "stand alone, the soap brands paying their spare cash to their owners and the young businesses borrowing from "
+             "outsiders. <bookmark mark='b'/> Two: pick winners, sending every dollar to wherever its next project returns "
+             "most. <bookmark mark='c'/> Three: keep every dollar inside and spend it all, because the cash is there. "
+             "<bookmark mark='d'/> Four: share it out by size, so no division feels slighted. Over ten years, which rule "
+             "creates the most value, and which the least? Pause the film and rank the four; the next few minutes run them "
+             "all.",
+             base=[chart, tag], steps=list(opts))
 
     def alone(self):
         Rn = R["run"]
@@ -81,12 +104,12 @@ class Run(VoiceoverScene):
         fit(foot)
         tag = estimate_tag("the Works: the head office costs $0.2bn a year", size=12)
         beat(self,
-             "<bookmark mark='a'/> Now put them in one group. The head office pools the cash and sends it where the next "
-             "dollar returns most. <bookmark mark='b'/> The soap brands' cash goes to the cloud business and the drug "
-             f"laboratory, which invest {Rn['invested']['pick'][1]:.0f} and {Rn['invested']['pick'][3]:.0f} billion instead of "
-             f"{Rn['invested']['alone'][1]:.0f} and {Rn['invested']['alone'][3]:.0f}, without paying outsiders' premium. "
-             f"<bookmark mark='c'/> Value created: about {Rn['value']['pick']:.0f} billion, after paying for the head office. "
-             "This is the case for the giant: an internal capital market, with an investor who can see inside.",
+             "<bookmark mark='a'/> Now put them in one group, and pick winners. The head office pools the cash and sends it "
+             "where the next dollar returns most. <bookmark mark='b'/> The soap brands' cash goes to the cloud business and "
+             "the drug laboratory, which invest half as much again as they could alone, or more, without paying outsiders' "
+             f"premium. <bookmark mark='c'/> Value created: about {Rn['value']['pick']:.0f} billion, after paying for the head "
+             "office. This is the case for the giant: an internal capital market, a market for money inside one company, "
+             "run by an investor who can see inside every business.",
              base=[t[0], hd, tag], steps=[VGroup(*[r_[0] for r_ in t[1:]]), VGroup(*[VGroup(r_[1], r_[2]) for r_ in t[1:]]), foot])
 
     def rules(self):
@@ -132,7 +155,7 @@ class Run(VoiceoverScene):
                 ("a head office that sees inside can move cash without outsiders' premium", GAIN),
                 ("one that spends everything, or shares to keep the peace, destroys value", LOSS),
                 ("the group is only as good as its allocation", HEAD)],
-               "So: <bookmark mark='a'/> old businesses have cash and new ones have projects. <bookmark mark='b'/> A head office "
-               "that can see inside can move the cash without paying outsiders' premium, and create more value than the "
+               "How did your ranking do? <bookmark mark='a'/> Old businesses have cash and new ones have projects. "
+               "<bookmark mark='b'/> A head office that can see inside can move the cash without paying outsiders' premium, and create more value than the "
                "businesses would alone. <bookmark mark='c'/> One that spends everything, or shares it out to keep the peace, "
                "destroys value. <bookmark mark='d'/> A group is only as good as the way it allocates its money.")

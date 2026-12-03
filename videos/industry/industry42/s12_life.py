@@ -5,8 +5,8 @@ from videos.industry.industry42.common import *  # noqa: F403
 
 class Life(VoiceoverScene):
     def construct(self):
-        card(self, 7, "How long does a chip last?", "When an accelerator is bought, over how many years should its cost be counted?",
-             "Chapter seven. How long does a chip last? A question of accounting that decides whether the build-out pays.",
+        card(self, 10, "How long does a chip last?", "When an accelerator is bought, over how many years should its cost be counted?",
+             "Chapter ten. How long does a chip last? A question of accounting that decides whether the build-out pays.",
              lit=("dollar", "change"))
         self.cluster()
         self.year()
@@ -27,7 +27,8 @@ class Life(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([2.2, 0.2, 0])
         tag = estimate_tag("the Works: every number is this series' assumption", size=12)
         beat(self,
-             "Here is a cluster in the Works. <bookmark mark='a'/> A hundred thousand accelerators at fifty thousand dollars each, "
+             "Back to the Works, this film's model companies, for a cluster of chips. <bookmark mark='a'/> A hundred thousand "
+             "accelerators at fifty thousand dollars each, "
              f"counting their share of the servers and the network. <bookmark mark='b'/> {Cl['building']:,.0f} dollars each for the "
              "building, the power supply and the cooling. <bookmark mark='c'/> They are rented out by the hour, at "
              f"{Cl['rent']:.2f} dollars, and busy three quarters of the time. <bookmark mark='d'/> And the accountants spread the "
@@ -44,12 +45,12 @@ class Life(VoiceoverScene):
         hd = tx(f"The cluster's year: {bn(Y['capex'] / 1e9, 1)} spent up front", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> A year's rent brings in {Y['revenue'] / 1e9:.2f} billion dollars. <bookmark mark='b'/> "
-             f"Depreciation, the cost of the machines spread over their lives, is {Y['depreciation'] / 1e9:.2f} billion. "
-             f"<bookmark mark='c'/> Power and running costs, {Y['running'] / 1e9:.2f} billion. <bookmark mark='d'/> That leaves "
-             f"{Y['profit'] / 1e9:.2f} billion, about {100 * Y['profit'] / Y['capex']:.0f} per cent a year on the "
-             f"{Y['capex'] / 1e9:.1f} billion spent, before paying any interest. The rent that just breaks even is "
-             f"{Y['breakeven_rent']:.2f} dollars an hour.",
+             f"<bookmark mark='a'/> A year's rent brings in about {Y['revenue'] / 1e9:.1f} billion dollars. "
+             "<bookmark mark='b'/> The largest cost is depreciation: the price of the machines, spread over the years they "
+             "are expected to work. <bookmark mark='c'/> Power and running costs are small beside it. <bookmark mark='d'/> "
+             f"What is left is about {100 * Y['profit'] / Y['capex']:.0f} per cent a year on the money spent, before paying any "
+             f"interest: respectable, not spectacular. Below {Y['breakeven_rent']:.2f} dollars an hour of rent, the cluster "
+             "loses money.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def lives(self):

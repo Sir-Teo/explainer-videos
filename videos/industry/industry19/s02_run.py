@@ -52,12 +52,15 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).move_to([0.0, -1.0, 0])
         tag = estimate_tag("the Works' tender: illustrative numbers", size=13)
         beat(self,
-             f"A mining company wants {U['fleet']} new machines, and two makers bid. <bookmark mark='a'/> Each machine "
-             f"costs you {U['cost']:.0f} million dollars to build. <bookmark mark='b'/> You can bid "
-             f"{U['hold']:.1f} million a machine, or cut to {U['cut']:.1f}, below your cost. <bookmark mark='c'/> The lower "
-             "bid wins the whole fleet. <bookmark mark='d'/> And here is the catch: whoever sells the machines will sell "
-             f"their parts and service for the next fifteen years, worth {U['service']:.1f} million a machine in today's "
-             "money. It is the engine maker's bargain from Part 18, played out at the size of a whole fleet.",
+             f"A mining company wants {U['fleet']} new machines, and two makers bid. The tender is played in the Works, the "
+             "model companies this film builds in code, so that every figure comes from how the business runs. "
+             f"<bookmark mark='a'/> Each machine costs you {U['cost']:.0f} million dollars to build. <bookmark mark='b'/> "
+             f"You can bid {U['hold']:.1f} million a machine, or cut to {U['cut']:.1f}, below your cost. "
+             "<bookmark mark='c'/> The lower bid wins the whole fleet. <bookmark mark='d'/> And here is the catch: "
+             "whoever sells the machines will sell their parts and service for the next fifteen years, worth "
+             f"{U['service']:.1f} million a machine in today's money. It is the engine maker's bargain from Part 18, "
+             "played out at the size of a whole fleet. Your rival is deciding at the same moment, and will not show its "
+             "bid until yours is in. Hold your price, or cut it? Pause here, and decide.",
              base=[fleet, fl, tag], steps=list(facts))
 
     def matrix(self, T, kind):
@@ -81,13 +84,15 @@ class Run(VoiceoverScene):
         if kind == "high":
             verdict = tx("Cutting is the better reply either way: both cut, and both earn less.", 19, BAD, bold=True).to_edge(DOWN, buff=0.6)
             tag = estimate_tag("the Works' tender: value today of the machines and their servicing, $m", size=12)
-            say = ("Here are the four outcomes, counting the machines and their servicing. <bookmark mark='a'/> If you both "
+            say = ("Now the four outcomes, counting the machines and their servicing. <bookmark mark='a'/> If you both "
                    f"hold, you split the fleet and each makes {hh[0]:.0f} million. <bookmark mark='b'/> If you cut while the "
                    f"rival holds, you lose money on every machine but win all {U['fleet']} and their servicing: "
                    f"{ch_[0]:.0f} million, and the rival nothing. <bookmark mark='c'/> And if you both cut, you split it at "
                    f"the low price: {cc[0]:.0f} million each. <bookmark mark='d'/> Cutting is the better reply whatever the "
                    "rival does, so both cut, and the money the servicing will bring is handed to the customer at the sale. "
-                   "When servicing is worth this much, machines are sold close to cost, or below it.")
+                   "If you cut, you did what the logic asks. If you held, you were right that both makers would do better "
+                   "holding, and wrong to count on your rival doing it. When servicing is worth this much, machines are "
+                   "sold close to cost, or below it.")
             steps = [cells[("hold", "hold")][1], [cells[("cut", "hold")][1], cells[("hold", "cut")][1]],
                      cells[("cut", "cut")][1], verdict]
         else:

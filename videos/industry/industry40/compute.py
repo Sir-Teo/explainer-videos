@@ -8,10 +8,10 @@ Items:
     store       a game's dollar; the app stores' 30% and the court
     live        live services: the game that never ends
     f2p         free to play: Roblox's users, payers and creators
-    platforms   Sony's and Microsoft's game businesses
+    platforms   Sony's, Microsoft's and Nintendo's game businesses
     traffic     the intermission's series: game prices, toys, the shop that sold discs
     deals       Activision Blizzard and Electronic Arts
-    landscape   the companies by revenue and margin
+    landscape   the companies by revenue and margin, in five regions; the giants' games revenue in dollars; India
     called      Take-Two's release dates for Grand Theft Auto VI; this series' call
 """
 
@@ -32,7 +32,8 @@ OUT = Path(__file__).resolve().parents[3] / ".cache" / "industry40"
 
 NAMES = {"TTWO": ("Take-Two", "publisher"), "EA": ("Electronic Arts", "publisher"), "ATVI": ("Activision Blizzard", "publisher"),
          "RBLX": ("Roblox", "platform"), "U": ("Unity", "tools"), "PLTK": ("Playtika", "mobile"), "GME": ("GameStop", "retail"),
-         "CRSR": ("Corsair", "hardware"), "LOGI": ("Logitech", "hardware")}
+         "CRSR": ("Corsair", "hardware"), "LOGI": ("Logitech", "hardware"), "NTES": ("NetEase (China)", "publisher")}
+FX = {"CNY": "AEXCHUS", "JPY": "AEXJPUS", "KRW": "AEXKOUS", "EUR": "AEXUSEU"}   # FRED's annual averages of the Fed's H.10 rates
 
 
 def _monthly(rows: list) -> dict:
@@ -129,7 +130,9 @@ def results() -> dict:
     R["platforms"] = dict(sony=dict(sw=(get("so40.sw23"), get("so40.sw")), net=(get("so40.net23"), get("so40.net")),
                                     hw=(get("so40.hw23"), get("so40.hw")), op={2023: get("so40.op23"), 2024: get("so40.op24"), 2025: get("so40.op")},
                                     sales=get("so40.sales")),
-                          xbox={2024: get("ms40.xbox24"), 2025: get("ms40.xbox25"), 2026: get("ms40.xbox26")})
+                          xbox={2024: get("ms40.xbox24"), 2025: get("ms40.xbox25"), 2026: get("ms40.xbox26")},
+                          nintendo={2025: dict(sales=get("ni40.sales25"), gp=get("ni40.gp25"), op=get("ni40.op25")),
+                                    2026: dict(sales=get("ni40.sales"), gp=get("ni40.gp"), op=get("ni40.op"))}, sw2=get("ni40.sw2"))
 
     # the intermission
     gme = {y: sec["GME"][y]["revenue"] for y in sorted(sec["GME"])}
@@ -141,7 +144,16 @@ def results() -> dict:
                       ea_rev=g("EA", "revenue"), ea_op=g("EA", "operating_income"), atvi_op=g("ATVI", "operating_income"),
                       hist={k: {y: sec[k][y]["revenue"] for y in sorted(sec[k]) if y >= 2009} for k in ("EA", "ATVI", "TTWO")})
 
-    # landscape
+    # landscape: US filers and NetEase's Form 20-F from the SEC's company facts; Krafton and CD Projekt from their own reports
+    fxr: dict = collections.defaultdict(dict)
+    for name in ("fred_auto", "fred_elec"):
+        for s_, d in _monthly(read(name)).items():
+            if s_ in FX.values():
+                fxr[s_].update({int(m[:4]): v for m, v in d.items()})
+    rate = lambda cur, y: 1.0 if cur == "USD" else (1 / fxr["AEXUSEU"][y] if cur == "EUR" else fxr[FX[cur]][y])  # noqa: E731
+    inr = {int(m[:4]): v for m, v in _monthly(read("fred_out"))["EXINUS"].items()}
+    inr24 = float(np.mean([v for m, v in _monthly(read("fred_out"))["EXINUS"].items() if m.startswith("2024")]))
+    pln = get("ecb40.pln") / fxr["AEXUSEU"][2025]   # zloty per dollar: the ECB's zloty per euro over the Fed's dollars per euro
     comp = []
     for tk, (nm, grp) in NAMES.items():
         if tk not in sec or tk == "ATVI":
@@ -149,10 +161,34 @@ def results() -> dict:
         ys = sorted(sec[tk])
         yy = ys[-1]
         mm = [sec[tk][k]["operating_income"] / sec[tk][k]["revenue"] for k in ys if yy - 4 <= k <= yy and sec[tk][k].get("operating_income") is not None]
-        if not mm or sec[tk][yy]["currency"] != "USD":
+        cur = sec[tk][yy]["currency"]
+        if not mm or (cur != "USD" and cur not in FX):
             continue
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][yy]["revenue"], margin=float(np.median(mm)), fy=yy, tk=tk))
-    R["landscape"] = dict(companies=comp, xbox=get("ms40.xbox26"))
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][yy]["revenue"] / rate(cur, yy), margin=float(np.median(mm)), fy=yy, tk=tk,
+                         currency=cur))
+    own = {"Krafton (Korea)": ("kr40.rev", "kr40.op", 1 / fxr["AEXKOUS"][2025], "KRW"),
+           "CD Projekt (Poland)": ("cd40.rev", "cd40.ebit", 1 / 1e3 / pln, "PLN")}
+    for nm, (rk, ok, to_bn, cur) in own.items():
+        ys = range(2021, 2026)
+        mm = [get(f"{ok}{y % 100}") / get(f"{rk}{y % 100}") for y in ys]
+        comp.append(dict(name=nm, group="publisher", rev=get(f"{rk}25") * to_bn, margin=float(np.median(mm)), fy=2025, tk=nm, currency=cur,
+                         last=mm[-1]))
+    usd = lambda v, cur, y=2025: v / rate(cur, y)  # noqa: E731
+    giants = [("Tencent (China)", usd(get("tc40.domestic") + get("tc40.intl"), "CNY"), "games revenue, 2025"),
+              ("Sony (Japan)", usd(get("so40.sales"), "JPY"), "Game & Network Services sales, year to March 2026"),
+              ("Microsoft (US)", get("ms40.xbox26"), "XBOX revenue, year to June 2026"),
+              ("Nintendo (Japan)", usd(get("ni40.sales"), "JPY"), "net sales, year to March 2026"),
+              ("NetEase (China)", usd(get("ne40.games"), "CNY"), "games and related services, 2025"),
+              ("Electronic Arts (US)", get("ea40.rev26"), "net revenue, year to March 2026"),
+              ("Take-Two (US)", g("TTWO", "revenue"), "net revenue, year to March 2026"),
+              ("Roblox (US)", g("RBLX", "revenue"), "revenue, 2025"),
+              ("Krafton (Korea)", get("kr40.rev25") / fxr["AEXKOUS"][2025], "revenue, 2025"),
+              ("CD Projekt (Poland)", get("cd40.rev25") / 1e3 / pln, "sales revenues, 2025")]
+    R["landscape"] = dict(companies=comp, xbox=get("ms40.xbox26"), giants=giants,
+                          tencent=dict(domestic=get("tc40.domestic"), intl=get("tc40.intl")),
+                          india=dict(inr=get("in40.market"), usd=get("in40.market") / inr24, money=get("in40.money"), rate=inr24,
+                                     last_rate=inr[max(inr)]),
+                          rates=dict(cny=fxr["AEXCHUS"][2025], jpy=fxr["AEXJPUS"][2025], krw=fxr["AEXKOUS"][2025], pln=pln))
 
     # Called it?
     R["called"] = dict(lo=get("tt40.guide_lo"), hi=get("tt40.guide_hi"), h1=get("tt40.h1"), q2=get("tt40.q2"), q2p=get("tt40.q2prev"),
@@ -182,6 +218,8 @@ def main():
           "cpi00", round(T["cpi00"][max(T["cpi00"])], 1), "gme", {y: round(v, 2) for y, v in T["gme"].items()})
     print("deals", R["deals"])
     print("called", R["called"])
+    print("giants", [(n, round(v, 2)) for n, v, _ in R["landscape"]["giants"]], "india", R["landscape"]["india"], R["landscape"]["rates"])
+    print("nintendo", R["platforms"]["nintendo"])
     print("landscape", sorted([(c["name"], round(c["rev"], 2), round(100 * c["margin"], 1), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 

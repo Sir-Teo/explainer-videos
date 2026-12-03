@@ -29,8 +29,9 @@ class Mortgage(VoiceoverScene):
         src = source("Freddie Mac, Primary Mortgage Market Survey, via FRED", size=12)
         beat(self,
              f"The price of the loan has swung more than the price of the house. <bookmark mark='a'/> In {pk} a thirty-year "
-             f"mortgage cost {M['rate'][pk]:.1f} per cent. <bookmark mark='b'/> In {lo}, {M['rate'][lo]:.1f} per cent. "
-             f"<bookmark mark='c'/> In 2025, {M['rate'][2025]:.1f}, and by November 2026 it was back above seven.",
+             "mortgage cost more than sixteen per cent a year. <bookmark mark='b'/> In {lo}, under three per cent. <bookmark mark='c'/> In 2025, between six and "
+             "seven, and by November 2026 it was back above seven. A rate is the price of waiting for money; for a "
+             "house bought over thirty years, it is most of the price.",
              base=[ch.frame, src], steps=[[ch.lines["30-year rate"], m1], m2, m3])
 
     def share(self):
@@ -47,10 +48,10 @@ class Mortgage(VoiceoverScene):
         src = source("Census and HUD; Freddie Mac; Census median household income; via FRED", size=12)
         beat(self,
              "Put price and rate together, and compare with income. <bookmark mark='a'/> In 1984, with rates in the "
-             f"teens, the payments on a median new house took {100 * M[1984]:.0f} per cent of a median household's income. "
-             f"<bookmark mark='b'/> In {lo}, with cheap money, {100 * M[lo]:.0f} per cent. <bookmark mark='c'/> In 2025, "
-             f"{100 * M[2025]:.0f}. The house got dearer and the loan got cheaper for thirty years; since 2021 both have "
-             "moved against the buyer at once.",
+             "teens, the payments on a median new house took almost half of a median household's income. "
+             f"<bookmark mark='b'/> In {lo}, with cheap money, under a quarter. <bookmark mark='c'/> In 2025, about a third. "
+             "For thirty years the house got dearer and the loan got cheaper, and one offset the other; since 2021 both "
+             "have moved against the buyer at once.",
              base=[ch.frame, tag, src], steps=[[ch.lines["payment share"], m1], m2, m3])
 
     def fannie(self):
@@ -66,8 +67,9 @@ class Mortgage(VoiceoverScene):
         beat(self,
              "Who lends thirty years at a fixed rate? Often not the bank that signs the loan. <bookmark mark='a'/> Of the "
              f"{M['debt_total']:.0f} trillion dollars Americans owed on homes in September 2025, <bookmark mark='b'/> "
-             f"Fannie Mae alone owned or guaranteed {M['share']} per cent, <bookmark mark='c'/> a guaranty book of "
-             f"{M['book']:.1f} trillion dollars. <bookmark mark='d'/> The chain: a lender makes the loan, sells it to Fannie "
+             "Fannie Mae alone owned or guaranteed about a quarter, <bookmark mark='c'/> what it calls its guaranty book. "
+             "Fannie Mae is a company chartered by Congress, in its own words, to provide liquidity and stability to the "
+             "housing market, and it has been run by a government conservator since 2008. <bookmark mark='d'/> The chain: a lender makes the loan, sells it to Fannie "
              "Mae or Freddie Mac, which guarantee it against default and pool it into bonds that investors around the "
              "world buy. The investor takes the interest-rate risk; the government-sponsored guarantor takes the risk of "
              "default; the borrower gets a fixed rate for thirty years.",
@@ -86,8 +88,9 @@ class Mortgage(VoiceoverScene):
              "The thirty-year fixed loan has a side effect. <bookmark mark='a'/> Fannie Mae's report says most of the "
              f"loans it guarantees carry rates below the {M['lock']} per cent of December 2025, and that even if rates fell "
              "to five, most of those borrowers would have no reason to refinance. <bookmark mark='b'/> An owner who sells "
-             "gives up a cheap loan and takes a dear one on the next house. In this series' reading, that is why many stay "
-             "put, fewer existing homes come up for sale, and more buyers turn to builders, who can buy down the rate.",
+             "gives up a cheap loan and takes a dear one on the next house. Economists call it the lock-in effect, and it "
+             "is a likely reason many owners stay put: fewer existing homes come up for sale, and more buyers turn to "
+             "builders, who can buy down the rate.",
              base=[src], steps=[q, [key, note]])
 
     def debt(self):
@@ -100,10 +103,11 @@ class Mortgage(VoiceoverScene):
         src = source("Federal Reserve, Financial Accounts (Z.1), via FRED; Fannie Mae, Form 10-K for 2025", size=12)
         beat(self,
              "And the size of the trade. <bookmark mark='a'/> American households owed "
-             f"{M['hh_debt']:.1f} trillion dollars on their homes in 2026. <bookmark mark='b'/> In 2025 lenders made about "
-             f"{a:.2f} trillion dollars of new home loans, {ra:.0f} billion of them refinancings. <bookmark mark='c'/> In "
-             f"February 2026 Fannie Mae forecast {b:.2f} trillion for 2026, with refinancing up to {rb:.0f} billion, on "
-             "the expectation of lower rates. Rates went up instead; chapter nine comes back to that forecast.",
+             f"{M['hh_debt']:.0f} trillion dollars on their homes in 2026. <bookmark mark='b'/> In 2025 lenders made about "
+             f"{a:.1f} trillion dollars of new home loans, more than a quarter of them refinancings: owners swapping an old "
+             "loan for a new one. <bookmark mark='c'/> In February 2026 Fannie Mae forecast a busier 2026, with refinancing "
+             "up by more than half, on the expectation of lower rates. Rates went up instead; chapter nine comes back to "
+             "that forecast.",
              base=[src], steps=[c[0], c[1], c[2]])
 
     def amort(self):
@@ -118,7 +122,7 @@ class Mortgage(VoiceoverScene):
              f"A thirty-year loan also pays off slowly, and more slowly when rates are high. Take a {L / 1e3:.0f} thousand "
              "dollar loan, ninety per cent of the median new house in 2026. <bookmark mark='a'/> At the 2021 rate, five "
              f"years of payments would pay off about {(L - a) / 1e3:.0f} thousand dollars of it. <bookmark mark='b'/> At "
-             f"the 2026 rate, about {(L - b) / 1e3:.0f} thousand: the rest of a much larger payment is interest. A buyer at "
+             "the 2026 rate, much less, though each payment is far larger: the rest goes on interest. A buyer at "
              "today's rates pays down the loan at about half the speed.",
              base=[rows.axis, lab, tag], steps=[rows[0], rows[1]])
 
@@ -133,9 +137,10 @@ class Mortgage(VoiceoverScene):
         m2 = marker(ch.ax, 2025, D[2025], f"2025: {D[2025]:.1f}%", GOOD, side=UP)
         src = source("Federal Reserve, delinquency rate on single-family residential mortgages, all commercial banks, via FRED", size=12)
         beat(self,
-             "And the loans are being paid. <bookmark mark='a'/> After the crash, in "
-             f"{pk}, {D[pk]:.1f} per cent of single-family mortgages at American banks were delinquent. "
-             f"<bookmark mark='b'/> In 2025, {D[2025]:.1f} per cent. A borrower with a fixed rate pays the same when "
-             "rates rise; only those who need a new loan pay more. In this series' reading, the squeeze of 2026 falls on "
-             "buyers and builders, not on owners.",
+             "And the loans are being paid. A loan is delinquent when its payments are at least a month late. "
+             f"<bookmark mark='a'/> After the crash, in {pk}, more than one single-family mortgage in ten at American banks "
+             "was delinquent. <bookmark mark='b'/> In 2025, fewer than two in a hundred. A borrower with a fixed rate pays "
+             "the same when rates rise; only those who need a new loan pay more. So the squeeze of 2026, as we read it, "
+             "falls on buyers and builders, not on owners. That is the opposite of 2008, when the loans themselves went "
+             "bad.",
              base=[ch.frame, src], steps=[[ch.lines["delinquency"], m1], m2])

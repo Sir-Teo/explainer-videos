@@ -22,10 +22,13 @@ class Towers(VoiceoverScene):
                        y=-1.3, size=34, span=12.6)
         src = source("American Tower, Form 10-K for 2025: U.S. & Canada property segment", size=12)
         beat(self,
-             f"<bookmark mark='a'/> American Tower owned {T['sites']:,.0f} communications sites at the end of 2025, "
-             f"<bookmark mark='b'/> {T['us_sites']:,.0f} of them in the United States and Canada. <bookmark mark='c'/> "
-             f"Each of those brought in about {T['per_site'] / 1e3:,.0f} thousand dollars a year, <bookmark mark='d'/> and "
-             f"cost about {T['opex_site'] / 1e3:,.0f} thousand to run: ground rent, power and upkeep.",
+             "Meet one of the largest. <bookmark mark='a'/> American Tower owned about a hundred and fifty thousand "
+             "communications sites around the world at the end of 2025, "
+             f"<bookmark mark='b'/> some {T['us_sites'] / 1e3:,.0f} thousand of them in the United States and Canada. "
+             f"<bookmark mark='c'/> Each of those brought in about {T['per_site'] / 1e3:,.0f} thousand dollars a year in "
+             f"rent, <bookmark mark='d'/> and cost about {T['opex_site'] / 1e3:,.0f} thousand to run: rent for the ground "
+             "it stands on, power and upkeep. The carriers pay for the space their antennas take up; the tower company's "
+             "own costs are small.",
              base=[tw, src], steps=[c[0], c[1], c[2], c[3]])
 
     def us(self):
@@ -38,10 +41,11 @@ class Towers(VoiceoverScene):
         hd = tx(f"American Tower, US and Canada, 2025: a dollar of its ${T['us_rev'] / 1e3:.2f}bn of property revenue", 20, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("American Tower, Form 10-K for 2025: U.S. & Canada property segment", size=12)
         beat(self,
-             f"Put that together for the whole American business. <bookmark mark='a'/> Of each dollar of rent, about "
-             f"{100 * parts[0][1]:.0f} cents went on running the sites; <bookmark mark='b'/> "
-             f"{100 * parts[1][1]:.0f} cents was left as the segment's operating profit, <bookmark mark='c'/> before a "
-             "few cents of overheads, depreciation and interest. Few businesses anywhere keep so much of what they take in.",
+             "Put that together for the whole North American business. <bookmark mark='a'/> Of each dollar of rent, "
+             f"about {100 * parts[0][1]:.0f} cents went on running the sites; <bookmark mark='b'/> "
+             f"{100 * parts[1][1]:.0f} cents was left as the segment's operating profit, <bookmark mark='c'/> before "
+             "overheads, the wear on the towers and the interest on the debt that bought them. Few businesses anywhere keep so much of what they take in. Compare the carriers' dollar from chapter "
+             "three, where about a fifth was left.",
              base=[hd, src], steps=[VGroup(bar[0], labs[0]), VGroup(bar[1], labs[1]), VGroup(bar[2], labs[2])])
 
     def tenants(self):
@@ -61,12 +65,13 @@ class Towers(VoiceoverScene):
         beat(self,
              "Why is that such a good business? Because a tower costs almost the same with one tenant or four. "
              f"<bookmark mark='a'/> In the Works, a tower costs {T['build'] / 1e3:.0f} thousand dollars to build and each "
-             f"tenant pays {T['rent'] / 1e3:.0f} thousand a year: with one tenant it returns "
-             f"{100 * B[1]['yld']:.0f} per cent a year. <bookmark mark='b'/> Add a second carrier's antennas and it returns "
-             f"{100 * B[2]['yld']:.0f}. <bookmark mark='c'/> A third, {100 * B[3]['yld']:.0f}. At American Tower's revenue "
-             f"per site, the average American tower carries about {T['implied']:.1f} tenants at this rent. Every new tenant "
-             "is almost pure profit, and the carriers, competing with each other, keep needing more antennas on the same "
-             "towers.",
+             f"tenant pays {T['rent'] / 1e3:.0f} thousand a year. With one tenant, after the running costs, it returns "
+             f"about {100 * B[1]['yld']:.0f} per cent a year on what it cost, a modest return. <bookmark mark='b'/> Add a "
+             f"second carrier's antennas and it returns {100 * B[2]['yld']:.0f}, <bookmark mark='c'/> and a third, "
+             f"{100 * B[3]['yld']:.0f}. American Tower's revenue per site works out to between two and three tenants "
+             "at this rent. Every new tenant is almost pure profit, and the carriers, competing with each other, keep "
+             "needing more antennas on the same towers. Notice the rivalry this creates: the three carriers fight each "
+             "other on price, and all three pay the same landlord.",
              base=[tag], steps=[towers[0], towers[1], towers[2]])
 
     def world(self):
@@ -78,9 +83,10 @@ class Towers(VoiceoverScene):
         src = source("American Tower, Form 10-K for 2025", size=12)
         beat(self,
              "The same model works anywhere phones are spreading. <bookmark mark='a'/> American Tower's sites in the "
-             "United States and Canada brought in 5.25 billion dollars in 2025. <bookmark mark='b'/> Latin America, Africa, "
-             "Asia and Europe together brought in about four billion more, and it has added data centers, the next kind "
-             "of building every network needs.",
+             "United States and Canada brought in about five and a quarter billion dollars in 2025. "
+             "<bookmark mark='b'/> Latin America, Africa, Asia and Europe together brought in about four billion more, "
+             "and it has added data centres, buildings full of computers that every network and every online service "
+             "needs.",
              base=[rows.axis, lab, src], steps=[rows[0], VGroup(*rows[1:])])
 
     def margins(self):
@@ -93,10 +99,9 @@ class Towers(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts; American Tower, Form 10-K for 2025 (significant customers, churn)", size=12)
         beat(self,
              f"<bookmark mark='a'/> American Tower kept {T['amt_margin'][2025]:.0f} cents of operating profit per dollar in "
-             f"2025. <bookmark mark='b'/> Its biggest tenant, T-Mobile, which paid {get('amt30.tmus'):.0f} per cent of its "
-             f"revenue, kept {tm[2025]:.0f}; AT&T paid {get('amt30.att'):.0f} per cent and Verizon {get('amt30.vz'):.0f}. "
-             "The tenants come and go "
-             f"slowly: lost rent was about {T['churn']:.0f} per cent of American Tower's billings in 2025. As with ships and "
+             "2025. <bookmark mark='b'/> Its biggest tenant, T-Mobile, kept less than half as much. T-Mobile, AT&T and "
+             "Verizon together paid nearly half of American Tower's revenue, and the tenants come and go slowly: rent "
+             f"lost to departing tenants was about {T['churn']:.0f} per cent of its billings in 2025. As with ships and "
              "aircraft, the steadiest money is in owning the asset everyone needs and renting it out.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["American Tower"], ch.labels["American Tower"]),
                                          VGroup(ch.lines["T-Mobile"], ch.labels["T-Mobile"])])

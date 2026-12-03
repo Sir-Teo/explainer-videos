@@ -26,9 +26,10 @@ R = results()
 HOUSE, LAND, LOAN, PRICE, GOOD, BAD, OWN, OPTION, RENT, ALL = ("#F2A65A", "#7BD88F", "#7EC8F5", "#F6C453", "#7BD88F",
                                                                "#E8554E", "#F2A65A", "#7EC8F5", "#B58CFF", "#C9D3E0")
 GROUP_COL = {"builder": "#F2A65A", "factory": "#F2A7B5", "supply": "#7BD88F", "mortgage": "#7EC8F5", "broker": "#E8554E",
-             "landlord": "#B58CFF"}
+             "landlord": "#B58CFF", "world": "#F6C453"}
 GROUP_NAME = {"builder": "homebuilders", "factory": "factory-built homes", "supply": "supplies and stores",
-              "mortgage": "mortgage lenders", "broker": "brokers and portals", "landlord": "landlords"}
+              "mortgage": "mortgage lenders", "broker": "brokers and portals", "landlord": "landlords",
+              "world": "beyond America"}
 
 
 def card(scene, n, title: str, question: str, say: str, lit=()):

@@ -147,3 +147,86 @@ add(
     r("invh.homes", 86192, "homes", "single-family homes for lease Invitation Homes wholly owned at 31 December 2025 (about 1,880 "
       "square feet, three to four bedrooms)", "Invitation Homes Inc., Form 10-K for 2025", INVH, "2025-12-31"),
 )
+
+
+# ---- Added 2026-12-03: the landscape beyond America, Compass's commissions, UWM's channel. ----
+C2 = "2026-12-03"
+VANKE25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033104113.pdf"
+COLI25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033100942.pdf"
+SEKISUI25 = "https://www.sekisuihouse.co.jp/company/financial/library/ir_document/_227230/2025_kessan/t20260305e_10.pdf"
+BR26 = ("https://www.barrattredrow.co.uk/~/media/Files/B/Barratt-Developments-V2/documents/reports-and-presentation/2026/"
+        "full-year-results-2026.pdf")
+LODHA26 = "https://www.lodhagroup.com/sites/default/files/2026-07/Integrated_Report_FY2026.pdf"
+UWM = SEC + "1783398/000178339826000013/uwmc-20251231.htm"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
+
+
+def fx25(key, value, unit, series, definition):
+    return r2(key, value, unit, f"{definition}, 2025 annual average (FRED {series}, Federal Reserve H.10)",
+              "Board of Governors of the Federal Reserve System, H.10 foreign exchange rates, via FRED",
+              f"https://fred.stlouisfed.org/series/{series}", "2025", "official")
+
+
+add(
+    fx25("p25.fx.jpy", 149.5686, "JPY per USD", "AEXJPUS", "Japanese yen to one US dollar"),
+    fx25("p25.fx.cny", 7.1875, "CNY per USD", "AEXCHUS", "Chinese yuan to one US dollar"),
+    fx25("p25.fx.inr", 87.1468, "INR per USD", "AEXINUS", "Indian rupees to one US dollar"),
+    fx25("p25.fx.gbp", 1.3192, "USD per GBP", "AEXUSUK", "US dollars to one pound sterling"),
+    r2("comp.commissions", 81.6, "percent", "commissions and other related expense as a percentage of revenue, 2025 (82.3% in "
+       "2024); 'commissions paid to the Company's agents, who are independent contractors'", "Compass, Inc., Form 10-K for "
+       "2025, results of operations", COMP, "2025"),
+    r2("uwm.channel", 1, "flag", "'UWM is the largest overall residential mortgage lender as well as the largest purchase lender "
+       "in the U.S., by closed loan volume, despite originating loans exclusively through the wholesale channel' (to "
+       "Independent Mortgage Brokers)", "UWM Holdings Corporation, Form 10-K for 2025, business overview", UWM, "2025"),
+    r2("vanke.rev", 233.43, "RMB billion", "China Vanke revenue, 2025 (down 32.0%)", "China Vanke Co., Ltd., 2025 annual "
+       "results announcement (HKEX 02202), management discussion", VANKE25, "2025"),
+    r2("vanke.net", -88.56, "RMB billion", "loss for the year attributable to shareholders of the company, 2025", "China Vanke "
+       "Co., Ltd., 2025 annual results announcement", VANKE25, "2025"),
+    r2("vanke.due", 160.6, "RMB billion", "bank loans, other borrowings and bonds due within one year at 31 December 2025, "
+       "against cash of RMB61.5bn; the auditor reports a 'material uncertainty related to going concern'", "China Vanke Co., "
+       "Ltd., 2025 annual results announcement, auditor's report", VANKE25, "2025-12-31"),
+    r2("vanke.cash", 61.5, "RMB billion", "cash and cash equivalents at 31 December 2025", "China Vanke Co., Ltd., 2025 annual "
+       "results announcement, auditor's report", VANKE25, "2025-12-31"),
+    r2("coli.rev", 168.09, "RMB billion", "China Overseas Land & Investment revenue, 2025", "China Overseas Land & Investment "
+       "Limited, results announcement for the year ended 31 December 2025 (HKEX 00688), financial highlights", COLI25, "2025"),
+    r2("coli.net", 12.69, "RMB billion", "profit attributable to shareholders of the company, 2025 (net gearing 34.2%, average "
+       "borrowing cost 2.8%)", "China Overseas Land & Investment Limited, results announcement for 2025, financial highlights",
+       COLI25, "2025"),
+    r2("sekisui.rev", 4197922, "JPY million", "Sekisui House consolidated net sales, fiscal year to 31 January 2026",
+       "Sekisui House, Ltd., consolidated financial results for the fiscal year ended January 31, 2026 (5 March 2026), p. 1",
+       SEKISUI25, "FY2025 (to 2026-01-31)"),
+    r2("sekisui.net", 232095, "JPY million", "profit attributable to owners of parent, fiscal year to 31 January 2026",
+       "Sekisui House, Ltd., consolidated financial results for the fiscal year ended January 31, 2026, p. 1", SEKISUI25,
+       "FY2025 (to 2026-01-31)"),
+    r2("sekisui.overseas", 1286358, "JPY million", "net sales of the Overseas Business, fiscal year to 31 January 2026 "
+       "(operating profit down 50.5%); in U.S. homebuilding (M.D.C. Holdings, acquired April 2024) 'we increased incentives as "
+       "customers continued to take a wait-and-see attitude'", "Sekisui House, Ltd., consolidated financial results for the "
+       "fiscal year ended January 31, 2026, overseas business", SEKISUI25, "FY2025 (to 2026-01-31)"),
+    r2("br.rev", 6055.0, "GBP million", "Barratt Redrow revenue, 52 weeks to 28 June 2026", "Barratt Redrow plc, 52-week "
+       "results for the period ended 28 June 2026 (16 September 2026), highlights", BR26, "FY2026 (to 2026-06-28)"),
+    r2("br.net", 243.2, "GBP million", "profit attributable to ordinary shareholders, 52 weeks to 28 June 2026 (statutory)",
+       "Barratt Redrow plc, results for the period ended 28 June 2026, earnings per share note", BR26, "FY2026 (to 2026-06-28)"),
+    r2("br.homes", 17667, "homes", "total home completions including joint ventures, FY2026", "Barratt Redrow plc, results "
+       "for the period ended 28 June 2026, highlights", BR26, "FY2026 (to 2026-06-28)"),
+    r2("lodha.rev", 166762, "INR million", "Lodha Developers consolidated revenue from operations, year to 31 March 2026",
+       "Lodha Developers Limited, Integrated Report 2025-26, consolidated statement of profit and loss (PDF p. 229)",
+       LODHA26, "FY2026 (to 2026-03-31)"),
+    r2("lodha.net", 34282, "INR million", "consolidated profit for the year attributable to owners of the company, year to 31 "
+       "March 2026", "Lodha Developers Limited, Integrated Report 2025-26, consolidated statement of profit and loss (PDF "
+       "p. 229)", LODHA26, "FY2026 (to 2026-03-31)"),
+    r2("lodha.presales", 205, "INR billion", "pre-sales (bookings), FY2026, 'record'; the company calls itself 'among the "
+       "largest real estate developers in India'", "Lodha Developers Limited, Integrated Report 2025-26, management "
+       "discussion and analysis", LODHA26, "FY2026 (to 2026-03-31)"),
+)
+
+add(
+    r2("beke.platform", 1, "flag", "'Beike is the leading integrated online and offline platform for housing transactions and "
+       "services, which has a large operational scale covering over 90 cities'", "KE Holdings Inc., Form 20-F for 2025, risk "
+       "factors", SEC + "1809587/000110465926048109/beke-20251231x20f.htm", "2025"),
+    r2("coli.cost", 2.8, "percent", "average borrowing cost at 31 December 2025, 'among the lowest in the industry' (net gearing "
+       "34.2%)", "China Overseas Land & Investment Limited, results announcement for 2025, financial highlights", COLI25,
+       "2025-12-31"),
+)

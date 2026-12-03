@@ -32,8 +32,10 @@ class Outro(VoiceoverScene):
         ck = draw.cookie(0.7).move_to([-3.2, 0.3, 0])
         rk = draw.rocket(2.0, accent=VC).move_to([3.0, 0.3, 0])
         nxt = tx("Next: Part 48, Payments", 26, STOCK, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A cookie bought with borrowed money, and a rocket that will probably not reach orbit. Next time, the "
-                            "plumbing under every purchase in this series: payments."):
+        with self.voiceover("One last scene. Someone buys a packet of Oreos and taps a card at the till. In a couple of seconds the "
+                            "sale is approved; the money follows later, from the buyer's bank to the shop's, and several "
+                            "companies each take a small slice on the way. Who are they, and why has nobody managed to compete "
+                            "them away? Next time: payments."):
             self.play(LaggedStart(FadeIn(ck), FadeIn(rk), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

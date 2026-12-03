@@ -139,7 +139,22 @@ def results() -> dict:
         ms = [100 * sec[tk][y]["pretax"] / sec[tk][y]["revenue"] for y in ys if yy - 4 <= y <= yy]
         comp.append(dict(ticker=tk, name=NAMES[tk], fy=yy, revenue=sec[tk][yy]["revenue"], pretax=sec[tk][yy]["pretax"],
                          margin=float(np.median(ms)), years=len(ms)))
-    R["landscape"] = dict(aum=aum, companies=comp)
+    # outside America: two European managers (adjusted EBITDA over adjusted revenue, their own measures), SoftBank's
+    # Vision Funds, and the regulators' counts in China and India, in dollars at 2025's average rates
+    eur, cny, inr = get("fx46.eur"), get("fx46.cny"), get("fx46.inr")
+    world = [dict(name="EQT", home="Sweden", aum=get("eqt47.aum") * eur, revenue=get("eqt47.rev") * eur / 1000,
+                  margin=100 * get("eqt47.ebitda") / get("eqt47.rev")),
+             dict(name="CVC", home="Europe (Amsterdam-listed)", aum=get("cvc47.aum") * eur, revenue=get("cvc47.rev") * eur / 1000,
+                  margin=100 * get("cvc47.ebitda") / get("cvc47.rev"))]
+    svf = {"Vision Fund 1": (get("sb47.svf1_cost"), get("sb47.svf1_ret")), "Vision Fund 2": (get("sb47.svf2_cost"), get("sb47.svf2_ret")),
+           "openai": get("sb47.openai"), "svf2_fy": get("sb47.svf2_fy")}
+    regs = [dict(region="America", regulator="SEC (Form PF)", asof="Sept 2025", pe=get("pf47.pe_nav"), vc=get("pf47.vc_nav"),
+                 measure="net asset value"),
+            dict(region="China", regulator="AMAC", asof="Oct 2026", pe=get("amac47.pe") * 1000 / cny, vc=get("amac47.vc") * 1000 / cny,
+                 measure="net assets"),
+            dict(region="India", regulator="SEBI", asof="Sept 2026", pe=get("sebi47.cat2") * 1e7 / inr / 1e9,
+                 vc=get("sebi47.vc") * 1e7 / inr / 1e9, measure="money invested to date")]
+    R["landscape"] = dict(aum=aum, companies=comp, world=world, svf=svf, regs=regs)
 
     # Called it?
     mk = table("kkr47.marks")

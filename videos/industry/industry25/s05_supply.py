@@ -27,11 +27,13 @@ class Supply(VoiceoverScene):
         m3 = marker(ch.ax, 2025, S["starts"][2025] / 1e3, f"2025: {S['starts'][2025] / 1e3:.2f}m", HOUSE, side=UP)
         src = source("Census Bureau, housing starts (annual averages of SAAR), via FRED", size=12)
         beat(self,
-             "Start with how many homes America builds. <bookmark mark='a'/> In "
-             f"{pk} builders started {S['starts'][pk] / 1e6:.2f} million homes, with a far smaller population than today. "
-             f"<bookmark mark='b'/> After the 2008 crash, starts fell to {S['starts'][lo] / 1e3:.0f} thousand in {lo}, the "
-             f"lowest on this chart. <bookmark mark='c'/> In 2025, {S['starts'][2025] / 1e6:.2f} million: a recovery, but "
-             "below the levels of the 1970s and the 2000s.",
+             "Start with how many homes America builds. A housing start is a new home whose foundations have been "
+             f"begun. <bookmark mark='a'/> In {pk} builders started almost two and a half million homes, with a far "
+             "smaller population than today. <bookmark mark='b'/> After the 2008 crash, starts fell to under six hundred "
+             f"thousand in {lo}, the lowest on this chart. <bookmark mark='c'/> In 2025, about "
+             f"{S['starts'][2025] / 1e6:.1f} million: a recovery, but below the levels of the 1970s and the 2000s. Every home "
+             "that was not started in the lean years after the crash is a home that is not there to be bought today, and "
+             "a shortfall like that does not go away when building picks up; it has to be built off.",
              base=[ch.frame, src], steps=[[ch.lines["housing starts"], m1], m2, m3])
 
     def costs(self):
@@ -41,10 +43,10 @@ class Supply(VoiceoverScene):
                         yfmt=lambda v: f"x{v:.1f}", ylabel="prices, 2000 = 1", width=9.4, height=4.4, center=(-1.0, -0.45))
         src = source("Case-Shiller national index; BLS PPI for inputs to residential construction (goods) and CPI-U; via FRED", size=12)
         beat(self,
-             "Now prices. Since 2000, <bookmark mark='a'/> consumer prices in general have risen "
-             f"{P['cpi'][2025]:.1f} times, <bookmark mark='b'/> the materials that go into a house {P['ppi'][2025]:.1f} times, "
-             f"<bookmark mark='c'/> and house prices {P['cs'][2025]:.1f} times. Materials explain part of the rise. The rest "
-             "of the gap is in what the materials stand on: the land, and the right to build on it.",
+             "Now prices. Since 2000, <bookmark mark='a'/> consumer prices in general have not quite doubled; "
+             "<bookmark mark='b'/> the materials that go into a house have a little more than doubled; "
+             f"<bookmark mark='c'/> and house prices have risen more than {P['cs'][2025]:.0f} times. Materials explain part "
+             "of the rise. The rest of the gap is in what the materials stand on: the land, and the right to build on it.",
              base=[ch.frame, src], steps=[[ch.lines["all consumer prices"], ch.labels["all consumer prices"]],
                                           [ch.lines["building materials"], ch.labels["building materials"]],
                                           [ch.lines["house prices"], ch.labels["house prices"]]])
@@ -60,10 +62,10 @@ class Supply(VoiceoverScene):
         m3 = marker(ch.ax, 2025, P[2025], f"2025: {P[2025]:.1f}x", PRICE, side=DOWN)
         src = source("Census and HUD, median sales price of houses sold; Census, median household income; via FRED", size=12)
         beat(self,
-             "Against what households earn. <bookmark mark='a'/> In 1984 the median house sold for "
-             f"{P[1984]:.1f} times the median household's annual income. <bookmark mark='b'/> In {pk} it reached "
-             f"{P[pk]:.1f} times. <bookmark mark='c'/> In 2025, {P[2025]:.1f}. A house that took three and a half years of "
-             "income now takes nearly five.",
+             "Against what households earn. <bookmark mark='a'/> In 1984 the median house sold for about three and a half "
+             f"times the median household's income for a year. <bookmark mark='b'/> In {pk} it reached about five times. "
+             "<bookmark mark='c'/> In 2025, a little less, but close. A house that took three and a half years of "
+             "income now takes nearly five, and that is before a single dollar of interest.",
              base=[ch.frame, src], steps=[[ch.lines["price over income"], m1], m2, m3])
 
     def land(self):
@@ -95,10 +97,11 @@ class Supply(VoiceoverScene):
         m3 = marker(ch.ax, 2025, E[2025], f"2025: {E[2025]:.1f}", PRICE, side=UP)
         src = source("Census Bureau, monthly supply of new houses (annual averages), via FRED", size=12)
         beat(self,
-             "The builders' own stock tells the other half. <bookmark mark='a'/> In 2009 the new houses for sale would "
-             f"have taken {E[2009]:.0f} months to sell at the pace of the time. <bookmark mark='b'/> In 2020, "
-             f"{E[2020]:.1f} months: buyers took everything. <bookmark mark='c'/> In 2025, {E[2025]:.1f} months again, "
-             "close to the level of the crash. Builders have finished homes to sell, and too few buyers who can borrow "
+             "The builders' own stock tells the other half. Count the new houses for sale, and divide by how many sell "
+             "in a month: that is the months of supply. <bookmark mark='a'/> In 2009 the new houses for sale would have "
+             f"taken about {E[2009]:.0f} months to sell at the pace of the time. <bookmark mark='b'/> In 2020, under five "
+             "months: buyers took everything. <bookmark mark='c'/> In 2025, almost nine months again, close to the level "
+             "of the crash. Builders have finished homes to sell, and too few buyers who can borrow "
              "enough to buy them at today's prices and rates.",
              base=[ch.frame, src], steps=[[ch.lines["months' supply"], m1], m2, m3])
 
@@ -116,7 +119,8 @@ class Supply(VoiceoverScene):
         src = source("Census Bureau, new one-family houses sold (annual averages of SAAR), via FRED", size=12)
         beat(self,
              "And sales of new houses. <bookmark mark='a'/> At the top of the boom, in "
-             f"{pk}, builders sold {S[pk] / 1e3:.2f} million new single-family houses. <bookmark mark='b'/> In {lo}, "
-             f"{S[lo] / 1e3:.2f} million, a quarter of that. <bookmark mark='c'/> In 2025, {S[2025] / 1e3:.2f} million: "
-             "the market has come back to the middle, not to the boom.",
+             f"{pk}, builders sold almost {S[pk] / 1e3 + 0.02:.1f} million new single-family houses. <bookmark mark='b'/> In "
+             f"{lo}, about a quarter of that. <bookmark mark='c'/> In 2025, a little over half the peak: the market has "
+             "come back to the middle, not to the boom. Fewer sales, at higher prices, with more houses waiting: that "
+             "is a market where the buyer's loan, not the builder's costs, sets the pace.",
              base=[ch.frame, src], steps=[[ch.lines["new homes sold"], m1], m2, m3])

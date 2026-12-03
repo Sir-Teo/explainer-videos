@@ -137,8 +137,8 @@ class Fee(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> nearly every cost is a person, or a desk for one. <bookmark mark='b'/> The partners keep "
-             "what is left, more than a third of every pound at a top law firm. <bookmark mark='c'/> Profit per partner is margin, "
-             "times revenue per person, times people per partner. <bookmark mark='d'/> Law sells a few expensive hours; consulting "
-             "sells many cheaper ones.",
+             "The fee, then. <bookmark mark='a'/> Nearly every cost is a person, or a desk for one. <bookmark mark='b'/> The "
+             "partners keep what is left, more than a third of every pound at a top law firm. <bookmark mark='c'/> Profit per "
+             "partner is margin, times revenue per person, times people per partner. <bookmark mark='d'/> Law sells a few "
+             "expensive hours; consulting sells many cheaper ones.",
              base=[head("Where the fee goes"), tag], steps=list(g))

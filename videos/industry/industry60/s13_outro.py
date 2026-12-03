@@ -33,26 +33,34 @@ class Outro(VoiceoverScene):
         c1 = stat_cards([(f"-{100 * (1 - H['ship25'] / H['ship15']):.0f}%", "Altria's cigarettes, 2015-2025", TOB),
                          (bn(H["div_sum"], 0), "its dividends over those years", LIVE),
                          (f"-{T[0]['fall']:.0f}%", "newspaper advertising since 2000, in real terms", PAPER)], y=1.1, size=30, span=12.4)
-        c2 = stat_cards([(bn(U["choices"]["sell"], 2) + " vs " + bn(U["choices"]["as usual"], 2), "Run it: sold, against run as usual", NEW),
+        c2 = stat_cards([(bn(U["choices"]["sell"], 2) + " vs " + bn(U["choices"]["as usual"], 2), f"Larkfield Press: sold, against run as usual", NEW),
                          (f"{get('cdc60.land24'):.0f}%", "of American adults with a landline at home", OLD)], y=-1.3, size=30, span=10.0)
         src = source("Altria's Forms 10-K; Pew; the Works; NCHS", size=12)
         beat(self,
-             f"Five numbers to keep. <bookmark mark='a'/> Altria's cigarettes, down {100 * (1 - H['ship25'] / H['ship15']):.0f} "
-             f"per cent in ten years, <bookmark mark='b'/> while it paid its owners {H['div_sum']:.0f} billion dollars. "
-             f"<bookmark mark='c'/> Newspaper advertising, down {T[0]['fall']:.0f} per cent since 2000 in today's money. "
-             f"<bookmark mark='d'/> Run it's business, worth {U['choices']['sell']:.2f} billion sold and "
-             f"{U['choices']['as usual']:.2f} billion run as usual. <bookmark mark='e'/> And about a fifth of American adults "
-             "with a landline at home.",
+             "Five things to take away. <bookmark mark='a'/> Altria sold half as many cigarettes in 2025 as ten years "
+             f"before, <bookmark mark='b'/> and paid its owners {H['div_sum']:.0f} billion dollars along the way. "
+             "<bookmark mark='c'/> Newspapers lost nearly nine-tenths of their advertising money, in today's dollars. "
+             f"<bookmark mark='d'/> Larkfield Press was worth three times as much sold to a consolidator as carried on as usual. "
+             "<bookmark mark='e'/> And only about one American adult in five still has a landline at home.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
-        a = draw.newspaper(1.3).move_to([-4.6, 0.3, 0])
-        b = draw.film_roll(1.1).move_to([-1.2, 0.2, 0])
-        c = draw.desk_phone(1.6).move_to([2.2, 0.0, 0])
-        d = draw.vinyl(0.8).move_to([5.0, 0.2, 0])
+        a = draw.blast_furnace(2.4).move_to([-4.4, 0.3, 0])
+        b = draw.certificate(3.0, color=NEW, title="GOLDEN SHARE").move_to([0.0, 0.4, 0])
+        c = draw.capitol(2.2, color=CORE).move_to([4.4, 0.2, 0])
         nxt = tx("Next: Part 61, One Industry, Five Countries", 26, NEW, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A newspaper, a roll of film, a telephone with a cord, and a record that came back. Next time, "
-                            "one industry in five countries, and why it looks so different in each."):
-            self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), FadeIn(d), lag_ratio=0.3), run_time=2.0)
+        with self.voiceover("One old industry closes this film and opens the next. <bookmark mark='a'/> In June 2025 U. S. "
+                            "Steel, an American steelmaker founded in 1901, was sold to Japan's Nippon Steel. "
+                            "<bookmark mark='b'/> As the price of its approval, the American government took a single share "
+                            "in it, a golden share, with rights over the company's governance, its production at home and "
+                            "its trade. <bookmark mark='c'/> Why would a government want a say in a business the market "
+                            "could run? And why does the same industry, with the same furnaces, look so different from one "
+                            "country to the next? Next time: one industry, five countries.") as vo:
+            vo.wait_until("a")
+            self.play(FadeIn(a, shift=UP * 0.2), run_time=1.0)
+            vo.wait_until("b")
+            self.play(FadeIn(b, shift=UP * 0.2), run_time=1.0)
+            vo.wait_until("c")
+            self.play(FadeIn(c, shift=UP * 0.2), run_time=1.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

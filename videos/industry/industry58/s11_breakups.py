@@ -68,11 +68,11 @@ class Breakups(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([0, -1.6, 0])
         for m in lines:
             fit(m)
-        src = source("Honeywell International, Form 10-Q for the quarter to 30 September 2026; this series' reading below", size=12)
+        src = source("Honeywell International, Form 10-Q for the quarter to 30 September 2026; the reasons below are ours", size=12)
         beat(self,
              "<bookmark mark='a'/> Why break up? Honeywell's stated reason is focus: 'to better position both companies to "
-             "focus on and pursue opportunities ... unique to each company's sector'. <bookmark mark='b'/> In this series' "
-             "reading, there is more. Investors can now own the parts they want and build the mix themselves; each "
+             "focus on and pursue opportunities ... unique to each company's sector'. <bookmark mark='b'/> There are deeper "
+             "reasons too. Investors can now own the parts they want and build the mix themselves; each "
              "management is paid on its own results; and in a deep capital market, chapter two's Works said, a head office "
              "between a business and its investors adds a cost and little else.",
              base=[src], steps=[q, lines])
@@ -97,7 +97,7 @@ class Breakups(VoiceoverScene):
                 ("a spin-off sells nothing: owners hold the pieces directly", CORE),
                 ("the giants that stay together are built around one core", GAIN)],
                "So: <bookmark mark='a'/> many of America's old industrial conglomerates are becoming separate companies. "
-               "<bookmark mark='b'/> The stated reason is focus; the deeper one, in this series' reading, is that deep capital "
+               "<bookmark mark='b'/> The stated reason is focus; the deeper one, we think, is that deep capital "
                "markets leave a head office little to add. <bookmark mark='c'/> A spin-off sells nothing: the owners simply "
                "hold the pieces directly. <bookmark mark='d'/> The giants that stay together are built around one great "
                "business.")

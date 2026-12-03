@@ -5,8 +5,8 @@ from videos.industry.industry42.common import *  # noqa: F403
 
 class Buildout(VoiceoverScene):
     def construct(self):
-        card(self, 5, "The build-out", "How much is being spent, and how much revenue would it take to earn it back?",
-             "Chapter five. The build-out: what the largest buyers spend on data centres, and what that spending needs to earn.",
+        card(self, 7, "The build-out", "How much is being spent, and how much revenue would it take to earn it back?",
+             "Chapter seven. The build-out: what the largest buyers spend on data centres, and what that spending needs to earn.",
              lit=("dollar", "change"))
         self.history()
         self.ttm()
@@ -38,11 +38,12 @@ class Buildout(VoiceoverScene):
         hd = tx(f"Capital spending over the latest twelve months: {bn(C['total'], 0)}", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         src = source("Forms 10-K and 10-Q to September 2026 (Oracle to August); this series' sums of the latest four quarters", size=12)
         beat(self,
-             "Now the latest twelve months, to about September 2026. <bookmark mark='a'/> Amazon spent "
-             f"{C['ttm']['Amazon']:.0f} billion dollars. <bookmark mark='b'/> Alphabet, {C['ttm']['Alphabet']:.0f}. "
-             f"<bookmark mark='c'/> Microsoft, {C['ttm']['Microsoft']:.0f}. <bookmark mark='d'/> Meta, {C['ttm']['Meta']:.0f}. "
-             f"<bookmark mark='e'/> Oracle, {C['ttm']['Oracle']:.0f}. In all, {C['total']:.0f} billion dollars in a year, much of "
-             "it on chips and the buildings to hold them.",
+             "Now the latest twelve months, to about September 2026, which accountants call capital spending, or capex: money "
+             "spent on things that last, rather than on running costs. <bookmark mark='a'/> Amazon spent the most, "
+             f"{C['ttm']['Amazon']:.0f} billion dollars. <bookmark mark='b'/> Alphabet came next, <bookmark mark='c'/> then "
+             "Microsoft, <bookmark mark='d'/> Meta, <bookmark mark='e'/> and Oracle, a seller of databases that has turned "
+             f"itself into a cloud. In all, {C['total']:.0f} billion dollars in a year, much of it on chips and the "
+             "buildings to hold them.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def need(self):
@@ -74,7 +75,7 @@ class Buildout(VoiceoverScene):
         beat(self,
              "The answer depends heavily on how long the equipment lasts. <bookmark mark='a'/> If it is worn out or obsolete "
              f"in three years, the year's spending needs {nd[3]:.0f} billion of revenue a year. <bookmark mark='b'/> Five years, "
-             f"{nd[5]:.0f}. <bookmark mark='c'/> Seven years, {nd[7]:.0f}. Chapter seven asks which is right.",
+             f"{nd[5]:.0f}. <bookmark mark='c'/> Seven years, {nd[7]:.0f}. Chapter ten asks which is right.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def compare(self):
@@ -87,8 +88,8 @@ class Buildout(VoiceoverScene):
         beat(self,
              "Is the revenue arriving? <bookmark mark='a'/> Nvidia's data-centre sales over the last four quarters were "
              f"{C['nv_dc_ttm']:.0f} billion dollars, equal to about half of what the five spent. <bookmark mark='b'/> The clouds' own revenue "
-             f"is growing fast: Google Cloud's doubled in a year; <bookmark mark='c'/> Azure's grew {D['azure']} per cent. In this "
-             "series' reading, the clouds are earning on renting the machines today; whether the customers renting them earn it "
+             f"is growing fast: Google Cloud's doubled in a year; <bookmark mark='c'/> Microsoft's Azure grew by nearly half."
+             " The clouds are earning on renting out the machines today. Whether the customers renting them earn it "
              "back is the open question.",
              base=[src], steps=list(c))
 
@@ -100,10 +101,10 @@ class Buildout(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             f"So: <bookmark mark='a'/> five companies spend about {C_total():.0f} billion dollars a year on the build-out. "
-             "<bookmark mark='b'/> Repaying one year of it takes hundreds of billions of revenue a year. <bookmark mark='c'/> "
-             "How long the chips last changes the answer by half. <bookmark mark='d'/> And the clouds' revenue is growing; "
-             "their customers' is the question.",
+             f"Put plainly: <bookmark mark='a'/> five companies spend about {C_total():.0f} billion dollars a year on the "
+             "build-out. <bookmark mark='b'/> Repaying one year of it takes hundreds of billions of revenue a year. "
+             "<bookmark mark='c'/> How long the chips last changes the answer by half. <bookmark mark='d'/> And the clouds' "
+             "revenue is growing; their customers' is the question.",
              base=[head("The build-out"), tag], steps=list(g))
 
 

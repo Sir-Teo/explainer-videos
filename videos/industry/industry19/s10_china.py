@@ -42,9 +42,9 @@ class China(VoiceoverScene):
         beat(self,
              "Here are the world's biggest exporters of excavators, the machines with a cab that turns all the way "
              "round. <bookmark mark='a'/> For years Japan led, exporting five to ten billion dollars of them a year. "
-             f"<bookmark mark='b'/> China's exports were {ex['China'][2015]:.1f} billion dollars in 2015. Then they took "
-             f"off: {ex['China'][2022]:.1f} billion in 2022, <bookmark mark='c'/> and {ex['China'][2025]:.1f} billion in "
-             f"2025, ahead of Japan's {ex['Japan'][2025]:.1f}.",
+             "<bookmark mark='b'/> China's exports were small until a few years ago. Then they took off, "
+             f"<bookmark mark='c'/> and in 2025, at {ex['China'][2025]:.1f} billion dollars, China was ahead of Japan. In "
+             "ten years China had gone from a small exporter of excavators to the largest.",
              base=[ch.frame, src],
              steps=[[ch.lines[k] for k in ("Japan", "South Korea", "Germany", "United States")] +
                     [ch.labels[k] for k in ("Japan", "South Korea", "Germany", "United States")],
@@ -66,10 +66,11 @@ class China(VoiceoverScene):
         key = tx(f"each icon: {per:,} machines", 14, GREY_B).next_to(price, UP, buff=0.12)
         src = source("UN Comtrade: HS 842952, quantities as reported", size=12)
         beat(self,
-             "Count machines instead of dollars and the gap is larger. <bookmark mark='a'/> China exported "
-             f"{c15:,.0f} excavators in 2015 and {c25:,.0f} in 2025. <bookmark mark='b'/> Japan exported about "
-             f"{j25:,.0f}. <bookmark mark='c'/> China's are, on average, much cheaper: about "
+             "Count machines instead of dollars and the gap is larger. <bookmark mark='a'/> China exported about "
+             f"{c25 / c15:.0f} times as many excavators in 2025 as in 2015, <bookmark mark='b'/> twice as many as Japan. "
+             "<bookmark mark='c'/> China's are, on average, much cheaper: about "
              f"{1e6 * ex['China'][2025] / c25:,.0f} thousand dollars each against Japan's "
              f"{1e6 * ex['Japan'][2025] / j25:,.0f}. Selling the machines is the first step. Whether China's makers can "
-             "build the dealers and the installed base that the incumbents live on is the next.",
+             "build the dealers and the installed base that the incumbents live on is the next, and the landscape will "
+             "show how far one of them has come.",
              base=[key, src], steps=[[icons_c, lc], [icons_j, lj], price])

@@ -24,11 +24,11 @@ class Land(VoiceoverScene):
         lots = VGroup(*[draw.plot_lot(0.6) for _ in range(8)]).arrange(RIGHT, buff=0.2).move_to([0, 2.3, 0])
         src = source("D.R. Horton, Inc., Form 8-K of 29 October 2026: land and lot position", size=12)
         beat(self,
-             f"D.R. Horton had {tot:,.0f} lots owned or controlled in September 2026: enough for about seven years of its "
-             f"sales. <bookmark mark='a'/> It owned {D['owned']:,.0f} of them, {100 * D['owned'] / tot:.0f} per cent. "
-             f"<bookmark mark='b'/> The other {D['controlled']:,.0f}, {100 * D['controlled'] / tot:.0f} per cent, it "
-             "controlled through contracts to buy them later, many from Forestar, a lot developer it majority owns. A year "
-             f"earlier the owned share was {100 * D['owned25'] / (D['owned25'] + D['controlled25']):.0f} per cent.",
+             f"D.R. Horton had more than half a million lots owned or controlled in September 2026: enough for about "
+             "seven years of its sales. <bookmark mark='a'/> It owned fewer than a quarter of them. "
+             "<bookmark mark='b'/> The rest, more than three quarters, it controlled through contracts to buy them later, "
+             "many from Forestar, a lot developer it majority owns. A year earlier the owned share was a little higher, "
+             "about a quarter. Each year, a little less land on its own books, and a little more held at arm's length.",
              base=[lots, src], steps=[[bar[0], labs[0]], [bar[1], labs[1]]])
 
     def lennar(self):
@@ -42,8 +42,8 @@ class Land(VoiceoverScene):
         beat(self,
              "Lennar went further. <bookmark mark='a'/> At the end of fiscal 2024, "
              f"{L['controlled'][0]:.0f} per cent of its homesites were controlled through options rather than owned. "
-             f"<bookmark mark='b'/> A year later, {L['controlled'][1]:.0f} per cent, mostly through land banks: investors who "
-             "buy and hold the land and sell it to Lennar lot by lot as it builds. In February 2025 it spun off much of its "
+             "<bookmark mark='b'/> A year later, almost all of them, mostly through land banks: investors who buy and hold "
+             "the land and sell it to Lennar lot by lot as it builds. In February 2025 it spun off much of its "
              "own land into a separate listed company, Millrose, to do exactly that. <bookmark mark='c'/> It calls this "
              "its 'land-light strategy'.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], q])
@@ -61,9 +61,11 @@ class Land(VoiceoverScene):
              "And one builder has done it for decades. <bookmark mark='a'/> NVR, whose homes are sold under brands such "
              "as Ryan Homes, says it generally does not develop land at all: it buys finished lots from developers under "
              "fixed-price agreements, with deposits it can forfeit. <bookmark mark='b'/> At the end of 2025 it controlled "
-             f"{N['lots']:,.0f} lots that way, <bookmark mark='c'/> backed by {N['deposits']:,.0f} million dollars of cash "
-             f"deposits: <bookmark mark='d'/> about {N['per_lot']:.1f} thousand dollars a lot. Its median profit margin "
-             "over the last five years has been among the highest of the large builders.",
+             f"about {N['lots'] / 1e3:.0f} thousand lots that way, <bookmark mark='c'/> backed by under a billion dollars "
+             f"of cash deposits: <bookmark mark='d'/> about {N['per_lot']:.1f} thousand dollars a lot, a small fraction "
+             "of what a lot costs. Its median profit margin over the last five years has been among the highest of the large "
+             "builders: the builder that owns almost no land keeps more of each dollar than "
+             "most.",
              base=[src], steps=[q, c[0], c[1], c[2]])
 
     def walk(self):
@@ -76,10 +78,10 @@ class Land(VoiceoverScene):
         src = source("Lennar Corporation, Form 10-K for fiscal 2025", size=12)
         beat(self,
              "And the option was used. <bookmark mark='a'/> In fiscal 2025 Lennar walked away from "
-             f"{L['walked']:,.0f} homesites it had controlled, <bookmark mark='b'/> and wrote off "
-             f"{L['writeoff']:.1f} million dollars of deposits: about {1e3 * L['writeoff'] / L['walked']:.1f} thousand "
-             "dollars a lot, a small price for land it no longer wanted. That is Run it's bust case, in a real annual "
-             "report.",
+             f"{L['walked']:,.0f} homesites it had controlled, <bookmark mark='b'/> and wrote off the deposits on them: "
+             f"about {1e3 * L['writeoff'] / L['walked']:.1f} thousand dollars a lot, a small price for land it no longer "
+             "wanted. A builder that owned those lots would have had to build on them at a loss, or sell them at one. That "
+             "is Run it's bust case, in a real annual report.",
              base=[lots, src], steps=[[c[0], cross], c[1]])
 
     def years(self):
@@ -106,9 +108,8 @@ class Land(VoiceoverScene):
         src = source("D.R. Horton, Inc., Form 8-K of 29 October 2026 and Form 10-K for fiscal 2026", size=12)
         beat(self,
              "D.R. Horton also split the business in two. <bookmark mark='a'/> Forestar, a separately listed company it "
-             "majority owns, buys raw land and turns it into finished lots, roads and pipes included: it owned or "
-             f"controlled {get('dhi.forestar'):,.0f} lots in September 2026. <bookmark mark='b'/> And {get('dhi.third'):.0f} "
-             "per cent of the homes D.R. Horton "
-             "closed in fiscal 2026 stood on lots developed by Forestar or by other developers, up from 65 per cent a year "
-             "before. The builder builds; someone else does the slow, risky work of turning fields into lots.",
+             "majority owns, buys raw land and turns it into finished lots, roads and pipes included, the slow work of "
+             "permits, grading and pipes that Run it counted in years. <bookmark mark='b'/> And about two thirds of the homes D.R. "
+             "Horton closed in fiscal 2026 stood on lots developed by Forestar or by other developers, a little more than "
+             "a year before. The builder builds; someone else does the slow, risky work of turning fields into lots.",
              base=[lots, src], steps=[c[0], c[1]])

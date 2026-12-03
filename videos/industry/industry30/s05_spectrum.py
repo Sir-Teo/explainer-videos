@@ -23,13 +23,16 @@ class Spectrum(VoiceoverScene):
             wave = FunctionGraph(lambda x, f=f: 0.25 * np.sin(2 * np.pi * f * 2 * x), x_range=[-6.2, -2.6], color=c, stroke_width=3).move_to([-4.4, y, 0])
             g.add(VGroup(wave, tx(n, 19, c, bold=True).move_to([0.6, y + 0.2, 0], aligned_edge=LEFT),
                          tx(d, 16, GREY_A).move_to([0.6, y - 0.25, 0], aligned_edge=LEFT)))
-        tag = estimate_tag("this series' reading; the bands are those named in Verizon's Form 10-K for 2025", size=12)
+        tag = estimate_tag("the physics in brief; the bands are those named in Verizon's Form 10-K for 2025", size=12)
         beat(self,
-             "Not all airwaves are alike. In this series' reading, <bookmark mark='a'/> the low frequencies travel far and "
-             "through walls, so one tower covers a lot of countryside, but they carry little traffic. "
-             "<bookmark mark='b'/> The middle frequencies, like the band called C-Band, cover a town and carry much more: "
-             "these were the prize of the 2020s. <bookmark mark='c'/> The highest, millimetre waves, carry the most but "
-             "barely cross a street. A carrier needs a layer of each.",
+             "Not all airwaves are alike. A radio wave's frequency is how many times it oscillates in a second: "
+             "megahertz means millions of times, gigahertz thousands of millions. The rule of thumb is a trade between "
+             "reach and capacity. <bookmark mark='a'/> The low frequencies travel far and through walls, so one tower "
+             "covers a lot of countryside, but each band carries little traffic. <bookmark mark='b'/> The middle "
+             "frequencies, like the band called C-Band, cover a town from a tower and carry much more: these were the "
+             "prize of the 2020s. <bookmark mark='c'/> The highest, millimetre waves, carry the most but barely cross a "
+             "street. A national carrier needs a layer of each: low band for coverage, mid band for "
+             "the cities' traffic, and the highest for stadiums and crowded streets.",
              base=[tag], steps=[g[0], g[1], g[2]])
 
     def cband(self):
@@ -41,12 +44,14 @@ class Spectrum(VoiceoverScene):
         rows = hbars(items, max_value=50, x0=0.6, top=0.4, row=1.1, length=5.2, size=17, bar_h=0.55)
         src = source("Verizon, Form 10-K for 2020; AT&T, Form 10-K for 2021", size=12)
         beat(self,
-             "The biggest American auction of recent years sold a band known as C-Band, and ended in February 2021. "
-             f"<bookmark mark='a'/> Verizon alone won about {S['vz']:.1f} billion dollars of licences. "
-             f"<bookmark mark='b'/> AT&T spent {S['att']:.1f} billion on acquisitions in 2021, mostly C-Band licences "
-             "and the cost of clearing the band. For a year's worth of their capital spending, they bought the right to "
-             "use some frequencies, and still had to build the antennas to use them. The licences sit on the balance "
-             "sheet as assets, and earn nothing until the network is built.",
+             "In America the airwaves are sold by the Federal Communications Commission, the FCC, the regulator of "
+             "broadcasting and telecoms. The biggest auction of recent years sold the C-Band, and its results were "
+             f"announced in February 2021. <bookmark mark='a'/> Verizon alone won about {S['vz']:.1f} billion dollars "
+             "of licences. <bookmark mark='b'/> AT&T spent another twenty-five billion on acquisitions that year, mostly "
+             "C-Band licences and the cost of clearing the band for mobile use: for AT&T, more than a year and a half of "
+             "its capital spending, paid for the right to use some frequencies, and it still had to build the antennas "
+             "to use them. The licences sit on the balance sheet as assets and earn nothing until the network is "
+             "built. This is the pay-first order of the auction room, in real money.",
              base=[src], steps=[q, VGroup(rows.axis, rows[0]), rows[1]])
 
     def echo(self):
@@ -66,11 +71,11 @@ class Spectrum(VoiceoverScene):
         l2 = tx(f"about ${S['spacex']:.0f}bn, up to $11bn in SpaceX shares", 15, OVER).next_to(a2, DOWN, buff=0.05)
         src = source("EchoStar, Form 10-K for 2025; AT&T, Form 10-Q for the third quarter of 2026", size=12)
         beat(self,
-             "Licences can also be sold, and in 2025 the largest owner of unused American spectrum sold most of its "
-             "own. <bookmark mark='a'/> EchoStar, which as DISH had set out to build a fourth national network, "
-             f"<bookmark mark='b'/> agreed to sell licences to AT&T for {S['att_echo']:.2f} billion dollars in cash, a "
-             "sale completed in July 2026, <bookmark mark='c'/> and others to SpaceX for about "
-             f"{S['spacex']:.0f} billion, much of it in SpaceX shares.",
+             "Licences can also be sold between companies, with the regulator's approval, and in 2025 one company put "
+             "its own up for sale. <bookmark mark='a'/> EchoStar, which as DISH had set out to build a fourth national "
+             "network, <bookmark mark='b'/> agreed to sell licences to AT&T for about twenty-three billion dollars in "
+             "cash, a sale completed in July 2026, <bookmark mark='c'/> and others to SpaceX, the rocket company that "
+             f"runs the Starlink satellites, for about {S['spacex']:.0f} billion, much of it paid in SpaceX shares.",
              base=[src], steps=[e, VGroup(a1, l1, a), VGroup(a2, l2, x)])
 
     def loss(self):
@@ -83,8 +88,9 @@ class Spectrum(VoiceoverScene):
         src = source("EchoStar, Form 10-K for 2025; SEC company facts", size=12)
         beat(self,
              "And the network it had built? <bookmark mark='a'/> In its own words, it 'terminated' the deployment and "
-             "began taking it apart, moving its customers onto AT&T's network. <bookmark mark='b'/> In 2025 it took in "
-             f"{S['sats_rev']:.0f} billion dollars <bookmark mark='c'/> and reported an operating loss of "
-             f"{abs(S['sats_op']):.0f} billion, after writing down spectrum and a network it would no longer use. The "
-             "airwaves were worth more to the networks that already had customers.",
+             "began taking it apart, moving its customers onto AT&T's network, where it now rents capacity. "
+             f"<bookmark mark='b'/> In 2025 it took in {S['sats_rev']:.0f} billion dollars <bookmark mark='c'/> and "
+             f"reported an operating loss of {abs(S['sats_op']):.0f} billion. Nearly all of that loss was write-downs, "
+             "charges for equipment, leases and licences it would no longer use. The airwaves were worth more to "
+             "the networks that already had the customers to fill them.",
              base=[src], steps=[q, c[0], c[1]])

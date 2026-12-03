@@ -30,14 +30,13 @@ class Jobs(VoiceoverScene):
         src = source("US Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025", size=12)
         J_ = {k: J[k]["employment"] / 1000 for k, _, _ in ORDER}
         beat(self,
-             "<bookmark mark='a'/> The government counts them, roughly. In May 2025 America employed about "
-             f"{J_['13-1161']:,.0f} thousand market research analysts and marketing specialists, and "
-             f"{J_['13-1111']:,.0f} thousand management analysts, the category that holds most consultants. "
-             f"<bookmark mark='b'/> {J_['13-2051']:,.0f} thousand financial and investment analysts, the people who study "
-             f"companies for banks and funds; {J_['15-2051']:,.0f} thousand data scientists; and smaller groups: "
-             f"{J_['13-2041']:,.0f} thousand credit analysts, {J_['13-2054']:,.0f} thousand risk specialists, "
-             f"{J_['27-3023']:,.0f} thousand reporters and news analysts, and only {J_['19-3011']:,.0f} thousand "
-             "economists. None of these categories is only about industries; together they are the trade's labour force.",
+             "<bookmark mark='a'/> The government counts them, roughly. The two largest groups in May 2025, each about "
+             "nine hundred thousand strong, were market research analysts and management analysts, the category that holds "
+             "most consultants. <bookmark mark='b'/> Then about "
+             f"{J_['13-2051']:,.0f} thousand financial and investment analysts, the people who study companies for banks "
+             "and funds, and about a quarter of a million data scientists. The rest are smaller groups: credit analysts, "
+             "risk specialists, reporters, and fewer than twenty thousand economists. None of these jobs is only about "
+             "industries; together, some two and a half million people, they are the trade's labour force.",
              base=[hd, src, rows.axis], steps=[VGroup(*rows[:2]), VGroup(*rows[2:])])
 
     def pay(self):
@@ -48,11 +47,10 @@ class Jobs(VoiceoverScene):
         hd = tx("Median annual wage, May 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("US Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The pay. The median wage across all American jobs was about "
-             f"{J['00-0000']['median'] / 1000:.0f} thousand dollars. <bookmark mark='b'/> Financial analysts' median was "
-             f"{J['13-2051']['median'] / 1000:.0f} thousand, management analysts' {J['13-1111']['median'] / 1000:.0f} "
-             f"thousand, economists' {J['19-3011']['median'] / 1000:.0f} thousand, and reporters' "
-             f"{J['27-3023']['median'] / 1000:.0f} thousand. The median hides the tail: the best-paid tenth of financial "
+             f"<bookmark mark='a'/> The pay. The median wage across all American jobs, the one in the middle, was about "
+             f"{J['00-0000']['median'] / 1000:.0f} thousand dollars. <bookmark mark='b'/> Every one of these groups earns "
+             "more. Financial analysts and management analysts earn about twice the median, and economists more still. "
+             "The median hides the tail: the best-paid tenth of financial "
              f"analysts earned more than {J['13-2051']['p90'] / 1000:.0f} thousand, and the survey leaves out year-end "
              "bonuses, which matter most in finance.",
              base=[hd, src, rows.axis], steps=[rows[-1], VGroup(*rows[:-1])])
@@ -92,7 +90,7 @@ class Jobs(VoiceoverScene):
              "filings: the annual report, the quarterly reports, and the short notices of anything material. "
              "<bookmark mark='c'/> What governments and others count: the Census Bureau's sales, the Labor Department's "
              "jobs, trade and price data. <bookmark mark='d'/> And what people say: customers, suppliers, competitors and "
-             "former employees. The rest of this part takes them in that order.",
+             "former employees. The rest of this film takes them in that order.",
              base=[tag], steps=[VGroup(rep, labs[0]), VGroup(k, labs[1]), VGroup(lap, labs[2]), VGroup(ppl, labs[3])])
 
     def lesson_(self):
@@ -103,8 +101,8 @@ class Jobs(VoiceoverScene):
                 ("paid well above the median job", NEW),
                 ("seven jobs, told apart by who pays", CASH),
                 ("one craft, on the same filings, data and people", CORE)],
-               "So: <bookmark mark='a'/> a few hundred thousand people in America analyse companies for banks and funds, and "
+               "<bookmark mark='a'/> A few hundred thousand people in America analyse companies for banks and funds, and "
                "far more do related work as consultants and researchers. <bookmark mark='b'/> They are paid well above the "
                "median job. <bookmark mark='c'/> Their jobs differ mostly in who pays them, <bookmark mark='d'/> and they "
                "share one craft, worked on the same filings, data and people.",
-               tag="BLS, May 2025; this series' reading")
+               tag="BLS, May 2025; the film's reading")

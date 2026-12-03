@@ -28,8 +28,9 @@ class Economics(VoiceoverScene):
              "<bookmark mark='a'/> Who else sells this? In the real market the two largest dental distributors own the "
              "longest-standing systems. Henry Schein reports an active user base of about "
              f"{hs:,.0f} practices for its practice-management products, Dentrix among them, worldwide. "
-             "<bookmark mark='b'/> The invented company has about eleven thousand. <bookmark mark='c'/> Against America's "
-             f"{M['dental']['estab']:,} dental offices, the incumbents are large and the remaining room is small. "
+             "<bookmark mark='b'/> The invented company has about eleven thousand. <bookmark mark='c'/> Set both against "
+             "America's dental offices, about a hundred and thirty-six thousand, and the picture is plain: the incumbents "
+             "are large, and the room left over is small. "
              "Patterson's Eaglesoft is the other incumbent, and cloud-based products are the newcomers.",
              base=[hd, src, rows.axis, note], steps=[rows[0], rows[1], rows[2]])
 
@@ -62,8 +63,8 @@ class Economics(VoiceoverScene):
              f"company spends about {t.cac:.0f} thousand dollars on sales and marketing for each office it wins: its "
              f"sales and marketing costs divided by the offices won. <bookmark mark='b'/> An office pays about "
              f"{t.arpa:.0f} thousand a year at first, <bookmark mark='c'/> at a gross margin of "
-             f"{100 * t.gross_margin:.0f} per cent, <bookmark mark='d'/> so it takes about {U['payback']:.1f} years of "
-             "margin to earn back what winning it cost. Everything after that depends on how long it stays.",
+             f"{100 * t.gross_margin:.0f} per cent, <bookmark mark='d'/> so it takes a little over two years of margin to "
+             "earn back what winning it cost. Everything after that depends on how long it stays.",
              base=[tag], steps=list(c))
 
     def ltv(self):
@@ -74,11 +75,10 @@ class Economics(VoiceoverScene):
         hd = tx("A customer's lifetime margin, in multiples of what it cost to win", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: lifetime = 1 / yearly churn, before price rises and discounting", size=12)
         beat(self,
-             f"<bookmark mark='a'/> At the deck's churn of {R['deck']['churn']:.0f} per cent a year, an office stays about "
-             f"{Ud['life']:.0f} years and returns {Ud['ratio']:.1f} times the cost of winning it: a wonderful business. "
-             f"<bookmark mark='b'/> At the newest cohort's churn, it stays about {Un['life']:.1f} years and returns "
-             f"{Un['ratio']:.1f} times. Still worth winning, but the growth the deck promises would cost far more to buy "
-             "than the deck implies.",
+             "<bookmark mark='a'/> How long does it stay? At the deck's churn, an office stays about fourteen years and "
+             "returns more than six times the cost of winning it: a wonderful business. <bookmark mark='b'/> At the newest "
+             "cohort's churn, it stays about four and a half years and returns about twice the cost. Still worth winning, "
+             "but the growth the deck promises would cost far more to buy than the deck implies.",
              base=[hd, tag, rows.axis], steps=[rows[0], rows[1]])
 
     def lesson_(self):

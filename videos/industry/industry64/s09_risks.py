@@ -53,9 +53,9 @@ class Risks(VoiceoverScene):
         src = source("SCI's company facts (SEC XBRL), 2009-2025", size=12)
         beat(self,
              "<bookmark mark='a'/> The cycle. SCI's revenue grew steadily for a decade, with a step after it bought "
-             f"Stewart in 2013. <bookmark mark='b'/> Then the pandemic: revenue up {sc['rev_jump']:.0f} per cent from 2019 "
-             f"to 2021. <bookmark mark='c'/> In 2022 revenue slipped {-sc['rev_fall']:.1f} per cent, but gross profit fell "
-             f"{-sc['gp_fall']:.0f} per cent: the fixed costs of the last chapter, working in reverse.",
+             "Stewart in 2013. <bookmark mark='b'/> Then the pandemic: revenue up by more than a quarter from 2019 to "
+             "2021. <bookmark mark='c'/> In 2022 revenue slipped by less than one per cent, but gross profit fell by about "
+             "an eighth: the fixed costs of the model company, working in reverse.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["revenue"], ch.labels["revenue"], ch.lines["gross profit"],
                                                  ch.labels["gross profit"]), mk, mk2])
 
@@ -112,8 +112,8 @@ class Risks(VoiceoverScene):
                    "that are beyond our control'"], "SCI, Form 10-K for 2025, on its preneed trusts", size=16).move_to([0, -1.75, 0])
         beat(self,
              "<bookmark mark='a'/> One part of the business does follow the markets. SCI's backlog of funerals and "
-             f"cemetery property sold ahead of need was {get('sci64.backlog24'):.1f} billion dollars at the end of 2024, "
-             f"<bookmark mark='b'/> and {get('sci64.backlog'):.1f} billion a year later: about "
+             f"cemetery property sold ahead of need was about {get('sci64.backlog24'):.0f} billion dollars at the end of "
+             "2024, <bookmark mark='b'/> and a billion more a year later: about "
              f"{get('sci64.backlog') / R['sci']['revenue']:.0f} years of its revenue, "
              "promised and not yet delivered. <bookmark mark='c'/> Much of the money behind it sits in trusts invested in "
              "securities, and the company warns that their value depends on markets it cannot control. A crash does not "
@@ -128,7 +128,7 @@ class Risks(VoiceoverScene):
                 ["fewer deaths than projected", "less volume", "unlikely, except after a surge"],
                 ["low-cost cremation firms", "price competition", "already here"]]
         t = ctable(rows, col_x=[-6.3, -2.4, 1.9], top=1.9, row_h=0.68, size=17, colors=[WHITE, OLD, NEW])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
              "<bookmark mark='a'/> The risks, ranked by this report. <bookmark mark='b'/> Cremation keeps rising and "
              "takes revenue from each funeral: near certain. Online price lists could make comparison easy: possible, and "

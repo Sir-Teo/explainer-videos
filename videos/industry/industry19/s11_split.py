@@ -27,9 +27,9 @@ class Split(VoiceoverScene):
         src = source("GE Vernova, Forms 10-K via SEC company facts: net income attributable over revenue", size=12)
         beat(self,
              "And the pieces can change once they stand alone. <bookmark mark='a'/> GE Vernova lost money in 2022 and "
-             f"2023, <bookmark mark='b'/> then kept {m[2024]:.1f} cents of each dollar in 2024, its first year on its own, "
-             f"<bookmark mark='c'/> and {m[2025]:.1f} in 2025. Whether a separate management did that, or the market "
-             "for its turbines and grid equipment did, the accounts alone cannot say.",
+             "2023, <bookmark mark='b'/> then made a small profit in 2024, its first year on its own, "
+             f"<bookmark mark='c'/> and in 2025 kept about {m[2025]:.0f} cents of each dollar. Whether a separate "
+             "management did that, or the market for its turbines and grid equipment did, the accounts alone cannot say.",
              base=[rows.axis, head("GE Vernova: net income as a share of revenue"), src],
              steps=[VGroup(rows[0], rows[1]), rows[2], rows[3]])
 
@@ -64,11 +64,12 @@ class Split(VoiceoverScene):
         src = source("General Electric (GE Aerospace), Form 10-K 2025; 3M Company, Form 10-K 2025; Honeywell, Form 10-K 2025 "
                      "and Form 10-Q for the third quarter of 2026", size=12)
         beat(self,
-             f"Three family trees. <bookmark mark='a'/> General Electric spun off its healthcare business in January {y['ge_hc']} and its power business, GE Vernova, "
-             f"in April {y['ge_v']}; what remains is GE Aerospace, Part 18's engine maker. <bookmark mark='b'/> 3M spun "
-             f"off its healthcare business, Solventum, in April {y['mmm']}. <bookmark mark='c'/> And Honeywell spun off "
-             f"its materials business, Solstice, in October {y['sol']}, and its aerospace business in June {y['hon']}; "
-             "the rest is now called Honeywell Technologies.",
+             "Three family trees. To spin off a business is to make it a separate company, with its shares handed to the "
+             f"parent's own shareholders. <bookmark mark='a'/> General Electric spun off its healthcare business in January "
+             f"{y['ge_hc']} and its power business, GE Vernova, fifteen months later; what remains is GE Aerospace, "
+             "Part 18's engine maker. <bookmark mark='b'/> 3M spun off its healthcare business, Solventum, the same week "
+             "as GE Vernova. <bookmark mark='c'/> And Honeywell spun off its materials business, Solstice, in October "
+             f"{y['sol']}, and its aerospace business the following June; the rest is now called Honeywell Technologies.",
              base=[*roots.values(), src], steps=steps_)
 
     def why(self):

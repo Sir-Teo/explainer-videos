@@ -38,7 +38,8 @@ class Platforms(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Set the middlemen side by side. A specialist agency keeps {S['rh_gm']:.0f} per cent of the "
              f"bill; <bookmark mark='b'/> a freelance marketplace {P['take']:.0f} per cent; <bookmark mark='c'/> a general "
-             f"agency {S['mp_gm']:.0f}. In this series' reading, the more the middleman vouches for the worker, the more it keeps.",
+             f"agency {S['mp_gm']:.0f}. The pattern: the more the middleman vouches for the worker, the more of the bill it "
+             "keeps.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def uber(self):
@@ -50,10 +51,11 @@ class Platforms(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("SEC company facts (Forms 10-K)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The largest labour platforms move people and dinners. Uber's revenue reached "
+             "<bookmark mark='a'/> The largest labour platforms move people and dinners. Uber's revenue reached "
              f"{P['uber'][2025]:.0f} billion dollars in 2025, <bookmark mark='b'/> DoorDash's {P['dash'][2025]:.0f} billion. "
              "They treat their drivers as independent contractors, not employees, and their annual reports list the lawsuits "
-             "and laws that challenge it; in this series' reading, that question decides whose costs the hours carry.",
+             "and laws that challenge it. That question decides who carries the costs of those hours, the insurance, the idle "
+             "time, the car: the platform, or the worker.",
              base=[ch.frame, src], steps=[VGroup(L["Uber"], Lb["Uber"]), VGroup(L["DoorDash"], Lb["DoorDash"])])
 
     def facilities(self):
@@ -65,11 +67,11 @@ class Platforms(VoiceoverScene):
                        span=9.6).shift(RIGHT * 1.2)
         src = source("SEC company facts (Forms 10-K; medians of the last five fiscal years); BLS CES via FRED (CES6056170001)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Some outsourced work cannot travel at all. Aramark feeds hospitals, stadiums and universities: "
-             f"{P['armk']:.0f} billion dollars of revenue at a median pre-tax margin of {P['armk_m']:.1f} per cent. "
-             f"<bookmark mark='b'/> ABM cleans offices and airports: {P['abm']:.1f} billion at {P['abm_m']:.1f} per cent. "
-             f"<bookmark mark='c'/> {P['buildings']:.1f} million Americans clean and maintain buildings. In this series' reading, "
-             "contracts are re-tendered every few years, so margins stay thin.",
+             "<bookmark mark='a'/> Some outsourced work cannot travel at all. Aramark feeds hospitals, stadiums and "
+             "universities: about twenty billion dollars of revenue, at a pre-tax margin of only about two per cent. "
+             "<bookmark mark='b'/> ABM cleans offices and airports, on a margin of under three per cent. <bookmark mark='c'/> "
+             f"{P['buildings']:.1f} million Americans clean and maintain buildings. Contracts like these are put out to tender "
+             "every few years, so margins stay thin.",
              base=[mop, src], steps=list(c))
 
     def machines(self):
@@ -86,8 +88,8 @@ class Platforms(VoiceoverScene):
              "<bookmark mark='a'/> Which brings us to the machines. This whole industry prices by the head: hours, seats, "
              "person-months. <bookmark mark='b'/> Software that writes code, tests it or answers a customer removes heads. "
              f"<bookmark mark='c'/> Infosys's revenue per employee has risen {C['rpe_growth']:.1f} per cent a year since 2022. "
-             "<bookmark mark='d'/> In this series' reading, the firms that survive will sell outcomes at fixed prices, which "
-             "brings back the bidding problem of Run it: whoever estimates the machines' help best wins, and whoever overestimates "
+             "<bookmark mark='d'/> Our guess is that the firms that survive will sell outcomes at fixed prices, which brings "
+             "back the bidding problem of Run it: whoever estimates the machines' help best wins, and whoever overestimates "
              "it loses.",
              base=[tag], steps=list(lines))
 

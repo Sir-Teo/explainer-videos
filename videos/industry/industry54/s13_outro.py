@@ -36,11 +36,11 @@ class Outro(VoiceoverScene):
                          ("-78%", "computer programmers in America since 2004", COST)], y=-1.3, size=28, span=9.6)
         src = source("World Bank; BLS; Infosys 20-F; FRED", size=12)
         beat(self,
-             f"Five numbers to keep. <bookmark mark='a'/> {H['ind25']:.0f} billion dollars of Indian computer services sold "
-             f"abroad in 2025. <bookmark mark='b'/> {usd(A['us_dev'])} for an American developer against about "
-             f"{usd(A['cost_per'])} for an offshore one. <bookmark mark='c'/> {get('in54.onsite'):.0f} per cent of the work done "
-             f"at the client's site. <bookmark mark='d'/> Temporary jobs down from {S['peak22']:.1f} to {S['last']:.1f} million "
-             "without a recession. <bookmark mark='e'/> And four in five American computer-programming jobs gone since 2004.",
+             "What to carry away. <bookmark mark='a'/> India now sells the world about two hundred billion dollars of "
+             "computer services a year. <bookmark mark='b'/> An offshore engineer costs a firm about a quarter of an American "
+             "developer's pay. <bookmark mark='c'/> Nearly a quarter of the work is still done at the client's site. "
+             "<bookmark mark='d'/> Temporary jobs in America have fallen by a fifth since 2022, without a recession. "
+             "<bookmark mark='e'/> And nearly four in five American computer-programming jobs have gone since 2004.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
@@ -48,8 +48,10 @@ class Outro(VoiceoverScene):
         b = draw.headset(1.8).move_to([0, 0.4, 0])
         c = draw.passport(1.2).move_to([4.2, 0.3, 0])
         nxt = tx("Next: Part 55, Sports and Live Entertainment", 26, STOCK, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A dish, a headset and a passport: hours sent down a wire, answered by voice, or carried by a person. "
-                            "Next time, an industry whose product cannot be sent anywhere: sports and live entertainment."):
+        with self.voiceover("Now an industry whose product cannot be sent down a wire at all. Green Bay, Wisconsin, is a small city. Yet its "
+                            "football club, owned by its fans, receives the same share of the league's television money as the clubs of New "
+                            "York and Los Angeles, because the whole league sells its games together. How can rivals agree to share like "
+                            "that, and who pays for it? Next time: sports and live entertainment."):
             self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

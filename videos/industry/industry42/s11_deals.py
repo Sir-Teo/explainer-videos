@@ -5,8 +5,8 @@ from videos.industry.industry42.common import *  # noqa: F403
 
 class Deals(VoiceoverScene):
     def construct(self):
-        card(self, 6, "Labs and clouds: the round trip", "Who is paying for the machines, and with whose money?",
-             "Chapter six. Labs and clouds: the commitments, the stakes and the money that goes round.", lit=("dollar", "moat"))
+        card(self, 9, "Labs and clouds: the round trip", "Who is paying for the machines, and with whose money?",
+             "Chapter nine. Labs and clouds: the commitments, the stakes and the money that goes round.", lit=("dollar", "moat"))
         self.backlog()
         self.oracle()
         self.microsoft()
@@ -23,10 +23,11 @@ class Deals(VoiceoverScene):
         src = source("Forms 10-Q of Microsoft, Oracle, Amazon and Alphabet (remaining performance obligations)", size=12)
         beat(self,
              "Start with what customers have promised to pay the clouds in future years, which the accounts call remaining "
-             f"performance obligations. <bookmark mark='a'/> Microsoft, {D['backlog']['Microsoft']:.0f} billion dollars. "
-             f"<bookmark mark='b'/> Oracle, {D['backlog']['Oracle']:.0f} billion. <bookmark mark='c'/> Amazon's, mostly for AWS, "
-             f"{D['backlog']['Amazon (AWS)']:.0f} billion. <bookmark mark='d'/> Google Cloud, {D['backlog']['Google Cloud']:.0f} "
-             f"billion. Together, about {D['backlog_total'] / 1e3:.1f} trillion dollars of contracts.",
+             "performance obligations: work contracted but not yet done. <bookmark mark='a'/> Microsoft's promises are the "
+             "largest, <bookmark mark='b'/> and Oracle's, for a company a fraction of its size, nearly as large. "
+             "<bookmark mark='c'/> Then Amazon's, mostly for its cloud, <bookmark mark='d'/> and Google's. Together, about "
+             f"{D['backlog_total'] / 1e3:.1f} trillion dollars of contracts, several years of the clouds' sales booked "
+             "in advance.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def oracle(self):
@@ -103,20 +104,20 @@ class Deals(VoiceoverScene):
              "<bookmark mark='a'/> Put together, the money goes round. <bookmark mark='b'/> A cloud invests in a lab, and the lab "
              "spends the money, and more, renting the cloud's machines, <bookmark mark='c'/> which the cloud buys from the chip "
              "maker. <bookmark mark='d'/> The lab's losses are paid by investors, betting that its revenue will one day cover its "
-             "bills. In this series' reading, the cloud's revenue is real, but part of it is the cloud's own money coming back, "
-             "and the whole chain rests on the labs' customers.",
+             "bills. The cloud's revenue is real, but part of it is the cloud's own money coming back, and the whole chain "
+             "rests on the labs' customers.",
              base=[tag], steps=[VGroup(*g.values()), arrows[0], VGroup(arrows[1], arrows[2]), arrows[3]])
 
     def lesson(self):
         lines = [("the clouds hold trillions of dollars of promised revenue", CLOUD),
-                 ("much of it from a few labs that do not yet earn a profit", LAB),
+                 ("much of it from a few labs whose profits are unproven", LAB),
                  ("the clouds own pieces of their biggest customers", STOCK),
                  ("so the build-out rests on the labs' customers paying", LOSS)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the clouds hold trillions of dollars of promised revenue. <bookmark mark='b'/> In this "
-             "series' reading, much of it comes from a few labs that do not yet make a profit. <bookmark mark='c'/> The clouds own "
-             "pieces of their biggest customers. <bookmark mark='d'/> And the whole build-out rests on the labs' own customers "
-             "paying.",
+             "The round trip, in four lines. <bookmark mark='a'/> The clouds hold trillions of dollars of promised revenue. "
+             "<bookmark mark='b'/> Much of it comes from a few labs whose own profits are unproven. <bookmark mark='c'/> The "
+             "clouds own pieces of their biggest customers. <bookmark mark='d'/> And the whole build-out rests on the labs' "
+             "own customers paying.",
              base=[head("Labs and clouds"), tag], steps=list(g))

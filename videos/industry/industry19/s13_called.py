@@ -77,13 +77,12 @@ class Called(VoiceoverScene):
                      "September 2026; AI Index Report 2026 via Our World in Data", size=12)
         beat(self,
              "Three of its forecasts, against what happened. <bookmark mark='a'/> In October 2022 it expected almost "
-             f"570,000 robots to be installed that year; {C['act2022']:,} were, three per cent fewer. "
-             "<bookmark mark='b'/> In September 2024 it expected installations that year to level off at 541,000; they "
-             f"were about {C['act2024'] / 1e3:.0f} thousand, right on. <bookmark mark='c'/> But its medium-term view of "
-             "2022 was too high: growth in the mid to upper single digits each year to 2025 would have meant about "
-             f"{C['implied2025'][0] / 1e3:.0f} to {C['implied2025'][1] / 1e3:.0f} thousand robots in 2025. The count was "
-             f"a little over {C['act2025'] / 1e3:.0f} thousand. A forecaster close to its industry is good on the next "
-             "year, and hopeful about the years after.",
+             "570,000 robots to be installed that year; three per cent fewer were. "
+             "<bookmark mark='b'/> In September 2024 it expected installations that year to level off at 541,000, and "
+             "they did, almost exactly. <bookmark mark='c'/> But its medium-term view of 2022 was too high: the growth it "
+             f"expected each year to 2025 would have meant at least {C['implied2025'][0] / 1e3:.0f} thousand robots by "
+             f"then, and the count came in at a little over {C['act2025'] / 1e3:.0f} thousand. A forecaster close to its "
+             "industry is good on the next year, and hopeful about the years after.",
              base=[pa, key, src], steps=steps_)
 
     def ours(self):
@@ -97,10 +96,11 @@ class Called(VoiceoverScene):
         rule = tx("scored on the IFR's World Robotics press release of autumn 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> The IFR forecasts that the world will install "
-             f"{C['fc2026'] / 1e3:.0f} thousand robots in 2026, nine per cent more than in 2025. We say it will come in "
-             f"below that, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: its longer forecasts have "
-             "run high, and Japan and Germany are buying fewer robots. Against: its one-year forecasts have been close, "
-             "and China's purchases rose by a fifth last year. <bookmark mark='c'/> The IFR's own count, next autumn, "
-             "will settle it.",
+             "So, a forecast of our own. <bookmark mark='a'/> The IFR expects the world to install "
+             f"{C['fc2026'] / 1e3:.0f} thousand robots in 2026, nine per cent more than in 2025. We think it will come in "
+             f"below that, and put the chance at {100 * C['prob']:.0f} per cent: a lean, not a certainty. "
+             "<bookmark mark='b'/> For: its longer forecasts have run high, and Japan and Germany are buying fewer "
+             "robots. Against: its one-year forecasts have been close, and China's purchases rose by a fifth last year. "
+             "<bookmark mark='c'/> The IFR's own count, next autumn, will decide it, and we will score it here either "
+             "way.",
              base=[tag], steps=[claim, why, rule])

@@ -80,7 +80,7 @@ class Outlive(VoiceoverScene):
         hd = tx("Run it's business, harvested: its value today", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works (decline.harvest), with the liability varied", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Back to {FIRM}, harvested. With nothing owed at closure, it is worth about "
+             f"<bookmark mark='a'/> Back to Larkfield Press, harvested. With nothing owed at closure, it is worth about "
              f"{L[0.0]:.2f} billion dollars today. <bookmark mark='b'/> Triple the bill to one and a half billion and it is "
              f"still worth {L[1.5]:.2f}. A bill twenty years away looks small today. That is exactly why such debts are easy "
              "to leave to whoever owns the business last, and why they so often end with the state.",

@@ -53,11 +53,9 @@ class Staffing(VoiceoverScene):
         src = source("BLS Current Employment Statistics via FRED (TEMPHELPS); recessions shaded (NBER, USREC)", size=12)
         beat(self,
              "<bookmark mark='a'/> Temporary jobs are the economy's shock absorber. <bookmark mark='b'/> In each recession, "
-             f"shaded, they fall early and hard: from {pk[0][1] / 1000:.2f} million in 2000 to {tr[0][1] / 1000:.2f} million; "
-             f"from {pk[1][1] / 1000:.2f} million in 2006 to {tr[1][1] / 1000:.2f} million in 2009; from "
-             f"{pk[2][1] / 1000:.2f} million in 2019 to {tr[2][1] / 1000:.2f} million in the spring of 2020. "
-             f"<bookmark mark='c'/> Since a peak of {S['peak22']:.2f} million in 2022, they have fallen to {S['last']:.2f} million "
-             "without a recession at all.",
+             "shaded, they fall early and hard: by a fifth after their peak in 2000, by a third after 2006, and by more than "
+             f"a third in the spring of 2020. <bookmark mark='c'/> Since a peak of {S['peak22']:.2f} million in 2022, they "
+             f"have fallen to {S['last']:.2f} million without a recession at all.",
              base=[ch.frame, src], steps=[VGroup(L["temporary help jobs"], Lb["temporary help jobs"]), shade, VGroup()])
 
     def share(self):
@@ -99,8 +97,8 @@ class Staffing(VoiceoverScene):
         r = S["rhi"]
         beat(self,
              f"<bookmark mark='a'/> Robert Half's revenue rose to {max(r.values()):.1f} billion dollars in the hiring boom of "
-             f"2022 and fell to {r[2025]:.1f} billion in 2025. <bookmark mark='b'/> ManpowerGroup's has drifted down from "
-             f"{S['man'][2018]:.0f} billion in 2018 to {S['man'][2025]:.0f} billion.",
+             f"2022 and fell to {r[2025]:.1f} billion in 2025. <bookmark mark='b'/> ManpowerGroup's has drifted down since "
+             f"2018, to {S['man'][2025]:.0f} billion.",
              base=[ch.frame, src], steps=[VGroup(L["Robert Half"], Lb["Robert Half"]), VGroup(L["ManpowerGroup"], Lb["ManpowerGroup"])])
 
     def works(self):

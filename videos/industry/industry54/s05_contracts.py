@@ -25,9 +25,9 @@ class Contracts(VoiceoverScene):
         src = source("Infosys, Form 20-F for fiscal 2026", size=12)
         beat(self,
              f"<bookmark mark='a'/> Infosys earns {D['geo']['North America']:.0f} per cent of its revenue from North American "
-             f"clients, {D['geo']['Europe']:.0f} from Europe, <bookmark mark='b'/> and only {D['geo']['India']:.0f} per cent "
-             f"at home. <bookmark mark='c'/> And {D['fixed']} per cent comes from fixed-price contracts: the bidding game of Run it, "
-             "played across most of the business.",
+             f"clients, and about a third from Europe, <bookmark mark='b'/> and only {D['geo']['India']:.0f} per cent at home. "
+             "<bookmark mark='c'/> And more than half comes from fixed-price contracts: the bidding game of Run it, played "
+             "across most of the business.",
              base=[rows.axis, hd, src], steps=[rows[:2], rows[2:], note])
 
     def drift(self):
@@ -70,10 +70,10 @@ class Contracts(VoiceoverScene):
         src = source("Infosys, Form 20-F for fiscal 2026 (revenue $16,311m to $20,158m; employees 314,015 to 328,594); this "
                      "series' division", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And that is what Infosys's last four years show. Revenue grew {C['rev_growth']:.1f} per cent "
-             f"a year, <bookmark mark='b'/> employees only {C['people_growth']:.1f}. <bookmark mark='c'/> So revenue per "
-             f"employee rose {C['rpe_growth']:.1f} per cent a year, from {C['rpe22'] / 1000:,.0f} to {C['rpe26'] / 1000:,.0f} "
-             "thousand dollars. A business that once grew by hiring now grows by selling more per head.",
+             f"<bookmark mark='a'/> And that is what Infosys's last four years show. Revenue grew {C['rev_growth']:.1f} per "
+             f"cent a year, <bookmark mark='b'/> employees only {C['people_growth']:.1f}. <bookmark mark='c'/> So revenue per "
+             f"employee rose {C['rpe_growth']:.1f} per cent a year, to about {C['rpe26'] / 1000:,.0f} thousand dollars. A "
+             "business that once grew by hiring now grows by selling more per head.",
              base=[rows.axis, hd, src], steps=list(rows[:2]) + [VGroup(rows[2], note)])
 
     def paths(self):
@@ -86,10 +86,10 @@ class Contracts(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("SEC company facts (Infosys 20-F, Cognizant 10-K); Infosys fiscal 2026 from its 20-F text", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The two firms' revenue in dollars: Infosys more than doubled, from {D['infy_path'][2016]:.1f} "
-             f"billion in fiscal 2016 to {D['infy_path'][2026]:.1f} billion. <bookmark mark='b'/> Cognizant, the larger in 2016, "
-             f"grew by about half, to {D['ctsh_path'][2025]:.1f} billion. In this series' reading, the easy growth of moving "
-             "work offshore is over; what is left is winning share and moving up.",
+             "<bookmark mark='a'/> The two firms' revenue in dollars: Infosys more than doubled, from "
+             f"{D['infy_path'][2016]:.1f} billion in fiscal 2016 to {D['infy_path'][2026]:.1f} billion. <bookmark mark='b'/> "
+             "Cognizant, the larger in 2016, grew by about half. The easy growth, from moving work offshore for the first "
+             "time, looks spent; what is left is winning share from rivals and moving up to dearer work.",
              base=[ch.frame, src], steps=[VGroup(L["Infosys"], Lb["Infosys"]), VGroup(L["Cognizant"], Lb["Cognizant"])])
 
     def margins(self):

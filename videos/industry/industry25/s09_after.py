@@ -26,10 +26,12 @@ class After(VoiceoverScene):
         beat(self,
              "The biggest businesses in American housing are not builders at all. <bookmark mark='a'/> Home Depot sold "
              f"{hd[y][0]:.0f} billion dollars of tools, timber, paint and appliances in the year to January 2026, "
-             f"<bookmark mark='b'/> and Lowe's {lw[y][0]:.0f} billion. <bookmark mark='c'/> The largest homebuilder, "
-             f"D.R. Horton, {R['builder']['dhi']['rev']:.0f} billion. <bookmark mark='d'/> And they keep more of it: "
-             f"{100 * hd[y][1]:.1f} and {100 * lw[y][1]:.1f} cents of each dollar. Repairs and renovations do not wait for "
-             "a buyer's mortgage approval in the way a new house does.",
+             "<bookmark mark='b'/> and Lowe's about half as much. <bookmark mark='c'/> The largest homebuilder, D.R. "
+             "Horton, a fifth as much as Home Depot. <bookmark mark='d'/> And the stores keep almost as much of each "
+             "dollar as the largest builder did in its squeezed year, and far more steadily: Home Depot's margin has "
+             "stayed between about eight and a half and eleven cents for seven years, while D.R. Horton's swung from "
+             "about nine to over seventeen and back below nine. Repairs and renovations do not wait for a buyer's "
+             "mortgage approval in the way a new house does.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2], m])
 
     def factory(self):
@@ -46,10 +48,13 @@ class After(VoiceoverScene):
         beat(self,
              "And one part of the industry already builds houses the way Part 24 wished all buildings were built: in "
              "factories. <bookmark mark='a'/> Manufactured homes are built on assembly lines, in sections, and trucked to "
-             f"the site. Cavco, a large maker, sold {cv[y][0]:.2f} billion dollars of them in its latest year, "
-             f"<bookmark mark='b'/> and Champion Homes {sk[y][0]:.2f} billion. <bookmark mark='c'/> Cavco kept "
-             f"{100 * cv[y][1]:.1f} cents of each dollar. It is a small corner of the market; in this series' reading it is "
-             "held back less by the factory than by the land and the local rules about where such homes may stand.",
+             f"the site. Cavco, a large maker, sold about {cv[y][0]:.1f} billion dollars of them in its latest year, "
+             "<bookmark mark='b'/> and Champion Homes a little more. <bookmark mark='c'/> Cavco kept about "
+             f"{100 * cv[y][1]:.1f} cents of each dollar. A factory builds under a roof, with the "
+             "same crew and the same jigs every time: everything Part 24 said a building site cannot do. Yet it is a small corner of "
+             "the market, and our reading is that it is held back less by the factory than by the land and by the local "
+             "rules about where such homes may stand. The cheapest way to make a house runs into the dearest part of "
+             "its price.",
              base=[frame, house, src], steps=[c[0], c[1], c[2]])
 
     def supplier(self):
@@ -64,9 +69,10 @@ class After(VoiceoverScene):
         beat(self,
              "Between the timber mill and the building site sits a distributor. <bookmark mark='a'/> Builders "
              "FirstSource sells lumber and building materials to builders. Its revenue roughly tripled from 2019 "
-             f"to {B[pk][0]:.1f} billion dollars in {pk}, through the lumber boom of Part 24, and it kept {100 * B[pk][1]:.0f} cents "
-             f"of each dollar. <bookmark mark='b'/> By 2025, {B[2025][0]:.1f} billion and {100 * B[2025][1]:.1f} cents: a "
-             "supplier to builders rides the same cycle as the builders, with a lag.",
+             f"to {pk}, through the lumber boom of Part 24, and at the peak it kept {100 * B[pk][1]:.0f} cents of each "
+             "dollar. <bookmark mark='b'/> By 2025 its revenue had fallen by a third from the peak, and its margin by "
+             "three quarters, to under three cents: a supplier to builders rides the same cycle as the builders, with a "
+             "lag, and a business that sells a commodity like timber feels its price twice, in revenue and in margin.",
              base=[ch.frame, src], steps=[[ch.lines["revenue"], m1], m2])
 
     def hdrev(self):
@@ -82,8 +88,8 @@ class After(VoiceoverScene):
         src = source("Home Depot, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "The stores have their own cycle. <bookmark mark='a'/> Home Depot's revenue was "
-             f"{H[y0][0]:.0f} billion dollars in the year ending early {y0}. <bookmark mark='b'/> It jumped to "
-             f"{H[2022][0]:.0f} billion in the year ending early 2022, in the pandemic years, <bookmark mark='c'/> and has "
-             f"crept up since, to {H[2026][0]:.0f} billion. In this series' reading, when fewer houses change hands, fewer "
-             "kitchens are refitted for new owners, so the stores feel a frozen market too, more gently.",
+             f"{H[y0][0]:.0f} billion dollars in the year ending early {y0}. <bookmark mark='b'/> It jumped by more than "
+             "a third in the pandemic years, "
+             "<bookmark mark='c'/> and has crept up since. It is a fair guess that when fewer houses change hands, fewer "
+             "kitchens are refitted for new owners, so the stores feel a frozen market too, only more gently.",
              base=[ch.frame, src], steps=[[ch.lines["Home Depot"], m1], m2, m3])

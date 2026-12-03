@@ -14,13 +14,23 @@ PARTS = [
               "and owning first pays at about 32,000. A chip is a loop of film, resist, light and etch repeated layer on "
               "layer; a 300 mm wafer holds about 640 dies of 100 mm2, and random defects make an 800 mm2 die yield half "
               "as often. TSMC spends a third to a half of its revenue on fabs every year, used about 88% of its capacity "
-              "in 2025 and earned about $8,100 a wafer. The industry split into fabless designers (Nvidia, from $6.9bn "
+              "in 2025 and earned about $8,100 a wafer. Half of its 90,557 employees are engineers and other "
+              "professionals, more than half hold a postgraduate degree and 86% work in Taiwan, while American "
+              "chipmaking jobs peaked at about 292,000 in 2001. The industry split into fabless designers (Nvidia, from $6.9bn "
               "to $215.9bn of revenue without a fab) and foundries, while Intel's foundry lost $10.3bn in 2025; ASML is "
-              "the only maker of EUV machines. America's chip output rose about 5,089 times since 1972 as the real price "
+              "the only maker of EUV machines. After the fab, packagers such as ASE and Amkor probe, cut, wire, seal and "
+              "test chips on thin margins (Amkor's gross margin: 14%), while the AI accelerator's memory stacks and "
+              "interposers made packaging a frontier again. America's chip output rose about 5,089 times since 1972 as the real price "
               "fell 98%. Memory swings from loss to boom (Micron, from a $2.3bn quarterly operating loss to $43.8bn of "
-              "operating profit in a quarter); the analog makers ride cars and factories. High-performance computing rose "
+              "operating profit in a quarter); the analog makers ride cars and factories. Prices are set four ways: the "
+              "foundry's contract, memory's market (Micron's gross margin rose from 22% to 81% in two years, and it now "
+              "signs take-or-pay contracts with price bands), the analog catalogue (Texas Instruments: more than 80,000 "
+              "products) and the scarce accelerator. High-performance computing rose "
               "from 43% to 68% of TSMC's revenue; its three 2-3 nm fabs are all in Taiwan; America subsidizes fabs at "
-              "home and restricts who may buy. WSTS forecast $975bn for 2026 and sales passed $1.22 trillion by "
+              "home and restricts who may buy. America ($39bn of CHIPS grants and a 35% tax credit), Europe (a 20% "
+              "share target its auditors call very unlikely to be met), Japan (¥2.17 trillion), China (a RMB344bn state "
+              "fund) and India (a fab at Dholera approved in 2024) all pay for plants, yet TSMC's grants came to about 6% "
+              "of what it spent on plant. WSTS forecast $975bn for 2026 and sales passed $1.22 trillion by "
               "September; the series calls more than $1.8 trillion for the year (65%).",
         handoff="Part 16, electronics, follows the chips into the devices, and asks why the company that builds the device "
                 "keeps the least of it.",
@@ -28,7 +38,9 @@ PARTS = [
         objectives={
             "U": ["Explain how a chip is made, and why a fab costs the same whether it is full or empty.",
                   "Explain the split between fabless designers, foundries and integrated makers, and why it happened.",
-                  "Explain why the most advanced chips come from a few fabs, one foundry and one maker of machines."],
+                  "Explain why the most advanced chips come from a few fabs, one foundry and one maker of machines.",
+                  "Explain the four ways a chip is priced, and why people, packagers and suppliers keep fabs clustered "
+                  "even as governments pay to move them."],
             "M": ["Compute gross dies on a wafer, the yield at a defect density and the cost of a good die.",
                   "Compute a fab's cost per wafer at a given loading and the volume at which owning beats booking.",
                   "Compute a doubling time from two counts, and what operating leverage does to a memory maker's profit."],
@@ -43,7 +55,7 @@ PARTS = [
             ("Cost of a good die", r"c = \frac{F/(12v) + c_w}{N\,Y}"),
             ("Doubling time", r"T = \frac{t_1 - t_0}{\log_2(n_1/n_0)}"),
         ],
-        U=(0, 1, 2, 3, 4, 5, 6, 7, "s09_intermission", 8, 9, 10, 11), I=(12,), D=(13,),
+        U=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, "s09_intermission", 10, 11, 12, 13, 14, 15), I=(16,), D=(17,),
         also=(("The Register's rows for Part 15", "explainer/industry/data/rows_p15.py"),
               ("Dies, yield, the learning curve, the fab and Run it", "explainer/industry/works/fab.py"),
               ("TSMC's fabs", "explainer/industry/data/tables.py"),

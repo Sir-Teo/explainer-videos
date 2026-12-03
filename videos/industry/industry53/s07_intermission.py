@@ -23,13 +23,12 @@ class Intermission(VoiceoverScene):
         a = T["ann"]
         beat(self,
              "An intermission, with twenty-five years of America's professional jobs. <bookmark mark='a'/> Computer systems "
-             f"design grew from {a['computer systems design'][2000] / 1000:.1f} to {a['computer systems design'][2025] / 1000:.1f} "
-             "million people. <bookmark mark='b'/> Management consulting grew the fastest, from "
-             f"{a['management consulting'][2000] / 1000:.1f} to {a['management consulting'][2025] / 1000:.1f} million. "
-             "<bookmark mark='c'/> Architects and engineers grew steadily. <bookmark mark='d'/> Legal services, "
-             f"{a['legal services'][2025] / 1000:.2f} million, <bookmark mark='e'/> and accounting and tax, "
-             f"{a['accounting and tax'][2025] / 1000:.2f} million, grew more slowly. Together the professional and technical "
-             f"services employ {T['total_last']:.1f} million Americans.",
+             f"design nearly doubled, to {a['computer systems design'][2025] / 1000:.1f} million people. <bookmark mark='b'/> "
+             "Management consulting grew the fastest, more than two and a half times, to "
+             f"{a['management consulting'][2025] / 1000:.1f} million. <bookmark mark='c'/> Architects and engineers grew "
+             "steadily. <bookmark mark='d'/> Legal services, <bookmark mark='e'/> and accounting and tax, grew more slowly, "
+             "to a little over a million people each. Together the professional and technical services employ "
+             f"{T['total_last']:.1f} million Americans.",
              base=[ch.frame, hd, src], steps=[VGroup(L[k], Lb[k]) for k in cols])
 
     def revenue(self):
@@ -41,8 +40,8 @@ class Intermission(VoiceoverScene):
         src = source("Census Bureau, Services Annual Survey, via FRED (offices of lawyers: all establishments; others: taxable "
                      "firms)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Their revenue, in 2022, the last year of this survey: computer systems design "
-             f"{T['rev22']['computer systems design']:,.0f} billion dollars, <bookmark mark='b'/> lawyers' offices "
-             f"{T['rev22']['offices of lawyers']:,.0f} billion, consultants and engineers about three hundred billion each, "
-             f"accountants {T['rev22']['accountants (CPAs)']:,.0f} billion. Every one at least doubled since 1998.",
+             "<bookmark mark='a'/> And their revenue, in 2022, the latest year of the Census survey: computer systems design "
+             f"took in the most, {T['rev22']['computer systems design']:,.0f} billion dollars. <bookmark mark='b'/> Lawyers' "
+             f"offices took {T['rev22']['offices of lawyers']:,.0f} billion, consultants and engineers about three hundred "
+             "billion each, and accountants less than half that. Every one at least doubled since 1998.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1:]])

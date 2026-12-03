@@ -29,9 +29,9 @@ class Visas(VoiceoverScene):
         src = source("8 U.S.C. 1184(g)", size=12)
         beat(self,
              "<bookmark mark='a'/> The H-1B is America's visa for skilled workers, and the law caps how many new ones may be "
-             f"issued each year: sixty-five thousand until 1998, {get('h154.cap99'):,.0f} for 1999 and 2000, "
-             f"{get('h154.cap01'):,.0f} for 2001 to 2003, and {V['cap']:,.0f} ever since, plus {V['masters']:,.0f} for "
-             "graduates of American master's programmes. The years of the higher cap were the years of the dot-com boom.",
+             "issued each year. During the dot-com boom Congress raised the cap for a few years, at most to "
+             f"{get('h154.cap01'):,.0f}; since then it has been {V['cap']:,.0f}, plus {V['masters']:,.0f} for graduates of "
+             "American master's programmes. The cap rose when the industry boomed, and fell back when the boom ended.",
              base=[ch.frame, src], steps=[VGroup(L["H-1B cap"], Lb["H-1B cap"])])
 
     def lottery(self):
@@ -46,9 +46,9 @@ class Visas(VoiceoverScene):
         tag = estimate_tag("this series' summary of the rules; the lottery's numbers are not shown, as USCIS's site refuses automated "
                            "requests", size=12)
         beat(self,
-             "<bookmark mark='a'/> The cap is far below demand, so a lottery decides who may apply. <bookmark mark='b'/> In this "
-             "series' summary, many more employers register than there are visas. <bookmark mark='c'/> Outsourcing firms, "
-             "technology companies and universities all draw from the same pool. <bookmark mark='d'/> A winner may work for that "
+             "<bookmark mark='a'/> The cap is far below demand, so a lottery decides who may apply. <bookmark mark='b'/> Each "
+             "spring, many more employers register than there are visas. <bookmark mark='c'/> Outsourcing firms, technology "
+             "companies and universities all draw from the same pool. <bookmark mark='d'/> A winner may work for that "
              "employer for up to six years.",
              base=[pp, tag], steps=list(lines))
 

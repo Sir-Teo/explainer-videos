@@ -50,9 +50,9 @@ class Stack(VoiceoverScene):
         note = tx("money flows down; the profit stops where a company cannot be replaced", 18, STOCK, bold=True).to_edge(DOWN, buff=0.5)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> Money flows down the stack. <bookmark mark='b'/> In this series' reading, the question of "
-             "this film is where it stops: which layer keeps it as profit, rather than passing it on to the layer below. As in "
-             "every part of this series, the answer is the layer that is hardest to replace.",
+             "<bookmark mark='a'/> Money flows down the stack. <bookmark mark='b'/> The question of this film is where it "
+             "stops: which layer keeps it as profit, rather than passing it on to the layer below. In most industries it stops "
+             "at the layer that is hardest to replace, the one whose customers have nowhere else to go.",
              base=[g, tag], steps=[arrows, note])
 
     def margins(self):
@@ -67,11 +67,10 @@ class Stack(VoiceoverScene):
         hd = tx("Operating income per dollar of revenue, by layer", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("NVIDIA, press release of 17 November 2026; Amazon and Alphabet, Forms 10-Q to 30 September 2026", size=12)
         beat(self,
-             "Look at what each layer keeps. <bookmark mark='a'/> Nvidia kept "
-             f"{100 * Ch['q3oi'] / R['hook']['q3']:.0f} cents of operating income from each dollar of sales last quarter, about "
-             f"two-thirds of everything it sold. <bookmark mark='b'/> Amazon's cloud kept "
-             f"{100 * D['a_oi'][1] / D['a'][1]:.0f} cents, <bookmark mark='c'/> Google's {100 * D['g_oi'][1] / D['g'][1]:.0f}. "
-             "<bookmark mark='d'/> The two leading labs are private and do not publish accounts; this film shows only what "
+             "Look at what each layer keeps, as operating income, what is left of a dollar of sales after paying for making "
+             "and selling. <bookmark mark='a'/> Nvidia kept about two-thirds of everything it sold last quarter. "
+             "<bookmark mark='b'/> Amazon's cloud kept nearly two-fifths, <bookmark mark='c'/> and Google's a little less. "
+             "<bookmark mark='d'/> The two leading labs are private and publish no accounts; this film can show only what "
              "their partners disclose.",
              base=[rows.axis, hd, src], steps=list(rows))
 
@@ -84,10 +83,10 @@ class Stack(VoiceoverScene):
         src = source("NVIDIA, Form 10-K for fiscal 2026; CFO commentary on Q3 fiscal 2027", size=12)
         beat(self,
              "And the buyers at the bottom are few. <bookmark mark='a'/> Nvidia's largest direct customer bought "
-             f"{Ch['custA']} per cent of everything it sold last year, <bookmark mark='b'/> its second {Ch['custB']} per cent. "
-             f"<bookmark mark='c'/> Last quarter it sold {Ch['q3hyper']:.0f} billion dollars of chips to the giant clouds, "
-             f"<bookmark mark='d'/> and {Ch['q3cloud']:.0f} billion to newer clouds, other companies and governments, three "
-             "times as much as a year before.",
+             f"{Ch['custA']} per cent of everything it sold last year, <bookmark mark='b'/> and its second {Ch['custB']}. "
+             "<bookmark mark='c'/> The giant clouds, which the company calls hyperscalers, are still its biggest buyers, "
+             "<bookmark mark='d'/> but sales to newer clouds, other companies and governments tripled in a year. A chip maker "
+             "with a handful of customers is only as safe as their plans.",
              base=[src], steps=[c[0], c[1], c[2], note])
 
     def lesson(self):

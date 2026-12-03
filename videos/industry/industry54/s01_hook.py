@@ -22,11 +22,10 @@ class Hook(VoiceoverScene):
         src = source("IMF balance-of-payments statistics via the World Bank (ICT service exports, current US$)", size=12)
         beat(self,
              "When a bank in New York changes how its customers log in, the code may well be written, tested and run by "
-             "engineers in Bengaluru or Pune. "
-             f"<bookmark mark='a'/> In 2000, India sold the rest of the world about {H['ind00']:.0f} billion dollars of computer "
-             f"services. <bookmark mark='b'/> By 2005, {H['ind05']:.0f} billion. <bookmark mark='c'/> In 2025, "
-             f"{H['ind25']:.0f} billion dollars: programming, testing and running other companies' systems, done in India for "
-             "clients mostly in America and Europe.",
+             "engineers in Bengaluru or Pune. <bookmark mark='a'/> In 2000, India sold the rest of the world about "
+             f"{H['ind00']:.0f} billion dollars of computer services. <bookmark mark='b'/> By 2005, more than four times as "
+             f"much. <bookmark mark='c'/> In 2025, {H['ind25']:.0f} billion dollars: programming, testing and running other "
+             "companies' systems, done in India for clients mostly in America and Europe.",
              base=[ch.frame, src], steps=[VGroup(L["India's exports of computer services"], Lb["India's exports of computer services"]),
                                           m0, m1])
 
@@ -38,10 +37,10 @@ class Hook(VoiceoverScene):
                        span=12.4)
         src = source("Infosys, Form 20-F for fiscal 2026; Cognizant, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The firms that sell it are among the largest employers on earth. Infosys had "
+             "<bookmark mark='a'/> The firms that sell it are among the largest employers on earth. Infosys had "
              f"{H['people']:,.0f} people in March 2026 <bookmark mark='b'/> and billed {H['revenue']:.1f} billion dollars. "
-             f"<bookmark mark='c'/> Cognizant, an American company, employed {H['ct_people']:,.0f}, and {H['ct_india']:,.0f} of them "
-             "worked in India.",
+             f"<bookmark mark='c'/> Cognizant, an American company, employed {H['ct_people']:,.0f}, and nearly three-quarters "
+             "of them worked in India.",
              base=[src], steps=list(c))
 
     def night(self):

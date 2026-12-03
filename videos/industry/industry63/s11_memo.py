@@ -28,9 +28,9 @@ class Memo(VoiceoverScene):
         tag = estimate_tag("the Works: the memo's numbers, computed", size=12)
         beat(self,
              "<bookmark mark='a'/> The memo fits on two pages, and its first line is the answer: bid, but not at the "
-             f"asking price. <bookmark mark='b'/> Offer up to {Mm['bid']:,.0f} million dollars, about "
-             f"{Mm['multiple']:.0f} times adjusted EBITDA, against the {Dd['ask']:,.0f} asked. <bookmark mark='c'/> Borrow "
-             f"no more than {Mm['safe_lev']:.0f} times, so the loan survives the downside. <bookmark mark='d'/> Make the "
+             f"asking price. <bookmark mark='b'/> Offer up to {Mm['bid']:,.0f} million dollars, about eleven times "
+             "adjusted EBITDA, against the nearly six hundred asked. <bookmark mark='c'/> Borrow no more than five times, "
+             "so the loan survives the downside. <bookmark mark='d'/> Make the "
              "large customer's renewal, and the founder's staying, conditions of the deal. <bookmark mark='e'/> And say "
              "why, in one line: a smaller market than the deck's, newer customers leaving faster, and a third less cash "
              "than the headline profit.",
@@ -44,9 +44,9 @@ class Memo(VoiceoverScene):
                         (f"{Mm['safe_lev']:.1f}x", "the most debt", CASH)], y=0.4, size=36, span=12.4)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Notice what the bid is in the seller's terms: {Mm['multiple']:.1f} times adjusted "
-             f"EBITDA, which will look like an insult. <bookmark mark='b'/> In cash terms it is "
-             f"{Mm['cash_multiple']:.1f} times what the business actually earns before interest and tax, a full price. "
+             "<bookmark mark='a'/> Notice what the bid is in the seller's terms: about eleven times adjusted EBITDA, which "
+             "will look like an insult. <bookmark mark='b'/> In cash terms it is more than sixteen times what the business "
+             "actually earns before interest and tax, a full price. "
              "<bookmark mark='c'/> The memo's job is to make the buyer's committee see the second number, and the "
              "seller's banker to see the first.",
              base=[tag], steps=[VGroup(c[0], c[1]), c[2], c[3]])
@@ -64,11 +64,11 @@ class Memo(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         a = Mm["at_safe"]
         beat(self,
-             f"<bookmark mark='a'/> At that price and that debt: the seller's case would earn about "
-             f"{100 * a['seller']['irr']:.0f} per cent a year. <bookmark mark='b'/> The base case about "
-             f"{100 * a['base']['irr']:.0f}, near the hurdle. <bookmark mark='c'/> And the downside about "
-             f"{100 * a['downside']['irr']:.0f}, a poor result but not a broken loan. That is what a good bid looks like: "
-             "it earns the return if the buyer's own view is right, and survives if it is wrong.",
+             "<bookmark mark='a'/> Now rerun the cases at that price and that debt. The seller's case would earn about "
+             f"{100 * a['seller']['irr']:.0f} per cent a year. <bookmark mark='b'/> The base case comes in just under the "
+             f"{100 * R['deal']['hurdle']:.0f} the fund needs. <bookmark mark='c'/> And the downside gives back little more "
+             "than the money put in, a poor result but not a broken loan. That is what a good bid looks like: it earns the "
+             "return if the buyer's own view is right, and survives if it is wrong.",
              base=[hd, tag, t[0]], steps=[t[1], t[2], t[3]])
 
     def change(self):
@@ -82,7 +82,7 @@ class Memo(VoiceoverScene):
                    "<bookmark mark='b'/> Evidence that new customers' retention has recovered: bid more. "
                    "<bookmark mark='c'/> The large customer's own system going live: walk away. <bookmark mark='d'/> A "
                    "hidden breach, or a dependence nobody can replace: walk away.",
-                   lines, "this series' reading")
+                   lines, "our reading")
 
     def lesson_(self):
         lesson(self, "The memo",
@@ -90,6 +90,6 @@ class Memo(VoiceoverScene):
                 ("price it on cash, borrow for the downside", CASH),
                 ("say why in one line", CHECK),
                 ("say what would change your mind", FOUND)],
-               "So: <bookmark mark='a'/> lead with the answer: bid, at a stated price, with conditions. "
+               "The memo, then, in four rules. <bookmark mark='a'/> Lead with the answer: bid, at a stated price, with conditions. "
                "<bookmark mark='b'/> Price it on cash and borrow for the downside. <bookmark mark='c'/> Say why in one "
                "line. <bookmark mark='d'/> And say what would change your mind.")

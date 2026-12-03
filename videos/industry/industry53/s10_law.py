@@ -25,11 +25,11 @@ class Law(VoiceoverScene):
         src = source("BLS, Occupational Employment and Wage Statistics, May 2025 (employees; partners and the self-employed are "
                      "not counted)", size=12)
         beat(self,
-             "<bookmark mark='a'/> In this series' reading, law is two industries: a few firms at the top, and everyone else. "
-             f"Among employed lawyers, the tenth percentile earned {usd(W['p10'])} in 2025. <bookmark mark='b'/> The median, {usd(W['med'])}. "
-             f"<bookmark mark='c'/> The mean is higher, {usd(W['mean'])}, pulled up by the top. <bookmark mark='d'/> The "
-             f"ninetieth percentile earned {usd(W['p90'])}, and that is only the employees: the partners of the richest firms "
-             "earn millions and are not in this survey.",
+             "<bookmark mark='a'/> Law is really two industries: a few firms at the top, and everyone else. The pay survey "
+             f"from chapter four shows the spread. Among employed lawyers, the tenth percentile earned {usd(W['p10'])} in "
+             "2025. <bookmark mark='b'/> Then the median, <bookmark mark='c'/> and above it the mean, pulled up by the top. "
+             f"<bookmark mark='d'/> The ninetieth percentile earned {usd(W['p90'])}, and that is only the employees: the "
+             "partners of the richest firms earn millions and are not in this survey.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def industry(self):
@@ -40,10 +40,12 @@ class Law(VoiceoverScene):
         src = source("Census Services Annual Survey; BLS Current Employment Statistics and producer price index; all via FRED",
                      size=12)
         beat(self,
-             f"<bookmark mark='a'/> Lawyers' offices took in {W['rev22']:.0f} billion dollars in 2022, up from {W['rev98']:.0f} "
-             f"billion in 1998. <bookmark mark='b'/> The industry employs {W['emp']:.2f} million people. <bookmark mark='c'/> And "
-             f"its prices have multiplied {W['legal96']:.1f} times since 1996. By this series' arithmetic, between 1998 and 2022 "
-             "prices rose about 2.4 times and jobs by about 14 per cent: nearly all the growth came from charging more.",
+             f"<bookmark mark='a'/> Lawyers' offices took in {W['rev22']:.0f} billion dollars in 2022, up from "
+             f"{W['rev98']:.0f} billion in 1998. <bookmark mark='b'/> The industry employs {W['emp']:.2f} million people. "
+             f"<bookmark mark='c'/> And its prices have multiplied {W['legal96']:.1f} times since 1996. Put those together. "
+             f"Between 1998 and 2022, lawyers' prices rose about {W['price98_22']:.1f} times, while jobs grew only "
+             f"{100 * (W['jobs98_22'] - 1):.0f} per cent. Nearly all the growth in revenue came from charging more, not from "
+             "doing more.",
              base=[src], steps=list(c))
 
     def jobs(self):
@@ -58,12 +60,13 @@ class Law(VoiceoverScene):
         src = source("BLS, Occupational Employment and Wage Statistics, May 2013, 2019, 2024 and 2025; this series' index "
                      "(legal secretaries counted with legal administrative assistants from 2021)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Software has been eating routine professional work for years, but not where people expected. "
-             f"Paralegals, whose work was said to be easy to automate, grew from {W['para'][2013]:.0f} thousand in 2013 to "
-             f"{W['para'][2025]:.0f} thousand in 2025, <bookmark mark='b'/> faster than lawyers. <bookmark mark='c'/> Bookkeeping, "
-             f"accounting and auditing clerks fell, from {W['clerks'][2013] / 1000:.2f} million to {W['clerks'][2025] / 1000:.2f} "
-             "million; in this series' reading, as accounting software took over their ledgers. <bookmark mark='d'/> And legal "
-             "secretaries fell by more than a quarter, even after the government widened the category.",
+             "<bookmark mark='a'/> Software has been eating routine professional work for years, but not where people "
+             f"expected. Paralegals, whose work was said to be easy to automate, grew from {W['para'][2013]:.0f} thousand in "
+             f"2013 to {W['para'][2025]:.0f} thousand in 2025, <bookmark mark='b'/> faster than lawyers. <bookmark mark='c'/> "
+             f"Bookkeeping, accounting and auditing clerks fell, from {W['clerks'][2013] / 1000:.2f} million to "
+             f"{W['clerks'][2025] / 1000:.2f} million, most likely as accounting software took over their ledgers. "
+             "<bookmark mark='d'/> And legal secretaries fell by more than a quarter, even after the government widened the "
+             "category.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in cols])
 
     def works(self):
@@ -122,7 +125,7 @@ class Law(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> law is two industries, the top firms and everyone else. <bookmark mark='b'/> Software took "
-             "the clerks' ledgers, but paralegal jobs grew. <bookmark mark='c'/> Whoever sets the price keeps the saving from "
-             "automation. <bookmark mark='d'/> And a thinner base today means fewer partners tomorrow.",
+             "Law, then. <bookmark mark='a'/> It is two industries, the top firms and everyone else. <bookmark mark='b'/> "
+             "Software took the clerks' ledgers, but paralegal jobs grew. <bookmark mark='c'/> Whoever sets the price keeps "
+             "the saving from automation. <bookmark mark='d'/> And a thinner base today means fewer partners tomorrow.",
              base=[head("Law, and the base of the pyramid"), tag], steps=list(g))

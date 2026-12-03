@@ -70,9 +70,11 @@ class Weapons(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              "<bookmark mark='a'/> In the Works, stopping rare-earth separation for ninety days costs about "
-             f"{ree['loss']:.0f} billion dollars of cars, because magnet makers keep a month of stock and few other sources. "
-             f"<bookmark mark='b'/> For half a year, about {ree180['loss']:.0f} billion. In this series' reading it is a slow "
-             "weapon but a heavy one, which is why it works as a threat as well as a ban.",
+             f"{ree['loss']:.0f} billion dollars of cars: the magnet makers' month of stock softens the first weeks. "
+             f"<bookmark mark='b'/> For half a year, about {ree180['loss']:.0f} billion, more than five times as much, because "
+             "the stock is long gone and few other sources can be found. In the model it is a slow weapon but a heavy "
+             "one: buyers have weeks to bargain before it bites, and dread what happens if they fail. That is why the threat "
+             "can work as well as the ban.",
              base=[tag], steps=list(c))
 
     def lanes(self):
@@ -88,11 +90,11 @@ class Weapons(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The sea has its own table. Busiest of all is the Strait of Malacca, between Malaysia and "
              f"Sumatra: about {L['Malacca Strait']:.0f} ships a day in 2025, on the shortest sea route between the Indian Ocean "
-             f"and the South China Sea. <bookmark mark='b'/> The Cape, swollen by the ships avoiding the Red Sea, "
-             f"{L['Cape of Good Hope']:.0f}. <bookmark mark='c'/> The Strait of Hormuz, the only way out of the Persian Gulf by "
-             f"sea, about {L['Strait of Hormuz']:.0f}. <bookmark mark='d'/> And Suez, Bab el-Mandeb and Panama, between thirty and "
-             "forty each. In this series' reading, whoever could close one of these would hold a weapon far larger than a "
-             "mineral licence.",
+             "and the South China Sea. <bookmark mark='b'/> Next comes the Cape, swollen by the ships avoiding the Red Sea. "
+             "<bookmark mark='c'/> Then the Strait of Hormuz, the only way out of the Persian Gulf by sea. "
+             "<bookmark mark='d'/> And Suez, Bab el-Mandeb and Panama, each carrying a fraction of Malacca's traffic. A count "
+             "of ships is a rough measure, since a giant tanker and a small coaster each count as one. But a state that "
+             "could close one of these lanes would hold a weapon far larger than a mineral licence.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], VGroup(*rows[3:])])
 
     def lesson_(self):
@@ -101,7 +103,7 @@ class Weapons(VoiceoverScene):
                 ("America holds the newest chip tools; China the refined minerals", STOCK),
                 ("controls are often eased as bargaining chips", NODE),
                 ("and each use speeds the other side's own supply", SAFE)],
-               "So: <bookmark mark='a'/> since 2022, both America and China have closed chokepoints on purpose. "
-               "<bookmark mark='b'/> America holds the newest chip tools; China the refined minerals. <bookmark mark='c'/> "
-               "Controls are tightened and eased as bargaining chips. <bookmark mark='d'/> And each use speeds the other side's "
-               "effort to supply itself.")
+               "The weapons, in short. <bookmark mark='a'/> Since 2022, both America and China have closed chokepoints on "
+               "purpose. <bookmark mark='b'/> America holds the newest chip tools; China the refined minerals. "
+               "<bookmark mark='c'/> Controls are tightened and eased as bargaining chips. <bookmark mark='d'/> And each use "
+               "speeds the other side's effort to supply itself, so every weapon of this kind wears out with use.")

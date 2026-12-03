@@ -25,7 +25,7 @@ class Free(VoiceoverScene):
         beat(self,
              "Take Roblox, a platform of games made by its own users. <bookmark mark='a'/> In the third quarter of 2026, "
              f"{F['dau']:.0f} million people used it on an average day. <bookmark mark='b'/> About {F['payers']} million of them "
-             f"paid anything that day: {100 * F['payers'] / F['dau']:.1f} per cent.",
+             "paid anything that day: little more than one in a hundred.",
              base=[big, src], steps=[lab1, lab2])
 
     def spend(self):
@@ -49,8 +49,8 @@ class Free(VoiceoverScene):
         src = source("Roblox, Form 10-Q for the third quarter of 2026", size=12)
         beat(self,
              "Roblox does not make most of its games. <bookmark mark='a'/> It paid the people who do "
-             f"{1e3 * F['devex']:.0f} million dollars in the quarter, <bookmark mark='b'/> out of {F['q3']:.1f} billion of bookings: "
-             f"about {100 * F['devex'] / F['q3']:.0f} cents of each dollar. A platform of user-made games is a console maker, a "
+             f"{1e3 * F['devex']:.0f} million dollars in the quarter, <bookmark mark='b'/> out of its bookings: "
+             "about a quarter of each dollar. A platform of user-made games is a console maker, a "
              "store and a publisher at once, and sets its own fee.",
              base=[src], steps=list(c))
 
@@ -63,8 +63,8 @@ class Free(VoiceoverScene):
         hd = tx("Where Roblox's players spent their time, December 2025", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Roblox, Form 10-Q for the third quarter of 2026", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Even on a platform of millions of games, half the time, {F['top50']} per cent of hours played "
-             "in December 2025, went to the top fifty. <bookmark mark='b'/> Everyone else shared the rest. The hit "
+             "<bookmark mark='a'/> Even on a platform with that many games, half the time played in December 2025 went to the "
+             "top fifty. <bookmark mark='b'/> Everyone else shared the rest. The hit "
              "distribution of chapter four, in a world built by its users.",
              base=[hd, src], steps=[VGroup(bar[0], l1), VGroup(bar[1], l2)])
 
@@ -91,7 +91,7 @@ class Free(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading: <bookmark mark='a'/> most players never pay; they are the crowd that makes the game "
+             "Free to play, in short. <bookmark mark='a'/> Most players never pay; they are the crowd that makes the game "
              "worth joining. <bookmark mark='b'/> A few per cent pay, and pay a great deal. <bookmark mark='c'/> And the money "
              "concentrates in a few games, as in every hit business.",
              base=[head("Free to play"), tag], steps=list(g))

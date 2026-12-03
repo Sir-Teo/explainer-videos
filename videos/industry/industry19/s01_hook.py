@@ -40,15 +40,15 @@ class Hook(VoiceoverScene):
              "Step into a lift in a tall building and look at the plate by the buttons. It may well say Otis, which builds "
              "elevators and calls itself the world's largest elevator and escalator company. "
              "<bookmark mark='a'/> In 2025 it sold "
-             f"{H['ne_sales'] / 1e3:.1f} billion dollars of new elevators and escalators, and made a profit on them of "
-             f"{H['ne_op'] / 1e3:.2f} billion: {100 * H['ne_op'] / H['ne_sales']:.1f} cents on the dollar. "
-             "<bookmark mark='b'/> It also maintains, repairs and modernizes them. That business sold "
-             f"{H['sv_sales'] / 1e3:.1f} billion dollars and made {H['sv_op'] / 1e3:.1f} billion: "
-             f"{100 * H['sv_op'] / H['sv_sales']:.0f} cents on the dollar. <bookmark mark='c'/> Otis looks after about "
-             f"{H['units']:.1f} million lifts and escalators, its own and other makers'. And the two lines are moving "
-             f"apart: since 2023 new-equipment sales have fallen from {H['ne23'] / 1e3:.1f} billion dollars to "
-             f"{H['ne_sales'] / 1e3:.1f}, while service has grown from {H['sv23'] / 1e3:.1f} billion to "
-             f"{H['sv_sales'] / 1e3:.1f}. The factory is the smaller part of the money, and getting smaller.",
+             f"{H['ne_sales'] / 1e3:.1f} billion dollars of new elevators and escalators, and kept only about "
+             f"{100 * H['ne_op'] / H['ne_sales']:.0f} cents of each of those dollars as profit. <bookmark mark='b'/> It "
+             "also maintains, repairs and modernizes them. That business is almost twice as big, and it kept "
+             f"{100 * H['sv_op'] / H['sv_sales']:.0f} cents of every dollar. <bookmark mark='c'/> Otis looks after about "
+             f"{H['units']:.1f} million lifts and escalators, its own and other makers'. Every one of them must be "
+             "inspected, oiled and repaired, its worn doors and cables replaced, and someone must come when it sticks "
+             "between floors, for as long as the building stands. And the two businesses are moving apart: since 2023 "
+             "new equipment has shrunk while service has grown. The factory is the smaller part of the money, and "
+             "getting smaller.",
              base=[lift, base, src], steps=[[ne, ne_p], [sv, sv_p], units], after=ride)
 
     def backlog(self):
@@ -69,9 +69,10 @@ class Hook(VoiceoverScene):
 
         beat(self,
              "The machine makers are busy. <bookmark mark='a'/> Caterpillar, which calls itself the world's leading maker "
-             f"of construction and mining equipment, had {b24:.0f} billion dollars of firm orders waiting at the end of 2024, <bookmark mark='b'/> "
-             f"{b25:.0f} billion a year later, <bookmark mark='c'/> and {bq:.0f} billion by September 2026, much of it "
-             "engines and turbines to power data centres. <bookmark mark='d'/> And the factories that use machines are "
+             f"of construction and mining equipment, had {b24:.0f} billion dollars of firm orders waiting at the end of "
+             "2024, <bookmark mark='b'/> far more a year later, <bookmark mark='c'/> and "
+             f"{bq:.0f} billion by September 2026, much of it engines and turbines to power data centres. Its order book "
+             "had more than doubled in under two years. <bookmark mark='d'/> And the factories that use machines are "
              f"filling with robots: {H['robots']:.0f} million of them now, more than twice as many as seven years ago.",
              base=[ex, hd, src], steps=[bars_[0], bars_[1], bars_[2], rob], after=dig)
 

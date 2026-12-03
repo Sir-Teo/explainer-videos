@@ -5,9 +5,11 @@ Part 57 of a sixty-four-part series on how each industry works (see [the series 
 does the world economy depend on? It answers with Evonik's account of the fire at its Marl plant (2012); the USGS's Mineral
 Commodity Summaries 2026; the FDA's 2019 testimony on where America's drug ingredients are made; ASML's and TSMC's Forms
 20-F; the Federal Reserve's, the BEA's, the BLS's and the Census Bureau's series on car assembly, dealers' stocks, used-car
-prices, chip output, imports by country and factory construction (via FRED); the IMF's PortWatch transits through six
+prices, chip output, imports by country and factory construction (via FRED); Eurostat's production indices for motor
+vehicles and chemicals in the European Union and Germany; the IMF's PortWatch transits through six
 maritime chokepoints; the Panama Canal Authority's drought advisory of October 2023; Intel's announcement of its Ohio fabs
-(2022) and its Form 10-K for 2025; TSMC's announcement of its Arizona fab (2020); and the Works' supply web. The answer:
+(2022) and its Form 10-K for 2025; TSMC's announcement of its Arizona fab (2020); Japan's, Germany's, China's and India's
+chip subsidies (from Part 15's Register); and the Works' supply web. The answer:
 more than anyone can list, because supply chains are webs whose strands often run through one plant, one country or one
 sea lane; what an outage costs depends less on a link's size than on the stocks behind it, how long it lasts and whether
 there is a substitute; chokepoints form because scale, learning, clusters and subsidies reward the biggest producer;
@@ -16,7 +18,8 @@ firm that would have to buy it, so markets build fewer than society would.
 
 It opens in Marl, Germany, at 1.40 p.m. on Saturday 31 March 2012, when a fire at Evonik's CDT plant killed two workers.
 CDT becomes laurolactam, and laurolactam polyamide 12, which Evonik said goes into cars, the photovoltaic industry,
-offshore pipelines, and sporting and household goods. From there it covers:
+offshore pipelines, and sporting and household goods; Evonik itself pointed to a substitute. Run it asks the viewer to
+pick, before any result is shown, which of the eight links would do the most harm. From there it covers:
 
 - Run it: pull a link out of the Works' web (eight chokepoints, six industries, cars, phones and solar modules). Stopped for
   90 days, the PA12 resin plant costs about $110bn of cars, the car-chip plant $96bn, the leading-edge fabs $64bn of phones,
@@ -32,26 +35,34 @@ offshore pipelines, and sporting and household goods. From there it covers:
   doubling), scale, clusters and policy; wages in ingredient plants (a Chinese maker's 8 and an Indian's 10 against a
   Western one's 100); the spare;
 - lean, and the chip shortage: American vehicle assembly from 10.6 million a year in 2019 to 8.9 in 2021 (7.4 at the
-  autumn low); dealers' stocks from 2.3 months of sales to 0.42; used-car prices up 43% from January 2021 to mid-2022;
-  American chip output rising throughout;
-- an intermission: China's share of America's goods imports from 21.4% in 2017 to 8.9% in 2025, Mexico's from 13.3% to
+  autumn low), a fall of 16%; the European Union's motor vehicle output down 27% from 2019 to 2021 and Germany's 28%
+  (Eurostat), with 2021 below the pandemic year 2020 in both; dealers' stocks from 2.3 months of sales to 0.42; used-car
+  prices up 43% from January 2021 to mid-2022; American chip output rising throughout;
+- an intermission (America's figures, said to be one country's): China's share of America's goods imports from 21.4% in 2017 to 8.9% in 2025, Mexico's from 13.3% to
   15.5%, Vietnam's from 2.0% to 5.6%; in dollars, $505bn to $309bn from China, $313bn to $534bn from Mexico, $46bn to
   $194bn from Vietnam;
 - shocks traced: the Ever Given (two transits on 25 March 2021); the Red Sea (Suez from 74 ships a day in 2023 to 39 in
   2025, Bab el-Mandeb from 74 to 33, the Cape from 49 to 89); the Panama Canal's drought (33 a day in 2022, 20 in January
-  2024, after October 2023's rainfall came in 41% below normal); Europe's gas from $4.5 per MMBtu in 2019 to $70 in 2022;
+  2024, after October 2023's rainfall came in 41% below normal); Europe's gas from $4.5 per MMBtu in 2019 to $70 in 2022,
+  and Germany's chemical output down a tenth in 2022 and a fifth by 2023 (Eurostat);
 - chokepoints as weapons: America's controls on chips and chipmaking tools (2022, 2023); China's licences and ban on
   gallium and germanium (2023, 2024) and the ban's suspension (2025); China's 71% of America's rare-earth imports; the
   Works' rare-earth outage; ships a day through Malacca (234), the Cape (89), Hormuz (85), Suez, Bab el-Mandeb and Panama;
 - what firms and states did: American factory construction from $81bn a year in 2019 to $250bn in 2024 and $169bn in
   October 2026; Intel's Ohio ($20bn, room for $100bn); TSMC's Arizona ($12bn in 2020, $165bn planned by 2026, a $6.6bn
-  grant); American chip output from 82 (2019) to 100 (2022) and 136 (October 2026);
+  grant); other states' chip money (Japan's fund for 2022-2030, about $15bn; Germany's €5bn for TSMC's Dresden fab; China's
+  third state chip fund, 344bn yuan, about $48bn; India's programme, about $9bn, paying up to half a fab's cost); American
+  chip output from 82 (2019) to 100 (2022) and 136 (October 2026);
 - who pays for the spare: in the Works, a second source costing $1bn a year saves its buyer $0.9bn and everyone $15.3bn;
   the firm buys it only if an outage is more likely than 5.6% a year, society at 0.33%; contracts, maps, stockpiles and
-  subsidies; the chokepoint table, December 2026;
+  subsidies; the externality; the chokepoint table;
 - Called it?: Intel's January 2022 promise of Ohio production 'at the end of 2025', against its 10-K for 2025, which says it
   slowed construction: wrong on the date. This series' call: Suez transits averaging fewer than 60 a day in the second half
   of 2027, at 70%.
+- the close sets up Part 58: one company, Meta, whose apps earn what its headsets lose.
+
+`DATED` in `manifest.py` (chapters re-rendered at a yearly refresh): the chokepoint table, the intermission, the shocks,
+the weapons, what firms and states did, and Called it?
 
 ## Build it
 
@@ -72,19 +83,19 @@ Europe's gas price (`fred_choke.csv`), used-car prices (`fred_auto.csv`, from Pa
 
 | # | Chapter | What it does |
 |---|---|---|
-| 0 | A fire in Marl | The fire; CDT to cars; where PA12 goes; the question; the web; the title |
-| 1 | Run it: pull a link out of the web | The web's chokepoints; ninety-day losses; the three that cost nothing; by duration; stocks and shares; the lesson |
+| 0 | A fire in Marl | The fire; CDT to cars; where PA12 goes, and Evonik's substitute; the question; the Works' web; the title |
+| 1 | Run it: pull a link out of the web | The web's chokepoints and the viewer's pick; ninety-day losses; the three that cost nothing; by duration; stocks and shares; the lesson |
 | 2 | Chains are webs | Tiers; who sees what; the Works' four rules; complements; the lesson |
 | 3 | The chokepoint table | Minerals and solar; EUV; drug ingredients; the lesson |
 | 4 | Why chokepoints form | Learning; scale, clusters and policy; wages; the spare; the lesson |
-| 5 | Lean, and the chip shortage | Assemblies; dealers' stocks; used-car prices; chip output; the Works' bet; the lesson |
+| 5 | Lean, and the chip shortage | Assemblies; Europe's car output; dealers' stocks; used-car prices; chip output; the Works' bet; the lesson |
 | — | Intermission | America's imports by country: shares and dollars |
 | 6 | Shocks traced | The Ever Given; the Red Sea; the Cape; Panama's drought; Europe's gas; the lesson |
 | 7 | Chokepoints as weapons | Export controls since 2022; gallium; the two levers; the Works' rare earths; the sea lanes; the lesson |
-| 8 | What firms and states did | Firms; factory construction; Intel's Ohio; TSMC's Arizona; chip output; the lesson |
+| 8 | What firms and states did | Firms; factory construction; Intel's Ohio; TSMC's Arizona; Japan, Germany, China and India; chip output; the lesson |
 | 9 | Who pays for the spare | The firm's sums; everyone's; the break-even odds; four answers; the table; the lesson |
 | 10 | Called it? | Intel's promise; its 10-K; the verdict; this series' call; what to watch |
-| — | The thinnest links | The answer; five numbers; Part 58 |
+| — | The thinnest links | The answer; five numbers; Part 58's question |
 
 ## What is computed, and from what
 
@@ -151,6 +162,9 @@ times the cost. Lean production skips the stock because the saving comes only in
 - **Transit call:** a ship's passage through a canal or strait, as PortWatch estimates it from ships' positions.
 - **Export control:** a government's licence requirement or ban on selling a good or technology abroad.
 - **Active pharmaceutical ingredient:** the chemical in a medicine that has its effect.
+- **Foundry:** a contract chipmaker, which makes chips that other firms design.
+- **Externality:** a cost or benefit that falls on people outside a deal; here, the car makers' loss when a supplier's
+  supplier stops.
 - **Herfindahl-Hirschman index:** the sum of squared market shares, in percent; 10,000 for a monopoly.
 
 ## Lab and interactive
@@ -171,6 +185,9 @@ Every figure is in the Register (`explainer/industry/data/rows_p57.py`) or the F
 - Evonik Industries, 'Fire at the CDT plant on the grounds of the Marl Chemicals Park', press release, 4 April 2012.
 - US Geological Survey, Mineral Commodity Summaries 2026: gallium, germanium, graphite, rare earths, cobalt.
 - Janet Woodcock (FDA), 'Safeguarding Pharmaceutical Supply Chains in a Global Economy', testimony, 30 October 2019.
+- Eurostat, production in industry, annual data (sts_inpr_a): motor vehicles (C29.1) and chemicals (C20), EU and Germany.
+- NEDO (Japan), China Construction Bank's HKEX filing of 27 May 2024, India's Press Information Bureau (2021, 2024), TSMC's
+  Form 20-F for 2025 (Part 15's Register); the Federal Reserve's H.10 exchange rates (Part 56's Register).
 - Federal Reserve (G.17), BEA, BLS and Census Bureau series via FRED: MVAAUTLTTS, AISRSA, CUUR0000SETA02, IPG3344S, IMPCH,
   IMPMX, IMP5520, BOPGIMP, TLMFGCONS; the IMF's European gas price (PNGASEUUSDM).
 - IMF PortWatch, Daily Chokepoint Transit Calls; Panama Canal Authority, Advisory to Shipping A-48-2023.

@@ -70,6 +70,9 @@ def _monthly(rows: list) -> dict:
 def results() -> dict:
     R: dict = {}
     f = _monthly(read("fred_pro"))
+
+    def yavg(sid, y):
+        return float(np.mean([v for k, v in f[sid].items() if y - 1e-6 <= k < y + 1 - 1e-6]))
     sec: dict = collections.defaultdict(dict)
     for r in read("sec_pro"):
         sec[r["ticker"]][int(str(r["year_end"])[:4])] = r
@@ -180,7 +183,9 @@ def results() -> dict:
                     rev22=f["REVEF54111ALLEST"][2022] / 1000, rev98=f["REVEF54111ALLEST"][1998] / 1000,
                     emp=f["CES6054110001"][max(f["CES6054110001"])] / 1000, legal96=R["levers"]["legal96"],
                     auto=auto, base5=base[-1], ey_ai=get("b453.ey_ai"), dtt_inv=get("b453.deloitte_invest"),
-                    kpmg_inv=get("b453.kpmg_invest"))
+                    kpmg_inv=get("b453.kpmg_invest"),
+                    price98_22=yavg("PCU54115411", 2022) / yavg("PCU54115411", 1998),
+                    jobs98_22=yavg("CES6054110001", 2022) / yavg("CES6054110001", 1998))
 
     # landscape
     comp_ = []
@@ -199,6 +204,26 @@ def results() -> dict:
           "KPMG": (get("b453.kpmg"), get("b453.kpmg_people"), "FY2025, to September")}
     R["landscape"] = dict(companies=comp_, big4=b4, big4_rev=sum(v[0] for v in b4.values()),
                           big4_people=sum(v[1] for v in b4.values()))
+    # beyond America: each firm's revenue in dollars at the average of the Federal Reserve's H.10 monthly rates over its
+    # fiscal year (the Filing Room's fred_banks extract)
+    fx = _monthly(read("fred_banks"))
+
+    def rate(sid, y0, m0, y1, m1):
+        v = [x for k, x in fx[sid].items() if y0 + (m0 - 1) / 12 - 1e-6 <= k <= y1 + (m1 - 1) / 12 + 1e-6]
+        return float(np.mean(v))
+
+    eur25, jpy26, cny23 = rate("EXUSEU", 2025, 1, 2025, 12), rate("EXJPUS", 2025, 4, 2026, 3), rate("EXCHUS", 2023, 1, 2023, 12)
+    acn_rev = sec["ACN"][max(sec["ACN"])]["revenue"]
+    world = [("Capgemini (France), 2025", get("cap53.revenue") * eur25 / 1000, "Europe"),
+             ("Clifford Chance (UK), to April 2025", get("cc53.revenue") * R["fee"]["usdgbp"] / 1000, "Europe"),
+             ("Nomura Research Institute (Japan), to March 2026", get("nri53.revenue") / jpy26 / 1000, "Japan"),
+             ("EY Hua Ming (China), 2023", get("cn53.ey") / cny23 / 1000, "China"),
+             ("Lixin (China), 2023", get("cn53.lixin") / cny23 / 1000, "China")]
+    R["world"] = dict(rows=world, eur25=eur25, jpy26=jpy26, cny23=cny23, cap_vs_acn=world[0][1] / acn_rev,
+                      cap_people=get("cap53.people"), cap_offshore=100 * get("cap53.offshore") / get("cap53.people"),
+                      nri_margin=get("nri53.margin"), nri_margin24=get("nri53.margin24"),
+                      nri_fin=100 * get("nri53.fin") / get("nri53.revenue"),
+                      pwc_fine=get("cn53.pwc_csrc") + get("cn53.pwc_mof"))
 
     # Called it?
     rows = []

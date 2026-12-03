@@ -27,9 +27,9 @@ class Tech(VoiceoverScene):
         src = source("Alphabet, Forms 10-K for 2022 and 2025 (segment information, inline XBRL)", size=12)
         beat(self,
              "<bookmark mark='a'/> Alphabet first. Google Services, search, YouTube, Android and the rest, earned "
-             f"{T['goog']['Google Services'][2025]:.0f} billion dollars of operating income in 2025. <bookmark mark='b'/> Google "
-             f"Cloud lost {-T['goog']['Google Cloud'][2020]:.1f} billion in 2020 and earned {T['goog']['Google Cloud'][2025]:.1f} "
-             "in 2025: a bet that paid. <bookmark mark='c'/> Other Bets, which include Waymo's driverless taxis, lost "
+             f"{T['goog']['Google Services'][2025]:.0f} billion dollars of operating income in 2025, the profit from running "
+             "the business before interest and tax. <bookmark mark='b'/> Google Cloud lost money every year until 2023, and "
+             f"earned {T['goog']['Google Cloud'][2025]:.1f} billion in 2025: a bet that paid. <bookmark mark='c'/> Other Bets, which include Waymo's driverless taxis, lost "
              f"{-T['goog']['Other Bets'][2025]:.1f} billion in 2025.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
@@ -45,8 +45,9 @@ class Tech(VoiceoverScene):
              f"{T['bets_cum']:.0f} billion dollars in six years. <bookmark mark='b'/> Meta's Reality Labs, {H['rl_cum']:.0f} "
              "billion. <bookmark mark='c'/> Google Cloud lost about "
              f"{-sum(v for y, v in T['goog']['Google Cloud'].items() if v < 0):.0f} billion in its first three of these years, "
-             "and in 2025 alone earned more than that. A head office with one great business can afford to wait; "
-             "the risk, in this series' reading, is that it waits too long, because nobody outside can stop it.",
+             "and in 2025 alone earned more than that. A head office with one great business can afford to wait for a bet to "
+             "pay. The danger is the same freedom seen from the other side: it can wait too long, because nobody outside can "
+             "stop it.",
              base=[src], steps=list(c))
 
     def microsoft(self):
@@ -56,10 +57,10 @@ class Tech(VoiceoverScene):
         hd = tx("Microsoft's operating income by segment, fiscal 2026", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Microsoft, Form 10-K for the year to 30 June 2026 (segment information)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Microsoft is different: three segments, all profitable. Office and LinkedIn, "
-             f"{T['msft']['Productivity and Business']:.0f} billion dollars of operating income; <bookmark mark='b'/> Azure and "
-             f"its servers, {T['msft']['Intelligent Cloud']:.0f}; <bookmark mark='c'/> Windows, devices and the Xbox, "
-             f"{T['msft']['Personal Computing']:.0f}. More of a portfolio than a core with bets, though its capital spending, "
+             "<bookmark mark='a'/> Microsoft is different: three segments, all profitable. Office and LinkedIn earn the "
+             f"most, {T['msft']['Productivity and Business']:.0f} billion dollars of operating income; <bookmark mark='b'/> "
+             "Azure and its servers come next; <bookmark mark='c'/> Windows, devices and the Xbox earn the least. More of a "
+             "portfolio than a core with bets, though its capital spending, "
              f"about {R['capital']['latest']['MSFT']['capex']:.0f} billion dollars that year, was larger than any segment's "
              "operating income.",
              base=[rows.axis, hd, src], steps=list(rows))
@@ -75,9 +76,9 @@ class Tech(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> In China, Alibaba's accounts have the same shape. Its Chinese shopping sites, Taobao and "
              f"Tmall, earned {T['baba']['China e-commerce']:.0f} billion yuan of adjusted profit in the year to March 2026. "
-             f"<bookmark mark='b'/> Its cloud, {T['baba']['cloud']:.0f} billion. <bookmark mark='c'/> International commerce "
-             f"lost {-T['baba']['international commerce']:.1f}, <bookmark mark='d'/> and everything else together lost "
-             f"{-T['baba_other']:.0f} billion: the core pays for the rest.",
+             "<bookmark mark='b'/> Its cloud earned a profit too, though a far smaller one. <bookmark mark='c'/> International "
+             "commerce lost a little, <bookmark mark='d'/> and everything else together lost "
+             f"{-T['baba_other']:.0f} billion: the core pays for the rest, as Meta's apps and Google's search do.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def sony(self):

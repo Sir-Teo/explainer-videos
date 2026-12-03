@@ -112,12 +112,12 @@ class China(VoiceoverScene):
         c = R["run"]["market"].c
         cc = stat_cards([(f"{r['overcapacity']:.2f}", "capacity against what buyers would take at cost, average after the boom", CN),
                          (f"${USD * r['price_after']:,.0f}", f"a tonne after the boom (cost: ${USD * c:,.0f})", DEAD),
-                         (f"{100 * r['own_share_end']:.0f}%", f"{FIRM}'s share at the end", OLD)], y=0.6, size=36, span=12.4)
+                         (f"{100 * r['own_share_end']:.0f}%", f"Harbour Steel's share at the end", OLD)], y=0.6, size=36, span=12.4)
         tag = estimate_tag("the Works", size=12)
         beat(self,
              "<bookmark mark='a'/> Run it showed the same shape. Under China's rules, capacity after the boom ran ahead of "
              "what buyers would take even at cost, <bookmark mark='b'/> steel sold for barely more than it cost to make, "
-             f"<bookmark mark='c'/> and {FIRM}, swamped by subsidized newcomers, ended with a sliver of the industry. Cheap "
+             f"<bookmark mark='c'/> and Harbour Steel, swamped by subsidized newcomers, ended with a sliver of the industry. Cheap "
              "steel for the country's builders; losses for its steelmakers; and a bill that lands, in the end, on the banks "
              "that lent for the furnaces.",
              base=[tag], steps=list(cc))

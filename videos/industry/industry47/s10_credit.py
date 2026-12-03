@@ -14,7 +14,6 @@ class Credit(VoiceoverScene):
         self.bdc()
         self.funding()
         self.floating()
-        self.lesson()
 
     def what(self):
         bank = VGroup(draw.bank_building(1.3, color=MARKET, sign="BANK"), tx("the old way: a bank arranges, sells the loan on", 15, MARKET, bold=True)
@@ -113,19 +112,7 @@ class Credit(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Most of these loans float: {fl} per cent of Ares's credit assets, by its own count. "
              "<bookmark mark='b'/> When rates rose after 2022, the lenders earned more and the borrowers, many of them companies "
-             "owned by buyout funds, paid more. In this series' reading, the real test of private credit is a recession: these "
-             "loans rarely trade, so their value is whatever the funds that hold them say until they are repaid, or not.",
+             "owned by buyout funds, paid more. The real test comes in a recession: these loans rarely trade, so their value is "
+             "whatever the funds that hold them say, until they are repaid, or not. Chapter ten scores one firm's valuations of "
+             "its own holdings.",
              base=[src], steps=[VGroup(pie, lab), g])
-
-    def lesson(self):
-        lines = [("private credit: funds lend directly and hold the loans", CREDIT),
-                 ("the buyout firms' credit businesses now rival their buyouts", EQUITY),
-                 ("insurers' long-term money funds much of the lending", CARRY),
-                 ("floating rates and private valuations: the test is a recession", OUT)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> in private credit, funds lend directly and hold the loans. <bookmark mark='b'/> The buyout "
-             "firms' credit businesses now rival their buyouts. <bookmark mark='c'/> Insurers' long-term money funds much of the "
-             "lending. <bookmark mark='d'/> And with floating rates and private valuations, the real test is a recession.",
-             base=[head("Private credit and the insurers"), tag], steps=list(g))

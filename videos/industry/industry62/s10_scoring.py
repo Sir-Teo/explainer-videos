@@ -53,7 +53,7 @@ class Scoring(VoiceoverScene):
              f"fell between {lo:+.1f} and {hi:+.1f} per cent, so that is its eighty per cent range. <bookmark mark='b'/> But "
              "test it honestly, building each quarter's range only from the twenty quarters before it, and the range held "
              f"in only {100 * Sc['coverage']:.0f} per cent of the quarters that followed, not eighty. The past was calmer "
-             "than the future turned out to be. Most forecasters' ranges are too narrow, including this series'; the fix is "
+             "than the future turned out to be. Most forecasters' ranges are too narrow, ours included; the fix is "
              "to widen them, and to keep scoring.",
              base=[tag, ax, ticks], steps=[VGroup(dots, band, lab), c])
 
@@ -83,16 +83,16 @@ class Scoring(VoiceoverScene):
         due = Sc["due"]
         dues = VGroup(*[tx(f"due {y}: {n}", 17, CORE, bold=True) for y, n in due.items()]).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
         dues.move_to([4.6, 0.2, 0])
-        hd = tx(f"This series' own calls: {Sc['n_ours']} so far, by the probability given", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
+        hd = tx(f"Our own calls: {Sc['n_ours']} so far, by the probability given", 20, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("explainer/industry/calls.py: every call with its date, rule and due date", size=12)
         beat(self,
-             f"<bookmark mark='a'/> This series has kept a record of its own. Across the parts it has written down "
+             f"<bookmark mark='a'/> These films keep a record of their own. Across the parts they have written down "
              f"{Sc['n_ours']} forecasts, each with a rule for scoring it and a date, and nearly all with a probability. Most of the "
              "probabilities sit between fifty-five and seventy per cent: confident enough to say something, not so "
              f"confident as to be sure. <bookmark mark='b'/> The first come due in {Sc['first_due'][:4]}: "
              f"{due.get('2027', 0)} of them that year and {due.get('2028', 0)} in 2028. None can be scored yet. When they "
-             f"can, they will be, beside the {Sc['n_theirs']} other people's forecasts whose outcomes the series has "
-             "already recorded.",
+             f"can, they will be, beside the {Sc['n_theirs']} other people's forecasts whose outcomes are already on "
+             "the record.",
              base=[hd, src, rows.axis], steps=[VGroup(*rows), dues])
 
     def brier(self):
@@ -115,9 +115,9 @@ class Scoring(VoiceoverScene):
                [("score size, bias and calibration, over many forecasts", NEW),
                 ("ranges built from the past are usually too narrow", DEAD),
                 ("the further ahead, the wider the miss", CASH),
-                ("this series' own calls come due from 2027", CORE)],
-               "So: <bookmark mark='a'/> score a forecaster on the size of the misses, their bias and the honesty of the "
-               "ranges, over many forecasts. <bookmark mark='b'/> Ranges built from a calm past are usually too narrow. "
-               "<bookmark mark='c'/> The further ahead, the wider the misses. <bookmark mark='d'/> And this series' own "
-               "calls start coming due in 2027, to be scored by the same rules.",
-               tag="the Works; this series' reading")
+                ("our own calls come due from 2027", CORE)],
+               "Four rules for scoring. <bookmark mark='a'/> Judge a forecaster on the size of the misses, their bias and "
+               "the honesty of the ranges, over many forecasts. <bookmark mark='b'/> Ranges built from a calm past are "
+               "usually too narrow. <bookmark mark='c'/> The further ahead, the wider the misses. <bookmark mark='d'/> And "
+               "our own calls start coming due in 2027, to be scored by the same rules.",
+               tag="the Works; the film's reading")

@@ -5,7 +5,8 @@ Part 47 of a sixty-four-part series on how each industry works (see [the series 
 why does anyone let you? It answers with KKR's Forms 10-K for 2015 and 2025; Blackstone's Form 10-K for 2025 and 10-Q to
 September 2026; Apollo's, Ares's, Carlyle's and TPG's Forms 10-K for 2025; RJR Nabisco Holdings' Form 10-K for 1993; the
 SEC's Private Funds Statistics from Form PF; the Federal Reserve's and Moody's interest rates; the SEC company facts of ten
-listed firms; and the Works' buyout. The answer: you borrow most of the price in the company's name, and it repays the debt
+listed firms; EQT's and CVC's reports for 2025, SoftBank Group's report for the year to March 2026, and the fund counts of
+China's and India's regulators; and the Works' buyout. The answer: you borrow most of the price in the company's name, and it repays the debt
 from its own cash; the debt multiplies the good years and a recession can take everything; investors let you because, after
 fees, buyout funds have often paid them well, though less as the funds grew and in the wrong vintages; the firms earn fees
 every year and carry when they sell, and have become lenders and insurers too; and venture capital works the other way: no
@@ -37,10 +38,14 @@ $1.37 trillion by September 2026. From there it covers:
   best company's third of a fund; dilution from 100% to 38% for the founders; a 1x liquidation preference;
 - private credit and the insurers: Blackstone's credit business, $443bn, now its largest; Ares's $407bn; Ares Capital's
   income doubling since 2020; Athene's $392bn and Global Atlantic's $219bn; floating rates;
-- the landscape, November 2026: assets under management, five-year median margins, the private firms and the world;
+- the landscape, November 2026: assets under management and five-year median margins; Europe's EQT ($305bn) and CVC
+  ($232bn) beside Blackstone; SoftBank's Vision Funds, the second turned to a gain by $42.1bn of OpenAI gains in the year to
+  March 2026; private equity and venture funds as America's SEC, China's AMAC ($1.69tn and $640bn, October 2026) and India's
+  SEBI count them; the firms that publish nothing;
 - *Called it?*: KKR's 2015 valuations of five funds against their final results, from -1% to +23%: honest to conservative;
   and this series' call of 60% that Blackstone's assets under management are $1.5 trillion or more at the end of 2027;
-- other people's money, borrowed: the answer, and Part 48, payments.
+- other people's money, borrowed: the answer, and a card tapped at a till: who takes a slice, and why can nobody compete
+  them away? (Part 48, payments).
 
 ## Build it
 
@@ -61,18 +66,18 @@ accounts (`sec_pe.csv`) and the interest rates (`fred_pe.csv`).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | Thirty-one million dollars | KKR's first fund; RJR Nabisco; its interest; Blackstone today; the title |
-| 1 | Run it: how much debt? | The company; four ways to pay; calm years; a recession; the covenant; results; the sweep; the lesson |
-| 2 | The buyout's arithmetic | Three sources; the bridge; the model; the multiple; why borrowing raises the return; the lesson |
+| 1 | Run it: how much debt? | The company; four ways to pay, and your choice; calm years; a recession; the covenant; results; the sweep; four lessons |
+| 2 | The buyout's arithmetic | Three sources; the bridge; the model; the multiple; why borrowing raises the return |
 | 3 | The debt | The layers; the lenders; a default; RJR Nabisco's interest; rates since 1980; the lesson |
 | 4 | The fund: commitments, fees and carry | The structure; the terms; the J-curve; the split; gross and net; the lesson |
-| 5 | Measuring returns | Two yardsticks; KKR's first funds; size; Blackstone's funds; KKR since 2002; exits; the lesson |
+| 5 | Measuring returns | Two yardsticks; KKR's first funds; size; Blackstone's funds; KKR since 2002; exits |
 | — | Intermission | Form PF's funds; their money; the firms' growth; their people |
-| 6 | The firms themselves | Blackstone's revenue; fee and distributable earnings; perpetual capital; KKR's drift; insurers; the lesson |
+| 6 | The firms themselves | Blackstone's revenue; fee and distributable earnings; perpetual capital; KKR's drift; insurers |
 | 7 | Venture capital: the power law | Venture; one fund; many funds; the best company; dilution; preferences; the lesson |
-| 8 | Private credit and the insurers | Lending directly; Blackstone's segments; Ares and KKR; a listed lender; insurers; floating rates; the lesson |
-| 9 | The landscape, November 2026 | Assets; margins; the private firms; the world |
+| 8 | Private credit and the insurers | Lending directly; Blackstone's segments; Ares and KKR; a listed lender; insurers; floating rates |
+| 9 | The landscape, November 2026 | Assets; margins; Europe's listed firms; SoftBank's Vision Funds; the regulators' counts in America, China and India; the names that publish nothing |
 | 10 | Called it? | A valuation is a forecast; KKR's 2015 marks; the score; this series' call; the path; what to watch |
-| — | Other people's money, borrowed | The answer; Part 48, payments |
+| — | Other people's money, borrowed | The answer; a card tapped at a till (Part 48, payments) |
 
 ## What is computed, and from what
 
@@ -86,7 +91,11 @@ sold five years later at twice its cost; a European waterfall with an 8% hurdle 
 and 20% carry. Venture: each of a fund's 25 companies returns nothing with chance 55%, between 0.3x and 2x with chance 30%, and
 otherwise a Pareto draw above 2x with index 1.15, capped at 300x. RJR Nabisco's 1991 interest is its 1992 interest divided by
 0.68 ("decreased 32% from 1991"). The landscape's margins are medians of pre-tax income over revenue for the last five fiscal
-years.
+years; EQT's and CVC's are adjusted EBITDA over adjusted revenue for 2025, their own measures. Euros, yuan and rupees are
+converted at the Federal Reserve's H.10 averages for 2025 (rows `fx46.*`). SoftBank's Vision Funds are shown before
+third-party interests, taxes and expenses, as SoftBank reports them; India's figures are the cumulative net investments of
+Category II funds and of Category I venture and angel funds. The landscape and *Called it?* are the part's dated chapters
+(`DATED` in `manifest.py`), re-rendered at each yearly refresh.
 
 ## Problems and solutions
 
@@ -156,3 +165,7 @@ Every figure is in the Register (`explainer/industry/data/rows_p47.py`), the tab
   TPG; RJR Nabisco Holdings' Form 10-K for 1993; the company facts of ten listed firms.
 - SEC Division of Investment Management, *Private Funds Statistics*, third quarter of 2025 (from Form PF).
 - FRED: the federal funds rate, Moody's seasoned Baa corporate bond yield and the 10-year Treasury rate.
+- Outside America: EQT AB, Year-end Report 2025; CVC Capital Partners plc, Annual Report & Accounts 2025 (Financial
+  Review); SoftBank Group, Consolidated Financial Report for the year ended 31 March 2026; the Asset Management Association
+  of China, private fund monthly report for October 2026; SEBI, data relating to Alternative Investment Funds (to 30
+  September 2026); the Federal Reserve's H.10 exchange rates.

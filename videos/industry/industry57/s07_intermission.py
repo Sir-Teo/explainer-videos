@@ -20,10 +20,11 @@ class Intermission(VoiceoverScene):
         hd = tx("Intermission: where America buys", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("Census Bureau via FRED (IMPCH, IMPMX, IMP5520, BOPGIMP); this series' shares of calendar-year totals", size=12)
         beat(self,
-             "An intermission, with America's imports. <bookmark mark='a'/> In 2017, "
-             f"{I['cn17']:.0f} per cent of the goods America imported came from China. By {I['last']}, {I['cn_last']:.0f} per "
-             f"cent, after tariffs in 2018 and again in 2025. <bookmark mark='b'/> Mexico rose from {I['mx17']:.0f} to "
-             f"{I['mx_last']:.0f} per cent, <bookmark mark='c'/> and Vietnam from {I['vn17']:.0f} to {I['vn_last']:.0f}.",
+             "An intermission, with the goods America buys from abroad. These are one country's figures, shaped by its own "
+             "tariffs; buyers in Europe or Japan faced other rules. But America publishes its trade by country every month, and "
+             f"the shift is plain. <bookmark mark='a'/> In 2017, {I['cn17']:.0f} per cent of the goods America imported came "
+             f"from China. By {I['last']}, {I['cn_last']:.0f} per cent, after tariffs in 2018 and again in 2025. "
+             "<bookmark mark='b'/> Mexico overtook China, <bookmark mark='c'/> and Vietnam's share more than doubled.",
              base=[ch.frame, hd, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
     def dollars(self):
@@ -36,7 +37,8 @@ class Intermission(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> In dollars, imports from China were about {I['cn_bn'][2018]:.0f} billion in 2018, and "
              f"{I['cn_bn'][I['last']]:.0f} billion in {I['last']}. Some of what left China moved to Mexico and Vietnam, and "
-             "some may still contain Chinese parts: a chain can move its last stage and keep its first.",
+             "some of it may still contain Chinese parts: a chain can move its last stage and keep its first, and "
+             "trade figures by country cannot show what is inside the goods.",
              base=[rows.axis, hd, src, tag], steps=[rows])
 
     def three(self):
@@ -52,9 +54,10 @@ class Intermission(VoiceoverScene):
         hd = tx("America's goods imports, US$ billion", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("Census Bureau via FRED (IMPCH, IMPMX, IMP5520), sums of monthly figures", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Side by side: imports from China, {B['China'][2017]:.0f} billion dollars in 2017 and "
-             f"{B['China'][L]:.0f} billion in {L}. <bookmark mark='b'/> From Mexico, {B['Mexico'][2017]:.0f} billion and "
-             f"{B['Mexico'][L]:.0f}. <bookmark mark='c'/> From Vietnam, {B['Vietnam'][2017]:.0f} billion and "
-             f"{B['Vietnam'][L]:.0f}: more than four times as much. In this series' reading, buyers spread their orders, the "
-             "cheapest kind of spare a buyer can hold.",
+             f"<bookmark mark='a'/> Side by side, from 2017 to {L}: imports from China fell by about "
+             f"{100 * (1 - B['China'][L] / B['China'][2017]):.0f} per cent. <bookmark mark='b'/> Imports from Mexico rose by "
+             f"about {100 * (B['Mexico'][L] / B['Mexico'][2017] - 1):.0f} per cent, <bookmark mark='c'/> and imports from "
+             f"Vietnam grew {B['Vietnam'][L] / B['Vietnam'][2017]:.1f}-fold. Buyers spread their orders across countries, the "
+             "cheapest kind of spare a buyer can hold. Whether that spare protects them depends on where Mexico's and "
+             "Vietnam's factories buy their own parts, which is the question of the next three chapters.",
              base=[t[0], hd, src], steps=[t[1], t[2], t[3]])

@@ -27,10 +27,12 @@ class Night(VoiceoverScene):
         beat(self,
              "The industry measures itself with one number. <bookmark mark='a'/> Occupancy is the share of rooms sold; the "
              "average daily rate is what each sold room fetched; multiply them and you get revenue per available room, or "
-             f"RevPAR. <bookmark mark='b'/> Across Marriott's hotels in 2025, {N['mar'][0]:.1f} per cent of rooms were sold at "
-             f"an average of {N['mar'][1]:.0f} dollars: {N['mar'][2]:.2f} dollars for every room, sold or not. "
-             f"<bookmark mark='c'/> Hilton's hotels were fuller and cheaper: {N['hlt'][0]:.1f} per cent at {N['hlt'][1]:.0f} "
-             f"dollars. <bookmark mark='d'/> Host's big luxury hotels made {N['hst_revpar']:.0f} dollars a room.",
+             "RevPAR. It rewards a hotel for filling rooms and for charging well, and punishes it for neither. "
+             "<bookmark mark='b'/> Across Marriott's hotels in 2025, a little under seven rooms in ten were sold, at "
+             f"an average of {N['mar'][1]:.0f} dollars: about {N['mar'][2]:.0f} dollars for every room, sold or not. "
+             "<bookmark mark='c'/> Hilton's hotels were a little fuller and cheaper, and ended up a little lower. "
+             "<bookmark mark='d'/> Host's big luxury hotels, in city centres and resorts, made far more for each room: "
+             f"about {N['hst_revpar']:.0f} dollars a night.",
              base=[hd, src], steps=[t[0], t[1], t[2], t[3]])
 
     def perish(self):
@@ -48,12 +50,12 @@ class Night(VoiceoverScene):
                     marker(ch.ax, 11.5, 100 * dec["occupancy"], f"December: {100 * (1 - dec['occupancy']):.0f}% of rooms empty", GREY_A, side=DOWN))
         tag = estimate_tag("the Works: one rate of $180; nights scatter around each month's demand", size=12)
         beat(self,
-             "And it perishes. <bookmark mark='a'/> At one rate all year, the Works' hotel is about half full in the depths of "
-             f"winter and {100 * jul['occupancy']:.0f} per cent full in July. <bookmark mark='b'/> On July's busiest nights it "
-             "sells out and turns guests away: enough of them to fill "
-             f"{100 * jul['turned'] / jul['available']:.0f} per cent of the month's rooms. <bookmark mark='c'/> In December "
-             f"{100 * (1 - dec['occupancy']):.0f} per cent of the rooms stay dark. An empty room tonight cannot be sold "
-             "tomorrow, and a guest turned away tonight books somewhere else. That is why hotels change their prices daily, and "
+             "And it perishes. <bookmark mark='a'/> Go back to your hotel at one rate all year. It is about half full in the "
+             "depths of winter and nearly full in July. <bookmark mark='b'/> On July's busiest nights it "
+             "sells out and turns guests away, people who would have paid more than you asked. <bookmark mark='c'/> In "
+             "December whole corridors stay dark. An empty room tonight cannot be sold "
+             "tomorrow, and a guest turned away tonight books somewhere else. A shop can put unsold shirts back on the shelf; "
+             "a hotel cannot put back last night. That is why hotels change their prices daily, and "
              "why the industry counts its sales per available room rather than per room sold.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["rooms sold, one rate all year"], ch.labels["rooms sold, one rate all year"]),
                                           mk[0], mk[1]])
@@ -70,10 +72,10 @@ class Night(VoiceoverScene):
         beat(self,
              "Rooms are not the whole of a big hotel. <bookmark mark='a'/> At Host's hotels, rooms brought in "
              f"{N['mix']['rooms']} per cent of revenue in 2025. <bookmark mark='b'/> Food and drink, mostly banquets and "
-             f"conferences, {N['mix']['food and drink']} per cent. <bookmark mark='c'/> Parking, spas, golf and the rest, "
-             f"{N['mix']['other']}. <bookmark mark='d'/> So each available room brought in {N['hst_trevpar']:.0f} dollars a "
-             f"night in all, against {N['hst_revpar']:.0f} from the room itself. A resort with a ballroom is several businesses "
-             "under one roof.",
+             "conferences, nearly a third: the wedding, the sales conference, the charity dinner. <bookmark mark='c'/> "
+             "Parking, spas, golf and the rest made up the remainder. <bookmark mark='d'/> So each available room brought in "
+             f"about {N['hst_trevpar']:.0f} dollars a night in all, far more than the room itself earned. A resort with a "
+             "ballroom is several businesses under one roof.",
              base=[hd, src], steps=[VGroup(bar[0], labs[0]), VGroup(bar[1], labs[1]), VGroup(bar[2], labs[2]), note])
 
     def costs(self):
@@ -86,11 +88,12 @@ class Night(VoiceoverScene):
                   16, GREY_B).to_edge(DOWN, buff=0.75)
         src = source("Host Hotels & Resorts, Form 10-K for 2025", size=12)
         beat(self,
-             "And the costs. <bookmark mark='a'/> Running the rooms took 18 per cent of Host's costs, <bookmark mark='b'/> the "
-             "kitchens and banquets 24, <bookmark mark='c'/> and the support departments, sales, repairs and power, 29. "
-             f"<bookmark mark='d'/> Management fees to the hotel companies, {N['costs']['management fees']} per cent. "
-             f"<bookmark mark='e'/> Property tax, ground rent and insurance, {N['costs']['property tax, rent, insurance']}. "
-             f"<bookmark mark='f'/> And depreciation of the buildings, {N['costs']['depreciation']}. <bookmark mark='g'/> Most "
+             "And the costs. <bookmark mark='a'/> Running the rooms took under a fifth of Host's costs. <bookmark mark='b'/> "
+             "The kitchens and banquets took about a quarter. <bookmark mark='c'/> The support departments took the most: "
+             "sales, repairs, power and the back office. "
+             "<bookmark mark='d'/> The management fees paid to the hotel companies are a small slice. "
+             "<bookmark mark='e'/> Then property tax, ground rent and insurance, <bookmark mark='f'/> and depreciation, the "
+             "cost of the building wearing out, spread over its life. <bookmark mark='g'/> Most "
              f"of it is people: wages and benefits are {N['wages']} per cent of the operating departments' costs. A hotel needs "
              "a night manager, a front desk and engineers whether it is full or half empty.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])

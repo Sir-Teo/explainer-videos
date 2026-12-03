@@ -21,10 +21,12 @@ class Deck(VoiceoverScene):
         sl = draw.slide(2.6, "Strong, durable growth").move_to([4.6, 0.6, 0])
         tag = estimate_tag("the Works: the seller's presentation", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The deck's best chart: revenue from {b['revenue'][0]:.1f} million dollars in 2021 to "
-             f"{b['revenue'][-1]:.1f} million in 2025, up {R['deck']['cagr']:.0f} per cent a year, every bar taller than "
-             "the last. <bookmark mark='b'/> The caption says strong, durable growth. Diligence starts by asking where "
-             "each dollar of that growth came from.",
+             "<bookmark mark='a'/> The deck's best chart: revenue nearly doubled in four years, up "
+             f"{R['deck']['cagr']:.0f} per cent a year, every bar taller than the last. <bookmark mark='b'/> The caption "
+             "says strong, durable growth. You are the buyer, with six weeks and a fund's money. Before you open a single "
+             "folder, decide two things. Would you pay the asking price, bid lower, or walk away? And where would you "
+             "look first: at the customers, the market, or the accounts? Pause, and make your choice. Diligence starts "
+             "by asking where each dollar of that growth came from.",
              base=[hd, tag], steps=[bars, sl])
 
     def three(self):
@@ -46,15 +48,14 @@ class Deck(VoiceoverScene):
         hd = tx("What the deck does not say", 22, FOUND, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: the target's ledger", size=12)
         beat(self,
-             "Here are the three things, found in the data room. <bookmark mark='a'/> One. A single customer, a dental "
-             f"service organization that owns many practices, now pays {C['concentration']['top']:.0f} per cent of all "
-             f"revenue, up from {C['concentration']['top_then']:.0f} per cent in 2021, and its contract ends in "
-             f"{C['concentration']['ends']}. <bookmark mark='b'/> Two. The offices won most recently leave fastest: "
-             f"{C['new_churn']:.0f} per cent of 2025's new customers are expected to be gone within a year, against "
-             f"{100 * (1 - R['target']['truth'].first_retain[0]):.0f} per cent of 2021's. <bookmark mark='c'/> Three. A "
-             f"third of the adjusted EBITDA is not cash: take out costs called one-off that come every year, and the "
-             f"development spending that is capitalized rather than expensed, and {Q['adjusted']:.1f} million becomes "
-             f"{Q['cash']:.1f}.",
+             "Now open the folders. Three things are in there that are not on page one. <bookmark mark='a'/> One. A single "
+             "customer, a dental service organization, a company that owns many practices, now pays about a fifth of all "
+             "revenue, up from less than a tenth in 2021, and its contract ends in "
+             f"{C['concentration']['ends']}. <bookmark mark='b'/> Two. The offices won most recently leave fastest: more "
+             "than a fifth of 2025's new customers are expected to be gone within a year, against about one in twelve of "
+             "2021's. <bookmark mark='c'/> Three. A third of the adjusted EBITDA is not cash. Take out the costs called "
+             "one-off that come every year, and the development spending recorded as an asset instead of a cost, and "
+             f"{Q['adjusted']:.0f} million becomes {Q['cash']:.0f}.",
              base=[hd, tag], steps=list(g))
 
     def hidden(self):
@@ -86,13 +87,14 @@ class Deck(VoiceoverScene):
         hd = tx(f"The equity's return at the asking price, {m(Dd['ask'], 0)}", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: five years, six turns of debt, sold at 14 times; chapter seven", size=12)
         beat(self,
-             f"<bookmark mark='a'/> What these three things do to the price is chapter seven's subject, but here is the "
-             f"answer. At the asking price, with the usual debt, the buyer's money earns about "
-             f"{100 * Dd['runs']['seller']['irr']:.0f} per cent a year if everything in the seller's case comes true. "
-             f"<bookmark mark='b'/> About {100 * Dd['runs']['base']['irr']:.0f} per cent in a base case built from the "
-             f"ledger. <bookmark mark='c'/> And it loses money, {100 * Dd['runs']['downside']['irr']:.0f} per cent a "
-             "year, if the big customer leaves, while the loan's limit on debt is broken. The fund needs "
-             f"{100 * Dd['hurdle']:.0f}.",
+             "<bookmark mark='a'/> Now your choice. Chapter seven works it out in full; here is the short version. At the "
+             "asking price, with the usual debt, the fund's money earns about "
+             f"{100 * Dd['runs']['seller']['irr']:.0f} per cent a year even if everything in the seller's case comes true, "
+             f"short of the {100 * Dd['hurdle']:.0f} it needs. <bookmark mark='b'/> In a base case built from the ledger, "
+             f"about {100 * Dd['runs']['base']['irr']:.0f}. <bookmark mark='c'/> And if the big customer leaves, the fund "
+             "loses money and the loan's limit on debt is broken. If you chose to pay the asking price, you paid for the "
+             "seller's story and did not get even that. If you chose to look at the customers first, you found two of the "
+             "three things.",
              base=[hd, tag, rows.axis, hline_, hl], steps=[rows[0], rows[1], rows[2]])
 
     def lesson_(self):
@@ -101,7 +103,7 @@ class Deck(VoiceoverScene):
                 ("pooled averages hide the parts that are getting worse", FOUND),
                 ("ask where each dollar of growth came from", CHECK),
                 ("find the three things that change the price", NEW)],
-               "So: <bookmark mark='a'/> a seller's deck is true number by number and flattering definition by definition. "
+               "<bookmark mark='a'/> A seller's deck is true number by number and flattering definition by definition. "
                "<bookmark mark='b'/> Averages pooled over everything hide the parts that are getting worse. "
                "<bookmark mark='c'/> The first question is where each dollar of growth came from. <bookmark mark='d'/> "
                "And the job is to find the few facts that change the price.")

@@ -21,8 +21,8 @@ grown at last quarter's rate) missed by only 0.7%. One quarter proves nothing. F
 
 - Run it: forecast the quarter. The Home Depot's 2,359 stores and $164.7bn of sales in fiscal 2025, equal to about a
   third of the Census series; the ratio of the two, which jumps in a 14-week quarter and for good after SRS (bought June
-  2024, $6.4bn of sales that year); three forecasters, each shown only what was public before the report: the filings
-  alone (average miss 2.9% over 47 quarters since 2015), the data alone (2.7%, too low after every acquisition) and both
+  2024, $6.4bn of sales that year); three forecasters, each shown only what was public before the report, and a pause for the viewer to pick
+  one before the scores: the filings alone (average miss 2.9% over 47 quarters since 2015), the data alone (2.7%, too low after every acquisition) and both
   (1.9%, unbiased); the misses quarter by quarter through the pandemic; and the company's own guidance against what
   happened (fiscal 2023: about flat, then -3.0%; 2024: about 1%, then 4.5% with SRS; 2025: 2.8%, then 3.2%; 2026: 2.5-4.5%,
   then about 4.5% by November);
@@ -30,7 +30,7 @@ grown at last quarter's rate) missed by only 0.7%. One quarter proves nothing. F
   analysts, 362,000 financial and investment analysts, 262,000 data scientists, 64,000 credit analysts, 39,000 reporters,
   18,000 economists) and median wages (financial analysts $102,740 against $50,980 for all jobs); the seven jobs and who
   pays each; the filings, data and people they all read;
-- the primer: what an initiation contains; this series' fifteen-item checklist, modelled on it; where the answers are in a
+- the primer: what an initiation contains; the films' fifteen-item checklist, modelled on it; where the answers are in a
   10-K; what The Home Depot's annual reports told the forecaster (a 53rd week worth $2.5bn; SRS's $6.4bn; GMS bought for
   $5.5bn; $6.3bn of acquired sales in fiscal 2025); and comparable sales against total sales (fiscal 2024: -1.8% against
   +4.5%), with the definition read first;
@@ -48,14 +48,18 @@ grown at last quarter's rate) missed by only 0.7%. One quarter proves nothing. F
   settlement (ten firms, about $1.4bn, research walled off from banking); Michaely and Womack's and Hong and Kubik's
   findings; four habits for a reader;
 - how forecasts are scored: size, bias and calibration; an '80%' range of past misses (-2.9% to +3.3%) that held in only
-  67% of later quarters; a typical miss of 2.4% with the quarter's data and 4.5% a quarter ahead; this series' own calls
+  67% of later quarters; a typical miss of 2.4% with the quarter's data and 4.5% a quarter ahead; the films' own calls
   (more than sixty, due from 2027) and the Brier score;
 - machines, and the method: the 2024 paper reporting that a language model beat analysts at calling earnings changes, and
-  its withdrawal on 20 February 2025; what a model does and does not do; this series' method as an eight-step procedure;
+  its withdrawal on 20 February 2025; what a model does and does not do; the films' method as an eight-step procedure;
   the Register's rows;
 - Called it?: Hindenburg's claim that Nikola's truck was filmed rolling down a hill (confirmed by the SEC's complaint;
   Nikola paid $125m, its founder was convicted, it went bankrupt): right; The Home Depot's guidance for fiscal 2023 (about
-  flat; sales fell 3.0%): wrong. This series' call: The Home Depot's fourth-quarter sales above $39.1bn, at 70%.
+  flat; sales fell 3.0%): wrong. Our call: The Home Depot's fourth-quarter sales above $39.1bn, at 70%.
+
+It closes on a data room and a seller's deck, the six weeks Part 63 begins with. The cold open's quarter, the intermission's
+last ten quarters and Called it? rest on the latest figures: they are the part's dated chapters (`DATED` in
+`manifest.py`), re-rendered at each yearly refresh.
 
 ## Build it
 
@@ -75,8 +79,8 @@ Every figure is a row of the Register (`explainer/industry/data/rows_p62.py`), a
 
 | # | Chapter | What it does |
 |---|---|---|
-| 0 | Three jobs, one craft | Three jobs; the craft; one quarter and the ragged edge; the forecast and the lazy one; the units; the questions; the title |
-| 1 | Run it: forecast the quarter | The company; the ratio to the stores' sales; three forecasters; the score; the misses; the company's guidance; the lesson |
+| 0 | Three jobs, one craft | Three jobs; the craft; one quarter and the ragged edge; the forecast and the lazy one; what the film measures; the questions; the title |
+| 1 | Run it: forecast the quarter | The company; the ratio to the stores' sales; three forecasters, and a pause to pick one; the score; the misses; the company's guidance; the lesson |
 | 2 | The jobs | How many; the pay; who pays; what they all read; the lesson |
 | 3 | The primer | An initiation; the checklist; the 10-K's items; what the filings told; comparable sales; the lesson |
 | 4 | The company model | Transactions times ticket; since 2016; the model on one page; scenarios; sensitivities; the lesson |
@@ -84,10 +88,10 @@ Every figure is a row of the Register (`explainer/industry/data/rows_p62.py`), a
 | — | Intermission | The last ten quarters; every miss as a dot; the numbers |
 | 6 | Expert networks and the law | Dirks; the line; Regulation FD; the doctor; Galleon; Salman; the lesson |
 | 7 | Who pays for research | The conflict; the e-mails; the 2003 settlement; the studies; a reader's habits; the lesson |
-| 8 | How forecasts are scored | Size, bias, calibration; ranges; the horizon; this series' calls; the Brier score; the lesson |
+| 8 | How forecasts are scored | Size, bias, calibration; ranges; the horizon; our own calls; the Brier score; the lesson |
 | 9 | Machines, and the method | The study; its withdrawal; what a model does; the method; the Register; the lesson |
-| 10 | Called it? | Hindenburg's report; the hill; what followed; the verdict; the company's guidance; this series' call; what to watch |
-| — | One craft | The answer; five numbers; Part 63 |
+| 10 | Called it? | Hindenburg's report; the hill; what followed; the verdict; the company's guidance; our call; what to watch |
+| — | One craft | The answer; five numbers; a data room and a seller's deck, the puzzle of Part 63 |
 
 ## What is computed, and from what
 

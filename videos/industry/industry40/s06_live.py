@@ -6,8 +6,8 @@ from videos.industry.industry40.common import *  # noqa: F403
 class Live(VoiceoverScene):
     def construct(self):
         card(self, 5, "The game that never ends", "Why do publishers earn most of their money after a game is sold?",
-             "Chapter five. Live services. In this series' reading, the biggest change in the business: a game is no longer "
-             "finished when it is sold. It keeps selling, from the inside.", lit=("dollar", "unit"))
+             "Chapter five. Live services: a game that is no longer finished when it is sold. It keeps selling, from the "
+             "inside, for as long as people play it.", lit=("dollar", "unit"))
         self.shares()
         self.team()
         self.bookings()
@@ -37,7 +37,7 @@ class Live(VoiceoverScene):
         src = source("Electronic Arts, Form 10-K for fiscal 2026", size=12)
         beat(self,
              "One engine of this is EA's football game. <bookmark mark='a'/> In its Ultimate Team mode, players build a squad "
-             "by collecting footballers, and can buy extra content to do it. <bookmark mark='b'/> In this series' reading, it is "
+             "by collecting footballers, and can buy extra content to do it. <bookmark mark='b'/> Think of it as "
              "a card game with no last card: there is always a better squad to build. EA calls the money it makes material to "
              "its business.",
              base=[src], steps=[q, cards_])
@@ -65,20 +65,19 @@ class Live(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([2.2, 0.2, 0])
         src = source("Take-Two Interactive, Form 10-K for fiscal 2026", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And the biggest platform of all is the phone. Half of Take-Two's revenue, {L['mobile']} per "
-             "cent, came from mobile games, which in this series' reading are mostly free to start and paid for inside. That is "
-             "the next chapter's business.",
+             "<bookmark mark='a'/> And then there is the phone. Half of Take-Two's revenue came from mobile games, games that "
+             "are typically free to start and paid for inside. That is the next chapter's business.",
              base=[ph, src], steps=[c])
 
     def lesson(self):
         lines = [("a game is now a service: it keeps selling after it is sold", LIVE),
                  ("most of the money comes from players who stay and spend inside", STOCK),
-                 ("so publishers make fewer, longer-lived games", PUB)]
+                 ("so a publisher can make fewer, longer-lived games", PUB)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading: <bookmark mark='a'/> a game is now a service that keeps selling after it is sold. "
+             "The game that never ends, then. <bookmark mark='a'/> A game is now a service that keeps selling after it is sold. "
              "<bookmark mark='b'/> Most of the money comes from the players who stay and spend inside it. <bookmark mark='c'/> "
-             "So publishers make fewer games, and keep each one alive longer. Software's subscription lesson, in Part 36, "
+             "So a publisher can make fewer games, and keep each one alive longer. Software's subscription lesson, in Part 36, "
              "applied to play.",
              base=[head("Live services"), tag], steps=list(g))

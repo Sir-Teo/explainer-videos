@@ -32,7 +32,8 @@ class Run(VoiceoverScene):
         fac = draw.factory(2.2).move_to([-4.8, 0.3, 0])
         tag = estimate_tag("the Works: every number is this series' assumption (explainer/industry/works/buyout.py)", size=12)
         beat(self,
-             "Here is the company. <bookmark mark='a'/> It earns a hundred million dollars a year of EBITDA, earnings before "
+             "This company is one of the Works: firms built in code for these films, whose every number follows from rules you "
+             "can see, so that we can run the same deal again and again. Here it is. <bookmark mark='a'/> It earns a hundred million dollars a year of EBITDA, earnings before "
              "interest, tax, depreciation and amortization, the industry's measure of cash profit, and it grows seven per cent "
              "a year. <bookmark mark='b'/> You pay ten times that: a billion dollars, plus two per cent in fees to bankers and "
              "lawyers. <bookmark mark='c'/> Sixty per cent of EBITDA becomes cash you can use to pay interest and repay debt. "
@@ -58,10 +59,11 @@ class Run(VoiceoverScene):
         hd = tx("The same $1,020m, paid four ways", 22, WHITE, bold=True).to_edge(UP, buff=0.4)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "Four ways to pay. <bookmark mark='a'/> Borrow two times EBITDA, two hundred million, and put in 820 million of "
-             "your own. <bookmark mark='b'/> Borrow four times, and put in 620. <bookmark mark='c'/> Six times, and put in 420, "
-             "at nine per cent interest. <bookmark mark='d'/> Seven times, the boldest choice, and put in just 320, at ten "
-             "per cent.",
+             "Four ways to pay. <bookmark mark='a'/> The cautious buyer borrows two times EBITDA and puts in most of the price "
+             "itself. <bookmark mark='b'/> A middling one borrows four times. <bookmark mark='c'/> A bold one borrows six times, "
+             "and pays a higher rate on all of it. <bookmark mark='d'/> The boldest borrows seven times and puts in less than a "
+             "third of the price. Which would you choose? Pause here and pick one. Then we run five years, twice: once calm, "
+             "once with a recession, and see what your choice made.",
              base=[hd, tag], steps=list(g))
 
     def calm(self):
@@ -74,12 +76,11 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         r_ = U["runs"]
         beat(self,
-             "Now five calm years. EBITDA grows to 140 million and you sell for 1.4 billion. <bookmark mark='a'/> With two turns "
-             f"of debt your money multiplies {r_[2.0]['calm']['moic']:.2f} times: {100 * r_[2.0]['calm']['irr']:.1f} per cent a "
-             f"year. <bookmark mark='b'/> With four, {r_[4.0]['calm']['moic']:.2f} times. <bookmark mark='c'/> With six, "
-             f"{r_[6.0]['calm']['moic']:.2f}. <bookmark mark='d'/> With seven, {r_[7.0]['calm']['moic']:.2f} times, "
-             f"{100 * r_[7.0]['calm']['irr']:.1f} per cent a year. The same company, the same sale: the less of your own money "
-             "you used, the more it multiplied.",
+             "First, five calm years. EBITDA grows to 140 million and you sell for 1.4 billion. <bookmark mark='a'/> The cautious "
+             f"choice nearly doubles your money. <bookmark mark='b'/> Four turns does a little better, <bookmark mark='c'/> six "
+             f"better again, <bookmark mark='d'/> and seven best of all: {r_[7.0]['calm']['moic']:.1f} times your money, about "
+             f"{100 * r_[7.0]['calm']['irr']:.0f} per cent a year. The same company, the same sale: the less of your own money "
+             "you used, the more it multiplied. If you chose seven, so far you are winning.",
              base=[rows.axis, hd, note, tag], steps=list(rows))
 
     def storm(self):
@@ -113,11 +114,10 @@ class Run(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> Watch the lenders' test. The covenant line is at one and a half. <bookmark mark='b'/> With "
-             "two or four turns of debt, the recession barely dents the cover. <bookmark mark='c'/> With six it falls to "
-             f"{U['runs'][6.0]['storm']['path']['coverage'][2]:.2f} and holds. <bookmark mark='d'/> With seven it falls to "
-             f"{U['runs'][7.0]['storm']['path']['coverage'][2]:.2f} in year three: the covenant is broken, and the lenders take "
-             "the company.",
+             "<bookmark mark='a'/> Watch the lenders' test: profit must cover interest one and a half times. "
+             "<bookmark mark='b'/> With two or four turns of debt, the recession barely dents the cover. <bookmark mark='c'/> "
+             "With six it sinks towards the line, and holds. <bookmark mark='d'/> With seven it falls through the line in year "
+             "three: the covenant is broken, and the lenders take the company.",
              base=[ch.frame, tag], steps=[VGroup(line, ll), VGroup(L["2x"], Lb["2x"], L["4x"], Lb["4x"]), VGroup(L["6x"], Lb["6x"]),
                                           VGroup(L["7x"], Lb["7x"], bust)])
 
@@ -132,10 +132,11 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         r_ = U["runs"]
         beat(self,
-             f"<bookmark mark='a'/> With a recession, two turns of debt turn your money into {r_[2.0]['storm']['moic']:.2f} "
-             f"times, <bookmark mark='b'/> four turns into {r_[4.0]['storm']['moic']:.2f}, <bookmark mark='c'/> six into "
-             f"{r_[6.0]['storm']['moic']:.2f}. The advantage of borrowing has gone. <bookmark mark='d'/> And with seven, your "
-             "320 million is gone too.",
+             "<bookmark mark='a'/> Now the results with a recession. Two turns of debt, <bookmark mark='b'/> four turns, "
+             "<bookmark mark='c'/> six turns: all end within a whisker of each other, at about "
+             f"{min(r_[lv]['storm']['moic'] for lv in (2.0, 4.0, 6.0)):.1f} times your money. The advantage of borrowing has "
+             "gone. <bookmark mark='d'/> And with seven, your 320 million is gone too. If you chose seven, the bet that won "
+             "the calm years lost everything; if you chose two, you gave up a little in good times and kept your stake in bad.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def sweep(self):
@@ -169,7 +170,8 @@ class Run(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> debt multiplies what the owners' money earns in good years. <bookmark mark='b'/> The "
-             "company, not the buyer, owes the debt and pays the interest. <bookmark mark='c'/> A recession takes the gain, and "
-             "past a point the whole stake. <bookmark mark='d'/> And the best bet, on paper, sits just short of the cliff.",
+             "Four lessons from the run. <bookmark mark='a'/> Debt multiplies what the owners' money earns in good "
+             "years. <bookmark mark='b'/> The company, not the buyer, owes the debt and pays the interest. <bookmark mark='c'/> "
+             "A recession takes the gain, and past a point the whole stake. <bookmark mark='d'/> And the best bet, on paper, sits "
+             "just short of the cliff, which is exactly where a small mistake costs everything.",
              base=[head("Run it: how much debt?"), tag], steps=list(g))

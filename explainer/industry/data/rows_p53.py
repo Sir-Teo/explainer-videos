@@ -175,3 +175,67 @@ add(
     wk("wk53.growth", 2, "percent a year", "growth of clients' demand", 0, 5),
     wk("wk53.cap", 92, "percent", "the most of its target hours a firm can bill", 85, 95),
 )
+
+# Beyond America (checked 2026-12-03): Capgemini's full-year 2025 release, Nomura Research Institute's results for the year to
+# March 2026, the Chinese Institute of CPAs' ranking of accounting firms for 2023 (the latest published), the China Securities
+# Regulatory Commission's and the Ministry of Finance's announcements of 13 September 2024 on PwC Zhong Tian, and Accenture's
+# 2026 Form 10-K on where its people work. Converted to dollars in compute.py at the average of the Federal Reserve's H.10
+# monthly rates over each fiscal year (the Filing Room's fred_banks extract).
+C3 = "2026-12-03"
+CAP = "https://investors.capgemini.com/en/publication/fy-2025-results/"
+CAP_S = "Capgemini SE, 'Full-year 2025 results', press release, Paris, 13 February 2026"
+CAPN = "the company's own announcement of its full-year results"
+NRI = ("https://ir.nri.com/en/ir/library/financial/main/011111114/teaserItems2/05/linkList/02/link/"
+       "20260424_financialstatements_e.pdf")
+NRI_S = ("Nomura Research Institute, Ltd., Consolidated Financial Results for the Fiscal Year Ended March 31, 2026 (IFRS), "
+         "24 April 2026, pp. 1-3")
+CICPA = "https://www.cicpa.org.cn/xxfb/news/202411/W020241126541468095453.pdf"
+CICPA_S = ("Chinese Institute of Certified Public Accountants, '2023年度会计师事务所综合评价百家排名信息' (ranking of accounting "
+           "firms for 2023), 26 November 2024, table, column 'revenue (incl. branches), taxable' in 10,000 yuan")
+CSRC = "https://www.csrc.gov.cn/csrc/c100028/c7506541/content.shtml"
+MOF = "https://m.mof.gov.cn/tzgg/202409/t20240913_3943763.htm"
+
+
+def r3(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C3, kind, note=note, parts=P)
+
+
+add(
+    r3("cap53.revenue", 22465, "EUR million", "Capgemini group revenues, 2025 ('Revenues of EUR 22,465 million in 2025, up +1.7%')",
+       CAP_S, CAP, "FY2025 (to 2025-12-31)", kind="press", note=CAPN),
+    r3("cap53.people", 423400, "people", "Capgemini's total headcount at 31 December 2025 (up 82,300, mainly the integration of WNS)",
+       CAP_S, CAP, "2025-12-31", kind="press", note=CAPN),
+    r3("cap53.offshore", 279200, "people", "Capgemini's offshore workforce at 31 December 2025 ('66% of the total headcount'); "
+       "onshore 144,200", CAP_S, CAP, "2025-12-31", kind="press", note=CAPN),
+    r3("nri53.revenue", 814708, "JPY million", "Nomura Research Institute consolidated revenue, year to 31 March 2026 (764,813 a year "
+       "earlier)", NRI_S, NRI, "FY2025 (to 2026-03-31)"),
+    r3("nri53.fin", 405152, "JPY million", "revenue of NRI's Financial IT Solutions segment (systems for securities, insurance and "
+       "banking clients; includes intersegment revenue), year to 31 March 2026", NRI_S, NRI, "FY2025 (to 2026-03-31)"),
+    r3("nri53.consulting", 68724, "JPY million", "revenue of NRI's Consulting segment, year to 31 March 2026", NRI_S, NRI,
+       "FY2025 (to 2026-03-31)"),
+    r3("nri53.margin", 7.2, "percent", "NRI's operating profit over revenue, year to 31 March 2026, after impairment losses on "
+       "goodwill in its Australian and North American businesses", NRI_S, NRI, "FY2025 (to 2026-03-31)"),
+    r3("nri53.margin24", 17.6, "percent", "NRI's operating profit over revenue, year to 31 March 2025", NRI_S, NRI,
+       "FY2024 (to 2025-03-31)"),
+    r3("cn53.ey", 6813.9211, "CNY million", "EY Hua Ming's taxable revenue including branches, 2023 (681,392.11 ten-thousand yuan; "
+       "first in the ranking)", CICPA_S, CICPA, "2023", kind="official"),
+    r3("cn53.lixin", 5002.1771, "CNY million", "BDO China Shu Lun Pan (Lixin)'s taxable revenue including branches, 2023 "
+       "(500,217.71 ten-thousand yuan; third in the ranking, the largest firm outside the Big Four's members)", CICPA_S, CICPA,
+       "2023", kind="official"),
+    r3("cn53.deloitte", 5230.0301, "CNY million", "Deloitte Huayong's taxable revenue including branches, 2023", CICPA_S, CICPA,
+       "2023", kind="official"),
+    r3("cn53.kpmg", 5102.9445, "CNY million", "KPMG Huazhen's taxable revenue including branches, 2023", CICPA_S, CICPA, "2023",
+       kind="official"),
+    r3("cn53.pwc_csrc", 325, "CNY million", "the CSRC's penalty on PwC Zhong Tian over its 2019 and 2020 audits of Evergrande's "
+       "property company (27.74 million yuan of fees confiscated and a fine; 'the CSRC and the Ministry of Finance together "
+       "441 million yuan')", "China Securities Regulatory Commission, announcement of 13 September 2024", CSRC, "2024-09-13",
+       kind="official"),
+    r3("cn53.pwc_mof", 116, "CNY million", "the Ministry of Finance's penalty on PwC Zhong Tian over its 2018 audit of Evergrande's "
+       "property company, with a warning, a six-month suspension of business and the closing of its Guangzhou branch",
+       "Ministry of Finance of the PRC, announcement of 13 September 2024", MOF, "2024-09-13", kind="official"),
+    r3("cn53.pwc_months", 6, "months", "suspension of PwC Zhong Tian's business ordered by the Ministry of Finance",
+       "Ministry of Finance of the PRC, announcement of 13 September 2024", MOF, "2024-09-13", kind="official"),
+    r3("acn53.india", 1, "rank", "India is the country where Accenture has the largest number of its people, the Philippines the "
+       "second ('we have based large portions of our delivery capability in India and the Philippines')",
+       "Accenture plc, Form 10-K for fiscal 2026, Item 1A", ACN, "2026-08-31"),
+)

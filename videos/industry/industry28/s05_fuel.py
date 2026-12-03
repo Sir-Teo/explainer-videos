@@ -5,8 +5,8 @@ from videos.industry.industry28.common import *  # noqa: F403
 
 class Fuel(VoiceoverScene):
     def construct(self):
-        card(self, 4, "Fuel and the war", "What happens to an airline when oil jumps?",
-             "Chapter four. Fuel and the war. An airline's second-largest cost is set in oil markets it cannot control, and in "
+        card(self, 6, "Fuel and the war", "What happens to an airline when oil jumps?",
+             "Chapter six. Fuel and the war. An airline's second-largest cost is set in oil markets it cannot control, and in "
              "2026 that market was upended.", lit=("change", "make"))
         self.history()
         self.spike()

@@ -39,10 +39,11 @@ class Outro(VoiceoverScene):
         ex = draw.excavator(3.6, MACHINE).move_to([-3.6, 0.6, 0])
         lift = draw.elevator(3.4, floors=6, color=BLUE).move_to([3.2, 0.6, 0])
         nxt = tx("Next: Part 20, Pharmaceuticals", 26, PRICE, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("Machines that work for decades, and the companies that keep them working: the excavator "
-                            "that needs new tracks, the elevator that needs its inspection, the robot that needs its "
-                            "software. The sale is the beginning of the business, not the end. Next time: "
-                            "pharmaceuticals, where most of the cost is in the discovery.") as vo:
+        with self.voiceover("Machines that work for decades, and the companies that keep them working. The "
+                            "sale is the beginning of the business, not the end. Now take a product that is used up the "
+                            "day it is bought. A packet of pills on a pharmacy shelf cost a few cents to make, and sells "
+                            "for dollars. One day, with nothing changed in the pill, its price can fall to cents. Next "
+                            "time: pharmaceuticals. What is the customer really paying for, and why does it run out?") as vo:
             self.play(FadeIn(ex), FadeIn(lift))
             self.play(Rotate(ex.boom, 0.35, about_point=ex.pivot.get_center()), lift.car.animate.set_y(lift.floor_y(5)),
                       rate_func=there_and_back, run_time=3)

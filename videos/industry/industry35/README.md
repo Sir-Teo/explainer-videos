@@ -21,7 +21,8 @@ into Host Marriott, with the hotels and the debt, and Marriott International; an
 15 cents of operating income on a dollar of assets and Host about 7. From there it covers:
 
 - Run it: fill a hotel for a year. In the Works, a 200-room branded hotel cost $36m, 60% borrowed, pays the brand 10% of
-  room revenue and sells a quarter of its rooms through online agents at 17%. One rate all year earns most at $180: 70% of
+  room revenue and sells a quarter of its rooms through online agents at 17%. The viewer chooses one rate for the year
+  ($150, $180 or $220) before seeing the answer, and later whether to keep the brand. One rate all year earns most at $180: 70% of
   rooms sold and $2.81m before interest ($2.54m at $150 and 85% full; $2.63m at $220 and 53%). Rates for each month, from
   $144 to $200, make $2.88m with 75% sold. A dollar of revenue: 51 cents to running costs, 9 to the brand, 6 to agents and
   cards, 4 to a refurbishment reserve, 14 to interest and 11 to the owner, $1.07m, 7.4% on $14.4m. Independent, with 15%
@@ -50,11 +51,18 @@ into Host Marriott, with the hotels and the debt, and Marriott International; an
   of chips bought from a 2.7% edge, against the Strip's 14.9%; Macao's gaming revenue from 293bn patacas (2019) to 60bn
   (2020) and 247bn (2025) and its 35% tax; Marina Bay Sands against Sands' Macao resorts; Disney's parks with $39.6bn of
   revenue and $11.2bn of operating income, 57% of Disney's segments;
-- the landscape, November 2026: thirty-two companies by revenue and five-year median net margin; profit in dollars; the
-  map;
+- the landscape, November 2026: thirty-two companies by revenue and five-year median net margin; profit in dollars; beyond
+  America, each leader's latest year in dollars: France's Accor (881,427 rooms, 8 cents of profit per dollar), Britain's
+  IHG, China's H World and Macao's Galaxy Entertainment (about a fifth), Japan's H.I.S. (barely a cent) and India's
+  MakeMyTrip; the map;
 - *Called it?*: Booking's warning of February 2021 against its room nights, back above 2019 in 2022; and this series' call
   of 35% that Booking reports at least 1.4 billion room nights for 2027; what to watch;
-- a brand on someone else's building: the answer, and Part 36, software.
+- a brand on someone else's building: the answer, and the question Part 36 takes up: a product made once, whose copies cost
+  almost nothing, and what a business that sells it is worth.
+
+The landscape covers America, China (H World, Atour, Trip.com, Galaxy), Europe (Accor, IHG, Flutter), Japan (H.I.S.,
+with Oriental Land named) and India (MakeMyTrip, with Indian Hotels and OYO named). Chapters 9 and 10 (`s11_landscape`,
+`s12_called`) are the dated ones (`DATED` in `manifest.py`), re-rendered at each yearly refresh.
 
 ## Build it
 
@@ -74,7 +82,7 @@ accounts (`sec_travel.csv`) and the BLS's, BTS's and Federal Reserve's series (`
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | Whose hotel? | Marriott's rooms and the few it owns; rooms by contract; revenue by kind; the 1993 split; the two halves today; the title |
-| 1 | Run it: fill a hotel for a year | The hotel; one rate; a rate a month; the dollar; the owner; branded or not; the lesson |
+| 1 | Run it: fill a hotel for a year | The hotel; choose a rate; one rate; a rate a month; the dollar; the owner; choose: brand or not; branded or not; the lesson |
 | 2 | The night that perishes | RevPAR; the perishing night; revenue mix; costs; flow-through |
 | 3 | Owner, brand, operator | Three jobs; the franchise; the management contract; incentive fees; the fee lines; the Works under contract; reimbursements |
 | 4 | Why the brand owns nothing | Returns on assets; Hilton's spin-off; pipelines; the reasons |
@@ -83,9 +91,9 @@ accounts (`sec_travel.csv`) and the BLS's, BTS's and Federal Reserve's series (`
 | 6 | The online agents | Booking; agency and merchant; marketing; supply; parity rules; Airbnb |
 | 7 | A hotel that moves | Carnival's scale; tickets and on board; its dollar; deposits and debt; the pandemic; capacity |
 | 8 | The house and the kingdom | The Strip; roulette; hold; Macao; Sands' Singapore; Disney's parks |
-| 9 | The landscape, November 2026 | Revenue against margin; profit in dollars; the map |
+| 9 | The landscape, November 2026 | Revenue against margin; profit in dollars; beyond America; the map |
 | 10 | Called it? | Booking's warning; this series' call; what to watch |
-| — | A brand on someone else's building | The answer; Part 36, software |
+| — | A brand on someone else's building | The answer; the question for Part 36, software |
 
 ## What is computed, and from what
 
@@ -101,7 +109,9 @@ a room. Rates are chosen on a $2 grid, month by month for revenue management. A 
 revenue and its incentive fee 15% of profit after fees and a 10% priority return on the hotel's cost. The roulette table is
 single-zero, red winning 18 of 37 spins at even money; 2,000 players each buy $500 of chips and bet $25 a spin for up to 100
 spins or until their chips run out. Margins in the landscape are medians of the last five fiscal years; yuan are converted
-at the Federal Reserve's annual average rate.
+at the Federal Reserve's annual average rate. The beyond-America table shows each company's latest fiscal year, net profit
+over revenue, converted at the Federal Reserve's H.10 averages for that year (euros and Hong Kong dollars for 2025; yen
+for November 2024 to October 2025, H.I.S.'s year).
 
 ## Problems and solutions
 
@@ -175,6 +185,9 @@ Every figure is in the Register (`explainer/industry/data/rows_p35.py`) or the F
   Airbnb, Tripadvisor, Trip.com, MakeMyTrip, Carnival, Royal Caribbean, Norwegian, Las Vegas Sands, Wynn, MGM, Caesars,
   DraftKings, Flutter, United Parks, Six Flags, Marriott Vacations, Hilton Grand Vacations and Sabre.
 - Nevada Gaming Control Board: gaming revenue report for December 2025, twelve months, the Las Vegas Strip and statewide.
+- Companies' own results: Accor's full-year 2025 results release (19 February 2026); H.I.S.'s consolidated results for the
+  year to 31 October 2025 (12 December 2025); Galaxy Entertainment's annual results announcement for 2025 (HKEX,
+  26 February 2026).
 - FRED: the BLS's consumer prices of lodging away from home, airline fares and all items, its producer price index for hotels
   and employment in accommodation and in amusements, gambling and recreation; the BTS's enplanements and load factor; the
-  Federal Reserve's yuan exchange rate.
+  Federal Reserve's yuan, euro, Hong Kong dollar and yen exchange rates.

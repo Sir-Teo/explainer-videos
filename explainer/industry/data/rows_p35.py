@@ -5,6 +5,8 @@ Royal Caribbean and Las Vegas Sands, Carnival's for the year to 30 November 2025
 2026; the 10-Qs for the third quarter of 2026 of Marriott and Booking; Host Marriott's 10-K for 1993; Park Hotels'
 10-K for 2020; Booking's 10-Ks for 2020 and 2023, Carnival's for 2020 and Las Vegas Sands' for 2019 and 2020; the Nevada
 Gaming Control Board's gaming revenue report for December 2025.  Series are the Filing Room's SEC and FRED extracts.
+Added 2026-12-03 for the landscape beyond America: Accor's full-year 2025 results release, H.I.S.'s results for the
+year to October 2025 and Galaxy Entertainment's 2025 results announcement on HKEX, with the Federal Reserve's H.10 rates.
 """
 
 from explainer.industry.register import Row, add
@@ -36,6 +38,17 @@ NV = "https://www.gaming.nv.gov/siteassets/content/about/gaming-revenue/december
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+C2 = "2026-12-03"  # rows added in the editing pass of December 2026: the landscape beyond America
+ACCOR = ("https://assets.group.accor.com/yrj0orc8tx24/L1PRAC4g1cTgkur3lvKYa/4d76e8955b4244e2b851568ebc5fbd25/"
+         "FY25_PR_vDef_BC.pdf")
+HIS = "https://www.his.co.jp/assets/Consolidated%20Financial%20Results%20for%20the%20Fiscal%20Year%20Ended%20October%2031%2C%202025.pdf"
+GEG = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0226/2026022600178.pdf"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
 
 
 def mar(key, value, unit, definition, fact="2025"):
@@ -305,4 +318,27 @@ add(
     wk("wk35.debt", 0.6, "share", "share of the hotel's cost borrowed", 0.4, 0.7),
     wk("wk35.rate", 0.065, "a year", "interest on the debt", 0.05, 0.08),
     wk("wk35.shift", 4.0, "per unit", "share of agent bookings moved to direct per unit of members' discount", 2.0, 8.0),
+
+    # Beyond America: companies that do not file with the SEC, from their own results
+    r2("ac35.rev", 5.639, "EUR billion", "Accor's consolidated revenue, 2025",
+       "Accor, full-year 2025 results press release, 19 February 2026, p. 4", ACCOR, "2025"),
+    r2("ac35.np", 0.449, "EUR billion", "Accor's net profit, Group share, 2025",
+       "Accor, full-year 2025 results press release, 19 February 2026, p. 8", ACCOR, "2025"),
+    r2("ac35.rooms", 881427, "rooms", "Accor's hotel portfolio at the end of 2025 (5,836 hotels)",
+       "Accor, full-year 2025 results press release, 19 February 2026, p. 2", ACCOR, "2025-12-31"),
+    r2("hi35.sales", 373.106, "JPY billion", "H.I.S.'s consolidated net sales, year to 31 October 2025 (Japanese GAAP)",
+       "H.I.S. Co., Consolidated Financial Results for the Fiscal Year Ended October 31, 2025, p. 1", HIS, "FY to 2025-10-31"),
+    r2("hi35.np", 4.719, "JPY billion", "H.I.S.'s profit attributable to owners of parent, year to 31 October 2025",
+       "H.I.S. Co., Consolidated Financial Results for the Fiscal Year Ended October 31, 2025, p. 1", HIS, "FY to 2025-10-31"),
+    r2("ga35.rev", 49.242325, "HKD billion", "Galaxy Entertainment Group's revenue, 2025 (net gaming revenue, hotels, malls "
+       "and construction materials)", "Galaxy Entertainment Group, annual results announcement for 2025, HKEX, p. 4", GEG, "2025"),
+    r2("ga35.np", 10.673765, "HKD billion", "Galaxy Entertainment Group's profit attributable to equity holders, 2025",
+       "Galaxy Entertainment Group, annual results announcement for 2025, HKEX, p. 4", GEG, "2025"),
+    Row("fx35.eur.2025", 1.1306, "US$ per EUR", "annual average, 2025", "Federal Reserve H.10 via FRED (AEXUSEU)",
+        "https://fred.stlouisfed.org/series/AEXUSEU", "2025", C2, "official", parts=(35, 36, 37, 38)),
+    Row("fx35.hkd.2025", 7.7956, "HKD per US$", "annual average, 2025", "Federal Reserve H.10 via FRED (AEXHKUS)",
+        "https://fred.stlouisfed.org/series/AEXHKUS", "2025", C2, "official", parts=(35, 36, 37, 38)),
+    Row("fx35.jpy.oct25", 149.3353, "JPY per US$", "average of the monthly averages, November 2024 to October 2025 (H.I.S.'s "
+        "fiscal year)", "Federal Reserve H.10 via FRED (EXJPUS)", "https://fred.stlouisfed.org/series/EXJPUS",
+        "2024-11 to 2025-10", C2, "official", parts=(35,)),
 )

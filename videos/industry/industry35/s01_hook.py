@@ -23,9 +23,11 @@ class Hook(VoiceoverScene):
                        y=-2.1, size=38, span=11)
         src = source("Marriott International, Form 10-K for 2025", size=12)
         beat(self,
-             f"Marriott had {H['rooms']:,} rooms in its hotels at the end of 2025, in {H['props']:,} properties across 145 "
-             f"countries and territories. <bookmark mark='a'/> That is more than Hilton's {get('hl35.rooms') / 1e6:.2f} million, "
-             f"and yet <bookmark mark='b'/> it owned or leased only {H['own_props']} of those properties: less than one room in a "
+             "Check in at a Marriott almost anywhere in the world and the name is on the towels, the key card and the bill. "
+             f"At the end of 2025 Marriott's name was over the door of {H['rooms'] / 1e6:.1f} million rooms, in more than 140 "
+             "countries and territories. <bookmark mark='a'/> That is more than Hilton's "
+             f"{get('hl35.rooms') / 1e6:.1f} million. "
+             f"<bookmark mark='b'/> And yet it owned or leased only {H['own_props']} of those hotels: less than one room in a "
              "hundred. Somebody else owns almost every hotel with Marriott's name on it. So why do the biggest hotel "
              "companies own almost no hotels?",
              base=[towers, src], steps=[c[0], c[1]])
@@ -45,11 +47,13 @@ class Hook(VoiceoverScene):
         hd = tx("Marriott's rooms at the end of 2025, by who owns and runs the hotel", 21, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Marriott International, Form 10-K for 2025", size=12)
         beat(self,
-             f"Split its rooms by contract. <bookmark mark='a'/> Two-thirds, {b['franchised']:,} rooms, are in franchised "
-             "hotels: an owner pays to use the name and the booking system and runs the hotel itself. "
-             f"<bookmark mark='b'/> Almost a third, {b['managed']:,}, are in hotels Marriott manages for their owners: its "
-             "staff run them, the owner pays the bills and takes the profit or the loss. <bookmark mark='c'/> Then the sliver "
-             f"it owns or leases, {b['owned or leased']:,} rooms, <bookmark mark='d'/> and branded residences.",
+             "Split its rooms by the contract behind them. <bookmark mark='a'/> About two-thirds are in franchised "
+             "hotels: an owner pays to use the name and the booking system and runs the hotel itself, as the burger "
+             "franchisees of the last part run their restaurants. "
+             "<bookmark mark='b'/> Almost a third are in hotels Marriott manages for their owners: its managers run "
+             "them, while the owner pays the bills and takes the profit or the loss. <bookmark mark='c'/> Then the sliver "
+             "it owns or leases itself, <bookmark mark='d'/> and branded residences, flats sold with the hotel's name and "
+             "services attached.",
              base=[hd, src], steps=[VGroup(bar[i], labs[i]) for i in range(4)])
 
     def revenue(self):
@@ -62,12 +66,14 @@ class Hook(VoiceoverScene):
         q = tx(f"operating income {bn(H['op'])}: about three-quarters of the fees", 19, GOOD, bold=True).move_to([0, -1.9, 0])
         src = source("Marriott International, Form 10-K for 2025; operating income via SEC company facts", size=12)
         beat(self,
-             f"Its revenue looks enormous: {H['rev']:.1f} billion dollars in 2025. <bookmark mark='a'/> But "
-             f"{H['reimb']:.1f} billion of it is money Marriott spends on the owners' behalf, mostly the wages of the staff at "
-             "the hotels it manages, and gets back from them with no mark-up. <bookmark mark='b'/> The real business is the "
+             f"Its revenue looks enormous: {H['rev']:.1f} billion dollars in 2025. <bookmark mark='a'/> But most of it is "
+             "money Marriott spends on the owners' behalf, mostly the wages of the staff at the hotels it manages, and gets "
+             "back from them with no mark-up. It passes through the accounts the way a parcel passes through a sorting "
+             "office. <bookmark mark='b'/> The real business is the "
              f"fees: {H['fees']:.1f} billion dollars for the name, the booking system and the management. "
-             f"<bookmark mark='c'/> Its own hotels and other revenue add {H['owned']:.1f} billion. <bookmark mark='d'/> And "
-             f"its operating income was {H['op']:.1f} billion: roughly three-quarters of what it earns in fees.",
+             "<bookmark mark='c'/> Its own hotels and other revenue add a little more. <bookmark mark='d'/> And "
+             "its operating income, what is left after running the company but before interest and tax, "
+             f"was {H['op']:.1f} billion: roughly three-quarters of what it earns in fees.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], q])
 
     def split(self):
@@ -98,11 +104,12 @@ class Hook(VoiceoverScene):
                   16, GREY_B).to_edge(DOWN, buff=0.8)
         src = source("Host Hotels & Resorts and Marriott International, Forms 10-K for 2025; SEC company facts", size=12)
         beat(self,
-             f"Thirty-two years on, Host Hotels owns {H['hst_hotels']} large hotels, and {H['hst_marriott']} per cent of them, "
+             "Thirty-two years on, Host Hotels still owns large hotels, and most of them, "
              "measured by revenue, are still run or franchised by Marriott. <bookmark mark='a'/> In 2025 Marriott's operating "
              f"income was {100 * H['op'] / H['mar_assets']:.0f} cents for every dollar of assets on its books. "
              f"<bookmark mark='b'/> Host's was about {100 * H['hst_op'] / H['hst_assets']:.0f}. The same hotels, cut two ways: the "
-             "half that kept the name earns far more on what it owns, because what it owns is so little.",
+             "half that kept the name earns far more on what it owns, because what it owns is so little. The half that "
+             "kept the buildings carries the mortgages, the roofs and the boilers.",
              base=[rows.axis, hd, note, src], steps=[rows[0], rows[1]])
 
     def title(self):

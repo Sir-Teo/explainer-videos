@@ -93,11 +93,11 @@ class Pyramid(VoiceoverScene):
         hd = tx("Annual pay, May 2025, all employers", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("BLS, Occupational Employment and Wage Statistics, May 2025 (employees, not partners)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Outside the model, the government's survey of pay shows how wide the race is. A lawyer at the "
-             f"tenth percentile earned {usd(P['law_p10'])} in 2025; <bookmark mark='b'/> the median lawyer {usd(P['law_med'])}; "
-             f"<bookmark mark='c'/> the ninetieth percentile {usd(P['law_p90'])}, and partners, who own their firms, are not "
-             f"counted at all. <bookmark mark='d'/> A paralegal's median was {usd(P['para_med'])}, <bookmark mark='e'/> and the "
-             f"median of all American jobs {usd(P['all_med'])}.",
+             "<bookmark mark='a'/> Outside the model, the government's survey of pay shows how wide the race is. A lawyer at "
+             f"the tenth percentile earned {usd(P['law_p10'])} in 2025; <bookmark mark='b'/> the median lawyer about twice "
+             f"that; <bookmark mark='c'/> the ninetieth percentile {usd(P['law_p90'])}, and partners, who own their firms, are "
+             f"not counted at all. <bookmark mark='d'/> A paralegal's median was {usd(P['para_med'])}, <bookmark mark='e'/> "
+             f"and the median of all American jobs {usd(P['all_med'])}.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def scale(self):
@@ -123,8 +123,8 @@ class Pyramid(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> hire many and promote few: the partnership is a tournament. <bookmark mark='b'/> The prize "
-             "must be big, because most entrants lose. <bookmark mark='c'/> The promotion rule divides the pie between today's "
-             "partners and tomorrow's. <bookmark mark='d'/> And in this series' reading, those who leave are not wasted: they go "
-             "to work for clients, and send work back.",
+             "The tournament, in four lines. <bookmark mark='a'/> Hire many and promote few. <bookmark mark='b'/> The prize "
+             "must be big, because most entrants lose. <bookmark mark='c'/> The promotion rule divides the pie between "
+             "today's partners and tomorrow's. <bookmark mark='d'/> And those who leave are not wasted: they often go to work "
+             "for clients, and can send work back.",
              base=[head("Up or out"), tag], steps=list(g))

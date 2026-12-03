@@ -23,10 +23,10 @@ class Intermission(VoiceoverScene):
         src = source("Federal Reserve, G.17: capacity utilization, machinery (CAPUTLG333S), annual averages, via FRED", size=12)
         beat(self,
              "And how full those factories have been since 1967. <bookmark mark='a'/> In good years machinery plants have "
-             f"run at eighty-five per cent or more of what they could make. <bookmark mark='b'/> In {lo} they ran at "
-             f"{cap[lo]:.0f} per cent, and in 2009 at {cap[2009]:.0f}. <bookmark mark='c'/> In 2025, "
-             f"{cap[2025]:.0f} per cent. A plant two-thirds full still pays for the whole building, which is one more reason "
-             "the makers lean on their steadier service businesses.",
+             "run at eighty-five per cent or more of what they could make. <bookmark mark='b'/> In the worst years, "
+             f"{lo} and 2009, they ran at barely three fifths. <bookmark mark='c'/> In 2025, {cap[2025]:.0f} per cent. A "
+             "plant two-thirds full still pays for the whole building, the machines in it and the people who keep it "
+             "ready, which is one more reason the makers lean on their steadier service businesses.",
              base=[ch.frame, src], steps=[ch.lines["machinery"], [m_lo, m09], m25])
 
     def jobs(self):
@@ -44,10 +44,10 @@ class Intermission(VoiceoverScene):
         beat(self,
              "An intermission, and two lines for America's machinery factories since 1990. <bookmark mark='a'/> Their "
              f"output, after two recessions and a pandemic, ended 2025 about {100 * (ip[2025] - 1):.0f} per cent above "
-             f"1990. <bookmark mark='b'/> Their jobs ended {100 * (1 - jb[2025]):.0f} per cent below it, from about "
-             f"{H['jobs_abs'][1990]:,.0f} thousand people to {j25:,.0f} thousand. Each worker in a machinery plant now "
-             "turns out about half as much again as in 1990. The makers of machines have been automating themselves, "
-             "with their own products and their customers' robots.",
+             f"1990. <bookmark mark='b'/> Their jobs ended well below it: about {H['jobs_abs'][1990]:,.0f} thousand "
+             f"people then, {j25:,.0f} thousand now. Each worker in a machinery plant now turns out about half as much "
+             "again as in 1990. The makers of machines have been automating themselves, with their own products and "
+             "their customers' robots.",
              base=[ch.frame, hd, src], steps=[[ch.lines["output"], ch.labels["output"]], [ch.lines["jobs"], ch.labels["jobs"]]])
 
     def prices(self):
@@ -64,9 +64,9 @@ class Intermission(VoiceoverScene):
         src = source("BLS, producer price index for farm machinery and equipment manufacturing (PCU333111333111) and CPI-U, "
                      "annual averages, via FRED", size=12)
         beat(self,
-             "And one price. <bookmark mark='a'/> Since 1947 the prices farm machinery makers charge have risen "
-             f"{H['farm_x']:.0f} times, while consumer prices rose {H['cpi_x']:.0f} times. <bookmark mark='b'/> Against "
-             f"everything else, the index for farm machines stands at {rel[2025]:.2f} times its 1947 level. A new car's "
-             "price index, in Part 17, fell to about a third of everything else's. The farm machine's did not fall at "
-             "all.",
+             "And one price. <bookmark mark='a'/> Since 1947 the prices that farm-machinery makers charge have risen a "
+             "little faster than prices in general. <bookmark mark='b'/> Against everything else, the index for farm "
+             f"machines stands at {rel[2025]:.2f} times its 1947 level. A new car's price index, in Part 17, fell to "
+             "about a third of everything else's. The farm machine's did not fall at all: measured "
+             "against everything else they buy, farmers pay more for their machines than their grandparents did.",
              base=[ch.frame, one, trac, src], steps=[ch.lines["farm machinery"], end])

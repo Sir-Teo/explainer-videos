@@ -137,3 +137,33 @@ add(
     r("cms.users", 8.8, "million people", "Part D enrollees dispensed the ten selected drugs in 2023 (of 54 million)",
       "Centers for Medicare & Medicaid Services, fact sheet on the negotiated prices for 2026", CMS, "2023", "official"),
 )
+
+# --- the landscape beyond America and Europe (checked 2026-12-03) ---------------------------------------------------------
+C2 = "2026-12-03"
+HENG25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600033.pdf"
+FRED = "https://fred.stlouisfed.org/series/"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    r2("hengrui.rev", 31629.4, "RMB million", "revenue, consolidated (IFRS), 2025 (2022-2024: 21,275.3, 22,819.8, "
+       "27,984.6)", "Jiangsu Hengrui Pharmaceuticals Co., Ltd., 2025 Annual Report (Financial Highlights, four years, p. 5)",
+       HENG25, "2025"),
+    r2("hengrui.m4", 0.207, "share of revenue", "profit attributable to owners of the parent over revenue, median of "
+       "2022-2025, the four years of its first Hong Kong annual report (3,906.4/21,275.3, 4,302.4/22,819.8, "
+       "6,336.5/27,984.6, 7,711.1/31,629.4, RMB million)", "Jiangsu Hengrui Pharmaceuticals Co., Ltd., 2025 Annual Report "
+       "(Financial Highlights, p. 5)", HENG25, "2022-2025"),
+    r2("hengrui.licence", 3392.4, "RMB million", "revenue from out-licensing its innovative drugs in 2025, including "
+       "upfront payments of US$200m from MSD and US$500m from GSK (about US$100m of it recognized); innovative drugs were "
+       "58.3% of its drug sales, and 24 of its Class 1 innovative drugs have been approved in China",
+       "Jiangsu Hengrui Pharmaceuticals Co., Ltd., 2025 Annual Report (Chairman's Statement, p. 9; Management Discussion "
+       "and Analysis, p. 13)", HENG25, "2025"),
+    Row("p20.fx.dkk", 6.6137, "DKK per USD", "Danish kroner to one US dollar, 2025 annual average (Federal Reserve H.10)",
+        "FRED series AEXDNUS", FRED + "AEXDNUS", "2025", C2, "official", parts=P),
+    Row("p20.fx.inr24", 83.6566, "INR per USD", "Indian rupees to one US dollar, 2024 annual average (Federal Reserve "
+        "H.10), for fiscal years ending in March 2025", "FRED series AEXINUS", FRED + "AEXINUS", "2024", C2, "official",
+        parts=P),
+)

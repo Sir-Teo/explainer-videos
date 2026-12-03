@@ -23,9 +23,9 @@ class Sweep(VoiceoverScene):
         src = source("Forms 10-K of SCI (2025), Carriage Services (2025) and Matthews International (fiscal 2026)", size=12)
         beat(self,
              "<bookmark mark='a'/> The sweep starts with the filings. Three listed companies touch this industry. "
-             f"<bookmark mark='b'/> Service Corporation International, the largest, ran {get('sci64.homes'):,} funeral homes "
-             f"and {get('sci64.cemeteries')} cemeteries at the end of 2025. <bookmark mark='c'/> Carriage Services ran "
-             f"{get('csv64.homes')}. <bookmark mark='d'/> And Matthews International makes caskets, urns, memorials and "
+             "<bookmark mark='b'/> Service Corporation International, SCI, the largest, ran nearly fifteen hundred "
+             "funeral homes and five hundred cemeteries at the end of 2025. <bookmark mark='c'/> Carriage Services ran about "
+             "a tenth as many homes. <bookmark mark='d'/> And Matthews International makes caskets, urns, memorials and "
              "cremation equipment. Everyone else, thousands of firms, files nothing public.",
              base=[src, icon], steps=[VGroup(), rows[0], rows[1], rows[2]])
 
@@ -58,7 +58,7 @@ class Sweep(VoiceoverScene):
                    "records were not reached by this sweep. <bookmark mark='c'/> Private operators publish nothing. "
                    "<bookmark mark='d'/> So the listed operators' own cremation rates stand in for the nation's, and the "
                    "report says so wherever they are used.",
-                   lines, "this series' sweep log")
+                   lines, "our sweep log")
 
     def register(self):
         S = R["sweep"]
@@ -87,7 +87,7 @@ class Sweep(VoiceoverScene):
                 ("then the statistics the state already keeps", CHECK),
                 ("record what you could not get, and what stands in", OLD),
                 ("enter every figure before you use it", LIVE)],
-               "So: <bookmark mark='a'/> start with the filings of whoever files. <bookmark mark='b'/> Then the statistics "
+               "The sweep, in four steps. <bookmark mark='a'/> Start with the filings of whoever files. <bookmark mark='b'/> Then the statistics "
                "the state already keeps, which are better than most people think. <bookmark mark='c'/> Record what you "
                "could not get, and what stands in for it. <bookmark mark='d'/> And enter every figure before you use it.",
-               tag="this series' method")
+               tag="our method")

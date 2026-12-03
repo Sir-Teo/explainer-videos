@@ -12,7 +12,6 @@ class Arith(VoiceoverScene):
         self.model()
         self.multiple()
         self.leverage()
-        self.lesson()
 
     def three(self):
         g = VGroup(VGroup(tx("1. the company earns more", 22, EQUITY, bold=True), tx("growth in EBITDA, at the same price per dollar of it", 16, GREY_A)
@@ -40,11 +39,12 @@ class Arith(VoiceoverScene):
         hd = tx("The four-turn buyout, five calm years", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Take the four-turn deal through five calm years. You put in {rr['equity']:.0f} million "
-             f"dollars. <bookmark mark='b'/> EBITDA grew by about forty million, which at ten times is {b['growth']:.0f} million "
-             "of value. <bookmark mark='c'/> The multiple did not change, so nothing from that. <bookmark mark='d'/> The company "
-             f"repaid {b['paydown']:.0f} million of debt. <bookmark mark='e'/> The fees cost twenty. <bookmark mark='f'/> You take "
-             f"out {rr['value']:,.0f} million: {rr['moic']:.2f} times your money.",
+             "<bookmark mark='a'/> Take the four-turn deal through its five calm years, and split the gain by source. "
+             "<bookmark mark='b'/> The biggest piece is growth: forty million more of EBITDA, worth ten times that at the sale. "
+             "<bookmark mark='c'/> The multiple did not change, so nothing from that. <bookmark mark='d'/> The next piece is "
+             "the debt the company repaid out of its own cash. <bookmark mark='e'/> The fees take a small slice. "
+             f"<bookmark mark='f'/> What you take out is about {rr['moic']:.0f} times what you put in, and about three fifths of "
+             "the gain came from the company simply earning more.",
              base=[hd, tag], steps=list(wf))
 
     def model(self):
@@ -77,11 +77,11 @@ class Arith(VoiceoverScene):
         hd = tx("The same company, sold at different multiples", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: four turns of debt, five calm years", size=12)
         beat(self,
-             f"The second source is the one owners control least. <bookmark mark='a'/> Sold at eight times EBITDA, the same "
-             f"company returns {vals[8]:.2f} times the money; <bookmark mark='b'/> at ten, {vals[10]:.2f}; <bookmark mark='c'/> "
-             f"at twelve, {vals[12]:.2f}. Each turn of the multiple is worth {e5:.0f} million dollars, a third of five years' growth. "
-             "In this series' "
-             "reading, that is why buyout returns rise and fall with interest rates and stock markets: they set the multiple.",
+             "The second source is the one owners control least. <bookmark mark='a'/> Sell the same company at a lower "
+             "multiple and the return shrinks; <bookmark mark='b'/> at the purchase multiple you get the run's result; "
+             "<bookmark mark='c'/> at a higher one it swells. Each turn of the multiple is worth a whole year's EBITDA at the "
+             "sale, about a third of five years' growth. So buyout returns rise and fall with what stock markets and interest "
+             "rates make buyers willing to pay, which no owner controls.",
              base=[rows.axis, hd, tag], steps=[rows[:2], rows[2:3], rows[3:]])
 
     def leverage(self):
@@ -96,23 +96,8 @@ class Arith(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         _ = (b2, b6)
         beat(self,
-             f"<bookmark mark='a'/> Debt does not make the company more valuable. With two turns the owners gain "
-             f"{r2['value'] - r2['equity']:.0f} million on {r2['equity']:.0f}. <bookmark mark='b'/> With six turns they gain less, "
-             f"{r6['value'] - r6['equity']:.0f} million, because they pay more interest, but on only {r6['equity']:.0f} million "
-             "of their own money. <bookmark mark='c'/> A smaller gain on a much smaller stake is a bigger multiple. The lenders "
-             "take the steady part of the return; the owners keep the rest, and the risk.",
+             "<bookmark mark='a'/> Debt does not make the company more valuable. With two turns the owners make a large gain on "
+             "a large stake. <bookmark mark='b'/> With six turns they gain less, because they pay more interest, but on only "
+             "half as much of their own money. <bookmark mark='c'/> A smaller gain on a much smaller stake is a bigger multiple. "
+             "The lenders take the steady part of the return; the owners keep the rest, and the risk.",
              base=[rows.axis, hd, tag], steps=list(rows) + [note])
-
-    def lesson(self):
-        lines = [("three sources: growth, the multiple, debt repaid", EQUITY),
-                 ("the multiple is set by markets, not by the owners", STOCK),
-                 ("debt does not add value; it concentrates it", DEBT),
-                 ("every buyout model is a few rows of cash and debt", LP)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> a buyout's profit has three sources: growth, the multiple, and debt repaid. "
-             "<bookmark mark='b'/> The multiple is set by markets, not by the owners. <bookmark mark='c'/> Debt does not add value; "
-             "it concentrates it in fewer owners' dollars. <bookmark mark='d'/> And every buyout model is a few rows of cash and "
-             "debt.",
-             base=[head("The buyout's arithmetic"), tag], steps=list(g))

@@ -65,9 +65,9 @@ class Called(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> In numbers: the final value ran from {min(Dd.values()):+.0f} to {max(Dd.values()):+.0f} per "
              "cent of the 2015 valuation. None ended materially below it. <bookmark mark='b'/> Scored: for these funds, the "
-             "forecasts were honest to conservative. In this series' reading, a manager that must raise its next fund from the "
-             "same investors has reason not to overstate the last one, though five funds from one firm prove little about the "
-             "industry.",
+             "forecasts were honest to conservative. There is a reason a manager might be careful: it must raise its next fund "
+             "from the same investors, who will remember. But five funds from one firm prove little about the industry, and "
+             "these were valued in a calm year, not a crash.",
              base=[rows.axis, hd, src], steps=[rows, verdict])
 
     def ours(self):
@@ -82,12 +82,13 @@ class Called(VoiceoverScene):
         rule = tx("scored on Blackstone's Form 10-K for 2027: Total Assets Under Management at 31 December 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Blackstone's assets under management will be {C['target'] / 1000:.1f} trillion "
-             f"dollars or more at the end of 2027, and we give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: they "
-             f"grew thirteen per cent in 2025 and reached {C['bx26'] / 1000:.2f} trillion by September 2026, and money from "
-             "insurers and wealthy individuals keeps coming. Against: it needs about ten per cent more in fifteen months, a "
-             "falling market would cut it, and every sale returns money to investors. <bookmark mark='c'/> Its annual report "
-             "for 2027 will settle it.",
+             "Our turn to be scored. <bookmark mark='a'/> On the twenty-ninth of November 2026 we wrote down this forecast: "
+             f"Blackstone will manage {C['target'] / 1000:.1f} trillion dollars or more at the end of 2027. The odds we put on it: "
+             f"{100 * C['prob']:.0f} in a hundred. <bookmark mark='b'/> For: its assets grew thirteen per cent in 2025 and kept "
+             "growing into 2026, and money from insurers and wealthy individuals keeps coming. Against: it needs about ten per "
+             "cent more in fifteen months, a falling market would cut it, and every sale returns money to investors. "
+             "<bookmark mark='c'/> Blackstone's own figures, in its annual report early in 2028, will show whether we were "
+             "right.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):
@@ -102,8 +103,9 @@ class Called(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("Blackstone, Form 10-K for 2025 and Form 10-Q to September 2026; this series' call", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The path so far: {C['bx24'] / 1000:.2f} trillion at the end of 2024, {C['bx'] / 1000:.2f} a year "
-             f"later, {C['bx26'] / 1000:.2f} in September 2026. <bookmark mark='b'/> The call is the dashed line.",
+             "<bookmark mark='a'/> The path so far, from the end of 2024 to September 2026: a steady climb. "
+             "<bookmark mark='b'/> The dashed line is where it must be by the end of 2027: about a tenth above where it stood "
+             "in September 2026.",
              base=[ch.frame, src], steps=[VGroup(L["Blackstone: Total AUM"], Lb["Blackstone: Total AUM"]), VGroup(tgt, tl, dot)])
 
     def watch(self):

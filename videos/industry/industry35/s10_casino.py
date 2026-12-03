@@ -25,11 +25,12 @@ class Casino(VoiceoverScene):
         hd = tx(f"what the Las Vegas Strip's casinos won from gamblers in 2025: {bn(Cs['strip'], 2)}", 20, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Nevada Gaming Control Board, gaming revenue report, December 2025 (twelve months)", size=12)
         beat(self,
-             f"In 2025 the casinos of the Las Vegas Strip won {Cs['strip']:.1f} billion dollars from gamblers. "
-             f"<bookmark mark='a'/> {Cs['slots']:.1f} billion came from slot machines, which kept about {Cs['slotpct']:.0f} "
-             f"cents of every dollar put through them. <bookmark mark='b'/> {Cs['tables']:.1f} billion came from the tables, "
-             f"which kept {Cs['tablepct']:.0f} per cent of the chips players bought. <bookmark mark='c'/> Baccarat alone, the "
-             f"game of the biggest gamblers, brought {Cs['bacc']:.1f} billion.",
+             f"In 2025 the casinos of the Las Vegas Strip won about {Cs['strip']:.0f} billion dollars from gamblers: the "
+             "industry calls what it keeps after paying out winnings its win. <bookmark mark='a'/> More than half came "
+             "from slot machines, which kept a little under a tenth of every dollar put through them. "
+             "<bookmark mark='b'/> The rest came from the tables, which kept a larger share of the chips players "
+             "bought. <bookmark mark='c'/> Baccarat alone, the card game of the biggest gamblers, brought more than a "
+             "third of the tables' win: a few very rich players matter a great deal.",
              base=[rows.axis, hd, chips, src], steps=list(rows))
 
     def roulette(self):
@@ -62,11 +63,11 @@ class Casino(VoiceoverScene):
         note = tx(f"the Strip's tables in 2025 kept {Cs['tablepct']:.1f}% of the chips bought", 18, GREY_B).move_to([0, -0.4, 0])
         tag = estimate_tag("the Works: the simulated evening", size=12)
         beat(self,
-             "Now the trick of the numbers. <bookmark mark='a'/> The edge on each bet is only 2.7 per cent. "
-             "<bookmark mark='b'/> But chips go round: a player who buys 500 dollars of them bets, on average, about "
-             f"{Rl['wagered'] / Rl['players']:,.0f} dollars in the evening, winning some back and betting it again. "
-             f"<bookmark mark='c'/> So the house keeps {100 * Rl['hold']:.0f} per cent of the chips sold. <bookmark mark='d'/> "
-             f"That is close to the {Cs['tablepct']:.0f} per cent the Strip's tables actually kept in 2025. A casino does not "
+             "Now the trick of the numbers. <bookmark mark='a'/> The edge on each bet is small. "
+             "<bookmark mark='b'/> But chips go round: a player who buys 500 dollars of them bets, on average, nearly five "
+             "times that in the evening, winning some back and betting it again. "
+             f"<bookmark mark='c'/> So the house keeps about {100 * Rl['hold']:.0f} per cent of the chips sold. "
+             "<bookmark mark='d'/> That is close to what the Strip's tables actually kept in 2025. A casino does not "
              "need a large edge, only a lot of bets.",
              base=[tag, stacks], steps=list(c) + [note])
 
@@ -78,11 +79,13 @@ class Casino(VoiceoverScene):
         note = tx(f"special gaming tax: {R['casino']['tax']}% of gross gaming revenue, plus {R['casino']['contrib']}% in contributions", 17, GREY_B).to_edge(DOWN, buff=0.8)
         src = source("Macao's Gaming Inspection and Coordination Bureau, as reported in Las Vegas Sands' Forms 10-K for 2019, 2020 and 2025", size=12)
         beat(self,
-             "The biggest casino market is not Las Vegas. <bookmark mark='a'/> Macao's casinos won 293 billion patacas in "
-             f"2019, about {get('lv35.ggr19.usd'):.1f} billion dollars, four times what the Strip won in 2025. "
-             f"<bookmark mark='b'/> In 2020, with travel into Macao all but stopped, {M[2020]:.0f} billion. <bookmark mark='c'/> In 2025, {M[2025]:.0f} billion, "
-             f"still {100 * (1 - M[2025] / M[2019]):.0f} per cent below. <bookmark mark='d'/> The government takes 35 per cent "
-             "of the casinos' winnings as tax, and another five in contributions: in Macao the house shares its edge.",
+             "The biggest casino market is not Las Vegas. Macao, which returned to Chinese rule in 1999 as a special "
+             "administrative region, is the only place in China where casinos are legal. <bookmark mark='a'/> Its casinos won about "
+             f"{get('lv35.ggr19.usd'):.0f} billion dollars in 2019, four times what the Strip won in 2025. "
+             "<bookmark mark='b'/> In 2020, with travel into Macao all but stopped, about a fifth of that. "
+             f"<bookmark mark='c'/> In 2025 it was still about {100 * (1 - M[2025] / M[2019]):.0f} per cent below 2019. "
+             f"<bookmark mark='d'/> The government takes {R['casino']['tax']} per cent "
+             "of the casinos' winnings as tax, and more in contributions: in Macao the house shares its edge.",
              base=[hd, src], steps=[cols[0], cols[1], cols[2], note])
 
     def sands(self):
@@ -96,7 +99,7 @@ class Casino(VoiceoverScene):
         beat(self,
              "Location is everything. <bookmark mark='a'/> Las Vegas Sands' single resort in Singapore, Marina Bay Sands, "
              f"earned {Cs['mbs']:.1f} billion dollars before interest, tax and depreciation in 2025, <bookmark mark='b'/> more "
-             f"than all its resorts in Macao together, {Cs['macau_ebitda']:.1f} billion. Singapore awarded only two "
+             "than all its resorts in Macao together. Singapore awarded only two "
              "concessions for casino resorts, in 2006. <bookmark mark='c'/> And the company named after Las Vegas no longer has a casino there: it sold its "
              f"Las Vegas resort and convention centre in 2022 for about {Cs['lvsale']:.2f} billion dollars.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], note])
@@ -114,14 +117,14 @@ class Casino(VoiceoverScene):
         src = source("The Walt Disney Company, Form 10-K for the year to 3 October 2026", size=12)
         beat(self,
              "And the kingdom. <bookmark mark='a'/> Disney's parks business sold "
-             f"{Dn['adm']:.1f} billion dollars of tickets in its latest year, <bookmark mark='b'/> {Dn['resorts']:.1f} billion "
-             "of hotel nights, cruises and holiday-club stays, <bookmark mark='c'/> and "
-             f"{Dn['merch']:.1f} billion of food, drink and souvenirs inside the gates: the ticket is about a third of the "
-             f"total. <bookmark mark='d'/> Licensing its characters, and its own shops and books, added {Dn['lic']:.1f} billion, "
-             f"<bookmark mark='e'/> and other licensing {Dn['plic']:.1f} billion, including royalties from Tokyo Disney Resort, "
-             "which a Japanese company, Oriental Land, owns and runs. <bookmark mark='f'/> The segment earned "
-             f"{Dn['op']:.1f} billion dollars of operating income, {100 * Dn['op'] / seg:.0f} per cent of all Disney's, and the "
-             f"company spent {Dn['capex']:.1f} billion that year on parks, resorts and other property. Like the cruise lines, "
+             f"{Dn['adm']:.1f} billion dollars of tickets in its latest year. <bookmark mark='b'/> Nearly as much again "
+             "came from hotel nights, cruises and holiday-club stays, <bookmark mark='c'/> and almost as much from food, "
+             "drink and souvenirs inside the gates: the ticket is only about a third of the total. Like the cruise "
+             "ship, the park lets you in and then sells you lunch. <bookmark mark='d'/> Licensing its characters, and its "
+             "own shops and books, added more, <bookmark mark='e'/> and so did other licensing, including royalties from "
+             "Tokyo Disney Resort, which a Japanese company, Oriental Land, owns and runs. <bookmark mark='f'/> The segment "
+             f"earned {Dn['op']:.1f} billion dollars of operating income, more than half of all Disney's, and the "
+             "company spent billions that year on parks, resorts and other property. Like the cruise lines, "
              "and unlike the hotel brands, Disney still builds and owns most of what it runs; in Tokyo it is paid like a "
              "franchisor.",
              base=[rows.axis, hd, wheel, src], steps=list(rows) + [note])

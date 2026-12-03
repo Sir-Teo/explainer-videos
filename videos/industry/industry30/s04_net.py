@@ -30,10 +30,13 @@ class Net(VoiceoverScene):
         tag = estimate_tag("a simplified picture of a mobile network", size=12)
         beat(self,
              "Here is the path of a phone call or a video. <bookmark mark='a'/> The phone talks to an antenna on a tower "
-             "over a band of radio spectrum. <bookmark mark='b'/> The tower is joined to the network by fibre, the "
-             "backhaul. <bookmark mark='c'/> The core of the network switches the traffic, bills it and passes it on "
-             "<bookmark mark='d'/> to the internet, where the services you actually want live. The phone company owns or "
-             "rents everything up to that last step, and earns nothing from what happens after it.",
+             "over a band of radio spectrum, the frequencies the carrier has a licence to use. <bookmark mark='b'/> The "
+             "tower is joined to the rest of the network by a cable, usually fibre, glass threads that carry light; the "
+             "industry calls this link the backhaul, because it hauls the traffic back from the edge. "
+             "<bookmark mark='c'/> The core of the network, rooms of computers, works out where "
+             "each call or packet of data should go, keeps track of who is allowed on and what they owe, and passes it "
+             "on <bookmark mark='d'/> to the internet, where the services you actually want live. The phone company owns "
+             "or rents everything up to that last step, and earns nothing from what happens after it.",
              base=[tag], steps=[VGroup(ph, tw, waves, tags), VGroup(fiber, fl), VGroup(core, cl), VGroup(link, net, inet)])
 
     def dollar(self):
@@ -47,12 +50,14 @@ class Net(VoiceoverScene):
         hd = tx(f"Verizon, 2025: where a dollar of its ${rev:.0f}bn of revenue went", 20, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Verizon Communications, Form 10-K for 2025: consolidated operating expenses", size=12)
         beat(self,
-             f"Follow a dollar of Verizon's {rev:.0f} billion. <bookmark mark='a'/> About {100 * parts[0][1]:.0f} cents ran "
-             "the services and the network: power, sites, backhaul, the rent on towers. <bookmark mark='b'/> "
-             f"{100 * parts[1][1]:.0f} cents bought the phones it sold. <bookmark mark='c'/> {100 * parts[2][1]:.0f} went "
-             f"on selling, shops and overheads, <bookmark mark='d'/> {100 * parts[3][1]:.0f} on the wear of the network, "
-             f"<bookmark mark='e'/> and {100 * parts[4][1]:.0f} cents was left as operating profit, before interest on the "
-             "debt that paid for the airwaves.",
+             "Follow one dollar of what Verizon took in during 2025. <bookmark mark='a'/> About a fifth of it ran the "
+             "services and the network: electricity, sites, backhaul, the rent on towers. <bookmark mark='b'/> Another "
+             "fifth bought the phones it sold, for less than they had cost it. <bookmark mark='c'/> About a quarter went on "
+             "selling, shops, advertising and head office. <bookmark mark='d'/> Then comes depreciation: the network "
+             "wears out and goes out of date, so each year the accounts charge a slice of what it cost to build, "
+             f"{100 * parts[3][1]:.0f} cents of the dollar. <bookmark mark='e'/> What was left, about "
+             f"{100 * parts[4][1]:.0f} cents, was operating profit, and it still had to pay the interest on the debt "
+             "that bought the airwaves, and the tax.",
              base=[hd, src], steps=[VGroup(bar[i], labs[i]) for i in range(5)])
 
     def capex(self):
@@ -64,11 +69,13 @@ class Net(VoiceoverScene):
         src = source("Forms 10-K for 2025 and SEC company facts (Verizon's capital expenditures include capitalized software)", size=12)
         v = C["Verizon"]
         beat(self,
-             "Building and renewing all that costs a fixed slice of every dollar. <bookmark mark='a'/> Verizon spent "
-             f"{v[0]:.1f} billion dollars on its networks in 2025, about {100 * v[0] / v[1]:.0f} cents of each dollar of "
-             f"revenue; AT&T {100 * C['AT&T'][0] / C['AT&T'][1]:.0f}; T-Mobile {100 * C['T-Mobile'][0] / C['T-Mobile'][1]:.0f}. "
-             f"<bookmark mark='b'/> Charter, rebuilding its cable network, {100 * C['Charter'][0] / C['Charter'][1]:.0f}. A new "
-             "generation of mobile technology has arrived roughly every decade, and the spending never really stops.",
+             "Depreciation is the slow charge for the network already built. The cash for the next one is capital "
+             "spending: money paid out now for things that will last years, towers, radios, fibre and buildings. "
+             f"<bookmark mark='a'/> Verizon spent {v[0]:.0f} billion dollars of it in 2025, about "
+             f"{100 * v[0] / v[1]:.0f} cents of each dollar it took in, and AT&T and T-Mobile spent similar slices. "
+             "<bookmark mark='b'/> Charter, a cable company upgrading its network, spent about a "
+             "fifth of its revenue. Mobile technology has moved to a new generation, the G in 4G and 5G, roughly once a "
+             "decade, and each one means new radios on every tower. The spending never really stops.",
              base=[rows.axis, lab, src], steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
     def people(self):
@@ -79,11 +86,11 @@ class Net(VoiceoverScene):
         vans = VGroup(*[draw.van(1.1, color="#E8EAED") for _ in range(5)]).arrange(RIGHT, buff=0.3).move_to([0, -1.7, 0])
         src = source("Verizon Communications, Form 10-K for 2025; BLS via FRED", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Verizon employed about {get('vz30.emp'):,.0f} people at the end of 2025, "
-             f"<bookmark mark='b'/> about {get('vz30.union'):.0f} per cent of them represented by two unions. "
-             "<bookmark mark='c'/> The whole industry employs about "
-             f"{R['traffic']['jobs'][max(R['traffic']['jobs'])]:,.0f} thousand Americans, as the intermission shows, far "
-             "fewer than a generation ago.",
+             "And the people. <bookmark mark='a'/> Verizon employed about ninety thousand people at the end of 2025, "
+             "counting part-timers as fractions, <bookmark mark='b'/> and about a quarter of them were represented by two "
+             "unions. <bookmark mark='c'/> The whole American industry employs "
+             "a little over half a million people, as the intermission will show, far fewer than a generation ago. A network "
+             "built once and run by software needs fewer hands than one of copper wires and switchboards.",
              base=[vans, src], steps=[c[0], c[1], c[2]])
 
     def giants(self):
@@ -98,6 +105,7 @@ class Net(VoiceoverScene):
         beat(self,
              "And here is a sign of where the money went. <bookmark mark='a'/> The three wireless carriers together spent "
              f"about {N['three']:.0f} billion dollars on their networks in 2025. <bookmark mark='b'/> Alphabet alone spent "
-             f"{C['Alphabet'][0]:.0f} billion, <bookmark mark='c'/> and Meta {C['Meta'][0]:.0f}. The "
-             "companies that run over the pipes now out-build the companies that own them.",
+             f"nearly twice that, <bookmark mark='c'/> and Meta about one and a half times as much, on the computers and "
+             "buildings that run their services. The companies whose "
+             "services run over the pipes now out-build the companies that own them, and they build where the money is.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2]])

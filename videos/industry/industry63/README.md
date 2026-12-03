@@ -39,15 +39,21 @@ not on it. From there it covers:
 - the model and the debt: three cases; adjusted EBITDA to 2030; $222m borrowed at six times, $370m of equity, $20m a year
   of interest; debt against a 7.0x covenant, broken in the downside at 8.7x; returns and the highest price for 20% in each
   case ($541m, $410m, $294m);
-- risks: one customer, one supplier (Change Healthcare's 2024 outage, from Patterson's 10-K), one regulator, one person;
+- risks: one customer, one supplier (Change Healthcare's 2024 outage, from Patterson's 10-K: many dental practices
+  could not process insurance claims, and the outage 'has generated litigation'), one regulator, one person;
 - the memo: bid up to $400m (10.8 times adjusted EBITDA, 16.6 times cash EBITDA) with no more than 5.0 times of debt,
   conditional on the renewal and the founder; +31%, +19% and +2% in the three cases with the covenant held; what would
   change the recommendation;
 - Called it?: HP's August 2011 offer for Autonomy (£25.50 a share, a 64% premium, $11.0bn; '87 per cent gross margins'),
   its $8.8bn write-down in November 2012, the High Court's finding of about $200m of resold hardware (11% of revenue) and
   £740m of damages (July 2025): wrong; Caterpillar's $580m write-off after a physical inventory count at Siwei;
-  Microsoft's $6.2bn write-off of the $6.3bn aQuantive; acquirers' 12 cents a dollar, $240bn, lost in 1998-2001. This
-  series' call: The Home Depot records no goodwill impairment in its 10-K for fiscal 2026, at 90%.
+  Microsoft's $6.2bn write-off of the $6.3bn aQuantive; acquirers' 12 cents a dollar, $240bn, lost in 1998-2001. Our
+  call: The Home Depot records no goodwill impairment in its 10-K for fiscal 2026, at 90%.
+
+It closes by taking the deck, the seller and the data room away: an industry the films have never covered, a blank
+page, and the question Part 64 answers, where to start. The market and the niche's map (Census tables for 2022, the
+incumbents' latest filings) and Called it? rest on the latest figures: they are the part's dated chapters (`DATED` in
+`manifest.py`), re-rendered at each yearly refresh; the rest is durable.
 
 ## Build it
 
@@ -77,8 +83,8 @@ Every figure is a row of the Register (`explainer/industry/data/rows_p63.py`; th
 | 7 | The model and the debt | The cases; EBITDA; the debt; the covenant; the returns; the lesson |
 | 8 | Risks | Four single points of failure; Change Healthcare; data and security; people; the lesson |
 | 9 | The memo | The page; the terms; the returns at the bid; what would change it; the lesson |
-| 10 | Called it? | HP's offer; the write-down; the court; Caterpillar; Microsoft; acquirers' returns; this series' call |
-| — | What must be true | The answer; five numbers; Part 64 |
+| 10 | Called it? | HP's offer; the write-down; the court; Caterpillar; Microsoft; acquirers' returns; our call |
+| — | What must be true | The answer; the deal in its numbers; a blank page for Part 64 |
 
 ## What is computed, and from what
 

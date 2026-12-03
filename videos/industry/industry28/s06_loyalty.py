@@ -5,8 +5,8 @@ from videos.industry.industry28.common import *  # noqa: F403
 
 class Loyalty(VoiceoverScene):
     def construct(self):
-        card(self, 5, "The bank in the airline", "Where do airlines really make their money?",
-             "Chapter five. The bank in the airline. The most reliable business inside an American airline is not flying. "
+        card(self, 7, "The bank in the airline", "Where do airlines really make their money?",
+             "Chapter seven. The bank in the airline. The most reliable business inside an American airline is not flying. "
              "It is selling miles to banks.", lit=("dollar", "moat"))
         self.delta()
         self.american()

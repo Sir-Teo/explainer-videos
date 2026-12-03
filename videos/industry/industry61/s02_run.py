@@ -11,7 +11,7 @@ def usd(v: float) -> str:
 class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: one company, five rule books", "Which country's rules would you build a steelmaker under?",
-             f"Chapter one. Run it. You run {FIRM}. One market, five rule books, and three choices to make.",
+             f"Chapter one. Run it. You run Harbour Steel. One market, five rule books, and three choices to make.",
              lit=("make", "dollar"))
         self.market_()
         self.books()
@@ -32,7 +32,7 @@ class Run(VoiceoverScene):
         mk = marker(ch.ax, m.boom_years, d[m.boom_years], f"the slump: -{100 * m.slump:.0f}%", DEAD, side=DOWN)
         tag = estimate_tag("the Works (works/regimes.py): every figure an assumption, with a range in the Register", size=12)
         beat(self,
-             f"<bookmark mark='a'/> You run {FIRM}, a steelmaker with blast furnaces on a harbour, in a country that is "
+             f"<bookmark mark='a'/> You run Harbour Steel, a steelmaker with blast furnaces on a harbour, in a country that is "
              "building fast. It owns a quarter of the country's capacity. A tonne of steel costs it "
              f"{usd(m.c)} in ore, coal and power, and a new tonne of yearly capacity costs {usd(m.k)} to build. For "
              f"fifteen years demand grows {100 * m.boom:.0f} per cent a year, as the country lays railways and puts up "
@@ -54,14 +54,14 @@ class Run(VoiceoverScene):
             t[i][0].set_color(BOOKCOL[b.name])
         tag = estimate_tag("the Works: assumptions, in the Register (wk61.*)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Now the choice. You may build {FIRM} under any of five rule books. Each sets what "
+             f"<bookmark mark='a'/> Now the choice. You may build Harbour Steel under any of five rule books. Each sets what "
              "your money costs, how much of a layoff you cannot make within the year, who else may build mills, how much "
              "of a new plant the state pays for, and whether an idle plant may close. <bookmark mark='b'/> America's: dear "
              "money, easy layoffs, and anyone may enter. Germany's: cheaper money, harder layoffs. Japan's and Korea's: "
              "cheap money from main banks and the state, jobs for life, and new mills only for the firms already there. "
              "China's: the cheapest money, subsidies, and local governments building mills of their own. And India's "
              "before 1991: a licence for everything. <bookmark mark='c'/> Make three picks. Which rule book would you "
-             f"choose to make {FIRM}'s owners richest? Which gives the country the most steel at the lowest price? And "
+             f"choose to make Harbour Steel's owners richest? Which gives the country the most steel at the lowest price? And "
              "which keeps the most workers in their jobs when the boom ends? Pause, and choose all three before the film "
              "runs them.",
              base=[t[0], tag], steps=[VGroup(), VGroup(*t[1:]), VGroup()])
@@ -124,7 +124,7 @@ class Run(VoiceoverScene):
 
     def profit(self):
         res = R["run"]["res"]
-        rows = [["rule book", f"{FIRM}'s share at the end", "its profit over the cost of its capital"]]
+        rows = [["rule book", f"Harbour Steel's share at the end", "its profit over the cost of its capital"]]
         for k, r in res.items():
             rows.append([k, f"{100 * r['own_share_end']:.0f}%", f"{'+' if r['pv'] >= 0 else '-'}${abs(r['pv']):,.1f}bn"])
         t = ctable(rows, col_x=[-5.6, -1.2, 2.6], top=1.8, row_h=0.65, size=17, colors=[WHITE, NEW, LIVE])
@@ -133,7 +133,7 @@ class Run(VoiceoverScene):
             t[i][2].set_color(LIVE if r["pv"] > 0 else DEAD)
         tag = estimate_tag("the Works: thirty years, discounted at each rule book's own cost of capital", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And your first pick, the owners. Under America's rules newcomers dilute {FIRM} to an "
+             f"<bookmark mark='a'/> And your first pick, the owners. Under America's rules newcomers dilute Harbour Steel to an "
              "eighth of the industry, and it earns a little more than its money costs. Germany's are much the same. "
              f"<bookmark mark='b'/> Under Japan's and Korea's it keeps its quarter of a bigger industry, yet loses about "
              f"{abs(res['Japan and Korea']['pv']):.0f} billion dollars against even its cheap money. Under China's it shrinks "

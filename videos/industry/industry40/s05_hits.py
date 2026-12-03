@@ -6,8 +6,8 @@ from videos.industry.industry40.common import *  # noqa: F403
 class Hits(VoiceoverScene):
     def construct(self):
         card(self, 4, "Hits and sequels", "Why does the industry make the same games again and again?",
-             "Chapter four. Hits and sequels. In this series' reading, a big game now takes as long and costs as much as a big "
-             "film, and faces the same lottery. The industry's answer is the franchise.", lit=("moat", "change"))
+             "Chapter four. Hits and sequels. A big game takes years to make, and faces the same lottery as a film: most "
+             "titles disappoint and a few pay for the rest. The industry's answer is the franchise.", lit=("moat", "change"))
         self.franchise()
         self.sequel()
         self.wait_()
@@ -24,7 +24,7 @@ class Hits(VoiceoverScene):
         beat(self,
              "Grand Theft Auto is a franchise of numbered games stretching back decades. <bookmark mark='a'/> Each new one "
              "arrives to players who already know what they are buying. <bookmark mark='b'/> Take-Two says the series has sold "
-             f"over {H['series']:.0f} million copies, and the fifth game alone over {H['gta5']} million. A sequel does not remove the "
+             f"over {H['series']:.0f} million copies, and every new one starts with that audience. A sequel does not remove the "
              "lottery, but it buys a better ticket.",
              base=[src], steps=[VGroup(disks, nums), c])
 
@@ -56,9 +56,9 @@ class Hits(VoiceoverScene):
         src = source("Take-Two Interactive, Form 10-Q for the quarter to September 2026", size=12)
         beat(self,
              "The months before a hit are lean. <bookmark mark='a'/> In the quarter before Grand Theft Auto VI's launch, "
-             f"Take-Two's net bookings, what players committed to spend, were {C['q2']:.2f} billion dollars, <bookmark mark='b'/> "
-             f"{100 * (1 - C['q2'] / C['q2p']):.0f} per cent less than a year before. Then, on one day in November, its publisher estimated players spent "
-             f"{C['dayone']:.1f} billion dollars on the new game.",
+             f"Take-Two's net bookings, what players committed to spend, were {C['q2']:.1f} billion dollars, <bookmark mark='b'/> "
+             f"{100 * (1 - C['q2'] / C['q2p']):.0f} per cent less than a year before. Then came the launch day of the hook, when "
+             "players spent more in a day, by the company's estimate, than it had booked in the whole quarter.",
              base=[src], steps=list(c))
 
     def bookings(self):
@@ -78,13 +78,14 @@ class Hits(VoiceoverScene):
              base=[rows.axis, hd, src], steps=list(rows))
 
     def lesson(self):
-        lines = [("a big game costs as much as a big film and takes longer", PUB),
+        lines = [("a big game takes years and faces the same lottery as a film", PUB),
                  ("franchises are the industry's insurance: known worlds, returning players", STOCK),
                  ("a publisher's year depends on when its biggest game ships", LOSS)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading: <bookmark mark='a'/> a big game now costs as much as a big film and takes longer to make. "
+             "Hits and sequels, in three lines. <bookmark mark='a'/> A big game takes years to make and faces the same lottery as a "
+             "film. "
              "<bookmark mark='b'/> Franchises are the industry's insurance: a world players know, and players who come back. "
              "<bookmark mark='c'/> And a publisher's year depends on when its biggest game ships.",
              base=[head("Hits and sequels"), tag], steps=list(g))

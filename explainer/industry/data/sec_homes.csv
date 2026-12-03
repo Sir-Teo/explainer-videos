@@ -1,5 +1,5 @@
 # source: https://data.sec.gov/api/xbrl/companyfacts/ (Forms 10-K, 20-F and 40-F; billions of the reporting currency; tags in order of preference: revenue: Revenue/Revenues/RevenueFromContractWithCustomerExcludingAssessedTax/SalesRevenueNet/SalesRevenueGoodsNet/RevenueFromContractsWithCustomers/RevenueFromContractWithCustomerIncludingAssessedTax; cost: CostOfSales/CostOfRevenue/CostOfGoodsAndServicesSold/CostOfGoodsSold/CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization; operating_income: ProfitLossFromOperatingActivities/OperatingIncomeLoss; profit: ProfitLossAttributableToOwnersOfParent/ProfitLoss/NetIncomeLoss/ProfitLoss; rnd: ResearchAndDevelopmentExpense/ResearchAndDevelopmentExpense/ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost; capex: PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities/PaymentsToAcquirePropertyPlantAndEquipment/PaymentsToAcquireProductiveAssets; inventory: Inventories/InventoryNet; assets: Assets/Assets)
-# retrieved: 2026-11-27
+# retrieved: 2026-12-03
 ticker,year_end,currency,revenue,cost,operating_income,profit,rnd,capex,inventory,assets
 DHI,2009-09-30,USD,3.6576,,,-0.5498,,0.0062,,6.7568
 DHI,2010-09-30,USD,4.4002,,,0.2451,,0.0192,,5.9386
@@ -362,3 +362,11 @@ AMH,2022-12-31,USD,,,,0.310025,,,,12.175059
 AMH,2023-12-31,USD,,,,0.432142,,,,12.68819
 AMH,2024-12-31,USD,,,,0.468142,,,,13.381151
 AMH,2025-12-31,USD,,,,0.513392,,,,13.24212
+BEKE,2018-12-31,CNY,28.646499,21.776523,-1.218005,-0.467824,0.670922,0.542853,,
+BEKE,2019-12-31,CNY,46.014906,34.746862,-1.78554,-2.183546,1.571154,0.703008,,67.265312
+BEKE,2020-12-31,CNY,70.480978,53.621121,2.841809,2.777592,2.477911,0.887002,,104.295536
+BEKE,2021-12-31,CNY,80.752439,64.933024,-1.354864,-0.524129,3.193988,1.429977,0.019035,100.318865
+BEKE,2022-12-31,CNY,60.668779,46.888032,-0.832906,-1.386074,2.545549,0.793032,0.127558,109.347347
+BEKE,2023-12-31,CNY,77.776932,56.058918,4.79707,5.883224,1.93678,0.87399,0.304208,120.331931
+BEKE,2024-12-31,CNY,93.457498,70.513443,3.764967,4.0649,2.283424,1.037179,1.609876,133.149283
+BEKE,2025-12-31,CNY,94.580205,74.368128,2.110858,2.993975,2.580564,0.607727,2.854034,116.668178

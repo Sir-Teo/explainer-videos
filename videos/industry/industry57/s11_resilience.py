@@ -6,8 +6,8 @@ from videos.industry.industry57.common import *  # noqa: F403
 class Resilience(VoiceoverScene):
     def construct(self):
         card(self, 9, "Who pays for the spare", "Why does the market buy less resilience than society wants?",
-             "Chapter nine. Who pays for the spare. Chapter four showed why chokepoints form. Here is why, left alone, they "
-             "stay.", lit=("dollar", "moat"))
+             "Chapter nine. Who pays for the spare. Chapter four showed why chokepoints form. This chapter shows why, left "
+             "alone, they stay.", lit=("dollar", "moat"))
         self.private()
         self.social()
         self.odds()
@@ -27,10 +27,11 @@ class Resilience(VoiceoverScene):
         tag = estimate_tag("the Works (world.resilience): this series' assumptions", size=12)
         beat(self,
              f"<bookmark mark='a'/> Take the fuel-line maker in the Works. There is a {F['p']:.0f} per cent chance each year that "
-             f"its resin supplier stops for {R['run']['days']} days. <bookmark mark='b'/> If it does, the fuel-line maker loses "
-             f"its own margin, about {F['own']:.1f} billion dollars a day. <bookmark mark='c'/> A second supplier would save it, "
-             f"on average, about {F['res']['private']:.1f} billion a year. <bookmark mark='d'/> It costs {F['cost']:.0f} billion. "
-             "A sensible manager does without.",
+             "its resin supplier stops for ninety days. <bookmark mark='b'/> If it does, the fuel-line maker loses its own "
+             f"margin, the profit on the lines it cannot make: about {F['own']:.1f} billion dollars a day. <bookmark mark='c'/> "
+             "Multiply the chance by the loss, and a second supplier would save it, on average, a little under a billion a "
+             f"year. <bookmark mark='d'/> It costs {F['cost']:.0f} billion. A sensible manager does without, and would be "
+             "right to, by the only sums the firm is asked to do.",
              base=[tag], steps=list(lines))
 
     def social(self):
@@ -43,9 +44,11 @@ class Resilience(VoiceoverScene):
         tag = estimate_tag("the Works; car makers' loss taken as 40% of a day's car sales", size=12)
         beat(self,
              "<bookmark mark='a'/> Now count everyone. <bookmark mark='b'/> The fuel-line maker's own saving is small. "
-             f"<bookmark mark='c'/> But the car makers downstream would lose far more: about {F['res']['social']:.0f} billion "
-             "dollars a year on average, counting them. The second source is worth buying for the economy and not for the firm "
-             "that has to buy it. That gap is the market's blind spot.",
+             "<bookmark mark='c'/> But when it runs out of fuel lines, the car makers downstream stop too, and they lose far "
+             f"more: counting them, the spare saves about {F['res']['social']:.0f} billion dollars a year on average. The "
+             "second source is worth buying for the economy and not for the firm that has to buy it. Economists call a cost "
+             "that falls on people outside the deal an externality; here it is the car makers' lost output, and nobody sends "
+             "the fuel-line maker the bill.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def odds(self):
@@ -89,11 +92,11 @@ class Resilience(VoiceoverScene):
                 ["tools", "EUV lithography", "ASML (Netherlands)", "100%", "ASML 20-F, 2025"],
                 ["ingredients", "active drug ingredients for the US", "abroad", f"{get('fda57.abroad'):.0f}% of plants", "FDA, 2019"]]
         t = ctable(rows, col_x=[-5.8, -3.8, -0.2, 2.4, 4.2], top=2.4, row_h=0.6, size=15, colors=[GREY_A, WHITE, SHOCK, STOCK, GREY_B])
-        hd = tx("The chokepoint table, December 2026", 21, WHITE, bold=True).to_edge(UP, buff=0.25)
+        hd = tx("The chokepoint table", 21, WHITE, bold=True).to_edge(UP, buff=0.25)
         src = source("USGS Mineral Commodity Summaries 2026; IEA and ASML via Parts 56 and 15; FDA testimony, 2019", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the table the series has built, as of December 2026: the stage, the product, where it "
-             "is concentrated, the share and the source. <bookmark mark='b'/> It is not complete; no public source maps every "
+             "<bookmark mark='a'/> Gather the film's evidence into one table: the stage, the product, where it is concentrated, "
+             "the share and the source. <bookmark mark='b'/> It is not complete; no public source maps every "
              "stage, and the companies that know their own tiers rarely publish them. Read it with chapter one's lesson: a "
              "share says how big the hole would be; the stocks and the substitutes behind it say how long anyone would have to "
              "fill it.",

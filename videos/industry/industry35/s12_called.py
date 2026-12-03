@@ -27,10 +27,11 @@ class Called(VoiceoverScene):
              "First, a company's own words. <bookmark mark='a'/> In February 2021, with travel at its lowest, Booking "
              "Holdings told investors it expected severely reduced bookings, compared with 2019, for the foreseeable future. "
              "In the same report it assumed that two of its businesses, KAYAK and OpenTable, would not return to their 2019 "
-             f"profits within five years. <bookmark mark='b'/> Its room nights had fallen from {N[2019]} million in 2019 to "
-             f"{N[2020]} million. <bookmark mark='c'/> They passed the 2019 level in 2022, the year after the warning, "
-             f"<bookmark mark='d'/> and reached {N[2025]:,} million in 2025. The foreseeable future was shorter than it looked: "
-             "travel came back faster than the travel companies themselves expected.",
+             "profits within five years. <bookmark mark='b'/> Its room nights had fallen by more than half in a year. "
+             "<bookmark mark='c'/> They passed the 2019 level in 2022, the year after the warning, "
+             "<bookmark mark='d'/> and kept rising. The foreseeable future was shorter than it looked: "
+             "travel came back faster than the travel companies themselves expected. Even the people closest to the "
+             "numbers, with every booking in front of them, could not see round the corner.",
              base=[src], steps=[q, VGroup(ch.frame, base19), VGroup(ch.lines["room nights, millions"], ch.labels["room nights, millions"]), verdict])
 
     def ours(self):
@@ -47,11 +48,13 @@ class Called(VoiceoverScene):
         rule = tx("scored on Booking Holdings' Form 10-K for 2027: room nights as reported; true if 1,400 million or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Booking will fall short of {C['target'] / 1e3:.1f} billion room nights in "
-             f"2027, and give it {100 * C['prob']:.0f} per cent of reaching it. <bookmark mark='b'/> Its room nights grew nine "
-             f"per cent in 2024 and eight in 2025, but only six in the first nine months of 2026. At that pace 2026 ends near "
-             f"{C['est26']:,.0f} million, and 2027 would need growth of {100 * C['need']:.0f} per cent: faster than this year, "
-             "when the trend is slowing. <bookmark mark='c'/> Booking's annual report for 2027 will settle it.",
+             "Our own forecast puts the same company to the test. <bookmark mark='a'/> Will Booking report at least "
+             f"{C['target'] / 1e3:.1f} billion room nights for 2027? We think it more likely not, and put the chance at "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> Its growth has been slowing, year by year, to about six "
+             f"per cent in the first nine months of 2026. At that pace 2026 ends near "
+             f"{C['est26']:,.0f} million, and 2027 would need growth of about {100 * C['need']:.0f} per cent: faster than this "
+             "year, against the trend. <bookmark mark='c'/> The answer will be in Booking's annual report for 2027, early in "
+             "2028, and the next edition of this film will score it, right or wrong.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

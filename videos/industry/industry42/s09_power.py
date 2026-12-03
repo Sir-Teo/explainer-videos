@@ -23,7 +23,7 @@ class Power(VoiceoverScene):
                         (f"x {P['pue']:.2f}", "the building: cooling, power supplies, lights", POWER),
                         (f"about {P['kw']:.1f} kW", "drawn from the grid, per accelerator", LOSS)], y=0.6, size=34, span=8.6)
         c.shift(RIGHT * 2.2)
-        cmp = tx("about as much as a household kettle, running all day and all night", 17, GREY_B).to_edge(DOWN, buff=0.9)
+        cmp = tx("about ten old 100-watt light bulbs, burning day and night, for years", 17, GREY_B).to_edge(DOWN, buff=0.9)
         src = source("Llama 3.1 model card (H100, 700 W); LBNL, US data centre energy report, 2025 update (average PUE, 2024)", size=12)
         beat(self,
              "Start with one chip. <bookmark mark='a'/> A top accelerator draws about seven hundred watts when it is working "
@@ -31,7 +31,7 @@ class Power(VoiceoverScene):
              "supplies, lights. The industry measures this overhead with a ratio it calls power usage effectiveness: the "
              "building's whole draw over its computers' draw. Across American data centres in 2024 it averaged one point four "
              "five. <bookmark mark='c'/> So each accelerator takes about a kilowatt from the grid, <bookmark mark='d'/> "
-             "about as much as a kettle, boiling day and night, for years.",
+             "as much as ten old hundred-watt light bulbs, burning day and night, for years.",
              base=[bd, src], steps=[c[0], c[1], c[2], cmp])
 
     def gigawatt(self):
@@ -62,8 +62,9 @@ class Power(VoiceoverScene):
         beat(self,
              "Is power the big cost? <bookmark mark='a'/> A customer renting an accelerator in the Works pays two and a half "
              "dollars an hour. <bookmark mark='b'/> The chip itself, wearing out over five years, costs more than a dollar of "
-             "that. <bookmark mark='c'/> The electricity, at what American factories paid for power in September, is about "
-             "ten cents. Power is a small part of the bill. The chips are the cost; the power is something else.",
+             "that. <bookmark mark='c'/> The electricity, at what American industry paid for power in September, is about "
+             "ten cents: under a tenth of the cost of owning and running the chip. The chips are the cost. Power is "
+             "something else, as the end of this chapter shows.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def training(self):
@@ -93,7 +94,7 @@ class Power(VoiceoverScene):
         side = VGroup(tx(f"{P['share24']}% of America's electricity in 2024", 18, POWER, bold=True),
                       tx(f"about {P['homes24'] / 1e6:.0f} million homes' worth", 16, GREY_A),
                       tx(f"{P['share30']}% in 2030 on the middle case", 18, LOSS, bold=True),
-                      tx("AI servers, more than half of data centres' use by then", 16, GREY_A)
+                      tx(f"AI servers, {P['ai30']:.0f}% of data centres' use by then", 16, GREY_A)
                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([3.7, 0.3, 0])
         hd = tx("Electricity used by America's data centres", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         src = source("Lawrence Berkeley National Laboratory, United States Data Center Energy Usage Report: 2025 Update (June 2026)", size=12)
@@ -117,23 +118,22 @@ class Power(VoiceoverScene):
         src = source("LBNL, 2025 Update: interconnection capacity at 50% average utilization", size=12)
         beat(self,
              "So electricity is cheap, but getting it is not. <bookmark mark='a'/> A new data centre needs a connection to "
-             "the grid, and a utility may need new lines, substations and power stations to supply it, which take years "
-             "to approve and build. <bookmark mark='b'/> The laboratory reckons that its middle case needs about a hundred "
+             "the grid, and a utility may need new lines, substations and power stations to supply it, which can take "
+             "years to approve and build. <bookmark mark='b'/> The laboratory reckons that its middle case needs about a hundred "
              "and fifty gigawatts of grid connections by 2030, <bookmark mark='c'/> partly because a data centre, built with "
-             "spare capacity for safety, uses only about half of what it is connected for. The binding question for a "
-             "cloud is often not the price of power but the date it arrives, which is why the clouds now sign for power "
-             "stations as they once signed for buildings.",
+             "spare capacity for safety, uses only about half of what it is connected for. For a cloud, the binding "
+             "question is often not the price of power but the date it arrives.",
              base=[src], steps=[VGroup(pyl, wires, hall), c[0], c[1]])
 
     def lesson(self):
         lines = [("an accelerator draws about a kilowatt, building included", CHIP),
-                 ("power is a few per cent of an accelerator's cost", POWER),
+                 ("power is under a tenth of an accelerator's cost", POWER),
                  ("data centres may use a tenth of America's power by 2030", LOSS),
                  ("the limit is connecting to the grid, not paying for it", CLOUD)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
              "In short: <bookmark mark='a'/> each accelerator draws about a kilowatt, with its building. "
-             "<bookmark mark='b'/> Its electricity is a few per cent of what it costs. <bookmark mark='c'/> Together they "
+             "<bookmark mark='b'/> Its electricity is under a tenth of what it costs. <bookmark mark='c'/> Together they "
              "may use a tenth of America's power by the end of the decade, or more. <bookmark mark='d'/> And the "
              "constraint is the connection to the grid, which takes years. Parts 13 and 37 follow the power stations and "
              "the buildings.",

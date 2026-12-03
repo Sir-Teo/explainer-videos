@@ -140,13 +140,31 @@ def results() -> dict:
         r = sec[tk][max(sec[tk])]
         m = list(margins(tk).values())
         comp.append(dict(name=nm, group=grp, rev=r["revenue"], margin=float(np.median(m)) if m else r["profit"] / r["revenue"]))
-    full = [tk for tk in sec if tk != "JNJ" and 2025 in sec[tk]
+    # beyond America and Europe's dollar reporters: Forms 20-F in their own currencies, and Hengrui's annual report, at the
+    # Federal Reserve's H.10 annual averages (2024's for the years to March 2025 that are Takeda's and Dr. Reddy's latest)
+    fx = collections.defaultdict(dict)
+    for r in read("fred_auto"):
+        if str(r["series"]).startswith("AEX"):
+            fx[r["series"]][int(str(r["month"])[:4])] = r["value"]
+    rate = {"JPY": fx["AEXJPUS"][2024], "INR": get("p20.fx.inr24"), "DKK": get("p20.fx.dkk"), "CNY": fx["AEXCHUS"][2025]}
+    for tk, nm, grp, region in (("NVO", "Novo Nordisk", "large", "Denmark"), ("TAK", "Takeda", "large", "Japan"),
+                                ("RDY", "Dr. Reddy's", "generics", "India")):
+        y = max(sec[tk])
+        r = sec[tk][y]
+        cur = r["currency"]
+        k = rate[cur]
+        comp.append(dict(name=nm, group=grp, rev=r["revenue"] / k, margin=float(np.median(list(margins(tk).values()))),
+                         region=region, year=str(r["year_end"])[:10], currency=cur, rate=k))
+    comp.append(dict(name="Hengrui", group="large", rev=get("hengrui.rev") / rate["CNY"] / 1e3, margin=get("hengrui.m4"),
+                     region="China", year="2025", currency="CNY", rate=rate["CNY"]))
+    full = [tk for tk in sec if tk != "JNJ" and 2025 in sec[tk] and sec[tk][2025]["currency"] == "USD"
             and all(sec[tk][2025].get(k) is not None for k in ("revenue", "cost", "rnd", "profit"))]
     tot = {k: sum(sec[tk][2025][k] for tk in full) for k in ("revenue", "cost", "rnd", "profit")}
     R["dollar"] = dict(n=len(full), revenue=tot["revenue"], make=tot["cost"] / tot["revenue"], research=tot["rnd"] / tot["revenue"],
                        profit=tot["profit"] / tot["revenue"],
                        rest=1 - (tot["cost"] + tot["rnd"] + tot["profit"]) / tot["revenue"])
-    R["landscape"] = dict(companies=comp, mrna={y: sec["MRNA"][y]["revenue"] for y in (2022, 2025)})
+    R["landscape"] = dict(companies=comp, mrna={y: sec["MRNA"][y]["revenue"] for y in (2022, 2025)},
+                          licence=get("hengrui.licence") / get("hengrui.rev"))
 
     R["called"] = dict(g2025=(58.0, get("lly.guide2025")), a2025=get("lly.rev"), g2026=(80.0, get("lly.guide2026")),
                        g2026_oct=(91.0, get("lly.guide2026.oct")), q3=get("lly.q3.2026"), prob=0.55)

@@ -160,3 +160,60 @@ add(
     wk("wk40.card", 0.03, "share", "what a developer pays a card processor on a purchase made on its own website", 0.02, 0.04),
     wk("wk40.elasticity", 3.0, "power", "how strongly developers choose the platform that pays them more", 1.0, 5.0),
 )
+
+# The wider landscape (checked 2026-12-03): Tencent's annual results on HKEXnews, Nintendo's consolidated highlights, Krafton's
+# IR factsheet, NetEase's Form 20-F, CD Projekt's key financial data with the ECB's zloty rate, and the Government of India's
+# backgrounder on the Promotion and Regulation of Online Gaming Act, 2025.
+C2 = "2026-12-03"
+TCEH = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf"
+TCE = "Tencent Holdings, announcement of the annual results for the year ended 31 December 2025 (HKEXnews, 18 March 2026), p.3"
+NIN = "https://www.nintendo.co.jp/ir/pdf/2026/260508e.pdf"
+NINS = "Nintendo Co., Ltd., Consolidated Financial Highlights, 8 May 2026, p.1"
+KRF = "https://www.krafton.com/wp-content/uploads/2026/05/KOR-Factsheet_1Q26.xlsx"
+KRFS = "KRAFTON, Inc., IR factsheet for the first quarter of 2026, consolidated income statement (K-IFRS)"
+NTES = SEC + "1110646/000110465926043468/ntes-20251231x20f.htm"
+CDP = "https://www.cdprojekt.com/en/investors/financial-summary-report/"
+CDPS = "CD PROJEKT S.A., key financial data (investor relations, financial summary report)"
+ECB = "https://data-api.ecb.europa.eu/service/data/EXR/A.PLN.EUR.SP00.A"
+PIB = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026430859401.pdf"
+PIBS = "Press Information Bureau, Government of India, 'A New Era of Online Gaming Governance', backgrounder, 30 April 2026"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+KR_REV = {2021: 1885352, 2022: 1854016, 2023: 1910576, 2024: 2709774, 2025: 3326554}
+KR_OP = {2021: 650608, 2022: 751607, 2023: 768046, 2024: 1182488, 2025: 1054381}
+CD_REV = {2021: 888172, 2022: 952576, 2023: 1230199, 2024: 798372, 2025: 866989}
+CD_EBIT = {2021: 232903, 2022: 377347, 2023: 469040, 2024: 366548, 2025: 470648}
+
+add(
+    r2("tc40.domestic", 164.2, "RMB billion", "'Domestic Games revenues were RMB164.2 billion, up 18% year-on-year', year to 31 December 2025",
+       TCE, TCEH, "FY2025"),
+    r2("tc40.intl", 77.4, "RMB billion", "'International Games revenues were RMB77.4 billion, up 33% year-on-year ... reflecting higher revenues "
+       "from Supercell's games and PUBG MOBILE'", TCE, TCEH, "FY2025"),
+    r2("ni40.sales", 2313.051, "yen billion", "net sales, year to 31 March 2026 (¥1,164,922m a year before)", NINS, NIN, "FY2026 (to 2026-03-31)"),
+    r2("ni40.op", 360.117, "yen billion", "operating profit, year to 31 March 2026 (¥282,553m a year before)", NINS, NIN, "FY2026 (to 2026-03-31)"),
+    r2("ni40.gp", 908.956, "yen billion", "gross profit, year to 31 March 2026 (cost of sales ¥1,404,094m)", NINS, NIN, "FY2026 (to 2026-03-31)"),
+    r2("ni40.gp25", 710.168, "yen billion", "gross profit, year to 31 March 2025 (cost of sales ¥454,754m)", NINS, NIN, "FY2025 (to 2025-03-31)"),
+    r2("ni40.sw2", 19.86, "million units", "'Nintendo Switch 2 got off to a good start following its launch in June' 2025; hardware 'sales volume "
+       "reach[ed] 19.86 million units for the full term' to March 2026", NINS, NIN, "FY2026 (to 2026-03-31)"),
+    r2("ni40.sales25", 1164.922, "yen billion", "net sales, year to 31 March 2025", NINS, NIN, "FY2025 (to 2025-03-31)"),
+    r2("ni40.op25", 282.553, "yen billion", "operating profit, year to 31 March 2025", NINS, NIN, "FY2025 (to 2025-03-31)"),
+    r2("ne40.games", 92.1, "RMB billion", "'Net revenues from games and related value-added services increased by 10.2% to RMB92.1 billion "
+       "(US$13.2 billion) in 2025'; 81.9% of total net revenues", "NetEase, Inc., Form 20-F for 2025 (filed 15 April 2026)", NTES, "FY2025"),
+    *[r2(f"kr40.rev{y % 100}", v / 1e3, "KRW billion", f"revenue (매출액), {y}", KRFS, KRF, f"FY{y}") for y, v in KR_REV.items()],
+    *[r2(f"kr40.op{y % 100}", v / 1e3, "KRW billion", f"operating profit (영업이익), {y}", KRFS, KRF, f"FY{y}") for y, v in KR_OP.items()],
+    *[r2(f"cd40.rev{y % 100}", v / 1e3, "PLN million", f"sales revenues, {y}", CDPS, CDP, f"FY{y}") for y, v in CD_REV.items()],
+    *[r2(f"cd40.ebit{y % 100}", v / 1e3, "PLN million", f"EBIT, {y}", CDPS, CDP, f"FY{y}") for y, v in CD_EBIT.items()],
+    r2("ecb40.pln", 4.2396576, "zloty per euro", "euro foreign exchange reference rate, Polish zloty, annual average of 2025", "European "
+       "Central Bank, euro foreign exchange reference rates (series EXR.A.PLN.EUR.SP00.A)", ECB, "2025", kind="official"),
+    r2("in40.market", 232, "INR billion", "'The Indian market generated INR 232 billion in 2024. 77 per cent of this revenue came from "
+       "transaction-based games'", PIBS, PIB, "2024", kind="official", note="the government's figure; the backgrounder does not name its source"),
+    r2("in40.money", 77, "percent", "share of India's online gaming revenue in 2024 that 'came from transaction-based games'", PIBS, PIB,
+       "2024", kind="official", note="the government's figure; the backgrounder does not name its source"),
+    r2("in40.ban", 1, "flag", "'The Act imposes a complete ban on all forms of online money games. This applies to games of chance, games of "
+       "skill, and any mix of the two'; the Act was 'enacted by Parliament in August 2025' and its Rules come into force on 1 May 2026",
+       PIBS, PIB, "2026-05-01", kind="official"),
+)

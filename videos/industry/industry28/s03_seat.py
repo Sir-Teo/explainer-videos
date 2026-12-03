@@ -23,10 +23,10 @@ class Seat(VoiceoverScene):
                         (f"{100 * S['dal_rpm'] / S['dal_asm']:.0f}%", "the load factor", BIZ)], y=-0.4, size=40, span=11)
         src = source("Delta Air Lines, Form 10-K for 2025", size=12)
         beat(self,
-             "An available seat-mile is one seat flown one mile. <bookmark mark='a'/> In 2025 Delta flew "
-             f"{S['dal_asm'] / 1e3:,.0f} billion of them. <bookmark mark='b'/> {S['dal_rpm'] / 1e3:,.0f} billion carried a "
-             f"paying passenger. <bookmark mark='c'/> The share that did, {100 * S['dal_rpm'] / S['dal_asm']:.0f} per cent, is "
-             "the load factor. Every airline's results come down to what it earns on a seat-mile and what a seat-mile costs.",
+             "An available seat-mile is one seat flown one mile, filled or not. <bookmark mark='a'/> In 2025 Delta flew "
+             f"about {S['dal_asm'] / 1e3:,.0f} billion of them. <bookmark mark='b'/> Most, but not all, carried a paying "
+             "passenger. <bookmark mark='c'/> The share that did, about five in six, is the load factor. Every airline's "
+             "results come down to what it earns on a seat-mile and what a seat-mile costs.",
              base=[plane, src], steps=[c[0], c[1], c[2]])
 
     def jargon(self):
@@ -38,13 +38,14 @@ class Seat(VoiceoverScene):
                         (f"{S['dal_casmex']:.2f}c", "CASM-ex: without fuel and the refinery", FUEL)], y=-1.3, size=36, span=9)
         src = source("Delta Air Lines, Form 10-K for 2025: operating statistics", size=12)
         beat(self,
-             "Airlines have a vocabulary for this, and five words cover most of it. <bookmark mark='a'/> The yield: what a "
-             f"passenger paid for each mile flown, {S['dal_yield']:.2f} cents at Delta in 2025. <bookmark mark='b'/> Multiply "
-             f"by the load factor and you get passenger revenue per seat-mile, {S['dal_prasm']:.2f} cents. "
-             "<bookmark mark='c'/> Add everything else, cargo, the bank's payments for miles, the refinery's sales, and it "
-             f"is {S['dal'][0]:.2f}. <bookmark mark='d'/> Against that, the cost of a seat-mile, {S['dal'][1]:.2f} cents, "
-             f"<bookmark mark='e'/> or {S['dal_casmex']:.2f} without fuel and the refinery, the part managers say they "
-             "control.",
+             "Airlines have a vocabulary for this, and five words cover most of it. <bookmark mark='a'/> The yield is what a "
+             "passenger paid for each mile flown. <bookmark mark='b'/> Multiply it by the load factor and you get passenger "
+             "revenue per available seat-mile, which airlines shorten to PRASM: the ticket money spread over every seat, "
+             "empty ones included. <bookmark mark='c'/> Add everything else, cargo, the bank's payments for miles, the "
+             f"refinery's sales, and you have TRASM, total revenue per seat-mile: about {S['dal'][0]:.0f} cents at Delta. "
+             "<bookmark mark='d'/> Against that stands CASM, the cost of a seat-mile, a little lower. "
+             "<bookmark mark='e'/> And CASM-ex is that cost without fuel and the refinery: the part managers say they "
+             "control, and the number they are judged on.",
              base=[src], steps=[c[0], c[1], c[2], d[0], d[1]])
 
     def three(self):
@@ -62,11 +63,10 @@ class Seat(VoiceoverScene):
         src = source("Forms 10-K for 2025 of Delta, Southwest and Spirit Aviation Holdings", size=12)
         d, l, s_ = S["dal"], S["luv"], S["save"]
         beat(self,
-             "Three airlines, three answers. <bookmark mark='a'/> Delta earned "
-             f"{d[0]:.2f} cents for each seat-mile in 2025 and spent {d[1]:.2f}: a margin of about two cents. "
-             f"<bookmark mark='b'/> Southwest earned {l[0]:.2f} and spent {l[1]:.2f}: a quarter of a cent. "
-             f"<bookmark mark='c'/> Spirit, the cheapest of them, earned {s_[0]:.2f} and spent {s_[1]:.2f}: it lost almost "
-             "two cents on every seat it flew one mile.",
+             "Three airlines, three answers. <bookmark mark='a'/> Delta earned about two cents more on each seat-mile in "
+             "2025 than it cost. <bookmark mark='b'/> Southwest, a quarter of a cent. <bookmark mark='c'/> Spirit, the "
+             "cheapest of them, lost almost two cents on every seat it flew one mile. Two cents sounds like nothing; across "
+             "hundreds of billions of seat-miles it is the difference between Delta's profit and Spirit's bankruptcy.",
              base=[lab, src], steps=[rows[0], rows[1], rows[2]])
 
     def load(self):
@@ -78,9 +78,9 @@ class Seat(VoiceoverScene):
         src = source("Forms 10-K for 2025 of Delta, Southwest and Spirit Aviation Holdings", size=12)
         beat(self,
              "The difference is not mostly how full the planes were. <bookmark mark='a'/> Delta's were "
-             f"{S['dal'][2]:.0f} per cent full, <bookmark mark='b'/> Spirit's {S['save'][2]:.0f}, <bookmark mark='c'/> "
-             f"Southwest's {S['luv'][2]:.0f}. A few points of load factor matter, but the gap between Delta and Spirit is in "
-             "the price of each seat: who is sitting in it, and what they paid.",
+             f"{S['dal'][2]:.0f} per cent full, <bookmark mark='b'/> Spirit's a few points less, <bookmark mark='c'/> and "
+             "Southwest's about the same as Spirit's. A few points of load factor matter, but the gap between Delta and "
+             "Spirit is in the price of each seat: who is sitting in it, and what they paid.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], rows[2]])
 
     def breakeven(self):
@@ -100,8 +100,9 @@ class Seat(VoiceoverScene):
         d, l, s_ = be["Delta"], be["Southwest"], be["Spirit"]
         beat(self,
              "Turn the same numbers around and ask: how full must a plane be to pay for itself? <bookmark mark='a'/> At "
-             f"Delta's 2025 fares, about {d[0]:.0f} per cent full; it flew {d[1]:.0f}. <bookmark mark='b'/> Southwest needed "
-             f"about {l[0]:.0f} and flew {l[1]:.0f}, a thin cushion. <bookmark mark='c'/> Spirit, at its fares, needed its "
+             "Delta's fares, about three-quarters full, and its planes flew fuller than that. <bookmark mark='b'/> Southwest "
+             "needed about the same and flew barely above it, a thin cushion. <bookmark mark='c'/> Spirit, at its fares, "
+             "needed its "
              f"planes about {s_[0]:.0f} per cent full, every flight, all year. It flew {s_[1]:.0f}.",
              base=[g.frame, lab, tag], steps=[g.rows[0], g.rows[1], g.rows[2]])
 
@@ -115,9 +116,8 @@ class Seat(VoiceoverScene):
         src = source("Southwest Airlines, Form 10-K for 2025", size=12)
         beat(self,
              "To put the cents in human terms: <bookmark mark='a'/> Southwest's average fare in 2025 was "
-             f"{S['luv_fare']:.0f} dollars, <bookmark mark='b'/> for an average flight of {S['luv_stage']:,.0f} miles. "
-             f"<bookmark mark='c'/> It carried {S['luv_pax'] / 1e3:,.0f} million passengers <bookmark mark='d'/> on "
-             f"{S['luv_planes']:,.0f} aircraft, flying {S['luv_trips'] / 1e6:.2f} million trips with about "
-             f"{S['luv_seats']:.0f} seats on each, nearly four thousand departures a day. It kept about a quarter of a cent per "
-             "seat-mile as operating profit: on a typical flight, a few hundred dollars.",
+             f"{S['luv_fare']:.0f} dollars, <bookmark mark='b'/> for a flight about as long as Chicago to Atlanta. "
+             "<bookmark mark='c'/> It carried well over a hundred million passengers <bookmark mark='d'/> on a fleet of some "
+             "eight hundred aircraft, nearly four thousand departures a day. It kept about a quarter of a cent per seat-mile "
+             "as operating profit: on a typical flight, a few hundred dollars.",
              base=[planes, src], steps=[c[0], c[1], c[2], c[3]])

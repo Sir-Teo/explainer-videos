@@ -86,11 +86,11 @@ class Debt(VoiceoverScene):
                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.08).to_edge(DOWN, buff=1.0)
         src = source("RJR Nabisco Holdings, Form 10-K for 1993", size=12)
         beat(self,
-             "The real thing, at RJR Nabisco. <bookmark mark='a'/> In 1991 the company paid about "
-             f"{Dt['int91']:.1f} billion dollars of interest. <bookmark mark='b'/> In 1992, after refinancing, "
-             f"{Dt['int92']:.2f} billion. <bookmark mark='c'/> In 1993, {Dt['int93']:.2f}. <bookmark mark='d'/> It had cut its debt "
-             f"to {Dt['debt93']:.1f} billion by selling businesses, issuing new shares and paying down loans out of cash. That is "
-             "what a buyout's lenders watch: whether the cash keeps coming.",
+             "The real thing, at RJR Nabisco. <bookmark mark='a'/> Its interest bill, which we met at the start, "
+             "<bookmark mark='b'/> fell by almost a third after it refinanced, <bookmark mark='c'/> and fell again in 1993. "
+             "<bookmark mark='d'/> It had cut its debt by selling businesses, issuing new shares and paying down loans out of "
+             f"cash, about {Dt['fcf93']:.0f} billion dollars of free cash flow in 1993 alone. That is what a buyout's lenders "
+             "watch: whether the cash keeps coming.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
     def rates(self):
@@ -104,8 +104,9 @@ class Debt(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> And the price of borrowing moves. A solid company's bonds yielded more than fifteen per cent "
              f"in the early nineteen-eighties; <bookmark mark='b'/> the Federal Reserve's own rate fell from double figures to "
-             f"almost nothing by 2021, and came back to about {Dt['ff_now']:.1f} per cent. In this series' reading, four decades "
-             "of falling rates let buyers borrow more and pay higher multiples; the rise since 2022 reversed some of both.",
+             f"almost nothing by 2021, and came back to about {Dt['ff_now']:.1f} per cent. The run's arithmetic says what that "
+             "does: cheap borrowing lets buyers borrow more and pay higher multiples, and dearer borrowing works the other way, "
+             "on both counts at once.",
              base=[ch.frame, src], steps=[VGroup(L["Moody's Baa corporate bonds"], Lb["Moody's Baa corporate bonds"]),
                                           VGroup(L["the federal funds rate"], Lb["the federal funds rate"])])
 
@@ -117,7 +118,8 @@ class Debt(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the debt comes in layers, paid in order, equity last. <bookmark mark='b'/> Banks arrange "
-             "it; funds, insurers and private lenders hold it. <bookmark mark='c'/> Covenants hand the lenders control before the "
-             "cash runs out. <bookmark mark='d'/> And cheap money makes bigger debts and higher prices.",
+             "Four rules of the debt. <bookmark mark='a'/> It comes in layers, paid in order, equity last. "
+             "<bookmark mark='b'/> Banks arrange it; funds, insurers and private lenders hold it. <bookmark mark='c'/> Covenants "
+             "hand the lenders control before the cash runs out. <bookmark mark='d'/> And cheap money makes bigger debts and "
+             "higher prices.",
              base=[head("The debt"), tag], steps=list(g))

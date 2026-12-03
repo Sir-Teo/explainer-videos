@@ -19,10 +19,10 @@ class Hook(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([2.6, 0.2, 0])
         src = source("Rockstar Games and Take-Two, press release of 20 November 2026 (Form 8-K): the company's own estimate", size=12)
         beat(self,
-             "Ten days ago a single video game went on sale. <bookmark mark='a'/> By the end of its first day, its publisher "
+             "On the nineteenth of November 2026, a single video game went on sale. <bookmark mark='a'/> By the end of its first day, its publisher "
              f"estimated, players had spent {H['dayone']:.2f} billion dollars on it, <bookmark mark='b'/> and {H['pre']} "
              "million copies had been sold before the doors opened. Its publisher called it the biggest launch in "
-             "entertainment, in any medium.",
+             "entertainment, in any medium, films included.",
              base=[src], steps=[pad, c])
 
     def scale(self):
@@ -36,7 +36,7 @@ class Hook(VoiceoverScene):
              f"<bookmark mark='a'/> {H['dayone']:.2f} billion dollars of sales in one day, by the company's estimate, "
              f"<bookmark mark='b'/> against {H['nb26']:.2f} billion of net bookings in the whole of its previous year. Not all of "
              "the day's money is the publisher's: shops and online stores keep their share. But one game, on one day, sold more "
-             f"than half as much as everything the company sold the year before, about {100 * H['dayone'] / H['nb26']:.0f} per cent.",
+             "than half as much as everything the company sold the year before.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def series(self):
@@ -48,9 +48,9 @@ class Hook(VoiceoverScene):
         src = source("Take-Two Interactive, Form 10-K for fiscal 2026", size=12)
         beat(self,
              "The game it follows came out in 2013. <bookmark mark='a'/> Grand Theft Auto V has sold more than "
-             f"{H['gta5']} million copies since, each with access to its online world. <bookmark mark='b'/> In this series' "
-             "reading, it kept earning for thirteen years because players kept paying inside it: a hit in this industry is "
-             "not a product but an annuity.",
+             f"{H['gta5']} million copies since, each with access to its online world. <bookmark mark='b'/> It kept "
+             "earning for thirteen years because players kept paying inside it. In games, a hit is not a product sold once but "
+             "an annuity: a stream of payments that keeps arriving long after the launch.",
              base=[box, src], steps=list(c))
 
     def buyers(self):
@@ -59,8 +59,8 @@ class Hook(VoiceoverScene):
                         (f"${H['ea']}", "a share, cash, for Electronic Arts, taken private in August 2026", PUB)], y=0.4, size=42, span=11)
         src = source("Microsoft, Form 10-K for fiscal 2026; Electronic Arts, Form 8-K, 4 August 2026", size=12)
         beat(self,
-             "And the buyers have noticed. <bookmark mark='a'/> Microsoft paid 75.4 billion dollars for Activision Blizzard, "
-             "completed in October 2023. <bookmark mark='b'/> This August, Saudi Arabia's Public Investment Fund and two private "
+             "And the buyers have noticed. <bookmark mark='a'/> Microsoft paid seventy-five billion dollars for Activision "
+             "Blizzard, completed in October 2023. <bookmark mark='b'/> This August, Saudi Arabia's Public Investment Fund and two private "
              "investment firms took Electronic Arts private, at 210 dollars a share in cash.",
              base=[src], steps=list(c))
 

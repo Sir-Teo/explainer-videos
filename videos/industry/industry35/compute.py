@@ -14,6 +14,7 @@ Items:
     cruise      Carnival's dollar, occupancy, deposits, the pandemic year; capacity shares
     casino      the Strip's hold, Macao, Sands in Singapore, a night at roulette; Disney's parks
     landscape   the companies by revenue and margin
+    beyond      the leaders outside America, latest year in dollars (Accor, IHG, H World, Galaxy, H.I.S., MakeMyTrip)
     called      Booking's 2020 warning against its room nights; this series' call on 2027
 """
 
@@ -228,6 +229,22 @@ def results() -> dict:
                          ni=sec[tk][yy].get("profit")))
     R["landscape"] = dict(companies=comp, cny=cny.get(2025))
 
+    # beyond America: the latest year, in dollars (SEC filers from the Filing Room; the rest from their own results)
+    def latest(tk):
+        d = sec[tk][last[tk]]
+        return d["revenue"], (d.get("profit") or 0.0) / d["revenue"]
+    eur, hkd, jpy = get("fx35.eur.2025"), get("fx35.hkd.2025"), get("fx35.jpy.oct25")
+    beyond = [("Accor", "France", "hotel brands", get("ac35.rev") * eur,
+               get("ac35.np") / get("ac35.rev"), "brand"),
+              ("IHG", "Britain", "hotel brands", *latest("IHG"), "brand"),
+              ("H World", "China", "hotel brands", *latest("HTHT"), "brand"),
+              ("Galaxy Entertainment", "Macao, China", "casino resorts", get("ga35.rev") / hkd,
+               get("ga35.np") / get("ga35.rev"), "casino"),
+              ("H.I.S.", "Japan", "travel agency, with hotels", get("hi35.sales") / jpy, get("hi35.np") / get("hi35.sales"), "agent"),
+              ("MakeMyTrip", "India", "online travel agent", *latest("MMYT"), "agent")]
+    R["beyond"] = [dict(name=n, home=h, what=w, rev=float(rv), margin=float(m_), group=gp) for n, h, w, rv, m_, gp in beyond]
+    R["beyond_rooms"] = dict(accor=get("ac35.rooms"), marriott=get("ma35.rooms"))
+
     # Called it?
     N = R["traffic"]["nights"]
     q9, q9prev = get("bk35.q9"), 951.0
@@ -265,6 +282,7 @@ def main():
     print("cruise", {k: v for k, v in R["cruise"].items() if k != "ccl_hist"})
     print("casino", {k: v for k, v in R["casino"].items() if k != "roulette"}, {k: v for k, v in R["casino"]["roulette"].items() if k not in ("hist", "edges")})
     print("called", R["called"])
+    print("beyond", [(b["name"], round(b["rev"], 2), round(100 * b["margin"], 1)) for b in R["beyond"]])
     print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 

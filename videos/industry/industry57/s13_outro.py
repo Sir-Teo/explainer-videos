@@ -39,20 +39,22 @@ class Outro(VoiceoverScene):
         src = source("the Works; USGS; IMF PortWatch; Census Bureau via FRED", size=12)
         beat(self,
              f"Five numbers to keep. <bookmark mark='a'/> About {U['pa_loss']:.0f} billion dollars of cars lost in the Works when "
-             f"one resin plant stops for ninety days. <bookmark mark='b'/> {T['ga']:.0f} per cent of the world's primary gallium "
-             f"from one country. <bookmark mark='c'/> {S['suez23']:.0f} ships a day through Suez in 2023, {S['suez25']:.0f} in "
-             f"2025. <bookmark mark='d'/> America's factory building, {St['mc_peak'][0] / 1000 / St['mc19']:.0f} times its 2019 "
-             f"pace at the peak. <bookmark mark='e'/> And a second source worth {F['res']['private']:.1f} billion a year to the "
-             f"firm that buys it, and {F['res']['social']:.0f} billion to everyone.",
+             "one resin plant stops for ninety days. <bookmark mark='b'/> Nearly all of the world's primary gallium from one "
+             "country. <bookmark mark='c'/> Suez traffic roughly halved by the attacks in the Red Sea. <bookmark mark='d'/> "
+             "America's factory building, tripled at its peak. <bookmark mark='e'/> And a second source worth about "
+             f"{F['res']['social'] / F['res']['private']:.0f} times as much to everyone as to the firm that would have to buy it.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
-        a = draw.factory(2.0).move_to([-4.4, 0.3, 0])
-        b = draw.ship(3.0).move_to([0, -0.1, 0])
-        c = draw.chip_fab(2.0).move_to([4.4, 0.3, 0])
+        a = draw.feed_phone(2.8).move_to([-4.2, 0.4, 0])
+        b = draw.org_chart(n=2, w=5.4, labels=["the apps", "the headsets"]).move_to([1.8, 0.5, 0])
         nxt = tx("Next: Part 58, The Giants", 26, NODE, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A chemical plant, a ship and a chip fab: each an ordinary link, until it stops. Next time, the "
-                            "companies that are in twenty industries at once, and whether that is ever a good idea: the giants."):
-            self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
+        with self.voiceover("This film was about one plant that many industries share. The next is about the opposite: one "
+                            "company that runs many businesses. Open Instagram and you are inside a business that made about "
+                            "a hundred billion dollars of operating profit in 2025. Put on a headset made by the same company "
+                            "and you are inside one that lost nearly twenty billion. One head office decides how much of the first pays for the second. "
+                            "Is that a good way to spend the owners' money, and would they be better off if the two were "
+                            "apart? Next time: the giants."):
+            self.play(LaggedStart(FadeIn(a), FadeIn(b), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

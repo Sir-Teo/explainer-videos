@@ -398,6 +398,8 @@ add(
        lo=521, hi=843),
     r2("lb42.share30", 11.8, "percent", "data centres' share of forecast US electricity in 2030, Reference Case (9.5% to 15.3%)", LBNLS,
        LBNL, "2030", kind="official", lo=9.5, hi=15.3),
+    r2("lb42.ai30", 55, "percent", "AI servers' share of total data centre energy use in 2030, Reference Case (84% of server energy)",
+       LBNLS, LBNL, "2030", kind="official"),
     r2("lb42.gw30", 148, "GW", "grid interconnection capacity needed to serve data centres in 2030, Reference Case, assuming 50% average "
        "utilization; 17.4 GW a year added from 2024", LBNLS, LBNL, "2030", kind="official"),
     r2("lb42.pue", 1.45, "ratio", "national average power usage effectiveness in 2024 (1.55 in 2018): a facility's total power over its "
@@ -475,6 +477,12 @@ add(
        BABA26, "FY2025"),
     r2("ba42.capex", 126.063, "RMB bn", "Alibaba's capital expenditures, fiscal 2026 (32.087 in fiscal 2024, 85.972 in fiscal 2025)",
        "Alibaba Group, Form 20-F for fiscal 2026", BABA26, "FY2026"),
+    r2("ba42.thead", 2026, "fiscal year", "'T-Head, our chip design subsidiary, has brought its proprietary GPU into production at "
+       "scale, supporting end-to-end AI workloads from training and fine-tuning to inference'", "Alibaba Group, Form 20-F for fiscal "
+       "2026", BABA26, "FY2026"),
+    r2("ba42.cn_rank", 1, "rank", "'China's largest provider of public cloud services by revenue in 2025, including PaaS and IaaS "
+       "services, according to IDC'", "Alibaba Group, Form 20-F for fiscal 2026, citing IDC's Quarterly Public Cloud Service Tracker",
+       BABA26, "2025", kind="tracker", note="IDC's estimate, as cited in Alibaba's own Form 20-F"),
     r2("ba42.capex24", 32.087, "RMB bn", "Alibaba's capital expenditures, fiscal 2024", "Alibaba Group, Form 20-F for fiscal 2026", BABA26,
        "FY2024"),
     r2("bd42.impair", 16.2, "RMB bn", "Baidu's impairment of long-lived assets in 2025, behind its operating loss of RMB 5.8bn",

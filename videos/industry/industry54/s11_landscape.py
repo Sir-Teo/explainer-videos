@@ -40,9 +40,9 @@ class Landscape(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Margins sort the business. Infosys kept a median {g['INFY']['margin']:.0f} cents of "
              f"pre-tax profit on the dollar, Cognizant {g['CTSH']['margin']:.0f}, EXL and Genpact about fourteen. "
-             f"<bookmark mark='b'/> Specialist agencies like Robert Half keep up to nine; general staffing agencies and facilities "
-             "firms one to three; Kyndryl and DXC, which run old corporate systems, almost nothing; and DoorDash lost money. In this series' reading, the further from scarce skills and the "
-             "closer to pure labour, the thinner the margin.",
+             "<bookmark mark='b'/> Specialist agencies like Robert Half keep up to nine; general staffing agencies and "
+             "facilities firms one to three; Kyndryl and DXC, which run old corporate systems, almost nothing; and DoorDash "
+             "lost money. The rule: the further from scarce skills and the closer to pure labour, the thinner the margin.",
              base=[rows.axis, hd, src], steps=[rows[:8], rows[8:]])
 
     def legacy(self):
@@ -55,11 +55,11 @@ class Landscape(VoiceoverScene):
         Lx, Lb = ch.lines, ch.labels
         src = source("SEC company facts (Forms 10-K; Kyndryl's history before its 2021 spin-off from IBM as reported by it)", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the oldest kind of outsourcing is shrinking. DXC, which runs other companies' data centres "
-             f"and old systems, fell from {L['dxc'][2018]:.0f} billion dollars of revenue in fiscal 2018 to {L['dxc'][2026]:.0f} "
-             f"billion. <bookmark mark='b'/> Kyndryl, IBM's former infrastructure services business, from {L['kd'][2019]:.0f} "
-             f"billion to {L['kd'][2026]:.0f}. In this series' reading, the cloud of Part 37 took their work: clients rent "
-             "computers by the hour instead of paying someone to run their own.",
+             "<bookmark mark='a'/> And the oldest kind of outsourcing is shrinking. DXC, which runs other companies' data "
+             "centres and old systems, has lost about two-fifths of its revenue since fiscal 2018, down to "
+             f"{L['dxc'][2026]:.0f} billion dollars. <bookmark mark='b'/> Kyndryl, IBM's former infrastructure services "
+             f"business, has lost about a quarter, down to {L['kd'][2026]:.0f} billion. The likeliest cause is the cloud of "
+             "Part 37: clients rent computers by the hour instead of paying someone to run their own.",
              base=[ch.frame, src], steps=[VGroup(Lx["DXC Technology"], Lb["DXC Technology"]), VGroup(Lx["Kyndryl"], Lb["Kyndryl"])])
 
     def exports(self):
@@ -85,8 +85,8 @@ class Landscape(VoiceoverScene):
             fit(row)
         tag = estimate_tag("this series' map: names are this series' selection; no figures shown", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the map, including the firms not listed in America. India's IT firms, led by Tata "
-             "Consultancy Services. <bookmark mark='b'/> The global integrators. <bookmark mark='c'/> The process outsourcers. "
-             "<bookmark mark='d'/> The staffing agencies, the largest of them European and Japanese. <bookmark mark='e'/> And the "
-             "caterers, cleaners and platforms.",
+             "<bookmark mark='a'/> Last, the wider field, including the firms not listed in America. India's IT firms, led by "
+             "Tata Consultancy Services. <bookmark mark='b'/> The global integrators. <bookmark mark='c'/> The process "
+             "outsourcers. <bookmark mark='d'/> The staffing agencies, the largest of them European and Japanese. "
+             "<bookmark mark='e'/> And the caterers, cleaners and platforms.",
              base=[tag], steps=list(g))

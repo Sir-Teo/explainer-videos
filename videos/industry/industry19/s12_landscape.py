@@ -4,12 +4,13 @@ from explainer.industry.beats import column_cards
 
 from videos.industry.industry19.common import *  # noqa: F403
 
-OFFSET = {"Caterpillar": UP, "Deere": DOWN, "CNH": DOWN, "AGCO": DOWN, "Cummins": UP, "Otis": DOWN, "Carrier": DOWN,
+OFFSET = {"Caterpillar": UP, "Deere": DOWN, "CNH": DOWN, "AGCO": DOWN, "Cummins": RIGHT, "Otis": UP, "Carrier": RIGHT,
           "Trane": LEFT, "Johnson Controls": DOWN, "Rockwell": LEFT, "Emerson": UP, "Honeywell": UP, "Illinois Tool Works": UP,
           "Parker Hannifin": RIGHT, "Eaton": UP, "Dover": RIGHT, "United Rentals": LEFT, "Terex": DOWN, "Oshkosh": UP, "3M": DOWN,
-          "GE Vernova": DOWN, "Ingersoll Rand": UP, "Xylem": DOWN}
+          "GE Vernova": DOWN, "Ingersoll Rand": UP, "Xylem": DOWN, "Komatsu": UP, "Kubota": DOWN, "Sany": DOWN, "Kone": LEFT}
 SHOW = {"Caterpillar", "Deere", "CNH", "Cummins", "Otis", "Carrier", "Trane", "Rockwell", "Emerson", "Honeywell",
-        "Illinois Tool Works", "Parker Hannifin", "Eaton", "United Rentals", "Terex", "3M", "GE Vernova", "Dover"}
+        "Illinois Tool Works", "Parker Hannifin", "Eaton", "United Rentals", "Terex", "3M", "GE Vernova", "Dover", "Komatsu",
+        "Kubota", "Sany", "Kone"}
 
 
 class Landscape(VoiceoverScene):
@@ -31,7 +32,7 @@ class Landscape(VoiceoverScene):
         zero = DashedLine(ch.ax.c2p(2010, 0), ch.ax.c2p(2025, 0), stroke_color=GREY_B, stroke_width=1.5, dash_length=0.08)
         src = source("Forms 10-K via SEC company facts", size=12)
         beat(self,
-             "Margins also differ in how steady they are. <bookmark mark='a'/> Illinois Tool Works kept between ten and "
+             "Margins also differ in how steady they are. <bookmark mark='a'/> Illinois Tool Works kept between about ten and "
              "twenty-two cents of each dollar every year since 2010. "
              "<bookmark mark='b'/> Caterpillar's margin fell to about zero in 2016 before climbing to records. "
              "<bookmark mark='c'/> Terex, a smaller machine maker, lost money in 2016 and 2020. The bigger "
@@ -52,38 +53,50 @@ class Landscape(VoiceoverScene):
             col = GROUP_COL[c["group"]]
             d = Dot(pa.ax.c2p(lx(c["rev"]), c["margin"]), radius=0.05 + 0.03 * np.sqrt(c["rev"] / 10), color=col, fill_opacity=0.85)
             lab = tx(c["name"], 12, col, bold=True).next_to(d, OFFSET.get(c["name"], UP), buff=0.06)
-            dots.setdefault(c["group"], VGroup()).add(VGroup(d, lab))
+            dots.setdefault("world" if c.get("region") else c["group"], VGroup()).add(VGroup(d, lab))
         key = VGroup(*[VGroup(Dot(radius=0.08, color=GROUP_COL[g]), tx(n, 13, GROUP_COL[g])).arrange(RIGHT, buff=0.08)
                        for g, n in (("construction", "construction"), ("farm", "farm"), ("buildings", "buildings"),
                                     ("automation", "automation"), ("components", "components and power"),
                                     ("conglomerate", "diversified"), ("rental", "rental"))]).arrange(RIGHT, buff=0.3).to_edge(UP, buff=0.95)
         head_ = tx("Machinery: size against what each company kept", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
-        src = source("Forms 10-K via SEC company facts (median of 2021-2025, robust to one-off gains on sales of businesses)",
-                     size=12)
+        src = source("Forms 10-K via SEC company facts (median of 2021-2025, robust to one-off gains on sales of businesses); "
+                     "annual reports of Komatsu (years to March), Kubota, Sany (2022-2025, IFRS) and Kone, at 2025's average "
+                     "exchange rates (Federal Reserve H.10)", size=12)
+        if src.width > 13.2:
+            src.scale_to_fit_width(13.2)
         g = {c["name"]: c for c in C}
         order = ("construction", "farm", "buildings", "automation", "components", "conglomerate", "rental")
         with self.voiceover(
-            "Here is the industry in one picture: each company by its revenue and by what it typically kept of each "
+            "Here is the industry in one picture: each company by its revenue, and by what it typically kept of each "
             "dollar. <bookmark mark='a'/> Caterpillar and Deere, the two giants of construction and farm machines, kept "
             f"about {100 * g['Caterpillar']['margin']:.0f} and {100 * g['Deere']['margin']:.0f} cents; smaller rivals like "
-            f"Terex and CNH much less. <bookmark mark='b'/> The makers for buildings, elevators, heating and cooling: "
-            f"Trane kept {100 * g['Trane']['margin']:.0f}, Otis {100 * g['Otis']['margin']:.0f}. <bookmark mark='c'/> The "
-            f"automation and component makers: Emerson {100 * g['Emerson']['margin']:.0f}, Eaton "
-            f"{100 * g['Eaton']['margin']:.0f}, Rockwell {100 * g['Rockwell']['margin']:.0f}, and Illinois Tool Works "
-            f"{100 * g['Illinois Tool Works']['margin']:.0f}. <bookmark mark='d'/> GE Vernova, the newest company here, kept "
-            f"about {100 * g['GE Vernova']['margin']:.0f}, and United Rentals {100 * g['United Rentals']['margin']:.0f}. "
-            "Size does not buy margin in this industry."
+            "Terex and CNH much less. <bookmark mark='b'/> The makers for buildings, of elevators, heating and cooling, "
+            "sit together at around a tenth. <bookmark mark='c'/> The automation and component makers, and the "
+            f"diversified groups, mostly keep more: Illinois Tool Works about {100 * g['Illinois Tool Works']['margin']:.0f} "
+            "cents. <bookmark mark='d'/> GE Vernova, the newest company here, kept the least, and United Rentals, "
+            "which rents machines out rather than selling them, about a sixth. <bookmark mark='e'/> And four leaders from "
+            "beyond America, measured from their own annual reports. Japan's Komatsu, which builds the same kinds of "
+            f"construction and mining machines as Caterpillar, kept about {100 * g['Komatsu']['margin']:.0f} cents. Kubota, a "
+            "Japanese maker of tractors and farm machines that earns more than three quarters of its revenue abroad, "
+            f"kept {100 * g['Kubota']['margin']:.0f}; it has taken control of India's tractor maker Escorts, and names "
+            f"India as a market of great growth potential. China's Sany kept {100 * g['Sany']['margin']:.0f}, and now earns "
+            f"{100 * R['landscape']['sany_intl']:.0f} per cent of its revenue outside China, through more than four hundred "
+            "overseas subsidiaries, joint ventures and distributors: the dealer network that the chapter on China's "
+            "makers asked about, being built. And Finland's Kone, Otis's European rival, which gets almost two thirds of its sales "
+            f"from servicing and modernizing lifts and escalators, kept {100 * g['Kone']['margin']:.0f}. Size does not "
+            "buy margin in this industry."
         ) as vo:
             self.play(FadeIn(pa), FadeIn(xl), FadeIn(head_), FadeIn(src), FadeIn(key),
                       FadeIn(ghost(*[v for v in dots.values()], opacity=0.2)))
-            for mk, grps in zip("abcd", (("construction", "farm"), ("buildings",), ("automation", "conglomerate"),
-                                         ("components", "rental"))):
+            for mk, grps in zip("abcde", (("construction", "farm"), ("buildings",), ("automation", "conglomerate"),
+                                          ("components", "rental"), ("world",))):
                 vo.wait_until(mk)
                 self.play(*[LaggedStart(*[FadeIn(x) for x in dots[k]], lag_ratio=0.15) for k in grps if k in dots], run_time=1.4)
         self.clear_scene()
 
     def map(self):
-        cols = [("Construction and farm", MACHINE, ["Caterpillar", "Deere", "Komatsu", "CNH", "AGCO", "Sany", "XCMG", "Volvo CE"]),
+        cols = [("Construction and farm", MACHINE, ["Caterpillar", "Deere", "Komatsu", "Kubota", "CNH", "AGCO", "Sany", "XCMG",
+                                                    "Volvo CE", "Escorts Kubota (India)"]),
                 ("Automation", ROBOT, ["Siemens", "ABB", "Fanuc", "Yaskawa", "Keyence", "Rockwell", "Emerson", "Schneider"]),
                 ("Buildings", BLUE, ["Otis", "Schindler", "Kone", "Trane", "Carrier", "Johnson Controls", "Daikin"]),
                 ("Components and power", "#C9D3E0", ["Cummins", "Parker Hannifin", "Eaton", "Atlas Copco", "SKF", "GE Vernova"]),
@@ -96,20 +109,20 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.2, 0], aligned_edge=UL)
             g.add(box)
-        note = tx("Names only where this film has not measured them: Komatsu, Sany, XCMG, Volvo, Siemens, ABB, Fanuc, Yaskawa, "
-                  "Keyence, Schneider, Schindler, Kone, Daikin, Atlas Copco, SKF, Hitachi, Ashtead and Herc", 13, GREY_B).to_edge(DOWN, buff=0.6)
+        note = tx("Names only where this film has not measured them: XCMG, Volvo, Escorts Kubota (inside Kubota's accounts), "
+                  "Siemens, ABB, Fanuc, Yaskawa, Keyence, Schneider, Schindler, Daikin, Atlas Copco, SKF, Hitachi, Ashtead and "
+                  "Herc", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         head_ = tx("The map of the business", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         cards = column_cards(list(g))
         with self.voiceover(
-            "And the map, by role. <bookmark mark='a'/> Construction and farm machines, American, Japanese, European and "
-            "now Chinese. <bookmark mark='b'/> Automation: European, Japanese and American. <bookmark mark='c'/> The "
-            "makers for buildings: elevators, heating and cooling. <bookmark mark='d'/> Components and power. "
-            "<bookmark mark='e'/> The diversified groups that remain, <bookmark mark='f'/> and the rental companies. Many "
-            "of these names report outside America's securities regulator, Komatsu and Fanuc in Japan, Siemens, ABB and "
-            "Kone in Europe, Sany and XCMG in China, so this film shows them by name only, and leaves their accounts for "
-            "later parts."
+            "Now every name in its place, by role. <bookmark mark='a'/> Construction and farm machines: American, "
+            "Japanese, European and now Chinese, with India's tractors among them. <bookmark mark='b'/> Automation: "
+            "European, Japanese and American. <bookmark mark='c'/> The makers for buildings: elevators, heating and "
+            "cooling. <bookmark mark='d'/> Components and power. <bookmark mark='e'/> The diversified groups that "
+            "remain, <bookmark mark='f'/> and the rental companies. Some of the biggest names here, Siemens, ABB and "
+            "Fanuc among them, are only named in this film, and their accounts are left for later parts."
         ) as vo:
             self.play(FadeIn(head_), FadeIn(note), FadeIn(ghost(*[b[0] for b in g], opacity=0.35)),
                       *[FadeIn(p_) for p_ in cards])

@@ -25,7 +25,7 @@ class Changing(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The biggest change is the one already met: cremation. At SCI, "
              f"{get('sci64.cremation'):.1f} per cent of funerals in 2025 were cremations, half a point more than the year "
-             f"before. <bookmark mark='b'/> At Carriage, {get('csv64.cremation'):.1f} per cent, up from 59.9. The trade "
+             "before. <bookmark mark='b'/> At Carriage, a little lower, and up almost a point. The trade "
              "associations publish national rates for their members; the public filings show the same direction.",
              base=[src, pics], steps=list(c))
 
@@ -43,8 +43,8 @@ class Changing(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Why it matters: in the model, every point of cremation share takes about "
              f"{-R['home']['mix']:.0f} dollars from the average funeral, <bookmark mark='b'/> from about "
-             f"{1000 * R['home']['year']['per_call']:,.0f} dollars today. To keep revenue flat, the home needs "
-             f"{R['home']['volume']:.1f} per cent more funerals for each point.",
+             f"{round(1000 * R['home']['year']['per_call'], -1):,.0f} dollars today. To keep revenue flat, the home needs "
+             "almost one per cent more funerals for each point.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["revenue per funeral"], ch.labels["revenue per funeral"]), mk])
 
     def race(self):
@@ -55,7 +55,7 @@ class Changing(VoiceoverScene):
                  ("revenue, at today's prices", Dd["growth"] - drag, LIVE, f"{Dd['growth'] - drag:+.1f}% a year")]
         rows = hbars(items, max_value=1.6, x0=0.6, top=1.2, row=1.0, length=4.6, size=18, bar_h=0.55)
         hd = tx("The race: more deaths against cheaper funerals", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
-        tag = estimate_tag("this series' arithmetic: Census projection (2023) and the Works' model", size=12)
+        tag = estimate_tag("our arithmetic: Census projection (2023) and the Works' model", size=12)
         beat(self,
              "<bookmark mark='a'/> So the industry's future is a race. Deaths are projected to grow about "
              f"{Dd['growth']:.1f} per cent a year to 2040. <bookmark mark='b'/> If cremation keeps rising half a point a "
@@ -78,7 +78,7 @@ class Changing(VoiceoverScene):
                    "that, <bookmark mark='c'/> or families choosing simpler funerals of each kind: fewer viewings, "
                    "cheaper caskets. <bookmark mark='d'/> With public data alone, this report cannot tell the two apart. "
                    "That is a limit to state, not to hide.",
-                   lines, "this series' reading")
+                   lines, "our reading")
 
     def answer(self):
         q = quote(["'effectively responding to increasing cremation trends by selling complementary",
@@ -91,8 +91,8 @@ class Changing(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The largest operator's answer is in its filing: sell more around each cremation, a "
              "memorial service, an urn, a niche; and use its pricing power when families buy at need, in the days after a "
-             "death. <bookmark mark='b'/> Add the preneed backlog, which grew by "
-             f"{R['sci']['backlog_growth']:.1f} billion dollars in 2025, and the plan is clear: more of each funeral sold, "
+             "death. <bookmark mark='b'/> Add the preneed backlog, which grew by a billion dollars in 2025, and the plan "
+             "is clear: more of each funeral sold, "
              "and sold earlier.",
              base=[], steps=[q, b])
 
@@ -104,7 +104,7 @@ class Changing(VoiceoverScene):
                 (f"one point of cremation share: about ${-R['home']['mix']:.0f} a funeral", DEAD),
                 (f"deaths {Dd['growth']:+.1f}% a year against cremation's {-drag:+.1f}%", LIVE),
                 ("the past fell faster than the model explains", OLD)],
-               f"So: <bookmark mark='a'/> cremation, at {get('sci64.cremation'):.0f} per cent and rising, is the change. "
+               f"The change, in four lines. <bookmark mark='a'/> Cremation, at {get('sci64.cremation'):.0f} per cent and rising, is the change. "
                f"<bookmark mark='b'/> Each point costs about {-R['home']['mix']:.0f} dollars a funeral. "
                f"<bookmark mark='c'/> Projected deaths should outrun it, by about {Dd['growth'] - drag:.1f} per cent a year. "
                "<bookmark mark='d'/> But revenue per death fell faster in the last decade than cremation alone explains, "

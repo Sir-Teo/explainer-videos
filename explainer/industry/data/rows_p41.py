@@ -230,3 +230,23 @@ add(
     wk("wk41.fee", 0.22, "share of face value", "ticketing fees added on top of a ticket's face value", 0.10, 0.35),
     wk("wk41.zipf", 1.0, "exponent", "how steeply streams fall from the most played artist to the least (Zipf exponent)", 0.8, 1.2),
 )
+
+# The wider landscape (checked 2026-12-03): Tencent Music's Form 20-F for 2025.
+C2 = "2026-12-03"
+TME20F = SEC + "1744676/000119312526160257/tme-20251231.htm"
+TMES = "Tencent Music Entertainment Group, Form 20-F for 2025 (filed 17 April 2026)"
+
+
+def r2(key, value, unit, definition, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, TMES, TME20F, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    r2("tm41.rev25", 32.902, "RMB billion", "'Our revenues increased by 15.8% from RMB28,401 million in 2024 to RMB32,902 million (US$4,705 "
+       "million) in 2025'", "FY2025"),
+    r2("tm41.op25", 13.364, "RMB billion", "operating profit, 2025 (RMB8,710m in 2024), after 'Other gains, net' of RMB2,632m and interest "
+       "income of RMB1,054m, which the company counts inside operating profit", "FY2025",
+       note="IFRS operating profit as the company presents it, including interest income and other gains"),
+    r2("tm41.music25", 26.726, "RMB billion", "'revenues generated from online music services increased by 22.9% from RMB21,742 million in "
+       "2024 to RMB26,726 million (US$3,822 million) in 2025, mainly driven by an increase in music subscription revenues'", "FY2025"),
+)

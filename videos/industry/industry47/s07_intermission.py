@@ -48,9 +48,10 @@ class Intermission(VoiceoverScene):
         hd = tx("Assets under management, by the firms' own accounts", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Ares Management and TPG, Forms 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The firms have grown fast. Ares managed {T['ares'][0]:.0f} billion dollars a decade ago "
-             f"<bookmark mark='b'/> and {T['ares'][1]:.0f} billion at the end of 2025, {get('ar47.credit'):.0f} billion of it in lending. <bookmark mark='c'/> "
-             f"TPG went from {T['tpg'][0]:.0f} billion in 2021 <bookmark mark='d'/> to {T['tpg'][1]:.0f} billion.",
+             "<bookmark mark='a'/> The firms have grown fast. Ares, a decade ago, <bookmark mark='b'/> and Ares at the end of "
+             f"2025: about {T['ares'][1] / T['ares'][0]:.1f} times as large, most of it in lending. <bookmark mark='c'/> TPG at "
+             f"the end of 2021, <bookmark mark='d'/> and now: about {T['tpg'][1] / T['tpg'][0]:.1f} times as "
+             "large.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def people(self):
@@ -63,6 +64,6 @@ class Intermission(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> And few people. Blackstone, with more than a trillion dollars, employed about {st['Blackstone']:,} "
              f"people; KKR about {st['KKR']:,}; Apollo's asset management arm about {st['Apollo (asset management)']:,}. "
-             "<bookmark mark='b'/> In this series' reading, that is the industry in one ratio: hundreds of millions of dollars "
-             "of assets for each employee, and fees on all of them.",
+             "<bookmark mark='b'/> Divide one by the other and you have the industry in one ratio: hundreds of millions of "
+             "dollars of assets for each employee, and fees on all of them.",
              base=[src], steps=[crowd, c])

@@ -173,17 +173,21 @@ PARTS = [
         question="How did games become one of the biggest businesses in entertainment, and who takes the 30%?",
         story="The part opens on Grand Theft Auto VI's first day, 19 November 2026: $3.79bn of retail sales by Take-Two's "
               "estimate and 32.5 million copies sold before release, more than half of everything the company booked the year "
-              "before. The viewer launches a console against a rival at $499: the best price is $449, below the $500 it costs "
+              "before. The viewer launches a console against a rival at $499, first choosing $449, $499 or $549: the best price "
+              "is $449, below the $500 it costs "
               "to make, losing $0.45bn on boxes in the first year and earning $8.85bn over seven years, $6.42bn of it from a "
               "30% fee on games; $50 under the rival wins 69% of owners and 520 games against 108. A $70 game leaves the "
               "publisher about $38 after the store and marketing, so a $300m game needs 7.8 million copies; the Epic Games "
-              "Store takes 12%. Sony's network services grew 40% in two years; Microsoft paid $75.4bn for Activision Blizzard, "
+              "Store takes 12%. Sony's network services grew 40% in two years; in the Switch 2's launch year Nintendo's sales "
+              "doubled while its gross margin fell from 61% to 39%. Tencent sold $33.6bn of games in 2025 and NetEase $12.8bn; "
+              "Krafton and CD Projekt kept about 40 cents of each dollar; India banned the money games that made 77% of its "
+              "market. Microsoft paid $75.4bn for Activision Blizzard, "
               "ten times its sales; Electronic Arts was taken private at $210 a share on 4 August 2026. Live services are 71% "
               "of EA's revenue and recurrent spending 78.1% of Take-Two's; 1.3% of Roblox's 138 million daily players pay, "
               "about $10 a day each. In Epic v. Apple the 30% survived; Apple's 27% on purchases through a link was found in "
               "willful violation in April 2025. Take-Two moved the game from autumn 2025 to May 2026 to November 2026 and "
               "then shipped on the day; the series gives 60% that its fiscal 2027 net bookings reach $8.2bn.",
-        handoff="Part 41, music, books and creators, follows the platforms that sit between every artist and every fan.",
+        handoff="Part 41, music, books and creators, asks who is paid when a song plays through headphones, and how much.",
         outside="Part 4's fixed costs, Part 5's moats and Part 39's slates; two-sided markets and network effects; logit "
                 "choice; Economics, Built's platforms and tipping; antitrust and the law of app stores.",
         objectives={
@@ -261,15 +265,24 @@ PARTS = [
               "Micron's cloud memory sales grew from $3.8bn to $43.1bn. Microsoft, Alphabet, Amazon, Meta and Oracle spent $691bn "
               "in twelve months, which at a 10% return over five years needs $365bn of revenue a year; the clouds hold $2.48 "
               "trillion of contracted revenue; Microsoft recorded $10bn from OpenAI in a quarter and Amazon $62.9bn of gains on "
-              "Anthropic. A cluster written off over three years loses money and over six earns it. Nvidia beat its last five "
-              "revenue forecasts by 4.6% to 7.2%; the series gives 60% that its fiscal 2028 revenue reaches $560bn.",
+              "Anthropic. A cluster written off over three years loses money and over six earns it. A token is about three "
+              "quarters of a word; training compute grew more than a million-fold from 2017's Transformer to 2024's Llama 3, "
+              "while DeepSeek's published day of serving cost about 11 cents of chip time per million tokens and Google's API "
+              "tokens a minute grew more than fourfold in a year. An accelerator draws about a kilowatt with its building, "
+              "electricity is under a tenth of its cost, and America's data centres may use 12% of its power by 2030. Open "
+              "weights set a floor near the cost of serving; a court found training on books a fair use, but Anthropic agreed "
+              "to pay at least $1.5bn over pirated copies; America rules on chips, Europe on uses and the largest models, China "
+              "on what models say, and India pays for shared computing. Beyond America: Alibaba, Tencent and Baidu, ASML and "
+              "SAP, Samsung and SK hynix, and Infosys. Nvidia beat its last five revenue forecasts by 4.6% to 7.2%; the series "
+              "gives 60% that its fiscal 2028 revenue reaches $560bn.",
         handoff="Part 43, banks, opens Act VIII with the businesses that lend what they borrow.",
         outside="Part 5's moats, Part 15's chips, Part 36's software and Part 37's data centres; logit choice; depreciation "
                 "and the cost of capital; AI, Built for what a model is; Economics, Built's automation and frontier models.",
         objectives={
             "U": ["Explain the five layers of the AI stack and why the chip layer keeps the most of each dollar today.",
                   "Explain why a model's price is set by its lead in quality rather than by its cost to serve, and why the lead decays.",
-                  "Explain how the clouds, the labs and the chip makers are tied together by commitments, stakes and revenue."],
+                  "Explain how the clouds, the labs and the chip makers are tied together by commitments, stakes and revenue.",
+                  "Explain what a token is, how training differs from serving, and why open-weight models put a floor under prices."],
             "M": ["Compute a model's best price and payback from its training cost, serving cost and a rival's price.",
                   "Compute the yearly revenue needed to repay a year's capital spending at a given life and return.",
                   "Compute a GPU cluster's yearly profit under different depreciation lives and hourly rents."],
@@ -283,7 +296,7 @@ PARTS = [
             ("Revenue needed to repay capital", r"R = \\frac{K\\, r / (1 - (1+r)^{-n})}{m}"),
             ("A cluster's yearly profit", r"\\pi = N h u \\cdot \\text{rent} - \\frac{N c}{n} - \\text{running}"),
         ],
-        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        U=(0, 1, 2, 3, 4, 5, 6, 7, 8, "s10_intermission", 9, 10, 11, 12, 13), I=(14,), D=(15,),
         also=(("The Register's rows for Part 42", "explainer/industry/data/rows_p42.py"),
               ("The model, the cluster and the revenue a build-out needs", "explainer/industry/works/lab.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),

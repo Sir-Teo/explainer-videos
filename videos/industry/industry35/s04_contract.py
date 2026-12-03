@@ -43,7 +43,8 @@ class Contract(VoiceoverScene):
         src = source("Marriott International, Form 10-K for 2025", size=12)
         beat(self,
              "The first contract is a franchise, as in Part 34's restaurants. <bookmark mark='a'/> The owner pays the brand a "
-             f"royalty, which at Marriott typically runs from {C['roy'][0]} to {C['roy'][1]} per cent of room revenue, "
+             "royalty, a fee for the use of its name, "
+             f"which at Marriott typically runs from {C['roy'][0]} to {C['roy'][1]} per cent of room revenue, "
              "<bookmark mark='b'/> plus for some brands up to four per cent of food and beverage. <bookmark mark='c'/> On top "
              "come charges for the brand's shared programmes: the loyalty scheme, the reservation system and the marketing. "
              "<bookmark mark='d'/> The owner runs the hotel, or hires a separate management company to do it, and keeps the "
@@ -95,12 +96,14 @@ class Contract(VoiceoverScene):
         hd = tx("fees earned in 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Marriott International and Hilton Worldwide, Forms 10-K for 2025", size=12)
         beat(self,
-             "Now the brands' bills. <bookmark mark='a'/> Marriott collected 3.3 billion dollars of franchise fees in 2025, "
-             "which include what banks pay to put its name on credit cards, <bookmark mark='b'/> 1.3 billion of base "
-             "management fees <bookmark mark='c'/> and 0.8 billion of incentive fees. <bookmark mark='d'/> Hilton, an even "
-             f"purer franchisor, collected {hf['franchise and licensing']:.1f} billion from franchising and licensing "
-             f"<bookmark mark='e'/> and only {hf['management']:.1f} billion from management. The fees on revenue dwarf the "
-             "fees on profit.",
+             "Now the brands' bills. <bookmark mark='a'/> Marriott collected "
+             f"{mf['franchise fees']:.1f} billion dollars of franchise fees in 2025, "
+             "which include what banks pay to put its name on credit cards. <bookmark mark='b'/> Base "
+             "management fees, the share of managed hotels' revenue, came a long way second, <bookmark mark='c'/> and the "
+             "incentive fees, the share of their profit, less again. <bookmark mark='d'/> Hilton, an even "
+             "purer franchisor, took almost all its fees from franchising and licensing "
+             "<bookmark mark='e'/> and little from management. The fees on revenue dwarf the "
+             "fees on profit: the brands have arranged to be paid first and paid regardless.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def works(self):
@@ -135,8 +138,8 @@ class Contract(VoiceoverScene):
         beat(self,
              "Which explains the strange shape of their accounts. <bookmark mark='a'/> When Marriott employs the staff of a "
              f"hotel it manages, it pays their wages and the owner pays it back: {C['reimb']:.1f} billion dollars in 2025, "
-             f"counted as revenue. <bookmark mark='b'/> Everything else came to {H['rev'] - C['reimb']:.1f} billion. "
-             f"<bookmark mark='c'/> Hilton passed through {C['hl_reimb']:.1f} billion <bookmark mark='d'/> and earned "
-             f"{get('hl35.rev') - C['hl_reimb']:.1f} billion besides. To compare a hotel brand with anyone else, leave the "
+             "counted as revenue. <bookmark mark='b'/> Everything else together came to about a third of that. "
+             "<bookmark mark='c'/> Hilton's accounts have the same shape: <bookmark mark='d'/> the money passed through is "
+             "larger than everything it earned besides. To compare a hotel brand with anyone else, leave the "
              "reimbursements out: they are other people's payroll.",
              base=[rows.axis, hd, src], steps=list(rows))

@@ -35,8 +35,7 @@ class Called(VoiceoverScene):
         tag = estimate_tag("this series' scoring", size=12)
         beat(self,
              "<bookmark mark='a'/> Scored: two delays, and about fourteen months later than first promised. <bookmark mark='b'/> "
-             "But the third date held to the day. In this series' reading, the delays cost a year of revenue and did not cost "
-             "the game: players waited, and then bought it in the largest numbers the publisher had seen. A hit can afford to be "
+             "But the third date held to the day. The delays cost a year of revenue and did not cost the game: players waited, and then bought it in the largest numbers the publisher had seen. A hit can afford to be "
              "late; a flop cannot.",
              base=[tag], steps=list(c))
 
@@ -53,12 +52,13 @@ class Called(VoiceoverScene):
         rule = tx(f"scored on Take-Two's Form 10-K for fiscal 2027: Net Bookings as reported; true if ${C['target']:.1f}bn or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Take-Two's net bookings for the year to March 2027 reach at least "
-             f"{C['target']:.1f} billion dollars, the top of its own outlook, and give it {100 * C['prob']:.0f} per cent. "
+             "Our own forecast, then, written down where it can be checked. <bookmark mark='a'/> Take-Two's net bookings for "
+             f"the year to March 2027 will reach at least {C['target']:.1f} billion dollars, the top of its own outlook; we put "
+             f"the chance at {100 * C['prob']:.0f} per cent. "
              f"<bookmark mark='b'/> For: the publisher set that outlook on 9 November, ten days before a launch it then called "
              "the biggest in entertainment. Against: the first half of the year brought only "
              f"{C['h1']:.1f} billion, and the day-one figure is retail sales, part of which the stores keep. <bookmark mark='c'/> "
-             "Its annual report in May 2027 will settle it.",
+             "The answer arrives with its annual report in May 2027.",
              base=[tag], steps=[claim, why, rule])
 
     def needs(self):
@@ -71,8 +71,8 @@ class Called(VoiceoverScene):
         hd = tx("What the call needs: Take-Two's net bookings, $bn", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Take-Two, Form 10-Q to 30 September 2026 and Form 10-K for fiscal 2026; this series' calculation", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Take-Two booked {C['h1']:.2f} billion dollars in the first half of the year, before the game. "
-             f"<bookmark mark='b'/> For our call to come true, the second half must bring {need:.2f} billion, "
+             f"<bookmark mark='a'/> Take-Two booked {C['h1']:.1f} billion dollars in the first half of the year, before the game. "
+             f"<bookmark mark='b'/> For our call to come true, the second half must bring {need:.1f} billion, "
              f"<bookmark mark='c'/> {100 * need / C['nb26']:.0f} per cent of everything it booked in the whole of the year before. "
              "That is what the launch has to do in about four months.",
              base=[rows.axis, hd, src], steps=list(rows))

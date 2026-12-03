@@ -5,8 +5,8 @@ from videos.industry.industry62.common import *  # noqa: F403
 
 class Called(VoiceoverScene):
     def construct(self):
-        card(self, 10, "Called it?", "Did the short seller, the company and this series get it right?",
-             "Chapter ten. Called it? A short seller's report, a company's own forecast, and this series' call.",
+        card(self, 10, "Called it?", "Did the short seller, the company and we get it right?",
+             "Chapter ten. Called it? A short seller's report, a company's own forecast, and a call of our own.",
              lit=("change",))
         self.report()
         self.hill()
@@ -117,27 +117,27 @@ class Called(VoiceoverScene):
         rule = tx("scored on The Home Depot's fourth-quarter release (expected February 2027)", 15, OLD).move_to([0, -3.0, 0])
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "<bookmark mark='a'/> And this series' own call, made with chapter one's forecaster. The Home Depot's sales "
-             f"in the fourth quarter of fiscal 2026, to the end of January, will be above {C['threshold']:.1f} billion "
-             "dollars, which is what its own November guidance for the year implies. Probability: "
-             f"{5 * round(20 * C['prob']):.0f} per cent. <bookmark mark='b'/> For: the model says {C['forecast']:.1f} "
+             "<bookmark mark='a'/> One forecast of ours to finish, made with chapter one's forecaster on the second of "
+             "December 2026. The Home Depot's sales in the fourth quarter of fiscal 2026, to the end of January, will be "
+             f"above {C['threshold']:.1f} billion dollars, which is what its own November guidance for the year implies. We "
+             f"give it {5 * round(20 * C['prob']):.0f} per cent. <bookmark mark='b'/> For: the model says {C['forecast']:.1f} "
              f"billion, and the stores' sales were up {C['store_growth']:.1f} per cent on a year earlier in the latest two "
              "months. Against: the "
              "acquisition of GMS was already in last year's quarter, so the model's adjustment for acquisitions may run "
-             f"high; and a quarter ahead, its typical miss is about {C['sd']:.1f} per cent. It is scored on the company's "
-             "fourth-quarter release, due in February 2027.",
+             f"high; and a quarter ahead, its typical miss is about {C['sd']:.1f} per cent. The company's fourth-quarter "
+             "release, due in February 2027, is the test.",
              base=[tag, rule], steps=[claim, why])
 
     def watch(self):
         rows = [("the Census Bureau", "October to January sales at building-material stores"),
                 ("The Home Depot", "its fourth-quarter release, February 2027"),
                 ("the housing market", "home sales and mortgage rates"),
-                ("this series", "the first of its own calls, due from January 2027")]
+                ("our own calls", "the first come due in January 2027")]
         g = VGroup(*[VGroup(tx(a, 17, NEW, bold=True), tx(b, 16, WHITE)).arrange(RIGHT, buff=0.4) for a, b in rows]
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, -0.1, 0])
         beat(self,
              "<bookmark mark='a'/> What to watch: the Census Bureau's sales for October to January, as they arrive; "
              "<bookmark mark='b'/> The Home Depot's fourth-quarter release in February; <bookmark mark='c'/> home sales "
-             "and mortgage rates, which drive what people spend on their houses; <bookmark mark='d'/> and this series' "
-             "first scored calls, from January.",
+             "and mortgage rates, which drive what people spend on their houses; <bookmark mark='d'/> and the first of our "
+             "own calls to be scored, from January.",
              base=[head("What to watch"), estimate_tag("this series' watch list", size=12)], steps=list(g))

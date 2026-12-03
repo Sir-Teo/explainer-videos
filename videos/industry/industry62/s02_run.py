@@ -51,7 +51,7 @@ class Run(VoiceoverScene):
                      at=(2022.6, 0.262))
         src = source("The Home Depot, Forms 10-Q and 10-K (SEC company facts); US Census Bureau via FRED (MRTSSM444USN)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the idea, tested. Each dot of this line is one quarter: the company's sales "
+             "<bookmark mark='a'/> Does the idea hold? Each dot of this line is one quarter: the company's sales "
              "divided by what all the stores sold in the same months. For years it drifted slowly upward, between about a "
              "quarter and a third, with a seasonal wobble. <bookmark mark='b'/> But it jumps when the company's quarter has fourteen weeks "
              "instead of thirteen, as the last quarter of every sixth year or so does. <bookmark mark='c'/> And it jumps for "
@@ -75,12 +75,14 @@ class Run(VoiceoverScene):
         hd = tx("Three forecasters, each shown only what was public before the quarter", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works (works/analyst.py)", size=12)
         beat(self,
-             "Three forecasters, each allowed to see only what was public before the company reported. <bookmark mark='a'/> "
+             "Now the choice. Three forecasters, each a few lines of code in the Works, the models these films build, and "
+             "each allowed to see only what was public before the company reported. <bookmark mark='a'/> "
              "The first reads only the company's own filings: it takes the same quarter last year and grows it at the rate "
              "the company grew last quarter. <bookmark mark='b'/> The second reads only the data: last year's ratio of the "
              "company's sales to the stores' sales, times this quarter's stores' sales. <bookmark mark='c'/> The third reads "
              "both. It adjusts that ratio by how much it changed in the latest quarter, which catches an acquisition one "
-             "quarter after it closes, and it counts the weeks in each quarter from the company's fiscal calendar.",
+             "quarter after it closes, and it counts the weeks in each quarter from the company's fiscal calendar. Which would you "
+             "trust with your money, quarter after quarter? Pause, and pick one before the scores come up.",
              base=[hd, tag], steps=list(g))
 
     def board(self):
@@ -98,9 +100,9 @@ class Run(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Now the score, over {S['drift']['n']} quarters from 2015, each forecast made without "
              f"seeing that quarter's result. Reading the filings alone, the average miss is {S['naive']['mae']:.1f} per "
-             f"cent, and its worst, in the pandemic summer of 2021, {S['naive']['worst']['error']:.0f} per cent. "
-             f"<bookmark mark='b'/> Reading the data alone, {S['ratio']['mae']:.1f} per cent, a little better, but it fell "
-             "behind every time the company bought something. <bookmark mark='c'/> Reading both, "
+             f"cent, and in the pandemic summer of 2021 it missed by {S['naive']['worst']['error']:.0f}. "
+             "<bookmark mark='b'/> Reading the data alone does a little better, but it fell behind every time the company "
+             "bought something. <bookmark mark='c'/> Reading both, "
              f"{S['drift']['mae']:.1f} per cent, and never worse than {abs(S['drift']['worst']['error']):.1f}. Neither "
              "source alone is as good as the two together: that is the analyst's job in one table.",
              base=[hd, tag, t[0]], steps=[t[1], t[2], t[3]])
@@ -135,13 +137,13 @@ class Run(VoiceoverScene):
         src = source("The Home Depot, earnings releases of February 2023-2026 and 17 November 2026; Forms 10-K", size=12)
         beat(self,
              "<bookmark mark='a'/> What should a forecast be compared with? Analysts usually compare theirs with the "
-             "consensus, the average of other analysts' forecasts, which data vendors compile and sell; this series does "
-             "not use it. It uses the one forecast every investor can read: the company's own. <bookmark mark='b'/> In "
-             f"February 2023 The Home Depot expected flat sales for the year; they fell {abs(get('hd62.a23')):.1f} per cent. "
-             f"<bookmark mark='c'/> In 2024 it expected {get('hd62.g24'):.0f} per cent and got {get('hd62.a24'):.1f}, "
-             "mostly because it then bought SRS, which the guidance did not include. <bookmark mark='d'/> In 2025 it was close. <bookmark mark='e'/> For 2026 "
-             f"it said {get('hd62.g26_lo'):.1f} to {get('hd62.g26_hi'):.1f} per cent in February, and by November about "
-             f"{get('hd62.g26_nov'):.1f}. Even the company does not know its own year in advance.",
+             "consensus, the average of other analysts' forecasts, which data vendors compile and sell. This film does not "
+             "use it. It uses the one forecast every investor can read: the company's own, called guidance. "
+             "<bookmark mark='b'/> In February 2023 The Home Depot expected flat sales for the year; they fell "
+             f"{abs(get('hd62.a23')):.1f} per cent. <bookmark mark='c'/> In 2024 sales grew far more than it expected, mostly "
+             "because it then bought SRS, which the guidance did not include. <bookmark mark='d'/> In 2025 it was close. "
+             "<bookmark mark='e'/> For 2026 it gave a range in February and narrowed it as the year went on. Even the "
+             "company does not know its own year in advance, and it knows more than anyone.",
              base=[hd, src, t[0]], steps=[VGroup(), t[1], t[2], t[3], t[4]])
 
     def lesson_(self):
@@ -150,8 +152,8 @@ class Run(VoiceoverScene):
                 ("the filings tell you what the data cannot: weeks, acquisitions", CORE),
                 ("together they beat either alone", LIVE),
                 ("score the forecaster on many quarters, never on one", NEW)],
-               "So: <bookmark mark='a'/> public data can tell you a retailer's quarter within a few per cent, before the "
+               "What Run it showed. <bookmark mark='a'/> Public data can tell you a retailer's quarter within a few per cent, before the "
                "company reports it. <bookmark mark='b'/> The filings tell you what the data cannot see: an extra week, a "
                "company bought. <bookmark mark='c'/> Together they beat either alone. <bookmark mark='d'/> And a forecaster "
                "is judged on many quarters, never on the one that made a good story.",
-               tag="the Works; this series' reading")
+               tag="the Works; the film's reading")

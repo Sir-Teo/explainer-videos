@@ -15,7 +15,6 @@ class Returns(VoiceoverScene):
         self.bcp()
         self.modern()
         self.exits()
-        self.lesson()
 
     def yardsticks(self):
         quick = irr([-100, 0, 0, 200])
@@ -45,11 +44,11 @@ class Returns(VoiceoverScene):
         f = L_
         beat(self,
              "KKR publishes the record of every fund it has run since 1976. <bookmark mark='a'/> The early ones were small and "
-             f"extraordinary: the 1976 fund returned {f['1976 Fund']['moic']:.1f} times its money, the 1986 fund "
-             f"{f['1986 Fund']['moic']:.1f} times. <bookmark mark='b'/> Then came the 1987 fund, nine times larger than its "
-             f"predecessor at {f['1987 Fund']['commit']:,} million dollars, the fund of the years in which KKR bought RJR Nabisco. "
-             f"It returned {f['1987 Fund']['moic']:.1f} times, {f['1987 Fund']['net']:.1f} per cent a year after fees. "
-             "<bookmark mark='c'/> The funds of the nineties made a little over two times.",
+             "extraordinary: four of the first five returned more than five times their money, and the 1976 and 1986 funds more than ten. "
+             "<bookmark mark='b'/> Then came the 1987 fund, nine times larger than its predecessor, the fund of the years in "
+             "which KKR bought RJR Nabisco. It returned about two and a half times, "
+             f"{f['1987 Fund']['net']:.0f} per cent a year after fees. <bookmark mark='c'/> The funds of the nineties made a "
+             "little over two times.",
              base=[rows.axis, hd, src], steps=[rows[:5], rows[5:6], rows[6:]])
 
     def big_fund(self):
@@ -66,8 +65,9 @@ class Returns(VoiceoverScene):
         src = source("KKR & Co., Form 10-K for 2025", size=12)
         beat(self,
              "<bookmark mark='a'/> Plot the same funds by size. The small early funds earned twenty-five to forty per cent a "
-             "year. <bookmark mark='b'/> The big one earned nine. In this series' reading, that is the industry's first lesson "
-             "about itself: success brings more money, more money must buy bigger and dearer companies, and returns fall.",
+             "year. <bookmark mark='b'/> The big one earned nine. One reading of that record, and the one this film takes: "
+             "success brings more money, more money must buy bigger and dearer companies, and returns fall. It is the "
+             "industry's first lesson about itself, and it has been relearned with every boom since.",
              base=[ax, src], steps=[pts, note])
 
     def bcp(self):
@@ -113,21 +113,8 @@ class Returns(VoiceoverScene):
         beat(self,
              "Finally, the exits. A fund only pays its investors when it sells. <bookmark mark='a'/> In 2025 Blackstone's private "
              f"equity business took in {X['inflows']:.0f} billion dollars of new commitments, <bookmark mark='b'/> its holdings "
-             f"rose {X['market']:.0f} billion in value, <bookmark mark='c'/> and it sold and paid out {X['real']:.0f} billion. "
-             f"<bookmark mark='d'/> Its buyout funds still had {X['dry']:.0f} billion waiting to be invested. In this series' "
-             "reading, when sales slow, as they did after rates rose in 2022, investors get less back and have less to commit "
-             "to the next fund.",
+             "rose in value, <bookmark mark='c'/> and it sold and paid out about half as much as it took in. "
+             "<bookmark mark='d'/> Its buyout funds still had a large pile of money waiting to be invested. That is the circle "
+             "the industry depends on: sales return money to investors, and investors who are paid commit to the next fund. "
+             "When sales slow, the circle slows with them.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
-
-    def lesson(self):
-        lines = [("judge a fund by its multiple and its IRR, after fees", STOCK),
-                 ("bigger funds and dearer years earn less", OUT),
-                 ("the vintage matters as much as the manager", LP),
-                 ("investors are paid only when the funds sell", EQUITY)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> judge a fund by its multiple and its rate of return, after fees. <bookmark mark='b'/> Bigger "
-             "funds and dearer years earn less. <bookmark mark='c'/> The vintage matters as much as the manager. "
-             "<bookmark mark='d'/> And investors are paid only when the funds sell.",
-             base=[head("Measuring returns"), tag], steps=list(g))

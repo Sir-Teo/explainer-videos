@@ -24,11 +24,12 @@ class Backlog(VoiceoverScene):
         src = source("Caterpillar Inc., Form 10-K 2025 and Form 10-Q for the third quarter of 2026: Power & Energy", size=12)
         beat(self,
              "Where is the boom coming from? <bookmark mark='a'/> Caterpillar's Power and Energy segment, its engines and "
-             f"turbines, sold {B['pe24']:.1f} billion dollars in 2024 <bookmark mark='b'/> and {B['pe']:.1f} billion in "
-             "2025. <bookmark mark='c'/> Data centres need electricity, and Caterpillar's report says its sales of large "
-             "engines grew primarily for data centre applications. <bookmark mark='d'/> In the third quarter "
-             f"of 2026 the segment sold {B['pe_q3']:.1f} billion dollars, up eighteen per cent, and Caterpillar named "
-             "data centres as a main reason. Its largest segment is now power, not bulldozers.",
+             "turbines, <bookmark mark='b'/> grew by twelve per cent in 2025, to "
+             f"{B['pe']:.0f} billion dollars. <bookmark mark='c'/> Data centres need electricity, and Caterpillar's report "
+             "says its sales of large engines grew primarily for data centre applications. <bookmark mark='d'/> In the "
+             "third quarter of 2026 the segment's sales were up eighteen per cent on a year earlier, and Caterpillar named "
+             "data centres as a main reason. Its largest segment is now power, not bulldozers: a company famous for "
+             "yellow diggers now does more business keeping computers running.",
              base=[head("Caterpillar's Power & Energy sales"), src], steps=[bars_[0], bars_[1], srv, q3])
 
     def btb(self):
@@ -77,12 +78,13 @@ class Backlog(VoiceoverScene):
             bars_.add(VGroup(r_, val, name))
         src = source("Caterpillar Inc., Form 10-K 2025: consolidated operating profit comparison", size=12)
         beat(self,
-             "Second, price against cost. Here is how Caterpillar's operating profit moved from 2024 to 2025. "
+             "Second, price against cost. Here is how Caterpillar's operating profit, what it earns from making and "
+             "selling before interest and tax, moved from 2024 to 2025. "
              f"<bookmark mark='a'/> It started at {B['op24']:.1f} billion dollars. <bookmark mark='b'/> Selling more "
-             f"machines added {B['volume']:.1f} billion. <bookmark mark='c'/> But Caterpillar cut its prices, which cost "
-             f"{-B['price'] / 1e3:.1f} billion, <bookmark mark='d'/> and its manufacturing costs rose by "
-             f"{-B['mfg']:.1f} billion, mostly from new tariffs on what it imports. <bookmark mark='e'/> Profit fell to "
-             f"{B['op25']:.1f} billion in a year of record sales.",
+             "machines added to it. <bookmark mark='c'/> But Caterpillar cut its prices, <bookmark mark='d'/> and its "
+             "manufacturing costs rose, mostly from new tariffs, the taxes on what it imports. <bookmark mark='e'/> "
+             f"Profit fell to {B['op25']:.1f} billion in a year of record sales: cheaper prices and dearer inputs took away "
+             "more than twice what the extra sales brought in.",
              base=[head("Caterpillar's operating profit, 2024 to 2025"), src], steps=list(bars_))
 
     def tariffs(self):
@@ -100,13 +102,13 @@ class Backlog(VoiceoverScene):
         stamp = as_of("as of 30 September 2026")
         src = source("Caterpillar Inc., Form 10-K 2025 and Form 10-Q for the third quarter of 2026", size=12)
         beat(self,
-             "Third, the backlog, and where it is heading. <bookmark mark='a'/> Caterpillar's firm orders went from "
-             f"{B['cat'][0]:.0f} billion dollars to {B['cat'][2]:.0f} billion in under two years. <bookmark mark='b'/> In "
-             "the third quarter of 2026 its sales rose seventeen per cent. <bookmark mark='c'/> And the tariffs moved: in "
-             "February 2026 the Supreme Court ruled that tariffs imposed under an emergency powers law were unauthorized. "
+             "Third, the backlog, and where it is heading. <bookmark mark='a'/> Caterpillar's firm orders more than "
+             "doubled in under two years. <bookmark mark='b'/> In the third quarter of 2026 its sales rose seventeen per "
+             "cent. <bookmark mark='c'/> And the tariffs moved: in February the Supreme Court ruled that tariffs imposed "
+             "under an emergency powers law were unauthorized. "
              f"<bookmark mark='d'/> Those had cost Caterpillar about {B['ieepa']:.0f} billion dollars, and it began "
              "reclaiming them. <bookmark mark='e'/> Other tariffs remain: it still expects about "
-             f"{B['tariff']:.1f} billion dollars of tariff costs in 2026. For a machine maker, a tariff on steel and parts "
-             "is a cost it must pass on in price, or eat. In 2025 Caterpillar ate much of it: its prices fell while its "
-             "costs rose, and a record year in sales became a weaker year in profit.",
+             f"{B['tariff']:.1f} billion dollars of tariff costs this year. For a machine maker, a tariff on steel and "
+             "parts is a cost it must pass on in price, or eat. In 2025 Caterpillar ate much of it: its prices fell while "
+             "its costs rose, and a record year in sales became a weaker year in profit.",
              base=[stamp, src], steps=list(rows))

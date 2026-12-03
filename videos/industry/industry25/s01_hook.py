@@ -26,12 +26,13 @@ class Hook(VoiceoverScene):
                      "averages), via FRED", size=12)
         up = 100 * (H["pay"][b] / H["pay"][a] - 1)
         beat(self,
-             "Two Americans buy the same kind of new house, five years apart. <bookmark mark='a'/> In January 2021 the "
-             f"median new house sold for {H['price'][a]:,.0f} dollars, and a thirty-year mortgage cost {H['rate'][a]:.1f} per "
-             f"cent. With ten per cent down, the monthly payment was about {H['pay'][a]:,.0f} dollars. "
-             f"<bookmark mark='b'/> In October 2026 the median new house sold for {H['price'][b]:,.0f}, only a little more, "
-             f"but the mortgage rate was {H['rate'][b]:.1f} per cent, and the payment {H['pay'][b]:,.0f} dollars: "
-             f"{up:.0f} per cent more for nearly the same house. The house barely changed. The loan did.",
+             "Two Americans buy the same kind of new house, five years apart. Each puts down a tenth of the price and "
+             "borrows the rest for thirty years. <bookmark mark='a'/> In January 2021 the median new house, the one in "
+             f"the middle of all those sold, cost about {H['price'][a] / 1e3:.0f} thousand dollars, and a thirty-year "
+             f"mortgage cost under three per cent a year. The monthly payment came to about {H['pay'][a]:,.0f} dollars. "
+             "<bookmark mark='b'/> In October 2026 the median new house cost only about a tenth more, but the mortgage "
+             f"rate was over seven per cent, and the payment almost doubled, to about {H['pay'][b]:,.0f} dollars. Same "
+             "rooms, same garage, nearly twice the bill. The house barely changed. The loan did.",
              base=[houses, tag, src], steps=[left, right])
 
     def real(self):
@@ -46,10 +47,12 @@ class Hook(VoiceoverScene):
         m2 = marker(ch.ax, 2025, H["real"][2025], f"2025: x{H['real'][2025]:.2f}", HOUSE, side=LEFT)
         src = source("S&P CoreLogic Case-Shiller U.S. National Home Price Index; BLS CPI-U; annual averages via FRED", size=12)
         beat(self,
-             "And over forty years. <bookmark mark='a'/> American house prices, divided by all consumer prices, rose to a "
-             f"peak in {p}, {H['real'][p]:.2f} times their 1987 level, then fell by a third in the crash. "
-             f"<bookmark mark='b'/> By 2025 they were higher than ever: {H['real'][2025]:.2f} times. And, as chapter four "
-             "shows, they rose faster than the cost of the materials that go into a house.",
+             "And over forty years. Divide house prices by the prices of everything else people buy, and general "
+             "inflation drops out: what is left is how much dearer houses have become than the rest of life. "
+             f"<bookmark mark='a'/> By that measure, American house prices rose to a peak in {p}, more than one and a half "
+             "times their 1987 level, then fell by a third in the crash that followed. <bookmark mark='b'/> By 2025 they "
+             f"were higher than ever, about {H['real'][2025]:.2f} times. And, as chapter four shows, they rose faster than "
+             "the cost of the materials that go into a house.",
              base=[ch.frame, one, src], steps=[[ch.lines["house prices against all prices"], m1], m2])
 
     def three(self):
@@ -86,9 +89,10 @@ class Hook(VoiceoverScene):
         m3 = marker(ch.ax, 2025, E[2025] / 1e3, f"2025: ${E[2025] / 1e3:.0f}k", HOUSE, side=RIGHT)
         src = source("Census Bureau and HUD, median sales price of new houses sold (annual averages of monthly figures), via FRED", size=12)
         beat(self,
-             "In plain dollars, the climb is steeper still. <bookmark mark='a'/> In 1963 the median new house in America "
-             f"sold for about {E[1963] / 1e3:.0f} thousand dollars. <bookmark mark='b'/> In 2022 it peaked at about "
-             f"{E[2022] / 1e3:.0f} thousand, <bookmark mark='c'/> and in 2025 it was {E[2025] / 1e3:.0f} thousand: a little "
-             "lower, as builders, D.R. Horton among them, cut prices and the sizes of their homes to keep buyers able to "
-             "pay.",
+             "In plain dollars, the climb looks steeper still. <bookmark mark='a'/> In 1963 the median new house in "
+             f"America sold for about {E[1963] / 1e3:.0f} thousand dollars. <bookmark mark='b'/> In 2022 it peaked at about "
+             f"{E[2022] / 1e3:.0f} thousand, <bookmark mark='c'/> and by 2025 it was a little lower, as builders, D.R. "
+             "Horton among them, cut prices and the sizes of their homes to keep buyers able to pay. Most of that climb is "
+             "inflation: consumer prices rose about tenfold over the same years. But not all of it. In today's money the "
+             "house of 1963 would cost under two hundred thousand dollars; the house of 2025 cost more than twice that.",
              base=[ch.frame, src], steps=[[ch.lines["median new house"], m1], m2, m3])

@@ -19,7 +19,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So how did games become one of the biggest businesses in entertainment, and who takes the thirty per cent? "
+             "How did games become one of the biggest businesses in entertainment, and who takes the thirty per cent? "
              "<bookmark mark='a'/> The console makers sell their boxes near cost and earn on every game, <bookmark mark='b'/> "
              "because players and developers follow each other and the market tips. <bookmark mark='c'/> The owners of the "
              "stores, on consoles and phones, take thirty per cent of copies that cost nothing to deliver. "
@@ -30,11 +30,15 @@ class Outro(VoiceoverScene):
     def close(self):
         pad = draw.controller(2.4).move_to([-2.8, -0.2, 0])
         ph = draw.phone(2.0).move_to([2.8, -0.2, 0])
+        hp = draw.headphones(1.8).move_to([2.8, -0.2, 0])
+        q = tx("A song plays for three minutes. Who is paid, and how much?", 22, WHITE, bold=True).move_to([0, 1.9, 0])
         nxt = tx("Next: Part 41, Music, Books and Creators", 26, STOCK, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A controller and a phone: the two doors through which most of the world now plays, and the owners "
-                            "of the doors take their share of every game that goes through them. Next time: music, books and "
-                            "creators, where the platforms sit between every artist and every fan, and the same question of the "
-                            "door comes back."):
+        with self.voiceover("Put the controller down and keep the phone. Plug in a pair of headphones, and a song plays for three "
+                            "minutes. The listener pays the same monthly fee whether they hear one song or a thousand. Somewhere, a "
+                            "singer, a songwriter and a record company are each waiting for a share of that play. How is a "
+                            "fraction of a cent divided, and who decides? Next time: music, books and creators."):
             self.play(LaggedStart(FadeIn(pad), FadeIn(ph), lag_ratio=0.3), run_time=2.0)
+            self.play(FadeOut(pad), ReplacementTransform(ph, hp), run_time=1.2)
+            self.play(FadeIn(q, shift=UP * 0.1))
             self.play(FadeIn(nxt))
         self.clear_scene()

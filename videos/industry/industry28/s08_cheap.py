@@ -5,8 +5,8 @@ from videos.industry.industry28.common import *  # noqa: F403
 
 class Cheap(VoiceoverScene):
     def construct(self):
-        card(self, 6, "Low cost, and lower", "Can an airline win by being cheapest?",
-             "Chapter six. Low cost, and lower. Southwest built a large and long-profitable airline on low fares; a generation "
+        card(self, 9, "Low cost, and lower", "Can an airline win by being cheapest?",
+             "Chapter nine. Low cost, and lower. Southwest built a large and long-profitable airline on low fares; a generation "
              "of imitators cut fares further, charged for everything else, and found the limit.", lit=("moat", "change"))
         self.margins()
         self.spirit()

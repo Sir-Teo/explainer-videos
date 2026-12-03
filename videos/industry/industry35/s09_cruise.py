@@ -25,10 +25,12 @@ class Cruise(VoiceoverScene):
         src = source("Carnival Corporation & plc, Form 10-K for 2025", size=12)
         beat(self,
              "Carnival is the largest cruise company, owner of Carnival Cruise Line, Princess, Holland America, AIDA, Costa "
-             f"and P&O Cruises. <bookmark mark='a'/> In its year to November 2025 it carried {Cr['pax']:.1f} million "
-             f"passengers. <bookmark mark='b'/> Its occupancy was {Cr['occ']} per cent: the industry counts two people to a "
-             "cabin, and families squeeze in a third and a fourth. <bookmark mark='c'/> And on an average day "
-             f"{Cr['crew'] / 1e3:.0f} thousand crew were at work on its ships, sourced from about 150 countries.",
+             "and P&O Cruises. <bookmark mark='a'/> In its year to November 2025 it carried about "
+             f"{Cr['pax']:.0f} million passengers. <bookmark mark='b'/> Its occupancy was over a hundred per cent, which "
+             "sounds impossible until you learn that the industry counts two people to a cabin, and families squeeze in a "
+             "third and a fourth. <bookmark mark='c'/> And on an average day "
+             f"about {Cr['crew'] / 1e3:.0f} thousand crew were at work on its ships, from all over the world: a small "
+             "town's worth of cooks, cleaners, engineers and entertainers on every ship.",
              base=[s, src], steps=list(c))
 
     def dollar(self):
@@ -39,10 +41,11 @@ class Cruise(VoiceoverScene):
         note = tx(f"Royal Caribbean: tickets {bn(Cr['rcl']['ticket'])}, on board {bn(Cr['rcl']['onboard'])}", 17, GREY_B).to_edge(DOWN, buff=0.8)
         src = source("Carnival Corporation & plc and Royal Caribbean Group, Forms 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Tickets brought Carnival {Cr['ticket']:.1f} billion dollars. <bookmark mark='b'/> What "
-             f"passengers spent once aboard, on drinks, shore excursions, the casino, the spa and the shops, brought "
-             f"{Cr['onboard']:.1f} billion: {100 * Cr['onboard'] / Cr['rev']:.0f} cents of every dollar. A cruise is priced like "
-             "a cheap flight and earns like a resort: the fare fills the cabin, the spending on board pays the bills. "
+             "Where does the money come from? <bookmark mark='a'/> Tickets brought Carnival about two-thirds of it. "
+             "<bookmark mark='b'/> What passengers spent once aboard, on drinks, shore excursions, the casino, the spa and "
+             f"the shops, brought the rest: about {100 * Cr['onboard'] / Cr['rev']:.0f} cents of every dollar. A cruise is "
+             "priced like a cheap flight and earns like a resort: the fare fills the cabin, the spending on board pays the "
+             "bills. "
              "<bookmark mark='c'/> Royal Caribbean's split is much the same.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], note])
 
@@ -62,12 +65,13 @@ class Cruise(VoiceoverScene):
         steps = [VGroup(*[VGroup(bar[i], labs[i]) for i in range(0, 2)]), VGroup(*[VGroup(bar[i], labs[i]) for i in range(2, 5)]),
                  VGroup(*[VGroup(bar[i], labs[i]) for i in range(5, 8)]), VGroup(bar[8], labs[8])]
         beat(self,
-             "Where the dollar goes. <bookmark mark='a'/> Travel agents' commissions, flights and port charges take "
-             f"{100 * parts[0][1]:.0f} cents, and the cost of what is sold on board {100 * parts[1][1]:.0f}. "
-             f"<bookmark mark='b'/> The crew's pay {100 * parts[2][1]:.0f} cents, fuel {100 * parts[3][1]:.0f}, food "
-             f"{100 * parts[4][1]:.0f}. <bookmark mark='c'/> Maintenance, insurance and the rest of running the ships "
-             f"{100 * parts[5][1]:.0f}, selling and the head office {100 * parts[6][1]:.0f}, and the wear on the ships "
-             f"themselves {100 * parts[7][1]:.0f}. <bookmark mark='d'/> About {100 * parts[8][1]:.0f} cents is operating income.",
+             "Where the dollar goes. <bookmark mark='a'/> First the costs of selling the trip and filling the ship: travel "
+             "agents' commissions, flights and port charges, and the drinks and excursions sold on board. "
+             "<bookmark mark='b'/> Then the costs of a floating town: the crew's pay, the fuel, the food. Fuel takes less "
+             "than you might guess, about seven cents. <bookmark mark='c'/> Then maintenance, insurance, selling and the "
+             "head office, and depreciation, the slow wear on the ships themselves. "
+             f"<bookmark mark='d'/> About {100 * parts[8][1]:.0f} cents is left as operating income: no single cost dominates, "
+             "and every one of them runs whether the cabins are full or not.",
              base=[hd, src], steps=steps)
 
     def cash(self):
@@ -80,10 +84,10 @@ class Cruise(VoiceoverScene):
         src = source("Carnival Corporation & plc, Form 10-K for 2025 (30 November 2025)", size=12)
         beat(self,
              "Two numbers on the balance sheet tell how the business is financed. <bookmark mark='a'/> Passengers pay months "
-             f"before they sail: at the end of November 2025 Carnival held {Cr['deposits']:.1f} billion dollars of their "
-             "money. <bookmark mark='b'/> And the ships are bought with debt: "
-             f"{Cr['debt']:.1f} billion dollars of it, <bookmark mark='c'/> costing {Cr['interest']:.2f} billion a year in "
-             "interest, nearly a third of operating income. The guests lend the working capital; the banks lend the ships.",
+             f"before they sail: at the end of November 2025 Carnival held about {Cr['deposits']:.0f} billion dollars of their "
+             "money, interest-free. <bookmark mark='b'/> And the ships are bought with debt: "
+             f"about {Cr['debt']:.0f} billion dollars of it, as much as a whole year's revenue, <bookmark mark='c'/> costing "
+             "nearly a third of operating income in interest. The guests lend the working capital; the banks lend the ships.",
              base=[boat, src], steps=list(c))
 
     def pandemic(self):
@@ -115,8 +119,9 @@ class Cruise(VoiceoverScene):
         hd = tx(f"the world's cruise berths, end of 2025: {Cr['industry']:,}", 21, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Carnival, Form 10-K for 2025, citing Cruise Industry News (the four together: 'approximately 80%')", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Carnival's ships held {Cr['berths']:,} of the world's {Cr['industry']:,} cruise berths at "
-             f"the end of 2025, about {100 * sh:.0f} per cent. <bookmark mark='b'/> With Royal Caribbean, Norwegian and MSC, "
+             "Who else sails? A berth is a bed on a cruise ship, the industry's unit of capacity. <bookmark mark='a'/> "
+             f"Carnival's ships held about {100 * sh:.0f} per cent of the world's cruise berths at the end of 2025. "
+             "<bookmark mark='b'/> With Royal Caribbean, Norwegian and MSC, "
              "the four companies had about eighty per cent. <bookmark mark='c'/> Carnival has seven more ships on order, the "
              "last due in 2033: a cruise line grows a ship at a time, years ahead, which keeps the industry to a few large "
              "companies.",

@@ -145,7 +145,7 @@ def results() -> dict:
     # data and China
     R["data"] = dict(rd=get("rd42.lic"), rd23=get("rd42.lic23"), wy=get("wy41.ai_r") + get("wy41.ai_l"))
     R["china"] = dict(h20=get("nv42.h20"), h20rev=get("nv42.h20rev"), ds_in=get("ds42.pro_in"), ds_out=get("ds42.pro_out"),
-                      flag_in=get("oa42.flag_in"), flag_out=get("oa42.flag_out"))
+                      flag_in=get("oa42.flag_in"), flag_out=get("oa42.flag_out"), thead=get("ba42.thead"))
 
     # what a token is, and making a model
     R["making"] = dict(words=get("oa42.words_per_token"), pages=get("oa42.pages"), tf_days=get("tf42.days"),
@@ -186,7 +186,7 @@ def results() -> dict:
                       price=get("ei42.ind"), per_hour=kw * get("ei42.ind") / 100, dep_hour=Cl["cost"] / (Cl["life"] * 8760),
                       rent=Cl["rent"], train_gwh=get("l342.hours") * get("l342.tdp") / 1e6, home=get("ei42.home"),
                       twh24=get("lb42.twh24"), share24=get("lb42.share24"), twh30=get("lb42.twh30"), share30=get("lb42.share30"),
-                      span30=span("lb42.twh30"), gw30=get("lb42.gw30"))
+                      span30=span("lb42.twh30"), gw30=get("lb42.gw30"), ai30=get("lb42.ai30"))
     Pw = R["power"]
     Pw["train_homes"] = Pw["train_gwh"] * 1e6 / Pw["home"]
     Pw["homes24"] = Pw["twh24"] * 1e9 / Pw["home"]
@@ -236,7 +236,7 @@ def results() -> dict:
     R["regions"] = dict(world=world, fx=dict(cny26=cny26, cny25=cny25, eur25=eur25, krw25=krw25, inr24=inr24),
                         ba_cloud=get("ba42.cloud") / cny26, ba_cloud_g=get("ba42.cloud") / get("ba42.cloud_p") - 1,
                         ba_capex=get("ba42.capex") / cny26, ba_capex24=get("ba42.capex24"), ba_capex_x=get("ba42.capex") / get("ba42.capex24"),
-                        tc_capex=get("tc42.capex") / cny25, bd_impair=get("bd42.impair") / cny25,
+                        tc_capex=get("tc42.capex") / cny25, ba_rank=get("ba42.cn_rank"), bd_impair=get("bd42.impair") / cny25,
                         sk_g=get("sk42.rev") / get("sk42.rev24") - 1, india=get("ia42.outlay") * 1e7 / inr24 / 1e9,
                         india_gpus=get("ia42.gpus"), infy_staff=get("in42.staff"), infy_rev=[(y, infy[y]["revenue"]) for y in sorted(infy)])
 

@@ -2097,7 +2097,8 @@ def comtrade_mach(years=range(2010, 2026)):
 PHARMA_COMPANIES = [(78003, "PFE", "USD"), (310158, "MRK", "USD"), (200406, "JNJ", "USD"), (59478, "LLY", "USD"),
                     (1551152, "ABBV", "USD"), (14272, "BMY", "USD"), (318154, "AMGN", "USD"), (882095, "GILD", "USD"),
                     (875320, "VRTX", "USD"), (872589, "REGN", "USD"), (875045, "BIIB", "USD"), (1682852, "MRNA", "USD"),
-                    (818686, "TEVA", "USD"), (1792044, "VTRS", "USD"), (901832, "AZN", "USD"), (1114448, "NVS", "USD")]
+                    (818686, "TEVA", "USD"), (1792044, "VTRS", "USD"), (901832, "AZN", "USD"), (1114448, "NVS", "USD"),
+                    (1395064, "TAK", "JPY"), (1135951, "RDY", "INR"), (353278, "NVO", "DKK")]  # Japan, India, Denmark (20-F)
 
 
 def sec_pharma():
@@ -2207,13 +2208,14 @@ HOME_COMPANIES = [(882184, "DHI", "USD"), (920760, "LEN", "USD"), (822416, "PHM"
                   (90896, "SKY", "USD"), (1316835, "BLDR", "USD"), (354950, "HD", "USD"), (60667, "LOW", "USD"),
                   (1805284, "RKT", "USD"), (1783398, "UWMC", "USD"), (310522, "FNMA", "USD"), (1026214, "FMCC", "USD"),
                   (1617640, "Z", "USD"), (1563190, "COMP", "USD"), (1801169, "OPEN", "USD"), (1687229, "INVH", "USD"),
-                  (1562401, "AMH", "USD")]
+                  (1562401, "AMH", "USD"), (1809587, "BEKE", "CNY")]
 
 
 def sec_homes():
     """Annual figures of homebuilders, manufactured-home makers, a building-products distributor, the home-improvement
     stores, mortgage lenders and the two government-sponsored enterprises, the portals and brokers, and single-family
-    landlords, from their Forms 10-K (SEC company facts), with ``sec_fashion``'s items and tags."""
+    landlords, from their Forms 10-K (SEC company facts), with ``sec_fashion``'s items and tags; and KE Holdings, China's
+    housing-transaction platform, from its Forms 20-F (in yuan)."""
     return _write("sec_homes", ["ticker", "year_end", "currency"] + list(FASHION_ITEMS),
                   _sec_table(HOME_COMPANIES, FASHION_ITEMS), [_sec_source(FASHION_ITEMS)])
 

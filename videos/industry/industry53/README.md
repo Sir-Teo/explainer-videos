@@ -1,27 +1,30 @@
 # Industry, Built: Part 53, Professional Services
 
-Part 53 of a sixty-four-part series on how each industry works (see [the series plan](../README.md) and
-[the syllabus](../SYLLABUS.md)), the fourth of Act IX, *People*. It asks: how does a firm with no assets but its people make
-its partners rich? It answers with Clifford Chance LLP's accounts for the year to April 2025, filed at Companies House; the
-Big Four networks' own revenue announcements (Deloitte, PwC and EY for fiscal 2026, KPMG for fiscal 2025); Accenture's and
-Booz Allen Hamilton's 2026 Forms 10-K; the SEC company facts of sixteen listed professional firms; the PCAOB's record of
-every audit report on an American public company since 2017; the BLS's employment, producer prices and occupational pay and
-the Census Bureau's revenue survey, via FRED and the BLS; Frey and Osborne's 2013 paper on computerisation; the Supreme
-Court's opinion in *Arthur Andersen LLP v. United States*; Cravath's account of its own system; and the Works' partnership.
-The answer: its costs are people, and its partners keep what is left; profit per partner is margin times rate times
-utilization times leverage, so the firm lives by keeping many juniors busy under few partners; up-or-out promotion makes a
-tournament whose large prize keeps the juniors running; the people who could walk out own the firm and bear its swings;
-and as software takes over juniors' work, whoever sets the price keeps the saving.
+Part 53 of a sixty-four-part series on how each industry works (see [the series plan](../README.md) and [the
+syllabus](../SYLLABUS.md)), the fourth of Act IX, *People*. It asks: how does a firm with no assets but its people make its
+partners rich? It answers with Clifford Chance LLP's accounts for the year to April 2025, filed at Companies House; the Big
+Four networks' own revenue announcements (Deloitte, PwC and EY for fiscal 2026, KPMG for fiscal 2025); Accenture's and Booz
+Allen Hamilton's 2026 Forms 10-K; the SEC company facts of sixteen listed professional firms; the PCAOB's record of every
+audit report on an American public company since 2017; the BLS's employment, producer prices and occupational pay and the
+Census Bureau's revenue survey, via FRED and the BLS; Frey and Osborne's 2013 paper on computerisation; the Supreme Court's
+opinion in *Arthur Andersen LLP v. United States*; Cravath's account of its own system; Capgemini's and Nomura Research
+Institute's results, the Chinese Institute of CPAs' ranking of accounting firms and China's penalty on PwC Zhong Tian; and
+the Works' partnership. The answer: its costs are people, and its partners keep what is left; profit per partner is margin
+times rate times utilization times leverage, so the firm lives by keeping many juniors busy under few partners; up-or-out
+promotion makes a tournament whose large prize keeps the juniors running; the people who could walk out own the firm and
+bear its swings; and as software takes over juniors' work, whoever sets the price keeps the saving.
 
 It opens with Clifford Chance's year to April 2025: £2,413m of revenue and £911m of profit before tax for its members, 543
 of them on average, about £1.68m each; the member with the largest share took £7.17m. Its assets were 649 partners, 2,595
 associates and other fee earners, 613 trainees and 2,950 support staff. From there it covers:
 
-- Run it: staff the Works' firm of about 400 associates and 100 partners. It hires 82 a year; 85% of associates stay each
-  year; 19% of those reaching their eighth year are made partner and the rest leave; partners retire at 5% a year. It bills
-  $491m, pays associates $126m and overhead $164m, and leaves $201m, $2.0m a partner, with clients using 85% of its hours.
-  Over five years of 2% growth in demand, profit per partner rises to $2.4m as work fills spare hours; promoting 60% leaves
-  149 partners at $1.8m; promoting 10%, $2.6m; hiring 120 a year leaves lawyers idle at 72% utilization and $1.4m a partner;
+- Run it: staff the Works' firm of about 400 associates and 100 partners. It hires 82 a year; 85% of associates stay
+  each year; 19% of those reaching their eighth year are made partner and the rest leave; partners retire at 5% a year.
+  It bills $491m, pays associates $126m and overhead $164m, and leaves $201m, $2.0m a partner, with clients using 85% of
+  its hours. The viewer then picks one of five policies before seeing what each does. Over five years of 2% growth in
+  demand, profit per partner rises to $2.4m as work fills spare hours; promoting 60% leaves 149 partners at $1.8m;
+  promoting 10%, $2.6m; hiring 60 a year runs out of hands, at $2.2m; hiring 120 a year leaves lawyers idle at 72%
+  utilization and $1.4m a partner;
 - where the fee goes: Clifford Chance's pound, 46p for staff, 15p for other costs and 38p for the members; its pyramid of
   about five lawyers per partner; Maister's identity, a 38% margin times £626k per fee earner times 7.1 fee earners per
   member, gives £1.68m; its revenue by region; revenue per person at Clifford Chance (about $800k a fee earner), EY ($137k)
@@ -49,11 +52,17 @@ associates and other fee earners, 613 trainees and 2,950 support staff. From the
   junior work cuts profit per partner to $2.15m under hourly billing and lifts it to $2.98m under fixed fees; the networks'
   AI bets;
 - the landscape, December 2026: the Big Four's $231bn of revenue and 1.6 million people; sixteen listed firms' revenue and
-  five-year median margins; the map of partnerships that publish nothing;
+  five-year median margins; beyond America, Capgemini (EUR 22.5bn of revenue in 2025, two-thirds of its people offshore),
+  Clifford Chance, Nomura Research Institute (JPY 815bn in the year to March 2026, its operating margin cut from 17.6% to
+  7.2% by goodwill written down in Australia and North America), China's ranking for 2023 (EY Hua Ming first, Lixin level
+  with Deloitte's and KPMG's Chinese firms) and the CNY 441m penalty and six-month suspension of PwC Zhong Tian in September
+  2024 over Evergrande; India as the place where much of the work is done (Accenture's largest workforce), left to Part 54;
+  the map of partnerships that publish nothing;
 - *Called it?*: Frey and Osborne's 2013 probabilities, scored against the BLS's counts for May 2013 and May 2025: right about
   clerks and secretaries, wrong so far about paralegals (94%, up 45%), accountants (94%, up 24%) and tax preparers; and this
   series' call of 60% that paralegal employment in May 2027 exceeds May 2025's 392,880;
-- a partnership of people: the answer, five numbers, and Part 54, outsourcing and staffing.
+- a partnership of people: the answer, what to carry away, and Part 54's question: how did selling people's hours across a
+  border become an export?
 
 ## Build it
 
@@ -67,7 +76,8 @@ python -m pytest tests/industry                            # the Register and th
 
 Every figure is a row of the Register (`explainer/industry/data/rows_p53.py`) or comes from the Filing Room: the listed
 firms' accounts (`sec_pro.csv`), the employment, price, revenue and exchange-rate series (`fred_pro.csv`), occupational
-employment and pay (`bls_oes.csv`) and the audit counts (`pcaob_ap.csv`).
+employment and pay (`bls_oes.csv`), the audit counts (`pcaob_ap.csv`) and the Federal Reserve's H.10 monthly exchange rates
+(`fred_banks.csv`), averaged over each foreign firm's fiscal year.
 
 ## Chapters
 
@@ -83,9 +93,9 @@ employment and pay (`bls_oes.csv`) and the audit counts (`pcaob_ap.csv`).
 | 6 | Audit: four firms | What audit is; counts; by revenue; the trend; the mix; Andersen; the lesson |
 | 7 | Consulting, and the government | Accenture's growth and split; Booz Allen's fall and why; margins; the lesson |
 | 8 | Law, and the base of the pyramid | Pay spread; the industry; jobs since 2013; the Works with software; who keeps the saving; the bets; the lesson |
-| 9 | The landscape, December 2026 | The Big Four's revenue and people; listed firms' revenue and margins; the map |
+| 9 | The landscape, December 2026 | The Big Four's revenue and people; listed firms' revenue and margins; beyond America; the map |
 | 10 | Called it? | The 2013 forecast; its probabilities; the score; the verdict; this series' call; the path; what would move it |
-| — | A partnership of people | The answer; five numbers; Part 54 |
+| — | A partnership of people | The answer; what to carry away; Part 54's question |
 
 ## What is computed, and from what
 
@@ -183,3 +193,8 @@ Every figure is in the Register (`explainer/industry/data/rows_p53.py`) or the F
 - Frey and Osborne, 'The Future of Employment: How Susceptible are Jobs to Computerisation?' (2013).
 - *Arthur Andersen LLP v. United States*, 544 U.S. 696 (2005).
 - Cravath, Swaine & Moore, 'The System's History'.
+- Capgemini SE, 'Full-year 2025 results' (13 February 2026); Nomura Research Institute, consolidated financial results for
+  the year to 31 March 2026 (24 April 2026).
+- Chinese Institute of Certified Public Accountants, ranking of accounting firms for 2023 (26 November 2024); China
+  Securities Regulatory Commission and Ministry of Finance, announcements on PwC Zhong Tian (13 September 2024).
+

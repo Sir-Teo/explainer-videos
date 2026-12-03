@@ -44,14 +44,16 @@ class Risks(VoiceoverScene):
                    "of a cyberattack that required it to take offline its computer systems'"],
                   "Patterson Companies, Form 10-K for fiscal 2024", size=20)
         q.move_to([0, 0.6, 0])
-        note = tx("its Eaglesoft customers could not submit claims through it, and sued", 17, CASH).move_to([0, -1.6, 0])
+        note = tx("many dental practices could not process insurance claims; the outage 'has generated litigation'", 17, CASH).move_to([0, -1.6, 0])
         src = source("Patterson Companies, Form 10-K for fiscal 2024 (risk factors and legal proceedings)", size=12)
         beat(self,
              "<bookmark mark='a'/> The supplier risk is not hypothetical. In February 2024 a cyberattack took Change "
              "Healthcare, America's largest clearinghouse for medical claims, offline. Patterson, which sells the Eaglesoft "
-             "dental system, told its investors that the outage hurt its business. <bookmark mark='b'/> Dental offices that "
-             "used Eaglesoft to submit claims through Change could not be paid, and some of them sued. A diligence team "
-             "asks: which outside systems does the product depend on, and what happens to the customers when one stops?",
+             "dental system, told its investors that the outage hurt its business. <bookmark mark='b'/> Many of its "
+             "practice software products sent claims through Change, so many dental practices could not process their "
+             "insurance claims; Patterson stopped charging for the link while it was down, and the outage, it said, "
+             "has generated litigation. A diligence team asks: which outside systems does the product depend on, and "
+             "what happens to the customers when one stops?",
              base=[src], steps=[q, note])
 
     def regulator(self):
@@ -65,7 +67,7 @@ class Risks(VoiceoverScene):
                    "<bookmark mark='c'/> The insurance that would pay for one. <bookmark mark='d'/> And what the contracts "
                    "promise customers about uptime and their data, because those promises become liabilities when "
                    "something goes wrong.",
-                   lines, "this series' summary of a technology and privacy review")
+                   lines, "the film's summary of a technology and privacy review")
 
     def person(self):
         lines = [("who holds the key customer relationships?", NEW),
@@ -77,7 +79,7 @@ class Risks(VoiceoverScene):
                    "knows how the product is built? <bookmark mark='c'/> What keeps them after the sale, when they have "
                    "just been paid: shares in the new company, a contract, a role worth staying for? "
                    "<bookmark mark='d'/> And what happens to the large customer if the founder leaves in the first year?",
-                   lines, "this series' summary")
+                   lines, "the film's summary")
 
     def lesson_(self):
         lesson(self, "Risks",
@@ -85,7 +87,7 @@ class Risks(VoiceoverScene):
                 ("the supplier risk is real: Change Healthcare, 2024", CASH),
                 ("check data, security, insurance and promises", CHECK),
                 ("tie the key people to the deal", FOUND)],
-               "So: <bookmark mark='a'/> list the single points of failure: one customer, one supplier, one regulator, one "
+               "To sum up the risks. <bookmark mark='a'/> List the single points of failure: one customer, one supplier, one regulator, one "
                "person. <bookmark mark='b'/> The supplier risk is real, as the Change Healthcare attack showed in 2024. "
                "<bookmark mark='c'/> Check the data, the security, the insurance and the promises. <bookmark mark='d'/> "
                "And tie the key people to the deal.")

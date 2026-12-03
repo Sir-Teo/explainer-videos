@@ -108,12 +108,12 @@ class Asia(VoiceoverScene):
     def run_(self):
         r = R["run"]["res"]["Japan and Korea"]
         a = R["run"]["res"]["America"]
-        c = stat_cards([(f"{100 * r['own_share_end']:.0f}%", f"{FIRM}'s share at the end, under Japan's and Korea's rules", JP),
+        c = stat_cards([(f"{100 * r['own_share_end']:.0f}%", f"Harbour Steel's share at the end, under Japan's and Korea's rules", JP),
                         (f"{100 * a['own_share_end']:.0f}%", "under America's", US),
                         (f"{r['slump_job_cut']:.0f}%", "jobs cut in the slump", LIVE)], y=0.6, size=36, span=12.4)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Run it showed the bill for that patience. Under Japan's and Korea's rules {FIRM} kept "
+             f"<bookmark mark='a'/> Run it showed the bill for that patience. Under Japan's and Korea's rules Harbour Steel kept "
              "its quarter of a larger industry, <bookmark mark='b'/> where America's rules diluted it to an eighth, "
              f"<bookmark mark='c'/> and it cut only {r['slump_job_cut']:.0f} per cent of its jobs in the slump. The price "
              "was profit: cheap money and no exit built furnaces faster than they could earn their keep. Workers kept their "

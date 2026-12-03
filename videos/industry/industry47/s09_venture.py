@@ -139,8 +139,8 @@ class Venture(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> venture buys minority stakes in young companies, without debt. <bookmark mark='b'/> Most "
-             "investments fail, and a few make the fund. <bookmark mark='c'/> The typical fund barely makes its money back; the "
-             "average is pulled up by a few. <bookmark mark='d'/> And founders are diluted in each round, and paid after the "
-             "investors' preferences.",
+             "Venture, in short, is the mirror image of a buyout. <bookmark mark='a'/> Minority stakes in young companies, "
+             "without debt. <bookmark mark='b'/> Most investments fail, and a few make the fund. <bookmark mark='c'/> The "
+             "typical fund barely makes its money back; the average is pulled up by a few. <bookmark mark='d'/> And founders are "
+             "diluted in each round, and paid after the investors' preferences.",
              base=[head("Venture capital: the power law"), tag], steps=list(g))

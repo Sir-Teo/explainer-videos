@@ -70,10 +70,10 @@ class Called(VoiceoverScene):
         tag = estimate_tag("this series' verdict and reading", size=12)
         beat(self,
              "<bookmark mark='a'/> Scored: right about which jobs were exposed. <bookmark mark='b'/> The routine jobs at the "
-             "top of his list shrank sharply. <bookmark mark='c'/> In this series' reading, software took many of them as well as "
-             "foreign workers: telemarketing died with the do-not-call list and the smartphone, transcription with speech "
-             "recognition. <bookmark mark='d'/> And the skilled jobs he ranked high, software developers and accountants, grew: "
-             "the work that could be done anywhere grew so fast that America kept more of it than it lost.",
+             "top of his list shrank sharply. <bookmark mark='c'/> Software, not only foreign workers, probably took many of "
+             "them: telemarketing died with the do-not-call list and the smartphone, transcription with speech recognition. "
+             "<bookmark mark='d'/> And the skilled jobs he ranked high, software developers and accountants, grew: the work "
+             "that could be done anywhere grew so fast that America kept more of it than it lost.",
              base=[tag], steps=list(g))
 
     def grew(self):
@@ -111,11 +111,12 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours, on the industry's future rather than its past. <bookmark mark='a'/> We say Infosys will bring in more "
-             f"revenue per employee in fiscal 2027 than the {C['rpe26']:,.0f} dollars of fiscal 2026, and give it "
-             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it has risen {C['rpe_growth']:.1f} per cent a year for "
-             "four years, and the firms are selling AI-assisted work at fixed prices. Against: a hiring spurt for large new "
-             "contracts would lower it for a year. <bookmark mark='c'/> Infosys's annual report in June 2027 will settle it.",
+             "Our own call looks forward instead. <bookmark mark='a'/> We expect Infosys to bring in more revenue per "
+             f"employee in fiscal 2027 than the {C['rpe26']:,.0f} dollars of fiscal 2026, and we put the chance at "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it has risen {C['rpe_growth']:.1f} per cent a year "
+             "for four years, and the firms are selling AI-assisted work at fixed prices. Against: a hiring spurt for large "
+             "new contracts would lower it for a year. <bookmark mark='c'/> The answer arrives with Infosys's annual report "
+             "in June 2027.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

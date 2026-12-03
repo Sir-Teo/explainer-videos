@@ -136,3 +136,72 @@ add(
     wk("wk47.vc_fail", 55, "percent", "share of venture investments that return nothing", 20, 80),
     wk("wk47.vc_alpha", 1.15, "index", "the power law's index for venture winners (lower: fatter tail)", 0.8, 2.5),
 )
+
+
+# Outside America (checked 2026-12-03): the European managers' own reports, SoftBank Group's report for the year to March
+# 2026, and the Chinese and Indian regulators' counts of private equity and venture funds.  Dollar conversions use the
+# 2025 average rates in rows_p46 (fx46.*).
+C2 = "2026-12-03"
+EQT = "https://mb.cision.com/Main/87/4296063/3891019.pdf"
+CVC = "https://www.cvc.com/media/35hbbwdp/cvc-annual-report-and-accounts-2025_financial-review.pdf"
+SBG = "https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q4fy2025_01_en.pdf"
+AMAC = "https://www.amac.org.cn/sjtj/tjbg/smjj/202611/P020261125628020755586.pdf"
+SEBI = "https://www.sebi.gov.in/statistics/1392982252002.html"
+
+
+def w(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+def eqt(key, value, unit, definition):
+    return w(key, value, unit, definition, "EQT AB (publ), Year-end Report 2025 (22 January 2026)", EQT, "FY2025")
+
+
+def cvc(key, value, unit, definition):
+    return w(key, value, unit, definition, "CVC Capital Partners plc, Annual Report & Accounts 2025, Financial Review", CVC, "FY2025")
+
+
+def sbg(key, value, unit, definition):
+    return w(key, value, unit, definition, "SoftBank Group Corp., Consolidated Financial Report for the fiscal year ended 31 March "
+             "2026, (b) SoftBank Vision Funds Segment", SBG, "2026-03-31")
+
+
+def amac(key, value, unit, definition):
+    return w(key, value, unit, definition, "Asset Management Association of China, private fund managers' registration and "
+             "fund filing monthly report, 2026 no. 10", AMAC, "2026-10-31", kind="official")
+
+
+def sebi(key, value, unit, definition):
+    return w(key, value, unit, definition, "SEBI, Data relating to activities of Alternative Investment Funds (cumulative net "
+             "figures at the end of the quarter to 30 September 2026)", SEBI, "2026-09-30", kind="official")
+
+
+add(
+    eqt("eqt47.rev", 2732, "EUR million", "EQT adjusted total revenue, 2025 (IFRS total revenue EUR 2,632m); total AUM EUR 270bn and "
+        "fee-generating AUM EUR 141bn at the end of 2025; 1,863 full-time employees"),
+    eqt("eqt47.ebitda", 1642, "EUR million", "EQT adjusted EBITDA, 2025: a 60% margin (IFRS EBITDA EUR 1,382m, 52%)"),
+    eqt("eqt47.aum", 270, "EUR billion", "EQT total assets under management, 31 December 2025 (EUR 269bn a year earlier)"),
+    cvc("cvc47.rev", 1707, "EUR million", "CVC adjusted total revenue, 2025 (statutory total revenue EUR 1,853m, which includes "
+        "investment income attributable to non-controlling interests); management fees EUR 1,451m"),
+    cvc("cvc47.ebitda", 1091, "EUR million", "CVC adjusted EBITDA, 2025 (statutory EBITDA EUR 1,439m includes a change in the "
+        "valuation of a forward liability)"),
+    cvc("cvc47.aum", 205, "EUR billion", "CVC assets under management, 31 December 2025 (fee-paying AUM EUR 148bn)"),
+    sbg("sb47.svf1_cost", 87.2, "US$ billion", "SoftBank Vision Fund 1: investment cost since inception, 31 March 2026"),
+    sbg("sb47.svf1_ret", 111.4, "US$ billion", "SoftBank Vision Fund 1: cumulative returns since inception (exit prices, fair values, "
+        "interest and dividends; before third-party interests, taxes and expenses), 31 March 2026: a gross gain of $24.2bn"),
+    sbg("sb47.svf2_cost", 96.9, "US$ billion", "SoftBank Vision Fund 2: investment cost since inception, 31 March 2026; of its $139.2bn "
+        "of committed capital, $136.6bn is SoftBank Group's own"),
+    sbg("sb47.svf2_ret", 118.7, "US$ billion", "SoftBank Vision Fund 2: cumulative returns since inception, 31 March 2026: a gross gain "
+        "of $21.8bn, 'shifting into positive territory'"),
+    sbg("sb47.openai", 42.1, "US$ billion", "SoftBank Vision Fund 2: investment gains related to OpenAI in the year to 31 March 2026, "
+        "out of the fund's $44.7bn investment gain for the year"),
+    sbg("sb47.svf2_fy", 44.7, "US$ billion", "SoftBank Vision Fund 2: investment gain for the year to 31 March 2026 (JPY 6,853.7bn)"),
+    amac("amac47.pe", 12.12, "CNY trillion", "private equity investment funds in existence, end of October 2026 (29,565 funds; size is "
+         "net assets in the latest quarterly report, or the amount raised for funds too new to have reported)"),
+    amac("amac47.vc", 4.60, "CNY trillion", "venture capital funds in existence, end of October 2026 (31,585 funds; same measure)"),
+    amac("amac47.mgr", 11040, "managers", "registered managers of private equity and venture capital funds, end of October 2026"),
+    sebi("sebi47.cat2", 447613, "INR crore", "Category II alternative investment funds (the category that includes private equity and debt "
+         "funds): investments made, cumulative net; commitments raised INR 13,90,736 crore"),
+    sebi("sebi47.vc", 35882, "INR crore", "Category I venture capital funds (venture capital, angel and migrated venture capital "
+         "funds): investments made, cumulative net (29,336 + 6,248 + 298)"),
+)

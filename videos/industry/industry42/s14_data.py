@@ -5,8 +5,8 @@ from videos.industry.industry42.common import *  # noqa: F403
 
 class Data(VoiceoverScene):
     def construct(self):
-        card(self, 8, "Data and borders", "Who gets paid for the words a model learns from, and who may buy the chips?",
-             "Chapter eight. Data and borders: paying for what models learn from, and governments deciding who may buy the chips.",
+        card(self, 12, "Data and borders", "Who gets paid for the words a model learns from, and who may buy the chips?",
+             "Chapter twelve. Data and borders: paying for what models learn from, and governments deciding who may buy the chips.",
              lit=("moat", "change"))
         self.licensing()
         self.wiley()
@@ -37,8 +37,8 @@ class Data(VoiceoverScene):
         src = source("John Wiley & Sons, Form 10-K for fiscal 2026", size=12)
         beat(self,
              "<bookmark mark='a'/> Publishers are selling too: Wiley earned "
-             f"{Dd['wy']:.0f} million dollars last year licensing its books and journals for training. In this series' reading, "
-             "the courts and the market are setting a price for training data at the same time, and neither has settled it.",
+             f"{Dd['wy']:.0f} million dollars last year licensing its books and journals for training. The market and the "
+             "courts are setting a price for training data at the same time, and the next chapter turns to the courts.",
              base=[src], steps=[VGroup(c[0], bk)])
 
     def h20(self):
@@ -59,11 +59,12 @@ class Data(VoiceoverScene):
         q = quote(["'NVIDIA is not assuming any Data Center compute revenue from China in its outlook.'"],
                   "NVIDIA, outlook for the quarter to January 2027, 17 November 2026", size=22).move_to([0, 0.6, 0])
         note = tx("the world's second-largest economy, left out of the largest chip maker's forecast", 18, LOSS, bold=True).move_to([0, -1.5, 0])
-        src = source("NVIDIA, press release of 17 November 2026", size=12)
+        src = source("NVIDIA, press release of 17 November 2026; Alibaba Group, Form 20-F for fiscal 2026", size=12)
         beat(self,
              "<bookmark mark='a'/> Its latest outlook assumes it will sell China no data-centre chips at all. "
-             "<bookmark mark='b'/> In this series' reading, export controls have split the market in two: one built on American "
-             "chips, and one in China built increasingly on its own.",
+             "<bookmark mark='b'/> Export controls have split the market in two: one built on American chips, and one in "
+             "China built increasingly on its own. Alibaba's annual report says its own chip-design arm now has a graphics "
+             "processor in production at scale.",
              base=[src], steps=[q, note])
 
     def cheap(self):
@@ -87,7 +88,7 @@ class Data(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the text models learn from is getting a price. <bookmark mark='b'/> Governments decide "
-             "who may buy the best chips. <bookmark mark='c'/> And the market cut off from them is building its own, and selling "
-             "its models cheaply to the world.",
+             "Three things, then. <bookmark mark='a'/> The text models learn from is getting a price. <bookmark mark='b'/> "
+             "Governments decide who may buy the best chips. <bookmark mark='c'/> And the market cut off from them is building "
+             "its own, and selling its models cheaply to the world.",
              base=[head("Data and borders"), tag], steps=list(g))

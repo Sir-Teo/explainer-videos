@@ -75,9 +75,10 @@ class Works(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> And it has a second source of money, Part 45's subject: the float, premiums collected "
              f"before claims are paid, about {B['float25']:.0f} billion dollars at the end of 2025. <bookmark mark='b'/> Its "
-             f"operating cash that year was about {B['ocf25']:.0f} billion, <bookmark mark='c'/> and its capital spending "
-             f"{B['capex25']:.0f}. In this series' reading, Berkshire works because it keeps only one job at the top, "
-             "allocating, and does it with cheap money.",
+             f"operating cash, the cash its businesses brought in that year, was about {B['ocf25']:.0f} billion. "
+             "<bookmark mark='c'/> Its capital spending, on buildings, lines and machines, took less than half of that. Put "
+             "the pieces together and the formula is plain: one job is kept at the top, allocating, and it is done with "
+             "money that costs little, since the float is the customers' money held until claims fall due.",
              base=[src], steps=list(c))
 
     def danaher(self):
@@ -87,8 +88,8 @@ class Works(VoiceoverScene):
         fit(note)
         src = source("Danaher Corporation, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Danaher does the opposite. In this series' reading, its head office does not leave its "
-             "businesses alone; it brings them a method. The Danaher Business System is, in its own words, 'the set of business processes and tools our "
+             "<bookmark mark='a'/> Danaher does the opposite. Its head office does not leave its businesses alone; it brings "
+             "them a method. The Danaher Business System is, in its own words, 'the set of business processes and tools our "
              "operating companies use on a daily basis in the pursuit of continuous improvement'. <bookmark mark='b'/> One of "
              "its four pillars is Lean, the Toyota-style production of Part 17; the idea is to buy businesses the method can "
              "improve.",
@@ -101,8 +102,8 @@ class Works(VoiceoverScene):
         t = ctable(rows, col_x=[-4.6, -2.8], top=1.4, row_h=0.8, size=20, colors=[HEAD, WHITE])
         src = source("Danaher Corporation, Form 10-K for 2025 (risk factors; Note on the Veralto Separation)", size=12)
         beat(self,
-             "<bookmark mark='a'/> And when a group of businesses no longer fits where Danaher is going, it spins them off "
-             f"to its shareholders: <bookmark mark='b'/> Fortive in {int(get('dhr58.fortive'))}, <bookmark mark='c'/> Envista in "
+             "<bookmark mark='a'/> And when a group of businesses no longer fits where Danaher is going, it spins them off: "
+             "it hands them, as a new company, to its own shareholders. <bookmark mark='b'/> Fortive in {int(get('dhr58.fortive'))}, <bookmark mark='c'/> Envista in "
              f"{int(get('dhr58.envista'))}, <bookmark mark='d'/> Veralto in {int(get('dhr58.veralto'))}. A conglomerate that "
              "prunes itself is still a conglomerate, but a deliberate one.",
              base=[t[0], src], steps=[VGroup(), t[1], t[2], t[3]])
@@ -113,7 +114,7 @@ class Works(VoiceoverScene):
                 ("cheap money (the float) and one allocator at the top", CORE),
                 ("Danaher: bring the businesses a method, and prune what doesn't fit", HEAD),
                 ("both add something a portfolio of shares could not", BET)],
-               "So: <bookmark mark='a'/> Berkshire leaves its businesses alone and keeps only the money. <bookmark mark='b'/> "
+               "Two ways to make a group last. <bookmark mark='a'/> Berkshire leaves its businesses alone and keeps only the money. <bookmark mark='b'/> "
                "It has cheap money, its float, and one allocator at the top. <bookmark mark='c'/> Danaher brings its businesses "
                "a method, and spins off what no longer fits. <bookmark mark='d'/> Each adds something that a shareholder "
                "holding the same businesses separately could not.")

@@ -94,7 +94,8 @@ class Antitrust(VoiceoverScene):
                 ("and what competition law examines", HEAD),
                 ("Europe has fined; America has ruled and ordered conduct changes", LOSS),
                 ("forced break-ups remain rare; most break-ups are chosen", GAIN)],
-               "So: <bookmark mark='a'/> a giant's businesses help each other; that is the point of owning them together. "
+               "Where the law stands. <bookmark mark='a'/> A giant's businesses help each other; that is the point of owning "
+               "them together. "
                "<bookmark mark='b'/> It is also what competition law examines. <bookmark mark='c'/> Europe has fined; American "
                "courts have ruled and ordered changes in conduct. <bookmark mark='d'/> Forced break-ups remain rare. Most "
                "break-ups, as chapter nine shows, are chosen by the companies themselves.")

@@ -18,9 +18,11 @@ class Intermission(VoiceoverScene):
         hd = tx("Intermission: renters and owners", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("Case-Shiller national index; BLS CPI-U for rent of primary residence and all items; via FRED", size=12)
         beat(self,
-             "An intermission, and three pictures of who owns and who rents. <bookmark mark='a'/> First, since 2000 rents "
-             f"have risen {Rn['rent'][2025]:.1f} times, faster than prices in general, {P['cpi'][2025]:.1f} times. "
-             f"<bookmark mark='b'/> House prices rose {P['cs'][2025]:.1f} times. Owning has got dearer faster than renting.",
+             "An intermission, and a few pictures of who owns and who rents, to look at rather than argue over. "
+             "<bookmark mark='a'/> First, since 2000 rents have a little more than doubled, faster than prices in general. "
+             "<bookmark mark='b'/> House prices more than tripled. Owning has got dearer faster than renting, which is "
+             "one more reason the loan matters so much: it is what turns that price into a monthly bill a renter can "
+             "compare with the rent.",
              base=[hd, ch.frame, src], steps=[[ch.lines["all consumer prices"], ch.labels["all consumer prices"], ch.lines["rents"], ch.labels["rents"]],
                                               [ch.lines["house prices"], ch.labels["house prices"]]])
 
@@ -37,8 +39,9 @@ class Intermission(VoiceoverScene):
         src = source("Census Bureau, Housing Vacancies and Homeownership survey, via FRED", size=12)
         beat(self,
              "Second, who owns. <bookmark mark='a'/> The share of American households owning their home peaked at "
-             f"{O[pk]:.1f} per cent in {pk}, at the height of the easy-credit boom, <bookmark mark='b'/> fell to "
-             f"{O[lo]:.1f} per cent by {lo}, and in 2025 was {O[2025]:.1f}: about where it was in the 1980s.",
+             f"{O[pk]:.0f} per cent in {pk}, at the height of the easy-credit boom, <bookmark mark='b'/> fell back as the "
+             f"loans went bad, to its low in {lo}, and in 2025 stood at about {O[2025]:.0f}: roughly where it was in the "
+             "1980s. Two in three households own; the boom's extra owners did not last.",
              base=[ch.frame, src], steps=[[ch.lines["homeownership"], m1], m2])
 
     def landlord(self):
@@ -68,7 +71,8 @@ class Intermission(VoiceoverScene):
         m3 = marker(ch.ax, 2025, V[2025], f"2025: {V[2025]:.1f}%", RENT, side=UP)
         src = source("Census Bureau, Housing Vacancies and Homeownership survey, via FRED", size=12)
         beat(self,
-             f"And how many rentals stand empty. <bookmark mark='a'/> In {pk}, {V[pk]:.1f} per cent of America's rental "
-             f"homes were vacant. <bookmark mark='b'/> By {lo}, {V[lo]:.1f} per cent, the tightest on this chart, around the "
-             f"time rents rose fastest. <bookmark mark='c'/> In 2025, {V[2025]:.1f} per cent.",
+             f"And how many rentals stand empty. <bookmark mark='a'/> In {pk}, more than one rental home in ten in "
+             f"America was vacant. <bookmark mark='b'/> By {lo}, fewer than one in sixteen, the tightest on "
+             "this chart, around the time rents rose fastest. <bookmark mark='c'/> In 2025, a little looser again. Empty "
+             "flats are a landlord's cost and a tenant's bargaining power; when there are few, rents run.",
              base=[ch.frame, src], steps=[[ch.lines["rental vacancy"], m1], m2, m3])

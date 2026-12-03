@@ -6,7 +6,9 @@ businesses in entertainment, and who takes the 30%? It answers with Take-Two's F
 its 10-Q to September 2026 and its Forms 8-K of 9 and 20 November 2026; Electronic Arts' 10-K for fiscal 2026 and its 8-K of
 4 August 2026; Activision Blizzard's 8-K of 13 October 2023; Microsoft's 10-K for fiscal 2026; Sony's Form 20-F for the
 year to March 2026; Roblox's 10-Q for the third quarter of 2026; the orders in *Epic Games v. Apple* of 10 September 2021
-and 30 April 2025; the SEC company facts of twelve games companies; the BLS's prices for game software, toys and all
+and 30 April 2025; the SEC company facts of twelve games companies, NetEase's Form 20-F among them; Tencent's annual
+results, Nintendo's consolidated highlights, Krafton's IR factsheet and CD Projekt's key financial data; the Government of
+India's backgrounder on its online gaming law; the BLS's prices for game software, toys and all
 consumer goods; and the Works' console. The answer: the console makers sell their boxes near or below cost and take a fee
 on every game, because players and developers follow each other and the market tips; the stores, on consoles and phones,
 take 30% of copies that cost nothing to deliver; and the publishers have turned their biggest games into services, so that
@@ -16,7 +18,8 @@ It opens on Grand Theft Auto VI's first day, 19 November 2026: $3.79bn of retail
 million copies sold before release, and more than half as much in a day (56%) as all the net bookings of its previous
 year. From there it covers:
 
-- Run it: launch a console against a rival at $499 with a 30% fee. The box costs $500 to make at launch, 8% less each year;
+- Run it: launch a console against a rival at $499 with a 30% fee. First a choice: A, $449, fifty under; B, $499, level;
+  C, $549, fifty over. A wins, and the sweep finds no better price. The box costs $500 to make at launch, 8% less each year;
   100 million households; players choose by a logit on price and the log of the library, developers by what a game can
   earn after the fee. The best price is $449: the boxes lose $0.45bn in the first year and earn $2.44bn over seven years,
   the games' fee $6.42bn, $8.85bn in all. $50 under the rival wins 69% of owners and 520 games against 108; level, half;
@@ -28,6 +31,8 @@ year. From there it covers:
   70% of App Store revenue from games and that 70% from under 10% of customers;
 - the console makers: Sony's game sales by kind (digital software up 25%, network services up 40%, hardware down 18% in
   two years); its segment operating income from ¥290bn to ¥463bn; Microsoft's Xbox revenue from $23.5bn to $21.8bn;
+  Nintendo's launch year of the Switch 2 (19.86 million sold to March 2026): sales doubled to ¥2,313bn while gross profit
+  fell from 61% to 39% of sales and operating profit rose 27%;
 - hits and sequels: the Grand Theft Auto series (over 465 million copies shipped, the fifth game over 225 million); the
   Works' slate from Part 39 with sequels, returning 29% a year against 63% for new ideas, with milder bad years (-$18m
   against -$60m) and smaller great ones; Take-Two's net bookings before the launch;
@@ -42,11 +47,16 @@ year. From there it covers:
 - the buyers: Microsoft's $75.4bn for Activision Blizzard (ten times its sales, 45 years of its operating income);
   Electronic Arts taken private at $210 a share by Saudi Arabia's Public Investment Fund, Silver Lake and Affinity Partners;
   what the buyers got;
-- the landscape, November 2026: eight listed companies by revenue and five-year median margin; operating income in
-  dollars; the platforms inside bigger companies; the map;
+- the landscape, November 2026, in five regions: eleven companies by revenue in dollars and five-year median margin,
+  with China's NetEase (twice the size of Electronic Arts, keeping 27 cents of each dollar), Korea's Krafton (40%) and
+  Poland's CD Projekt (40%) beside the American filers; the giants by games revenue in dollars at 2025's average rates
+  (Tencent $33.6bn, Sony $31.3bn, Microsoft $21.8bn, Nintendo $15.5bn, NetEase $12.8bn, then EA, Take-Two, Roblox,
+  Krafton and CD Projekt); India's online games market of INR 232bn ($2.8bn) in 2024, 77% of it from money games, which
+  an Act of August 2025 banned from May 2026; operating income in dollars; the map;
 - *Called it?*: Take-Two's dates for Grand Theft Auto VI (autumn 2025, then 26 May 2026, then 19 November 2026, which held),
-  and this series' call of 60% that Take-Two's fiscal 2027 net bookings reach $8.2bn;
-- paid for by the players who stay: the answer, and Part 41, music, books and creators.
+  and our call of 60% that Take-Two's fiscal 2027 net bookings reach $8.2bn;
+- paid for by the players who stay: the answer, and a song played through headphones: who is paid for it, and how much?
+  Part 41, music, books and creators.
 
 ## Build it
 
@@ -66,18 +76,18 @@ accounts (`sec_games.csv`) and the BLS's series (`fred_games.csv`).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | Three point eight billion dollars in a day | Grand Theft Auto VI's first day; one day against a year; the series; the buyers; the title |
-| 1 | Run it: launch a console | The board; players and developers; profit by price; fifty dollars; where the profit comes from; year by year; richer games; the fee; the lesson |
+| 1 | Run it: launch a console | The board; players and developers; A, B or C; fifty dollars; profit by price; where the profit comes from; year by year; richer games; the fee; the lesson |
 | 2 | A game's dollar | The split; the Epic Games Store; break-even copies; the App Store; the lesson |
-| 3 | The console: boxes and royalties | Sony's sales; its profit; subscriptions; Xbox; the lesson |
+| 3 | The console: boxes and royalties | Sony's sales; its profit; subscriptions; Xbox; Nintendo's launch year; the lesson |
 | 4 | Hits and sequels | The franchise; sequels as insurance; waiting for the game; bookings; the lesson |
 | 5 | The game that never ends | Live-services shares; Ultimate Team; bookings against revenue; mobile; the lesson |
 | — | Intermission | Game prices; toys; the publishers' revenue; the shop that sold discs |
 | 6 | Free to play | Payers; spending; creators; concentration; the money; the lesson |
 | 7 | The stores and the courts | The rule; the ruling; Apple's response; a $10 purchase; contempt; the lesson |
 | 8 | The buyers | Activision Blizzard; Electronic Arts; what the buyers got; the multiple; why |
-| 9 | The landscape, November 2026 | Revenue against margin; the platforms; operating income in dollars; the map |
-| 10 | Called it? | Take-Two's dates; the verdict; this series' call; what it needs; what to watch |
-| — | Paid for by the players who stay | The answer; Part 41, music, books and creators |
+| 9 | The landscape, November 2026 | Revenue against margin; the giants in dollars; India; operating income in dollars; the map |
+| 10 | Called it? | Take-Two's dates; the verdict; our call; what it needs; what to watch |
+| — | Paid for by the players who stay | The answer; a song through headphones: Part 41, music, books and creators |
 
 ## What is computed, and from what
 
@@ -91,7 +101,12 @@ $500 at launch and 8% less each year; your profit is the boxes' margin plus your
 to $699 in steps of $25; the joint search adds fees from 0% to 90%. The sequel comparison reruns Part 39's slate with a
 sequel's log median of -0.1 and log spread of 0.6. A game's dollar assumes 15% for marketing; break-even copies divide a
 budget by what the publisher keeps. The $10 purchase assumes a card processor's 3%. Margins in the landscape are medians of
-the last five fiscal years; Activision Blizzard is left out of the landscape, having been bought in 2023.
+the last five fiscal years; Activision Blizzard is left out of the landscape, having been bought in 2023. Foreign
+currencies are converted at the Federal Reserve's 2025 average rates (FRED's annual H.10 series: yuan, yen, won, and the
+euro); the zloty at the ECB's 2025 average rate against the euro, crossed with the dollar's; India's rupees at 2024's
+average (FRED). Tencent's games revenue is its Domestic plus International Games; Sony's is its Game & Network Services
+segment; Nintendo's is its whole company; NetEase's is its games and related value-added services. Krafton's and CD
+Projekt's five-year margins are from their own reports (2021-2025).
 
 ## Problems and solutions
 
@@ -159,4 +174,9 @@ Every figure is in the Register (`explainer/industry/data/rows_p40.py`) or the F
 - *Epic Games, Inc. v. Apple Inc.*, No. 4:20-cv-05640-YGR (N.D. Cal.): the Rule 52 Order of 10 September 2021 and the order
   of 30 April 2025 granting Epic's motion to enforce the injunction (via CourtListener's RECAP archive).
 - FRED: the BLS's producer price index for game software publishers, the CPI for toys, and the
-  CPI for all items.
+  CPI for all items; the Federal Reserve's exchange rates.
+- Tencent Holdings, annual results for 2025 (HKEXnews, 18 March 2026); Nintendo, Consolidated Financial Highlights of 8
+  May 2026; NetEase, Form 20-F for 2025; KRAFTON, IR factsheet for the first quarter of 2026; CD PROJEKT, key financial
+  data; the European Central Bank's zloty reference rate.
+- Press Information Bureau, Government of India, *A New Era of Online Gaming Governance* (30 April 2026), on the Promotion
+  and Regulation of Online Gaming Act, 2025.

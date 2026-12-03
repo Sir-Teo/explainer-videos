@@ -33,12 +33,12 @@ class Intermission(VoiceoverScene):
         ch = line_chart({"computer investment, % of GDP": (sh, CHIP)}, x=(2010, 2027), y=(0, 2.0), xticks=[2010, 2014, 2018, 2022, 2026],
                         yticks=[0, 0.5, 1.0, 1.5, 2.0], xfmt=lambda v: f"{int(v)}", yfmt=lambda v: f"{v:.1f}%",
                         ylabel="business investment in computers as a share of GDP", width=8.6, height=4.3, center=(-1.2, -0.45))
-        src = source("BEA, via FRED; this series' calculation", size=12)
+        src = source("BEA, via FRED; this film's calculation", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
              f"<bookmark mark='a'/> As a share of the whole economy, investment in computers was about {sh[min(sh)]:.1f} per cent "
-             f"of GDP for most of the decade, and {sh[max(sh)]:.1f} per cent in the latest quarter. In this series' reading, a "
-             "visible part of America's growth now comes from building machines for AI.",
+             f"of GDP for most of the decade, and {sh[max(sh)]:.1f} per cent in the latest quarter. Machines for computing "
+             "have become a visible share of everything America spends, large enough to show in the national accounts.",
              base=[ch.frame, src], steps=[VGroup(L["computer investment, % of GDP"], Lb["computer investment, % of GDP"])])
 
     def jobs(self):
@@ -51,6 +51,6 @@ class Intermission(VoiceoverScene):
         src = source("BLS, all employees: computing infrastructure providers, data processing, web hosting (CES5051800001), via FRED", size=12)
         beat(self,
              f"<bookmark mark='a'/> The industry that runs the machines employed about {j[min(j)]:.0f} thousand Americans in "
-             f"2010 <bookmark mark='b'/> and about {j[max(j)]:.0f} thousand now: in this series' reading, a business that costs a "
-             "great deal to build and needs relatively few people to run.",
+             f"2010 <bookmark mark='b'/> and about {j[max(j)]:.0f} thousand now. It costs a great deal to build, and needs "
+             "relatively few people to run.",
              base=[hall, src], steps=list(c))

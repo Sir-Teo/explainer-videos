@@ -63,10 +63,10 @@ class Model(VoiceoverScene):
         t0, t1 = M["tx"][b], M["tx"][2025]
         k0, k1 = M["ticket"][b], M["ticket"][2025]
         beat(self,
-             f"<bookmark mark='a'/> Since fiscal {b}, the two drivers have told very different stories. Transactions: "
-             f"{t0:,.0f} million then, {t1:,.0f} million in 2025, up only {100 * (t1 / t0 - 1):.0f} per cent, with a jump in "
-             "the first pandemic year that has since been given back. <bookmark mark='b'/> The average ticket: from "
-             f"{k0:.2f} dollars to {k1:.2f}, up {100 * (k1 / k0 - 1):.0f} per cent. Nearly all the growth in what the stores "
+             f"<bookmark mark='a'/> Since fiscal {b}, the two drivers have told very different stories. Transactions are "
+             f"up only about {100 * (t1 / t0 - 1):.0f} per cent in nine years, after a jump in the first pandemic year that "
+             "has since been given back. <bookmark mark='b'/> The average ticket is up by half, from about sixty dollars "
+             "to about ninety. Nearly all the growth in what the stores "
              "sell has come from each visit costing more, through dearer products and higher prices, not from more "
              "visits. <bookmark mark='c'/> An analyst who knows that asks a sharper question: what happens to the ticket "
              "when prices stop rising?",
@@ -116,12 +116,11 @@ class Model(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> A model's job is not to be right; it is to show what you would have to believe. Three "
              "cases for fiscal 2026. In the bear case, two per cent fewer visits, a ticket up one per cent, and the "
-             f"acquired businesses growing {100 * C['bear']['other']:.0f} per cent: sales up {S['bear']['growth']:.1f} per "
-             f"cent. <bookmark mark='b'/> In the base case, sales up {S['base']['growth']:.1f}. <bookmark mark='c'/> In the "
-             f"bull case, {S['bull']['growth']:.1f}. <bookmark mark='d'/> The company's own guidance, "
-             f"{get('hd62.g26_lo'):.1f} to {get('hd62.g26_hi'):.1f} per cent in February and about "
-             f"{get('hd62.g26_nov'):.1f} by November, sits near the base case. The cases are this series' assumptions, "
-             "each with a range in the Register.",
+             f"acquired businesses growing more slowly: sales up only about {S['bear']['growth']:.0f} per cent. "
+             f"<bookmark mark='b'/> In the base case, about {S['base']['growth']:.0f}. <bookmark mark='c'/> In the bull case, "
+             f"about {S['bull']['growth']:.0f}. <bookmark mark='d'/> The company's own guidance sits near the base case. The "
+             "cases are our assumptions, not facts, and each has a range in the Register, the ledger of sources behind "
+             "every figure in these films.",
              base=[tag, t[0]], steps=[t[1], t[2], t[3], g])
 
     def sense(self):
@@ -146,8 +145,8 @@ class Model(VoiceoverScene):
                 ("since 2016 the ticket did the growing, not the visits", NEW),
                 ("a model shows what you must believe, case by case", LIVE),
                 ("spend the time where the sensitivity is", CASH)],
-               "So: <bookmark mark='a'/> a model breaks sales into the drivers you can check: here, visits and the ticket. "
+               "<bookmark mark='a'/> A model breaks sales into the drivers you can check: here, visits and the ticket. "
                "<bookmark mark='b'/> It shows that for years the ticket did the growing. <bookmark mark='c'/> Its cases "
                "say what you would have to believe for each outcome. <bookmark mark='d'/> And its sensitivities say where "
                "to spend the next week of work.",
-               tag="the Works; this series' reading")
+               tag="the Works; the film's reading")

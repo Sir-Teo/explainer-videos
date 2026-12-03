@@ -20,13 +20,14 @@ eleven years); America's newspapers sold $49.4bn of advertising in 2005 and $9.8
 $4.6bn for Knight Ridder in 2006 (and took on $1.9bn of its debt), wrote off $3.0bn the next year and went bankrupt in
 February 2020. From there it covers:
 
-- Run it: harvest, reinvest or sell. A business with $1bn of revenue, a 45% contribution margin and $250m of fixed costs,
+- Run it: harvest, reinvest or sell. You own Larkfield Press, one of the Works' model companies (a group of regional daily
+  papers with their presses and trucks), and choose before the film shows what each choice is worth. It has $1bn of revenue, a 45% contribution margin and $250m of fixed costs,
   whose revenue falls 8% a year, owing $0.5bn of pensions and clean-up when it closes. Run as usual it closes in year 8 and
   is worth $0.40bn; harvested (fixed costs cut 6% a year) it lasts until year 20, collects $1.59bn and is worth $0.94bn,
   about 5 years of this year's cash flow; a successor bet ($100m a year for four years, a 35% chance) is worth $0.98bn,
   between $1.66bn if it works and $0.61bn if not; a consolidator with fixed costs 25% lower values it at $1.39bn and pays
   $1.17bn if the two split the gain. At 3% a year the bet is worth less than harvesting; at 15%, more;
-- the shapes of decline: cigarette output down 68% since 1976 (slow erosion, about 2.8% a year lately); Kodak's sales
+- the shapes of decline: tobacco output down 68% since 1976 (slow erosion, about 2.8% a year lately); Kodak's sales
   from $14.3bn in 2005 to $6.0bn in 2011, and newspaper advertising down 48% from 2005 to 2010 (cliffs); department stores'
   sales from $446bn in 1999 to $135bn in 2024 in today's dollars while nonstore retailers' grew from $264bn to $1,314bn (a
   squeeze); coal's share of UK electricity from about 40% in 2012 to nothing after October 2024 (policy); and American
@@ -45,7 +46,8 @@ February 2020. From there it covers:
   bankruptcy; J.C. Penney's bankruptcy in May 2020; Macy's and Kohl's; Blockbuster from about 9,100 stores at the end of
   2004 to 6,520 in January 2010 and bankruptcy that September; adults with a landline at home, 26.7% in late 2022 and 20.7%
   in late 2024;
-- coal: production from 1,172 million short tons in 2008 to 528 million in 2025; the reasons in this series' reading;
+- coal: production from 1,172 million short tons in 2008 to 528 million in 2025; the reasons (cheap gas, wind and solar,
+  pollution rules), as Part 13 told them;
   coal-mining jobs from about 174 thousand in 1985 to 38 thousand in October 2026; Peabody's bankruptcy in April 2016;
   2026 running 1.8% below 2025 despite executive orders of April 2025 and February 2026 and a Defense Production Act
   determination;
@@ -57,8 +59,14 @@ February 2020. From there it covers:
   2015, and its clean-up obligations still about $0.75bn in 2025; Patriot Coal, spun off in 2007 and bankrupt in 2012 and
   2015; debts due at closure as an exit barrier; workers and towns;
 - Called it?: the EIA's 2006 outlook projected 1,530 million short tons of coal for 2025 (wrong: 528 million), its 2020
-  outlook 520 million (right); Blockbuster's going-concern warning of March 2010 (right, six months ahead). This series'
-  call: US coal production in 2027 will be below 2025's 528.4 million short tons, at 65%.
+  outlook 520 million (right); Blockbuster's going-concern warning of March 2010 (right, six months ahead). The film's
+  own call: US coal production in 2027 will be below 2025's 528.4 million short tons, at 65%.
+
+It closes on the sale of U. S. Steel to Nippon Steel in June 2025 and the American government's golden share, the puzzle
+Part 61 takes up: why the same industry looks so different from one country to the next.
+
+The coal chapter's account of 2025–26 and Called it? rest on the latest figures and orders: they are the part's dated
+chapters (`DATED` in `manifest.py`), re-rendered at each yearly refresh; the rest is durable.
 
 ## Build it
 
@@ -78,8 +86,8 @@ output, coal-mining jobs and retail sales (`fred_decline.csv`), and the companie
 
 | # | Chapter | What it does |
 |---|---|---|
-| 0 | Two shrinking industries | Altria's cigarettes; its profits and dividends; newspapers' revenue; McClatchy; the units; the questions; the title |
-| 1 | Run it: harvest, reinvest or sell | The business; four choices; as usual against harvested; harvesting; the successor bet; selling; the answer; faster decline; the odds; the lesson |
+| 0 | Two shrinking industries | Altria's cigarettes; its profits and dividends; newspapers' revenue; McClatchy; the yardstick (years of cash flow left); the questions; the title |
+| 1 | Run it: harvest, reinvest or sell | Larkfield Press; four choices, and a pause to pick; as usual against harvested; harvesting; the successor bet; selling; the answer; faster decline; the odds; the lesson |
 | 2 | The shapes of decline | Four declines against their peaks; erosion; cliffs; a squeeze; policy; a revival; the lesson |
 | 3 | Why incumbents see it and still fail | Print and digital advertising; the incumbent's arithmetic; Kodak in 2000; Christensen; the organization; survivors; the lesson |
 | 4 | Newspapers | Circulation; advertising in real terms; McClatchy; Gannett and Lee; The New York Times; the lesson |
@@ -88,9 +96,9 @@ output, coal-mining jobs and retail sales (`fred_decline.csv`), and the companie
 | 6 | Stores, rental shops and landlines | Sears and Kmart; four department stores; Blockbuster; landlines; the lesson |
 | 7 | Coal | Production and use; why; jobs; Peabody; 2026 so far; the lesson |
 | 8 | The endgame | Four strategies; three producers; how long each could last alone; the order; the other order; the evidence; who buys; the lesson |
-| 9 | What outlives the business | Peabody's obligations; clean-up over time; Patriot Coal; the exit barrier; Run it's liability; people and towns; the lesson |
-| 10 | Called it? | The EIA's outlooks; the miss; Blockbuster's warning; the verdict; this series' call; what to watch |
-| — | Shrinking, and sometimes rich | The answer; five numbers; Part 61 |
+| 9 | What outlives the business | Peabody's obligations; clean-up over time; Patriot Coal; the exit barrier; Larkfield Press's liability; people and towns; the lesson |
+| 10 | Called it? | The EIA's outlooks; the miss; Blockbuster's warning; the verdict; our call; what to watch |
+| — | Shrinking, and sometimes rich | The answer; five things to take away; U. S. Steel's golden share, the puzzle of Part 61 |
 
 ## What is computed, and from what
 

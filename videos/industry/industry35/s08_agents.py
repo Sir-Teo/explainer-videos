@@ -24,11 +24,13 @@ class Agents(VoiceoverScene):
         page = draw.web_page(4.6, cols=4, rows=2, sponsored=(0, 5), accent=AGENT).move_to([0, -1.2, 0])
         src = source("Booking Holdings, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Booking Holdings, the owner of Booking.com, Agoda, Priceline and KAYAK, booked "
-             f"{B['nights'] / 1e3:.2f} billion room nights in 2025. <bookmark mark='b'/> With flights and car hire, travellers "
-             f"booked {B['gb']:.0f} billion dollars of travel through it. <bookmark mark='c'/> It kept {B['rev']:.1f} billion "
-             f"as revenue, {100 * B['rev'] / B['gb']:.1f} per cent, <bookmark mark='d'/> and its operating income was "
-             f"{B['op']:.1f} billion: more than Marriott's and Hilton's put together.",
+             "Start with the biggest. An online travel agent is a website that sells other companies' rooms, flights "
+             "and cars, and takes a cut. <bookmark mark='a'/> Booking Holdings, the owner of Booking.com, Agoda, Priceline "
+             f"and KAYAK, booked about {B['nights'] / 1e3:.1f} billion room nights in 2025. <bookmark mark='b'/> With flights "
+             "and car hire, travellers booked an enormous sum of travel through it. <bookmark mark='c'/> It kept about one "
+             "dollar in seven as revenue, <bookmark mark='d'/> and its operating income was "
+             f"{B['op']:.1f} billion dollars: more than Marriott's and Hilton's put together, from a company that owns not "
+             "one room.",
              base=[page, src], steps=list(c))
 
     def models(self):
@@ -59,10 +61,10 @@ class Agents(VoiceoverScene):
              "Where does the commission go? Much of it goes to being found. <bookmark mark='a'/> Booking spent "
              f"{B['mkt']:.1f} billion dollars on marketing in 2025, nearly a third of its revenue, most of it on search "
              "engines, chiefly Google, and on the price-comparison sites. "
-             f"<bookmark mark='b'/> Expedia, which booked {E['gb']:.0f} billion dollars of travel, spent "
-             f"{E['mkt']:.1f} billion on selling and marketing, half of its revenue. <bookmark mark='c'/> Airbnb, which aims to "
-             f"attract guests through direct and unpaid channels, spent {100 * A['mkt'] / A['rev']:.0f} per cent. In this series' reading, an "
-             "online agent is a buyer of attention that resells it to hotels at a mark-up.",
+             "<bookmark mark='b'/> Expedia spent half of its revenue on selling and marketing. <bookmark mark='c'/> Airbnb, "
+             "which aims to attract guests through direct and unpaid channels, spent about a fifth. Put plainly, an "
+             "online agent buys the traveller's attention, often from a search engine, and resells it to hotels at a "
+             "mark-up. Its profit is the gap between the two prices.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def supply(self):
@@ -75,9 +77,10 @@ class Agents(VoiceoverScene):
         src = source("Booking Holdings, Form 10-K for 2025", size=12)
         beat(self,
              f"And what it sells. <bookmark mark='a'/> Of the {B['props']:.1f} million places offered on Booking.com at the "
-             f"end of 2025, about {B['hotels'] * 1e3:.0f} thousand were hotels, motels and resorts. <bookmark mark='b'/> The "
-             "other 3.9 million were homes, apartments and other places to stay. The agent's catalogue is mostly the long tail "
-             "that no hotel brand reaches: one flat, one guest house, one family hotel at a time.",
+             "end of 2025, only about one in nine was a hotel, motel or resort. <bookmark mark='b'/> The "
+             "rest were homes, apartments and other places to stay. The agent's catalogue is mostly the long tail "
+             "that no hotel brand reaches: one flat, one guest house, one family hotel at a time. Each is too small to pay "
+             "for its own advertising, and so each needs the agent more than a Marriott does.",
              base=[hd, src], steps=[VGroup(bar[0], labs[0]), VGroup(bar[1], labs[1])])
 
     def rules(self):
@@ -104,9 +107,9 @@ class Agents(VoiceoverScene):
         src = source("Airbnb, Form 10-K for 2025", size=12)
         beat(self,
              "And the platform that sells nights in other people's homes. <bookmark mark='a'/> Guests booked "
-             f"{A['gbv']:.0f} billion dollars of stays and experiences on Airbnb in 2025, <bookmark mark='b'/> {A['nights']} "
-             f"million nights and seats. <bookmark mark='c'/> Airbnb kept {100 * A['rev'] / A['gbv']:.1f} per cent, "
-             f"{A['rev']:.1f} billion dollars, and made {A['ni']:.1f} billion of profit, <bookmark mark='d'/> with more than "
+             f"{A['gbv']:.0f} billion dollars of stays and experiences on Airbnb in 2025, <bookmark mark='b'/> hundreds of "
+             "millions of nights. <bookmark mark='c'/> Airbnb kept a little over an eighth as revenue, and turned "
+             f"{A['ni']:.1f} billion dollars of it into profit, <bookmark mark='d'/> with more than "
              f"{A['hosts']} million hosts. It owns no homes at all: an even lighter version of the hotel brand. "
              "<bookmark mark='e'/> Its risk is the city council: New York's rules of 2023, Airbnb says, amount to a de facto ban.",
              base=[houses, src], steps=list(c) + [note])

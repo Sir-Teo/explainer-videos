@@ -36,11 +36,11 @@ class Outro(VoiceoverScene):
                          (f"{C['para25'] / 1000:.0f}k", "paralegals in 2025, a '94%' job", TRAINEE)], y=-1.3, size=30, span=9.6)
         src = source("Clifford Chance LLP accounts; PCAOB Form AP; BLS via FRED; BLS OEWS; Frey and Osborne (2013)", size=12)
         beat(self,
-             f"Five numbers to keep. <bookmark mark='a'/> {H['per_member']:.2f} million pounds a year for the average member of "
-             f"a top law firm, <bookmark mark='b'/> with about {F['leverage']:.0f} lawyers below each partner. "
-             f"<bookmark mark='c'/> {A['big_share']:.0f} per cent of America's billion-dollar companies audited by four networks. "
-             f"<bookmark mark='d'/> Lawyers' prices up {R['levers']['legal96']:.1f} times since 1996. <bookmark mark='e'/> And "
-             f"{C['para25'] / 1000:.0f} thousand paralegals, in a job once given a ninety-four per cent chance of being automated.",
+             "What to carry away. <bookmark mark='a'/> The average member of a top London law firm earns well over a million "
+             f"pounds a year before tax, <bookmark mark='b'/> with about {F['leverage']:.0f} lawyers below each partner. "
+             "<bookmark mark='c'/> Four networks audit more than nine in ten of America's billion-dollar companies. "
+             "<bookmark mark='d'/> Lawyers' prices have more than tripled since 1996. <bookmark mark='e'/> And paralegals, "
+             "once given a ninety-four per cent chance of being automated, have grown in every survey since.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
@@ -48,8 +48,9 @@ class Outro(VoiceoverScene):
         b = draw.scales(2.2).move_to([0, 0.4, 0])
         c = draw.billing_clock(2.0, fraction=0.1).move_to([4.2, 0.3, 0])
         nxt = tx("Next: Part 54, Outsourcing and Staffing", 26, STOCK, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A briefcase, the scales and the clock: judgement sold by the hour. Next time, the firms that sell "
-                            "other people's hours across borders and by the week: outsourcing and staffing."):
+        with self.voiceover("Now picture a bank in New York changing how its customers log in. The code may well be written, tested and run "
+                            "by engineers in Bengaluru, half a world away, working while New York sleeps. How did selling people's hours "
+                            "across a border become one of the great exports of our time? Next time: outsourcing and staffing."):
             self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

@@ -9,11 +9,16 @@ Items:
     dollar      where a dollar of Delta's costs goes
     fuel        jet fuel since 1990; Delta's fuel in 2025 and 2026; fuel efficiency
     loyalty     the card money against the airline's profit
+    hubs        a network's arithmetic; the DOT's fare premiums at airports and the largest airline's share in each city
+    crews       pay, unions and the law that governs them
+    selling     the booking systems' fees and the airline's selling costs
+    slots       the FAA's slot rules and Reagan National's slots
+    four        mergers, the four largest American airlines, and the state and family groups abroad
     traffic     the intermission's series: seat-miles, load factors, passengers, airline jobs
     cheap       the low-cost and ultra-low-cost carriers' margins; Spirit's two bankruptcies
     lessors     aircraft lessors against the airlines
-    landscape   the companies by revenue and margin
-    called      Delta's 2026 guidance, January against October; this series' call
+    landscape   the companies by revenue and margin; the world's groups converted to dollars
+    called      Delta's 2026 guidance, January against October; the film's call
 """
 
 from __future__ import annotations
@@ -36,7 +41,14 @@ NAMES = {"DAL": ("Delta", "network"), "UAL": ("United", "network"), "AAL": ("Ame
          "JBLU": ("JetBlue", "lowcost"), "ULCC": ("Frontier", "ulcc"), "SAVE": ("Spirit", "ulcc"), "ALGT": ("Allegiant", "ulcc"),
          "SKYW": ("SkyWest", "regional"), "CPA": ("Copa", "foreign"), "LTM": ("LATAM", "foreign"), "RYAAY": ("Ryanair", "foreign"),
          "AER": ("AerCap", "lessor"), "AL": ("Air Lease", "lessor"), "SABR": ("Sabre", "systems")}
-US = ("DAL", "UAL", "AAL", "LUV", "JBLU", "ALK", "ULCC", "ALGT", "HA")   # Spirit's filed net income is mis-scaled in XBRL; left out
+US = ("DAL", "UAL", "AAL", "LUV", "JBLU", "ALK", "ULCC", "ALGT", "HA")
+# DOT city markets (Table 6) and the airline that hubs there: (name, DOT city, carrier code, airline)
+HUB_CITIES = [("Atlanta", "Atlanta, GA (Metropolitan Area)", "DL", "Delta"), ("Detroit", "Detroit, MI", "DL", "Delta"),
+              ("Charlotte", "Charlotte, NC", "AA", "American"), ("Minneapolis", "Minneapolis/St. Paul, MN", "DL", "Delta"),
+              ("Salt Lake City", "Salt Lake City, UT", "DL", "Delta"), ("Philadelphia", "Philadelphia, PA", "AA", "American"),
+              ("Dallas", "Dallas/Fort Worth, TX", "AA", "American"), ("Houston", "Houston, TX", "UA", "United"),
+              ("Las Vegas", "Las Vegas, NV", "WN", "Southwest"), ("Chicago", "Chicago, IL", "UA", "United"),
+              ("Denver", "Denver, CO", "UA", "United"), ("Orlando", "Orlando, FL", "WN", "Southwest")]   # Spirit's filed net income is mis-scaled in XBRL; left out
 COSTS = [("salaries", "people"), ("fuel", "fuel"), ("ancillary", "ancillary businesses and refinery"),
          ("contracted", "contracted services"), ("landing", "landing fees and rents"), ("regional", "regional carriers"),
          ("selling", "selling and commissions"), ("depreciation", "depreciation"), ("maintenance", "maintenance"),
@@ -173,6 +185,74 @@ def results() -> dict:
     usr = [(NAMES[t][0], sec[t][2025]["revenue"]) for t in ("DAL", "UAL", "AAL", "LUV", "ALK", "JBLU", "ULCC", "ALGT")]
     R["landscape"] = dict(companies=comp, us_rev=usr, top4=sum(v for _, v in usr[:4]) / sum(v for _, v in usr))
 
+    # hubs: a network's arithmetic, then the DOT's fares (Table 7) and shares (Table 6)
+    n = 12
+    prem: dict = collections.defaultdict(lambda: [0.0, 0.0, 0.0, ""])
+    for r in read("dot_hubs"):
+        if int(r["year"]) == 2025:
+            a = prem[r["airport"]]
+            a[0] += r["passengers"]
+            a[1] += r["passengers"] * r["premium"]
+            a[2] += r["passengers"] * r["lcc_share"]
+            a[3] = r["city"]
+    premium = {k: 100 * v[1] / v[0] for k, v in prem.items()}
+    routes: dict = {}
+    for r in read("dot_routes"):
+        if int(r["year"]) == 2025:
+            routes[(r["city"], r["carrier"])] = r
+    lead = {}
+    for name, city, code, airline_ in HUB_CITIES:
+        t = routes[(city, "ALL")]["pax_day"]
+        c = routes.get((city, code))
+        lead[name] = dict(airline=airline_, share=100 * c["pax_day"] / t, avg=100 * c["pax_day_x_share"] / c["pax_day"])
+    R["hubs"] = dict(n=n, pairs=n * (n - 1) // 2, spokes=n - 1, premium=premium, lead=lead,
+                     lcc={k: 100 * v[2] / v[0] for k, v in prem.items()},
+                     clt=(get("doj13.clt.nonstop"), get("doj13.clt.dl"), get("doj13.clt.ua")))
+
+    # crews
+    people = dict(R["dollar"]["items"])["people"] / R["dollar"]["total"]
+    R["crews"] = dict(dal_people=people, aal_people=get("aal28.labour") / 100, dal_union=get("dl28.union"),
+                      aal_union=get("aal28.union"), alpa=get("dl28.alpa"), pwa=get("dl28.pwa23"), lump=get("dl28.pwa23.lump"),
+                      pilot=(get("oes25.pilot.p10"), get("oes25.pilot.med"), get("oes25.pilot.p90")),
+                      pilots=get("oes25.pilot.emp"), fa=get("oes25.fa.med"), mech=get("oes25.mech.med"), all=get("oes25.all.med"))
+
+    # selling the seat
+    eur = get("air.fx.eur.2025")
+    R["selling"] = dict(sabre_air=get("sabre28.air"), sabre_all=get("sabre28.all"), sabre_rev=get("sabre28.rev"),
+                        sabre_per=get("sabre28.rev") / get("sabre28.all"), amadeus_air=get("amadeus28.air"),
+                        amadeus_rev=get("amadeus28.rev"), amadeus_per=get("amadeus28.rev") * eur / get("amadeus28.air"),
+                        dal_selling=get("dl28.cost.selling") / 1e3, dal_rev=sec["DAL"][2025]["revenue"],
+                        dal_ni=sec["DAL"][2025]["profit"])
+
+    # airports and slots
+    R["slots"] = dict(value=get("doj13.slotvalue"), airports=get("doj13.slotairports"), use=get("faa.slot.use"),
+                      us=get("doj13.dca.us"), both=get("doj13.dca.both"), routes=get("doj13.dca.routes"),
+                      hour=get("faa.dca.hour"))
+
+    # four airlines, and the groups abroad
+    cn = get("airchina28.pax") + get("csa28.pax") + get("ces28.pax")
+    R["four"] = dict(nine=get("doj13.nine"), four=get("doj13.four"), share13=get("doj13.share"), top4=R["landscape"]["top4"],
+                     cn_share=cn / get("cn28.pax"), cn_pax=cn, cn_all=get("cn28.pax"),
+                     airchina=[get(f"airchina28.ni.{y}") for y in (2021, 2022, 2023, 2024)] + [get("airchina28.ni")],
+                     indigo=get("dgca28.indigo"), airindia=get("dgca28.airindia"), asiana=get("kal.asiana"),
+                     ek_margin=get("ek28.ni") / get("ek28.rev"), ek_pax=get("ek28.pax"))
+
+    # the world's groups in dollars: (name, region, revenue $bn, net income per dollar, fiscal year)
+    cny, jpy, krw, aed = get("air.fx.cny.2025"), get("air.fx.jpy.fy26"), get("air.fx.krw.2025"), 3.67
+    W = [(NAMES[t][0], "America", sec[t][2025]["revenue"], sec[t][2025]["profit"] / sec[t][2025]["revenue"], "2025")
+         for t in ("DAL", "UAL", "AAL", "LUV")]
+    for k, nm, rate in (("lh28", "Lufthansa", eur), ("iag28", "IAG", eur), ("afkl28", "Air France-KLM", eur)):
+        W.append((nm, "Europe", get(f"{k}.rev") * rate / 1e3, get(f"{k}.ni") / get(f"{k}.rev"), "2025"))
+    ry = sec["RYAAY"][max(sec["RYAAY"])]
+    W.append(("Ryanair", "Europe", ry["revenue"] * get("air.fx.eur.fy25"), ry["profit"] / ry["revenue"], "year to March 2025"))
+    for k, nm in (("csa28", "China Southern"), ("airchina28", "Air China"), ("ces28", "China Eastern")):
+        W.append((nm, "China", get(f"{k}.rev") / cny / 1e3, get(f"{k}.ni") / get(f"{k}.rev"), "2025"))
+    W.append(("Korean Air", "Korea", get("kal28.rev") / krw / 1e3, get("kal28.ni") / get("kal28.rev"), "2025"))
+    W.append(("Japan Airlines", "Japan", get("jal28.rev") / jpy / 1e3, get("jal28.ni") / get("jal28.rev"), "year to March 2026"))
+    W.append(("Emirates", "Gulf", get("ek28.rev") / aed / 1e3, get("ek28.ni") / get("ek28.rev"), "year to March 2026"))
+    R["landscape"]["world"] = sorted(W, key=lambda w: -w[2])
+    R["landscape"]["fx"] = dict(eur=eur, eur_fy=get("air.fx.eur.fy25"), cny=cny, jpy=jpy, krw=krw, aed=aed)
+
     j26 = [v for m, v in jet.items() if m.startswith("2026")]
     R["called"] = dict(jan=(get("dl28.g.jan.lo"), get("dl28.g.jan.hi")), oct=(get("dl28.g.oct.lo"), get("dl28.g.oct.hi")),
                        pretax=get("dl28.pretax26"), hit=get("dl28.fuelhit"), line=3.00, prob=0.4,
@@ -202,6 +282,15 @@ def main():
     print("lessors", {k: round(v, 3) for k, v in R["lessors"].items()})
     print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"], c["cur"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
     print("called", R["called"])
+    Hb = R["hubs"]
+    print("hubs", Hb["pairs"], Hb["spokes"], {k: round(v, 1) for k, v in Hb["premium"].items() if k in
+          ("SLC", "ATL", "CLT", "DFW", "IAD", "LGA", "DTW", "ORD", "MSP", "DEN", "MDW", "LAS", "MCO", "FLL", "DAL", "BWI")})
+    print("lead", {k: (v["airline"], round(v["share"], 1), round(v["avg"], 1)) for k, v in Hb["lead"].items()})
+    print("crews", R["crews"])
+    print("selling", {k: round(v, 3) for k, v in R["selling"].items()})
+    print("slots", R["slots"])
+    print("four", R["four"])
+    print("world", [(n, g, round(v, 1), round(100 * m, 1), fy) for n, g, v, m, fy in R["landscape"]["world"]])
 
 
 if __name__ == "__main__":

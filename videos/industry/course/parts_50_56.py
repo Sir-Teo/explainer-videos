@@ -146,7 +146,9 @@ PARTS = [
               "members, and Maister's identity, margin x revenue per fee earner x fee earners per member, reproduces its £1.68m. "
               "Lawyers' producer prices have multiplied 3.4 times since 1996 against 2.1 for consumer prices; Accenture's "
               "utilization was 93%. The Big Four took in about $231bn and audit half of America's 7,518 listed operating "
-              "companies but 97% of their revenue; Booz Allen's revenue fell 6% with government procurement. Called it? scores "
+              "companies but 97% of their revenue; Booz Allen's revenue fell 6% with government procurement. Beyond America, "
+              "the landscape adds Capgemini, Nomura Research Institute, China's audit ranking for 2023 and the CNY 441m penalty "
+              "and six-month suspension of PwC Zhong Tian in 2024. Called it? scores "
               "Frey and Osborne's 2013 probabilities: paralegals (94%) grew 45% by 2025 and accountants (94%) 24%, while "
               "bookkeeping clerks fell 13%; the series gives 60% that paralegal employment in May 2027 exceeds May 2025's 392,880.",
         handoff="Act IX continues with Part 54, outsourcing and staffing: the firms that sell other people's hours across borders "

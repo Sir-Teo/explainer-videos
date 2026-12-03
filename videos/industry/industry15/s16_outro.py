@@ -52,8 +52,8 @@ class Outro(VoiceoverScene):
         qs = [("What is sold?", "a die cut from a wafer: logic, memory, analog; designed by one company, made by another"),
               ("How is it made?", "hundreds of steps of printing, etching and filling, in fabs that cost tens of billions"),
               ("Where does the dollar go?", "to the designer with the best chip, the foundry that can make it, and the toolmakers"),
-              ("Why does it stay there?", "scale: the frontier needs the volume of the whole world, and few can buy in"),
-              ("What moves it?", "the memory cycle, the next node, AI's appetite, and the rules on who may buy")]
+              ("Why does it stay there?", "scale, and clusters: the world's volume, and engineers and suppliers gathered in a few places"),
+              ("What moves it?", "the memory cycle, the next node, AI's appetite, the rules on who may buy, and subsidies")]
         rows = VGroup()
         for i, (q, a) in enumerate(qs):
             rows.add(VGroup(tx(q, 20, PRICE, bold=True), tx(a, 16, WHITE)).arrange(DOWN, aligned_edge=LEFT, buff=0.06).move_to([-5.6, 2.3 - 1.05 * i, 0], aligned_edge=LEFT))
@@ -62,8 +62,10 @@ class Outro(VoiceoverScene):
             "often designed by one company and made by another. <bookmark mark='b'/> It is made in hundreds of steps, in "
             "factories that cost tens of billions. <bookmark mark='c'/> The dollar goes to the designer with the best chip, "
             "to the foundry that can make it, and to the makers of the tools. <bookmark mark='d'/> It stays there because "
-            "the frontier needs the volume of the whole world, and few can afford to buy in. <bookmark mark='e'/> And "
-            "what moves it is the memory cycle, the next node, the appetite of AI, and the rules on who may buy. Next "
+            "the frontier needs the volume of the whole world, few can afford to buy in, and the engineers and suppliers a "
+            "fab needs are gathered where the fabs already are. <bookmark mark='e'/> And what moves it is the memory "
+            "cycle, the next node, the appetite of AI, and governments: the rules on who may buy, and the money to build "
+            "at home. Next "
             "time: electronics, the industry that puts these chips into the things we buy, and why the company that "
             "builds the device keeps the least of it."
         ) as vo:

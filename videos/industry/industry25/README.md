@@ -4,7 +4,9 @@ Part 25 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the second of Act IV, *Building*. It asks: where does the price of a house come from:
 the house, the land or the loan? It answers with D.R. Horton's Forms 8-K of 28 October 2025 and 29 October 2026 and its
 Form 10-K for fiscal 2026; the Forms 10-K of Lennar (fiscal 2025), NVR, Fannie Mae and Compass (2025); Invitation Homes'
-annual report; the SEC company facts of twenty-five builders, factory builders, suppliers, lenders, brokers and a landlord;
+annual report; the SEC company facts of twenty-five builders, factory builders, suppliers, lenders, brokers and a landlord,
+and of KE Holdings (Form 20-F); the 2025 results of China Vanke and China Overseas Land (HKEX), Sekisui House's results to
+January 2026, Barratt Redrow's to June 2026 and Lodha's Integrated Report 2025-26;
 the Census Bureau's starts, sales, months' supply, prices and homeownership, Freddie Mac's mortgage rates, S&P
 CoreLogic Case-Shiller's national index, the BLS's materials prices and rents, the Federal Reserve's mortgage debt and
 delinquencies (all via FRED); and the Works' builder. The answer: what a buyer can pay is what a buyer can borrow, so the
@@ -46,7 +48,12 @@ and $391.3k in October 2026, at 7.33%; with 10% down the monthly payment went fr
   (2022) to $4.4bn (2025) with a loss in every year; UWM's margin from 3.3% (2021) to a loss in 2023;
 - after the sale: Home Depot's $165bn and Lowe's $86bn of revenue, at margins of 8.6% and 7.7%, against D.R. Horton's
   $33bn; Builders FirstSource's lumber boom and bust; factory-built homes at Cavco and Champion;
-- the landscape, November 2026: twenty companies by revenue and median five-year margin; and the map of the business;
+- the landscape, November 2026: twenty-six companies by revenue and margin in all five regions: twenty American SEC filers
+  (median five-year margin), KE Holdings (20-F, five-year median 3.2%) and, for their latest year at FRED's 2025 H.10
+  averages, China Vanke ($32.5bn of revenue, a loss of 37.9%, debts due within a year of RMB160.6bn against RMB61.5bn of
+  cash and a going-concern warning), China Overseas Land ($23.4bn, 7.5%), Sekisui House ($28.1bn, 5.5%, 31% of sales
+  abroad, including American homebuilding), Barratt Redrow ($8.0bn, 4.0%, 17,667 homes) and Lodha ($1.9bn, 20.6%); and
+  the map of the business;
 - *Called it?*: D.R. Horton's October 2025 guidance (86,000-88,000 homes, $33.5-35.0bn) against its fiscal 2026 (84,202,
   $33.0bn); Fannie Mae's February 2026 forecast of $2.41tn of originations; and this series' call that D.R. Horton will
   close fewer than 81,500 homes in fiscal 2027 (60%);
@@ -78,7 +85,7 @@ accounts (`sec_homes.csv`) and FRED's housing, mortgage and price series (`fred_
 | — | Intermission | Rents; owners; vacancy; a landlord of houses |
 | 6 | Between the buyer and the house | The commission rules; the portals; the lender; the iBuyer |
 | 7 | After the sale | The stores; the distributor; Home Depot's cycle; factory-built homes |
-| 8 | The landscape, November 2026 | Revenue against margin; the map |
+| 8 | The landscape, November 2026 | Revenue against margin, America to China, Japan, Britain and India; the map |
 | 9 | Called it? | D.R. Horton's guidance; Fannie Mae's forecast; this series' call |
 | — | The house, the land and the loan | The five answers; Part 26, property |
 
@@ -94,7 +101,9 @@ level payments on a thirty-year fixed loan of 90% of the price at the monthly or
 thirty-year rate; the payment's share of income is twelve payments on the year's median new house over the Census
 Bureau's median household income. Real house prices are the Case-Shiller national index over the CPI-U, both annual
 averages. Annual values are averages of monthly or quarterly observations (weekly rates are averaged within each month
-first). Margins are profit attributable to the parent over revenue, the median of the last five fiscal years. Lots in
+first). Margins are profit attributable to the parent over revenue, the median of the last five fiscal years (SEC
+filers); for China Vanke, China Overseas Land, Sekisui House, Barratt Redrow and Lodha, the latest year only, converted at
+FRED's 2025 H.10 averages (7.1875 yuan, 149.57 yen, 87.15 rupees to the dollar; $1.3192 to the pound). Lots in
 years are lots over the homes closed in fiscal 2026.
 
 ## Problems and solutions
@@ -176,7 +185,11 @@ Every figure is in the Register (`explainer/industry/data/rows_p25.py`) or the F
   of Lennar (fiscal 2025), NVR, Fannie Mae and Compass (2025); Invitation Homes' Form 10-K for 2025; the company facts of
   D.R. Horton, Lennar, PulteGroup, NVR, Toll Brothers, KB Home, Meritage, Century Communities, M/I Homes, Dream Finders,
   LGI Homes, Cavco, Champion Homes, Builders FirstSource, Home Depot, Lowe's, Rocket, UWM, Fannie Mae, Freddie Mac,
-  Zillow, Compass, Opendoor, Invitation Homes and American Homes 4 Rent.
+  Zillow, Compass, Opendoor, Invitation Homes and American Homes 4 Rent; KE Holdings' Form 20-F for 2025 and its company
+  facts; UWM's Form 10-K for 2025.
+- Company reports: China Vanke's and China Overseas Land & Investment's 2025 annual results announcements (HKEXnews, 31
+  March 2026); Sekisui House's consolidated financial results for the year to 31 January 2026; Barratt Redrow's results
+  for the 52 weeks to 28 June 2026; Lodha Developers' Integrated Report 2025-26; FRED's H.10 annual averages for 2025.
 - FRED: S&P CoreLogic Case-Shiller's national home price index; the Census Bureau's starts, permits, new houses sold, months'
   supply, median sales prices, homeownership and rental vacancy rates and median household income; Freddie Mac's
   thirty-year mortgage rate; the BLS's rent of primary residence, producer prices for inputs to residential construction

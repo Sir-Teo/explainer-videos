@@ -42,12 +42,12 @@ class Earnings(VoiceoverScene):
         tag = estimate_tag("the Works: the target's ledger", size=12)
         beat(self,
              "<bookmark mark='a'/> A quality-of-earnings review, usually done by outside accountants, walks from the "
-             f"seller's profit to the cash. Start with the deck's adjusted EBITDA: {Q['adjusted']:.1f} million dollars. "
-             f"<bookmark mark='b'/> Take out the costs it calls one-off, {Q['one_offs']:.1f} million, <bookmark mark='c'/> "
-             f"and you have the EBITDA in the audited accounts, {Q['reported']:.1f} million. <bookmark mark='d'/> Take "
-             f"out the {Q['capitalized']:.1f} million of development that was capitalized, spent in cash but recorded as "
-             f"an asset, <bookmark mark='e'/> and the business made {Q['cash']:.1f} million of cash EBITDA. That is the "
-             "number debt is paid from.",
+             f"seller's profit to the cash. Start with the deck's adjusted EBITDA: about {Q['adjusted']:.0f} million "
+             "dollars. <bookmark mark='b'/> Take out the costs it calls one-off, nearly three million, <bookmark mark='c'/> "
+             f"and you have the EBITDA in the audited accounts, about {Q['reported']:.0f} million. <bookmark mark='d'/> "
+             "Take out about ten million of development that was capitalized, spent in cash but recorded as an asset, "
+             f"<bookmark mark='e'/> and the business made about {Q['cash']:.0f} million of cash EBITDA. That is the number "
+             "debt is paid from, and it is about a third smaller than the one on the deck.",
              base=[hd, tag], steps=list(g))
 
     def oneoffs(self):
@@ -88,11 +88,11 @@ class Earnings(VoiceoverScene):
         note = tx(f"operating cash: about {sum(conv) / len(conv):.0f}% of adjusted EBITDA each year", 17, CASH).move_to([0, 2.4, 0])
         tag = estimate_tag("the Works: receivables and operating cash", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Last, the working capital. Customers owed the company {t.receivable_days[0]} days of "
-             f"revenue at the end of 2021 and {t.receivable_days[-1]} days at the end of 2025: revenue is being booked "
-             "faster than it is collected, as happens when deals are signed on long payment terms to make a quarter. "
-             f"<bookmark mark='b'/> Put it all together and operating cash has been only about "
-             f"{sum(conv) / len(conv):.0f} per cent of adjusted EBITDA, every year.",
+             "<bookmark mark='a'/> Last, the working capital, the cash tied up in running the business. At the end of 2021 "
+             "customers owed the company about a month and a half of revenue; at the end of 2025, about two and a half "
+             "months. Revenue is being booked faster than it is collected, as happens when deals are signed on long "
+             "payment terms to make a quarter. <bookmark mark='b'/> Put it all together and operating cash has been only "
+             "about half of adjusted EBITDA, every year.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["days of revenue owed by customers"]), note])
 
     def lesson_(self):
@@ -102,7 +102,7 @@ class Earnings(VoiceoverScene):
                 ("'one-offs' that come every year are costs", FOUND),
                 ("capitalized development is cash spent, whatever EBITDA says", CASH),
                 (f"here {m(Q['adjusted'])} of 'EBITDA' is {m(Q['cash'])} of cash EBITDA", NEW)],
-               "So: <bookmark mark='a'/> walk from the deck's profit to the cash. <bookmark mark='b'/> One-offs that come "
+               "The review in four lines. <bookmark mark='a'/> Walk from the deck's profit to the cash. <bookmark mark='b'/> One-offs that come "
                "every year are costs. <bookmark mark='c'/> Capitalized development is cash spent, whatever EBITDA says. "
                f"<bookmark mark='d'/> And here {Q['adjusted']:.1f} million dollars of adjusted EBITDA is "
                f"{Q['cash']:.1f} million of cash EBITDA, the number the debt has to be paid from.")

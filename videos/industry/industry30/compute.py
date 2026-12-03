@@ -111,7 +111,8 @@ def results() -> dict:
 
     # spectrum
     R["spectrum"] = dict(vz=get("vz30.cband"), att=get("att30.cband"), att_echo=get("att30.echostar"), spacex=get("ech30.spacex"),
-                         sats_op=sec["SATS"][2025]["operating_income"], sats_rev=rev("SATS", 2025))
+                         sats_op=sec["SATS"][2025]["operating_income"], sats_rev=rev("SATS", 2025),
+                         sats_impair=get("ech30.impair"))
 
     # towers
     Tw = telco.Tower(build=get("wk30.tower"), opex=1e6 * get("amt30.us.opex") / get("amt30.us.sites"), rent=get("wk30.rent"))
@@ -148,19 +149,31 @@ def results() -> dict:
     # what runs over: the equipment makers
     R["over"] = dict(rev25={NAMES[t][0]: rev(t, 2025) for t in ("GOOGL", "META", "VZ", "T", "TMUS", "NFLX")}, equip={t: {y: rev(t, y) for y in range(2015, 2026) if rev(t, y)} for t in ("ERIC", "NOK")})
 
-    # landscape
+    # landscape: revenue in US dollars at the Fed's 2025 average rates; filers' margins are five-year medians, the
+    # reports from outside the SEC's system (rings) a single year
+    usd_per = {"USD": 1.0, "EUR": get("fx.eur25"), "CAD": 1 / get("fx.cad25"), "KRW": 1 / get("fx.krw25"),
+               "MXN": 1 / get("fx.mxn25"), "SEK": 1 / get("fx.sek25")}
+    region = {"VOD": "Europe", "TEF": "Europe", "NOK": "Europe", "ERIC": "Europe", "SKM": "Korea", "KT": "Korea",
+              "AMX": "Latin America", "TIGO": "Latin America"}
     comp = []
     for tk, (nm, grp) in NAMES.items():
-        if tk in ("GOOGL", "META", "NFLX", "KT", "SKM", "AMX", "CHT", "ERIC", "LBTYA") or not sec[tk]:
+        if tk in ("GOOGL", "META", "NFLX", "CHT", "LBTYA") or not sec[tk]:
             continue
         ys = sorted(sec[tk])
         y = ys[-1]
         if y < 2024:
             continue
+        cur = sec[tk][y].get("currency") or "USD"
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in ys if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"], margin=float(np.median(mm)), fy=y, tk=tk,
-                         cur=sec[tk][y].get("currency", "USD")))
-    R["landscape"] = dict(companies=comp, vod={y: rev("VOD", y) for y in (2016, 2019, 2022, 2025)})
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"] * usd_per[cur], margin=float(np.median(mm)), fy=y, tk=tk,
+                         cur=cur, report=False, region=region.get(tk, "North America")))
+    for key, nm, region_, rate in (("cmcc30", "China Mobile", "China", 1 / get("fx.cny25")),
+                                   ("kddi30", "KDDI", "Japan", 1 / get("fx.jpy25")),
+                                   ("airtel30", "Bharti Airtel", "India", 1 / get("fx.inr25"))):
+        comp.append(dict(name=nm, group="foreign", rev=get(f"{key}.rev") * rate, margin=get(f"{key}.net") / get(f"{key}.rev"),
+                         fy=2025, tk=key, cur="USD", report=True, region=region_))
+    R["landscape"] = dict(companies=comp, vod={y: rev("VOD", y) for y in (2016, 2019, 2022, 2025)},
+                          cmcc_mobile=get("cmcc30.mobile"), dt=get("tm30.dt"))
 
     R["called"] = dict(promise=get("dish30.promise"), cm=get("cm30.broadband"), prob=0.8, cm24=411, cm25=711)
     return R
@@ -186,7 +199,8 @@ def main():
     print("jobs peak", R["traffic"]["jobs_peak"], R["traffic"]["jobs"][R["traffic"]["jobs_peak"]], R["traffic"]["jobs"][max(R["traffic"]["jobs"])])
     print("three", {k: {y: round(v, 1) for y, v in d.items()} for k, d in R["three"]["margins"].items()})
     print("tmus rev", {y: round(v, 1) for y, v in R["three"]["tm_rev"].items()})
-    print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"], c["cur"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
+    print("landscape ($bn)", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"], c["cur"], c["region"])
+                                     for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 
 if __name__ == "__main__":

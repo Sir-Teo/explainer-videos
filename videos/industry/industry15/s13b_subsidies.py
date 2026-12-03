@@ -48,14 +48,12 @@ class Subsidies(VoiceoverScene):
         src = source("CHIPS Act of 2022 (Public Law 117-167, secs. 102 and 107); Public Law 119-21, sec. 70308; TSMC, Form 20-F "
                      "2025; Amkor Technology, Form 10-K 2025", size=12)
         beat(self,
-             "Chapter fourteen showed governments writing cheques to single companies. Behind the cheques are national "
-             "programmes, and every big chipmaking region now has one. <bookmark mark='a'/> America's CHIPS Act of 2022 "
-             f"gave a new fund {words(U['fund'])} billion dollars over five years, <bookmark mark='b'/> "
-             f"{words(U['mfg'])} billion of it for grants to build plants. <bookmark mark='c'/> That money is behind "
-             "TSMC's award in Arizona, and Amkor's. <bookmark mark='d'/> The act also created a tax credit worth a quarter "
-             "of what a company spends on chip plants and their machines, and a 2025 law raised it to "
-             f"{words(U['credit'][1])} per cent from 2026. The grants are fixed sums; the credit grows with every dollar "
-             "spent, so for the biggest builders it may well matter more.",
+             "Behind the cheques of chapter fourteen are national programmes. <bookmark mark='a'/> America's CHIPS Act of 2022 gave a new fund "
+             f"{words(U['fund'])} billion dollars over five years, <bookmark mark='b'/> {words(U['mfg'])} billion of it "
+             "for grants to build plants. <bookmark mark='c'/> That money is behind TSMC's award in Arizona, and Amkor's. "
+             "<bookmark mark='d'/> The act also created a tax credit worth a quarter of what a company spends on chip "
+             f"plants and machines, since raised by law to {words(U['credit'][1])} per cent. The grants are "
+             "fixed sums; the credit grows with the spending.",
              base=[hd, src, cap], steps=[whole, mfg, awards, VGroup(credit, cl)])
 
     def europe(self):
@@ -80,11 +78,10 @@ class Subsidies(VoiceoverScene):
              "<bookmark mark='a'/> Europe set itself a target: to double its share of the world's chip market, to "
              f"{words(E['target'])} per cent by 2030. <bookmark mark='b'/> Its Chips Act promised at least "
              f"{words(E['policy'])} billion euros of what it called policy-driven investment, to be matched by as much again "
-             "from companies. But the European Commission itself supplies only about a tenth of the public money; the rest "
-             "is national budgets, such as Germany's aid for TSMC's fab in Dresden. <bookmark mark='c'/> In 2025 the "
-             "European Court of Auditors, which checks how the Union spends its money, reported a forecast that the share "
-             f"would reach only about {words(E['forecast'])} per cent. <bookmark mark='d'/> The strategy, it concluded, is "
-             "very unlikely to be enough.",
+             "from companies; the Commission's own part is only about a tenth of the public money. <bookmark mark='c'/> The "
+             "European Court of Auditors, which checks the Union's spending, has since reported a forecast of only about "
+             f"{words(E['forecast'])} per cent. <bookmark mark='d'/> The strategy, it concluded, is very unlikely to be "
+             "enough.",
              base=[hd, src, bl], steps=[bars[0], money, bars[1], q])
 
     def japan(self):
@@ -106,11 +103,10 @@ class Subsidies(VoiceoverScene):
                      "converted at ¥150 to the dollar (2025 average)", size=12)
         beat(self,
              f"<bookmark mark='a'/> Japan set aside about {J['yen'] / 1000:.1f} trillion yen, about {words(J['usd'])} billion "
-             "dollars, to pay up to half the cost of approved chip plants. <bookmark mark='b'/> By the end of its 2025 "
-             f"financial year it had paid out a little under {words(100 * J['spent_share'] / 10)} tenths of it. "
-             "<bookmark mark='c'/> The plants it chose to back are TSMC's in Kumamoto, run by its Japanese company JASM, "
-             "and memory fabs of Kioxia and of America's Micron. Two of the three are foreign companies' fabs: Japan is "
-             "paying for the chips to be made in Japan, whoever makes them.",
+             "dollars, to pay up to half the cost of approved chip plants, <bookmark mark='b'/> and had paid out a little "
+             f"under {words(10 * J['spent_share'])} tenths of it so far. <bookmark mark='c'/> It backed TSMC's fab "
+             "in Kumamoto, run by its Japanese company JASM, and memory fabs of Kioxia and of America's Micron. Two of the "
+             "three are foreign: Japan pays for chips made in Japan, whoever makes them.",
              base=[hd, src], steps=[whole, spent, fabs])
 
     def china(self):
@@ -131,14 +127,12 @@ class Subsidies(VoiceoverScene):
         src = source("China Construction Bank, HKEX announcement of 27 May 2024; SMIC, 2025 annual results (HKEX); TSMC, Form "
                      "20-F 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> China's answer is state equity. In May 2024 a third national investment fund for the "
-             f"chip industry was registered, with {C['rmb']:.0f} billion yuan of capital, about {words(C['usd'])} billion "
-             "dollars, from nineteen founding investors, among them the Ministry of Finance and China Construction Bank. "
-             "<bookmark mark='b'/> Under the export rules of chapter fourteen, China's chipmakers cannot freely buy the "
-             "most advanced tools, so they build with what they can get, and they build a lot. The foundry SMIC spent "
-             "about nine-tenths of its revenue on plant and equipment in 2025. <bookmark mark='c'/> TSMC, the richest "
-             f"chipmaker of all, spent about a {'third' if 0.29 < R['subsidies']['tsm_capex_share'] < 0.37 else 'quarter'} "
-             "of its.",
+             "<bookmark mark='a'/> China's answer is state equity. In 2024 a third national chip investment fund was "
+             f"registered, with {C['rmb']:.0f} billion yuan of capital, about {words(C['usd'])} billion dollars, from "
+             "nineteen founding investors, including the Ministry of Finance. <bookmark mark='b'/> Without free access to "
+             "the most advanced tools, China's chipmakers build with what they can get, and build a lot: the foundry SMIC "
+             "spent about nine-tenths of its revenue on plant and equipment last year. <bookmark mark='c'/> TSMC spent about "
+             f"a {'third' if 0.29 < R['subsidies']['tsm_capex_share'] < 0.37 else 'quarter'} of its.",
              base=[hd, src, rows.axis, rl], steps=[VGroup(fund, coins, who), rows[0], rows[1]])
 
     def india(self):
@@ -153,17 +147,16 @@ class Subsidies(VoiceoverScene):
         pk = VGroup(draw.chip(0.45, REGION["India"]), draw.chip(0.45, REGION["India"]), draw.chip(0.45, REGION["India"])).arrange(RIGHT, buff=0.15)
         pt = tx(f"and two assembly and test plants, one for {I['morigaon']:.0f} million chips a day", 15, GREY_A)
         pkg = VGroup(pk, pt).arrange(RIGHT, buff=0.25).move_to([0.3, -2.75, 0])
-        hd = head("India: a first fab")
+        hd = head("India: a fab at Dholera")
         src = source("Press Information Bureau, Government of India: releases of 15 December 2021 and 29 February 2024; "
                      "converted at ₹87 to the dollar (2025 average)", size=12)
         beat(self,
-             "<bookmark mark='a'/> India came last. In December 2021 it announced a programme of seventy-six thousand "
-             f"crore rupees, about {words(I['usd'])} billion dollars, offering to pay up to half the cost of a fab. "
-             "<bookmark mark='b'/> In February 2024 it approved one: Tata Electronics, with Taiwan's PSMC as its partner, "
-             f"at Dholera in Gujarat, an investment of about {words(I['tata_usd'])} billion dollars to start fifty "
-             "thousand wafers a month at 28 nanometres, a mature node, for computer chips and the power chips of cars and "
-             "telecoms. <bookmark mark='c'/> With it went two assembly and test plants. India is beginning where "
-             "newcomers usually begin: at the back end and the trailing edge.",
+             "<bookmark mark='a'/> And India. It has offered to pay up to half the cost of a fab, from "
+             f"a programme of seventy-six thousand crore rupees, about {words(I['usd'])} billion dollars. "
+             "<bookmark mark='b'/> In 2024 it approved one: Tata Electronics, with Taiwan's PSMC, at Dholera in "
+             f"Gujarat, about {words(I['tata_usd'])} billion dollars for fifty thousand wafers a month at 28 nanometres, a "
+             "mature node. <bookmark mark='c'/> With it went two assembly and test plants. India is starting where "
+             "newcomers usually start: at the back end and the trailing edge.",
              base=[hd, src], steps=[prog, VGroup(fab, ft), pkg])
 
     def compare(self):
@@ -178,11 +171,10 @@ class Subsidies(VoiceoverScene):
         tag = estimate_tag("not like for like: grants, credits, equity and plans, over five to ten years", size=12)
         src = source("as in the chapter; FRED, annual average exchange rates for 2025 (AEXUSEU, AEXJPUS, AEXCHUS, AEXINUS)", size=12)
         beat(self,
-             "Side by side, at 2025's exchange rates, the programmes look like this. <bookmark mark='a'/> They are not "
-             "like for like: grants, tax credits, state equity and planned investment are different things, and they are "
-             "spread over five to ten years. <bookmark mark='b'/> Now set one company against them. TSMC spent about "
-             f"{words(S['tsm_capex25'])} billion dollars on plant in 2025 alone, as much as some of these programmes in a "
-             "decade. Governments can move a fab or two. The industry's own spending is far larger.",
+             "<bookmark mark='a'/> Side by side, at 2025's exchange rates, the programmes are not like for like: grants, "
+             "credits, equity and plans, over five to ten years. <bookmark mark='b'/> Now set one company against them: "
+             f"TSMC spent about {words(S['tsm_capex25'])} billion dollars on plant in a single year. Governments can move a "
+             "fab or two; they cannot outspend the industry.",
              base=[hd, tag, src, rows.axis], steps=[VGroup(*rows[:-1]), rows[-1]])
 
     def works(self):
@@ -197,22 +189,21 @@ class Subsidies(VoiceoverScene):
         hd = head("Does the money work?")
         src = source("TSMC, Form 20-F 2025 (government grants, note 30; payments for property, plant and equipment)", size=12)
         beat(self,
-             "Does the money work? <bookmark mark='a'/> From 2023 to 2025 TSMC received about "
-             f"{S['tsm_grants']:.0f} billion Taiwan dollars of grants from America, Germany, Japan and China, about "
+             "Does the money work? <bookmark mark='a'/> Over three years TSMC received about "
+             f"{S['tsm_grants']:.0f} billion Taiwan dollars of grants from four governments, about "
              f"{words(S['tsm_grants_usd'])} billion US dollars: roughly {words(100 * S['grant_share'])} cents for every "
-             "dollar it spent on plant. That can tip a choice of where to build, and help pay for the higher costs abroad; "
-             "it does not pay for the building. <bookmark mark='b'/> And Europe's auditors warn of deadweight: public money "
-             "paying for factories that would have been built anyway.",
+             "dollar it spent on plant. Enough to tip a choice of where to build; not enough to pay for the building. "
+             "<bookmark mark='b'/> And Europe's auditors warn of deadweight: public money paying for factories that would "
+             "have been built anyway.",
              base=[hd, src], steps=[VGroup(sl[0], sl[1]), VGroup(sl[2], q)])
 
     def lesson(self):
         lines = [("every big region now pays for chip plants, each in its own coin", PRICE),
-                 ("the sums are small beside what the industry spends itself", DIE),
-                 ("money can buy a fab; the people and suppliers around it take longer", GOOD)]
+                 ("the sums are small beside what the industry spends", DIE),
+                 ("money buys fabs, not the people and suppliers around them", GOOD)]
         g = VGroup(*[tx(t, 21, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, 0.2, 0])
         beat(self,
-             "The race, then, in three lines. <bookmark mark='a'/> Every big region now pays for chip plants: in grants, "
-             "credits, equity or loans. <bookmark mark='b'/> The sums are large for governments and small for the industry. "
-             "<bookmark mark='c'/> And money can buy a fab. What chapter six showed it cannot simply buy is the cluster of "
-             "people and suppliers that makes a fab work.",
+             "The race in three lines. <bookmark mark='a'/> Every big region now pays for chip plants. "
+             "<bookmark mark='b'/> The sums are small beside the industry's own. <bookmark mark='c'/> And money buys "
+             "fabs, not the people and suppliers of chapter six.",
              base=[head("The subsidy race")], steps=list(g))

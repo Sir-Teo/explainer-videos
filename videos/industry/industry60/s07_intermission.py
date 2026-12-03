@@ -37,7 +37,8 @@ class Intermission(VoiceoverScene):
         lines_beat(self,
                    "<bookmark mark='a'/> Every one of these was a large business at its peak. "
                    "<bookmark mark='b'/> The fastest falls were the cliffs: film and newspaper advertising. "
-                   "<bookmark mark='c'/> The slowest, cigarettes, left its owners the richest. <bookmark mark='d'/> And in "
+                   "<bookmark mark='c'/> The slowest, cigarettes, which took half a century to lose two-thirds, left its owners the "
+                   "richest. <bookmark mark='d'/> And in "
                    f"coal the jobs fell further than the output, {T[5]['fall']:.0f} per cent against {T[4]['fall']:.0f}, which "
                    "means the mines that kept going dug more coal for every worker. The machines stayed; the people went.",
                    lines, "the film's reading of the table")

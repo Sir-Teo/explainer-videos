@@ -18,6 +18,7 @@ class Landscape(VoiceoverScene):
         card(self, 16, "The landscape, November 2026", "Who designs, who makes, who sells the tools?",
              "Chapter sixteen. The landscape, November 2026.", lit=("sold", "moat", "change"))
         self.bubbles()
+        self.others()
         self.watch()
 
     def bubbles(self):
@@ -48,11 +49,8 @@ class Landscape(VoiceoverScene):
         key = VGroup(*[VGroup(Dot(radius=0.09, color=GROUP_COL[g]), tx(g, 14, WHITE)).arrange(RIGHT, buff=0.1)
                        for g in ("foundry", "fabless", "memory", "integrated", "equipment", "design software", "packaging")]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1).move_to([5.3, 1.7, 0])
-        note = VGroup(tx("Not drawn (no American filings):", 13, GREY_A), tx("Samsung Electronics, SK hynix (Korea)", 12, GREY_B),
-                      tx("SMIC, Hua Hong (China)", 12, GREY_B), tx("MediaTek (Taiwan)", 12, GREY_B),
-                      tx("Tokyo Electron (Japan)", 12, GREY_B), tx("Infineon (Germany)", 12, GREY_B),
-                      tx(f"ASML: €{R['landscape']['asml_rev']:.1f}bn, files 20-F in euros", 12, GREY_B)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.04).move_to([5.25, -1.4, 0])
+        note = VGroup(tx("Not drawn here (no American", 13, GREY_A), tx("filings, or not in dollars):", 13, GREY_A),
+                      tx("the next chart", 13, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.04).move_to([5.25, -1.1, 0])
         head = tx("The listed chip companies, by what they do", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         stamp = as_of("as of November 2026")
         src = source("SEC EDGAR: Forms 10-K and 20-F (net income or profit, revenue), last five fiscal years; TSMC and UMC in NT$, "
@@ -68,8 +66,7 @@ class Landscape(VoiceoverScene):
             f"year, but only about {100 * mu['margin5']:.0f} cents on average across the cycle. <bookmark mark='d'/> The "
             f"integrated makers: Intel, ${intc['revenue']:.0f} billion of revenue and about one cent kept on average; the "
             "analog makers, smaller and steadier. <bookmark mark='e'/> And the toolmakers, design-software companies and "
-            "Amkor, the packager. Beyond the chart, with no American filings: Samsung and SK hynix in Korea, SMIC in "
-            "China, MediaTek in Taiwan, Tokyo Electron in Japan, Infineon in Germany."
+            "Amkor, the packager."
         ) as vo:
             self.play(FadeIn(pa), FadeIn(xl), FadeIn(zero), FadeIn(head), FadeIn(src), FadeIn(key), FadeIn(stamp))
             done = set()
@@ -80,6 +77,40 @@ class Landscape(VoiceoverScene):
                 self.play(LaggedStart(*[GrowFromCenter(b) for b in groups[g]], lag_ratio=0.12), run_time=1.0 + 0.1 * len(groups[g]))
             self.play(FadeIn(note, shift=LEFT * 0.1))
         self.clear_scene()
+
+    def others(self):
+        O = {o["name"]: o for o in R["landscape"]["others"]}
+        order = [("Samsung, chips", "Korea"), ("SK hynix", "Korea"), ("ASML", "Netherlands"), ("Infineon", "Germany"),
+                 ("Tokyo Electron", "Japan"), ("SMIC", "China")]
+        grp = {"memory and foundry": "memory", "memory": "memory", "equipment": "equipment",
+               "power and car chips": "integrated", "foundry": "foundry"}
+        items = []
+        for name, where in order:
+            o = O[name]
+            kept = "operating profit" if o["note"] == "operating" else "kept"
+            items.append((f"{name} ({where}, {o['what']})", o["revenue"], GROUP_COL[grp[o["what"]]],
+                          f"${o['revenue']:.0f}bn · {100 * o['margin']:.0f}% {kept}"))
+        rows = hbars(items, max_value=100, x0=-0.4, top=2.2, row=0.66, length=5.0, size=16, bar_h=0.42)
+        india = VGroup(tx("India", 17, WHITE, bold=True),
+                       tx("no chipmaker of this size yet; the Dholera fab (chapter fifteen) was approved in 2024", 15, GREY_A)).arrange(
+            RIGHT, buff=0.3).move_to([0, -2.25, 0])
+        hd = head("Off the chart: no American filings, or not in dollars (revenue, latest year; profit per dollar)")
+        src = source("SK hynix and Samsung Electronics results releases for 2025 (Samsung: Device Solutions division, operating "
+                     "profit); ASML and Infineon annual reports; Tokyo Electron, year to March 2026; SMIC, 2025 annual results; "
+                     "converted at 2025 average exchange rates (FRED)", size=11)
+        sk = O["SK hynix"]
+        size = {2: "half", 3: "a third", 4: "a quarter", 5: "a fifth", 6: "a sixth", 7: "a seventh", 8: "an eighth",
+                9: "a ninth", 10: "a tenth", 11: "an eleventh", 12: "a twelfth"}[
+            round(O["Samsung, chips"]["revenue"] / O["SMIC"]["revenue"])]
+        beat(self,
+             "<bookmark mark='a'/> Off the chart, because they file no accounts in America or file them in another "
+             "currency: Korea's two memory makers, Samsung's chip business and SK hynix, riding the boom; SK hynix kept "
+             f"about {words(100 * sk['margin'])} cents of every dollar as profit in 2025. <bookmark mark='b'/> In Europe, "
+             "ASML and Infineon, which makes power and car chips; in Japan, the toolmaker Tokyo Electron. "
+             f"<bookmark mark='c'/> In China, the foundry SMIC, about {size} the size of Samsung's chip business. "
+             "<bookmark mark='d'/> And India, with no chipmaker of this size yet: the fab at Dholera was approved only "
+             "in 2024.",
+             base=[hd, src, rows.axis], steps=[VGroup(*rows[:2]), VGroup(*rows[2:5]), rows[5], india])
 
     def watch(self):
         F = R["fab"]

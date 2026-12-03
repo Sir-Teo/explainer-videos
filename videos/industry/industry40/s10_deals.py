@@ -61,9 +61,9 @@ class Deals(VoiceoverScene):
         hd = tx("What Microsoft paid, against what Activision earned", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Microsoft, Form 10-K for fiscal 2026; Activision Blizzard via SEC company facts", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Microsoft paid {D['msft']:.1f} billion dollars <bookmark mark='b'/> for a company with "
-             f"{D['atvi_rev']:.1f} billion of revenue in its last public year: {D['msft'] / D['atvi_rev']:.0f} times its sales. "
-             f"<bookmark mark='c'/> Its operating income that year was {D['atvi_op']:.1f} billion, so the price was "
+             "Set Microsoft's price against what it bought. <bookmark mark='a'/> The price, <bookmark mark='b'/> against "
+             f"Activision's revenue in its last public year: {D['msft'] / D['atvi_rev']:.0f} times its sales. "
+             "<bookmark mark='c'/> Against its operating income that year, the price was "
              f"{D['msft'] / D['atvi_op']:.0f} years of it. A buyer pays that only if it believes the franchises will earn for "
              "decades, and that it can earn more from them than their old owner could.",
              base=[rows.axis, hd, src], steps=list(rows))
@@ -75,7 +75,7 @@ class Deals(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "Why buy? In this series' reading: <bookmark mark='a'/> a franchise earns for decades, inside games that never "
+             "Why buy? Three reasons stand out. <bookmark mark='a'/> A franchise earns for decades, inside games that never "
              "end. <bookmark mark='b'/> A console maker wants the games its rivals' players want. <bookmark mark='c'/> And an "
              "owner with patient money can wait out the years between hits, which public shareholders, watching every quarter, "
              "find hard.",

@@ -114,12 +114,12 @@ class Markets(VoiceoverScene):
             "And who buys them? TSMC reports its revenue by the kind of product its chips end up in. "
             "<bookmark mark='a'/> In 2023, high-performance computing, its name for the processors and accelerators in "
             f"computers and servers, brought in {PY['2023']['hpc']:.0f} per cent, and smartphones "
-            f"{PY['2023']['phone']:.0f} per cent. <bookmark mark='b'/> Then computing pulled ahead: "
-            f"{PY['2024']['hpc']:.0f} per cent in 2024, {PY['2025']['hpc']:.0f} in 2025. <bookmark mark='c'/> In the "
-            f"third quarter of 2026, {PY['3Q 2026']['hpc']:.0f} per cent, against {PY['3Q 2026']['phone']:.0f} for "
-            f"smartphones. <bookmark mark='d'/> In 2025 computing alone brought TSMC about NT${hpc[2025] / 1000:.1f} "
-            f"trillion, {hpc[2025] / hpc[2023]:.1f} times as much as two years before. Cars, for all the trouble of the "
-            f"shortage, were about {PY['2025']['auto']:.0f} per cent. The phone built the modern chip industry; "
+            f"{PY['2023']['phone']:.0f} per cent. <bookmark mark='b'/> Then computing pulled ahead, year after year, "
+            "while the phone's share shrank. <bookmark mark='c'/> By the third quarter of 2026 computing brought in "
+            f"{PY['3Q 2026']['hpc']:.0f} per cent, more than {words(int(PY['3Q 2026']['hpc'] / PY['3Q 2026']['phone']))} "
+            "times as much as smartphones. <bookmark mark='d'/> "
+            f"In 2025 computing alone brought TSMC {hpc[2025] / hpc[2023]:.1f} times as much money as two years before. "
+            "Cars, for all the trouble of the shortage, were a small slice. The phone built the modern chip industry; "
             "computing now pays most of its bills."
         ) as vo:
             self.play(FadeIn(head), FadeIn(src), FadeIn(key), FadeIn(key_icons), FadeIn(years), FadeIn(ghost(*stacks)))

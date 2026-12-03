@@ -29,7 +29,7 @@ class Debt(VoiceoverScene):
         t = ctable(rows, col_x=[-6.4, -3.1, -0.5, 1.6, 3.6], top=1.6, row_h=0.8, size=16, colors=[WHITE, CHECK, FOUND, NEW, CASH])
         for i, k in enumerate(("seller", "base", "downside"), start=1):
             t[i][0].set_color(CCOL[k])
-        tag = estimate_tag("the Works: this series' cases for an invented company", size=12)
+        tag = estimate_tag("the Works: our cases for an invented company", size=12)
         beat(self,
              "<bookmark mark='a'/> The model runs five years ahead in three cases. The seller's case: more offices every "
              "year, new customers staying as long as old ones did, and the large customer renewing and growing. "
@@ -53,12 +53,11 @@ class Debt(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         r = Dd["runs"]
         beat(self,
-             f"<bookmark mark='a'/> Adjusted EBITDA, the number the loan is measured against. In the seller's case it "
-             f"reaches {r['seller']['rows'][-1]['adjusted']:.0f} million dollars by 2030. <bookmark mark='b'/> In the base "
-             f"case, {r['base']['rows'][-1]['adjusted']:.0f} million: growth slows to a crawl once the large customer "
-             f"stops growing. <bookmark mark='c'/> In the downside it falls to {r['downside']['rows'][1]['adjusted']:.0f} "
-             "million in 2027, when the large customer leaves, because that customer's revenue was the most profitable "
-             "the company had.",
+             "<bookmark mark='a'/> Adjusted EBITDA, the number the loan is measured against. In the seller's case it "
+             "nearly doubles by 2030. <bookmark mark='b'/> In the base case it rises by only about a quarter: growth slows "
+             "to a crawl once the large customer stops growing. <bookmark mark='c'/> In the downside it falls by a third "
+             "in 2027, when the large customer leaves, because that customer's revenue was the most profitable the company "
+             "had.",
              base=[ch.frame, tag, ch.lines["history"], ch.labels["history"]],
              steps=[VGroup(ch.lines[CNAME["seller"]], ch.labels[CNAME["seller"]]),
                     VGroup(ch.lines[CNAME["base"]], ch.labels[CNAME["base"]]),
@@ -74,12 +73,12 @@ class Debt(VoiceoverScene):
                        y=0.4, size=32, span=12.6)
         tag = estimate_tag("the Works; how buyouts borrow is Part 47's", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Now the debt, as Part 47 described. At the asking price of {Dd['ask']:,.0f} million "
-             f"dollars, <bookmark mark='b'/> lenders will lend about {Dd['kw']['leverage']:.0f} times the adjusted EBITDA, "
-             f"{r0['debt0']:,.0f} million, because they size loans on that number. <bookmark mark='c'/> The fund puts in "
-             f"the other {r0['equity']:,.0f} million. <bookmark mark='d'/> Interest at {100 * Dd['kw']['rate']:.0f} per "
-             f"cent comes to about {Dd['kw']['rate'] * r0['debt0']:.0f} million dollars a year, which must be paid from the "
-             f"cash EBITDA of {R['checks']['qoe']['cash']:.0f} million, after tax, development and working capital.",
+             "<bookmark mark='a'/> Now the debt, as Part 47 described. Take the asking price, close to six hundred million "
+             "dollars. <bookmark mark='b'/> Lenders will lend about six times the adjusted EBITDA, because they size loans "
+             "on that number. <bookmark mark='c'/> The fund puts in the rest, its own money. <bookmark mark='d'/> Interest "
+             f"at {100 * Dd['kw']['rate']:.0f} per cent comes to about {Dd['kw']['rate'] * r0['debt0']:.0f} million dollars "
+             f"a year, and it must be paid out of about {R['checks']['qoe']['cash']:.0f} million of cash EBITDA, with tax "
+             "and working capital still to come out of what is left.",
              base=[tag], steps=list(c))
 
     def leverage(self):
@@ -98,11 +97,11 @@ class Debt(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         w = Dd["runs"]["downside"]["worst"]
         beat(self,
-             "<bookmark mark='a'/> Loans carry a covenant, here a limit on debt of "
-             f"{Dd['kw']['covenant']:.1f} times adjusted EBITDA. In the seller's and base cases the ratio falls as the "
-             "company pays down debt. <bookmark mark='b'/> In the downside, when the large customer leaves, EBITDA falls, "
-             f"the cash no longer covers interest, and the ratio jumps to {w:.1f} times: the covenant is broken, and the "
-             "lenders can demand their money or take control.",
+             "<bookmark mark='a'/> Loans carry a covenant, a promise the borrower must keep, here a limit on debt of seven "
+             "times adjusted EBITDA. In the seller's and base cases the ratio falls as the company pays down debt. "
+             "<bookmark mark='b'/> In the downside, when the large customer leaves, EBITDA falls, the cash no longer covers "
+             "interest, and the ratio jumps to nearly nine times: the covenant is broken, and the lenders can demand their "
+             "money or take control.",
              base=[ch.frame, tag, cov, cl], steps=[VGroup(ch.lines[CNAME["seller"]], ch.labels[CNAME["seller"]],
                                                           ch.lines[CNAME["base"]], ch.labels[CNAME["base"]]),
                                                    VGroup(ch.lines[CNAME["downside"]], ch.labels[CNAME["downside"]])])
@@ -119,7 +118,7 @@ class Debt(VoiceoverScene):
         hd = tx(f"At the asking price of {m(Dd['ask'], 0)}", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: sold after five years at 14 times adjusted EBITDA", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The returns, sold after five years at {Dd['kw']['exit_multiple']:.0f} times EBITDA. "
+             "<bookmark mark='a'/> The returns, if the fund sells after five years at fourteen times EBITDA. "
              f"Even the seller's case earns the fund about {100 * Dd['runs']['seller']['irr']:.0f} per cent a year at the "
              f"asking price, short of the {100 * Dd['hurdle']:.0f} it needs. <bookmark mark='b'/> The base case, "
              f"{100 * Dd['runs']['base']['irr']:.0f} per cent. <bookmark mark='c'/> The downside loses money. The last "

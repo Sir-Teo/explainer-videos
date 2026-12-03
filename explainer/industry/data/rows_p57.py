@@ -111,3 +111,31 @@ add(
     wk("wk57.cape_days", 10, "days", "the extra sailing time round the Cape", 7, 14),
     wk("wk57.call", 60, "transits a day", "the threshold of this series' call on the Suez Canal in the second half of 2027", 50, 70),
 )
+
+
+# Europe's car output in the chip shortage (added 2026-12-03): Eurostat's production index for motor vehicles
+C3 = "2026-12-03"
+ES = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_a?format=JSON&lang=EN&nace_r2=C291"
+      "&unit=I21&s_adj=CA&geo=EU27_2020&geo=DE&sinceTimePeriod=2017")
+ES_S = ("Eurostat, production in industry, annual data (sts_inpr_a): manufacture of motor vehicles (NACE C29.1), volume "
+        "index, 2021 = 100, calendar adjusted (dataset updated 19 November 2026)")
+
+
+def es(key, value, where, year):
+    return Row(key, value, "index, 2021 = 100", f"{where}: production of motor vehicles, volume index, {year}", ES_S, ES,
+               str(year), C3, "official", parts=P)
+
+
+add(
+    es("es57.eu.2017", 149.6, "the European Union (27)", 2017),
+    es("es57.eu.2019", 136.7, "the European Union (27)", 2019),
+    es("es57.eu.2020", 106.8, "the European Union (27)", 2020),
+    es("es57.eu.2021", 100.0, "the European Union (27)", 2021),
+    es("es57.de.2019", 138.2, "Germany", 2019),
+    es("es57.de.2020", 108.1, "Germany", 2020),
+    es("es57.de.2021", 98.9, "Germany", 2021),
+    *[Row(f"es57.chem.de.{y}", v, "index, 2021 = 100", f"Germany: production of chemicals and chemical products (NACE C20), "
+          f"volume index, {y}", ES_S.replace("manufacture of motor vehicles (NACE C29.1)", "chemicals and chemical products "
+          "(NACE C20)"), ES.replace("nace_r2=C291", "nace_r2=C20"), str(y), C3, "official", parts=P)
+      for y, v in ((2021, 99.6), (2022, 89.7), (2023, 78.6), (2025, 78.6))],
+)

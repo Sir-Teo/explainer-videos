@@ -25,13 +25,12 @@ class Cycle(VoiceoverScene):
         m2 = marker(ax, 2025, d[2025], f"2023 to 2025: {100 * (d[2025] / d[2023] - 1):.0f}%", BAD, side=DOWN)
         src = source("Deere & Company and Caterpillar Inc., Forms 10-K, via SEC company facts", size=12)
         beat(self,
-             "And not every machine follows the same cycle. <bookmark mark='a'/> Deere sells mostly to farmers. Its sales "
-             "fell "
-             f"{-100 * (d[2016] / d[2013] - 1):.0f} per cent from 2013 to 2016, <bookmark mark='b'/> then rose to "
-             f"{d[2023]:.0f} billion dollars in 2023 <bookmark mark='c'/> and fell "
-             f"{-100 * (d[2025] / d[2023] - 1):.0f} per cent in the two years after, <bookmark mark='d'/> while "
-             "Caterpillar's sales, driven by builders, miners and now data centres, held up. A farm-machine maker and a "
-             "construction-machine maker can be in different seasons at the same time.",
+             "And not every machine follows the same cycle. <bookmark mark='a'/> Deere sells mostly to farmers, and a "
+             "farmer's good year is not a builder's. Its sales fell by "
+             f"{-100 * (d[2016] / d[2013] - 1):.0f} per cent from 2013 to 2016, <bookmark mark='b'/> then climbed to a "
+             "record in 2023 <bookmark mark='c'/> and fell by about a quarter in the two years after, "
+             "<bookmark mark='d'/> while Caterpillar's sales, driven by builders, miners and now data centres, held up. A "
+             "farm-machine maker and a construction-machine maker can be in different seasons at the same time.",
              base=[ch.frame, src], steps=[[ch.lines["Deere"], ch.labels["Deere"], m1], [], m2,
                                          [ch.lines["Caterpillar"], ch.labels["Caterpillar"]]])
 
@@ -48,11 +47,11 @@ class Cycle(VoiceoverScene):
         src = source("US Census Bureau, M3 survey: new orders for nondefense capital goods excluding aircraft (via FRED, "
                      "NEWORDER), sums of seasonally adjusted months", size=12)
         beat(self,
-             "Economists watch one series in particular: orders for capital goods, leaving out defence and aircraft, whose "
-             "big orders make the numbers jump. <bookmark mark='a'/> It is a monthly reading of how much businesses are "
-             "willing to invest. <bookmark mark='b'/> In 2009 it fell "
-             f"{-100 * C['core_fall']:.0f} per cent. <bookmark mark='c'/> In 2025 American businesses ordered "
-             f"{o[2025]:.0f} billion dollars of such equipment. It rises and falls with the machine makers' own orders, "
+             "Economists watch one series in particular: orders for capital goods, the machines and equipment that "
+             "businesses buy to make other things, leaving out defence and aircraft, whose big orders make the numbers "
+             "jump. <bookmark mark='a'/> It is a monthly reading of how much businesses are willing to invest. "
+             f"<bookmark mark='b'/> In 2009 it fell {-100 * C['core_fall']:.0f} per cent. <bookmark mark='c'/> By 2025, in "
+             "dollars, it stood well above its old peaks. It rises and falls with the machine makers' own orders, "
              "because it is largely the same orders, seen from the buyers' side.",
              base=[ch.frame, src], steps=[ch.lines["core orders"], m09, m25])
 
@@ -73,11 +72,12 @@ class Cycle(VoiceoverScene):
         beat(self,
              "Here is what American businesses spend on equipment each year, as a share of everything the economy "
              f"produces, since 1947. <bookmark mark='a'/> It peaked at {s[peak]:.1f} per cent in {peak}, and it moves "
-             "with the business cycle: <bookmark mark='b'/> each downturn leaves a dip, and the deepest came in 2009, at "
-             f"{s[2009]:.1f} per cent. <bookmark mark='c'/> In 2025 it was {s[2025]:.1f} per cent: about "
-             f"{C['eq_level'][2025] / 1e3:.1f} trillion dollars of computers, vehicles, machines and other equipment. A "
-             "machine maker's whole market breathes with these swings, and a swing of one point of GDP is hundreds of "
-             "billions of dollars of orders won or lost.",
+             "with the business cycle: <bookmark mark='b'/> each downturn leaves a dip, and the deepest came in 2009. "
+             f"<bookmark mark='c'/> In 2025 it came to about {C['eq_level'][2025] / 1e3:.1f} trillion dollars of "
+             "computers, vehicles, machines and other equipment. Equipment is the spending a business can most easily put "
+             "off: an old truck can run another year, a new production line can wait for better times. So when confidence "
+             "falls, these orders fall first and fastest. A machine maker's whole market breathes with these swings, and "
+             "a swing of one point in that share is hundreds of billions of dollars of orders won or lost.",
              base=[ch.frame, src], steps=[[ch.lines["equipment"], m_pk], lows, m25])
 
     def orders(self):
@@ -95,9 +95,9 @@ class Cycle(VoiceoverScene):
         beat(self,
              "Now the machinery makers' own orders and shipments since 1993. <bookmark mark='a'/> New orders lead. "
              f"<bookmark mark='b'/> In 2009 they fell {-100 * C['orders_fall']:.0f} per cent in a single year; "
-             f"<bookmark mark='c'/> shipments followed, down {-100 * C['ships_fall']:.0f} per cent, as the factories "
-             "worked through orders already on their books. The gap between the two lines is the backlog, filling and "
-             "emptying.",
+             "<bookmark mark='c'/> shipments followed, more gently, as the factories worked through orders already on "
+             "their books. The gap between the two lines is the backlog, the orders taken but not yet filled, filling "
+             "and emptying.",
              base=[ch.frame, src], steps=[[ch.lines["orders"], ch.labels["orders"]], m09,
                                           [ch.lines["shipments"], ch.labels["shipments"]]])
 
@@ -110,10 +110,10 @@ class Cycle(VoiceoverScene):
                       tx(f"2019 to 2020, the pandemic: {100 * C['cat_fall20']:.0f}%", 17, BAD, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.1).move_to([2.6, 2.4, 0])
         src = source("Caterpillar Inc., Forms 10-K, via SEC company facts: sales and revenues, $bn", size=12)
         beat(self,
-             "And one company through it. Here are Caterpillar's sales and revenues each year since 2009, in billions of "
-             "dollars. <bookmark mark='a'/> They doubled from the trough of 2009 to 2012. <bookmark mark='b'/> Then "
-             f"they fell {-100 * C['cat_fall']:.0f} per cent in four years. <bookmark mark='c'/> They fell again in the pandemic, by {-100 * C['cat_fall20']:.0f} "
-             "per cent, and recovered to new records. A business that can lose two fifths of its sales in four years must "
-             "find something steadier to live on.",
+             "And one company through it: Caterpillar's sales and revenues each year since 2009. "
+             "<bookmark mark='a'/> They doubled from the trough of 2009 to 2012. <bookmark mark='b'/> Then they fell "
+             f"{-100 * C['cat_fall']:.0f} per cent in four years. <bookmark mark='c'/> They fell again in the pandemic, "
+             "and recovered to new records. A business that can lose two fifths of its sales in four years must find "
+             "something steadier to live on.",
              base=[head("Caterpillar's sales and revenues, $bn"), src],
              steps=[VGroup(*bars_[:4]), VGroup(*bars_[4:8]), [VGroup(*bars_[8:]), note]])

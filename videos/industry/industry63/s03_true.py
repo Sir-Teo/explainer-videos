@@ -23,7 +23,7 @@ class MustBeTrue(VoiceoverScene):
                    "company? Probably; most companies for sale are decent ones. <bookmark mark='b'/> The question that "
                    "matters is narrower: what must be true for this price to be right? <bookmark mark='c'/> Then: which of "
                    "those things can be checked in six weeks, and which will remain a bet?",
-                   lines, "this series' reading; Mauboussin and Rappaport's 'expectations investing' in reverse")
+                   lines, "our reading; Mauboussin and Rappaport's 'expectations investing' in reverse")
 
     def arithmetic(self):
         Dd, d = R["deal"], R["deck"]
@@ -39,12 +39,12 @@ class MustBeTrue(VoiceoverScene):
         tag = estimate_tag("the Works: all-equity arithmetic, ignoring the cash made on the way", size=12)
         beat(self,
              f"<bookmark mark='a'/> The arithmetic is short. Pay {Dd['ask']:,.0f} million dollars. <bookmark mark='b'/> To "
-             f"earn the fund's {100 * Dd['hurdle']:.0f} per cent a year for five years, the business must be worth about "
-             f"{Dd['ask'] * (1 + Dd['hurdle']) ** 5:,.0f} million at the end. <bookmark mark='c'/> If buyers then pay "
+             f"earn the fund's {100 * Dd['hurdle']:.0f} per cent a year for five years, compounding, the business must be "
+             "worth about two and a half times that at the end. <bookmark mark='c'/> If buyers then pay "
              f"{Dd['kw']['exit_multiple']:.0f} times EBITDA, as they might for a business like this, EBITDA must reach "
              f"about {Dd['ask'] * (1 + Dd['hurdle']) ** 5 / Dd['kw']['exit_multiple']:,.0f} million. <bookmark mark='d'/> "
-             f"From {d['adjusted_ebitda']:.1f} million today, that is growth of {Dd['implied']:.0f} per cent a year, every "
-             "year, for five years.",
+             f"From today's figure, that is growth of about {Dd['implied']:.0f} per cent a year, every year, for five "
+             "years. A price is a forecast in disguise.",
              base=[tag], steps=list(steps))
 
     def past(self):
@@ -76,7 +76,7 @@ class MustBeTrue(VoiceoverScene):
         hd = tx(f"Where 2021-2025's {m(growth)} of revenue growth came from", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works: the target's ledger", size=12)
         beat(self,
-             f"<bookmark mark='a'/> So: where did the growth come from? Of the {growth:.0f} million dollars of revenue "
+             f"<bookmark mark='a'/> Where, then, did the growth come from? Of the {growth:.0f} million dollars of revenue "
              f"added since 2021, {dso:.0f} million, about {C['dso_growth']:.0f} per cent, came from one customer. "
              f"<bookmark mark='b'/> {offices:.0f} million came from offices won since 2021, <bookmark mark='c'/> and the "
              "older customers, shrinking slowly, gave a little back while price rises carried them. The past will repeat "
@@ -95,7 +95,7 @@ class MustBeTrue(VoiceoverScene):
                    "<bookmark mark='c'/> The large customer renews and keeps growing. <bookmark mark='d'/> The margin is "
                    "real and turns into cash. <bookmark mark='e'/> And the debt can survive a bad year. The next five "
                    "chapters check them in that order.",
-                   lines, "this series' reading")
+                   lines, "our reading")
 
     def lesson_(self):
         Dd = R["deal"]
@@ -104,7 +104,7 @@ class MustBeTrue(VoiceoverScene):
                 (f"this price needs {Dd['implied']:.0f}% EBITDA growth for five years", FOUND),
                 ("that is the past repeating; find out what drove the past", CHECK),
                 ("turn the price into a checklist, and check it", CASH)],
-               "So: <bookmark mark='a'/> ask what must be true for the price, not whether the company is good. "
+               "<bookmark mark='a'/> Ask what must be true for the price, not whether the company is good. "
                f"<bookmark mark='b'/> This price needs about {Dd['implied']:.0f} per cent growth in EBITDA for five years. "
                "<bookmark mark='c'/> That is the past repeating, so find out what drove the past. <bookmark mark='d'/> And "
                "turn the price into a list of things that can be checked.")

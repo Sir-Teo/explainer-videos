@@ -6,10 +6,11 @@ from videos.industry.industry42.common import *  # noqa: F403
 class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: price a model", "You have spent billions training a model: what should a million tokens cost?",
-             "Chapter one. Run it. You run a lab that has just finished training a new model. Now you must set its price.",
+             "Chapter one. Run it. You run a lab that has just finished training a new model, and you must set its price.",
              lit=("sold", "made", "dollar"))
         self.board()
         self.choice()
+        self.options()
         self.sweep()
         self.path()
         self.costplus()
@@ -28,9 +29,13 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([1.5, 0.0, 0])
         tag = estimate_tag("the Works: every number is this series' assumption (explainer/industry/works/lab.py)", size=12)
         beat(self,
-             f"Here is the lab. <bookmark mark='a'/> Training the model cost {M['train'] / 1e9:.0f} billion dollars, and that "
-             "money is gone. <bookmark mark='b'/> Every million tokens, which OpenAI once likened to 2,500 pages of a book, costs "
-             f"{M['serve']:.2f} dollars to serve: the chips' time, the power, the building. <bookmark mark='c'/> A rival sells "
+             "Your lab lives in the Works, the model companies this series builds in code, so that every number in them can "
+             "be changed and its effect watched. <bookmark mark='a'/> Training your model cost "
+             f"{M['train'] / 1e9:.0f} billion dollars, and that money is gone. <bookmark mark='b'/> You will sell it by the "
+             "token. A token is a piece of a word, about three quarters of one on average, so a million tokens is about seven "
+             "hundred and fifty thousand words, or, as OpenAI once put it, two and a half thousand pages of a book. Every "
+             f"million tokens costs you {M['serve']:.2f} dollars to serve: the chips' time, the power, the building. "
+             "<bookmark mark='c'/> A rival sells "
              f"an open model, a little less capable, for {M['rival']:.2f} dollars. <bookmark mark='d'/> Customers buy "
              f"{M['tokens0'] / 1e12:,.0f} trillion tokens a month between you, and the market grows {100 * M['growth']:.0f} per "
              f"cent a month. <bookmark mark='e'/> You have {M['months']} months before your next model, and every month your "
@@ -49,9 +54,31 @@ class Run(VoiceoverScene):
         beat(self,
              "Each customer weighs two things. <bookmark mark='a'/> Your model is better, by a margin that is worth paying "
              "for. <bookmark mark='b'/> The rival is far cheaper. <bookmark mark='c'/> The higher your price, the more of them "
-             "choose the rival; and as the rival improves, your margin of quality is worth less. The Works models that choice "
-             "the way economists model buyers choosing between brands.",
+             "choose the rival; and as the rival improves, your margin of quality is worth less. The model treats them the "
+             "way economists treat shoppers choosing between brands.",
              base=[tag], steps=[you, riv, VGroup(cust, a1, a2)])
+
+    def options(self):
+        M = R["run"]["model"]
+        b = R["run"]["best"]
+        opts = VGroup(
+            VGroup(tx("A.  $2 a million tokens", 24, CLOUD, bold=True),
+                   tx("just above the cost of serving: sell a great deal", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06),
+            VGroup(tx(f"B.  ${b} a million tokens", 24, LAB, bold=True),
+                   tx("a premium for being better: sell less, keep more of each sale", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06),
+            VGroup(tx("C.  $20 a million tokens", 24, STOCK, bold=True),
+                   tx("a luxury price: only those who need the very best will pay", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([1.2, 0.2, 0])
+        chip = draw.chip_package(1.8).move_to([-4.8, 0.3, 0])
+        ask = tx("Pause, and pick one.", 22, WHITE, bold=True).to_edge(DOWN, buff=0.7)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             "So, your price. Three choices. <bookmark mark='a'/> You could charge two dollars, just above what serving costs "
+             f"you, and win a great deal of the market. <bookmark mark='b'/> You could charge {b}, a premium for being "
+             "better, and keep more of every sale. <bookmark mark='c'/> Or twenty: a luxury price for the customers who need "
+             f"the very best, whatever the rival charges. Remember the training bill of {M['train'] / 1e9:.0f} billion. "
+             "<bookmark mark='d'/> Pause the film here, and pick one.",
+             base=[chip, tag], steps=[opts[0], opts[1], opts[2], ask])
 
     def sweep(self):
         U = R["run"]
@@ -67,11 +94,12 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             "Now try every price from one dollar to forty. <bookmark mark='a'/> Too cheap and you sell a great deal at a loss: "
-             f"at one dollar you lose {-sw[1]['profit'] / 1e9:.0f} billion. Too dear and almost everyone takes the rival. "
-             f"<bookmark mark='b'/> The best price is {b} dollars, more than five times what a token costs you to serve, and "
-             f"over eighteen months the model earns back its training with {bv['profit'] / 1e9:.2f} billion to spare. It pays "
-             f"back in month {bv['payback']}.",
+             "Here is what each choice earns over eighteen months, with every other price from one dollar to forty drawn in. "
+             f"<bookmark mark='a'/> At two dollars, choice A, you sell a great deal and lose about {-sw[2]['profit'] / 1e9:.1f} "
+             "billion: the margin over serving is too thin to repay the training. At twenty, choice C, most customers take the "
+             f"rival, and you make only {sw[20]['profit'] / 1e9:.1f} billion. <bookmark mark='b'/> {b} dollars, choice B, is the best price on "
+             "the whole curve: more than five times what a token costs to serve. The model earns back its training with "
+             f"about {bv['profit'] / 1e9:.1f} billion to spare, and pays back in month {bv['payback']}.",
              base=[ch.frame, zero, tag], steps=[VGroup(L["profit over 18 months, $bn"], Lb["profit over 18 months, $bn"]), mk])
 
     def path(self):
@@ -155,7 +183,7 @@ class Run(VoiceoverScene):
                  ("so the labs must keep spending to stay ahead", STOCK)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
-             "So: <bookmark mark='a'/> training is a fixed cost, and serving is a cost per token that is not zero. "
+             "What the lab taught: <bookmark mark='a'/> training is a fixed cost, and serving is a cost per token that is not zero. "
              "<bookmark mark='b'/> The price is set by the lead in quality, and the lead decays in months. "
              "<bookmark mark='c'/> A cheaper rival caps what even the best model can charge. <bookmark mark='d'/> And so the "
              "labs must keep spending to stay ahead, which is where the hundreds of billions go.",

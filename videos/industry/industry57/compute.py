@@ -6,12 +6,12 @@ Items:
     run         the Works' web: each chokepoint stopped for 90 days (and 30), the damage by final good; leaner and fuller stocks
     web         the web itself: nodes, tiers and links for the drawing
     table       the chokepoint table: rare earths, gallium, graphite, cobalt, EUV tools, solar manufacturing, drug ingredients
-    shortage    the chip shortage: American vehicle assemblies, auto inventories, chip output, 2019-2026
+    shortage    the chip shortage: American vehicle assemblies, auto inventories, chip output, 2019-2026; Europe's car output
     shocks      the Ever Given's week in the Suez Canal; the Red Sea since 2023; Europe's gas price in 2022
     imports     the intermission: America's imports from China, Mexico and Vietnam since 2017
     weapons     export controls on chips, gallium, germanium and rare earths
     firms       private against social resilience in the Works; a bigger stock or a second source
-    states      Intel's Ohio, TSMC's Arizona; manufacturing construction spending
+    states      Intel's Ohio, TSMC's Arizona; manufacturing construction spending; Japan's, Germany's, China's and India's chip money
     called      Intel's 2022 forecast for Ohio against its 2025 report; this series' call on the Suez Canal
 """
 
@@ -102,6 +102,16 @@ def results() -> dict:
     R["shortage"]["used"] = {k: v for k, v in used.items() if k >= 2018}
     R["shortage"]["used_jan21"] = used[2021.0]
     R["shortage"]["used_peak"] = max((v, k) for k, v in used.items() if 2021 <= k < 2023)
+    R["shortage"]["inv_last_label"] = _month_label(max(inv))
+    asm20 = float(np.mean([v for k, v in asm.items() if 2020 <= k < 2021]))
+    # the same shortage in Europe: Eurostat's volume index of motor vehicle production (2021 = 100)
+    R["shortage"]["fall"] = {"United States": 100 * (1 - R["shortage"]["asm21"] / R["shortage"]["asm19"]),
+                             "European Union": 100 * (1 - get("es57.eu.2021") / get("es57.eu.2019")),
+                             "Germany": 100 * (1 - get("es57.de.2021") / get("es57.de.2019"))}
+    R["shortage"]["eu_sliding"] = get("es57.eu.2019") < get("es57.eu.2017")   # already falling before the pandemic
+    R["shortage"]["worse_than_2020"] = {"United States": R["shortage"]["asm21"] < asm20,
+                                        "European Union": get("es57.eu.2021") < get("es57.eu.2020"),
+                                        "Germany": get("es57.de.2021") < get("es57.de.2020")}
 
     # shocks
     pw: dict = collections.defaultdict(dict)
@@ -127,6 +137,7 @@ def results() -> dict:
                        gas_peak=max((v, k) for k, v in gas.items() if 2022 <= k < 2023), gas_last=gas[max(gas)],
                        pan22=yavg("Panama Canal", 2022), pan_low=min((v, k) for k, v in monthly["Panama Canal"].items() if 2023 <= k < 2025),
                        pan24=monthly["Panama Canal"][2024 + 11 / 12],
+                       chem_de={y: get(f"es57.chem.de.{y}") for y in (2021, 2022, 2023, 2025)},
                        lanes={c: yavg(c, 2025) for c in ("Malacca Strait", "Strait of Hormuz", "Cape of Good Hope", "Suez Canal",
                                                          "Bab el-Mandeb Strait", "Panama Canal")})
 
@@ -169,6 +180,11 @@ def results() -> dict:
                        mc19=float(np.mean([v for k, v in mc.items() if 2019 <= k < 2020])) / 1000,
                        mc_peak=max((v, k) for k, v in mc.items()), mc_last=mc[max(mc)] / 1000,
                        chips_y=chips_y, chips_last=(chips[max(chips)], _month_label(max(chips))))
+    # other states' chip money, in their own currencies and in dollars at 2025's average rates (Part 56's H.10 rows)
+    R["states"]["abroad"] = dict(jp=get("jp.nedo.budget"), jp_usd=get("jp.nedo.budget") / get("fx56.jpy"),
+                                 de=get("tsm.esmc_aid"), de_usd=get("tsm.esmc_aid") * get("fx56.eur"),
+                                 cn=get("cn.bigfund3"), cn_usd=get("cn.bigfund3") / get("fx56.cny"),
+                                 inr=get("in.ism"), in_usd=get("in.ism") / 100 / get("fx56.inr"))
 
     # Called it?
     R["called"] = dict(promised=int(get("intc57.ohio.prod")), slowed=int(get("intc57.ohio.slow")), az_year=int(get("tsm57.az.prod")),
@@ -199,6 +215,7 @@ def main():
     print("imports bn", {c: {y: round(v) for y, v in d.items() if y in (2017, 2025)} for c, d in I["bn"].items()})
     St = R["states"]
     print("states", {k: v for k, v in St.items() if k != "mc"})
+    print("shortage abroad", R["shortage"]["fall"], R["shortage"]["worse_than_2020"], R["shortage"]["inv_last_label"])
     print("called", R["called"])
 
 

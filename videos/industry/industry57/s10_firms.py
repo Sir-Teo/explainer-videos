@@ -7,11 +7,13 @@ class Firms(VoiceoverScene):
     def construct(self):
         card(self, 8, "What firms and states did", "After the shocks, who built the spare capacity?",
              "Chapter eight. What firms and states did. After 2021 the words of the day were resilience, nearshoring and "
-             "friend-shoring. Here is what the money did.", lit=("change", "dollar"))
+             "friend-shoring: making things closer to home, or in friendly countries. What did the money actually do?",
+             lit=("change", "dollar"))
         self.firms()
         self.construction()
         self.intel()
         self.tsmc()
+        self.abroad()
         self.output()
         self.lesson_()
 
@@ -41,12 +43,11 @@ class Firms(VoiceoverScene):
         m = marker(ch.ax, St["mc_peak"][1], St["mc_peak"][0] / 1000, f"{bn(St['mc_peak'][0] / 1000)}", SAFE, side=UP)
         src = source("Census Bureau, construction spending: manufacturing, via FRED (TLMFGCONS)", size=12)
         beat(self,
-             "<bookmark mark='a'/> States paid too. America's spending on building factories ran at about "
-             f"{St['mc19']:.0f} billion dollars a year in 2019. After the chips and clean-energy subsidies of 2022 <bookmark mark='b'/> "
-             f"it tripled, to a peak of about {St['mc_peak'][0] / 1000:.0f} billion in 2024, and was about {St['mc_last']:.0f} "
-             "billion in October 2026. Those laws subsidized chip, battery and solar factories, the industries chapters three "
-             "and five showed were most concentrated. Since the peak, as projects were finished or slowed, spending has "
-             f"fallen back by about {100 * (1 - St['mc_last'] / (St['mc_peak'][0] / 1000)):.0f} per cent.",
+             "<bookmark mark='a'/> States paid too, and America's figures show it best. Its spending on building factories "
+             f"ran at about {St['mc19']:.0f} billion dollars a year in 2019. After the chip and clean-energy subsidy laws of "
+             "2022 <bookmark mark='b'/> it tripled, peaking in 2024. Those laws paid for chip, battery and solar factories, the "
+             "stages chapter three showed were most concentrated. Since the peak, as projects were finished or slowed, "
+             f"spending has fallen back by about {100 * (1 - St['mc_last'] / (St['mc_peak'][0] / 1000)):.0f} per cent.",
              base=[ch.frame, src], steps=[ch.lines["factory construction"], m])
 
     def intel(self):
@@ -72,9 +73,30 @@ class Firms(VoiceoverScene):
              f"<bookmark mark='a'/> TSMC announced its first Arizona factory in 2020: about {St['az']:.0f} billion dollars over "
              f"nine years, with production targeted for 2024. <bookmark mark='b'/> By 2026 its plans for America had grown to "
              f"{St['az_now']:.0f} billion, <bookmark mark='c'/> helped by a federal grant of up to {St['grant']:.1f} billion. "
-             "In this series' reading, moving a chokepoint takes tens of billions and most of a decade, and the most advanced "
-             "stage stays where it is until the copy is built.",
+             "Moving a chokepoint takes tens of billions and most of a decade, and until the copy is built, the most advanced "
+             "stage stays where it was.",
              base=[src], steps=list(c))
+
+    def abroad(self):
+        A = R["states"]["abroad"]
+        c = stat_cards([(bn(A["jp_usd"]), "Japan: chip-plant fund, 2022-2030", NODE),
+                        (bn(A["de_usd"], 1), "Germany: aid for TSMC's Dresden fab", STOCK),
+                        (bn(A["cn_usd"]), "China: third state chip fund, 2024", CN),
+                        (bn(A["in_usd"]), "India: chip and display programme", SAFE)], y=0.6, size=36, span=12.6)
+        note = tx("in their own money: 2.2 trillion yen; 5 billion euros; 344 billion yuan; 76,000 crore rupees. "
+                  "In dollars at 2025's average exchange rates", 15, GREY_B).move_to([0, -1.5, 0])
+        fit(note)
+        src = source("NEDO (Japan); TSMC, Form 20-F for 2025; China Construction Bank, HKEX filing, 27 May 2024; India's Press "
+                     "Information Bureau, 2021 and 2024; Federal Reserve H.10 (Parts 15 and 56)", size=12)
+        beat(self,
+             "<bookmark mark='a'/> America was not alone. Japan budgeted the equivalent of about "
+             f"{A['jp_usd']:.0f} billion dollars for chip plants through 2030, TSMC's Japanese venture among them. "
+             "<bookmark mark='b'/> Germany agreed five billion euros of aid for TSMC's plant in Dresden. "
+             "<bookmark mark='c'/> China set up a third state chip fund in 2024, its capital to be paid in over ten years. "
+             "<bookmark mark='d'/> And India offered to pay up to half the cost of a fab, and approved one in Gujarat, built "
+             "by Tata with a partner, PSMC. Each government looked at the same table as chapter three, and each decided that "
+             "a chokepoint abroad was worth paying to copy at home.",
+             base=[note, src], steps=list(c))
 
     def output(self):
         St = R["states"]
@@ -85,19 +107,21 @@ class Firms(VoiceoverScene):
         fit(hd)
         src = source("Federal Reserve, industrial production: semiconductors and other electronic components, via FRED (IPG3344S); yearly means", size=12)
         beat(self,
-             "<bookmark mark='a'/> Did the money make more chips at home? The Federal Reserve's index of American output of "
-             f"chips and electronic components averaged about {Y[2019]:.0f} in 2019, <bookmark mark='b'/> {Y[2022]:.0f} in "
-             f"2022, <bookmark mark='c'/> {Y[2025]:.0f} in 2025, <bookmark mark='d'/> and reached {last:.0f} in {lab}. Output "
-             "has risen by about a third since the subsidies began, though the index counts every kind of component, not only "
-             "the leading-edge chips the laws were written for.",
+             "<bookmark mark='a'/> Did the money make more chips in America? Take the Federal Reserve's index of the country's "
+             "output of chips and electronic components, <bookmark mark='b'/> which averaged "
+             f"{Y[2022]:.0f} in 2022, the year of the laws. <bookmark mark='c'/> It kept climbing, <bookmark mark='d'/> to "
+             f"{last:.0f} in {lab}: about a third more. But the index counts every kind of component, from the humblest "
+             "to the newest, so it cannot say whether the leading-edge chips the laws were written for have moved at all. "
+             "That answer will come from the new fabs themselves, as they reach full output.",
              base=[hd, src], steps=list(c))
 
     def lesson_(self):
         lesson(self, "What firms and states did",
                [("firms held more stock and found second suppliers", STOCK),
                 ("assembly moved to Mexico and Vietnam; the first stages less", MX),
-                ("America's factory building tripled with subsidy", SAFE),
+                ("states paid for copies at home: America, Japan, Europe, China, India", SAFE),
                 ("and the boldest promise, Intel's in Ohio, was slowed", CHIP)],
-               "So: <bookmark mark='a'/> firms held more stock and found second suppliers. <bookmark mark='b'/> Assembly moved to "
-               "Mexico and Vietnam, the first stages much less. <bookmark mark='c'/> America's factory building tripled with "
-               "subsidy. <bookmark mark='d'/> And the boldest promise, Intel's in Ohio, was slowed, as chapter ten shows.")
+               "What changed after the shocks? <bookmark mark='a'/> Firms held more stock and found second suppliers. "
+               "<bookmark mark='b'/> Assembly moved to Mexico and Vietnam, the first stages much less. <bookmark mark='c'/> "
+               "Governments, America's and many others, paid for copies of the chokepoints at home. <bookmark mark='d'/> And "
+               "the boldest promise, Intel's in Ohio, was slowed, as chapter ten shows.")

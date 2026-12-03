@@ -194,3 +194,60 @@ add(
     ifr("ifr.act2023", 541302, "units", "world installations in 2023", url=IFR24, fact="2023",
         source="International Federation of Robotics, press release of 24 September 2024"),
 )
+
+# --- the landscape beyond America: Japan, China and Europe (checked 2026-12-03) ---------------------------------------
+C2 = "2026-12-03"
+KOM = "https://www.komatsu.jp/en/-/media/home/ir/library/results/"
+KOM25, KOM23, KOM22 = (KOM + "2025/en_fy254qpresentation.pdf", KOM + "2023/en_fy23q4presentation.pdf",
+                       KOM + "2022/en_fy22q4presentation.pdf")
+KUB26 = "https://www.kubota.com/ir/financial/integrated/integrated-report/data/kubota_report_2026_en.pdf"
+SANY25 = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042906244.pdf"
+KONE25 = ("https://assets.kone.com/adobe/assets/urn:aaid:aem:f93ba782-9bb3-4d76-b2df-16301cd081cf/renditions/original/as/"
+          "KONE%20Annual%20Review%202025.pdf")
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    r2("komatsu.rev", 4132.8, "JPY billion", "net sales, consolidated, fiscal year to 31 March 2026 (Komatsu's 'FY2025'; "
+       "FY2024: 4,104.4)", "Komatsu Ltd., Business Results for FY2025 (28 April 2026 presentation, Highlights, p. 4)", KOM25,
+       "FY2025 (to 2026-03-31)"),
+    r2("komatsu.ni", 376.4, "JPY billion", "net income attributable to Komatsu Ltd., fiscal year to 31 March 2026 "
+       "(FY2024: 439.6)", "Komatsu Ltd., Business Results for FY2025 (Highlights, p. 4)", KOM25, "FY2025 (to 2026-03-31)"),
+    r2("komatsu.m5", 0.0921, "share of revenue", "net income attributable to Komatsu Ltd. over net sales, median of the "
+       "fiscal years to March 2022-2026 (224.9/2,802.3, 326.4/3,543.5, 393.4/3,865.1, 439.6/4,104.4, 376.4/4,132.8, JPY "
+       "billion)", "Komatsu Ltd., Business Results for FY2022, FY2023 and FY2025 (Highlights, p. 4 of each)", KOM22,
+       "FY2021-FY2025", note="FY2022 and FY2023 from " + KOM23 + "; FY2024 and FY2025 from " + KOM25),
+    r2("kubota.rev", 3018.9, "JPY billion", "revenue, consolidated, year to 31 December 2025 (2021-2024: 2,196.8, 2,677.0, "
+       "3,020.7, 3,016.3); overseas revenue 77.3% of the total", "Kubota Corporation, Kubota Report 2026 (Financial "
+       "Highlights, five years, p. 8)", KUB26, "2025"),
+    r2("kubota.m5", 0.0764, "share of revenue", "profit attributable to owners of the parent over revenue, median of "
+       "2021-2025 (174.8/2,196.8, 156.5/2,677.0, 238.5/3,020.7, 230.4/3,016.3, 186.7/3,018.9, JPY billion)",
+       "Kubota Corporation, Kubota Report 2026 (Financial Highlights, p. 8)", KUB26, "2021-2025"),
+    r2("kubota.escorts", 2022, "year", "Kubota made the Indian tractor maker Escorts (now Escorts Kubota Limited) a "
+       "consolidated subsidiary in 2022, and plans to 'focus management resources on Business & Projects from India with "
+       "their great growth potential'", "Kubota Corporation, Kubota Report 2026 (history, p. 6; CFO's message, p. 29)",
+       KUB26, "2022; 2026"),
+    r2("sany.rev", 89699.5, "RMB million", "revenue, consolidated (IFRS), 2025 (2022-2024: 80,838.5, 74,018.9, 78,383.4)",
+       "Sany Heavy Industry Co., Ltd., 2025 Annual Report (Financial Highlights, IFRS, p. 6)", SANY25, "2025"),
+    r2("sany.m4", 0.0686, "share of revenue", "profit attributable to owners of the parent over revenue, median of "
+       "2022-2025, the four IFRS years in its first Hong Kong annual report (4,301.0/80,838.5, 4,527.5/74,018.9, "
+       "5,955.6/78,383.4, 8,408.1/89,699.5, RMB million)", "Sany Heavy Industry Co., Ltd., 2025 Annual Report (Financial "
+       "Highlights, p. 6)", SANY25, "2022-2025"),
+    r2("sany.intl", 0.63, "share of revenue", "revenue from international business, 2025: 'approximately RMB56.27 billion, "
+       "... accounting for approximately 63% of the total'; 'more than 400 overseas subsidiaries, joint ventures and "
+       "premium distributors'", "Sany Heavy Industry Co., Ltd., 2025 Annual Report (Chairman's Statement, p. 9; "
+       "Management Discussion and Analysis, p. 12)", SANY25, "2025"),
+    r2("kone.rev", 11245.2, "EUR million", "sales, 2025 (2021-2024: 10,514, 10,907, 10,952, 11,098); Service 42%, "
+       "Modernization 21%, New Building Solutions 36% of sales", "KONE Corporation, Annual Review 2025 (Key figures and "
+       "financial development, p. 30; sales by business, p. 97)", KONE25, "2025"),
+    r2("kone.m5", 0.0866, "share of revenue", "net income over sales, median of 2021-2025 (1,023/10,514, 784/10,907, "
+       "932/10,952, 961/11,098, 992/11,245, EUR million; net income attributable to shareholders was 980.1 in 2025)",
+       "KONE Corporation, Annual Review 2025 (Key figures and financial development, p. 30)", KONE25, "2021-2025"),
+    r2("kone.base", 1.8, "million units", "maintenance base at the end of 2025: 'approximately 1.8 million units'",
+       "KONE Corporation, Annual Review 2025 (p. 11)", KONE25, "2025-12-31"),
+    r2("kone.service", 0.63, "share of sales", "Service (42%) and Modernization (21%) together, 2025 (4,753.6 + 2,394.0 of "
+       "11,245.2 EUR million)", "KONE Corporation, Annual Review 2025 (sales by business, p. 97)", KONE25, "2025"),
+)

@@ -7,7 +7,7 @@ from videos.industry.industry57.common import *  # noqa: F403
 class Why(VoiceoverScene):
     def construct(self):
         card(self, 4, "Why chokepoints form", "If concentration is dangerous, why does it keep happening?",
-             "Chapter four. Why chokepoints form. Nobody plans a chokepoint. They grow out of the same forces this series has "
+             "Chapter four. Why chokepoints form. Nobody plans a chokepoint. They grow out of the same forces earlier parts "
              "met in almost every industry: scale, learning, clusters, and the cost of keeping a spare.", lit=("moat", "cost"))
         self.learning()
         self.cluster()
@@ -57,9 +57,9 @@ class Why(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Cost drives it too. The FDA's 2019 testimony on medicines cited an index of what ingredient "
              "makers pay: if a Western plant's average wage is a hundred, <bookmark mark='b'/> an Indian plant's is about ten, "
-             f"<bookmark mark='c'/> and a Chinese plant's about {w:.0f}. Off-patent medicines sell on price, Part 20 showed, so "
-             "their ingredients moved, in this series' reading, to where they were cheapest to make, which is how a country "
-             "with no special advantage but cost came to hold a stage of the medicine chain.",
+             f"<bookmark mark='c'/> and a Chinese plant's about {w:.0f}. Off-patent medicines, the generics, sell on price, as "
+             "Part 20 showed, so their makers buy ingredients wherever they are cheapest to make. That is how a country with no "
+             "special advantage but cost came to hold a stage of the medicine chain.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def spare(self):
@@ -82,6 +82,7 @@ class Why(VoiceoverScene):
                 ("scale and learning make the biggest the cheapest", SAFE),
                 ("clusters and subsidies pull a stage into one place", STOCK),
                 ("and the spare pays off for others more than for the buyer", SHOCK)],
-               "So: <bookmark mark='a'/> each buyer picks the cheapest supplier, <bookmark mark='b'/> scale and learning make the "
-               "biggest the cheapest, <bookmark mark='c'/> clusters and subsidies pull a stage into one place, "
-               "<bookmark mark='d'/> and the spare that would protect everyone pays off for others more than for the buyer.")
+               "Put the forces together. <bookmark mark='a'/> Each buyer picks the cheapest supplier. <bookmark mark='b'/> "
+               "Scale and learning make the biggest supplier the cheapest. <bookmark mark='c'/> Clusters and subsidies pull a "
+               "stage into one place. <bookmark mark='d'/> And the spare that would protect everyone pays off for others more "
+               "than for the buyer. No one decision is foolish; the chokepoint is what they add up to.")

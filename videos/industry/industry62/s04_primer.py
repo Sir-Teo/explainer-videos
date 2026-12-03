@@ -55,7 +55,7 @@ class Primer(VoiceoverScene):
         hd = tx("This series' coverage checklist: what every part covers", 21, NEW, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("this series' standard (SYLLABUS 1.1), modelled on the industry primer", size=12)
         beat(self,
-             "<bookmark mark='a'/> This series borrowed that primer's shape. Every part has covered the same fifteen "
+             "<bookmark mark='a'/> These films borrowed that primer's shape. Every part has covered the same fifteen "
              "things: what is sold, five dates, how it is made, the economics of one unit, the costs, demand, pricing and "
              "the chain the money travels down. <bookmark mark='b'/> Then the structure and its returns, the state, the "
              "cycle and the risks, the landscape on a stated date, the workers, what is changing, and how to read the "
@@ -94,7 +94,7 @@ class Primer(VoiceoverScene):
                          (bn(get("hd62.acq25"), 1), "of extra sales in fiscal 2025 from the two", NEW)], y=-1.2, size=34, span=9.0)
         src = source("The Home Depot, Forms 10-K for fiscal 2024 and 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is what The Home Depot's annual reports told chapter one's forecaster that no data "
+             "<bookmark mark='a'/> Consider what The Home Depot's annual reports told chapter one's forecaster that no data "
              f"series could. Fiscal 2024 had a fifty-third week, which added about {get('hd62.week53'):.1f} billion "
              f"dollars of sales. <bookmark mark='b'/> SRS, bought that June, added {get('hd62.srs24'):.1f} billion. "
              f"<bookmark mark='c'/> In September 2025 SRS bought GMS, a distributor of drywall and ceilings, for about "
@@ -139,7 +139,7 @@ class Primer(VoiceoverScene):
                 ("this series' fifteen-item checklist is that primer's shape", NEW),
                 ("the filings hold most answers, if you know the items", LIVE),
                 ("read a measure's definition before its number", CASH)],
-               "So: <bookmark mark='a'/> the first report on a company covers the industry, the company, a model, a value, "
-               "the risks and a rating. <bookmark mark='b'/> This series' checklist has the same shape. "
+               "<bookmark mark='a'/> The first report on a company covers the industry, the company, a model, a value, "
+               "the risks and a rating. <bookmark mark='b'/> The checklist behind these films has the same shape. "
                "<bookmark mark='c'/> Most of the answers are in the filings, if you know which item to open. "
                "<bookmark mark='d'/> And every industry's favourite measure has a definition, which you read first.")

@@ -89,11 +89,11 @@ class Fund(VoiceoverScene):
         hd = tx(f"Where the deals' {mn(tot)} of proceeds went", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The deals bring in {tot:,.0f} million dollars. <bookmark mark='b'/> First the investors get "
-             f"back all {contrib:,.0f} million they paid in, then their hurdle, then the manager catches up; in the end the "
-             f"investors' profit is {lp_total - contrib:,.0f} million and the manager's carry {Fr['carry_total']:.0f}. "
-             f"<bookmark mark='c'/> And the management fees, {Fr['fee_total']:.0f} million over the fund's life, were paid out of "
-             "the investors' money all along.",
+             "<bookmark mark='a'/> Now the deals are sold, and the money is divided in a fixed order, which the industry calls "
+             "the waterfall. <bookmark mark='b'/> First the investors get back everything they paid in, then their hurdle, then "
+             f"the manager catches up; in the end the investors' profit is about {lp_total - contrib:,.0f} million, and the "
+             f"manager's carry about a quarter of that. <bookmark mark='c'/> And the management fees, {Fr['fee_total']:.0f} "
+             "million over the fund's life, were paid out of the investors' money all along.",
              base=[hd, tag], steps=[bar, labs, fees])
 
     def gross_net(self):
@@ -107,11 +107,10 @@ class Fund(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         gp = sum(Fr["proceeds"]) - sum(Fr["invest"])
         beat(self,
-             f"<bookmark mark='a'/> So a fund has two returns. The deals made {100 * Fr['gross_irr']:.1f} per cent a year, doubling "
-             f"their money. <bookmark mark='b'/> The investors made {100 * Fr['net_irr']:.1f} per cent, {Fr['tvpi']:.2f} times "
-             f"theirs. <bookmark mark='c'/> Fees and carry took {Fr['fee_total'] + Fr['carry_total']:.0f} million of the "
-             f"{gp:.0f} million of profit: about a third. Every number a buyout firm advertises should be read with that gap in "
-             "mind.",
+             f"<bookmark mark='a'/> So a fund has two returns. The deals made about {100 * Fr['gross_irr']:.0f} per cent a year, "
+             f"doubling their money. <bookmark mark='b'/> The investors made about {100 * Fr['net_irr']:.0f}. "
+             "<bookmark mark='c'/> Fees and carry took about a third of the profit. Every number a buyout firm advertises should "
+             "be read with that gap in mind: ask whether it is gross or net.",
              base=[rows.axis, hd, tag], steps=list(rows) + [note])
 
     def lesson(self):
@@ -122,7 +121,8 @@ class Fund(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> institutions commit; the manager draws the money and returns it. <bookmark mark='b'/> It "
-             "earns a fee every year and a fifth of the profit above a hurdle. <bookmark mark='c'/> Investors are out of pocket "
-             "for years: the J-curve. <bookmark mark='d'/> And the gross and net returns differ by a third of the profit.",
+             "The fund, then, in four lines. <bookmark mark='a'/> Institutions commit; the manager draws the money and returns "
+             "it. <bookmark mark='b'/> It earns a fee every year and a fifth of the profit above a hurdle. <bookmark mark='c'/> "
+             "Investors are out of pocket for years: the J-curve. <bookmark mark='d'/> And what the deals make and what the "
+             "investors keep differ by about a third of the profit.",
              base=[head("The fund: commitments, fees and carry"), tag], steps=list(g))

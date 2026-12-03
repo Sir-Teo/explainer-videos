@@ -59,8 +59,8 @@ class Loyalty(VoiceoverScene):
              f"per cent of all room revenue. <bookmark mark='b'/> An online agent charges {100 * H['commission']:.0f} per cent, "
              f"but only on the rooms it sells. <bookmark mark='c'/> A booking on the brand's own site costs about "
              f"{100 * H['direct']:.0f} per cent, for the card payment and the booking engine. <bookmark mark='d'/> The brand "
-             "earns its fee by moving bookings from the second line to the third: an independent hotel, in this series' "
-             "assumptions, sells half its rooms through agents; a branded one a quarter.",
+             "earns its fee by moving bookings from the second line to the third: an independent hotel in the Works "
+             "sells half its rooms through agents; a branded one a quarter.",
              base=[rows.axis, hd, tag], steps=[rows[0], rows[1], rows[2], note])
 
     def discount(self):
@@ -79,5 +79,5 @@ class Loyalty(VoiceoverScene):
              f"At ten per cent off, the agents' share falls from {100 * o[0.0]:.0f} to {100 * o[0.1]:.0f} per cent of rooms, "
              f"and the hotel's profit falls from {L['disc'][0.0] / 1e6:.2f} million to {L['disc'][0.1] / 1e6:.2f}. A member "
              "discount pays only if it brings guests who would not otherwise come, or moves a great many bookings away from "
-             "the agents. In this series' reading, that is the owners' gamble whenever a brand asks them to fund a member rate.",
+             "the agents. That is the owners' gamble whenever a brand asks them to fund a member rate.",
              base=[ch.frame, tag], steps=[VGroup(*ch.lines.values(), *ch.labels.values()), mk])

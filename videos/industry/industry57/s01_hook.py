@@ -43,11 +43,12 @@ class Hook(VoiceoverScene):
         fit(note)
         src = source("Evonik Industries, press release of 4 April 2012", size=12)
         beat(self,
-             "<bookmark mark='a'/> Few people outside chemistry had heard of CDT. It is turned into laurolactam, "
-             "<bookmark mark='b'/> which is made into a tough plastic, polyamide 12. <bookmark mark='c'/> And polyamide 12, "
-             "Evonik said, is a key component in making cars. <bookmark mark='d'/> Evonik called itself one of the leading "
-             "producers. In this series' reading, the fire was a lesson in how far back a car's supply chain runs: few car "
-             "makers buy CDT, but many buy parts made from it, from suppliers who buy from others.",
+             "<bookmark mark='a'/> Few people outside chemistry had heard of CDT, short for cyclododecatriene. It is turned "
+             "into laurolactam, <bookmark mark='b'/> the building block of a tough plastic, polyamide 12, or PA12 for short. "
+             "<bookmark mark='c'/> Plastic parts made of PA12, Evonik said, are key components in making cars, "
+             "<bookmark mark='d'/> and Evonik was one of the leading producers. Hardly any car maker buys CDT. But many buy "
+             "parts made of PA12, from suppliers who buy the plastic from others, who make it from someone's laurolactam. The "
+             "fire showed how far back a car's supply chain runs, and how little of it the car maker can see.",
              base=[arrows, note, src], steps=list(boxes))
 
     def reach(self):
@@ -62,9 +63,11 @@ class Hook(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The fire reached far beyond one plant. Evonik's release listed four of its product families "
              "affected, and the places polyamide 12 goes: <bookmark mark='b'/> cars, <bookmark mark='c'/> the solar industry, "
-             "<bookmark mark='d'/> offshore pipelines, and sporting and household goods. One chemical, made in few places, "
-             "sat under all of them. In this series' reading, that is what makes a chokepoint: not size, but how many "
-             "different industries share it without knowing.",
+             "<bookmark mark='d'/> offshore pipelines, and sporting and household goods. One chemical sat under all of them. "
+             "That is what makes a chokepoint: not its size, but how many different industries lean on it without knowing. "
+             "Evonik also pointed to the way out. It said a plant-based plastic of its own could be modified to do much the "
+             "same job in many of those uses. Whether a lost link hurts depends on exactly that: how quickly something else "
+             "can take its place.",
              base=[hd, src], steps=list(g))
 
     def question(self):
@@ -85,10 +88,12 @@ class Hook(VoiceoverScene):
         g = web_diagram()
         tag = estimate_tag("the Works' web (explainer/industry/works/world.py): this series' assumptions", size=12)
         beat(self,
-             "<bookmark mark='a'/> The series has built model companies for dozens of industries. Here they are joined into one "
-             "web: on the left, chokepoints; in the middle, the industries that draw on them; on the right, the cars, phones "
-             "and solar panels the world buys. <bookmark mark='b'/> This part pulls links out of it, and then looks at the "
-             "real ones.",
+             "<bookmark mark='a'/> To watch such a loss travel, we use the Works: model companies built in code over earlier "
+             "parts, a chemical plant, a chip fab, a car maker and dozens more, whose figures come from simulating how they "
+             "operate. Here they are joined into one web: on the left, the chokepoints; in the middle, the industries that "
+             "draw on them; on the right, the cars, phones and solar panels the world buys. <bookmark mark='b'/> First we pull "
+             "links out of this model web, where every strand is in plain sight. Then we look at the real ones, where nobody "
+             "can see them all.",
              base=[tag], steps=[VGroup(g[0], g[1]), g[2]])
 
     def title(self):

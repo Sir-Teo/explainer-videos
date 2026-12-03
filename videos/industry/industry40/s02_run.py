@@ -10,8 +10,9 @@ class Run(VoiceoverScene):
              "numbers: the price of the box, and the share you take of every game sold for it.", lit=("unit", "dollar"))
         self.board()
         self.sides()
-        self.prices()
+        self.choose()
         self.tip()
+        self.prices()
         self.split()
         self.path()
         self.spending()
@@ -26,8 +27,10 @@ class Run(VoiceoverScene):
                    tx(f"the rival: ${Gn['rival_price']:.0f}, taking {100 * Gn['rival_fee']:.0f}% of every game", 17, RIVAL, bold=True),
                    tx(f"{Gn['households'] / 1e6:.0f} million households, {Gn['years']} years", 17, PLAYER, bold=True)
                    ).arrange(DOWN, buff=0.3).move_to([0, 2.4, 0])
-        tag = estimate_tag("the Works: a console generation; every input is this series' assumption (explainer/industry/works/console.py)", size=12)
+        tag = estimate_tag("the Works: a console generation; every input is an assumption (explainer/industry/works/console.py)", size=12)
         beat(self,
+             "This chapter runs on the Works, the model companies built in code for this course, where every input is an "
+             "assumption you can change and every result can be checked. "
              f"<bookmark mark='a'/> Your console costs {Gn['cost']:.0f} dollars to build at launch, less each year as parts get "
              f"cheaper. <bookmark mark='b'/> Your rival will sell at {Gn['rival_price']:.0f} dollars and take "
              f"{100 * Gn['rival_fee']:.0f} per cent of every game. <bookmark mark='c'/> There are {Gn['households'] / 1e6:.0f} "
@@ -39,12 +42,39 @@ class Run(VoiceoverScene):
         dv = VGroup(draw.crowd(6, 0.6, DEV, cols=3), tx("developers make games for the console with the most players", 15, DEV, bold=True)).arrange(DOWN, buff=0.25).move_to([3.6, 0.0, 0])
         a1 = CurvedArrow(pl.get_top() + UP * 0.1, dv.get_top() + UP * 0.1, angle=-PI / 3, color=GREY_B)
         a2 = CurvedArrow(dv.get_bottom() + DOWN * 0.1, pl.get_bottom() + DOWN * 0.1, angle=-PI / 3, color=GREY_B)
-        tag = estimate_tag("this series' illustration", size=12)
+        tag = estimate_tag("an illustration", size=12)
         beat(self,
-             "Two groups have to choose you. <bookmark mark='a'/> Players buy the console with the most games for the money. "
+             "Two groups have to choose you. Economists call this a two-sided market: a platform that sells to two kinds of "
+             "customer, each of whom wants the platform because the other is there. <bookmark mark='a'/> Players buy the console with the most games for the money. "
              "<bookmark mark='b'/> Developers make games for the console with the most players, after your cut. "
              "<bookmark mark='c'/> Each side brings the other: a lead on one side becomes a lead on both.",
              base=[tag], steps=[pl, dv, VGroup(a1, a2)])
+
+    def choose(self):
+        Gn = R["run"]["gen"]
+        rp = Gn["rival_price"]
+        opts = [("A", f"${rp - 50:.0f}: fifty under", "lose more on every box, win the crowd", PLAYER),
+                ("B", f"${rp:.0f}: match the rival", "split the market; nobody gets an edge", STOCK),
+                ("C", f"${rp + 50:.0f}: fifty over", "a better margin on every box sold", HW)]
+        cards = VGroup()
+        for k, (L, t, sub, col) in enumerate(opts):
+            box = RoundedRectangle(corner_radius=0.12, width=3.8, height=2.6, stroke_color=col, stroke_width=2.5,
+                                   fill_color="#1F2633", fill_opacity=1)
+            txt = VGroup(tx(L, 40, col, bold=True), tx(t, 18, WHITE, bold=True), tx(sub, 13, GREY_A)).arrange(DOWN, buff=0.18)
+            if txt.width > 3.5:
+                txt.scale_to_fit_width(3.5)
+            cards.add(VGroup(box, txt.move_to(box)))
+        cards.arrange(RIGHT, buff=0.35).move_to([0, 0.2, 0])
+        ask = tx("Pause, and choose", 22, STOCK, bold=True).to_edge(DOWN, buff=1.0)
+        hd = tx(f"The rival launches at ${rp:.0f}, taking 30% of games: your price?", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             "Now decide, before you see what happens. Your fee is the usual thirty per cent, like the rival's. "
+             f"<bookmark mark='a'/> You could undercut: {rp - 50:.0f} dollars, losing more on every box to win players. "
+             f"<bookmark mark='b'/> You could match the rival at {rp:.0f}, and let the games decide. "
+             f"<bookmark mark='c'/> Or you could charge {rp + 50:.0f}, betting that a better margin on each box beats a smaller "
+             "crowd. <bookmark mark='d'/> Pause here, and pick one.",
+             base=[hd, tag], steps=[cards[0], cards[1], cards[2], ask])
 
     def prices(self):
         S = R["run"]["sweep"]
@@ -55,29 +85,31 @@ class Run(VoiceoverScene):
         mk = marker(ch.ax, b, S[b]["profit"] / 1e9, f"best: ${b}, {bn(S[b]['profit'] / 1e9, 1)}", PROFIT, side=UP)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "Take the usual thirty per cent and try every price. <bookmark mark='a'/> Price it at 299 dollars and you sell "
-             f"to most of the market but lose so much on each box that you make only {S[299]['profit'] / 1e9:.1f} billion over the "
-             f"generation. Price it at 699 and you make money on every box but sell few: {S[699]['profit'] / 1e9:.1f} billion. "
-             f"<bookmark mark='b'/> The best price is {b} dollars, below what the box costs to make at launch: "
-             f"{S[b]['profit'] / 1e9:.1f} billion.",
+             "Was fifty dollars under the best you could do? Try every price, in steps of twenty-five dollars. "
+             "<bookmark mark='a'/> Price it at the bottom of the range and you sell to most of the market but lose so much on "
+             "each box that the generation barely pays. Price it at the top and you make money on every box but sell few. "
+             f"<bookmark mark='b'/> The best price is {b} dollars, the same as option A, and below what the box costs to make "
+             f"at launch: {S[b]['profit'] / 1e9:.1f} billion over the generation.",
              base=[ch.frame, tag], steps=[VGroup(*ch.lines.values(), *ch.labels.values()), mk])
 
     def tip(self):
         U = R["run"]
         rows = [["your price", "your share of owners", "your games", "the rival's games", "your profit"]]
-        for lab, v in (("$50 below the rival", U["under"]), ("the same as the rival", U["even"]), ("$50 above", U["over"])):
+        for lab, v in (("A: $50 below the rival", U["under"]), ("B: the same as the rival", U["even"]), ("C: $50 above", U["over"])):
             rows.append([lab, f"{100 * v['final_share']:.0f}%", f"{v['final_titles']:.0f}", f"{v['rival_titles']:.0f}", bn(v["profit"] / 1e9, 1)])
         cols = [None, [PROFIT] * 5, [GREY_A] * 5, [LOSS] * 5]
         t = table(rows, col_x=[-6.2, -3.0, -0.6, 1.6, 4.2], top=1.4, row_h=0.85, size=17, colors=cols)
-        hd = tx("Fifty dollars decides the generation", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
+        hd = tx("A, B or C: fifty dollars decides the generation", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         tag = estimate_tag("the Works", size=12)
         U_, E, O = U["under"], U["even"], U["over"]
         beat(self,
-             "Look at what fifty dollars does. <bookmark mark='a'/> Fifty dollars below the rival, you end the generation with "
-             f"{100 * U_['final_share']:.0f} per cent of owners and {U_['final_titles'] / U_['rival_titles']:.0f} times as many games. "
-             f"<bookmark mark='b'/> At the same price, you split the market evenly. <bookmark mark='c'/> Fifty dollars above, you "
-             f"end with {100 * O['final_share']:.0f} per cent, and the developers have gone to the rival. The market tips: a small "
-             "lead in players becomes a large lead in games, which becomes a larger lead in players.",
+             "Here is what each choice does over seven years. <bookmark mark='a'/> A, fifty dollars under the rival: you end the "
+             f"generation with {100 * U_['final_share']:.0f} per cent of owners, {U_['final_titles'] / U_['rival_titles']:.0f} times "
+             f"as many games, and the most profit, {U_['profit'] / 1e9:.1f} billion. <bookmark mark='b'/> B, the same price: you "
+             f"split the market evenly and make {E['profit'] / 1e9:.1f}. <bookmark mark='c'/> C, fifty dollars over: you end with "
+             f"{100 * O['final_share']:.0f} per cent, the developers have gone to the rival, and the better margin on each box has "
+             "not made up for it. The market tips: a small lead in players becomes a large lead in games, which becomes a larger "
+             "lead in players.",
              base=[hd, tag, t[0]], steps=[t[1], t[2], t[3]])
 
     def split(self):
@@ -92,9 +124,10 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              f"Where does the money come from? <bookmark mark='a'/> The boxes earn {v['hw_total'] / 1e9:.1f} billion over seven "
-             f"years, only because they get cheaper to make. <bookmark mark='b'/> The games earn {v['sw_total'] / 1e9:.1f} billion. "
-             f"<bookmark mark='c'/> In the first year you lose {abs(v['hw'][0]) / 1e9:.2f} billion dollars on the boxes. The "
-             "console is the razor; the games are the blades.",
+             "years, and only because they get cheaper to make. <bookmark mark='b'/> The games earn far more. "
+             f"<bookmark mark='c'/> In the first year you lose {abs(v['hw'][0]) / 1e9:.1f} billion dollars on the boxes. It is the "
+             "old razor-and-blades trade: sell the razor near cost, and earn on the blades that only fit it. The console is the "
+             "razor; the games are the blades.",
              base=[rows.axis, hd, tag], steps=[rows[0], rows[1], note])
 
     def path(self):
@@ -109,9 +142,8 @@ class Run(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         beat(self,
              "Year by year the shape is always the same. <bookmark mark='a'/> The boxes lose money at launch and turn a small "
-             f"profit as they get cheaper to make: {v['hw'][0] / 1e9:.2f} billion dollars in the first year, "
-             f"{v['hw'][-1] / 1e9:.2f} in the last. <bookmark mark='b'/> The games' fee grows every year with the number of owners "
-             f"and the size of the library, to {v['sw'][-1] / 1e9:.2f} billion in the seventh year. A console maker is patient "
+             "profit as they get cheaper to make. <bookmark mark='b'/> The games' fee grows every year with the number of owners "
+             f"and the size of the library, to {v['sw'][-1] / 1e9:.1f} billion in the seventh year. A console maker is patient "
              "money: it buys an audience at launch and rents it out to developers for the rest of the generation.",
              base=[ch.frame, zero, tag], steps=[VGroup(L["profit on boxes"], Lb["profit on boxes"]), VGroup(L["profit on games"], Lb["profit on games"])])
 
@@ -128,10 +160,9 @@ class Run(VoiceoverScene):
              "How low should the box go? It depends on what owners spend on games. <bookmark mark='a'/> If an owner spends "
              f"{ks[0]:.0f} dollars a year, the best price is {B[ks[0]]['best']} dollars. <bookmark mark='b'/> At {ks[1]:.0f} "
              f"dollars, {B[ks[1]]['best']}. <bookmark mark='c'/> At {ks[2]:.0f} dollars, {B[ks[2]]['best']}, and the platform "
-             f"loses {-B[ks[2]]['hw0'] / 1e9:.1f} billion dollars on boxes in the first year to win "
-             f"{100 * B[ks[2]]['share']:.0f} per cent of owners. The more each player is worth inside the store, the more a "
-             "platform will pay to sign them up, which is why the console makers sell boxes at a loss and phone makers, whose "
-             "phones are bought for other reasons, do not.",
+             f"loses {-B[ks[2]]['hw0'] / 1e9:.1f} billion dollars on boxes in the first year to win most of the owners. The more "
+             "each player is worth inside the store, the more a platform will pay to sign them up. That is why the console makers "
+             "sell boxes at a loss, while phone makers, whose phones are bought for other reasons, do not.",
              base=[hd, tag, t[0]], steps=[t[1], t[2], t[3]])
 
     def fees(self):
@@ -146,17 +177,16 @@ class Run(VoiceoverScene):
         jt = tx(f"both at once: ${J['price']} and {100 * J['fee']:.0f}% earns {bn(J['profit'] / 1e9, 1)}, with {100 * J['share']:.0f}% of owners",
                 17, STOCK, bold=True).to_edge(DOWN, buff=0.75)
         beat(self,
-             "Now the other number. <bookmark mark='a'/> Take nothing from the games and you make "
-             f"{Fz[0.0]['profit'] / 1e9:.1f} billion. <bookmark mark='b'/> Thirty per cent, like the rival: "
+             "Now the other number, the share you take of every game. <bookmark mark='a'/> Take nothing from the games and you "
+             "make only what the boxes earn. <bookmark mark='b'/> Thirty per cent, like the rival: "
              f"{Fz[0.3]['profit'] / 1e9:.1f} billion. <bookmark mark='c'/> With your larger audience you can take a bit more: at forty "
              f"per cent, {Fz[0.4]['profit'] / 1e9:.1f} billion. <bookmark mark='d'/> Beyond that, developers start to leave for the "
-             f"rival; at seventy per cent it has {Fz[0.7]['rival_titles'] / Fz[0.7]['final_titles']:.0f} times your games. At this "
-             "price, the fee is limited by what developers can get elsewhere. <bookmark mark='e'/> Move both numbers at once and the "
-             f"Works goes further: a box at {J['price']} dollars and a fee of {100 * J['fee']:.0f} per cent earns "
-             f"{J['profit'] / 1e9:.1f} billion, because cheap boxes bring the players, and developers follow the players whatever "
-             "the fee. Real console makers have stayed near thirty per cent. In this series' reading, that is because the biggest "
-             "games are sold on every console and on personal computers too, so developers have other doors, which this model "
-             "leaves out.",
+             "rival, and at seventy per cent it has several times your games. At this price, the fee is limited by what developers "
+             "can get elsewhere. <bookmark mark='e'/> Move both numbers at once and the Works goes further: a box at "
+             f"{J['price']} dollars and a fee of {100 * J['fee']:.0f} per cent earns {J['profit'] / 1e9:.1f} billion, because cheap "
+             "boxes bring the players, and developers follow the players whatever the fee. Real console makers have stayed near "
+             "thirty per cent. The likely reason is one the model leaves out: the biggest games are sold on every console and on "
+             "personal computers too, so developers have other doors.",
              base=[rows.axis, hd, tag], steps=[rows[0], rows[3], rows[4], VGroup(rows[1], rows[2], *rows[5:]), jt])
 
     def lesson(self):
@@ -166,7 +196,8 @@ class Run(VoiceoverScene):
                  ("the fee is limited by what developers can earn elsewhere", DEV)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
-             "So: <bookmark mark='a'/> a console is sold near or below cost, and the games pay. <bookmark mark='b'/> Players "
-             "and developers follow each other, so the market tips. <bookmark mark='c'/> A small price advantage at launch can "
-             "decide a generation. <bookmark mark='d'/> And the fee is limited by what developers can earn elsewhere.",
+             "What the console taught. <bookmark mark='a'/> A console is sold near or below cost, and the games pay. "
+             "<bookmark mark='b'/> Players and developers follow each other, so the market tips. <bookmark mark='c'/> A small price "
+             "advantage at launch can decide a generation, which is why option A won. <bookmark mark='d'/> And the fee is limited "
+             "by what developers can earn elsewhere.",
              base=[head("Run it: what the console taught")], steps=list(g))

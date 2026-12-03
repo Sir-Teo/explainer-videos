@@ -321,6 +321,8 @@ def results() -> dict:
              what="memory and foundry", note="operating"),
         dict(name="SK hynix", region="Korea", revenue=get("skh.rev") * 1000 / krw, margin=get("skh.ni") / get("skh.rev"),
              what="memory", note=""),
+        dict(name="ASML", region="Europe", revenue=get("asml.rev") * eur, margin=get("asml.ni") / get("asml.rev"),
+             what="equipment", note=""),
         dict(name="Tokyo Electron", region="Japan", revenue=get("tel.rev") / jpy, margin=get("tel.ni") / get("tel.rev"),
              what="equipment", note=""),
         dict(name="Infineon", region="Europe", revenue=get("ifx.rev") * eur, margin=get("ifx.ni") / get("ifx.rev"),

@@ -29,7 +29,6 @@ class Pricing(VoiceoverScene):
         self.contracts()
         self.catalogue()
         self.ladder()
-        self.lesson()
 
     def four(self):
         mem = VGroup(draw.chip(1.0, GROUP_COL["memory"]), _swing().shift(DOWN * 0.95))
@@ -42,11 +41,11 @@ class Pricing(VoiceoverScene):
                         GROUP_COL["fabless"], 4.8)]
         hd = head("Four ways a chip gets its price")
         beat(self,
-             "A chip has no single price. Prices in this industry are set in at least four different ways. "
-             "<bookmark mark='a'/> A foundry agrees a price for its wafers with each customer. <bookmark mark='b'/> Memory "
-             "trades almost like a commodity, at whatever buyers will pay this quarter. <bookmark mark='c'/> The analog "
-             "makers sell from a catalogue of tens of thousands of parts. <bookmark mark='d'/> And a scarce accelerator is "
-             "priced at what it is worth to the few who can use it, for as long as no one else can make one.",
+             "A chip has no single price; this industry sets prices in at least four ways. <bookmark mark='a'/> A foundry "
+             "agrees a price for its wafers with each customer. <bookmark mark='b'/> Memory trades almost like a "
+             "commodity, at whatever buyers will pay this quarter. <bookmark mark='c'/> The analog makers sell from a "
+             "catalogue of tens of thousands of parts. <bookmark mark='d'/> And a scarce accelerator is priced at what it "
+             "is worth to those who need it, until someone else can make one.",
              base=[hd], steps=cols)
 
     def foundry(self):
@@ -66,12 +65,11 @@ class Pricing(VoiceoverScene):
         src = source("TSMC, Form 20-F 2025 (wafer sales' share of net revenue; pricing; shipments)", size=12)
         beat(self,
              f"Start with the foundry. <bookmark mark='a'/> Wafers made about {words(P['wafer_share'])} per cent of TSMC's "
-             "revenue in 2025; the rest came mainly from packaging and test, masks and design services. "
-             "<bookmark mark='b'/> Its annual report describes its pricing in one sentence: it sets price levels with each "
-             "customer for a period of time, and some of them are adjusted during that period for market conditions. "
-             f"<bookmark mark='c'/> On average it came to about {words(P['per_wafer'] / 1000)} thousand dollars for every "
-             "wafer it shipped, old processes and new together, as chapter five showed. The price of a wafer on the newest "
-             "node is not published, and every customer's is its own.",
+             "revenue in 2025. <bookmark mark='b'/> Its annual report describes the pricing in one sentence: it sets price "
+             "levels with each customer for a period of time, and adjusts some of them for market conditions. "
+             f"<bookmark mark='c'/> On average that came to about {words(P['per_wafer'] / 1000)} thousand dollars a "
+             "wafer, old processes and new together. The price of a wafer on the newest node is not published, and each "
+             "customer's is its own.",
              base=[hd, src, pl], steps=[pic, q, VGroup(w, tag, tl)])
 
     def memory(self):
@@ -102,14 +100,13 @@ class Pricing(VoiceoverScene):
         hd = head("The market: memory")
         src = source("Micron Technology, Form 10-K for fiscal 2026 (to 3 September 2026); NVIDIA, Form 10-K FY2026", size=12)
         beat(self,
-             "Memory is priced the opposite way. <bookmark mark='a'/> Micron's annual report says that over the past five "
-             "years the yearly change in its average selling prices has ranged from a rise of about two hundred per cent "
-             "to a fall of about fifty, and that in some years it sold below its cost of making. <bookmark mark='b'/> In "
-             f"its latest year the average price of its DRAM, the working memory of computers, rose about "
-             f"{words(P['mu_dram'])} per cent. "
+             "Memory is priced the opposite way. <bookmark mark='a'/> Micron's annual report says that over five years the "
+             "yearly change in its average selling prices ranged from a rise of about two hundred per cent to a fall of "
+             "about fifty, and that in some years it sold below cost. <bookmark mark='b'/> In its latest year the average "
+             f"price of its DRAM, the working memory of computers, rose about {words(P['mu_dram'])} per cent. "
              f"<bookmark mark='c'/> Its gross margin went from {words(P['mu_gm']['fiscal 2024'])} per cent two years "
-             f"earlier to {words(P['mu_gm']['fiscal 2026'])}: higher than Nvidia's. Nothing about the chips changed that "
-             "much. The scarcity did.",
+             f"earlier to {words(P['mu_gm']['fiscal 2026'])}: higher than Nvidia's. The chips hardly changed. The "
+             "scarcity did.",
              base=[hd, src, axis, ticks, rl], steps=[VGroup(down, up), dram, VGroup(bars, bl, nv)])
 
     def contracts(self):
@@ -136,12 +133,12 @@ class Pricing(VoiceoverScene):
         hd = head("Memory's new contracts: volumes fixed, prices fenced")
         tag = estimate_tag("illustration of a price band, not Micron's prices", size=12)
         beat(self,
-             "Now the biggest buyers are trying to tame that swing. <bookmark mark='a'/> A market price rises and falls "
-             "with every glut and shortage. <bookmark mark='b'/> In its last two quarters Micron signed what it calls "
-             "strategic customer agreements: take-or-pay contracts, in which a customer commits to buy fixed volumes for "
-             "several years and must pay even for what it does not take, mostly at prices allowed to move only between a "
-             "floor and a ceiling. <bookmark mark='c'/> The buyer gives up the bargains of the next glut to be sure of "
-             "supply now; the seller gives up the top of the boom to be sure of its customers when the boom turns.",
+             "Now the biggest buyers want to tame the swing. <bookmark mark='a'/> A market price rises and falls with every "
+             "glut and shortage. <bookmark mark='b'/> In its last two quarters Micron signed take-or-pay contracts: "
+             "customers commit to buy fixed volumes for several years, and pay even for what they do not take, mostly at "
+             "prices that can move only between a floor and a ceiling. <bookmark mark='c'/> The buyer gives up the "
+             "bargains of the next glut to be sure of supply; the seller gives up the top of the boom to be sure of its "
+             "customers when the boom turns.",
              base=[hd, tag], steps=[VGroup(mline, ml), VGroup(band, cline, cl, mline.copy().set_stroke(opacity=0.35)), q])
 
     def catalogue(self):
@@ -159,11 +156,9 @@ class Pricing(VoiceoverScene):
              "Texas Instruments works the third way. <bookmark mark='a'/> It sells more than "
              f"{words(T['products'] / 1000)} thousand different products, mostly analog and power chips, "
              "<bookmark mark='b'/> to more than a hundred thousand customers. <bookmark mark='c'/> More than four-fifths "
-             "of its revenue comes direct, much of it through its own website, rather than through distributors, and about "
-             "half from customers outside its fifty largest. No single buyer can set its prices, and no single product "
-             "matters much. <bookmark mark='d'/> Its gross "
-             f"margin in 2025 was about {words(T['gm'])} per cent: the reward for owning a catalogue of thousands of small, "
-             "durable prices instead of one big one.",
+             "of its revenue comes direct, including through its website, and about half from customers outside its "
+             "fifty largest, so no single buyer sets its prices. <bookmark mark='d'/> Its gross margin in 2025 was about "
+             f"{words(T['gm'])} per cent: the reward for thousands of small, durable prices instead of one big one.",
              base=[hd, src, parts], steps=list(cards))
 
     def ladder(self):
@@ -174,22 +169,9 @@ class Pricing(VoiceoverScene):
         src = source("Forms 10-K and 20-F: Micron (FY2026), NVIDIA (FY2026), TSMC, Texas Instruments, ASML, ASE Technology, "
                      "Amkor (2025)", size=12)
         beat(self,
-             "Put the four side by side, with a toolmaker and the packagers, and you can read who holds the power to set "
-             "a price. <bookmark mark='a'/> At the top in their latest years: Micron, at the peak of a boom, and Nvidia, "
-             "whose accelerators had no ready substitute. <bookmark mark='b'/> Then TSMC, Texas Instruments and ASML, each "
-             "the hard-to-replace supplier of something. <bookmark mark='c'/> At the bottom, the packagers, whose work many "
-             "firms can do. Who sets the price comes down to who can be replaced.",
+             "Put them side by side, with a toolmaker and the packagers, and you can read who holds the power to set a "
+             "price. <bookmark mark='a'/> At the top: Micron, at the peak of a boom, and Nvidia, whose accelerators had no "
+             "ready substitute. <bookmark mark='b'/> Then TSMC, Texas Instruments and ASML, each a hard-to-replace "
+             "supplier. <bookmark mark='c'/> At the bottom, the packagers, whose work many firms can do. Who sets the "
+             "price comes down to who can be replaced.",
              base=[hd, src, rows.axis], steps=[VGroup(*rows[:2]), VGroup(*rows[2:5]), VGroup(*rows[5:])])
-
-    def lesson(self):
-        lines = [("the foundry: a contract price per wafer, customer by customer", GROUP_COL["foundry"]),
-                 ("memory: a market price, now fenced by take-or-pay bands", GROUP_COL["memory"]),
-                 ("analog: a catalogue of small, steady prices", GROUP_COL["integrated"]),
-                 ("the scarce accelerator: what the buyer will pay", GROUP_COL["fabless"])]
-        g = VGroup(*[tx(t, 21, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.1, 0])
-        beat(self,
-             "Four prices, then, and four kinds of power. <bookmark mark='a'/> The foundry negotiates. "
-             "<bookmark mark='b'/> Memory takes what the market gives, and now hedges it. <bookmark mark='c'/> The "
-             "catalogue spreads its risk across a hundred thousand buyers. <bookmark mark='d'/> And the scarce product "
-             "names its price, until a rival can make one too.",
-             base=[head("Who sets the price")], steps=list(g))

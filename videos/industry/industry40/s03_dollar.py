@@ -37,8 +37,8 @@ class Dollar(VoiceoverScene):
         st = S["console"]
         beat(self,
              f"Take a seventy-dollar game sold as a download. <bookmark mark='a'/> The store it is sold through, the console "
-             f"maker's or a phone's, keeps {st[0][1]:.0f} dollars: thirty per cent. Marketing it, on this series' rough "
-             f"assumption, takes about {st[2][1]:.0f} more. <bookmark mark='b'/> The publisher and the studio that made it keep "
+             f"maker's or a phone's, keeps {st[0][1]:.0f} dollars: thirty per cent. Marketing it, on a rough assumption "
+             f"of fifteen per cent of the price, takes about {st[2][1]:.0f} more. <bookmark mark='b'/> The publisher and the studio that made it keep "
              f"about {st[3][1]:.0f} dollars, out of which they must pay for years of work by hundreds of people.",
              base=[tag], steps=[a, key])
 
@@ -63,13 +63,13 @@ class Dollar(VoiceoverScene):
         hd = tx(f"Copies at $70 needed to pay back the budget, keeping ${keep:.0f} each", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         tag = estimate_tag("this series' calculation; the budgets span the Register's range for this assumption", size=12)
         beat(self,
-             f"How many copies must a game sell? The publisher keeps about {keep:.0f} dollars of each. <bookmark mark='a'/> A small "
-             f"game that cost {S['budgets'][0] / 1e6:.0f} million dollars pays back after {S['budgets'][0] / keep / 1e6:.2f} million "
-             f"copies. <bookmark mark='b'/> A {S['budgets'][1] / 1e6:.0f} million dollar game needs {S['budgets'][1] / keep / 1e6:.1f} "
-             f"million. <bookmark mark='c'/> A blockbuster at {S['budgets'][2] / 1e6:.0f} million needs "
-             f"{S['budgets'][2] / keep / 1e6:.1f} million copies before it earns a cent, which very few games ever sell. That is "
-             "why the biggest budgets go to sequels of games that already have the audience, and why publishers want players to "
-             "keep paying after the first sale.",
+             "How many copies must a game sell? Divide its budget by what the publisher keeps of each copy. "
+             f"<bookmark mark='a'/> A small game that cost {S['budgets'][0] / 1e6:.0f} million dollars pays back after about "
+             f"{S['budgets'][0] / keep / 1e3:,.0f} thousand copies. <bookmark mark='b'/> A {S['budgets'][1] / 1e6:.0f} million dollar "
+             "game needs more than half a million. <bookmark mark='c'/> A blockbuster at "
+             f"{S['budgets'][2] / 1e6:.0f} million needs {S['budgets'][2] / keep / 1e6:.1f} million copies before it earns a cent, "
+             "which very few games ever sell. That is why the biggest budgets go to sequels of games that already have an "
+             "audience, and why publishers want players to keep paying after the first sale.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def store(self):
@@ -98,8 +98,8 @@ class Dollar(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a digital copy costs nothing to deliver, but the store still takes thirty per cent. "
-             "<bookmark mark='b'/> Where a rival store exists, the rate is lower: in this series' reading, the rate is set by "
-             "who controls the door. <bookmark mark='c'/> And on phones, most of the store's money comes from a few players' "
-             "purchases inside games.",
+             "Three things to keep from the dollar. <bookmark mark='a'/> A digital copy costs nothing to deliver, but the store "
+             "still takes thirty per cent. <bookmark mark='b'/> Where a rival store exists, the rate is lower, which suggests the "
+             "rate is set by who controls the door rather than by what the service costs. <bookmark mark='c'/> And on phones, most "
+             "of the store's money comes from a few players' purchases inside games.",
              base=[head("A game's dollar"), tag], steps=list(g))

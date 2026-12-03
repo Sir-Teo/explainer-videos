@@ -37,7 +37,7 @@ class Endgame(VoiceoverScene):
         hd = tx("Three producers, the same costs, one shrinking market", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works (decline.exit_order): every figure this series' assumption", size=12)
         beat(self,
-             "<bookmark mark='a'/> Put it to the test with three model firms, built like Run it's company. They have the "
+             "<bookmark mark='a'/> Put it to the test with three model firms, built like Larkfield Press. They have the "
              f"same costs and differ only in size: Ajax can make {E['firms'][0][1]:.0f} million units a year, Brill "
              f"{E['firms'][1][1]:.0f} million and Cole {E['firms'][2][1]:.0f}. Each pays a dollar a year for every unit of "
              "capacity it keeps, used or not, as a mill pays for its upkeep. Demand shrinks "

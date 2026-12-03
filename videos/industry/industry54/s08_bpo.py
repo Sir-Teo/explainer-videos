@@ -41,8 +41,8 @@ class Bpo(VoiceoverScene):
         src = source("BLS Current Employment Statistics via FRED (CES6056140001)", size=12)
         beat(self,
              f"<bookmark mark='a'/> In America, the industry that includes call centres employed about {B['s00']:.2f} million "
-             f"people in 2000 and about {B['s_last']:.2f} million in 2026, while the country's total employment grew by about a "
-             "fifth. In this series' reading, some of that work moved abroad and some moved to software.",
+             f"people in 2000 and about {B['s_last']:.2f} million in 2026, while the country's total employment grew by about "
+             "a fifth. Some of that work moved abroad, and some, it seems, moved into software.",
              base=[ch.frame, src], steps=[VGroup(L["business support services"], Lb["business support services"])])
 
     def firms(self):
@@ -55,9 +55,9 @@ class Bpo(VoiceoverScene):
         src = source("SEC company facts (Forms 10-K); TaskUs, Form 10-K for 2025", size=12)
         c = F["CNXC"]
         beat(self,
-             f"<bookmark mark='a'/> The listed firms: Concentrix, {c[max(c)]:.1f} billion dollars, up from {c[2021]:.1f} billion in "
-             f"2021, and Genpact, {F['G'][max(F['G'])]:.1f} billion; <bookmark mark='b'/> then EXL, TTEC and TaskUs, for which, "
-             "by its own account, content moderation is a large and growing part of the business.",
+             f"<bookmark mark='a'/> The listed firms: Concentrix, the largest, {c[max(c)]:.1f} billion dollars, up by about "
+             "three-quarters since 2021, and Genpact, about five billion; <bookmark mark='b'/> then EXL, TTEC and TaskUs, for "
+             "which, by its own account, content moderation is a large and growing part of the business.",
              base=[rows.axis, hd, src], steps=[rows[:2], rows[2:]])
 
     def phl(self):
@@ -94,10 +94,9 @@ class Bpo(VoiceoverScene):
                        span=12.4)
         src = source("BLS, Occupational Employment and Wage Statistics, May 2004 and May 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Yet the number of Americans answering customers grew: about "
-             f"{E['cust04'] / 1e6:.1f} million in 2004, <bookmark mark='b'/> {E['cust25'] / 1e6:.1f} million in 2025, "
-             f"<bookmark mark='c'/> up {100 * (E['cust25'] / E['cust04'] - 1):.0f} per cent. Much of what moved offshore was new "
-             "work; much of what stayed needed an American voice.",
+             "<bookmark mark='a'/> Yet the number of Americans answering customers grew, <bookmark mark='b'/> from about "
+             f"{E['cust04'] / 1e6:.1f} million in 2004 <bookmark mark='c'/> to {E['cust25'] / 1e6:.1f} million in 2025. Much "
+             "of what moved offshore was new work; much of what stayed needed an American voice.",
              base=[src], steps=list(c))
 
     def lesson_(self):

@@ -80,7 +80,7 @@ class Web(VoiceoverScene):
              "<bookmark mark='a'/> Inside the web, inputs are complements. When the resin runs short, fuel-line makers produce "
              "at whatever level their remaining resin allows. <bookmark mark='b'/> But a car maker cannot build a car with "
              "most of its fuel lines, so car output falls to the level of the scarcest part, and stays there until the part "
-             "comes back. A shortage of something worth a few dollars sets the pace for the whole car.",
+             "comes back. A shortage of something that is a sliver of the car's cost sets the pace for the whole car.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["fuel lines made"], ch.labels["fuel lines made"]),
                                           VGroup(ch.lines["cars made"], ch.labels["cars made"])])
 

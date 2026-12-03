@@ -39,12 +39,14 @@ class Builder(VoiceoverScene):
         q = tx("'rising mortgage rates, affordability constraints and cautious consumer sentiment'", 16, PRICE).move_to([0, -1.9, 0])
         src = source("D.R. Horton, Inc., Form 10-K for fiscal 2026 and Form 8-K of 29 October 2026", size=12)
         beat(self,
-             "What does it keep? <bookmark mark='a'/> After the land, the materials and the trades, "
-             f"{D['gm_prev']} cents of each dollar in fiscal 2025, <bookmark mark='b'/> and {D['gm']} cents in fiscal 2026. "
-             f"<bookmark mark='c'/> After selling and running the company, {D['pretax']} cents before tax. "
-             "<bookmark mark='d'/> The company blamed the slide on 'rising mortgage rates, affordability constraints and "
-             "cautious consumer sentiment'. A builder's margin is set less by what it costs to build than by what its "
-             "buyers can borrow.",
+             "What does it keep? Builders report two kinds of margin. The gross margin is what is left of each dollar "
+             "of a home's price after the land, the materials and the trades; the pre-tax margin is what is left after "
+             "selling the homes and running the company too. <bookmark mark='a'/> D.R. Horton's gross margin was "
+             f"{D['gm_prev']} cents in fiscal 2025, <bookmark mark='b'/> and a little lower, about twenty cents, in fiscal "
+             f"2026. <bookmark mark='c'/> Before tax it kept about {D['pretax']:.0f} cents. <bookmark mark='d'/> The "
+             "company blamed the slide on 'rising mortgage rates, affordability constraints and cautious consumer "
+             "sentiment'. Nothing in that list is about timber or labour. A builder's margin is set less by what it costs "
+             "to build than by what its buyers can borrow.",
              base=[rows.axis, src], steps=[rows[0], rows[1], rows[2], q])
 
     def lennar(self):
@@ -56,10 +58,12 @@ class Builder(VoiceoverScene):
         src = source("Lennar Corporation, Form 10-K for fiscal 2025", size=12)
         beat(self,
              "Lennar, the other giant, shows the squeeze in its prices. <bookmark mark='a'/> Its average home sold for "
-             f"{L['price'][2023]:.0f} thousand dollars in fiscal 2023, {L['price'][2024]:.0f} thousand in 2024 and "
-             f"{L['price'][2025]:.0f} thousand in 2025, while it delivered more homes than the year before: "
-             f"{L['deliveries']:,.0f}. <bookmark mark='b'/> Its gross margin fell from {L['gm'][0]} per cent to "
-             f"{L['gm'][1]}. It chose to keep building and selling, and let the price give.",
+             f"about {L['price'][2023]:.0f} thousand dollars in fiscal 2023, and less in each of the next two years, "
+             "about an eighth less by 2025, while it delivered more homes than the year before. <bookmark mark='b'/> Its "
+             f"gross margin fell from about {L['gm'][0]:.0f} per cent to under {L['gm'][1] + 0.3:.0f}. It chose to keep "
+             "building and selling, and let the price give. That is a choice the Works' builder would recognise: a "
+             "builder with land already paid for, and crews already booked, can earn more by selling cheaper than by "
+             "stopping.",
              base=[lab, src], steps=[bars_, gm])
 
     def incent(self):
@@ -72,12 +76,14 @@ class Builder(VoiceoverScene):
         key = draw.house_key(1.2).move_to([-5.2, -1.6, 0])
         src = source("Lennar Corporation, Form 10-K for fiscal 2025", size=12)
         beat(self,
-             "How do you cut a price without cutting it? <bookmark mark='a'/> With incentives. In fiscal 2024 Lennar gave "
-             f"buyers incentives worth {L['incent'][0]:.1f} thousand dollars a home; <bookmark mark='b'/> in fiscal 2025, "
-             f"{L['incent'][1]:.1f} thousand, {L['incent_pct']} per cent of its revenue. <bookmark mark='c'/> D.R. Horton "
-             "says its incentives include 'mortgage rate buydowns', and expects them to stay high in fiscal 2027. A "
-             "buydown lowers the buyer's monthly payment without lowering the price on the contract: the builder pays to "
-             "fix the loan, because the loan is what the buyer can or cannot afford.",
+             "How do you cut a price without cutting it? <bookmark mark='a'/> With incentives: money the builder spends "
+             "on the buyer's behalf, on closing costs, upgrades or the loan. In fiscal 2024 Lennar gave buyers incentives "
+             f"worth about {L['incent'][0]:.0f} thousand dollars a home; <bookmark mark='b'/> in fiscal 2025, more than "
+             f"{L['incent'][1]:.0f} thousand, about one dollar in every seven of its revenue. <bookmark mark='c'/> D.R. "
+             "Horton says its incentives include 'mortgage rate buydowns', and expects them to stay high in fiscal 2027. "
+             "A buydown is money paid to the lender up front so that the buyer's interest rate, and so the monthly "
+             "payment, is lower, while the price on the contract stays the same: the builder pays to fix the loan, "
+             "because the loan is what the buyer can or cannot afford.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], [note, key]])
 
     def subs(self):
@@ -104,8 +110,7 @@ class Builder(VoiceoverScene):
         beat(self,
              "And a builder carries houses as well as land. <bookmark mark='a'/> At the end of September 2026 D.R. Horton "
              f"had {get('dhi.inventory'):,.0f} homes under construction or finished, <bookmark mark='b'/> "
-             f"{D['unsold']:,.0f} of them not yet sold to anyone, <bookmark mark='c'/> and {get('dhi.finished'):,.0f} of those "
-             "already "
-             "finished, waiting for a buyer. A finished house nobody has bought is the builder's most expensive kind of "
+             "about three in five of them not yet sold to anyone, <bookmark mark='c'/> and about half of those already "
+             "finished, waiting for a buyer. Builders call them spec homes, built on speculation that a buyer will come. A finished house nobody has bought is the builder's most expensive kind of "
              "inventory, and the incentives above are how it gets sold.",
              base=[houses, src], steps=[c[0], c[1], c[2]])

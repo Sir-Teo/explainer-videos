@@ -7,7 +7,7 @@ from videos.industry.industry64.common import *  # noqa: F403
 class Board(VoiceoverScene):
     def construct(self):
         card(self, 9, "The Board", "How does death care compare with every other industry?",
-             "Chapter nine. The Board. How does death care compare, row by row, with every other industry in this series?",
+             "Chapter nine. The Board. How does death care compare, row by row, with every other industry the films have covered?",
              lit=("unit", "make", "money", "who", "state", "next"))
         self.rows_()
         self.gap()
@@ -26,8 +26,8 @@ class Board(VoiceoverScene):
         src = source("the Register: Census SAS and SUSB 2022; SCI's company facts and Form 10-K for 2025", size=12)
         beat(self,
              "<bookmark mark='a'/> The Board puts every industry on the same ten rows. Here is death care's. "
-             f"<bookmark mark='b'/> Revenue: {R['revenue']['total22']:.1f} billion dollars. Employment: "
-             f"{R['structure']['deathcare']['emp'] / 1000:.0f} thousand. Gross margin, capital intensity and return on "
+             f"<bookmark mark='b'/> Revenue: about {R['revenue']['total22']:.0f} billion dollars. Employment: some "
+             "hundred and forty thousand people. Gross margin, capital intensity and return on "
              "capital, from the one large listed operator. <bookmark mark='c'/> Concentration: the largest firm handles "
              f"about {R['structure']['sci_share']:.0f} per cent of deaths. The cycle: set by deaths, not the economy. "
              f"Growth: about {R['revenue']['real_growth']:.1f} per cent a year in real terms over the decade to 2022. And no "
@@ -77,7 +77,7 @@ class Board(VoiceoverScene):
         hd = tx(f"The coverage checklist: {100 * R['board']['coverage']:.0f}%", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         tag = estimate_tag("the series' coverage checklist (SYLLABUS 1.1), as the Works' report", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the checklist every part of this series meets: fifteen things a viewer should be "
+             "<bookmark mark='a'/> And the checklist every part meets: fifteen things a viewer should be "
              "able to say about an industry, from the product and its segments to how to read the industry's news. "
              "<bookmark mark='b'/> This report covers all fifteen, each in a chapter. The checklist is how a report knows "
              "it is finished, and the Board is how one industry is compared with the rest.",

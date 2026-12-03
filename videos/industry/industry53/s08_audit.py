@@ -44,10 +44,10 @@ class Audit(VoiceoverScene):
                      "this series' grouping of firms into networks", size=12)
         beat(self,
              f"<bookmark mark='a'/> In fiscal 2024, {A['n']:,.0f} operating companies filed audited accounts in America. "
-             f"Deloitte signed {A['issuers']['Deloitte']:,.0f} audits, EY {A['issuers']['EY']:,.0f}, PwC "
-             f"{A['issuers']['PwC']:,.0f}, KPMG {A['issuers']['KPMG']:,.0f}. <bookmark mark='b'/> Then a long tail: Grant "
-             "Thornton, Marcum, BDO, RSM, Crowe, and more than a thousand small firms. <bookmark mark='c'/> Counted by "
-             f"companies, the Big Four audit about {A['count_share']:.0f} per cent.",
+             "Deloitte, EY, PwC and KPMG each signed between about eight hundred and a little over a thousand of those "
+             "audits. <bookmark mark='b'/> Then a long tail: Grant Thornton, Marcum, BDO, RSM, Crowe, and more than a "
+             "thousand small firms. <bookmark mark='c'/> Counted by companies, the Big Four audit about "
+             f"{A['count_share']:.0f} per cent.",
              base=[rows.axis, hd, src], steps=[rows[:4], rows[4:], note])
 
     def weight(self):
@@ -75,9 +75,9 @@ class Audit(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("PCAOB Form AP; fiscal 2025 counts may still grow as late filers report", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the share hardly moves. Since the data began in 2017, the Big Four have audited about half "
-             "of America's listed companies every year. It dipped in 2021, in this series' reading because a wave of new "
-             "blank-cheque companies hired small auditors, and has come back since.",
+             "<bookmark mark='a'/> And the share hardly moves. Since the data began in 2017, the Big Four have audited about "
+             "half of America's listed companies every year. It dipped in 2021, most likely because of a wave of blank-cheque "
+             "companies, shells listed to buy a private company later, which hired small auditors; it has come back since.",
              base=[ch.frame, src], steps=[VGroup(L["Big Four share of companies"], Lb["Big Four share of companies"])])
 
     def mix(self):
@@ -89,9 +89,9 @@ class Audit(VoiceoverScene):
         src = source("EY (FY2026) and PwC (FY2026) revenue releases; KPMG (FY2024, the latest with a split); this series' shares", size=12)
         beat(self,
              "<bookmark mark='a'/> Yet audit is only about a third of what these firms sell. At EY, PwC and KPMG, audit and "
-             "assurance bring in a third of revenue; tax, consulting, deals and strategy the rest. <bookmark mark='b'/> That mix "
-             "is the old worry: a firm that sells advice to a company may be slow to criticise its accounts. American rules ban "
-             "many kinds of advice to audit clients, and in this series' reading the tension has never gone away.",
+             "assurance bring in a third of revenue; tax, consulting, deals and strategy the rest. <bookmark mark='b'/> That "
+             "mix is the old worry: a firm that sells advice to a company may be slow to criticise its accounts. American "
+             "rules ban many kinds of advice to audit clients, and the tension has never gone away.",
              base=[rows.axis, hd, src], steps=[rows, note])
 
     def andersen(self):
@@ -105,12 +105,12 @@ class Audit(VoiceoverScene):
         gv = draw.gavel(1.6).move_to([-5.2, 0.2, 0])
         src = source("Arthur Andersen LLP v. United States, 544 U.S. 696 (2005); the last line is this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> There used to be five. In 2001 Enron collapsed. Its auditor was Arthur Andersen, and as the "
-             "trouble became public, Andersen's staff were told to destroy documents under its retention policy. "
-             f"<bookmark mark='b'/> In March {A['indicted']} the firm was indicted. <bookmark mark='c'/> A jury convicted it, and "
-             f"the appeals court agreed. <bookmark mark='d'/> In {A['reversed']} the Supreme Court threw the conviction out, "
-             "because the jury had been wrongly instructed. <bookmark mark='e'/> In this series' reading it was too late: clients "
-             "had left, and a firm whose product is trust could not survive the loss of it.",
+             "<bookmark mark='a'/> There used to be five. In 2001 Enron collapsed. Its auditor was Arthur Andersen, and as "
+             "the trouble became public, Andersen's staff were told to destroy documents under its retention policy. "
+             f"<bookmark mark='b'/> In March {A['indicted']} the firm was indicted. <bookmark mark='c'/> A jury convicted it, "
+             f"and the appeals court agreed. <bookmark mark='d'/> In {A['reversed']} the Supreme Court threw the conviction "
+             "out, because the jury had been wrongly instructed. <bookmark mark='e'/> By then it was far too late: its "
+             "clients had gone, and a firm whose product is trust could not survive the loss of it.",
              base=[gv, src], steps=list(steps))
 
     def lesson(self):
@@ -123,7 +123,8 @@ class Audit(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> audit is required by law, so its demand never goes away. <bookmark mark='b'/> Four "
-             "networks audit almost every large company. <bookmark mark='c'/> Audit is a third of their revenue; advice is most of "
-             "the rest. <bookmark mark='d'/> And an auditor's only real asset is trust, which Andersen lost in a matter of months.",
+             "Audit, then, in four points. <bookmark mark='a'/> The law requires it, so its demand never goes away. "
+             "<bookmark mark='b'/> Four networks audit almost every large company. <bookmark mark='c'/> Audit is a third of "
+             "their revenue; advice is most of the rest. <bookmark mark='d'/> And an auditor's only real asset is trust, "
+             "which Andersen lost in a matter of months.",
              base=[head("Audit: four firms"), tag], steps=list(g))

@@ -28,8 +28,9 @@ class Light(VoiceoverScene):
              "between twelve and twenty-two cents of operating income on each dollar of assets over the last five years. "
              "<bookmark mark='b'/> The companies that own hotels, Host, Park, Apple Hospitality and Ryman, earned between three "
              "and eight. The owner's money is tied up in concrete; the brand's is tied up in contracts, software and a name. "
-             "<bookmark mark='c'/> In this series' reading, investors also prize steady fees more than the profits of "
-             "buildings that rise and fall with every recession.",
+             "<bookmark mark='c'/> And a fee on revenue is steadier than the profit of a building with a mortgage, which "
+             "swings with every recession. A lender or a shareholder will pay more for a stream of income that arrives every "
+             "month than for one that vanishes when the guests stay home.",
              base=[rows.axis, hd, src], steps=[brands, owners, key])
 
     def spin(self):
@@ -64,8 +65,8 @@ class Light(VoiceoverScene):
         beat(self,
              "And they grow on other people's money. <bookmark mark='a'/> At the end of 2025 Marriott had nearly "
              f"{L['pipe'] / 1e3:.0f} thousand rooms in its pipeline of hotels signed or being built, <bookmark mark='b'/> "
-             f"Hilton {L['hl_pipe'] / 1e3:.0f} thousand. <bookmark mark='c'/> Hilton's system grew {L['nug']:.1f} per cent in "
-             "a year. Nearly all of those rooms are paid for by owners, who borrow to build them and then pay the brand a share "
+             "Hilton more than half a million. <bookmark mark='c'/> Hilton's system grew by about "
+             f"{L['nug']:.0f} per cent in a year, after taking out the hotels that left it. Nearly all of those rooms are paid for by owners, who borrow to build them and then pay the brand a share "
              "of every night they sell. <bookmark mark='d'/> By September 2026 Marriott's system had "
              f"{L['q3'] / 1e6:.2f} million rooms.",
              base=[cranes, src], steps=[c[0], c[1], c[2], note])
@@ -80,7 +81,7 @@ class Light(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "Why does it work? In this series' reading, four reasons. <bookmark mark='a'/> Capital: the owners pay for the "
+             "Why does it work? Our own answer has four parts. <bookmark mark='a'/> Capital: the owners pay for the "
              "buildings, so the brand can add hundreds of hotels a year without borrowing for them. <bookmark mark='b'/> "
              "Steadiness: a share of revenue falls less in a recession than the profit of a hotel with a mortgage. "
              "<bookmark mark='c'/> Specialization: pension funds and property companies want buildings; the brand wants "

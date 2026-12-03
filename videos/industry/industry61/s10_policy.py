@@ -80,13 +80,13 @@ class Policy(VoiceoverScene):
     def burned(self):
         res = R["run"]["res"]
         lo, hi = R["policy_cn"]["cut"]
-        lines = [(f"Run it, China's rules: {FIRM} loses about ${abs(res['China']['pv']):.0f}bn", CN),
+        lines = [(f"Run it, China's rules: Harbour Steel loses about ${abs(res['China']['pv']):.0f}bn", CN),
                  (f"China, 2016: the state orders {lo:.0f}-{hi:.0f}m tonnes of its own capacity shut", DEAD),
                  ("licences: steel at twice its cost, and rents for the licensed", IN),
                  ("the studies measure the winners more easily than the cost", OLD)]
         lines_beat(self,
                    "<bookmark mark='a'/> And where it burns money. In Run it, China's rules built far more steel than buyers "
-                   f"wanted, and {FIRM} lost about {abs(res['China']['pv']):.0f} billion dollars on its share of it. "
+                   f"wanted, and Harbour Steel lost about {abs(res['China']['pv']):.0f} billion dollars on its share of it. "
                    "<bookmark mark='b'/> In the real China, the state that had paid for the furnaces ordered "
                    f"{lo:.0f} to {hi:.0f} million tonnes of them shut, and paid again to resettle the workers. "
                    "<bookmark mark='c'/> Licences made steel scarce and handed the difference to the licensed. "

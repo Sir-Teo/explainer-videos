@@ -21,12 +21,11 @@ class Intermission(VoiceoverScene):
         hd = tx("Intermission: who exports computer services", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("IMF balance-of-payments statistics via the World Bank (ICT service exports, current US$)", size=12)
         beat(self,
-             "An intermission, with a quarter-century of computer-services exports. <bookmark mark='a'/> The largest exporter on "
-             f"paper is Ireland, {T['IRL'][2025]:.0f} billion dollars in 2025; in this series' reading that mostly reflects where "
+             "An intermission, with a quarter-century of computer-services exports. <bookmark mark='a'/> The largest exporter "
+             f"on paper is Ireland, {T['IRL'][2025]:.0f} billion dollars in 2025, a figure that largely reflects where "
              "American technology companies book their foreign sales, not where the work is done. <bookmark mark='b'/> India, "
-             f"{T['IND'][2025]:.0f} billion, is in this series' reading the largest whose exports are mostly its own people's work. "
-             f"<bookmark mark='c'/> The United States, {T['USA'][2025]:.0f} billion. <bookmark mark='d'/> China, "
-             f"{T['CHN'][2025]:.0f} billion, <bookmark mark='e'/> and Israel, {T['ISR'][2025]:.0f} billion.",
+             f"{T['IND'][2025]:.0f} billion, is the largest exporter whose sales are mostly its own people's work. "
+             "<bookmark mark='c'/> Then the United States, <bookmark mark='d'/> China, <bookmark mark='e'/> and Israel.",
              base=[ch.frame, hd, src], steps=[VGroup(L[n], Lb[n]) for n in ("Ireland", "India", "United States", "China", "Israel")])
 
     def share(self):

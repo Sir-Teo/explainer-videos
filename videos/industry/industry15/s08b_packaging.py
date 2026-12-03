@@ -64,12 +64,12 @@ class Packaging(VoiceoverScene):
         src = source("Amkor Technology, Form 10-K 2025 (Item 1: packaging and test services); ASE Technology, Form 20-F 2025",
                      size=12)
         beat(self,
-             "A finished wafer is not yet a product. <bookmark mark='a'/> First every die on it is tested with fine "
-             "needles, a step called probing, and the bad ones are marked. <bookmark mark='b'/> Then the wafer is sawn "
-             "apart. <bookmark mark='c'/> Each good die is fixed to a base and wired to it, so its signals can reach the "
-             "outside world. <bookmark mark='d'/> It is sealed in a package, which protects it and carries away its heat. "
-             "<bookmark mark='e'/> And it is tested again, at speed and at temperature, before it is sold. The industry "
-             "calls the fab the front end, and all of this the back end.",
+             "A finished wafer is not yet a product. <bookmark mark='a'/> First every die is tested with fine needles, a "
+             "step called probing, and the bad ones are marked. <bookmark mark='b'/> The wafer is sawn apart. "
+             "<bookmark mark='c'/> Each good die is fixed to a base and wired to it, so its signals can reach the outside "
+             "world. <bookmark mark='d'/> It is sealed in a package that protects it and carries away its heat. "
+             "<bookmark mark='e'/> And it is tested again, at speed and temperature, before it is sold. The fab is the "
+             "front end; all this is the back end.",
              base=[hd, src, fe, be], steps=[VGroup(b, p) for b, p in zip(fl, pics)])
 
     def who(self):
@@ -88,13 +88,13 @@ class Packaging(VoiceoverScene):
         src = source("TSMC, Form 20-F 2025; ASE Technology, Form 20-F 2025 (US$ convenience translation); Amkor Technology, "
                      "Form 10-K 2025 (employees at year end)", size=12)
         beat(self,
-             "Some chipmakers do their own back end. Much of it is done by specialists, the outsourced assembly and test "
-             "companies, known as OSATs. Two of them file accounts in America: ASE, in Taiwan, and Amkor, the largest "
-             "with its headquarters in America, though it works mostly in Asia. Theirs is a different kind of factory. "
-             f"<bookmark mark='a'/> TSMC took in about {K['per_staff']['TSMC'] / 1e6:.1f} million dollars of revenue for "
-             f"each employee in 2025. <bookmark mark='b'/> Amkor took in about {part} of that, <bookmark mark='c'/> and "
-             "ASE a little less. <bookmark mark='d'/> Packaging needs more hands and cheaper machines: ASE alone employs "
-             f"about {words(K['ase_direct'] / 1000)} thousand people on its production lines.",
+             "Some chipmakers do their own back end, but much of it is done by specialists, the outsourced assembly and "
+             "test companies, known as OSATs. Two of them file accounts in America: ASE, in Taiwan, and Amkor, the largest "
+             "with its headquarters in America, though it works mostly in Asia. <bookmark mark='a'/> TSMC took in about "
+             f"{K['per_staff']['TSMC'] / 1e6:.1f} million dollars of revenue per employee in 2025. <bookmark mark='b'/> "
+             f"Amkor took in about {part} of that, <bookmark mark='c'/> and ASE a little less. <bookmark mark='d'/> The "
+             f"back end needs more hands and cheaper machines: ASE alone has about {words(K['ase_direct'] / 1000)} "
+             "thousand people on its production lines.",
              base=[hd, src, rows.axis], steps=[rows[0], rows[1], rows[2], VGroup(crowd, note)])
 
     def margins(self):
@@ -111,11 +111,10 @@ class Packaging(VoiceoverScene):
         beat(self,
              "And they keep far less of each dollar. Gross margin is what is left of a dollar of sales after the cost of "
              f"making what was sold. <bookmark mark='a'/> TSMC kept about {words(K['gm']['TSMC'])} cents. "
-             f"<bookmark mark='b'/> ASE kept about {words(K['gm']['ASE, testing'])} on testing, whose machines cost more "
-             f"<bookmark mark='c'/> and about {words(K['gm']['ASE, packaging'])} on packaging. <bookmark mark='d'/> Amkor, "
-             f"about {words(K['gm']['Amkor'])}. <bookmark mark='e'/> Amkor's filing names the reason: steady pressure on "
-             "its prices, and few long-term contracts. Its customers usually send their own wafers, which stay theirs; it "
-             "sells a service, and many firms can offer the same one.",
+             f"<bookmark mark='b'/> ASE kept about {words(K['gm']['ASE, testing'])} on testing, whose machines cost more, "
+             f"<bookmark mark='c'/> and {words(K['gm']['ASE, packaging'])} on packaging. <bookmark mark='d'/> Amkor, "
+             f"{words(K['gm']['Amkor'])}. <bookmark mark='e'/> Amkor's filing names the reason: steady pressure on its "
+             "prices, and few long-term contracts. It sells a service that many firms can offer.",
              base=[hd, src, rows.axis], steps=[*rows, q])
 
     def advanced(self):
@@ -138,12 +137,12 @@ class Packaging(VoiceoverScene):
         beat(self,
              "Packaging used to be the cheap end of the business. The AI accelerator changed that. "
              "<bookmark mark='a'/> In the middle sit one or two big processor dies. <bookmark mark='b'/> Around them, "
-             "stacks of high-bandwidth memory: memory chips piled on top of one another and wired straight through, so "
-             "the processor can be fed data fast enough. <bookmark mark='c'/> They sit side by side on a thin slice of "
-             "silicon called an interposer, laced with wiring far finer than any circuit board's. Amkor calls this two "
-             "and a half D packaging. TSMC makes its own version, called CoWoS, and Nvidia's annual report names it among "
-             "the services it buys. <bookmark mark='d'/> Packaging, testing, masks and its other services brought TSMC "
-             f"about {words(K['tsm_other'])} billion dollars in 2025, more than twice Amkor's entire sales.",
+             "stacks of high-bandwidth memory: memory chips piled up and wired straight through, to feed the processor "
+             "fast enough. <bookmark mark='c'/> All of them sit on a thin slice of silicon called an interposer, laced "
+             "with wiring far finer than a circuit board's. TSMC sells this kind of packaging itself, as CoWoS, which "
+             "Nvidia's annual report names among the services it buys. <bookmark mark='d'/> Packaging, testing, masks and its other "
+             f"services brought TSMC about {words(K['tsm_other'])} billion dollars in 2025, more than twice Amkor's entire "
+             "sales.",
              base=[hd, src, tag, pk], steps=[a, b, c, bars])
 
     def where(self):
@@ -173,11 +172,11 @@ class Packaging(VoiceoverScene):
                      size=12)
         beat(self,
              "The back end is even more Asian than the front. <bookmark mark='a'/> Of every hundred people Amkor employs, "
-             f"about {words(K['amkr_asia'])} work in Asia, <bookmark mark='b'/> and about one in the United States, where "
-             "the company has its headquarters. <bookmark mark='c'/> That is starting to change at the top of the market. "
-             "Amkor began building a plant in Arizona in 2025, with the promise of a CHIPS Act grant, "
-             "<bookmark mark='d'/> and TSMC's American plan includes two advanced packaging plants. A chip "
-             "whose wafer is made in Arizona, but which must cross the Pacific to be packaged, is only half made at home.",
+             f"about {words(K['amkr_asia'])} work in Asia, <bookmark mark='b'/> and about one in the United States, its "
+             "home. <bookmark mark='c'/> That is starting to change at the top of the market. Amkor began building a plant "
+             "in Arizona in 2025, with the promise of a CHIPS Act grant, <bookmark mark='d'/> and TSMC's American plan "
+             "includes two advanced packaging plants. A chip whose wafer is made in Arizona but must cross the Pacific to "
+             "be packaged is only half made at home.",
              base=[hd, src, cl], steps=[cells, us, VGroup(f1, t1), VGroup(f2, t2)])
 
     def lesson(self):
@@ -186,8 +185,7 @@ class Packaging(VoiceoverScene):
                  ("the AI accelerator made packaging a frontier technology again", LIGHT)]
         g = VGroup(*[tx(t, 21, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, 0.2, 0])
         beat(self,
-             "What the back end adds up to. <bookmark mark='a'/> Every chip passes through it on the way to a customer. "
-             "<bookmark mark='b'/> For most chips it is a low-margin service, done in Asia by companies that compete on "
-             "price. <bookmark mark='c'/> But for the most valuable chips of all, packaging has become as hard as the fab, "
-             "and the few who can do it are as scarce.",
+             "What the back end adds up to. <bookmark mark='a'/> Every chip passes through it. <bookmark mark='b'/> For "
+             "most chips it is a low-margin service, done in Asia. <bookmark mark='c'/> For the most valuable chips, "
+             "packaging has become as hard as the fab, and as scarce.",
              base=[head("Packaging and test")], steps=list(g))

@@ -78,11 +78,11 @@ class Levers(VoiceoverScene):
         src = source("BLS producer price indexes (PCU54115411, PCU541211541211, PCU541610541610) and CPI-U, via FRED; "
                      "rebased by this series", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Since 2006, lawyers' prices have risen to {at(Lv['legal'], Lv['last']):.0f} on this scale. "
-             f"<bookmark mark='b'/> Accountants' to {Lv['cpa'][max(Lv['cpa'])]:.0f}, <bookmark mark='c'/> management consultants' "
-             f"to only {Lv['consult'][max(Lv['consult'])]:.0f}, <bookmark mark='d'/> against {at(Lv['cpi'], Lv['last']):.0f} for "
-             "consumer prices. In this series' reading, law's top end sells something clients will not shop around for in a "
-             "crisis, while much accounting and consulting work is bid for.",
+             "<bookmark mark='a'/> Since 2006 the three trades have parted ways. Lawyers' prices have more than doubled. "
+             "<bookmark mark='b'/> Accountants' have risen by less than half, <bookmark mark='c'/> and management "
+             "consultants' by about a quarter, <bookmark mark='d'/> while consumer prices rose by about two-thirds. Only law "
+             "has outrun inflation. A likely reason: at the top end of law, a client in a crisis does not shop around, while "
+             "much accounting and consulting work is put out to tender, and the cheapest bid often wins.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def util(self):

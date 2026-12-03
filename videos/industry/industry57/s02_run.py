@@ -6,8 +6,8 @@ from videos.industry.industry57.common import *  # noqa: F403
 class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: pull a link out of the web", "Which link's loss stops the most output?",
-             "Chapter one. Run it. Eight chokepoints feed the Works' web. Stop one of them for ninety days, about the time it "
-             "takes to repair a burned plant or reroute a trade, and count the cars, phones and solar panels that are not made.",
+             "Chapter one. Run it. Eight chokepoints feed the Works' web. You get to stop one of them for a season, ninety "
+             "days, and count the cars, phones and solar panels that are not made. Which would you stop to do the most harm?",
              lit=("make", "change"))
         self.setup_web()
         self.pa12()
@@ -32,12 +32,16 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: this series' assumptions, each with a range in the Register", size=12)
         _ = U
         beat(self,
-             "<bookmark mark='a'/> Here are the eight, with how much of an input each supplies and how many days of stock its "
-             "buyers keep. <bookmark mark='b'/> A resin plant with forty per cent of the resin for fuel lines. "
-             "<bookmark mark='c'/> A large chip plant making thirty per cent of car chips. <bookmark mark='d'/> The leading-edge "
-             "fabs of one region. <bookmark mark='e'/> One country's rare-earth refineries. <bookmark mark='f'/> Its polysilicon. "
-             "<bookmark mark='g'/> Another's neon gas, which chipmakers use. <bookmark mark='h'/> The only maker of the newest "
-             "chip-printing tools. <bookmark mark='i'/> And a sea lane.",
+             "<bookmark mark='a'/> The candidates. Each supplies a share of one input, and each input's buyers keep some days "
+             "of it in stock. <bookmark mark='b'/> A resin plant with forty per cent of the PA12 that fuel-line makers buy. "
+             "<bookmark mark='c'/> A large plant making thirty per cent of the chips that go into cars. <bookmark mark='d'/> "
+             "The leading-edge fabs of one region, which make nine in ten of the most advanced chips. <bookmark mark='e'/> One "
+             "country's rare-earth refineries, which supply the metals for magnets. <bookmark mark='f'/> Its polysilicon, the "
+             "purified silicon of solar cells. <bookmark mark='g'/> Another country's neon, a gas chipmakers need for their "
+             "lasers. <bookmark mark='h'/> The only maker of the newest chip-printing machines. <bookmark mark='i'/> And a sea "
+             "lane that carries nearly a third of the parts on their way to assembly. Some of these are famous; one is a plastic "
+             "almost nobody has heard of. Which, stopped for ninety days, costs the world the most? Pause the film and pick "
+             "one before we pull them out in turn.",
              base=[t[0], tag], steps=list(t[1:]))
 
     def pa12(self):
@@ -46,11 +50,11 @@ class Run(VoiceoverScene):
         c = stat_cards([(bn(U["pa_loss"]), f"cars not made after the resin plant stops for {U['days']} days", SHOCK)], y=-3.0, size=30, span=8)
         tag = estimate_tag("the Works: a day-by-day simulation", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Stop the resin plant for {U['days']} days. The fuel-line makers draw down their stock of resin, "
-             "and their other suppliers cover sixty per cent of what they need. <bookmark mark='b'/> After about a month the "
+             f"<bookmark mark='a'/> Start with the obscure one. Stop the resin plant for {U['days']} days. The fuel-line makers "
+             "draw down their stock of resin, and their other suppliers go on covering the sixty per cent they always did. <bookmark mark='b'/> After about a month the "
              "stock is gone, fuel lines run short, and without fuel lines a car cannot leave the factory, whatever else is "
              f"ready. <bookmark mark='c'/> By the time the plant is back, about {U['pa_loss']:.0f} billion dollars of cars have "
-             "not been made: a resin worth a few dollars a car stops cars worth tens of thousands.",
+             "not been made: a resin that is a sliver of a car's cost stops cars worth tens of thousands of dollars each.",
              base=[tag], steps=[VGroup(g[0], g[1], g[2]), VGroup(), c])
 
     def ranking(self):
@@ -63,11 +67,12 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         r = U["r90"]
         beat(self,
-             f"<bookmark mark='a'/> Now stop each in turn. The resin plant does the most damage, about {r[0]['loss']:.0f} billion "
-             f"dollars, <bookmark mark='b'/> then the car-chip plant, {r[1]['loss']:.0f}, and the leading-edge fabs, "
-             f"{r[2]['loss']:.0f}, which stop phones. <bookmark mark='c'/> The rare-earth refineries cost {r[3]['loss']:.0f}, "
-             f"because magnets are only part of what goes into a car; polysilicon, {r[4]['loss']:.0f}, because solar panels are "
-             "a small market beside cars.",
+             f"<bookmark mark='a'/> Now stop each in turn. The plastic nobody has heard of does the most damage, about "
+             f"{r[0]['loss']:.0f} billion dollars. <bookmark mark='b'/> The car-chip plant comes close behind, and the "
+             "leading-edge fabs, which stop phones, are third. <bookmark mark='c'/> The rare-earth refineries cost less than "
+             "half as much as the resin, because the magnet makers hold a month of stock, and the magnets go "
+             "into only some of the cars. And polysilicon hardly registers, because solar panels are a small market beside cars and phones: a chokepoint's "
+             "damage is set by the value of what stands downstream of it.",
              base=[rows.axis, hd, tag], steps=[rows[:1], rows[1:3], rows[3:5]])
 
     def zeros(self):
@@ -125,7 +130,8 @@ class Run(VoiceoverScene):
                 ("the damage depends on stock, on time and on other sources", STOCK),
                 ("some famous chokepoints hurt slowly; some obscure ones fast", CHIP),
                 ("a few weeks of stock or a second source changes everything", SAFE)],
-               "So: <bookmark mark='a'/> a cheap part with no substitute can stop an expensive product. <bookmark mark='b'/> The "
-               "damage depends on stock, on time and on other sources. <bookmark mark='c'/> Some famous chokepoints hurt slowly, "
-               "and some obscure ones fast. <bookmark mark='d'/> And a few weeks of stock or a second source changes everything, "
-               "which raises the question of why so few buyers hold them.", tag="this series' reading of the Works")
+               "Four things to take from the run. <bookmark mark='a'/> A cheap part with no substitute can stop an expensive "
+               "product. <bookmark mark='b'/> The damage depends on the stock, on the time and on the other sources. "
+               "<bookmark mark='c'/> Some famous chokepoints hurt slowly, and some obscure ones fast. <bookmark mark='d'/> And "
+               "a few weeks of stock or a second source changes everything, which raises a question the rest of the film has "
+               "to answer: why do so few buyers hold them?", tag="this series' reading of the Works")

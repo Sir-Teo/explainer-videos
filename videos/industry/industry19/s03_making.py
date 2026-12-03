@@ -27,12 +27,12 @@ class Making(VoiceoverScene):
             self.play(Rotate(g, PI / 2), run_time=2, rate_func=linear)
 
         beat(self,
-             "The machine makers have makers of their own. <bookmark mark='a'/> Cummins builds engines: "
-             f"{Cm['CMI'][0]:.0f} billion dollars of revenue. "
-             f"<bookmark mark='b'/> Eaton makes power and electrical equipment, {Cm['ETN'][0]:.0f} billion. "
-             f"<bookmark mark='c'/> Parker Hannifin makes hydraulics, pumps and motion controls, {Cm['PH'][0]:.0f} billion, "
-             "and its margin has risen from about six per cent in 2010 to eighteen in 2025. Many of their parts go into machines that, "
-             "in turn, need those same parts replaced for decades.",
+             "The machine makers have makers of their own. <bookmark mark='a'/> Cummins builds engines. "
+             "<bookmark mark='b'/> Eaton makes power and electrical equipment. <bookmark mark='c'/> Parker Hannifin "
+             "makes hydraulics, pumps and motion controls, and its margin has risen from about six cents on the dollar in "
+             "2010 to eighteen in 2025. Each is a business of tens of billions of dollars that few people outside the "
+             "trade have heard of. Many of their parts go into machines that, in turn, need those same parts replaced "
+             "for decades, and the part maker sells the replacement as well as the original.",
              base=[rows.axis, head("The makers' makers"), g, src], steps=[rows[0], rows[1], rows[2]], after=turn)
 
     def inside(self):
@@ -71,13 +71,12 @@ class Making(VoiceoverScene):
         note = tx(f"total ${M['cat_rev']:.1f}bn; operating profit ${M['cat_op']:.1f}bn", 17, GREY_A).to_edge(DOWN, buff=0.7)
         src = source("Caterpillar Inc., Form 10-K 2025: sales and revenues by segment", size=12)
         beat(self,
-             f"Caterpillar, founded as Caterpillar Tractor in {M['founded']}, sold {M['cat_rev']:.1f} billion dollars in "
+             f"Caterpillar, founded as Caterpillar Tractor in {M['founded']}, sold {M['cat_rev']:.0f} billion dollars in "
              "2025. <bookmark mark='a'/> The biggest part is no longer the yellow machines: it is Power and Energy, "
-             f"{segs['Power & Energy'][0]:.1f} billion dollars of engines, turbines and locomotives, up twelve per cent, "
-             "driven by large engines for data centres. <bookmark mark='b'/> Then construction machines, "
-             f"{segs['Construction Industries'][0]:.1f} billion; mining machines, {segs['Resource Industries'][0]:.1f}; "
-             f"<bookmark mark='c'/> and a lender, Cat Financial, with {segs['Financial Products'][0]:.1f} billion of "
-             "revenue from financing the machines it sells.",
+             "engines, turbines and locomotives, up twelve per cent, driven by large engines for data centres. "
+             "<bookmark mark='b'/> Then the machines for building sites, and the giant trucks and shovels for mines. "
+             "<bookmark mark='c'/> And a lender, Cat Financial, which earns its revenue by financing the machines "
+             "Caterpillar sells. The buyer can have the machine, and the loan to pay for it, from the same name.",
              base=[rows.axis, head("Caterpillar's sales and revenues, 2025"), note, src],
              steps=[rows[0], VGroup(rows[1], rows[2]), rows[3]])
 
@@ -91,10 +90,10 @@ class Making(VoiceoverScene):
         tr = draw.tractor(1.6).move_to([-5.0, -2.2, 0]) if hasattr(draw, "tractor") else VGroup()
         src = source("Deere & Company, Form 10-K fiscal 2025: net sales and revenues by product line", size=12)
         beat(self,
-             f"Deere, which has made farm equipment since {M['deere_since']}, sold {M['de_rev']:.1f} billion dollars in its "
+             f"Deere, which has made farm equipment since {M['deere_since']}, sold {M['de_rev']:.0f} billion dollars in its "
              "2025 year. <bookmark mark='a'/> Most of it is farm machinery, the big combines and tractors first, "
              "<bookmark mark='b'/> then construction and road-building machines, <bookmark mark='c'/> and again a "
-             f"lender: {M['de_fin']:.1f} billion dollars of revenue from financing, more than Deere's whole construction "
-             "line. Both companies sell a machine, and then lend the money to buy it.",
+             "lender, whose financing brought in more revenue than Deere's whole construction line. Both companies sell "
+             "a machine, and then lend the money to buy it.",
              base=[rows.axis, head("Deere's net sales and revenues, fiscal 2025"), tr, src],
              steps=[VGroup(rows[0], rows[1], rows[4]), VGroup(rows[2], rows[3], rows[5], rows[6]), rows[7]])

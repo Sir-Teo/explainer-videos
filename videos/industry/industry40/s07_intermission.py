@@ -21,8 +21,8 @@ class Intermission(VoiceoverScene):
         beat(self,
              f"An intermission, and three pictures. <bookmark mark='a'/> Prices in general have risen {T['cpi'][max(T['cpi'])] - 100:.0f} "
              "per cent since the end of 2013. <bookmark mark='b'/> The prices game publishers charge, as the Bureau of Labor "
-             f"Statistics measures them, have risen {T['ppi'][max(T['ppi'])] - 100:.1f} per cent. The price of a new game has "
-             "barely moved for a decade; in this series' reading, that is one reason publishers looked for money inside the game "
+             "Statistics measures them, have barely moved: up a few per cent in more than a decade. Measured against everything "
+             "else, a game has got cheaper every year, which may be one reason publishers looked for money inside the game "
              "instead.",
              base=[ch.frame, hd, src], steps=[VGroup(L["all consumer prices"], Lb["all consumer prices"]),
                                               VGroup(L["game software publishers' prices"], Lb["game software publishers' prices"])])
@@ -36,8 +36,9 @@ class Intermission(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         beat(self,
              "<bookmark mark='a'/> The consumer price index for toys has fallen "
-             f"{100 - T['toys'][max(T['toys'])]:.0f} per cent since 2000 while prices in general doubled. In this series' reading, "
-             "much of that is the statisticians' allowance for better quality: today's toys and games do far more for the money.",
+             f"{100 - T['toys'][max(T['toys'])]:.0f} per cent since 2000 while prices in general doubled. Part of that is how the "
+             "statisticians count: when a toy or a game does more for the same money, the index records the improvement as a "
+             "fall in price.",
              base=[ch.frame, src], steps=[VGroup(*L.values(), *Lb.values())])
 
     def publishers(self):
@@ -51,8 +52,8 @@ class Intermission(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts (Activision Blizzard to 2022)", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             f"<bookmark mark='a'/> The big American publishers grew steadily: Electronic Arts from {Hh['EA'][2009]:.1f} billion "
-             f"dollars a year to {Hh['EA'][max(Hh['EA'])]:.1f} billion, <bookmark mark='b'/> Activision Blizzard to "
+             "<bookmark mark='a'/> The big American publishers grew steadily: Electronic Arts doubled, to "
+             f"{Hh['EA'][max(Hh['EA'])]:.1f} billion dollars a year, <bookmark mark='b'/> Activision Blizzard to "
              f"{Hh['ATVI'][2021]:.1f} billion before it was sold, <bookmark mark='c'/> Take-Two from under a billion to "
              f"{Hh['TTWO'][max(Hh['TTWO'])]:.1f} billion, in jumps that follow its biggest releases.",
              base=[ch.frame, src], steps=[VGroup(L["Electronic Arts"], Lb["Electronic Arts"]), VGroup(L["Activision Blizzard"], Lb["Activision Blizzard"]),
@@ -65,9 +66,9 @@ class Intermission(VoiceoverScene):
         hd = tx("GameStop's revenue, fiscal years", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("GameStop, Forms 10-K via SEC company facts (years to January, named for the year before)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And the shop that sold games on discs. GameStop took in {Gm[2011]:.1f} billion dollars at its "
-             f"peak, around 2011, and {Gm[2025]:.1f} billion in its latest year. <bookmark mark='b'/> <bookmark mark='c'/> "
-             "<bookmark mark='d'/> <bookmark mark='e'/> <bookmark mark='f'/> <bookmark mark='g'/> <bookmark mark='h'/> "
-             "<bookmark mark='i'/> Games moved from boxes on a shelf to downloads in the console makers' own stores; in this "
-             "series' reading, the share a shop once kept moved with them.",
-             base=[hd, src], steps=list(bars))
+             "And the shop that sold games on discs. <bookmark mark='a'/> GameStop took in more than "
+             f"{int(Gm[2011])} billion dollars a year at its peak, around 2011. <bookmark mark='b'/> It held there for a few years, "
+             "<bookmark mark='c'/> and then fell, to "
+             f"{Gm[2025]:.1f} billion in its latest year. Games moved from boxes on a shelf to downloads in the console makers' "
+             "own stores, and the share a shop once kept moved with them.",
+             base=[hd, src], steps=[VGroup(*bars[:2]), VGroup(*bars[2:5]), VGroup(*bars[5:])])

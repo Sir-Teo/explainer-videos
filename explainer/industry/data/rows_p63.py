@@ -100,8 +100,10 @@ add(
     # the real dental software market's incumbents
     r("hs63.users", 95000, "practices", "Henry Schein's practice-management 'active user base of approximately 95,000 "
       "practices' (Dentrix and others), at 27 December 2025", HS_S, HS, "2025-12-27"),
-    r("pd63.change", 2024, "year", "Patterson's Eaglesoft customers could not submit claims after the February 2024 "
-      "cyberattack on Change Healthcare, 'the largest clearinghouse for medical claims in the U.S.'", PD_S, PD, "2024-02"),
+    r("pd63.change", 2024, "year", "the February 2024 cyberattack on Change Healthcare, 'the largest clearinghouse for "
+      "medical claims in the U.S.', a 'vendor partner' whose outage left 'many dental practices being unable to process "
+      "insurance claims', 'negatively impacted our business in the fourth quarter of fiscal 2024, and has generated "
+      "litigation'", PD_S, PD, "2024-02"),
 
     # the Works' target and deal (an invented company)
     wk("wk63.ask", 16, "times adjusted EBITDA", "the seller's asking multiple", 12, 20),

@@ -122,11 +122,12 @@ class Called(VoiceoverScene):
         for x in why:
             fit(x)
         rule = tx("scored on The Home Depot's Form 10-K for fiscal 2026 (expected March 2027)", 15, OLD).move_to([0, -2.9, 0])
-        tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
+        tag = estimate_tag("our call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "<bookmark mark='a'/> This series' call joins Part 62 to this one. The Home Depot bought SRS in 2024 and GMS "
-             "in 2025, and carries what it paid above the value of their assets as goodwill. Its annual report for fiscal 2026 will record no impairment of "
-             f"goodwill. Probability: {get('wk63.call'):.0f} per cent. <bookmark mark='b'/> For: sales are growing about four and a half "
+             "<bookmark mark='a'/> Our own forecast ties Part 62 to this one. The Home Depot bought SRS in 2024 and GMS in "
+             "2025, and carries what it paid above the value of their assets as goodwill. If either deal disappoints, that "
+             "goodwill is where it will show, as a write-down. We say its annual report for fiscal 2026 will record no "
+             f"impairment of goodwill, and give that {get('wk63.call'):.0f} per cent. <bookmark mark='b'/> For: sales are growing about four and a half "
              "per cent this year, by the company's own guidance, and goodwill is tested against the value of the whole "
              "business it sits in. Against: building-products distribution is cyclical, and housing has been slow. It is "
              "scored on the 10-K, due in March 2027.",

@@ -48,12 +48,12 @@ class Base(VoiceoverScene):
                       tx("of service sales per lift or", 15, GREY_A), tx("escalator it maintains", 15, GREY_A)).arrange(DOWN, buff=0.08).move_to([4.6, 0.2, 0])
         tag = estimate_tag(f"the Works: service at {100 * B['service_rate']:.0f}% of the price a year for {B['life']} years, undiscounted", size=12)
         beat(self,
-             "Look at it from the owner's side. <bookmark mark='a'/> In our model a machine costs one unit to buy. "
-             f"<bookmark mark='b'/> Over its {B['life']} years its owner spends {svc:.1f} units more on parts and service: "
-             "almost twice the price of the machine. The price on the day of the sale is the smaller part of what the "
-             "owner will pay. <bookmark mark='c'/> Otis's service business brought in about "
-             f"{B['per_unit']:,.0f} dollars in 2025 for each of the {B['units']:.1f} million lifts and escalators it looks "
-             "after.",
+             "Look at it from the owner's side. <bookmark mark='a'/> In the Works a machine costs one unit to buy. "
+             f"<bookmark mark='b'/> Over its {B['life']} years its owner spends almost twice as much again on parts and "
+             "service. The price on the day of the sale is the smaller part of what the owner will pay, which is why a "
+             "careful buyer compares what a machine will cost to own, not just what it costs to buy. "
+             f"<bookmark mark='c'/> Otis's service business brought in about {B['per_unit']:,.0f} dollars in 2025 for "
+             "each lift and escalator it looks after: what it costs, on average, to keep one of them running for a year.",
              base=[base_line, tag], steps=[[a, la], [b, lb], otis])
 
     def otis(self):
@@ -75,14 +75,13 @@ class Base(VoiceoverScene):
         src = source("Otis Worldwide Corporation, Form 10-K 2025: segment results", size=12)
         beat(self,
              "Back to Otis, because it shows the installed base more clearly than anyone. <bookmark mark='a'/> Its new "
-             f"equipment business sold {o['New Equipment'][0] / 1e3:.1f} billion dollars of elevators in 2025 and kept "
-             f"{100 * o['New Equipment'][1] / o['New Equipment'][0]:.1f} per cent as profit. Over half of its new units "
-             "went to China, the industry's largest market, yet they brought only about a fifth of its new-equipment "
-             "sales. <bookmark mark='b'/> Its service business "
-             f"sold {o['Service'][0] / 1e3:.1f} billion dollars and kept {100 * o['Service'][1] / o['Service'][0]:.0f} per "
-             f"cent. Service was {B['sv_share']} per cent of Otis's sales and 91 per cent of its segment profit. Otis "
-             "tries to turn every elevator it installs into a maintenance contract, and to win the maintenance of other "
-             "makers' elevators too.",
+             "equipment business, as we saw, keeps only a few cents of each dollar. Over half of its new units went to "
+             "China, the industry's largest market, yet they brought only about a fifth of its new-equipment sales: "
+             "China's lifts sell for far less each. <bookmark mark='b'/> Its service business kept "
+             f"{100 * o['Service'][1] / o['Service'][0]:.0f} cents of every dollar. Service was {B['sv_share']} per cent "
+             "of Otis's sales and 91 per cent of its segment profit, the profit its two businesses earn before the head "
+             "office's costs. Otis tries to turn every elevator it installs into a maintenance contract, and to win the "
+             "maintenance of other makers' elevators too.",
              base=[key, q, src], steps=[rows[0], rows[1]])
 
     def model(self):
@@ -99,7 +98,7 @@ class Base(VoiceoverScene):
         tag = estimate_tag(f"the Works: machines work {B['life']} years and bring {100 * B['service_rate']:.0f}% of their price "
                            "a year in parts and service", size=12)
         beat(self,
-             "Here is why that matters, in a model maker. <bookmark mark='a'/> Its sales of new machines rise and fall "
+             "Here is why that matters, in the Works' machine maker. <bookmark mark='a'/> Its sales of new machines rise and fall "
              "with the capital-goods cycle, and in one bad year they halve. <bookmark mark='b'/> But every machine it has "
              f"sold works for {B['life']} years and brings in parts and service every year. As the installed base builds "
              "up, that line rises above the new sales, <bookmark mark='c'/> and in the crash year it hardly moves: the "
@@ -119,7 +118,7 @@ class Base(VoiceoverScene):
         beat(self,
              "Add it up over the model's mature years. <bookmark mark='a'/> Parts and service bring in "
              f"{100 * B['svc_rev_share']:.0f} per cent of the revenue and {100 * B['svc_profit_share']:.0f} per cent of the "
-             f"profit, and in the worst year service fell {-100 * B['svc_sw']['worst_fall']:.0f} per cent while new "
-             f"sales fell {-100 * B['new_sw']['worst_fall']:.0f}. <bookmark mark='b'/> Those are close to Otis's real "
-             "proportions. The machine is how the customer is won; the installed base is how the company lives.",
+             "profit, and in the worst year, when new sales fell by more than two fifths, service barely dipped. "
+             "<bookmark mark='b'/> Those are close to Otis's real proportions. The machine is how the customer is won; "
+             "the installed base is how the company lives.",
              base=[tag], steps=[c, vs])

@@ -5,8 +5,8 @@ from videos.industry.industry28.common import *  # noqa: F403
 
 class Lessors(VoiceoverScene):
     def construct(self):
-        card(self, 7, "Who owns the planes", "Who makes the money from the aircraft?",
-             "Chapter seven. Who owns the planes. Many airlines do not own their aircraft: they rent them, from companies "
+        card(self, 11, "Who owns the planes", "Who makes the money from the aircraft?",
+             "Chapter eleven. Who owns the planes. Many airlines do not own their aircraft: they rent them, from companies "
              "whose whole business is owning planes.", lit=("moat", "dollar"))
         self.margins()
         self.scale()

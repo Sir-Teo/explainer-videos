@@ -72,8 +72,9 @@ class MForm(VoiceoverScene):
              "<bookmark mark='a'/> The Works shows both halves. Vary what outside money costs a business standing alone. "
              "<bookmark mark='b'/> If outsiders charge no premium, the businesses do as well alone, and the group is worth "
              "slightly less: it pays for a head office and adds nothing. <bookmark mark='c'/> The dearer outside money is, "
-             "the more the group adds. That is one reason, in this series' reading, why diversified groups thrive where "
-             "capital markets are thin, and struggle where they are deep.",
+             "the more the group adds. So the model predicts that diversified groups should do best where capital markets "
+             "are thin, where outsiders know little and lend dear, and worst where they are deep. Chapter seven goes looking "
+             "for them in exactly those places.",
              base=[t[0], hd, tag], steps=[t[1], VGroup(*t[2:])])
 
     def noise(self):
@@ -129,7 +130,7 @@ class MForm(VoiceoverScene):
                 ("it beats the market when it knows more, and outside money is dear", GAIN),
                 ("it loses when it knows less, or allocates for peace and size", LOSS),
                 ("Amazon's cloud earned through its shops' losses, and takes most of its capital", HEAD)],
-               "So: <bookmark mark='a'/> the multidivisional firm lets divisions run their businesses while the head office "
+               "The head office, then, is a capital market of its own. <bookmark mark='a'/> The multidivisional firm lets divisions run their businesses while the head office "
                "allocates the money. <bookmark mark='b'/> It beats the market when it knows more and outside money is dear. "
                "<bookmark mark='c'/> It loses when it knows less, or allocates for peace and size. <bookmark mark='d'/> "
                "Amazon's cloud earned most of its profit through its shops' losses, and now takes most of its capital.")

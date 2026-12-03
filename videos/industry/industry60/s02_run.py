@@ -6,7 +6,7 @@ from videos.industry.industry60.common import *  # noqa: F403
 class Run(VoiceoverScene):
     def construct(self):
         card(self, 1, "Run it: harvest, reinvest or sell", "What is a shrinking business worth, and to whom?",
-             f"Chapter one. Run it. You own {FIRM}, a profitable business whose market shrinks eight per cent a year. What "
+             f"Chapter one. Run it. You own Larkfield Press, a profitable business whose market shrinks eight per cent a year. What "
              "do you do with it?", lit=("dollar", "change"))
         self.setup_()
         self.choices_()
@@ -27,10 +27,10 @@ class Run(VoiceoverScene):
                         (f"-{100 * b.decline:.0f}%", "revenue, every year", DEAD)], y=1.2, size=34, span=12.4)
         c2 = stat_cards([(bn(b.liability, 1), "pensions and clean-up, due when it closes", DEAD),
                          (f"{100 * b.rate:.0f}%", "the owners' discount rate", OLD)], y=-1.4, size=30, span=9.0)
-        tag = estimate_tag(f"the Works (works/decline.py): {FIRM} is a model; every figure an assumption, with a range in the Register", size=12)
+        tag = estimate_tag(f"the Works (works/decline.py): Larkfield Press is a model; every figure an assumption, with a range in the Register", size=12)
         paper = draw.newspaper(1.0).move_to([5.6, 2.6, 0])
         beat(self,
-             f"<bookmark mark='a'/> {FIRM} is one of the Works, the model companies these films build in code, so that "
+             f"<bookmark mark='a'/> Larkfield Press is one of the Works, the model companies these films build in code, so that "
              "every number in them can be seen and changed. It publishes a group of regional daily papers and runs the "
              f"presses and delivery trucks behind them. This year it takes {b.revenue:.0f} billion dollars. After the costs "
              f"that move with sales, such as paper and ink, {100 * b.margin:.0f} cents of each dollar is left, and that has "
@@ -67,7 +67,7 @@ class Run(VoiceoverScene):
         m2 = marker(ch.ax, h["close"] - 1, h["profit"][-1] * 1000, f"harvested: closes in year {h['close']}", CASH, side=UP)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Start with carrying on. {FIRM} earns {u['profit'][0] * 1000:.0f} million dollars this "
+             f"<bookmark mark='a'/> Start with carrying on. Larkfield Press earns {u['profit'][0] * 1000:.0f} million dollars this "
              "year and less every year after, because its revenue falls and its fixed costs do not. Within "
              f"{u['close']} years it is losing money and closes. <bookmark mark='b'/> Harvested, the profit starts the same, "
              f"but the cuts keep it above zero for {h['close']} years. Decline is a race between the revenue that falls and "
@@ -85,7 +85,7 @@ class Run(VoiceoverScene):
              f"<bookmark mark='a'/> Harvesting collects about one and a half billion dollars of profit over those years. "
              "<bookmark mark='b'/> But a dollar twenty years away is worth much less than a dollar today, and the pension "
              f"bill comes at the end. Counted today, the harvest is worth {h['value']:.2f} billion. <bookmark mark='c'/> On the "
-             f"film's yardstick, {FIRM} has about {U['years_cash']:.0f} years of cash flow left: twenty years of shrinking "
+             f"film's yardstick, Larkfield Press has about {U['years_cash']:.0f} years of cash flow left: twenty years of shrinking "
              "profits are worth five of this one.",
              base=[tag], steps=list(c))
 
@@ -113,7 +113,7 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works (decline.sell)", size=12)
         beat(self,
              "<bookmark mark='a'/> A consolidator already runs presses, offices and trucks for papers like yours, so it can "
-             f"run {FIRM} with fixed costs a quarter lower and keep it open years longer. To the buyer the business is worth "
+             f"run Larkfield Press with fixed costs a quarter lower and keep it open years longer. To the buyer the business is worth "
              f"{s['buyer_value']:.2f} billion dollars. <bookmark mark='b'/> That is nearly half a billion more than it is "
              "worth to you, because the buyer can cut what you cannot. <bookmark mark='c'/> If the two of you split that "
              f"gain, the price is {s['price']:.2f} billion, and the pension bill goes with the business.",
@@ -128,7 +128,7 @@ class Run(VoiceoverScene):
         hd = tx("What the business is worth today, by choice", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Side by side, then. Carried on as usual, {FIRM} is worth {C['as usual']:.2f} billion "
+             f"<bookmark mark='a'/> Side by side, then. Carried on as usual, Larkfield Press is worth {C['as usual']:.2f} billion "
              "dollars, the least of all. <bookmark mark='b'/> Harvesting and the successor bet come out close, at a little "
              f"under a billion each. Selling to the consolidator is worth most, {C['sell']:.2f} billion. If you picked "
              "carrying on, you chose what many managers do: treat a shrinking market as a bad patch. The business is worth "

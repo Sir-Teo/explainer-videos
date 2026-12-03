@@ -5,8 +5,8 @@ from videos.industry.industry42.common import *  # noqa: F403
 
 class Called(VoiceoverScene):
     def construct(self):
-        card(self, 10, "Called it?", "How well does the chip maker forecast its own boom, and how much further does it run?",
-             "Chapter ten. Called it? Nvidia's own forecasts of each quarter's revenue, scored against what it then reported; "
+        card(self, 15, "Called it?", "How well does the chip maker forecast its own boom, and how much further does it run?",
+             "Chapter fifteen. Called it? Nvidia's own forecasts of each quarter's revenue, scored against what it then reported; "
              "and our call on next year.", lit=("change",))
         self.table_()
         self.verdict()
@@ -23,9 +23,9 @@ class Called(VoiceoverScene):
         src = source("NVIDIA, press releases from 27 August 2025 to 17 November 2026 (Forms 8-K): each quarter's outlook and result", size=12)
         beat(self,
              "Every quarter Nvidia forecasts the next quarter's revenue, give or take two per cent. <bookmark mark='a'/> For the "
-             f"quarter to October 2025 it said {G[0][1]:.0f} billion dollars and reported {G[0][2]:.0f}. <bookmark mark='b'/> Then "
-             f"{G[1][1]:.0f} and {G[1][2]:.1f}. <bookmark mark='c'/> {G[2][1]:.0f} and {G[2][2]:.1f}. <bookmark mark='d'/> "
-             f"{G[3][1]:.0f} and {G[3][2]:.1f}. <bookmark mark='e'/> And last quarter, {G[4][1]:.0f} and {G[4][2]:.1f}.",
+             f"quarter to October 2025 it said {G[0][1]:.0f} billion dollars and reported {G[0][2]:.0f}. <bookmark mark='b'/> "
+             "The next quarter it beat again, <bookmark mark='c'/> and the next, <bookmark mark='d'/> and the next. "
+             f"<bookmark mark='e'/> Last quarter it forecast {G[4][1]:.0f} billion and reported nearly {G[4][2]:.0f}.",
              base=[src, t[0]], steps=list(t[1:]))
 
     def verdict(self):
@@ -37,9 +37,8 @@ class Called(VoiceoverScene):
         tag = estimate_tag("this series' scoring", size=12)
         beat(self,
              "<bookmark mark='a'/> Scored: five forecasts, five beaten, every one by more than the two per cent margin the company "
-             f"gave itself. <bookmark mark='b'/> By between {lo:.1f} and {hi:.1f} per cent. In this series' reading, a forecaster "
-             "that is always too low is not being careless: it is telling you a floor, and in a boom the floor rises every "
-             "quarter.",
+             f"gave itself. <bookmark mark='b'/> By between {lo:.1f} and {hi:.1f} per cent. A forecaster that is always too low "
+             "is not being careless: it is telling you a floor, and in a boom the floor rises every quarter.",
              base=[tag], steps=list(c))
 
     def ours(self):
@@ -54,12 +53,13 @@ class Called(VoiceoverScene):
         rule = tx(f"scored on Nvidia's Form 10-K for fiscal 2028: total revenue as reported; true if ${C['target']:.0f}bn or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Nvidia's revenue for the year to January 2028 will be at least "
-             f"{C['target']:.0f} billion dollars, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: this year "
+             f"Our own forecast goes on the record too. <bookmark mark='a'/> Nvidia's revenue for the year to January 2028 "
+             f"will be at least {C['target']:.0f} billion dollars: a {100 * C['prob']:.0f} per cent chance, in our judgement. "
+             f"<bookmark mark='b'/> For: this year "
              f"comes to about {C['fy27']:.0f} billion with the company's own forecast for the last quarter, a forecast it has beaten "
              "five times running, and its customers have trillions of dollars of contracts to fill. Against: four quarters at "
              f"the last quarter's pace, without its extra week, come to only about {C['flat']:.0f} billion; the call needs the "
-             "boom to keep growing. <bookmark mark='c'/> Nvidia's annual report in early 2028 will settle it.",
+             "boom to keep growing. <bookmark mark='c'/> The verdict arrives with Nvidia's annual report, early in 2028.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):

@@ -42,12 +42,12 @@ class Capital(VoiceoverScene):
         t = ctable(rows, col_x=[-6.2, -2.6, -0.6, 1.8, 3.9], top=2.2, row_h=0.6, size=17, colors=[WHITE, GREY_A, CORE, HEAD, GAIN])
         src = source("SEC company facts (Forms 10-K, latest fiscal year): operating cash flow, payments for property and equipment, repurchases, dividends", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is what seven giants did in their latest year, as shares of their operating cash. "
-             f"<bookmark mark='b'/> Amazon put {100 * L['AMZN']['capex'] / L['AMZN']['ocf']:.0f} per cent of it back into "
-             f"buildings and machines, Microsoft {100 * L['MSFT']['capex'] / L['MSFT']['ocf']:.0f}, Meta and Alphabet more than "
-             f"half. <bookmark mark='c'/> Apple spent only {100 * L['AAPL']['capex'] / L['AAPL']['ocf']:.0f} per cent and bought "
-             f"back shares with {100 * L['AAPL']['buybacks'] / L['AAPL']['ocf']:.0f}. Nvidia, whose chips are made by others, "
-             "also bought back more than it invested.",
+             "<bookmark mark='a'/> Seven giants in their latest year, each column a share of their operating cash, the cash "
+             f"their businesses brought in. <bookmark mark='b'/> Amazon put {100 * L['AMZN']['capex'] / L['AMZN']['ocf']:.0f} "
+             "per cent of it back into buildings and machines; Microsoft, Meta and Alphabet, more than half. "
+             f"<bookmark mark='c'/> Apple spent only {100 * L['AAPL']['capex'] / L['AAPL']['ocf']:.0f} per cent, and used more "
+             "than half to buy back its shares. Nvidia, whose chips are made by others, also bought back more than it "
+             "invested. Same industry, roughly; opposite answers to the same question.",
              base=[t[0], src], steps=[VGroup(*[r_[0] for r_ in t[1:]]), VGroup(*[VGroup(*r_[1:]) for r_ in t[1:5]]),
                                       VGroup(*[VGroup(*r_[1:]) for r_ in t[5:]])])
 
@@ -73,9 +73,9 @@ class Capital(VoiceoverScene):
         src = source("Apple, Forms 10-K (SEC company facts: payments for repurchase of common stock)", size=12)
         beat(self,
              "<bookmark mark='a'/> The largest payer of all is Apple. Since 2013 it has bought back its own shares every "
-             f"year, <bookmark mark='b'/> about {C['aapl_bb_cum']:.0f} billion dollars in all by fiscal 2026, more than most "
-             "companies in the world are worth. A business that makes more cash than it can use, giving it back: the soap "
-             "brands' choice, at the scale of a giant.",
+             f"year, <bookmark mark='b'/> about {C['aapl_bb_cum']:.0f} billion dollars in all by fiscal 2026. A business that "
+             "makes more cash than it can use, giving it back: the soap brands' choice, at the scale of a giant. Each "
+             "buyback leaves the remaining owners with a bigger share of the same business.",
              base=[rows.axis, hd, src], steps=[rows, foot])
 
     def berkshire(self):
@@ -98,7 +98,8 @@ class Capital(VoiceoverScene):
                 ("the largest technology companies now reinvest most of their cash", BET),
                 ("Apple pays most of its out; Berkshire buys back only when it is cheap", HEAD),
                 ("the test: do the projects beat what owners could earn elsewhere?", GAIN)],
-               "So: <bookmark mark='a'/> cash has four uses: reinvest, acquire, pay dividends, buy back. "
+               "Four uses, one test. <bookmark mark='a'/> Cash can be reinvested, spent on other businesses, paid out as "
+               "dividends, or used to buy back shares. "
                "<bookmark mark='b'/> The largest technology companies now reinvest most of theirs. <bookmark mark='c'/> Apple "
                "pays most of its out; Berkshire buys back only when it thinks it is cheap. <bookmark mark='d'/> The test is "
                "always the same: do the projects beat what the owners could earn elsewhere?")

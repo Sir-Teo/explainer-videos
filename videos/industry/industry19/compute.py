@@ -15,7 +15,7 @@ Items:
     china       excavator and robot exports by country (UN Comtrade)
     split       the conglomerates' separations
     landscape   the companies by revenue and margin
-    called      the IFR's forecasts against the outcomes; this series' call
+    called      the IFR's forecasts against the outcomes; our own call
 """
 
 from __future__ import annotations
@@ -195,7 +195,20 @@ def results() -> dict:
     R["deere"] = revenue("DE")
     R["components"] = {tk: (sec[tk][max(sec[tk])]["revenue"], float(np.median([v for y, v in margins(tk, 2021).items() if 2021 <= y <= 2025])))
                        for tk in ("CMI", "ETN", "PH")}
-    R["landscape"] = dict(companies=comp, q3=get("catq.sales"), backlog=get("catq.backlog"), hon=get("hon.aero"))
+    # beyond America: annual reports, converted at 2025's average exchange rates (Federal Reserve H.10, via FRED)
+    fx = _series(read("fred_auto"))
+    rate = {k: {int(m[:4]): v for m, v in fx[k].items()}[2025] for k in ("AEXJPUS", "AEXCHUS", "AEXUSEU")}
+    comp += [dict(name="Komatsu", group="construction", rev=get("komatsu.rev") / rate["AEXJPUS"], margin=get("komatsu.m5"),
+                  year="FY2025-26", region="Japan"),
+             dict(name="Kubota", group="farm", rev=get("kubota.rev") / rate["AEXJPUS"], margin=get("kubota.m5"), year="2025",
+                  region="Japan"),
+             dict(name="Sany", group="construction", rev=get("sany.rev") / rate["AEXCHUS"] / 1e3, margin=get("sany.m4"),
+                  year="2025", region="China"),
+             dict(name="Kone", group="buildings", rev=get("kone.rev") * rate["AEXUSEU"] / 1e3, margin=get("kone.m5"),
+                  year="2025", region="Finland")]
+    R["landscape"] = dict(companies=comp, q3=get("catq.sales"), backlog=get("catq.backlog"), hon=get("hon.aero"), fx=rate,
+                          sany_intl=get("sany.intl"), kone_base=get("kone.base"), kone_service=get("kone.service"),
+                          escorts=get("kubota.escorts"))
 
     # --- called -------------------------------------------------------------------------------------------------------------------
     world = R["robots"]["inst"]["World"]

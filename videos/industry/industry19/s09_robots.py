@@ -32,10 +32,9 @@ class Robots(VoiceoverScene):
         beat(self,
              "Who makes the robots China buys? <bookmark mark='a'/> For about a decade, Chinese makers sold around "
              f"{hist['about 2013-2022']} per cent of them; the rest came from foreign suppliers. "
-             f"<bookmark mark='b'/> Then their share jumped: {hist['2023']} per cent in 2023, {hist['2024']} in 2024, "
-             f"{hist['2025']} in 2025. <bookmark mark='c'/> And China has started exporting robots: "
-             f"{ex['China'][2025]:.2f} billion dollars of them in 2025, against {ex['China'][2015]:.2f} billion in 2015, "
-             f"though Japan, at {ex['Japan'][2025]:.2f} billion, still exports the most.",
+             "<bookmark mark='b'/> Then their share jumped, and within three years Chinese makers were selling most of "
+             f"the robots their own country bought: {hist['2025']} per cent in 2025. <bookmark mark='c'/> And China has "
+             "started exporting robots, many times more than a decade ago, though Japan still exports the most.",
              base=[h1, h2, rows.axis, src], steps=[bars_[0], VGroup(*bars_[1:]), rows])
 
     def installs(self):
@@ -58,14 +57,15 @@ class Robots(VoiceoverScene):
                 self.play(Rotate(arm.upper, 0.5, about_point=arm.lower[0].get_end()), rate_func=there_and_back, run_time=1.5)
 
         beat(self,
-             "Here are the industrial robots installed each year since 2011 in the five biggest markets. "
-             f"<bookmark mark='a'/> China's line leaves the others behind: {inst['China'][2025] / 1e3:.0f} thousand robots "
-             f"in 2025, {100 * inst['China'][2025] / inst['World'][2025]:.0f} per cent of the world's. <bookmark mark='b'/> "
-             f"America installed about {inst['United States'][2025] / 1e3:.1f} thousand, passing Japan, which the IFR has "
-             "called the world's predominant robot-making country. <bookmark mark='c'/> And the robots China installs are now mostly made in China: "
-             f"Chinese makers sold {Rb['china_dom']} per cent of them. There are {Rb['stock']:.0f} million robots at work "
-             f"in the world's factories, and the IFR expects installations to reach {Rb['fc2029'] / 1e3:.0f} thousand a "
-             "year by 2029.",
+             "Here are the industrial robots installed each year since 2011 in the five biggest markets. An industrial "
+             "robot is an arm bolted to a factory floor that welds, paints, lifts or assembles, and can be reprogrammed "
+             "for each new job. They are counted by the International Federation of Robotics, the IFR, the industry's own "
+             "association. <bookmark mark='a'/> China's line leaves the others behind: in 2025 it installed "
+             f"{100 * inst['China'][2025] / inst['World'][2025]:.0f} per cent of all the world's new robots. "
+             "<bookmark mark='b'/> America came a distant second, passing Japan, which the IFR has called the world's "
+             "predominant robot-making country. <bookmark mark='c'/> And the robots China installs are now mostly made "
+             f"in China. There are {Rb['stock']:.0f} million robots at work in the world's factories, and the IFR expects "
+             "installations to keep rising to the end of the decade.",
              base=[ch.frame, arm, src], steps=[[ch.lines["China"], ch.labels["China"]],
                                                [ch.lines[k] for k in ("Japan", "United States", "South Korea", "Germany")] +
                                                [ch.labels[k] for k in ("Japan", "United States", "South Korea", "Germany")],
@@ -81,10 +81,9 @@ class Robots(VoiceoverScene):
                      "manufacturing employees, 2025", size=12)
         beat(self,
              "But China buys the most robots because it has the most factories. Divide by the number of factory workers. "
-             f"<bookmark mark='a'/> South Korea has {d['South Korea']:,} robots for every ten thousand manufacturing "
-             f"employees, Singapore {d['Singapore']}, Germany {d['Germany']}, Japan {d['Japan']}. "
-             f"<bookmark mark='b'/> America has {d['United States']}, the European Union {d['EU-27']}, and China "
-             f"{d['China']}, though China's has more than doubled in five years. Density measures how far automation has gone; the totals show where the "
-             "buying is.",
+             f"<bookmark mark='a'/> South Korea leads by far, with {d['South Korea']:,} robots for every ten thousand "
+             "manufacturing employees, ahead of Singapore, Germany and Japan. <bookmark mark='b'/> America and the "
+             "European Union come next, and China after them, though China's density has more than doubled in five "
+             "years. Density measures how far automation has gone; the totals show where the buying is.",
              base=[rows.axis, head("Robot density, 2025: robots per 10,000 factory workers"), src],
              steps=[VGroup(*rows[:4]), VGroup(*rows[4:])])

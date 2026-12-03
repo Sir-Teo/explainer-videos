@@ -12,7 +12,6 @@ class Firms(VoiceoverScene):
         self.perpetual()
         self.drift()
         self.insurers()
-        self.lesson()
 
     def revenue(self):
         Fm = R["firms"]
@@ -46,8 +45,9 @@ class Firms(VoiceoverScene):
              "The firm reports two profits of its own devising. <bookmark mark='a'/> Fee-related earnings, the profit from fees "
              f"alone: {Fm['fre']:.1f} billion dollars. <bookmark mark='b'/> Distributable earnings, which add the carry and gains "
              f"it has actually received: {Fm['de']:.1f} billion. <bookmark mark='c'/> Much of the carry goes to its people: "
-             f"{Fm['perf_comp']:.1f} billion in 2025. <bookmark mark='d'/> In this series' reading, the stock market values the "
-             "fee stream more highly, because it does not depend on selling anything.",
+             f"{Fm['perf_comp']:.1f} billion in 2025. <bookmark mark='d'/> Why lead with fees? Because they arrive every quarter "
+             "in good markets and bad, while carry waits on sales; a shareholder can count on the first and only hope for the "
+             "second.",
              base=[src], steps=list(c) + [note])
 
     def perpetual(self):
@@ -64,9 +64,9 @@ class Firms(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> A classic fund ends after ten years and hands the money back, so the firm must raise the next "
              f"one. <bookmark mark='b'/> But {Fm['perp']:.0f} billion dollars of Blackstone's assets, two fifths, was what it calls "
-             "perpetual capital: money with an indefinite term, which investors cannot ask back except in limited amounts. In "
-             "this series' reading, it comes mostly from funds sold to wealthy individuals and from insurers. Fees on it never "
-             "stop.",
+             "perpetual capital: money with an indefinite term, which investors cannot ask back except in limited amounts. No "
+             "fund to wind up, no next fund to raise: fees on it never stop, which is why the firms want "
+             "more of it.",
              base=[hd, src], steps=[bar, VGroup(labs, note)])
 
     def drift(self):
@@ -93,19 +93,6 @@ class Firms(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> KKR owns an insurer, Global Atlantic, which supplies {Fm['ga']:.0f} billion dollars of its "
              f"assets. <bookmark mark='b'/> Apollo manages {Fm['athene']:.0f} billion for its own insurer, Athene. "
-             "<bookmark mark='c'/> In this series' reading, this is Part 45's float in private hands: people buy annuities, the "
-             "insurer must invest the premiums for decades, and the firm lends them out through its credit funds.",
+             "<bookmark mark='c'/> This is Part 45's float in private hands: people buy annuities, the insurer must invest the "
+             "premiums for decades, and the firm lends them out through its credit funds.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
-
-    def lesson(self):
-        lines = [("management fees are most of the revenue, earned every year", FEE),
-                 ("carry comes when funds sell, and much of it goes to staff", CARRY),
-                 ("perpetual capital means fees that never stop", LP),
-                 ("the firms now own insurers and lend their money", CREDIT)]
-        g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
-        beat(self,
-             "So: <bookmark mark='a'/> management fees are most of the revenue, earned every year. <bookmark mark='b'/> Carry "
-             "comes when funds sell, and much of it goes to staff. <bookmark mark='c'/> Perpetual capital means fees that never "
-             "stop. <bookmark mark='d'/> And the firms now own insurers and lend their money.",
-             base=[head("The firms themselves"), tag], steps=list(g))

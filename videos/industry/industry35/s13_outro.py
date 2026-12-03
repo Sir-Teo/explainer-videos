@@ -32,12 +32,17 @@ class Outro(VoiceoverScene):
              base=[head("A brand on someone else's building")], steps=list(g))
 
     def close(self):
-        ht = draw.hotel(2.2, floors=12, seed=9).move_to([-3.0, 0.0, 0])
+        ht = draw.hotel(2.0, floors=12, seed=9).move_to([-3.6, 0.2, 0])
         draw.light(ht.windows, 0.7)
-        sh = draw.cruise_ship(3.6).move_to([2.6, -0.3, 0])
+        lap = VGroup(*[draw.laptop(1.0) for _ in range(5)]).arrange(RIGHT, buff=0.25).move_to([2.6, 0.9, 0])
+        cp = tx("the same copy, again and again", 16, GREY_A).next_to(lap, DOWN, buff=0.25)
         nxt = tx("Next: Part 36, Software", 26, BRAND, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A hotel and a ship. Next time, Act Seven begins: software, a product that costs almost nothing "
-                            "to copy, and the companies that sell it by the month."):
-            self.play(LaggedStart(FadeIn(ht), FadeIn(sh), lag_ratio=0.3), run_time=2.0)
+        with self.voiceover("Every night a hotel starts again from nothing: last night's rooms are gone, and tonight's must "
+                            "be sold before midnight. Now picture the opposite product. It is made once, never wears out, "
+                            "and the thousandth copy costs no more to make than the second, which costs almost nothing at "
+                            "all. Why would anyone pay for it, and how much is the business that makes it worth? Next time, "
+                            "Act Seven begins: software."):
+            self.play(FadeIn(ht), run_time=1.5)
+            self.play(LaggedStart(*[FadeIn(x) for x in lap], lag_ratio=0.25), FadeIn(cp), run_time=2.5)
             self.play(FadeIn(nxt))
         self.clear_scene()

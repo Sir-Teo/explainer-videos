@@ -24,10 +24,10 @@ class Consult(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("SEC company facts (Accenture plc, Forms 10-K)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Accenture is the largest professional firm that publishes accounts like any company. Its "
+             "<bookmark mark='a'/> Accenture is the largest professional firm that publishes accounts like any company. Its "
              f"revenue grew from {C['acn'][2010]:.0f} billion dollars in fiscal 2010 to {C['acn'][2026]:.1f} billion in fiscal "
-             "2026, more than three times; in this series' reading, by riding one wave of technology after another, from cloud to "
-             "artificial intelligence.",
+             "2026, more than three times, riding one wave of technology after another, from cloud computing to artificial "
+             "intelligence.",
              base=[ch.frame, src], steps=[VGroup(L["Accenture's revenue"], Lb["Accenture's revenue"])])
 
     def split(self):
@@ -39,11 +39,11 @@ class Consult(VoiceoverScene):
         src = source("Accenture plc, Form 10-K for fiscal 2026", size=12)
         beat(self,
              f"<bookmark mark='a'/> Half of it is consulting: projects with a start and an end, {bn(C['consulting'])}. "
-             f"<bookmark mark='b'/> Half is managed services, running a client's systems or back office for years, "
+             "<bookmark mark='b'/> Half is managed services, running a client's systems or back office for years, "
              f"{bn(C['managed'])}. <bookmark mark='c'/> It signed {bn(C['bookings'])} of new work in the year, more than it "
-             f"billed. <bookmark mark='d'/> And it kept {C['margin']:.1f} cents of operating profit on each dollar: far less than a "
-             "top law firm's partners keep. In this series' reading that is mostly a matter of who is paid how: Accenture pays its "
-             "senior people salaries, and its shareholders take what is left.",
+             f"billed. <bookmark mark='d'/> And it kept {C['margin']:.1f} cents of operating profit on each dollar: far less "
+             "than a top law firm's partners keep. Much of the gap is who is paid how: Accenture pays its senior people "
+             "salaries, which count as costs, and its shareholders take what is left.",
              base=[src], steps=list(c) + [note])
 
     def bah(self):
@@ -84,10 +84,10 @@ class Consult(VoiceoverScene):
         src = source("SEC company facts (Forms 10-K); this series' medians", size=12)
         ex = next(c for c in Cs if c["ticker"] == "EXPO")
         beat(self,
-             f"<bookmark mark='a'/> Across listed consultancies, pre-tax margins mostly sit between five and fifteen per cent. "
+             "<bookmark mark='a'/> Across listed consultancies, pre-tax margins mostly sit between five and fifteen per cent. "
              f"The exception is Exponent, {ex['margin']:.0f} per cent: scientists and engineers who investigate failures and "
-             "testify in court, work clients need urgently and rarely shop around for. <bookmark mark='b'/> In this series' "
-             "reading, the more a client needs one particular expert, the more that expert can charge.",
+             "testify in court, work clients need urgently and rarely shop around for. <bookmark mark='b'/> The rule of "
+             "thumb: the more a client needs one particular expert, the more that expert can charge.",
              base=[rows.axis, hd, src], steps=[rows[:2], rows[2:]])
 
     def lesson(self):

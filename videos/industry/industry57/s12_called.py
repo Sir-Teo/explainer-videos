@@ -6,8 +6,9 @@ from videos.industry.industry57.common import *  # noqa: F403
 class Called(VoiceoverScene):
     def construct(self):
         card(self, 10, "Called it?", "Did the promise to build a chokepoint at home come true on time?",
-             "Chapter ten. Called it? In January 2022 Intel made the boldest promise of the reshoring years. Here is what it "
-             "said, and what its own filing said four years later.", lit=("change",))
+             "Chapter ten. Called it? In January 2022 Intel made the boldest promise of the reshoring years, the years when "
+             "firms and governments set out to bring production home. What did it say, and what did its own filing say four "
+             "years later?", lit=("change",))
         self.promise()
         self.outcome()
         self.verdict()
@@ -21,8 +22,9 @@ class Called(VoiceoverScene):
         src = source("Intel press release, 21 January 2022", size=12)
         beat(self,
              "<bookmark mark='a'/> The promise: two leading-edge fabs in Ohio, building to start in late 2022, and production "
-             f"coming online at the end of {C['promised']}. Intel called it the largest single private investment in Ohio's history, "
-             "and it was announced more than six months before the chips law that would help pay for it was signed.",
+             f"coming online at the end of {C['promised']}. Intel called it the largest single private-sector investment in "
+             "Ohio's history, and it was announced more than six months before the chips law that would help pay for it was "
+             "signed.",
              base=[src], steps=[q])
 
     def outcome(self):
@@ -54,8 +56,8 @@ class Called(VoiceoverScene):
              f"{C['promised']}; in {C['slowed']} construction was slowed instead. <bookmark mark='c'/> The filing gives Intel's "
              "own reasons: weaker demand, financial results that constrained its spending, and the wait for a large outside "
              "customer for its newest process. <bookmark mark='d'/> TSMC's Arizona plan went the other way, growing from "
-             f"{R['states']['az']:.0f} billion dollars to {R['states']['az_now']:.0f} billion. <bookmark mark='e'/> In this "
-             "series' reading, moving a chokepoint takes a decade, and the first promises run early.",
+             f"{R['states']['az']:.0f} billion dollars to {R['states']['az_now']:.0f} billion. <bookmark mark='e'/> Our "
+             "verdict on the larger question: moving a chokepoint takes a decade, and the first promises run early.",
              base=[tag], steps=list(g))
 
     def ours(self):
@@ -74,12 +76,13 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say that in the second half of 2027, fewer than {C['threshold']:.0f} ships a day "
-             f"will pass through the Suez Canal on average, against {C['suez23']:.0f} in 2023, and give it "
-             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: shipping lines and their insurers return slowly, and "
-             f"even in 2025 traffic averaged only {C['suez25']:.0f} a day. Against: a lasting settlement could bring the lines "
-             "back within months, and the long way round costs them fuel and ships. <bookmark mark='c'/> PortWatch's monthly "
-             "figures will settle it early in 2028.",
+             "Then a forecast of our own, logged on the first of December 2026, about a lane that has not yet reopened. "
+             f"<bookmark mark='a'/> In the second half of 2027, the Suez Canal will average fewer than {C['threshold']:.0f} ships "
+             f"a day, against {C['suez23']:.0f} in 2023. We put the chance at {100 * C['prob']:.0f} per cent. "
+             "<bookmark mark='b'/> For it: shipping lines and their insurers return slowly, and even in 2025 traffic averaged "
+             f"only {C['suez25']:.0f} a day. Against it: a lasting settlement in the region could bring the lines back within "
+             "months, and the long way round costs them fuel and ships every week. <bookmark mark='c'/> The referee is "
+             "PortWatch: its monthly figures for July to December 2027 will be in early in 2028, and so will our score.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

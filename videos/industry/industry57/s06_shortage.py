@@ -10,6 +10,7 @@ class Shortage(VoiceoverScene):
              "arrive just in time, and any problem shows at once. It is efficient, and it is a bet that supply will not fail.",
              lit=("make", "change"))
         self.assemblies()
+        self.europe()
         self.inventory()
         self.prices()
         self.chips()
@@ -27,9 +28,29 @@ class Shortage(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> American factories assembled cars and light trucks at about {S['asm19']:.1f} million a year in "
              "2019. In spring 2020 the pandemic shut them. <bookmark mark='b'/> They reopened, and then, through 2021, they "
-             f"could not get chips: assemblies averaged {S['asm21']:.1f} million and fell to an annual rate of "
-             f"{S['asm_low'][0]:.1f} million in the autumn, while buyers queued for cars.",
+             "could not get chips, and by the autumn assembly had "
+             f"fallen to an annual rate of {S['asm_low'][0]:.1f} million, while buyers queued for cars.",
              base=[ch.frame, src], steps=[ch.lines["cars and light trucks assembled"], m])
+
+    def europe(self):
+        F = R["shortage"]["fall"]
+        items = [("United States: vehicles assembled", F["United States"], US, f"-{F['United States']:.0f}%"),
+                 ("European Union: motor vehicles made", F["European Union"], STOCK, f"-{F['European Union']:.0f}%"),
+                 ("Germany: motor vehicles made", F["Germany"], SHOCK, f"-{F['Germany']:.0f}%")]
+        rows = hbars(items, max_value=40, x0=0.8, top=1.5, row=1.0, length=5.0, size=18, bar_h=0.55)
+        hd = tx("How far car output fell, 2019 to 2021", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
+        note = tx("in Europe, 2021 was a worse year for car making than the pandemic year 2020", 17, GREY_A).move_to([0, -1.9, 0])
+        fit(note)
+        src = source("Federal Reserve via FRED (MVAAUTLTTS, yearly means); Eurostat, production in industry (sts_inpr_a): "
+                     "motor vehicles (C29.1), volume index", size=12)
+        beat(self,
+             "<bookmark mark='a'/> It was not only America. Measured against 2019, America's assemblies fell by about a sixth "
+             "in 2021. <bookmark mark='b'/> The European Union's output of motor vehicles, by the count of Eurostat, its "
+             "statistics office, fell by more than a quarter, <bookmark mark='c'/> and Germany's by more still. Europe's car "
+             "output had already been sliding before the pandemic, so not all of that fall was chips. <bookmark mark='d'/> But in Europe, 2021 "
+             "was a worse year for car making than even the pandemic year before it: the factories were open, and the chips "
+             "were not there.",
+             base=[rows.axis, hd, src], steps=list(rows) + [note])
 
     def inventory(self):
         S = R["shortage"]
@@ -41,8 +62,9 @@ class Shortage(VoiceoverScene):
         src = source("BEA, auto inventory/sales ratio, via FRED (AISRSA)", size=12)
         beat(self,
              f"<bookmark mark='a'/> Dealers' lots emptied. In 2019 they held about {S['inv19']:.1f} months of sales in stock. "
-             f"<bookmark mark='b'/> By early 2022 it was {S['inv_low'][0]:.2f}: less than two weeks. Prices for new and used "
-             f"cars rose. In late 2026 the ratio was back to {S['inv_last']:.1f}.",
+             f"<bookmark mark='b'/> By early 2022 it was {S['inv_low'][0]:.2f}: less than two weeks of sales. A "
+             "dealer that sells a car a day would have had about a dozen on its lot. Prices for new and used cars rose. By "
+             f"{S['inv_last_label']} the ratio had climbed back to {S['inv_last']:.1f}.",
              base=[ch.frame, src], steps=[ch.lines["cars in stock over monthly sales"], m])
 
     def prices(self):
@@ -58,7 +80,7 @@ class Shortage(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> With few new cars to sell, buyers turned to used ones, and used cars became scarce too. "
              f"<bookmark mark='b'/> Their consumer prices rose about {rise:.0f} per cent between January 2021 and "
-             "the peak in mid-2022, and never fell back to where they had been. A chip worth a few dollars had moved the price "
+             "the peak in mid-2022, and never fell back to where they had been. A shortage of chips had moved the price "
              "of every second-hand car in America.",
              base=[ch.frame, src], steps=[ch.lines["used cars and trucks"], m])
 
@@ -71,9 +93,10 @@ class Shortage(VoiceoverScene):
         src = source("Federal Reserve, industrial production: semiconductors and other electronic components (IPG3344S)", size=12)
         beat(self,
              "<bookmark mark='a'/> Chip output did not collapse: America's own output of chips and components kept "
-             "rising through the shortage. In this series' reading, car makers had cut their orders when sales collapsed in 2020, "
-             "chipmakers sold the capacity to makers of laptops and phones, and when car makers came back the lines were "
-             "full: lean ordering, more than a lost factory, made the shortage.",
+             "rising through the shortage. Our reading of it: car makers cut their orders when sales collapsed in 2020; "
+             "chipmakers sold the freed capacity to makers of laptops and phones; and when car makers came back, the lines were "
+             "full. Lean ordering, "
+             "more than a lost factory, made the shortage.",
              base=[ch.frame, src], steps=[ch.lines["chips and electronic components"]])
 
     def bet(self):
@@ -83,19 +106,20 @@ class Shortage(VoiceoverScene):
                         (bn(U["full"]), "with 40 days", SAFE)], y=0.6, size=40, span=11.0)
         tag = estimate_tag(f"the Works: the resin plant stops for {U['days']} days", size=12)
         beat(self,
-             "<bookmark mark='a'/> Back in the Works, the bet is plain. With five days of stock, the resin plant's ninety-day "
-             f"outage costs {U['lean']:.0f} billion dollars of cars; <bookmark mark='b'/> with ten, {U['pa_loss']:.0f}; "
-             "<bookmark mark='c'/> with forty, nothing. Lean production saves the cost of the stock every year, and loses it "
-             "all, and more, in the year the supply fails.",
+             "<bookmark mark='a'/> Back in the Works, the bet is plain. With five days of stock, chapter one's resin plant, "
+             f"stopped for ninety days, costs {U['lean']:.0f} billion dollars of cars; <bookmark mark='b'/> with ten, a "
+             "little less; <bookmark mark='c'/> with forty, nothing. Lean production saves the cost of the stock every year, "
+             "and loses all of it, and more, in the year the supply fails. It is a good bet in most years, which is exactly "
+             "why it is easy to forget that it is a bet.",
              base=[tag], steps=list(c))
 
     def lesson_(self):
         lesson(self, "Lean, and the chip shortage",
                [("lean production keeps days of stock, not weeks", STOCK),
-                ("in 2021 American car assembly fell by a sixth for want of chips", CAR),
+                ("in 2021 car output fell by a sixth in America, by more in Europe", CAR),
                 ("chip output kept rising; car makers had given up their place in line", CHIP),
                 ("a little stock is cheap insurance against a long outage", SAFE)],
-               "So: <bookmark mark='a'/> lean production keeps days of stock, not weeks. <bookmark mark='b'/> In 2021 American car "
-               "assembly fell by about a sixth for want of chips. <bookmark mark='c'/> Chip output kept rising; car makers, in "
-               "this series' reading, had given up their place in line. <bookmark mark='d'/> A little stock is cheap insurance against a long outage, and "
-               "lean factories had sold their insurance.")
+               "So: <bookmark mark='a'/> lean production keeps days of stock, not weeks. <bookmark mark='b'/> In 2021 car output "
+               "fell by about a sixth in America and by more than a quarter in Europe for want of chips. <bookmark mark='c'/> "
+               "Chip output kept rising; car makers had given up their place in line. <bookmark mark='d'/> A little stock is "
+               "cheap insurance against a long outage, and lean factories had sold their insurance.")

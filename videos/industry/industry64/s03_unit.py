@@ -25,11 +25,12 @@ class Unit(VoiceoverScene):
         VGroup(top, bot).arrange(DOWN, buff=0.9).move_to([0, 0.6, 0])
         hearse = draw.hearse(2.0).move_to([-4.5, -2.4, 0])
         urn = draw.urn(0.9).move_to([4.8, -2.3, 0])
-        tag = estimate_tag("this series' summary of a funeral home's work", size=12)
+        tag = estimate_tag("our summary of a funeral home's work", size=12)
         beat(self,
              "<bookmark mark='a'/> The process, in six steps. A death; a call to a funeral home, which collects the body, "
              "day or night; and a meeting with the family, the arrangement conference, where everything is chosen and "
-             "priced. <bookmark mark='b'/> Then preparation: embalming for a viewing, or cremation; the service, in the "
+             "priced. <bookmark mark='b'/> Then preparation: embalming, which preserves the body for a viewing, or "
+             "cremation; the service, in the "
              "funeral home, a church or nowhere; and the end, a burial in a cemetery or the ashes returned to the family.",
              base=[tag, hearse, urn], steps=[top, bot])
 
@@ -42,8 +43,8 @@ class Unit(VoiceoverScene):
         t = ctable(rows, col_x=[-6.2, -2.6, 1.0], top=1.8, row_h=0.72, size=17, colors=[NEW, OLD, WHITE])
         src = source("Census Bureau SUSB 2022 (NAICS 812210, 812220); SCI and Matthews, Forms 10-K", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The segments. Funeral homes: {R['structure']['funeral']['estab']:,} of them in 2022. "
-             f"Cemeteries and crematories: {R['structure']['cemetery']['estab']:,}. <bookmark mark='b'/> Behind them, the "
+             "<bookmark mark='a'/> The segments. Funeral homes: about fifteen thousand of them in 2022. Cemeteries and "
+             "crematories: about five thousand. <bookmark mark='b'/> Behind them, the "
              "makers of caskets, urns and memorials. And a segment the outsider does not expect: preneed, a funeral or a "
              "grave bought years ahead, the money held in trusts or insurance policies until it is needed.",
              base=[src, t[0]], steps=[VGroup(t[1], t[2]), VGroup(t[3], t[4])])
@@ -57,8 +58,8 @@ class Unit(VoiceoverScene):
         src = source("SCI and Carriage Services, Forms 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> The unit is one funeral. At SCI it brought in about {get('sci64.arps'):,.0f} dollars on "
-             f"average in 2025, <bookmark mark='b'/> and at Carriage about {get('csv64.arpc'):,.0f}. <bookmark mark='c'/> But "
-             f"the average hides two products: at SCI, {get('sci64.cremation'):.0f} per cent of funerals were cremations, "
+             "average in 2025, <bookmark mark='b'/> and at Carriage a little more. <bookmark mark='c'/> But the average "
+             "hides two products: at SCI, nearly two funerals in three were cremations, "
              "which, the company says, bring in less than traditional burials. That one fact runs through the rest of "
              "this report.",
              base=[src, q], steps=list(c))
@@ -96,8 +97,8 @@ class Unit(VoiceoverScene):
                 ("two products inside it: burial and cremation", CREM),
                 ("four segments: homes, cemeteries, merchandise, preneed", CHECK),
                 ("a local trade, consolidated only partly, since 1962", OLD)],
-               "So: <bookmark mark='a'/> the unit is one funeral, about 5,800 dollars at the largest operator. "
+               "The unit, then. <bookmark mark='a'/> One funeral, about 5,800 dollars at the largest operator. "
                "<bookmark mark='b'/> Inside it are two products, burial and cremation, at very different prices. "
                "<bookmark mark='c'/> Four segments: funeral homes, cemeteries, merchandise and preneed. "
                "<bookmark mark='d'/> And a local trade that the largest firm has been consolidating, partly, since 1962.",
-               tag="this series' reading")
+               tag="our reading")

@@ -115,7 +115,8 @@ class Fab(VoiceoverScene):
         src = source("TSMC, Form 20-F 2025 (employees at year end; net revenue)", size=13)
         with self.voiceover(
             "And the people. <bookmark mark='a'/> At the end of 2023 TSMC employed about "
-            f"{hist[2023]:,.0f} people. <bookmark mark='b'/> By the end of 2025, about {hist[2025]:,.0f}. "
+            f"{hist[2023] / 1000:.0f} thousand people. <bookmark mark='b'/> By the end of 2025, about "
+            f"{hist[2025] / 1000:.0f} thousand. "
             f"<bookmark mark='c'/> That is about ${per_head / 1e6:.1f} million of revenue for each of them. A fab is a "
             "building full of machines, and the money goes on the machines: as we saw, a third to a half of TSMC's revenue "
             "every year. Very few industries take in so much for each person they employ."

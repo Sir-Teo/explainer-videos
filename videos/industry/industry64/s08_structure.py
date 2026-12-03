@@ -26,11 +26,10 @@ class Structure(VoiceoverScene):
         t = ctable(rows, col_x=[-5.6, -1.8, 0.6, 3.4], top=2.0, row_h=0.62, size=17, colors=[WHITE, OLD, CHECK, NEW])
         src = source("US Census Bureau, Statistics of US Businesses 2022 (NAICS 812210, by enterprise employment size)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In 2022, America's {tot['estab']:,} funeral homes belonged to {tot['firms']:,} firms. "
-             f"<bookmark mark='b'/> {st['small']['firms']:,} of those firms, {st['small_firms']:.0f} per cent, had fewer "
-             "than five people on the payroll: the family firm with one home. <bookmark mark='c'/> At the other end, "
-             f"{st['big']['firms']} firms with five hundred or more employees owned {st['big']['estab']:,} homes, "
-             f"{st['big_estab']:.0f} per cent of them, and took {st['big_share']:.0f} per cent of the receipts.",
+             "<bookmark mark='a'/> In 2022, America's fifteen thousand or so funeral homes belonged to nearly eleven "
+             "thousand firms. <bookmark mark='b'/> Almost half of those firms had fewer than five people on the payroll: "
+             "the family firm with one home. <bookmark mark='c'/> At the other end, just nine firms with five hundred or "
+             "more employees owned about one home in seven, and took about a fifth of the receipts.",
              base=[src, t[0]], steps=[VGroup(), VGroup(t[1], t[2], t[3]), VGroup(*t[4:])])
 
     def map_(self):
@@ -46,11 +45,11 @@ class Structure(VoiceoverScene):
         fit(note)
         src = source("SCI and Carriage Services, Forms 10-K for 2025; Census SUSB 2022; Census estimates (Vintage 2024)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The Map, with its dates. SCI ran {get('sci64.homes'):,} funeral homes at the end of "
-             f"2025, <bookmark mark='b'/> Carriage {get('csv64.homes')}. <bookmark mark='c'/> All nine of the largest firms "
-             f"together had {st['big']['estab']:,} in 2022, <bookmark mark='d'/> out of {st['funeral']['estab']:,}. "
-             f"<bookmark mark='e'/> SCI's funerals were about {st['sci_share']:.0f} per cent of America's deaths. So the "
-             "largest firm in the industry handles about one death in nine; the rest of the market is thousands of local "
+             "<bookmark mark='a'/> Now the Map, who owns what, with its dates. SCI ran nearly fifteen hundred funeral "
+             "homes at the end of 2025, <bookmark mark='b'/> Carriage about a tenth as many. <bookmark mark='c'/> All nine "
+             "of the largest firms together had about two thousand in 2022, <bookmark mark='d'/> out of some fifteen "
+             f"thousand. <bookmark mark='e'/> SCI's funerals were about {st['sci_share']:.0f} per cent of America's "
+             "deaths. So the largest firm in the industry handles about one death in nine; the rest of the market is thousands of local "
              "firms. Each town's market is what matters, and there the largest firm can have a much bigger share.",
              base=[hd, src, rows.axis], steps=list(rows) + [note])
 
@@ -63,8 +62,8 @@ class Structure(VoiceoverScene):
         stones.move_to([0, -1.9, 0])
         src = source("US Census Bureau, Statistics of US Businesses 2022 (NAICS 812220)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Cemeteries are more concentrated. Of {st['cemetery']['estab']:,} cemeteries and "
-             f"crematories, <bookmark mark='b'/> {st['cem_big']['firms']} large firms owned {st['cem_big']['estab']:,}, and "
+             "<bookmark mark='a'/> Cemeteries are more concentrated. Of some five thousand cemeteries and crematories, "
+             f"<bookmark mark='b'/> {st['cem_big']['firms']} large firms owned about one in five, and "
              f"<bookmark mark='c'/> took {st['cem_big_share']:.0f} per cent of the receipts. Cemeteries owned by towns and "
              "other governments are not in these business tables at all, so the large firms' share of all cemeteries is "
              "smaller than it looks.",
@@ -78,13 +77,13 @@ class Structure(VoiceoverScene):
                         xfmt=lambda v: f"{int(v)}", yfmt=lambda v: f"{v:.0f}%", ylabel="operating income after 25% tax / (debt + equity)",
                         width=8.2, height=4.0, center=(-1.0, -0.4))
         mk = marker(ch.ax, 2021, roic[2021.0], f"2021: {roic[2021.0]:.0f}%", DEAD, side=UP)
-        tag = estimate_tag("this series' calculation from SCI's company facts (SEC)", size=12)
+        tag = estimate_tag("our calculation from SCI's company facts (SEC)", size=12)
         beat(self,
              "<bookmark mark='a'/> What does the largest operator earn on its capital? Taking operating income after a "
              f"quarter for tax, over its debt and equity: <bookmark mark='b'/> a median of {sc['roic_median']:.0f} per cent "
              f"over the last ten years, <bookmark mark='c'/> with a peak of {roic[2021.0]:.0f} per cent in the pandemic. It "
-             f"needs about {sc['intensity']:.2f} dollars of capital per dollar of revenue, and kept "
-             f"{sc['gm']:.0f} per cent of revenue as gross profit in {sc['last']}. A good business, not a spectacular one.",
+             "needs about a dollar and a half of capital for every dollar of revenue, and keeps about a quarter of its "
+             "revenue as gross profit. A good business, not a spectacular one.",
              base=[ch.frame, tag], steps=[VGroup(), VGroup(ch.lines["SCI's return on capital"], ch.labels["SCI's return on capital"]), mk])
 
     def history(self):
@@ -110,7 +109,7 @@ class Structure(VoiceoverScene):
                 (f"{st['big']['firms']} large firms: {st['big_estab']:.0f}% of homes, {st['big_share']:.0f}% of receipts", CHECK),
                 (f"the largest, SCI: about {st['sci_share']:.0f}% of deaths", NEW),
                 (f"its return on capital: about {sc['roic_median']:.0f}%, a median over ten years", LIVE)],
-               f"So: <bookmark mark='a'/> most funeral firms are tiny. <bookmark mark='b'/> {st['big']['firms']} large firms "
+               f"Who owns what, then. <bookmark mark='a'/> Most funeral firms are tiny. <bookmark mark='b'/> {st['big']['firms']} large firms "
                f"own {st['big_estab']:.0f} per cent of the homes and take {st['big_share']:.0f} per cent of the receipts. "
                f"<bookmark mark='c'/> The largest handles about {st['sci_share']:.0f} per cent of deaths. "
                f"<bookmark mark='d'/> And it earns about {sc['roic_median']:.0f} per cent on its capital: steady, local "

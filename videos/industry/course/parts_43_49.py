@@ -180,9 +180,11 @@ PARTS = [
               "fund made 13.5x; its 1987 fund, nine times larger, 2.4x; Blackstone's BCP IV made 36% a year net and BCP V 8%. "
               "Form PF counts 25,155 private equity funds with $7.3tn and 3,616 venture funds with $436bn. Blackstone earned "
               "$8.1bn of management fees and $3.7bn of realized carry; its credit business, $443bn, is its largest. A simulated "
-              "venture fund's median return is 1.15x, its mean 1.71x. KKR's 2015 valuations of five funds proved honest to "
+              "venture fund's median return is 1.15x, its mean 1.71x. Abroad, EQT and CVC manage $305bn and $232bn; $42.1bn of "
+              "gains on OpenAI turned SoftBank's second Vision Fund to a gain; China's regulator counts $1.69tn in private "
+              "equity funds and $640bn in venture funds. KKR's 2015 valuations of five funds proved honest to "
               "conservative (-1% to +23%). The series gives 60% that Blackstone's AUM is $1.5tn or more at the end of 2027.",
-        handoff="Part 48, payments, follows the plumbing under every purchase in the series.",
+        handoff="Part 48, payments, asks who takes a slice when a card is tapped at a till, and why nobody competes them away.",
         outside="Part 3's accounts, Part 6's cycle, Part 45's float and Part 46's fees; Economics, Built's organization part "
                 "(buyouts against matched firms) and its finance parts; Quant, Built's performance measurement.",
         objectives={
