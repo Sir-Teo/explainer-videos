@@ -1,0 +1,1870 @@
+# source: https://api.worldbank.org (World Development Indicators: SH.XPD.CHEX.GD.ZS, SH.XPD.CHEX.PC.CD, SH.XPD.OOPC.CH.ZS, SP.DYN.LE00.IN)
+# retrieved: 2026-12-01
+indicator,name,iso3,country,year,value
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2000,7.589
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2001,7.674
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2002,7.872
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2003,7.877
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2004,8.083
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2005,7.965
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2006,7.972
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2007,8.052
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2008,8.247
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2009,8.543
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2010,8.419
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2011,8.534
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2012,8.67
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2013,8.747
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2014,9.828
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2015,10.136
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2016,10.09
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2017,10.109
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2018,10.089
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2019,10.254
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2020,10.703
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2021,10.516
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2022,9.892
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),AUS,Australia,2023,10.399
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2000,8.335
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2001,8.55
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2002,8.697
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2003,8.189
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2004,8.125
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2005,8.035
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2006,8.25
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2007,8.202
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2008,8.011
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2009,8.395
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2010,7.945
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2011,7.788
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2012,7.736
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2013,7.977
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2014,8.396
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2015,8.909
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2016,9.169
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2017,9.471
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2018,9.465
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2019,9.614
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2020,9.623
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2021,9.636
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2022,9.387
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),BRA,Brazil,2023,9.731
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2000,8.248
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2001,8.625
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2002,8.857
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2003,9.011
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2004,9.066
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2005,9.035
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2006,9.332
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2007,9.435
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2008,9.594
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2009,10.704
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2010,10.701
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2011,10.405
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2012,10.541
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2013,10.436
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2014,10.281
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2015,10.764
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2016,11.056
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2017,10.924
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2018,10.923
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2019,11.048
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2020,13.017
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2021,12.381
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2022,11.081
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2023,11.187
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CAN,Canada,2024,11.31
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2000,9.134
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2001,9.46
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2002,9.88
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2003,10.137
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2004,10.226
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2005,10.058
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2006,9.58
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2007,9.417
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2008,9.532
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2009,10.142
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2010,9.991
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2011,10.104
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2012,10.335
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2013,10.594
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2014,10.675
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2015,10.98
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2016,11.202
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2017,11.375
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2018,11.199
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2019,11.426
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2020,11.99
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2021,11.959
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2022,11.599
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHE,Switzerland,2023,11.691
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2000,4.454
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2001,4.198
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2002,4.322
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2003,4.355
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2004,4.229
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2005,4.112
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2006,3.887
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2007,3.617
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2008,3.836
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2009,4.276
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2010,4.158
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2011,4.267
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2012,4.49
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2013,4.639
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2014,4.699
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2015,4.854
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2016,4.883
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2017,4.97
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2018,5.069
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2019,5.265
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2020,5.504
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2021,5.256
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2022,5.881
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),CHN,China,2023,5.944
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2000,9.759
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2001,9.781
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2002,10.029
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2003,10.223
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2004,9.975
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2005,10.107
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2006,9.962
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2007,9.835
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2008,10.032
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2009,10.97
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2010,10.831
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2011,10.521
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2012,10.594
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2013,10.743
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2014,10.768
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2015,10.923
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2016,10.971
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2017,11.051
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2018,11.184
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2019,11.428
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2020,12.468
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2021,12.724
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2022,12.447
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2023,11.744
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),DEU,Germany,2024,12.267
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2000,6.802
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2001,6.769
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2002,6.799
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2003,7.592
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2004,7.684
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2005,7.778
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2006,7.871
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2007,7.962
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2008,8.429
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2009,9.153
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2010,9.17
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2011,9.217
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2012,9.219
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2013,9.137
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2014,9.151
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2015,9.176
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2016,8.881
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2017,9.022
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2018,9.071
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2019,9.215
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2020,10.795
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2021,10.344
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2022,9.68
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ESP,Spain,2023,9.221
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2000,9.617
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2001,9.757
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2002,10.083
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2003,10.135
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2004,10.212
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2005,10.237
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2006,10.398
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2007,10.334
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2008,10.513
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2009,11.291
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2010,11.224
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2011,11.176
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2012,11.337
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2013,11.379
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2014,11.579
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2015,11.5
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2016,11.57
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2017,11.449
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2018,11.308
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2019,11.171
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2020,12.129
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2021,12.249
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2022,11.829
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2023,11.52
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),FRA,France,2024,11.535
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2000,7.146
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2001,7.433
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2002,7.859
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2003,8.052
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2004,8.322
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2005,8.381
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2006,8.54
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2007,8.76
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2008,9.033
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2009,9.839
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2010,9.788
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2011,9.797
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2012,9.893
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2013,9.991
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2014,9.977
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2015,9.94
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2016,9.871
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2017,9.705
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2018,9.795
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2019,9.98
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2020,12.104
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2021,12.083
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2022,11.097
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2023,10.991
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),GBR,United Kingdom,2024,11.133
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2000,4.106
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2001,4.338
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2002,4.315
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2003,4.079
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2004,4.027
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2005,3.855
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2006,3.669
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2007,3.581
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2008,3.589
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2009,3.546
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2010,3.336
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2011,3.246
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2012,3.329
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2013,3.749
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2014,3.62
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2015,3.596
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2016,3.504
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2017,2.936
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2018,2.858
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2019,2.953
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2020,3.341
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2021,3.347
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2022,3.396
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),IND,India,2023,3.339
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2000,7.547
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2001,7.711
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2002,7.836
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2003,7.807
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2004,8.137
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2005,8.309
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2006,8.398
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2007,8.102
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2008,8.502
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2009,8.913
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2010,8.879
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2011,8.729
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2012,8.798
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2013,8.79
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2014,8.859
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2015,8.846
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2016,8.72
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2017,8.691
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2018,8.655
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2019,8.615
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2020,9.564
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2021,9.282
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2022,8.85
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2023,8.406
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),ITA,Italy,2024,8.444
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2000,7.035
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2001,7.239
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2002,7.352
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2003,7.487
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2004,7.535
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2005,7.658
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2006,7.687
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2007,7.779
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2008,8.089
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2009,8.959
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2010,9.063
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2011,10.488
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2012,10.672
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2013,10.674
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2014,10.729
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2015,10.75
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2016,10.659
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2017,10.656
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2018,10.74
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2019,10.97
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2020,11.45
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2021,12.081
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2022,12.323
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),JPN,Japan,2023,10.74
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2000,3.718
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2001,4.17
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2002,3.909
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2003,4.466
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2004,4.433
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2005,4.652
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2006,4.959
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2007,4.958
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2008,5.246
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2009,5.685
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2010,5.794
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2011,5.903
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2012,5.958
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2013,6.069
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2014,6.245
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2015,6.462
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2016,6.636
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2017,6.798
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2018,7.142
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2019,7.694
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2020,8.027
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2021,8.344
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2022,8.86
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2023,8.565
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),KOR,"Korea, Rep.",2024,8.677
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2000,4.244
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2001,4.582
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2002,4.83
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2003,5.54
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2004,5.684
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2005,5.581
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2006,5.406
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2007,5.507
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2008,5.446
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2009,5.848
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2010,5.49
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2011,5.301
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2012,5.421
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2013,5.577
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2014,5.353
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2015,5.527
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2016,5.385
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2017,5.312
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2018,5.238
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2019,5.301
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2020,6.052
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2021,5.877
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2022,5.709
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),MEX,Mexico,2023,5.504
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2000,7.704
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2001,8.042
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2002,8.619
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2003,9.02
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2004,9.072
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2005,9.06
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2006,9.036
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2007,9.001
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2008,9.218
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2009,9.908
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2010,10.095
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2011,10.145
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2012,10.455
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2013,10.502
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2014,10.457
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2015,10.189
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2016,9.891
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2017,9.937
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2018,9.851
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2019,9.936
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2020,10.95
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2021,11.135
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2022,10.031
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2023,9.832
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),NLD,Netherlands,2024,10.006
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2000,3.343
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2001,3.163
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2002,3.358
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2003,3.607
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2004,3.15
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2005,3.034
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2006,2.935
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2007,2.837
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2008,3.195
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2009,3.394
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2010,3.198
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2011,3.154
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2012,3.324
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2013,3.682
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2014,3.871
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2015,4.181
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2016,4.38
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2017,4.36
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2018,4.073
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2019,4.407
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2020,5.7
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2021,5.146
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2022,4.331
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SGP,Singapore,2023,4.492
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2000,7.325
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2001,7.892
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2002,8.186
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2003,8.317
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2004,8.143
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2005,8.16
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2006,8.042
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2007,7.988
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2008,8.226
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2009,8.777
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2010,8.324
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2011,10.502
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2012,10.834
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2013,10.987
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2014,11.072
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2015,10.931
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2016,10.957
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2017,10.947
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2018,11.091
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2019,10.934
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2020,11.425
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2021,11.23
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2022,10.855
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2023,11.153
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),SWE,Sweden,2024,11.215
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2000,12.49
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2001,13.168
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2002,13.995
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2003,14.506
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2004,14.551
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2005,14.579
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2006,14.709
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2007,14.918
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2008,15.207
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2009,16.201
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2010,16.197
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2011,16.14
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2012,16.12
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2013,15.952
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2014,16.142
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2015,16.402
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2016,16.692
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2017,16.638
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2018,16.513
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2019,16.545
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2020,18.516
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2021,17.352
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2022,16.529
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),USA,United States,2023,16.694
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2000,8.6
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2001,8.987
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2002,9.333
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2003,9.483
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2004,9.375
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2005,9.305
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2006,9.219
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2007,9.059
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2008,9.054
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2009,9.787
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2010,9.453
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2011,9.312
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2012,9.324
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2013,9.29
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2014,9.394
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2015,9.665
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2016,9.786
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2017,9.666
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2018,9.575
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2019,9.691
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2020,10.746
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2021,10.293
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2022,10.006
+SH.XPD.CHEX.GD.ZS,current health expenditure (% of GDP),WLD,World,2023,10.06
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2000,1626.734
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2001,1550.374
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2002,1752.939
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2003,2227.128
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2004,2744.081
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2005,2995.873
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2006,3174.869
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2007,3792.81
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2008,4083.429
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2009,3989.441
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2010,4947.963
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2011,5876.885
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2012,6038.872
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2013,5811.869
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2014,6098.254
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2015,5271.933
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2016,5418.437
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2017,5770.69
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2018,5843.648
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2019,5543.378
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2020,5968.003
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2021,7092.135
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2022,6723.982
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),AUS,Australia,2023,6980.385
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2000,313.926
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2001,271.561
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2002,248.378
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2003,253.09
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2004,297.682
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2005,387.931
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2006,489.539
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2007,607.73
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2008,713.672
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2009,728.556
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2010,906.01
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2011,1043.355
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2012,968.728
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2013,993.796
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2014,1030.663
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2015,796.153
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2016,810.2
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2017,954.75
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2018,880.284
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2019,868.172
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2020,680.768
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2021,768.271
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2022,871.275
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),BRA,Brazil,2023,1009.836
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2000,1988.159
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2001,2041.875
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2002,2134.85
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2003,2534.865
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2004,2896.193
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2005,3268.469
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2006,3758.36
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2007,4187.873
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2008,4454.116
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2009,4355.831
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2010,5060.888
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2011,5399.988
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2012,5518.57
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2013,5460.032
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2014,5209.932
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2015,4658.838
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2016,4647.149
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2017,4894.773
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2018,5052.902
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2019,5098.887
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2020,5646.194
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2021,6511.47
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2022,6252.34
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2023,6186.652
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CAN,Canada,2024,6377.969
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2000,3550.126
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2001,3751.752
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2002,4198.364
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2003,5005.118
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2004,5593.477
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2005,5661.174
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2006,5657.282
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2007,6124.814
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2008,7075.708
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2009,7263.627
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2010,7645.257
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2011,9139.431
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2012,8868.981
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2013,9247.284
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2014,9469.664
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2015,9200.101
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2016,9201.475
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2017,9354.221
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2018,9541.074
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2019,9609.803
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2020,10294.578
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2021,11197.765
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2022,10930.14
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHE,Switzerland,2023,11783.67
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2000,42.808
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2001,44.36
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2002,49.924
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2003,56.545
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2004,64.282
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2005,73.003
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2006,82.483
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2007,98.557
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2008,133.84
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2009,164.876
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2010,188.872
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2011,239.198
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2012,284.698
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2013,329.086
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2014,362.287
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2015,393.098
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2016,398.175
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2017,439.94
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2018,504.11
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2019,538.992
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2020,582.951
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2021,670.259
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2022,755.436
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),CHN,China,2023,763.378
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2000,2336.362
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2001,2338.122
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2002,2557.536
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2003,3139.363
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2004,3447.27
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2005,3544.566
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2006,3681.366
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2007,4162.688
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2008,4647.31
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2009,4655.172
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2010,4592.071
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2011,5016.236
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2012,4744.87
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2013,5080.624
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2014,5287.344
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2015,4605.59
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2016,4723.324
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2017,5039.353
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2018,5473.557
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2019,5447.318
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2020,5906.806
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2021,6653.583
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2022,6226.142
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2023,6394.623
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),DEU,Germany,2024,6849.264
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2000,1005.284
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2001,1045.051
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2002,1174.579
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2003,1648.057
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2004,1932.214
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2005,2074.331
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2006,2256.681
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2007,2625.557
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2008,3019.758
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2009,2962.483
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2010,2816.844
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2011,2938.18
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2012,2620.842
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2013,2664.483
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2014,2716.579
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2015,2383.853
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2016,2378.136
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2017,2564.558
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2018,2784.163
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2019,2756.621
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2020,2942.419
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2021,3188.852
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2022,2948.615
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ESP,Spain,2023,3106.62
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2000,2161.853
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2001,2192.716
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2002,2449.758
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2003,3006.306
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2004,3458.627
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2005,3575.025
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2006,3811.552
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2007,4312.311
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2008,4807.375
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2009,4737.578
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2010,4593.663
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2011,4936.956
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2012,4659.924
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2013,4884.716
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2014,5007.297
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2015,4226.626
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2016,4289.347
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2017,4436.637
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2018,4692.995
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2019,4519.986
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2020,4760.083
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2021,5364.897
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2022,4857.734
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2023,5149.055
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),FRA,France,2024,5327.434
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2000,2020.968
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2001,2074.599
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2002,2364.047
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2003,2773.994
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2004,3361.656
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2005,3528.162
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2006,3802.563
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2007,4415.512
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2008,4280.361
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2009,3813.028
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2010,3876.339
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2011,4123.7
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2012,4204.083
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2013,4340.17
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2014,4733.371
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2015,4470.092
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2016,4043.353
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2017,3938.652
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2018,4233.63
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2019,4260.032
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2020,4865.978
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2021,5645.401
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2022,5111.817
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2023,5407.17
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),GBR,United Kingdom,2024,5860.239
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2000,18.479
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2001,19.744
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2002,20.157
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2003,21.894
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2004,24.924
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2005,27.498
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2006,29.376
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2007,35.631
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2008,37.654
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2009,38.06
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2010,44.796
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2011,48.182
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2012,48.453
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2013,55.469
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2014,56.349
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2015,58.124
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2016,59.727
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2017,56.668
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2018,57.466
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2019,60.691
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2020,63.831
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2021,75.55
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2022,81.509
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),IND,India,2023,84.687
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2000,1524.24
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2001,1586.673
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2002,1762.359
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2003,2160.912
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2004,2560.458
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2005,2669.728
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2006,2821.774
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2007,3077.414
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2008,3483.391
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2009,3314.158
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2010,3190.72
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2011,3358.957
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2012,3071.0
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2013,3139.879
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2014,3190.468
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2015,2707.433
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2016,2735.278
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2017,2851.287
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2018,3031.465
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2019,2908.832
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2020,3058.9
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2021,3414.573
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2022,3154.571
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2023,3283.472
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),ITA,Italy,2024,3397.688
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2000,2751.385
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2001,2488.652
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2002,2412.351
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2003,2650.239
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2004,2884.674
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2005,2892.605
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2006,2763.533
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2007,2781.494
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2008,3223.291
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2009,3696.584
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2010,4071.802
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2011,5103.343
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2012,5232.363
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2013,4356.155
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2014,4121.211
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2015,3754.181
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2016,4194.228
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2017,4135.243
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2018,4265.779
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2019,4431.3
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2020,4581.61
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2021,4843.944
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2022,4201.792
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),JPN,Japan,2023,3638.193
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2000,475.252
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2001,503.158
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2002,536.917
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2003,684.798
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2004,764.494
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2005,944.551
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2006,1130.538
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2007,1256.364
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2008,1186.375
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2009,1150.973
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2010,1417.109
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2011,1570.549
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2012,1603.934
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2013,1738.808
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2014,1922.988
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2015,1950.896
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2016,2042.729
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2017,2258.153
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2018,2523.04
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2019,2602.483
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2020,2699.664
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2021,3125.827
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2022,3078.552
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2023,3043.873
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),KOR,"Korea, Rep.",2024,3136.786
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2000,319.347
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2001,364.397
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2002,385.615
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2003,411.832
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2004,446.136
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2005,483.98
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2006,514.299
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2007,558.065
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2008,573.111
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2009,492.599
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2010,534.085
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2011,565.317
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2012,582.483
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2013,625.598
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2014,609.822
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2015,553.913
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2016,489.922
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2017,512.55
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2018,528.263
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2019,549.726
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2020,535.117
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2021,606.134
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2022,650.971
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),MEX,Mexico,2023,760.988
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2000,2028.181
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2001,2175.73
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2002,2544.813
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2003,3244.356
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2004,3689.464
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2005,3823.481
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2006,4080.22
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2007,4696.142
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2008,5382.446
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2009,5282.743
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2010,5191.694
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2011,5562.121
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2012,5284.65
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2013,5532.726
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2014,5601.886
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2015,4676.562
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2016,4644.021
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2017,4934.575
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2018,5330.66
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2019,5340.613
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2020,5865.905
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2021,6718.89
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2022,5967.904
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2023,6371.856
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),NLD,Netherlands,2024,6845.142
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2000,796.031
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2001,690.013
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2002,749.444
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2003,851.11
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2004,868.437
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2005,908.376
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2006,989.739
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2007,1116.979
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2008,1286.913
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2009,1326.117
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2010,1510.668
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2011,1700.169
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2012,1853.024
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2013,2102.97
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2014,2233.35
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2015,2330.396
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2016,2509.922
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2017,2673.662
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2018,2726.007
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2019,2924.247
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2020,3541.365
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2021,4050.811
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2022,3902.144
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SGP,Singapore,2023,3921.603
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2000,2173.194
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2001,2154.634
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2002,2456.701
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2003,3107.489
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2004,3488.658
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2005,3546.787
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2006,3755.675
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2007,4295.552
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2008,4609.918
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2009,4118.417
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2010,4391.117
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2011,6363.615
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2012,6280.825
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2013,6716.215
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2014,6632.237
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2015,5626.048
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2016,5719.46
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2017,5871.523
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2018,6042.135
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2019,5688.045
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2020,6030.533
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2021,6894.202
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2022,6022.393
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2023,6206.23
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),SWE,Sweden,2024,6484.765
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2000,4548.555
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2001,4901.675
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2002,5327.937
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2003,5732.244
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2004,6071.844
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2005,6428.602
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2006,6802.475
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2007,7153.731
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2008,7364.938
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2009,7614.824
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2010,7836.088
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2011,8015.781
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2012,8262.293
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2013,8412.252
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2014,8796.339
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2015,9200.932
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2016,9535.601
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2017,9822.606
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2018,10180.482
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2019,10550.221
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2020,11648.495
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2021,12080.073
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2022,12586.196
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),USA,United States,2023,13473.193
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2000,475.647
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2001,487.965
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2002,518.876
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2003,582.873
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2004,640.489
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2005,679.516
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2006,720.364
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2007,788.526
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2008,853.654
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2009,863.261
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2010,899.871
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2011,973.884
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2012,982.125
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2013,992.544
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2014,1016.282
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2015,974.714
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2016,991.779
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2017,1028.422
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2018,1067.419
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2019,1084.605
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2020,1159.697
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2021,1257.616
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2022,1266.207
+SH.XPD.CHEX.PC.CD,current health expenditure per capita (current US$),WLD,World,2023,1317.256
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2000,20.997
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2001,20.439
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2002,19.92
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2003,19.148
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2004,19.219
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2005,19.643
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2006,19.749
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2007,19.003
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2008,19.042
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2009,19.053
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2010,19.749
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2011,19.172
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2012,19.934
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2013,19.527
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2014,17.847
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2015,16.916
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2016,16.634
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2017,16.313
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2018,16.483
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2019,15.016
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2020,15.235
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2021,14.461
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2022,15.133
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),AUS,Australia,2023,15.849
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2000,36.592
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2001,37.807
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2002,36.406
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2003,35.474
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2004,35.366
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2005,35.876
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2006,34.371
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2007,33.094
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2008,30.884
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2009,31.21
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2010,29.385
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2011,29.3
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2012,29.682
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2013,28.177
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2014,28.18
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2015,24.707
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2016,24.421
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2017,24.468
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2018,24.825
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2019,24.88
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2020,26.091
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2021,25.268
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2022,27.251
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),BRA,Brazil,2023,26.231
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2000,16.605
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2001,15.926
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2002,15.908
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2003,15.251
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2004,15.288
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2005,15.368
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2006,15.888
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2007,15.612
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2008,15.505
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2009,15.172
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2010,15.615
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2011,15.164
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2012,14.992
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2013,14.562
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2014,14.713
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2015,14.702
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2016,15.607
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2017,15.828
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2018,15.569
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2019,15.428
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2020,13.65
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2021,14.224
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2022,14.961
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2023,15.203
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CAN,Canada,2024,15.277
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2000,31.041
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2001,30.12
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2002,29.05
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2003,28.623
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2004,28.757
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2005,27.144
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2006,27.349
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2007,27.333
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2008,26.498
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2009,26.201
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2010,24.066
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2011,23.556
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2012,23.354
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2013,22.771
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2014,22.614
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2015,22.046
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2016,21.272
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2017,21.559
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2018,21.949
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2019,21.896
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2020,20.724
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2021,21.359
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2022,21.743
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHE,Switzerland,2023,22.027
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2000,60.125
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2001,64.191
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2002,62.851
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2003,60.718
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2004,58.769
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2005,57.69
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2006,55.991
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2007,51.291
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2008,47.368
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2009,43.456
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2010,40.8
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2011,40.266
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2012,39.235
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2013,38.16
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2014,36.565
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2015,35.089
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2016,35.906
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2017,36.05
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2018,35.75
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2019,35.23
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2020,34.791
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2021,34.395
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2022,31.628
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),CHN,China,2023,32.174
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2000,11.804
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2001,11.781
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2002,12.048
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2003,12.264
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2004,13.494
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2005,13.565
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2006,13.895
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2007,13.76
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2008,13.463
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2009,13.263
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2010,13.303
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2011,13.323
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2012,13.49
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2013,12.685
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2014,12.35
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2015,12.351
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2016,12.185
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2017,12.017
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2018,12.176
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2019,12.375
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2020,11.338
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2021,11.363
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2022,10.432
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2023,11.053
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),DEU,Germany,2024,10.707
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2000,24.324
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2001,24.852
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2002,24.6
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2003,23.147
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2004,22.945
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2005,22.629
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2006,22.049
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2007,21.908
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2008,21.783
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2009,20.155
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2010,21.373
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2011,21.66
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2012,23.174
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2013,24.24
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2014,24.653
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2015,23.873
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2016,21.956
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2017,24.09
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2018,24.145
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2019,23.848
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2020,21.662
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2021,21.304
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2022,21.028
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ESP,Spain,2023,20.855
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2000,7.273
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2001,7.336
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2002,7.138
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2003,7.377
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2004,7.246
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2005,7.369
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2006,9.359
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2007,9.528
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2008,10.03
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2009,10.167
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2010,11.445
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2011,11.45
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2012,11.327
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2013,10.178
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2014,11.105
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2015,10.978
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2016,10.714
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2017,10.64
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2018,10.446
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2019,10.319
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2020,9.424
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2021,9.169
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2022,9.248
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2023,9.26
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),FRA,France,2024,9.227
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2000,18.217
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2001,18.047
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2002,17.388
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2003,16.153
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2004,14.697
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2005,13.43
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2006,12.35
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2007,14.425
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2008,13.484
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2009,12.396
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2010,13.174
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2011,13.345
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2012,14.165
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2013,15.759
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2014,15.744
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2015,15.866
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2016,15.68
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2017,15.829
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2018,16.178
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2019,16.037
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2020,12.41
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2021,13.023
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2022,14.381
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2023,14.629
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),GBR,United Kingdom,2024,14.555
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2000,71.702
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2001,74.106
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2002,73.374
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2003,73.425
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2004,72.483
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2005,73.149
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2006,72.257
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2007,70.817
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2008,69.148
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2009,66.758
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2010,65.185
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2011,62.225
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2012,63.0
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2013,69.073
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2014,67.014
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2015,64.664
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2016,63.206
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2017,55.112
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2018,53.23
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2019,52.004
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2020,49.511
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2021,45.109
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2022,44.541
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),IND,India,2023,43.885
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2000,26.464
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2001,24.476
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2002,24.125
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2003,23.719
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2004,22.833
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2005,21.606
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2006,21.317
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2007,21.516
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2008,21.339
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2009,20.664
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2010,20.549
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2011,22.027
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2012,22.55
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2013,22.742
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2014,22.956
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2015,23.796
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2016,23.694
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2017,24.128
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2018,23.966
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2019,23.875
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2020,21.484
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2021,22.814
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2022,23.321
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2023,23.646
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),ITA,Italy,2024,22.31
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2000,15.916
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2001,15.786
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2002,15.979
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2003,16.887
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2004,16.589
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2005,15.673
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2006,16.422
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2007,15.515
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2008,15.238
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2009,15.159
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2010,14.57
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2011,13.122
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2012,12.972
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2013,12.701
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2014,12.87
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2015,12.948
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2016,12.854
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2017,12.655
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2018,12.995
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2019,12.902
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2020,11.559
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2021,10.82
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2022,11.148
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),JPN,Japan,2023,12.236
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2000,43.323
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2001,41.318
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2002,40.765
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2003,45.231
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2004,44.828
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2005,44.419
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2006,42.526
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2007,40.575
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2008,41.628
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2009,39.177
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2010,38.779
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2011,38.952
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2012,38.672
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2013,38.264
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2014,37.552
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2015,37.706
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2016,36.485
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2017,35.789
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2018,34.676
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2019,32.837
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2020,31.796
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2021,29.717
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2022,29.275
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2023,31.754
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),KOR,"Korea, Rep.",2024,33.738
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2000,52.224
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2001,53.428
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2002,54.359
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2003,55.664
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2004,53.693
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2005,54.59
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2006,53.764
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2007,52.497
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2008,48.596
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2009,47.354
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2010,43.509
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2011,40.734
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2012,40.641
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2013,39.879
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2014,40.872
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2015,41.044
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2016,41.372
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2017,41.788
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2018,42.309
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2019,42.282
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2020,38.761
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2021,41.371
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2022,39.09
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),MEX,Mexico,2023,41.236
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2000,11.032
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2001,10.467
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2002,9.812
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2003,9.605
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2004,9.96
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2005,9.886
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2006,8.327
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2007,7.889
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2008,9.924
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2009,9.07
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2010,9.096
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2011,9.482
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2012,10.091
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2013,11.535
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2014,11.588
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2015,11.286
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2016,11.286
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2017,11.049
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2018,10.791
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2019,10.424
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2020,9.28
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2021,10.908
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2022,11.935
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2023,12.034
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),NLD,Netherlands,2024,11.788
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2000,48.179
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2001,55.59
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2002,53.088
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2003,48.458
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2004,51.007
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2005,49.994
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2006,48.835
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2007,48.468
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2008,46.458
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2009,43.349
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2010,41.516
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2011,39.561
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2012,37.698
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2013,36.199
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2014,33.3
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2015,33.086
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2016,32.624
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2017,32.062
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2018,29.096
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2019,28.391
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2020,24.358
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2021,23.469
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2022,23.484
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SGP,Singapore,2023,25.419
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2000,14.462
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2001,17.198
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2002,16.783
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2003,16.103
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2004,16.529
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2005,16.859
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2006,16.754
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2007,16.624
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2008,16.475
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2009,16.565
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2010,16.508
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2011,14.524
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2012,14.798
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2013,14.928
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2014,14.943
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2015,15.032
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2016,14.633
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2017,14.236
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2018,14.22
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2019,13.924
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2020,12.92
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2021,13.093
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2022,13.13
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2023,12.957
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),SWE,Sweden,2024,13.381
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2000,15.117
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2001,14.416
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2002,14.327
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2003,14.15
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2004,13.974
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2005,13.913
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2006,13.678
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2007,13.597
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2008,13.359
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2009,12.648
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2010,12.368
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2011,12.32
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2012,12.335
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2013,12.283
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2014,11.976
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2015,11.754
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2016,11.626
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2017,11.349
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2018,11.321
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2019,11.309
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2020,10.07
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2021,10.73
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2022,10.969
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),USA,United States,2023,10.927
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2000,19.197
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2001,18.86
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2002,18.602
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2003,18.553
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2004,18.544
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2005,18.681
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2006,18.809
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2007,18.895
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2008,18.885
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2009,18.254
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2010,18.504
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2011,18.591
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2012,18.823
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2013,19.009
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2014,18.738
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2015,18.441
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2016,18.164
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2017,18.056
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2018,18.13
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2019,17.968
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2020,16.43
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2021,16.97
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2022,17.244
+SH.XPD.OOPC.CH.ZS,out-of-pocket expenditure (% of current health expenditure),WLD,World,2023,17.33
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2000,79.234
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2001,79.634
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2002,79.937
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2003,80.239
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2004,80.49
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2005,80.841
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2006,81.041
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2007,81.293
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2008,81.395
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2009,81.544
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2010,81.695
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2011,81.895
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2012,82.046
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2013,82.149
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2014,82.3
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2015,82.4
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2016,82.449
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2017,82.5
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2018,82.749
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2019,82.9
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2020,83.2
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2021,83.3
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2022,83.2
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2023,83.051
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",AUS,Australia,2024,83.051
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2000,69.584
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2001,69.98
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2002,70.396
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2003,70.884
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2004,71.361
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2005,71.832
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2006,72.296
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2007,72.73
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2008,73.111
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2009,73.457
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2010,73.779
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2011,74.047
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2012,74.335
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2013,74.609
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2014,74.823
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2015,75.106
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2016,75.081
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2017,75.383
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2018,75.633
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2019,75.809
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2020,74.506
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2021,73.038
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2022,74.872
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2023,75.848
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",BRA,Brazil,2024,76.023
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2000,79.167
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2001,79.398
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2002,79.531
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2003,79.715
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2004,79.992
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2005,80.113
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2006,80.544
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2007,80.544
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2008,80.725
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2009,81.066
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2010,81.322
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2011,81.483
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2012,81.664
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2013,81.745
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2014,81.784
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2015,81.826
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2016,81.94
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2017,81.808
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2018,81.804
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2019,82.159
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2020,81.53
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2021,81.451
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2022,81.095
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2023,81.626
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CAN,Canada,2024,82.108
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2000,79.68
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2001,80.18
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2002,80.385
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2003,80.537
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2004,81.088
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2005,81.237
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2006,81.49
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2007,81.741
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2008,81.993
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2009,82.044
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2010,82.246
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2011,82.695
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2012,82.698
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2013,82.798
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2014,83.198
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2015,82.898
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2016,83.602
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2017,83.551
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2018,83.754
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2019,83.905
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2020,83
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2021,83.751
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2022,83.605
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2023,84.156
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHE,Switzerland,2024,84.407
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2000,72.288
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2001,72.675
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2002,73.034
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2003,73.385
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2004,73.727
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2005,74.085
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2006,74.404
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2007,74.789
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2008,74.833
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2009,75.317
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2010,75.668
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2011,75.889
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2012,76.2
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2013,76.452
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2014,76.714
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2015,76.975
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2016,77.214
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2017,77.235
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2018,77.709
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2019,77.94
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2020,78.019
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2021,78.117
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2022,78.202
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2023,77.953
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",CHN,China,2024,78.017
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2000,77.927
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2001,78.329
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2002,78.229
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2003,78.38
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2004,78.68
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2005,78.932
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2006,79.132
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2007,79.534
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2008,79.737
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2009,79.837
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2010,79.988
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2011,80.437
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2012,80.539
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2013,80.49
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2014,81.09
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2015,80.641
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2016,80.99
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2017,80.993
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2018,80.893
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2019,81.293
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2020,81.041
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2021,80.79
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2022,80.608
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2023,81.041
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",DEU,Germany,2024,80.793
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2000,78.966
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2001,79.368
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2002,79.568
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2003,79.62
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2004,79.871
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2005,80.171
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2006,80.822
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2007,80.873
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2008,81.176
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2009,81.476
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2010,81.627
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2011,82.476
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2012,82.427
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2013,83.078
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2014,83.229
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2015,82.832
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2016,83.329
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2017,83.283
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2018,83.432
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2019,83.832
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2020,82.232
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2021,83.178
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2022,83.134
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2023,83.934
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ESP,Spain,2024,83.888
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2000,79.056
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2001,79.159
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2002,79.261
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2003,79.115
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2004,80.163
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2005,80.163
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2006,80.812
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2007,81.112
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2008,81.215
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2009,81.415
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2010,81.663
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2011,82.115
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2012,81.968
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2013,82.22
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2014,82.72
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2015,82.322
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2016,82.573
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2017,82.576
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2018,82.676
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2019,82.827
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2020,82.176
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2021,82.324
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2022,82.129
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2023,82.832
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",FRA,France,2024,82.98
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2000,77.741
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2001,77.993
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2002,78.144
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2003,78.446
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2004,78.746
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2005,79.049
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2006,79.249
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2007,79.449
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2008,79.6
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2009,80.051
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2010,80.402
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2011,80.951
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2012,80.905
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2013,81.005
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2014,81.305
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2015,80.956
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2016,81.156
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2017,81.256
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2018,81.256
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2019,81.369
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2020,80.332
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2021,80.647
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2022,81.011
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2023,81.238
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",GBR,United Kingdom,2024,81.387
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2000,62.749
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2001,63.158
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2002,63.649
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2003,64.086
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2004,64.484
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2005,64.939
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2006,65.373
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2007,65.803
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2008,66.247
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2009,66.7
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2010,67.162
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2011,67.623
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2012,68.076
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2013,68.499
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2014,68.932
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2015,69.326
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2016,69.709
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2017,70.068
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2018,70.415
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2019,70.746
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2020,70.156
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2021,67.282
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2022,71.698
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2023,72.003
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",IND,India,2024,72.235
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2000,79.778
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2001,80.127
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2002,80.229
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2003,79.983
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2004,80.78
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2005,80.783
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2006,81.283
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2007,81.434
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2008,81.485
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2009,81.637
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2010,82.037
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2011,82.188
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2012,82.239
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2013,82.69
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2014,83.09
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2015,82.544
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2016,83.244
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2017,82.946
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2018,83.346
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2019,83.498
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2020,82.195
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2021,82.646
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2022,82.7
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2023,83.351
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",ITA,Italy,2024,83.951
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2000,81.076
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2001,81.416
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2002,81.691
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2003,81.76
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2004,82.03
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2005,81.955
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2006,82.322
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2007,82.507
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2008,82.588
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2009,82.931
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2010,82.843
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2011,82.591
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2012,83.096
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2013,83.332
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2014,83.588
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2015,83.794
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2016,83.985
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2017,84.1
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2018,84.211
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2019,84.356
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2020,84.56
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2021,84.446
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2022,83.996
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2023,84.041
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",JPN,Japan,2024,84.036
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2000,75.91
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2001,76.412
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2002,76.766
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2003,77.215
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2004,77.666
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2005,78.168
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2006,78.668
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2007,79.12
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2008,79.517
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2009,79.968
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2010,80.117
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2011,80.568
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2012,80.82
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2013,81.271
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2014,81.722
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2015,82.024
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2016,82.276
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2017,82.627
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2018,82.627
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2019,83.227
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2020,83.427
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2021,83.527
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2022,82.68
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2023,83.429
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",KOR,"Korea, Rep.",2024,83.629
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2000,72.562
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2001,72.912
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2002,73.106
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2003,73.308
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2004,73.432
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2005,73.627
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2006,73.746
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2007,73.796
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2008,73.695
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2009,73.628
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2010,73.718
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2011,73.921
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2012,74.128
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2013,74.289
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2014,74.404
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2015,74.431
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2016,74.376
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2017,74.261
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2018,74.301
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2019,74.53
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2020,70.449
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2021,69.75
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2022,73.973
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2023,75.069
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",MEX,Mexico,2024,75.264
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2000,77.988
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2001,78.19
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2002,78.293
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2003,78.493
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2004,79.095
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2005,79.346
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2006,79.698
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2007,80.098
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2008,80.251
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2009,80.549
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2010,80.702
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2011,81.205
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2012,81.105
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2013,81.305
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2014,81.707
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2015,81.51
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2016,81.561
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2017,81.761
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2018,81.812
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2019,82.112
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2020,81.359
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2021,81.31
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2022,81.615
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2023,81.863
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",NLD,Netherlands,2024,81.966
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2000,77.951
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2001,78.251
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2002,78.551
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2003,79.039
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2004,79.49
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2005,79.99
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2006,80.141
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2007,80.441
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2008,80.79
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2009,81.241
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2010,81.541
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2011,81.744
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2012,81.995
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2013,82.246
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2014,82.495
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2015,82.744
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2016,82.846
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2017,83.095
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2018,83.298
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2019,83.595
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2020,83.544
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2021,83.093
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2022,82.895
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2023,83.098
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SGP,Singapore,2024,83.346
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2000,79.644
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2001,79.795
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2002,79.846
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2003,80.095
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2004,80.498
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2005,80.546
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2006,80.749
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2007,80.9
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2008,81.1
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2009,81.351
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2010,81.451
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2011,81.802
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2012,81.705
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2013,81.956
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2014,82.254
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2015,82.205
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2016,82.307
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2017,82.41
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2018,82.559
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2019,83.11
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2020,82.356
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2021,83.056
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2022,83.059
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2023,83.31
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",SWE,Sweden,2024,84.063
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2000,76.637
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2001,76.837
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2002,76.937
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2003,77.037
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2004,77.488
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2005,77.488
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2006,77.688
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2007,77.988
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2008,78.039
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2009,78.39
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2010,78.541
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2011,78.641
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2012,78.741
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2013,78.741
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2014,78.841
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2015,78.69
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2016,78.539
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2017,78.539
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2018,78.639
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2019,78.788
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2020,76.98
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2021,76.329
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2022,77.434
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2023,78.385
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",USA,United States,2024,78.89
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2000,67.65
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2001,67.945
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2002,68.231
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2003,68.516
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2004,68.771
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2005,69.111
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2006,69.469
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2007,69.805
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2008,70.004
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2009,70.38
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2010,70.683
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2011,70.969
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2012,71.265
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2013,71.533
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2014,71.776
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2015,71.966
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2016,72.186
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2017,72.366
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2018,72.644
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2019,72.87
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2020,72.183
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2021,71.216
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2022,72.969
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2023,73.33
+SP.DYN.LE00.IN,"life expectancy at birth, total (years)",WLD,World,2024,73.482

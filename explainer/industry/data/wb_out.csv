@@ -1,0 +1,1444 @@
+# source: https://api.worldbank.org (World Development Indicators: BX.GSR.CCIS.CD, BX.GSR.NFSV.CD, NY.GDP.PCAP.CD)
+# retrieved: 2026-12-01
+indicator,name,iso3,country,year,value
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2000,24775377.395
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2001,13339690.971
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2002,36565461.483
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2003,74328974.068
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2004,63035013.402
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2005,37949366.021
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2006,90151377.047
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2007,89069774.484
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2008,137846290.921
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2009,219814369.087
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2010,313247646.866
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2011,456293261.672
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2012,410689940.904
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2013,381456438.956
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2014,431349776.417
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2015,481790850.411
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2016,623380901.279
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2017,527794045.475
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2018,587843450.249
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2019,511501279.199
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2020,405083022.251
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2021,618499207.743
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2022,721191040.31
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2023,638213218.133
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2024,715028938.087
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BGD,Bangladesh,2025,740887868.995
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2000,35031000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2001,260731000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2002,167293000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2003,468522000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2004,285660000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2005,319362000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2006,291148000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2007,419438000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2008,640648000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2009,537906100
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2010,611184383.66
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2011,523449062.29
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2012,731699235.26
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2013,707884610.14
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2014,1446455332.25
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2015,1571479659.22
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2016,1803756099.8
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2017,2186198176.2
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2018,2617476710.38
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2019,2573792241.52
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2020,2551741787.51
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2021,3300527152
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2022,4674367953.97
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2023,5783150863.64
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2024,6176660177.31
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",BRA,Brazil,2025,7440671937.69
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2000,1701397000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2001,732000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2002,1188274443.868
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2003,1740585697.159
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2004,2188203137.72
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2005,2325415190.2
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2006,3695581718.351
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2007,5519303661.739
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2008,7821725693.629
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2009,7709972564
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2010,10476412987
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2011,13908433591
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2012,16246869227
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2013,17098439900
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2014,20172914775.51
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2015,24548939490.86
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2016,25432487660.12
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2017,26860401824.33
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2018,30023209195.34
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2019,34947506467.31
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2020,38983783526.85
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2021,50717900561.08
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2022,55893716412.98
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2023,57967257522.42
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2024,68528946643.46
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CHN,China,2025,73608543370.33
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2000,141131448.758
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2001,167776656.6
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2002,128615156.19
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2003,129135927.125
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2004,180371002.496
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2005,218157741.464
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2006,267974633.245
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2007,288743244.269
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2008,301997378.309
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2009,350466877.742
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2010,538123299.973
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2011,653246575.787
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2012,691596852.894
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2013,723417414.484
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2014,849129591.486
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2015,1001667422.279
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2016,1094729526.609
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2017,1163435922.182
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2018,1149879880.594
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2019,1239166298.078
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2020,1364874591.454
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2021,1510976368.721
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2022,1967821721.47
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2023,2171597186.678
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2024,2428600756.81
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",CRI,Costa Rica,2025,2667838385.165
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2000,5075249994.553
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2001,6127288575.887
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2002,7042631976.309
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2003,8754159694.12
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2004,10693063702.561
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2005,11064327273.655
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2006,13414985872.934
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2007,16352912355.101
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2008,19264053613.444
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2009,18552357219.398
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2010,20872199778.211
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2011,23608404059.077
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2012,25323767598.03
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2013,22866546580.83
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2014,21374560758.166
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2015,22663886608.362
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2016,25553073833.173
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2017,29474526758.16
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2018,33589267292.335
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2019,33445694047.916
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2020,35853220124.663
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2021,42652483994.445
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2022,43511557384.646
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2023,50415761702.022
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2024,55113722333.713
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",DEU,Germany,2025,59436995901.927
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2000,329000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2001,254300000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2002,247900000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2003,331800000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2004,438100000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2005,386900000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2006,547100000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2007,844900000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2008,1829500000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2009,1012600000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2010,995700000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2011,893600000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2012,1083700000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2013,949000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2014,1012500000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2015,809900000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2016,890100000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2017,681900000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2018,752400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2019,836400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2020,1073100000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2021,1399428000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2022,1655400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2023,1450600000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2024,1711800000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2025,2061400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2000,8090448441.435
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2001,8053062399.172
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2002,8185167243.856
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2003,11375870257.192
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2004,15409636257.852
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2005,15101644882.836
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2006,18119245167.259
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2007,20749081575.098
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2008,21955061591.815
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2009,19388218708.618
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2010,22059484018.664
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2011,25197481559.392
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2012,25952970267.851
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2013,27545379024.648
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2014,30115787957.349
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2015,30520965602.553
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2016,29022085752.076
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2017,30878061477.382
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2018,34312539853.62
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2019,33440121920.792
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2020,37525159313.434
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2021,41452935712.765
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2022,45631287944.361
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2023,51082882236.99
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2024,59890153451.334
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",GBR,United Kingdom,2025,65748437185.689
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2000,5026788605.893
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2001,7959225789.909
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2002,9279016644.949
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2003,12360208421.475
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2004,16891146358.784
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2005,22657849759.014
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2006,30178659128.624
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2007,38665437672.857
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2008,50350511353.982
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2009,48384564109.089
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2010,54244241223.096
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2011,62087226109.322
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2012,67181997240.317
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2013,72256928538.594
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2014,74792869586.878
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2015,76368457308.317
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2016,76541497883.845
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2017,78518527934.617
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2018,84655434762.656
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2019,94405195913.742
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2020,99471420011.215
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2021,119524198143.803
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2022,144798242741.809
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2023,162588882964.279
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2024,177745449130.557
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IND,India,2025,200343788282.554
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2005,20114632627.575
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2006,23546153836.962
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2007,30528207524.055
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2008,35911586495.455
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2009,34606389292.733
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2010,37887919552.958
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2011,44373651592.038
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2012,41369862158.446
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2013,48694698228.042
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2014,57404059306.057
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2015,58421473676.431
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2016,66792054449.234
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2017,83576337693.268
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2018,116096168405.045
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2019,139951548862.2
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2020,168381643104.149
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2021,221096842960.245
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2022,215747855467.979
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2023,246946257949.176
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2024,304681844435.647
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",IRL,Ireland,2025,358760665966.966
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2000,4406400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2001,3594600000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2002,4304600000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2003,3568000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2004,4540200000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2005,4676800000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2006,5494200000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2007,6020000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2008,7111000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2009,7158400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2010,8594700000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2011,11347400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2012,12944500000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2013,12871300000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2014,15002500000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2015,15921100000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2016,19033800000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2017,19313400000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2018,24281700000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2019,28258100000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2020,32850900000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2021,42369300000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2022,44295600000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2023,48555000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2024,51808100000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ISR,Israel,2025,58633600000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2000,45311853.501
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2001,106020000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2002,118940000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2003,117820000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2004,114810000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2005,126340000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2006,165900000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2007,247200000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2008,310500000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2009,324700000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2010,348300000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2011,440220000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2012,672914000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2013,718662065.647
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2014,747900217.693
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2015,804862002.136
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2016,858350438.972
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2017,925665482.317
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2018,994971000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2019,1054035000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2020,994802008.707
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2021,1200700000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2022,1097091809.384
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2023,916674337.992
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2024,971460298.342
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",LKA,Sri Lanka,2025,902870093.245
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2000,1212828000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2001,787198737
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2002,876864379
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2003,882844096
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2004,689721519
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2005,716561634
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2006,728882449
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2007,920157427
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2008,815755485
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2009,687044366
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2010,607154406
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2011,704342050
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2012,725411597
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2013,887870839
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2014,972445637
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2015,1000713246
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2016,895563303
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2017,924878628
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2018,1057952844
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2019,1313522122
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2020,1289591949
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2021,1617056192
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2022,1699678230
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2023,1189726718
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2024,1759085024
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",MEX,Mexico,2025,2735194387
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2000,258000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2001,350000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2002,415000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2003,461000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2004,520000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2005,653456159.57
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2006,1013213073.43
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2007,1365014670.53
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2008,1604028857.57
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2009,1897018491.8
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2010,2235907860.43
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2011,2768620263.99
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2012,3003175187.84
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2013,3335865496.58
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2014,3472350162.776
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2015,3460947517.16
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2016,5493167309.652
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2017,5638432512.787
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2018,5939974716.321
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2019,6098008299.544
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2020,5929697458.304
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2021,6299586626.833
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2022,6673096927.874
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2023,7098057491.419
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2024,8085429150.088
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",PHL,Philippines,2025,8827634084.759
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2000,295000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2001,285000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2002,263000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2003,377000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2004,471000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2005,474000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2006,755000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2007,1116000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2008,1487000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2009,1406000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2010,2012000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2011,2587000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2012,2880000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2013,3416000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2014,4225000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2015,4394000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2016,5322000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2017,6392000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2018,7998000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2019,8606000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2020,9426000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2021,11580000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2022,13481000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2023,16853000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2024,19774000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",POL,Poland,2025,22112000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2000,189000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2001,185000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2002,245000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2003,346000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2004,439000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2005,822086327.133
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2006,1223374559.818
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2007,1455639646.831
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2008,1812926070.214
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2009,1735370532.762
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2010,1596738383.528
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2011,1725248680.759
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2012,1980327762.885
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2013,2528989245.425
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2014,3056184483.216
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2015,3033088349.785
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2016,3736652420.667
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2017,4538769869.504
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2018,5653482737.673
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2019,6256824613.413
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2020,7015995146.419
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2021,8252854112.791
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2022,9799361358.627
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2023,11049495223.62
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2024,10996820746.497
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",ROU,Romania,2025,13020041811.324
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2000,56000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2001,58000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2002,60000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2003,63000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2004,101000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2005,157000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2006,255000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2007,365000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2008,473000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2009,586000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2010,719000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2011,1040000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2012,1321000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2013,1782000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2014,2042000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2015,2105000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2016,2310000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2017,2760000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2018,3473000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2019,4331000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2020,5181000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2021,7107000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2022,7501000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2023,6884000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2024,6610000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",UKR,Ukraine,2025,6810000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2000,12251000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2001,12862000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2002,12487000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2003,14098000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2004,15009000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2005,15568000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2006,17242000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2007,20340000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2008,23891000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2009,24925000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2010,26557000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2011,29377000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2012,33521000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2013,36324000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2014,38629000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2015,41427000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2016,43123000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2017,47657000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2018,50115000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2019,60426000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2020,60271000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2021,63883000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2022,71407000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2023,79562000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2024,89876000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",USA,United States,2025,101734000000
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2004,135416720614.912
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2005,177867064625.209
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2006,210611533621.245
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2007,255294613039.327
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2008,308429491254.969
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2009,300141964182.307
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2010,322723813205.087
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2011,374536884722.398
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2012,391302309301.452
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2013,435966402715.085
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2014,487154628283.921
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2015,474020412906.024
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2016,502318320774.417
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2017,556787751586.648
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2018,646516947623.443
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2019,718471314984.642
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2020,786613677107.578
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2021,950095685947.392
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2022,1012631140721.61
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2023,1139427385714.42
+BX.GSR.CCIS.CD,"ICT service exports (BoP, current US$)",WLD,World,2024,1280181157680.94
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2000,815814068.797
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2001,753284305.31
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2002,895594798.089
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2003,1113937305.251
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2004,1139597987.204
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2005,1496927265.114
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2006,1653727737.284
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2007,1952599358.882
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2008,2196741916.198
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2009,1995733630.693
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2010,2445056546.887
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2011,2452886215.412
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2012,2686850390.617
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2013,2997008179.128
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2014,3132746363.692
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2015,3233220374.708
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2016,3540624811.603
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2017,3869669931.611
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2018,5446134026.275
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2019,6213746400.895
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2020,6019825462.884
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2021,7474532386.428
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2022,8234092676.964
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2023,6355392803.428
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2024,7517097894.903
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BGD,Bangladesh,2025,8424862919.077
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2000,8396328525.136
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2001,8555964164.976
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2002,8711869479.537
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2003,9578042993.162
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2004,11548779176.862
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2005,14762690788.119
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2006,17730530324.521
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2007,21824000137.161
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2008,27985433880.406
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2009,25195308258.558
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2010,30060848687.65
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2011,36436720329.53
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2012,38195678228.77
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2013,37630635779.44
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2014,39497929858.17
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2015,33674744241.23
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2016,33053800677.03
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2017,33257427223.05
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2018,34044413357.87
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2019,33033119251.79
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2020,27513932172.52
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2021,31481822899.19
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2022,40291245724.1
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2023,45485521511.42
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2024,49119933602.29
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",BRA,Brazil,2025,54420203876.03
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2000,78707697000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2001,90109000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2002,102166250960.02
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2003,57678564819.12
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2004,79159444758.969
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2005,78468732509.121
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2006,94070982714.432
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2007,135319698453.864
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2008,163313577392.978
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2009,143573497965.2
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2010,178338897361.244
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2011,201047004998.82
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2012,201575599551.878
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2013,207005802688.676
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2014,219140751663.906
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2015,217399035856.798
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2016,208403830207.574
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2017,213063558170.739
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2018,233566796563.14
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2019,231723976283.802
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2020,209687027927.052
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2021,283812561563.151
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2022,309548543965.882
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2023,299866943721.671
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2024,346955325467.07
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CHN,China,2025,384679024468.52
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2000,2303318558.147
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2001,2312224495.47
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2002,2266628091.837
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2003,2455809454.584
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2004,2780754636.019
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2005,3197093709.368
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2006,3588342113.416
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2007,4119711819.289
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2008,4604258794.569
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2009,4153504972.896
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2010,5021461778.006
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2011,5782232665.666
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2012,6208551333.165
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2013,6949171455.746
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2014,7106117782.201
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2015,7693596629.898
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2016,8537126906.518
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2017,8597672350.996
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2018,9750807594.39
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2019,10928625659.962
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2020,7932408596.623
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2021,8666741845.358
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2022,13634039164.209
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2023,15557973246.064
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2024,17072859417.789
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",CRI,Costa Rica,2025,18083355634.803
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2000,81707766690.389
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2001,83126002342.577
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2002,99397216348.755
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2003,120436954898.114
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2004,152153467398.917
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2005,162694880545.044
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2006,184885569567.769
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2007,214873160212.784
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2008,244689704711.281
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2009,226918170909.995
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2010,235453057677.921
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2011,261380144957.966
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2012,262329411111.94
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2013,283635860098.766
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2014,310092130317.459
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2015,286648345622.338
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2016,299174413957.442
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2017,328351288853.763
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2018,363876990118.736
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2019,366213965168.285
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2020,333723626579.812
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2021,411642420612.194
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2022,441335767325.569
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2023,459108772834.264
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2024,485257434770.319
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",DEU,Germany,2025,518047040037.529
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2000,9803000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2001,9042300000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2002,9320200000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2003,11073000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2004,14196600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2005,14642600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2006,16134500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2007,19943400000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2008,24911900000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2009,21519800000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2010,23807000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2011,19139600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2012,21766800000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2013,18261500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2014,21897600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2015,18538500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2016,13606000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2017,19535300000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2018,23573700000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2019,25050500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2020,15052700000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2021,21897142000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2022,31573639000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2023,33649000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2024,29684800000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",EGY,"Egypt, Arab Rep.",2025,34068400000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2000,144674271729.67
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2001,147009399060.263
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2002,157322376128.111
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2003,187648949402.981
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2004,233181890911.355
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2005,256329504327.937
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2006,292596682584.571
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2007,342996476974.974
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2008,343094638724.684
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2009,294554605965.115
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2010,306566342231.863
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2011,351459088555.196
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2012,357463178311.423
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2013,374982336273.607
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2014,399967602880.963
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2015,386119931035.021
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2016,373128305572.862
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2017,391204357463.06
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2018,434301279602.867
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2019,431906088265.901
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2020,398323585103.914
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2021,462781135353.438
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2022,527164095289.691
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2023,573144579329.706
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2024,646288553209.622
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",GBR,United Kingdom,2025,719144937132.391
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2000,16685072487.953
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2001,17337028678.911
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2002,19478164642.05
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2003,23901712153.482
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2004,38097905006.757
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2005,52178951919.489
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2006,69439848437.882
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2007,86552459544.115
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2008,106054239104.62
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2009,92889486181.689
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2010,117068311674.444
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2011,138527915664.693
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2012,145524596558.416
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2013,149163631866.117
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2014,157196138163.656
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2015,156278173575.949
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2016,161818782927.696
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2017,185294014276.932
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2018,204955578853.907
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2019,214761539670.9
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2020,203145151682.323
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2021,240655457527.767
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2022,309371095952.76
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2023,337539689382.696
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2024,374883177956.118
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IND,India,2025,412252828324.917
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2005,54956632353.608
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2006,65095994817.481
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2007,81157647642.314
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2008,89062745475.289
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2009,84029042130.161
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2010,89075445634.632
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2011,104212480396.414
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2012,104209198409.639
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2013,135554803592.818
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2014,154449639839.425
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2015,160363162757.81
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2016,180552347117.68
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2017,225947927596.698
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2018,248972747084.065
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2019,282182753737.334
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2020,333358995511.838
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2021,390830860371.068
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2022,390757463858.036
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2023,431467530708.005
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2024,534519423293.629
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",IRL,Ireland,2025,547958263896.999
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2000,15266600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2001,11778300000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2002,10875500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2003,12478700000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2004,14939000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2005,16517100000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2006,18149500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2007,20398300000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2008,24012200000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2009,21403800000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2010,24315400000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2011,28558000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2012,30681600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2013,34933800000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2014,35847000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2015,36416200000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2016,39556300000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2017,45632600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2018,51201400000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2019,55543200000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2020,52580500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2021,70093800000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2022,82099400000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2023,79737700000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2024,81780000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ISR,Israel,2025,90718200000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2000,938710070.613
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2001,1355450000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2002,1268300000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2003,1410680000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2004,1526600000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2005,1540129760
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2006,1624909000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2007,1775000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2008,2002400000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2009,1892400000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2010,2474190000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2011,3083880000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2012,3799913006.455
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2013,4685081225.218
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2014,5604957099.294
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2015,6396663005.264
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2016,7138115098.664
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2017,7723762442.259
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2018,8374158443.84
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2019,7474310219.984
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2020,3035372503.59
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2021,2474954538.7
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2022,3062322503.856
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2023,5416282466.114
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2024,6910060871.374
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",LKA,Sri Lanka,2025,7065692350.312
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2000,13480171279
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2001,12445653030
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2002,15571205713
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2003,15841394747
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2004,17255671219
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2005,19449906166
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2006,20421208873
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2007,22987784797
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2008,24351292291
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2009,20843206149
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2010,22120170269
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2011,23590286796
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2012,24715602195
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2013,27401788342
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2014,31256384304
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2015,32826102860
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2016,34110389685
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2017,38044295597
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2018,40220929898
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2019,44162604504
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2020,28536400267
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2021,42439681753
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2022,53274649902
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2023,57689430663
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2024,64263051895
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",MEX,Mexico,2025,65801982384
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2000,5619000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2001,4923000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2002,5575000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2003,5666000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2004,6743000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2005,8610874061.72
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2006,11064226221.57
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2007,13501714680.06
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2008,13054789170.87
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2009,14084130105.62
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2010,17782239990.921
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2011,18878201247.291
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2012,20439202041.334
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2013,23335156028.354
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2014,25498091520.582
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2015,29065047720.155
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2016,31203605094.039
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2017,34831647256.775
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2018,38397082673.113
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2019,41264018636.128
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2020,31822200319.501
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2021,33570007667.308
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2022,41121888275.73
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2023,48331841173.501
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2024,50671354161.849
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",PHL,Philippines,2025,51499108077.731
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2000,10377000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2001,9781000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2002,10036000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2003,11182000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2004,15099000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2005,18157000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2006,22360000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2007,31560000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2008,37984000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2009,31208000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2010,34813000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2011,40093000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2012,40192000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2013,43810000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2014,47782000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2015,44281000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2016,48926000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2017,58072000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2018,68352000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2019,70452000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2020,66618000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2021,81131000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2022,95374000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2023,108823000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2024,118283000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",POL,Poland,2025,130948000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2000,1762000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2001,2058000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2002,2410000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2003,3080000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2004,3742000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2005,9668082197.032
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2006,12268192990.709
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2007,13092354292.112
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2008,16356330994.212
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2009,11798530482.581
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2010,10380510348.256
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2011,12085197402.436
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2012,12692032820.169
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2013,18102045639.648
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2014,20692073725.574
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2015,19050853404.788
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2016,20884911476.321
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2017,24594588932.184
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2018,28007732328.039
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2019,30240338401.368
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2020,27145025354.558
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2021,32909210225.594
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2022,38757962220.865
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2023,42920721848.4
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2024,42886218649.888
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",ROU,Romania,2025,50061495301.274
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2000,4577000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2001,4795000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2002,5513000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2003,5891000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2004,8880000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2005,10442000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2006,12181000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2007,15244000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2008,19292000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2009,14946000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2010,18327000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2011,21269000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2012,22089000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2013,22613000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2014,14884000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2015,12442000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2016,12448000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2017,14243000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2018,15836000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2019,17465000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2020,15564000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2021,18391000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2022,16401000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2023,16617000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2024,17252000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",UKR,Ukraine,2025,15904000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2000,295917000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2001,282243000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2002,286552000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2003,296228000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2004,342834000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2005,376716000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2006,421537000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2007,493913000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2008,538918000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2009,520717000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2010,579901000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2011,642491000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2012,683523000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2013,718363000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2014,755771000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2015,768813000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2016,782564000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2017,836349000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2018,866094000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2019,898362000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2020,738760000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2021,818028000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2022,963089000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2023,1050401000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2024,1156672000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",USA,United States,2025,1237894000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2000,2702000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2001,2810000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2002,2948000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2003,3272000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2004,3867000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2005,4176000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2006,5100000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2007,6030000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2008,7006000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2009,5766000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2010,7460000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2011,8879000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2012,9620000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2013,10711000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2014,10970000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2015,11250000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2016,12500000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2017,13070000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2018,14790500000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2019,16637000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2020,7600000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2021,4210000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2022,13526000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2023,20265000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2024,25020000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",VNM,Viet Nam,2025,30307000000
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2000,1704161098096.69
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2001,1704076019255.73
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2002,1821619350782.15
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2003,2015588452249.03
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2004,2452924559297.37
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2005,2713044966347.96
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2006,3058895468175.88
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2007,3657746468037.31
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2008,4123404279589.94
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2009,3697572793019.79
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2010,4049913241408.6
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2011,4571347635766.71
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2012,4718318004538.76
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2013,5046398439496.46
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2014,5363310849409.33
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2015,5113919135486.09
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2016,5197423397943.79
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2017,5658001620677.27
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2018,6202353220172.87
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2019,6384588280532.99
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2020,5328020093621.65
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2021,6362626966799.66
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2022,7369288208230.65
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2023,8045296231979.53
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2024,8880033881540.79
+BX.GSR.NFSV.CD,"service exports (BoP, current US$)",WLD,World,2025,9562556632225.32
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2000,396.671
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2001,394.656
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2002,393.886
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2003,426.749
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2004,455.614
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2005,480.086
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2006,490.388
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2007,537.955
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2008,613.062
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2009,679.211
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2010,757.385
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2011,837.337
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2012,859.681
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2013,958.263
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2014,1094.462
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2015,1224.386
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2016,1649.284
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2017,1811.082
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2018,1965.244
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2019,2129.799
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2020,2248.851
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2021,2482.849
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2022,2716.486
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2023,2551.018
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2024,2593.416
+NY.GDP.PCAP.CD,GDP per person (current US$),BGD,Bangladesh,2025,2597.344
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2000,3766.548
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2001,3176.289
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2002,2855.94
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2003,3090.607
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2004,3663.823
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2005,4827.782
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2006,5934.145
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2007,7409.691
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2008,8908.332
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2009,8678.659
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2010,11403.282
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2011,13396.624
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2012,12521.721
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2013,12458.891
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2014,12274.994
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2015,8936.197
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2016,8836.287
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2017,10080.509
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2018,9300.662
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2019,9029.833
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2020,7074.194
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2021,7972.537
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2022,9281.333
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2023,10377.589
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2024,10310.549
+NY.GDP.PCAP.CD,GDP per person (current US$),BRA,Brazil,2025,10713.286
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2000,969.2
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2001,1065.406
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2002,1163.56
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2003,1306.972
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2004,1530.927
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2005,1777.645
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2006,2129.257
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2007,2734.727
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2008,3523.443
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2009,3898.245
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2010,4629.246
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2011,5703.76
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2012,6405.057
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2013,7147.035
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2014,7781.066
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2015,8175.333
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2016,8254.869
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2017,8979.677
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2018,10085.664
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2019,10342.901
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2020,10627.464
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2021,12887.436
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2022,12970.606
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2023,12951.178
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2024,13293.116
+NY.GDP.PCAP.CD,GDP per person (current US$),CHN,China,2025,13861.97
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2000,3812.754
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2001,3985.13
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2002,4067.719
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2003,4173.149
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2004,4431.012
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2005,4703.007
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2006,5256.596
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2007,6137.712
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2008,6937.243
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2009,6832.698
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2010,8265.788
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2011,9276.391
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2012,10126.999
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2013,10803.24
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2014,10911.498
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2015,11714.711
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2016,12091.03
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2017,12317.09
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2018,12620.021
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2019,12951.859
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2020,12475.685
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2021,12962.272
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2022,13971.765
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2023,17140.771
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2024,18853.283
+NY.GDP.PCAP.CD,GDP per person (current US$),CRI,Costa Rica,2025,19970.099
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2000,23925.856
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2001,23878.364
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2002,25486.594
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2003,30711.102
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2004,34566.736
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2005,35084.436
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2006,36980.335
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2007,42350.922
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2008,46379.165
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2009,42471.887
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2010,42396.967
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2011,47630.976
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2012,44718.016
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2013,47206.835
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2014,48959.599
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2015,41929.755
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2016,42948.938
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2017,45553.934
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2018,48916.169
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2019,47656.2
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2020,47394.873
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2021,52349.246
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2022,50506.518
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2023,54776.767
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2024,56103.732
+NY.GDP.PCAP.CD,GDP per person (current US$),DEU,Germany,2025,60496.435
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2000,1366.093
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2001,1295.137
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2002,1116.829
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2003,1031.276
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2004,991.256
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2005,1105.539
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2006,1298.979
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2007,1547.742
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2008,1896.216
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2009,2161.64
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2010,2455.082
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2011,2590.644
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2012,2996.068
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2013,3025.526
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2014,3133.391
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2015,3306.982
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2016,3270.629
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2017,2395.103
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2018,2484.703
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2019,2962.989
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2020,3511.114
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2021,3827.354
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2022,4233.308
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2023,3456.79
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2024,3338.474
+NY.GDP.PCAP.CD,GDP per person (current US$),EGY,"Egypt, Arab Rep.",2025,3085.807
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2000,28383.876
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2001,28013.873
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2002,30158.702
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2003,34556.773
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2004,40504.412
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2005,42240.246
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2006,44695.161
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2007,50629.08
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2008,47652.403
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2009,39009.372
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2010,39778.322
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2011,42295.927
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2012,42688.326
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2013,43607.664
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2014,47746.981
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2015,45256.04
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2016,41258.537
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2017,40918.052
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2018,43704.316
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2019,43160.684
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2020,40815.126
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2021,47695.649
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2022,47034.78
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2023,49919.69
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2024,53341.313
+NY.GDP.PCAP.CD,GDP per person (current US$),GBR,United Kingdom,2025,57601.962
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2000,442.75
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2001,450.358
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2002,469.15
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2003,544.143
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2004,624.259
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2005,710.488
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2006,801.668
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2007,1021.887
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2008,992.52
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2009,1094.95
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2010,1347.519
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2011,1445.461
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2012,1429.322
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2013,1432.844
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2014,1553.884
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2015,1583.998
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2016,1707.509
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2017,1950.105
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2018,1966.255
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2019,2041.429
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2020,1907.043
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2021,2239.614
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2022,2279.981
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2023,2434.448
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2024,2591.992
+NY.GDP.PCAP.CD,GDP per person (current US$),IND,India,2025,2702.48
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2000,26334.567
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2001,28282.41
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2002,32705.435
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2003,41203.53
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2004,47754.202
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2005,50933.022
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2006,54329.162
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2007,61396.417
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2008,61353.107
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2009,52133.091
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2010,48623.967
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2011,52613.854
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2012,49335.841
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2013,52537.611
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2014,57214.538
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2015,64250.139
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2016,64129.557
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2017,72161.405
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2018,80804.112
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2019,81827.669
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2020,86514.071
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2021,103783.446
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2022,105190.686
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2023,106818.917
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2024,112894.953
+NY.GDP.PCAP.CD,GDP per person (current US$),IRL,Ireland,2025,131592.463
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2000,21690.237
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2001,20948.775
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2002,19058.746
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2003,19624.032
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2004,20550.069
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2005,21261.747
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2006,22499.754
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2007,25688.902
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2008,30231.019
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2009,28469.682
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2010,31398.927
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2011,34476.725
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2012,33268.707
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2013,36980.622
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2014,38265.365
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2015,36138.136
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2016,37571.256
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2017,41013.258
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2018,42269.377
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2019,44091.868
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2020,44590.824
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2021,52258.469
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2022,54947.209
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2023,52126.449
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2024,54216.522
+NY.GDP.PCAP.CD,GDP per person (current US$),ISR,Israel,2025,60336.848
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2000,860.2
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2001,803.544
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2002,834.936
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2003,946.382
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2004,1028.621
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2005,1207.22
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2006,1388.897
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2007,1578.635
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2008,1973.585
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2009,2026.659
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2010,2808.362
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2011,3224.957
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2012,3327.776
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2013,3739.432
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2014,3972.044
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2015,4057.716
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2016,4149.192
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2017,4398.888
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2018,4358.561
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2019,4081.948
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2020,3847.601
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2021,3996.962
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2022,3342.637
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2023,3815.415
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2024,4545.36
+NY.GDP.PCAP.CD,GDP per person (current US$),LKA,Sri Lanka,2025,5002.079
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2000,7524.027
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2001,7952.765
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2002,7983.034
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2003,7434.075
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2004,7849.668
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2005,8671.759
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2006,9512.636
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2007,10134.333
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2008,10523.769
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2009,8423.569
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2010,9728.801
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2011,10664.494
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2012,10744.134
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2013,11216.801
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2014,11391.377
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2015,10021.239
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2016,9097.924
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2017,9649.278
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2018,10084.794
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2019,10369.555
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2020,8841.271
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2021,10314.051
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2022,11405.794
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2023,13830.844
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2024,13988.042
+NY.GDP.PCAP.CD,GDP per person (current US$),MEX,Mexico,2025,13889.234
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2000,1050.793
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2001,969.531
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2002,1014.909
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2003,1027.23
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2004,1099.63
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2005,1220.46
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2006,1426.146
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2007,1712.655
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2008,1959.292
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2009,1864.45
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2010,2162.914
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2011,2383.919
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2012,2614.616
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2013,2781.28
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2014,2866.838
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2015,2909.858
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2016,2985.196
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2017,3038.121
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2018,3168.51
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2019,3400.789
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2020,3227.579
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2021,3484.386
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2022,3548.069
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2023,3804.083
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2024,3985.295
+NY.GDP.PCAP.CD,GDP per person (current US$),PHL,Philippines,2025,4170.723
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2000,4520.641
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2001,5015.238
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2002,5223.452
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2003,5720.814
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2004,6711.727
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2005,8043.923
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2006,9068.855
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2007,11272.529
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2008,14048.56
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2009,11556.303
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2010,12567.732
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2011,13867.667
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2012,13087.421
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2013,13621.902
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2014,14262.284
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2015,12637.522
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2016,12464.012
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2017,13913.342
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2018,15658.211
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2019,15874.522
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2020,16150.93
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2021,18635.51
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2022,18891.212
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2023,22145.266
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2024,25103.566
+NY.GDP.PCAP.CD,GDP per person (current US$),POL,Poland,2025,28419.578
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2000,1659.929
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2001,1825.193
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2002,2119.855
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2003,2679.406
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2004,3494.991
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2005,4618.004
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2006,5757.531
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2007,8360.338
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2008,10435.156
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2009,8548.454
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2010,8399.537
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2011,9560.676
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2012,8929.954
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2013,9497.674
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2014,10031.771
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2015,8977.017
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2016,9404.54
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2017,10727.982
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2018,12416.134
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2019,12909.61
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2020,13009.153
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2021,14908.041
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2022,15503.469
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2023,18244.419
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2024,20080.21
+NY.GDP.PCAP.CD,GDP per person (current US$),ROU,Romania,2025,22537.953
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2000,653.294
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2001,800.491
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2002,903.012
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2003,1076.482
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2004,1401.018
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2005,1875.335
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2006,2366.494
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2007,3160.328
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2008,4017.807
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2009,2607.088
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2010,3039.632
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2011,3656.698
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2012,3951.342
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2013,4129.897
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2014,3054.908
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2015,2094.474
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2016,2158.461
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2017,2604.288
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2018,3059.052
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2019,3619.862
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2020,3709.769
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2021,4775.946
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2022,4199.671
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2023,5139.598
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2024,5391.623
+NY.GDP.PCAP.CD,GDP per person (current US$),UKR,Ukraine,2025,5865.885
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2000,36329.97
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2001,37133.62
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2002,37997.742
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2003,39490.302
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2004,41724.641
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2005,44123.4
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2006,46301.988
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2007,48050.227
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2008,48570.059
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2009,47194.95
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2010,48642.631
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2011,50024.881
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2012,51708.394
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2013,53297.386
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2014,55153.394
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2015,56849.47
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2016,57976.628
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2017,60047.719
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2018,62875.666
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2019,65227.957
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2020,64465.297
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2021,71441.232
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2022,78008.69
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2023,82586.785
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2024,86169.664
+NY.GDP.PCAP.CD,GDP per person (current US$),USA,United States,2025,90026.516
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2000,404.03
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2001,419.206
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2002,445.133
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2003,497.117
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2004,565.452
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2005,710.747
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2006,807.757
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2007,925.64
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2008,1163.832
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2009,1226.17
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2010,1683.162
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2011,1950.925
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2012,2185.118
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2013,2359.517
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2014,2546.385
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2015,2577.569
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2016,2735.06
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2017,2956.11
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2018,3222.31
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2019,3440.9
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2020,3534.04
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2021,3704.194
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2022,4147.698
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2023,4322.826
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2024,4716.66
+NY.GDP.PCAP.CD,GDP per person (current US$),VNM,Viet Nam,2025,5065.991
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2000,5512.562
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2001,5404.203
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2002,5539.325
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2003,6129.866
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2004,6818.004
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2005,7290.566
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2006,7803.195
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2007,8685.331
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2008,9425.738
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2009,8827.043
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2010,9555.065
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2011,10496.931
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2012,10597.846
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2013,10759.346
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2014,10912.245
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2015,10191.975
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2016,10239.466
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2017,10784.395
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2018,11344.728
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2019,11417.596
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2020,10999.492
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2021,12472.907
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2022,12876.238
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2023,13313.858
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2024,13717.091
+NY.GDP.PCAP.CD,GDP per person (current US$),WLD,World,2025,14405.848

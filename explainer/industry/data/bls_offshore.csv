@@ -1,0 +1,19 @@
+# source: https://www.bls.gov/oes/special-requests/oesm04nat.zip
+# source: https://www.bls.gov/oes/special-requests/oesm25nat.zip
+# retrieved: 2026-12-01
+occupation,soc_2004,soc_2025,employment_2004,employment_2025,median_wage_2025
+computer programmers,15-1021,15-1251,412090.0,92230.0,100390.0
+data entry keyers,43-9021,43-9021,313590.0,127080.0,41340.0
+medical transcriptionists,31-9094,31-9094,92740.0,41550.0,40410.0
+telemarketers,41-9041,41-9041,410360.0,58430.0,35450.0
+computer systems analysts,15-1051,15-1211,489130.0,519530.0,105850.0
+customer service representatives,43-4051,43-4051,2021350.0,2595750.0,44770.0
+computer support specialists,15-1041,15-1231;15-1232,488540.0,863380.0,76220.0
+billing and posting clerks,43-3021,43-3021,496780.0,404060.0,48500.0
+"bookkeeping, accounting and auditing clerks",43-3031,43-3031,1770860.0,1373680.0,50670.0
+software developers and testers,15-1031;15-1032,15-1252;15-1253,743910.0,1874630.0,135980.0
+accountants and auditors,13-2011,13-2011,995910.0,1449500.0,83680.0
+"welders, cutters, solderers and brazers",51-4121,51-4121,344970.0,416210.0,53750.0
+bill and account collectors,43-3011,43-3011,445180.0,158830.0,47030.0
+machinists,51-4041,51-4041,361280.0,287050.0,58750.0
+all occupations,00-0000,00-0000,128127360.0,155495730.0,50980.0

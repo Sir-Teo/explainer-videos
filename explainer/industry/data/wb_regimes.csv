@@ -1,0 +1,1531 @@
+# source: https://api.worldbank.org (World Development Indicators: FS.AST.PRVT.GD.ZS, CM.MKT.LCAP.GD.ZS, NV.IND.MANF.ZS, SL.IND.EMPL.ZS, NY.GDP.PCAP.PP.KD, NE.EXP.GNFS.ZS)
+# retrieved: 2026-12-02
+indicator,name,iso3,country,year,value
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2003,30.464
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2004,22.564
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2005,17.34
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2006,41.034
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2007,124.273
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2008,38.111
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2009,68.852
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2010,65.043
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2011,44.476
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2012,42.628
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2013,40.533
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2014,56.255
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2015,72.584
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2016,63.903
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2017,69.481
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2018,44.706
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2019,58.856
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2020,81.865
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2021,79.319
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2022,62.617
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2023,59.856
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2024,62.765
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),CHN,China,2025,79.541
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1975,10.438
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1976,10.237
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1977,10.802
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1978,11.261
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1979,8.976
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1980,7.519
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1981,7.79
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1982,8.847
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1983,10.713
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1984,10.768
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1985,24.249
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1986,24.539
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1987,16.767
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1988,17.838
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1989,26.008
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1990,19.982
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1991,19.758
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1992,15.35
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1993,21.246
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1994,22.534
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1995,22.266
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1996,26.522
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1997,37.193
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1998,48.682
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,1999,64.691
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2000,64.578
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2001,54.504
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2002,32.631
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2003,42.57
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2004,41.879
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2005,41.548
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2006,53.757
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2007,60.424
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2008,29.163
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2009,37.152
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2010,41.237
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2011,30.979
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2012,41.327
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2013,50.856
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2014,43.849
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2015,50.095
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2016,48.52
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2017,60.08
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2018,43.28
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2019,52.986
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2020,57.952
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2021,57.472
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2022,44.981
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2023,47.741
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2024,43.628
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),DEU,Germany,2025,57.388
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2000,48.175
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2001,30.647
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2002,33.438
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2003,50.847
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2004,58.597
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2005,76.152
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2006,95.215
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2007,161.239
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2008,66.003
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2009,101.894
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2010,105.183
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2011,68.27
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2012,76.077
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2013,68.134
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2014,82.717
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2015,82.962
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2016,76.098
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2017,96.399
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2018,153.16
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2019,76.27
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2020,95.425
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2021,112.021
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2022,104.229
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2023,123.972
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2024,136.444
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),IND,India,2025,266.921
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1975,26.062
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1976,29.583
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1977,2.861
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1978,3.234
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1979,26.269
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1980,32.885
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1981,32.872
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1982,35.28
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1983,42.065
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1984,46.895
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1985,65.08
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1986,82.396
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1987,103.464
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1988,118.721
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1989,134.188
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1990,90.026
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1991,80.692
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1992,55.476
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1993,62.737
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1994,70.379
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1995,62.864
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1996,60.137
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1997,45.534
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1998,58.779
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,1999,95.017
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2000,62.614
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2001,51.017
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2002,48.736
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2003,64.571
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2004,71.996
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2005,93.791
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2006,99.269
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2007,93.648
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2008,60.381
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2009,61.949
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2010,65.865
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2011,52.957
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2012,54.925
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2013,86.171
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2014,87.81
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2015,107.95
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2016,96.966
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2017,123.512
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2018,102.765
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2019,118.021
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2020,129.465
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2021,125.227
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2022,120.965
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2023,140.237
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2024,150.613
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),JPN,Japan,2025,171.596
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1979,7.919
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1980,5.753
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1981,5.686
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1982,5.515
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1983,4.895
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1984,6.238
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1985,7.113
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1986,11.607
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1987,21.698
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1988,45.917
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1989,55.259
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1990,37.766
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1991,28.301
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1992,29.342
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1993,34.405
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1994,40.022
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1995,31.035
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1996,22.041
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1997,7.108
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1998,28.843
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",1999,59.362
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2000,28.664
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2001,41.215
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2002,38.569
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2003,45.223
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2004,52.029
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2005,73.889
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2006,76.189
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2007,91.948
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2008,43.13
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2009,84.897
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2010,91.54
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2011,76.21
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2012,88.323
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2013,86.051
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2014,77.928
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2015,79.989
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2016,79.444
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2017,103.6
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2018,77.496
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2019,84.797
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2020,124.776
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2021,114.228
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2022,91.394
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2023,106.678
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2024,83.049
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),KOR,"Korea, Rep.",2025,147.228
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1975,41.771
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1976,47.139
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1977,40.072
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1978,36.654
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1979,37.817
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1980,47.59
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1981,39.4
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1982,43.569
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1983,49.78
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1984,39.681
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1985,53.028
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1986,55.418
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1987,52.145
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1988,53.088
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1989,59.952
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1990,51.876
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1991,67.546
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1992,69.718
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1993,76.562
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1994,70.503
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1995,90.998
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1996,105.046
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1997,125.562
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1998,142.589
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,1999,153.433
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2000,147.379
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2001,132.147
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2002,101.147
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2003,124.526
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2004,133.613
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2005,130.383
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2006,141.644
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2007,137.64
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2008,78.472
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2009,104.139
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2010,114.848
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2011,100.263
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2012,114.854
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2013,142.381
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2014,149.536
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2015,137.018
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2016,145.452
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2017,163.78
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2018,147.345
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2019,158.244
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2020,194.476
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2021,204.625
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2022,154.667
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2023,176.112
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2024,212.252
+CM.MKT.LCAP.GD.ZS,market capitalization of listed domestic companies (% of GDP),USA,United States,2025,224.045
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1977,51.094
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1978,50.206
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1979,49.659
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1980,52.534
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1981,55.912
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1982,56.696
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1983,56.877
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1984,60.606
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1985,66.069
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1986,75.835
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1987,77.899
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1988,73.857
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1989,76.998
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1990,86.033
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1991,88.101
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1992,86.053
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1993,96.506
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1994,85.488
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1995,83.783
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1996,88.964
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1997,96.111
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1998,104.374
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,1999,109.4
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2000,109.995
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2001,108.775
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2002,115.979
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2003,123.908
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2004,116.911
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2005,110.318
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2006,107.618
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2007,104.21
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2008,100.408
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2009,122.301
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2010,124.426
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2011,121.167
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2012,126.82
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2013,131.939
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2014,137.624
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2015,149.629
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2016,153.193
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2017,152.09
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2018,154.992
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2019,162.208
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2020,179.104
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2021,173.555
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2022,181.785
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2023,189.607
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),CHN,China,2024,194.313
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2001,111.24
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2002,110.166
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2003,108.506
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2004,105.025
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2005,103.754
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2006,100.341
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2007,95.498
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2008,95.402
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2009,96.859
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2010,86.77
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2011,83.249
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2012,82.191
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2013,80.685
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2014,77.792
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2015,76.582
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2016,75.989
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2017,76.059
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2018,76.619
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2019,77.966
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2020,83.809
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2021,82.704
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2022,81.079
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),DEU,Germany,2023,77.253
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1970,11.237
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1971,12.493
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1972,12.922
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1973,13.094
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1974,12.914
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1975,14.934
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1976,17.888
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1977,18.042
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1978,19.695
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1979,20.957
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1980,20.543
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1981,21.225
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1982,22.688
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1983,22.893
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1984,24.283
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1985,24.564
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1986,25.801
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1987,25.382
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1988,25.275
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1989,26.59
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1990,24.916
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1991,23.822
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1992,24.698
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1993,23.832
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1994,23.647
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1995,22.511
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1996,23.402
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1997,23.555
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1998,23.678
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,1999,25.423
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2000,28.34
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2001,28.619
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2002,32.306
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2003,31.626
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2004,36.192
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2005,40.068
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2006,43.628
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2007,45.628
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2008,49.559
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2009,48.124
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2010,50.555
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2011,51.289
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2012,51.889
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2013,52.386
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2014,51.882
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2015,51.868
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2016,38.204
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2017,38.171
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2018,38.898
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2019,38.738
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2020,40.787
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2021,36.892
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2022,38.186
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2023,40.894
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2024,41.608
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),IND,India,2025,44.031
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1970,103.784
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1971,114.908
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1972,123.96
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1973,122.781
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1974,117.481
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1975,120.701
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1976,121.323
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1977,119.331
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1978,118.613
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1979,120.022
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1980,121.939
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1981,124.858
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1982,129.827
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1983,134.142
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1984,136.849
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1985,140.338
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1986,145.91
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1987,161.203
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1988,169.907
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1989,178.155
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1990,183.131
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1991,182.807
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1992,186.447
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1993,189.81
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1994,191.553
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1995,190.333
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1996,189.725
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1997,202.643
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1998,211.895
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,1999,215.299
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2000,205.75
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2001,177.6
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2002,175.274
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2003,175.446
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2004,169.1
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2005,169.444
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2006,167.538
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2007,161.493
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2008,159.384
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2009,166.634
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2010,158.537
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2011,157.846
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2012,157.914
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2013,161.247
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2014,160.881
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2015,159.338
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2016,160.542
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2017,165.378
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2018,164.292
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2019,172.162
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2020,189.481
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2021,187.981
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2022,186.548
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2023,186.423
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2024,187.972
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),JPN,Japan,2025,188.726
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1970,32.585
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1971,34.583
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1972,33.88
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1973,33.906
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1974,35.627
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1975,33.18
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1976,30.293
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1977,29.609
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1978,32.293
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1979,34.855
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1980,39.675
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1981,40.043
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1982,43.365
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1983,42.803
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1984,42.281
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1985,44.738
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1986,43.986
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1987,44.536
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1988,42.636
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1989,47.24
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1990,49.262
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1991,48.855
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1992,47.397
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1993,47.189
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1994,47.735
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1995,46.973
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1996,50.146
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1997,54.802
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1998,59.609
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",1999,64.488
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2000,69.187
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2001,99.608
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2002,108.705
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2003,107.181
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2004,101.993
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2005,106.122
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2006,117.536
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2007,124.028
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2008,136.197
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2009,132.599
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2010,124.68
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2011,127.082
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2012,125.136
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2013,122.757
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2014,125.489
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2015,125.859
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2016,128.041
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2017,129.539
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2018,133.504
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2019,142.652
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2020,154.748
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2021,159.926
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2022,162.77
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2023,163.516
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),KOR,"Korea, Rep.",2024,160.347
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1970,87.677
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1971,91.117
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1972,95.791
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1973,94.839
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1974,92.287
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1975,90.475
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1976,89.885
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1977,90.176
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1978,91.631
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1979,92.946
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1980,94.355
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1981,89.238
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1982,92.611
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1983,96.109
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1984,96.796
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1985,103.685
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1986,110.162
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1987,112.619
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1988,113.691
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1989,117.54
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1990,114.791
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1991,119.178
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1992,118.243
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1993,120.995
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1994,120.183
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1995,130.169
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1996,137.666
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1997,146.58
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1998,157.805
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,1999,171.614
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2000,162.62
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2001,170.849
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2002,162.404
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2003,177.4
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2004,184.806
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2005,188.633
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2006,198.284
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2007,206.351
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2008,185.126
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2009,187.48
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2010,181.921
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2011,174.475
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2012,175.444
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2013,184.163
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2014,184.794
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2015,183.632
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2016,186.327
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2017,194.091
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2018,183.054
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2019,194.735
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2020,217.264
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2021,219.126
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2022,187.087
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2023,191.075
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2024,195.875
+FS.AST.PRVT.GD.ZS,domestic credit to the private sector (% of GDP),USA,United States,2025,201.266
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1970,2.452
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1971,2.712
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1972,3.106
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1973,4.295
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1974,4.995
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1975,4.872
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1976,4.825
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1977,4.72
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1978,7.211
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1979,7.819
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1980,10.134
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1981,12.42
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1982,10.999
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1983,9.5
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1984,9.509
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1985,8.321
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1986,8.696
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1987,12.46
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1988,14.358
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1989,11.824
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1990,13.588
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1991,14.445
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1992,15.6
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1993,16.634
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1994,18.452
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1995,17.862
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1996,17.825
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1997,19.369
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1998,18.199
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,1999,18.001
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2000,20.682
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2001,20.078
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2002,22.352
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2003,26.602
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2004,30.61
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2005,33.369
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2006,35.527
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2007,34.907
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2008,32.093
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2009,24.331
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2010,26.723
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2011,26.152
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2012,25.077
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2013,24.163
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2014,23.072
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2015,20.939
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2016,19.204
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2017,19.336
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2018,18.771
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2019,18.14
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2020,18.27
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2021,19.435
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2022,20.228
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2023,19.402
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2024,20.443
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),CHN,China,2025,21.071
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1970,15.065
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1971,14.499
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1972,14.492
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1973,15.291
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1974,18.161
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1975,17.039
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1976,17.996
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1977,17.905
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1978,17.563
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1979,17.75
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1980,18.543
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1981,20.051
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1982,20.783
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1983,20.207
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1984,21.635
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1985,22.843
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1986,21.198
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1987,20.597
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1988,21.002
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1989,22.206
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1990,22.74
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1991,23.566
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1992,22.09
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1993,19.879
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1994,20.606
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1995,21.482
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1996,22.282
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1997,24.701
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1998,25.66
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,1999,26.03
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2000,29.681
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2001,30.56
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2002,31.19
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2003,31.268
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2004,33.935
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2005,35.953
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2006,38.969
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2007,40.637
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2008,40.949
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2009,35.455
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2010,39.495
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2011,41.644
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2012,42.686
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2013,41.68
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2014,41.694
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2015,42.585
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2016,41.636
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2017,42.203
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2018,42.497
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2019,42.34
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2020,39.12
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2021,42.52
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2022,45.628
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2023,42.967
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2024,41.434
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),DEU,Germany,2025,40.435
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1970,3.783
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1971,3.667
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1972,4.027
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1973,4.209
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1974,4.831
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1975,5.647
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1976,6.687
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1977,6.383
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1978,6.315
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1979,6.75
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1980,6.14
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1981,5.936
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1982,5.983
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1983,5.838
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1984,6.283
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1985,5.255
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1986,5.196
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1987,5.605
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1988,6.035
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1989,7.016
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1990,7.053
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1991,8.494
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1992,8.843
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1993,9.834
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1994,9.888
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1995,10.844
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1996,10.385
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1997,10.691
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1998,11.018
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,1999,11.452
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2000,12.997
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2001,12.558
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2002,14.264
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2003,14.948
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2004,17.859
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2005,19.605
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2006,21.268
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2007,20.8
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2008,24.097
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2009,20.401
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2010,22.401
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2011,24.54
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2012,24.534
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2013,25.431
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2014,22.968
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2015,19.813
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2016,19.158
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2017,18.792
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2018,19.928
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2019,18.664
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2020,18.682
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2021,21.399
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2022,24.04
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2023,22.355
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2024,22.064
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),IND,India,2025,22.263
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1970,9.931
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1971,10.764
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1972,9.727
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1973,9.224
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1974,12.498
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1975,11.76
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1976,12.458
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1977,12.034
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1978,10.218
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1979,10.63
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1980,12.583
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1981,13.539
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1982,13.349
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1983,12.741
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1984,13.809
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1985,13.338
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1986,10.48
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1987,9.552
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1988,9.215
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1989,9.73
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1990,9.843
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1991,9.418
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1992,9.322
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1993,8.73
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1994,8.658
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1995,8.669
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1996,9.134
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1997,10.186
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1998,10.244
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,1999,9.695
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2000,10.31
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2001,9.931
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2002,10.694
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2003,11.331
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2004,12.661
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2005,13.689
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2006,15.499
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2007,17.119
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2008,17.055
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2009,12.308
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2010,14.783
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2011,14.665
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2012,14.274
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2013,15.604
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2014,17.108
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2015,17.092
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2016,15.722
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2017,17.216
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2018,17.911
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2019,17.038
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2020,15.129
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2021,17.462
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2022,20.648
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2023,21.059
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),JPN,Japan,2024,21.98
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1970,11.303
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1971,12.504
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1972,16.334
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1973,23.523
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1974,21.772
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1975,22.182
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1976,25.041
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1977,25.521
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1978,24.49
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1979,23.13
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1980,27.727
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1981,29.168
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1982,26.69
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1983,27.163
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1984,28.134
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1985,26.116
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1986,30.981
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1987,33.685
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1988,31.436
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1989,26.475
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1990,24.169
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1991,22.988
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1992,23.261
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1993,22.859
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1994,23.507
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1995,25.091
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1996,24.151
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1997,27.473
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1998,38.237
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",1999,31.512
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2000,32.864
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2001,30.863
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2002,28.869
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2003,30.445
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2004,35.61
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2005,34.127
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2006,34.446
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2007,36.041
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2008,45.847
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2009,43.511
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2010,45.272
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2011,51.281
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2012,52.024
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2013,49.234
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2014,45.788
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2015,40.968
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2016,38.113
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2017,38.849
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2018,39.452
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2019,37.041
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2020,34.615
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2021,39.339
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2022,45.295
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2023,41.321
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2024,44.358
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),KOR,"Korea, Rep.",2025,45.763
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1970,5.563
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1971,5.405
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1972,5.538
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1973,6.684
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1974,8.196
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1975,8.232
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1976,7.981
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1977,7.654
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1978,7.947
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1979,8.759
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1980,9.826
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1981,9.518
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1982,8.47
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1983,7.622
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1984,7.489
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1985,6.988
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1986,7.009
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1987,7.496
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1988,8.491
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1989,8.939
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1990,9.255
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1991,9.661
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1992,9.709
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1993,9.547
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1994,9.893
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1995,10.639
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1996,10.747
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1997,11.12
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1998,10.515
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,1999,10.309
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2000,10.693
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2001,9.703
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2002,9.131
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2003,9.036
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2004,9.629
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2005,9.982
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2006,10.641
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2007,11.464
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2008,12.426
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2009,10.932
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2010,12.341
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2011,13.563
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2012,13.644
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2013,13.553
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2014,13.508
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2015,12.411
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2016,11.888
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2017,12.177
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2018,12.287
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2019,11.789
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2020,10.123
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2021,10.827
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2022,11.654
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2023,11.051
+NE.EXP.GNFS.ZS,exports of goods and services (% of GDP),USA,United States,2024,10.975
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2004,31.51
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2005,31.656
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2006,31.995
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2007,31.901
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2008,31.617
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2009,31.061
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2010,31.075
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2011,31.562
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2012,31.014
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2013,30.128
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2014,29.83
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2015,28.389
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2016,27.524
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2017,27.6
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2018,27.343
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2019,26.259
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2020,25.581
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2021,26.622
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2022,25.981
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2023,25.014
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2024,24.842
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",CHN,China,2025,24.734
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1991,24.624
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1992,23.166
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1993,21.048
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1994,20.502
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1995,20.217
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1996,19.733
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1997,19.895
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1998,20.087
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,1999,19.744
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2000,20.284
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2001,20.086
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2002,19.476
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2003,19.553
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2004,19.79
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2005,19.769
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2006,20.339
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2007,20.53
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2008,19.759
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2009,17.339
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2010,19.428
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2011,20.123
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2012,20.047
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2013,19.76
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2014,20.11
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2015,20.138
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2016,20.413
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2017,20.093
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2018,19.805
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2019,19.309
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2020,18.527
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2021,18.573
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2022,18.322
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2023,18.94
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2024,18.007
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",DEU,Germany,2025,17.613
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1970,14.457
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1971,14.982
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1972,15.103
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1973,15.015
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1974,16.346
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1975,15.838
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1976,16.266
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1977,16.081
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1978,17.096
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1979,17.852
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1980,16.752
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1981,16.77
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1982,16.37
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1983,16.664
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1984,16.708
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1985,16.418
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1986,16.222
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1987,16.21
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1988,16.102
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1989,16.903
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1990,16.598
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1991,15.676
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1992,15.801
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1993,15.916
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1994,16.764
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1995,17.866
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1996,17.596
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1997,16.519
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1998,15.719
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,1999,15.181
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2000,15.927
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2001,15.307
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2002,15.559
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2003,15.587
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2004,15.827
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2005,15.973
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2006,17.304
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2007,16.865
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2008,17.099
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2009,17.144
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2010,17.03
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2011,16.139
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2012,15.817
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2013,15.253
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2014,15.066
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2015,15.584
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2016,15.162
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2017,15.018
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2018,14.882
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2019,13.456
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2020,14.12
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2021,14.377
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2022,13.333
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2023,13.313
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2024,13.139
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",IND,India,2025,13.471
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,1994,23.394
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,1995,23.535
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,1996,23.455
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,1997,23.296
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,1998,22.697
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,1999,22.036
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2000,22.176
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2001,21.134
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2002,20.583
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2003,20.729
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2004,20.968
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2005,21.075
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2006,21.15
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2007,21.747
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2008,21.291
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2009,19.056
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2010,20.875
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2011,19.682
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2012,19.732
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2013,19.181
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2014,19.408
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2015,20.074
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2016,20.028
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2017,20.144
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2018,20.33
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2019,20.054
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2020,19.784
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2021,19.676
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2022,18.824
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2023,19.488
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",JPN,Japan,2024,18.817
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1970,17.289
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1971,16.555
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1972,18.582
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1973,21.296
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1974,20.649
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1975,19.965
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1976,21.286
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1977,20.933
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1978,21.03
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1979,21.536
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1980,21.897
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1981,21.768
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1982,21.812
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1983,22.968
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1984,24.606
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1985,24.325
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1986,25.546
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1987,26.801
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1988,27.721
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1989,26.747
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1990,25.239
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1991,25.498
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1992,24.788
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1993,25.019
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1994,25.735
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1995,26.311
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1996,25.221
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1997,25.134
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1998,25.772
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",1999,25.791
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2000,26.591
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2001,25.138
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2002,24.777
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2003,24.432
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2004,26.414
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2005,26.092
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2006,25.722
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2007,25.924
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2008,26.079
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2009,26.304
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2010,28.099
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2011,29.001
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2012,28.741
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2013,28.865
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2014,28.276
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2015,27.822
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2016,27.513
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2017,28.032
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2018,27.767
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2019,26.37
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2020,25.7
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2021,26.248
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2022,26.498
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2023,25.455
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2024,26.618
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",KOR,"Korea, Rep.",2025,27.426
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,1997,16.087
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,1998,15.774
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,1999,15.459
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2000,15.115
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2001,13.919
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2002,13.453
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2003,13.317
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2004,13.174
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2005,12.983
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2006,12.991
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2007,12.77
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2008,12.217
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2009,11.699
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2010,11.906
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2011,11.947
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2012,11.858
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2013,11.772
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2014,11.617
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2015,11.606
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2016,11.158
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2017,11.181
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2018,11.28
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2019,10.976
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2020,10.473
+NV.IND.MANF.ZS,"manufacturing, value added (% of GDP)",USA,United States,2021,10.525
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1990,1666.814
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1991,1798.383
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1992,2030.471
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1993,2286.796
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1994,2556.907
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1995,2807.886
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1996,3055.728
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1997,3305.83
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1998,3533.698
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,1999,3774.428
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2000,4065.867
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2001,4372.436
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2002,4744.382
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2003,5191.781
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2004,5684.388
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2005,6298.299
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2006,7057.111
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2007,8013.784
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2008,8743.702
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2009,9518.681
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2010,10476.153
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2011,11404.918
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2012,12217.934
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2013,13080.879
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2014,13968.519
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2015,14857.109
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2016,15772.837
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2017,16758.046
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2018,17807.049
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2019,18820.587
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2020,19215.101
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2021,20843.298
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2022,21499.313
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2023,22687.252
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2024,23841.477
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",CHN,China,2025,25066.522
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1990,42355.286
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1991,44195.716
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1992,44744.14
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1993,44018.438
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1994,45005.159
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1995,45548.418
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1996,45888.127
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1997,46670.705
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1998,47641.527
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,1999,48624.648
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2000,49955.646
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2001,50687.65
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2002,50486.998
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2003,50191.722
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2004,50786.018
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2005,51264.819
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2006,53307.162
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2007,54920.659
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2008,55513.756
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2009,52568.797
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2010,54826.255
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2011,57950.959
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2012,58110.377
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2013,58182.077
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2014,59203.234
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2015,59668.989
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2016,60504.586
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2017,61965.434
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2018,62481.118
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2019,62949.893
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2020,60299.577
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2021,62630.775
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2022,63777.929
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2023,63140.195
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2024,62654.602
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",DEU,Germany,2025,62823.774
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1990,2139.827
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1991,2116.069
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1992,2185.04
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1993,2241.285
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1994,2342.156
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1995,2469.352
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1996,2603.246
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1997,2655.929
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1998,2766.11
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,1999,2954.069
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2000,3010.422
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2001,3097.162
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2002,3157.269
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2003,3346.888
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2004,3551.047
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2005,3770.397
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2006,4011.086
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2007,4253.821
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2008,4322.484
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2009,4595.38
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2010,4913.876
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2011,5098.675
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2012,5303.502
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2013,5567.494
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2014,5905.106
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2015,6301.673
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2016,6741.149
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2017,7116.037
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2018,7492.626
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2019,7702.176
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2020,7186.864
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2021,7818.657
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2022,8347.385
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2023,8870.55
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2024,9416.051
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",IND,India,2025,10039.071
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1990,36137.844
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1991,37226.334
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1992,37402.944
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1993,37088.802
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1994,37352.687
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1995,38137.935
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1996,39221.765
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1997,39661.731
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1998,38852.953
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,1999,38647.271
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2000,39731.795
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2001,39748.984
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2002,39690.368
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2003,40152.128
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2004,40986.723
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2005,41740.352
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2006,42358.934
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2007,43041.57
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2008,42518.842
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2009,39999.946
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2010,41647.046
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2011,41640.661
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2012,42394.943
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2013,43304.118
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2014,43754.438
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2015,44589.303
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2016,44926.62
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2017,45693.378
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2018,46133.023
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2019,46055.35
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2020,44212.55
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2021,45999.462
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2022,46819.361
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2023,47387.217
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2024,47479.845
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",JPN,Japan,2025,48283.372
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1990,14377.884
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1991,15784.467
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1992,16613.491
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1993,17595.904
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1994,19052.299
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1995,20697.897
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1996,22139.796
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1997,23311.042
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1998,22000.339
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",1999,24382.251
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2000,26404.159
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2001,27440.656
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2002,29395.277
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2003,30142.461
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2004,31579.528
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2005,32886.047
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2006,34429.622
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2007,36257.34
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2008,37064.152
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2009,37176.194
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2010,39574.05
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2011,40719.227
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2012,41537.673
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2013,42709.975
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2014,43806.925
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2015,44849.107
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2016,46088.243
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2017,47536.79
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2018,48834.447
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2019,49790.868
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2020,49374.093
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2021,51718.252
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2022,53228.604
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2023,54029.343
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2024,55070.939
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",KOR,"Korea, Rep.",2025,55697.085
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1990,44384.21
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1991,43747.631
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1992,44664.874
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1993,45292.738
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1994,46543.32
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1995,47227.008
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1996,48441.906
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1997,49990.674
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1998,51626.484
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,1999,53480.897
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2000,55045.675
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2001,55024.354
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2002,55443.22
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2003,56505.447
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2004,58139.082
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2005,59612.391
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2006,60684.34
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2007,61314.452
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2008,60806.224
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2009,58722.497
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2010,59797.074
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2011,60253.204
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2012,61142.364
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2013,61966.662
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2014,63026.878
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2015,64367.719
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2016,65025.986
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2017,66164.032
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2018,67728.442
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2019,69121.458
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2020,67406.831
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2021,71441.232
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2022,72828.743
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2023,74351.672
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2024,75698.177
+NY.GDP.PCAP.PP.KD,"GDP per person, PPP (constant 2021 international $)",USA,United States,2025,76931.311
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1991,21.432
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1992,21.7
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1993,22.4
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1994,22.7
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1995,23.0
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1996,23.5
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1997,23.7
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1998,23.5
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,1999,23.001
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2000,24.647
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2001,22.3
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2002,21.4
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2003,21.6
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2004,22.499
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2005,23.8
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2006,25.199
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2007,26.8
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2008,27.2
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2009,27.8
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2010,28.7
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2011,29.5
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2012,30.3
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2013,30.1
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2014,29.9
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2015,29.3
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2016,29.644
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2017,29.971
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2018,30.364
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2019,30.759
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2020,31.132
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2021,31.534
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2022,30.931
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2023,31.427
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2024,31.632
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",CHN,China,2025,31.792
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1991,38.433
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1992,38.024
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1993,37.353
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1994,36.5
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1995,36.004
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1996,35.272
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1997,34.674
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1998,34.39
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,1999,33.835
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2000,33.531
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2001,32.782
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2002,32.367
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2003,31.378
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2004,31.253
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2005,29.84
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2006,29.853
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2007,30.36
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2008,29.331
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2009,28.826
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2010,28.757
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2011,27.664
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2012,28.197
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2013,27.726
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2014,28.085
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2015,27.624
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2016,27.337
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2017,27.408
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2018,27.346
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2019,27.15
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2020,27.23
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2021,27.381
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2022,26.774
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2023,26.396
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2024,26.29
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",DEU,Germany,2025,25.974
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1991,14.585
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1992,14.663
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1993,14.76
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1994,14.851
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1995,15.0
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1996,15.271
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1997,15.473
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1998,15.795
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,1999,16.309
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2000,16.341
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2001,16.753
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2002,17.057
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2003,17.694
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2004,18.418
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2005,19.001
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2006,19.524
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2007,20.322
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2008,20.751
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2009,21.564
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2010,22.378
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2011,23.547
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2012,24.692
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2013,24.755
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2014,24.896
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2015,24.948
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2016,25.189
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2017,25.266
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2018,25.366
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2019,25.251
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2020,23.704
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2021,24.47
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2022,26.12
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2023,25.029
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2024,25.371
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",IND,India,2025,25.817
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1991,33.284
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1992,33.448
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1993,33.117
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1994,32.852
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1995,32.349
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1996,32.117
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1997,31.958
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1998,30.928
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,1999,30.571
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2000,30.431
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2001,29.652
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2002,28.79
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2003,28.721
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2004,27.823
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2005,27.392
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2006,27.495
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2007,27.29
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2008,26.772
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2009,26.094
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2010,25.519
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2011,25.43
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2012,25.311
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2013,25.189
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2014,25.126
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2015,24.904
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2016,24.595
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2017,24.582
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2018,24.448
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2019,24.226
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2020,23.932
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2021,23.697
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2022,23.622
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2023,23.709
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2024,23.345
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",JPN,Japan,2025,23.229
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1991,37.16
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1992,36.911
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1993,35.134
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1994,34.716
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1995,34.51
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1996,33.681
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1997,32.447
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1998,28.995
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",1999,28.537
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2000,29.083
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2001,28.403
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2002,28.266
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2003,28.54
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2004,27.936
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2005,27.422
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2006,26.918
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2007,26.548
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2008,26.081
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2009,25.241
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2010,25.754
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2011,25.607
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2012,25.365
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2013,25.571
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2014,25.76
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2015,25.426
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2016,25.221
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2017,25.308
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2018,25.202
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2019,24.578
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2020,24.646
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2021,24.604
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2022,24.457
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2023,23.991
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2024,23.659
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",KOR,"Korea, Rep.",2025,23.383
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1991,24.373
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1992,23.856
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1993,23.42
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1994,23.313
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1995,23.36
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1996,23.238
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1997,23.291
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1998,23.074
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,1999,22.648
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2000,22.67
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2001,22.47
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2002,22.346
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2003,22.287
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2004,22.249
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2005,22.132
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2006,22.231
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2007,22.02
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2008,21.35
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2009,19.887
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2010,19.49
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2011,19.561
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2012,19.579
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2013,19.803
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2014,19.836
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2015,19.679
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2016,19.6
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2017,19.556
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2018,19.703
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2019,19.753
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2020,19.418
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2021,19.184
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2022,19.277
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2023,19.336
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2024,19.044
+SL.IND.EMPL.ZS,"employment in industry (% of total employment, modeled ILO estimate)",USA,United States,2025,18.912

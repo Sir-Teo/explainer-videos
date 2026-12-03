@@ -1,0 +1,648 @@
+# source: https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity
+# source: https://ourworldindata.org/grapher/levelized-cost-of-energy
+# source: https://ourworldindata.org/grapher/installed-solar-pv-capacity
+# source: https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts
+# source: IRENA (2025, 2026); Nemet (2009); Energy Institute; via Our World in Data (CC BY 4.0)
+# retrieved: 2026-12-01
+series,column,entity,year,value
+solar-pv-prices-vs-cumulative-capacity,cost,World,1975,132.3757
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1975,0.54
+solar-pv-prices-vs-cumulative-capacity,cost,World,1976,99.59758
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1976,1.08
+solar-pv-prices-vs-cumulative-capacity,cost,World,1977,72.66112
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1977,2.16
+solar-pv-prices-vs-cumulative-capacity,cost,World,1978,51.408165
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1978,3.51
+solar-pv-prices-vs-cumulative-capacity,cost,World,1979,43.19512
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1979,5.235
+solar-pv-prices-vs-cumulative-capacity,cost,World,1980,36.604977
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1980,7.965
+solar-pv-prices-vs-cumulative-capacity,cost,World,1981,29.266363
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1981,12.88
+solar-pv-prices-vs-cumulative-capacity,cost,World,1982,26.295176
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1982,19.405
+solar-pv-prices-vs-cumulative-capacity,cost,World,1983,21.2281
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1983,29.255
+solar-pv-prices-vs-cumulative-capacity,cost,World,1984,19.725023
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1984,46.705
+solar-pv-prices-vs-cumulative-capacity,cost,World,1985,17.220385
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1985,66.455
+solar-pv-prices-vs-cumulative-capacity,cost,World,1986,14.24468
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1986,89.155
+solar-pv-prices-vs-cumulative-capacity,cost,World,1987,12.110387
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1987,113.655
+solar-pv-prices-vs-cumulative-capacity,cost,World,1988,11.311608
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1988,140.6
+solar-pv-prices-vs-cumulative-capacity,cost,World,1989,11.690053
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1989,173.35
+solar-pv-prices-vs-cumulative-capacity,cost,World,1990,12.091146
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1990,212.3
+solar-pv-prices-vs-cumulative-capacity,cost,World,1991,11.200797
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1991,257.15
+solar-pv-prices-vs-cumulative-capacity,cost,World,1992,10.435116
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1992,309.05
+solar-pv-prices-vs-cumulative-capacity,cost,World,1993,9.758667
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1993,365.9
+solar-pv-prices-vs-cumulative-capacity,cost,World,1994,9.231527
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1994,423.75
+solar-pv-prices-vs-cumulative-capacity,cost,World,1995,8.535535
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1995,489.25
+solar-pv-prices-vs-cumulative-capacity,cost,World,1996,7.9798346
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1996,565.0
+solar-pv-prices-vs-cumulative-capacity,cost,World,1997,7.952008
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1997,650.8
+solar-pv-prices-vs-cumulative-capacity,cost,World,1998,7.165558
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1998,771.0
+solar-pv-prices-vs-cumulative-capacity,cost,World,1999,6.6192613
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,1999,914.5
+solar-pv-prices-vs-cumulative-capacity,cost,World,2000,6.495887
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2000,1103.0
+solar-pv-prices-vs-cumulative-capacity,cost,World,2001,6.284449
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2001,1373.0
+solar-pv-prices-vs-cumulative-capacity,cost,World,2002,5.747254
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2002,1738.5
+solar-pv-prices-vs-cumulative-capacity,cost,World,2003,5.463806
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2003,2229.2056
+solar-pv-prices-vs-cumulative-capacity,cost,World,2004,4.695495
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2004,2916.281
+solar-pv-prices-vs-cumulative-capacity,cost,World,2005,4.7456656
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2005,4391.368
+solar-pv-prices-vs-cumulative-capacity,cost,World,2006,5.172746
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2006,5912.472
+solar-pv-prices-vs-cumulative-capacity,cost,World,2007,5.211057
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2007,8266.139
+solar-pv-prices-vs-cumulative-capacity,cost,World,2008,4.7491965
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2008,14445.004
+solar-pv-prices-vs-cumulative-capacity,cost,World,2009,3.1742926
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2009,22483.068
+solar-pv-prices-vs-cumulative-capacity,cost,World,2010,2.5118067
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2010,39849.207
+solar-pv-prices-vs-cumulative-capacity,cost,World,2011,2.060892
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2011,70427.84
+solar-pv-prices-vs-cumulative-capacity,cost,World,2012,1.1107162
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2012,99540.65
+solar-pv-prices-vs-cumulative-capacity,cost,World,2013,0.85660523
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2013,134727.5
+solar-pv-prices-vs-cumulative-capacity,cost,World,2014,0.79053074
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2014,172967.39
+solar-pv-prices-vs-cumulative-capacity,cost,World,2015,0.7357285
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2015,220150.81
+solar-pv-prices-vs-cumulative-capacity,cost,World,2016,0.6802508
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2016,291686.25
+solar-pv-prices-vs-cumulative-capacity,cost,World,2017,0.57135326
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2017,384915.12
+solar-pv-prices-vs-cumulative-capacity,cost,World,2018,0.5090506
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2018,479046.0
+solar-pv-prices-vs-cumulative-capacity,cost,World,2019,0.46694848
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2019,580466.75
+solar-pv-prices-vs-cumulative-capacity,cost,World,2020,0.32486692
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2020,710725.8
+solar-pv-prices-vs-cumulative-capacity,cost,World,2021,0.34456873
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2021,854812.44
+solar-pv-prices-vs-cumulative-capacity,cost,World,2022,0.36692584
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2022,1045691.4
+solar-pv-prices-vs-cumulative-capacity,cost,World,2023,0.2734925
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2023,1410555.9
+solar-pv-prices-vs-cumulative-capacity,cost,World,2024,0.1330806
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2024,1866897.9
+solar-pv-prices-vs-cumulative-capacity,cost,World,2025,0.12021687
+solar-pv-prices-vs-cumulative-capacity,cumulative_capacity,World,2025,2378041.5
+levelized-cost-of-energy,onshore_wind,World,1984,0.36901492
+levelized-cost-of-energy,onshore_wind,World,1985,0.34263808
+levelized-cost-of-energy,onshore_wind,World,1986,0.30412003
+levelized-cost-of-energy,onshore_wind,World,1987,0.29504934
+levelized-cost-of-energy,onshore_wind,World,1988,0.2432522
+levelized-cost-of-energy,onshore_wind,World,1989,0.22499196
+levelized-cost-of-energy,onshore_wind,World,1990,0.23924543
+levelized-cost-of-energy,onshore_wind,World,1991,0.22948527
+levelized-cost-of-energy,onshore_wind,World,1992,0.22991455
+levelized-cost-of-energy,onshore_wind,World,1993,0.24186543
+levelized-cost-of-energy,onshore_wind,World,1994,0.22781546
+levelized-cost-of-energy,onshore_wind,World,1995,0.23817404
+levelized-cost-of-energy,onshore_wind,World,1996,0.21270302
+levelized-cost-of-energy,onshore_wind,World,1997,0.18611467
+levelized-cost-of-energy,onshore_wind,World,1998,0.17446508
+levelized-cost-of-energy,onshore_wind,World,1999,0.17177014
+levelized-cost-of-energy,offshore_wind,World,2000,0.19037046
+levelized-cost-of-energy,onshore_wind,World,2000,0.1839318
+levelized-cost-of-energy,offshore_wind,World,2001,0.18005022
+levelized-cost-of-energy,onshore_wind,World,2001,0.16142775
+levelized-cost-of-energy,offshore_wind,World,2002,0.15255101
+levelized-cost-of-energy,onshore_wind,World,2002,0.1492411
+levelized-cost-of-energy,offshore_wind,World,2003,0.14070371
+levelized-cost-of-energy,onshore_wind,World,2003,0.13073291
+levelized-cost-of-energy,offshore_wind,World,2004,0.19961967
+levelized-cost-of-energy,onshore_wind,World,2004,0.13292666
+levelized-cost-of-energy,offshore_wind,World,2005,0.1678998
+levelized-cost-of-energy,onshore_wind,World,2005,0.12446395
+levelized-cost-of-energy,offshore_wind,World,2006,0.16542275
+levelized-cost-of-energy,onshore_wind,World,2006,0.12805125
+levelized-cost-of-energy,geothermal,World,2007,0.056721635
+levelized-cost-of-energy,offshore_wind,World,2007,0.23655395
+levelized-cost-of-energy,onshore_wind,World,2007,0.11661135
+levelized-cost-of-energy,geothermal,World,2008,0.063138634
+levelized-cost-of-energy,offshore_wind,World,2008,0.23925008
+levelized-cost-of-energy,onshore_wind,World,2008,0.122769095
+levelized-cost-of-energy,geothermal,World,2009,0.109420605
+levelized-cost-of-energy,offshore_wind,World,2009,0.22014965
+levelized-cost-of-energy,onshore_wind,World,2009,0.1203612
+levelized-cost-of-energy,bioenergy,World,2010,0.08847206
+levelized-cost-of-energy,geothermal,World,2010,0.057836853
+levelized-cost-of-energy,offshore_wind,World,2010,0.20842612
+levelized-cost-of-energy,solar_photovoltaic,World,2010,0.40771458
+levelized-cost-of-energy,concentrated_solar_power,World,2010,0.4115907
+levelized-cost-of-energy,hydropower,World,2010,0.04370566
+levelized-cost-of-energy,onshore_wind,World,2010,0.113624774
+levelized-cost-of-energy,bioenergy,World,2011,0.08535203
+levelized-cost-of-energy,offshore_wind,World,2011,0.22120158
+levelized-cost-of-energy,solar_photovoltaic,World,2011,0.34384683
+levelized-cost-of-energy,concentrated_solar_power,World,2011,0.3815177
+levelized-cost-of-energy,hydropower,World,2011,0.04131591
+levelized-cost-of-energy,onshore_wind,World,2011,0.107712924
+levelized-cost-of-energy,bioenergy,World,2012,0.07138037
+levelized-cost-of-energy,geothermal,World,2012,0.09966607
+levelized-cost-of-energy,offshore_wind,World,2012,0.18884064
+levelized-cost-of-energy,solar_photovoltaic,World,2012,0.25977334
+levelized-cost-of-energy,concentrated_solar_power,World,2012,0.3855947
+levelized-cost-of-energy,hydropower,World,2012,0.04141836
+levelized-cost-of-energy,onshore_wind,World,2012,0.098840915
+levelized-cost-of-energy,bioenergy,World,2013,0.09458504
+levelized-cost-of-energy,geothermal,World,2013,0.07336675
+levelized-cost-of-energy,offshore_wind,World,2013,0.15528043
+levelized-cost-of-energy,solar_photovoltaic,World,2013,0.20261951
+levelized-cost-of-energy,concentrated_solar_power,World,2013,0.28220764
+levelized-cost-of-energy,hydropower,World,2013,0.047016606
+levelized-cost-of-energy,onshore_wind,World,2013,0.09904958
+levelized-cost-of-energy,bioenergy,World,2014,0.09174505
+levelized-cost-of-energy,geothermal,World,2014,0.074082755
+levelized-cost-of-energy,offshore_wind,World,2014,0.19674823
+levelized-cost-of-energy,solar_photovoltaic,World,2014,0.18077093
+levelized-cost-of-energy,concentrated_solar_power,World,2014,0.24910912
+levelized-cost-of-energy,hydropower,World,2014,0.037323296
+levelized-cost-of-energy,onshore_wind,World,2014,0.08761301
+levelized-cost-of-energy,bioenergy,World,2015,0.083090186
+levelized-cost-of-energy,geothermal,World,2015,0.06837811
+levelized-cost-of-energy,offshore_wind,World,2015,0.15726145
+levelized-cost-of-energy,solar_photovoltaic,World,2015,0.13368668
+levelized-cost-of-energy,concentrated_solar_power,World,2015,0.24877329
+levelized-cost-of-energy,hydropower,World,2015,0.041365817
+levelized-cost-of-energy,onshore_wind,World,2015,0.07600691
+levelized-cost-of-energy,bioenergy,World,2016,0.07940568
+levelized-cost-of-energy,geothermal,World,2016,0.077278756
+levelized-cost-of-energy,offshore_wind,World,2016,0.12989524
+levelized-cost-of-energy,solar_photovoltaic,World,2016,0.1174326
+levelized-cost-of-energy,concentrated_solar_power,World,2016,0.2993714
+levelized-cost-of-energy,hydropower,World,2016,0.054425713
+levelized-cost-of-energy,onshore_wind,World,2016,0.069786325
+levelized-cost-of-energy,bioenergy,World,2017,0.07871184
+levelized-cost-of-energy,geothermal,World,2017,0.081349194
+levelized-cost-of-energy,offshore_wind,World,2017,0.11862993
+levelized-cost-of-energy,solar_photovoltaic,World,2017,0.093562625
+levelized-cost-of-energy,concentrated_solar_power,World,2017,0.2513753
+levelized-cost-of-energy,hydropower,World,2017,0.056140576
+levelized-cost-of-energy,onshore_wind,World,2017,0.064790785
+levelized-cost-of-energy,bioenergy,World,2018,0.061025836
+levelized-cost-of-energy,geothermal,World,2018,0.07879731
+levelized-cost-of-energy,offshore_wind,World,2018,0.115014374
+levelized-cost-of-energy,solar_photovoltaic,World,2018,0.079153046
+levelized-cost-of-energy,concentrated_solar_power,World,2018,0.15496989
+levelized-cost-of-energy,hydropower,World,2018,0.04631387
+levelized-cost-of-energy,onshore_wind,World,2018,0.0556333
+levelized-cost-of-energy,bioenergy,World,2019,0.07212618
+levelized-cost-of-energy,geothermal,World,2019,0.07833054
+levelized-cost-of-energy,offshore_wind,World,2019,0.094266236
+levelized-cost-of-energy,solar_photovoltaic,World,2019,0.06849861
+levelized-cost-of-energy,concentrated_solar_power,World,2019,0.21341105
+levelized-cost-of-energy,hydropower,World,2019,0.047993593
+levelized-cost-of-energy,onshore_wind,World,2019,0.049264044
+levelized-cost-of-energy,bioenergy,World,2020,0.080655456
+levelized-cost-of-energy,geothermal,World,2020,0.066739745
+levelized-cost-of-energy,offshore_wind,World,2020,0.09220973
+levelized-cost-of-energy,solar_photovoltaic,World,2020,0.060777713
+levelized-cost-of-energy,concentrated_solar_power,World,2020,0.12114394
+levelized-cost-of-energy,hydropower,World,2020,0.051494826
+levelized-cost-of-energy,onshore_wind,World,2020,0.04092597
+levelized-cost-of-energy,bioenergy,World,2021,0.07490364
+levelized-cost-of-energy,geothermal,World,2021,0.07743751
+levelized-cost-of-energy,offshore_wind,World,2021,0.081596576
+levelized-cost-of-energy,solar_photovoltaic,World,2021,0.054347396
+levelized-cost-of-energy,concentrated_solar_power,World,2021,0.12929337
+levelized-cost-of-energy,hydropower,World,2021,0.05653018
+levelized-cost-of-energy,onshore_wind,World,2021,0.036080316
+levelized-cost-of-energy,bioenergy,World,2022,0.06515455
+levelized-cost-of-energy,geothermal,World,2022,0.06208036
+levelized-cost-of-energy,offshore_wind,World,2022,0.080671065
+levelized-cost-of-energy,solar_photovoltaic,World,2022,0.050453365
+levelized-cost-of-energy,concentrated_solar_power,World,2022,0.12690917
+levelized-cost-of-energy,hydropower,World,2022,0.06784769
+levelized-cost-of-energy,onshore_wind,World,2022,0.03402001
+levelized-cost-of-energy,bioenergy,World,2023,0.074031115
+levelized-cost-of-energy,geothermal,World,2023,0.07635209
+levelized-cost-of-energy,offshore_wind,World,2023,0.07669105
+levelized-cost-of-energy,solar_photovoltaic,World,2023,0.042612284
+levelized-cost-of-energy,concentrated_solar_power,World,2023,0.122035764
+levelized-cost-of-energy,hydropower,World,2023,0.057933297
+levelized-cost-of-energy,onshore_wind,World,2023,0.033140354
+levelized-cost-of-energy,bioenergy,World,2024,0.08681341
+levelized-cost-of-energy,geothermal,World,2024,0.057776697
+levelized-cost-of-energy,offshore_wind,World,2024,0.0807271
+levelized-cost-of-energy,solar_photovoltaic,World,2024,0.043
+levelized-cost-of-energy,concentrated_solar_power,World,2024,0.105704315
+levelized-cost-of-energy,hydropower,World,2024,0.056509614
+levelized-cost-of-energy,onshore_wind,World,2024,0.03428341
+levelized-cost-of-energy,bioenergy,World,2025,0.08550513
+levelized-cost-of-energy,geothermal,World,2025,0.0886851
+levelized-cost-of-energy,offshore_wind,World,2025,0.07790795
+levelized-cost-of-energy,solar_photovoltaic,World,2025,0.043538958
+levelized-cost-of-energy,concentrated_solar_power,World,2025,0.11483293
+levelized-cost-of-energy,hydropower,World,2025,0.06169417
+levelized-cost-of-energy,onshore_wind,World,2025,0.032949988
+installed-solar-pv-capacity,solar__total_gw,Brazil,2000,0.001561
+installed-solar-pv-capacity,solar__total_gw,Brazil,2001,0.0015959999
+installed-solar-pv-capacity,solar__total_gw,Brazil,2002,0.0015959999
+installed-solar-pv-capacity,solar__total_gw,Brazil,2003,0.002276
+installed-solar-pv-capacity,solar__total_gw,Brazil,2004,0.002276
+installed-solar-pv-capacity,solar__total_gw,Brazil,2005,0.002276
+installed-solar-pv-capacity,solar__total_gw,Brazil,2006,0.002276
+installed-solar-pv-capacity,solar__total_gw,Brazil,2007,0.002276
+installed-solar-pv-capacity,solar__total_gw,Brazil,2008,0.002297
+installed-solar-pv-capacity,solar__total_gw,Brazil,2009,0.002527
+installed-solar-pv-capacity,solar__total_gw,Brazil,2010,0.002579
+installed-solar-pv-capacity,solar__total_gw,Brazil,2011,0.008144
+installed-solar-pv-capacity,solar__total_gw,Brazil,2012,0.009194
+installed-solar-pv-capacity,solar__total_gw,Brazil,2013,0.010125999
+installed-solar-pv-capacity,solar__total_gw,Brazil,2014,0.022728
+installed-solar-pv-capacity,solar__total_gw,Brazil,2015,0.049794
+installed-solar-pv-capacity,solar__total_gw,Brazil,2016,0.135046
+installed-solar-pv-capacity,solar__total_gw,Brazil,2017,1.206452
+installed-solar-pv-capacity,solar__total_gw,Brazil,2018,2.454394
+installed-solar-pv-capacity,solar__total_gw,Brazil,2019,4.666103
+installed-solar-pv-capacity,solar__total_gw,Brazil,2020,8.382364
+installed-solar-pv-capacity,solar__total_gw,Brazil,2021,14.306791
+installed-solar-pv-capacity,solar__total_gw,Brazil,2022,25.065971
+installed-solar-pv-capacity,solar__total_gw,Brazil,2023,37.56062
+installed-solar-pv-capacity,solar__total_gw,Brazil,2024,53.11147
+installed-solar-pv-capacity,solar__total_gw,Brazil,2025,64.68963
+installed-solar-pv-capacity,solar__total_gw,China,2000,0.033515
+installed-solar-pv-capacity,solar__total_gw,China,2001,0.03802
+installed-solar-pv-capacity,solar__total_gw,China,2002,0.05653
+installed-solar-pv-capacity,solar__total_gw,China,2003,0.066599995
+installed-solar-pv-capacity,solar__total_gw,China,2004,0.07660001
+installed-solar-pv-capacity,solar__total_gw,China,2005,0.14119999
+installed-solar-pv-capacity,solar__total_gw,China,2006,0.1602
+installed-solar-pv-capacity,solar__total_gw,China,2007,0.199
+installed-solar-pv-capacity,solar__total_gw,China,2008,0.253
+installed-solar-pv-capacity,solar__total_gw,China,2009,0.4148
+installed-solar-pv-capacity,solar__total_gw,China,2010,1.0218
+installed-solar-pv-capacity,solar__total_gw,China,2011,3.1078
+installed-solar-pv-capacity,solar__total_gw,China,2012,6.7187996
+installed-solar-pv-capacity,solar__total_gw,China,2013,17.7588
+installed-solar-pv-capacity,solar__total_gw,China,2014,28.3988
+installed-solar-pv-capacity,solar__total_gw,China,2015,43.5488
+installed-solar-pv-capacity,solar__total_gw,China,2016,77.818794
+installed-solar-pv-capacity,solar__total_gw,China,2017,130.83229
+installed-solar-pv-capacity,solar__total_gw,China,2018,175.26186
+installed-solar-pv-capacity,solar__total_gw,China,2019,204.9708
+installed-solar-pv-capacity,solar__total_gw,China,2020,253.8638
+installed-solar-pv-capacity,solar__total_gw,China,2021,306.9728
+installed-solar-pv-capacity,solar__total_gw,China,2022,393.0318
+installed-solar-pv-capacity,solar__total_gw,China,2023,609.92084
+installed-solar-pv-capacity,solar__total_gw,China,2024,887.0998
+installed-solar-pv-capacity,solar__total_gw,China,2025,1202.1787
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2000,0.185366
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2001,0.283427
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2002,0.366719
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2003,0.601834
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2004,1.310797
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2005,2.28678
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2006,3.245552
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2007,5.0084047
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2008,10.461053
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2009,17.030024
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2010,30.488514
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2011,53.101646
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2012,70.83592
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2013,79.42798
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2014,83.28233
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2015,87.215836
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2016,90.94252
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2017,95.07528
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2018,103.0227
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2019,118.977
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2020,137.12344
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2021,163.83261
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2022,196.2886
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2023,250.73611
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2024,310.3275
+installed-solar-pv-capacity,solar__total_gw,European Union (27),2025,367.52582
+installed-solar-pv-capacity,solar__total_gw,Germany,2000,0.114
+installed-solar-pv-capacity,solar__total_gw,Germany,2001,0.195
+installed-solar-pv-capacity,solar__total_gw,Germany,2002,0.26
+installed-solar-pv-capacity,solar__total_gw,Germany,2003,0.435
+installed-solar-pv-capacity,solar__total_gw,Germany,2004,1.105
+installed-solar-pv-capacity,solar__total_gw,Germany,2005,2.056
+installed-solar-pv-capacity,solar__total_gw,Germany,2006,2.899
+installed-solar-pv-capacity,solar__total_gw,Germany,2007,4.17
+installed-solar-pv-capacity,solar__total_gw,Germany,2008,6.12
+installed-solar-pv-capacity,solar__total_gw,Germany,2009,10.566
+installed-solar-pv-capacity,solar__total_gw,Germany,2010,18.006
+installed-solar-pv-capacity,solar__total_gw,Germany,2011,25.916
+installed-solar-pv-capacity,solar__total_gw,Germany,2012,34.077
+installed-solar-pv-capacity,solar__total_gw,Germany,2013,36.71
+installed-solar-pv-capacity,solar__total_gw,Germany,2014,37.9
+installed-solar-pv-capacity,solar__total_gw,Germany,2015,39.224
+installed-solar-pv-capacity,solar__total_gw,Germany,2016,40.679
+installed-solar-pv-capacity,solar__total_gw,Germany,2017,42.293
+installed-solar-pv-capacity,solar__total_gw,Germany,2018,45.158
+installed-solar-pv-capacity,solar__total_gw,Germany,2019,48.914
+installed-solar-pv-capacity,solar__total_gw,Germany,2020,53.671
+installed-solar-pv-capacity,solar__total_gw,Germany,2021,60.038
+installed-solar-pv-capacity,solar__total_gw,Germany,2022,61.188
+installed-solar-pv-capacity,solar__total_gw,Germany,2023,75.519
+installed-solar-pv-capacity,solar__total_gw,Germany,2024,91.204
+installed-solar-pv-capacity,solar__total_gw,Germany,2025,107.192
+installed-solar-pv-capacity,solar__total_gw,India,2001,0.005535
+installed-solar-pv-capacity,solar__total_gw,India,2002,0.006705
+installed-solar-pv-capacity,solar__total_gw,India,2003,0.007885001
+installed-solar-pv-capacity,solar__total_gw,India,2004,0.00781
+installed-solar-pv-capacity,solar__total_gw,India,2005,0.013439001
+installed-solar-pv-capacity,solar__total_gw,India,2006,0.011475
+installed-solar-pv-capacity,solar__total_gw,India,2007,0.028831001
+installed-solar-pv-capacity,solar__total_gw,India,2008,0.031453997
+installed-solar-pv-capacity,solar__total_gw,India,2009,0.043094
+installed-solar-pv-capacity,solar__total_gw,India,2010,0.068832
+installed-solar-pv-capacity,solar__total_gw,India,2011,0.56928504
+installed-solar-pv-capacity,solar__total_gw,India,2012,0.98557097
+installed-solar-pv-capacity,solar__total_gw,India,2013,1.60282
+installed-solar-pv-capacity,solar__total_gw,India,2014,3.7760148
+installed-solar-pv-capacity,solar__total_gw,India,2015,5.69699
+installed-solar-pv-capacity,solar__total_gw,India,2016,9.982136
+installed-solar-pv-capacity,solar__total_gw,India,2017,18.256847
+installed-solar-pv-capacity,solar__total_gw,India,2018,27.48472
+installed-solar-pv-capacity,solar__total_gw,India,2019,35.250195
+installed-solar-pv-capacity,solar__total_gw,India,2020,39.705452
+installed-solar-pv-capacity,solar__total_gw,India,2021,49.978718
+installed-solar-pv-capacity,solar__total_gw,India,2022,63.478516
+installed-solar-pv-capacity,solar__total_gw,India,2023,73.051605
+installed-solar-pv-capacity,solar__total_gw,India,2024,97.57622
+installed-solar-pv-capacity,solar__total_gw,India,2025,135.5015
+installed-solar-pv-capacity,solar__total_gw,Japan,2000,0.33
+installed-solar-pv-capacity,solar__total_gw,Japan,2001,0.453
+installed-solar-pv-capacity,solar__total_gw,Japan,2002,0.637
+installed-solar-pv-capacity,solar__total_gw,Japan,2003,0.86
+installed-solar-pv-capacity,solar__total_gw,Japan,2004,1.132
+installed-solar-pv-capacity,solar__total_gw,Japan,2005,1.422
+installed-solar-pv-capacity,solar__total_gw,Japan,2006,1.708
+installed-solar-pv-capacity,solar__total_gw,Japan,2007,1.919
+installed-solar-pv-capacity,solar__total_gw,Japan,2008,2.144
+installed-solar-pv-capacity,solar__total_gw,Japan,2009,2.627
+installed-solar-pv-capacity,solar__total_gw,Japan,2010,3.618
+installed-solar-pv-capacity,solar__total_gw,Japan,2011,4.914
+installed-solar-pv-capacity,solar__total_gw,Japan,2012,6.632
+installed-solar-pv-capacity,solar__total_gw,Japan,2013,13.599
+installed-solar-pv-capacity,solar__total_gw,Japan,2014,23.339
+installed-solar-pv-capacity,solar__total_gw,Japan,2015,34.15
+installed-solar-pv-capacity,solar__total_gw,Japan,2016,42.04
+installed-solar-pv-capacity,solar__total_gw,Japan,2017,49.49963
+installed-solar-pv-capacity,solar__total_gw,Japan,2018,56.16163
+installed-solar-pv-capacity,solar__total_gw,Japan,2019,63.192
+installed-solar-pv-capacity,solar__total_gw,Japan,2020,71.868
+installed-solar-pv-capacity,solar__total_gw,Japan,2021,78.413
+installed-solar-pv-capacity,solar__total_gw,Japan,2022,83.057
+installed-solar-pv-capacity,solar__total_gw,Japan,2023,87.068
+installed-solar-pv-capacity,solar__total_gw,Japan,2024,89.601
+installed-solar-pv-capacity,solar__total_gw,Japan,2025,92.211
+installed-solar-pv-capacity,solar__total_gw,United States,2000,0.595
+installed-solar-pv-capacity,solar__total_gw,United States,2001,0.459
+installed-solar-pv-capacity,solar__total_gw,United States,2002,0.457
+installed-solar-pv-capacity,solar__total_gw,United States,2003,0.681
+installed-solar-pv-capacity,solar__total_gw,United States,2004,0.751
+installed-solar-pv-capacity,solar__total_gw,United States,2005,0.881
+installed-solar-pv-capacity,solar__total_gw,United States,2006,1.099
+installed-solar-pv-capacity,solar__total_gw,United States,2007,1.439
+installed-solar-pv-capacity,solar__total_gw,United States,2008,1.618
+installed-solar-pv-capacity,solar__total_gw,United States,2009,2.086
+installed-solar-pv-capacity,solar__total_gw,United States,2010,3.382
+installed-solar-pv-capacity,solar__total_gw,United States,2011,5.644
+installed-solar-pv-capacity,solar__total_gw,United States,2012,8.613
+installed-solar-pv-capacity,solar__total_gw,United States,2013,13.045
+installed-solar-pv-capacity,solar__total_gw,United States,2014,17.651
+installed-solar-pv-capacity,solar__total_gw,United States,2015,23.442
+installed-solar-pv-capacity,solar__total_gw,United States,2016,34.716
+installed-solar-pv-capacity,solar__total_gw,United States,2017,43.114655
+installed-solar-pv-capacity,solar__total_gw,United States,2018,51.57013
+installed-solar-pv-capacity,solar__total_gw,United States,2019,60.826504
+installed-solar-pv-capacity,solar__total_gw,United States,2020,75.79348
+installed-solar-pv-capacity,solar__total_gw,United States,2021,94.78566
+installed-solar-pv-capacity,solar__total_gw,United States,2022,112.84192
+installed-solar-pv-capacity,solar__total_gw,United States,2023,139.92659
+installed-solar-pv-capacity,solar__total_gw,United States,2024,176.84329
+installed-solar-pv-capacity,solar__total_gw,United States,2025,210.8591
+installed-solar-pv-capacity,solar__total_gw,World,2000,1.2213535
+installed-solar-pv-capacity,solar__total_gw,World,2001,1.3319664
+installed-solar-pv-capacity,solar__total_gw,World,2002,1.6317205
+installed-solar-pv-capacity,solar__total_gw,World,2003,2.3429854
+installed-solar-pv-capacity,solar__total_gw,World,2004,3.427396
+installed-solar-pv-capacity,solar__total_gw,World,2005,4.9233394
+installed-solar-pv-capacity,solar__total_gw,World,2006,6.4868364
+installed-solar-pv-capacity,solar__total_gw,World,2007,8.956226
+installed-solar-pv-capacity,solar__total_gw,World,2008,15.22942
+installed-solar-pv-capacity,solar__total_gw,World,2009,23.544443
+installed-solar-pv-capacity,solar__total_gw,World,2010,41.488235
+installed-solar-pv-capacity,solar__total_gw,World,2011,72.6579
+installed-solar-pv-capacity,solar__total_gw,World,2012,102.81575
+installed-solar-pv-capacity,solar__total_gw,World,2013,139.68687
+installed-solar-pv-capacity,solar__total_gw,World,2014,178.84773
+installed-solar-pv-capacity,solar__total_gw,World,2015,226.5979
+installed-solar-pv-capacity,solar__total_gw,World,2016,298.50723
+installed-solar-pv-capacity,solar__total_gw,World,2017,392.3427
+installed-solar-pv-capacity,solar__total_gw,World,2018,487.84647
+installed-solar-pv-capacity,solar__total_gw,World,2019,590.1197
+installed-solar-pv-capacity,solar__total_gw,World,2020,721.2222
+installed-solar-pv-capacity,solar__total_gw,World,2021,865.921
+installed-solar-pv-capacity,solar__total_gw,World,2022,1057.8683
+installed-solar-pv-capacity,solar__total_gw,World,2023,1423.988
+installed-solar-pv-capacity,solar__total_gw,World,2024,1883.1776
+installed-solar-pv-capacity,solar__total_gw,World,2025,2396.7092
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2000,0.341
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2001,0.383
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2002,0.449
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2003,0.547
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2004,0.763
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2005,1.06
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2006,2.07
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2007,4.2
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2008,8.387728
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2009,17.59941
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2010,29.633478
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2011,46.354603
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2012,61.596874
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2013,76.73053
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2014,96.81913
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2015,131.04773
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2016,148.51689
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2017,164.37448
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2018,184.66489
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2019,209.58191
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2020,281.99265
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2021,328.97345
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2022,365.96417
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2023,441.89493
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2024,521.26575
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,China,2025,640.6265
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2000,12.297515
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2001,16.844954
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2002,22.604631
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2003,27.251316
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2004,33.151737
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2005,38.76048
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2006,45.58609
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2007,53.4158
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2008,60.111286
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2009,70.85252
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2010,78.928406
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2011,87.40403
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2012,97.14504
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2013,105.631386
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2014,115.61916
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2015,127.17375
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2016,137.9747
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2017,148.91228
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2018,157.21248
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2019,167.1573
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2020,176.99182
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2021,187.8254
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2022,203.70865
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2023,218.85564
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2024,231.1482
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,European Union (27),2025,243.4908
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2000,6.095
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2001,8.754
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2002,12.001
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2003,14.381
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2004,16.419
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2005,18.248
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2006,20.474
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2007,22.116
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2008,22.794
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2009,25.732
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2010,26.903
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2011,28.712
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2012,30.979
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2013,33.477
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2014,38.614
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2015,44.58
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2016,49.435
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2017,55.58
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2018,58.721
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2019,60.742
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2020,62.201
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2021,63.711
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2022,66.202
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2023,69.438
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2024,72.745
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,Germany,2025,77.873
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2000,0.941
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2001,1.563
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2002,1.606
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2003,2.461
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2004,3.813
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2005,4.4339
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2006,6.315
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2007,7.84452
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2008,10.2425
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2009,10.925
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2010,13.184
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2011,16.179
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2012,17.2997
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2013,18.4204
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2014,22.465302
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2015,25.08819
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2016,28.70044
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2017,32.84846
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2018,35.2881
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2019,37.50518
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2020,38.5586
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2021,40.067265
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2022,41.929783
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2023,44.736237
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2024,48.16316
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,India,2025,54.511
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2000,0.435
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2001,0.494
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2002,0.535
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2003,0.742
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2004,0.933
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2005,1.565
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2006,1.955
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2007,2.477
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2008,3.446
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2009,4.419
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2010,5.421
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2011,6.596
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2012,9.03
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2013,11.282
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2014,13.074
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2015,14.305
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2016,16.126
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2017,19.585
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2018,21.605648
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2019,23.886917
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2020,24.457926
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2021,25.74823
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2022,28.687832
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2023,30.156126
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2024,32.081905
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United Kingdom,2025,33.08753
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2000,2.377
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2001,3.864
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2002,4.417
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2003,5.995
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2004,6.456
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2005,8.706
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2006,11.329
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2007,16.515
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2008,24.651
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2009,34.296
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2010,39.135
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2011,45.676
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2012,59.075
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2013,59.973
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2014,64.23202
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2015,72.57302
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2016,81.286
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2017,87.5975
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2018,94.51669
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2019,103.6702
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2020,118.47769
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2021,132.85239
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2022,141.5012
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2023,147.5203
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2024,152.19888
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,United States,2025,158.3725
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2000,16.96093
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2001,23.954521
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2002,30.7232
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2003,38.65972
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2004,47.65947
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2005,58.4623
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2006,73.14276
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2007,91.51582
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2008,115.4748
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2009,150.1039
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2010,180.83994
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2011,220.1776
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2012,266.93732
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2013,299.75797
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2014,349.49323
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2015,416.38437
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2016,467.3158
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2017,514.97186
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2018,563.5159
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2019,623.076
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2020,733.2712
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2021,824.1905
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2022,903.0115
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2023,1018.3177
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2024,1132.5869
+cumulative-installed-wind-energy-capacity-gigawatts,wind__total_gw,World,2025,1291.015

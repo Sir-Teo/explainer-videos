@@ -1,0 +1,157 @@
+# source: https://pcaobus.org/assets/PCAOBFiles/FirmFilings.zip (PCAOB Form AP data)
+# source: https://data.sec.gov/api/xbrl/frames/us-gaap/{Revenues,RevenueFromContractWithCustomerExcludingAssessedTax}/USD/CY2024.json
+# retrieved: 2026-12-01
+fiscal_year,measure,network,value
+2017,issuers,BDO,309
+2017,issuers,Baker Tilly,47
+2017,issuers,Crowe,98
+2017,issuers,Deloitte,903
+2017,issuers,EY,1195
+2017,issuers,Forvis Mazars,8
+2017,issuers,Grant Thornton,260
+2017,issuers,KPMG,885
+2017,issuers,Marcum,155
+2017,issuers,Moss Adams,83
+2017,issuers,PwC,972
+2017,issuers,RSM,138
+2017,issuers,other,2505
+2018,issuers,BDO,292
+2018,issuers,Baker Tilly,50
+2018,issuers,Crowe,95
+2018,issuers,Deloitte,920
+2018,issuers,EY,1139
+2018,issuers,Forvis Mazars,10
+2018,issuers,Grant Thornton,246
+2018,issuers,KPMG,868
+2018,issuers,Marcum,198
+2018,issuers,Moss Adams,88
+2018,issuers,PwC,942
+2018,issuers,RSM,142
+2018,issuers,other,2375
+2019,issuers,BDO,280
+2019,issuers,Baker Tilly,48
+2019,issuers,Crowe,94
+2019,issuers,Deloitte,939
+2019,issuers,EY,1159
+2019,issuers,Forvis Mazars,12
+2019,issuers,Grant Thornton,249
+2019,issuers,KPMG,857
+2019,issuers,Marcum,236
+2019,issuers,Moss Adams,82
+2019,issuers,PwC,930
+2019,issuers,RSM,143
+2019,issuers,other,2245
+2020,issuers,BDO,254
+2020,issuers,Baker Tilly,68
+2020,issuers,Crowe,101
+2020,issuers,Deloitte,992
+2020,issuers,EY,1193
+2020,issuers,Forvis Mazars,17
+2020,issuers,Grant Thornton,266
+2020,issuers,KPMG,866
+2020,issuers,Marcum,422
+2020,issuers,Moss Adams,86
+2020,issuers,PwC,968
+2020,issuers,RSM,128
+2020,issuers,other,2582
+2021,issuers,BDO,305
+2021,issuers,Baker Tilly,78
+2021,issuers,Crowe,91
+2021,issuers,Deloitte,1031
+2021,issuers,EY,1209
+2021,issuers,Forvis Mazars,21
+2021,issuers,Grant Thornton,315
+2021,issuers,KPMG,862
+2021,issuers,Marcum,682
+2021,issuers,Moss Adams,83
+2021,issuers,PwC,977
+2021,issuers,RSM,135
+2021,issuers,other,2852
+2022,issuers,BDO,258
+2022,issuers,Baker Tilly,77
+2022,issuers,Crowe,90
+2022,issuers,Deloitte,1016
+2022,issuers,EY,1156
+2022,issuers,Forvis Mazars,93
+2022,issuers,Grant Thornton,304
+2022,issuers,KPMG,834
+2022,issuers,Marcum,503
+2022,issuers,Moss Adams,77
+2022,issuers,PwC,947
+2022,issuers,RSM,130
+2022,issuers,other,2524
+2023,issuers,BDO,206
+2023,issuers,Baker Tilly,57
+2023,issuers,Crowe,83
+2023,issuers,Deloitte,1021
+2023,issuers,EY,1088
+2023,issuers,Forvis Mazars,97
+2023,issuers,Grant Thornton,301
+2023,issuers,KPMG,791
+2023,issuers,Marcum,382
+2023,issuers,Moss Adams,79
+2023,issuers,PwC,944
+2023,issuers,RSM,121
+2023,issuers,other,2413
+2024,issuers,BDO,194
+2024,issuers,Baker Tilly,49
+2024,issuers,Crowe,101
+2024,issuers,Deloitte,1065
+2024,issuers,EY,979
+2024,issuers,Forvis Mazars,87
+2024,issuers,Grant Thornton,282
+2024,issuers,KPMG,795
+2024,issuers,Marcum,273
+2024,issuers,Moss Adams,65
+2024,issuers,PwC,930
+2024,issuers,RSM,105
+2024,issuers,other,2593
+2025,issuers,BDO,191
+2025,issuers,Baker Tilly,96
+2025,issuers,Crowe,99
+2025,issuers,Deloitte,1073
+2025,issuers,EY,907
+2025,issuers,Forvis Mazars,72
+2025,issuers,Grant Thornton,276
+2025,issuers,KPMG,814
+2025,issuers,Marcum,59
+2025,issuers,Moss Adams,5
+2025,issuers,PwC,912
+2025,issuers,RSM,90
+2025,issuers,other,2825
+2026,issuers,BDO,30
+2026,issuers,Baker Tilly,17
+2026,issuers,Crowe,3
+2026,issuers,Deloitte,151
+2026,issuers,EY,122
+2026,issuers,Forvis Mazars,6
+2026,issuers,Grant Thornton,47
+2026,issuers,KPMG,104
+2026,issuers,Marcum,22
+2026,issuers,PwC,105
+2026,issuers,RSM,11
+2026,issuers,other,682
+2024,revenue_usd_bn,BDO,93.9
+2024,revenue_usd_bn,Baker Tilly,4.8
+2024,revenue_usd_bn,Crowe,11.4
+2024,revenue_usd_bn,Deloitte,5422.4
+2024,revenue_usd_bn,EY,7789.5
+2024,revenue_usd_bn,Forvis Mazars,5.7
+2024,revenue_usd_bn,Grant Thornton,322.0
+2024,revenue_usd_bn,KPMG,3241.9
+2024,revenue_usd_bn,Marcum,10.4
+2024,revenue_usd_bn,Moss Adams,13.2
+2024,revenue_usd_bn,PwC,6096.1
+2024,revenue_usd_bn,RSM,47.0
+2024,revenue_usd_bn,other,190.3
+2024,issuers_revenue_1bn,BDO,24
+2024,issuers_revenue_1bn,Baker Tilly,1
+2024,issuers_revenue_1bn,Crowe,2
+2024,issuers_revenue_1bn,Deloitte,378
+2024,issuers_revenue_1bn,EY,413
+2024,issuers_revenue_1bn,Grant Thornton,52
+2024,issuers_revenue_1bn,KPMG,288
+2024,issuers_revenue_1bn,Moss Adams,2
+2024,issuers_revenue_1bn,PwC,400
+2024,issuers_revenue_1bn,RSM,14
+2024,issuers_revenue_1bn,other,23

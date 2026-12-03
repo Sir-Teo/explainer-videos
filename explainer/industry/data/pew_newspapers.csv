@@ -1,0 +1,337 @@
+# source: https://www.pewresearch.org/journalism/fact-sheet/newspapers/
+# source: Pew Research Center, Newspapers Fact Sheet (circulation: Editor & Publisher and the Alliance for Audited Media; revenue: the Newspaper Association of America and Pew's analysis of financial statements); used with attribution
+# retrieved: 2026-12-02
+year,measure,value,estimated
+1940,Sunday,32371000.0,0
+1940,Weekday,41132000.0,0
+1945,Sunday,39860000.0,0
+1945,Weekday,48384000.0,0
+1946,Sunday,43665000.0,0
+1946,Weekday,50928000.0,0
+1947,Sunday,45151000.0,0
+1947,Weekday,51673000.0,0
+1948,Sunday,46308000.0,0
+1948,Weekday,52285000.0,0
+1949,Sunday,46399000.0,0
+1949,Weekday,52846000.0,0
+1950,Sunday,46582000.0,0
+1950,Weekday,53829000.0,0
+1951,Sunday,46279000.0,0
+1951,Weekday,54018000.0,0
+1952,Sunday,46210000.0,0
+1952,Weekday,53951000.0,0
+1953,Sunday,45949000.0,0
+1953,Weekday,54472000.0,0
+1954,Sunday,46176000.0,0
+1954,Weekday,55072000.0,0
+1955,Sunday,46448000.0,0
+1955,Weekday,56147000.0,0
+1956,Advertising ($),3223000000.0,0
+1956,Circulation ($),1344492000.0,0
+1956,Sunday,47162000.0,0
+1956,Weekday,57102000.0,0
+1957,Advertising ($),3268000000.0,0
+1957,Circulation ($),1373464000.0,0
+1957,Sunday,47044000.0,0
+1957,Weekday,57805000.0,0
+1958,Advertising ($),3176000000.0,0
+1958,Circulation ($),1459013000.0,0
+1958,Sunday,46955000.0,0
+1958,Weekday,57418000.0,0
+1959,Advertising ($),3526000000.0,0
+1959,Circulation ($),1549576000.0,0
+1959,Sunday,47848000.0,0
+1959,Weekday,58300000.0,0
+1960,Advertising ($),3681000000.0,0
+1960,Circulation ($),1604228000.0,0
+1960,Sunday,47699000.0,0
+1960,Weekday,58882000.0,0
+1961,Advertising ($),3601000000.0,0
+1961,Circulation ($),1684319000.0,0
+1961,Sunday,48216000.0,0
+1961,Weekday,59261000.0,0
+1962,Advertising ($),3659000000.0,0
+1962,Circulation ($),1819840000.0,0
+1962,Sunday,48888000.0,0
+1962,Weekday,59849000.0,0
+1963,Advertising ($),3780000000.0,0
+1963,Circulation ($),1901820000.0,0
+1963,Sunday,46830000.0,0
+1963,Weekday,58905000.0,0
+1964,Advertising ($),4120000000.0,0
+1964,Circulation ($),1983809000.0,0
+1964,Sunday,48383000.0,0
+1964,Weekday,60412000.0,0
+1965,Advertising ($),4426000000.0,0
+1965,Circulation ($),2023090000.0,0
+1965,Sunday,48600000.0,0
+1965,Weekday,60358000.0,0
+1966,Advertising ($),4865000000.0,0
+1966,Circulation ($),2109050000.0,0
+1966,Sunday,49282000.0,0
+1966,Weekday,61397000.0,0
+1967,Advertising ($),4910000000.0,0
+1967,Circulation ($),2180242000.0,0
+1967,Sunday,49224000.0,0
+1967,Weekday,61561000.0,0
+1968,Advertising ($),5232000000.0,0
+1968,Circulation ($),2288215000.0,0
+1968,Sunday,49693000.0,0
+1968,Weekday,62535000.0,0
+1969,Advertising ($),5714000000.0,0
+1969,Circulation ($),2425446000.0,0
+1969,Sunday,49675000.0,0
+1969,Weekday,62060000.0,0
+1970,Advertising ($),5704000000.0,0
+1970,Circulation ($),2634402000.0,0
+1970,Sunday,49217000.0,0
+1970,Weekday,62108000.0,0
+1971,Advertising ($),6167000000.0,0
+1971,Circulation ($),2833320000.0,0
+1971,Sunday,49665000.0,0
+1971,Weekday,62231000.0,0
+1972,Advertising ($),6939000000.0,0
+1972,Circulation ($),2929233000.0,0
+1972,Sunday,50001000.0,0
+1972,Weekday,62510000.0,0
+1973,Advertising ($),7481000000.0,0
+1973,Circulation ($),3037820000.0,0
+1973,Sunday,51717000.0,0
+1973,Weekday,63147000.0,0
+1974,Advertising ($),7842000000.0,0
+1974,Circulation ($),3581733000.0,0
+1974,Sunday,51679000.0,0
+1974,Weekday,61877000.0,0
+1975,Advertising ($),8234000000.0,0
+1975,Circulation ($),3921515000.0,0
+1975,Sunday,51096000.0,0
+1975,Weekday,60655000.0,0
+1976,Advertising ($),9618000000.0,0
+1976,Circulation ($),4087303000.0,0
+1976,Sunday,51565000.0,0
+1976,Weekday,60977000.0,0
+1977,Advertising ($),10751000000.0,0
+1977,Circulation ($),4310236000.0,0
+1977,Sunday,52429000.0,0
+1977,Weekday,61495000.0,0
+1978,Advertising ($),12213000000.0,0
+1978,Circulation ($),4534779000.0,0
+1978,Sunday,53990000.0,0
+1978,Weekday,61990000.0,0
+1979,Advertising ($),13863000000.0,0
+1979,Circulation ($),4950542000.0,0
+1979,Sunday,54380000.0,0
+1979,Weekday,62223000.0,0
+1980,Advertising ($),14794000000.0,0
+1980,Circulation ($),5469589000.0,0
+1980,Sunday,54676000.0,0
+1980,Weekday,62202000.0,0
+1981,Advertising ($),16527000000.0,0
+1981,Circulation ($),6206141000.0,0
+1981,Sunday,55180000.0,0
+1981,Weekday,61431000.0,0
+1982,Advertising ($),17694000000.0,0
+1982,Circulation ($),6656661000.0,0
+1982,Sunday,56261000.0,0
+1982,Weekday,62487000.0,0
+1983,Advertising ($),20581000000.0,0
+1983,Circulation ($),7044098000.0,0
+1983,Sunday,56747000.0,0
+1983,Weekday,62645000.0,0
+1984,Advertising ($),23522000000.0,0
+1984,Circulation ($),7368158000.0,0
+1984,Sunday,57574000.0,0
+1984,Weekday,63340000.0,0
+1985,Advertising ($),25170000000.0,0
+1985,Circulation ($),7659297000.0,0
+1985,Sunday,58826000.0,0
+1985,Weekday,62766000.0,0
+1986,Advertising ($),26990000000.0,0
+1986,Circulation ($),8052148000.0,0
+1986,Sunday,58925000.0,0
+1986,Weekday,62502000.0,0
+1987,Advertising ($),29412000000.0,0
+1987,Circulation ($),8399032000.0,0
+1987,Sunday,60112000.0,0
+1987,Weekday,62826000.0,0
+1988,Advertising ($),31197000000.0,0
+1988,Circulation ($),8046287000.0,0
+1988,Sunday,61474000.0,0
+1988,Weekday,62695000.0,0
+1989,Advertising ($),32368000000.0,0
+1989,Circulation ($),8370324000.0,0
+1989,Sunday,62008000.0,0
+1989,Weekday,62649000.0,0
+1990,Advertising ($),32280000000.0,0
+1990,Sunday,62635000.0,0
+1990,Weekday,62328000.0,0
+1991,Advertising ($),30349000000.0,0
+1991,Circulation ($),8697679000.0,0
+1991,Sunday,62068000.0,0
+1991,Weekday,60687000.0,0
+1992,Advertising ($),30639000000.0,0
+1992,Circulation ($),9163534000.0,0
+1992,Sunday,62160000.0,0
+1992,Weekday,60164000.0,0
+1993,Advertising ($),31869000000.0,0
+1993,Circulation ($),9193802000.0,0
+1993,Sunday,62566000.0,0
+1993,Weekday,59812000.0,0
+1994,Advertising ($),34109000000.0,0
+1994,Circulation ($),9443217000.0,0
+1994,Sunday,62295000.0,0
+1994,Weekday,59305000.0,0
+1995,Advertising ($),36092000000.0,0
+1995,Circulation ($),9720186000.0,0
+1995,Sunday,61229000.0,0
+1995,Weekday,58193000.0,0
+1996,Advertising ($),38075000000.0,0
+1996,Circulation ($),9969240000.0,0
+1996,Sunday,60798000.0,0
+1996,Weekday,56983000.0,0
+1997,Advertising ($),41330000000.0,0
+1997,Circulation ($),10065642000.0,0
+1997,Sunday,60486000.0,0
+1997,Weekday,56728000.0,0
+1998,Advertising ($),43925000000.0,0
+1998,Circulation ($),10266955000.0,0
+1998,Sunday,60066000.0,0
+1998,Weekday,56182000.0,0
+1999,Advertising ($),46289000000.0,0
+1999,Circulation ($),10472294000.0,0
+1999,Sunday,59894000.0,0
+1999,Weekday,55979000.0,0
+2000,Advertising ($),48670000000.0,0
+2000,Circulation ($),10540643000.0,0
+2000,Sunday,59421000.0,0
+2000,Weekday,55773000.0,0
+2001,Advertising ($),44305000000.0,0
+2001,Circulation ($),10783078000.0,0
+2001,Sunday,59090000.0,0
+2001,Weekday,55578000.0,0
+2002,Advertising ($),44102000000.0,0
+2002,Circulation ($),11025896000.0,0
+2002,Sunday,58780000.0,0
+2002,Weekday,55186000.0,0
+2003,Advertising ($),46156000000.0,0
+2003,Circulation ($),11224362000.0,0
+2003,Sunday,58495000.0,0
+2003,Weekday,55185000.0,0
+2004,Advertising ($),48244000000.0,0
+2004,Circulation ($),10988651000.0,0
+2004,Sunday,57754000.0,0
+2004,Weekday,54626000.0,0
+2005,Advertising ($),49435000000.0,0
+2005,Circulation ($),10746901000.0,0
+2005,Sunday,55270000.0,0
+2005,Weekday,53345000.0,0
+2006,Advertising ($),49275402572.0,0
+2006,Circulation ($),10548344000.0,0
+2006,Sunday,53179000.0,0
+2006,Weekday,52329000.0,0
+2007,Advertising ($),45375000000.0,0
+2007,Circulation ($),10294920096.0,0
+2007,Sunday,51246000.0,0
+2007,Weekday,50742000.0,0
+2008,Advertising ($),37848257630.0,0
+2008,Circulation ($),10086956940.0,0
+2008,Sunday,49115000.0,0
+2008,Weekday,48597000.0,0
+2009,Advertising ($),27564000000.0,0
+2009,Circulation ($),10066783026.0,0
+2009,Sunday,46164000.0,0
+2009,Weekday,45653000.0,0
+2010,Advertising ($),25837698822.0,0
+2010,Circulation ($),10049360689.0,0
+2011,Advertising ($),27078473864.0,0
+2011,Advertising revenue coming from digital advertising,17.0,0
+2011,Circulation ($),9989064525.0,0
+2011,Sunday,48510000.0,0
+2011,Weekday,44421000.0,0
+2012,Advertising ($),25316461215.0,0
+2012,Advertising revenue coming from digital advertising,19.0,0
+2012,Circulation ($),10448561493.0,0
+2012,Sunday,44821000.0,0
+2012,Weekday,43433000.0,0
+2013,Advertising ($),23587097435.0,1
+2013,Advertising revenue coming from digital advertising,20.0,0
+2013,Circulation ($),10641662892.0,1
+2013,Sunday,43292000.0,0
+2013,Weekday,40712000.0,0
+2014,Advertising ($),22077809951.0,1
+2014,Advertising revenue coming from digital advertising,21.0,0
+2014,Average minutes per visit,2.59,0
+2014,Average monthly unique visitors,8233544.0,0
+2014,Circulation ($),10744324061.0,1
+2014,Sunday,42751000.0,0
+2014,Weekday,40420000.0,0
+2015,Advertising ($),20362238293.0,1
+2015,Advertising revenue coming from digital advertising,25.0,0
+2015,Average minutes per visit,2.59,0
+2015,Average monthly unique visitors,9709071.0,0
+2015,Circulation ($),10870292720.0,1
+2015,Sunday,40955458.0,1
+2015,Weekday,37711860.0,1
+2016,AAM only,34657199.0,0
+2016,Advertising ($),18274943567.0,1
+2016,Advertising revenue coming from digital advertising,29.0,0
+2016,Average minutes per visit,2.45,0
+2016,Average monthly unique visitors,11734536.0,0
+2016,Circulation ($),10910460499.0,1
+2016,NYT/WSJ subscriptions plus AAM,34657199.0,0
+2016,Sunday,37801888.0,1
+2016,Weekday,34657199.0,1
+2017,AAM only,30948419.0,0
+2017,Advertising ($),16476453084.0,1
+2017,Advertising revenue coming from digital advertising,31.0,0
+2017,Average minutes per visit,2.44,0
+2017,Average monthly unique visitors,11527744.0,0
+2017,Circulation ($),11211011020.0,1
+2017,NYT/WSJ subscriptions plus AAM,33291558.0,0
+2017,Sunday,33971695.0,1
+2017,Weekday,30948419.0,1
+2018,AAM only,28554137.0,0
+2018,Advertising ($),14346024182.0,1
+2018,Advertising revenue coming from digital advertising,35.0,0
+2018,Average minutes per visit,2.32,0
+2018,Average monthly unique visitors,11600124.0,0
+2018,Circulation ($),10995341920.0,1
+2018,NYT/WSJ subscriptions plus AAM,32961320.0,0
+2018,Sunday,30817351.0,1
+2018,Weekday,28554137.0,1
+2019,AAM only,25952584.0,0
+2019,Advertising ($),12864064241.0,1
+2019,Advertising revenue coming from digital advertising,35.0,0
+2019,Average minutes per visit,2.1,0
+2019,Average monthly unique visitors,12149197.0,0
+2019,Circulation ($),11016643128.0,1
+2019,NYT/WSJ subscriptions plus AAM,32359455.0,0
+2019,Sunday,27389866.0,1
+2019,Weekday,25952584.0,1
+2020,AAM only,24299333.0,0
+2020,Advertising ($),9601389155.0,1
+2020,Advertising revenue coming from digital advertising,39.0,0
+2020,Average minutes per visit,1.82,0
+2020,Average monthly unique visitors,13866542.0,0
+2020,Circulation ($),11053729516.0,1
+2020,NYT/WSJ subscriptions plus AAM,35644533.0,0
+2020,Sunday,25785036.0,1
+2020,Weekday,24299333.0,1
+2021,AAM only,22697243.0,0
+2021,Advertising ($),10264430205.0,1
+2021,Advertising revenue coming from digital advertising,45.0,0
+2021,Average minutes per visit,1.56,0
+2021,Average monthly unique visitors,11119111.0,0
+2021,Circulation ($),11524949565.0,1
+2021,NYT/WSJ subscriptions plus AAM,38216679.0,0
+2021,Sunday,23351326.0,1
+2021,Weekday,22697243.0,1
+2022,AAM only,20943023.0,0
+2022,Advertising ($),9760830024.0,1
+2022,Advertising revenue coming from digital advertising,48.0,0
+2022,Average minutes per visit,1.48,0
+2022,Average monthly unique visitors,8839848.0,0
+2022,Circulation ($),11606129049.0,1
+2022,NYT/WSJ subscriptions plus AAM,42972898.0,0
+2022,Sunday,20943889.0,1
+2022,Weekday,20943023.0,1

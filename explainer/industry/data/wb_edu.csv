@@ -1,0 +1,843 @@
+# source: https://api.worldbank.org (World Development Indicators: SE.XPD.TOTL.GD.ZS, SE.TER.ENRR, SE.XPD.TERT.PC.ZS)
+# retrieved: 2026-12-01
+indicator,name,iso3,country,year,value
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2015,119.679
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2016,119.683
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2017,109.993
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2018,103.322
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2019,109.76
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2020,110.139
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2021,112.688
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2022,106.241
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2023,104.648
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",AUS,Australia,2024,108.422
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2012,43.834
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2013,44.997
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2014,47.813
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2015,49.081
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2016,48.967
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2017,50.733
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2018,52.057
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2019,53.622
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2020,55.529
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2021,57.631
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2022,61.0
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",BRA,Brazil,2024,69.732
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2000,58.519
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2002,58.413
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2007,63.83
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2008,64.307
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2009,63.624
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2010,61.885
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2011,63.159
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2012,63.603
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2013,65.748
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2014,67.168
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2015,67.269
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2016,69.246
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2017,70.269
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2018,69.351
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2019,73.113
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2020,75.239
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2021,79.766
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2022,78.849
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CAN,Canada,2023,76.267
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2000,7.578
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2001,9.281
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2002,11.805
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2003,14.514
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2004,16.9
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2005,18.657
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2006,20.567
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2007,21.472
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2008,21.867
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2009,23.289
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2010,25.288
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2011,26.788
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2012,29.308
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2013,32.719
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2014,43.711
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2015,47.119
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2016,49.309
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2017,51.068
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2018,53.399
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2019,56.605
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2020,61.612
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2021,66.819
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2022,71.58
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2023,74.593
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",CHN,China,2024,76.876
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2013,60.898
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2014,65.184
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2015,68.233
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2016,67.946
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2017,68.469
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2018,69.163
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2019,72.705
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2020,72.389
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2021,75.666
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2022,77.366
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2023,78.595
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",DEU,Germany,2024,76.71
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2001,61.004
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2002,63.74
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2003,65.532
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2004,67.474
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2005,68.136
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2006,68.965
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2007,69.23
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2008,69.402
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2009,71.431
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2010,76.383
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2011,80.724
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2012,82.892
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2013,85.183
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2014,87.936
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2015,88.531
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2016,89.811
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2017,92.07
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2018,92.519
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2019,91.539
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2020,91.599
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2021,95.377
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2022,95.027
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2023,93.73
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ESP,Spain,2024,93.769
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2001,85.951
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2002,86.789
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2003,88.287
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2004,90.138
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2005,91.941
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2006,93.431
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2007,95.083
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2008,95.867
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2009,92.015
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2010,93.187
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2011,93.288
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2012,91.553
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2013,91.237
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2014,89.994
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2015,89.657
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2016,89.328
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2017,90.698
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2018,92.385
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2019,94.589
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2020,96.473
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2021,100.868
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2022,104.944
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2023,108.13
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FIN,Finland,2024,110.304
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2001,50.447
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2002,50.252
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2003,52.317
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2004,53.458
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2005,53.882
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2006,53.875
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2007,52.948
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2008,52.476
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2009,52.773
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2010,54.882
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2011,55.626
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2012,57.909
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2013,59.849
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2014,61.51
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2015,62.786
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2016,64.728
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2017,65.802
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2018,67.544
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2019,67.733
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2020,68.871
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2021,69.94
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2022,71.511
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2023,70.454
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",FRA,France,2024,71.535
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2000,57.365
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2001,57.487
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2002,61.128
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2003,61.456
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2004,59.453
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2005,59.275
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2006,59.191
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2007,58.845
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2008,57.431
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2009,59.101
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2010,59.847
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2011,59.343
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2012,59.154
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2013,56.779
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2014,56.524
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2015,56.446
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2016,58.084
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2017,59.628
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2018,61.138
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2019,65.512
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2020,69.408
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2021,76.754
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2022,79.77
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",GBR,United Kingdom,2023,80.415
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2000,9.938
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2001,10.027
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2002,10.559
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2003,11.058
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2004,11.393
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2005,11.128
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2006,11.963
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2007,13.656
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2008,15.649
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2009,16.678
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2010,18.697
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2011,23.825
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2012,24.94
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2013,24.391
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2014,25.991
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2015,27.285
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2016,27.304
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2017,27.909
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2018,28.532
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2019,29.023
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2020,29.82
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2021,31.574
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2022,32.67
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2023,34.239
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2024,34.418
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",IND,India,2025,34.447
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2001,53.453
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2002,56.315
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2003,60.006
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2004,63.333
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2005,65.327
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2006,67.284
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2007,68.873
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2008,67.58
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2009,66.952
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2010,65.379
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2011,64.249
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2012,62.345
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2013,60.893
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2014,60.883
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2015,60.941
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2016,61.357
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2017,62.696
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2018,64.475
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2019,65.69
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2020,68.723
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2021,71.275
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2022,73.896
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",ITA,Italy,2023,75.95
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2013,62.642
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2014,62.833
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2015,62.45
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2016,62.498
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2017,63.288
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2018,62.606
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2019,62.401
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2020,62.299
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2021,62.041
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2022,63.375
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",JPN,Japan,2023,64.491
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2000,74.69
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2001,77.343
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2002,80.716
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2003,84.456
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2004,89.801
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2005,95.37
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2006,99.949
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2007,102.949
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2008,103.136
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2009,102.658
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2010,101.673
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2011,100.82
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2012,98.287
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2013,96.338
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2014,94.442
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2015,93.968
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2016,93.658
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2017,93.723
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2018,93.328
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2019,93.999
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2020,96.877
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2021,100.36
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2022,102.813
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2023,106.709
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",KOR,"Korea, Rep.",2024,111.853
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2000,20.526
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2001,21.378
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2002,22.315
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2003,23.048
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2004,23.703
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2005,24.131
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2006,24.569
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2007,25.147
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2008,25.779
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2009,26.211
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2010,27.167
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2011,28.036
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2012,29.35
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2013,30.33
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2014,31.205
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2015,31.972
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2016,38.59
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2017,40.339
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2018,41.638
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2019,43.044
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2020,45.165
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2021,45.651
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2022,46.406
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2023,47.475
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",MEX,Mexico,2024,48.203
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2001,52.979
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2002,54.251
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2003,54.996
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2004,56.771
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2005,58.79
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2006,59.827
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2007,60.394
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2008,61.017
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2009,61.428
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2010,63.705
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2011,75.519
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2012,75.814
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2015,80.16
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2016,79.845
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2017,83.201
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2018,83.652
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2020,85.337
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2021,89.39
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",NLD,Netherlands,2023,86.594
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2001,70.012
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2002,74.741
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2003,80.49
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2004,83.035
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2005,81.739
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2006,79.335
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2007,75.394
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2008,71.158
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2009,71.012
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2010,73.082
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2011,71.918
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2012,68.742
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2013,65.782
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2014,64.954
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2015,66.428
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2016,68.306
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2017,70.434
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2018,73.408
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2019,75.115
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2020,79.12
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2021,85.943
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2022,83.898
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2023,81.4
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",SWE,Sweden,2024,83.999
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2005,80.635
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2013,88.726
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2014,88.627
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2015,88.889
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2016,88.835
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2017,88.167
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2018,88.299
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2019,87.889
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2020,87.568
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2021,84.855
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",USA,United States,2022,79.362
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2000,19.484
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2001,20.393
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2002,21.643
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2003,22.75
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2004,23.624
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2005,24.33
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2006,25.702
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2007,26.303
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2008,27.351
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2009,28.291
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2010,29.578
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2011,31.144
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2012,32.311
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2013,33.092
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2014,35.565
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2015,36.613
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2016,37.143
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2017,37.499
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2018,37.853
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2019,38.669
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2020,39.707
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2021,41.074
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2022,42.047
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2023,43.198
+SE.TER.ENRR,"school enrolment, tertiary (% gross)",WLD,World,2024,43.615
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),AUS,Australia,2012,19.066
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),AUS,Australia,2013,22.285
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),AUS,Australia,2014,21.857
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),AUS,Australia,2015,21.466
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),AUS,Australia,2016,17.83
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2000,54.78
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2001,47.054
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2002,44.342
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2004,32.367
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2005,34.634
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2007,29.006
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2008,27.018
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2009,27.697
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2010,27.666
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2011,27.415
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2012,27.881
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2013,29.817
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2014,28.8
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),BRA,Brazil,2015,33.043
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2007,40.285
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2008,36.359
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2009,40.198
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2010,44.686
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2011,43.077
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2013,29.653
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2014,36.998
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2015,36.934
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),CAN,Canada,2016,31.44
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),DEU,Germany,2012,39.534
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),DEU,Germany,2013,37.258
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),DEU,Germany,2014,36.111
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),DEU,Germany,2015,33.957
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),DEU,Germany,2016,33.581
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2000,20.184
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2001,20.932
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2002,21.357
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2003,22.177
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2004,22.155
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2005,22.286
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2006,23.012
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2007,24.628
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2008,26.804
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2009,28.61
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2010,27.993
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2011,27.328
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2012,23.85
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2013,23.292
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2014,22.988
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2015,22.917
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ESP,Spain,2016,21.817
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2000,37.272
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2001,35.742
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2002,35.853
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2003,35.351
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2004,34.629
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2005,32.919
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2006,32.036
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2007,30.506
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2008,31.106
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2009,37.05
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2010,36.804
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2011,36.274
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2012,36.012
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2013,35.479
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2014,35.796
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2015,34.493
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FIN,Finland,2016,33.932
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2000,29.497
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2003,34.204
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2004,34.273
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2005,33.636
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2006,33.769
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2007,35.159
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2008,36.007
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2009,38.92
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2010,37.309
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2011,36.369
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2012,34.068
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2013,33.754
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2014,33.437
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2015,32.969
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),FRA,France,2016,31.625
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2000,20.673
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2001,20.345
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2002,25.484
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2003,24.798
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2004,24.374
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2005,29.033
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2006,26.051
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2007,22.14
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2008,20.346
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2009,18.779
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2010,23.646
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2011,31.421
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2013,40.207
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2014,41.203
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2015,35.351
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),GBR,United Kingdom,2016,37.99
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2000,96.882
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2003,70.258
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2004,62.916
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2005,59.809
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2006,56.922
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2009,77.553
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2010,71.543
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2011,60.973
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2012,54.446
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),IND,India,2013,49.273
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2000,25.585
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2001,24.008
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2002,25.317
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2003,22.401
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2004,21.601
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2005,21.075
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2006,22.087
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2007,20.922
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2008,23.569
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2009,24.346
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2010,24.445
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2011,24.206
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2012,24.535
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2013,26.273
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2014,26.272
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2015,25.266
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),ITA,Italy,2016,24.327
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),JPN,Japan,2013,23.991
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),JPN,Japan,2014,24.367
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),JPN,Japan,2016,20.609
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),KOR,"Korea, Rep.",2015,14.761
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),KOR,"Korea, Rep.",2016,15.024
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2001,30.121
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2002,41.386
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2003,39.409
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2004,36.995
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2005,37.596
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2006,35.535
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2007,37.412
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2008,38.401
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2009,43.141
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2010,40.65
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2011,35.912
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2012,36.317
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2013,36.907
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2014,39.118
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2015,36.452
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),MEX,Mexico,2016,29.658
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),NLD,Netherlands,2015,33.043
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),NLD,Netherlands,2016,35.779
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2000,47.344
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2001,46.497
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2002,46.148
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2003,42.714
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2004,40.007
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2005,38.137
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2006,36.873
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2007,36.265
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2008,39.061
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2009,42.347
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2010,39.566
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2011,38.428
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2012,42.387
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2013,43.453
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2014,43.827
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2015,43.119
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),SWE,Sweden,2016,43.247
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),USA,United States,2010,20.836
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),USA,United States,2011,20.041
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),USA,United States,2012,21.893
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),USA,United States,2013,20.412
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),USA,United States,2014,21.166
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),USA,United States,2015,21.521
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),USA,United States,2016,19.43
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),WLD,World,2010,29.458
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),WLD,World,2011,29.913
+SE.XPD.TERT.PC.ZS,government expenditure per tertiary student (% of GDP per capita),WLD,World,2013,29.653
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),AUS,Australia,2020,5.386
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),AUS,Australia,2021,5.341
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),AUS,Australia,2022,5.059
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2000,3.949
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2001,3.845
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2002,3.75
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2004,3.974
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2005,4.479
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2006,4.871
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2007,4.974
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2008,5.269
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2009,5.464
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2010,5.649
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2011,5.737
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2012,5.855
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2013,5.839
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2014,5.948
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2015,6.241
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2016,6.314
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2017,6.32
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2018,6.089
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2019,5.963
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2020,5.771
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2021,5.497
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),BRA,Brazil,2022,5.619
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2000,5.423
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2001,4.953
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2002,4.993
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2005,4.766
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2007,4.766
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2008,4.626
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2009,4.841
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2010,5.356
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2011,5.262
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2013,4.589
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2014,4.844
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2015,4.739
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2016,4.816
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2017,4.96
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2018,4.889
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2019,4.773
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2020,4.888
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2021,4.749
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CAN,Canada,2022,4.844
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),CHN,China,2023,3.897
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2008,4.473
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2010,4.995
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2011,4.886
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2012,4.832
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2013,4.839
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2014,4.826
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2015,4.762
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2016,4.763
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2017,4.778
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2018,4.884
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2019,5.028
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2020,5.516
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2021,5.367
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),DEU,Germany,2022,5.239
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2000,4.168
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2001,4.111
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2002,4.134
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2003,4.171
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2004,4.155
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2005,4.141
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2006,4.18
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2007,4.246
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2008,4.516
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2009,4.895
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2010,4.836
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2011,4.719
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2012,4.46
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2013,4.329
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2014,4.275
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2015,4.249
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2016,4.193
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2017,4.178
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2018,4.15
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2019,4.203
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2020,4.851
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2021,4.813
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ESP,Spain,2022,4.586
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2000,5.712
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2001,5.841
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2002,6.019
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2003,6.169
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2004,6.158
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2005,6.026
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2006,5.93
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2007,5.672
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2008,5.83
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2009,6.46
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2010,6.504
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2011,6.456
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2012,7.172
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2013,7.153
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2014,7.138
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2015,7.072
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2016,6.909
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2017,6.408
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2018,6.318
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2019,6.453
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2020,6.681
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2021,6.588
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FIN,Finland,2022,6.376
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FRA,France,2017,5.465
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FRA,France,2018,5.425
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FRA,France,2019,5.366
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FRA,France,2020,5.659
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FRA,France,2021,5.417
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),FRA,France,2022,5.324
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2000,4.018
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2001,4.1
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2002,4.612
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2003,4.801
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2004,4.736
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2005,4.93
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2006,4.976
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2007,4.924
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2008,4.91
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2009,5.063
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2010,5.699
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2011,5.572
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2013,5.525
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2014,5.601
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2015,5.555
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2016,5.428
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2017,5.453
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2018,5.204
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2019,5.261
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2020,5.439
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),GBR,United Kingdom,2021,5.907
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2000,4.325
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2003,3.613
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2004,3.353
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2005,3.189
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2006,3.143
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2009,3.278
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2010,3.378
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2011,3.796
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2012,3.868
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2013,3.845
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2014,3.899
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2015,4.115
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2016,4.254
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2017,4.305
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2018,4.364
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2019,3.897
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2020,4.293
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2021,4.629
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),IND,India,2022,4.099
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2000,4.28
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2001,4.634
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2002,4.415
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2003,4.527
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2004,4.37
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2005,4.223
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2006,4.505
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2007,4.088
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2008,4.372
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2009,4.504
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2010,4.316
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2011,4.094
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2012,4.035
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2013,4.122
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2014,4.04
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2015,4.054
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2016,3.795
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2017,4.027
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2018,4.241
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2019,4.078
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2020,4.418
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2021,4.171
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),ITA,Italy,2022,4.068
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2000,3.46
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2001,3.401
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2002,3.409
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2003,3.467
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2004,3.426
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2005,3.315
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2006,3.277
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2007,3.279
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2008,3.272
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2010,3.6
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2011,3.605
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2012,3.419
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2013,3.409
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2014,3.415
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2015,3.312
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2016,3.146
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2017,3.131
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2018,3.078
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2019,3.155
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2020,3.306
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),JPN,Japan,2021,3.337
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2015,4.242
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2016,4.115
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2017,4.108
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2018,4.216
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2019,4.418
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2020,4.527
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2021,4.556
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),KOR,"Korea, Rep.",2022,5.409
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2000,3.809
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2001,4.031
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2002,4.243
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2003,4.833
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2004,4.512
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2005,4.634
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2006,4.493
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2007,4.479
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2008,4.606
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2009,4.949
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2010,4.937
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2011,4.904
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2012,4.883
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2013,4.509
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2014,5.068
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2015,5.051
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2016,4.758
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2017,4.398
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2018,4.139
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2020,4.5
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2021,4.238
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),MEX,Mexico,2022,4.06
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2000,4.583
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2001,4.689
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2002,4.789
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2003,5.02
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2004,5.041
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2005,5.089
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2006,5.019
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2007,4.859
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2008,4.997
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2009,5.386
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2010,5.456
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2011,5.416
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2012,5.367
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2013,5.484
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2014,5.402
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2015,5.278
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2016,5.39
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2017,5.087
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2018,5.267
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2019,5.056
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2020,5.291
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2021,5.377
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),NLD,Netherlands,2022,5.179
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2000,6.738
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2001,6.615
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2002,6.911
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2003,6.797
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2004,6.673
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2005,6.515
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2006,6.373
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2007,6.187
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2008,6.383
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2009,6.784
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2010,6.563
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2011,6.407
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2012,7.575
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2013,7.647
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2014,7.629
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2015,7.494
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2016,7.64
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2017,7.638
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2018,7.698
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2019,7.663
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2020,7.953
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2021,7.602
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),SWE,Sweden,2022,7.319
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),USA,United States,2015,4.931
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),USA,United States,2016,4.783
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),USA,United States,2017,5.093
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),USA,United States,2018,4.895
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),USA,United States,2019,4.957
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),USA,United States,2020,5.395
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),USA,United States,2021,5.42
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2000,3.783
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2001,3.904
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2002,3.865
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2003,4.051
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2004,3.944
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2005,4.021
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2006,3.992
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2007,4.049
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2008,4.228
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2009,4.66
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2010,4.19
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2011,4.068
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2012,4.035
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2013,4.345
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2014,4.2
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2015,4.211
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2016,4.154
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2017,4.093
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2018,4.183
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2019,4.158
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2020,4.342
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2021,4.199
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2022,3.861
+SE.XPD.TOTL.GD.ZS,government expenditure on education (% of GDP),WLD,World,2023,3.569
