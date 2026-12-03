@@ -45,13 +45,14 @@ class Price(VoiceoverScene):
         rows = VGroup()
         for t, mk in items:
             ic = mk()
-            ic.scale_to_fit_height(0.48)
-            if ic.width > 0.95:
-                ic.scale_to_fit_width(0.95)
+            ic.scale_to_fit_height(0.72)
+            if ic.width > 1.4:
+                ic.scale_to_fit_width(1.4)
             box = VGroup(ic).move_to(ORIGIN)
-            slot = Rectangle(width=1.0, height=0.55, stroke_width=0, fill_opacity=0).move_to(box)
+            slot = RoundedRectangle(corner_radius=0.08, width=1.6, height=0.86, stroke_width=0, fill_color="#161B24",
+                                    fill_opacity=1).move_to(box)
             rows.add(VGroup(VGroup(slot, box), tx(t, 18, WHITE)).arrange(RIGHT, buff=0.3))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.14)
         g = VGroup(hd, rows).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.1, 0])
         tag = estimate_tag("this series' summary of common rating factors; they differ by state and country", size=12)
         beat(self,

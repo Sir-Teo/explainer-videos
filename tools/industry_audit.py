@@ -95,11 +95,9 @@ def measure(mobjects) -> dict:
             s = getattr(m, "tex_string", "") or ""
             chars += len(re.sub(r"\\[a-z]+|[{}\\]", "", s))
             return
-        subs = list(m.submobjects)
-        if subs:
-            for s in subs:
-                walk(s)
-            return
+        for s in m.submobjects:
+            walk(s)
+        # a shape with children (a bar carrying its label) is counted as well as its children; a group has no points
         pts = m.get_points() if hasattr(m, "get_points") else []
         if len(pts) == 0 or not _visible(m):
             return
