@@ -37,7 +37,8 @@ class World(VoiceoverScene):
             DOWN, aligned_edge=LEFT, buff=0.06).move_to([-3.7, 1.1, 0])
         src = source("Ember and the Energy Institute, via Our World in Data (electricity generation)", size=13)
         with self.voiceover(
-            "Step back to the whole world. <bookmark mark='a'/> In 2000, America made more electricity than anyone, about "
+            "Step back to the whole world, and count what power stations generate, which is more than customers use, since "
+            "some is lost on the wires. <bookmark mark='a'/> In 2000, America made more electricity than anyone, about "
             f"{W['United States'][2000]:,.0f} terawatt-hours. It still makes about {W['United States'][2025]:,.0f}. "
             "<bookmark mark='b'/> Europe, flat. <bookmark mark='c'/> India has more than tripled. <bookmark mark='d'/> And "
             f"China went from about {W['China'][2000]:,.0f} to about {W['China'][2025]:,.0f}, nearly eight times as much: "

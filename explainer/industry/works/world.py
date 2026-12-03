@@ -8,6 +8,10 @@ some days of each input in stock.  When a supplier fails, the buyer draws down i
 make only what its scarcest input allows (inputs are complements: a car without fuel lines is not 90% of a car).  After a
 switching delay, part of the lost supply can be found elsewhere (``flex``), if other suppliers exist at all.
 
+**The price deck.**  ``Deck``, ``deck_prices`` and ``pass_through`` (at the end of this module) link the model companies
+by price: crude, gas and the policy rate go in; jet fuel, diesel, power, ethylene, steel, wafers, the loan rate, an
+airliner's rent, the truck mile, the voyage and the seat-mile come out of the earlier parts' own models.
+
 ``simulate`` runs the web day by day after one or more nodes stop for a number of days and reports each node's output and
 the value of final goods lost; ``rank`` stops each node in turn and sorts them by the damage; ``resilience`` compares a
 firm's private reason to pay for a second source with society's.
@@ -139,3 +143,103 @@ def resilience(p_outage: float, days: float, own_loss_day: float, others_loss_da
     social = p_outage * days * (own_loss_day + others_loss_day)
     return {"private": private, "social": social, "cost": cost, "firm_buys": private >= cost, "society_buys": social >= cost,
             "gap": social - private}
+
+
+# ------------------------------------------------------------------------------------------------- the price deck
+# SYLLABUS §2.1: from Part 8 on, a model company buys its inputs at prices set by earlier parts' model companies.  The
+# coupling is light: prices pass down the chain, quantities do not come back up, and there is no general equilibrium.
+# Three prices are set outside the Works: crude oil, natural gas and the central bank's rate.  Everything else is
+# computed by the model company that makes it, with the code of its own part.  The conversion factors below are this
+# series' assumptions, chosen so that at the base deck each model company's own default input price comes back (Part
+# 27's truck buys diesel at $3.65, Part 26's ship bunkers at $600 a tonne, Part 28's flight costs 16 cents a seat-mile);
+# a test holds them to that, so the films' numbers do not move.
+
+@dataclass(frozen=True)
+class Deck:
+    crude: float = 70.0          # $ a barrel
+    gas: float = 3.5             # $ per million Btu
+    policy: float = 0.04         # the central bank's rate
+    jet_crack: float = 25.0      # $ a barrel: what a refinery earns turning crude into jet fuel (Part 8's spread)
+    diesel_crack: float = 28.0   # $ a barrel, for diesel
+    load: float = 1.0            # electricity demand against normal
+
+
+DIESEL_MARKUP = 1.32           # $ a gallon from the refinery's rack to the pump: taxes, distribution, marketing
+BUNKER_PER_BBL = 600.0 / 70.0  # $ a tonne of ship fuel per $ a barrel of crude
+GAL_PER_ASM = 0.0145           # gallons of jet fuel per available seat-mile
+EAF_MWH = 0.45                 # MWh an electric-arc furnace uses a tonne of steel
+WAFER_MWH = 1.5                # MWh a leading-edge wafer uses
+FLEET = (("renewables", 0.30, 0.0), ("nuclear", 0.20, 10.0), ("coal", 0.15, 30.0))   # (name, share of peak, $ a MWh)
+GAS_UNITS = (("combined cycle", 0.30, 6.8, 3.0), ("peakers", 0.15, 10.0, 5.0))      # (name, share, MMBtu a MWh, $ a MWh)
+LOAD_CURVE = tuple(0.45 + 0.055 * k for k in range(11))                              # load as a share of peak, by hour
+
+
+def power_price(gas: float, load: float = 1.0) -> float:
+    """Part 13's merit order: the average wholesale price over a year's load curve, $ a MWh, with the gas plants'
+    offers set by the gas price."""
+    from explainer.industry.works import power
+    units = [power.Unit(n, s * 100, c) for n, s, c in FLEET]
+    units += [power.Unit(n, s * 100, heat * gas + vom) for n, s, heat, vom in GAS_UNITS]
+    return sum(power.dispatch(units, 100 * min(h * load, 1.08), cap=1000.0)["price"] for h in LOAD_CURVE) / len(LOAD_CURVE)
+
+
+def _rent(price: float, rate: float, years: int = 20) -> float:
+    """The monthly payment that repays ``price`` with interest at ``rate`` over ``years``."""
+    return price * rate / (1 - (1 + rate) ** -years) / 12
+
+
+def deck_prices(d: Deck | None = None) -> dict:
+    """Every price in the Works from the deck, keyed by what is bought, each with the part whose model sets it."""
+    from explainer.industry.works import aircraft, airline, bank, cracker, fab, freight, mill, ship
+    d = d or Deck()
+    base = Deck()
+    jet = (d.crude + d.jet_crack) / 42
+    diesel = (d.crude + d.diesel_crack) / 42 + DIESEL_MARKUP
+    bunker = d.crude * BUNKER_PER_BBL
+    pw, pw0 = power_price(d.gas, d.load), power_price(base.gas, base.load)
+    eth = cracker.Cracker("ethane").cost(d.gas, d.crude)
+    nap = cracker.Cracker("naphtha").cost(d.gas, d.crude)
+    b = bank.Bank()
+    loan = d.policy + (b.loan_yield - b.policy)
+    f = fab.Fab()
+    wafer = f.cost_per_wafer(0.9 * f.capacity) + WAFER_MWH * (pw - pw0)
+    steel = mill.MINIMILL.unit_cost(0.8) + EAF_MWH * (pw - pw0)
+    truck = freight.Truck(diesel=diesel).per_mile()
+    speed = ship.best_speed(fuel_price=bunker)
+    voyage = ship.voyage(speed=speed, fuel_price=bunker)["total"]
+    casm0 = airline.Flight().casm
+    jet0 = (base.crude + base.jet_crack) / 42
+    casm = casm0 + GAL_PER_ASM * (jet - jet0)
+    return {
+        "crude": (d.crude, "$ a barrel", "the deck"),
+        "gas": (d.gas, "$ per million Btu", "the deck"),
+        "jet fuel": (jet, "$ a gallon", "Part 8: crude plus the refinery's spread"),
+        "diesel": (diesel, "$ a gallon at the pump", "Part 8"),
+        "ship fuel": (bunker, "$ a tonne", "Part 8"),
+        "electricity": (pw, "$ a MWh, wholesale", "Part 13: the merit order"),
+        "ethylene (ethane cracker)": (eth, "$ a tonne, cash cost", "Part 12"),
+        "ethylene (world price)": (cracker.world_price([eth, nap]), "$ a tonne", "Part 12: the dearest cracker"),
+        "steel (minimill)": (steel, "$ a tonne, cost at 80% utilisation", "Part 11, with Part 13's power"),
+        "wafer": (wafer, "$ a wafer, cost at 90% utilisation", "Part 15, with Part 13's power"),
+        "loan rate": (loan, "a year", "Part 43: policy plus the bank's spread"),
+        "airliner rent": (_rent(aircraft.Programme().price, loan), "$ a month over 20 years",
+                          "Part 18's price, financed at Part 43's rate"),
+        "truck mile": (truck, "$ a mile", "Part 27, with Part 8's diesel"),
+        "ship's best speed": (speed, "knots", "Part 26, with Part 8's fuel"),
+        "Asia-Europe voyage": (voyage, "$ a voyage", "Part 26"),
+        "seat-mile": (casm, "$ a seat-mile", "Part 28, with Part 8's jet fuel"),
+    }
+
+
+def pass_through(**change) -> list[dict]:
+    """Change the deck (``crude=100``, ``gas=7``, ``policy=0.06``) and follow the change down the Works: each price
+    before and after, and the change in per cent."""
+    a, b = deck_prices(), deck_prices(replace(Deck(), **change))
+    return [{"item": k, "unit": a[k][1], "set_by": a[k][2], "before": a[k][0], "after": b[k][0],
+             "change": 100 * (b[k][0] / a[k][0] - 1) if a[k][0] else 0.0} for k in a]
+
+
+if __name__ == "__main__":
+    for row in pass_through(crude=100.0):
+        print(f"{row['item']:28s} {row['before']:12,.3f} -> {row['after']:12,.3f}  {row['change']:+6.1f}%  "
+              f"({row['unit']}; {row['set_by']})")

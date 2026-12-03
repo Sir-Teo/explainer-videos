@@ -71,10 +71,12 @@ Underneath all five is the question the second story asks: **how do we know, and
 ## The devices that hold it together
 
 - **The Works** (`explainer/industry/works/`, numpy and scipy only): the model companies, one or more per part,
-  built from physical primitives (a fleet, a network, a reactor, a store, a loan book) through an operating
-  model to three financial statements. A part's lab runs its model company; its interactive lets the viewer run
-  it. By the end the model companies buy from each other: the airline of Part 28 flies the aircraft of Part 18
-  on the fuel of Part 8, financed by the bank of Part 43.
+  built from physical primitives (a fleet, a network, a reactor, a store, a loan book): each runs the decision or
+  the mechanism its part needs (Part 3's generic firm carries the three statements). A part's lab runs its model
+  company; its interactive lets the viewer run it. The model companies buy from each other through a shared price
+  deck (`works/world.py`): the airline of Part 28 flies on Part 8's jet fuel and rents Part 18's aircraft at Part
+  43's loan rate; the truck, the ship, the steel mill, the fab and the cracker buy fuel and power from Parts 8 and
+  13, so a change in oil or gas follows the chain (`python -m explainer.industry.works.world`).
 - **The Unit:** one card per industry: the thing sold, its price, its cost, its margin, as a strip that is
   drawn the same way in every part.
 - **The Dollar:** the customer's payment as a waterfall down the chain, each link's revenue split into its
@@ -240,12 +242,12 @@ airlines, and so on); SYLLABUS gives a *Reading* line for every part.
 - Each part's landscape covers America, China, Europe, Japan and Korea, and India, or says why a region does
   not matter to it.
 
-## Shared code (planned)
+## Shared code
 
-`explainer/industry/`: the Works (`works/`, one module per industry over a generic firm), the Register
+`explainer/industry/`: the Works (`works/`, one module per industry, a generic firm and the price deck), the Register
 (`register.py`), the Filing Room (`data/`, with readers for company facts and for each regulator's files), the
 Board (`board.py`), Called it? (`calls.py`), the instruments (`viz.py`: the Unit strip, the Dollar waterfall,
-the Stack, the Map, the Board, the statement view) and the score. Tests in `tests/industry/`. It borrows
+the Stack, the Map, the Board, the statement view; the Board's beat is `board_scene.py`) and the score (`score.py`, mixed by `tools/build.py`; `--no-score` leaves it out). Tests in `tests/industry/`. It borrows
 Agora's `io`, `pricing`, `revenue`, `merger`, `platform`, `network`, `bank`, `auctions` and `contracts` from
 `explainer/economics/` and the House from `explainer/quant/` where a part needs them, and does not copy them.
 

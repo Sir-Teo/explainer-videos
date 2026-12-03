@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from explainer.industry.register import get
 from videos.industry.industry8.common import *  # noqa: F403
 
@@ -9,6 +10,7 @@ class Landscape(VoiceoverScene):
         card(self, 15, "The landscape, November 2026", "Who is who in oil and gas, and where does the market stand?",
              "Chapter fifteen. The landscape, November 2026.", lit=("unit", "moat", "change"))
         self.map_()
+        board_beat(self, PART)
         self.now()
 
     def map_(self):

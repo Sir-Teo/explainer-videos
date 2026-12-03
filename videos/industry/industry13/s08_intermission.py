@@ -50,7 +50,7 @@ class Intermission(VoiceoverScene):
             "about seven: at that rate, a utility needs twice as many plants every ten years. <bookmark mark='c'/> Then, "
             "in the decade of the oil shocks, growth slowed: four per cent, then two. <bookmark mark='d'/> In the 2000s, "
             "under one; and in the 2010s, sales were flat for a whole decade. <bookmark mark='e'/> And now the line has "
-            f"turned up again, to about {S[ys[-1]]:,.0f} billion kilowatt-hours in {ys[-1]}. More about why in chapter "
+            f"turned up again, to about {S[ys[-1]]:,.0f} billion kilowatt-hours sold to customers in {ys[-1]}. More about why in chapter "
             "eleven."
         ) as vo:
             self.play(FadeIn(src), FadeIn(pa), FadeIn(head))

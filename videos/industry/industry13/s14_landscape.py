@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry13.common import *  # noqa: F403
 
 NAMES = {"NEE": "NextEra", "DUK": "Duke", "SO": "Southern", "AEP": "AEP", "D": "Dominion", "EXC": "Exelon", "XEL": "Xcel",
@@ -16,6 +17,7 @@ class Landscape(VoiceoverScene):
              "Chapter twelve. The landscape, November 2026.", lit=("unit", "moat", "change"))
         self.bubbles()
         self.steadiness()
+        board_beat(self, PART)
         self.watch()
 
     def bubbles(self):

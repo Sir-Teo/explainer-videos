@@ -21,3 +21,6 @@ SCENES = [
     ("s15_called", "Called", "14. Called it?"),
     ("s16_outro", "Outro", "What the accounts say, and what comes next"),
 ]
+
+# Chapters re-rendered at a yearly refresh (SYLLABUS §1.3); the rest are durable.
+DATED = ('s15_called',)

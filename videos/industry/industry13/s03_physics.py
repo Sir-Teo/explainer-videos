@@ -118,7 +118,8 @@ class Physics(VoiceoverScene):
             DOWN, aligned_edge=LEFT, buff=0.06).move_to([5.25, 0.6, 0])
         src = source("EIA, Hourly Electric Grid Monitor (Form EIA-930), ERCOT, 2025", size=13)
         with self.voiceover(
-            f"Now take all {P['hours']:,} hours of 2025 and sort them from the busiest to the quietest. "
+            f"Now take the hours of 2025, all {P['hours']:,} for which the grid operator reported its demand, and sort them from "
+            "the busiest to the quietest. "
             "<bookmark mark='a'/> This is the load duration curve, the shape every power system is built around. "
             f"<bookmark mark='b'/> The red box is the capacity Texas needed for its peak, {P['peak'] / 1000:.1f} gigawatts, "
             "all year. The blue area is what it actually used. <bookmark mark='c'/> The ratio is Insull's load factor: "

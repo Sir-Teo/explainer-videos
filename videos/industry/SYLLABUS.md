@@ -105,8 +105,10 @@ A part's chapter list is locked only after its sweep, which is done at build tim
 - Dated numbers are computed at render time and recorded with `tools/lecture_text.py <video> --record`, so the
   page and the film agree.
 - The chapters of a part are either **durable** (the process, the cost structure, the mechanism) or **dated**
-  (the Map, what is changing, the Board's rows). The manifest marks which. A refresh rebuilds the dated scenes
-  only; narration and render caches are keyed by scene, so the durable scenes are untouched.
+  (the Map, what is changing, the Board's rows). The manifest marks which, as `DATED` after `SCENES`. A refresh
+  rebuilds the dated scenes only; narration and render caches are keyed by scene, so the durable scenes are
+  untouched. `python tools/industry_refresh.py` lists each part's dated scenes and stale rows, and with a part's
+  name the `tools/build.py --only` command that re-renders them; `--check` fails a part without the mark.
 - A refresh that changes a durable chapter's argument is a new edition of the part, and its README says so.
 
 ### 1.4 Care
@@ -152,17 +154,25 @@ Added after an audit of all sixty-four films (December 2026), for a general audi
 
 - `firm.py`: the generic firm. Operations (capacity, utilization, units, prices, input use) produce an income
   statement, a balance sheet and a cash flow statement that reconcile by construction; ratios; a DuPont
-  breakdown; return on invested capital. Built in Part 3 and used by every part after.
+  breakdown; return on invested capital. Built in Part 3, where the films teach the accounts.
 - One module per industry (`oil.py`, `fab.py`, `airline.py`, `bank.py`, …), each a small set of physical
-  primitives over `firm.py`. Each has a `calibrate` that sets its parameters from Register rows and a `compare`
-  that lays its statements beside real companies' facts from the Filing Room.
+  primitives: the decision or the mechanism its part's Run it and chapters need, not a full set of statements.
+  Its parameters are this series' assumptions, anchored on the Register rows its docstring names, and its part's
+  compute module lays its output beside the real companies' facts from the Filing Room. *As built:* the modules do
+  not run through `firm.py` and have no common `calibrate`/`compare` interface; that was planned and dropped as
+  more machinery than the films use.
 - `stack.py` (the industry supply curve from producers' unit costs), `cycle.py` (capacity with lead times),
-  `chain.py` (the Dollar: a transaction's revenue followed through the links), `size.py` (bottom-up market
-  sizes with ranges), `diffusion.py`.
-- **The web.** Each model company is given a name and a home. From Part 8 on a model company buys its inputs at
-  prices set by earlier parts' model companies, through a shared price deck (`works/world.py`). The coupling is
-  light: prices and quantities pass along the chain; there is no general equilibrium. Part 57 joins the web and
-  breaks links in it.
+  `chain.py` (the Dollar: a transaction's revenue followed through the links), `diffusion.py` (Part 7's curves;
+  its market sizing lives in the part's compute module).
+- **The web.** From Part 8 on, a model company buys its inputs at prices set by earlier parts' model companies,
+  through a shared price deck (`works/world.py`: `Deck`, `deck_prices`, `pass_through`). Three prices are set outside
+  the Works (crude oil, natural gas, the central bank's rate); jet fuel, diesel and ship fuel come from Part 8's
+  refinery spread, electricity from Part 13's merit order, ethylene from Part 12's crackers, steel and wafers from
+  Parts 11 and 15 with Part 13's power, the loan rate from Part 43's bank, an airliner's rent from Part 18's price at
+  that rate, and the truck mile, the voyage and the seat-mile from Parts 27, 26 and 28. At the base deck each model
+  gets back its own default input price, so the films' numbers do not move; `python -m explainer.industry.works.world`
+  follows an oil shock down the chain (`tests/industry/test_deck.py`). The coupling is light: prices pass along the
+  chain; there is no general equilibrium. Part 57 joins the web and breaks links in it.
 
 A model company is a teaching model with a dozen parameters. It is checked for order of magnitude and for the
 sign and size of its sensitivities, and the film shows where it fails.
@@ -208,6 +218,19 @@ Ten rows per industry, defined once (Part 2) and never changed:
 
 The Board is the series' cumulative picture. Part 2 shows it empty; each part fills a column; Act X reads
 across it.
+
+*As built* (`explainer/industry/board.py`, December 2026): so that any two columns can be compared, every cell is
+computed the same way from frozen public extracts rather than from each part's own Map. Revenue and employment are
+the Census's Statistics of US Businesses 2022 for the industry's NAICS codes (American, not global); value added and
+growth are the BEA's line that holds the industry; gross margin, capital intensity, return on capital (2015-2025
+median and spread) and research are Damodaran's listed US companies; concentration is the 2022 Economic Census's
+top-four share in one six-digit industry; cyclicality is the fall in the BEA line's value added in current dollars
+in 2008-09 and 2020 (the source has no profit by industry on the same basis). A cell on a BEA line much broader than
+the industry is shown grey and never ranked; return on capital and capital intensity are left blank where the raw
+material is money; every other blank is a gap with its reason. Each industry part shows its column as one beat at
+the end of its landscape chapter (`board_scene.board_beat`): a strip per row with every industry as a dot, and the
+narration names the row in each group on which it stands out. Parts 1-7 and 57-63 have no column of their own;
+Part 61 shares Part 11's. `tests/industry/test_board.py` checks it.
 
 ### 2.7 The Register
 

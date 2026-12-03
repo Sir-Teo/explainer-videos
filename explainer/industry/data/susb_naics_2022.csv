@@ -1,0 +1,2006 @@
+# source: https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.xlsx (Statistics of US Businesses, 2022, United States, all enterprise sizes; released 2025-04-10; payroll and receipts in $1,000)
+# retrieved: 2026-12-03
+naics,industry,firms,establishments,employment,payroll_k,receipts_k
+--,Total,6395635,8298562,135748407,8965035263,50848996830
+11,"Agriculture, Forestry, Fishing and Hunting",22599,23332,168634,8921632,50498772
+113,Forestry and Logging,7993,8126,49741,2772977,15732126
+1131,Timber Tract Operations,458,477,3769,247657,1702572
+11311,Timber Tract Operations,458,477,3769,247657,1702572
+113110,Timber Tract Operations,458,477,3769,247657,1702572
+1132,Forest Nurseries and Gathering of Forest Products,169,184,983,52175,234763
+11321,Forest Nurseries and Gathering of Forest Products,169,184,983,52175,234763
+113210,Forest Nurseries and Gathering of Forest Products,169,184,983,52175,234763
+1133,Logging,7369,7465,44989,2473145,13794791
+11331,Logging,7369,7465,44989,2473145,13794791
+113310,Logging,7369,7465,44989,2473145,13794791
+114,"Fishing, Hunting and Trapping",3060,3071,7243,532777,3049626
+1141,Fishing,2627,2637,5344,446734,2714354
+11411,Fishing,2627,2637,5344,446734,2714354
+114111,Finfish Fishing,1539,1548,3256,312531,2033149
+114112,Shellfish Fishing,968,969,1813,103942,569112
+114119,Other Marine Fishing,120,120,275,30261,112093
+1142,Hunting and Trapping,433,434,1899,86043,335272
+11421,Hunting and Trapping,433,434,1899,86043,335272
+114210,Hunting and Trapping,433,434,1899,86043,335272
+115,Support Activities for Agriculture and Forestry,11550,12135,111650,5615878,31717020
+1151,Support Activities for Crop Production,4887,5263,73015,3680087,23979839
+11511,Support Activities for Crop Production,4887,5263,73015,3680087,23979839
+115111,Cotton Ginning,183,186,1974,123544,1137427
+115112,"Soil Preparation, Planting, and Cultivating",2142,2200,11841,716965,4597652
+115113,"Crop Harvesting, Primarily by Machine",374,382,2723,159075,810534
+115114,Postharvest Crop Activities (except Cotton Ginning),883,1101,30666,1540441,12745773
+115115,Farm Labor Contractors and Crew Leaders,642,656,20633,785288,2984826
+115116,Farm Management Services,677,738,5178,354774,1703627
+1152,Support Activities for Animal Production,4828,4893,23026,998941,4944820
+11521,Support Activities for Animal Production,4828,4893,23026,998941,4944820
+115210,Support Activities for Animal Production,4828,4893,23026,998941,4944820
+1153,Support Activities for Forestry,1841,1979,15609,936850,2792361
+11531,Support Activities for Forestry,1841,1979,15609,936850,2792361
+115310,Support Activities for Forestry,1841,1979,15609,936850,2792361
+21,"Mining, Quarrying, and Oil and Gas Extraction",17341,23180,508023,55559266,718948420
+211,Oil and Gas Extraction,4213,5276,84770,14715528,516383311
+2111,Oil and Gas Extraction,4213,5276,84770,14715528,516383311
+21112,Crude Petroleum Extraction,3427,3973,58551,10449305,331770394
+211120,Crude Petroleum Extraction,3427,3973,58551,10449305,331770394
+21113,Natural Gas Extraction,842,1303,26219,4266223,184612917
+211130,Natural Gas Extraction,842,1303,26219,4266223,184612917
+212,Mining (except Oil and Gas),3523,6057,167744,14873179,100174423
+2121,Coal Mining,313,501,39841,3999501,27904694
+21211,Coal Mining,313,501,39841,3999501,27904694
+212111,Bituminous Coal and Lignite Surface Mining,190,259,14873,1477021,9030907
+212112,Bituminous Coal Underground Mining,101,189,24101,2462527,18536466
+212113,Anthracite Mining,38,53,867,59953,337321
+2122,Metal Ore Mining,262,329,40118,4176745,33922456
+21221,Iron Ore Mining,18,26,4836,528811,4054705
+212210,Iron Ore Mining,18,26,4836,528811,4054705
+21222,Gold Ore and Silver Ore Mining,164,189,15753,1691069,10702699
+212221,Gold Ore Mining,157,178,14467,1549744,9967466
+212222,Silver Ore Mining,10,11,1286,141325,735233
+21223,"Copper, Nickel, Lead, and Zinc Mining",36,59,16142,1537422,16700960
+212230,"Copper, Nickel, Lead, and Zinc Mining",36,59,16142,1537422,16700960
+21229,Other Metal Ore Mining,46,55,3387,419443,2464092
+212291,Uranium-Radium-Vanadium Ore Mining,12,19,217,24054,135031
+212299,All Other Metal Ore Mining,34,36,3170,395389,2329061
+2123,Nonmetallic Mineral Mining and Quarrying,2961,5227,87785,6696933,38347273
+21231,Stone Mining and Quarrying,1175,2450,43232,3198438,19178330
+212311,Dimension Stone Mining and Quarrying,345,395,5138,317032,1433441
+212312,Crushed and Broken Limestone Mining and Quarrying,529,1388,25891,1901906,11136067
+212313,Crushed and Broken Granite Mining and Quarrying,86,286,6061,470710,3685028
+212319,Other Crushed and Broken Stone Mining and Quarrying,293,381,6142,508790,2923794
+21232,"Sand, Gravel, Clay, and Ceramic and Refractory Minerals Mining and Quarrying",1701,2551,34689,2594544,13491867
+212321,Construction Sand and Gravel Mining,1520,2227,24864,1815211,8817781
+212322,Industrial Sand Mining,135,207,5612,469740,3059530
+212324,Kaolin and Ball Clay Mining,16,27,1960,150420,733075
+212325,Clay and Ceramic and Refractory Minerals Mining,62,90,2253,159173,881481
+21239,Other Nonmetallic Mineral Mining and Quarrying,186,226,9864,903951,5677076
+212391,"Potash, Soda, and Borate Mineral Mining",15,21,3585,390516,2940532
+212392,Phosphate Rock Mining,5,9,1611,151104,1123200
+212393,Other Chemical and Fertilizer Mineral Mining,41,45,2248,189966,784336
+212399,All Other Nonmetallic Mineral Mining,126,151,2420,172365,829008
+213,Support Activities for Mining,9716,11847,255509,25970559,102390686
+2131,Support Activities for Mining,9716,11847,255509,25970559,102390686
+21311,Support Activities for Mining,9716,11847,255509,25970559,102390686
+213111,Drilling Oil and Gas Wells,1508,2008,53277,5405172,20106048
+213112,Support Activities for Oil and Gas Operations,7731,9212,190758,19469508,78203637
+213113,Support Activities for Coal Mining,158,187,3154,287575,1435734
+213114,Support Activities for Metal Mining,175,236,5227,559880,1713343
+213115,Support Activities for Nonmetallic Minerals (except Fuels) Mining,195,204,3093,248424,931924
+22,Utilities,6772,20425,645214,78714666,733463209
+221,Utilities,6772,20425,645214,78714666,733463209
+2211,"Electric Power Generation, Transmission and Distribution",2441,12902,505132,64829274,560907957
+22111,Electric Power Generation,1158,4082,130954,17230868,151001170
+221111,Hydroelectric Power Generation,169,552,4633,508017,4753556
+221112,Fossil Fuel Electric Power Generation,241,1799,66913,8826107,90754243
+221113,Nuclear Electric Power Generation,36,164,38376,5133046,33078512
+221114,Solar Electric Power Generation,531,621,7822,1054415,6011433
+221115,Wind Electric Power Generation,102,629,8410,1139337,13073158
+221116,Geothermal Electric Power Generation,22,44,1335,166908,1173211
+221117,Biomass Electric Power Generation,75,113,2513,273836,958812
+221118,Other Electric Power Generation,92,160,952,129202,1198245
+22112,"Electric Power Transmission, Control, and Distribution",1361,8820,374178,47598406,409906787
+221121,Electric Bulk Power Transmission and Control,93,364,19570,2959586,17601105
+221122,Electric Power Distribution,1290,8456,354608,44638820,392305682
+2212,Natural Gas Distribution,446,2420,91556,10269552,153821316
+22121,Natural Gas Distribution,446,2420,91556,10269552,153821316
+221210,Natural Gas Distribution,446,2420,91556,10269552,153821316
+2213,"Water, Sewage and Other Systems",3950,5103,48526,3615840,18733936
+22131,Water Supply and Irrigation Systems,3596,4430,40710,3002986,15078667
+221310,Water Supply and Irrigation Systems,3596,4430,40710,3002986,15078667
+22132,Sewage Treatment Facilities,330,562,6096,414866,2392909
+221320,Sewage Treatment Facilities,330,562,6096,414866,2392909
+22133,Steam and Air-Conditioning Supply,49,111,1720,197988,1262360
+221330,Steam and Air-Conditioning Supply,49,111,1720,197988,1262360
+23,Construction,782487,800651,7361847,534390375,2918247676
+236,Construction of Buildings,247651,251634,1576171,124103776,1218848660
+2361,Residential Building Construction,207394,209456,882519,60610315,599178381
+23611,Residential Building Construction,207394,209456,882519,60610315,599178381
+236115,New Single-Family Housing Construction (except For-Sale Builders),59293,59568,238333,15139468,139861101
+236116,New Multifamily Housing Construction (except For-Sale Builders),3701,3931,50573,5221010,67656215
+236117,New Housing For-Sale Builders,11761,12612,130923,14780215,248981827
+236118,Residential Remodelers,132711,133345,462690,25469622,142679238
+2362,Nonresidential Building Construction,40344,42178,693652,63493461,619670279
+23621,Industrial Building Construction,2999,3173,75129,6470507,36987024
+236210,Industrial Building Construction,2999,3173,75129,6470507,36987024
+23622,Commercial and Institutional Building Construction,37402,39005,618523,57022954,582683255
+236220,Commercial and Institutional Building Construction,37402,39005,618523,57022954,582683255
+237,Heavy and Civil Engineering Construction,35179,38214,1012455,87804090,413148974
+2371,Utility System Construction,17795,19721,600146,49790999,203259717
+23711,Water and Sewer Line and Related Structures Construction,10602,10818,164091,12686499,64288764
+237110,Water and Sewer Line and Related Structures Construction,10602,10818,164091,12686499,64288764
+23712,Oil and Gas Pipeline and Related Structures Construction,1765,2166,175880,14580447,49610752
+237120,Oil and Gas Pipeline and Related Structures Construction,1765,2166,175880,14580447,49610752
+23713,Power and Communication Line and Related Structures Construction,5485,6737,260175,22524053,89360201
+237130,Power and Communication Line and Related Structures Construction,5485,6737,260175,22524053,89360201
+2372,Land Subdivision,4505,4618,22909,2183946,16762013
+23721,Land Subdivision,4505,4618,22909,2183946,16762013
+237210,Land Subdivision,4505,4618,22909,2183946,16762013
+2373,"Highway, Street, and Bridge Construction",8441,9202,306947,28345235,156121994
+23731,"Highway, Street, and Bridge Construction",8441,9202,306947,28345235,156121994
+237310,"Highway, Street, and Bridge Construction",8441,9202,306947,28345235,156121994
+2379,Other Heavy and Civil Engineering Construction,4533,4673,82453,7483910,37005250
+23799,Other Heavy and Civil Engineering Construction,4533,4673,82453,7483910,37005250
+237990,Other Heavy and Civil Engineering Construction,4533,4673,82453,7483910,37005250
+238,Specialty Trade Contractors,500271,510803,4773221,322482509,1286250042
+2381,"Foundation, Structure, and Building Exterior Contractors",102956,104432,923309,59134940,265459242
+23811,Poured Concrete Foundation and Structure Contractors,22440,22699,255010,17340555,76290361
+238110,Poured Concrete Foundation and Structure Contractors,22440,22699,255010,17340555,76290361
+23812,Structural Steel and Precast Concrete Contractors,3895,3972,79473,5721801,20592128
+238120,Structural Steel and Precast Concrete Contractors,3895,3972,79473,5721801,20592128
+23813,Framing Contractors,12475,12524,88851,4722018,26247424
+238130,Framing Contractors,12475,12524,88851,4722018,26247424
+23814,Masonry Contractors,18359,18481,137177,8134008,31484584
+238140,Masonry Contractors,18359,18481,137177,8134008,31484584
+23815,Glass and Glazing Contractors,6548,6756,65429,4310703,18082616
+238150,Glass and Glazing Contractors,6548,6756,65429,4310703,18082616
+23816,Roofing Contractors,24044,24532,204998,13301094,68783457
+238160,Roofing Contractors,24044,24532,204998,13301094,68783457
+23817,Siding Contractors,8996,9191,41738,2275104,11472147
+238170,Siding Contractors,8996,9191,41738,2275104,11472147
+23819,"Other Foundation, Structure, and Building Exterior Contractors",6244,6277,50633,3329657,12506525
+238190,"Other Foundation, Structure, and Building Exterior Contractors",6244,6277,50633,3329657,12506525
+2382,Building Equipment Contractors,193216,199350,2271590,163110271,597642952
+23821,Electrical Contractors and Other Wiring Installation Contractors,79611,81842,951773,68413223,247563901
+238210,Electrical Contractors and Other Wiring Installation Contractors,79611,81842,951773,68413223,247563901
+23822,"Plumbing, Heating, and Air-Conditioning Contractors",107004,109601,1176759,82235079,306277104
+238220,"Plumbing, Heating, and Air-Conditioning Contractors",107004,109601,1176759,82235079,306277104
+23829,Other Building Equipment Contractors,6721,7907,143058,12461969,43801947
+238290,Other Building Equipment Contractors,6721,7907,143058,12461969,43801947
+2383,Building Finishing Contractors,125341,127033,847233,49079707,191287023
+23831,Drywall and Insulation Contractors,19495,20162,257294,15950870,60421112
+238310,Drywall and Insulation Contractors,19495,20162,257294,15950870,60421112
+23832,Painting and Wall Covering Contractors,37830,37963,197707,10453429,34036198
+238320,Painting and Wall Covering Contractors,37830,37963,197707,10453429,34036198
+23833,Flooring Contractors,17777,18069,85815,4911661,25367089
+238330,Flooring Contractors,17777,18069,85815,4911661,25367089
+23834,Tile and Terrazzo Contractors,10670,10710,59006,3283253,12169402
+238340,Tile and Terrazzo Contractors,10670,10710,59006,3283253,12169402
+23835,Finish Carpentry Contractors,31854,32169,168430,9697606,42970056
+238350,Finish Carpentry Contractors,31854,32169,168430,9697606,42970056
+23839,Other Building Finishing Contractors,7753,7960,78981,4782888,16323166
+238390,Other Building Finishing Contractors,7753,7960,78981,4782888,16323166
+2389,Other Specialty Trade Contractors,79000,79988,731089,51157591,231860825
+23891,Site Preparation Contractors,39242,39686,435837,31539528,144455874
+238910,Site Preparation Contractors,39242,39686,435837,31539528,144455874
+23899,All Other Specialty Trade Contractors,39784,40302,295252,19618063,87404951
+238990,All Other Specialty Trade Contractors,39784,40302,295252,19618063,87404951
+31-33,Manufacturing,239265,285500,12188330,851307959,7072148824
+311,Food Manufacturing,25675,30503,1652378,89111338,1047852946
+3111,Animal Food Manufacturing,1203,1869,60435,3875871,73014874
+31111,Animal Food Manufacturing,1203,1869,60435,3875871,73014874
+311111,Dog and Cat Food Manufacturing,337,437,28548,1894825,27491038
+311119,Other Animal Food Manufacturing,875,1432,31887,1981046,45523836
+3112,Grain and Oilseed Milling,577,944,59310,4268676,141197553
+31121,Flour Milling and Malt Manufacturing,291,476,21988,1413469,24515391
+311211,Flour Milling,204,348,15658,1040423,19139014
+311212,Rice Milling,63,89,5521,314791,4349301
+311213,Malt Manufacturing,27,39,809,58255,1027076
+31122,Starch and Vegetable Fats and Oils Manufacturing,221,369,25477,1994068,107200684
+311221,Wet Corn Milling,32,70,7715,707464,17655099
+311224,Soybean and Other Oilseed Processing,102,181,9175,787694,69641445
+311225,Fats and Oils Refining and Blending,95,118,8587,498910,19904140
+31123,Breakfast Cereal Manufacturing,74,99,11845,861139,9481478
+311230,Breakfast Cereal Manufacturing,74,99,11845,861139,9481478
+3113,Sugar and Confectionery Product Manufacturing,1719,1907,86927,5062557,45616549
+31131,Sugar Manufacturing,60,91,14469,1027540,11825876
+311313,Beet Sugar Manufacturing,16,32,7010,448460,4294588
+311314,Cane Sugar Manufacturing,44,59,7459,579080,7531288
+31134,Nonchocolate Confectionery Manufacturing,505,538,27886,1734193,13808931
+311340,Nonchocolate Confectionery Manufacturing,505,538,27886,1734193,13808931
+31135,Chocolate and Confectionery Manufacturing,1166,1278,44572,2300824,19981742
+311351,Chocolate and Confectionery Manufacturing from Cacao Beans,250,280,11908,757040,7073289
+311352,Confectionery Manufacturing from Purchased Chocolate,927,998,32664,1543784,12908453
+3114,Fruit and Vegetable Preserving and Specialty Food Manufacturing,1586,1963,163370,9224019,87573229
+31141,Frozen Food Manufacturing,593,766,88985,4653992,42094566
+311411,"Frozen Fruit, Juice, and Vegetable Manufacturing",139,214,28070,1506299,17792671
+311412,Frozen Specialty Food Manufacturing,460,552,60915,3147693,24301895
+31142,"Fruit and Vegetable Canning, Pickling, and Drying",1009,1197,74385,4570027,45478663
+311421,Fruit and Vegetable Canning,691,811,47466,2980729,29854091
+311422,Specialty Canning,104,118,9633,629425,7215254
+311423,Dried and Dehydrated Food Manufacturing,225,268,17286,959873,8409318
+3115,Dairy Product Manufacturing,1197,1720,162595,10205371,159290436
+31151,Dairy Product (except Frozen) Manufacturing,756,1232,139195,8926557,147943938
+311511,Fluid Milk Manufacturing,223,421,57058,3652448,49661946
+311512,Creamery Butter Manufacturing,43,57,4075,279310,9566019
+311513,Cheese Manufacturing,410,579,60219,3756174,67558530
+311514,"Dry, Condensed, and Evaporated Dairy Product Manufacturing",122,175,17843,1238625,21157443
+31152,Ice Cream and Frozen Dessert Manufacturing,452,488,23400,1278814,11346498
+311520,Ice Cream and Frozen Dessert Manufacturing,452,488,23400,1278814,11346498
+3116,Animal Slaughtering and Processing,2966,3663,534156,27243790,299546325
+31161,Animal Slaughtering and Processing,2966,3663,534156,27243790,299546325
+311611,Animal (except Poultry) Slaughtering,1232,1311,162918,9235124,125770706
+311612,Meat Processed from Carcasses,1421,1636,130494,7226542,76665333
+311613,Rendering and Meat Byproduct Processing,76,197,11196,710779,8197827
+311615,Poultry Processing,295,519,229548,10071345,88912459
+3117,Seafood Product Preparation and Packaging,435,528,29146,1667486,14539227
+31171,Seafood Product Preparation and Packaging,435,528,29146,1667486,14539227
+311710,Seafood Product Preparation and Packaging,435,528,29146,1667486,14539227
+3118,Bakeries and Tortilla Manufacturing,12275,13210,304732,13671480,86004747
+31181,Bread and Bakery Product Manufacturing,11221,11952,229086,9792412,53829632
+311811,Retail Bakeries,8628,8979,93603,2900219,11725362
+311812,Commercial Bakeries,2447,2745,113039,5788234,34870939
+311813,"Frozen Cakes, Pies, and Other Pastries Manufacturing",192,228,22444,1103959,7233331
+31182,"Cookie, Cracker, and Pasta Manufacturing",698,829,54964,2933967,25858960
+311821,Cookie and Cracker Manufacturing,375,439,31632,1572064,9877283
+311824,"Dry Pasta, Dough, and Flour Mixes Manufacturing from Purchased Flour",328,390,23332,1361903,15981677
+31183,Tortilla Manufacturing,389,429,20682,945101,6316155
+311830,Tortilla Manufacturing,389,429,20682,945101,6316155
+3119,Other Food Manufacturing,4084,4699,251707,13892088,141070006
+31191,Snack Food Manufacturing,626,751,67374,3556544,43148259
+311911,Roasted Nuts and Peanut Butter Manufacturing,228,267,18867,1131768,13959345
+311919,Other Snack Food Manufacturing,400,484,48507,2424776,29188914
+31192,Coffee and Tea Manufacturing,1014,1090,22372,1269646,14642605
+311920,Coffee and Tea Manufacturing,1014,1090,22372,1269646,14642605
+31193,Flavoring Syrup and Concentrate Manufacturing,149,170,8621,657418,11383848
+311930,Flavoring Syrup and Concentrate Manufacturing,149,170,8621,657418,11383848
+31194,Seasoning and Dressing Manufacturing,745,873,47100,3120501,27927652
+311941,"Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing",342,402,23972,1442271,13987106
+311942,Spice and Extract Manufacturing,410,471,23128,1678230,13940546
+31199,All Other Food Manufacturing,1615,1815,106240,5287979,43967642
+311991,Perishable Prepared Food Manufacturing,852,955,74259,3365824,25925157
+311999,All Other Miscellaneous Food Manufacturing,771,860,31981,1922155,18042485
+312,Beverage and Tobacco Product Manufacturing,11382,12373,280521,15870502,176547377
+3121,Beverage Manufacturing,11272,12240,268737,14905217,125624470
+31211,Soft Drink and Ice Manufacturing,858,1300,84623,5402514,52165637
+312111,Soft Drink Manufacturing,396,610,67219,4329511,41673999
+312112,Bottled Water Manufacturing,213,293,11912,769116,9314889
+312113,Ice Manufacturing,254,397,5492,303887,1176749
+31212,Breweries,4922,5165,95186,4223849,29905825
+312120,Breweries,4922,5165,95186,4223849,29905825
+31213,Wineries,4286,4494,65192,3691497,24952086
+312130,Wineries,4286,4494,65192,3691497,24952086
+31214,Distilleries,1226,1281,23736,1587357,18600922
+312140,Distilleries,1226,1281,23736,1587357,18600922
+3122,Tobacco Manufacturing,110,133,11784,965285,50922907
+31223,Tobacco Manufacturing,110,133,11784,965285,50922907
+312230,Tobacco Manufacturing,110,133,11784,965285,50922907
+313,Textile Mills,1568,1786,83740,4236728,27669316
+3131,"Fiber, Yarn, and Thread Mills",211,262,20713,876506,6938111
+31311,"Fiber, Yarn, and Thread Mills",211,262,20713,876506,6938111
+313110,"Fiber, Yarn, and Thread Mills",211,262,20713,876506,6938111
+3132,Fabric Mills,679,772,40866,2155853,13747904
+31321,Broadwoven Fabric Mills,229,260,13806,635592,3667429
+313210,Broadwoven Fabric Mills,229,260,13806,635592,3667429
+31322,Narrow Fabric Mills and Schiffli Machine Embroidery,168,174,5173,244986,978937
+313220,Narrow Fabric Mills and Schiffli Machine Embroidery,168,174,5173,244986,978937
+31323,Nonwoven Fabric Mills,188,229,16609,1024830,7740665
+313230,Nonwoven Fabric Mills,188,229,16609,1024830,7740665
+31324,Knit Fabric Mills,105,109,5278,250445,1360873
+313240,Knit Fabric Mills,105,109,5278,250445,1360873
+3133,Textile and Fabric Finishing and Fabric Coating Mills,716,752,22161,1204369,6983301
+31331,Textile and Fabric Finishing Mills,577,599,15084,754420,4187450
+313310,Textile and Fabric Finishing Mills,577,599,15084,754420,4187450
+31332,Fabric Coating Mills,143,153,7077,449949,2795851
+313320,Fabric Coating Mills,143,153,7077,449949,2795851
+314,Textile Product Mills,5002,5206,105699,4754237,25615081
+3141,Textile Furnishings Mills,1282,1371,47961,2138790,13481321
+31411,Carpet and Rug Mills,178,225,27178,1353129,9900606
+314110,Carpet and Rug Mills,178,225,27178,1353129,9900606
+31412,Curtain and Linen Mills,1104,1146,20783,785661,3580715
+314120,Curtain and Linen Mills,1104,1146,20783,785661,3580715
+3149,Other Textile Product Mills,3727,3835,57738,2615447,12133760
+31491,Textile Bag and Canvas Mills,1350,1389,22624,1096130,5171875
+314910,Textile Bag and Canvas Mills,1350,1389,22624,1096130,5171875
+31499,All Other Textile Product Mills,2379,2446,35114,1519317,6961885
+314994,"Rope, Cordage, Twine, Tire Cord, and Tire Fabric Mills",120,130,6371,367458,1992504
+314999,All Other Miscellaneous Textile Product Mills,2260,2316,28743,1151859,4969381
+315,Apparel Manufacturing,4638,4733,70315,2784997,10974035
+3151,Apparel Knitting Mills,188,196,8915,333031,1196405
+31511,Hosiery and Sock Mills,93,98,6241,233005,803408
+315110,Hosiery and Sock Mills,93,98,6241,233005,803408
+31519,Other Apparel Knitting Mills,95,98,2674,100026,392997
+315190,Other Apparel Knitting Mills,95,98,2674,100026,392997
+3152,Cut and Sew Apparel Manufacturing,3756,3824,52307,2047849,8119907
+31521,Cut and Sew Apparel Contractors,2300,2316,24661,834865,2588843
+315210,Cut and Sew Apparel Contractors,2300,2316,24661,834865,2588843
+31522,Men’s and Boys’ Cut and Sew Apparel Manufacturing,395,421,12395,436204,1430739
+315220,Men’s and Boys’ Cut and Sew Apparel Manufacturing,395,421,12395,436204,1430739
+31524,"Women’s, Girls’, and Infants’ Cut and Sew Apparel Manufacturing",686,689,8860,501742,3001179
+315240,"Women’s, Girls’, and Infants’ Cut and Sew Apparel Manufacturing",686,689,8860,501742,3001179
+31528,Other Cut and Sew Apparel Manufacturing,395,398,6391,275038,1099146
+315280,Other Cut and Sew Apparel Manufacturing,395,398,6391,275038,1099146
+3159,Apparel Accessories and Other Apparel Manufacturing,701,713,9093,404117,1657723
+31599,Apparel Accessories and Other Apparel Manufacturing,701,713,9093,404117,1657723
+315990,Apparel Accessories and Other Apparel Manufacturing,701,713,9093,404117,1657723
+316,Leather and Allied Product Manufacturing,1047,1076,25106,1132026,5158996
+3161,Leather and Hide Tanning and Finishing,158,167,3121,171261,1118133
+31611,Leather and Hide Tanning and Finishing,158,167,3121,171261,1118133
+316110,Leather and Hide Tanning and Finishing,158,167,3121,171261,1118133
+3162,Footwear Manufacturing,214,224,9950,459243,1957415
+31621,Footwear Manufacturing,214,224,9950,459243,1957415
+316210,Footwear Manufacturing,214,224,9950,459243,1957415
+3169,Other Leather and Allied Product Manufacturing,677,685,12035,501522,2083448
+31699,Other Leather and Allied Product Manufacturing,677,685,12035,501522,2083448
+316992,Women's Handbag and Purse Manufacturing,74,76,1978,101916,462187
+316998,All Other Leather Good and Allied Product Manufacturing,603,609,10057,399606,1621261
+321,Wood Product Manufacturing,11761,13993,446052,24478201,174157749
+3211,Sawmills and Wood Preservation,2585,3067,89731,5402485,50240492
+32111,Sawmills and Wood Preservation,2585,3067,89731,5402485,50240492
+321113,Sawmills,2347,2706,78889,4782810,40566244
+321114,Wood Preservation,250,361,10842,619675,9674248
+3212,"Veneer, Plywood, and Engineered Wood Product Manufacturing",1019,1445,85082,5013975,42708161
+32121,"Veneer, Plywood, and Engineered Wood Product Manufacturing",1019,1445,85082,5013975,42708161
+321211,Hardwood Veneer and Plywood Manufacturing,182,207,11602,641749,4050779
+321212,Softwood Veneer and Plywood Manufacturing,47,75,12620,794858,6024682
+321213,Engineered Wood Member (except Truss) Manufacturing,87,111,6525,409838,4807284
+321214,Truss Manufacturing,599,856,39815,2169956,14942359
+321219,Reconstituted Wood Product Manufacturing,132,196,14520,997574,12883057
+3219,Other Wood Product Manufacturing,8284,9481,271239,14061741,81209096
+32191,Millwork,2931,3348,119622,6401905,38163070
+321911,Wood Window and Door Manufacturing,920,1093,62010,3484625,19129790
+321912,"Cut Stock, Resawing Lumber, and Planing",643,739,21623,1145174,8327123
+321918,Other Millwork (including Flooring),1404,1516,35989,1772106,10706157
+32192,Wood Container and Pallet Manufacturing,2364,2767,59688,2859086,17056279
+321920,Wood Container and Pallet Manufacturing,2364,2767,59688,2859086,17056279
+32199,All Other Wood Product Manufacturing,3033,3366,91929,4800750,25989747
+321991,Manufactured Home (Mobile Home) Manufacturing,166,245,32042,1739538,7572649
+321992,Prefabricated Wood Building Manufacturing,656,752,23628,1295602,7885888
+321999,All Other Miscellaneous Wood Product Manufacturing,2220,2369,36259,1765610,10531210
+322,Paper Manufacturing,2236,3822,355323,25558160,219870834
+3221,"Pulp, Paper, and Paperboard Mills",216,416,91740,8261425,83029210
+32211,Pulp Mills,24,39,9453,941308,8617887
+322110,Pulp Mills,24,39,9453,941308,8617887
+32212,Paper Mills,130,202,44836,3652747,33720747
+322121,Paper (except Newsprint) Mills,120,189,43334,3525826,32539271
+322122,Newsprint Mills,12,13,1502,126921,1181476
+32213,Paperboard Mills,80,175,37451,3667370,40690576
+322130,Paperboard Mills,80,175,37451,3667370,40690576
+3222,Converted Paper Product Manufacturing,2069,3406,263583,17296735,136841624
+32221,Paperboard Container Manufacturing,966,1885,156372,10437593,83881046
+322211,Corrugated and Solid Fiber Box Manufacturing,564,1052,80507,5522325,47130045
+322212,Folding Paperboard Box Manufacturing,291,567,56240,3732454,27739173
+322219,Other Paperboard Container Manufacturing,153,266,19625,1182814,9011828
+32222,Paper Bag and Coated and Treated Paper Manufacturing,510,708,57432,3889754,26760118
+322220,Paper Bag and Coated and Treated Paper Manufacturing,510,708,57432,3889754,26760118
+32223,Stationery Product Manufacturing,263,317,15486,852989,6431058
+322230,Stationery Product Manufacturing,263,317,15486,852989,6431058
+32229,Other Converted Paper Product Manufacturing,396,496,34293,2116399,19769402
+322291,Sanitary Paper Product Manufacturing,96,132,18655,1232948,14060983
+322299,All Other Converted Paper Product Manufacturing,306,364,15638,883451,5708419
+323,Printing and Related Support Activities,21328,22651,389036,21674851,91269651
+3231,Printing and Related Support Activities,21328,22651,389036,21674851,91269651
+32311,Printing,20390,21615,371385,20721770,88179077
+323111,Commercial Printing (except Screen and Books),14355,15430,282135,16718709,71269137
+323113,Commercial Screen Printing,5724,5800,69967,2973145,12023805
+323117,Books Printing,356,385,19283,1029916,4886135
+32312,Support Activities for Printing,965,1036,17651,953081,3090574
+323120,Support Activities for Printing,965,1036,17651,953081,3090574
+324,Petroleum and Coal Products Manufacturing,870,2111,100614,12494658,838319595
+3241,Petroleum and Coal Products Manufacturing,870,2111,100614,12494658,838319595
+32411,Petroleum Refineries,69,153,56784,8812320,779138265
+324110,Petroleum Refineries,69,153,56784,8812320,779138265
+32412,"Asphalt Paving, Roofing, and Saturated Materials Manufacturing",558,1597,27830,2270346,33882412
+324121,Asphalt Paving Mixture and Block Manufacturing,463,1397,16755,1328549,18641212
+324122,Asphalt Shingle and Coating Materials Manufacturing,104,200,11075,941797,15241200
+32419,Other Petroleum and Coal Products Manufacturing,268,361,16000,1411992,25298918
+324191,Petroleum Lubricating Oil and Grease Manufacturing,215,284,12325,1101361,19608290
+324199,All Other Petroleum and Coal Products Manufacturing,55,77,3675,310631,5690628
+325,Chemical Manufacturing,10455,14601,895729,84133866,907300245
+3251,Basic Chemical Manufacturing,1244,2645,163900,17842145,298257957
+32511,Petrochemical Manufacturing,41,71,9971,1455090,72731235
+325110,Petrochemical Manufacturing,41,71,9971,1455090,72731235
+32512,Industrial Gas Manufacturing,92,657,15143,1300138,16129381
+325120,Industrial Gas Manufacturing,92,657,15143,1300138,16129381
+32513,Synthetic Dye and Pigment Manufacturing,102,125,7896,776567,6752973
+325130,Synthetic Dye and Pigment Manufacturing,102,125,7896,776567,6752973
+32518,Other Basic Inorganic Chemical Manufacturing,368,647,41788,4416363,42528553
+325180,Other Basic Inorganic Chemical Manufacturing,368,647,41788,4416363,42528553
+32519,Other Basic Organic Chemical Manufacturing,716,1145,89102,9893987,160115815
+325193,Ethyl Alcohol Manufacturing,118,206,10024,896514,47464536
+325194,"Cyclic Crude, Intermediate, and Gum and Wood Chemical Manufacturing",47,69,5856,512280,5683585
+325199,All Other Basic Organic Chemical Manufacturing,567,870,73222,8485193,106967694
+3252,"Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing",1133,1523,111780,10183729,132939349
+32521,Resin and Synthetic Rubber Manufacturing,1039,1401,97215,9353466,125571676
+325211,Plastics Material and Resin Manufacturing,925,1258,87075,8435160,117021925
+325212,Synthetic Rubber Manufacturing,129,143,10140,918306,8549751
+32522,Artificial and Synthetic Fibers and Filaments Manufacturing,105,122,14565,830263,7367673
+325220,Artificial and Synthetic Fibers and Filaments Manufacturing,105,122,14565,830263,7367673
+3253,"Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing",770,1049,34478,3218536,52512273
+32531,Fertilizer Manufacturing,579,803,22490,2138772,33693072
+325311,Nitrogenous Fertilizer Manufacturing,163,205,6904,901432,18737202
+325312,Phosphatic Fertilizer Manufacturing,46,78,5952,604351,8406160
+325314,Fertilizer (Mixing Only) Manufacturing,387,520,9634,632989,6549710
+32532,Pesticide and Other Agricultural Chemical Manufacturing,196,246,11988,1079764,18819201
+325320,Pesticide and Other Agricultural Chemical Manufacturing,196,246,11988,1079764,18819201
+3254,Pharmaceutical and Medicine Manufacturing,2305,2882,314242,33444217,236310721
+32541,Pharmaceutical and Medicine Manufacturing,2305,2882,314242,33444217,236310721
+325411,Medicinal and Botanical Manufacturing,709,754,35925,2788829,15480254
+325412,Pharmaceutical Preparation Manufacturing,1179,1444,165088,17608704,149284530
+325413,In-Vitro Diagnostic Substance Manufacturing,201,261,40884,4484182,21751315
+325414,Biological Product (except Diagnostic) Manufacturing,293,423,72345,8562502,49794622
+3255,"Paint, Coating, and Adhesive Manufacturing",1312,1681,72447,5332137,51167842
+32551,Paint and Coating Manufacturing,954,1142,42280,3020072,31858596
+325510,Paint and Coating Manufacturing,954,1142,42280,3020072,31858596
+32552,Adhesive Manufacturing,377,539,30167,2312065,19309246
+325520,Adhesive Manufacturing,377,539,30167,2312065,19309246
+3256,"Soap, Cleaning Compound, and Toilet Preparation Manufacturing",2281,2558,111101,7492721,80384447
+32561,Soap and Cleaning Compound Manufacturing,1237,1434,57460,4078608,44150823
+325611,Soap and Other Detergent Manufacturing,748,866,33859,2169153,26082020
+325612,Polish and Other Sanitation Good Manufacturing,417,452,17318,1265268,7808638
+325613,Surface Active Agent Manufacturing,92,116,6283,644187,10260165
+32562,Toilet Preparation Manufacturing,1058,1124,53641,3414113,36233624
+325620,Toilet Preparation Manufacturing,1058,1124,53641,3414113,36233624
+3259,Other Chemical Product and Preparation Manufacturing,1791,2263,87781,6620381,55727656
+32591,Printing Ink Manufacturing,163,301,9139,653787,4251277
+325910,Printing Ink Manufacturing,163,301,9139,653787,4251277
+32592,Explosives Manufacturing,55,90,7776,616277,3143511
+325920,Explosives Manufacturing,55,90,7776,616277,3143511
+32599,All Other Chemical Product and Preparation Manufacturing,1578,1872,70866,5350317,48332868
+325991,Custom Compounding of Purchased Resins,340,422,21372,1480267,14046366
+325992,"Photographic Film, Paper, Plate, and Chemical Manufacturing",138,147,6641,437590,4749379
+325998,All Other Miscellaneous Chemical Product and Preparation Manufacturing,1112,1303,42853,3432460,29537123
+326,Plastics and Rubber Products Manufacturing,8369,11487,812715,47311307,301582020
+3261,Plastics Product Manufacturing,7119,9673,672105,38555080,251892518
+32611,Plastics Packaging Materials and Unlaminated Film and Sheet Manufacturing,867,1207,105349,7020942,50720965
+326111,Plastics Bag and Pouch Manufacturing,266,352,37026,2339325,16320426
+326112,Plastics Packaging Film and Sheet (including Laminated) Manufacturing,318,418,34071,2279958,16566149
+326113,Unlaminated Plastics Film and Sheet (except Packaging) Manufacturing,330,437,34252,2401659,17834390
+32612,"Plastics Pipe, Pipe Fitting, and Unlaminated Profile Shape Manufacturing",537,826,44135,2737698,27236937
+326121,Unlaminated Plastics Profile Shape Manufacturing,290,342,18806,1200075,9174458
+326122,Plastics Pipe and Pipe Fitting Manufacturing,250,484,25329,1537623,18062479
+32613,"Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing",205,224,11949,798450,4489936
+326130,"Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing",205,224,11949,798450,4489936
+32614,Polystyrene Foam Product Manufacturing,288,413,27221,1559815,11109608
+326140,Polystyrene Foam Product Manufacturing,288,413,27221,1559815,11109608
+32615,Urethane and Other Foam Product (except Polystyrene) Manufacturing,446,662,32267,1808923,12961420
+326150,Urethane and Other Foam Product (except Polystyrene) Manufacturing,446,662,32267,1808923,12961420
+32616,Plastics Bottle Manufacturing,184,472,37743,2219016,17107679
+326160,Plastics Bottle Manufacturing,184,472,37743,2219016,17107679
+32619,Other Plastics Product Manufacturing,4807,5869,413441,22410236,128265973
+326191,Plastics Plumbing Fixture Manufacturing,268,303,20306,978098,6067509
+326199,All Other Plastics Product Manufacturing,4545,5566,393135,21432138,122198464
+3262,Rubber Product Manufacturing,1315,1814,140610,8756227,49689502
+32621,Tire Manufacturing,299,481,57520,3965900,22368386
+326211,Tire Manufacturing (except Retreading),78,131,51236,3633115,20754623
+326212,Tire Retreading,228,350,6284,332785,1613763
+32622,Rubber and Plastics Hoses and Belting Manufacturing,194,267,19658,1155477,7160890
+326220,Rubber and Plastics Hoses and Belting Manufacturing,194,267,19658,1155477,7160890
+32629,Other Rubber Product Manufacturing,842,1066,63432,3634850,20160226
+326291,Rubber Product Manufacturing for Mechanical Use,312,385,28319,1502230,7158438
+326299,All Other Rubber Product Manufacturing,545,681,35113,2132620,13001788
+327,Nonmetallic Mineral Product Manufacturing,8807,14951,407740,26764947,163278910
+3271,Clay Product and Refractory Manufacturing,868,1031,35810,2040689,9360711
+32711,"Pottery, Ceramics, and Plumbing Fixture Manufacturing",547,567,12552,664659,2717227
+327110,"Pottery, Ceramics, and Plumbing Fixture Manufacturing",547,567,12552,664659,2717227
+32712,Clay Building Material and Refractories Manufacturing,324,464,23258,1376030,6643484
+327120,Clay Building Material and Refractories Manufacturing,324,464,23258,1376030,6643484
+3272,Glass and Glass Product Manufacturing,1318,1569,88645,5662805,31954163
+32721,Glass and Glass Product Manufacturing,1318,1569,88645,5662805,31954163
+327211,Flat Glass Manufacturing,92,128,12291,783443,5077627
+327212,Other Pressed and Blown Glass and Glassware Manufacturing,366,387,11415,734536,3726067
+327213,Glass Container Manufacturing,39,78,15042,1054830,7138677
+327215,Glass Product Manufacturing Made of Purchased Glass,847,976,49897,3089996,16011792
+3273,Cement and Concrete Product Manufacturing,3790,8762,185552,12416711,79272518
+32731,Cement Manufacturing,88,186,13978,967317,11446208
+327310,Cement Manufacturing,88,186,13978,967317,11446208
+32732,Ready-Mix Concrete Manufacturing,1944,5969,89259,6403887,42319332
+327320,Ready-Mix Concrete Manufacturing,1944,5969,89259,6403887,42319332
+32733,"Concrete Pipe, Brick, and Block Manufacturing",449,776,22051,1425744,7649421
+327331,Concrete Block and Brick Manufacturing,378,632,16935,1076235,5803213
+327332,Concrete Pipe Manufacturing,75,144,5116,349509,1846208
+32739,Other Concrete Product Manufacturing,1439,1831,60264,3619763,17857557
+327390,Other Concrete Product Manufacturing,1439,1831,60264,3619763,17857557
+3274,Lime and Gypsum Product Manufacturing,131,282,15851,1324769,12259512
+32741,Lime Manufacturing,30,98,3986,316304,2855693
+327410,Lime Manufacturing,30,98,3986,316304,2855693
+32742,Gypsum Product Manufacturing,101,184,11865,1008465,9403819
+327420,Gypsum Product Manufacturing,101,184,11865,1008465,9403819
+3279,Other Nonmetallic Mineral Product Manufacturing,2788,3307,81882,5319973,30432006
+32791,Abrasive Product Manufacturing,221,261,10912,758302,3773425
+327910,Abrasive Product Manufacturing,221,261,10912,758302,3773425
+32799,All Other Nonmetallic Mineral Product Manufacturing,2572,3046,70970,4561671,26658581
+327991,Cut Stone and Stone Product Manufacturing,2031,2134,36565,2047006,7995598
+327992,Ground or Treated Mineral and Earth Manufacturing,142,265,8942,718505,5807921
+327993,Mineral Wool Manufacturing,148,239,13662,999921,7428929
+327999,All Other Miscellaneous Nonmetallic Mineral Product Manufacturing,271,408,11801,796239,5426133
+331,Primary Metal Manufacturing,2649,3579,351722,27860765,323947784
+3311,Iron and Steel Mills and Ferroalloy Manufacturing,200,314,79317,8554524,129801592
+33111,Iron and Steel Mills and Ferroalloy Manufacturing,200,314,79317,8554524,129801592
+331110,Iron and Steel Mills and Ferroalloy Manufacturing,200,314,79317,8554524,129801592
+3312,Steel Product Manufacturing from Purchased Steel,500,709,52740,4091052,45179584
+33121,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,175,260,24835,2061740,20404757
+331210,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,175,260,24835,2061740,20404757
+33122,Rolling and Drawing of Purchased Steel,335,449,27905,2029312,24774827
+331221,Rolled Steel Shape Manufacturing,177,230,13191,1095576,15915539
+331222,Steel Wire Drawing,162,219,14714,933736,8859288
+3313,Alumina and Aluminum Production and Processing,307,442,58231,4231133,51240435
+33131,Alumina and Aluminum Production and Processing,307,442,58231,4231133,51240435
+331313,Alumina Refining and Primary Aluminum Production,29,34,4197,357866,3156491
+331314,Secondary Smelting and Alloying of Aluminum,68,95,5712,421363,9313865
+331315,"Aluminum Sheet, Plate, and Foil Manufacturing",52,80,18643,1675813,21958811
+331318,"Other Aluminum Rolling, Drawing, and Extruding",167,233,29679,1776091,16811268
+3314,Nonferrous Metal (except Aluminum) Production and Processing,555,747,55042,4129009,64979386
+33141,Nonferrous Metal (except Aluminum) Smelting and Refining,98,115,7597,618189,12805392
+331410,Nonferrous Metal (except Aluminum) Smelting and Refining,98,115,7597,618189,12805392
+33142,"Copper Rolling, Drawing, Extruding, and Alloying",140,222,25199,1777262,36516163
+331420,"Copper Rolling, Drawing, Extruding, and Alloying",140,222,25199,1777262,36516163
+33149,"Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, Extruding, and Alloying",335,410,22246,1733558,15657831
+331491,"Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, and Extruding",188,225,13100,1017391,6842264
+331492,"Secondary Smelting, Refining, and Alloying of Nonferrous Metal (except Copper and Aluminum)",154,185,9146,716167,8815567
+3315,Foundries,1173,1367,106392,6855047,32746787
+33151,Ferrous Metal Foundries,447,546,56611,3816364,19525396
+331511,Iron Foundries,238,286,32406,2270855,11942865
+331512,Steel Investment Foundries,86,112,14381,929988,3945214
+331513,Steel Foundries (except Investment),131,148,9824,615521,3637317
+33152,Nonferrous Metal Foundries,738,821,49781,3038683,13221391
+331523,Nonferrous Metal Die-Casting Foundries,284,321,28481,1702245,7415362
+331524,Aluminum Foundries (except Die-Casting),248,264,12093,750112,2879262
+331529,Other Nonferrous Metal Foundries (except Die-Casting),223,236,9207,586326,2926767
+332,Fabricated Metal Product Manufacturing,49484,54040,1412586,89649933,472135411
+3321,Forging and Stamping,1728,1981,93952,5982243,36836514
+33211,Forging and Stamping,1728,1981,93952,5982243,36836514
+332111,Iron and Steel Forging,204,253,16339,1146736,7698087
+332112,Nonferrous Forging,46,52,5695,415784,2769943
+332114,Custom Roll Forming,333,391,16187,1082533,9604102
+332117,Powder Metallurgy Part Manufacturing,122,140,8765,499694,2072967
+332119,"Metal Crown, Closure, and Other Metal Stamping (except Automotive)",1044,1145,46966,2837496,14691415
+3322,Cutlery and Handtool Manufacturing,938,1032,33171,2015582,11327169
+33221,Cutlery and Handtool Manufacturing,938,1032,33171,2015582,11327169
+332215,"Metal Kitchen Cookware, Utensil, Cutlery, and Flatware (except Precious) Manufacturing",204,213,7428,474043,3341473
+332216,Saw Blade and Handtool Manufacturing,737,819,25743,1541539,7985696
+3323,Architectural and Structural Metals Manufacturing,13179,14347,404187,25294993,150801951
+33231,Plate Work and Fabricated Structural Product Manufacturing,5415,5923,178897,11983162,81854789
+332311,Prefabricated Metal Building and Component Manufacturing,716,799,28109,1937492,13949561
+332312,Fabricated Structural Metal Manufacturing,3097,3430,107516,7345384,55691507
+332313,Plate Work Manufacturing,1627,1694,43272,2700286,12213721
+33232,Ornamental and Architectural Metal Products Manufacturing,7829,8424,225290,13311831,68947162
+332321,Metal Window and Door Manufacturing,857,1018,59168,3387109,19600991
+332322,Sheet Metal Work Manufacturing,4250,4605,124704,7548072,38489619
+332323,Ornamental and Architectural Metal Work Manufacturing,2747,2801,41418,2376650,10856552
+3324,"Boiler, Tank, and Shipping Container Manufacturing",1093,1417,88670,6378582,47001700
+33241,Power Boiler and Heat Exchanger Manufacturing,198,258,22715,1758926,8242554
+332410,Power Boiler and Heat Exchanger Manufacturing,198,258,22715,1758926,8242554
+33242,Metal Tank (Heavy Gauge) Manufacturing,596,708,34002,2314545,11362778
+332420,Metal Tank (Heavy Gauge) Manufacturing,596,708,34002,2314545,11362778
+33243,"Metal Can, Box, and Other Metal Container (Light Gauge) Manufacturing",307,451,31953,2305111,27396368
+332431,Metal Can Manufacturing,68,175,21594,1735284,22792627
+332439,Other Metal Container Manufacturing,243,276,10359,569827,4603741
+3325,Hardware Manufacturing,498,550,30575,1930842,11355091
+33251,Hardware Manufacturing,498,550,30575,1930842,11355091
+332510,Hardware Manufacturing,498,550,30575,1930842,11355091
+3326,Spring and Wire Product Manufacturing,867,1016,34855,2049029,11195395
+33261,Spring and Wire Product Manufacturing,867,1016,34855,2049029,11195395
+332613,Spring Manufacturing,277,340,16123,951806,5069789
+332618,Other Fabricated Wire Product Manufacturing,593,676,18732,1097223,6125606
+3327,"Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing",21412,22081,355785,22035494,79616999
+33271,Machine Shops,17130,17433,218350,13449119,44674911
+332710,Machine Shops,17130,17433,218350,13449119,44674911
+33272,"Turned Product and Screw, Nut, and Bolt Manufacturing",4351,4648,137435,8586375,34942088
+332721,Precision Turned Product Manufacturing,3780,3939,102053,6232435,22574668
+332722,"Bolt, Nut, Screw, Rivet, and Washer Manufacturing",585,709,35382,2353940,12367420
+3328,"Coating, Engraving, Heat Treating, and Allied Activities",4834,5407,118017,6789511,31768834
+33281,"Coating, Engraving, Heat Treating, and Allied Activities",4834,5407,118017,6789511,31768834
+332811,Metal Heat Treating,563,725,18553,1226810,5731872
+332812,"Metal Coating, Engraving (except Jewelry and Silverware), and Allied Services to Manufacturers",2434,2677,53201,3041397,18138895
+332813,"Electroplating, Plating, Polishing, Anodizing, and Coloring",1896,2005,46263,2521304,7898067
+3329,Other Fabricated Metal Product Manufacturing,5624,6209,253374,17173657,92231758
+33291,Metal Valve Manufacturing,908,1144,85232,6055217,37075587
+332911,Industrial Valve Manufacturing,366,458,32727,2457739,14220422
+332912,Fluid Power Valve and Hose Fitting Manufacturing,267,343,30332,2179693,11302317
+332913,Plumbing Fixture Fitting and Trim Manufacturing,111,128,9384,569354,6546937
+332919,Other Metal Valve and Pipe Fitting Manufacturing,196,215,12789,848431,5005911
+33299,All Other Fabricated Metal Product Manufacturing,4748,5065,168142,11118440,55156171
+332991,Ball and Roller Bearing Manufacturing,117,178,18936,1205535,5947562
+332992,Small Arms Ammunition Manufacturing,165,175,14645,933690,6169946
+332993,Ammunition (except Small Arms) Manufacturing,47,61,13856,1384948,3981288
+332994,"Small Arms, Ordnance, and Ordnance Accessories Manufacturing",494,517,25407,1810126,10370911
+332996,Fabricated Pipe and Pipe Fitting Manufacturing,654,724,26615,1762863,8120497
+332999,All Other Miscellaneous Fabricated Metal Product Manufacturing,3286,3410,68683,4021278,20565967
+333,Machinery Manufacturing,19028,21759,1065431,79857966,452696254
+3331,"Agriculture, Construction, and Mining Machinery Manufacturing",2446,2821,190488,13908333,114476039
+33311,Agricultural Implement Manufacturing,1154,1261,86012,5860849,51942005
+333111,Farm Machinery and Equipment Manufacturing,1024,1118,67750,4883476,42969454
+333112,Lawn and Garden Tractor and Home Lawn and Garden Equipment Manufacturing,133,143,18262,977373,8972551
+33312,Construction Machinery Manufacturing,574,666,64443,4852053,45509883
+333120,Construction Machinery Manufacturing,574,666,64443,4852053,45509883
+33313,Mining and Oil and Gas Field Machinery Manufacturing,736,894,40033,3195431,17024151
+333131,Mining Machinery and Equipment Manufacturing,235,268,10114,737120,4395751
+333132,Oil and Gas Field Machinery and Equipment Manufacturing,508,626,29919,2458311,12628400
+3332,Industrial Machinery Manufacturing,2710,2910,114019,10386334,42579306
+33324,Industrial Machinery Manufacturing,2710,2910,114019,10386334,42579306
+333241,Food Product Machinery Manufacturing,466,512,18510,1510494,6723813
+333242,Semiconductor Machinery Manufacturing,157,181,24209,3441774,12029027
+333243,"Sawmill, Woodworking, and Paper Machinery Manufacturing",339,375,12990,1014433,4105054
+333244,Printing Machinery and Equipment Manufacturing,235,252,6160,442084,1806339
+333249,Other Industrial Machinery Manufacturing,1529,1590,52150,3977549,17915073
+3333,Commercial and Service Industry Machinery Manufacturing,1572,1728,77092,6497423,32124899
+33331,Commercial and Service Industry Machinery Manufacturing,1572,1728,77092,6497423,32124899
+333314,Optical Instrument and Lens Manufacturing,385,416,18567,1758651,6402160
+333316,Photographic and Photocopying Equipment Manufacturing,155,161,2996,251359,1118536
+333318,Other Commercial and Service Industry Machinery Manufacturing,1037,1151,55529,4487413,24604203
+3334,"Ventilation, Heating, Air-Conditioning, and Commercial Refrigeration Equipment Manufacturing",1354,1661,145105,8785641,53989207
+33341,"Ventilation, Heating, Air-Conditioning, and Commercial Refrigeration Equipment Manufacturing",1354,1661,145105,8785641,53989207
+333413,Industrial and Commercial Fan and Blower and Air Purification Equipment Manufacturing,382,472,28581,1628348,8103578
+333414,Heating Equipment (except Warm Air Furnaces) Manufacturing,326,360,17004,1111662,6567436
+333415,Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment Manufacturing,664,829,99520,6045631,39318193
+3335,Metalworking Machinery Manufacturing,5594,5898,136227,9182847,35160367
+33351,Metalworking Machinery Manufacturing,5594,5898,136227,9182847,35160367
+333511,Industrial Mold Manufacturing,1232,1286,31052,1944563,6698733
+333514,"Special Die and Tool, Die Set, Jig, and Fixture Manufacturing",1950,2006,40862,2747824,9211920
+333515,Cutting Tool and Machine Tool Accessory Manufacturing,1015,1094,24529,1592074,6271105
+333517,Machine Tool Manufacturing,1161,1200,28273,2042534,9357110
+333519,Rolling Mill and Other Metalworking Machinery Manufacturing,290,312,11511,855852,3621499
+3336,"Engine, Turbine, and Power Transmission Equipment Manufacturing",722,908,95564,7523631,51491033
+33361,"Engine, Turbine, and Power Transmission Equipment Manufacturing",722,908,95564,7523631,51491033
+333611,Turbine and Turbine Generator Set Units Manufacturing,169,208,28061,2684733,11982937
+333612,"Speed Changer, Industrial High-Speed Drive, and Gear Manufacturing",166,201,10712,713620,4176707
+333613,Mechanical Power Transmission Equipment Manufacturing,186,226,15636,1045601,5518171
+333618,Other Engine Equipment Manufacturing,225,273,41155,3079677,29813218
+3339,Other General Purpose Machinery Manufacturing,5042,5833,306936,23573757,122875403
+33391,Pump and Compressor Manufacturing,646,829,56397,4535208,26950102
+333912,Air and Gas Compressor Manufacturing,234,282,19108,1468992,8256172
+333914,"Measuring, Dispensing, and Other Pumping Equipment Manufacturing",420,547,37289,3066216,18693930
+33392,Material Handling Equipment Manufacturing,1415,1616,100116,7221437,39625643
+333921,Elevator and Moving Stairway Manufacturing,164,182,8198,608146,3539682
+333922,Conveyor and Conveying Equipment Manufacturing,693,785,41377,3184509,13514376
+333923,"Overhead Traveling Crane, Hoist, and Monorail System Manufacturing",267,321,20029,1306507,8545196
+333924,"Industrial Truck, Tractor, Trailer, and Stacker Machinery Manufacturing",303,328,30512,2122275,14026389
+33399,All Other General Purpose Machinery Manufacturing,3037,3388,150423,11817112,56299658
+333991,Power-Driven Handtool Manufacturing,112,121,7111,490906,3145622
+333992,Welding and Soldering Equipment Manufacturing,497,520,15231,1180128,6421004
+333993,Packaging Machinery Manufacturing,456,516,26153,1998463,9664638
+333994,Industrial Process Furnace and Oven Manufacturing,283,312,9842,711509,2885784
+333995,Fluid Power Cylinder and Actuator Manufacturing,234,289,19399,1481098,7319803
+333996,Fluid Power Pump and Motor Manufacturing,123,149,12661,951534,5667334
+333997,Scale and Balance Manufacturing,71,80,3052,198734,1264440
+333999,All Other Miscellaneous General Purpose Machinery Manufacturing,1303,1401,56974,4804740,19931033
+334,Computer and Electronic Product Manufacturing,9698,11285,796802,80267852,356627859
+3341,Computer and Peripheral Equipment Manufacturing,573,591,36315,4112216,21840062
+33411,Computer and Peripheral Equipment Manufacturing,573,591,36315,4112216,21840062
+334111,Electronic Computer Manufacturing,217,224,13968,1651689,12488255
+334112,Computer Storage Device Manufacturing,65,68,7864,1034918,4553072
+334118,Computer Terminal and Other Computer Peripheral Equipment Manufacturing,294,299,14483,1425609,4798735
+3342,Communications Equipment Manufacturing,1070,1170,71548,8319302,42149155
+33421,Telephone Apparatus Manufacturing,157,172,9010,1239784,5404782
+334210,Telephone Apparatus Manufacturing,157,172,9010,1239784,5404782
+33422,Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing,595,664,49776,6074114,31389539
+334220,Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing,595,664,49776,6074114,31389539
+33429,Other Communications Equipment Manufacturing,326,334,12762,1005404,5354834
+334290,Other Communications Equipment Manufacturing,326,334,12762,1005404,5354834
+3343,Audio and Video Equipment Manufacturing,525,543,10487,821448,4738282
+33431,Audio and Video Equipment Manufacturing,525,543,10487,821448,4738282
+334310,Audio and Video Equipment Manufacturing,525,543,10487,821448,4738282
+3344,Semiconductor and Other Electronic Component Manufacturing,3161,3651,269521,25865594,121957383
+33441,Semiconductor and Other Electronic Component Manufacturing,3161,3651,269521,25865594,121957383
+334412,Bare Printed Circuit Board Manufacturing,350,376,23048,1345528,4886926
+334413,Semiconductor and Related Device Manufacturing,683,791,108559,14900985,66420956
+334416,"Capacitor, Resistor, Coil, Transformer, and Other Inductor Manufacturing",290,330,18128,1087039,5042679
+334417,Electronic Connector Manufacturing,167,205,20365,1505679,7251520
+334418,Printed Circuit Assembly (Electronic Assembly) Manufacturing,780,852,48351,3365444,23557772
+334419,Other Electronic Component Manufacturing,980,1097,51070,3660919,14797530
+3345,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",4243,5010,403450,40737200,164049860
+33451,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",4243,5010,403450,40737200,164049860
+334510,Electromedical and Electrotherapeutic Apparatus Manufacturing,780,923,92285,10030531,36378569
+334511,"Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing",373,503,126086,12257410,52297168
+334512,"Automatic Environmental Control Manufacturing for Residential, Commercial, and Appliance Use",227,240,13350,1045355,3399251
+334513,"Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables",779,840,34571,2877558,12863198
+334514,Totalizing Fluid Meter and Counting Device Manufacturing,154,165,11493,942923,5327747
+334515,Instrument Manufacturing for Measuring and Testing Electricity and Electrical Signals,626,675,32596,4094880,14256485
+334516,Analytical Laboratory Instrument Manufacturing,550,647,46288,4963729,18474620
+334517,Irradiation Apparatus Manufacturing,113,130,11749,1208179,8894898
+334519,Other Measuring and Controlling Device Manufacturing,797,887,35032,3316635,12157924
+3346,Manufacturing and Reproducing Magnetic and Optical Media,318,320,5481,412092,1893117
+33461,Manufacturing and Reproducing Magnetic and Optical Media,318,320,5481,412092,1893117
+334613,Blank Magnetic and Optical Recording Media Manufacturing,48,48,949,74965,719612
+334614,"Software and Other Prerecorded Compact Disc, Tape, and Record Reproducing",270,272,4532,337127,1173505
+335,"Electrical Equipment, Appliance, and Component Manufacturing",4593,5369,354063,25370918,159691977
+3351,Electric Lighting Equipment Manufacturing,946,1021,35030,2530545,14787215
+33511,Electric Lamp Bulb and Part Manufacturing,62,63,2541,154046,907785
+335110,Electric Lamp Bulb and Part Manufacturing,62,63,2541,154046,907785
+33512,Lighting Fixture Manufacturing,885,958,32489,2376499,13879430
+335121,Residential Electric Lighting Fixture Manufacturing,237,245,5643,396853,2731894
+335122,"Commercial, Industrial, and Institutional Electric Lighting Fixture Manufacturing",398,446,17407,1229005,6728028
+335129,Other Lighting Equipment Manufacturing,258,267,9439,750641,4419508
+3352,Household Appliance Manufacturing,304,363,59746,3096716,28729351
+33521,Small Electrical Appliance Manufacturing,159,180,9160,498491,4153586
+335210,Small Electrical Appliance Manufacturing,159,180,9160,498491,4153586
+33522,Major Household Appliance Manufacturing,147,183,50586,2598225,24575765
+335220,Major Household Appliance Manufacturing,147,183,50586,2598225,24575765
+3353,Electrical Equipment Manufacturing,1570,1840,119362,8800000,50033589
+33531,Electrical Equipment Manufacturing,1570,1840,119362,8800000,50033589
+335311,"Power, Distribution, and Specialty Transformer Manufacturing",203,242,21586,1664556,9624343
+335312,Motor and Generator Manufacturing,349,402,29080,2121478,14789755
+335313,Switchgear and Switchboard Apparatus Manufacturing,399,467,34788,2457072,14653850
+335314,Relay and Industrial Control Manufacturing,665,729,33908,2556894,10965641
+3359,Other Electrical Equipment and Component Manufacturing,1841,2145,139925,10943657,66141822
+33591,Battery Manufacturing,240,297,31445,2387692,14750269
+335911,Storage Battery Manufacturing,172,210,24322,1717977,11629059
+335912,Primary Battery Manufacturing,73,87,7123,669715,3121210
+33592,Communication and Energy Wire and Cable Manufacturing,287,328,23395,1549778,14181287
+335921,Fiber Optic Cable Manufacturing,110,116,7933,530109,3790619
+335929,Other Communication and Energy Wire Manufacturing,182,212,15462,1019669,10390668
+33593,Wiring Device Manufacturing,450,538,38754,2506225,18213677
+335931,Current-Carrying Wiring Device Manufacturing,346,390,23969,1533824,8474513
+335932,Noncurrent-Carrying Wiring Device Manufacturing,111,148,14785,972401,9739164
+33599,All Other Electrical Equipment and Component Manufacturing,895,982,46331,4499962,18996589
+335991,Carbon and Graphite Product Manufacturing,145,177,8947,681323,4014594
+335999,All Other Miscellaneous Electrical Equipment and Component Manufacturing,750,805,37384,3818639,14981995
+336,Transportation Equipment Manufacturing,9145,11565,1655019,130077752,1052230485
+3361,Motor Vehicle Manufacturing,272,359,271838,27140322,406174082
+33611,Automobile and Light Duty Motor Vehicle Manufacturing,202,262,233453,24406862,372305591
+336111,Automobile Manufacturing,149,171,93828,12764875,139833880
+336112,Light Truck and Utility Vehicle Manufacturing,60,91,139625,11641987,232471711
+33612,Heavy Duty Truck Manufacturing,76,97,38385,2733460,33868491
+336120,Heavy Duty Truck Manufacturing,76,97,38385,2733460,33868491
+3362,Motor Vehicle Body and Trailer Manufacturing,1732,2166,178268,10601933,74843951
+33621,Motor Vehicle Body and Trailer Manufacturing,1732,2166,178268,10601933,74843951
+336211,Motor Vehicle Body Manufacturing,644,818,54669,3108183,19211614
+336212,Truck Trailer Manufacturing,466,549,43903,2357195,17146305
+336213,Motor Home Manufacturing,62,76,13490,902775,7744925
+336214,Travel Trailer and Camper Manufacturing,592,723,66206,4233780,30741107
+3363,Motor Vehicle Parts Manufacturing,3616,4640,572859,33813285,276505614
+33631,Motor Vehicle Gasoline Engine and Engine Parts Manufacturing,637,699,62176,4035994,38706307
+336310,Motor Vehicle Gasoline Engine and Engine Parts Manufacturing,637,699,62176,4035994,38706307
+33632,Motor Vehicle Electrical and Electronic Equipment Manufacturing,501,557,58478,3424329,27400575
+336320,Motor Vehicle Electrical and Electronic Equipment Manufacturing,501,557,58478,3424329,27400575
+33633,Motor Vehicle Steering and Suspension Components (except Spring) Manufacturing,229,277,36942,2148052,17254397
+336330,Motor Vehicle Steering and Suspension Components (except Spring) Manufacturing,229,277,36942,2148052,17254397
+33634,Motor Vehicle Brake System Manufacturing,132,166,20411,1128393,10235597
+336340,Motor Vehicle Brake System Manufacturing,132,166,20411,1128393,10235597
+33635,Motor Vehicle Transmission and Power Train Parts Manufacturing,365,464,80357,5382187,44474585
+336350,Motor Vehicle Transmission and Power Train Parts Manufacturing,365,464,80357,5382187,44474585
+33636,Motor Vehicle Seating and Interior Trim Manufacturing,304,434,71009,3645112,29772701
+336360,Motor Vehicle Seating and Interior Trim Manufacturing,304,434,71009,3645112,29772701
+33637,Motor Vehicle Metal Stamping,543,717,100990,6118213,39833034
+336370,Motor Vehicle Metal Stamping,543,717,100990,6118213,39833034
+33639,Other Motor Vehicle Parts Manufacturing,1101,1326,142496,7931005,68828418
+336390,Other Motor Vehicle Parts Manufacturing,1101,1326,142496,7931005,68828418
+3364,Aerospace Product and Parts Manufacturing,1344,1840,421482,43515676,215278435
+33641,Aerospace Product and Parts Manufacturing,1344,1840,421482,43515676,215278435
+336411,Aircraft Manufacturing,310,368,177544,18188022,96379601
+336412,Aircraft Engine and Engine Parts Manufacturing,296,438,68353,6770237,43565719
+336413,Other Aircraft Parts and Auxiliary Equipment Manufacturing,726,908,96154,7988614,33476790
+336414,Guided Missile and Space Vehicle Manufacturing,32,49,36107,5230504,19492991
+336415,Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing,17,34,36373,4586083,19875511
+336419,Other Guided Missile and Space Vehicle Parts and Auxiliary Equipment Manufacturing,34,43,6951,752216,2487823
+3365,Railroad Rolling Stock Manufacturing,129,211,24409,2074934,11335278
+33651,Railroad Rolling Stock Manufacturing,129,211,24409,2074934,11335278
+336510,Railroad Rolling Stock Manufacturing,129,211,24409,2074934,11335278
+3366,Ship and Boat Building,1252,1392,146282,10212074,47517737
+33661,Ship and Boat Building,1252,1392,146282,10212074,47517737
+336611,Ship Building and Repairing,410,489,98195,7574476,30842615
+336612,Boat Building,845,903,48087,2637598,16675122
+3369,Other Transportation Equipment Manufacturing,921,957,39881,2719528,20575388
+33699,Other Transportation Equipment Manufacturing,921,957,39881,2719528,20575388
+336991,"Motorcycle, Bicycle, and Parts Manufacturing",423,429,8454,486359,3946662
+336992,"Military Armored Vehicle, Tank, and Tank Component Manufacturing",57,71,12410,930099,7071735
+336999,All Other Transportation Equipment Manufacturing,444,457,19017,1303070,9556991
+337,Furniture and Related Product Manufacturing,14044,14606,371164,18476517,87620719
+3371,Household and Institutional Furniture and Kitchen Cabinet Manufacturing,9915,10187,230036,10570964,47734637
+33711,Wood Kitchen Cabinet and Countertop Manufacturing,6017,6118,102338,4853916,20317761
+337110,Wood Kitchen Cabinet and Countertop Manufacturing,6017,6118,102338,4853916,20317761
+33712,Household and Institutional Furniture Manufacturing,3901,4069,127698,5717048,27416876
+337121,Upholstered Household Furniture Manufacturing,905,996,71151,2964970,14325194
+337122,Nonupholstered Wood Household Furniture Manufacturing,2101,2126,23526,970094,4039387
+337124,Metal Household Furniture Manufacturing,241,252,9404,489341,2660767
+337125,Household Furniture (except Wood and Metal) Manufacturing,162,165,2883,134637,1330200
+337127,Institutional Furniture Manufacturing,507,530,20734,1158006,5061328
+3372,Office Furniture (including Fixtures) Manufacturing,3545,3687,105895,6094911,28404740
+33721,Office Furniture (including Fixtures) Manufacturing,3545,3687,105895,6094911,28404740
+337211,Wood Office Furniture Manufacturing,291,307,13611,751377,3363428
+337212,Custom Architectural Woodwork and Millwork Manufacturing,2301,2352,43464,2564139,9377672
+337214,Office Furniture (except Wood) Manufacturing,188,205,18766,1087791,6300740
+337215,"Showcase, Partition, Shelving, and Locker Manufacturing",780,823,30054,1691604,9362900
+3379,Other Furniture Related Product Manufacturing,623,732,35233,1810642,11481342
+33791,Mattress Manufacturing,321,403,23676,1188040,9004566
+337910,Mattress Manufacturing,321,403,23676,1188040,9004566
+33792,Blind and Shade Manufacturing,302,329,11557,622602,2476776
+337920,Blind and Shade Manufacturing,302,329,11557,622602,2476776
+339,Miscellaneous Manufacturing,22418,24004,556575,39440438,177601580
+3391,Medical Equipment and Supplies Manufacturing,7997,9009,304707,24567250,105795777
+33911,Medical Equipment and Supplies Manufacturing,7997,9009,304707,24567250,105795777
+339112,Surgical and Medical Instrument Manufacturing,1113,1303,127400,10247067,41835398
+339113,Surgical Appliance and Supplies Manufacturing,1608,1828,95927,9335229,45049705
+339114,Dental Equipment and Supplies Manufacturing,468,500,16724,1234539,5980875
+339115,Ophthalmic Goods Manufacturing,300,450,22117,1529678,6615408
+339116,Dental Laboratories,4566,4928,42539,2220737,6314391
+3399,Other Miscellaneous Manufacturing,14441,14995,251868,14873188,71805803
+33991,Jewelry and Silverware Manufacturing,1860,1879,19899,1145389,8791426
+339910,Jewelry and Silverware Manufacturing,1860,1879,19899,1145389,8791426
+33992,Sporting and Athletic Goods Manufacturing,1610,1673,40574,2376170,12184129
+339920,Sporting and Athletic Goods Manufacturing,1610,1673,40574,2376170,12184129
+33993,"Doll, Toy, and Game Manufacturing",497,503,6377,338634,2043685
+339930,"Doll, Toy, and Game Manufacturing",497,503,6377,338634,2043685
+33994,Office Supplies (except Paper) Manufacturing,356,376,10181,546211,3446143
+339940,Office Supplies (except Paper) Manufacturing,356,376,10181,546211,3446143
+33995,Sign Manufacturing,5742,5910,72137,4085882,14482284
+339950,Sign Manufacturing,5742,5910,72137,4085882,14482284
+33999,All Other Miscellaneous Manufacturing,4387,4654,102700,6380902,30858136
+339991,"Gasket, Packing, and Sealing Device Manufacturing",460,632,31258,2198716,9523171
+339992,Musical Instrument Manufacturing,592,615,12634,695542,2474100
+339993,"Fastener, Button, Needle, and Pin Manufacturing",87,94,3678,223158,924157
+339994,"Broom, Brush, and Mop Manufacturing",138,150,8984,515205,3001506
+339995,Burial Casket Manufacturing,71,83,3174,156802,710907
+339999,All Other Miscellaneous Manufacturing,3042,3080,42972,2591479,14224295
+42,Wholesale Trade,277932,388706,6143230,535195540,11637328473
+423,"Merchant Wholesalers, Durable Goods",153128,228785,3558762,326434399,4859783239
+4231,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,14251,22716,417246,29167698,1057064578
+42311,Automobile and Other Motor Vehicle Merchant Wholesalers,4521,6047,128083,11072632,758129382
+423110,Automobile and Other Motor Vehicle Merchant Wholesalers,4521,6047,128083,11072632,758129382
+42312,Motor Vehicle Supplies and New Parts Merchant Wholesalers,7440,12377,222885,14171024,225974667
+423120,Motor Vehicle Supplies and New Parts Merchant Wholesalers,7440,12377,222885,14171024,225974667
+42313,Tire and Tube Merchant Wholesalers,1130,2527,43386,2841446,58087065
+423130,Tire and Tube Merchant Wholesalers,1130,2527,43386,2841446,58087065
+42314,Motor Vehicle Parts (Used) Merchant Wholesalers,1396,1765,22892,1082596,14873464
+423140,Motor Vehicle Parts (Used) Merchant Wholesalers,1396,1765,22892,1082596,14873464
+4232,Furniture and Home Furnishing Merchant Wholesalers,9995,11952,166014,12211086,152785482
+42321,Furniture Merchant Wholesalers,4535,5186,70390,5370041,65581290
+423210,Furniture Merchant Wholesalers,4535,5186,70390,5370041,65581290
+42322,Home Furnishing Merchant Wholesalers,5477,6766,95624,6841045,87204192
+423220,Home Furnishing Merchant Wholesalers,5477,6766,95624,6841045,87204192
+4233,Lumber and Other Construction Materials Merchant Wholesalers,10324,17942,266117,20721267,324513242
+42331,"Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers",4552,6990,129347,10227478,171345950
+423310,"Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers",4552,6990,129347,10227478,171345950
+42332,"Brick, Stone, and Related Construction Material Merchant Wholesalers",2356,3721,39337,2657648,38874607
+423320,"Brick, Stone, and Related Construction Material Merchant Wholesalers",2356,3721,39337,2657648,38874607
+42333,"Roofing, Siding, and Insulation Material Merchant Wholesalers",879,3495,47223,4161355,74992503
+423330,"Roofing, Siding, and Insulation Material Merchant Wholesalers",879,3495,47223,4161355,74992503
+42339,Other Construction Material Merchant Wholesalers,2687,3736,50210,3674786,39300182
+423390,Other Construction Material Merchant Wholesalers,2687,3736,50210,3674786,39300182
+4234,Professional and Commercial Equipment and Supplies Merchant Wholesalers,21789,33655,668080,75487617,864699431
+42341,Photographic Equipment and Supplies Merchant Wholesalers,451,550,8080,771392,9370439
+423410,Photographic Equipment and Supplies Merchant Wholesalers,451,550,8080,771392,9370439
+42342,Office Equipment Merchant Wholesalers,1924,8554,98137,6917703,39084064
+423420,Office Equipment Merchant Wholesalers,1924,8554,98137,6917703,39084064
+42343,Computer and Computer Peripheral Equipment and Software Merchant Wholesalers,5105,6818,186463,25807680,416133539
+423430,Computer and Computer Peripheral Equipment and Software Merchant Wholesalers,5105,6818,186463,25807680,416133539
+42344,Other Commercial Equipment Merchant Wholesalers,3180,3695,47854,3375344,33466871
+423440,Other Commercial Equipment Merchant Wholesalers,3180,3695,47854,3375344,33466871
+42345,"Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers",8450,10599,264593,32821844,323380184
+423450,"Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers",8450,10599,264593,32821844,323380184
+42346,Ophthalmic Goods Merchant Wholesalers,818,1021,19806,1525434,13166603
+423460,Ophthalmic Goods Merchant Wholesalers,818,1021,19806,1525434,13166603
+42349,Other Professional Equipment and Supplies Merchant Wholesalers,1938,2418,43147,4268220,30097731
+423490,Other Professional Equipment and Supplies Merchant Wholesalers,1938,2418,43147,4268220,30097731
+4235,Metal and Mineral (except Petroleum) Merchant Wholesalers,6523,8932,143556,12301562,322331656
+42351,Metal Service Centers and Other Metal Merchant Wholesalers,6257,8629,141114,12017351,299288294
+423510,Metal Service Centers and Other Metal Merchant Wholesalers,6257,8629,141114,12017351,299288294
+42352,Coal and Other Mineral and Ore Merchant Wholesalers,271,303,2442,284211,23043362
+423520,Coal and Other Mineral and Ore Merchant Wholesalers,271,303,2442,284211,23043362
+4236,Household Appliances and Electrical and Electronic Goods Merchant Wholesalers,17037,26354,517209,64834192,773733745
+42361,"Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant Wholesalers",7244,13462,216108,19704280,222793400
+423610,"Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant Wholesalers",7244,13462,216108,19704280,222793400
+42362,"Household Appliances, Electric Housewares, and Consumer Electronics Merchant Wholesalers",2092,2546,55348,5142693,134298919
+423620,"Household Appliances, Electric Housewares, and Consumer Electronics Merchant Wholesalers",2092,2546,55348,5142693,134298919
+42369,Other Electronic Parts and Equipment Merchant Wholesalers,7855,10346,245753,39987219,416641426
+423690,Other Electronic Parts and Equipment Merchant Wholesalers,7855,10346,245753,39987219,416641426
+4237,"Hardware, and Plumbing and Heating Equipment and Supplies Merchant Wholesalers",9426,20276,276510,22865360,283883274
+42371,Hardware Merchant Wholesalers,4292,5904,95631,6929090,91153373
+423710,Hardware Merchant Wholesalers,4292,5904,95631,6929090,91153373
+42372,Plumbing and Heating Equipment and Supplies (Hydronics) Merchant Wholesalers,2554,6747,87630,7473876,102295968
+423720,Plumbing and Heating Equipment and Supplies (Hydronics) Merchant Wholesalers,2554,6747,87630,7473876,102295968
+42373,Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers,2072,6427,81052,7529787,80635956
+423730,Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers,2072,6427,81052,7529787,80635956
+42374,Refrigeration Equipment and Supplies Merchant Wholesalers,620,1198,12197,932607,9797977
+423740,Refrigeration Equipment and Supplies Merchant Wholesalers,620,1198,12197,932607,9797977
+4238,"Machinery, Equipment, and Supplies Merchant Wholesalers",37050,54886,766728,64391436,711990199
+42381,Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers,2600,4853,101144,9182405,104852814
+423810,Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers,2600,4853,101144,9182405,104852814
+42382,Farm and Garden Machinery and Equipment Merchant Wholesalers,4469,7451,108592,7785884,144318787
+423820,Farm and Garden Machinery and Equipment Merchant Wholesalers,4469,7451,108592,7785884,144318787
+42383,Industrial Machinery and Equipment Merchant Wholesalers,19634,26655,367665,32356597,296751854
+423830,Industrial Machinery and Equipment Merchant Wholesalers,19634,26655,367665,32356597,296751854
+42384,Industrial Supplies Merchant Wholesalers,5779,9063,106518,8991440,94413759
+423840,Industrial Supplies Merchant Wholesalers,5779,9063,106518,8991440,94413759
+42385,Service Establishment Equipment and Supplies Merchant Wholesalers,2995,4484,49154,3094248,25685052
+423850,Service Establishment Equipment and Supplies Merchant Wholesalers,2995,4484,49154,3094248,25685052
+42386,Transportation Equipment and Supplies (except Motor Vehicle) Merchant Wholesalers,2071,2380,33655,2980862,45967933
+423860,Transportation Equipment and Supplies (except Motor Vehicle) Merchant Wholesalers,2071,2380,33655,2980862,45967933
+4239,Miscellaneous Durable Goods Merchant Wholesalers,28467,32072,337302,24454181,368781632
+42391,Sporting and Recreational Goods and Supplies Merchant Wholesalers,4641,5404,71730,5466800,72273962
+423910,Sporting and Recreational Goods and Supplies Merchant Wholesalers,4641,5404,71730,5466800,72273962
+42392,Toy and Hobby Goods and Supplies Merchant Wholesalers,1891,2015,35597,3663256,47125202
+423920,Toy and Hobby Goods and Supplies Merchant Wholesalers,1891,2015,35597,3663256,47125202
+42393,Recyclable Material Merchant Wholesalers,6286,7761,102804,6329795,108858446
+423930,Recyclable Material Merchant Wholesalers,6286,7761,102804,6329795,108858446
+42394,"Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers",6742,6964,38382,2829815,78115029
+423940,"Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers",6742,6964,38382,2829815,78115029
+42399,Other Miscellaneous Durable Goods Merchant Wholesalers,8946,9928,88789,6164515,62408993
+423990,Other Miscellaneous Durable Goods Merchant Wholesalers,8946,9928,88789,6164515,62408993
+424,"Merchant Wholesalers, Nondurable Goods",91911,123715,2334421,191256828,6039921272
+4241,Paper and Paper Product Merchant Wholesalers,5918,7849,130973,9699461,170631197
+42411,Printing and Writing Paper Merchant Wholesalers,476,672,8018,711705,16741594
+424110,Printing and Writing Paper Merchant Wholesalers,476,672,8018,711705,16741594
+42412,Stationery and Office Supplies Merchant Wholesalers,2384,3319,56672,3193006,36428193
+424120,Stationery and Office Supplies Merchant Wholesalers,2384,3319,56672,3193006,36428193
+42413,Industrial and Personal Service Paper Merchant Wholesalers,3092,3858,66283,5794750,117461410
+424130,Industrial and Personal Service Paper Merchant Wholesalers,3092,3858,66283,5794750,117461410
+4242,Drugs and Druggists' Sundries Merchant Wholesalers,7012,9959,311580,45647533,1311802545
+42421,Drugs and Druggists' Sundries Merchant Wholesalers,7012,9959,311580,45647533,1311802545
+424210,Drugs and Druggists' Sundries Merchant Wholesalers,7012,9959,311580,45647533,1311802545
+4243,"Apparel, Piece Goods, and Notions Merchant Wholesalers",12845,13663,172579,12975733,179366536
+42431,"Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers",2639,2923,23557,1474914,16228182
+424310,"Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers",2639,2923,23557,1474914,16228182
+42432,Men's and Boys' Clothing and Furnishings Merchant Wholesalers,2907,3070,51475,3561547,56438395
+424320,Men's and Boys' Clothing and Furnishings Merchant Wholesalers,2907,3070,51475,3561547,56438395
+42433,"Women's, Children's, and Infants' Clothing and Accessories Merchant Wholesalers",6239,6482,69809,5233181,64568406
+424330,"Women's, Children's, and Infants' Clothing and Accessories Merchant Wholesalers",6239,6482,69809,5233181,64568406
+42434,Footwear Merchant Wholesalers,1116,1188,27738,2706091,42131553
+424340,Footwear Merchant Wholesalers,1116,1188,27738,2706091,42131553
+4244,Grocery and Related Product Merchant Wholesalers,27458,34852,846963,55564732,1298884052
+42441,General Line Grocery Merchant Wholesalers,2637,3290,160816,10895366,268125169
+424410,General Line Grocery Merchant Wholesalers,2637,3290,160816,10895366,268125169
+42442,Packaged Frozen Food Merchant Wholesalers,2495,3116,88597,6051459,191147536
+424420,Packaged Frozen Food Merchant Wholesalers,2495,3116,88597,6051459,191147536
+42443,Dairy Product (except Dried or Canned) Merchant Wholesalers,1352,1800,37781,2705728,93743288
+424430,Dairy Product (except Dried or Canned) Merchant Wholesalers,1352,1800,37781,2705728,93743288
+42444,Poultry and Poultry Product Merchant Wholesalers,391,436,10212,577936,14821414
+424440,Poultry and Poultry Product Merchant Wholesalers,391,436,10212,577936,14821414
+42445,Confectionery Merchant Wholesalers,1820,2312,43619,2941273,73446183
+424450,Confectionery Merchant Wholesalers,1820,2312,43619,2941273,73446183
+42446,Fish and Seafood Merchant Wholesalers,1868,1964,22994,1350052,24908142
+424460,Fish and Seafood Merchant Wholesalers,1868,1964,22994,1350052,24908142
+42447,Meat and Meat Product Merchant Wholesalers,1981,2198,47823,3422285,108410160
+424470,Meat and Meat Product Merchant Wholesalers,1981,2198,47823,3422285,108410160
+42448,Fresh Fruit and Vegetable Merchant Wholesalers,4480,4923,106172,6357659,116923779
+424480,Fresh Fruit and Vegetable Merchant Wholesalers,4480,4923,106172,6357659,116923779
+42449,Other Grocery and Related Products Merchant Wholesalers,10673,14813,328949,21262974,407358381
+424490,Other Grocery and Related Products Merchant Wholesalers,10673,14813,328949,21262974,407358381
+4245,Farm Product Raw Material Merchant Wholesalers,3399,6212,65551,4458170,309674994
+42451,Grain and Field Bean Merchant Wholesalers,1839,4481,47065,3396626,274177367
+424510,Grain and Field Bean Merchant Wholesalers,1839,4481,47065,3396626,274177367
+42452,Livestock Merchant Wholesalers,558,633,5108,175377,11567127
+424520,Livestock Merchant Wholesalers,558,633,5108,175377,11567127
+42459,Other Farm Product Raw Material Merchant Wholesalers,1012,1098,13378,886167,23930500
+424590,Other Farm Product Raw Material Merchant Wholesalers,1012,1098,13378,886167,23930500
+4246,Chemical and Allied Products Merchant Wholesalers,7336,11720,162955,15209089,315385213
+42461,Plastics Materials and Basic Forms and Shapes Merchant Wholesalers,1882,2581,32998,2957496,49940494
+424610,Plastics Materials and Basic Forms and Shapes Merchant Wholesalers,1882,2581,32998,2957496,49940494
+42469,Other Chemical and Allied Products Merchant Wholesalers,5487,9139,129957,12251593,265444719
+424690,Other Chemical and Allied Products Merchant Wholesalers,5487,9139,129957,12251593,265444719
+4247,Petroleum and Petroleum Products Merchant Wholesalers,3596,6325,99892,9752876,1782294474
+42471,Petroleum Bulk Stations and Terminals,1993,3784,68089,6042232,979606790
+424710,Petroleum Bulk Stations and Terminals,1993,3784,68089,6042232,979606790
+42472,Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and Terminals),1763,2541,31803,3710644,802687684
+424720,Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and Terminals),1763,2541,31803,3710644,802687684
+4248,"Beer, Wine, and Distilled Alcoholic Beverage Merchant Wholesalers",3615,4814,210737,15858501,203139181
+42481,Beer and Ale Merchant Wholesalers,1393,1899,115134,7239622,82343083
+424810,Beer and Ale Merchant Wholesalers,1393,1899,115134,7239622,82343083
+42482,Wine and Distilled Alcoholic Beverage Merchant Wholesalers,2238,2915,95603,8618879,120796098
+424820,Wine and Distilled Alcoholic Beverage Merchant Wholesalers,2238,2915,95603,8618879,120796098
+4249,Miscellaneous Nondurable Goods Merchant Wholesalers,21429,28321,333191,22090733,468743080
+42491,Farm Supplies Merchant Wholesalers,4906,9043,105996,8509140,206057886
+424910,Farm Supplies Merchant Wholesalers,4906,9043,105996,8509140,206057886
+42492,"Book, Periodical, and Newspaper Merchant Wholesalers",1031,1175,19497,1045801,11368073
+424920,"Book, Periodical, and Newspaper Merchant Wholesalers",1031,1175,19497,1045801,11368073
+42493,"Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers",3046,3886,51988,2476574,20552620
+424930,"Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers",3046,3886,51988,2476574,20552620
+42494,Tobacco and Tobacco Product Merchant Wholesalers,1452,1656,58418,3656812,148431788
+424940,Tobacco and Tobacco Product Merchant Wholesalers,1452,1656,58418,3656812,148431788
+42495,"Paint, Varnish, and Supplies Merchant Wholesalers",933,1927,20085,1491099,22185396
+424950,"Paint, Varnish, and Supplies Merchant Wholesalers",933,1927,20085,1491099,22185396
+42499,Other Miscellaneous Nondurable Goods Merchant Wholesalers,10110,10634,77207,4911307,60147317
+424990,Other Miscellaneous Nondurable Goods Merchant Wholesalers,10110,10634,77207,4911307,60147317
+425,Wholesale Electronic Markets and Agents and Brokers,34104,36206,250047,17504313,737623962
+4251,Wholesale Electronic Markets and Agents and Brokers,34104,36206,250047,17504313,737623962
+42511,Business to Business Electronic Markets,378,387,5161,323052,12181991
+425110,Business to Business Electronic Markets,378,387,5161,323052,12181991
+42512,Wholesale Trade Agents and Brokers,33732,35819,244886,17181261,725441971
+425120,Wholesale Trade Agents and Brokers,33732,35819,244886,17181261,725441971
+44-45,Retail Trade,645404,1045890,15922438,584116408,6850896411
+441,Motor Vehicle and Parts Dealers,77496,120707,2030427,132587763,1596739120
+4411,Automobile Dealers,39944,47442,1298657,100969636,1345956492
+44111,New Car Dealers,16596,21835,1110728,91268697,1179870151
+441110,New Car Dealers,16596,21835,1110728,91268697,1179870151
+44112,Used Car Dealers,23577,25607,187929,9700939,166086341
+441120,Used Car Dealers,23577,25607,187929,9700939,166086341
+4412,Other Motor Vehicle Dealers,11655,14050,172212,10830663,109171976
+44121,Recreational Vehicle Dealers,2153,2979,60384,4320883,43296838
+441210,Recreational Vehicle Dealers,2153,2979,60384,4320883,43296838
+44122,"Motorcycle, Boat, and Other Motor Vehicle Dealers",9508,11071,111828,6509780,65875138
+441222,Boat Dealers,3549,4320,37626,2455008,24205949
+441228,"Motorcycle, ATV, and All Other Motor Vehicle Dealers",5965,6751,74202,4054772,41669189
+4413,"Automotive Parts, Accessories, and Tire Stores",26043,59215,559558,20787464,141610652
+44131,Automotive Parts and Accessories Stores,15153,38760,388263,12501404,87645426
+441310,Automotive Parts and Accessories Stores,15153,38760,388263,12501404,87645426
+44132,Tire Dealers,10937,20455,171295,8286060,53965226
+441320,Tire Dealers,10937,20455,171295,8286060,53965226
+442,Furniture and Home Furnishings Stores,29384,45560,444443,17947104,139053729
+4421,Furniture Stores,12708,22286,197264,9905306,76380776
+44211,Furniture Stores,12708,22286,197264,9905306,76380776
+442110,Furniture Stores,12708,22286,197264,9905306,76380776
+4422,Home Furnishings Stores,16727,23274,247179,8041798,62672953
+44221,Floor Covering Stores,7846,9880,72960,3950124,29493692
+442210,Floor Covering Stores,7846,9880,72960,3950124,29493692
+44229,Other Home Furnishings Stores,8885,13394,174219,4091674,33179261
+442291,Window Treatment Stores,1901,2170,8548,431595,2773325
+442299,All Other Home Furnishings Stores,6987,11224,165671,3660079,30405936
+443,Electronics and Appliance Stores,12583,21342,219873,9331353,88390212
+4431,Electronics and Appliance Stores,12583,21342,219873,9331353,88390212
+44314,Electronics and Appliance Stores,12583,21342,219873,9331353,88390212
+443141,Household Appliance Stores,3931,5569,50035,2589995,21150425
+443142,Electronics Stores,8660,15773,169838,6741358,67239787
+444,Building Material and Garden Equipment and Supplies Dealers,45398,73176,1446079,54427340,539739343
+4441,Building Material and Supplies Dealers,32273,55338,1267135,47735980,476216915
+44411,Home Centers,1536,6038,803805,23588743,273248281
+444110,Home Centers,1536,6038,803805,23588743,273248281
+44412,Paint and Wallpaper Stores,1384,7244,33526,1696952,15773299
+444120,Paint and Wallpaper Stores,1384,7244,33526,1696952,15773299
+44413,Hardware Stores,9294,15019,147525,4915907,36674805
+444130,Hardware Stores,9294,15019,147525,4915907,36674805
+44419,Other Building Material Dealers,20291,27037,282279,17534378,150520530
+444190,Other Building Material Dealers,20291,27037,282279,17534378,150520530
+4442,Lawn and Garden Equipment and Supplies Stores,13203,17838,178944,6691360,63522428
+44421,Outdoor Power Equipment Stores,3849,4394,31614,1507906,13371662
+444210,Outdoor Power Equipment Stores,3849,4394,31614,1507906,13371662
+44422,"Nursery, Garden Center, and Farm Supply Stores",9370,13444,147330,5183454,50150766
+444220,"Nursery, Garden Center, and Farm Supply Stores",9370,13444,147330,5183454,50150766
+445,Food and Beverage Stores,124868,159039,3328388,92434446,939001688
+4451,Grocery Stores,72699,99073,2969988,82645685,838097839
+44511,Supermarkets and Other Grocery (except Convenience) Stores,38513,62647,2796910,78756843,790640550
+445110,Supermarkets and Other Grocery (except Convenience) Stores,38513,62647,2796910,78756843,790640550
+44512,Convenience Stores,34232,36426,173078,3888842,47457289
+445120,Convenience Stores,34232,36426,173078,3888842,47457289
+4452,Specialty Food Stores,20497,23793,164433,4475679,28993570
+44521,Meat Markets,5055,5552,48055,1344783,9684155
+445210,Meat Markets,5055,5552,48055,1344783,9684155
+44522,Fish and Seafood Markets,1929,1983,12060,421664,3151014
+445220,Fish and Seafood Markets,1929,1983,12060,421664,3151014
+44523,Fruit and Vegetable Markets,3822,3906,19704,630116,5310838
+445230,Fruit and Vegetable Markets,3822,3906,19704,630116,5310838
+44529,Other Specialty Food Stores,9695,12352,84614,2079116,10847563
+445291,Baked Goods Stores,2371,2807,21765,581691,3005712
+445292,Confectionery and Nut Stores,2110,3399,19161,471939,2722760
+445299,All Other Specialty Food Stores,5221,6146,43688,1025486,5119091
+4453,"Beer, Wine, and Liquor Stores",31835,36173,193967,5313082,71910279
+44531,"Beer, Wine, and Liquor Stores",31835,36173,193967,5313082,71910279
+445310,"Beer, Wine, and Liquor Stores",31835,36173,193967,5313082,71910279
+446,Health and Personal Care Stores,41697,90883,1036157,40989010,410992396
+4461,Health and Personal Care Stores,41697,90883,1036157,40989010,410992396
+44611,Pharmacies and Drug Stores,18857,42707,673084,28852808,339002748
+446110,Pharmacies and Drug Stores,18857,42707,673084,28852808,339002748
+44612,"Cosmetics, Beauty Supplies, and Perfume Stores",7981,17521,175927,4250374,34048508
+446120,"Cosmetics, Beauty Supplies, and Perfume Stores",7981,17521,175927,4250374,34048508
+44613,Optical Goods Stores,3599,11662,77748,3039968,14668086
+446130,Optical Goods Stores,3599,11662,77748,3039968,14668086
+44619,Other Health and Personal Care Stores,11358,18993,109398,4845860,23273054
+446191,Food (Health) Supplement Stores,5452,8633,36922,993717,6850413
+446199,All Other Health and Personal Care Stores,5906,10360,72476,3852143,16422641
+447,Gasoline Stations,61192,109243,988279,27000041,705611282
+4471,Gasoline Stations,61192,109243,988279,27000041,705611282
+44711,Gasoline Stations with Convenience Stores,52892,96486,832419,21971970,534326988
+447110,Gasoline Stations with Convenience Stores,52892,96486,832419,21971970,534326988
+44719,Other Gasoline Stations,8925,12757,155860,5028071,171284294
+447190,Other Gasoline Stations,8925,12757,155860,5028071,171284294
+448,Clothing and Clothing Accessories Stores,52258,120935,1449878,36608632,301656816
+4481,Clothing Stores,34143,82501,1139141,26367359,207668946
+44811,Men's Clothing Stores,3341,6037,44922,1539885,10507076
+448110,Men's Clothing Stores,3341,6037,44922,1539885,10507076
+44812,Women's Clothing Stores,12690,25887,203005,4803561,36227138
+448120,Women's Clothing Stores,12690,25887,203005,4803561,36227138
+44813,Children's and Infants' Clothing Stores,1778,3753,28856,593044,4392758
+448130,Children's and Infants' Clothing Stores,1778,3753,28856,593044,4392758
+44814,Family Clothing Stores,5875,26886,690477,14693953,122052478
+448140,Family Clothing Stores,5875,26886,690477,14693953,122052478
+44815,Clothing Accessories Stores,3247,7712,55906,1778256,16066863
+448150,Clothing Accessories Stores,3247,7712,55906,1778256,16066863
+44819,Other Clothing Stores,7534,12226,115975,2958660,18422633
+448190,Other Clothing Stores,7534,12226,115975,2958660,18422633
+4482,Shoe Stores,4212,18300,202404,4461328,46226167
+44821,Shoe Stores,4212,18300,202404,4461328,46226167
+448210,Shoe Stores,4212,18300,202404,4461328,46226167
+4483,"Jewelry, Luggage, and Leather Goods Stores",13989,20134,108333,5779945,47761703
+44831,Jewelry Stores,13668,19348,101280,5289637,41878064
+448310,Jewelry Stores,13668,19348,101280,5289637,41878064
+44832,Luggage and Leather Goods Stores,322,786,7053,490308,5883639
+448320,Luggage and Leather Goods Stores,322,786,7053,490308,5883639
+451,"Sporting Goods, Hobby, Musical Instrument, and Book Stores",28826,42487,473448,13027856,98907369
+4511,"Sporting Goods, Hobby, and Musical Instrument Stores",25590,36042,422517,11884280,89896529
+45111,Sporting Goods Stores,15425,20635,251884,7899802,62829321
+451110,Sporting Goods Stores,15425,20635,251884,7899802,62829321
+45112,"Hobby, Toy, and Game Stores",5107,8471,107311,2555222,18136827
+451120,"Hobby, Toy, and Game Stores",5107,8471,107311,2555222,18136827
+45113,"Sewing, Needlework, and Piece Goods Stores",2686,3616,34869,568777,3693712
+451130,"Sewing, Needlework, and Piece Goods Stores",2686,3616,34869,568777,3693712
+45114,Musical Instrument and Supplies Stores,2374,3320,28453,860479,5236669
+451140,Musical Instrument and Supplies Stores,2374,3320,28453,860479,5236669
+4512,Book Stores and News Dealers,3247,6445,50931,1143576,9010840
+45121,Book Stores and News Dealers,3247,6445,50931,1143576,9010840
+451211,Book Stores,2570,5683,48057,1068794,8605522
+451212,News Dealers and Newsstands,679,762,2874,74782,405318
+452,General Merchandise Stores,7446,58706,2696499,77111570,893151378
+4522,Department Stores,18,2981,247907,6515011,44796661
+45221,Department Stores,18,2981,247907,6515011,44796661
+452210,Department Stores,18,2981,247907,6515011,44796661
+4523,"General Merchandise Stores, including Warehouse Clubs and Supercenters",7431,55725,2448592,70596559,848354717
+45231,"General Merchandise Stores, including Warehouse Clubs and Supercenters",7431,55725,2448592,70596559,848354717
+452311,Warehouse Clubs and Supercenters,25,8091,1953844,60798409,750926926
+452319,All Other General Merchandise Stores,7406,47634,494748,9798150,97427791
+453,Miscellaneous Store Retailers,85796,112821,795434,24465401,158257187
+4531,Florists,11569,11999,57192,1417371,6380298
+45311,Florists,11569,11999,57192,1417371,6380298
+453110,Florists,11569,11999,57192,1417371,6380298
+4532,"Office Supplies, Stationery, and Gift Stores",16254,23474,169411,4390896,28688678
+45321,Office Supplies and Stationery Stores,1959,4254,46734,1280330,9570627
+453210,Office Supplies and Stationery Stores,1959,4254,46734,1280330,9570627
+45322,"Gift, Novelty, and Souvenir Stores",14302,19220,122677,3110566,19118051
+453220,"Gift, Novelty, and Souvenir Stores",14302,19220,122677,3110566,19118051
+4533,Used Merchandise Stores,12941,19186,209147,4959511,19926046
+45331,Used Merchandise Stores,12941,19186,209147,4959511,19926046
+453310,Used Merchandise Stores,12941,19186,209147,4959511,19926046
+4539,Other Miscellaneous Store Retailers,45110,58162,359684,13697623,103262165
+45391,Pet and Pet Supplies Stores,5116,9986,120660,3679075,24271420
+453910,Pet and Pet Supplies Stores,5116,9986,120660,3679075,24271420
+45392,Art Dealers,4565,4772,17036,1253654,10142127
+453920,Art Dealers,4565,4772,17036,1253654,10142127
+45393,Manufactured (Mobile) Home Dealers,1151,1825,11168,1093654,9937583
+453930,Manufactured (Mobile) Home Dealers,1151,1825,11168,1093654,9937583
+45399,All Other Miscellaneous Store Retailers,34283,41579,210820,7671240,58911035
+453991,Tobacco Stores,16015,18384,69622,1951509,18971163
+453998,All Other Miscellaneous Store Retailers (except Tobacco Stores),18291,23195,141198,5719731,39939872
+454,Nonstore Retailers,81750,90991,1013533,58185892,979395891
+4541,Electronic Shopping and Mail-Order Houses,53556,55633,780598,46520424,878703595
+45411,Electronic Shopping and Mail-Order Houses,53556,55633,780598,46520424,878703595
+454110,Electronic Shopping and Mail-Order Houses,53556,55633,780598,46520424,878703595
+4542,Vending Machine Operators,2573,3243,38830,1585763,8977865
+45421,Vending Machine Operators,2573,3243,38830,1585763,8977865
+454210,Vending Machine Operators,2573,3243,38830,1585763,8977865
+4543,Direct Selling Establishments,25677,32115,194105,10079705,91714431
+45431,Fuel Dealers,4083,7795,73930,4340864,48255130
+454310,Fuel Dealers,4083,7795,73930,4340864,48255130
+45439,Other Direct Selling Establishments,21599,24320,120175,5738841,43459301
+454390,Other Direct Selling Establishments,21599,24320,120175,5738841,43459301
+48-49,Transportation and Warehousing,237527,294354,6108121,345454903,1354011174
+481,Air Transportation,2644,4645,493888,47077835,261252697
+4811,Scheduled Air Transportation,492,2172,440998,40848627,225498734
+48111,Scheduled Air Transportation,492,2172,440998,40848627,225498734
+481111,Scheduled Passenger Air Transportation,301,1787,432803,40063984,218715993
+481112,Scheduled Freight Air Transportation,211,385,8195,784643,6782741
+4812,Nonscheduled Air Transportation,2167,2473,52890,6229208,35753963
+48121,Nonscheduled Air Transportation,2167,2473,52890,6229208,35753963
+481211,Nonscheduled Chartered Passenger Air Transportation,1447,1670,37400,4634664,26713034
+481212,Nonscheduled Chartered Freight Air Transportation,174,215,9037,1037088,6386048
+481219,Other Nonscheduled Air Transportation,556,588,6453,557456,2654881
+483,Water Transportation,1431,1780,60635,6071165,54981483
+4831,"Deep Sea, Coastal, and Great Lakes Water Transportation",830,1095,41179,4384521,46684707
+48311,"Deep Sea, Coastal, and Great Lakes Water Transportation",830,1095,41179,4384521,46684707
+483111,Deep Sea Freight Transportation,241,324,6472,722931,9924209
+483112,Deep Sea Passenger Transportation,76,86,12502,1315158,21807452
+483113,Coastal and Great Lakes Freight Transportation,340,495,19347,2122863,13977126
+483114,Coastal and Great Lakes Passenger Transportation,183,190,2858,223569,975920
+4832,Inland Water Transportation,612,685,19456,1686644,8296776
+48321,Inland Water Transportation,612,685,19456,1686644,8296776
+483211,Inland Water Freight Transportation,339,382,16231,1488427,7654487
+483212,Inland Water Passenger Transportation,274,303,3225,198217,642289
+484,Truck Transportation,157072,174556,1731678,101455828,451308334
+4841,General Freight Trucking,106460,119948,1224162,71439785,300665308
+48411,"General Freight Trucking, Local",43571,45436,317257,15469416,61392728
+484110,"General Freight Trucking, Local",43571,45436,317257,15469416,61392728
+48412,"General Freight Trucking, Long-Distance",63062,74512,906905,55970369,239272580
+484121,"General Freight Trucking, Long-Distance, Truckload",55905,63315,592167,35233622,172857094
+484122,"General Freight Trucking, Long-Distance, Less Than Truckload",7204,11197,314738,20736747,66415486
+4842,Specialized Freight Trucking,50830,54608,507516,30016043,150643026
+48421,Used Household and Office Goods Moving,9083,9803,105910,4706454,20080224
+484210,Used Household and Office Goods Moving,9083,9803,105910,4706454,20080224
+48422,"Specialized Freight (except Used Goods) Trucking, Local",31583,32829,227981,14260653,79357545
+484220,"Specialized Freight (except Used Goods) Trucking, Local",31583,32829,227981,14260653,79357545
+48423,"Specialized Freight (except Used Goods) Trucking, Long-Distance",10292,11976,173625,11048936,51205257
+484230,"Specialized Freight (except Used Goods) Trucking, Long-Distance",10292,11976,173625,11048936,51205257
+485,Transit and Ground Passenger Transportation,16676,19713,428204,16370343,43302213
+4851,Urban Transit Systems,429,652,45342,2763993,5238647
+48511,Urban Transit Systems,429,652,45342,2763993,5238647
+485111,Mixed Mode Transit Systems,33,38,770,42092,56007
+485112,Commuter Rail Systems,13,17,4049,412914,955796
+485113,Bus and Other Motor Vehicle Transit Systems,335,537,39076,2209557,3894554
+485119,Other Urban Transit Systems,53,60,1447,99430,332290
+4852,Interurban and Rural Bus Transportation,262,549,13538,560394,1518450
+48521,Interurban and Rural Bus Transportation,262,549,13538,560394,1518450
+485210,Interurban and Rural Bus Transportation,262,549,13538,560394,1518450
+4853,Taxi and Limousine Service,7214,7387,47397,2597035,11043286
+48531,Taxi Service,3057,3162,21565,1577173,6544615
+485310,Taxi Service,3057,3162,21565,1577173,6544615
+48532,Limousine Service,4162,4225,25832,1019862,4498671
+485320,Limousine Service,4162,4225,25832,1019862,4498671
+4854,School and Employee Bus Transportation,2412,4000,210606,6177329,12496581
+48541,School and Employee Bus Transportation,2412,4000,210606,6177329,12496581
+485410,School and Employee Bus Transportation,2412,4000,210606,6177329,12496581
+4855,Charter Bus Industry,1005,1129,24447,1081218,3829945
+48551,Charter Bus Industry,1005,1129,24447,1081218,3829945
+485510,Charter Bus Industry,1005,1129,24447,1081218,3829945
+4859,Other Transit and Ground Passenger Transportation,5468,5996,86874,3190374,9175304
+48599,Other Transit and Ground Passenger Transportation,5468,5996,86874,3190374,9175304
+485991,Special Needs Transportation,3569,3825,63864,2339268,6186324
+485999,All Other Transit and Ground Passenger Transportation,1913,2171,23010,851106,2988980
+486,Pipeline Transportation,238,3392,44542,6026375,59741225
+4861,Pipeline Transportation of Crude Oil,79,649,9703,1346557,10708592
+48611,Pipeline Transportation of Crude Oil,79,649,9703,1346557,10708592
+486110,Pipeline Transportation of Crude Oil,79,649,9703,1346557,10708592
+4862,Pipeline Transportation of Natural Gas,109,2021,25854,3515711,38024104
+48621,Pipeline Transportation of Natural Gas,109,2021,25854,3515711,38024104
+486210,Pipeline Transportation of Natural Gas,109,2021,25854,3515711,38024104
+4869,Other Pipeline Transportation,89,722,8985,1164107,11008529
+48691,Pipeline Transportation of Refined Petroleum Products,78,660,8723,1128473,10616304
+486910,Pipeline Transportation of Refined Petroleum Products,78,660,8723,1128473,10616304
+48699,All Other Pipeline Transportation,17,62,262,35634,392225
+486990,All Other Pipeline Transportation,17,62,262,35634,392225
+487,Scenic and Sightseeing Transportation,3073,3211,24075,1242258,4861062
+4871,"Scenic and Sightseeing Transportation, Land",675,709,8384,361309,1260637
+48711,"Scenic and Sightseeing Transportation, Land",675,709,8384,361309,1260637
+487110,"Scenic and Sightseeing Transportation, Land",675,709,8384,361309,1260637
+4872,"Scenic and Sightseeing Transportation, Water",2177,2243,12878,708593,2827599
+48721,"Scenic and Sightseeing Transportation, Water",2177,2243,12878,708593,2827599
+487210,"Scenic and Sightseeing Transportation, Water",2177,2243,12878,708593,2827599
+4879,"Scenic and Sightseeing Transportation, Other",227,259,2813,172356,772826
+48799,"Scenic and Sightseeing Transportation, Other",227,259,2813,172356,772826
+487990,"Scenic and Sightseeing Transportation, Other",227,259,2813,172356,772826
+488,Support Activities for Transportation,37534,50045,831997,54525327,256709362
+4881,Support Activities for Air Transportation,4395,6506,209335,11247748,40495625
+48811,Airport Operations,1080,2410,117585,4756759,17222900
+488111,Air Traffic Control,30,221,1803,138419,236090
+488119,Other Airport Operations,1052,2189,115782,4618340,16986810
+48819,Other Support Activities for Air Transportation,3358,4096,91750,6490989,23272725
+488190,Other Support Activities for Air Transportation,3358,4096,91750,6490989,23272725
+4882,Support Activities for Rail Transportation,611,1761,45044,2981807,8548608
+48821,Support Activities for Rail Transportation,611,1761,45044,2981807,8548608
+488210,Support Activities for Rail Transportation,611,1761,45044,2981807,8548608
+4883,Support Activities for Water Transportation,2040,2617,103442,8847409,32978218
+48831,Port and Harbor Operations,266,346,13327,994178,5166799
+488310,Port and Harbor Operations,266,346,13327,994178,5166799
+48832,Marine Cargo Handling,280,475,69158,6047200,20644048
+488320,Marine Cargo Handling,280,475,69158,6047200,20644048
+48833,Navigational Services to Shipping,882,1044,13673,1237667,4900050
+488330,Navigational Services to Shipping,882,1044,13673,1237667,4900050
+48839,Other Support Activities for Water Transportation,661,752,7284,568364,2267321
+488390,Other Support Activities for Water Transportation,661,752,7284,568364,2267321
+4884,Support Activities for Road Transportation,12669,14488,123823,5587997,18772700
+48841,Motor Vehicle Towing,10206,10554,69825,3452241,11789387
+488410,Motor Vehicle Towing,10206,10554,69825,3452241,11789387
+48849,Other Support Activities for Road Transportation,2466,3934,53998,2135756,6983313
+488490,Other Support Activities for Road Transportation,2466,3934,53998,2135756,6983313
+4885,Freight Transportation Arrangement,15852,22383,323348,24269442,129206540
+48851,Freight Transportation Arrangement,15852,22383,323348,24269442,129206540
+488510,Freight Transportation Arrangement,15852,22383,323348,24269442,129206540
+4889,Other Support Activities for Transportation,2116,2290,27005,1590924,26707671
+48899,Other Support Activities for Transportation,2116,2290,27005,1590924,26707671
+488991,Packing and Crating,1452,1599,22988,1258981,25593316
+488999,All Other Support Activities for Transportation,665,691,4017,331943,1114355
+492,Couriers and Messengers,10880,17033,1197982,47750295,150256698
+4921,Couriers and Express Delivery Services,6078,11667,1048131,40746551,130216320
+49211,Couriers and Express Delivery Services,6078,11667,1048131,40746551,130216320
+492110,Couriers and Express Delivery Services,6078,11667,1048131,40746551,130216320
+4922,Local Messengers and Local Delivery,4827,5366,149851,7003744,20040378
+49221,Local Messengers and Local Delivery,4827,5366,149851,7003744,20040378
+492210,Local Messengers and Local Delivery,4827,5366,149851,7003744,20040378
+493,Warehousing and Storage,9195,19979,1295120,64935477,71598100
+4931,Warehousing and Storage,9195,19979,1295120,64935477,71598100
+49311,General Warehousing and Storage,6789,15416,1168516,57121709,54653975
+493110,General Warehousing and Storage,6789,15416,1168516,57121709,54653975
+49312,Refrigerated Warehousing and Storage,680,1222,57210,3094424,7413932
+493120,Refrigerated Warehousing and Storage,680,1222,57210,3094424,7413932
+49313,Farm Product Warehousing and Storage,542,774,7884,448849,1206435
+493130,Farm Product Warehousing and Storage,542,774,7884,448849,1206435
+49319,Other Warehousing and Storage,1399,2567,61510,4270495,8323758
+493190,Other Warehousing and Storage,1399,2567,61510,4270495,8323758
+51,Information,89332,160946,3634012,515680526,2139449301
+511,Publishing Industries (except Internet),24515,32109,1152526,194390473,511800217
+5111,"Newspaper, Periodical, Book, and Directory Publishers",10864,14671,277819,21616299,80921335
+51111,Newspaper Publishers,3483,6096,111774,6556039,21742622
+511110,Newspaper Publishers,3483,6096,111774,6556039,21742622
+51112,Periodical Publishers,3552,4175,66125,6674274,22105272
+511120,Periodical Publishers,3552,4175,66125,6674274,22105272
+51113,Book Publishers,2092,2440,68114,6309100,27871032
+511130,Book Publishers,2092,2440,68114,6309100,27871032
+51114,Directory and Mailing List Publishers,398,526,11678,1063094,4182235
+511140,Directory and Mailing List Publishers,398,526,11678,1063094,4182235
+51119,Other Publishers,1419,1434,20128,1013792,5020174
+511191,Greeting Card Publishers,103,113,13233,427138,2875681
+511199,All Other Publishers,1316,1321,6895,586654,2144493
+5112,Software Publishers,13674,17438,874707,172774174,430878882
+51121,Software Publishers,13674,17438,874707,172774174,430878882
+511210,Software Publishers,13674,17438,874707,172774174,430878882
+512,Motion Picture and Sound Recording Industries,27059,30371,308461,21819122,133160713
+5121,Motion Picture and Video Industries,22854,25913,282761,18786600,111468112
+51211,Motion Picture and Video Production,17122,17683,139965,13657220,89281987
+512110,Motion Picture and Video Production,17122,17683,139965,13657220,89281987
+51212,Motion Picture and Video Distribution,472,480,2813,324084,2080500
+512120,Motion Picture and Video Distribution,472,480,2813,324084,2080500
+51213,Motion Picture and Video Exhibition,2020,4390,110117,2004143,12921234
+512131,Motion Picture Theaters (except Drive-Ins),1813,4158,109126,1971399,12810730
+512132,Drive-In Motion Picture Theaters,222,232,991,32744,110504
+51219,Postproduction Services and Other Motion Picture and Video Industries,3274,3360,29866,2801153,7184391
+512191,Teleproduction and Other Postproduction Services,2994,3079,28863,2693801,6818985
+512199,Other Motion Picture and Video Industries,281,281,1003,107352,365406
+5122,Sound Recording Industries,4213,4458,25700,3032522,21692601
+51223,Music Publishers,854,886,5509,603356,7031413
+512230,Music Publishers,854,886,5509,603356,7031413
+51224,Sound Recording Studios,2067,2117,6321,468761,1470549
+512240,Sound Recording Studios,2067,2117,6321,468761,1470549
+51225,Record Production and Distribution,746,880,11526,1784668,12675866
+512250,Record Production and Distribution,746,880,11526,1784668,12675866
+51229,Other Sound Recording Industries,553,575,2344,175737,514773
+512290,Other Sound Recording Industries,553,575,2344,175737,514773
+515,Broadcasting (except Internet),3839,7746,271709,28043163,173419288
+5151,Radio and Television Broadcasting,3547,7010,217754,19950392,97225127
+51511,Radio Broadcasting,2872,4804,70747,5473479,21838121
+515111,Radio Networks,269,600,8788,1069500,8028465
+515112,Radio Stations,2629,4204,61959,4403979,13809656
+51512,Television Broadcasting,712,2206,147007,14476913,75387006
+515120,Television Broadcasting,712,2206,147007,14476913,75387006
+5152,Cable and Other Subscription Programming,305,736,53955,8092771,76194161
+51521,Cable and Other Subscription Programming,305,736,53955,8092771,76194161
+515210,Cable and Other Subscription Programming,305,736,53955,8092771,76194161
+517,Telecommunications,12086,60182,940157,81794519,668853509
+5173,Wired and Wireless Telecommunications Carriers,8407,54556,864298,74631900,626246797
+51731,Wired and Wireless Telecommunications Carriers,8407,54556,864298,74631900,626246797
+517311,Wired Telecommunications Carriers,3271,28758,603802,55667317,329110394
+517312,Wireless Telecommunications Carriers (except Satellite),5177,25798,260496,18964583,297136403
+5174,Satellite Telecommunications,385,460,8690,1146834,7027945
+51741,Satellite Telecommunications,385,460,8690,1146834,7027945
+517410,Satellite Telecommunications,385,460,8690,1146834,7027945
+5179,Other Telecommunications,3356,5166,67169,6015785,35578767
+51791,Other Telecommunications,3356,5166,67169,6015785,35578767
+517911,Telecommunications Resellers,1694,3264,36203,2376393,12789300
+517919,All Other Telecommunications,1667,1902,30966,3639392,22789467
+518,"Data Processing, Hosting, and Related Services",11482,17539,570188,83193910,325597725
+5182,"Data Processing, Hosting, and Related Services",11482,17539,570188,83193910,325597725
+51821,"Data Processing, Hosting, and Related Services",11482,17539,570188,83193910,325597725
+518210,"Data Processing, Hosting, and Related Services",11482,17539,570188,83193910,325597725
+519,Other Information Services,10873,12999,390971,106439339,326617849
+5191,Other Information Services,10873,12999,390971,106439339,326617849
+51911,News Syndicates,148,355,5897,745713,1893210
+519110,News Syndicates,148,355,5897,745713,1893210
+51912,Libraries and Archives,1942,2299,24365,972162,2407877
+519120,Libraries and Archives,1942,2299,24365,972162,2407877
+51913,Internet Publishing and Broadcasting and Web Search Portals,7667,9180,349281,103452882,318146230
+519130,Internet Publishing and Broadcasting and Web Search Portals,7667,9180,349281,103452882,318146230
+51919,All Other Information Services,1134,1165,11428,1268582,4170532
+519190,All Other Information Services,1134,1165,11428,1268582,4170532
+52,Finance and Insurance,244536,480546,6831897,845136982,5753290858
+521,Monetary Authorities-Central Bank,17,67,21055,3006963,176382594
+5211,Monetary Authorities-Central Bank,17,67,21055,3006963,176382594
+52111,Monetary Authorities-Central Bank,17,67,21055,3006963,176382594
+521110,Monetary Authorities-Central Bank,17,67,21055,3006963,176382594
+522,Credit Intermediation and Related Activities,38785,184808,2941404,297460150,1592872805
+5221,Depository Credit Intermediation,9232,109816,1927517,186780242,713392970
+52211,Commercial Banking,4118,83288,1497167,154229863,574532284
+522110,Commercial Banking,4118,83288,1497167,154229863,574532284
+52212,Savings Institutions,644,6886,99769,9273373,44210838
+522120,Savings Institutions,644,6886,99769,9273373,44210838
+52213,Credit Unions,4561,19605,328494,22992108,93651137
+522130,Credit Unions,4561,19605,328494,22992108,93651137
+52219,Other Depository Credit Intermediation,14,37,2087,284898,998711
+522190,Other Depository Credit Intermediation,14,37,2087,284898,998711
+5222,Nondepository Credit Intermediation,13996,46884,686560,74051214,705667658
+52221,Credit Card Issuing,140,698,66791,9017133,142123143
+522210,Credit Card Issuing,140,698,66791,9017133,142123143
+52222,Sales Financing,2416,3637,95912,10979806,137160138
+522220,Sales Financing,2416,3637,95912,10979806,137160138
+52229,Other Nondepository Credit Intermediation,11512,42549,523857,54054275,426384377
+522291,Consumer Lending,2794,13845,85685,7288231,48714812
+522292,Real Estate Credit,3711,18589,352890,37410690,113325744
+522293,International Trade Financing,227,236,896,109626,658417
+522294,Secondary Market Financing,123,153,17209,2829752,202383823
+522298,All Other Nondepository Credit Intermediation,4700,9726,67177,6415976,61301581
+5223,Activities Related to Credit Intermediation,16129,28108,327327,36628694,173812177
+52231,Mortgage and Nonmortgage Loan Brokers,9631,10957,76003,6980233,18330974
+522310,Mortgage and Nonmortgage Loan Brokers,9631,10957,76003,6980233,18330974
+52232,"Financial Transactions Processing, Reserve, and Clearinghouse Activities",3532,5035,173894,23683069,133456623
+522320,"Financial Transactions Processing, Reserve, and Clearinghouse Activities",3532,5035,173894,23683069,133456623
+52239,Other Activities Related to Credit Intermediation,2997,12116,77430,5965392,22024580
+522390,Other Activities Related to Credit Intermediation,2997,12116,77430,5965392,22024580
+523,"Securities, Commodity Contracts, and Other Financial Investments and Related Activities",69788,112776,993866,268128663,785911772
+5231,Securities and Commodity Contracts Intermediation and Brokerage,8976,28769,367139,108834586,315521575
+52311,Investment Banking and Securities Dealing,2044,4035,92950,44162808,140677815
+523110,Investment Banking and Securities Dealing,2044,4035,92950,44162808,140677815
+52312,Securities Brokerage,5691,23043,256823,58867437,157313060
+523120,Securities Brokerage,5691,23043,256823,58867437,157313060
+52313,Commodity Contracts Dealing,614,814,9742,4251339,10595289
+523130,Commodity Contracts Dealing,614,814,9742,4251339,10595289
+52314,Commodity Contracts Brokerage,733,877,7624,1553002,6935411
+523140,Commodity Contracts Brokerage,733,877,7624,1553002,6935411
+5232,Securities and Commodity Exchanges,31,53,6270,1565996,16178101
+52321,Securities and Commodity Exchanges,31,53,6270,1565996,16178101
+523210,Securities and Commodity Exchanges,31,53,6270,1565996,16178101
+5239,Other Financial Investment Activities,60969,83954,620457,157728081,454212096
+52391,Miscellaneous Intermediation,11254,11596,58566,13740311,46292055
+523910,Miscellaneous Intermediation,11254,11596,58566,13740311,46292055
+52392,Portfolio Management,23738,43217,382966,114634386,308205930
+523920,Portfolio Management,23738,43217,382966,114634386,308205930
+52393,Investment Advice,22245,24303,110887,18844688,59683378
+523930,Investment Advice,22245,24303,110887,18844688,59683378
+52399,All Other Financial Investment Activities,4069,4838,68038,10508696,40030733
+523991,"Trust, Fiduciary, and Custody Activities",2256,2805,38319,4655595,23539106
+523999,Miscellaneous Financial Investment Activities,1817,2033,29719,5853101,16491627
+524,Insurance Carriers and Related Activities,135082,180971,2866585,274834114,3192683640
+5241,Insurance Carriers,6116,30589,1544317,167223993,2626080980
+52411,"Direct Life, Health, and Medical Insurance Carriers",1960,12634,856299,94957093,1781475603
+524113,Direct Life Insurance Carriers,910,6414,311072,42331549,597468170
+524114,Direct Health and Medical Insurance Carriers,1071,6220,545227,52625544,1184007433
+52412,"Direct Insurance (except Life, Health, and Medical) Carriers",4040,17306,673947,69568838,750187059
+524126,Direct Property and Casualty Insurance Carriers,2578,12721,594916,61201017,704312125
+524127,Direct Title Insurance Carriers,1004,3999,46518,5336006,22359129
+524128,"Other Direct Insurance (except Life, Health, and Medical) Carriers",472,586,32513,3031815,23515805
+52413,Reinsurance Carriers,177,649,14071,2698062,94418318
+524130,Reinsurance Carriers,177,649,14071,2698062,94418318
+5242,"Agencies, Brokerages, and Other Insurance Related Activities",129253,150382,1322268,107610121,566602660
+52421,Insurance Agencies and Brokerages,120434,135100,807633,68034987,207109590
+524210,Insurance Agencies and Brokerages,120434,135100,807633,68034987,207109590
+52429,Other Insurance Related Activities,8938,15282,514635,39575134,359493070
+524291,Claims Adjusting,3882,4554,39562,3438272,9555588
+524292,Third Party Administration of Insurance and Pension Funds,2467,7693,439927,32891524,339957841
+524298,All Other Insurance Related Activities,2643,3035,35146,3245338,9979641
+525,"Funds, Trusts, and Other Financial Vehicles",1872,1924,8987,1707092,5440047
+5259,Other Investment Pools and Funds,1872,1924,8987,1707092,5440047
+52591,Open-End Investment Funds,333,334,1735,408710,1479130
+525910,Open-End Investment Funds,333,334,1735,408710,1479130
+52599,Other Financial Vehicles,1540,1590,7252,1298382,3960917
+525990,Other Financial Vehicles,1540,1590,7252,1298382,3960917
+53,Real Estate and Rental and Leasing,366557,466656,2333125,162142568,930977535
+531,Real Estate,340797,412944,1801455,124899200,672239621
+5311,Lessors of Real Estate,101217,136410,600728,36398114,332428417
+53111,Lessors of Residential Buildings and Dwellings,54251,74908,345421,18390154,153586695
+531110,Lessors of Residential Buildings and Dwellings,54251,74908,345421,18390154,153586695
+53112,Lessors of Nonresidential Buildings (except Miniwarehouses),31260,34567,172451,13995051,144482064
+531120,Lessors of Nonresidential Buildings (except Miniwarehouses),31260,34567,172451,13995051,144482064
+53113,Lessors of Miniwarehouses and Self-Storage Units,8813,18286,47056,1922855,20848590
+531130,Lessors of Miniwarehouses and Self-Storage Units,8813,18286,47056,1922855,20848590
+53119,Lessors of Other Real Estate Property,7239,8649,35800,2090054,13511068
+531190,Lessors of Other Real Estate Property,7239,8649,35800,2090054,13511068
+5312,Offices of Real Estate Agents and Brokers,150892,165585,416530,34262728,180013344
+53121,Offices of Real Estate Agents and Brokers,150892,165585,416530,34262728,180013344
+531210,Offices of Real Estate Agents and Brokers,150892,165585,416530,34262728,180013344
+5313,Activities Related to Real Estate,89871,110949,784197,54238358,159797860
+53131,Real Estate Property Managers,55853,75695,671347,43976908,122556379
+531311,Residential Property Managers,40091,57435,507375,29428808,78367816
+531312,Nonresidential Property Managers,15914,18260,163972,14548100,44188563
+53132,Offices of Real Estate Appraisers,12861,13373,37676,2534741,7898460
+531320,Offices of Real Estate Appraisers,12861,13373,37676,2534741,7898460
+53139,Other Activities Related to Real Estate,21244,21881,75174,7726709,29343021
+531390,Other Activities Related to Real Estate,21244,21881,75174,7726709,29343021
+532,Rental and Leasing Services,23473,50983,492141,31904110,207189163
+5321,Automotive Equipment Rental and Leasing,4325,16396,166195,9541975,87318206
+53211,Passenger Car Rental and Leasing,2545,10087,86911,4890363,54209103
+532111,Passenger Car Rental,2143,9597,78075,3945557,39804718
+532112,Passenger Car Leasing,406,490,8836,944806,14404385
+53212,"Truck, Utility Trailer, and RV (Recreational Vehicle) Rental and Leasing",1787,6309,79284,4651612,33109103
+532120,"Truck, Utility Trailer, and RV (Recreational Vehicle) Rental and Leasing",1787,6309,79284,4651612,33109103
+5322,Consumer Goods Rental,8665,15805,110568,5558851,22267612
+53221,Consumer Electronics and Appliances Rental,466,4906,23096,1096152,5738672
+532210,Consumer Electronics and Appliances Rental,466,4906,23096,1096152,5738672
+53228,Other Consumer Goods Rental,8232,10899,87472,4462699,16528940
+532281,Formal Wear and Costume Rental,504,732,3970,144945,725493
+532282,Video Tape and Disc Rental,426,444,3409,154665,650403
+532283,Home Health Equipment Rental,485,1891,24838,1431862,5782489
+532284,Recreational Goods Rental,2755,2924,15381,724549,2415006
+532289,All Other Consumer Goods Rental,4070,4908,39874,2006678,6955549
+5323,General Rental Centers,2101,2775,19137,1023215,4470766
+53231,General Rental Centers,2101,2775,19137,1023215,4470766
+532310,General Rental Centers,2101,2775,19137,1023215,4470766
+5324,Commercial and Industrial Machinery and Equipment Rental and Leasing,8521,16007,196241,15780069,93132579
+53241,"Construction, Transportation, Mining, and Forestry Machinery and Equipment Rental and Leasing",3134,5721,71351,6556798,47994972
+532411,"Commercial Air, Rail, and Water Transportation Equipment Rental and Leasing",539,642,4728,757966,13767009
+532412,"Construction, Mining, and Forestry Machinery and Equipment Rental and Leasing",2595,5079,66623,5798832,34227963
+53242,Office Machinery and Equipment Rental and Leasing,472,687,7188,681804,3089912
+532420,Office Machinery and Equipment Rental and Leasing,472,687,7188,681804,3089912
+53249,Other Commercial and Industrial Machinery and Equipment Rental and Leasing,4972,9599,117702,8541467,42047695
+532490,Other Commercial and Industrial Machinery and Equipment Rental and Leasing,4972,9599,117702,8541467,42047695
+533,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),2367,2729,39529,5339258,51548751
+5331,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),2367,2729,39529,5339258,51548751
+53311,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),2367,2729,39529,5339258,51548751
+533110,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),2367,2729,39529,5339258,51548751
+54,"Professional, Scientific, and Technical Services",872305,974303,10152104,1067844288,2718840975
+541,"Professional, Scientific, and Technical Services",872305,974303,10152104,1067844288,2718840975
+5411,Legal Services,168306,181941,1183593,138074818,376347774
+54111,Offices of Lawyers,156583,166972,1078148,130681886,356242120
+541110,Offices of Lawyers,156583,166972,1078148,130681886,356242120
+54119,Other Legal Services,11781,14969,105445,7392932,20105654
+541191,Title Abstract and Settlement Offices,6803,9762,74320,5232100,12511998
+541199,All Other Legal Services,4980,5207,31125,2160832,7593656
+5412,"Accounting, Tax Preparation, Bookkeeping, and Payroll Services",120085,135960,1231004,93093028,215691314
+54121,"Accounting, Tax Preparation, Bookkeeping, and Payroll Services",120085,135960,1231004,93093028,215691314
+541211,Offices of Certified Public Accountants,50885,55642,572944,56088368,151146658
+541213,Tax Preparation Services,19464,28386,131615,3234520,8252277
+541214,Payroll Services,4484,5480,278652,20096599,27322843
+541219,Other Accounting Services,45390,46452,247793,13673541,28969536
+5413,"Architectural, Engineering, and Related Services",95284,117056,1663011,164570120,409146735
+54131,Architectural Services,21294,22619,182082,17507832,47919218
+541310,Architectural Services,21294,22619,182082,17507832,47919218
+54132,Landscape Architectural Services,5041,5215,28025,2092145,5788521
+541320,Landscape Architectural Services,5041,5215,28025,2092145,5788521
+54133,Engineering Services,45692,62590,1199635,126920409,312242373
+541330,Engineering Services,45692,62590,1199635,126920409,312242373
+54134,Drafting Services,2956,2985,9178,614730,1675531
+541340,Drafting Services,2956,2985,9178,614730,1675531
+54135,Building Inspection Services,7623,7768,27326,1511294,3995784
+541350,Building Inspection Services,7623,7768,27326,1511294,3995784
+54136,Geophysical Surveying and Mapping Services,968,1019,7249,710405,1992974
+541360,Geophysical Surveying and Mapping Services,968,1019,7249,710405,1992974
+54137,Surveying and Mapping (except Geophysical) Services,6927,7372,54801,3774939,8875752
+541370,Surveying and Mapping (except Geophysical) Services,6927,7372,54801,3774939,8875752
+54138,Testing Laboratories,5226,7488,154715,11438366,26656582
+541380,Testing Laboratories,5226,7488,154715,11438366,26656582
+5414,Specialized Design Services,36928,37303,129351,9062993,34775364
+54141,Interior Design Services,16137,16333,53565,3478984,18324956
+541410,Interior Design Services,16137,16333,53565,3478984,18324956
+54142,Industrial Design Services,1610,1631,12446,1331663,2906073
+541420,Industrial Design Services,1610,1631,12446,1331663,2906073
+54143,Graphic Design Services,15801,15932,51426,3390281,9873226
+541430,Graphic Design Services,15801,15932,51426,3390281,9873226
+54149,Other Specialized Design Services,3386,3407,11914,862065,3671109
+541490,Other Specialized Design Services,3386,3407,11914,862065,3671109
+5415,Computer Systems Design and Related Services,127147,145211,2126573,261708210,656440592
+54151,Computer Systems Design and Related Services,127147,145211,2126573,261708210,656440592
+541511,Custom Computer Programming Services,62773,68038,1044544,132731403,305260086
+541512,Computer Systems Design Services,49252,58312,815846,98204354,278318454
+541513,Computer Facilities Management Services,4950,6872,115566,11234525,30832208
+541519,Other Computer Related Services,10650,11989,150617,19537928,42029844
+5416,"Management, Scientific, and Technical Consulting Services",204867,215682,1625072,169629187,416043047
+54161,Management Consulting Services,170373,178359,1367966,145804767,348081142
+541611,Administrative Management and General Management Consulting Services,93514,97678,788736,97024854,205640681
+541612,Human Resources Consulting Services,7641,8958,152858,13206134,26539675
+541613,Marketing Consulting Services,49047,50025,281865,23160948,79535987
+541614,"Process, Physical Distribution, and Logistics Consulting Services",7630,8676,98679,7225308,25011973
+541618,Other Management Consulting Services,12746,13022,45828,5187523,11352826
+54162,Environmental Consulting Services,8369,10109,96172,7833074,22793926
+541620,Environmental Consulting Services,8369,10109,96172,7833074,22793926
+54169,Other Scientific and Technical Consulting Services,26288,27214,160934,15991346,45167979
+541690,Other Scientific and Technical Consulting Services,26288,27214,160934,15991346,45167979
+5417,Scientific Research and Development Services,17930,22180,950883,142559930,340913556
+54171,"Research and Development in the Physical, Engineering, and Life Sciences",16160,20072,902939,138527357,331265929
+541713,Research and Development in Nanotechnology,1469,2269,177936,26245313,56906009
+541714,Research and Development in Biotechnology (except Nanobiotechnology),4937,5329,153771,29841397,77835466
+541715,"Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",10042,12474,571232,82440647,196524454
+54172,Research and Development in the Social Sciences and Humanities,1787,2108,47944,4032573,9647627
+541720,Research and Development in the Social Sciences and Humanities,1787,2108,47944,4032573,9647627
+5418,"Advertising, Public Relations, and Related Services",34925,38694,467211,42175185,131000260
+54181,Advertising Agencies,13682,14962,195282,20528652,59350672
+541810,Advertising Agencies,13682,14962,195282,20528652,59350672
+54182,Public Relations Agencies,8157,8635,62370,7406824,16903608
+541820,Public Relations Agencies,8157,8635,62370,7406824,16903608
+54183,Media Buying Agencies,663,809,20715,2307026,9013654
+541830,Media Buying Agencies,663,809,20715,2307026,9013654
+54184,Media Representatives,1163,1291,17960,2474139,5400046
+541840,Media Representatives,1163,1291,17960,2474139,5400046
+54185,Outdoor Advertising,2083,2549,21452,1661364,8196645
+541850,Outdoor Advertising,2083,2549,21452,1661364,8196645
+54186,Direct Mail Advertising,1652,1867,35765,2456200,9462087
+541860,Direct Mail Advertising,1652,1867,35765,2456200,9462087
+54187,Advertising Material Distribution Services,1239,1283,11124,984336,3239249
+541870,Advertising Material Distribution Services,1239,1283,11124,984336,3239249
+54189,Other Services Related to Advertising,6397,7298,102543,4356644,19434299
+541890,Other Services Related to Advertising,6397,7298,102543,4356644,19434299
+5419,"Other Professional, Scientific, and Technical Services",68987,80276,775406,46970817,138482333
+54191,Marketing Research and Public Opinion Polling,3747,4522,83902,8936223,26698162
+541910,Marketing Research and Public Opinion Polling,3747,4522,83902,8936223,26698162
+54192,Photographic Services,14579,16049,49077,1904138,6913792
+541921,"Photography Studios, Portrait",9682,11115,36521,1241052,4432053
+541922,Commercial Photography,4902,4934,12556,663086,2481739
+54193,Translation and Interpretation Services,2674,2802,37750,1820616,6131619
+541930,Translation and Interpretation Services,2674,2802,37750,1820616,6131619
+54194,Veterinary Services,26306,34000,468624,22726283,63189936
+541940,Veterinary Services,26306,34000,468624,22726283,63189936
+54199,"All Other Professional, Scientific, and Technical Services",21690,22903,136053,11583557,35548824
+541990,"All Other Professional, Scientific, and Technical Services",21690,22903,136053,11583557,35548824
+55,Management of Companies and Enterprises,25413,51218,3661977,464501361,231466043
+551,Management of Companies and Enterprises,25413,51218,3661977,464501361,231466043
+5511,Management of Companies and Enterprises,25413,51218,3661977,464501361,231466043
+55111,Management of Companies and Enterprises,25413,51218,3661977,464501361,231466043
+551111,Offices of Bank Holding Companies,581,635,7655,984859,5605566
+551112,Offices of Other Holding Companies,6419,6738,95001,11503188,45847874
+551114,"Corporate, Subsidiary, and Regional Managing Offices",19113,43845,3559321,452013314,180012603
+56,Administrative and Support and Waste Management and Remediation Services,376192,450481,13578709,764277276,1385420918
+561,Administrative and Support Services,355191,421862,13100276,731522577,1247235108
+5611,Office Administrative Services,33521,37269,564521,47029428,101983560
+56111,Office Administrative Services,33521,37269,564521,47029428,101983560
+561110,Office Administrative Services,33521,37269,564521,47029428,101983560
+5612,Facilities Support Services,2205,8974,251947,13478303,38548505
+56121,Facilities Support Services,2205,8974,251947,13478303,38548505
+561210,Facilities Support Services,2205,8974,251947,13478303,38548505
+5613,Employment Services,30745,56799,7961921,483758599,556072302
+56131,Employment Placement Agencies and Executive Search Services,12210,13272,319009,19957107,39807480
+561311,Employment Placement Agencies,6277,7030,271104,13419408,26041777
+561312,Executive Search Services,5945,6242,47905,6537699,13765703
+56132,Temporary Help Services,15768,39366,3928974,177046028,326341918
+561320,Temporary Help Services,15768,39366,3928974,177046028,326341918
+56133,Professional Employer Organizations,2959,4161,3713938,286755464,189922904
+561330,Professional Employer Organizations,2959,4161,3713938,286755464,189922904
+5614,Business Support Services,22416,31021,763829,36586768,111713715
+56141,Document Preparation Services,3115,4925,43927,1644781,4209720
+561410,Document Preparation Services,3115,4925,43927,1644781,4209720
+56142,Telephone Call Centers,3255,4456,436642,15524828,36480735
+561421,Telephone Answering Services,975,1086,50782,1795259,3744213
+561422,Telemarketing Bureaus and Other Contact Centers,2299,3370,385860,13729569,32736522
+56143,Business Service Centers,6551,10550,73456,2988456,9330241
+561431,Private Mail Centers,4741,5604,28218,828491,3597884
+561439,Other Business Service Centers (including Copy Shops),1821,4946,45238,2159965,5732357
+56144,Collection Agencies,2557,3092,106184,5357812,15566000
+561440,Collection Agencies,2557,3092,106184,5357812,15566000
+56145,Credit Bureaus,268,456,29131,5417663,16450319
+561450,Credit Bureaus,268,456,29131,5417663,16450319
+56149,Other Business Support Services,6759,7542,74489,5653228,29676700
+561491,Repossession Services,575,655,6663,321209,1150423
+561492,Court Reporting and Stenotype Services,3004,3181,12881,808725,3128565
+561499,All Other Business Support Services,3181,3706,54945,4523294,25397712
+5615,Travel Arrangement and Reservation Services,12156,15628,169745,15959035,69849170
+56151,Travel Agencies,7476,9382,77632,7151040,35566894
+561510,Travel Agencies,7476,9382,77632,7151040,35566894
+56152,Tour Operators,2316,2533,23663,1459476,8104903
+561520,Tour Operators,2316,2533,23663,1459476,8104903
+56159,Other Travel Arrangement and Reservation Services,2418,3713,68450,7348519,26177373
+561591,Convention and Visitors Bureaus,887,938,8001,580059,2683601
+561599,All Other Travel Arrangement and Reservation Services,1532,2775,60449,6768460,23493772
+5616,Investigation and Security Services,21188,26543,976567,36499876,79907621
+56161,"Investigation, Guard, and Armored Car Services",11553,15510,834374,27231829,47638686
+561611,Investigation Services,3767,4085,43409,2476634,6878655
+561612,Security Guards and Patrol Services,7707,10659,764680,23438885,37274030
+561613,Armored Car Services,92,766,26285,1316310,3486001
+56162,Security Systems Services,9652,11033,142193,9268047,32268935
+561621,Security Systems Services (except Locksmiths),5761,7042,125873,8479439,29671243
+561622,Locksmiths,3894,3991,16320,788608,2597692
+5617,Services to Buildings and Dwellings,215428,224960,2106761,81925921,230071187
+56171,Exterminating and Pest Control Services,13603,16080,139917,7039610,19563962
+561710,Exterminating and Pest Control Services,13603,16080,139917,7039610,19563962
+56172,Janitorial Services,62970,67295,1067762,30776401,74032928
+561720,Janitorial Services,62970,67295,1067762,30776401,74032928
+56173,Landscaping Services,114842,117109,774028,38522453,118363300
+561730,Landscaping Services,114842,117109,774028,38522453,118363300
+56174,Carpet and Upholstery Cleaning Services,6731,6902,37632,1517109,4396373
+561740,Carpet and Upholstery Cleaning Services,6731,6902,37632,1517109,4396373
+56179,Other Services to Buildings and Dwellings,17342,17574,87422,4070348,13714624
+561790,Other Services to Buildings and Dwellings,17342,17574,87422,4070348,13714624
+5619,Other Support Services,18316,20668,304985,16284647,59089048
+56191,Packaging and Labeling Services,1629,1853,49620,2622961,10718864
+561910,Packaging and Labeling Services,1629,1853,49620,2622961,10718864
+56192,Convention and Trade Show Organizers,5830,6147,78811,4033345,17408776
+561920,Convention and Trade Show Organizers,5830,6147,78811,4033345,17408776
+56199,All Other Support Services,10864,12668,176554,9628341,30961408
+561990,All Other Support Services,10864,12668,176554,9628341,30961408
+562,Waste Management and Remediation Services,21127,28619,478433,32754699,138185810
+5621,Waste Collection,8697,12701,249009,16818360,71512221
+56211,Waste Collection,8697,12701,249009,16818360,71512221
+562111,Solid Waste Collection,6993,10761,228376,15461157,65456550
+562112,Hazardous Waste Collection,320,482,9273,681694,3080439
+562119,Other Waste Collection,1407,1458,11360,675509,2975232
+5622,Waste Treatment and Disposal,1652,3214,62762,4721047,25335655
+56221,Waste Treatment and Disposal,1652,3214,62762,4721047,25335655
+562211,Hazardous Waste Treatment and Disposal,393,928,29927,2460431,9303910
+562212,Solid Waste Landfill,707,1592,25635,1668805,12761338
+562213,Solid Waste Combustors and Incinerators,40,73,2211,258423,1568236
+562219,Other Nonhazardous Waste Treatment and Disposal,535,621,4989,333388,1702171
+5629,Remediation and Other Waste Management Services,10933,12704,166662,11215292,41337934
+56291,Remediation Services,4829,5852,92113,6713014,23362129
+562910,Remediation Services,4829,5852,92113,6713014,23362129
+56292,Materials Recovery Facilities,1033,1434,24734,1475985,8107780
+562920,Materials Recovery Facilities,1033,1434,24734,1475985,8107780
+56299,All Other Waste Management Services,5097,5418,49815,3026293,9868025
+562991,Septic Tank and Related Services,3826,3997,31989,1850700,6376939
+562998,All Other Miscellaneous Waste Management Services,1274,1421,17826,1175593,3491086
+61,Educational Services,103287,114806,3743840,180428011,541276105
+611,Educational Services,103287,114806,3743840,180428011,541276105
+6111,Elementary and Secondary Schools,19601,22378,1114583,51561410,111626720
+61111,Elementary and Secondary Schools,19601,22378,1114583,51561410,111626720
+611110,Elementary and Secondary Schools,19601,22378,1114583,51561410,111626720
+6112,Junior Colleges,414,695,49155,2083767,6075328
+61121,Junior Colleges,414,695,49155,2083767,6075328
+611210,Junior Colleges,414,695,49155,2083767,6075328
+6113,"Colleges, Universities, and Professional Schools",2494,4106,1785965,94612373,328914973
+61131,"Colleges, Universities, and Professional Schools",2494,4106,1785965,94612373,328914973
+611310,"Colleges, Universities, and Professional Schools",2494,4106,1785965,94612373,328914973
+6114,Business Schools and Computer and Management Training,9247,9648,82035,6588396,17890160
+61141,Business and Secretarial Schools,97,110,1218,54370,145176
+611410,Business and Secretarial Schools,97,110,1218,54370,145176
+61142,Computer Training,1480,1629,22694,1721130,4031200
+611420,Computer Training,1480,1629,22694,1721130,4031200
+61143,Professional and Management Development Training,7678,7909,58123,4812896,13713784
+611430,Professional and Management Development Training,7678,7909,58123,4812896,13713784
+6115,Technical and Trade Schools,7565,9028,110746,5744721,16789880
+61151,Technical and Trade Schools,7565,9028,110746,5744721,16789880
+611511,Cosmetology and Barber Schools,1313,1709,18152,663190,2052452
+611512,Flight Training,963,1145,19956,1371709,4024695
+611513,Apprenticeship Training,1335,1492,14510,726187,2337605
+611519,Other Technical and Trade Schools,3972,4682,58128,2983635,8375128
+6116,Other Schools and Instruction,53819,57562,473657,12071859,36012858
+61161,Fine Arts Schools,15560,15991,119606,2323136,7105390
+611610,Fine Arts Schools,15560,15991,119606,2323136,7105390
+61162,Sports and Recreation Instruction,18708,19658,159381,3791265,11707022
+611620,Sports and Recreation Instruction,18708,19658,159381,3791265,11707022
+61163,Language Schools,1334,1584,17958,717499,1952281
+611630,Language Schools,1334,1584,17958,717499,1952281
+61169,All Other Schools and Instruction,18230,20329,176712,5239959,15248165
+611691,Exam Preparation and Tutoring,8979,10285,109224,3062081,8285617
+611692,Automobile Driving Schools,2392,2585,15648,439013,1182784
+611699,All Other Miscellaneous Schools and Instruction,6866,7459,51840,1738865,5779764
+6117,Educational Support Services,10363,11389,127699,7765485,23966186
+61171,Educational Support Services,10363,11389,127699,7765485,23966186
+611710,Educational Support Services,10363,11389,127699,7765485,23966186
+62,Health Care and Social Assistance,693801,976418,21171232,1279490192,3328957116
+621,Ambulatory Health Care Services,504777,678288,8401579,574519372,1411677957
+6211,Offices of Physicians,145305,210756,2643587,268511283,641734008
+62111,Offices of Physicians,145305,210756,2643587,268511283,641734008
+621111,Offices of Physicians (except Mental Health Specialists),132899,197739,2582111,263986588,630858846
+621112,"Offices of Physicians, Mental Health Specialists",12537,13017,61476,4524695,10875162
+6212,Offices of Dentists,120488,136140,1031957,59579310,160195607
+62121,Offices of Dentists,120488,136140,1031957,59579310,160195607
+621210,Offices of Dentists,120488,136140,1031957,59579310,160195607
+6213,Offices of Other Health Practitioners,165423,195948,1144075,52921010,127984017
+62131,Offices of Chiropractors,39298,40179,149574,5847513,16455783
+621310,Offices of Chiropractors,39298,40179,149574,5847513,16455783
+62132,Offices of Optometrists,18708,22781,148762,6922408,20706354
+621320,Offices of Optometrists,18708,22781,148762,6922408,20706354
+62133,Offices of Mental Health Practitioners (except Physicians),38819,40885,218860,9479843,20889493
+621330,Offices of Mental Health Practitioners (except Physicians),38819,40885,218860,9479843,20889493
+62134,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",31687,50883,464527,21868981,45314241
+621340,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",31687,50883,464527,21868981,45314241
+62139,Offices of All Other Health Practitioners,37077,41220,162352,8802265,24618146
+621391,Offices of Podiatrists,6639,7562,36787,1965166,5518101
+621399,Offices of All Other Miscellaneous Health Practitioners,30454,33658,125565,6837099,19100045
+6214,Outpatient Care Centers,28324,59802,1302312,92607241,226639882
+62141,Family Planning Centers,1744,2673,29494,1888528,4734655
+621410,Family Planning Centers,1744,2673,29494,1888528,4734655
+62142,Outpatient Mental Health and Substance Abuse Centers,9451,15901,307864,15698185,32800441
+621420,Outpatient Mental Health and Substance Abuse Centers,9451,15901,307864,15698185,32800441
+62149,Other Outpatient Care Centers,17374,41228,964954,75020528,189104786
+621491,HMO Medical Centers,146,1596,153668,19838887,39124447
+621492,Kidney Dialysis Centers,507,8449,136099,7680353,29382107
+621493,Freestanding Ambulatory Surgical and Emergency Centers,6179,10193,194620,12057584,43395150
+621498,All Other Outpatient Care Centers,10809,20990,480567,35443704,77203082
+6215,Medical and Diagnostic Laboratories,9025,19810,340619,24192375,77297015
+62151,Medical and Diagnostic Laboratories,9025,19810,340619,24192375,77297015
+621511,Medical Laboratories,4470,12906,238815,16940392,53265287
+621512,Diagnostic Imaging Centers,4651,6904,101804,7251983,24031728
+6216,Home Health Care Services,28198,39117,1567910,56107073,113350417
+62161,Home Health Care Services,28198,39117,1567910,56107073,113350417
+621610,Home Health Care Services,28198,39117,1567910,56107073,113350417
+6219,Other Ambulatory Health Care Services,11317,16715,371119,20601080,64477011
+62191,Ambulance Services,2913,5644,178532,8682617,20846045
+621910,Ambulance Services,2913,5644,178532,8682617,20846045
+62199,All Other Ambulatory Health Care Services,8415,11071,192587,11918463,43630966
+621991,Blood and Organ Banks,359,2042,86981,4744075,20233246
+621999,All Other Miscellaneous Ambulatory Health Care Services,8058,9029,105606,7174388,23397720
+622,Hospitals,3136,7713,6152489,469169465,1354538978
+6221,General Medical and Surgical Hospitals,2573,6048,5647644,433471015,1262818896
+62211,General Medical and Surgical Hospitals,2573,6048,5647644,433471015,1262818896
+622110,General Medical and Surgical Hospitals,2573,6048,5647644,433471015,1262818896
+6222,Psychiatric and Substance Abuse Hospitals,419,804,245003,15679390,32019081
+62221,Psychiatric and Substance Abuse Hospitals,419,804,245003,15679390,32019081
+622210,Psychiatric and Substance Abuse Hospitals,419,804,245003,15679390,32019081
+6223,Specialty (except Psychiatric and Substance Abuse) Hospitals,327,861,259842,20019060,59701001
+62231,Specialty (except Psychiatric and Substance Abuse) Hospitals,327,861,259842,20019060,59701001
+622310,Specialty (except Psychiatric and Substance Abuse) Hospitals,327,861,259842,20019060,59701001
+623,Nursing and Residential Care Facilities,43215,95137,3195722,126497575,288357932
+6231,Nursing Care Facilities (Skilled Nursing Facilities),10501,17977,1384492,59051860,137058735
+62311,Nursing Care Facilities (Skilled Nursing Facilities),10501,17977,1384492,59051860,137058735
+623110,Nursing Care Facilities (Skilled Nursing Facilities),10501,17977,1384492,59051860,137058735
+6232,"Residential Intellectual and Developmental Disability, Mental Health, and Substance Abuse Facilities",11709,44474,747869,29592032,60164782
+62321,Residential Intellectual and Developmental Disability Facilities,7304,35807,530422,19769288,38162307
+623210,Residential Intellectual and Developmental Disability Facilities,7304,35807,530422,19769288,38162307
+62322,Residential Mental Health and Substance Abuse Facilities,4626,8667,217447,9822744,22002475
+623220,Residential Mental Health and Substance Abuse Facilities,4626,8667,217447,9822744,22002475
+6233,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,18459,26858,939883,32815716,80928250
+62331,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,18459,26858,939883,32815716,80928250
+623311,Continuing Care Retirement Communities,3731,5506,443081,16422581,40171634
+623312,Assisted Living Facilities for the Elderly,14994,21352,496802,16393135,40756616
+6239,Other Residential Care Facilities,3573,5828,123478,5037967,10206165
+62399,Other Residential Care Facilities,3573,5828,123478,5037967,10206165
+623990,Other Residential Care Facilities,3573,5828,123478,5037967,10206165
+624,Social Assistance,147715,195280,3421442,109303780,274382249
+6241,Individual and Family Services,71472,92083,2002980,64538247,149002987
+62411,Child and Youth Services,10367,14284,221259,9113099,23411413
+624110,Child and Youth Services,10367,14284,221259,9113099,23411413
+62412,Services for the Elderly and Persons with Disabilities,34343,41626,1333760,36355146,71865755
+624120,Services for the Elderly and Persons with Disabilities,34343,41626,1333760,36355146,71865755
+62419,Other Individual and Family Services,27638,36173,447961,19070002,53725819
+624190,Other Individual and Family Services,27638,36173,447961,19070002,53725819
+6242,"Community Food and Housing, and Emergency and Other Relief Services",11695,16002,234204,10481776,52904257
+62421,Community Food Services,3962,5187,55482,2161949,17907654
+624210,Community Food Services,3962,5187,55482,2161949,17907654
+62422,Community Housing Services,7040,9510,145926,6441738,20804847
+624221,Temporary Shelters,3646,4694,85617,3430732,8729887
+624229,Other Community Housing Services,3634,4816,60309,3011006,12074960
+62423,Emergency and Other Relief Services,840,1305,32796,1878089,14191756
+624230,Emergency and Other Relief Services,840,1305,32796,1878089,14191756
+6243,Vocational Rehabilitation Services,3936,7075,218151,6734051,14539971
+62431,Vocational Rehabilitation Services,3936,7075,218151,6734051,14539971
+624310,Vocational Rehabilitation Services,3936,7075,218151,6734051,14539971
+6244,Child Day Care Services,63023,80120,966107,27549706,57935034
+62441,Child Day Care Services,63023,80120,966107,27549706,57935034
+624410,Child Day Care Services,63023,80120,966107,27549706,57935034
+71,"Arts, Entertainment, and Recreation",148290,162960,2318357,110036008,347071394
+711,"Performing Arts, Spectator Sports, and Related Industries",66051,67356,505183,57216535,159804958
+7111,Performing Arts Companies,10148,10260,117322,5333429,19646109
+71111,Theater Companies and Dinner Theaters,3412,3503,63427,2511626,9517909
+711110,Theater Companies and Dinner Theaters,3412,3503,63427,2511626,9517909
+71112,Dance Companies,847,849,11262,377624,1117817
+711120,Dance Companies,847,849,11262,377624,1117817
+71113,Musical Groups and Artists,5467,5477,38126,2203706,7487328
+711130,Musical Groups and Artists,5467,5477,38126,2203706,7487328
+71119,Other Performing Arts Companies,425,431,4507,240473,1523055
+711190,Other Performing Arts Companies,425,431,4507,240473,1523055
+7112,Spectator Sports,4814,5034,127403,29354542,57781558
+71121,Spectator Sports,4814,5034,127403,29354542,57781558
+711211,Sports Teams and Clubs,1285,1372,79231,26785312,44419096
+711212,Racetracks,489,562,31870,1408888,8703921
+711219,Other Spectator Sports,3047,3100,16302,1160342,4658541
+7113,"Promoters of Performing Arts, Sports, and Similar Events",8426,9120,173921,7139472,42409046
+71131,"Promoters of Performing Arts, Sports, and Similar Events with Facilities",3681,4178,137839,4909228,22091714
+711310,"Promoters of Performing Arts, Sports, and Similar Events with Facilities",3681,4178,137839,4909228,22091714
+71132,"Promoters of Performing Arts, Sports, and Similar Events without Facilities",4755,4942,36082,2230244,20317332
+711320,"Promoters of Performing Arts, Sports, and Similar Events without Facilities",4755,4942,36082,2230244,20317332
+7114,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",4717,4878,24548,3899027,11250051
+71141,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",4717,4878,24548,3899027,11250051
+711410,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",4717,4878,24548,3899027,11250051
+7115,"Independent Artists, Writers, and Performers",38018,38064,61989,11490065,28718194
+71151,"Independent Artists, Writers, and Performers",38018,38064,61989,11490065,28718194
+711510,"Independent Artists, Writers, and Performers",38018,38064,61989,11490065,28718194
+712,"Museums, Historical Sites, and Similar Institutions",7661,8142,143017,6342718,21634372
+7121,"Museums, Historical Sites, and Similar Institutions",7661,8142,143017,6342718,21634372
+71211,Museums,5278,5442,84931,3850927,13583796
+712110,Museums,5278,5442,84931,3850927,13583796
+71212,Historical Sites,990,1122,10904,431893,1301509
+712120,Historical Sites,990,1122,10904,431893,1301509
+71213,Zoos and Botanical Gardens,792,833,39004,1692271,5606441
+712130,Zoos and Botanical Gardens,792,833,39004,1692271,5606441
+71219,Nature Parks and Other Similar Institutions,649,745,8178,367627,1142626
+712190,Nature Parks and Other Similar Institutions,649,745,8178,367627,1142626
+713,"Amusement, Gambling, and Recreation Industries",74690,87462,1670157,46476755,165632064
+7131,Amusement Parks and Arcades,3460,4079,227587,6548446,24919347
+71311,Amusement and Theme Parks,605,687,166135,5059320,19388529
+713110,Amusement and Theme Parks,605,687,166135,5059320,19388529
+71312,Amusement Arcades,2864,3392,61452,1489126,5530818
+713120,Amusement Arcades,2864,3392,61452,1489126,5530818
+7132,Gambling Industries,2174,3411,130582,6426753,38620719
+71321,Casinos (except Casino Hotels),262,342,75989,3627453,20337088
+713210,Casinos (except Casino Hotels),262,342,75989,3627453,20337088
+71329,Other Gambling Industries,1940,3069,54593,2799300,18283631
+713290,Other Gambling Industries,1940,3069,54593,2799300,18283631
+7139,Other Amusement and Recreation Industries,69106,79972,1311988,33501556,102091998
+71391,Golf Courses and Country Clubs,8936,10076,304991,12005249,30875060
+713910,Golf Courses and Country Clubs,8936,10076,304991,12005249,30875060
+71392,Skiing Facilities,305,350,68247,1232032,3119573
+713920,Skiing Facilities,305,350,68247,1232032,3119573
+71393,Marinas,3442,3766,31032,1473536,6207826
+713930,Marinas,3442,3766,31032,1473536,6207826
+71394,Fitness and Recreational Sports Centers,33232,40786,649964,12090908,37875503
+713940,Fitness and Recreational Sports Centers,33232,40786,649964,12090908,37875503
+71395,Bowling Centers,2780,3305,66313,1386625,4670867
+713950,Bowling Centers,2780,3305,66313,1386625,4670867
+71399,All Other Amusement and Recreation Industries,20599,21689,191441,5313206,19343169
+713990,All Other Amusement and Recreation Industries,20599,21689,191441,5313206,19343169
+72,Accommodation and Food Services,574723,771856,13793478,353090402,1200765893
+721,Accommodation,58548,71387,1793750,68404225,297387497
+7211,Traveler Accommodation,49893,61781,1735309,65907619,286718958
+72111,Hotels (except Casino Hotels) and Motels,45358,56920,1366502,48927113,207721091
+721110,Hotels (except Casino Hotels) and Motels,45358,56920,1366502,48927113,207721091
+72112,Casino Hotels,312,500,348043,16312078,76360232
+721120,Casino Hotels,312,500,348043,16312078,76360232
+72119,Other Traveler Accommodation,4277,4361,20764,668428,2637635
+721191,Bed-and-Breakfast Inns,2429,2464,12141,352477,1273857
+721199,All Other Traveler Accommodation,1849,1897,8623,315951,1363778
+7212,RV (Recreational Vehicle) Parks and Recreational Camps,7248,7969,48991,2154918,8450595
+72121,RV (Recreational Vehicle) Parks and Recreational Camps,7248,7969,48991,2154918,8450595
+721211,RV (Recreational Vehicle) Parks and Campgrounds,4552,4972,25707,942131,4425805
+721214,Recreational and Vacation Camps (except Campgrounds),2706,2997,23284,1212787,4024790
+7213,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",1456,1637,9450,341688,2217944
+72131,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",1456,1637,9450,341688,2217944
+721310,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",1456,1637,9450,341688,2217944
+722,Food Services and Drinking Places,516506,700469,11999728,284686177,903378396
+7223,Special Food Services,27711,54120,730273,21214741,67404023
+72231,Food Service Contractors,3504,29463,557000,15920859,49757913
+722310,Food Service Contractors,3504,29463,557000,15920859,49757913
+72232,Caterers,12733,13046,136136,4266783,13676871
+722320,Caterers,12733,13046,136136,4266783,13676871
+72233,Mobile Food Services,11516,11611,37137,1027099,3969239
+722330,Mobile Food Services,11516,11611,37137,1027099,3969239
+7224,Drinking Places (Alcoholic Beverages),39100,40258,401424,9961111,31364123
+72241,Drinking Places (Alcoholic Beverages),39100,40258,401424,9961111,31364123
+722410,Drinking Places (Alcoholic Beverages),39100,40258,401424,9961111,31364123
+7225,Restaurants and Other Eating Places,450319,606091,10868031,253510325,804610250
+72251,Restaurants and Other Eating Places,450319,606091,10868031,253510325,804610250
+722511,Full-Service Restaurants,224680,257282,5208895,140091983,381804883
+722513,Limited-Service Restaurants,162837,265179,4711773,94016566,352935320
+722514,"Cafeterias, Grill Buffets, and Buffets",4216,4774,70975,1532685,5903475
+722515,Snack and Nonalcoholic Beverage Bars,59857,78856,876388,17869091,63966572
+81,Other Services (except Public Administration),729236,797836,5471987,228192073,932389150
+811,Repair and Maintenance,201169,223843,1351031,68855474,247895012
+8111,Automotive Repair and Maintenance,149164,167884,958913,44204362,160959212
+81111,Automotive Mechanical and Electrical Repair and Maintenance,87865,92938,419790,20852143,78028934
+811111,General Automotive Repair,79429,84101,385539,19210879,71694797
+811112,Automotive Exhaust System Repair,1371,1407,4709,210900,830893
+811113,Automotive Transmission Repair,3575,3675,15075,724176,2811234
+811118,Other Automotive Mechanical and Electrical Repair and Maintenance,3525,3755,14467,706188,2692010
+81112,"Automotive Body, Paint, Interior, and Glass Repair",36938,41698,276383,15380405,55416584
+811121,"Automotive Body, Paint, and Interior Repair and Maintenance",31351,34665,239251,13632771,47952349
+811122,Automotive Glass Replacement Shops,5597,7033,37132,1747634,7464235
+81119,Other Automotive Repair and Maintenance,24566,33248,262740,7971814,27513694
+811191,Automotive Oil Change and Lubrication Shops,4269,8694,73700,2334474,8864353
+811192,Car Washes,15675,19463,166368,4631256,14968891
+811198,All Other Automotive Repair and Maintenance,4670,5091,22672,1006084,3680450
+8112,Electronic and Precision Equipment Repair and Maintenance,10094,11421,105752,6780657,22279701
+81121,Electronic and Precision Equipment Repair and Maintenance,10094,11421,105752,6780657,22279701
+811211,Consumer Electronics Repair and Maintenance,1534,1635,15380,656478,1929668
+811212,Computer and Office Machine Repair and Maintenance,4352,4675,30676,1697116,5621712
+811213,Communication Equipment Repair and Maintenance,1618,1954,22791,1353026,7070616
+811219,Other Electronic and Precision Equipment Repair and Maintenance,2613,3157,36905,3074037,7657705
+8113,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,20481,22433,209190,14585060,53471109
+81131,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,20481,22433,209190,14585060,53471109
+811310,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,20481,22433,209190,14585060,53471109
+8114,Personal and Household Goods Repair and Maintenance,21509,22105,77176,3285395,11184990
+81141,Home and Garden Equipment and Appliance Repair and Maintenance,6937,7115,24666,1084990,3765901
+811411,Home and Garden Equipment Repair and Maintenance,1685,1704,4555,166665,837660
+811412,Appliance Repair and Maintenance,5252,5411,20111,918325,2928241
+81142,Reupholstery and Furniture Repair,3255,3263,11225,444357,1344111
+811420,Reupholstery and Furniture Repair,3255,3263,11225,444357,1344111
+81143,Footwear and Leather Goods Repair,696,720,1749,59584,193128
+811430,Footwear and Leather Goods Repair,696,720,1749,59584,193128
+81149,Other Personal and Household Goods Repair and Maintenance,10622,11007,39536,1696464,5881850
+811490,Other Personal and Household Goods Repair and Maintenance,10622,11007,39536,1696464,5881850
+812,Personal and Laundry Services,229081,265965,1495174,47992868,145433442
+8121,Personal Care Services,141199,156578,743496,21745331,56290215
+81211,"Hair, Nail, and Skin Care Services",112980,124129,560741,16326720,39918176
+812111,Barber Shops,6600,7363,28674,897934,1860418
+812112,Beauty Salons,72778,82964,386665,11751859,26410089
+812113,Nail Salons,33653,33802,145402,3676927,11647669
+81219,Other Personal Care Services,28246,32449,182755,5418611,16372039
+812191,Diet and Weight Reducing Centers,1383,2513,13154,406007,2428750
+812199,Other Personal Care Services,26863,29936,169601,5012604,13943289
+8122,Death Care Services,14273,20492,143155,6266777,23656886
+81221,Funeral Homes and Funeral Services,10725,15375,110512,4617780,17911005
+812210,Funeral Homes and Funeral Services,10725,15375,110512,4617780,17911005
+81222,Cemeteries and Crematories,3651,5117,32643,1648997,5745881
+812220,Cemeteries and Crematories,3651,5117,32643,1648997,5745881
+8123,Drycleaning and Laundry Services,24637,29632,247521,8700721,30876219
+81231,Coin-Operated Laundries and Drycleaners,9650,10911,41070,1041859,5545729
+812310,Coin-Operated Laundries and Drycleaners,9650,10911,41070,1041859,5545729
+81232,Drycleaning and Laundry Services (except Coin-Operated),14248,16394,92840,2555412,7469332
+812320,Drycleaning and Laundry Services (except Coin-Operated),14248,16394,92840,2555412,7469332
+81233,Linen and Uniform Supply,829,2327,113611,5103450,17861158
+812331,Linen Supply,522,839,45959,1996084,5602411
+812332,Industrial Launderers,329,1488,67652,3107366,12258747
+8129,Other Personal Services,48989,59263,361002,11280039,34610122
+81291,Pet Care (except Veterinary) Services,23686,24267,158246,4296249,9852047
+812910,Pet Care (except Veterinary) Services,23686,24267,158246,4296249,9852047
+81292,Photofinishing,447,455,4313,229503,809726
+812921,Photofinishing Laboratories (except One-Hour),352,357,4025,220296,776466
+812922,One-Hour Photofinishing,96,98,288,9207,33260
+81293,Parking Lots and Garages,2777,11944,121135,3591227,10662408
+812930,Parking Lots and Garages,2777,11944,121135,3591227,10662408
+81299,All Other Personal Services,22082,22597,77308,3163060,13285941
+812990,All Other Personal Services,22082,22597,77308,3163060,13285941
+813,"Religious, Grantmaking, Civic, Professional, and Similar Organizations",299103,308028,2625782,111343731,539060696
+8131,Religious Organizations,184591,185556,1538248,42293857,172240565
+81311,Religious Organizations,184591,185556,1538248,42293857,172240565
+813110,Religious Organizations,184591,185556,1538248,42293857,172240565
+8132,Grantmaking and Giving Services,20087,21872,207718,16559756,183627616
+81321,Grantmaking and Giving Services,20087,21872,207718,16559756,183627616
+813211,Grantmaking Foundations,12305,12726,107572,8873785,130411408
+813212,Voluntary Health Organizations,3213,4239,59709,5196310,31301799
+813219,Other Grantmaking and Giving Services,4609,4907,40437,2489661,21914409
+8133,Social Advocacy Organizations,17898,20255,204147,12761522,47446520
+81331,Social Advocacy Organizations,17898,20255,204147,12761522,47446520
+813311,Human Rights Organizations,3416,4109,48806,3270105,13958863
+813312,"Environment, Conservation and Wildlife Organizations",7174,8304,87418,4918804,17212562
+813319,Other Social Advocacy Organizations,7329,7842,67923,4572613,16275095
+8134,Civic and Social Organizations,23260,24832,203796,6215150,21440020
+81341,Civic and Social Organizations,23260,24832,203796,6215150,21440020
+813410,Civic and Social Organizations,23260,24832,203796,6215150,21440020
+8139,"Business, Professional, Labor, Political, and Similar Organizations",53389,55513,471873,33513446,114305975
+81391,Business Associations,14403,15043,104462,10126189,31334778
+813910,Business Associations,14403,15043,104462,10126189,31334778
+81392,Professional Organizations,6252,6590,87059,8515440,23973543
+813920,Professional Organizations,6252,6590,87059,8515440,23973543
+81393,Labor Unions and Similar Labor Organizations,12028,12763,131583,6566791,21332883
+813930,Labor Unions and Similar Labor Organizations,12028,12763,131583,6566791,21332883
+81394,Political Organizations,2667,2686,15012,984621,3168064
+813940,Political Organizations,2667,2686,15012,984621,3168064
+81399,"Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",18071,18431,133757,7320405,34496707
+813990,"Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",18071,18431,133757,7320405,34496707
+99,Industries not classified,8498,8498,11852,554827,3548583

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry10.common import *  # noqa: F403
 
 STAGE = {"CF": ("inputs", COST), "DE": ("inputs", COST), "MOS": ("inputs", COST), "CTVA": ("inputs", COST),
@@ -13,6 +14,7 @@ class Landscape(VoiceoverScene):
         card(self, 13, "The landscape, November 2026", "Who are the companies of the food chain, and how are they doing?",
              "Chapter thirteen. The landscape, November 2026.", lit=("unit", "moat", "change"))
         self.bubbles()
+        board_beat(self, PART)
         self.watch()
 
     def bubbles(self):

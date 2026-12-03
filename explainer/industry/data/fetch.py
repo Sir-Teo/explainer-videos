@@ -4875,7 +4875,76 @@ def fred_cloud():
     return _fred_write("fred_cloud", FRED_CLOUD)
 
 
-JOBS = {"sec_deathcare": sec_deathcare, "census_deaths": census_deaths, "census_deathcare": census_deathcare, "bls_funeral": bls_funeral, "fred_deathcare": fred_deathcare, "census_dental": census_dental, "fred_diligence": fred_diligence, "sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
+
+def bea_va_lines():
+    """Value added by industry in current dollars (BEA's TVA105-A), every line of the table, 2005-2025: the Board's value
+    added, its share of GDP and its fall in the last two downturns.  Line numbers are those of ``bea_real.csv``, so a line's real growth sits beside it."""
+    import openpyxl
+
+    wb = openpyxl.load_workbook(io.BytesIO(_get(BEA + "Release/XLS/GDPxInd/ValueAdded.xlsx")), read_only=True)
+    rows = list(wb["TVA105-A"].iter_rows(values_only=True))
+    hdr = [r for r in rows if r and r[0] == "Line"][0]
+    years = [str(y) for y in range(2005, 2026)]
+    idx = {str(h).strip(): i for i, h in enumerate(hdr) if h is not None}
+    out = []
+    for r in rows:
+        if r and r[0] and str(r[0]).strip().isdigit():
+            out.append([int(r[0]), str(r[1]).strip()] + [r[idx[y]] if isinstance(r[idx[y]], (int, float)) else ""
+                                                         for y in years])
+    return _write("bea_va_lines", ["line", "industry"] + years, out,
+                  [BEA + "Release/XLS/GDPxInd/ValueAdded.xlsx (TVA105-A, value added by industry, millions of current "
+                         "dollars; published 2026-09-30)"])
+
+
+def susb_naics():
+    """Statistics of US Businesses, 2022: employer firms, establishments, employment, payroll and receipts for the
+    United States, every NAICS code from two to six digits, all enterprise sizes together: the Board's revenue pool and
+    employment.  Not covered by the Census Bureau's survey: crop and animal production, railroads, the Postal Service,
+    private households and public administration."""
+    import openpyxl
+
+    wb = openpyxl.load_workbook(io.BytesIO(_get(SUSB + "us_state_naics_detailedsizes_2022.xlsx")), read_only=True)
+    out = []
+    for r in wb.worksheets[0].iter_rows(values_only=True):
+        if r and r[0] == "00" and r[4] == "01: Total":
+            out.append([r[2], r[3], r[5], r[6], r[7], r[9], r[11]])
+        elif out and r and r[0] not in ("00", None):
+            break
+    return _write("susb_naics_2022", ["naics", "industry", "firms", "establishments", "employment", "payroll_k",
+                                      "receipts_k"], out,
+                  [SUSB + "us_state_naics_detailedsizes_2022.xlsx (Statistics of US Businesses, 2022, United States, all "
+                          "enterprise sizes; released 2025-04-10; payroll and receipts in $1,000)"])
+
+
+def damodaran_board():
+    """Aswath Damodaran's industry averages for US companies, January 2026: gross and operating margins and research
+    and development as shares of revenue (``margin.xls``), and revenue per dollar of invested capital (``capex.xls``).
+    Each is an aggregate over his industry's listed companies (summed numerators over summed denominators)."""
+    import xlrd
+
+    def sheet(name):
+        book = xlrd.open_workbook(file_contents=_get(DAMODARAN + "datasets/" + name))
+        s = book.sheet_by_index(book.nsheets - 1)
+        out, cols = {}, None
+        for r in range(s.nrows):
+            row = [str(s.cell_value(r, c)).strip() for c in range(s.ncols)]
+            if cols is None:
+                if row and row[0].lower().startswith("industry"):
+                    cols = row
+                continue
+            if row[0] and not row[0].lower().startswith("total"):
+                out[row[0]] = {cols[c]: s.cell_value(r, c) for c in range(1, s.ncols)}
+        return out
+    m, c = sheet("margin.xls"), sheet("capex.xls")
+    num = lambda v: v if isinstance(v, float) else ""  # noqa: E731
+    out = [[k, num(v["Number of firms"]), num(v["Gross Margin"]), num(v["Pre-tax Unadjusted Operating Margin"]),
+            num(v["R&D/Sales"]), num(c.get(k, {}).get("Sales/ Invested Capital (LTM)", ""))] for k, v in m.items()]
+    return _write("damodaran_board", ["name", "firms", "gross_margin", "op_margin", "rnd_sales", "sales_to_capital"], out,
+                  [DAMODARAN + "datasets/margin.xls and datasets/capex.xls (Aswath Damodaran, NYU Stern, 'Margins by "
+                               "sector' and 'Capital expenditures by sector', US companies, data of January 2026)"])
+
+
+JOBS = {"bea_va_lines": bea_va_lines, "susb_naics": susb_naics, "damodaran_board": damodaran_board, "sec_deathcare": sec_deathcare, "census_deaths": census_deaths, "census_deathcare": census_deathcare, "bls_funeral": bls_funeral, "fred_deathcare": fred_deathcare, "census_dental": census_dental, "fred_diligence": fred_diligence, "sec_analyst": sec_analyst, "fred_analyst": fred_analyst, "bls_analysts": bls_analysts, "wb_regimes": wb_regimes, "pew_newspapers": pew_newspapers, "eia_coal": eia_coal, "fred_decline": fred_decline, "sec_decline": sec_decline, "gcat_launch": gcat_launch, "owid_launch_cost": owid_launch_cost, "bds_age": bds_age, "sec_birth": sec_birth, "sec_giants": sec_giants, "sec_segments": sec_segments, "fred_choke": fred_choke, "owid_transition": owid_transition, "doe_battery": doe_battery, "eia_aeo_solar": eia_aeo_solar, "sec_transition": sec_transition, "fred_transition": fred_transition, "sec_sport": sec_sport, "fred_sport": fred_sport, "sec_out": sec_out, "fred_out": fred_out, "wb_out": wb_out, "bls_offshore": bls_offshore, "pcaob_ap": pcaob_ap, "sec_pro": sec_pro, "fred_pro": fred_pro, "bls_oes": bls_oes, "nces_edu": nces_edu, "sec_edu": sec_edu, "fred_edu": fred_edu, "wb_edu": wb_edu, "cms_ins": cms_ins, "sec_plans": sec_plans, "wb_payers": wb_payers, "cms_nhe": cms_nhe, "sec_care": sec_care, "fred_care": fred_care, "wb_health": wb_health, "sec_tolls": sec_tolls, "fred_tolls": fred_tolls, "sec_cards": sec_cards, "fred_cards": fred_cards, "sec_pe": sec_pe, "fred_pe": fred_pe, "sec_am": sec_am, "fred_am": fred_am, "sec_ins": sec_ins, "fred_ins": fred_ins, "sec_ib": sec_ib, "fred_ib": fred_ib, "sec_banks": sec_banks, "fred_banks": fred_banks, "sec_ai": sec_ai, "fred_ai": fred_ai, "sec_music": sec_music, "fred_music": fred_music, "sec_games": sec_games, "fred_games": fred_games, "sec_media": sec_media, "fred_media": fred_media, "sec_ads": sec_ads, "fred_ads": fred_ads, "sec_cloud": sec_cloud, "census_dc": census_dc, "fred_cloud": fred_cloud, "sec_soft": sec_soft, "fred_soft": fred_soft, "sec_travel": sec_travel, "fred_travel": fred_travel, "sec_rest": sec_rest, "fred_rest": fred_rest, "sec_middle": sec_middle, "fred_middle": fred_middle, "sec_ecom": sec_ecom, "fred_ecom": fred_ecom, "sec_grocery": sec_grocery, "fred_grocery": fred_grocery, "sec_tel": sec_tel, "fred_tel": fred_tel, "sec_freight": sec_freight, "fred_freight": fred_freight, "sec_air": sec_air, "fred_air": fred_air, "sec_ship": sec_ship, "fred_ship": fred_ship, "imf_portwatch": imf_portwatch, "wb_ports": wb_ports, "sec_property": sec_property, "fred_property": fred_property, "sec_homes": sec_homes, "fred_homes": fred_homes,
         "sec_construction": sec_construction, "fred_construction": fred_construction, "bea_long": bea_long,
         "sec_fashion": sec_fashion, "fred_fashion": fred_fashion, "comtrade_apparel": comtrade_apparel,
         "fred_consumer": fred_consumer, "sec_consumer": sec_consumer, "sec_medtech": sec_medtech, "fred_medtech": fred_medtech, "fda_devices": fda_devices, "fda_510k_panels": fda_510k_panels,

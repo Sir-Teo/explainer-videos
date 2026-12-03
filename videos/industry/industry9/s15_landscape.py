@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry9.common import *  # noqa: F403
 
 KIND = {"iron": IRON, "copper": COPPER, "gold": GOLDC, "lithium": LITH}
@@ -10,6 +11,7 @@ class Landscape(VoiceoverScene):
         card(self, 13, "The landscape, November 2026", "Who are the miners, and how are they doing?",
              "Chapter thirteen. The landscape, November 2026.", lit=("unit", "moat", "change"))
         self.bubbles()
+        board_beat(self, PART)
         self.watch()
 
     def bubbles(self):

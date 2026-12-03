@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry14.common import *  # noqa: F403
 
 GROUP_COL = {"waste": RECYCLE, "water": WATER}
@@ -12,6 +13,7 @@ class Landscape(VoiceoverScene):
         card(self, 12, "The landscape, November 2026", "Who owns the pipes, the trucks and the holes?",
              "Chapter twelve. The landscape, November 2026.", lit=("unit", "moat", "change"))
         self.bubbles()
+        board_beat(self, PART)
         self.watch()
 
     def bubbles(self):

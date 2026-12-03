@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry12.common import *  # noqa: F403
 
 NAMES = {"DOW": "Dow", "LYB": "LyondellBasell", "WLK": "Westlake", "OLN": "Olin", "HUN": "Huntsman", "EMN": "Eastman",
@@ -15,6 +16,7 @@ class Landscape(VoiceoverScene):
         card(self, 12, "The landscape, November 2026", "Who are the chemical companies, and where in the chain do they earn?",
              "Chapter twelve. The landscape, November 2026.", lit=("unit", "moat", "change"))
         self.bubbles()
+        board_beat(self, PART)
         self.watch()
 
     def bubbles(self):

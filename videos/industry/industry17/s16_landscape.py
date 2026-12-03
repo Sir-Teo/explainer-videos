@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from explainer.industry.beats import column_cards
 
 from videos.industry.industry17.common import *  # noqa: F403
@@ -16,6 +17,7 @@ class Landscape(VoiceoverScene):
              "Chapter fourteen. The landscape, as of November 2026. Who makes the world's cars, and who keeps anything?",
              lit=("moat", "change"))
         self.scatter()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

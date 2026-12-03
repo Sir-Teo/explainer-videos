@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry11.common import *  # noqa: F403
 
 NAMES = {"NUE": "Nucor", "STLD": "Steel Dynamics", "CLF": "Cleveland-Cliffs", "CMC": "Commercial Metals", "MT": "ArcelorMittal",
@@ -24,6 +25,7 @@ class Landscape(VoiceoverScene):
              "Chapter thirteen. The landscape, November 2026.", lit=("unit", "moat", "change"))
         self.makers()
         self.bubbles()
+        board_beat(self, PART)
         self.watch()
 
     def makers(self):
