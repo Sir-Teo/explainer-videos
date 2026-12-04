@@ -1,6 +1,6 @@
 # Industry, Built (产业，从零搭建)
 
-**Status (2026-12-02): Parts 1-64, [*Where the Money Goes*](industry1/README.md), [*The Economy on One
+**Status (2026-12-04): Parts 1-64, [*Where the Money Goes*](industry1/README.md), [*The Economy on One
 Page*](industry2/README.md), [*The Accounts*](industry3/README.md), [*The Cost Curve*](industry4/README.md), [*The
 Moat*](industry5/README.md), [*The Cycle*](industry6/README.md), [*Sizing a Market*](industry7/README.md), [*Oil and
 Gas*](industry8/README.md), [*Mining and Metals*](industry9/README.md), [*Farming and Food*](industry10/README.md),
@@ -10,7 +10,11 @@ Waste*](industry14/README.md), [*Semiconductors*](industry15/README.md), [*Elect
 [*Machinery*](industry19/README.md), [*Pharmaceuticals*](industry20/README.md), [*Medical
 Technology*](industry21/README.md), [*Consumer Goods*](industry22/README.md), [*Fashion and
 Luxury*](industry23/README.md), [*Construction*](industry24/README.md), [*Homes*](industry25/README.md), [*Property*](industry26/README.md), [*Shipping and Ports*](industry27/README.md), [*Airlines*](industry28/README.md), [*Rail, Trucks and Parcels*](industry29/README.md), [*Telecoms*](industry30/README.md), [*Grocery and Mass Retail*](industry31/README.md), [*E-commerce*](industry32/README.md), [*The Middlemen*](industry33/README.md), [*Restaurants and Franchising*](industry34/README.md), [*Travel and Hotels*](industry35/README.md), [*Software*](industry36/README.md), [*Cloud and Data Centres*](industry37/README.md), [*Advertising*](industry38/README.md), [*Media and Streaming*](industry39/README.md), [*Video Games*](industry40/README.md), [*Music, Books and Creators*](industry41/README.md), [*Artificial Intelligence*](industry42/README.md), [*Banks*](industry43/README.md), [*Investment Banks and Markets*](industry44/README.md), [*Insurance*](industry45/README.md), [*Asset Management*](industry46/README.md), [*Private Equity and Venture Capital*](industry47/README.md), [*Payments*](industry48/README.md), [*The Toll Collectors*](industry49/README.md), [*Hospitals and Doctors*](industry50/README.md), [*Health Insurance and the Drug Channel*](industry51/README.md), [*Education*](industry52/README.md), [*Professional Services*](industry53/README.md), [*Outsourcing and Staffing*](industry54/README.md), [*Sports and Live Entertainment*](industry55/README.md), [*The Energy Transition*](industry56/README.md), [*Chokepoints*](industry57/README.md), [*The Giants*](industry58/README.md), [*Birth*](industry59/README.md), [*Decline*](industry60/README.md), [*One Industry, Five Countries*](industry61/README.md), [*The Analyst*](industry62/README.md), [*Due Diligence*](industry63/README.md) and [*The Report*](industry64/README.md) are built, in English, with their labs and
-interactives: all eleven acts are complete.** This file is the plan. The standard every part meets, the
+interactives: all eleven acts are complete.** Since then every part has had an editing pass (numbers spoken
+only where they carry the argument, jargon defined, Run it posed as a choice, each outro setting up the next part),
+the landscapes measure all five regions from the companies' own filings, the Board sits in every industry's
+landscape chapter, and each manifest marks its dated chapters for the yearly refresh (`tools/industry_refresh.py`).
+This file is the plan. The standard every part meets, the
 devices, the data plan and all sixty-four parts chapter by chapter are in [`SYLLABUS.md`](SYLLABUS.md), with
 progress in its §9. The decisions the plan rests on, and the ones still open, are at the end of this file.
 
@@ -86,8 +90,9 @@ Underneath all five is the question the second story asks: **how do we know, and
 - **The Map:** the landscape as of a stated date: segments across, regions down, companies sized by revenue and
   shaded by margin. Every number on it comes from the Register.
 - **The Board:** the same ten numbers for every industry (revenue pool, value added, employment, gross margin,
-  capital intensity, return on invested capital, concentration, cyclicality, growth, research intensity). It
-  fills in over the series, and by Part 56 it is the picture of the whole economy that Part 2 promised.
+  capital intensity, return on invested capital, concentration, cyclicality, growth, research intensity), measured
+  the same way from the same public sources for all fifty industries the films cover (`explainer/industry/board.py`).
+  Each industry's landscape chapter sets it on the Board beside the other forty-nine; Part 64 reads across it.
 - **The Register** (`explainer/industry/register.py`, gated by `tools/check_register.py industryN`): every
   market figure a part shows is a row with its definition, its primary source, the date of the fact, the date it
   was checked, and the range across sources where they disagree. A figure with no row does not reach the screen.
@@ -262,11 +267,13 @@ Agora's `io`, `pricing`, `revenue`, `merger`, `platform`, `network`, `bank`, `au
    Japan and Korea, and India in every part's map.
 5. **Three pilots before the rest:** Part 1, then Parts 28 (Airlines) and 15 (Semiconductors) built out of
    order (SYLLABUS §7).
+6. **The model companies share one world** (2026-12-03): the Works stay anonymous by trade, but their prices are
+   linked through one deck (`explainer/industry/works/world.py`), so a shock to crude in one part reaches the
+   refinery, the airline, the ship and the cracker in the others (Part 57 follows one).
 
 ## Decisions still open
 
 1. **Chinese narration from the first part, or after the English series?** The plan assumes from the first part
    (`narration_zh.json`, `industry_text_zh.json`, a term guide), as *AI, Built* does.
-2. **The refresh cadence** for landscape chapters: yearly is assumed.
-3. **Whether the model companies get names and a shared world** (as the Island does in *Economics, Built*), or
-   stay anonymous. The plan assumes named model companies in one web.
+2. **The refresh cadence** for dated chapters: yearly is assumed. Each manifest's `DATED` names the chapters a
+   refresh re-renders; `python tools/industry_refresh.py` lists them with their stale Register rows.

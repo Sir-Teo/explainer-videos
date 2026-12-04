@@ -208,7 +208,7 @@ def audit_part(part: str, jobs: int = 6) -> list[str]:
     fails = []
     slots = queue.Queue()
     for k in range(jobs):
-        slots.put(str(k))
+        slots.put(f"_{part}_{k}")       # a media folder per part and worker: audits of different parts run side by side
 
     def one(t):
         m, c, out = t

@@ -2646,6 +2646,25 @@ scored in Part 64 and at each refresh.
 | 63 · Due Diligence | done 2026-12-02 (37 new Register rows, of which 13 are the invented company's assumptions; the Census Bureau's Statistics of US Businesses 2022 and Services Annual Survey; HP's offer for Autonomy, Form 8-K of 20 November 2012 and Form 10-K for fiscal 2012; the High Court's judgment in ACL Netherlands v Lynch (2022); Hewlett Packard Enterprise's Form 10-K for fiscal 2025; Caterpillar's and Microsoft's impairment filings; Henry Schein's and Patterson's Forms 10-K; Moeller, Schlingemann and Stulz (2005)) | `works/diligence.py` | 13 scenes, with folders, a pitch slide and a magnifier, the deck's first page, three hidden facts, the price's implied growth, the deck's market against the Census counts, concentration and cohort curves, the niche's map and a customer's lifetime value, the earnings bridge as a waterfall, three cases with debt against a covenant, single points of failure with Change Healthcare's outage, the memo's terms, and HP, Caterpillar and Microsoft on the record | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 | 64 · The Report | done 2026-12-02 (32 new Register rows, of which 9 are the model funeral home's and this series' calls' assumptions; the Census Bureau's population estimates (Vintages 2020 and 2024) and projections of 2017 and 2023, its Services Annual Survey and Statistics of US Businesses 2022; the BLS's CPI for funeral expenses and its occupational counts for May 2025; the Forms 10-K of SCI, Carriage Services and Matthews International; the FTC's Funeral Rule and its Federal Register notices of 2022 and 2023) | `works/report.py` | 13 scenes, with caskets, urns, headstones and a hearse, a blank page that becomes a report, the six steps of a funeral, deaths estimated and projected, revenue per death at constant prices, a funeral home's dollar, the model home's break-even, funeral prices against all items, firms by size and the Map, SCI's returns, the cycle, the race between deaths and cremation, the Board with its one gap, the checklist, and the Census Bureau's 2017 projection scored | code only: every beat snapshot-checked, not rendered | entry, lab, interactive | not started |
 
+**The second pass (2026-12-02 to 2026-12-04)** went over every part after the series was complete:
+
+- **Editing:** every narration was edited (Parts 18-64 in full, Parts 1-17 for errors). A part's narration now
+  speaks a number only where the argument needs it, defines its jargon and the Works at first use, and poses Run it
+  as a choice with a pause before the outcome. Stock phrases ("this series' reading", "And the map.") are gone, and
+  each outro sets up the next part's question.
+- **Landscapes:** each landscape chapter measures China, Europe, Japan and Korea, and India from the companies'
+  own filings, converted at the Federal Reserve's H.10 annual averages, and says where a region could not be
+  measured.
+- **The Board:** `board.py`, with `board_scene.py` for its beat, sits in every industry's landscape chapter. Part 64
+  reads across it.
+- **The Works:** the model companies are linked through one price deck (`works/world.py`), and Part 57 follows a
+  shock to crude through them.
+- **The refresh:** every manifest marks its dated chapters (`DATED`) for `tools/industry_refresh.py`. The computed
+  score is `score.py`.
+- **Flagship parts:** Parts 15, 28, 42 and 43 were deepened to 45-55 minutes with new chapters (see each README).
+- **Lecture notes:** recorded from a dry run of every scene (`lecture_text.py --record`), so the course pages carry
+  the computed numbers.
+
 Phase 0 is done in the form Part 1 needed: the palette and kit (`style.py`, `kit.py`), the instruments (`viz.py`: the
 phone and its exploded view, the region map, the Dollar column, the margin ladder, the treemap, plain axes), the
 Register (`register.py`, `data/rows_p01.py`, `tools/check_register.py`), Called it? (`calls.py`) and the course
