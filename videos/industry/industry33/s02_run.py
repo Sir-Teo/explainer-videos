@@ -83,6 +83,27 @@ class Run(VoiceoverScene):
              "spare. A penny of profit on almost no capital is a very good return.",
              base=[rows.axis, hd, days, tag], steps=[rows[0], rows[1], rows[2], rows[3]])
 
+    def choose(self):
+        U = R["run"]
+        base, bz, full = U["base"], U["best"], U["full"]
+        c = stat_cards([(f"{base['stock_days']:.0f} days", "run lean: a few orders in a hundred go unfilled", DRUG),
+                        (f"{bz['stock_days']:.0f} days", "a little more: nearly every line filled", GOOD),
+                        (f"{full['stock_days']:.0f} days", "never run out of anything", GOODS),
+                        ("none", "hold nothing: the maker ships each order", TRADE)], y=0.9, size=34, span=12.6)
+        shelves = VGroup(*[draw.shelf(2.4, rows=3, n=6) for _ in range(3)]).arrange(RIGHT, buff=0.5).move_to([0, -1.9, 0])
+        hd = tx("Your decision: how much medicine to keep on the shelves", 21, WHITE, bold=True).to_edge(UP, buff=0.8)
+        tag = estimate_tag("the Works: days of stock, measured against what the medicines cost you", size=12)
+        beat(self,
+             "Now your one big decision: how much medicine do you keep on the shelves? Too little, and a pharmacist who "
+             "cannot get an order from you tries a rival, and may not come back. Too much, and the shelves tie up money "
+             f"that earns nothing. <bookmark mark='a'/> You could run lean, with about {base['stock_days']:.0f} days of "
+             "stock, and let a few orders in a hundred go unfilled. <bookmark mark='b'/> You could hold a couple of days "
+             f"more, about {bz['stock_days']:.0f}, enough to fill nearly every line. <bookmark mark='c'/> You could make "
+             f"sure you never run out, with {full['stock_days']:.0f} days. <bookmark mark='d'/> Or you could hold nothing "
+             "at all, and have the makers ship each order straight to the pharmacy. Which earns you the most in a year? "
+             "Stop the film and pick one before you see.",
+             base=[hd, shelves, tag], steps=[c[0], c[1], c[2], c[3]])
+
     def service(self):
         U = R["run"]
         Z = U["by_z"]
@@ -100,14 +121,14 @@ class Run(VoiceoverScene):
         m2 = marker(ch.ax, full["stock_days"], full["profit"] / 1e6, f"{100 * full['fill']:.2f}%: ${full['profit'] / 1e6:.0f}m", BAD, side=DOWN + LEFT)
         tag = estimate_tag("the Works: each point of orders filled below 99% loses 2% of sales; stock costs 8% a year", size=12)
         beat(self,
-             "Your one big decision is how much to stock. <bookmark mark='a'/> Hold too little and you fill too few order "
-             "lines; every line you cannot fill sends a pharmacist to a rival, and some do not come back. With "
-             f"{base['stock_days']:.0f} days of stock you fill {100 * base['fill']:.1f} per cent of lines and make "
-             f"{base['profit'] / 1e6:.0f} million dollars after the cost of your capital. <bookmark mark='b'/> Hold "
-             f"{bz['stock_days']:.0f} days, enough for {100 * bz['fill']:.0f} per cent, and you keep every customer: "
-             f"{bz['profit'] / 1e6:.0f} million. <bookmark mark='c'/> Try to fill every last line and you hold "
-             f"{full['stock_days']:.0f} days; the extra shelves earn nothing, and profit falls to {full['profit'] / 1e6:.0f} "
-             "million. A distributor sells availability, and the art is knowing how much is enough.",
+             "Here are the first three, played out over the year. <bookmark mark='a'/> The curve is profit after "
+             "the cost of the money tied up in stock. Very lean and the business collapses, because unfilled orders drive "
+             f"the pharmacies away. Run lean and you fill {100 * base['fill']:.1f} per cent of lines: respectable, but every "
+             f"missed line costs you custom, and profit is {base['profit'] / 1e6:.0f} million dollars. <bookmark mark='b'/> "
+             "A couple of days more and you keep every customer, for the most profit of all, "
+             f"{bz['profit'] / 1e6:.0f} million. <bookmark mark='c'/> Never running out costs another week of shelves "
+             "that sell nothing extra, because the customers were already staying, and profit falls back. A distributor "
+             "sells availability, and the art is knowing how much is enough.",
              base=[ch.frame, zero, tag], steps=[VGroup(ch.lines["profit"], m00, m0), m1, m2])
 
     def drop(self):
@@ -122,8 +143,9 @@ class Run(VoiceoverScene):
         t = table(rows, col_x=[-6.0, -1.0, 2.6], top=1.6, row_h=0.8, size=19, colors=cols)
         tag = estimate_tag("the Works: drop-shipped orders take four days, and pharmacies that need them tomorrow go elsewhere", size=12)
         beat(self,
-             "Could you skip the warehouse? <bookmark mark='a'/> Some distributors drop-ship: they take the order and the "
-             "maker sends it straight to the customer. <bookmark mark='b'/> But the order takes four days instead of one, "
+             "And the fourth choice, holding nothing. <bookmark mark='a'/> Some distributors really do drop-ship: they "
+             "take the order and the maker sends it straight to the customer. <bookmark mark='b'/> But the order takes "
+             "four days instead of one, "
              f"and a pharmacy with a patient waiting cannot wait; in the Works it keeps only {100 * get('wk33.dropkeep'):.0f} "
              "per cent of its custom. And a firm that only passes orders on earns a thinner margin, because it adds less. "
              f"<bookmark mark='c'/> There is no stock to pay for, <bookmark mark='d'/> but profit falls from "
@@ -140,8 +162,9 @@ class Run(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
         tag = estimate_tag("this series' summary of the Works' distributor", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the distributor keeps a few cents of each dollar and spends most of them on "
-             "warehouses and vans. <bookmark mark='b'/> Its suppliers' credit pays for its stock. <bookmark mark='c'/> It "
-             "sells availability. <bookmark mark='d'/> And holding the stock is the job, not a cost to be cut. The rest of "
-             "this film is about why a few such companies end up handling so much of the economy.",
+             "What did the year teach? <bookmark mark='a'/> A distributor keeps a few cents of each dollar and spends "
+             "most of them on warehouses and vans. <bookmark mark='b'/> Its suppliers' credit pays for its stock, so it "
+             "needs almost no money of its own. <bookmark mark='c'/> What it really sells is availability: the medicine "
+             "is there when the pharmacist asks. <bookmark mark='d'/> And holding the stock is the job, not a cost to be "
+             "cut. The rest of this film asks why a few such companies end up handling so much of the economy.",
              base=[tag], steps=[g[:2], g[2], g[3], g[4]])

@@ -118,8 +118,8 @@ class Landscape(VoiceoverScene):
              "Now set the boom year against the latest, and the industry sorts itself. <bookmark mark='a'/> Every container "
              "line fell, whatever its flag: from between a quarter and a half of each dollar to a seventh or less, and ONE to "
              "almost nothing. <bookmark mark='b'/> The company that owns ships and rents them to the lines for years at a fixed "
-             "price, and the company that owns the quay, kept as much as before, or more. The voyage carries the cycle; the "
-             "landlords of the sea are paid either way.",
+             "price, and the company that runs the ports, kept as much as before, or more. Whoever sells the voyage carries the "
+             "cycle; whoever rents out the ship or the quay is paid either way.",
              base=[lab, src, db.frame], steps=[VGroup(*db.rows[:len(lines)]), VGroup(*db.rows[len(lines):])])
 
     def map(self):

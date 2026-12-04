@@ -242,7 +242,7 @@ PARTS = [
               "and Frontline's tankers earned $148,500 a day against a $24,100 breakeven. Forwarders keep steady thin "
               "margins; the Jones Act protects half of Matson's ocean revenue. Beyond America the lines fell the same way: "
               "Hapag-Lloyd kept 49 cents of each dollar in 2022 and 5 in 2025, COSCO Shipping 28 and 14, ONE 51 and under "
-              "one (in its years to March), while India's Adani Ports, which owns quays, kept a quarter and then a third. The series gives 60% that Hapag-Lloyd "
+              "one (in its years to March), while India's Adani Ports, which runs ports, kept a quarter and then a third. The series gives 60% that Hapag-Lloyd "
               "completes its purchase of ZIM by 30 June 2027.",
         handoff="Part 28, airlines, turns to the industry that made distance fast and has lost money over most of its history.",
         outside="Cubes and squares; expected value; Part 4's fixed costs; Part 6's cycle; Part 8's oil; Part 24's toll roads; "
