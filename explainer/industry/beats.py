@@ -331,6 +331,9 @@ def _part_of(scene):
     return None
 
 
+MOTIF_TEXT_MIN = 0.11   # the height of a line of 12-point text, the films' smallest (sources)
+
+
 def _motif(scene, say: str, space: dict):
     """A drawing of the part's industry under a row of figures that nothing else can show."""
     from explainer.industry import draw
@@ -353,6 +356,10 @@ def _motif(scene, say: str, space: dict):
     if m.width > 5.5:
         m.scale_to_fit_width(5.5)
     m.move_to([0, top - 0.3 - m.height / 2, 0])
+    words = [sm for sm in m.get_family() if is_text(sm)]
+    if words and min(w.height for w in words) < MOTIF_TEXT_MIN:   # shrunk past reading: noise, so the drawing goes wordless
+        for w in words:
+            w.set_opacity(0)
     return m
 
 
