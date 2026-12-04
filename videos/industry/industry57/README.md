@@ -27,7 +27,9 @@ pick, before any result is shown, which of the eight links would do the most har
   resin in stock the resin plant costs $150bn, with forty nothing, and at a 20% share nothing; for 180 days the car-chip
   plant ($269bn) and rare-earth separation ($237bn) overtake it;
 - chains are webs: tiers of suppliers; why firms rarely see past the first; the Works' four rules; complements, where the
-  scarcest part sets the pace;
+  scarcest part sets the pace; and prices, followed down the web: crude from $70 to $100 through the model companies
+  of Parts 8, 11-13, 15 and 26-28 (fuels up by a third or more, what customers buy by a few per cent, power-priced goods
+  not at all, a gas-fed cracker's cost down);
 - the chokepoint table: China's 99% of primary gallium, 82% of natural graphite and 69% of rare-earth mining in 2025;
   Congo's 73% of cobalt; China's 80% and more of every stage of solar manufacturing (IEA, 2021); ASML, the only maker of EUV
   lithography; 72% of the plants making active ingredients for America's medicines abroad in 2019, 13% in China;
@@ -85,7 +87,7 @@ Europe's gas price (`fred_choke.csv`), used-car prices (`fred_auto.csv`, from Pa
 |---|---|---|
 | 0 | A fire in Marl | The fire; CDT to cars; where PA12 goes, and Evonik's substitute; the question; the Works' web; the title |
 | 1 | Run it: pull a link out of the web | The web's chokepoints and the viewer's pick; ninety-day losses; the three that cost nothing; by duration; stocks and shares; the lesson |
-| 2 | Chains are webs | Tiers; who sees what; the Works' four rules; complements; the lesson |
+| 2 | Chains are webs | Tiers; who sees what; the Works' four rules; complements; one crude shock followed down the linked Works (`works/world.py`'s price deck); the lesson |
 | 3 | The chokepoint table | Minerals and solar; EUV; drug ingredients; the lesson |
 | 4 | Why chokepoints form | Learning; scale, clusters and policy; wages; the spare; the lesson |
 | 5 | Lean, and the chip shortage | Assemblies; Europe's car output; dealers' stocks; used-car prices; chip output; the Works' bet; the lesson |
