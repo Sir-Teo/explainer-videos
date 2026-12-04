@@ -333,12 +333,30 @@ def record(video_dir: Path, source: Path | None = None) -> Path | None:
 def _fill(p: Paragraph, candidates: list) -> Paragraph:
     """A paragraph with computed gaps, filled from the rendered line whose words match it exactly."""
     parts = re.split(f"{GAP_OPEN}.*?{GAP_CLOSE}", p.text)
+    options = [_branches(e) for e in re.findall(f"{GAP_OPEN}(.*?){GAP_CLOSE}", p.text)]
     pattern = re.compile("(.+?)".join(re.escape(x) for x in parts), re.S)
     for line in candidates:
         m = pattern.fullmatch(line)
-        if m and all(len(g) <= 40 for g in m.groups()):
+        if m and all(len(g) <= 40 or g.strip() in opts for g, opts in zip(m.groups(), options)):
             return Paragraph(line, p.kind)
     return p
+
+
+def _branches(expr: str) -> set[str]:
+    """The words a gap can only be, when it is a choice between literal strings (``'a' if x else 'b'``), so a long
+    phrase may fill it; any other gap is a computed value, and only a short one is trusted to fill it."""
+    try:
+        node = ast.parse(expr, mode="eval").body
+    except SyntaxError:
+        return set()
+    out = set()
+    while isinstance(node, ast.IfExp):
+        if isinstance(node.body, ast.Constant) and isinstance(node.body.value, str):
+            out.add(node.body.value.strip())
+        node = node.orelse
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        out.add(node.value.strip())
+    return out
 
 
 def chapter_text(path: Path, cls: str, title: str = "") -> list[Paragraph]:
