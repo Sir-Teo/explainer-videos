@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry30.common import *  # noqa: F403
 
 OFFSET = {"Verizon": UP, "AT&T": DOWN, "Comcast": UL, "T-Mobile": DOWN, "Charter": UR, "Telefónica": UR, "Vodafone": DOWN,
@@ -17,6 +18,7 @@ class Landscape(VoiceoverScene):
              "and equipment makers, in America and beyond it, by size and by what they keep.", lit=("moat", "change"))
         self.scatter()
         self.europe()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

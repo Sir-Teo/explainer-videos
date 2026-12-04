@@ -239,6 +239,10 @@ in every industry's landscape chapter. What it could not do, part by part:
   figures for Japan cited through LY); Japan Post Insurance's ordinary income, which includes investment income (Part
   45, labelled on screen).
 - **Press-sourced rows:** UPI's October 2026 month, its fiscal years 2023-2025 and the merchant fee (Part 48).
+- **Read from a scan:** Eternal's (Zomato's) results, from an OCR'd filing (Part 32); Mercari's figures were not
+  checked against the corrected securities reports it filed on 10 November 2026 (Part 32).
+- **Names without a source row:** the countries and parents of the companies named, not measured, in the landscape
+  maps' last columns (Tesco, Carrefour, Würth, Cargill and others) are identity facts, not Register rows.
 - **Fractions spoken as words** ("a sixth", "nearly a fifth"), checked by an assert against the data where a scene
   computes them, are still words a refresh must re-read (Part 38 has several).
 - **Nothing is rendered.** The pass was checked by dry runs (`tools/industry_audit.py`), the Register, the course

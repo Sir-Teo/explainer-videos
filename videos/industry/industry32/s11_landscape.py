@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry32.common import *  # noqa: F403
 
 OFFSET = {"Amazon": UP, "JD.com": DOWN, "Alibaba": UP, "PDD (Temu)": UP, "Coupang": RIGHT, "MercadoLibre": RIGHT, "Sea (Shopee)": DOWN,
@@ -16,6 +17,7 @@ class Landscape(VoiceoverScene):
              "Chapter nine. The landscape, as of November 2026: shops, marketplaces, tools, delivery platforms and brands, "
              "from America and China to Europe, Japan and India, by size and by what they keep.", lit=("moat", "change"))
         self.scatter()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

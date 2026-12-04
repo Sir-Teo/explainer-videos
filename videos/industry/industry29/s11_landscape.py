@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry29.common import *  # noqa: F403
 
 OFFSET = {"FedEx": DOWN, "UPS": UP, "ZTO Express": UP, "Union Pacific": UP, "BNSF": DOWN, "CPKC": UP, "CSX": RIGHT,
@@ -16,6 +17,7 @@ class Landscape(VoiceoverScene):
              "Chapter nine. The landscape, as of November 2026: railways, parcel networks, truckers, part-load carriers, "
              "brokers and warehouses, in America and beyond it, by size and by what they keep.", lit=("moat", "change"))
         self.scatter()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

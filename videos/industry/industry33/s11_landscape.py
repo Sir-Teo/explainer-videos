@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry33.common import *  # noqa: F403
 
 OFFSET = {"McKesson": UP, "Cencora": DOWN, "Cardinal Health": LEFT, "Mitsui & Co.": UP, "Sysco": RIGHT, "ADM": UP, "Bunge": LEFT,
@@ -18,6 +19,7 @@ class Landscape(VoiceoverScene):
              "suppliers, crop traders and a trading house, by size and by what they keep.", lit=("moat", "change"))
         self.scatter()
         self.profits()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

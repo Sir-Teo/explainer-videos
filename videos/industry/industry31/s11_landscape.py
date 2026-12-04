@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry31.common import *  # noqa: F403
 
 OFFSET = {"Amazon": UP, "Walmart": DOWN, "Costco": UP, "Kroger": DOWN, "Target": UP, "Albertsons": DOWN, "Dollar General": UP,
@@ -16,6 +17,7 @@ class Landscape(VoiceoverScene):
              "convenience chains and the online giant, in America and in four of the world's other big markets, by size "
              "and by what they keep.", lit=("moat", "change"))
         self.scatter()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):
