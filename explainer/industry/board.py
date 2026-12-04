@@ -116,7 +116,10 @@ SPECS = [
     Spec(34, "Restaurants and franchising", ("7225",), 87, "Restaurant/Dining", "722513"),
     Spec(35, "Travel and hotels", ("7211", "5615", "7132"), 86, "Hotel/Gaming", "721110"),
     Spec(36, "Software", ("5112",), 50, "Software (System & Application)", "513210"),
-    Spec(37, "Cloud and data centres", ("5182",), 53, "Information Services", "518210", broad="data processing, search and social media together"),
+    Spec(37, "Cloud and data centres", ("5182",), 53, "", "518210", broad="data processing, search and social media together",
+         gaps=tuple((k, "the big clouds are divisions of Amazon, Microsoft and Google, which publish no balance sheet or "
+                        "cost of sales for them; Damodaran's nearest group, information services, is credit bureaus "
+                        "and data firms") for k in ("gross", "capital", "roic", "rnd"))),
     Spec(38, "Advertising", ("5418", "519130"), 69, "Advertising", "541810", broad="all miscellaneous professional services"),
     Spec(39, "Media and streaming", ("5121", "515"), 51, "Entertainment", "516210"),
     Spec(40, "Video games", (), 50, "Software (Entertainment)", "", broad="all software and publishing",

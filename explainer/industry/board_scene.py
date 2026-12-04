@@ -32,12 +32,24 @@ FLIP = {"cycle"}          # rows whose value is drawn reversed, so the right end
 STANDOUT = 0.3            # |percentile - 0.5| at or above which a row counts as a standout (top or bottom fifth)
 
 
+GAP_SHORT = {  # reasons too long for the strip's figure column: a phrase in the reason, and what the column says
+    "big clouds": "not published: the clouds sit inside larger firms",
+    "folded online shops": "online shops are no longer counted apart",
+    "colleges and universities": "not published for colleges and universities",
+    "private funds' managers": "not published for private funds' managers",
+    "game publishers inside": "counted inside software publishers",
+}
+
+
 def gap_short(reason: str) -> str:
     """A gap's reason, short enough for the strip's figure column."""
     if "raw material is money" in reason:
         return "not comparable where the raw material is money"
     if "interest margins" in reason:
         return "measured from interest margins: losses do not show"
+    for key, short in GAP_SHORT.items():
+        if key in reason:
+            return short
     return reason.split(":")[0].split(";")[0]
 
 
@@ -163,9 +175,12 @@ def board_say(part: int, close: str = "", intro: str | None = None) -> str:
         k = pick[0] if pick else next((k for k in keys if col[k].value is not None), None)
         if k is not None:
             lines.append(f"{LEAD[g]}, it sits near the middle: {say_cell(col[k])}.")
-        elif g == "money":
+        elif g == "money" and any("raw material is money" in col[k].gap for k in keys):
             lines.append("On money, the usual measures do not apply: when the raw material is money itself, capital and "
                          "margins cannot be compared with a factory's, so those rows are left blank.")
+        elif g == "money":
+            why = next(col[k].gap for k in keys if col[k].gap)
+            lines.append(f"On money, these rows are left blank: {why.split(';')[0]}.")
         else:
             lines.append(f"{LEAD[g]}, the public sources leave these rows blank.")
     broad = [k for k in B.ROW_KEYS if col[k].broad]

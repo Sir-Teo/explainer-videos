@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry36.common import *  # noqa: F403
 
 OFFSET = {"Microsoft": UP, "Oracle": UP, "SAP": LEFT, "Salesforce": DOWN, "Adobe": UP, "Intuit": DOWN, "ServiceNow": RIGHT,
@@ -19,6 +20,7 @@ class Landscape(VoiceoverScene):
         self.scatter()
         self.profits()
         self.beyond()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):
