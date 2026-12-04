@@ -46,13 +46,14 @@ class Called(VoiceoverScene):
         rule = tx(f"scored on Mitsui's results for the year to March 2027 (May 2027): true if ¥{C['fc']:,.0f}bn or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Mitsui will report at least {C['fc']:,.0f} billion yen of profit for its "
-             f"year to March 2027, the forecast it raised in November, and give it {100 * C['prob']:.0f} per cent. "
-             f"<bookmark mark='b'/> For: it earned {C['h1']:.0f} billion in the first half, so it needs "
-             f"{C['fc'] - C['h1']:.0f} billion in the second, less than in the first; and it has already raised the forecast "
-             f"once, from {C['fc_may']:.0f} billion. Against: more than half its cash comes from mines and energy, and a fall in "
-             "commodity prices over the winter would cut the second half. <bookmark mark='c'/> Mitsui will publish the year's "
-             "results in May 2027, and we will score the call then.",
+             "Then a forecast of our own, written down so that anyone can check it. <bookmark mark='a'/> In November "
+             f"Mitsui raised its forecast of profit for the year to March 2027 to {C['fc']:,.0f} billion yen. Will it get "
+             f"there? We think it more likely than not: {100 * C['prob']:.0f} chances in a hundred. <bookmark mark='b'/> "
+             f"Why yes: it earned {C['h1']:.0f} billion in the first half, so the second half needs less than the first did, "
+             "and a company that has already raised its forecast once has usually seen something it likes. Why no: more "
+             "than half its cash comes from mines and energy, and a fall in iron ore, coal or oil prices over the winter "
+             "would land on the second half. <bookmark mark='c'/> Mitsui reports the year in May 2027; that day decides "
+             "it, and the call stays on the record either way.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

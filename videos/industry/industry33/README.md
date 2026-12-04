@@ -4,7 +4,8 @@ Part 33 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the third of Act VI, *Selling*. It asks: if the internet removes the middleman, why are the
 middlemen among the largest companies in every country? It answers with the Forms 10-K of McKesson, Cencora, Cardinal Health
 and Sysco for fiscal 2026 and of US Foods, W.W. Grainger and Bunge for 2025; Mitsui & Co.'s results for the year to March
-2026 and the half-year to September 2026; Chemdex's 1999 prospectus and Ventro's 10-K for 2000; the SEC company facts of
+2026 and the half-year to September 2026; the 2025 results of Sinopharm (Hong Kong), Rexel (Paris) and Redington (year to
+March 2026, India), filed at home; Chemdex's 1999 prospectus and Ventro's 10-K for 2000; the SEC company facts of
 twenty-nine distributors and traders; the Census Bureau's wholesale trade survey and the BLS's wholesale jobs and margin
 prices; and the Works' distributor. The answer: because connecting many makers to many buyers costs less through one
 middle; because a penny on a dollar is a good business when suppliers' credit pays for the stock; because density lets the
@@ -16,7 +17,8 @@ with about $10bn of profit, a cent a dollar; on McKesson's revenue against Johns
 and profit since 2010; and on Mitsui & Co.'s ¥14.0 trillion of revenue and ¥834bn of profit, 54% of it from companies it
 partly owns. From there it covers:
 
-- Run it: a distributor for a year. In the Works, a drug wholesaler with McKesson's margins sells $5bn when every order is
+- Run it: a distributor for a year. The viewer chooses how much stock to hold (about 18, 19 or 26 days, or none at all,
+  drop-shipping) before the answer. In the Works, a drug wholesaler with McKesson's margins sells $5bn when every order is
   filled; 96.4 cents of each dollar go to the makers, 2.1 cents to warehouses, vans and people, 1.5 cents are operating
   profit. It holds 18 days of stock ($226m), is paid in 25 days ($338m) and pays the makers in 56 ($724m): the business needs
   -$160m. Filling 97.7% of order lines it makes $85m after an 8% cost of capital; at 99% (19 days of stock) $88m; filling
@@ -46,9 +48,12 @@ partly owns. From there it covers:
 - the internet and the middleman: Grainger's high-touch business ($14.0bn, 41.7 cents kept, 16.8 cents operating profit)
   against its online endless assortment ($3.6bn, 29.9 and 9.5 cents), with 13 and 29 million products; what the internet
   changed and what it did not;
-- the landscape, November 2026: thirty companies by revenue and margin; profit in dollars; the map of the business;
-- *Called it?*: Chemdex's 1999 prospectus against Ventro's decision in December 2000 to close the marketplace; and this
-  series' call that Mitsui reports at least ¥1,050bn of profit for the year to March 2027 (55%); what to watch;
+- the landscape, November 2026: thirty-three companies by revenue and margin, the SEC's filers as five-year medians and,
+  as rings for a single year, Japan's Mitsui (6.0 cents), China's Sinopharm (1.2 cents on $80bn, its customers owing it about
+  130 days of sales against McKesson's 25), Europe's Rexel (3.0 cents on $22bn, through 1,876 branches) and India's
+  Redington (1.2 cents on $14bn); profit in dollars; the map of the business;
+- *Called it?*: Chemdex's 1999 prospectus against Ventro's decision in December 2000 to close the marketplace; and our call
+  that Mitsui reports at least ¥1,050bn of profit for the year to March 2027 (55%); what to watch;
 - still in the middle: the five answers.
 
 ## Build it
@@ -79,8 +84,8 @@ accounts (`sec_middle.csv`, with Part 20's `sec_pharma.csv` for Johnson & Johnso
 | 6 | Between giants | Pass-through drugs; buying power both ways; the opioid settlements |
 | 7 | The trading house | Mitsui's income; its cash by business; an owner's year; the crop traders |
 | 8 | The internet and the middleman | Grainger's two businesses; their margins; the reading |
-| 9 | The landscape, November 2026 | Revenue against margin; profit in dollars; the map |
-| 10 | Called it? | Chemdex; this series' call; what to watch |
+| 9 | The landscape, November 2026 | Revenue against margin, with China, Europe, India and Japan as rings; profit in dollars; the map |
+| 10 | Called it? | Chemdex; our call; what to watch |
 | — | Still in the middle | The five answers; Part 34, restaurants and franchising |
 
 ## What is computed, and from what
@@ -95,8 +100,11 @@ cost of sales, times 365); money tied up is charged, or credited, at 8% a year. 
 margin with costs of 0.8% of base sales. The route has a ten-hour shift, an hour to and from the area, a quarter of an hour a
 stop and 20 miles an hour between stops spaced one over the square root of customers served per square mile; a truck and
 driver cost $900 a day and a stop delivers $5,000 of goods. Days of stock and payables use cost of sales; receivables use
-revenue. Margins in the landscape are medians of the last five fiscal years; Mitsui's yen are at its average rate for the
-year, ¥151.09 to the dollar.
+revenue. Margins in the landscape are medians of the last five fiscal years for the SEC's filers and a single year for the
+four companies that report at home; Mitsui's yen are at its average rate for the year, ¥151.09 to the dollar, and
+Sinopharm's yuan, Rexel's euros and Redington's rupees at the Federal Reserve's 2025 annual averages (H.10: 7.1875 yuan and
+87.15 rupees to the dollar, $1.1306 to the euro). Sinopharm's days of receivables are its trade and notes receivables, net,
+over a day's revenue.
 
 ## Problems and solutions
 
@@ -145,11 +153,14 @@ business held steady.
 - **Group purchasing organization:** a buying group that negotiates for many hospitals or pharmacies together.
 - **Trading house (sōgō shōsha):** a Japanese general trading company that trades and invests across many industries.
 - **Equity method:** a way of accounting for a part-owned company by taking a share of its profit.
+- **Merchant wholesaler:** in the Census Bureau's surveys, a wholesaler that takes ownership of the goods it sells on.
+- **Generic medicine:** a copy of a drug whose patent has run out, usually made by many competing makers.
+- **Turns:** a year's sales over assets; return on assets is margin times turns.
 
 ## Lab and interactive
 
 - `python -m videos.industry.labs 33`: the Works' distributor by safety stock, payment terms and drop-shipping; delivery cost
-  by local share; distributors' margins, payment days and returns; Mitsui's income; and this series' call.
+  by local share; distributors' margins, payment days and returns; Mitsui's income; and our call.
 - The interactive (course site): run a distributor for a year. Choose the safety stock, the maker's lead time, how fast
   customers pay and how slowly you pay the makers, and see the order lines filled, the money tied up and the profit.
 
@@ -165,5 +176,8 @@ Every figure is in the Register (`explainer/industry/data/rows_p33.py`) or the F
   Global Industrial, Genuine Parts, Core & Main, Watsco, Pool, SiteOne, Bunge, ADM and the Andersons.
 - Mitsui & Co.: consolidated financial results for the year ended 31 March 2026 (1 May 2026) and for the six months ended
   30 September 2026 (4 November 2026).
+- Outside the SEC: Sinopharm Group's annual results announcement for 2025 (HKEX, 23 March 2026); Rexel's consolidated
+  financial statements for 2025; Redington's audited consolidated results for the year to March 2026 (NSE, 13 May 2026)
+  and its corporate presentation for the fourth quarter of that year; the Federal Reserve's H.10 exchange rates.
 - FRED: the Census Bureau's monthly wholesale trade (sales, inventories, the inventories-to-sales ratio, drug wholesalers'
   sales); the BLS's employment in wholesale trade, producer price indexes for merchant wholesalers' margins and the CPI.

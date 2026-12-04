@@ -190,7 +190,9 @@ PARTS = [
               "Density cuts a delivery's cost; CVS buys 24% of McKesson's sales. GLP-1 sales rose $8bn at Cencora but did not "
               "add meaningfully to Cardinal's profit; the opioid settlements still cost billions. Mitsui's cash comes from "
               "mines and energy; Grainger's online business keeps 29.9 cents a dollar against 41.7 for its high-touch one; "
-              "Chemdex's 1999 marketplace closed within eighteen months. The series gives 55% that Mitsui meets its raised "
+              "Chemdex's 1999 marketplace closed within eighteen months. Abroad the penny holds: China's Sinopharm kept 1.2 "
+              "cents in 2025 while its customers owed it about 130 days of sales, Europe's Rexel 3.0 and India's Redington "
+              "1.2. The series gives 55% that Mitsui meets its raised "
               "forecast of ¥1,050bn for the year to March 2027.",
         handoff="Part 34, restaurants and franchising, asks why the brand owner rarely owns the restaurant.",
         outside="Percentages and working capital; Part 3's balance sheet; Part 4's fixed costs; Part 31's margin times turns; "

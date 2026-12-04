@@ -41,8 +41,8 @@ class Hook(VoiceoverScene):
         src = source("McKesson and Johnson & Johnson, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "Put that beside the companies that invent and make the medicines. <bookmark mark='a'/> McKesson's revenue "
-             f"was {H['big3']['MCK']['rev']:.0f} billion dollars. <bookmark mark='b'/> Johnson and Johnson, the largest "
-             f"drug and device maker in this series' extract, took in {H['maker_rev']:.0f} billion. The middleman's revenue "
+             f"was {H['big3']['MCK']['rev']:.0f} billion dollars. <bookmark mark='b'/> Johnson and Johnson, the largest of "
+             f"the drug and device makers whose accounts these films read, took in {H['maker_rev']:.0f} billion. The middleman's revenue "
              "is four times the maker's, because it counts the whole price of every box it passes on, from every maker at "
              "once. Its profit is another matter.",
              base=[rows.axis, hd, note, src], steps=[rows[0], rows[1]])

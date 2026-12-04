@@ -13,7 +13,7 @@ Items:
     trading     the trading house and the crop traders
     online      the internet and the distributor: Grainger's two models
     landscape   the companies by revenue and margin
-    called      Chemdex's prospectus against Ventro's shutdown; this series' call on Mitsui
+    called      Chemdex's prospectus against Ventro's shutdown; our call on Mitsui
 """
 
 from __future__ import annotations

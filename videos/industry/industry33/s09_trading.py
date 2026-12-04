@@ -28,8 +28,8 @@ class Trading(VoiceoverScene):
              f"<bookmark mark='a'/> Mitsui's revenue was {T['rev'] / 1e3:.1f} trillion yen. <bookmark mark='b'/> Its gross "
              f"profit, what it kept after paying for what it sold, {T['gp']:,.0f} billion: under ten yen in a hundred. "
              f"<bookmark mark='c'/> Its share of the profits of companies it partly owns, from Australian iron ore mines to "
-             f"gas projects, {T['equity']:,.0f} billion. <bookmark mark='d'/> Dividends from other holdings, more again. "
-             "<bookmark mark='e'/> And profit for its owners, {T['profit']:,.0f} billion yen: more "
+             f"gas projects, {T['equity']:,.0f} billion. <bookmark mark='d'/> Dividends from other holdings add a further slice. "
+             f"<bookmark mark='e'/> And profit for its owners, {T['profit']:,.0f} billion yen: more "
              "than half of it from being an owner, not a trader.",
              base=[hd, rows.axis, src], steps=[rev, rows[0], rows[1], rows[2], rows[3]])
 

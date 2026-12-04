@@ -1,5 +1,5 @@
 """Lab 33: the Works' distributor by safety stock, payment terms and drop-shipping; delivery cost by local share;
-distributors' margins, working-capital days and margin times turns; a trading house's income; and this series' call."""
+distributors' margins, working-capital days and margin times turns; a trading house's income; and our call."""
 
 from explainer.industry.works import distributor
 from videos.coursekit import labs
@@ -42,7 +42,7 @@ def run(seed=0):
     T = R["trading"]
     lab.row("Mitsui: revenue; gross profit; equity-method profit; profit (yen)", f"{T['rev']:,.0f}bn; {T['gp']:,.0f}bn; {T['equity']:.0f}bn; {T['profit']:.0f}bn")
     C = R["called"]
-    lab.row(f"this series' call: Mitsui's profit for the year to March 2027 at least ¥{C['fc']:,.0f}bn", f"probability {100 * C['prob']:.0f}%")
+    lab.row(f"our call: Mitsui's profit for the year to March 2027 at least ¥{C['fc']:,.0f}bn", f"probability {100 * C['prob']:.0f}%")
 
     fig, (ax1, ax2) = labs.figure(2)
     Z = U["by_z"]

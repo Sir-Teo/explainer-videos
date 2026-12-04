@@ -22,8 +22,8 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "Back at the pharmacy counter, with a box of pills that came on a middleman's truck. So if the internet removes the middleman, why are the middlemen among the largest companies in every "
-             "country? <bookmark mark='a'/> Because connecting many makers to many buyers is cheaper through one middle "
+             "Back at the pharmacy counter, with a box of pills that came on a middleman's truck. So if the internet "
+             "removes the middleman, why are the middlemen among the largest companies in every country? <bookmark mark='a'/> Because connecting many makers to many buyers is cheaper through one middle "
              "than through millions of direct links. <bookmark mark='b'/> Because a penny on a dollar is a good business "
              "when other people's money pays for the stock. <bookmark mark='c'/> Because density lets the biggest local "
              "player deliver for less, so a few firms win each market. <bookmark mark='d'/> Because the service is the stock "
@@ -32,12 +32,16 @@ class Outro(VoiceoverScene):
              base=[head("Still in the middle")], steps=list(g))
 
     def close(self):
-        f = draw.factory(1.4).move_to([-4.2, 0.3, 0])
-        wh = draw.warehouse(2.6, docks=4, trucks=1).move_to([0, 0.4, 0])
-        sh = draw.shop(1.4, color=FOOD).move_to([4.2, 0.3, 0])
+        f = draw.restaurant(3.2).move_to([-2.6, 0.4, 0])
+        wh = draw.warehouse(2.2, docks=3, trucks=1).move_to([3.4, 0.6, 0])
+        sh = VGroup(*[draw.burger(0.6) for _ in range(3)]).arrange(RIGHT, buff=0.3).move_to([3.4, -1.0, 0])
         nxt = tx("Next: Part 34, Restaurants and Franchising", 26, TRADE, bold=True).move_to([0, -2.4, 0])
-        with self.voiceover("A maker, a warehouse and a shop. Next time: restaurants and franchising, where the brand "
-                            "owner rarely owns the restaurant."):
+        with self.voiceover("Somewhere tonight a food-service lorry like Sysco's is backing up to a burger restaurant. "
+                            "Everyone knows the name over the door. But the business inside very probably belongs to "
+                            "someone else: about nineteen in twenty McDonald's restaurants are run by franchisees, "
+                            "independent owners who hire the staff, buy the food and pay McDonald's for the name, and often "
+                            "rent for the building too. So what exactly is the brand selling, and why would anyone pay for "
+                            "it? Next time, Part thirty-four: restaurants and franchising."):
             self.play(LaggedStart(FadeIn(f), FadeIn(wh), FadeIn(sh), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

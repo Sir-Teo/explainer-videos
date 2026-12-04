@@ -29,7 +29,7 @@ class Run(VoiceoverScene):
                        y=-2.2, size=30, span=8)
         tag = estimate_tag("the Works: a distributor with McKesson's margins and payment terms (explainer/industry/works/distributor.py)", size=12)
         beat(self,
-             "Here is the business. It lives in the Works, the model companies these films build in code, so that every "
+             "The business is simple to draw. It lives in the Works, the model companies these films build in code, so that every "
              "choice can be tried; this one has McKesson's own margins and payment terms. <bookmark mark='a'/> Makers "
              "ship you pallets of medicine every week or two. "
              "<bookmark mark='b'/> You hold it in one warehouse. <bookmark mark='c'/> And every day your vans take small "
@@ -74,7 +74,7 @@ class Run(VoiceoverScene):
         days = tx(f"stock {b['stock_days']:.0f} days; pharmacies pay in {U['recv']:.0f}; you pay makers in {U['pay']:.0f}", 17, GREY_A).to_edge(DOWN, buff=0.75)
         tag = estimate_tag("the Works: payment days are McKesson's, from its balance sheet at March 2026", size=12)
         beat(self,
-             "Now the money. <bookmark mark='a'/> You hold about "
+             "Then the money. <bookmark mark='a'/> You hold about "
              f"{b['stock_days']:.0f} days of stock: {b['inventory'] / 1e6:.0f} million dollars of medicine on the shelves. "
              f"<bookmark mark='b'/> Pharmacies take {U['recv']:.0f} days to pay you, so they owe you {b['receivables'] / 1e6:.0f} "
              f"million. <bookmark mark='c'/> But you take {U['pay']:.0f} days to pay the makers, so you owe them "
