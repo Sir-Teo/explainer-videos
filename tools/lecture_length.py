@@ -57,12 +57,12 @@ COMPUTED_SCRIPTS = ("board_beat", "across_beat")  # Industry, Built: beats whose
 def computed_script(name: str, path: Path, call: ast.Call | None = None, keys=("intro", "close")) -> str:
     """The narration of a beat that writes its own script (``board_beat(self, PART)``, ``across_beat(self)``), with
     the call's plain-string ``keys`` arguments passed through."""
-    from explainer.industry import board_scene
+    from explainer.industry import board_text
     kw = {k.arg: k.value.value for k in (call.keywords if call is not None else ())
           if k.arg in keys and isinstance(k.value, ast.Constant) and isinstance(k.value.value, str)}
     if name == "board_beat":
-        return board_scene.board_say(int(re.search(r"industry(\d+)", str(path)).group(1)), **kw)
-    return board_scene.across_say(**{k: v for k, v in kw.items() if k == "close"})
+        return board_text.board_say(int(re.search(r"industry(\d+)", str(path)).group(1)), **kw)
+    return board_text.across_say(**{k: v for k, v in kw.items() if k == "close"})
 
 
 def narration_words(path: Path, cls: str) -> int:
