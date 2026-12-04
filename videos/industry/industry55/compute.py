@@ -15,7 +15,8 @@ Items:
     stadiums    Truist Park's bill; the Works' economic-impact study against the net
     live        Live Nation's three businesses; TKO's two; promoters' and teams' revenue
     landscape   listed clubs, leagues' owners, promoters, ticket sellers, bookmakers and data firms
-    called      Minnesota's 2012 forecast of the stadium's gambling taxes against the receipts; this series' call
+    world       beyond America and Europe: the IPL's media rights, HYBE's concerts, Damai's live business
+    called      Minnesota's 2012 forecast of the stadium's gambling taxes against the receipts; our own call
 """
 
 from __future__ import annotations
@@ -203,6 +204,29 @@ def results() -> dict:
     R["landscape"] = dict(companies=comp, dkng=yearly("DKNG", 2020), flut=yearly("FLUT", 2022), chdn=yearly("CHDN", 2015),
                           murphy=int(get("law55.murphy")))
 
+    # beyond America and Europe: cricket's rights, a Korean company's concerts, China's ticket seller; dollars at the average of
+    # the H.10 monthly rates over the year named (the Filing Room's fred_banks extract)
+    fx = _monthly(read("fred_banks"))
+
+    def rate(sid, y0, m0, y1, m1):
+        v = [x for k, x in fx[sid].items() if y0 + (m0 - 1) / 12 - 1e-6 <= k <= y1 + (m1 - 1) / 12 + 1e-6]
+        return float(np.mean(v))
+
+    inr22, gbp25, krw25, cny26 = (rate("EXINUS", 2022, 1, 2022, 12), rate("EXUSUK", 2025, 1, 2025, 12),
+                                  rate("EXKOUS", 2025, 1, 2025, 12), rate("EXCHUS", 2025, 4, 2026, 3))
+    ipl = get("ipl55.rights") * 10 / inr22 / 1000 / get("ipl55.seasons")          # crore = 10 million rupees; US$ bn a season
+    pl = get("mu55.pl_rights") / 4 * gbp25
+    R["world"] = dict(rows=[("Premier League rights, a season (UK)", pl, "Europe"),
+                            ("IPL media rights, a season (India)", ipl, "India"),
+                            ("HYBE concerts and fan meetings, 2025 (Korea)", get("hybe55.concerts") / krw25 / 1000, "Korea"),
+                            ("Damai live business, year to March 2026 (China)", get("damai55.live") / cny26 / 1000, "China")],
+                      inr22=inr22, gbp25=gbp25, krw25=krw25, cny26=cny26, ipl=ipl, pl=pl, ipl_vs_pl=ipl / pl,
+                      hybe_vs_music=get("hybe55.concerts") / get("hybe55.music"),
+                      hybe_growth=get("hybe55.concerts") / get("hybe55.concerts23"),
+                      hybe_share=100 * get("hybe55.concerts") / get("hybe55.revenue"),
+                      damai_margin=100 * get("damai55.live_result") / get("damai55.live"), damai_owner=get("damai55.alibaba"),
+                      tm_margin=100 * get("lyv55.t_opinc") / get("lyv55.ticketing"))
+
     # Called it?
     actual = {y: get(f"mn55.a{y % 100}") for y in MN_YEARS}
     base = get("mn55.base")
@@ -238,6 +262,7 @@ def main():
     print("live", {k: v for k, v in R["live"].items() if k not in ("promo", "teams", "arts")})
     print("landscape", [(c["name"], c["fy"], round(c["revenue"], 2), c["currency"], c["margin"] and round(c["margin"], 1))
                         for c in R["landscape"]["companies"]])
+    print("world", R["world"])
     print("called", {k: v for k, v in R["called"].items()})
 
 

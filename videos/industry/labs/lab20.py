@@ -15,7 +15,7 @@ GOAL = ("Follow Lipitor through its cliff; decide whether to pay for Phase III a
         "with the waiting counted; value a drug's life before and after its date; read the FDA's generic prices; compare "
         "drug prices and output with the rest of the economy; read the companies of a few products, Medicare's first "
         "negotiation and Lilly's boom; place the biotech and generics companies; split a dollar of revenue; and score "
-        "Lilly's forecasts, with this series' call.")
+        "Lilly's forecasts, with our own call; and place drug makers from Denmark, Japan, China and India beside them.")
 TASKS = [
     "With pharma.cost_per_approval(phases), lower Phase II's success rate from 0.289 to 0.20 and raise it to 0.40. How "
     "much does the cost per approved drug change, out of pocket and capitalized? Which phase's odds matter most?",
@@ -89,6 +89,11 @@ def run(seed=0):
     lab.row("median margin 2021-2025: Vertex / Regeneron / Amgen / Gilead",
             " / ".join(f"{100 * bt['margins'][k]:.0f}%" for k in ("Vertex", "Regeneron", "Amgen", "Gilead")))
 
+    for c in R["landscape"]["companies"]:
+        if c.get("region"):
+            lab.row(f"{c['name']} ({c['region']}, year to {c['year'][:7]}): revenue $bn at {c['rate']:.2f} {c['currency']} / "
+                    "median margin", f"{c['rev']:.1f} / {100 * c['margin']:.0f}%")
+
     dl = R["dollar"]
     lab.row(f"a dollar of {dl['n']} companies' revenue, cents: making / research / everything else / profit",
             " / ".join(f"{100 * dl[k]:.0f}" for k in ("make", "research", "rest", "profit")))
@@ -96,7 +101,7 @@ def run(seed=0):
     cd = R["called"]
     lab.row("Lilly's guidance: 2025 range / actual; 2026 range, raised", f"{cd['g2025'][0]:.0f}-{cd['g2025'][1]:.0f} / "
             f"{cd['a2025']:.1f}; {cd['g2026'][0]:.0f}-{cd['g2026'][1]:.0f}, {cd['g2026_oct'][0]:.0f}-{cd['g2026_oct'][1]:.0f}")
-    lab.row("this series' call: Lilly's 2026 revenue at least $92.0bn", f"probability {100 * cd['prob']:.0f}%")
+    lab.row("our call: Lilly's 2026 revenue at least $92.0bn", f"probability {100 * cd['prob']:.0f}%")
 
     fig, (ax1, ax2) = labs.figure(2)
     s = d["sales"]

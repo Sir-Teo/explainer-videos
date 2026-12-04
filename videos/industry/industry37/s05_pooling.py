@@ -80,8 +80,8 @@ class Pooling(VoiceoverScene):
              f"customer alone keeps {100 * P[1]['util_pooled']:.0f} per cent of its capacity busy. <bookmark mark='b'/> A hundred "
              f"sharing, {100 * P[100]['util_pooled']:.0f} per cent. <bookmark mark='c'/> Ten thousand, "
              f"{100 * P[10000]['util_pooled']:.0f}. <bookmark mark='d'/> That is the cloud's advantage over a company's own "
-             "server room, and it favours the biggest pool. In this series' reading, it is the main reason the business has "
-             "so few giants.",
+             "server room, and it favours the biggest pool: one reason, perhaps the main one, that the business has so few "
+             "giants.",
              base=[ch.frame, xl, tag], steps=[VGroup(*ch.lines.values(), *ch.labels.values()), m1, m2, VGroup(m3)])
 
     def menu(self):

@@ -67,10 +67,10 @@ class Custody(VoiceoverScene):
         note = tx("its assets under custody and administration rose 16% in 2025, mostly with markets", 16, STOCK, bold=True).to_edge(DOWN, buff=0.6)
         src = source("State Street, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The custodian's toll moves with markets. State Street's servicing fees were {fees[2023]:.2f} billion "
-             f"dollars in 2023, <bookmark mark='b'/> {fees[2024]:.2f} billion in 2024 <bookmark mark='c'/> and {fees[2025]:.2f} billion "
-             "in 2025, a year in which the assets it holds rose sixteen per cent, mostly because prices rose. Like an index fee, it "
-             "grows when the market does, though competition keeps the rate itself thin.",
+             f"<bookmark mark='a'/> The custodian's toll moves with markets. State Street's servicing fees were {fees[2023]:.1f} billion "
+             "dollars in 2023, <bookmark mark='b'/> a little more in 2024, <bookmark mark='c'/> and "
+             f"{fees[2025]:.1f} billion in 2025, a year in which the assets it holds rose sixteen per cent, mostly because prices "
+             "rose. Like an index fee, it grows when the market does, though competition keeps the rate itself thin.",
              base=[hd, src], steps=list(bars[:2]) + [VGroup(bars[2], note)])
 
     def moats(self):
@@ -87,7 +87,7 @@ class Custody(VoiceoverScene):
         t = table(rows, col_x=[-6.0, -2.9, 0.2, 3.3], top=2.2, row_h=0.55, size=17, colors=cl)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "Why do these businesses last? By this series' reading, three reasons, in different mixtures. <bookmark mark='a'/> "
+             "Why do these businesses last? We see three reasons, in different mixtures. <bookmark mark='a'/> "
              "Everyone uses it: liquidity at an exchange, netting at a clearing house, a benchmark everyone is judged against. "
              "<bookmark mark='b'/> It is costly to leave: workflows, models, fund names and systems built around it, the Run it feed. "
              "<bookmark mark='c'/> And rules name it: investment grade in regulation, scores in lending rules, trades that must be "
@@ -102,7 +102,7 @@ class Custody(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> custodians hold tens of trillions of dollars for about a hundredth of a per cent. "
+             "Put together: <bookmark mark='a'/> custodians hold tens of trillions of dollars for about a hundredth of a per cent. "
              "<bookmark mark='b'/> Every toll is tiny per dollar, on vast flows. <bookmark mark='c'/> The moats are three: everyone "
              "uses it, it is costly to leave, and rules name it. <bookmark mark='d'/> The best toll collectors have all three.",
              base=[head("Custody, and why the moats hold"), tag], steps=list(g))

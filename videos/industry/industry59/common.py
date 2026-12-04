@@ -35,6 +35,19 @@ def bn(v: float, d: int = 0) -> str:
     return f"{'-' if v < 0 else ''}${abs(v):,.{d}f}bn"
 
 
+_TIMES = {2: "twice", 3: "three times", 4: "four times", 5: "five times", 6: "six times", 7: "seven times",
+          8: "eight times", 9: "nine times", 10: "ten times"}
+
+
+def times(r: float) -> str:
+    """A ratio said in words for narration: 'about twice', 'nearly five times', 'more than four times'."""
+    n = int(round(r))
+    if n not in _TIMES:
+        return f"{r:.0f} times"
+    lead = "nearly" if r < n - 0.1 else ("more than" if r > n + 0.15 else "about")
+    return f"{lead} {_TIMES[n]}"
+
+
 def fit(m, w: float = 12.8):
     if m.width > w:
         m.scale_to_fit_width(w)

@@ -39,7 +39,7 @@ class Called(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([0, 0.3, 0])
         tag = estimate_tag("this series' scoring", size=12)
         beat(self,
-             "<bookmark mark='a'/> How to score it? In this series' reading, the forecast answered a narrow question correctly "
+             "<bookmark mark='a'/> How to score it? Our verdict: the forecast answered a narrow question correctly "
              "and the important one not at all. <bookmark mark='b'/> It measured a year of interest income, assuming the "
              "deposits would stay where they were. <bookmark mark='c'/> It did not measure what the bonds were worth if they "
              "had to be sold, or how likely the deposits were to leave. A bank's income is a flow; what kills a bank is a stock, "
@@ -59,12 +59,13 @@ class Called(VoiceoverScene):
                   GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say American banks' combined profit for 2027 will be at least {C['target']:.0f} "
-             f"billion dollars, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: they earned "
-             f"{C['ytd26']:.0f} billion in the first three quarters of this year, {100 * (C['ytd26'] / C['ytd25'] - 1):.0f} per "
-             f"cent more than a year before, and are on course for about {C['est26']:.0f} billion. Against: their credit losses "
+             f"Now a forecast of our own, written down so it can be scored. <bookmark mark='a'/> American banks' combined profit for 2027 will be at least {C['target']:.0f} billion "
+             f"dollars; we put the chance at {100 * C['prob']:.0f} per cent, a little better than a coin toss. "
+             f"<bookmark mark='b'/> In its favour: they earned {C['ytd26']:.0f} billion in the first three quarters of this "
+             f"year, {100 * (C['ytd26'] / C['ytd25'] - 1):.0f} per cent more than a year before. Against it: their credit losses "
              "are near the bottom of their range, and any slowdown raises them, and a lower central-bank rate narrows what they "
-             "earn on deposits. <bookmark mark='c'/> The FDIC's report on the last quarter of 2027, early in 2028, will settle it.",
+             "earn on deposits. <bookmark mark='c'/> The answer arrives early in 2028, with the FDIC's report on the last "
+             "quarter of 2027.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):
@@ -81,9 +82,10 @@ class Called(VoiceoverScene):
         src = source("FDIC Quarterly Banking Profile via FRED; this series' call", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             f"<bookmark mark='a'/> Here is the path: {ser[2015]:.0f} billion dollars in 2015, a dip in 2020, about "
-             f"{ser[2026]:.0f} billion this year. <bookmark mark='b'/> The call needs about "
-             f"{100 * (C['target'] / C['est26'] - 1):.0f} per cent more next year.",
+             "<bookmark mark='a'/> Bank profits have about doubled in a decade, with one dip, in 2020, and are on course for "
+             f"about {ser[2026]:.0f} billion dollars this year, if the last quarter matches the third. <bookmark mark='b'/> The "
+             f"call needs only about {100 * (C['target'] / C['est26'] - 1):.0f} per cent more next year, a far smaller rise than "
+             "this year's.",
              base=[ch.frame, src], steps=[VGroup(L["net income, all insured banks"], Lb["net income, all insured banks"]), VGroup(tgt, tl)])
 
     def watch(self):

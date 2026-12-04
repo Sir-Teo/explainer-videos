@@ -14,6 +14,7 @@ Items:
     privacy     targeting on and off in the Works; Meta on Apple's change
     agencies    agencies against platforms; retail media
     landscape   the companies by revenue and margin
+    beyond      the largest sellers of advertising outside America, latest year in dollars (Alibaba, PDD, Tencent, Baidu, LY, WPP)
     called      Google's 2020 plan for third-party cookies; this series' call on search
 """
 
@@ -163,6 +164,18 @@ def results() -> dict:
         comp.append(dict(name=nm, group=grp, rev=sec[tk][yy]["revenue"], margin=float(np.median(mm)), fy=yy, tk=tk))
     R["landscape"] = dict(companies=comp)
 
+    # beyond America: the largest sellers of advertising elsewhere, latest year, in dollars, from their own filings
+    cny26, cny25, jpy, gbp = get("fx37.cny.fy26"), get("fx34.cny.2025"), get("fx34.jpy.fy25"), get("fx38.gbp.2025")
+    beyond = [("Alibaba", "China", "merchants' placement on its shops", get("ba38.cmr") / cny26, get("ba38.cmr") / get("ba38.rev"), "platform"),
+              ("PDD", "China", "merchants' placement on its shops", get("pd38.mkt") / cny25, get("pd38.mkt") / get("pd38.rev"), "platform"),
+              ("Tencent", "China", "ads in Weixin and its apps", get("tc38.mkt") / cny25, get("tc38.mkt") / get("tc38.rev"), "platform"),
+              ("Baidu", "China", "search and feed ads", get("bd38.mkt") / cny25, get("bd38.mkt") / get("bd38.rev"), "platform"),
+              ("LY Corporation", "Japan", "Yahoo! JAPAN and LINE ads", get("ly38.media") / jpy, get("ly38.media") / get("ly38.rev"), "platform"),
+              ("WPP", "Britain", "an agency: makes and buys ads", get("wp38.rev") * gbp, 1.0, "agency")]
+    R["beyond"] = [dict(name=n, home=h, what=w, rev=float(v), share=float(sh), group=gp) for n, h, w, v, sh, gp in beyond]
+    R["beyond_x"] = dict(baidu_fall=1 - get("bd38.mkt") / get("bd38.mkt23"), jp_net=get("ly38.jp_net") / get("ly38.jp_all"),
+                         wpp_margin=get("wp38.op") / get("wp38.rev"), wpp_staff=get("wp38.staff"))
+
     # Called it?
     q4_25 = get("go38.search25") - get("go38.ytd_search_prev")
     est26 = get("go38.ytd_search") + q4_25 * get("go38.q3search") / get("go38.q3search_prev")
@@ -194,6 +207,8 @@ def main():
     print("privacy", {k: (v if not isinstance(v, dict) else {a: round(b, 4) for a, b in v.items()}) for k, v in R["privacy"].items()})
     print("agencies", {k: v for k, v in R["agencies"].items() if k != "rev"}, {k: {y: round(x, 1) for y, x in v.items() if y in (2012, 2016, 2020, 2025)} for k, v in R["agencies"]["rev"].items()})
     print("called", R["called"])
+    print("beyond", [(b["name"], round(b["rev"], 2), round(100 * b["share"], 1)) for b in R["beyond"]],
+          {k: round(v, 3) for k, v in R["beyond_x"].items()})
     print("landscape", sorted([(c["name"], round(c["rev"], 2), round(100 * c["margin"], 1), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 

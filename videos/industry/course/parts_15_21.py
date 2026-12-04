@@ -186,7 +186,9 @@ PARTS = [
               "servicing. TransDigm, with 90% proprietary parts and 55% aftermarket sales, kept 18.4 cents of each dollar "
               "since 2015 while Boeing lost 2.1 and Spirit 5.5. AerCap owns 1,501 aircraft and sold 108 old ones for $819m "
               "above book. Lockheed takes 72% of its sales from the US government and 27% from the F-35; defence primes keep "
-              "5% to 10%; America spent $1,125bn on defence in 2025 and the world $2.77tn (SIPRI). Boeing's 787 was three "
+              "5% to 10%; America spent $1,125bn on defence in 2025 and the world $2.77tn (SIPRI). Beyond America and "
+              "Europe, AviChina ($12.4bn) kept 3 cents of each dollar on average over five years, Korea's KAI 5 and India's HAL "
+              "24. Boeing's 787 was three "
               "years late and the 777X seven; the series gives the first 777-9 delivery by the end of 2027 55%.",
         handoff="Part 19, machinery, turns to the industry that makes the machines that make everything else.",
         outside="Percentages and present value; Part 4's learning curve and fixed costs; Part 5's moats; Part 6's cycle; "
@@ -233,7 +235,8 @@ PARTS = [
               "America's machinery output rose 16% while its jobs fell 23%. China installed 354,000 robots in 2025, 59% of "
               "the world's, 55% of them made by Chinese makers; South Korea has 1,066 robots per 10,000 factory workers. "
               "China's excavator exports rose from $1.2bn (2015) to $10.8bn (2025), passing Japan. GE, 3M and Honeywell "
-              "split themselves up between 2023 and 2026. The IFR's one-year robot forecasts were close and its medium-term "
+              "split themselves up between 2023 and 2026. Beyond America, Komatsu ($27.6bn) kept a median 9 cents of each "
+              "dollar, Kubota 8, Kone 9 and Sany 7. The IFR's one-year robot forecasts were close and its medium-term "
               "one high; the series gives 2026 installations below the IFR's 655,000 55%.",
         handoff="Part 20, pharmaceuticals, turns to an industry where most of the cost is in the discovery.",
         outside="Percentages and present value; Part 5's moats; Part 6's cycle; Part 18's engines sold for their "
@@ -281,7 +284,9 @@ PARTS = [
               "would have saved $6bn, 22%, in 2023, and took effect on 1 January 2026. Lilly spent $7.8bn on plant in "
               "2025 and its third-quarter revenue in 2026 rose 39%; Moderna's revenue fell from $19.3bn (2022) to $1.9bn "
               "(2025); a dollar of thirteen companies' revenue went 26 cents on making, 20 on research, 36 on everything "
-              "else and 18 to profit. Lilly beat the top of its 2025 guidance by 7%; the series gives its 2026 revenue at "
+              "else and 18 to profit. Beyond America, Novo Nordisk ($46.7bn, Wegovy DKK 79bn) kept a median 34 cents of "
+              "each dollar, Hengrui (China) 21, Dr. Reddy's (India) 17 and Takeda (Japan) 6. Lilly beat the top of its "
+              "2025 guidance by 7%; the series gives its 2026 revenue at "
               "least $92.0bn, the top of its raised range, 55%.",
         handoff="Part 21, medical technology, turns to the devices, where the product is a machine and the customer is "
                 "often a surgeon.",
@@ -332,7 +337,9 @@ PARTS = [
               "Boston Scientific's electrophysiology sales from $0.8bn to $3.3bn in two years. Thermo Fisher, Danaher, IQVIA, "
               "Agilent and Illumina sell to the laboratories and drug makers; China buys devices in volume and rations "
               "surgical robots. A device dollar goes 39 cents to making, 8 to research, 40 to everything else and 12 to "
-              "profit. Intuitive beat its 2025 procedure guidance; the series gives 2026 growth of 15% or more 45%.",
+              "profit. Beyond America, Mindray (China) kept a median 32 cents of each dollar, Olympus (Japan) 15 and Alcon "
+              "(Switzerland) 9, while Philips lost money in 2022-2024 after its 2021 recall of breathing machines; India's "
+              "whole device market was $11bn in 2020, 1.5% of the world's. Intuitive beat its 2025 procedure guidance; the series gives 2026 growth of 15% or more 45%.",
         handoff="Part 22, consumer goods, turns to brands, where the customer is one person and the rival is the shop.",
         outside="Percentages and present value; Part 5's moats; Part 19's installed base; Part 20's medicines; Economics, "
                 "Built's two-part tariffs and the agent who is not the payer.",

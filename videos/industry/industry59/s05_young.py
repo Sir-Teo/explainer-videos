@@ -69,8 +69,8 @@ class Young(VoiceoverScene):
         src = source("US Census Bureau, Business Dynamics Statistics: firms of each age, year by year; this series' ratios", size=12)
         beat(self,
              f"<bookmark mark='a'/> Follow the {Y['births_path'] / 1000:.0f} thousand firms born in {Y['path_year']}. "
-             f"<bookmark mark='b'/> After one year about {Y['path'][1]:.0f} per cent remained; after three, "
-             f"{Y['path'][3]:.0f}; after five, {Y['path'][5]:.0f}. The unit of this part is a firm-year of survival, and they "
+             f"<bookmark mark='b'/> After one year about {Y['path'][1]:.0f} per cent remained; after five, only "
+             f"{Y['path'][5]:.0f}. The unit of this part is a firm-year of survival, and they "
              "are scarce: the first years are the deadliest.",
              base=[rows.axis, hd, src], steps=[rows[0], VGroup(*rows[1:])])
 

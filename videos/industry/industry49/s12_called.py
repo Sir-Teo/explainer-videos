@@ -23,7 +23,7 @@ class Called(VoiceoverScene):
         tag = estimate_tag("this series' framing; the Financial Crisis Inquiry Commission's record", size=12)
         beat(self,
              "<bookmark mark='a'/> Aaa is the agencies' highest grade: a forecast that the debt will be repaid, in full and on "
-             "time, with as much confidence as a rating can give. <bookmark mark='b'/> In the middle of the last decade the agencies "
+             "time, with as much confidence as a rating can give. <bookmark mark='b'/> In the middle of the two-thousands the agencies "
              "gave that grade to mortgage securities on an enormous scale. <bookmark mark='c'/> The Financial Crisis Inquiry "
              "Commission, which Congress set up after the crash, recorded what became of them.",
              base=[tag], steps=[st, g[:2], g[2]])
@@ -96,7 +96,7 @@ class Called(VoiceoverScene):
         rule = tx("scored on CME Group's Form 10-K for 2027: aggregate average daily volume", 15, GREY_B).to_edge(DOWN, buff=0.45)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours, on the plainest toll in the film. <bookmark mark='a'/> We say CME's trading will average {C['call']:.0f} "
+             f"Our own call is on the plainest toll in the film. <bookmark mark='a'/> We say CME's trading will average {C['call']:.0f} "
              f"million contracts a day or more in 2027, and we give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it "
              f"averaged {C['adv'][2025]:.1f} million in 2025 and {C['adv26']:.1f} million in the first nine months of 2026. Against: "
              "volume rises with fear and falls with calm, and the third quarter of 2026 was quieter. <bookmark mark='c'/> CME's annual "
@@ -114,6 +114,6 @@ class Called(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("CME Group, Form 10-K for 2025 and Form 10-Q to September 2026; this series' call", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The path: {C['adv'][2024]:.1f} million contracts a day in 2024, {C['adv'][2025]:.1f} million in "
-             f"2025, {C['adv26']:.1f} million so far in 2026. <bookmark mark='b'/> The call is the dashed line.",
+             "<bookmark mark='a'/> The path so far has risen every year. <bookmark mark='b'/> The call, the dashed line, sits just "
+             "above this year's pace: it needs 2027 to be at least as busy as 2026.",
              base=[ch.frame, src], steps=[VGroup(L["CME: average daily volume"], Lb["CME: average daily volume"]), VGroup(tgt, tl)])

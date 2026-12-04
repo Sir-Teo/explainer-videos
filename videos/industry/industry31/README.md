@@ -4,8 +4,9 @@ Part 31 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the first of Act VI, *Selling*. It asks: how does a business that keeps two or three cents of
 every dollar become one of the largest on earth? It answers with the Forms 10-K of Walmart (fiscal 2026), Costco (fiscal
 2026), Kroger (fiscal 2025 and fiscal 2020), Albertsons, Dollar General and Target; Part 22's suppliers' disclosures; the SEC
-company facts of nineteen grocers, mass merchants, clubs, dollar and convenience chains and Amazon; FRED's grocery sales,
-food prices, retail jobs and e-commerce share; and the Works' store. The answer: by accepting the thin margin that
+company facts of nineteen grocers, mass merchants, clubs, dollar and convenience chains and Amazon; the annual results of
+Ahold Delhaize, Aeon, Sun Art and DMart from their own reports and exchange filings; FRED's grocery sales, food prices,
+retail jobs and e-commerce share; and the Works' store. The answer: by accepting the thin margin that
 competition sets and never starting the price war that would wipe it out; by selling goods so fast that the suppliers pay
 for the stock; by spreading the same lorries, warehouses and buyers over thousands of stores; sometimes by charging at the
 door; and by winning town by town, because that is where shoppers, and courts, look.
@@ -15,31 +16,38 @@ about three cents a dollar, and on its revenue and profit since 2010; and on Cos
 almost two-thirds of its $9.2bn of net profit. From there it covers:
 
 - Run it: a store for a year. In the Works, a supermarket sells $50m a year at Kroger's 23.3% gross margin and keeps $1.15m
-  (2.3 cents) after staff (11 cents), rent (3) and other costs (7). Shoppers have rivals nearby: each 1% dearer loses about
-  5.7% of sales, so 3% cheaper keeps $1.04m and 3% dearer $1.07m; a 1% price cut needs 6.1% more sales to stand still, a 2%
+  (2.3 cents) after staff (11 cents), rent (3) and other costs (7). The viewer chooses a price against the rivals': 3%
+  cheaper, level or 3% dearer. Shoppers have rivals nearby: each 1% dearer loses about 5.7% of sales, so level wins, 3%
+  cheaper keeps $1.04m and 3% dearer $1.07m; a 1% price cut needs 6.1% more sales to stand still, a 2%
   cut 12.9%; 20% fewer staff hours keep $0.78m and 20% more $0.21m; sales 5%, 10% and 15% lower keep $0.74m, $0.34m and a
   loss;
 - a dollar at the till: Walmart's 75.8 cents of goods, 20.9 of running costs and 4.2 of operating profit; Walmart U.S.'s
   $483bn at 5.2%; gross against net margins from Costco (13% to 3.0%) to Sprouts (39% to 5.9%); Kroger's dollar in a year of
-  $2.5bn of charges; this series' reading of why margins are thin;
+  $2.5bn of charges; Kroger and Albertsons kept less than a cent in their latest year; a reading of why margins are thin;
 - turns and the float: goods on Walmart's shelves for 40 days, paid for after 43; days of stock from Costco's 27 to Dollar
-  General's 78; suppliers' money in Walmart's ($4.2bn), Costco's ($3.3bn) and Amazon's ($84bn) stock; margin times turns,
-  from Costco's 10.4% return on assets to Kroger's 2.0%;
+  General's 78; suppliers' money in Walmart's ($4.2bn), Costco's ($3.3bn) and Amazon's ($84bn) stock, while
+  Albertsons and Dollar General carry part of their stock themselves; margin times turns, from Costco's 10.4% return on
+  assets to Kroger's 2.0%;
 - big boxes and small ones: 939 Costco warehouses, 4,611 Walmart U.S. stores, 2,697 Kroger supermarkets and 20,959 Dollar
-  Generals; sales per store from $317m to $2.0m; per square foot, Costco's $2,139 against Walmart U.S.'s $691; three-quarters
+  Generals (by its own account America's largest discount retailer by number of stores); sales per store from $317m to
+  $2.0m, a Dollar General about a fiftieth of an average Walmart U.S. store; per square foot, Costco's $2,139 against Walmart U.S.'s $691; three-quarters
   of Americans within five miles of a Dollar General; its 31% gross and 3.5% net margins;
 - paying to shop: Costco's paid members from 76.2m to 84.1m; its operating income split into goods and fees, half each; the
   $65 fee, 42.3m Executive members buying 75% of its goods; renewal of 92.3% in the US and Canada; BJ's against Costco;
 - an intermission: grocery-store sales from $397bn (2000) to $912bn (2025); food at home up 30% from 2019 against 26% for all
-  prices; 3.24 million grocery jobs and 15.5 million in retail; online sales from 1% of retail to 18%;
+  prices; 3.24 million grocery jobs and 15.5 million in retail; online sales from under 1% of retail to 18%;
 - the biggest customer: Walmart's share of its suppliers' sales (Clorox 26%, Church & Dwight 23%, General Mills 22%, P&G 16%);
   everyday low prices; own labels;
 - the merger that was stopped: Kroger's 2,697 and Albertsons' 2,244 stores; the court's injunction of 10 December 2024 and
-  the lawsuits that followed; a town's two supermarkets; this series' reading of why a court cared;
+  the lawsuits that followed; a town's two supermarkets; a reading of why a court cared;
 - groceries online: who does the work; the online share's jump in spring 2020 and fall back; Kroger's automated warehouses,
   three closed and one cancelled with $2.5bn of charges; Amazon's revenue passing Walmart's in 2025;
-- the landscape, November 2026: nineteen companies by revenue and margin; the map of the business;
-- *Called it?*: Kroger's 2021 bet on Ocado's warehouses against its 2026 closures; and this series' call that Costco reports
+- the landscape, November 2026: twenty-three companies by revenue and margin in five regions, nineteen SEC filers with
+  a five-year median margin and, as rings with a single year, Ahold Delhaize (Europe, 2.5 cents in 2025, more than half its
+  sales in America), Aeon (Japan, 0.7 cents, a financial-services arm holding about half its assets), DMart (India, 4.3
+  cents) and Sun Art (China, a loss of 0.5 cents, its 462 hypermarkets' sales down 28% in four years); the map of the
+  business;
+- *Called it?*: Kroger's 2021 bet on Ocado's warehouses against its 2026 closures; and our call that Costco reports
   more than 87 million paid members at the end of fiscal 2027 (55%); what to watch;
 - pennies, turned fast: the five answers.
 
@@ -62,7 +70,7 @@ series (`fred_grocery.csv`).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | Three cents on the dollar | Walmart's size and profit; its revenue since 2010; Costco's fees; the title |
-| 1 | Run it: a store for a year | The store; its dollar; price; a price cut; staff; a bad year; the lesson |
+| 1 | Run it: a store for a year | The store, one of the Works; its dollar; the price choice; price; a price cut; staff; a bad year; the lesson |
 | 2 | A dollar at the till | Walmart; Walmart U.S.; gross against net; Kroger; the reading |
 | 3 | Turns and the float | Shelf days and payment days; days of stock; the float; margin times turns |
 | 4 | Big boxes and small ones | The formats; sales per store; per square foot; Dollar General's reach and money |
@@ -71,8 +79,8 @@ series (`fred_grocery.csv`).
 | 6 | The biggest customer | Suppliers' dependence; everyday low prices; own labels |
 | 7 | The merger that was stopped | Two chains; the court; a town; the reading |
 | 8 | Groceries online | Who does the work; 2020; Kroger's warehouses; Amazon and Walmart |
-| 9 | The landscape, November 2026 | Revenue against margin; the map |
-| 10 | Called it? | Kroger's bet; this series' call; what to watch |
+| 9 | The landscape, November 2026 | Revenue against margin, in America and four other markets; the map |
+| 10 | Called it? | Kroger's bet; our call; what to watch |
 | — | Pennies, turned fast | The five answers; Part 32, e-commerce |
 
 ## What is computed, and from what
@@ -84,7 +92,10 @@ staff cost 11% of base sales times the hours, rent 3% of base sales, other costs
 volume for a price cut keeps staff and rent fixed. Days of stock and of payables are inventory and accounts payable over a
 365th of cost of sales at the latest year-end; return on assets is net income over revenue times revenue over total assets.
 Margins are from the latest fiscal year, or the median of the last five for the landscape; fiscal years ending in January
-to March are labelled by the previous calendar year. Sales per store and per square foot are company sales over stores and
+to March are labelled by the previous calendar year. In the landscape, Ahold Delhaize's, Aeon's, Sun Art's and DMart's
+revenue is turned into dollars at the Federal Reserve's 2025 average rates (H.10: $1.1306 a euro, ¥149.57, RMB 7.1875 and
+Rs 87.15 a dollar), and their margin is net income attributable to shareholders over revenue for the latest year alone;
+they are drawn as rings, and Sun Art's loss sits on the zero line with its value in the label. Sales per store and per square foot are company sales over stores and
 over square feet (Costco's: warehouses times their average size).
 
 ## Problems and solutions
@@ -137,7 +148,7 @@ fewer items in bulk on pallets, to members who come to fill a trolley, so each f
 
 - `python -m videos.industry.labs 31`: the Works' store by price, staff and sales; the break-even volume for a price cut;
   margins across the retailers; days of stock, payables and the float; margin times turns; formats; Costco's members and
-  fees; and this series' call.
+  fees; and the part's call.
 - The interactive (course site): run a store for a year. Set its sales, gross margin, staff costs and its shoppers' price
   sensitivity, then choose its prices and staff hours, and see the year's profit and the most profitable price.
 
@@ -150,5 +161,8 @@ Filing Room (`explainer/industry/data/SOURCES.md`). The main ones:
   Albertsons for fiscal 2025, Dollar General for fiscal 2025 and Target; the company facts of Walmart, Costco, Kroger,
   Albertsons, Target, Dollar General, Dollar Tree, BJ's, Sprouts, Weis, Ingles, Grocery Outlet, Casey's, Five Below,
   Ollie's, PriceSmart, Village, Natural Grocers and Amazon.
+- The companies' own reports and exchange filings: Ahold Delhaize's Annual Report 2025 (income statement and segment
+  note); AEON's results for the year to February 2026 on TDnet; Sun Art Retail's Annual Report 2025/2026 on HKEX; Avenue
+  Supermarts' (DMart's) audited results for the year to March 2026 in its NSE filing.
 - FRED: the Census Bureau's retail sales of grocery stores and e-commerce share; the BLS's CPI for food at home and all
   items, and employment in food and beverage stores and in retail trade.

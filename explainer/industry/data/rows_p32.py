@@ -5,6 +5,8 @@ Amazon's 10-Qs for the third quarters of 2025 and 2026; the 20-Fs for 2025 of PD
 2026; Amazon's letters to shareholders for 1997 (as reprinted with the 2008 letter) and 2000; ContextLogic's (Wish's)
 prospectus of November 2020 and its 10-Ks for 2022 and 2024; the FTC's release of 26 September 2023; Amazon's seller
 pricing page.  Series are the Filing Room's SEC and FRED extracts and Amazon's revenue table in ``tables.py``.
+The landscape's reports from outside the SEC (Zalando's annual report, Mercari's results on TDnet, Meesho's and Eternal's
+NSE filings) were checked 2026-12-03.
 """
 
 from explainer.industry.register import Row, add
@@ -34,10 +36,20 @@ WISH22 = SEC + "1822250/000095017023004711/wish-20221231.htm"
 WISH24 = SEC + "1822250/000095017025037990/logc-20241231.htm"
 FTC = "https://www.ftc.gov/news-events/news/press-releases/2023/09/ftc-sues-amazon-illegally-maintaining-monopoly-power"
 AMZP = "https://sell.amazon.com/pricing"
+C2 = "2026-12-03"
+ZAL = "https://corporate.zalando.com/sites/default/files/media-download/zalando-se_annual-report-2025_eng_261003_s.pdf"
+MERC = "https://pdf.irpocket.com/C4385/xoA3/ieAo/YOsY/N4E3.pdf"
+MEESHO = "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_155903_06052026210910_iXBRL_WEB.html"
+ETERNAL = "https://nsearchives.nseindia.com/corporate/ZOMATO_28042026152608_Outcomesigned.pdf"
 
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    """A row checked on the later date (the landscape's reports from outside the SEC's filing system)."""
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
 
 
 def am(key, value, unit, definition, fact="2025"):
@@ -56,6 +68,9 @@ add(
        "third-party seller services', 2025"),
     am("am32.ads", 68.635, "US$ billion", "advertising services: 'sponsored ads, display, and video advertising', 2025 ($56.2bn in 2024)"),
     am("am32.subs", 49.619, "US$ billion", "subscription services, including Amazon Prime fees, 2025"),
+    am("am32.prime", 1, "flag", "Prime is 'a membership program that includes fast, free shipping on tens of millions of items, access "
+       "to award-winning movies and series, live sports, and other benefits'; of Prime and other shipping offers, 'we view these "
+       "offers as effective worldwide marketing tools, and intend to continue offering them indefinitely'"),
     am("am32.aws", 128.725, "US$ billion", "AWS net sales, 2025"),
     am("am32.op.na", 29.619, "US$ billion", "North America segment operating income, 2025 ($24.967bn in 2024)"),
     am("am32.op.intl", 4.750, "US$ billion", "International segment operating income, 2025 ($3.792bn in 2024)"),
@@ -134,6 +149,8 @@ add(
       "Coupang, Form 10-K for 2025", CPNG, "2025-12-31"),
     r("cp32.sqft", 78, "million square feet", "'over 78 million square feet of fulfillment, logistics, and other operating spaces'",
       "Coupang, Form 10-K for 2025", CPNG, "2025"),
+    r("cp32.speed", 1, "flag", "'Fast, reliable delivery experience, ranging from next-day, dawn, and even same-day delivery, with "
+      "order cutoffs as late as midnight'", "Coupang, Form 10-K for 2025 (Item 1, Business)", CPNG, "2025"),
     r("cp32.rev", 29.592, "US$ billion", "Product Commerce net revenues, 2025", "Coupang, Form 10-K for 2025", CPNG, "2025"),
     r("se32.gmv", 127.4, "US$ billion", "Shopee GMV, 2025 ($100.5bn in 2024), with 13.9 billion gross orders; e-commerce service revenue "
       "11.4% of GMV (10.8% in 2024)", "Sea Limited, Form 20-F for 2025", SE, "2025"),
@@ -160,6 +177,39 @@ add(
     r("ba32.quick", 78.520, "RMB billion", "quick commerce revenue, fiscal 2026, up 47%", "Alibaba Group, Form 20-F for fiscal 2026", BABA, "FY2026"),
     r("ba32.usd", 6.8980, "RMB per US$", "the convenience translation rate at 31 March 2026", "Alibaba Group, Form 20-F for fiscal 2026",
       BABA, "2026-03-31"),
+
+    # The landscape beyond the SEC's filers: annual results from the companies' own reports and exchange filings
+    r2("zal32.rev", 12.3461, "EUR billion", "Zalando revenue, 2025 (EUR 10,572.5m in 2024); GMV EUR 17,560.2m", "Zalando SE, Annual "
+       "Report 2025: consolidated income statement (3.1) and key figures", ZAL, "2025"),
+    r2("zal32.net", 0.2151, "EUR billion", "Zalando net income attributable to shareholders of Zalando SE, 2025 (EUR 212.7m in all; "
+       "EUR 251.1m in 2024)", "Zalando SE, Annual Report 2025: consolidated income statement (3.1)", ZAL, "2025"),
+    r2("zal32.cust", 60, "million", "'more than 60 million active customers in 29 markets across Europe', after consolidating ABOUT "
+       "YOU", "Zalando SE, Annual Report 2025: combined management report", ZAL, "2025"),
+    r2("merc32.rev", 229.293, "JPY billion", "Mercari revenue, year to 30 June 2026 (JPY 192,633m a year before); Marketplace GMV "
+       "JPY 1,285.6bn", "Mercari, Consolidated Financial Results for the Fiscal Year Ended June 30, 2026 [IFRS], 5 August 2026 "
+       "(p. 1; overview of operating results)", MERC, "FY to 2026-06-30"),
+    r2("merc32.net", 35.401, "JPY billion", "Mercari profit attributable to owners of parent, year to 30 June 2026 (JPY 26,114m a "
+       "year before)", "Mercari, Consolidated Financial Results for the Fiscal Year Ended June 30, 2026 [IFRS], 5 August 2026 "
+       "(p. 1)", MERC, "FY to 2026-06-30", note="Mercari's filings index also lists corrected securities reports dated 10 "
+       "November 2026; not checked against these figures"),
+    r2("meesho32.rev", 126.26348, "INR billion", "Meesho consolidated revenue from operations, year to 31 March 2026 (Rs 12,62,634.80 "
+       "lakh, of which the Marketplace segment Rs 12,61,418.10 lakh)", "Meesho Limited, audited consolidated financial results "
+       "for the year ended 31 March 2026, NSE integrated filing of 6 May 2026", MEESHO, "FY to 2026-03-31"),
+    r2("meesho32.net", -13.57738, "INR billion", "Meesho consolidated loss attributable to owners of the parent, year to 31 March 2026 "
+       "(Rs (1,35,773.80) lakh)", "Meesho Limited, audited consolidated financial results for the year ended 31 March 2026, NSE "
+       "integrated filing of 6 May 2026", MEESHO, "FY to 2026-03-31"),
+    r2("eternal32.rev", 543.64, "INR billion", "Eternal (formerly Zomato) consolidated revenue from operations, year to 31 March 2026 "
+       "(INR 54,364 crore; INR 20,243 crore a year before). From the quarter to June 2025 its quick-commerce segment, Blinkit, "
+       "began moving 'from its marketplace model to a combination of marketplace and inventory-led model', so revenue includes "
+       "direct sales on the platform 'and not just the marketplace commission' (note 8)", "Eternal Limited, outcome of the board "
+       "meeting of 28 April 2026: audited consolidated financial results for the year ended 31 March 2026 (statement of "
+       "consolidated financial results; notes 3 and 8)", ETERNAL, "FY to 2026-03-31"),
+    r2("eternal32.rev25", 202.43, "INR billion", "Eternal consolidated revenue from operations, year to 31 March 2025 (INR 20,243 crore)",
+       "Eternal Limited, outcome of the board meeting of 28 April 2026 (statement of consolidated financial results)", ETERNAL,
+       "FY to 2025-03-31"),
+    r2("eternal32.net", 3.66, "INR billion", "Eternal consolidated profit attributable to owners of the parent, year to 31 March 2026 "
+       "(INR 366 crore; INR 527 crore a year before)", "Eternal Limited, outcome of the board meeting of 28 April 2026 (statement "
+       "of consolidated financial results)", ETERNAL, "FY to 2026-03-31"),
 
     # Direct retailers
     r("w32.aov", 312, "US$", "average order value, 2025 ($300 in 2024); 21 million active customers; 40 million orders delivered; 80.3% of "

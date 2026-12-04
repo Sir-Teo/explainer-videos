@@ -32,9 +32,9 @@ class Called(VoiceoverScene):
                      "2025", size=12)
         beat(self,
              "Intuitive publishes a forecast of how fast operations with its robots will grow. <bookmark mark='a'/> In "
-             f"January 2025 it expected {C['g2025'][0]} to {C['g2025'][1]} per cent growth in 2025. <bookmark mark='b'/> "
+             f"January 2025 it expected {C['g2025'][0]} to {C['g2025'][1]} per cent growth that year. <bookmark mark='b'/> "
              f"Operations grew {C['a2025']} per cent, above the top of its range. <bookmark mark='c'/> In January 2026 it "
-             f"expected {C['g2026'][0]} to {C['g2026'][1]} per cent for 2026, <bookmark mark='d'/> and in October it "
+             f"expected {C['g2026'][0]} to {C['g2026'][1]} per cent, <bookmark mark='d'/> and in October it "
              f"narrowed that to {C['g2026_oct'][0]} to {C['g2026_oct'][1]} per cent, closer to the middle. Its forecasts "
              "have leaned low, like Lilly's in Part 20.",
              base=[pa, nm, xl, src], steps=[[r25, l25], a25, [r26, l26], [r26b, l26b]])
@@ -49,9 +49,9 @@ class Called(VoiceoverScene):
         src = source("Intuitive Surgical, Inc., Form 10-K 2025 and Form 8-K of 20 October 2026", size=12)
         beat(self,
              "Why forecast operations rather than revenue? Because operations drive the instruments. <bookmark mark='a'/> "
-             f"In 2025 operations grew {C['a2025']} per cent <bookmark mark='b'/> and instrument revenue "
-             f"{C['ia_growth']} per cent. <bookmark mark='c'/> In the third quarter of 2026, operations grew "
-             f"{C['q3_growth']} per cent and instrument revenue {C['q3_ia_growth']}, to {C['q3_ia']:.2f} billion dollars. "
+             "In 2025, as operations outran the forecast, <bookmark mark='b'/> instrument revenue grew "
+             f"{C['ia_growth']} per cent, about as fast. <bookmark mark='c'/> In the third quarter of 2026 the two grew "
+             f"{C['q3_growth']} and {C['q3_ia_growth']} per cent. "
              "<bookmark mark='d'/> Count the operations and you have most of the business.",
              base=[src], steps=[c[0], c[1], c[2], note])
 
@@ -67,10 +67,11 @@ class Called(VoiceoverScene):
         rule = tx("scored on the growth Intuitive reports for 2026, as rounded in its January 2027 release", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> We say Intuitive will report growth of fifteen per cent or more in da Vinci "
-             f"operations for 2026, as it rounds the number, and give it {100 * C['prob']:.0f} per cent. "
+             "And our own call, made on the twenty-seventh of November. <bookmark mark='a'/> Intuitive will report growth "
+             "of fifteen per cent or more in da Vinci operations for 2026, as it rounds the number; we put the chance at "
+             f"{100 * C['prob']:.0f} per cent. "
              f"<bookmark mark='b'/> For: the first nine months grew {C['nine']} per cent, and last year it beat its own "
-             f"range. Against: growth slowed to {C['q3_growth']} per cent in the third quarter, and the company itself now "
+             "range. Against: growth slowed in the third quarter, and the company itself now "
              "points to the middle of its range, fourteen and a half. <bookmark mark='c'/> A little worse than a coin. "
              "Intuitive's release in January will settle it: if it reports fourteen per cent, we were wrong, and the call "
              "stays in the log.",

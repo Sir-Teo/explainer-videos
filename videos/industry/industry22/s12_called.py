@@ -34,12 +34,12 @@ class Called(VoiceoverScene):
         beat(self,
              "P&G forecasts organic sales growth: growth without currency, acquisitions and sales of businesses. "
              f"<bookmark mark='a'/> In July 2024 it expected {C['g25'][0]} to {C['g25'][1]} per cent for fiscal 2025, and "
-             f"delivered {C['a25']}, below the bottom of its range. In July 2025 it expected {C['g26'][0]} to {C['g26'][1]} per cent for the year to June "
-             f"2026, a wide range in an uncertain year. <bookmark mark='b'/> It delivered {C['a26']} per cent, in the lower "
-             f"half. <bookmark mark='c'/> In July 2026 it expected {C['g27'][0]} to {C['g27'][1]} per cent for fiscal 2027, "
+             f"delivered {C['a25']}, below the bottom of its range. A year later it expected {C['g26'][0]} to {C['g26'][1]} per cent for the next "
+             f"year, a wide range in an uncertain year. <bookmark mark='b'/> It delivered {C['a26']} per cent, in the lower "
+             f"half. <bookmark mark='c'/> This July it expected {C['g27'][0]} to {C['g27'][1]} per cent for fiscal 2027, "
              "with about a billion dollars of higher costs for materials, energy and transport ahead. <bookmark mark='d'/> "
              f"Then the first quarter came in at {C['q1']} per cent, above the whole range, and P&G kept its forecast "
-             "unchanged. Unlike Lilly in Part 20 and Intuitive in Part 21, whose forecasts leaned low, P&G's have lately "
+             "unchanged. Unlike the drug and device makers of the last two films, whose forecasts leaned low, P&G's have lately "
              "leaned high.",
              base=[pa, nm, src], steps=[[r25, l25, a25, r26, l26], a26, [r27, l27], q1])
 
@@ -52,10 +52,10 @@ class Called(VoiceoverScene):
         rows = hbars(items, max_value=5, x0=0.6, top=1.2, row=1.0, length=5.6, size=17, bar_h=0.5)
         tag = estimate_tag("this series' arithmetic: equal-sized quarters", size=12)
         beat(self,
-             "What would it take to reach the top of the range? <bookmark mark='a'/> The first quarter grew "
-             f"{C['q1']} per cent. <bookmark mark='b'/> For the year to reach {C['g27'][1]} per cent, treating the quarters as "
-             f"equal, the other three would need to average about {rest:.1f} per cent. <bookmark mark='c'/> In the whole of "
-             f"fiscal 2026 P&G managed {C['a26']}. The first quarter makes it possible; the year before makes it hard.",
+             "What would it take to reach the top of the range? <bookmark mark='a'/> Start from that strong first quarter. "
+             "<bookmark mark='b'/> Treating the quarters as equal, the other three would need to average about "
+             f"{rest:.1f} per cent, <bookmark mark='c'/> more than P&G managed in the whole of fiscal 2026. The first "
+             "quarter makes it possible; the year before makes it hard.",
              base=[rows.axis, tag], steps=[rows[0], rows[1], rows[2]])
 
     def ours(self):
@@ -69,10 +69,12 @@ class Called(VoiceoverScene):
         rule = tx("scored on P&G's fiscal 2027 results, due late July 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say P&G's organic sales will grow {C['g27'][1]} per cent or more in fiscal "
-             f"2027, the top of its range, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: a first "
-             f"quarter at {C['q1']} per cent, with shoppers buying more. Against: rising costs, which tempt a company to "
+             "Our own call, made on the twenty-seventh of November. <bookmark mark='a'/> P&G's organic sales will grow "
+             f"{C['g27'][1]} per cent or more in fiscal 2027, the top of its range; we put the chance at "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the strong first quarter, with shoppers buying "
+             "more. Against: rising costs, which tempt a company to "
              "raise prices and lose volume; a company that did not raise its own forecast after a strong start; and two "
              "years in which it landed in the lower part of its range or below it. "
-             "<bookmark mark='c'/> P&G's results next July will settle it, and the call stays in the log either way.",
+             "<bookmark mark='c'/> P&G's results next July will settle it, and right or wrong, the call is kept and "
+             "scored.",
              base=[tag], steps=[claim, why, rule])

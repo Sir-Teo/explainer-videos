@@ -39,11 +39,10 @@ class Hook(VoiceoverScene):
         tag = estimate_tag("this series' arithmetic, at 5,000 pairs a 40-foot box", size=12)
         src = source("ZIM Integrated Shipping Services, Forms 20-F for 2020, 2021, 2023 and 2025", size=12)
         beat(self,
-             "And the same pair, year by year. <bookmark mark='a'/> From 2016 to 2019, about forty cents. "
-             f"<bookmark mark='b'/> In 2021, {100 * H['per_pair'][2021]:.0f} cents, and in 2022 "
-             f"{100 * H['per_pair'][2022]:.0f}: the freight tripled in two years. <bookmark mark='c'/> In 2023 it fell back "
-             f"to {100 * H['per_pair'][2023]:.0f}. Moving goods across an ocean has become nearly free, and the price of "
-             "nearly free can still triple in a year.",
+             "And the same pair, year by year. <bookmark mark='a'/> In the years before the pandemic, about forty cents. "
+             "<bookmark mark='b'/> In 2021 more than a dollar, and in 2022 more still: over three times the old price. "
+             "<bookmark mark='c'/> Then, in a single year, it fell almost all the way back. Moving goods across an ocean has become nearly free, "
+             "and the price of nearly free can still more than double in a year.",
              base=[lab, tag, src], steps=[VGroup(*cols[:4]), VGroup(*cols[4:7]), VGroup(*cols[7:])])
 
     def suez(self):
@@ -63,9 +62,8 @@ class Hook(VoiceoverScene):
         beat(self,
              "Yet the whole system runs through a few narrow places. <bookmark mark='a'/> In March 2021 about "
              f"{H['before']:.0f} ships a day passed through the Suez Canal. <bookmark mark='b'/> Then a container ship, the "
-             f"Ever Given, ran aground across it, and for {H['days']:.0f} days almost nothing moved: on {H['low_day'][8:]} "
-             f"March, {H['low']:.0f} ships. The route between Asia and Europe, shut by one ship lying sideways in a "
-             "canal.",
+             "Ever Given, ran aground across it, and for six days almost nothing moved; on the worst day, two ships got "
+             "through. The route between Asia and Europe, shut by one ship lying sideways in a canal.",
              base=[ch.frame, vessel, src], steps=[ch.lines["ships through the Suez Canal a day"], m1])
 
     def title(self):

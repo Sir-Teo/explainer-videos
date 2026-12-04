@@ -33,7 +33,11 @@ class Outro(VoiceoverScene):
         a = draw.ambulance(2.4).move_to([4.2, 0.1, 0])
         nxt = tx("Next: Part 51, Health Insurance and the Drug Channel", 26, STOCK, bold=True).move_to([0, -2.7, 0])
         with self.voiceover("Ninety-five years after Baylor's fifty cents a month, the patient, the hospital and the payer are still three "
-                            "different parties. Next time, the payers themselves: health insurance, and the channel that brings the drugs."):
+                            "different parties. Follow the teacher's fifty cents today. It is a premium, often paid by an employer, to "
+                            "an insurer that bargains with this hospital, pays the doctors, and hands the prescriptions to a middleman, "
+                            "a pharmacy benefit manager, that bargains with the drug makers. Whose side is that insurer on: the "
+                            "patient's, the employer's, or its own? Next time, the payers themselves: health insurance, and the channel "
+                            "that brings the drugs."):
             self.play(LaggedStart(FadeIn(h), FadeIn(b), FadeIn(a), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

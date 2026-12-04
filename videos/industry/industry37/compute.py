@@ -14,6 +14,7 @@ Items:
     power       electricity: the forecasts, the estimates, the nuclear deals, CoreWeave
     ai          the AI hall in the Works: dearer servers and rent; margins by the chips' life and by price
     landscape   the companies by revenue and margin
+    beyond      the leaders outside America, latest year in dollars (Alibaba Cloud, GDS, Nebius, SAKURA internet, Sify)
     called      the EPA's 2007 and LBNL's 2016 forecasts against the estimates; this series' call
 """
 
@@ -182,6 +183,19 @@ def results() -> dict:
     R["landscape"] = dict(companies=comp, amzn_capex=sec["AMZN"][2025]["capex"] / sec["AMZN"][2025]["revenue"],
                           googl_capex=sec["GOOGL"][2025]["capex"] / sec["GOOGL"][2025]["revenue"])
 
+    # beyond America: the latest year, in dollars, from each company's own filing
+    cny26, cny25, jpy, inr = get("fx37.cny.fy26"), get("fx34.cny.2025"), get("fx34.jpy.fy25"), get("fx34.inr.fy26")
+    beyond = [("Alibaba Cloud", "China", "cloud", get("ba37.cloud") / cny26, get("ba37.ebita") / get("ba37.cloud"), "cloud"),
+              ("GDS", "China", "landlord", get("gd37.rev") / cny25, get("gd37.op") / get("gd37.rev"), "landlord"),
+              ("Nebius", "Netherlands", "AI cloud", get("nb37.rev"), get("nb37.op") / get("nb37.rev"), "ai"),
+              ("SAKURA internet", "Japan", "cloud", get("sk37.sales") / jpy, get("sk37.op") / get("sk37.sales"), "cloud"),
+              ("Sify", "India", "landlord and network", get("sf37.rev") / inr, get("sf37.op") / get("sf37.rev"), "landlord")]
+    R["beyond"] = [dict(name=n, home=h, what=w, rev=float(rv), margin=float(m_), group=gp) for n, h, w, rv, m_, gp in beyond]
+    R["beyond_x"] = dict(gds_impair=get("gd37.impair") / cny25, nb_capex=get("nb37.capex") / get("nb37.rev"), nb_msft=get("nb37.msft"),
+                         sk_invest=get("sk37.invest") / get("sk37.sales"), sf_dc=get("sf37.dc") / get("sf37.rev"),
+                         sf_mw=get("sf37.mw"), sf_mwop=get("sf37.mwop"),
+                         ali_growth=get("ba37.cloud") / get("ba37.cloud25") - 1)
+
     # Called it?
     dlast = max(dc["data_center"])
     yago = f"{int(dlast[:4]) - 1}{dlast[4:]}"
@@ -211,7 +225,9 @@ def main():
     print("landlords", R["landlords"])
     print("power", R["power"])
     print("called", R["called"])
-    print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), round(100 * c["capex"]), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
+    print("beyond", [(b["name"], round(b["rev"], 2), round(100 * b["margin"], 1)) for b in R["beyond"]],
+          {k: round(v, 3) for k, v in R["beyond_x"].items()})
+    print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), round(100 * (c["capex"] or 0)), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 
 if __name__ == "__main__":

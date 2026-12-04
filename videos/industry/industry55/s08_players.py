@@ -46,13 +46,12 @@ class Players(VoiceoverScene):
         hd = tx("The Works: players' pay as a share of revenue, by the league's rules", 20, WHITE, bold=True).to_edge(UP, buff=0.5)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "<bookmark mark='a'/> In the Works, the rules decide the players' share. With no rules, profit-seeking owners pay "
-             f"them about {P['none']:.0f} per cent of revenue. <bookmark mark='b'/> Revenue sharing cuts that to "
-             f"{P['share']:.0f}. <bookmark mark='c'/> A cap with a floor lifts it to {P['cap']:.0f}, because the floor makes "
-             f"poor clubs spend; <bookmark mark='d'/> paying television money by results, to {P['merit']:.0f}. "
-             f"<bookmark mark='e'/> Owners who spend to win pay about {P['wins']:.0f}, <bookmark mark='f'/> and an open league "
-             f"with relegation {P['open']:.0f}. That is why players' unions fight revenue sharing and owners fight free "
-             "spending: the rules are a negotiation over this bar.",
+             "<bookmark mark='a'/> In the Works, the rules decide the players' share. With no rules, profit-seeking owners "
+             f"pay them about {P['none']:.0f} per cent of revenue. <bookmark mark='b'/> Revenue sharing cuts that to "
+             f"{P['share']:.0f}. <bookmark mark='c'/> A cap with a floor lifts it, because the floor makes poor clubs spend; "
+             "<bookmark mark='d'/> paying television money by results lifts it further. <bookmark mark='e'/> Owners who spend "
+             "to win pay about half, <bookmark mark='f'/> and an open league with relegation more than half. That is why "
+             "players' unions fight revenue sharing and owners fight free spending: the rules are a negotiation over this bar.",
              base=[hd, tag], steps=list(bars))
 
     def manu(self):
@@ -63,9 +62,9 @@ class Players(VoiceoverScene):
         src = source("Manchester United plc, Form 20-F for the year to 30 June 2026", size=12)
         beat(self,
              "<bookmark mark='a'/> Real clubs move this bar too. Manchester United's staff costs were "
-             f"{P['mu_staff'][2024]:.0f} million pounds in the year to June 2024, <bookmark mark='b'/> "
-             f"{P['mu_staff'][2025]:.0f} million the next year <bookmark mark='c'/> and {P['mu_staff'][2026]:.0f} million in "
-             "2026, which the club puts down to a changed first-team squad and two years of cutting other jobs.",
+             f"{P['mu_staff'][2024]:.0f} million pounds in the year to June 2024, <bookmark mark='b'/> about a seventh less "
+             "the next year <bookmark mark='c'/> and a little less again in the latest year, which the club puts down to a "
+             "changed first-team squad and two years of cutting other jobs.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def transfers(self):
@@ -97,11 +96,11 @@ class Players(VoiceoverScene):
         fit(note)
         src = source("Atlanta Braves Holdings, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> In American baseball, with no cap, the club sets its own limit. The Braves describe an annual "
-             "player salary budget: when contracts expire there is room to sign new players; when it is full, there is not. "
-             f"In 2025 their major league salaries fell by {get('br55.salaries_down'):.1f} million dollars. "
-             f"<bookmark mark='b'/> Baseball operating costs, players included, were {get('br55.opcost'):.0f} million "
-             f"<bookmark mark='c'/> against {get('br55.baseball'):.0f} million of baseball revenue.",
+             "<bookmark mark='a'/> In American baseball, with no cap, the club sets its own limit. The Braves describe an "
+             "annual player salary budget: when contracts expire there is room to sign new players; when it is full, there is "
+             f"not. In 2025 their major league salaries fell by {get('br55.salaries_down'):.1f} million dollars. "
+             f"<bookmark mark='b'/> Baseball operating costs, players included, came to {get('br55.opcost'):.0f} million, "
+             "<bookmark mark='c'/> almost four-fifths of baseball revenue.",
              base=[note, src], steps=list(c))
 
     def lesson_(self):
@@ -110,7 +109,7 @@ class Players(VoiceoverScene):
                 ("the league's rules decide how much of the money they get", GATE),
                 ("in football, clubs also buy players from each other", PUBLIC),
                 ("so labour peace is the cartel's most valuable agreement", CLUB)],
-               "So: <bookmark mark='a'/> this industry's workers are few, scarce and famous. <bookmark mark='b'/> The league's "
+               "The players, in four lines. <bookmark mark='a'/> This industry's workers are few, scarce and famous. <bookmark mark='b'/> The league's "
                "rules decide how much of the money reaches them. <bookmark mark='c'/> In football clubs also buy players from "
                "each other, and carry the fees for years. <bookmark mark='d'/> Labour peace, a long agreement with the players, "
                "may be the most valuable thing a league owns.")

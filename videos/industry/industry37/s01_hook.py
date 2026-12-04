@@ -38,10 +38,10 @@ class Hook(VoiceoverScene):
         src = source("Amazon.com, Form 10-K for 2015", size=12)
         beat(self,
              "For years nobody outside knew whether it made money. Amazon reported the business, Amazon Web Services, as a "
-             f"segment of its own from 2015. That year AWS sold {aws15:.1f} billion dollars of computing, "
-             f"{100 * aws15 / H['amzn15']:.0f} per cent of Amazon's sales. <bookmark mark='a'/> Its operating income was {op15:.2f} billion. <bookmark mark='b'/> "
+             f"segment of its own from 2015. That year AWS sold {aws15:.1f} billion dollars of computing, about a "
+             f"fourteenth of Amazon's sales. <bookmark mark='a'/> Its operating income was {op15:.2f} billion. <bookmark mark='b'/> "
              f"Every other part of Amazon put together made {seg15 - op15:.2f} billion. <bookmark mark='c'/> The sideline "
-             f"made {100 * op15 / seg15:.0f} per cent of the segments' profit.",
+             "made two-fifths of the segments' profit.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], note])
 
     def today(self):
@@ -55,9 +55,9 @@ class Hook(VoiceoverScene):
              f"<bookmark mark='a'/> Ten years on, AWS sold {H['aws'][2025]:.0f} billion dollars of computing in 2025 and kept "
              f"{H['awsop'][2025]:.0f} billion as operating income: {100 * H['awsop'][2025] / H['aws'][2025]:.0f} cents of every dollar. "
              f"<bookmark mark='b'/> That was {100 * H['awsop'][2025] / H['op25']:.0f} per cent of all of Amazon's operating "
-             f"income, from a business that is {100 * H['aws'][2025] / H['amzn25']:.0f} per cent of its sales. <bookmark mark='c'/> Google sold "
+             "income, from a business that makes less than a fifth of its sales. <bookmark mark='c'/> Google sold "
              f"{H['cloud25']:.0f} billion of cloud computing and software. <bookmark mark='d'/> And Microsoft's cloud, which counts "
-             f"its office software too, took in {H['ms_cloud']:.0f} billion, with its rented computing, Azure, growing 41 per cent.",
+             f"its office software too, took in {H['ms_cloud']:.0f} billion, with its rented computing, Azure, growing by two-fifths in a year.",
              base=[src], steps=list(c))
 
     def race(self):

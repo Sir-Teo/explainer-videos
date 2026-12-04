@@ -154,3 +154,101 @@ add(
       "40-foot box holds about 67 cubic metres, a shoebox about a hundredth of one", "this series' assumption", "", "assumption",
       kind="assumption", lo=4000, hi=6000),
 )
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Beyond America (added 2026-12-03): the leading container lines, a Japanese shipowner and an Indian port operator, from
+# their own annual results; converted to dollars at the Federal Reserve's H.10 annual averages for 2025.
+C2 = "2026-12-03"
+HKEX = "https://www1.hkexnews.hk/listedco/listconews/sehk/"
+COSCO25 = HKEX + "2026/0320/2026032000005.pdf"
+COSCO22 = HKEX + "2023/0331/2023033100057.pdf"
+HLAG = "https://www.hapag-lloyd.com/content/dam/website/downloads/ir/HLAG_Investor_Report_FY_{}.pdf"
+NYK = "https://www.nyk.com/english/ir/library/financial-results/pdf/{}_financialresult_all.pdf"
+ONEHD = "https://holdco.one-line.com/en/standard-page/company-profile"
+APSEZ26 = "https://www.adaniports.com/digital-reports/ports/2026/consolidated-financial-statements.pdf"
+APSEZ23 = "https://nsearchives.nseindia.com/corporate/ADANIPORTS_21062023194333_OutcomeofBoardMeeting.pdf"
+
+
+def r27(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
+
+
+def fx27(key, value, unit, series, definition):
+    return r27(key, value, unit, f"{definition}, 2025 annual average (FRED {series}, Federal Reserve H.10)",
+               "Board of Governors of the Federal Reserve System, H.10 foreign exchange rates, via FRED",
+               f"https://fred.stlouisfed.org/series/{series}", "2025", "official")
+
+
+def cosco(key, value, definition, y, url):
+    return r27(key, value, "CNY million", definition, f"COSCO SHIPPING Holdings Co., Ltd., annual results for the year ended 31 "
+               f"December {y} (HKEX announcement), consolidated income statement", url, str(y))
+
+
+def hlag(key, value, definition, y):
+    return r27(key, value, "USD million", definition, f"Hapag-Lloyd AG, Investor Report FY {y} (key figures, USD)",
+               HLAG.format(y), str(y))
+
+
+def nyk(key, value, definition, fy, file_year, note=""):
+    return r27(key, value, "JPY million", definition, f"Nippon Yusen Kabushiki Kaisha, Financial Results {file_year} (year "
+               f"ended 31 March {file_year})", NYK.format(file_year), fy, note=note)
+
+
+def apsez(key, value, definition, fy, url, source, note=""):
+    return r27(key, value, "INR crore", definition, source, url, fy, note=note)
+
+
+A26 = ("Adani Ports and Special Economic Zone Limited, consolidated financial statements for the year ended 31 March 2026 "
+       "(annual report 2025-26): statement of profit and loss")
+A23 = ("Adani Ports and Special Economic Zone Limited, outcome of board meeting of 30 May 2023: audited consolidated "
+       "financial results for the year ended 31 March 2023")
+
+add(
+    fx27("p27.fx.cny", 7.1875, "CNY per USD", "AEXCHUS", "Chinese yuan to one US dollar"),
+    fx27("p27.fx.jpy", 149.5686, "JPY per USD", "AEXJPUS", "Japanese yen to one US dollar"),
+    fx27("p27.fx.inr", 87.1468, "INR per USD", "AEXINUS", "Indian rupees to one US dollar"),
+
+    cosco("cosco.rev.2025", 219503.805, "revenues, 2025", 2025, COSCO25),
+    cosco("cosco.net.2025", 30859.651, "profit attributable to equity holders of the company, 2025", 2025, COSCO25),
+    cosco("cosco.rev.2022", 391058.497, "revenues, 2022", 2022, COSCO22),
+    cosco("cosco.net.2022", 109684.166, "profit attributable to equity holders of the company, 2022", 2022, COSCO22),
+    r27("cosco.oocl", 1, "flag", "Orient Overseas Container Line (OOCL) is a subsidiary of Orient Overseas (International) "
+        "Limited, a subsidiary of COSCO SHIPPING Holdings; the group's container lines are COSCO SHIPPING Lines and OOCL",
+        "COSCO SHIPPING Holdings Co., Ltd., annual results for 2025 (definitions)", COSCO25, "2025"),
+
+    hlag("hlag.rev.2025", 21051, "Group revenue, 2025", 2025),
+    hlag("hlag.net.2025", 1044, "Group profit, 2025", 2025),
+    hlag("hlag.rev.2022", 36401.1, "Group revenue, 2022", 2022),
+    hlag("hlag.net.2022", 17959.4, "Group profit, 2022", 2022),
+
+    nyk("nyk.rev.fy25", 2423689, "revenues, year to 31 March 2026", "year to 2026-03-31", 2026),
+    nyk("nyk.net.fy25", 211750, "profit attributable to owners of parent, year to 31 March 2026", "year to 2026-03-31", 2026),
+    nyk("nyk.rev.fy22", 2616066, "revenues, year to 31 March 2023", "year to 2023-03-31", 2023),
+    nyk("nyk.net.fy22", 1012523, "profit attributable to owners of parent, year to 31 March 2023", "year to 2023-03-31", 2023),
+    nyk("nyk.equity.fy22", 811957, "equity in earnings of unconsolidated subsidiaries and affiliates (non-operating income), "
+        "year to 31 March 2023", "year to 2023-03-31", 2023),
+    nyk("nyk.segments", 1, "the reportable segments of the year to 31 March 2026 include Logistics (warehouse operation, cargo "
+        "transport), Automotive (car carriers and automotive logistics), Dry Bulk and Energy; container shipping is held "
+        "through the affiliate Ocean Network Express", "year to 2026-03-31", 2026),
+    nyk("one.rev.fy25", 2496855, "Ocean Network Express Pte. Ltd. (a significant affiliate): revenues, year to 31 March 2026",
+        "year to 2026-03-31", 2026, note="Note 27, summarized financial information of Ocean Network Express"),
+    nyk("one.net.fy25", 17879, "Ocean Network Express Pte. Ltd.: profit attributable to owners of parent, year to 31 March 2026",
+        "year to 2026-03-31", 2026, note="Note 27"),
+    nyk("one.rev.fy22", 3955092, "Ocean Network Express Pte. Ltd.: revenues, year to 31 March 2023", "year to 2023-03-31", 2023,
+        note="summarized financial information of Ocean Network Express"),
+    nyk("one.net.fy22", 2024453, "Ocean Network Express Pte. Ltd.: profit attributable to owners of parent, year to 31 March "
+        "2023", "year to 2023-03-31", 2023),
+    r27("one.owners", 38, "percent", "Nippon Yusen Kabushiki Kaisha's share of Ocean Network Express Holdings; Mitsui O.S.K. "
+        "Lines and Kawasaki Kisen Kaisha hold 31% each; established 7 July 2017 under a business integration agreement",
+        "Ocean Network Express Holdings, Ltd., company profile", ONEHD, "current"),
+
+    apsez("apsez.rev.fy25", 38735.77, "revenue from operations, year to 31 March 2026", "year to 2026-03-31", APSEZ26, A26),
+    apsez("apsez.net.fy25", 12806.21, "profit for the year attributable to equity holders of the parent, year to 31 March 2026",
+          "year to 2026-03-31", APSEZ26, A26),
+    apsez("apsez.port.fy25", 33461.68, "external revenue of the Port and SEZ segment, year to 31 March 2026 (note 30)",
+          "year to 2026-03-31", APSEZ26, A26),
+    apsez("apsez.rev.fy22", 20851.91, "revenue from operations, year to 31 March 2023", "year to 2023-03-31", APSEZ23, A23,
+          note="the auditors' opinion on these results was modified, over matters raised in a short seller's report"),
+    apsez("apsez.net.fy22", 5310.18, "profit for the year attributable to equity holders of the parent, year to 31 March 2023",
+          "year to 2023-03-31", APSEZ23, A23),
+)

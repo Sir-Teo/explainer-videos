@@ -21,10 +21,11 @@ class Intermission(VoiceoverScene):
         src = source("Federal Reserve, Financial Accounts of the United States (Z.1), via FRED", size=12)
         L, Lb = ch.lines, ch.labels
         s0, s1, b0, b1 = st[min(st)], st[max(st)], bd[min(bd)], bd[max(bd)]
+        assert 0.8 < s0 < 1.2 and b0 < 0.5   # 'about a trillion', 'under half a trillion'
         beat(self,
              "An intermission, with the Federal Reserve's accounts of what American companies owe and are worth. "
-             f"<bookmark mark='a'/> In 1980 the shares of American businesses were worth about {s0:.1f} trillion dollars; now, "
-             f"about {s1:.0f} trillion. <bookmark mark='b'/> Their bonds grew from {1000 * b0:.0f} billion to {b1:.1f} trillion. "
+             f"<bookmark mark='a'/> In 1980 the shares of American businesses were worth about a trillion dollars; now, about "
+             f"{s1:.0f} trillion. <bookmark mark='b'/> Their bonds grew from under half a trillion to about {b1:.0f} trillion. "
              "Every one of those shares and bonds was sold to investors by underwriters at least once, and most of the trading "
              "in them passes through a dealer.",
              base=[ch.frame, hd, src], steps=[VGroup(L[k], Lb[k]) for k in ("shares of American companies, at market value",
@@ -45,8 +46,8 @@ class Intermission(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         beat(self,
              f"<bookmark mark='a'/> The dealers' own balance sheets grew to about {pre[0]:.1f} trillion dollars before the crisis "
-             f"of 2008, <bookmark mark='b'/> shrank by more than a third, to about {low[0]:.1f} trillion, and did not pass their "
-             f"old peak until {int(back)}. They hold {d[max(d)]:.1f} trillion now.",
+             "of 2008, <bookmark mark='b'/> shrank by more than a third, and did not pass their "
+             f"old peak until {int(back)}. Now they hold about {d[max(d)]:.0f} trillion.",
              base=[ch.frame, src], steps=[VGroup(L["brokers and dealers"],
                                                 Lb["brokers and dealers"], m1), m2])
 
@@ -60,7 +61,7 @@ class Intermission(VoiceoverScene):
         src = source("BLS, all employees: securities, commodity contracts, and other financial investments (CES5552300001), via FRED", size=12)
         beat(self,
              f"<bookmark mark='a'/> About {j[min(j)]:.0f} thousand Americans worked for securities firms, fund managers and "
-             f"brokers in 1990. <bookmark mark='b'/> About {j[max(j)] / 1000:.1f} million do now. In this series' reading, most "
-             "of them work not in investment banks but in firms that manage and advise on other people's savings: the subject of "
+             f"brokers in 1990. <bookmark mark='b'/> About {j[max(j)] / 1000:.1f} million do now. The count takes in not only "
+             "the investment banks and brokers but the firms that manage and advise on other people's savings, the subject of "
              "Part 46.",
              base=[crowd, src], steps=list(c))

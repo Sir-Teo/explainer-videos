@@ -46,7 +46,7 @@ class Shelf(VoiceoverScene):
              "The pattern repeats. <bookmark mark='a'/> Hershey sold "
              f"{Rt['mclane']} per cent of its chocolate to one wholesaler, McLane, which distributes to convenience stores, "
              "drug stores and clubs, and is the main route of Hershey's products into Walmart. <bookmark mark='b'/> P&G's ten "
-             f"largest customers took {Rt['top10']} per cent of its sales; "
+             "largest customers, as the opening showed, took more than two fifths of its sales; "
              f"Church and Dwight's four largest, {R['extra']['chd_top4']} per cent. <bookmark mark='c'/> Clorox's report says it "
              "plainly: as retailers consolidate, the company depends more and more on a few of them.",
              base=[src], steps=[c[0], VGroup(c[1], c[2]), q])

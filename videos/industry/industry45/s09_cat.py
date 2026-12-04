@@ -44,7 +44,7 @@ class Cat(VoiceoverScene):
         hd = tx("A reinsurance layer: '$500m excess of $500m'", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         tag = estimate_tag("an illustration (the Works' layer)", size=12)
         beat(self,
-             "Insurers pass the shared part on. <bookmark mark='a'/> A typical arrangement is a layer: the insurer keeps the "
+             "Insurers pass the shared part on. <bookmark mark='a'/> One common arrangement is a layer: the insurer keeps the "
              "first 500 million dollars of a single catastrophe's losses, <bookmark mark='b'/> a reinsurer pays the next 500 "
              "million, <bookmark mark='c'/> and above that the insurer is on its own again, unless it has bought another layer or "
              "sold a catastrophe bond to investors. The reinsurer, in turn, pools catastrophes across the world: a Florida "
@@ -56,7 +56,7 @@ class Cat(VoiceoverScene):
         items = [(f"a ${loss}m storm", pay, RE, f"pays ${pay:.0f}m") for loss, pay in L_["losses"].items()]
         rows = hbars(items, max_value=600, x0=0.4, top=1.8, row=0.85, length=5.0, size=17, bar_h=0.5)
         hd = tx("What the layer pays, by the size of the storm", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
-        tag = estimate_tag("this series' calculation: min(max(loss - 500, 0), 500)", size=12)
+        tag = estimate_tag("our calculation: min(max(loss - 500, 0), 500)", size=12)
         beat(self,
              "<bookmark mark='a'/> A 300 million dollar storm costs the reinsurer nothing. <bookmark mark='b'/> A 600 million "
              "storm costs it 100. <bookmark mark='c'/> A 900 million storm, 400. <bookmark mark='d'/> Anything above a billion "
@@ -73,8 +73,8 @@ class Cat(VoiceoverScene):
         src = source("RenaissanceRe Holdings, Form 10-K for 2025", size=12)
         beat(self,
              "<bookmark mark='a'/> In January 2025 wildfires burned through southern California. <bookmark mark='b'/> They cost "
-             f"RenaissanceRe alone about {Ct['fires']:.1f} billion dollars of underwriting result. Yet it earned "
-             f"{Ct['rnr_roe']:.1f} per cent on its equity for the year, because it had been paid well for that risk and for "
+             f"RenaissanceRe alone about {Ct['fires']:.1f} billion dollars of underwriting result. Yet it earned about "
+             f"{Ct['rnr_roe']:.0f} per cent on its equity for the year, because it had been paid well for that risk and for "
              "others that did not happen.",
              base=[src], steps=[fl, c])
 
@@ -88,7 +88,7 @@ class Cat(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> And when the price an insurer needs is more than it is allowed to charge, it stops selling. "
              f"<bookmark mark='b'/> Allstate's annual report says it stopped writing new home insurance in California in "
-             f"{Ct['ca']}. <bookmark mark='c'/> In this series' reading, that is the market's signal about a changing risk: where "
+             f"{Ct['ca']}. <bookmark mark='c'/> As we read it, that is the market's signal about a changing risk: where "
              "insurers retreat, homeowners fall back on state-backed plans of last resort, and the cost of the risk moves from "
              "premiums to taxpayers and to the value of the houses.",
              base=[src], steps=[hs, q, note])
@@ -99,9 +99,9 @@ class Cat(VoiceoverScene):
                  ("reinsurers pool catastrophes across the world", PREM),
                  ("where the price cannot be charged, insurers leave", STOCK)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> catastrophes strike many policies at once. <bookmark mark='b'/> Insurers pass the shared "
+             "Catastrophes, in four lines. <bookmark mark='a'/> They strike many policies at once. <bookmark mark='b'/> Insurers pass the shared "
              "part to reinsurers, in layers. <bookmark mark='c'/> Reinsurers pool catastrophes across the world. "
              "<bookmark mark='d'/> And where the price the risk needs cannot be charged, insurers leave.",
              base=[head("Catastrophe and reinsurance"), tag], steps=list(g))

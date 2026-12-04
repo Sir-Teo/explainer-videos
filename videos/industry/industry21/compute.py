@@ -15,7 +15,7 @@ Items:
     boom        pulsed field ablation at Boston Scientific and Medtronic; Watchman; Edwards' valves
     tools       the tools and contract research companies; Illumina
     landscape   the companies by revenue and margin; a dollar of the device makers' revenue
-    called      Intuitive's procedure guidance against outcomes; this series' call
+    called      Intuitive's procedure guidance against outcomes; our call
 """
 
 from __future__ import annotations
@@ -150,11 +150,31 @@ def results() -> dict:
         mm = list(margins(tk).values())
         comp.append(dict(name=nm, group=grp, rev=r["revenue"], margin=float(np.median(mm)) if mm else r["profit"] / r["revenue"],
                          fy=max(sec[tk])))
+    # beyond America: Forms 20-F (Philips in euros, Alcon in dollars) and Olympus's and Mindray's own reports, in dollars
+    # at the Federal Reserve's H.10 annual averages for 2025 (Olympus's year runs from April 2025 to March 2026)
+    fx: dict = collections.defaultdict(dict)
+    for r in read("fred_auto"):
+        if str(r["series"]).startswith("AEX"):
+            fx[r["series"]][int(str(r["month"])[:4])] = r["value"]
+    usd_eur, jpy, cny = fx["AEXUSEU"][2025], fx["AEXJPUS"][2025], fx["AEXCHUS"][2025]
+    for tk, nm, grp, region, k in (("PHG", "Philips", "imaging", "the Netherlands", usd_eur),
+                                   ("ALC", "Alcon", "devices", "Switzerland", 1.0)):
+        y = max(sec[tk])
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"] * k, margin=float(np.median(list(margins(tk).values()))),
+                         fy=y, region=region, currency=sec[tk][y]["currency"]))
+    comp.append(dict(name="Olympus", group="devices", rev=get("olympus.rev") / jpy / 1e3, margin=get("olympus.m5"), fy=2026,
+                     region="Japan", currency="JPY"))
+    comp.append(dict(name="Mindray", group="devices", rev=get("mindray.rev") / cny / 1e3, margin=get("mindray.m5"), fy=2025,
+                     region="China", currency="CNY"))
+    world = dict(fx=dict(usd_eur=usd_eur, jpy=jpy, cny=cny), olympus_gi=get("olympus.gi") / get("olympus.rev"),
+                 mindray_intl=get("mindray.intl"), philips_recall=get("philips.recall"), alcon=get("alcon.sales"),
+                 india=get("india.market"),
+                 philips_losses=sum(1 for v in margins("PHG").values() if v < 0))
     dev = [tk for tk, (_, g) in NAMES.items() if g == "devices" and tk != "ABT"]
     latest = {tk: sec[tk][max(sec[tk])] for tk in dev}
     full = [tk for tk in dev if all(latest[tk].get(k) is not None for k in ("revenue", "cost", "rnd", "profit"))]
     tot = {k: sum(latest[tk][k] for tk in full) for k in ("revenue", "cost", "rnd", "profit")}
-    R["landscape"] = dict(companies=comp)
+    R["landscape"] = dict(companies=comp, world=world)
     R["dollar"] = dict(n=len(full), names=[NAMES[tk][0] for tk in full], revenue=tot["revenue"],
                        make=tot["cost"] / tot["revenue"], research=tot["rnd"] / tot["revenue"],
                        profit=tot["profit"] / tot["revenue"],

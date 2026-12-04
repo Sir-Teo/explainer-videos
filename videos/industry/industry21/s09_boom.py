@@ -45,11 +45,12 @@ class Boom(VoiceoverScene):
                    ).arrange(DOWN, buff=0.06).move_to([3.9, -0.4, 0])
         src = source("Boston Scientific Corporation, Form 10-K 2025: Electrophysiology net sales", size=12)
         beat(self,
-             f"Look at Boston Scientific's electrophysiology sales. <bookmark mark='a'/> {ep[2023] / 1e3:.1f} billion "
-             f"dollars in 2023. <bookmark mark='b'/> {ep[2024] / 1e3:.1f} billion in 2024. <bookmark mark='c'/> "
-             f"{ep[2025] / 1e3:.1f} billion in 2025, four times as much in two years. <bookmark mark='d'/> The company's "
-             f"whole revenue went from {B['bsx_rev'][2023]:.1f} to {B['bsx_rev'][2025]:.1f} billion, and its report "
-             "describes a rapid conversion from the old ways to the new.",
+             "Boston Scientific's electrophysiology sales, its business in the heart's rhythm, show what followed. "
+             f"<bookmark mark='a'/> {ep[2023] / 1e3:.1f} billion dollars in 2023. <bookmark mark='b'/> More than "
+             "twice as much in 2024. <bookmark mark='c'/> "
+             f"{ep[2025] / 1e3:.1f} billion in 2025, four times as much in two years. <bookmark mark='d'/> The "
+             "company's whole revenue grew by two fifths in those two years, and its report describes a rapid "
+             "conversion from the old ways to the new.",
              base=[head("Boston Scientific: electrophysiology sales"), src], steps=[bars_[0], bars_[1], bars_[2], [rev, q]])
 
     def cannibal(self):
@@ -80,7 +81,7 @@ class Boom(VoiceoverScene):
         beat(self,
              "The same patients bring more business. <bookmark mark='a'/> Boston Scientific's Watchman closes off the left "
              "atrial appendage, a pouch of the heart, in patients with atrial fibrillation at risk of stroke, as an "
-             "alternative to blood thinners. <bookmark mark='b'/> Its sales rose from "
-             f"{w[2023] / 1e3:.2f} billion dollars in 2023 to {w[2025] / 1e3:.2f} billion in 2025. A device company grows by "
+             "alternative to blood thinners. <bookmark mark='b'/> Its sales rose by half in two years, to "
+             f"{w[2025] / 1e3:.2f} billion dollars in 2025. A device company grows by "
              "finding procedures, and then the patients for them.",
              base=[head("Boston Scientific: Watchman sales"), src], steps=[t, bars_])

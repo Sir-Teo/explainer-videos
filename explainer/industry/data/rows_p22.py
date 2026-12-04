@@ -181,3 +181,62 @@ add(
       "and represent a growing portion of our overall sales'", "Costco Wholesale Corporation, Form 10-K for fiscal 2026", COST26,
       "FY2026", note="a quotation, carried as a flag"),
 )
+
+# Beyond America (added 2026-12-03): Unilever from its Form 20-F, Kao from its annual securities report, Kweichow Moutai
+# from its annual reports on CNINFO, Hindustan Unilever from its integrated annual report; dollars at the Federal Reserve's
+# H.10 annual averages (fred_auto, and the rupee below).
+C2 = "2026-12-03"
+UL25 = SEC + "217410/000021741026000007/ul-20251231.htm"
+KAO25 = "https://www.kao.com/content/dam/sites/kao/www-kao-com/global/en/investor-relations/pdf/kao-securities-fy2025-01-en.pdf"
+MT25 = "https://static.cninfo.com.cn/finalpage/2026-04-17/1225114733.PDF"
+MT23 = "https://static.cninfo.com.cn/finalpage/2024-04-03/1219506497.PDF"
+HUL26 = "https://www.hul.co.in/files/annual-report-2025-26.pdf"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    r2("ul.rev", 50503, "EUR million", "turnover, 2025, continuing operations (the Ice Cream business, demerged in 2025, is a "
+       "discontinued operation; 2024 and 2023 restated: 52,479 and 51,680)", "Unilever PLC, Form 20-F for 2025 "
+       "(consolidated income statement)", UL25, "2025"),
+    r2("ul.m5", 0.115, "share of revenue", "net profit attributable to shareholders' equity over turnover, median of "
+       "2021-2025: 2023-2025 from continuing operations (6,002/51,680, 5,430/52,479, 5,682/50,503, EUR million), 2021-2022 as "
+       "reported (6,049/52,444, 7,642/60,073; SEC company facts)", "Unilever PLC, Form 20-F for 2025 (consolidated income "
+       "statement) and Filing Room sec_consumer", UL25, "2021-2025"),
+    r2("ul.bmi", 16.1, "percent", "'Brand and marketing investment (BMI) increased by 10bps to 16.1% of turnover' (EUR 8,142 "
+       "million); 'up 300bps' over five years", "Unilever PLC, Form 20-F for 2025 (Group financial review)", UL25, "2025"),
+    r2("ul.india", 6217, "EUR million", "turnover in India, 2025 (United States 10,497; India and the US are 'the two largest "
+       "countries outside the home country'); Hindustan Unilever is the one subsidiary with a material non-controlling "
+       "interest", "Unilever PLC, Form 20-F for 2025 (segment information; non-controlling interests)", UL25, "2025"),
+    r2("kao.rev", 1688633, "JPY million", "net sales, year to December 2025 (2021-2024: 1,418,768, 1,551,059, 1,532,579, "
+       "1,628,448); sales outside Japan 42.9%", "Kao Corporation, Annual Securities Report for the 120th fiscal year (English "
+       "translation; Key Financial Data, p. 2, and p. 56)", KAO25, "2025"),
+    r2("kao.m5", 0.0662, "share of revenue", "net income attributable to owners of the parent over net sales, median of "
+       "2021-2025 (109,636/1,418,768, 86,038/1,551,059, 43,870/1,532,579, 107,767/1,628,448, 120,081/1,688,633, JPY million); "
+       "Attack detergents, Biore skin care, Merries nappies ('Sales of Merries baby diapers decreased due to aggressive "
+       "competition in Asia')", "Kao Corporation, Annual Securities Report for the 120th fiscal year (pp. 2 and 57)", KAO25,
+       "2021-2025"),
+    r2("moutai.rev", 168838.1, "RMB million", "operating revenue, 2025, down 1.21% (2024: 170,899.2; 2023: 147,693.6; 2022: "
+       "124,099.8; 2021: 106,190.2)", "Kweichow Moutai Co., Ltd., Annual Report 2025 (English version; key accounting data, "
+       "p. 6) and Annual Report 2023 (English version)", MT25, "2025", note="2021-2022 from " + MT23),
+    r2("moutai.m5", 0.5046, "share of revenue", "net profit attributable to shareholders over operating revenue, median of "
+       "2021-2025 (52,435.5/106,190.2, 62,717.5/124,099.8, 74,734.1/147,693.6, 86,228.1/170,899.2, 82,320.1/168,838.1, RMB "
+       "million)", "Kweichow Moutai Co., Ltd., Annual Reports 2025 and 2023 (English versions; key accounting data)", MT25,
+       "2021-2025", note="2021-2022 from " + MT23),
+    r2("moutai.gm", 93.53, "percent", "gross profit margin of Moutai liquor, 2025 (operating revenue 146,499.9, operating costs "
+       "9,484.8, RMB million); all liquor 91.23%; overseas revenue 4,850.1 of 168,774.6", "Kweichow Moutai Co., Ltd., Annual "
+       "Report 2025 (English version; main business by product and region, p. 10)", MT25, "2025"),
+    r2("hul.rev", 63763, "INR crore", "turnover, year to March 2026, continuing operations as reported (years to March "
+       "2022-2025: 51,548, 59,549, 60,966, 60,573)", "Hindustan Unilever Limited, Integrated Annual Report 2025-26 (Financial "
+       "Highlights: Long-term Track Record, pp. 18-19)", HUL26, "FY to 2026-03"),
+    r2("hul.m5", 0.1703, "share of revenue", "profit after tax over turnover, median of the years to March 2022-2026 "
+       "(8,887/51,548, 10,144/59,549, 10,282/60,966, 10,680/60,573, 10,652/63,763, INR crore); 'Unilever and its Associates' "
+       "held 61.90% of the shares on 31 March 2026; 'Hindustan Unilever Limited (HUL) is India's largest FMCG company'",
+       "Hindustan Unilever Limited, Integrated Annual Report 2025-26 (pp. 4-5, 18-19 and 242-243)", HUL26,
+       "FY to 2022-03 to 2026-03"),
+    Row("p22.fx.inr25", 87.1468, "INR per USD", "Indian rupees to one US dollar, 2025 annual average (Federal Reserve H.10), "
+        "for the fiscal year ending in March 2026", "FRED series AEXINUS", "https://fred.stlouisfed.org/series/AEXINUS", "2025",
+        C2, "official", parts=P),
+)

@@ -6,11 +6,12 @@ from videos.industry.industry49.common import *  # noqa: F403
 class Landscape(VoiceoverScene):
     def construct(self):
         card(self, 9, "The landscape, December 2026", "Who are the toll collectors, how large, and how profitable?",
-             "Chapter nine. The landscape, as of December 2026: the listed toll collectors, and the ones elsewhere.", lit=("moat", "change"))
+             "Chapter nine. The landscape, as of December 2026: America's listed toll collectors, the exchange groups abroad, and "
+             "the names that publish no figures we can use.", lit=("moat", "change"))
         self.revenue()
         self.margins()
-        self.private()
-        self.world()
+        self.abroad()
+        self.names()
 
     def revenue(self):
         C = sorted([c for c in R["landscape"]["companies"] if c["revenue"]], key=lambda c: -c["revenue"])
@@ -44,42 +45,53 @@ class Landscape(VoiceoverScene):
              "anyone could gather, or run large operations: the bureaus, Morningstar, FactSet and the custodians.",
              base=[rows.axis, hd, note, src], steps=[rows[:6], rows[6:]])
 
-    def private(self):
+    def abroad(self):
+        W = R["landscape"]["world"]
+        hdr = ["", "home", "revenue", "kept before tax"]
+        rows = [hdr] + [[w["name"] + (", for scale" if w["name"] == "CME Group" else ""), w["where"], f"${w['revenue']:.2f}bn",
+                         f"{w['margin']:.0f}%"] for w in W]
+        cl = [[None] * 4] + [[EXCH, None, None, None] for _ in W]
+        t = table(rows, col_x=[-4.9, -1.2, 1.5, 4.2], top=2.0, row_h=0.62, size=18, colors=cl)
+        hd = tx("Exchange groups abroad, in dollars", 22, WHITE, bold=True).to_edge(UP, buff=0.5)
+        note = tx("revenue: LSEG's total income, Deutsche Börse's net revenue, HKEX's revenue and other income, NSE's total income; "
+                  "JPX and NSE: years to March 2026", 12, GREY_B).to_edge(DOWN, buff=0.95)
+        src = source("LSEG, preliminary results 2025; Deutsche Börse, full-year release 2025; HKEX, financial statements 2025; JPX, results "
+                     "to March 2026; NSE, Q4 FY2026 release; CME, Form 10-K; 2025 average exchange rates (Federal Reserve, H.10)", size=11)
+        g = {w["name"]: w for w in W}
+        beat(self,
+             "<bookmark mark='a'/> Abroad, the exchange groups report in their own currencies; we convert at 2025's average rates "
+             "and compare what each kept before tax. <bookmark mark='b'/> CME is here for scale. <bookmark mark='c'/> London's "
+             "LSEG is the largest by revenue, because three fifths of its income now comes from data, indexes and risk services. "
+             "It bought much of that data business, and the charge for writing off what it paid leaves it about a fifth of its "
+             "income before tax; "
+             f"before that charge, more than a third. <bookmark mark='d'/> Deutsche Börse, whose businesses run from trading and "
+             "clearing to holding securities and processing funds, kept nearly half. <bookmark mark='e'/> Hong Kong's exchange, "
+             "whose Stock Connect links run to Shanghai and Shenzhen, kept nearly three quarters. <bookmark mark='f'/> Japan "
+             "Exchange Group, which runs the Tokyo Stock Exchange, nearly three fifths. <bookmark mark='g'/> And India's National "
+             "Stock Exchange, which says it was the world's largest derivatives exchange by contracts traded in 2025, kept about "
+             f"three quarters of {g['NSE']['revenue']:.1f} billion dollars. <bookmark mark='h'/> The pattern of this part holds "
+             "abroad: where one exchange carries a market's crowd of traders, it keeps most of what it collects.",
+             base=[hd, src], steps=list(t) + [note])
+
+    def names(self):
         names = [("Bloomberg", "the terminal on traders' desks, privately owned", DATA),
                  ("Fitch Ratings", "the third agency, privately owned", RATE),
                  ("Experian", "the third credit bureau, listed in London", BUREAU),
-                 ("LSEG, Deutsche Börse, Euronext", "Europe's exchange groups, with their own clearing and data", EXCH),
-                 ("DTCC", "America's central securities depository, owned by its users", CLEAR)]
-        g = VGroup(*[VGroup(tx(n, 18, c, bold=True), tx(d, 14, GREY_A)).arrange(RIGHT, buff=0.3) for n, d, c in names]
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, 0.1, 0])
-        for row in g:
-            if row.width > 12.8:
-                row.scale_to_fit_width(12.8)
-        tag = estimate_tag("this series' map; descriptions are this series' reading; no figures shown", size=12)
-        beat(self,
-             "<bookmark mark='a'/> Some of the biggest toll collectors file no American accounts. Bloomberg, whose terminal sits on "
-             "traders' desks, is private. <bookmark mark='b'/> Fitch, the third rating agency, is privately owned. "
-             "<bookmark mark='c'/> Experian, the third bureau, is listed in London. <bookmark mark='d'/> London's LSEG, Deutsche "
-             "Börse and Euronext run Europe's exchanges, clearing and data. <bookmark mark='e'/> And DTCC, America's central securities "
-             "depository, is owned by the firms that use it.",
-             base=[tag], steps=list(g))
-
-    def world(self):
-        names = [("HKEX", "Hong Kong's exchange, and the link into China's markets", EXCH),
-                 ("Shanghai and Shenzhen stock exchanges", "owned by the state, overseen by China's securities regulator", OUT),
-                 ("NSE and BSE", "India's exchanges, among the busiest in options", EXCH),
-                 ("Japan Exchange Group", "Tokyo's stocks and Osaka's derivatives", EXCH),
+                 ("DTCC", "America's central securities depository, owned by its users", CLEAR),
+                 ("Shanghai and Shenzhen stock exchanges", "mainland China's own exchanges, linked to Hong Kong by Stock Connect", EXCH),
                  ("China's own rating agencies", "a domestic market the big three entered late", RATE)]
         g = VGroup(*[VGroup(tx(n, 18, c, bold=True), tx(d, 14, GREY_A)).arrange(RIGHT, buff=0.3) for n, d, c in names]
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to([0, 0.1, 0])
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.1, 0])
         for row in g:
             if row.width > 12.8:
                 row.scale_to_fit_width(12.8)
-        tag = estimate_tag("this series' map: descriptions are this series' reading; no figures shown", size=12)
+        tag = estimate_tag("names only, no figures; the descriptions are ours", size=12)
         beat(self,
-             "<bookmark mark='a'/> In Asia the tolls are collected closer to the state. Hong Kong's exchange is the main gate into "
-             "China's markets. <bookmark mark='b'/> Shanghai's and Shenzhen's exchanges belong to the state. <bookmark mark='c'/> "
-             "India's NSE and BSE have become very busy markets in options. <bookmark mark='d'/> Japan Exchange Group runs Tokyo's "
-             "stocks and Osaka's derivatives. <bookmark mark='e'/> And China grew its own rating agencies, which the big three "
-             "entered late. By this series' reading, wherever a state builds the standard, the toll goes to the state's champion.",
+             "<bookmark mark='a'/> Some of the biggest toll collectors publish no accounts we can set beside these. Bloomberg, whose "
+             "terminal sits on traders' desks, is private. <bookmark mark='b'/> Fitch, the third rating agency, is privately owned. "
+             "<bookmark mark='c'/> Experian, the third bureau, is listed in London. <bookmark mark='d'/> DTCC, America's central "
+             "securities depository, is owned by the firms that use it. <bookmark mark='e'/> Mainland China's exchanges in "
+             "Shanghai and Shenzhen can be reached from abroad through Hong Kong's Stock Connect. <bookmark mark='f'/> And China "
+             "grew its own "
+             "rating agencies, which the big three entered late.",
              base=[tag], steps=list(g))

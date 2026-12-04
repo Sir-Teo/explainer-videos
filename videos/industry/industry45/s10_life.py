@@ -53,9 +53,9 @@ class Life(VoiceoverScene):
         note = tx("a life insurer is paid as much for investing as for insuring", 18, STOCK, bold=True).move_to([0, -1.6, 0])
         src = source("MetLife, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Last year MetLife took in {Lf['prem']:.0f} billion dollars of premiums <bookmark mark='b'/> "
-             f"and earned {Lf['nii']:.1f} billion on its investments. <bookmark mark='c'/> In this series' reading, a life "
-             "insurer is as much an investment business as an insurer: its profit is the gap between what its investments earn "
+             f"<bookmark mark='a'/> In 2025 MetLife took in {Lf['prem']:.0f} billion dollars of premiums <bookmark mark='b'/> "
+             f"and earned {Lf['nii']:.1f} billion on its investments. <bookmark mark='c'/> A life insurer, then, is as much an "
+             "investment business as an insurer: its profit is the gap between what its investments earn "
              "and what it has promised its customers.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], note])
 
@@ -66,12 +66,12 @@ class Life(VoiceoverScene):
                    tx("so the insurer buys bonds as long as its promises", 18, LIFE, bold=True),
                    tx("and private equity firms now buy life insurers for their float (Part 47)", 18, STOCK, bold=True)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> That gap is exposed to three things. <bookmark mark='b'/> If interest rates fall for years, "
+             "<bookmark mark='a'/> That gap is exposed to two risks. <bookmark mark='b'/> If interest rates fall for years, "
              "new investments earn less than was promised. <bookmark mark='c'/> If customers live longer than expected, "
              "annuities cost more. <bookmark mark='d'/> So life insurers buy long bonds to match long promises, the reverse of "
-             "Silicon Valley Bank's mistake. <bookmark mark='e'/> And, in this series' reading, because that float is so large and "
+             "Silicon Valley Bank's mistake. <bookmark mark='e'/> And, as we read it, because that float is so large and "
              "so patient, private equity firms have been buying life insurers to manage it, the subject of Part 47.",
              base=[tag], steps=[g[0], g[1], g[2], g[3], g[4]])
 
@@ -81,9 +81,9 @@ class Life(VoiceoverScene):
                  ("it earns the gap between investment returns and promises", STOCK),
                  ("its risks are falling rates and longer lives", CLAIM)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a life insurer holds savings for decades. <bookmark mark='b'/> Its balance sheet is mostly "
+             "Life insurance, in four lines. <bookmark mark='a'/> A life insurer holds savings for decades. <bookmark mark='b'/> Its balance sheet is mostly "
              "its customers' money. <bookmark mark='c'/> It earns the gap between what its investments return and what it has "
              "promised. <bookmark mark='d'/> And its risks are falling rates and longer lives.",
              base=[head("Life insurance"), tag], steps=list(g))

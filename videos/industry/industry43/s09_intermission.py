@@ -53,15 +53,15 @@ class Intermission(VoiceoverScene):
         savers = draw.crowd(8, h=0.45, color=DEP, cols=4).move_to([-5.0, 0.2, 0])
         bk = draw.bank_building(2.2).move_to([0, 0.2, 0])
         borrowers = VGroup(draw.house(0.9, color=LOAN), draw.house(0.9, color=LOAN), draw.house(0.9, color=LOAN)).arrange(RIGHT, buff=0.2).move_to([5.0, 0.2, 0])
-        la = VGroup(tx("savers: money they can take back any day", 15, DEP, bold=True).next_to(savers, DOWN, buff=0.3),
+        la = VGroup(tx("depositors: money they can take back any day", 15, DEP, bold=True).next_to(savers, DOWN, buff=0.3),
                     tx("borrowers: money repaid over years", 15, LOAN, bold=True).next_to(borrowers, DOWN, buff=0.3))
         a1 = Arrow(savers.get_right(), bk.get_left(), color=DEP, buff=0.2)
         a2 = Arrow(bk.get_right(), borrowers.get_left(), color=LOAN, buff=0.2)
         note = tx("a bank turns money that can leave today into loans that cannot", 19, STOCK, bold=True).to_edge(DOWN, buff=1.0)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> In this series' reading, that is the whole business in one picture. Savers lend to the bank "
-             "money they can take back any day. <bookmark mark='b'/> The bank lends it on for years, to families and "
-             "businesses. <bookmark mark='c'/> The bank is paid for the difference, and for the risk that the savers all want "
-             "it back at once.",
+             "Step back, and the whole business fits in one picture. <bookmark mark='a'/> On one side, depositors, whose "
+             "money can leave any day. <bookmark mark='b'/> On the other, loans to families and businesses, which come back "
+             "only over years. <bookmark mark='c'/> The bank is paid for standing in between, and for the risk that its "
+             "depositors all want their money at the same moment.",
              base=[tag, bk], steps=[VGroup(savers, la[0], a1), VGroup(borrowers, la[1], a2), note])

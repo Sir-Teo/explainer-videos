@@ -59,8 +59,9 @@ class Landscape(VoiceoverScene):
              f"holds about {icbc['assets'] / 1e3:.1f} trillion dollars of loans, bonds and cash: "
              f"{icbc['assets'] / jpm['assets']:.1f} times as much as JPMorgan. <bookmark mark='b'/> Then come the American and "
              "European giants, JPMorgan, Bank of America, BNP Paribas, HSBC and Citigroup, and Japan's largest, MUFG. "
-             "<bookmark mark='c'/> Below them, Santander, Wells Fargo, Barclays and Japan's other two megabanks. Size follows the size of the economy a bank serves, and how much of that economy's credit runs "
-             "through banks, as the last chapter showed.",
+             "<bookmark mark='c'/> Below them, Santander, Wells Fargo, Barclays and Japan's other two megabanks. Size follows the "
+             "size of the economy a bank serves, and how much of that economy's credit runs through banks, as the last "
+             "chapter showed.",
              base=[hd, rows.axis, key, src], steps=[rows[:4], rows[4:10], rows[10:]])
 
     def scatter(self):
@@ -112,8 +113,8 @@ class Landscape(VoiceoverScene):
         beat(self,
              "What does a return of one per cent mean? <bookmark mark='a'/> Add up each region's banks, and for every hundred "
              "dollars they hold, India's largest banks made about "
-             f"{100 * G['india']['roa']:.2f} dollars last year, America's about {100 * G['america']['roa']:.2f}, China's "
-             f"{100 * G['china']['roa']:.2f}, Japan's {100 * G['japan']['roa']:.2f}. It sounds tiny, and it is: a bank lives on "
+             f"{100 * G['india']['roa']:.2f} dollars last year, and Japan's about {100 * G['japan']['roa']:.2f}. It sounds tiny, "
+             "and it is: a bank lives on "
              "pennies per dollar. <bookmark mark='b'/> But its owners put in only about a tenth of the money, so each dollar of "
              f"their capital earns roughly {lev:.0f} times as much. One dollar on a hundred becomes ten per cent for the owners. "
              "Wide spreads, cheap deposits and rich fees push a region up the chart. Low rates, thin margins and old bad loans "
@@ -122,6 +123,7 @@ class Landscape(VoiceoverScene):
 
     def profits(self):
         C = sorted(R["landscape"]["companies"], key=lambda c: -c["profit"])[:10]
+        G = R["landscape"]["regions"]
         items = [(c["name"], c["profit"], RCOL[c["region"]], bn(c["profit"], 1)) for c in C]
         rows = hbars(items, max_value=60, x0=0.2, top=2.3, row=0.48, length=5.6, size=15, bar_h=0.32)
         hd = tx("Profit for the year in US dollars, latest year", 22, WHITE, bold=True).to_edge(UP, buff=0.5)
@@ -131,9 +133,9 @@ class Landscape(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> In dollars, {j['name']} earned about {j['profit']:.0f} billion last year, a little more than "
              f"ICBC's {icbc['profit']:.0f} billion, on {100 * j['assets'] / icbc['assets']:.0f} per cent of ICBC's assets. "
-             "<bookmark mark='b'/> Behind them come the other three Chinese giants, Bank of America, HSBC and Wells Fargo. A "
-             "bank with the cheapest deposits, the most customers and the lowest cost for each of them tends to pull further "
-             "ahead each year.",
+             "<bookmark mark='b'/> Behind them come the other three Chinese giants, Bank of America, HSBC and Wells Fargo. "
+             f"Together China's big four made about {G['china']['profit']:.0f} billion dollars, America's four largest about "
+             f"{G['america']['profit']:.0f}: less profit for their size, but far more size.",
              base=[rows.axis, hd, src], steps=[rows[:2], rows[2:]])
 
     def tail(self):

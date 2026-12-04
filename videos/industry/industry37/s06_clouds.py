@@ -30,10 +30,10 @@ class Clouds(VoiceoverScene):
         src = source("Amazon.com and Alphabet, Forms 10-K for 2025", size=12)
         beat(self,
              "The three largest clouds belong to Amazon, Microsoft and Google. Two of them report their clouds' results "
-             f"alone. <bookmark mark='a'/> AWS grew from {C['aws'][2023]:.0f} billion dollars in 2023 to "
-             f"{C['aws'][2025]:.0f} billion in 2025. <bookmark mark='b'/> Google Cloud, which includes its office software for "
-             f"businesses, from {C['gc'][2023]:.0f} billion to {C['gc'][2025]:.0f}. Microsoft folds Azure into a larger "
-             f"Microsoft Cloud of {C['ms_cloud']:.0f} billion that includes its office subscriptions; Azure itself grew "
+             f"alone. <bookmark mark='a'/> In two years AWS grew from {C['aws'][2023]:.0f} billion dollars to "
+             f"{C['aws'][2025]:.0f} billion. <bookmark mark='b'/> Google Cloud, which includes its office software for "
+             f"businesses, grew faster, from {C['gc'][2023]:.0f} billion to {C['gc'][2025]:.0f}. Microsoft folds Azure into "
+             "the larger Microsoft Cloud, which includes its office subscriptions, and reports only how fast Azure grew: "
              f"{C['azure']} per cent last fiscal year.",
              base=[hd, src], steps=[VGroup(*bars[:3]), VGroup(*bars[3:])])
 
@@ -49,9 +49,8 @@ class Clouds(VoiceoverScene):
              "And this year it has sped up. <bookmark mark='a'/> In the third quarter of 2026, AWS's revenue was "
              f"{100 * (Q['aws'] / Q['aws_prev'] - 1):.0f} per cent higher than a year before, <bookmark mark='b'/> and its operating "
              f"income {Q['awsop']:.1f} billion dollars in three months. <bookmark mark='c'/> Google Cloud's revenue doubled in a "
-             f"year, to {Q['gc']:.1f} billion in the quarter, <bookmark mark='d'/> and its operating income tripled. In this "
-             f"series' reading, most of the new demand is for one thing: computers to train and run artificial intelligence. AWS made "
-             f"{100 * Q['awsop'] / Q['aws']:.0f} cents on the dollar.",
+             f"year, to {Q['gc']:.1f} billion in the quarter, <bookmark mark='d'/> and its operating income tripled. Much of "
+             "the new demand, as we read it, is for one thing: computers to train and run artificial intelligence.",
              base=[src], steps=list(c))
 
     def backlog(self):
@@ -81,8 +80,8 @@ class Clouds(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         beat(self,
              "To fill those orders they are building. <bookmark mark='a'/> Amazon spent "
-             f"{Cb['Amazon'][2025]:.0f} billion dollars on property and equipment in 2025. <bookmark mark='b'/> Microsoft, "
-             f"{Cb['Microsoft'][2026]:.0f} billion in the year to June 2026, nearly double the year before. <bookmark mark='c'/> "
+             f"{Cb['Amazon'][2025]:.0f} billion dollars on property and equipment in its latest year. <bookmark mark='b'/> "
+             f"Microsoft, {Cb['Microsoft'][2026]:.0f} billion, nearly double the year before. <bookmark mark='c'/> "
              f"Alphabet, {Cb['Alphabet'][2025]:.0f} billion. <bookmark mark='d'/> Meta, which rents nothing out, "
              f"{Cb['Meta'][2025]:.0f} billion for its own apps and AI. <bookmark mark='e'/> And Oracle, the fourth cloud, "
              f"{Cb['Oracle'][2026]:.0f} billion, from under ten billion three years before.",
@@ -99,8 +98,8 @@ class Clouds(VoiceoverScene):
              "Measured against their whole revenue: <bookmark mark='a'/> Oracle spent "
              f"{100 * comp['Oracle']['capex']:.0f} cents of every dollar it took in. <bookmark mark='b'/> Microsoft and Meta about "
              f"{100 * comp['Microsoft']['capex']:.0f}. <bookmark mark='c'/> Alphabet {100 * comp['Alphabet']['capex']:.0f}, and "
-             f"Amazon {100 * comp['Amazon']['capex']:.0f}, though Amazon's revenue includes its whole shop. In this series' "
-             "reading, for companies once valued for needing little capital, these are the ratios of a power company.",
+             f"Amazon {100 * comp['Amazon']['capex']:.0f}, though Amazon's revenue includes its whole shop. These companies were "
+             "once valued for needing little capital; ratios like these are more usual at power companies.",
              base=[rows.axis, hd, src], steps=[rows[0], VGroup(rows[1], rows[2]), VGroup(rows[3], rows[4])])
 
     def cash(self):
@@ -117,9 +116,9 @@ class Clouds(VoiceoverScene):
         beat(self,
              "What is left after the building? <bookmark mark='a'/> Alphabet, Microsoft and Meta still have tens of billions of "
              "dollars of cash flow left over each year, though it has stopped growing. <bookmark mark='b'/> Amazon's is falling "
-             f"back toward zero: its cash capital spending went from {A['c24']:.1f} billion dollars in 2024 to "
-             f"{A['c25']:.1f} billion in 2025, <bookmark mark='c'/> and its own measure of free cash flow fell to "
-             f"{A['fcf25']:.1f} billion. Amazon says it expects to spend more in 2026.",
+             f"back toward zero: its cash capital spending rose from {A['c24']:.0f} to {A['c25']:.0f} billion dollars in a "
+             f"year, <bookmark mark='c'/> and its own measure of free cash flow fell to {A['fcf25']:.0f} billion. Amazon said "
+             "it expected to spend more again in the year that followed.",
              base=[ch.frame, zero, src],
              steps=[VGroup(*[VGroup(L[k], Lb[k]) for k in ("Alphabet", "Microsoft", "Meta")]), VGroup(L["Amazon"], Lb["Amazon"]), note])
 
@@ -130,9 +129,8 @@ class Clouds(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading, the spending is itself the barrier. <bookmark mark='a'/> To compete, a cloud has to build "
-             "ahead of demand in every region its customers want, year after year. <bookmark mark='b'/> The price of entry "
-             "is now tens of billions of dollars a year. <bookmark mark='c'/> And the reward, as the last chapter showed, is a "
-             "pool big enough to keep its computers busy. Few companies can pay that price, which is why the business has so "
-             "few giants.",
+             "The spending is itself a barrier to anyone who would join them. <bookmark mark='a'/> To compete, a cloud has to "
+             "build ahead of demand in every region its customers want, year after year. <bookmark mark='b'/> The price of "
+             "entry is now tens of billions of dollars a year. <bookmark mark='c'/> And the reward, as the last chapter "
+             "showed, is a pool big enough to keep its computers busy. Few companies can pay that price to play.",
              base=[head("The spending is the barrier"), tag], steps=list(g))

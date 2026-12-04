@@ -48,7 +48,7 @@ class Tobacco(VoiceoverScene):
              f"operating profit of {T['margin']:.0f} cents on every dollar of revenue after excise taxes. "
              f"<bookmark mark='b'/> The threat is not a rival brand so much as cheaper ones: discount cigarettes rose to "
              f"{T['discount']:.0f} per cent of the market. <bookmark mark='c'/> And law shapes the business: under the "
-             "settlements of 1997 and 1998 with the states, the makers pay substantial sums every year, and an FDA rule places "
+             "settlements they reached with the states in the late 1990s, the makers pay substantial sums every year, and an FDA rule places "
              "a wide range of restrictions on how cigarettes may be advertised and promoted. A newcomer would find it hard to "
              "be noticed at all.",
              base=[src], steps=[c[0], c[1], q])
@@ -68,7 +68,7 @@ class Tobacco(VoiceoverScene):
              "Philip Morris International, which sells Marlboro outside the United States, is moving to new products. <bookmark mark='a'/> Its "
              f"smoke-free products, heated tobacco, nicotine pouches and vapour, brought in {sf[2023] / 1e3:.1f} billion "
              f"dollars in 2023 <bookmark mark='b'/> and {sf[2025] / 1e3:.1f} billion in 2025, {100 * sf[2025] / tot[2025]:.0f} "
-             f"per cent of all its revenue, on sale in {E['pm_markets']} markets. The same playbook, a known name and a habit, "
+             "per cent of all its revenue, on sale in more than a hundred markets. The same playbook, a known name and a habit, "
              "carried to a new product before the old one fades. Whether those products are better for the people who use "
              "them is a question for health researchers and regulators, not for this film's accounts.",
              base=[lab, src], steps=[VGroup(bars_[0], t), VGroup(bars_[1], bars_[2])])

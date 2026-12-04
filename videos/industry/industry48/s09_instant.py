@@ -36,16 +36,17 @@ class Instant(VoiceoverScene):
 
     def month(self):
         I = R["instant"]
-        items = [("UPI, India, October 2026", I["upi_oct"], A2A, f"{I['upi_oct']:.1f}bn"),
+        items = [("UPI, India, September 2026", I["upi_sep26"], A2A, f"{I['upi_sep26']:.1f}bn"),
                  ("Visa, worldwide, average month of 2025", I["visa_month"], NET, f"{I['visa_month']:.0f}bn"),
                  ("Mastercard, average month of 2025", I["ma_month"], OUT, f"{I['ma_month']:.1f}bn")]
         rows = hbars(items, max_value=30, x0=0.6, top=1.2, row=1.0, length=5.4, size=17, bar_h=0.55)
         hd = tx("Payments in a month", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         note = tx("one country's public system, near the scale of the largest card network", 18, STOCK, bold=True).to_edge(DOWN, buff=1.1)
-        src = source("NPCI's monthly UPI statistics, as reported; Visa, Form 10-K for fiscal 2026 (yearly transactions over twelve)", size=12)
+        src = source("Reserve Bank of India, Payment System Indicators, September 2026; Visa, Form 10-K for fiscal 2026 (yearly "
+                     "transactions over twelve)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In October 2026 Indians made {I['upi_oct']:.2f} billion payments through UPI, the Unified "
-             "Payments Interface, by the operator's monthly count as reported in the press. <bookmark mark='b'/> Visa's cards, "
+             f"<bookmark mark='a'/> In September 2026 Indians made {I['upi_sep26']:.1f} billion payments through UPI, the Unified "
+             "Payments Interface, by the Reserve Bank's monthly count. <bookmark mark='b'/> Visa's cards, "
              f"all over the world, carried about {I['visa_month']:.0f} billion a month in 2025. <bookmark mark='c'/> Mastercard's, "
              f"about {I['ma_month']:.0f} billion. <bookmark mark='d'/> One country's public system is close to the largest card "
              "network on earth, counted in payments. Most UPI payments are small, so in dollars it is far smaller.",
@@ -53,16 +54,15 @@ class Instant(VoiceoverScene):
 
     def years(self):
         I = R["instant"]
-        fy = I["upi_fy"]
-        lab = {2023: "2022-23", 2024: "2023-24", 2025: "2024-25", 2026: "2025-26"}
-        bars = vbars([(lab[y], v, A2A, f"{v:.0f}bn") for y, v in fy.items()], base_y=-2.3, height=3.9, width=1.4, gap=0.9, max_value=260, size=17)
-        hd = tx("UPI payments a year (India's fiscal years, April to March)", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
-        src = source("NPCI, the RBI and India's Ministry of Finance, as reported in the press", size=12)
+        cy = I["upi_cy"]
+        bars = vbars([(str(y), v, A2A, f"{v:.0f}bn") for y, v in cy.items()], base_y=-2.3, height=3.9, width=1.3, gap=0.7, max_value=240, size=17)
+        hd = tx("UPI payments a year", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
+        src = source("Reserve Bank of India, Payment System Report, December 2025 (its half-yearly table, summed by calendar year)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Year by year, from {fy[2023]:.0f} billion payments in the year to March 2023, "
-             "<bookmark mark='b'/> through each year after, <bookmark mark='c'/> the count kept climbing, <bookmark mark='d'/> "
-             f"to {fy[2026]:.0f} billion in the year to March 2026: almost three times as many in three years. The Reserve Bank's "
-             "own report counts the calendar years: UPI grew by more than half every year, on average, from 2021 to 2025.",
+             f"<bookmark mark='a'/> Year by year, by the Reserve Bank's own count: about {cy[2021]:.0f} billion payments in 2021. "
+             "<bookmark mark='b'/> Nearly twice as many in 2022. <bookmark mark='c'/> And the count kept climbing, "
+             f"<bookmark mark='d'/> year after year, <bookmark mark='e'/> to {cy[2025]:.0f} billion in 2025: almost "
+             f"{cy[2025] / cy[2021]:.0f} times as many in four years. On average, UPI grew by more than half every year.",
              base=[hd, src], steps=list(bars))
 
     def pix(self):

@@ -5,7 +5,8 @@ Part 50 of a sixty-four-part series on how each industry works (see [the series 
 including the hospital? It answers with CMS's National Health Expenditure Accounts for 1960-2024 and its 2016 projection;
 MedPAC's March 2026 report to the Congress; a study of hospital prices from insurers' claims; the 2025 Forms 10-K of HCA,
 Tenet, Community Health Systems, DaVita and AMN Healthcare; the BLS's employment, consumer and producer price series; the
-World Bank's health spending and life expectancy; the SEC company facts of twelve listed firms; and the Works' hospital. The
+World Bank's health spending and life expectancy; the SEC company facts of twelve listed firms; the 2025 results of Fresenius
+Helios and Apollo Hospitals; China's and Japan's hospital counts by owner; and the Works' hospital. The
 answer: the patient receives the care, the doctor decides on it and a payer pays for it. Each payer pays its own price, set
 by rule, struck in a bargain or not paid at all; the list price is about ten times the cost of care and almost nobody pays
 it; private insurers make up what the public payers do not. So a hospital stay has as many prices as there are payers.
@@ -15,7 +16,8 @@ of its unpaid bills were schoolteachers'. He offered them 21 days of care for 50
 joined, and the plan grew into Blue Cross. In 2024 Americans spent $5.28tn on health, $15,474 a person and 18% of GDP, and
 paid 2.5% of their $1.63tn of hospital bills themselves, against 8.8% in 1970. From there it covers:
 
-- Run it: balance the budget of a 300-bed hospital that keeps 2.6 cents of each dollar. Medicare, Medicaid and the uninsured
+- Run it: balance the budget of a 300-bed hospital that keeps 2.6 cents of each dollar, choosing among three levers (raise
+  private prices, close a unit, staff more thinly) after a pause. Medicare, Medicaid and the uninsured
   are served at a loss and private insurers at a profit. Wages rising 5% a year against Medicare's 2.6% and Medicaid's 1%
   take the margin to -10.2% in five years; raising private prices 3% a year leaves -2.7%; 6% a year, the best, ends at 4.5%;
   10% a year ends near zero, because insurers steer patients elsewhere; closing a maternity unit that loses $5.1m lifts the
@@ -39,11 +41,16 @@ paid 2.5% of their $1.63tn of hospital bills themselves, against 8.8% in 1970. F
 - doctors and care outside the hospital: spending by kind of care; the fee schedule; surgery centres; dialysis;
 - other systems: spending a person against life expectancy in eighteen countries; shares of GDP; what patients pay
   themselves; Britain, Germany, Japan, Singapore, India and China;
-- the landscape, December 2026: revenue, five-year median margins and pay bills of the listed operators; the non-profits and
-  public hospitals that run most American hospitals; the rest of the world;
+- the landscape, December 2026: revenue, five-year median margins and pay bills of the listed operators, whose five hospital
+  systems together take about one dollar in twelve of America's hospital spending; the non-profit and public hospitals no
+  listed company owns; Fresenius Helios ($15.3bn in 2025, 9.8% EBIT before special items, about 140 hospitals in Germany and
+  Spain) and Apollo Hospitals ($1.44bn in the year to March 2026, 24.4% EBITDA, 8,131 beds) beside HCA, at 2025 average
+  exchange rates; who owns the hospitals of China (public hospitals: 30% of 38,710 at the end of 2024, 69% of beds, 82% of
+  admissions) and Japan (the state and public bodies: 19% of 8,060 in October 2024, 30% of beds; private medical
+  corporations: 70% of hospitals, 56% of beds); NHS trusts, Ramsay, Fortis, Narayana and IHH;
 - *Called it?*: CMS's projection of July 2016, 5.8% a year and 20.1% of GDP by 2025. Spending grew 5.78% a year, almost
   exactly as forecast, but the share was 18.0% in 2024, because GDP in dollars grew faster than expected: right about health,
-  wrong about the economy. This series' call: 60% that American hospital care in 2026 is $1.9tn or more;
+  wrong about the economy. Our call: 60% that American hospital care in 2026 is $1.9tn or more;
 - paid by someone else: the answer, and Part 51, health insurance and the drug channel.
 
 ## Build it
@@ -65,7 +72,7 @@ the World Bank's health indicators (`wb_health.csv`).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | Fifty cents a month | The Baylor plan of 1929; the plan; American health spending today; who pays at the bedside; the title |
-| 1 | Run it: balance the hospital's budget | The hospital; its payers; the squeeze; raising private prices; closing a unit; the lesson |
+| 1 | Run it: balance the hospital's budget | The hospital in the Works; its payers; the squeeze; three levers and a pause; raising private prices; closing a unit; the lesson |
 | 2 | The triangle: patient, provider, payer | The picture; who paid in 2024; fifty years of shares; the lesson |
 | 3 | How a hospital is paid | Four ways; by the day and by the case; by the service and by the head; 1983; the lesson |
 | 4 | The price list nobody pays | The bill; HCA's charges, revenue and costs; uncompensated care; the price study; the lesson |
@@ -74,8 +81,8 @@ the World Bank's health indicators (`wb_health.csv`).
 | 6 | What a hospital costs | HCA's dollar; capacity; per bed and per case; agency staff; staffing thinly; the lesson |
 | 7 | Doctors, and care outside the hospital | Spending by kind; doctors; surgery centres; dialysis; the lesson |
 | 8 | Other systems | Spending against life expectancy; shares of GDP; out of pocket; five models; the lesson |
-| 9 | The landscape, December 2026 | Revenue; margins; pay bills; the non-profits; the world |
-| 10 | Called it? | CMS's 2016 forecast; growth; the share; the verdict; this series' call; the path; what would move it |
+| 9 | The landscape, December 2026 | Revenue; margins; pay bills; the hospitals no listed company owns; groups abroad in dollars; owners in China and Japan; other names |
+| 10 | Called it? | CMS's 2016 forecast; growth; the share; the verdict; our call; the path; what would move it |
 | — | Paid by someone else | The answer; Part 51 |
 
 ## What is computed, and from what
@@ -173,4 +180,11 @@ Every figure is in the Register (`explainer/industry/data/rows_p50.py`) or the F
 - BLS via FRED: employment in hospitals and ambulatory care; the CPI for hospital and related services and the PPI for
   hospitals; the BLS fact sheet on the scope of the CPI's medical indexes.
 - World Bank, World Development Indicators (from the WHO's Global Health Expenditure Database).
-- Blue Cross and Blue Shield of Texas, its account of the Baylor plan (2019).
+- Blue Cross and Blue Shield of Texas, its account of the Baylor plan: sponsor content on the Texas Tribune's site (2019) and
+  its news release '95 years strong' (December 2024).
+- Fresenius, press release on the fourth quarter and full year 2025 (25 February 2026): Fresenius Helios.
+- Apollo Hospitals Enterprise, results for the fourth quarter of FY2026, filed with the National Stock Exchange of India
+  (20 May 2026).
+- National Health Commission of China, *Statistical Bulletin on the Development of Health in China, 2024* (December 2025).
+- Ministry of Health, Labour and Welfare of Japan, *Survey of Medical Institutions 2024*, summary of results.
+- Federal Reserve, H.10: 2025 average exchange rates for the euro and the rupee.

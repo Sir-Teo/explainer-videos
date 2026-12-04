@@ -29,9 +29,9 @@ class Shops(VoiceoverScene):
         src = source("Census Bureau, quarterly e-commerce retail sales as a percent of total sales (seasonally adjusted), via FRED", size=12)
         beat(self,
              "In 1999 Americans bought well under one per cent of their retail goods online. <bookmark mark='a'/> By the end "
-             f"of 2019, {T['ecom_2019']:.1f} per cent. <bookmark mark='b'/> In the spring of 2020, with shops shut, it jumped "
-             f"to {T['ecom_2020']:.0f}. <bookmark mark='c'/> And by the third quarter of 2026, {T['ecom_now']:.1f} per cent. "
-             "Every online order is picked from a shelf in a warehouse, not a shop.",
+             "of 2019, about one dollar in nine. <bookmark mark='b'/> In the spring of 2020, with shops shut, it jumped to "
+             "about one in six. <bookmark mark='c'/> And by the third quarter of 2026 it was higher still, at almost "
+             f"{T['ecom_now']:.0f} per cent. Every online order is picked from a shelf in a warehouse, not a shop.",
              base=[ch.frame, src], steps=[[ch.lines["online share of retail sales"], m1], m2, m3])
 
     def simon(self):
@@ -44,11 +44,11 @@ class Shops(VoiceoverScene):
                    ).arrange(DOWN, buff=0.4).move_to([3.0, 0.4, 0])
         src = source("Simon Property Group, Form 10-K for 2025", size=12)
         beat(self,
-             "Yet the largest mall owner is doing well. <bookmark mark='a'/> Simon owned or held interests in "
-             f"{S['props']:.0f} American malls, outlet centres and other shopping centres at the end of 2025. "
-             f"<bookmark mark='b'/> They were {S['occ']:.1f} per cent let, <bookmark mark='c'/> and the average base rent rose "
-             f"{4.7:.1f} per cent, to {S['rent']:.2f} dollars a square foot. Shoppers still go to the best malls; it is the rest "
-             "that have suffered.",
+             "Yet the largest mall owner is doing well. <bookmark mark='a'/> Simon owned or held interests in more than "
+             "two hundred American malls, outlet centres and other shopping centres at the end of 2025. "
+             f"<bookmark mark='b'/> They were about {S['occ']:.0f} per cent let, <bookmark mark='c'/> and the average minimum "
+             "rent they charged per square foot rose by almost five per cent. Shoppers still "
+             "go to the best malls; it is the rest that have suffered.",
              base=[mall, src], steps=[c[0], c[1], c[2]])
 
     def macerich(self):
@@ -61,9 +61,9 @@ class Shops(VoiceoverScene):
             mall.stores[k][1].set_fill("#4A5263")
         src = source("Macerich Company, Forms 10-K via SEC company facts", size=12)
         beat(self,
-             "Further down, <bookmark mark='a'/> Macerich, which owns malls across America, earned "
-             f"{M[2016][1]:.2f} billion dollars in 2016, then lost money in 2020 and in each year from 2022 to 2025, about "
-             f"{abs(M[2025][1]):.1f} billion in 2025 on {M[2025][0]:.1f} billion of revenue. Same internet, same shoppers; "
+             "Further down, <bookmark mark='a'/> Macerich, which owns malls across America, earned about half a billion "
+             "dollars in 2016, then lost money in 2020 and in each year from 2022 to 2025: in 2025 it lost about "
+             f"{100 * abs(M[2025][1]) / M[2025][0]:.0f} cents of every dollar of revenue. Same internet, same shoppers; "
              "different malls.",
              base=[lab, mall, src], steps=[cols])
 
@@ -78,10 +78,10 @@ class Shops(VoiceoverScene):
         beat(self,
              "Now the sheds. <bookmark mark='a'/> Prologis, in its own words 'the global leader in logistics real estate', owns and manages "
              f"{P['sqft']:.1f} billion square feet for about 6,500 customers. <bookmark mark='b'/> Its largest is Amazon, "
-             f"{P['amazon']:.1f} per cent of its rent. <bookmark mark='c'/> Its leases run for years, so rents in force lag "
-             f"the market: in 2025, leases that came up for renewal were re-let at about {P['change']:.0f} per cent more. "
-             f"<bookmark mark='d'/> And even after that, it reckons the market rent is still {P['mtm']:.0f} per cent above "
-             "what its tenants pay, a rise already earned and waiting in the leases.",
+             "which pays about one dollar in sixteen of its rent. <bookmark mark='c'/> Its leases run for years, so the rents "
+             "being paid lag the market: in 2025, space that came up for renewal was re-let for about half as much again. "
+             "<bookmark mark='d'/> And even after that, it reckons the market rent is still almost a fifth above what its "
+             "tenants pay, a rise already earned and waiting in the leases.",
              base=[w, src], steps=list(c))
 
     def develop(self):
@@ -94,9 +94,9 @@ class Shops(VoiceoverScene):
         src = source("Prologis, Inc., Form 10-K for 2025: development stabilizations; this series' arithmetic", size=12)
         beat(self,
              "And Prologis builds. <bookmark mark='a'/> The buildings it finished and filled in 2025 earn "
-             f"{P['yld']:.1f} per cent a year on what they cost, and it reckons they are worth {P['margin']:.1f} per cent more "
-             f"than they cost. <bookmark mark='b'/> Those two numbers imply that buyers would pay a price yielding "
-             f"{100 * P['cap']:.1f} per cent. Development is the gap between the yield on cost and the cap rate: build at "
-             "6.7, sell at 5.3, and a hundred dollars of steel and concrete becomes a hundred and twenty-five dollars of "
-             "building.",
+             f"{P['yld']:.1f} per cent a year on what they cost, and it reckons they are worth about a quarter more than they "
+             "cost. <bookmark mark='b'/> Together those imply that buyers would pay a price yielding about "
+             f"{100 * P['cap']:.1f} per cent. That gap, between the yield on what it costs to build and the yield buyers "
+             "accept, is the whole business of development: build at the first, sell at the second, and a hundred dollars "
+             "of steel and concrete becomes about a hundred and twenty-five dollars of building.",
              base=[src], steps=[eq, [g, cost, val]])

@@ -24,9 +24,9 @@ class Tanker(VoiceoverScene):
         tk = VGroup(*[draw.tanker(1.1) for _ in range(6)]).arrange(RIGHT, buff=0.15).move_to([0, 2.4, 0])
         src = source("IMF PortWatch, daily chokepoint transit calls (tankers), monthly averages", size=12)
         beat(self,
-             "Start with what the Gulf lost. <bookmark mark='a'/> In 2025 about "
-             f"{K['hormuz_tank25']:.0f} tankers a day passed through the Strait of Hormuz. <bookmark mark='b'/> In November 2026, "
-             f"fewer than one. The oil had to come from further away, and the tankers that remained had further to go.",
+             "Start with what the Gulf lost. <bookmark mark='a'/> In 2025 almost fifty tankers a day passed through the "
+             "Strait of Hormuz. <bookmark mark='b'/> In November 2026, fewer than one. The oil had to come from further away, "
+             "and the tankers that remained had further to go.",
              base=[tk, src], steps=[rows[0], rows[1]])
 
     def day(self):
@@ -39,10 +39,11 @@ class Tanker(VoiceoverScene):
         tk = draw.tanker(3.4).move_to([0, -2.2, 0])
         src = source("Frontline plc, third-quarter 2026 report (Form 6-K of 20 November 2026)", size=12)
         beat(self,
-             "Frontline owns some of the largest oil tankers, very large crude carriers, or VLCCs. <bookmark mark='a'/> It reckons one needs about "
-             f"{T['be']:,.0f} dollars a day to cover its running costs and debt. <bookmark mark='b'/> In the second quarter of "
-             f"2026 its tankers earned {T['q2']:,.0f} dollars a day in the spot market, <bookmark mark='c'/> and in the third, "
-             f"{T['q3']:,.0f}: six times what they needed.",
+             "Frontline owns some of the largest oil tankers, very large crude carriers, or VLCCs. <bookmark mark='a'/> It "
+             "reckons one needs about twenty-four thousand dollars a day to cover its running costs and debt. "
+             "<bookmark mark='b'/> In the second quarter of 2026 its tankers earned about a hundred and fifty thousand "
+             "dollars a day in the spot market, where a ship is hired for one voyage at that day's price, "
+             "<bookmark mark='c'/> and about the same in the third: six times what they needed.",
              base=[lab, tk, src], steps=[rows[0], rows[1], rows[2]])
 
     def q4(self):
@@ -71,8 +72,8 @@ class Tanker(VoiceoverScene):
         src = source("Frontline plc, Form 20-F for 2025 and third-quarter 2026 report", size=12)
         beat(self,
              "An owner can take the spot market's gamble, or sell it. <bookmark mark='a'/> In January 2026 Frontline let "
-             f"seven of its VLCCs on one-year time charters at an average of {T['tc']:,.0f} dollars a day: three times its "
-             "breakeven, locked in. <bookmark mark='b'/> Months later the spot market paid twice that, <bookmark mark='c'/> and "
+             "seven of its VLCCs on one-year time charters, a fixed daily hire for a year whatever the market does, at about "
+             "seventy-seven thousand dollars a day: three times its breakeven, locked in. <bookmark mark='b'/> Months later the spot market paid twice that, <bookmark mark='c'/> and "
              "then seven times. The charterer, not the owner, won that bet. A time charter turns a shipowner into a landlord, "
              "with a landlord's steadier and smaller returns.",
              base=[lab, src], steps=[rows[0], rows[1], rows[2]])
@@ -88,10 +89,10 @@ class Tanker(VoiceoverScene):
         fr, sb = F["Frontline"], F["Star Bulk"]
         src = source("Frontline plc and Star Bulk Carriers, Forms 20-F via SEC company facts", size=12)
         beat(self,
-             "Over a decade, <bookmark mark='a'/> Frontline lost money in 2017, 2018 and 2021, and earned "
-             f"{fr[2023][1]:.2f} billion dollars in 2023. <bookmark mark='b'/> Star Bulk, which carries iron ore, coal and grain, "
-             f"earned {sb[2021][1]:.2f} billion in 2021 after years near zero. Each kind of cargo has its own cycle, and they "
-             "rarely peak together.",
+             "Over a decade, <bookmark mark='a'/> Frontline lost money in 2017, 2018 and 2021, and earned about two thirds "
+             "of a billion dollars in 2023. <bookmark mark='b'/> Star Bulk, which carries iron ore, coal and grain, earned "
+             "about as much in 2021, after years near zero. Each kind of cargo has its own cycle, set by its own trade, and "
+             "they rarely peak together.",
              base=[ch.frame, zero, src], steps=[[ch.lines["Frontline (tankers)"], ch.labels["Frontline (tankers)"]],
                                                 [ch.lines["Star Bulk (dry bulk)"], ch.labels["Star Bulk (dry bulk)"]]])
 
@@ -103,8 +104,9 @@ class Tanker(VoiceoverScene):
         src = source("Frontline plc, third-quarter 2026 report", size=12)
         tag = estimate_tag("this series' reading: Run it's cycle", size=12)
         beat(self,
-             "And the cycle is already turning. <bookmark mark='a'/> Tankers on order in Frontline's classes came to "
-             f"{T['order']:.0f} per cent of the existing fleet by November 2026: the boom's ships, to arrive in two or three "
-             f"years. <bookmark mark='b'/> Frontline, meanwhile, sold two of its nine-year-old tankers for {T['sale']:.0f} million "
-             "dollars and paid the money out to its shareholders. Selling into a boom is the contrarian's half of Run it.",
+             "And the cycle is already turning. <bookmark mark='a'/> Tankers on order in Frontline's classes came to more "
+             "than a quarter of the existing fleet by November 2026: the boom's ships, to arrive in two or three years. "
+             "<bookmark mark='b'/> Frontline, meanwhile, sold two of its nine-year-old tankers for two hundred and seventy "
+             "million dollars and paid the money out to its shareholders. Selling into a boom is the contrarian's half of "
+             "Run it.",
              base=[tk, src, tag], steps=[c[0], c[1]])

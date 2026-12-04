@@ -23,10 +23,10 @@ class Debt(VoiceoverScene):
         w = draw.warehouse(2.4).move_to([0, 2.6, 0]).scale(0.7)
         src = source("Prologis, Inc., Form 10-K for 2025: rental revenues and expenses, real estate segment", size=12)
         beat(self,
-             "Start with a dollar of rent at the largest warehouse landlord, Prologis, in 2025. <bookmark mark='a'/> About "
+             "Follow a dollar of rent at the largest warehouse landlord, Prologis, in 2025. <bookmark mark='a'/> About "
              f"{100 * D['rentexp'] / D['rental']:.0f} cents went on running the buildings: taxes, insurance, repairs, "
              f"management. <bookmark mark='b'/> The other {100 * D['noi'] / D['rental']:.0f} cents were net operating "
-             f"income: {D['noi']:.1f} billion dollars on {D['rental']:.1f} billion of rent.",
+             "income, the money left over to pay the lenders and then the owners.",
              base=[w, src], steps=[[bar[0], labs[0]], [bar[1], labs[1]]])
 
     def cover(self):
@@ -40,12 +40,12 @@ class Debt(VoiceoverScene):
         onel = tx("1x: income just pays the interest", 14, GREY_B).next_to(one, UP, buff=0.1)
         src = source("Prologis, Inc., Form 10-K for 2025 (interest expense via SEC company facts); the Works", size=12)
         beat(self,
-             "From that income come the lenders. <bookmark mark='a'/> Prologis paid "
-             f"{D['interest']:.1f} billion dollars of interest in 2025: its income covered its interest about "
-             f"{D['noi'] / D['interest']:.0f} times. <bookmark mark='b'/> The Works' office covers its old interest only "
-             f"{off['extend']['interest_cover']:.2f} times: every month it does not earn its loan's interest. Lenders measure "
-             "a borrower by this ratio, and by how much the building is worth against the loan, and when either fails they "
-             "stop lending.",
+             "From that income come the lenders. <bookmark mark='a'/> Prologis paid about a billion dollars of interest in "
+             f"2025, and its income covered that interest about {D['noi'] / D['interest']:.0f} times over. "
+             "<bookmark mark='b'/> The office from Run it covers its old interest only "
+             f"{off['extend']['interest_cover']:.1f} times: every month it falls short of its loan's interest. Lenders "
+             "judge a borrower by this ratio, called interest cover, and by how much the building is worth against the "
+             "loan, and when either fails they stop lending.",
              base=[rows.axis, one, onel, src], steps=[rows[0], rows[1]])
 
     def banks(self):
@@ -61,8 +61,9 @@ class Debt(VoiceoverScene):
         beat(self,
              "Who lends? Insurers, bond investors who buy pools of mortgages, private lenders, and above all the banks. "
              f"<bookmark mark='a'/> In 2005 American banks held about {L[2005]:.1f} trillion dollars of commercial property "
-             f"loans. <bookmark mark='b'/> In 2025, {L[2025]:.1f} trillion, and in October 2026 "
-             f"{D['loans_now'] / 1e3:.2f} trillion dollars.",
+             "loans. <bookmark mark='b'/> Twenty years later they held more than two and a half times as much, over three "
+             "trillion dollars, lent against offices, shops, warehouses and flats. A bank that lends against a building "
+             "is, in effect, a part owner who is paid first and loses last.",
              base=[ch.frame, src], steps=[[ch.lines["commercial property loans at American banks"], m1], m2])
 
     def delinq(self):
@@ -84,9 +85,10 @@ class Debt(VoiceoverScene):
         beat(self,
              "How often are these loans not paid? <bookmark mark='a'/> In 1991, after a building boom and a banking crisis, "
              f"{D['dq_1991']:.0f} per cent of banks' commercial property loans were past due. <bookmark mark='b'/> In 2010, "
-             f"{D['dq_2010']:.1f} per cent. <bookmark mark='c'/> In 2019, under one per cent. <bookmark mark='d'/> By 2026, "
+             f"{D['dq_2010']:.0f} per cent. <bookmark mark='c'/> In 2019, under one per cent. <bookmark mark='d'/> By 2026, "
              f"{D['dq_now']:.1f} per cent: more than twice the level before the pandemic, but far from the earlier crises. "
-             "In this series' reading, the office losses have so far been spread thin across a much larger book, or postponed.",
+             "Part of the reason is the choice from Run it: many lenders have extended loans rather than take the keys and "
+             "count the loss.",
              base=[ch.frame, src], steps=[[ch.lines["delinquent"], m1], m2, m3, m4])
 
     def wall(self):

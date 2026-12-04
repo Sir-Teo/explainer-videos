@@ -20,10 +20,9 @@ class Hook(VoiceoverScene):
         src = source("Green Bay Packers, report of the year to 31 March 2026 (packers.com, 24 July 2026)", size=12)
         beat(self,
              "<bookmark mark='a'/> Green Bay, Wisconsin, is a small city with a team in the National Football League. In the "
-             "year to March 2026 the Packers "
-             f"received {H['national']:.1f} million dollars as their share of the league's national money, mostly from "
-             "television. <bookmark mark='b'/> They reported a net income of "
-             f"{H['net']:.1f} million <bookmark mark='c'/> and a reserve fund of {H['reserve']:.0f} million. The club calls "
+             f"year to March 2026 the Packers received {H['national']:.1f} million dollars as their share of the league's "
+             f"national money, mostly from television. <bookmark mark='b'/> They reported a net income of {H['net']:.1f} "
+             "million <bookmark mark='c'/> and a reserve fund larger than a whole year of that national money. The club calls "
              "itself the league's only publicly owned franchise, and it reports its results to its shareholders every summer.",
              base=[ball, src], steps=list(c))
 
@@ -51,9 +50,9 @@ class Hook(VoiceoverScene):
         m1 = marker(ch.ax, 2022, H["t22"], f"2022: {bn(H['t22'])}", GATE, side=LEFT)
         src = source("Census Bureau, Service Annual Survey via FRED (REVEF711211TAXABL: sports teams and clubs, taxable employer firms)", size=12)
         beat(self,
-             "<bookmark mark='a'/> It has been a good arrangement for owners. America's professional teams and clubs took in "
-             f"about {H['t98']:.1f} billion dollars in 1998. <bookmark mark='b'/> <bookmark mark='c'/> By 2022, "
-             f"{H['t22']:.1f} billion: almost five times as much, while prices in general did not double.",
+             "<bookmark mark='a'/> It has been a good arrangement for owners. Follow what America's professional teams and "
+             "clubs took in, year by year. <bookmark mark='b'/> In 1998, under ten billion dollars. <bookmark mark='c'/> By "
+             f"2022, {H['t22']:.1f} billion: almost five times as much, while prices in general did not double.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["sports teams and clubs"], ch.labels["sports teams and clubs"]), m0, m1])
 
     def questions(self):

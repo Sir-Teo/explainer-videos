@@ -20,9 +20,9 @@ class Direct(VoiceoverScene):
                         ("$60", "paid to ads to win the customer", ADS), (f"{100 * D['retention']:.0f}%", "still buying a year later", SHOP)],
                         y=0.6, size=36, span=12.6)
         ph = draw.phone(1.3, screen=ADS).move_to([0, -1.9, 0])
-        tag = estimate_tag("the Works: a direct brand (this series' assumptions)", size=12)
+        tag = estimate_tag("the Works: a direct brand (assumptions)", size=12)
         beat(self,
-             "Here is the arithmetic of a direct brand in the Works. <bookmark mark='a'/> A new customer's first order is "
+             "Start with the arithmetic of a direct brand in the Works, one that sells only from its own website. <bookmark mark='a'/> A new customer's first order is "
              f"{D['first']:.0f} dollars. <bookmark mark='b'/> After the goods, the postage and the returns, the brand keeps "
              f"{100 * D['margin']:.0f} per cent of it, {D['first'] * D['margin']:.0f} dollars. <bookmark mark='c'/> But "
              "it paid sixty dollars in ads to win that customer, so the first order loses money. <bookmark mark='d'/> The "
@@ -65,7 +65,8 @@ class Direct(VoiceoverScene):
              "The real companies show the same pressure. <bookmark mark='a'/> The marketplaces spend heavily to bring "
              f"buyers in: Etsy {S['Etsy']:.0f} per cent of its revenue, part of it paying other sites to show its sellers' "
              f"goods, and eBay {S['eBay']:.0f}. <bookmark mark='b'/> Allbirds, the shoe brand, {S['Allbirds']:.0f} per "
-             f"cent. <bookmark mark='c'/> FIGS, Revolve and Warby Parker between twelve and fifteen. <bookmark mark='d'/> "
+             f"cent. <bookmark mark='c'/> FIGS, Revolve, Warby Parker and Wayfair between eleven and fifteen. "
+             "<bookmark mark='d'/> "
              f"And at the bottom, Chewy, at {S['Chewy']:.1f} per cent: most of its sales come from customers on Autoship.",
              base=[rows.axis, hd, note, src], steps=[VGroup(*[r for r, k in zip(rows, order) if k in ("Etsy", "eBay")]),
                                                      VGroup(*[r for r, k in zip(rows, order) if k == "Allbirds"]),
@@ -86,9 +87,9 @@ class Direct(VoiceoverScene):
              f"<bookmark mark='a'/> Allbirds' revenue peaked at {a[pk] * 1e3:.0f} million dollars in {pk} and fell to "
              f"{a[max(a)] * 1e3:.0f} million in {max(a)}; it has lost money every year since it listed. "
              f"<bookmark mark='b'/> Warby Parker, selling glasses, kept growing, to "
-             f"{B['WRBY'][max(B['WRBY'])] * 1e3:.0f} million. <bookmark mark='c'/> FIGS, selling medical scrubs, has made a "
-             "profit in most years. In this series' reading, the brands that lasted found customers who return without "
-             "being bought twice.",
+             f"{B['WRBY'][max(B['WRBY'])] * 1e3:.0f} million, and in 2025 made its first small profit. <bookmark mark='c'/> "
+             "FIGS, selling medical scrubs, has made a profit in most years. The brands that lasted, as we read it, found "
+             "customers who return without being bought twice.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["Allbirds"], ch.labels["Allbirds"]),
                                          VGroup(ch.lines["Warby Parker"], ch.labels["Warby Parker"]),
                                          VGroup(ch.lines["FIGS"], ch.labels["FIGS"])])
@@ -99,9 +100,9 @@ class Direct(VoiceoverScene):
                    tx("it pays off only if customers come back without being bought again", 18, GOOD),
                    tx("so subscriptions, habits and physical shops are worth more than they look", 18, SHOP)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "In this series' reading: <bookmark mark='a'/> a brand that sells only online rents its shop window from "
+             "Three lessons, as we read them. <bookmark mark='a'/> A brand that sells only online rents its shop window from "
              "an advertising platform, by the click. <bookmark mark='b'/> It works only if customers come back on their "
              "own. <bookmark mark='c'/> So the dull things, a subscription, a habit, a shop on a real street, are worth more "
              "than they look. The marketplaces win both ways: they sell the ads and they own the habit.",

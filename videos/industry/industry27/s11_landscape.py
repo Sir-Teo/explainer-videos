@@ -12,8 +12,11 @@ class Landscape(VoiceoverScene):
     def construct(self):
         card(self, 9, "The landscape, November 2026", "Who carries, rents and books the most, and who keeps the most?",
              "Chapter nine. The landscape, as of November 2026. The container lines, the shipowners, the tankers, the bulk "
-             "carriers and the forwarders, by size and by what they keep.", lit=("moat", "change"))
+             "carriers and the forwarders, by size and by what they keep; then the largest lines and port operators beyond "
+             "America, from their own annual reports.", lit=("moat", "change"))
         self.scatter()
+        self.world()
+        self.swing()
         self.map()
 
     def scatter(self):
@@ -48,15 +51,76 @@ class Landscape(VoiceoverScene):
         steps = [groups["liner"], groups["lessor"], VGroup(groups["tanker"], groups["bulk"], groups["gas"]),
                  VGroup(groups["forwarder"], groups["barge"])]
         beat(self,
-             "Here is the industry in one picture, over the five years to 2025. <bookmark mark='a'/> The container lines: "
-             f"Maersk, the largest here, kept about {100 * g['Maersk']['margin']:.0f} cents of operating profit on each dollar; "
-             f"ZIM {100 * g['ZIM']['margin']:.0f} cents of net income, a median of booms and a bust; Matson, behind the Jones "
-             f"Act, {100 * g['Matson']['margin']:.0f}. <bookmark mark='b'/> The container ship lessors near the top: Danaos "
-             f"{100 * g['Danaos']['margin']:.0f}, Global Ship Lease {100 * g['Global Ship Lease']['margin']:.0f}. "
-             "<bookmark mark='c'/> The tanker, bulk and gas carriers, between about five and forty-five, depending on when "
-             "their booms fell. <bookmark mark='d'/> And the forwarders, large in revenue and thin in margin: C.H. Robinson "
-             f"{100 * g['C.H. Robinson']['margin']:.0f}, Expeditors {100 * g['Expeditors']['margin']:.0f}.",
+             "Here is the industry in one picture: each company placed by its revenue in 2025, along the bottom, and by the "
+             "share of each dollar it kept in its middle year of the last five, up the side. <bookmark mark='a'/> The "
+             "container lines: Maersk, much the largest here, kept about twelve cents of operating profit on each dollar; ZIM "
+             "about a quarter, the middle of booms and a bust; Matson, behind the Jones Act, about a seventh. "
+             "<bookmark mark='b'/> The container ship lessors sit near the top: Danaos kept more than half, Global Ship Lease "
+             "more than two fifths. <bookmark mark='c'/> The tanker, bulk and gas carriers lie anywhere from a twentieth to "
+             "more than two fifths, depending on when their booms fell. <bookmark mark='d'/> And the forwarders, large in "
+             "revenue and thin in margin: C.H. Robinson under four cents, Expeditors about eight. Most of these companies "
+             "file with America's securities regulator, many of them as foreign companies. The largest lines of Asia do "
+             "not, so they come next, from their own reports.",
              base=[pa, zero, xl, hd, key, src, un], steps=steps)
+
+    def world(self):
+        W = R["landscape"]["world"]
+
+        def c(v):
+            return f"{100 * v:.1f}¢" if v < 0.01 else f"{100 * v:.0f}¢"
+        rows = [["Company", "Home", "Mostly", "Revenue", "Kept, boom", "Kept, latest"]]
+        for w in W:
+            rows.append([w["name"], w["home"], w["what"], f"${w['rev']:.1f}bn", c(w["boom"]), c(w["last"])])
+        t = table(rows, [-6.6, -4.0, -2.2, 2.75, 4.25, 5.75], top=2.0, row_h=0.72, size=17)
+        if t.width > 13.2:
+            t.scale_to_fit_width(13.2)
+        hd = tx("Beyond America: the largest lines, a shipowner and a port operator", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
+        foot = tx("Kept: profit for the shareholders per dollar of revenue (Hapag-Lloyd: group profit).  Boom: 2022, or the year "
+                  "to March 2023 (ONE, NYK, Adani Ports).  Latest: 2025, or the year to March 2026.  Revenue in dollars at 2025 "
+                  "average rates.", 12, GREY_B).move_to([0, -2.45, 0])
+        if foot.width > 13:
+            foot.scale_to_fit_width(13)
+        src = source("Annual results of COSCO SHIPPING Holdings (HKEX), Hapag-Lloyd, NYK (with ONE's figures), Adani Ports and "
+                     "SEZ; ONE Holdings' company profile; Federal Reserve H.10 via FRED", size=12)
+        by = {w["name"]: i + 1 for i, w in enumerate(W)}
+        steps = [[t[0], t[by["COSCO Shipping"]]], t[by["Hapag-Lloyd"]], t[by["ONE"]], t[by["NYK"]], t[by["Adani Ports"]]]
+        beat(self,
+             "Beyond America, from each company's own annual report. <bookmark mark='a'/> COSCO Shipping of China, which "
+             "also owns the Hong Kong line OOCL, took in about thirty billion dollars in 2025, and kept twenty-eight cents of "
+             "each dollar in the boom of 2022 but fourteen in 2025. <bookmark mark='b'/> Hapag-Lloyd of Germany, the line "
+             "buying ZIM, kept almost half of each dollar in 2022, and a twentieth in 2025. <bookmark mark='c'/> Japan's "
+             "shipowners NYK, Mitsui O.S.K. Lines and K Line put their container businesses into one company in 2017: "
+             "Ocean Network Express, or ONE. It kept half of each dollar in its year to March 2023, and less than one cent "
+             "in its year to March 2026. <bookmark mark='d'/> NYK, which owns more than a third of ONE, also runs car "
+             "carriers, bulk ships and warehouses. Its boom-year margin looks enormous because four fifths of its profit that "
+             "year was its share of other companies' profits, above all ONE's, which counts in its profit but not in its "
+             "revenue. <bookmark mark='e'/> And India's Adani Ports, which earns most of its money from ports, kept a quarter "
+             "of each dollar in the boom and a third in the last year: the bust passed it by.",
+             base=[hd, foot, src], steps=steps)
+
+    def swing(self):
+        W = {w["name"]: w for w in R["landscape"]["world"]}
+        Z = R["liner"]["zim_margin"]
+        M = R["cycle"]["maersk"]
+        G = R["liner"]["lessors"]["Global Ship Lease"]
+        lines = [("ZIM (Israel)", 100 * Z[2022], 100 * Z[2025]),
+                 ("Maersk (Denmark), operating", 100 * M[2022][1] / M[2022][0], 100 * M[2025][1] / M[2025][0]),
+                 ("Hapag-Lloyd (Germany)", 100 * W["Hapag-Lloyd"]["boom"], 100 * W["Hapag-Lloyd"]["last"]),
+                 ("COSCO Shipping (China)", 100 * W["COSCO Shipping"]["boom"], 100 * W["COSCO Shipping"]["last"]),
+                 ("ONE (Japan)", 100 * W["ONE"]["boom"], 100 * W["ONE"]["last"])]
+        steady = [("Global Ship Lease, a lessor", 100 * G[2022], 100 * G[2025]),
+                  ("Adani Ports (India), ports", 100 * W["Adani Ports"]["boom"], 100 * W["Adani Ports"]["last"])]
+        db = dumbbell(lines + steady, x=(0, 60), center=(1.6, -0.45), width=8.0, height=4.6, xticks=[0, 20, 40, 60],
+                      xfmt=lambda v: f"{v:.0f}¢", size=15)
+        lab = tx("what each kept of a dollar of revenue: the boom year (grey) and the latest", 17, GREY_A).to_edge(UP, buff=0.6)
+        src = source("Annual reports and Forms 20-F; Maersk's figure is operating profit (EBIT)", size=12)
+        beat(self,
+             "Now set the boom year against the latest, and the industry sorts itself. <bookmark mark='a'/> Every container "
+             "line fell, whatever its flag: from between a quarter and a half of each dollar to a seventh or less, and ONE to "
+             "almost nothing. <bookmark mark='b'/> The company that owns ships and rents them to the lines for years at a fixed "
+             "price, and the company that owns the quay, kept as much as before, or more. The voyage carries the cycle; the "
+             "landlords of the sea are paid either way.",
+             base=[lab, src, db.frame], steps=[VGroup(*db.rows[:len(lines)]), VGroup(*db.rows[len(lines):])])
 
     def map(self):
         cols = [("Container lines", GROUP_COL["liner"], ["MSC", "Maersk", "CMA CGM", "COSCO", "Hapag-Lloyd", "ONE", "Evergreen", "ZIM"]),
@@ -72,15 +136,16 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.2, 0], aligned_edge=UL)
             gr.add(box)
-        note = tx("Names only where this film has not measured them: MSC, CMA CGM, COSCO, Hapag-Lloyd, ONE, Evergreen, Seaspan, "
-                  "the Chinese leasing houses and Greek family owners, the shipyards, the port operators, DSV and Kuehne+Nagel",
+        note = tx("Names only where this film has not measured them: MSC, CMA CGM, Evergreen, Seaspan, the Chinese leasing "
+                  "houses and Greek family owners, the shipyards, the port operators but Adani, DSV and Kuehne+Nagel",
                   13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The container lines, most of them private or listed outside America. "
-             "<bookmark mark='b'/> The lessors who own the ships the lines rent. <bookmark mark='c'/> The tanker and bulk "
-             "owners. <bookmark mark='d'/> The shipyards, in China, South Korea and Japan. <bookmark mark='e'/> The terminal "
-             "operators. <bookmark mark='f'/> And the forwarders. Many of these report outside America's securities regulator, "
-             "so this film shows them by name only.",
+             "Last, the names that matter beyond the charts, sorted by what they do. <bookmark mark='a'/> The container "
+             "lines, most of them private or listed outside America. <bookmark mark='b'/> The lessors who own the ships the "
+             "lines rent. <bookmark mark='c'/> The tanker and bulk owners. <bookmark mark='d'/> The shipyards, in China, "
+             "South Korea and Japan. <bookmark mark='e'/> The terminal operators, who hold the "
+             "concessions of chapter eight. <bookmark mark='f'/> And the forwarders. Where this film has no figures from a company's own "
+             "reports, it shows the name only.",
              base=[head("The map of the business"), note], steps=list(gr))

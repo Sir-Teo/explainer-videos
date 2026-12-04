@@ -114,7 +114,9 @@ def results() -> dict:
     visa_month = nets["Visa"]["transactions"] / 12
     R["instant"] = dict(upi_oct=get("up48.oct26"), pix_dec21=get("bc48.dec21"), pix_dec25=get("bc48.dec25"), pix_value=get("bc48.value25"),
                         visa_month=visa_month, ma_month=nets["Mastercard"]["transactions"] / 12,
-                        upi_fy={2023: get("up48.fy23"), 2024: get("up48.fy24"), 2025: get("up48.fy25"), 2026: get("up48.fy26")})
+                        upi_fy={2023: get("up48.fy23"), 2024: get("up48.fy24"), 2025: get("up48.fy25"), 2026: get("up48.fy26")},
+                        upi_cy={y: get(f"rbi48.cy{y % 100}") for y in range(2021, 2026)}, upi_sep26=get("rbi48.sep26"),
+                        upi_sep25=get("rbi48.sep25"), upi_fy26=get("rbi48.fy26"))
 
     # edges
     R["edges"] = dict(wu_principal=get("wu48.principal"), wu_cmt=get("wu48.cmt"), wu_rate=100 * get("wu48.cmt") / get("wu48.principal"),
@@ -140,14 +142,18 @@ def results() -> dict:
              dict(name="Paytm", where="India", fy="to March 2026", revenue=get("ptm48.rev") * 1e7 / inr / 1e9,
                   margin=100 * get("ptm48.ebitda") / get("ptm48.rev"), measure="EBITDA")]
     china = dict(nb_n=get("pbc48.nb_n"), nb_val=get("pbc48.nb_val"), nb_usd=get("pbc48.nb_val") / cny, cards=get("pbc48.cards"),
+                 unionpay=get("pbc48.unionpay"),
                  visa_n=nets["Visa"]["transactions"], visa_usd=nets["Visa"]["payments"] / 1000)
     R["landscape"] = dict(companies=comp, world=world, china=china, adyen_vol=get("ady48.vol") * eur / 1000,
                           paypay_users=get("ppy48.users"), paytm_pat=get("ptm48.pat") * 1e7 / inr / 1e6)
 
     # Called it?
     fy = R["instant"]["upi_fy"]
+    cy = R["instant"]["upi_cy"]
     growth = {y: 100 * (fy[y] / fy[y - 1] - 1) for y in (2024, 2025, 2026)}
     R["called"] = dict(target=get("up48.target"), growth=growth, avg_23_25=100 * ((fy[2025] / fy[2023]) ** 0.5 - 1),
+                       cy=cy, cy_growth={y: 100 * (cy[y] / cy[y - 1] - 1) for y in range(2022, 2026)},
+                       sep26=get("rbi48.sep26"), yoy=100 * (get("rbi48.sep26") / get("rbi48.sep25") - 1),
                        oct26=get("up48.oct26"), call=30.0, prob=0.60, fy=fy,
                        cy21=get("rbi48.cy21"), cy25=get("rbi48.cy25"), cagr=get("rbi48.cagr"),
                        cagr_check=100 * ((get("rbi48.cy25") / get("rbi48.cy21")) ** 0.25 - 1))

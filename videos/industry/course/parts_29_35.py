@@ -63,7 +63,8 @@ PARTS = [
               "Tower keeps 80 cents of each dollar of American rent, and each extra tenant is nearly pure profit. T-Mobile's "
               "merger with Sprint left three national networks with near-identical churn. Comcast lost 711,000 broadband "
               "customers in 2025 while fixed wireless and fibre grew. DISH promised a fourth network by 2023 and abandoned it "
-              "in 2025; the series gives 80% that Comcast ends 2027 with fewer broadband customers than 2026.",
+              "in 2025. China Mobile, KDDI and Bharti Airtel keep about what Verizon does, twelve to thirteen cents a dollar; "
+              "the series gives 80% that Comcast ends 2027 with fewer broadband customers than 2026.",
         handoff="Part 31, grocery and mass retail, turns to the business of selling everything else, a few cents at a time.",
         outside="Expected value and auctions; Part 4's fixed costs; Part 5's moats; Part 26's landlords; Part 29's networks; "
                 "Economics, Built's auctions (uniform-price clocks and demand reduction), platforms and mergers.",
@@ -98,11 +99,14 @@ PARTS = [
               "$1.15m; prices set by rivals nearby leave little room either way; a 1% price cut needs 6.1% more sales; staffing "
               "too thin or too thick costs profit; a 10% fall in sales cuts profit by seven-tenths. Walmart's dollar is 75.8 "
               "cents of goods, 20.9 of running costs and 4.2 of operating profit; clubs keep 13-19 cents after the goods and "
-              "dollar stores over 30, but almost all end with one to seven cents. Goods sit 40 days at Walmart and are paid for "
+              "dollar stores over 30, but none ends with more than seven cents, and Kroger and Albertsons with less than one. "
+              "Goods sit 40 days at Walmart and are paid for "
               "after 43; suppliers fund $4bn of Walmart's stock and $84bn of Amazon's. Costco sells about three times as much "
               "per square foot as Walmart's American stores; its fees are half its operating income; 92.3% of members renew. "
               "Clorox sells 26% of its goods to Walmart. A court blocked Kroger and Albertsons in December 2024; Kroger "
-              "closed its Ocado warehouses and took $2.5bn of charges. The series gives 55% that Costco reports more than "
+              "closed its Ocado warehouses and took $2.5bn of charges. Abroad the band is the same: Ahold Delhaize kept 2.5 "
+              "cents in 2025, Aeon under one, DMart about four, and Sun Art lost a little. The series gives 55% that Costco "
+              "reports more than "
               "87 million paid members at the end of fiscal 2027.",
         handoff="Part 32, e-commerce, asks whether selling online is a shop, a toll road or an advertising business.",
         outside="Percentages and fixed costs; Part 3's accounts; Part 4's fixed costs; Part 22's brands and buyers; Economics, "
@@ -142,7 +146,9 @@ PARTS = [
               "2025, exceeded its shops' whole operating income in every year since 2019; the cloud carried the shops through "
               "a $10.6bn loss in 2022. Temu lifted PDD's revenue to $62bn before the de minimis exemption ended in 2025. Direct "
               "brands live or die by the cost of a customer; Wish's users fell 68% when it cut its ads, and it sold its business "
-              "for $162m. The series gives 45% that the Census Bureau's first estimate of e-commerce's share for 2027 Q4 is "
+              "for $162m. Abroad the shapes repeat: Europe's Zalando, partly a shop, kept 1.7 cents a dollar, Japan's Mercari, "
+              "a marketplace, 15.4, and India's Meesho still lost money while Eternal, whose Blinkit buys its own stock, kept "
+              "under one. The series gives 45% that the Census Bureau's first estimate of e-commerce's share for 2027 Q4 is "
               "19.0% or more.",
         handoff="Part 33, the middlemen, asks why wholesalers and distributors are still among the largest companies anywhere.",
         outside="Percentages, logs and fixed costs; Part 3's accounts; Part 5's network effects; Part 31's retail margins; "

@@ -40,16 +40,17 @@ class Called(VoiceoverScene):
                        "for: renewals above 92% in the US and Canada, and new warehouses opening",
                        f"against: growth slowed from {b - a:.1f}m to {c - b:.1f}m; a weaker economy or a fee rise could slow it more"],
                       size=17).move_to([0, -0.8, 0])
-        rule = tx("scored on Costco's Form 10-K for fiscal 2027: paid members at year-end; true if above 87.0 million", 15, GREY_B).to_edge(DOWN, buff=0.7)
-        tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
+        rule = tx(f"scored on Costco's Form 10-K for fiscal 2027: paid members at year-end; true if above {C['line']:.1f} million", 15, GREY_B).to_edge(DOWN, buff=0.7)
+        tag = estimate_tag("our call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Costco will report more than {C['line']:.0f} million paid members at "
-             f"the end of its 2027 year, and give it {100 * C['prob']:.0f} per cent: a little better than even. "
+             "Then a call of our own, written down today so that anyone can check it. <bookmark mark='a'/> Costco will "
+             f"report more than {C['line']:.0f} million paid members at the end of its 2027 year. The odds we put on it are "
+             f"{100 * C['prob']:.0f} in a hundred: a little better than even. "
              f"<bookmark mark='b'/> For: it needs {C['line'] - c:.1f} million more, about what it added last year, renewals "
              "are above ninety-two per cent in its home markets, and it keeps opening warehouses. Against: the yearly gain "
              f"slowed from {b - a:.1f} million to {c - b:.1f} million, and a weaker economy could slow it further. "
-             "<bookmark mark='c'/> Costco's annual report for 2027 will settle it, and we will score this call on the "
-             "day it is published, whichever way it goes.",
+             "<bookmark mark='c'/> One number in Costco's annual report for 2027 decides it, and the call is scored on "
+             "the day that report appears, right or wrong.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):
@@ -58,10 +59,10 @@ class Called(VoiceoverScene):
                    tx("online: whether store-picked orders stay profitable as they grow", 18, ONLINE),
                    tx("the suppliers: whether own labels keep taking shelf space from the brands", 18, GOODS)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
              "Three things to watch. <bookmark mark='a'/> Food prices: if they again rise faster than incomes, shoppers "
-             "trade down to the clubs and discounters. <bookmark mark='b'/> Online: whether orders picked in stores stay "
+             "may trade down to the clubs and discounters. <bookmark mark='b'/> Online: whether orders picked in stores stay "
              "profitable as they grow. <bookmark mark='c'/> And the suppliers: whether the retailers' own labels keep "
              "taking shelf space from the brands of Part 22. Each of those moves the few cents that decide whether a grocer "
              "has a good year or a bad one.",

@@ -3,14 +3,16 @@
 Part 38 of a sixty-four-part series on how each industry works (see [the series plan](../README.md) and
 [the syllabus](../SYLLABUS.md)), the third of Act VII, *Information*. It asks: how does attention get a price, and who
 collects it? It answers with the Forms 10-K for 2025 of Alphabet, Meta, Amazon, The Trade Desk, Omnicom and AppLovin; the
-10-Qs for the third quarter of 2026 of Alphabet, Meta and The Trade Desk; the SEC company facts of twenty-three platforms,
+10-Qs for the third quarter of 2026 of Alphabet, Meta and The Trade Desk; the Forms 20-F of Alibaba, PDD, Baidu and WPP
+and the annual results of Tencent and LY Corporation; the SEC company facts of twenty-three platforms,
 ad-technology firms, agencies, publishers and billboard owners; the memorandum opinions in *United States v. Google LLC* on
 search (5 August 2024), its remedies (2 September 2025) and advertising technology (17 April 2025); Google's announcements
 on third-party cookies of 2020 and 2025; Blake, Nosko and Tadelis's eBay experiments; the BLS's advertising prices and
 newspaper employment; and the Works' auction and publisher. The answer: by auction, on every page that carries ads, ranked
 by bid and quality and priced at the next bid down; every ad earns money now and costs a little attention later; search
 sells what people want and feeds sell who they are; on the open web the money passes through many hands. It is collected
-by whoever owns the users, the auction and the data to prove an ad worked: today, above all, Google, Meta and Amazon.
+by whoever owns the users, the auction and the data to prove an ad worked: today, above all, Google, Meta and Amazon,
+and in China, Alibaba, PDD and Tencent.
 
 It opens on the auction behind a search page; on 2025's advertising revenue ($295bn at Google, $196bn at Meta, $69bn at
 Amazon, against all of Omnicom's $17.3bn); on Meta's 3.58 billion daily users and $57 of revenue from each; and on the
@@ -18,7 +20,8 @@ court's finding that US digital advertising grew from about $20bn in 2008 to ove
 
 - Run it: a publisher's ad load. In the Works, an app with 10 million users seeing 400 pages a year, growing 15% and losing
   8% a year with no ads and 2.5% more for each ad slot; ten advertisers bid about $1 a click; the top slot is clicked 4% of
-  the time. A thousand pages earn $74 with one slot, $118 with three and $129 with eight, while the price of a thousand ads
+  the time. Posed first as a choice (one slot, three or four, or eight: which earns most over five years?). A thousand
+  pages earn $74 with one slot, $118 with three and $129 with eight, while the price of a thousand ads
   falls from $74 to $16. Eight slots earn the most in the first year ($516m) but leave 5 million users; three or four earn
   the most over five years, about $2.3bn;
 - the auction: five advertisers ranked by bid times quality; a $3 bid comes third and pays $2.75 a click; the generalized
@@ -46,11 +49,22 @@ court's finding that US digital advertising grew from about $20bn in 2008 to ove
   November 2025; the agencies against Alphabet and Meta since 2010; WPP's £13.6bn; Amazon's advertising from $46.9bn to
   $68.6bn;
 - the landscape, November 2026: twenty companies by revenue and five-year median margin; three sellers' $560bn; a typical
-  year's operating income in dollars; the map;
+  year's operating income in dollars; the large sellers beyond America in their latest year, in dollars: Alibaba's
+  customer management revenue ($48.4bn, 34% of its revenue, some of it commissions), PDD's online marketing ($30.3bn, 50%),
+  Tencent's marketing services ($20.2bn, up 19%), Baidu's online marketing ($9.4bn, down 16% since 2023 'primarily due to
+  our ongoing AI transformation'), LY Corporation's media business ($4.9bn; internet advertising now half of Japan's
+  ¥8.06 trillion of advertising, by Dentsu's count) and WPP ($17.9bn of revenue, 2.8 cents of operating profit a dollar);
+  the map, with Alibaba, PDD and LY added;
 - *Called it?*: Google's 2020 plan to end third-party cookies in Chrome within two years, against its 2025 decisions to keep
-  them and retire most replacements; and this series' call of 55% that Google Search & other revenue reaches $280bn in 2027;
+  them and retire most replacements; and our call of 55% that Google Search & other revenue reaches $280bn in 2027;
   what to watch;
-- attention, auctioned: the answer, and Part 39, media and streaming.
+- attention, auctioned: the answer, and Part 39's question: if a streaming service already charges you every month, why
+  would it want to sell your evening to advertisers as well?
+
+The landscape covers four of the five regions the series follows: America; China (Alibaba, PDD, Tencent and Baidu
+measured, ByteDance named); Europe (WPP measured; Publicis and Havas named); and Japan (LY Corporation measured, Dentsu
+named). India is not yet measured. The landscape and *Called it?* are the dated chapters, re-rendered at each yearly
+refresh; the rest are durable.
 
 ## Build it
 
@@ -79,9 +93,9 @@ accounts (`sec_ads.csv`) and the BLS's series (`fred_ads.csv`).
 | 6 | Does it work? | Credit and cause; experiments; eBay's brand ads; return by method; the lesson |
 | 7 | Privacy and targeting | Matching; the Works with and without; who gains; Apple's change; the lesson |
 | 8 | Agencies and the shop as an ad network | The agency model; Omnicom; agencies against platforms; the merger; retail media; Amazon |
-| 9 | The landscape, November 2026 | Revenue against margin; three sellers; operating income in dollars; the map |
-| 10 | Called it? | Google's cookie plan; what happened; this series' call; what to watch |
-| — | Attention, auctioned | The answer; Part 39, media and streaming |
+| 9 | The landscape, November 2026 | Revenue against margin; three sellers; operating income in dollars; beyond America; the map |
+| 10 | Called it? | Google's cookie plan; what happened; our call; what to watch |
+| — | Attention, auctioned | The answer; Part 39's question |
 
 ## What is computed, and from what
 
@@ -95,7 +109,12 @@ million users seeing 400 pages a year; each year users grow by 15%, less 8% and 
 applies, in turn, an assumed 5% agency fee, The Trade Desk's revenue over its gross spend (21.6%), an assumed 5% for data
 and verification, and the court's 20% for Google's exchange. Margins in the landscape are medians of the last five fiscal
 years. The 2026 estimate for Google Search & other adds to the first nine months the fourth quarter of 2025 grown at the
-third quarter's rate.
+third quarter's rate. The table beyond America shows each company's latest fiscal year in dollars, as each reports its
+advertising (Alibaba: customer management revenue, which includes some commissions; PDD: online marketing services and
+others; Tencent: marketing services; Baidu: online marketing services; LY: the media business, mainly advertising; WPP:
+all revenue), with its share of the company's revenue; yuan at the H.10 averages for 2025 (7.1875) and, for Alibaba, April
+2025 to March 2026 (7.1002); LY's yen at the average for April 2025 to March 2026 (150.74); WPP's pounds at the 2025
+average ($1.3192).
 
 ## Problems and solutions
 
@@ -141,6 +160,7 @@ for all of 2025. If the fourth quarter grows as the third did (12%), what is 202
 - **Traffic acquisition costs (TAC):** what a search engine pays partners that send it searches or show its ads.
 - **Walled garden:** a platform that owns its users, its data and its auction.
 - **Open web:** websites outside the large platforms, whose ads are bought through intermediaries.
+- **Programmatic buying:** ads bought by software, in auctions held while a page loads.
 - **Buying platform (demand-side platform):** software that bids in many auctions for advertisers.
 - **Exchange:** the marketplace that runs auctions for publishers' ad space.
 - **Third-party cookie:** a file that lets an ad firm recognise the same browser on different websites.
@@ -149,7 +169,7 @@ for all of 2025. If the fourth quarter grows as the third did (12%), what is 202
 ## Lab and interactive
 
 - `python -m videos.industry.labs 38`: the Works' app by ad load; one auction; competition and a reserve; targeting; the
-  chain of takes; the platforms' revenue and traffic costs; eBay's experiment; newspaper jobs; and this series' call.
+  chain of takes; the platforms' revenue and traffic costs; eBay's experiment; newspaper jobs; and the film's call.
 - The interactive (course site): run an app that lives on ads. Set the ad slots per page, the number of bidders, a reserve,
   how much ads annoy users and whether advertisers can target, and see users and revenue over five years and the best ad
   load.
@@ -161,7 +181,9 @@ Every figure is in the Register (`explainer/industry/data/rows_p38.py`) or the F
 
 - SEC EDGAR: the Forms 10-K for 2025 of Alphabet, Meta Platforms, Amazon.com, The Trade Desk, Omnicom Group and AppLovin;
   the 10-Qs for the third quarter of 2026 of Alphabet, Meta Platforms and The Trade Desk; the company facts of twenty-three
-  companies.
+  companies; the Forms 20-F for 2025 of PDD Holdings, Baidu and WPP, and Alibaba Group's for the year to March 2026.
+- Tencent Holdings, annual results announcement for 2025 (HKEX, 18 March 2026); LY Corporation, results for the fiscal
+  year ended March 31, 2026 (IFRS), which also gives Dentsu's figures for Japan's advertising spending.
 - *United States v. Google LLC*, No. 20-cv-3010 (D.D.C.): Memorandum Opinion (5 August 2024) and Memorandum Opinion on
   remedies (2 September 2025); *United States v. Google LLC*, No. 1:23-cv-108 (E.D. Va.): Memorandum Opinion (17 April
   2025); via CourtListener.
@@ -170,4 +192,5 @@ Every figure is in the Register (`explainer/industry/data/rows_p38.py`) or the F
 - Blake, Nosko and Tadelis, 'Consumer Heterogeneity and Paid Search Effectiveness: A Large Scale Field Experiment', NBER
   Working Paper 20171 (2014).
 - FRED: the BLS's producer price indexes for advertising space and time (print, broadcast television, radio, internet) and
-  advertising agencies, the CPI, and the employment of newspaper publishers.
+  advertising agencies, the CPI, and the employment of newspaper publishers; the Federal Reserve's H.10 yuan, yen and
+  pound rates.

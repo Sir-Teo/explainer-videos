@@ -39,9 +39,9 @@ class Autonomy(VoiceoverScene):
                        y=0.6, size=40, span=12.0)
         src = source("Pony AI, Form 20-F for 2025; SEC company facts", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The revenue is still small. Pony.ai earned {A['rt24']:.1f} million dollars from robotaxi "
-             f"services in 2024 <bookmark mark='b'/> and {A['rt25']:.1f} million in 2025, more than double, "
-             f"<bookmark mark='c'/> while losing about {-R['money']['PONY']['op25'] * 1000:.0f} million from operations. "
+             "<bookmark mark='a'/> The revenue is still small. Pony.ai's revenue from robotaxi services <bookmark mark='b'/> "
+             f"{'more than doubled' if A['rt25'] > 2 * A['rt24'] else 'grew'} in 2025, to {A['rt25']:.1f} million dollars, "
+             f"<bookmark mark='c'/> while it lost about {-R['money']['PONY']['op25'] * 1000:.0f} million from operations. "
              "Waymo, Alphabet's robotaxi company, runs paid services in multiple cities, but Alphabet reports it "
              "inside Other Bets, which lost money in every year since 2020.",
              base=[src], steps=list(c))

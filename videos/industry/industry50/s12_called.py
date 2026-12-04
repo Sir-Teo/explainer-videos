@@ -44,7 +44,7 @@ class Called(VoiceoverScene):
         src = source("CMS projections (2016) and National Health Expenditure Accounts (2025 release); this series' arithmetic", size=12)
         beat(self,
              f"<bookmark mark='a'/> The growth forecast: {C['growth']:.1f} per cent a year. <bookmark mark='b'/> What happened, from "
-             f"2014 to 2024: {C['g_actual']:.2f} per cent a year. Almost exact. <bookmark mark='c'/> But the economy grew "
+             "2014 to 2024: almost exactly that. <bookmark mark='c'/> But the economy grew "
              f"{C['gdp_growth']:.1f} per cent a year in dollars, <bookmark mark='d'/> where the forecast's two numbers imply about "
              f"{imp:.1f}. Most of the gap is the inflation of 2021 to 2023, which raised the economy's dollar size faster than "
              "health's.",
@@ -61,9 +61,9 @@ class Called(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("CMS, National Health Expenditure Accounts and 2015-2025 projections", size=12)
         beat(self,
-             f"<bookmark mark='a'/> So the share came out lower. <bookmark mark='b'/> The forecast for 2025 was {C['share25']:.1f} per "
-             f"cent. <bookmark mark='c'/> In 2024 it was {C['share24']:.1f}, after a jump in 2020, when the economy shrank and "
-             "health spending did not.",
+             "<bookmark mark='a'/> So the share came out lower. <bookmark mark='b'/> The forecast had health passing a fifth of the "
+             f"economy by 2025. <bookmark mark='c'/> In 2024 it stood at {C['share24']:.0f} per cent, after a jump in 2020, when the "
+             "economy shrank and health spending did not.",
              base=[ch.frame, src], steps=[VGroup(L["health's share of GDP, actual"], Lb["health's share of GDP, actual"]), f25, a24])
 
     def verdict(self):
@@ -96,8 +96,8 @@ class Called(VoiceoverScene):
         rule = tx("scored on CMS's National Health Expenditure Accounts for 2026 (expected December 2027): hospital care", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say America's hospital spending in 2026 will be {C['call'] / 1000:.1f} trillion "
-             f"dollars or more, as CMS first reports it, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it was "
+             f"Our own call, on the hospitals. <bookmark mark='a'/> America's hospital spending in 2026 will be {C['call'] / 1000:.1f} "
+             f"trillion dollars or more, as CMS first reports it; we give that {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it was "
              f"{h[2024] / 1000:.2f} trillion in 2024 after two years of fast growth, and it needs about {need:.0f} per cent a year to "
              "get there. Against: growth is slowing, and cuts to Medicaid would slow it further. <bookmark mark='c'/> The accounts "
              "for 2026, due at the end of 2027, will settle it.",
@@ -114,8 +114,9 @@ class Called(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("CMS, National Health Expenditure Accounts; this series' call", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The path so far: {pts[2015.0] / 1000:.2f} trillion dollars in 2015, {pts[2024.0] / 1000:.2f} in "
-             "2024. <bookmark mark='b'/> The call is the dashed line.",
+             "<bookmark mark='a'/> The path so far: hospital spending rose by about two thirds from 2015 to 2024. "
+             "<bookmark mark='b'/> The call is the dashed line. It asks for growth a little slower than the last two years', and "
+             "the Medicaid cuts are the main reason it might not come.",
              base=[ch.frame, src], steps=[VGroup(L["hospital care"], Lb["hospital care"]), VGroup(tgt, tl)])
 
     def watch(self):

@@ -25,7 +25,7 @@ class Fulfil(VoiceoverScene):
         l3 = tx("pack and sort, by postcode", 14, GREY_A).next_to(belt, DOWN, buff=0.15)
         l4 = tx("the last mile", 14, GREY_A).next_to(vans, DOWN, buff=0.15)
         beat(self,
-             "Here is the path of a parcel. <bookmark mark='a'/> Goods arrive at a fulfilment centre by the lorry-load and "
+             "Follow a parcel from the shelf to the door. <bookmark mark='a'/> Goods arrive at a fulfilment centre by the lorry-load and "
              "are put away on shelves. <bookmark mark='b'/> When you order, someone takes your item off the shelf; in "
              "some warehouses robots carry the shelf to the picker, to save walking. <bookmark mark='c'/> It is packed, labelled and sorted with "
              "thousands of others by where they are going. <bookmark mark='d'/> And a van brings it the last mile, the most "
@@ -61,7 +61,7 @@ class Fulfil(VoiceoverScene):
         src = source("Amazon.com, Forms 10-K for 2017-2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> Amazon's shipping costs were {s[2015]:.1f} billion dollars in 2015 and "
-             f"{s[2025]:.1f} billion in 2025, nine times as much. <bookmark mark='b'/> The steepest climb was in 2020, when "
+             f"{s[2025]:.1f} billion ten years later, nine times as much. <bookmark mark='b'/> The steepest climb was in 2020, when "
              f"orders surged during the pandemic and the cost jumped to {s[2020]:.0f} billion. <bookmark mark='c'/> Over the "
              "same decade, the fees sellers paid it rose even faster, and part of that is sellers paying Amazon to store and "
              "deliver their goods: the network built for Amazon's own shop became a service it sells.",
@@ -79,10 +79,10 @@ class Fulfil(VoiceoverScene):
         src = source("BLS, all employees in warehousing and storage and in couriers and messengers, via FRED", size=12)
         beat(self,
              "The network is people too. <bookmark mark='a'/> American warehouses employed about "
-             f"{w0 / 1e3:.1f} million people in 2000, reached {wp / 1e3:.2f} million in 2022, and employ "
+             f"{w0 / 1e3:.1f} million people in 2000, reached {wp / 1e3:.2f} million in {int(max(w, key=w.get))}, and employ "
              f"{wl / 1e3:.2f} million now. <bookmark mark='b'/> Couriers and messengers, the people in the vans, rose from "
              f"{c[min(c)] / 1e3:.2f} million to {c[max(c)] / 1e3:.2f} million. Amazon alone had about "
-             f"{F['emp'] / 1e6:.2f} million employees worldwide at the end of 2025.",
+             f"{F['emp'] / 1e6:.2f} million employees worldwide.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["warehousing and storage"], ch.labels["warehousing and storage"]),
                                          VGroup(ch.lines["couriers and messengers"], ch.labels["couriers and messengers"])])
 
@@ -94,10 +94,10 @@ class Fulfil(VoiceoverScene):
         bots = VGroup(*[draw.drive_robot(0.55) for _ in range(5)]).arrange(RIGHT, buff=0.4).move_to([0, -1.9, 0])
         src = source("Coupang, Form 10-K for 2025; JD.com, Form 20-F for 2025", size=12)
         beat(self,
-             "The pattern repeats wherever online shopping has won. <bookmark mark='a'/> In South Korea, Coupang built over "
-             f"{F['coupang_sqft']:.0f} million square feet of warehouses and depots and promises next-day and even dawn "
-             f"delivery. <bookmark mark='b'/> In China, JD.com spent {F['jd_fulfil']:.0f} billion yuan on fulfilment in "
-             f"2025. <bookmark mark='c'/> Coupang's reward is {get('cp32.cust'):.1f} million customers who ordered in the last "
-             "quarter of 2025. In this series' reading, the companies that own the network own the customer's "
-             "expectation of speed, and rivals must match it or explain why they cannot.",
+             "The pattern repeats wherever online shopping has won. <bookmark mark='a'/> Coupang, which sells mostly in "
+             f"South Korea, runs over {F['coupang_sqft']:.0f} million square feet of warehouses and depots and offers "
+             f"next-day, dawn and even same-day delivery. <bookmark mark='b'/> In China, JD.com spent {F['jd_fulfil']:.0f} billion yuan on fulfilment in "
+             f"2025. <bookmark mark='c'/> Coupang's reward is {get('cp32.cust'):.1f} million customers who ordered in the final "
+             "quarter of that year. The companies that own the network, as we read it, own the customer's expectation of "
+             "speed, and rivals must match it or explain why they cannot.",
              base=[bots, src], steps=[c[0], c[1], c[2]])

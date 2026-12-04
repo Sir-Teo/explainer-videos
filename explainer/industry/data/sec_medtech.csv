@@ -1,5 +1,5 @@
 # source: https://data.sec.gov/api/xbrl/companyfacts/ (Forms 10-K, 20-F and 40-F; billions of the reporting currency; tags in order of preference: revenue: Revenue/Revenues/RevenueFromContractWithCustomerExcludingAssessedTax/SalesRevenueNet/SalesRevenueGoodsNet; cost: CostOfSales/CostOfRevenue/CostOfGoodsAndServicesSold/CostOfGoodsSold; operating_income: ProfitLossFromOperatingActivities/OperatingIncomeLoss; profit: ProfitLossAttributableToOwnersOfParent/ProfitLoss/NetIncomeLoss/ProfitLoss; rnd: ResearchAndDevelopmentExpense/ResearchAndDevelopmentExpense/ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost; capex: PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities/PaymentsToAcquirePropertyPlantAndEquipment/PaymentsToAcquireProductiveAssets; inventory: Inventories/InventoryNet; assets: Assets/Assets)
-# retrieved: 2026-11-27
+# retrieved: 2026-12-03
 ticker,year_end,currency,revenue,cost,operating_income,profit,rnd,capex,inventory,assets
 MDT,2013-04-26,USD,16.59,4.126,4.402,3.467,1.557,0.457,,
 MDT,2014-04-25,USD,17.005,4.333,3.813,3.065,1.477,0.396,1.725,37.943
@@ -378,3 +378,14 @@ STE,2023-03-31,USD,4.536266,2.55554,0.791101,0.10703,0.098477,0.361969,0.60441,1
 STE,2024-03-31,USD,5.1387,2.9205,0.8361,0.3782,0.1037,0.3603,0.674535,11.063697
 STE,2025-03-31,USD,5.4595,3.0568,0.8666,0.6146,0.1076,0.3701,0.5813,10.1468
 STE,2026-03-31,USD,5.9359,3.3094,1.1018,0.7823,0.1129,0.369,0.6318,10.7372
+ALC,2009-12-31,USD,6.499,1.614,2.261,2.007,0.665,0.342,0.626,8.686
+ALC,2010-12-31,USD,7.179,1.675,2.475,2.21,0.747,0.309,0.693,10.073
+ALC,2017-12-31,USD,6.792,3.588,-0.077,0.256,0.584,0.415,,
+ALC,2018-12-31,USD,7.153,3.961,-0.248,-0.227,0.587,0.524,1.44,27.062
+ALC,2019-12-31,USD,7.508,3.719,-0.187,-0.656,0.656,0.553,1.505,27.655
+ALC,2020-12-31,USD,6.833,3.83,-0.482,-0.531,0.673,0.479,1.644,27.6
+ALC,2021-12-31,USD,8.291,3.577,0.58,0.376,0.842,0.7,1.899,27.999
+ALC,2022-12-31,USD,8.717,3.91,0.672,0.335,0.702,0.636,2.109,29.165
+ALC,2023-12-31,USD,9.455,4.141,1.039,0.974,0.828,0.658,2.322,29.614
+ALC,2024-12-31,USD,9.911,4.328,1.413,1.018,0.876,0.473,2.268,30.347
+ALC,2025-12-31,USD,10.401,4.592,1.36,0.98,0.99,0.543,2.391,31.555

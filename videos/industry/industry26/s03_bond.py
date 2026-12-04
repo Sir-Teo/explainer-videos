@@ -25,10 +25,10 @@ class Bond(VoiceoverScene):
         beat(self,
              "Start with the arithmetic. <bookmark mark='a'/> If value is income divided by a rate, then when the rate rises "
              "and the income does not, the value falls by the ratio of the old rate to the new. <bookmark mark='b'/> A rise "
-             f"from four per cent to five takes {abs(100 * P[0.04]):.0f} per cent off the value. <bookmark mark='c'/> From five "
-             f"to six, {abs(100 * P[0.05]):.0f}. <bookmark mark='d'/> From seven and a half to eight and a half, "
-             f"{abs(100 * P[0.075]):.0f}. The lower the rate, the more each point matters, which is why the buildings bought "
-             "at the lowest rates, in 2021, fell furthest when rates rose.",
+             "from four per cent to five takes a fifth off the value. <bookmark mark='c'/> From five to six, a sixth. "
+             "<bookmark mark='d'/> From seven and a half to eight and a half, a little under an eighth. The lower the rate, "
+             "the more each point matters, which is why the buildings bought at the lowest rates, in 2021, had the furthest "
+             "to fall when rates rose.",
              base=[lab, tag], steps=[eq, c[0], c[1], c[2]])
 
     def curve(self):
@@ -66,10 +66,10 @@ class Bond(VoiceoverScene):
              "Now the real thing. Realty Income buys shops, warehouses and other buildings let to single tenants on long "
              "leases, and every year it reports what it paid for them as a yield: the first year's rent over the price. "
              "<bookmark mark='a'/> From 2015 to 2019 it paid prices that yielded six and a half per cent or so, while a "
-             f"ten-year American government bond paid two or three. <bookmark mark='b'/> In 2021, with the bond at "
-             f"{B['gs10'][2021]:.1f}, it paid prices that yielded only {o[2021]:.1f} per cent: buildings were dear. "
-             f"<bookmark mark='c'/> By 2024 the bond paid {B['gs10'][2024]:.1f} and it bought at {o[2024]:.1f}: buildings "
-             "had got cheaper, for the same rent.",
+             "ten-year American government bond paid two or three. <bookmark mark='b'/> In 2021, with the bond under one and "
+             f"a half per cent, it paid prices that yielded only {o[2021]:.1f}: buildings were dear, because the safe "
+             "alternative paid so little. <bookmark mark='c'/> By 2024 the bond paid more than four per cent, and Realty "
+             "Income bought at more than seven: buildings had got cheaper, for the same rent.",
              base=[ch.frame, shop, src], steps=[[ch.lines["what Realty Income earned on what it bought"],
                                                  ch.labels["what Realty Income earned on what it bought"],
                                                  ch.lines["10-year Treasury yield"], ch.labels["10-year Treasury yield"]], m1, m2])
@@ -84,12 +84,12 @@ class Bond(VoiceoverScene):
         src = source("Realty Income, Forms 10-K; FRED; Federal Reserve, Financial Stability Report, November 2026", size=12)
         beat(self,
              "The gap between the two is what a buyer is paid for owning a building rather than a bond. "
-             f"<bookmark mark='a'/> It was about {sp[2015]:.1f} percentage points in 2015 and {sp[2020]:.1f} in 2020, when "
-             f"bond yields collapsed. <bookmark mark='b'/> Since 2022 it has been about {sp[2025]:.0f}: buildings have "
-             "repriced, but by less than bonds. The gap pays for the risks a bond does not have: tenants who leave, roofs "
-             "that wear out, buildings that cannot be sold in a hurry. <bookmark mark='c'/> The Federal Reserve tracks the "
-             f"same yield across all commercial sales: it has averaged {B['cap_avg']:.2f} per cent since 2001, and in its "
-             "words has 'increased sizably from historical lows in 2022'.",
+             "<bookmark mark='a'/> It was about four and a half percentage points in 2015, and about five in 2020, when "
+             "bond yields collapsed. <bookmark mark='b'/> Since 2022 it has been about three: buildings have repriced, but "
+             "by less than bonds. The gap pays for the risks a bond does not have: tenants who leave, roofs that wear out, "
+             "buildings that cannot be sold in a hurry. <bookmark mark='c'/> The Federal Reserve tracks the same yield "
+             "across all commercial sales, and calls it the capitalization rate, or cap rate: it has averaged almost seven "
+             "per cent since 2001, and in the Fed's words has 'increased sizably from historical lows in 2022'.",
              base=[lab, src], steps=[VGroup(*cols[:6]), VGroup(*cols[6:]), q])
 
     def leverage(self):

@@ -150,7 +150,29 @@ def results() -> dict:
         rr = sec[tk][yy]
         comp.append(dict(ticker=tk, name=nm, group=grp, fy=yy, premiums=rr.get("premiums"), revenue=rr.get("revenue"),
                          roe=float(np.median(roe)), assets=rr.get("assets")))
-    R["landscape"] = dict(companies=comp, mmc=dict(rev=get("mm45.rev"), op=get("mm45.opinc"), staff=get("mm45.staff")))
+    # the world outside America, in dollars: calendar 2025 at the Fed's annual averages; Japan Post Insurance's and LIC's
+    # fiscal years (to March 2026 and March 2025) at the monthly averages over those twelve months
+    fx: dict = collections.defaultdict(dict)
+    for name in ("fred_auto", "fred_banks"):
+        for r_ in read(name):
+            if r_["series"] in ("AEXUSEU", "AEXCHUS", "EXJPUS", "EXINUS"):
+                fx[r_["series"]][str(r_["month"])] = r_["value"]
+    fy_avg = lambda s, a, b: float(np.mean([v for m, v in fx[s].items() if a <= m <= b]))  # noqa: E731
+    eur, cny = fx["AEXUSEU"]["2025-01"], fx["AEXCHUS"]["2025-01"]
+    jpy, inr = fy_avg("EXJPUS", "2025-04", "2026-03"), fy_avg("EXINUS", "2024-04", "2025-03")
+    world = [dict(name="Ping An", country="China", what="insurance revenue", year="2025", usd=get("pa45.rev") / cny,
+                  note=f"its property and casualty arm's combined ratio: {get('pa45.pc_cr'):.1f}"),
+             dict(name="Munich Re", country="Germany", what="insurance revenue", year="2025", usd=get("mr45.rev") * eur,
+                  note=f"property-casualty reinsurance combined ratio {get('mr45.cr'):.1f}; return on equity {get('mr45.roe'):.1f}%"),
+             dict(name="LIC", country="India", what="premiums", year="year to March 2025", usd=get("lic45.prem") / inr,
+                  note=f"{100 * get('lic45.prem') / get('ind45.life_prem'):.0f}% of India's life premiums"),
+             dict(name="Japan Post Insurance", country="Japan", what="ordinary income", year="year to March 2026",
+                  usd=get("jp45.income") / jpy, note=f"about {get('jp45.customers'):.0f} million customers")]
+    R["landscape"] = dict(companies=comp, mmc=dict(rev=get("mm45.rev"), op=get("mm45.opinc"), staff=get("mm45.staff")),
+                          world=world, rates=dict(eur=eur, cny=cny, jpy=jpy, inr=inr),
+                          lic_share=get("lic45.prem") / get("ind45.life_prem"), lic_policies=get("lic45.policies"),
+                          jp_stake=get("jp45.stake"), jp_gov=get("jp45.gov"), pa_pc_cr=get("pa45.pc_cr"), mr_cr=get("mr45.cr"),
+                          mr_net=get("mr45.net") * eur, pa_pc_rev=get("pa45.pc_rev") / cny)
 
     # Called it?
     R["called"] = dict(goal=get("pg45.goal"), cr={y: 100 - v for y, v in pm.items()},

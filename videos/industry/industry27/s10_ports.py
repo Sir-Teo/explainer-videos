@@ -39,10 +39,10 @@ class Ports(VoiceoverScene):
         src = source("Expeditors International and C.H. Robinson, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "Then the forwarders, who book space on ships, planes and lorries for companies that make or sell things, and "
-             "handle the paperwork. They own few ships or none. <bookmark mark='a'/> Expeditors' revenue went from "
-             f"{e[2019][0]:.1f} billion dollars in 2019 to {e[2022][0]:.1f} billion in 2022 and back to {e[2025][0]:.1f}; "
-             f"<bookmark mark='b'/> C.H. Robinson's from {c[2019][0]:.1f} to {c[2022][0]:.1f} and back to {c[2025][0]:.1f}. "
-             "Their revenue includes the freight they buy and resell, so it rises and falls with the rates.",
+             "handle the paperwork. They own few ships or none. <bookmark mark='a'/> Expeditors' revenue more than doubled "
+             "from 2019 to 2022, then fell back by more than a third; <bookmark mark='b'/> C.H. Robinson's rose by more "
+             "than half and fell back almost to where it started. Their revenue includes the freight they buy and resell, so "
+             "it rises and falls with the rates.",
              base=[ch.frame, src], steps=[[ch.lines["Expeditors"], ch.labels["Expeditors"]], [ch.lines["C.H. Robinson"], ch.labels["C.H. Robinson"]]])
 
     def margins(self):
@@ -55,12 +55,11 @@ class Ports(VoiceoverScene):
         lab = tx("net income per dollar of revenue, in the boom year and the bust year", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Forms 10-K and 20-F via SEC company facts", size=12)
         beat(self,
-             "But their margins barely move. <bookmark mark='a'/> Expeditors kept "
-             f"{100 * P['Expeditors'][2021][1]:.1f} cents of each dollar in 2021 and {100 * P['Expeditors'][2023][1]:.1f} in "
-             f"2023. <bookmark mark='b'/> C.H. Robinson, {100 * P['C.H. Robinson'][2021][1]:.1f} and "
-             f"{100 * P['C.H. Robinson'][2023][1]:.1f}. <bookmark mark='c'/> ZIM, the ship operator, swung from "
-             f"{100 * Z[2021]:.0f} per cent to a loss of {abs(100 * Z[2023]):.0f}. The middleman earns a fee on whatever the "
-             "freight costs; the owner of the ships owns the cycle.",
+             "But their margins barely move. <bookmark mark='a'/> Expeditors kept between eight and nine cents of each dollar "
+             "in the boom of 2021, and about eight in the bust of 2023. <bookmark mark='b'/> C.H. Robinson kept under four "
+             "cents, then under two. <bookmark mark='c'/> ZIM, the ship operator, swung from more than forty cents to a loss "
+             "of more than fifty. The middleman earns a fee on whatever the freight costs; the owner of the ships owns the "
+             "cycle.",
              base=[lab, src], steps=[rows[0], rows[1], rows[2]])
 
     def jones(self):
@@ -74,7 +73,7 @@ class Ports(VoiceoverScene):
         beat(self,
              "And some routes are closed by law. <bookmark mark='a'/> Since 1920 America's Jones Act has required ships "
              "carrying cargo between American ports to be American-built, American-flagged, mostly American-crewed and "
-             f"American-owned. <bookmark mark='b'/> Matson, which ships to Hawaii and Alaska, earned {P['jones']:.0f} per cent "
-             "of its ocean revenue in 2025 in trades the act protects, <bookmark mark='c'/> and kept "
-             f"{100 * P['matx'][2025][1]:.0f} cents of each dollar of its revenue. A protected route is a moat.",
+             "American-owned. <bookmark mark='b'/> Matson, which ships to Hawaii and Alaska, earned about half of its ocean "
+             "revenue in 2025 in trades the act protects, <bookmark mark='c'/> and kept about thirteen cents of each dollar of "
+             "its revenue, in a year when ZIM kept seven. A protected route is a moat.",
              base=[src], steps=[q, c[0], c[1]])

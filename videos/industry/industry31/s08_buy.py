@@ -22,9 +22,9 @@ class Buy(VoiceoverScene):
              "Look at Walmart from the suppliers' side. <bookmark mark='a'/> Clorox sells about "
              f"{get('clx.walmart'):.0f} per cent of everything it makes to Walmart; Church and Dwight "
              f"{get('chd.walmart'):.0f}; General Mills {get('gis.walmart'):.0f}. <bookmark mark='b'/> Even Procter and "
-             f"Gamble, the world's biggest maker of household brands, sells {get('pg.walmart'):.0f} per cent of its goods "
-             "through Walmart. In this series' reading, a supplier can lose any other customer and carry on; losing Walmart's "
-             "shelves would change the company, and both sides know it when they sit down to agree a price.",
+             f"Gamble, the largest of them, sells {get('pg.walmart'):.0f} per cent of its goods through Walmart. A supplier "
+             "can lose any other customer and carry on; losing Walmart's shelves would change the company, and both "
+             "sides know it when they sit down to agree a price.",
              base=[rows.axis, lab, src], steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
     def edlp(self):
@@ -33,11 +33,11 @@ class Buy(VoiceoverScene):
         g = bullets(["fewer price changes mean steadier sales, simpler stores and fewer staff",
                      "steady orders let suppliers plan their factories and lorries",
                      "and the buyer's question to the supplier is always the same: can you make it cheaper?"], size=18).move_to([0, -0.9, 0])
-        tag = estimate_tag("the quotation is Walmart's; the consequences are this series' reading", size=12)
+        tag = estimate_tag("the quotation is Walmart's; the consequences are our reading", size=12)
         beat(self,
              "Walmart's answer to the price war of Run it is not to have one. <bookmark mark='a'/> It calls its approach "
-             "everyday low prices: few promotions, so customers trust the price on the shelf. <bookmark mark='b'/> In this "
-             "series' reading, steady prices mean steady sales, which mean simpler stores, steadier orders for suppliers, "
+             "everyday low prices: few promotions, so customers trust the price on the shelf. <bookmark mark='b'/> What "
+             "follows from that is our reading, not Walmart's: steady prices mean steady sales, which mean simpler stores, steadier orders for suppliers, "
              "and a buyer who asks every supplier, every year, to find a way to make it cheaper.",
              base=[tag], steps=[q, g])
 
@@ -51,11 +51,11 @@ class Buy(VoiceoverScene):
         for r_ in g:
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
-        tag = estimate_tag("this series' reading; Costco's Form 10-K for fiscal 2026 on Kirkland Signature", size=12)
+        tag = estimate_tag("our reading; Costco's Form 10-K for fiscal 2026 on Kirkland Signature", size=12)
         beat(self,
              "The retailer's other weapon is its own brand. <bookmark mark='a'/> A store's own label is made by a supplier "
              "to the retailer's recipe. <bookmark mark='b'/> It is usually cheaper to the shopper and earns the retailer "
-             "more; Costco says exactly that of Kirkland Signature. <bookmark mark='c'/> And in this series' reading it sits "
+             "more; Costco says exactly that of Kirkland Signature. <bookmark mark='c'/> And it sits "
              "beside the famous brand on the shelf as a reminder of what that brand could be replaced with, which is a "
              "strong card to hold in a negotiation. The brands answer with advertising, which Part 22 showed is their own "
              "kind of moat: a shopper who asks for the name on the box keeps the retailer honest too.",

@@ -11,25 +11,39 @@ PARTS = [
               "closed on 10 March. The viewer grows a bank of 100 through a boom: a year's loans lose 0.8% over their life at "
               "normal growth and 13.3% at 30%; growing 10% earns the most over ten years (19.4 units), while growing 30% earns "
               "the best return in the boom and is closed in year 6. All insured banks own $26.6 trillion with $2.6 trillion of "
-              "equity, about ten to one; their spread is 3.05% of assets, and JPMorgan paid depositors 1.80% against a "
-              "4.21% policy rate, a deposit beta of 0.43. Charge-offs peaked at 3.14% of loans at the end of 2009 and are "
-              "0.55% now; four quarters' profit of $333bn is a 1.28% return on assets and a 12.8% return on equity. A 1.5% "
-              "ten-year bond is worth 76 at 4.5%; SVB's unrealized loss on held-to-maturity bonds rose from $1.3bn to $15.2bn "
-              "against $16.0bn of equity, and 94% of its deposits were uninsured. Its forecasts said rising rates would lift "
-              "its income 22.9% and then 3.5%; the series gives 55% that insured banks' 2027 profit reaches $350bn.",
+              "equity, about ten to one. A loan creates a deposit and a repayment destroys one (the Bank of England, 2014): "
+              "commercial banks' deposits of $19.8 trillion are eight times the $2.5 trillion of notes and coins, and the "
+              "reserve requirement has been zero since March 2020. The spread is 3.05% of assets, and JPMorgan paid depositors "
+              "1.80% against a 4.21% policy rate, a deposit beta of 0.43; fees were 28.6% of all banks' revenue in 1985, "
+              "41.8% at the 2006 peak and 31.3% in 2025, and Fedwire moves $4.6 trillion a day. Charge-offs peaked at 3.14% of "
+              "loans at the end of 2009 and are 0.52% now; four quarters' profit of $333bn is a 1.28% return on assets and a "
+              "12.8% return on equity. A 1.5% ten-year bond is worth 76 at 4.5%; SVB's unrealized loss on held-to-maturity "
+              "bonds rose from $1.3bn to $15.2bn against $16.0bn of equity, and 94% of its deposits were uninsured. The safety "
+              "net: 534 failures in 1989 and five in 2023 with $532bn of assets; a $250,000 limit; a fund of $163.5bn, 1.50% "
+              "of insured deposits; a $16.3bn special assessment on 114 groups; 32 banks stress-tested, their capital falling "
+              "from 12.8% to 11.2%. Banks provide 31% of private credit in America and 99% in China (BIS); the state owns "
+              "59% to 82% of China's big four, ICBC's margin fell from 2.11% to 1.28%, and negative rates in Japan and Europe "
+              "thinned their banks' returns. Converted at H.10 rates, ICBC's $7.6 trillion of assets is 1.7 times "
+              "JPMorgan's, while return on assets runs from 0.41% for Japan's megabanks to 1.38% for India's largest banks. "
+              "SVB's forecasts said rising rates would lift its income 22.9% and then 3.5%; the series gives 55% that insured "
+              "banks' 2027 profit reaches $350bn.",
         handoff="Part 44, investment banks and markets, follows the other half of finance: raising capital and trading it.",
         outside="Part 3's accounts and Part 6's cycle; Economics, Built's banks (Diamond and Dybvig, Bagehot's lender, deposit "
                 "betas and bond losses); Quant, Built's crisis models; the FDIC's and the Federal Reserve's statistics.",
         objectives={
             "U": ["Explain what a bank owns and owes, and why its owners' equity is only about a tenth of its assets.",
                   "Explain how a bank earns its spread, why a low deposit beta is its moat, and why its losses arrive years late.",
-                  "Explain how rising rates cut the value of long bonds, and why a bank can be run on even when it reports a profit."],
+                  "Explain how rising rates cut the value of long bonds, and why a bank can be run on even when it reports a profit.",
+                  "Explain how a bank's loan creates a deposit, and what deposit insurance, a lender of last resort and capital "
+                  "rules each buy and cost."],
             "M": ["Compute return on equity as return on assets times leverage, and take a year's profit apart into its pieces.",
                   "Compute a bond's price at a new interest rate, and a deposit beta from a deposit rate and the policy rate.",
                   "Compute who is paid in a first-come, first-served run with a fire-sale discount, with and without insurance."],
             "D": ["Score a bank's own interest-rate forecasts against what happened, and make and state a dated, scorable forecast."],
             "I": ["Read a bank's net interest income, charge-offs, capital ratios and interest-rate sensitivity in its filings.",
-                  "Read the FDIC's Quarterly Banking Profile and the Federal Reserve's H.8 and charge-off series."],
+                  "Read the FDIC's Quarterly Banking Profile and the Federal Reserve's H.8 and charge-off series.",
+                  "Compare banks across five regions: convert assets and profits at H.10 exchange rates and compute return on "
+                  "assets in each bank's own currency; read the BIS's bank share of credit."],
         },
         results=[
             ("Return on equity", r"\\text{ROE} = \\text{ROA} \\times \\frac{\\text{assets}}{\\text{equity}}"),
@@ -37,7 +51,7 @@ PARTS = [
             ("A bond's price", r"P = \\sum_{t=1}^{n} \\frac{c}{(1+r)^t} + \\frac{100}{(1+r)^n}"),
             ("The deposit beta", r"\\beta = \\frac{\\Delta\\, \\text{deposit rate}}{\\Delta\\, \\text{policy rate}}"),
         ],
-        U=(0, 1, 2, 3, 4, 5, "s07_intermission", 6, 7, 8), I=(9,), D=(10,),
+        U=(0, 1, 2, 3, 4, 5, 6, 7, "s09_intermission", 8, 9, 10, 11, 12), I=(13,), D=(14,),
         also=(("The Register's rows for Part 43", "explainer/industry/data/rows_p43.py"),
               ("The bank, the spread, the bond and the run", "explainer/industry/works/bank.py"),
               ("The SEC and FRED extracts", "explainer/industry/data/SOURCES.md")),
@@ -48,7 +62,8 @@ PARTS = [
         story="The part opens on Goldman Sachs's prospectus of May 1999: a partnership founded in 1869, with $6.3bn of partners' "
               "capital behind $217bn of assets (34 to 1) and a 47% pre-tax return on it, selling shares at $53 with a $2.25 "
               "underwriting fee. The viewer bids for a $500m block, three days of a stock's volume, against rivals at 3% and "
-              "sellers who may know bad news: the best discount is 2.9%, winning 54% of calls and $6.8m a win, give or take $25m, "
+              "sellers who may know bad news, choosing first between a 1%, a 3% and a 5% discount (losing $2.6m a call, making "
+              "$3.7m and making $0.4m): the best discount is 2.9%, winning 54% of calls and $6.8m a win, give or take $25m, "
               "with 39% of wins losing money. Goldman's $58.3bn of 2025 revenue was 16% advice and underwriting and 53% markets; "
               "in 1998 the deals were 40%. Since 2001, 93% of mid-sized American IPOs paid exactly 7%; Visa paid 2.8% and "
               "Facebook 1.1%; first-day jumps left $37bn on the table in 1999 against about $3.7bn of fees. Goldman's investment "
@@ -56,9 +71,11 @@ PARTS = [
               "Goldman 32%. Virtu reported one losing day in 1,238. Archegos held $120bn of positions on about $10bn; it paid "
               "Credit Suisse $16m in 2020 and cost it $5.5bn. Leverage fell from 26 to 14.5 to one and return on equity from "
               "32.7% to 15%. Ten firms paid $1.4bn in the 2003 research settlement; AOL's adviser was paid $47.5m of $60m on "
-              "completion. AOL Time Warner promised about $11bn of EBITDA and reported $9.1bn and $8.7bn; the series gives 55% "
-              "that Goldman's 2027 investment banking fees reach $12bn.",
-        handoff="Part 45, insurance, turns to a business that is paid first and learns its costs later.",
+              "completion. In dollars, Deutsche Bank took in $35.5bn, Nomura $14.5bn and CITIC Securities, from its Hong Kong "
+              "results, $12.0bn, up 28%, keeping 46% as pre-tax profit in 2025. AOL Time Warner promised about $11bn of EBITDA "
+              "and reported $9.1bn and $8.7bn; the series gives 55% that Goldman's 2027 investment banking fees reach $12bn.",
+        handoff="Part 45, insurance, asks how to price a promise whose cost is learned last: premiums paid today, claims "
+                "unknown for years.",
         outside="Part 43's banks and capital rules; Quant, Built on market making and microstructure; Economics, Built on "
                 "information and auctions; Chen and Ritter's 'Seven Percent Solution'; the Federal Reserve's Z.1 accounts.",
         objectives={
@@ -89,16 +106,20 @@ PARTS = [
         question="How does a business that expects to pay out most of what it takes in last for three centuries?",
         story="The part opens in Edward Lloyd's coffee shop by the Thames in the 1680s and in Omaha, where Berkshire Hathaway's "
               "insurers held $176bn of float at the end of 2025, made a $9.5bn underwriting profit and earned $12.5bn on their "
-              "investments. The viewer runs a motor insurer as rivals cut prices: following them makes about 94 over ten years and "
-              "drops capital to 33 after a catastrophe; keeping the whole gap to a fair price makes 349; keeping 70% of it makes "
+              "investments. The viewer runs a motor insurer as rivals cut prices, choosing first to follow them, meet them halfway "
+              "or hold an adequate price: following them makes about 94 over ten years and drops capital to 33 after a "
+              "catastrophe; keeping the whole gap to a fair price makes 349 and meeting them halfway 381; keeping 70% of it makes "
               "436. Pooling shrinks one driver's 624% swing to 0.6% across a million, but a shared catastrophe leaves 10%. A "
               "$500 pure premium becomes a $694 premium; adverse selection takes a one-price book from $694 to $972. Progressive's "
               "direct car liability triangle gives chain-ladder factors of 1.87, 1.18, 1.06 and 1.02 and a reserve of $13.0bn; its "
               "first estimates for 2021-2024 moved by -3% to +3%. GEICO's dollar is 72.3 cents of claims and 12.4 of costs; "
               "Progressive's combined ratio met its 96 goal in 28 of 30 years. Allstate went from 104.5 to 85.2; RenaissanceRe "
-              "lost $1.09bn to the California wildfires and still earned 25.9%; MetLife holds $745bn on $28bn of equity. The "
-              "series gives 55% that Progressive's 2027 combined ratio is 90 or higher.",
-        handoff="Part 46, asset management, follows the savings that insurers, pension funds and families hand to managers.",
+              "lost $1.09bn to the California wildfires and still earned 25.9%; MetLife holds $745bn on $28bn of equity. Outside "
+              "America, in dollars: Ping An's $77.8bn of insurance revenue, Munich Re's $68.3bn, LIC's $57.8bn of premiums (55% "
+              "of India's life premiums) and Japan Post Insurance's $37.3bn of ordinary income. Our call gives 55% that "
+              "Progressive's 2027 combined ratio is 90 or higher.",
+        handoff="Part 46, asset management, follows the savings that insurers, pension funds and families hand to managers for "
+                "a fee every year, win or lose, and asks what to make of a fund that promised not even to try to beat the market.",
         outside="Part 6's cycle and Part 43's banks; Economics, Built's information and insurance parts (adverse selection, the "
                 "positive-correlation test); Statistics, Built's loss distributions and the law of large numbers.",
         objectives={
@@ -222,12 +243,16 @@ PARTS = [
               "volume, 13.7 cents a transaction; PayPal's revenue is 1.85% of its volume, of which 0.89% goes out as transaction "
               "expense. America's debit cap holds large banks' interchange at 0.47% of a purchase against 1.21% for exempt banks. "
               "American Express gave 65% of its $37.4bn of merchant fees back as rewards and services; in the Works a cash payer "
-              "loses $139 a year to card fees in prices, a rewards card user $42. India's UPI carried 25.47bn payments in "
-              "October 2026, near Visa's 28bn a month worldwide; Brazil's Pix grew from 1.22bn to 7.10bn interbank payments a "
-              "month in four years. Western Union keeps 3.3% of $107bn sent abroad; Affirm's volume rose from $26.6bn to "
-              "$50.2bn in two years. The RBI's 2022 expectation of 50% a year for UPI was almost exactly met to March 2025 "
-              "(48.7%), and growth then slowed to 30%. The series gives 60% that UPI processes 30bn payments in a month of 2027.",
-        handoff="Part 49, the toll collectors, follows the other companies that earn a fee every time money moves.",
+              "loses $139 a year to card fees in prices, a rewards card user $42. India's UPI carried 24.07bn payments in "
+              "September 2026 by the RBI's count, near Visa's 28bn a month worldwide; Brazil's Pix grew from 1.22bn to 7.10bn "
+              "interbank payments a month in four years. Western Union keeps 3.3% of $107bn sent abroad; Affirm's volume rose "
+              "from $26.6bn to $50.2bn in two years. Abroad, Adyen kept 53% of $2.67bn of net revenue as EBITDA, PayPay 21% of "
+              "$2.55bn as operating profit and Paytm 6% of $0.97bn; China's non-bank firms handled 1,325bn online payments and "
+              "UnionPay's interbank system 380bn, against Visa's 336bn. The RBI's 2022 expectation of 50% a year for UPI was "
+              "beaten by its own count, 55.8% a year from 2021 to 2025, though yearly growth fell from 91% to 33%. The part "
+              "gives 60% that UPI processes 30bn payments in a month of 2027.",
+        handoff="Part 49, the toll collectors, asks why a borrower pays for its own credit rating, and why nobody undercuts "
+                "the few firms that rate the bonds, keep the indexes and run the exchanges.",
         outside="Part 3's accounts, Part 5's moat and Part 43's banks; Economics, Built's two-sided platform (Armstrong) and "
                 "its platform part; Quant, Built's market microstructure.",
         objectives={
@@ -267,10 +292,13 @@ PARTS = [
               "house leaves a seventh of the gross owed; CME held $156bn of cash margin and $187bn of securities. CME's data revenue "
               "rose 13% while volume rose 6%. MSCI's linked ETF assets rose from $1.72tn to $2.34tn; S&P's index arm kept 69%. "
               "FICO's scores sold to lenders doubled in two years, to $1.42bn. State Street earns about $99 a year on every $1m it "
-              "holds. Called it? scores the mortgage ratings of 2006-07: Moody's downgraded 83% of its 2006 Aaa mortgage tranches, "
-              "and 76% and 89% of the investment-grade tranches of 2006 and 2007 went to junk. The series gives 60% that CME's "
-              "average daily volume is 32 million contracts or more in 2027.",
-        handoff="Act IX, People, begins with Part 50, hospitals and doctors, where the bill is paid by someone other than the patient.",
+              "holds. Abroad, HKEX kept 73% of $3.74bn before tax, India's NSE 74% of $2.15bn, Japan Exchange Group 59% of $1.33bn, "
+              "Deutsche Börse 47% of $6.81bn and LSEG, mostly a data business now, 22% of $11.85bn. Called it? scores the mortgage "
+              "ratings of 2006-07: Moody's downgraded 83% of its 2006 Aaa mortgage tranches, and 76% and 89% of the "
+              "investment-grade tranches of 2006 and 2007 went to junk. The part gives 60% that CME's average daily volume is 32 "
+              "million contracts or more in 2027.",
+        handoff="Part 50, hospitals and doctors, opens Act IX by asking who sets the price of a hospital stay, when the patient "
+                "is usually not the one who pays most of it.",
         outside="Part 5's moat, Part 44's markets and Part 46's index funds; Economics, Built's certification and platform parts "
                 "and its persuasion part (ratings as information); Quant, Built's market microstructure.",
         objectives={

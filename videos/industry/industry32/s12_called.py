@@ -29,11 +29,11 @@ class Called(VoiceoverScene):
         beat(self,
              "First, a company's own words. <bookmark mark='a'/> In November 2020 Wish, a mobile marketplace for "
              "affordable goods whose merchants were mostly in China, told investors it was one of the largest and fastest-growing e-commerce platforms in "
-             "the world, with more than a hundred million monthly users. <bookmark mark='b'/> Its revenue had reached "
+             "the world, with more than a hundred million monthly users. <bookmark mark='b'/> That year its revenue reached "
              f"{W[2020][0]:.1f} billion dollars. But it was buying those users: its sales and marketing cost "
-             f"{C['sm']:.0f} per cent of its revenue in 2019. <bookmark mark='c'/> When it cut its advertising, its monthly "
+             f"{C['sm']:.0f} per cent of its revenue the year before. <bookmark mark='c'/> When it cut its advertising, its monthly "
              f"users fell {C['drop']:.0f} per cent in a year. <bookmark mark='d'/> Revenue fell to {W[2023][0]:.2f} billion "
-             f"in 2023, and in 2024 it sold its business for {C['sale']:.0f} million dollars. Large, yes; but the size was "
+             f"by 2023, and the next year it sold its business for {C['sale']:.0f} million dollars. Large, yes; but the size was "
              "rented, and the rent stopped.",
              base=[src], steps=[q, VGroup(*[VGroup(c[0], c[1], c[2]) for c in cols[:3]], lk, mk_[:3]),
                                 VGroup(*[VGroup(c[0], c[1], c[2]) for c in cols[3:5]], mk_[3:5]), VGroup(cols[5], mk_[5], verdict)])
@@ -51,15 +51,15 @@ class Called(VoiceoverScene):
                        f"against: it needs {C['line'] - E[last]:.1f} points in five quarters, a little faster than the last year's {E[last] - E[prev]:.1f}",
                        "against: dearer imports after the end of the de minimis rule, and a slower economy"], size=17).move_to([0, -0.8, 0])
         rule = tx(f"scored on the Census Bureau's first release for 2027 Q4 (FRED: ECOMPCTSA); true if {C['line']:.1f}% or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
-        tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
+        tag = estimate_tag("our call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say the Census Bureau's first estimate of the online share of American "
-             f"retail, for the last quarter of 2027, will be {C['line']:.0f} per cent or more, and give it "
-             f"{100 * C['prob']:.0f} per cent: a little worse than even. <bookmark mark='b'/> For: the share has climbed "
+             "Then a forecast of our own, set down so that it can be checked. <bookmark mark='a'/> The Census Bureau's "
+             "first estimate of the online share of American retail, for the last quarter of 2027, will be "
+             f"{C['line']:.0f} per cent or more. Our odds: {100 * C['prob']:.0f} in a hundred, a little worse than even. <bookmark mark='b'/> For: the share has climbed "
              f"steadily since 2022, from {E[prev]:.1f} to {E[last]:.1f} per cent in the last year alone. Against: it needs "
              f"another {C['line'] - E[last]:.1f} points in five quarters, slightly faster than that, and imports have got "
-             "dearer. <bookmark mark='c'/> The Census Bureau will publish the number in February 2028, and we will score "
-             "the call then, whichever way it goes.",
+             "dearer. <bookmark mark='c'/> The number arrives in February 2028, and the call is marked right or wrong "
+             "on that day.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):
@@ -68,7 +68,7 @@ class Called(VoiceoverScene):
                    tx("China: whether Temu and its rivals rebuild around warehouses in the countries they sell to", 18, MARKET),
                    tx("AI: eBay warns that AI may change how consumers search for products", 18, CLOUD)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading; eBay, Form 10-K for 2025", size=12)
+        tag = estimate_tag("our reading; eBay, Form 10-K for 2025", size=12)
         beat(self,
              "Three things to watch. <bookmark mark='a'/> The courts, where the rules of the biggest marketplace and its ad "
              "auctions are being tested. <bookmark mark='b'/> China's platforms, now that cheap parcels pay duty. "

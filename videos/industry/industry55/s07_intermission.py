@@ -38,8 +38,9 @@ class Intermission(VoiceoverScene):
         src = source("BLS via FRED; this series' arithmetic", size=12)
         beat(self,
              "<bookmark mark='a'/> Year by year it is uneven. Ticket prices rose more slowly than prices in general in the "
-             "inflation of 2021, matched it in 2022, and ran ahead in 2023 and in 2025. <bookmark mark='b'/> Since 1999, "
-             f"sports tickets beat the overall rate in {T['faster']} years out of {T['years']}.",
+             "inflation of 2021, kept pace the next year, then ran ahead in two of the three years after that. "
+             f"<bookmark mark='b'/> Since 1999, sports tickets beat the overall rate in {T['faster']} years out of "
+             f"{T['years']}.",
              base=[rows.axis, hd, src], steps=[rows, c])
 
     def jobs(self):
@@ -53,7 +54,7 @@ class Intermission(VoiceoverScene):
         src = source("BLS Current Employment Statistics via FRED (CES7071100001), seasonally adjusted", size=12)
         beat(self,
              f"<bookmark mark='a'/> And the people. Spectator sports employed about {T['e90']:.0f} thousand Americans in 1990 "
-             f"and {T['e_last']:.0f} thousand in late 2026: clubs, racetracks, and the people who run the events. "
-             f"<bookmark mark='b'/> In 2020, with the stands empty, employment fell from {T['e19']:.0f} thousand to "
-             f"{T['e20']:.0f} thousand, and took about two years to recover.",
+             "and more than twice as many in late 2026: clubs, racetracks, and the people who run the events. "
+             "<bookmark mark='b'/> In 2020, with the stands empty, employment fell by half, and took about two years to "
+             "recover.",
              base=[ch.frame, hd, src], steps=[VGroup(ch.lines["jobs in spectator sports"], ch.labels["jobs in spectator sports"]), m])

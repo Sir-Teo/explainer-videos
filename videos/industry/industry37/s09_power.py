@@ -28,10 +28,10 @@ class Power(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         beat(self,
              "How much electricity do they use? <bookmark mark='a'/> The government's estimates: "
-             f"{P['epa06']} billion kilowatt-hours in 2006, {P['lb14']} in 2014, about the same around 2017, a decade in which "
+             f"{P['epa06']} billion kilowatt-hours in 2006, {P['lb14']} in 2014, and about the same three years later: a decade in which "
              "efficiency kept pace with growth. Then the climb: Lawrence Berkeley National Laboratory's latest report puts 2024 "
-             f"at {P['lb24']} billion. <bookmark mark='b'/> Its forecast: {P['lb28']} billion in 2028 <bookmark mark='c'/> and "
-             f"{P['lb30']} billion in 2030, within a range of {P['lo30']} to {P['hi30']}.",
+             f"at {P['lb24']} billion. <bookmark mark='b'/> Its forecast more than triples that by the end of the decade, "
+             f"<bookmark mark='c'/> to {P['lb30']} billion, inside a wide range, drawn here, of what could happen.",
              base=[ch.frame, src], steps=[VGroup(L["estimates"], Lb["estimates"]), VGroup(L["LBNL's 2026 forecast"], Lb["LBNL's 2026 forecast"]),
                                           VGroup(rng, rl)])
 
@@ -43,9 +43,10 @@ class Power(VoiceoverScene):
         hd = tx("Data centres' share of all US electricity use", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("EPA (2007); LBNL (2016; 2025 Update): forecast range for 2030, 9.5% to 15.3%", size=12)
         beat(self,
-             f"As a share of all the electricity America uses: <bookmark mark='a'/> {P['share06']} per cent in 2006, "
-             f"<bookmark mark='b'/> {P['share14']} in 2014, <bookmark mark='c'/> {P['share24']} in 2024, <bookmark mark='d'/> and "
-             f"on the laboratory's middle forecast, {P['share30']} per cent in 2030: about one kilowatt-hour in every nine.",
+             "As a share of all the electricity America uses: <bookmark mark='a'/> one and a half per cent in 2006. "
+             "<bookmark mark='b'/> Not quite two per cent in 2014. <bookmark mark='c'/> Nearly five in 2024. "
+             "<bookmark mark='d'/> And on the laboratory's middle forecast, nearly twelve per cent in 2030: more than one "
+             "kilowatt-hour in every nine.",
              base=[hd, src], steps=list(bars))
 
     def cheap(self):
@@ -59,8 +60,8 @@ class Power(VoiceoverScene):
              "And yet power is not a large cost. <bookmark mark='a'/> In the Works' region, at forty dollars a megawatt-hour "
              f"the operating margin is {100 * P[40]:.0f} per cent. <bookmark mark='b'/> At eighty, {100 * P[80]:.0f}. "
              f"<bookmark mark='c'/> Even at a hundred and sixty, {100 * P[160]:.0f}. <bookmark mark='d'/> So a cloud will pay "
-             "almost any price for electricity. What it cannot do is buy more than the grid can deliver; in this series' "
-             "reading, a new connection for hundreds of megawatts can take years.",
+             "almost any price for electricity. What it cannot do is buy more than the grid can deliver, and a new "
+             "connection for hundreds of megawatts is slow to arrange.",
              base=[rows.axis, hd, tag], steps=[rows[0], rows[1], rows[2], note])
 
     def nuclear(self):
@@ -87,7 +88,7 @@ class Power(VoiceoverScene):
         g = VGroup(*[tx(t, 21, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So, in this series' reading, the order of things has turned over. <bookmark mark='a'/> A data hall can be built "
+             "So the order of things has turned over. <bookmark mark='a'/> A data hall can be built "
              "in a year or two. <bookmark mark='b'/> Servers arrive in months, when the chips are available. "
              "<bookmark mark='c'/> A new high-voltage connection, or a new power plant, can take far longer. The cloud's "
              "capacity plan from chapter one now starts with the power company.",

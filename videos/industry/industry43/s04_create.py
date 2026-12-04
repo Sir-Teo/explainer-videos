@@ -98,7 +98,7 @@ class Create(VoiceoverScene):
              "That is why most money is bank deposits. <bookmark mark='a'/> Americans and the world hold about "
              f"{X['cur_last']:.1f} trillion dollars of American notes and coins. <bookmark mark='b'/> Deposits at American "
              f"commercial banks come to about {X['dep_last']:.0f} trillion, roughly {X['ratio']:.0f} times as much. Nearly all "
-             "the money you will spend this year began as a loan that some bank decided to make.",
+             "the money you will spend this year exists because some bank made a loan.",
              base=[ch.frame, src], steps=[VGroup(L["notes and coins in circulation"], Lb["notes and coins in circulation"]),
                                           VGroup(L["deposits at commercial banks"], Lb["deposits at commercial banks"])])
 
@@ -127,9 +127,8 @@ class Create(VoiceoverScene):
                  ("borrowers, capital and the central bank's rate set the limit", RATE)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
-             "The idea to carry into the rest of the film: <bookmark mark='a'/> a bank does not wait for savings before it lends. "
-             "Its loan creates the deposit, and a repayment destroys it. <bookmark mark='b'/> Most of the money in an economy "
-             "is deposits that banks created this way. <bookmark mark='c'/> Spending moves those deposits from bank to bank, and "
-             "reserves follow. <bookmark mark='d'/> What holds it all in check is whether borrowers repay, how much capital "
-             "stands behind the loans, and the price the central bank sets.",
+             "The idea to carry into the rest of the film: <bookmark mark='a'/> a bank's loan creates the deposit, and a "
+             "repayment destroys it. <bookmark mark='b'/> So most money is deposits that banks created by lending. "
+             "<bookmark mark='c'/> Spending moves them from bank to bank, with reserves behind them. <bookmark mark='d'/> And "
+             "borrowers, capital and the central bank's rate set the limit.",
              base=[head("Where deposits come from")], steps=list(g))

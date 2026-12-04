@@ -4,6 +4,10 @@ The Forms 10-K for 2025 of Amazon, Alphabet, Equinix, Digital Realty, CoreWeave 
 the third quarter of 2026 of Amazon and Alphabet; Amazon's 10-Ks for 2006 and 2015; the EPA's 2007 report to Congress on
 server and data-centre energy efficiency; Lawrence Berkeley National Laboratory's data-centre energy reports of 2016 and
 2026 (the '2025 Update').  Series are the Filing Room's SEC, Census and FRED extracts.
+
+Added 2026-12-03 for the landscape beyond America: the Forms 20-F of Alibaba (fiscal year to March 2026), GDS Holdings and
+Nebius Group (2025) and Sify Technologies (fiscal year to March 2026); SAKURA internet's summary of results for the fiscal
+year to March 2026; the Federal Reserve's H.10 yuan rate for April 2025 to March 2026.
 """
 
 from explainer.industry.register import Row, add
@@ -24,10 +28,20 @@ CEG = SEC + "1868275/000186827526000032/ceg-20251231.htm"
 EPA = "https://www.energystar.gov/ia/partners/prod_development/downloads/EPA_Datacenter_Report_Congress_Final1.pdf"
 LBNL16 = "https://www.osti.gov/servlets/purl/1372902"
 LBNL25 = "https://www.osti.gov/servlets/purl/3374245"
+C2 = "2026-12-03"  # rows added in the editing pass of December 2026: the landscape beyond America
+BABA = SEC + "1577552/000119312526231755/baba-20260331.htm"
+GDS = SEC + "1526125/000110465926051006/gds-20251231x20f.htm"
+NBIS = SEC + "1513845/000110465926052948/nbis-20251231x20f.htm"
+SIFY = SEC + "1094324/000155485526001437/sify-20260331.htm"
+SAKURA = "https://www.sakura.ad.jp/corporate/wp-content/uploads/2026/04/en-260427-ir_1.pdf"
 
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
 
 
 def am(key, value, unit, definition, fact="2025"):
@@ -180,4 +194,46 @@ add(
     wk("wk37.ai_servers", 90, "US$ million", "accelerated servers and network per MW of IT load in an AI hall", 50, 150),
     wk("wk37.ai_rev", 45, "US$ million a year", "revenue per MW of IT load in use in an AI hall", 25, 70),
     wk("wk37.ai_opex", 4, "US$ million a year", "staff, engineering, sales and network per MW built in an AI hall", 2, 6),
+
+    # Beyond America: companies that do not appear in the Filing Room's extract, from their own filings
+    r2("ba37.cloud", 158.132, "CNY billion", "revenue of Alibaba's Cloud Intelligence Group, fiscal year to 31 March 2026 (RMB 118,028m "
+       "a year before)", "Alibaba Group, Form 20-F for fiscal 2026, Item 5", BABA, "FY to 2026-03-31"),
+    r2("ba37.cloud25", 118.028, "CNY billion", "revenue of Alibaba's Cloud Intelligence Group, fiscal year to 31 March 2025",
+       "Alibaba Group, Form 20-F for fiscal 2026, Item 5", BABA, "FY to 2025-03-31"),
+    r2("ba37.ebita", 14.265, "CNY billion", "Cloud Intelligence Group's adjusted EBITA (its segment profit measure), fiscal 2026",
+       "Alibaba Group, Form 20-F for fiscal 2026, Item 5", BABA, "FY to 2026-03-31"),
+    r2("gd37.rev", 11.4323, "CNY billion", "GDS Holdings' net revenue, 2025, from data centres in China (area utilized 504,843 sqm)",
+       "GDS Holdings, Form 20-F for 2025, Item 5", GDS, "2025"),
+    r2("gd37.op", -0.05575, "CNY billion", "GDS's loss from operations, 2025, after impairments of long-lived assets",
+       "GDS Holdings, Form 20-F for 2025, Item 5", GDS, "2025"),
+    r2("gd37.impair", 1.5612, "CNY billion", "GDS's impairment losses of long-lived assets, 2025, 'mainly due to lower sales price and "
+       "slower move-in of certain data centers with fixed lease terms'", "GDS Holdings, Form 20-F for 2025, Item 5", GDS, "2025"),
+    r2("nb37.rev", 0.5298, "US$ billion", "Nebius Group's total revenues, 2025 (the AI cloud $480.3m); headquartered in Amsterdam",
+       "Nebius Group, Form 20-F for 2025, Item 5", NBIS, "2025"),
+    r2("nb37.op", -0.6117, "US$ billion", "Nebius's loss from operations, 2025", "Nebius Group, Form 20-F for 2025, Item 5", NBIS, "2025"),
+    r2("nb37.capex", 4.066, "US$ billion", "Nebius's purchases of property and equipment, 2025", "Nebius Group, Form 20-F for 2025, Item 5",
+       NBIS, "2025"),
+    r2("nb37.msft", 17.4, "US$ billion", "estimated total value of Nebius's five-year GPU contract with Microsoft, 'up to about $17.4 "
+       "billion through 2031'", "Nebius Group, Form 20-F for 2025, Item 10 (material contracts)", NBIS, "2025-09-07"),
+    r2("sk37.sales", 35.301, "JPY billion", "SAKURA internet's consolidated net sales, fiscal year to 31 March 2026",
+       "SAKURA internet, summary of financial results for the fiscal year ended March 31, 2026, p. 1", SAKURA, "FY to 2026-03-31"),
+    r2("sk37.op", -0.403, "JPY billion", "SAKURA internet's operating loss, fiscal 2026 (operating profit of JPY 4,145m a year "
+       "before), 'primarily due to' staff investment and 'increases in depreciation from GPU-related investments'",
+       "SAKURA internet, summary of financial results for the fiscal year ended March 31, 2026, pp. 1-2", SAKURA, "FY to 2026-03-31"),
+    r2("sk37.invest", 24.643, "JPY billion", "SAKURA internet's net cash used in investing activities, fiscal 2026, mainly equipment "
+       "for generative AI services", "SAKURA internet, summary of financial results for the fiscal year ended March 31, 2026, p. 4",
+       SAKURA, "FY to 2026-03-31"),
+    r2("sf37.rev", 44.877, "INR billion", "Sify Technologies' revenue, fiscal year to 31 March 2026 (data center services INR 17,519m)",
+       "Sify Technologies, Form 20-F for fiscal 2026, Item 5", SIFY, "FY to 2026-03-31"),
+    r2("sf37.op", 3.013, "INR billion", "Sify's operating profit, fiscal 2026 (6.71% of revenue)", "Sify Technologies, Form 20-F for "
+       "fiscal 2026, Item 5", SIFY, "FY to 2026-03-31"),
+    r2("sf37.dc", 17.519, "INR billion", "Sify's revenue from data center services, fiscal 2026", "Sify Technologies, Form 20-F for "
+       "fiscal 2026, Item 5", SIFY, "FY to 2026-03-31"),
+    r2("sf37.mw", 192.36, "MW", "Sify's built data-center capacity across 14 facilities (operational capacity 128.40 MW)",
+       "Sify Technologies, Form 20-F for fiscal 2026, Item 4", SIFY, "2026-03-31"),
+    r2("sf37.mwop", 128.40, "MW", "Sify's operational data-center capacity", "Sify Technologies, Form 20-F for fiscal 2026, Item 4",
+       SIFY, "2026-03-31"),
+    Row("fx37.cny.fy26", 7.1002, "CNY per US$", "average of the monthly averages, April 2025 to March 2026 (Alibaba's fiscal year)",
+        "Federal Reserve H.10 via FRED (EXCHUS)", "https://fred.stlouisfed.org/series/EXCHUS", "2025-04 to 2026-03", C2, "official",
+        parts=(37, 38)),
 )

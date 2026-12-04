@@ -60,11 +60,12 @@ class Called(VoiceoverScene):
         rule = tx("scored on Lilly's fourth-quarter results or Form 10-K for 2026, due February 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Lilly's 2026 revenue will reach at least {C['g2026_oct'][1]:.0f} "
-             f"billion dollars, the top of its raised range, and give it {100 * C['prob']:.0f} per cent. "
-             "<bookmark mark='b'/> For: it beat its range comfortably last year and has kept raising. Against: by late "
-             "October most of the year is known, so there is little room left to surprise, and its prices are falling. "
-             "<bookmark mark='c'/> Lilly's report in February will settle it. Fifty-five per cent is only a little better "
-             "than a coin: we think the company is still leaning low, but not by much. If revenue lands inside its range, "
-             "we were wrong, and the call stays in the log either way.",
+             "So what do we expect? <bookmark mark='a'/> Our forecast: Lilly's 2026 revenue will reach at least "
+             f"{C['g2026_oct'][1]:.0f} billion dollars, the top of its raised range. We put the chance at "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> In favour: it beat its range comfortably last "
+             "year and has kept raising. Against: by late October most of the year is known, so there is little room "
+             "left to surprise, and its prices are falling. <bookmark mark='c'/> The annual results in February will "
+             "decide it. That is only a little better than a coin toss: we think the company is still leaning low, but "
+             "not by much. If revenue lands inside its range, we were wrong, and the forecast stays in the log either "
+             "way.",
              base=[tag], steps=[claim, why, rule])

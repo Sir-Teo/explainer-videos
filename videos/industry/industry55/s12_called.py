@@ -6,8 +6,7 @@ from videos.industry.industry55.common import *  # noqa: F403
 class Called(VoiceoverScene):
     def construct(self):
         card(self, 10, "Called it?", "Did the stadium's money arrive as forecast?",
-             "Chapter ten. Called it? This series checks forecasts against what happened. Here, the forecast that paid for a "
-             "stadium.", lit=("change",))
+             "Chapter ten. Called it? A forecast, checked against what happened. Here, the forecast that paid for a stadium.", lit=("change",))
         self.forecast()
         self.actual()
         self.gap()
@@ -43,10 +42,10 @@ class Called(VoiceoverScene):
         m = marker(ch.ax, 2016, C["actual"][2016], f"2016: {mn(C['actual'][2016], 1)}", CLUB, side=DOWN)
         src = source("Minnesota House Fiscal Analysis, 'Lawful Gambling Tax Receipt Detail' (October 2021), from the Department of Revenue", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the forecast. <bookmark mark='b'/> And here is what came in, all forms of charitable "
-             f"gambling together: {C['actual'][2013]:.1f} million dollars in fiscal 2013, barely above the old base. "
-             f"<bookmark mark='c'/> {C['actual'][2016]:.1f} million in fiscal 2016, {C['hit16']:.0f} per cent of the target. "
-             f"Receipts kept growing, to {C['actual'][2019]:.1f} million in 2019, but had not reached the 2016 target by 2020.",
+             "<bookmark mark='a'/> First, the forecast again. <bookmark mark='b'/> And here is what came in, all forms of "
+             f"charitable gambling together: {C['actual'][2013]:.1f} million dollars in fiscal 2013, barely above the old "
+             f"base. <bookmark mark='c'/> In fiscal 2016, {C['hit16']:.0f} per cent of the target. Receipts kept growing, but "
+             "had still not reached that target by 2020.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["forecast"], ch.labels["forecast"]), VGroup(ch.lines["receipts"], ch.labels["receipts"]), m])
 
     def gap(self):
@@ -56,10 +55,10 @@ class Called(VoiceoverScene):
                         (mn(C["short"], 0), "the shortfall against the forecast, fiscal 2013 to 2016", PUBLIC)], y=0.5, size=38, span=12.4)
         src = source("Minnesota House Fiscal Analysis (2021); Minnesota Department of Revenue (2012); this series' sum", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In the first year, the receipts above the old base, the money counted for the stadium, came "
-             f"to {1000 * C['s13']:.0f} thousand dollars. <bookmark mark='b'/> The forecast had been {C['rise13']:.1f} million. "
-             f"<bookmark mark='c'/> Over four years the receipts fell {C['short']:.0f} million dollars short of the forecast. "
-             "The stadium was built all the same.",
+             "<bookmark mark='a'/> In the first year, the receipts above the old base, the money counted for the stadium, "
+             f"came to {1000 * C['s13']:.0f} thousand dollars. <bookmark mark='b'/> The forecast had been some four hundred "
+             f"times as much. <bookmark mark='c'/> Over four years the receipts fell {C['short']:.0f} million dollars short of "
+             "the forecast. The stadium was built all the same.",
              base=[src], steps=list(c))
 
     def verdict(self):
@@ -72,10 +71,10 @@ class Called(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' verdict", size=12)
         beat(self,
-             "<bookmark mark='a'/> The verdict: wrong, by a wide margin. <bookmark mark='b'/> The forecast assumed the new games "
-             "would find players at once. <bookmark mark='c'/> They found them slowly; receipts grew every year but one up to "
-             "2020. <bookmark mark='d'/> The stadium was built anyway, and when money earmarked for a public share falls short, "
-             "the difference falls on the state's other money. In this series' reading that is the usual shape: the forecast "
+             "<bookmark mark='a'/> The verdict: wrong, by a wide margin. <bookmark mark='b'/> The forecast assumed the new "
+             "games would find players at once. <bookmark mark='c'/> They found them slowly; receipts grew every year but one "
+             "up to 2020. <bookmark mark='d'/> The stadium was built anyway, and when money earmarked for a public share "
+             "falls short, the difference falls on the state's other money. That, we think, is the usual shape: the forecast "
              "that sells a stadium is optimistic, and the public carries the difference.",
              base=[tag], steps=list(g))
 
@@ -96,11 +95,12 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> We say the price of a ticket to a sporting event will rise faster than prices in "
-             f"general over 2027, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it has done so in "
-             f"{C['faster']} years out of {C['years']}, and comfortably in 2025. Against: in the latest twelve months it rose "
-             f"only {C['sp_yoy']:.1f} per cent, against {C['cp_yoy']:.1f} for all prices, and a weak economy would hit tickets "
-             "before groceries. <bookmark mark='c'/> The Bureau of Labor Statistics will settle it in January 2028.",
+             "Our own call looks ahead. <bookmark mark='a'/> Will the price of a ticket to a sporting event rise faster than "
+             f"prices in general over 2027? We put the chance at {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it "
+             "has done so in most years, and comfortably in 2025. Against: in the latest twelve months it rose only "
+             f"{C['sp_yoy']:.1f} per cent, less than all prices did, and a weak economy would hit tickets before groceries. "
+             "<bookmark mark='c'/> The answer arrives in January 2028, when the Bureau of Labor Statistics publishes "
+             "December's prices.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

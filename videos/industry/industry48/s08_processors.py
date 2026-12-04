@@ -77,7 +77,7 @@ class Processors(VoiceoverScene):
         beat(self,
              "Revenue can mislead in payments, so look inside Block's. <bookmark mark='a'/> Commerce enablement, mostly Square, "
              "is the largest piece. <bookmark mark='b'/> Financial solutions, lending and banking among them, is next. "
-             "<bookmark mark='c'/> And {get('bk48.btc'):.1f} billion from bitcoin it sells to Cash "
+             f"<bookmark mark='c'/> And {get('bk48.btc'):.1f} billion from bitcoin it sells to Cash "
              "App users, which costs it almost as much to buy. <bookmark mark='d'/> Block's gross profit, what is left after those "
              f"costs, was {get('bk48.gp'):.1f} billion.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])

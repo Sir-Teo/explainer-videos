@@ -29,13 +29,11 @@ class Hook(VoiceoverScene):
         beat(self,
              "Picture an office tower in an American city: the same floors, the same lifts, the same address, year after "
              "year. Its price is another matter. Every quarter the Federal Reserve publishes an index of what American "
-             "commercial buildings sell for: offices, "
-             "shops, warehouses, flats. <bookmark mark='a'/> In the summer of 2007 it stood at "
-             f"{idx[a]:.0f}, against 100 in 2001. <bookmark mark='b'/> By the end of 2009 it had fallen "
-             f"{abs(100 * H['fall1']):.0f} per cent. <bookmark mark='c'/> It climbed to a new high in the spring of 2023, "
-             f"<bookmark mark='d'/> then fell {abs(100 * H['fall2']):.0f} per cent in two years, before recovering "
-             f"{100 * H['since']:.0f} per cent by mid-2026. The buildings barely changed. "
-             "Something else moved their price.",
+             "commercial buildings sell for: offices, shops, warehouses, flats. <bookmark mark='a'/> By the summer of 2007 "
+             "it stood three quarters above its level of 2001. <bookmark mark='b'/> Two years later it had lost almost two "
+             "fifths of its value. <bookmark mark='c'/> It climbed to a new high in the spring of 2023, "
+             "<bookmark mark='d'/> then fell by more than an eighth in two years, before winning back part of the fall. The "
+             "buildings barely changed. Something else moved their price.",
              base=[ch.frame, tower, src], steps=[[ch.lines["commercial property prices"], m1], m2, m3, m4])
 
     def office(self):
@@ -55,10 +53,10 @@ class Hook(VoiceoverScene):
         beat(self,
              "And the average hides the office. <bookmark mark='a'/> In 2022 three finance professors, Arpit Gupta, Vrinda "
              "Mittal and Stijn Van Nieuwerburgh, revalued New York's office buildings for a world that works from home: "
-             f"lower rents, emptier floors, a higher risk. They estimated a fall of about {abs(G['short']):.0f} per cent in "
-             f"2020, <bookmark mark='b'/> and {abs(G['long']):.0f} per cent in the long run. <bookmark mark='c'/> Extrapolated "
-             f"to every office in America, a loss of about {G['us']:.0f} billion dollars of value. Not a building had fallen "
-             "down.",
+             "lower rents, emptier floors, a higher risk. They estimated that the buildings lost about forty-five per cent of their value in "
+             "2020, <bookmark mark='b'/> and would stay about two fifths below it in the long run. <bookmark mark='c'/> "
+             f"Extrapolated to every office in America, that is a loss of about {G['us']:.0f} billion dollars. Not a "
+             "building had fallen down.",
              base=[t0, t1, src, tag], steps=[c[0], c[1], c[2]])
 
     def formula(self):

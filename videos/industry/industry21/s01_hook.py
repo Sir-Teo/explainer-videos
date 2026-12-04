@@ -26,12 +26,12 @@ class Hook(VoiceoverScene):
         beat(self,
              "Picture an operating theatre in which the surgeon is not standing at the table at all, but sitting at a "
              "console a few feet away, moving a robot's arms, which hold the instruments inside the patient through small "
-             "cuts. In 2025 surgeons around the world performed about three point one five million operations like that, "
-             "with robots made by one company, Intuitive. <bookmark mark='a'/> There were "
-             f"{H['base']:,} of these robots in hospitals, each doing about {H['per_system']:.0f} operations a year. "
-             f"<bookmark mark='b'/> A robot sells for between {H['price'][0]:.1f} and {H['price'][1]:.1f} million dollars. "
-             "<bookmark mark='c'/> And every operation uses instruments with limited lives, which expire or wear out, worth "
-             f"between {H['ia'][0]:,} and {H['ia'][1]:,} dollars to the company each time.",
+             "cuts. In 2025 surgeons around the world performed more than three million operations like that, with "
+             "robots made by one company, Intuitive. <bookmark mark='a'/> There were "
+             f"{H['base']:,} of these robots in hospitals, each doing more than one operation every working day. "
+             f"<bookmark mark='b'/> A robot sells for up to {H['price'][1]:.1f} million dollars. <bookmark mark='c'/> And every operation uses instruments with limited lives, which "
+             "expire or wear out, worth up to a few thousand dollars to the company each time. The robot is sold once; "
+             "the instruments are sold every day.",
              base=[src, bot, c[0]], steps=[c[1:], price, inst], after=arms)
 
     def three(self):

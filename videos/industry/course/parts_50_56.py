@@ -19,9 +19,13 @@ PARTS = [
               "that follows patients and private insurers rose 5.5 times, the one that counts every payer 2.5 times. Called it? "
               "scores CMS's 2016 projection: spending grew 5.78% a year against 5.8% forecast, but health's share of GDP reached "
               "18.0% rather than 20.1%, because the economy grew faster in dollars. The series gives 60% that American hospital "
-              "care in 2026 is $1.9tn or more.",
-        handoff="Part 51 follows the payers themselves: health insurers, the managers of drug benefits and the channel that carries "
-                "a prescription from the factory to the pharmacy counter.",
+              "care in 2026 is $1.9tn or more. Abroad, Fresenius Helios took in $15.3bn in 2025 and kept 9.8% as operating profit, "
+              "and Apollo Hospitals $1.44bn with a 24.4% EBITDA margin; China's public hospitals were under a third of its "
+              "hospitals but held 69% of the beds, and Japan's state and public bodies ran a fifth of its hospitals with 30% of "
+              "the beds.",
+        handoff="Part 51 follows the payers themselves: the insurer that takes the premium, bargains with the hospital and hands "
+                "the prescription to a pharmacy benefit manager, and the channel that carries a drug from the factory to the "
+                "pharmacy counter. Whose side is the insurer on?",
         outside="Part 3's accounts, Part 20's drugs, Part 21's devices and Part 45's insurers; Economics, Built's social insurance "
                 "part (health insurance, the Oregon lottery) and its public finance parts; Statistics, Built's survival analysis.",
         objectives={
@@ -34,7 +38,9 @@ PARTS = [
             "D": ["Score a ten-year forecast of health spending against the national accounts, and make and state a dated, "
                   "scorable forecast."],
             "I": ["Read a hospital company's 10-K: revenue by payer, costs, capacity, uncompensated care and the cost-to-charges ratio.",
-                  "Read the National Health Expenditure Accounts, MedPAC's margins and the BLS's two hospital price indexes."],
+                  "Read the National Health Expenditure Accounts, MedPAC's margins and the BLS's two hospital price indexes.",
+                  "Compare hospital groups abroad in dollars, minding their different measures of profit, and read China's and "
+                  "Japan's hospital counts by owner."],
         },
         results=[
             ("A hospital's margin", r"m = \\frac{\\sum_k s_k\\,p_k - c}{\\sum_k s_k\\,p_k},\\quad c = w\\,L + x + \\frac{F}{N}"),
@@ -237,7 +243,10 @@ PARTS = [
               "four seasons; the Knicks and Rangers paid $109.6m of revenue sharing and $44.4m of luxury tax; Formula One paid "
               "its teams $1.4bn, 36% of its revenue. Truist Park cost $722m, $392m of it public, while a survey of more than "
               "130 studies finds very limited local effects. Live Nation earned 0.4% on $20.9bn of concerts but 29% on "
-              "ticketing and 58% on sponsorship. Called it? scores Minnesota's 2012 forecast of the Vikings' stadium "
+              "ticketing and 58% on sponsorship. Beyond America and Europe, India's cricket board sold the Indian Premier "
+              "League's media rights for 2023-2027 for INR 48,390 crore, HYBE took KRW 763.9bn from concerts in 2025, almost "
+              "as much as from recorded music, and China's Damai kept 52% of its live revenue after direct costs and "
+              "marketing. Called it? scores Minnesota's 2012 forecast of the Vikings' stadium "
               "gambling taxes: $94.8m by fiscal 2016 against $56.9m received; the series gives 55% that sports tickets "
               "outpace all prices in 2027.",
         handoff="Act X begins with Part 56, the energy transition: the series reads oil, mining, electricity, chips and cars "

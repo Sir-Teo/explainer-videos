@@ -73,11 +73,12 @@ class Spread(VoiceoverScene):
         tag = estimate_tag("the Works: loans at the policy rate plus 1.5 points; the rest of the assets at the policy rate", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             "<bookmark mark='a'/> In the Works, a bank whose depositors accept forty per cent of each rate rise earns a wider "
-             "margin the higher rates go. <bookmark mark='b'/> A bank whose depositors demand seventy per cent, because they are "
-             "large companies or because they can move their money in one tap, earns far less. In this series' reading, that "
-             "is the deposit franchise: millions of small, loyal, insured accounts that do not chase the best rate. It is the "
-             "bank's moat.",
+             "Back in the Works, with chapter one's model bank: <bookmark mark='a'/> a "
+             "bank whose depositors accept forty per cent of each rate rise earns a wider margin the higher rates go. "
+             "<bookmark mark='b'/> A bank whose depositors demand seventy per cent, because they are large companies or because "
+             "they can move their money in one tap, earns far less. Bankers call the first kind a deposit franchise: millions "
+             "of small, loyal, insured accounts that do not chase the best rate. It is the bank's moat, the advantage a rival "
+             "cannot simply copy.",
              base=[ch.frame, tag], steps=[VGroup(L["deposit beta 0.4"], Lb["deposit beta 0.4"]), VGroup(L["deposit beta 0.7"], Lb["deposit beta 0.7"])])
 
     def lesson(self):

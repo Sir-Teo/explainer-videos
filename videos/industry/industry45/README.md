@@ -5,8 +5,9 @@ Part 45 of a sixty-four-part series on how each industry works (see [the series 
 what it takes in last for three centuries? It answers with Lloyd's own account of its origins; Berkshire Hathaway's Form 10-K
 for 2025; Progressive's annual reports for 2005, 2010, 2015, 2020 and 2025, its 10-Q to September 2026 and its October 2026
 results; Allstate's, RenaissanceRe's, MetLife's and Marsh McLennan's Forms 10-K for 2025; the BLS's producer prices of
-insurance premiums and the Federal Reserve's financial accounts; the SEC company facts of twenty-two insurers and brokers; and
-the Works' insurer. The answer: by pooling, which turns one person's wild risk into a tame average, except for the catastrophes
+insurance premiums and the Federal Reserve's financial accounts; the SEC company facts of twenty-two insurers and brokers;
+Munich Re's annual report for 2025, Ping An's results for 2025, the Indian regulator IRDAI's annual report for 2024-25 and
+the Japan Post Group's integrated report for 2026; and the Works, the model companies built in code, here an insurer. The answer: by pooling, which turns one person's wild risk into a tame average, except for the catastrophes
 that strike everyone at once; by pricing each policy for the chance and size of its claims and its costs; by setting aside a
 reserve, a forecast, for what it still owes; by being paid first and investing the float until the claims come; and by keeping
 its price when rivals cut theirs, so that it has the capital to grow when the catastrophe comes and prices turn.
@@ -18,7 +19,8 @@ profit of $9.5bn and earned $12.5bn after tax on their investments. From there i
 - Run it: hold your price. A motor insurer with 250 of premiums on 100 of capital faces three soft years (the market falls to
   82% of a fair price), a catastrophe, and a hard market (up to 118%). Following the market makes about 94 over ten years:
   its combined ratio reaches 133 in the catastrophe year, its capital falls to 33 and it is held back for three years. Keeping
-  the whole gap to a fair price makes 349; keeping 70% of it makes 436;
+  the whole gap to a fair price makes 349 and meeting the market halfway 381; keeping 70% of it makes 436. The viewer chooses
+  first: follow the market (A), meet it halfway (B) or hold an adequate price (C);
 - pooling: a 5% chance of a $10,000 claim; the swing of the average from 624% for one driver to 0.6% for a million; a 10%
   shared loss that no pool removes; what is and is not insurable;
 - pricing: a $500 pure premium becomes a $694 premium; rating factors; adverse selection, which takes a one-price book of
@@ -39,10 +41,16 @@ profit of $9.5bn and earned $12.5bn after tax on their investments. From there i
 - life insurance: promises over decades; MetLife's $745bn of assets on $28.4bn of equity, 26 to one; its $49.8bn of premiums
   and $22.6bn of investment income; falling rates and longer lives;
 - the landscape, November 2026: premiums; five-year returns on equity, from Aflac's 21% to Lemonade's and Root's losses; the
-  brokers, led by Marsh McLennan's $27.0bn; the insurers outside America;
-- *Called it?*: Progressive's goal of a 96 combined ratio, met in 28 of 30 years; its reserve estimates, within 3%; and this
-  series' call of 55% that its 2027 combined ratio is 90 or higher;
-- paid first, paying later: the answer, and Part 46, asset management.
+  brokers, led by Marsh McLennan's $27.0bn; outside America, Lloyd's and, in dollars, Ping An's $77.8bn of insurance revenue
+  in 2025 (its property and casualty arm at a combined ratio of 96.8), Munich Re's $68.3bn (73.5 on property-casualty
+  reinsurance), LIC's $57.8bn of premiums in the year to March 2025 (55% of India's life premiums and 66% of new individual
+  policies) and Japan Post Insurance's $37.3bn of ordinary income in the year to March 2026 (49.8% owned by Japan Post
+  Holdings, in which the government holds 38.1%);
+- *Called it?*: Progressive's goal of a 96 combined ratio, met in 28 of 30 years; its reserve estimates, within 3%; and our
+  call of 55% that its 2027 combined ratio is 90 or higher;
+- paid first, paying later: the answer; then the float waiting, invested, beside other people's savings, someone paid a fee
+  every year to manage it, and a question for Part 46, asset management: what would you make of a fund that promised not
+  even to try to beat the market?
 
 ## Build it
 
@@ -72,9 +80,12 @@ insurers' accounts (`sec_ins.csv`) and the BLS's and Federal Reserve's series (`
 | 6 | The underwriting cycle | Allstate; RenaissanceRe; Progressive's growth; the turn in 2026; why it cycles; the lesson |
 | 7 | Catastrophe and reinsurance | Shared losses; the layer; what it pays; the wildfires; leaving California; the lesson |
 | 8 | Life insurance: a balance-sheet business | The promise; MetLife's balance sheet; its income; the risks; the lesson |
-| 9 | The landscape, November 2026 | Premiums; returns on equity; the brokers; the world |
-| 10 | Called it? | Progressive's goal; thirty years scored; its reserves scored; this series' call; the path; what to watch |
-| — | Paid first, paying later | The answer; Part 46, asset management |
+| 9 | The landscape, November 2026 | Premiums; returns on equity; the brokers; China, Europe, India and Japan in dollars |
+| 10 | Called it? | Progressive's goal; thirty years scored; its reserves scored; our call; the path; what to watch |
+| — | Paid first, paying later | The answer; the umbrella, the storm and the fee jar; Part 46's question |
+
+Dated chapters, re-rendered at a yearly refresh: the opening, the intermission, 6, 9 and 10 (`DATED` in `manifest.py`); the
+rest are durable.
 
 ## What is computed, and from what
 
@@ -87,7 +98,11 @@ adequate in a hard market, less 1.5% for each 1% it is dearer than the market; a
 Float of a year's premium earns 4%. Premiums may not exceed three times capital, which starts at 100 against premiums of 250.
 Pooling assumes a 5% chance of a claim averaging $10,000 with a coefficient of variation of one; the shared loss has a standard
 deviation of 10% of the expected cost. The chain ladder uses volume-weighted factors on the paid triangle. The landscape's
-returns are medians of net income over year-end shareholders' equity for 2021-2025.
+returns are medians of net income over year-end shareholders' equity for 2021-2025. Outside America the measures differ and
+are labelled: insurance revenue under IFRS 17 (close to premiums earned) for Ping An and Munich Re, total premium for LIC,
+ordinary income (premiums plus investment income) for Japan Post Insurance. They are converted at the Federal Reserve's
+average exchange rates over each firm's year: the annual averages for 2025 (AEXUSEU, AEXCHUS), the mean of the monthly
+rupee rate (EXINUS) from April 2024 to March 2025 and of the monthly yen rate (EXJPUS) from April 2025 to March 2026.
 
 ## Problems and solutions
 
@@ -140,7 +155,8 @@ is why insurers buy several layers or catastrophe bonds.
 ## Lab and interactive
 
 - `python -m videos.industry.labs 45`: the cycle by the share of the gap kept; pooling; a premium; the chain ladder; GEICO,
-  Allstate and RenaissanceRe; a layer; MetLife; Progressive's goal; and this series' call.
+  Allstate and RenaissanceRe; a layer; MetLife; Progressive's goal; Ping An, Munich Re, LIC and Japan Post Insurance in
+  dollars; and our call.
 - The interactive (course site): hold your price. Choose how much of the gap to a fair price to keep while rivals cut, how
   quickly customers leave, how much worse a dear book becomes, the catastrophe and claims inflation; see your premiums and
   capital against an insurer that follows the market.
@@ -154,6 +170,10 @@ Every figure is in the Register (`explainer/industry/data/rows_p45.py`), the tab
   for 2005, 2010, 2015, 2020 and 2025, its Form 10-Q to 30 September 2026 and its October 2026 results (Form 8-K, 18 November
   2026); the Forms 10-K for 2025 of Allstate, RenaissanceRe, MetLife and Marsh McLennan; the company facts of twenty-two firms.
 - Lloyd's, Our history (lloyds.com), the market's own account of its origins.
+- Munich Re, Group Annual Report 2025 (key figures, p. 2); Ping An Insurance (Group) Company of China, Announcement of Audited
+  Results for the Year Ended December 31, 2025 (HKEX, 26 March 2026; pp. 10 and 204); Insurance Regulatory and Development
+  Authority of India, Annual Report 2024-25 (Table I.9); Japan Post Group, Integrated Report 2026 (Structure of the Japan Post
+  Group; Business Overview, p. 11).
 - FRED: the BLS's producer price indexes for private passenger auto, homeowner's and commercial auto insurance premiums, the
   CPI-U and employment in insurance carriers and related activities; the Federal Reserve's financial accounts for property and
-  casualty and for life insurance companies.
+  casualty and for life insurance companies; the Federal Reserve's exchange rates (AEXUSEU, AEXCHUS, EXJPUS, EXINUS).

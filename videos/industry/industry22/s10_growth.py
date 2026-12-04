@@ -24,8 +24,8 @@ class Growth(VoiceoverScene):
              "Look inside P&G. <bookmark mark='a'/> Beauty grew seven per cent in fiscal 2026, four points of it from "
              "selling more; its skin care grew on the premium SK-II brand, which sells above the category's average price. <bookmark mark='b'/> Grooming and "
              "health care grew four per cent, mostly from currency and price. <bookmark mark='c'/> The two biggest "
-             f"businesses, fabric and home care, {G['Fabric & Home Care'][0]:.0f} billion dollars, and baby, feminine and "
-             f"family care, {G['Baby, Feminine & Family Care'][0]:.0f} billion, grew two per cent and one. Growth comes from "
+             "businesses, fabric and home care and baby, feminine and family care, together more than half of all sales, "
+             "grew two per cent and one. Growth comes from "
              "premium versions of familiar things, and from new places. The biggest businesses, detergent and nappies, "
              "grew slowest; beauty, with its premium creams, grew fastest.",
              base=[rows.axis, lab, src], steps=[rows[0], VGroup(rows[1], rows[2]), VGroup(rows[3], rows[4])])

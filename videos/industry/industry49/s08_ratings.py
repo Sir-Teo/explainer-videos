@@ -63,10 +63,10 @@ class Ratings(VoiceoverScene):
         src = source("S&P Global, Form 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> A rating toll rises and falls with borrowing. In 2023, when high interest rates slowed new bonds, "
-             f"S&P's rating revenue was {rev[2023]:.1f} billion dollars and its margin {mar[2023]:.0f} per cent. <bookmark mark='b'/> "
-             f"In 2024 issuance came back: {rev[2024]:.1f} billion, at {mar[2024]:.0f} per cent. <bookmark mark='c'/> In 2025, "
-             f"{rev[2025]:.1f} billion at {mar[2025]:.0f} per cent. By this series' reading, most of the costs are analysts who are "
-             "there either way, so each extra bond rated is mostly profit.",
+             f"S&P's rating revenue was {rev[2023]:.1f} billion dollars, at a margin of {mar[2023]:.0f} per cent. "
+             "<bookmark mark='b'/> In 2024 issuance came back, and revenue and margin rose with it. <bookmark mark='c'/> In 2025 "
+             f"both rose again, and the margin reached {mar[2025]:.0f} per cent. The likely reason: most of an agency's costs "
+             "are analysts who are there either way, so each extra bond rated is mostly profit.",
              base=[hd, src], steps=list(bars))
 
     def shares(self):
@@ -82,7 +82,7 @@ class Ratings(VoiceoverScene):
         src = source("SEC Office of Credit Ratings, Staff Report on NRSROs (2025), from Form NRSRO", size=12)
         beat(self,
              "<bookmark mark='a'/> The SEC counts every rating outstanding at the agencies it registers. S&P has almost half. "
-             f"<bookmark mark='b'/> Moody's, {S['Moody\'s']:.0f} per cent. <bookmark mark='c'/> Fitch, {S['Fitch']:.0f}. "
+             "<bookmark mark='b'/> Moody's, nearly a third. <bookmark mark='c'/> Fitch, about an eighth. "
              "<bookmark mark='d'/> Then DBRS Morningstar, <bookmark mark='e'/> KBRA <bookmark mark='f'/> and five more, with crumbs. "
              f"The three largest held {Rt['big3_07']:.1f} per cent in 2007 and {Rt['big3']:.1f} per cent in 2024: some competition, "
              "slowly.",
@@ -100,7 +100,7 @@ class Ratings(VoiceoverScene):
                 l_.scale_to_fit_width(12.6)
         tag = estimate_tag("this series' reading; the SEC staff report on NRSROs (2025)", size=12)
         beat(self,
-             "Why so few? By this series' reading, because a rating is valuable only if others accept it. <bookmark mark='a'/> "
+             "Why so few? Because a rating is worth something only if others accept it. <bookmark mark='a'/> "
              "Rules decide what banks, insurers and funds may hold by grade. <bookmark mark='b'/> Investors write ratings into their "
              f"mandates and lenders into their contracts. <bookmark mark='c'/> Government bonds are {Rt['gov']:.0f} per cent of all "
              "ratings outstanding, and the three largest agencies rate almost all of them. <bookmark mark='d'/> A new agency's grade "
@@ -133,7 +133,8 @@ class Ratings(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the issuer pays, for the first rating and every year after. <bookmark mark='b'/> The two "
+             "The rating business, in brief. <bookmark mark='a'/> The issuer pays, for the first rating and every year after. "
+             "<bookmark mark='b'/> The two "
              "largest agencies keep over sixty cents of each rating dollar. <bookmark mark='c'/> Three agencies give ninety-three per "
              "cent of all ratings, because rules and habits name them. <bookmark mark='d'/> And when issuers can shop, grades drift "
              "up exactly where judgments differ most.",

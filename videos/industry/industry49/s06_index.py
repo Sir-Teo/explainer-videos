@@ -42,8 +42,8 @@ class Index(VoiceoverScene):
         q = tx("asset-linked fees: 'royalties payments based on the value of assets under management' in ETFs and mutual funds", 14, GREY_A).to_edge(DOWN, buff=1.1)
         src = source("S&P Global, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> S&P Global's index business took in {I_['sp']:.2f} billion dollars in 2025, and "
-             f"{I_['sp_asset']:.2f} billion of it was royalties set by the assets in funds that track its indexes. "
+             f"<bookmark mark='a'/> S&P Global's index business took in {I_['sp']:.1f} billion dollars in 2025, and nearly two "
+             "thirds of it was royalties set by the assets in funds that track its indexes. "
              "<bookmark mark='b'/> The rest came from subscriptions and licences for futures and other products. "
              f"<bookmark mark='c'/> It kept {I_['sp_margin']:.0f} per cent as operating profit.",
              base=[rows.axis, hd, src], steps=list(rows[:2]) + [VGroup(rows[2], q)])
@@ -58,8 +58,8 @@ class Index(VoiceoverScene):
         src = source("MSCI, Form 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> MSCI, the other giant, counts the money in exchange-traded funds that track its stock indexes: "
-             f"{I_['etf24'] / 1000:.2f} trillion dollars at the end of 2024, <bookmark mark='b'/> {I_['etf'] / 1000:.2f} trillion a year "
-             f"later. <bookmark mark='c'/> Its index revenue was {I_['msci']:.2f} billion, and {I_['msci_abf'] * 1000:.0f} million of it "
+             f"{I_['etf24'] / 1000:.1f} trillion dollars at the end of 2024, <bookmark mark='b'/> {I_['etf'] / 1000:.1f} trillion a year "
+             f"later. <bookmark mark='c'/> Its index revenue was about {I_['msci']:.1f} billion, and more than two fifths of it "
              "came as fees on those funds' assets and others like them.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
@@ -109,8 +109,8 @@ class Index(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> an index is a list, and funds pay to copy it. <bookmark mark='b'/> The fee is a sliver of "
-             "their assets, every year. <bookmark mark='c'/> It grows when markets rise, with no extra work. <bookmark mark='d'/> "
-             "And a fund that carries an index's name in its own cannot easily switch to a cheaper list: its investors bought that "
-             "name.",
+             "Why is a list worth so much? <bookmark mark='a'/> Because funds pay to copy it, <bookmark mark='b'/> and they pay "
+             "a sliver of their assets, every year, <bookmark mark='c'/> so the toll grows whenever markets rise, with no extra "
+             "work. <bookmark mark='d'/> And a fund that carries an index's name in its own cannot easily switch to a cheaper "
+             "list: its investors bought that name.",
              base=[head("Index providers: a list, licensed"), tag], steps=list(g))

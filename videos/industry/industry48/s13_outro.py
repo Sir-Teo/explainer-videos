@@ -32,9 +32,11 @@ class Outro(VoiceoverScene):
         t = draw.terminal(1.8, screen=IN).move_to([0, 0.3, 0])
         q = draw.qr(1.5, seed=11).move_to([4.0, 0.3, 0])
         nxt = tx("Next: Part 49, The Toll Collectors", 26, STOCK, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A card, a terminal and a printed square of dots: the plumbing under every purchase. Next time, the "
-                            "other companies that earn a fee every time money moves: exchanges, index makers and rating agencies. "
-                            "The toll collectors."):
+        with self.voiceover("A card, a terminal and a printed square of dots carry the shopping. Money that is saved and invested "
+                            "passes its own toll booths. A company that wants to borrow pays an agency to give its bonds a letter "
+                            "grade; a fund that copies a list of shares pays the company that keeps the list. Why does a borrower "
+                            "pay for its own grade, and why does nobody undercut the few firms that hand them out? Next time, the "
+                            "toll collectors."):
             self.play(LaggedStart(FadeIn(c), FadeIn(t), FadeIn(q), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

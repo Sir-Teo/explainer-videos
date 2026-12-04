@@ -65,7 +65,8 @@ class Runs(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         beat(self,
              "<bookmark mark='a'/> That is why governments insure deposits. If the last in line is paid in full whatever "
-             "happens, nobody needs to be first, and the run never starts. <bookmark mark='b'/> In America the FDIC insures "
+             "happens, nobody needs to be first, and the run never starts. <bookmark mark='b'/> In America the Federal Deposit "
+             "Insurance Corporation, the FDIC, insures "
              f"{get('fd43.limit'):,.0f} dollars per depositor at each bank, for each kind of account, and most families' savings "
              "sit below that.",
              base=[bk, tag], steps=[ins, note])
@@ -85,7 +86,7 @@ class Runs(VoiceoverScene):
              f"Mutual, {Q['wamu']:.0f} billion over {Q['wamu_days']:.0f} days. <bookmark mark='c'/> Silicon Valley Bank lost more "
              f"than {Q['outflow']:.0f} billion in a single day, <bookmark mark='d'/> and expected {Q['expected']:.0f} billion more "
              f"the next: together, the Federal Reserve reckoned, about {Q['share']:.0f} per cent of its deposits. Its customers "
-             "were a few thousand start-ups and their investors, who talked to each other and could move money from a phone.",
+             "were mostly start-ups and the funds that backed them: a close-knit crowd who could move money from a phone.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def uninsured(self):
@@ -134,7 +135,8 @@ class Runs(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a bank cannot pay everyone at once; that is what it is for. <bookmark mark='b'/> So the "
-             "fear that others will run makes everyone run. <bookmark mark='c'/> Deposit insurance removes the reason to be "
-             "first. <bookmark mark='d'/> And a central bank that lends freely removes the fire sale.",
+             "Why does it end in a day? <bookmark mark='a'/> Because a bank cannot pay everyone at once; that is what it is "
+             "for. <bookmark mark='b'/> Once depositors fear that others will run, each one's best move is to run first. "
+             "<bookmark mark='c'/> Deposit insurance takes away the reason to be first, <bookmark mark='d'/> and a central bank "
+             "that lends freely takes away the fire sale, the forced selling at any price.",
              base=[head("Runs"), tag], steps=list(g))

@@ -28,8 +28,10 @@ class Others(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> A new category of medicine was born inside an old company. Eli Lilly's tirzepatide, sold as "
              f"Mounjaro for diabetes, earned {O['mounjaro'][2024]:.1f} billion dollars in 2024 <bookmark mark='b'/> and "
-             f"{O['mounjaro'][2025]:.1f} in 2025. <bookmark mark='c'/> As Zepbound, for obesity, "
-             f"{O['zepbound'][2024]:.1f} billion in 2024, <bookmark mark='d'/> and {O['zepbound'][2025]:.1f} in 2025.",
+             f"{times(O['mounjaro'][2025] / O['mounjaro'][2024])} that the next year. <bookmark mark='c'/> As Zepbound, for "
+             "obesity, it grew "
+             + ("faster still, " if O['zepbound'][2025] / O['zepbound'][2024] > O['mounjaro'][2025] / O['mounjaro'][2024] else "too, ")
+             + f"<bookmark mark='d'/> to {O['zepbound'][2025]:.1f} billion that year.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def share(self):
@@ -65,8 +67,8 @@ class Others(VoiceoverScene):
                  ("in chapter three's terms, birth, before the crowd and the shakeout", CORE)]
         lines_beat(self,
                    "<bookmark mark='a'/> Quantum computers are earlier still. The listed makers' revenue is small and their "
-                   f"losses several times larger: <bookmark mark='b'/> IonQ, the largest, took in about {M['rev25'] * 1000:.0f} "
-                   f"million dollars in 2025 and lost {-M['op25'] * 1000:.0f} million from operations. "
+                   "losses several times larger: <bookmark mark='b'/> IonQ, the largest, lost about "
+                   f"{-M['op25'] / M['rev25']:.0f} dollars from operations for every dollar of revenue in 2025. "
                    "<bookmark mark='c'/> Machines built on trapped ions, superconducting circuits and other ideas still "
                    "compete; there is no dominant design. <bookmark mark='d'/> In chapter three's terms, this is birth: before "
                    "the crowd, and long before the shakeout.",
@@ -81,23 +83,25 @@ class Others(VoiceoverScene):
                    "<bookmark mark='a'/> Electric air taxis show a third kind of birth: certification first, revenue after. "
                    f"<bookmark mark='b'/> Joby began working with America's aviation regulator in 2017 and agreed a "
                    f"certification basis in {int(get('joby59.stage4'))}. <bookmark mark='c'/> Joby and Archer had almost no "
-                   "revenue from 2020 to 2025. <bookmark mark='d'/> Here the date of birth is set by a safety regulator, not by "
+                   "revenue in the six years chapter six counted. <bookmark mark='d'/> Here the date of birth is set by a safety regulator, not by "
                    "a market.",
                    lines, "Joby Aviation, Forms 10-K and 10-Q; SEC company facts")
 
     def state(self):
         lines = [("first customer: governments buy launches, satellites and research", NEW),
-                 (f"funder: Space Force money for Neutron's upper stage ({int(get('rklb59.ssc'))}); CHIPS funds ({int(get('rklb59.chips'))})", CORE),
+                 (f"funder: Space Force money for Neutron ({int(get('rklb59.ssc'))}); ESA, a €{get('esa59.elc.eur'):.0f}m "
+                  f"target each for {get('esa59.elc.n'):.0f} young launchers (2025)", CORE),
                  ("rule-maker: safety certification for aircraft, drugs and cars", LIVE),
                  ("standard-setter: a common design lets a market form", BET)]
         lines_beat(self,
                    "<bookmark mark='a'/> And at every birth there is the state. As first customer: governments buy launches, "
                    "satellites and research before anyone else will. <bookmark mark='b'/> As funder: Rocket Lab's filings record "
-                   f"a Space Force agreement to develop Neutron's upper stage in {int(get('rklb59.ssc'))} and a CHIPS Act "
-                   f"funding agreement in {int(get('rklb59.chips'))}. <bookmark mark='c'/> As rule-maker: no air taxi, drug or "
-                   "driverless car can sell without approval. <bookmark mark='d'/> And as standard-setter, settling the common "
-                   "designs a market can form around.",
-                   lines, "Rocket Lab's Forms 10-K for 2021 and 2025; this series' reading")
+                   "Space Force money to develop Neutron's upper stage, and a CHIPS Act agreement. Europe does it too: in 2025 "
+                   "the European Space Agency preselected five young launch companies, Germany's Isar Aerospace among them, with "
+                   f"a target of {get('esa59.elc.eur'):.0f} million euros each, partly to buy their launches, funder and first "
+                   "customer at once. <bookmark mark='c'/> As rule-maker: no air taxi, drug or driverless car can sell without "
+                   "approval. <bookmark mark='d'/> And as standard-setter, settling the common designs a market can form around.",
+                   lines, "Rocket Lab's Forms 10-K for 2021 and 2025; ESA press release, 7 July 2025; this series' reading")
 
     def lesson_(self):
         O = R["others"]
@@ -106,7 +110,7 @@ class Others(VoiceoverScene):
                 ("quantum computers: birth, before the crowd", BET),
                 ("air taxis: a regulator sets the date of birth", CORE),
                 ("the state as customer, funder, rule-maker and standard-setter", LIVE)],
-               "So: <bookmark mark='a'/> a new category of medicine earned "
+               "Beyond rockets and robotaxis: <bookmark mark='a'/> a new category of medicine earned "
                f"{O['zepbound'][2025] + O['mounjaro'][2025]:.1f} billion dollars in 2025 inside one company, with no crowd at "
                "all. <bookmark mark='b'/> Quantum computers are at birth, before the crowd. <bookmark mark='c'/> Air taxis wait "
                "for a regulator. <bookmark mark='d'/> And the state is at every birth: customer, funder, rule-maker and "

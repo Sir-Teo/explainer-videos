@@ -107,7 +107,7 @@ class Rivals(VoiceoverScene):
                 ("every win one club buys is another club's loss", BIG),
                 ("luck alone spreads records; money spreads them further", LUCK),
                 ("so a league must agree rules no ordinary industry could", TV)],
-               "So: <bookmark mark='a'/> the product is a contest made jointly by rivals. <bookmark mark='b'/> Every win one club "
+               "Four things to keep from this chapter. <bookmark mark='a'/> The product is a contest made jointly by rivals. <bookmark mark='b'/> Every win one club "
                "buys is another's loss, so spending on players is partly an arms race. <bookmark mark='c'/> Luck spreads "
                "records; money spreads them further. <bookmark mark='d'/> And so a league agrees rules that, in any ordinary "
                "industry, would be called a cartel.")

@@ -58,8 +58,8 @@ class Pool(VoiceoverScene):
         tag = estimate_tag("the Works", size=12)
         L, Lb = ch.lines, ch.labels
         beat(self,
-             "<bookmark mark='a'/> On a picture: each tenfold increase in the pool cuts the swing by about two-thirds. In this "
-             "series' reading, a big insurer's claims next year are, for most lines, about as predictable as its rent.",
+             "<bookmark mark='a'/> On a picture: each tenfold increase in the pool cuts the swing by about two-thirds. For a "
+             "pool of a million drivers like these, next year's claims are almost as predictable as rent.",
              base=[ch.frame, tag], steps=[VGroup(L["swing of the average, independent drivers"], Lb["swing of the average, independent drivers"])])
 
     def shared(self):
@@ -92,7 +92,7 @@ class Pool(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([3.3, 0.2, 0])
         um = draw.umbrella(1.4, color=FLOAT).next_to(left, UP, buff=0.3)
         st = draw.storm(1.3).next_to(right, UP, buff=0.3)
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
              "<bookmark mark='a'/> So some risks pool well: many similar drivers, houses or lives, independent of each other, "
              "with accidental losses that can be measured, each small next to the pool. <bookmark mark='b'/> Others do not: "
@@ -106,9 +106,9 @@ class Pool(VoiceoverScene):
                  ("except for losses that strike everyone at once", CAT),
                  ("those must be carried by capital or passed on", STOCK)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> one person's risk is wild; a million people's average is tame. <bookmark mark='b'/> The "
+             "Pooling, in four lines. <bookmark mark='a'/> One person's risk is wild; a million people's average is tame. <bookmark mark='b'/> The "
              "swing falls with the square root of the pool. <bookmark mark='c'/> Except for losses that strike everyone at once. "
              "<bookmark mark='d'/> Those must be carried by capital, or passed on.",
              base=[head("Pooling"), tag], steps=list(g))

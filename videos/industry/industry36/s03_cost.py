@@ -6,7 +6,7 @@ from videos.industry.industry36.common import *  # noqa: F403
 class Cost(VoiceoverScene):
     def construct(self):
         card(self, 2, "All fixed, all up front", "Where does a dollar of software revenue go?",
-             "Chapter two. All fixed, all up front. In most industries in this series, a dollar of revenue goes first to "
+             "Chapter two. All fixed, all up front. In most industries we have met so far, a dollar of revenue goes first to "
              "making the thing. In software it goes somewhere else.", lit=("make", "dollar"))
         self.dollar()
         self.copy()

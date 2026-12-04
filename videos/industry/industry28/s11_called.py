@@ -31,13 +31,23 @@ class Called(VoiceoverScene):
 
     def delta(self):
         C = R["called"]
-        pa = viz.plot_axes([4.0, 8.0], [0, 2], x_length=9.6, y_length=2.4, xticks=[4, 5, 6, 7, 8], xfmt=lambda v: f"${v:.0f}",
-                           grid=False, size=13).move_to([0.4, 0.2, 0])
+        pa = viz.plot_axes([4.0, 8.0], [0, 2], x_length=9.0, y_length=3.8, xticks=[4, 5, 6, 7, 8], xfmt=lambda v: f"${v:.0f}",
+                           grid=False, size=13).move_to([-1.2, 0.0, 0])
         ax = pa.ax
-        b1 = Line(ax.c2p(C["jan"][0], 1.5), ax.c2p(C["jan"][1], 1.5), stroke_color=BIZ, stroke_width=16)
+
+        def band(lo, hi, y, col):
+            w = ax.c2p(hi, y)[0] - ax.c2p(lo, y)[0]
+            r = Rectangle(width=w, height=0.75, stroke_width=0, fill_color=col, fill_opacity=0.85).move_to(ax.c2p((lo + hi) / 2, y))
+            r.grow = LEFT
+            return r
+        b1 = band(*C["jan"], 1.45, BIZ)
         l1 = tx(f"January 2026: ${C['jan'][0]:.2f}-{C['jan'][1]:.2f} a share", 16, BIZ, bold=True).next_to(b1, UP, buff=0.12)
-        b2 = Line(ax.c2p(C["oct"][0], 0.5), ax.c2p(C["oct"][1], 0.5), stroke_color=BAD, stroke_width=16)
+        b2 = band(*C["oct"], 0.55, BAD)
         l2 = tx(f"October 2026: ${C['oct'][0]:.2f}-{C['oct'][1]:.2f}", 16, BAD, bold=True).next_to(b2, DOWN, buff=0.12)
+        m1, m2 = sum(C["jan"]) / 2, sum(C["oct"]) / 2
+        arr = Arrow(b1.get_bottom(), b2.get_top(), buff=0.05, stroke_color=BAD, stroke_width=5)
+        fuel = VGroup(draw.barrel(1.3, color=FUEL), tx(f"-{100 * (1 - m2 / m1):.0f}% at the midpoint:", 15, BAD, bold=True),
+                      tx(f"${C['hit']:.0f}bn more for fuel", 15, BAD, bold=True)).arrange(DOWN, buff=0.12).move_to([5.0, 0.0, 0])
         lab = tx("Delta's forecast of its 2026 earnings per share", 17, GREY_A).to_edge(UP, buff=0.8)
         src = source("Delta Air Lines, results releases of 13 January and 9 October 2026 (Forms 8-K)", size=12)
         beat(self,
@@ -46,7 +56,7 @@ class Called(VoiceoverScene):
              f"repeated that range. <bookmark mark='b'/> In October it cut it to {C['oct'][0]:.2f} to {C['oct'][1]:.2f}, "
              f"having absorbed a {C['hit']:.0f} billion dollar rise in fuel. A well-run airline, forecasting its own year from "
              "inside it, was wrong by about a quarter, because of oil.",
-             base=[pa, lab, src], steps=[[b1, l1], [b2, l2]])
+             base=[pa, lab, src], steps=[[b1, l1], [b2, l2, arr, fuel]])
 
     def ours(self):
         C = R["called"]

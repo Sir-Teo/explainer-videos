@@ -31,7 +31,7 @@ class Agencies(VoiceoverScene):
                   "Omnicom Group, Form 10-K for 2025", size=18).to_edge(DOWN, buff=1.0)
         src = source("Omnicom Group, Form 10-K for 2025", size=12)
         beat(self,
-             "In this series' reading, for most of the twentieth century a brand did not buy its own advertising. <bookmark mark='a'/> It hired an "
+             "For most of the twentieth century a big brand did not buy its own advertising. <bookmark mark='a'/> It hired an "
              "agency, which made the ads and planned where to put them, <bookmark mark='b'/> and bought the space and time from "
              "newspapers, broadcasters and, now, platforms. <bookmark mark='c'/> Agencies are still paid partly that way, by "
              "a share of the media they buy, and partly by fees for their people's time.",
@@ -65,7 +65,7 @@ class Agencies(VoiceoverScene):
              f"<bookmark mark='a'/> In 2012 the two big American agency groups, Omnicom and Interpublic, together took in "
              f"about {Rv['Omnicom'][2012] + Rv['Interpublic'][2012]:.0f} billion dollars; Facebook, {Rv['Meta'][2012]:.0f}. "
              f"<bookmark mark='b'/> By 2025 Meta's revenue was {Rv['Meta'][2025]:.0f} billion and Alphabet's "
-             f"{Rv['Alphabet'][2025]:.0f}, while the agencies had barely grown. In this series' reading, brands now buy much of "
+             f"{Rv['Alphabet'][2025]:.0f}, while the agencies had barely grown. Brands, large and small, now buy much of "
              "their advertising directly, through the platforms' own tools.",
              base=[ch.frame, src], steps=[VGroup(L["Omnicom"], Lb["Omnicom"], L["Interpublic"], Lb["Interpublic"]),
                                           VGroup(L["Meta"], Lb["Meta"], L["Alphabet"], Lb["Alphabet"])])
@@ -79,8 +79,8 @@ class Agencies(VoiceoverScene):
         beat(self,
              "The agencies' answer has been to combine. <bookmark mark='a'/> On 26 November 2025 Omnicom completed its merger "
              f"with Interpublic. <bookmark mark='b'/> The combined group employs about {A['people'] / 1e3:.0f} thousand people. "
-             f"<bookmark mark='c'/> Britain's WPP took in {A['wpp']:.1f} billion pounds. In this series' reading, the agencies' "
-             "future is less in buying space than in what the platforms cannot do for a brand: strategy, creative work, and "
+             "<bookmark mark='c'/> Britain's WPP is about as large as Omnicom was on its own. The agencies are "
+             "betting their future less on buying space than on what the platforms cannot do for a brand: strategy, creative work, and "
              "making sense of every platform's data at once.",
              base=[src], steps=list(c))
 
@@ -104,6 +104,6 @@ class Agencies(VoiceoverScene):
         src = source("Amazon.com, Form 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> Amazon sold {A[2023]:.1f} billion dollars of advertising in 2023 <bookmark mark='b'/> and "
-             f"{A[2025]:.1f} billion in 2025. <bookmark mark='c'/> That is more than the revenue of Omnicom and WPP put "
+             f"{A[2025]:.1f} billion two years later. <bookmark mark='c'/> That is more than the revenue of Omnicom and WPP put "
              "together. Part 32 met Amazon as a shop; here it is the third-largest seller of advertising in this film.",
              base=[src], steps=[c[0], c[1], note])

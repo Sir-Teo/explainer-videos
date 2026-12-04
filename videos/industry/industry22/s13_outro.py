@@ -33,12 +33,21 @@ class Outro(VoiceoverScene):
 
     def close(self):
         items = VGroup(draw.soap(0.9), draw.detergent(1.1), draw.cereal_box(1.1), draw.can(0.9), draw.can(0.9, color="#7EC8F5")).arrange(RIGHT, buff=0.45).move_to([0, 0.6, 0])
+        rails = VGroup(VGroup(draw.rail(3.0, n=6), tx("new clothes every few weeks", 16, WHITE, bold=True)).arrange(DOWN, buff=0.2),
+                       VGroup(draw.handbag(1.4), tx("fewer than people want to buy", 16, PRICE, bold=True)).arrange(DOWN, buff=0.2)
+                       ).arrange(RIGHT, buff=2.2).move_to([0, 0.6, 0])
         nxt = tx("Next: Part 23, Fashion and Luxury", 26, PRICE, bold=True).move_to([0, -2.4, 0])
         with self.voiceover("Everyday things, sold at a premium that has to be earned again every year: consumer goods are a "
                             "business of memory, paid for in advertising, defended on the shelf, and tested every time "
-                            "prices rise. Next time: fashion and luxury, two industries that sell clothes and run on "
-                            "opposite rules.") as vo:
+                            "prices rise. <bookmark mark='a'/> Now walk out of the supermarket and down a city's main "
+                            "shopping street. In one shop the clothes change every few weeks, priced to sell before the "
+                            "season ends. A few doors down, another makes fewer handbags than people want to buy. "
+                            "<bookmark mark='b'/> Next time: fashion and luxury, two industries that sell clothes and run on "
+                            "opposite rules. Which of them keeps more of every sale?") as vo:
             self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.2) for c in items], lag_ratio=0.2), run_time=2)
             self.play(items.animate.scale(1.1), run_time=1.0)
+            vo.wait_until("a")
+            self.play(FadeOut(items), LaggedStart(*[FadeIn(r_, shift=UP * 0.2) for r_ in rails], lag_ratio=0.4), run_time=1.6)
+            vo.wait_until("b")
             self.play(FadeIn(nxt))
         self.clear_scene()

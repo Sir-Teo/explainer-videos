@@ -22,13 +22,12 @@ class Kinds(VoiceoverScene):
         src = source("Medtronic plc, Form 10-K for fiscal 2026: net sales by segment", size=12)
         beat(self,
              "The first is implants and the therapies around them: pacemakers, heart valves, spinal implants, new knees and "
-             "hips. The largest maker is Medtronic, founded in 1949, whose fiscal year ended in April 2026 with sales of "
-             f"{K['mdt_rev'] / 1e3:.1f} billion dollars. <bookmark mark='a'/> Its heart business sold "
-             f"{K['mdt']['Cardiovascular'] / 1e3:.1f} billion, <bookmark mark='b'/> its brain and spine business "
-             f"{K['mdt']['Neuroscience'] / 1e3:.1f} billion, <bookmark mark='c'/> its surgical tools "
-             f"{K['mdt']['Medical Surgical'] / 1e3:.1f} billion, <bookmark mark='d'/> and its diabetes business, which it "
-             f"is separating into a company of its own, {K['mdt']['Diabetes'] / 1e3:.1f} billion. An implant is chosen by "
-             "a surgeon for one patient, used once, and paid for as part of the operation.",
+             "hips. One of the largest makers is Medtronic, whose latest fiscal year, to April, brought sales of "
+             f"{K['mdt_rev'] / 1e3:.1f} billion dollars. <bookmark mark='a'/> Its heart business sold the "
+             "most, <bookmark mark='b'/> then its brain and spine business, <bookmark mark='c'/> its surgical "
+             "tools, <bookmark mark='d'/> and its diabetes business, which it is separating into a company of its "
+             "own. An implant is chosen by a surgeon for one patient, used once, and paid for as part of the "
+             "operation: the hospital buys it, but the surgeon picks it.",
              base=[rows.axis, pm, lab, src], steps=list(rows))
 
     def equipment(self):
@@ -44,11 +43,10 @@ class Kinds(VoiceoverScene):
         src = source("GE HealthCare Technologies Inc., Form 10-K 2025: sales of products and of services", size=12)
         beat(self,
              "The second is capital equipment: scanners, monitors, ultrasound machines, robots. <bookmark mark='a'/> For "
-             "a hospital each is a large capital purchase, planned in its budget. GE HealthCare, separated from "
-             f"General Electric in 2023, sold {tot / 1e3:.1f} billion dollars in 2025. <bookmark mark='b'/> "
-             f"{g['products'] / 1e3:.1f} billion was machines and their parts, <bookmark mark='c'/> and "
-             f"{g['services'] / 1e3:.1f} billion, about a third, was servicing the machines already installed, year after "
-             "year.",
+             "a hospital each is a capital purchase, a large sum spent once on something that lasts for years, planned "
+             "in its budget. GE HealthCare, spun off from General Electric, sold "
+             f"{tot / 1e3:.1f} billion dollars in 2025. <bookmark mark='b'/> Two thirds of it was machines and their "
+             "parts, <bookmark mark='c'/> and a third was servicing the machines already installed, year after year.",
              base=[lab, src], steps=[sc, [bar[0], l1], [bar[1], l2]])
 
     def consumables(self):
@@ -64,10 +62,10 @@ class Kinds(VoiceoverScene):
         src = source("Dexcom, Inc., Forms 10-K via SEC company facts: revenue", size=12)
         beat(self,
              "The third is consumables: things used up and bought again, like the robot's instruments, catheters, and "
-             "the glucose sensors that people with diabetes wear on the skin and replace. <bookmark mark='a'/> Dexcom, "
-             f"which makes such sensors, had {d[2012] * 1e3:.0f} million dollars of revenue in 2012. <bookmark mark='b'/> "
-             f"By 2025 it had {d[2025]:.1f} billion. <bookmark mark='c'/> Every new user is a customer for years: revenue "
-             "that repeats.",
+             "the glucose sensors that people with diabetes wear on the skin and replace when each one runs out. "
+             "<bookmark mark='a'/> Dexcom, which makes such sensors, had about a hundred million dollars of revenue in "
+             "2012. <bookmark mark='b'/> By 2025 it had more than forty times as much. "
+             "<bookmark mark='c'/> Every new user is a customer for years: revenue that repeats.",
              base=[ch.frame, lab, src], steps=[[sen, st], ch.lines["Dexcom"], end])
 
     def diagnostics(self):
@@ -82,9 +80,8 @@ class Kinds(VoiceoverScene):
         src = source("Quest Diagnostics Incorporated, Form 10-K 2025", size=12)
         beat(self,
              "The fourth is diagnostics: the tests, and the instruments and chemicals that run them. "
-             f"<bookmark mark='a'/> Quest Diagnostics, a laboratory company, processed about "
-             f"{Q['reqs']:.0f} million test orders in 2025, <bookmark mark='b'/> for {Q['dis'] / 1e3:.1f} billion dollars "
-             f"of revenue: <bookmark mark='c'/> about {Q['dis'] / Q['reqs']:.0f} dollars an order. Small sums, in huge "
-             "numbers. Four businesses: one sold to the surgeon, one to the hospital's committee, one used up and bought "
+             "<bookmark mark='a'/> Quest Diagnostics, a laboratory company, handles test orders by the hundred million "
+             "each year, <bookmark mark='b'/> for billions of dollars of revenue, <bookmark mark='c'/> but each order "
+             "brings in only tens of dollars. Small sums, in huge numbers. Four businesses: one sold to the surgeon, one to the hospital's committee, one used up and bought "
              "again, one billed by the test.",
              base=[tubes, lab, src], steps=[c[0], c[1], note])

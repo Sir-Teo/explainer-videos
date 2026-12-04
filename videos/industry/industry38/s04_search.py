@@ -7,7 +7,7 @@ class Search(VoiceoverScene):
     def construct(self):
         card(self, 3, "Search: selling intent", "Why is an ad beside a search worth so much, and what does Google pay to be asked?",
              "Chapter three. Search. Someone who types 'running shoes' has told you what they want. No other advertising knows "
-             "that much, and in this series' reading it is the most valuable advertising there is.", lit=("moat", "dollar"))
+             "that much, and that knowledge is what the advertiser pays for.", lit=("moat", "dollar"))
         self.revenue()
         self.quarter()
         self.tac()
@@ -25,7 +25,7 @@ class Search(VoiceoverScene):
         beat(self,
              "Intent is what search sells: the advertiser reaches someone at the moment they are looking. "
              f"<bookmark mark='a'/> Google's search advertising, with a few smaller lines, brought in {S['rev'][2023]:.0f} billion "
-             f"dollars in 2023, <bookmark mark='b'/> {S['rev'][2024]:.0f} billion in 2024 <bookmark mark='c'/> and "
+             "dollars in 2023, <bookmark mark='b'/> more again the year after <bookmark mark='c'/> and "
              f"{S['rev'][2025]:.0f} billion in 2025, growing far faster than the economy.",
              base=[hd, src], steps=list(bars))
 
@@ -68,8 +68,8 @@ class Search(VoiceoverScene):
              "How much the doors cost came out in court. <bookmark mark='a'/> In 2021 Google paid 26.3 billion dollars to be "
              "the default search engine on browsers and phones. <bookmark mark='b'/> The largest payment, an estimated twenty "
              "billion dollars in 2022, went to Apple, for being the search engine on the iPhone. <bookmark mark='c'/> The court "
-             f"found that Google handled {S['share']} per cent of general search queries in America, and nearly 95 per cent on "
-             "phones.",
+             f"found that Google handled {S['share']} per cent of general search queries in America, and nearly nineteen in twenty "
+             "of those made on phones.",
              base=[src], steps=list(c))
 
     def cost(self):
@@ -81,8 +81,8 @@ class Search(VoiceoverScene):
         note = tx("the doors cost four times as much as the engine", 19, STOCK, bold=True).to_edge(DOWN, buff=0.9)
         src = source("United States v. Google LLC (D.D.C.), Memorandum Opinion, 5 August 2024", size=12)
         beat(self,
-             "Put that payment beside the cost of the search engine itself. <bookmark mark='a'/> The 26.3 billion dollars "
-             "Google paid for default placement in 2021 <bookmark mark='b'/> was, the court found, four times everything else "
+             "Put that payment beside the cost of the search engine itself. <bookmark mark='a'/> That one year's "
+             "payment for default placement <bookmark mark='b'/> was, the court found, four times everything else "
              "it spent on search that year, research and development included. <bookmark mark='c'/> The engine is the cheap "
              "part. What Google pays for is being the first door people find, and the court's question was whether paying "
              "for every door left room for anyone else to be found at all.",

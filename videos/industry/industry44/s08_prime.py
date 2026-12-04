@@ -44,9 +44,9 @@ class Prime(VoiceoverScene):
         src = source("The Goldman Sachs Group, Forms 10-K for 2025 and 10-Q to September 2026", size=12)
         beat(self,
              f"<bookmark mark='a'/> It is a large and growing business. Goldman's lending to share traders brought in "
-             f"{P['eqf'][2023]:.1f} billion dollars in 2023 and {P['eqf'][2025]:.1f} billion last year. <bookmark mark='b'/> In "
-             f"the first nine months of this year, {P['eqf9m26']:.1f} billion, against {P['eqf9m25']:.1f} a year before. "
-             "In this series' reading, lending against collateral looks steadier than trading, which is why the banks have leaned "
+             f"about {P['eqf'][2023]:.0f} billion dollars in 2023 and {P['eqf'][2025]:.1f} billion in 2025. "
+             f"<bookmark mark='b'/> In the first nine months of 2026 it brought in {P['eqf9m26']:.1f} billion, more than in "
+             "all of 2025. Lending against collateral looks steadier than trading, which may be why the banks have leaned "
              "into it.",
              base=[hd, src], steps=[VGroup(*bars[:3]), VGroup(*bars[3:])])
 
@@ -100,8 +100,8 @@ class Prime(VoiceoverScene):
         src = source("Credit Suisse Group, Special Committee report on Archegos Capital Management, 29 July 2021", size=12)
         beat(self,
              f"<bookmark mark='a'/> Archegos used at least {P['brokers'] + 1} prime brokers, the report says: Credit Suisse, "
-             "Morgan Stanley, Jefferies, Nomura, Wells Fargo, Deutsche Bank and UBS. <bookmark mark='b'/> In this series' "
-             "reading, each broker saw only its own part of the positions, and the brokers that sold first lost least: a run, "
+             "Morgan Stanley, Jefferies, Nomura, Wells Fargo, Deutsche Bank and UBS. <bookmark mark='b'/> As we read the report, "
+             "each broker saw only its own part of the positions, and the brokers that sold first lost least: a run, "
              "like a bank run, among the lenders.",
              base=[src, estimate_tag("this series' reading", size=12)], steps=[boxes, note])
 
@@ -113,7 +113,7 @@ class Prime(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> prime brokers lend money and shares to funds, against margin. <bookmark mark='b'/> It is "
+             "Prime brokerage, then. <bookmark mark='a'/> Prime brokers lend money and shares to funds, against margin. <bookmark mark='b'/> It is "
              "steady revenue, and growing fast. <bookmark mark='c'/> Its risk is a client that loses more than its margin, faster "
              "than the broker can sell. <bookmark mark='d'/> And lenders who each see only their own slice of the client.",
              base=[head("Prime brokerage"), tag], steps=list(g))

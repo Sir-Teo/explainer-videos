@@ -4,7 +4,8 @@ Part 32 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the second of Act VI, *Selling*. It asks: is selling online a shop, a toll road or an
 advertising business? It answers with Amazon's letters to shareholders of 1997 and 2000, its Forms 10-K for 2015 to 2025 and
 its 10-Qs for 2025 and 2026; the Forms 10-K for 2025 of eBay, Etsy, Shopify, MercadoLibre, Coupang, Wayfair and Chewy; the
-20-Fs of PDD, JD.com, Alibaba and Sea; Wish's prospectus of 2020 and its later 10-Ks; the FTC's release of September 2023;
+20-Fs of PDD, JD.com, Alibaba and Sea; the latest yearly results of Zalando, Mercari, Meesho and Eternal (Zomato's owner),
+filed at home; Wish's prospectus of 2020 and its later 10-Ks; the FTC's release of September 2023;
 Amazon's published seller fees; the SEC company facts of twenty-five online companies; the Census Bureau's e-commerce series
 and the BLS's warehouse and courier jobs; and the Works' marketplace. The answer: all three. It is a shop, with a shop's thin
 margin, when the platform owns the stock; a marketplace when it does not, with a fee bounded by what buyers and sellers can do
@@ -15,7 +16,7 @@ It opens on Amazon's 1997 letter ('Day 1'; 1.5 million customers; $147.8m of rev
 more than 80%), and on its $717bn of revenue in 2025: 41% its own shop, 24% fees from other sellers, then advertising,
 subscriptions and AWS, which was 18% of the revenue and 57% of the operating income. From there it covers:
 
-- Run it: a marketplace for a year. In the Works, buyers come for selection, price, speed and uncluttered results, and sellers
+- Run it: a marketplace for a year. The viewer picks a take rate of 15%, 30% or 40% before the answer. In the Works, buyers come for selection, price, speed and uncluttered results, and sellers
   come if what they keep covers their own fixed costs; each side's size depends on the other's. At a 30% take rate, ads of 6% of
   sales and two-day delivery, 60 million buyers and 258,000 sellers spend $37.3bn and the platform keeps $3.9bn of profit.
   Revenue peaks at a take rate near 25% and profit near 30%; at 15% the platform loses $1.0bn, at 40% only 105,000 sellers
@@ -34,7 +35,8 @@ subscriptions and AWS, which was 18% of the revenue and 57% of the operating inc
   couriers to 1.1 million; Coupang's 78 million square feet and JD.com's RMB88bn of fulfilment;
 - the shop that sells ads: a results page; Amazon's advertising from $12.6bn (2019) to $68.6bn (2025) and up 20% in 2026,
   larger every year than its shops' entire operating income (a loss of $10.6bn in 2022); eBay's $2.0bn, Etsy's $0.88bn of
-  services, PDD's 50%; the FTC's and 22 states' August 2026 complaint over reserve prices in Amazon's ad auctions;
+  services (on-site ads and shipping labels), PDD's 50%; eBay's ads grew about 18% like for like, three times as fast as the
+  rest of its revenue; the FTC's and 22 states' August 2026 complaint over reserve prices in Amazon's ad auctions;
 - an intermission: e-commerce's share of American retail from 0.6% (1999) to 16.0% in spring 2020 and 17.9% in 2026; its
   sales from $27bn (2000) to $1.25 trillion (2025); the 82% still bought in person;
 - the subscription and the cloud: Amazon's subscriptions from $4.5bn to $49.6bn; Chewy's 83.3% of sales from Autoship
@@ -46,8 +48,11 @@ subscriptions and AWS, which was 18% of the revenue and 57% of the operating inc
 - buying customers: the Works' direct brand, whose customers are worth $42, $12 or -$18 when ads cost $30, $60 or $90 a
   customer; marketing from 6.5% of revenue at Chewy to 32% at Etsy; Allbirds' revenue falling from $298m (2022) to $152m
   (2025) against Warby Parker's and FIGS's growth;
-- the landscape, November 2026: twenty-three companies by revenue and margin; the map of the business;
-- *Called it?*: Wish's prospectus of 2020 against its 68% fall in users and its sale for $162m; and this series' call that
+- the landscape, November 2026: twenty-seven companies by revenue and margin, America's and China's filers of the SEC as
+  five-year medians and, as rings for a single year, Europe's Zalando (1.7 cents on $14.0bn), Japan's Mercari (15.4 cents
+  on $1.5bn), India's Meesho (a loss of 10.8 cents on $1.4bn) and Eternal (0.7 cents on $6.2bn, its revenue nearly tripled
+  once Blinkit began buying its stock); the map of the business, with China's and India's platforms;
+- *Called it?*: Wish's prospectus of 2020 against its 68% fall in users and its sale for $162m; and our call that
   the Census Bureau's first estimate of e-commerce's share for 2027 Q4 is 19.0% or more (45%); what to watch;
 - a shop, a toll road and an ad business: the five answers.
 
@@ -79,8 +84,8 @@ the companies' accounts (`sec_ecom.csv`) and the Census Bureau's and BLS's serie
 | 6 | The subscription and the cloud | Prime; Autoship and repeat buyers; AWS against the shops; the reading |
 | 7 | Made in China, sold everywhere | PDD and Temu; its revenue by kind; the de minimis rule; the world |
 | 8 | Buying customers | A direct brand's arithmetic; its payback; marketing shares; three brands; the lesson |
-| 9 | The landscape, November 2026 | Revenue against margin; the map |
-| 10 | Called it? | Wish; this series' call; what to watch |
+| 9 | The landscape, November 2026 | Revenue against margin, with Europe, Japan and India as rings; the map |
+| 10 | Called it? | Wish; our call; what to watch |
 | — | A shop, a toll road and an ad business | The five answers; Part 33, the middlemen |
 
 ## What is computed, and from what
@@ -93,8 +98,10 @@ if its sales times its margin less fees and ads (55% - 30% - 6%) covers its own 
 $60,000; both sides are solved together by damped iteration. The platform earns its take rate and ads on every dollar, pays
 $5 an order plus $2 divided by the promise in days, a $4bn network divided by the promise, 2.5% for payments and $1bn of
 overhead. The direct brand earns 45% of a first order of $80 and of $120 a year from the 40% of customers who return, falling
-40% a year, less the cost of acquiring them. Take rates are revenue over GMV (Shopify) or as reported. Yuan are converted at
-the 20-Fs' convenience rates. Margins in the landscape are medians of the last five fiscal years.
+40% a year, less the cost of acquiring them. Take rates are revenue over GMV (Shopify) or as reported. Yuan, euros, yen and rupees are
+converted at the Federal Reserve's 2025 annual averages (H.10: 7.1875 yuan, 149.57 yen and 87.15 rupees to the dollar,
+$1.1306 to the euro). Margins in the landscape are medians of the last five fiscal years for the SEC's filers, and a single
+year (2025, or the year to March or June 2026) for the four companies that report at home.
 
 ## Problems and solutions
 
@@ -144,6 +151,8 @@ Amazon's other choices would change.
 - **Sponsored product:** a listing a seller pays to place in search results, usually priced by the click in an auction.
 - **Reserve price:** the lowest bid an auction will accept.
 - **De minimis:** the exemption from duty for low-value imports.
+- **Quick commerce:** delivering everyday goods within minutes from small local warehouses, as Blinkit and Alibaba's
+  service do.
 - **Customer acquisition cost (CAC):** what it costs, mostly in advertising, to win a customer.
 - **Lifetime value:** a customer's contribution over all their purchases, less what it cost to win them.
 
@@ -151,7 +160,7 @@ Amazon's other choices would change.
 
 - `python -m videos.industry.labs 32`: the Works' marketplace by take rate, ads and delivery; the cost of an order; take
   rates; a seller's dollar; Amazon's advertising against its shops' profit; e-commerce's share; a direct brand's customers;
-  and this series' call.
+  and our call.
 - The interactive (course site): run a marketplace for a year. Set the take rate, the ads sold to sellers, the delivery
   promise and the size of the market, and see buyers, sellers, GMV and profit answer.
 
@@ -167,4 +176,6 @@ the Filing Room (`explainer/industry/data/SOURCES.md`). The main ones:
   2024; the company facts of twenty-five online retailers, marketplaces, tools, delivery platforms and direct brands.
 - The Federal Trade Commission's press release of 26 September 2023; Amazon's 'Pricing' page for sellers in its US store.
 - FRED: the Census Bureau's quarterly e-commerce sales and share of retail; the BLS's employment in warehousing and storage
-  and in couriers and messengers.
+  and in couriers and messengers; the Federal Reserve's H.10 exchange rates.
+- Outside the SEC: Zalando's annual report for 2025; Mercari's consolidated results for the year to June 2026; Meesho's
+  and Eternal's results for the year to March 2026, filed with India's National Stock Exchange.

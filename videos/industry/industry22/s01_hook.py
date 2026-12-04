@@ -28,8 +28,8 @@ class Hook(VoiceoverScene):
              "Open a kitchen cupboard and you may well find a few of these. <bookmark mark='a'/> Procter "
              f"and Gamble's largest business is fabric and home care, {S['Fabric & Home Care']} per cent of its sales: Tide, "
              f"Ariel, Dawn. <bookmark mark='b'/> Then nappies, feminine care and paper, {S['Baby, Feminine & Family Care']} per "
-             f"cent: Pampers, Always, Charmin. <bookmark mark='c'/> Then beauty, {S['Beauty']} per cent, health care, "
-             f"{S['Health Care']}, with Crest and Oral-B, <bookmark mark='d'/> and Gillette's razors, {S['Grooming']}. "
+             "cent: Pampers, Always, Charmin. <bookmark mark='c'/> Then smaller slices: beauty, and health care with Crest "
+             "and Oral-B, <bookmark mark='d'/> and Gillette's razors. "
              "Everyday things, bought every week.",
              base=[src], steps=[[bar[0], labs[0]], [bar[1], labs[1]], [bar[2], labs[2], bar[3], labs[3]], [bar[4], labs[4]]])
 

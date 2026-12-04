@@ -44,11 +44,11 @@ class Triangle(VoiceoverScene):
         hd = tx(f"Who paid America's {tn(T['total'] / 1000, 2)} of hospital care, 2024", 22, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("CMS, National Health Expenditure Accounts, Table 7", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Of the {T['total'] / 1000:.2f} trillion dollars spent on American hospitals in 2024, private "
-             f"insurance paid {y['hosp_private']:.0f} billion, <bookmark mark='b'/> Medicare {y['hosp_medicare']:.0f} billion "
-             f"<bookmark mark='c'/> and Medicaid {y['hosp_medicaid']:.0f} billion. <bookmark mark='d'/> Other public programmes, "
-             "for veterans and the military among them, <bookmark mark='e'/> and other third parties paid more. <bookmark mark='f'/> "
-             f"Patients paid {y['hosp_oop']:.0f} billion.",
+             "<bookmark mark='a'/> Follow the money. Of everything spent on American hospitals in 2024, private insurance paid the "
+             "largest share, about a third. <bookmark mark='b'/> Medicare paid more than a quarter, <bookmark mark='c'/> and Medicaid "
+             "about a fifth. <bookmark mark='d'/> Other public programmes, for veterans and the military among them, "
+             "<bookmark mark='e'/> and other third parties paid the rest, <bookmark mark='f'/> "
+             "except for a sliver: what the patients paid themselves, the smallest bar of all.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def history(self):
@@ -61,11 +61,10 @@ class Triangle(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         src = source("CMS, National Health Expenditure Accounts, Table 7 (1970, 1980, 1990, then every year)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Over fifty years, private insurance has paid about a third, {T['hosp_private'][1970]:.0f} per cent "
-             f"in 1970 and {T['hosp_private'][2024]:.0f} in 2024. <bookmark mark='b'/> Medicare, created in 1965, grew from "
-             f"{T['hosp_medicare'][1970]:.0f} to {T['hosp_medicare'][2024]:.0f} per cent, <bookmark mark='c'/> Medicaid from "
-             f"{T['hosp_medicaid'][1970]:.0f} to {T['hosp_medicaid'][2024]:.0f}. <bookmark mark='d'/> And the patient's own share "
-             f"fell from {T['hosp_oop'][1970]:.0f} per cent to under three.",
+             "How did it get this way? <bookmark mark='a'/> Over fifty years, private insurance has paid about a third all along. "
+             "<bookmark mark='b'/> Medicare, created in 1965, grew from a fifth of the bill to more than a quarter. "
+             "<bookmark mark='c'/> Medicaid doubled its share. <bookmark mark='d'/> And the patient's own "
+             "share, nearly a tenth in 1970, shrank to a sliver.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def lesson(self):
@@ -76,8 +75,8 @@ class Triangle(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the patient receives, the provider decides, the payer pays. <bookmark mark='b'/> Private "
-             "insurers pay about a third of hospital spending; <bookmark mark='c'/> Medicare and Medicaid together almost half. "
-             "<bookmark mark='d'/> And the patient pays under three cents of each hospital dollar, which is why the price barely "
-             "matters at the bedside.",
+             "Hold on to the triangle; every chapter after this one hangs on it. <bookmark mark='a'/> The patient receives, the "
+             "provider decides, the payer pays. <bookmark mark='b'/> Private insurers pay about a third of hospital spending; "
+             "<bookmark mark='c'/> Medicare and Medicaid together almost half. <bookmark mark='d'/> And the patient pays under three "
+             "cents of each hospital dollar, which is why the price barely matters at the bedside.",
              base=[head("The triangle: patient, provider, payer"), tag], steps=list(g))

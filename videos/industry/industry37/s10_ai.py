@@ -45,8 +45,8 @@ class Ai(VoiceoverScene):
         tag = estimate_tag("the Works: accelerators written off over six years", size=12)
         beat(self,
              f"Its dollar. <bookmark mark='a'/> {100 * D['servers'] / rev:.0f} cents go on writing off the accelerators, "
-             f"<bookmark mark='b'/> {100 * D['hall'] / rev:.0f} on the building <bookmark mark='c'/> and "
-             f"{100 * D['energy'] / rev:.0f} on power, <bookmark mark='d'/> {100 * D['opex'] / rev:.0f} on people, "
+             "<bookmark mark='b'/> only a cent or so on the building <bookmark mark='c'/> and a couple on power, "
+             f"<bookmark mark='d'/> {100 * D['opex'] / rev:.0f} on people, "
              f"<bookmark mark='e'/> and {100 * D['profit'] / rev:.0f} cents of profit, more than the ordinary hall's. On these "
              "assumptions the AI hall is the better business, if two things hold: that the chips stay worth renting for six "
              "years, and that their price holds up.",
@@ -90,7 +90,7 @@ class Ai(VoiceoverScene):
         beat(self,
              "Who is betting on it? Besides the three clouds, a new kind of company: clouds built only for AI. One of them, "
              f"now listed on the stock market, is CoreWeave. <bookmark mark='a'/> At the end of 2023 it had {P['cw'][2023]} megawatts of computers "
-             f"running. <bookmark mark='b'/> A year later, {P['cw'][2024]}. <bookmark mark='c'/> At the end of 2025, more than "
+             f"running. <bookmark mark='b'/> A year later, {P['cw'][2024]}. <bookmark mark='c'/> A year after that, more than "
              f"{P['cw'][2025]}. <bookmark mark='d'/> And it had contracted for about {P['cw_contract']} gigawatts in all: nearly "
              "four times what it was running.",
              base=[hd, src], steps=list(bars))
@@ -104,7 +104,7 @@ class Ai(VoiceoverScene):
                   17, GREY_B).to_edge(DOWN, buff=1.0)
         src = source("CoreWeave, Form 10-K for 2025; SEC company facts", size=12)
         beat(self,
-             f"<bookmark mark='a'/> CoreWeave took in {P['cw_rev']:.1f} billion dollars in 2025, <bookmark mark='b'/> and lost "
+             f"<bookmark mark='a'/> CoreWeave took in {P['cw_rev']:.1f} billion dollars in its latest year, <bookmark mark='b'/> and lost "
              f"{abs(P['cw_ni']):.1f} billion. <bookmark mark='c'/> It spent {P['cw_capex']:.0f} billion on equipment, twice its "
              f"revenue, <bookmark mark='d'/> and owed {P['cw_debt']:.0f} billion. <bookmark mark='e'/> Two-thirds of its revenue "
              "came from one customer, Microsoft, and its next big customer, OpenAI, has committed to pay it up to about twelve "
@@ -119,7 +119,7 @@ class Ai(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading, four things decide whether the AI build pays. <bookmark mark='a'/> How long the chips "
+             "Four questions, then, decide whether the AI build pays. <bookmark mark='a'/> How long the chips "
              "stay useful. <bookmark mark='b'/> How fast their rent falls. <bookmark mark='c'/> How concentrated the customers "
              "are: a few AI laboratories and the clouds themselves, some of them investors in one another. "
              "<bookmark mark='d'/> And the money: much of the equipment is bought with borrowing, to be repaid from rent that "

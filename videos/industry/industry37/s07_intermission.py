@@ -25,7 +25,7 @@ class Intermission(VoiceoverScene):
         beat(self,
              "An intermission, and four pictures. <bookmark mark='a'/> The Census Bureau counts what America spends building "
              "things each month, and since 2014 it has counted data centres separately, as a kind of office. Then, they were "
-             f"being built at a rate of {dc[min(dc)]:.1f} billion dollars a year. In September 2026, {dc[k]:.0f} billion. "
+             f"being built at a rate of {dc[min(dc)]:.1f} billion dollars a year. This September, {dc[k]:.0f} billion. "
              f"<bookmark mark='b'/> Every other kind of office together: {other[k]:.0f} billion. Two of every three dollars "
              "spent building American offices now go on buildings for computers.",
              base=[ch.frame, hd, src], steps=[VGroup(L["data centres"], Lb["data centres"]), VGroup(L["every other office"], Lb["every other office"])])
@@ -40,8 +40,8 @@ class Intermission(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Consumer prices have risen by {T['cpi'][max(T['cpi'])] - 100:.0f} per cent since 2000. "
              "<bookmark mark='b'/> The prices that hosting and data-processing firms charge, as the Bureau of Labor Statistics "
-             f"measures them, have risen {T['ppi'][max(T['ppi'])] - 100:.0f} per cent. In real terms renting computing has got "
-             "steadily cheaper; in this series' reading, the index also misses much of the improvement in what each dollar buys.",
+             f"measures them, have risen {T['ppi'][max(T['ppi'])] - 100:.0f} per cent. Against everything else people buy, renting "
+             "computing has got steadily cheaper.",
              base=[ch.frame, src], steps=[VGroup(L["all consumer prices"], Lb["all consumer prices"]),
                                           VGroup(L["hosting and data processing"], Lb["hosting and data processing"])])
 
@@ -54,9 +54,9 @@ class Intermission(VoiceoverScene):
         src = source("BLS, all employees, computing infrastructure providers, data processing, web hosting (SA), via FRED", size=12)
         beat(self,
              f"<bookmark mark='a'/> And the people. About {J[min(J)]:.0f} thousand Americans worked for data-processing and "
-             f"hosting firms in 1990; today about {J[max(J)]:.0f} thousand. Spending on the buildings has risen sixty-fold "
-             "since 2014; the workforce has not. In this series' reading, a data centre, once built, needs few people to run: "
-             "the jobs are in building it.",
+             f"hosting firms in 1990; today about {J[max(J)]:.0f} thousand, a little more than twice as many. Spending on the "
+             "buildings has risen nearly sixty-fold since the Census began counting it. A data hall, once built, is run by few people; the crowds are "
+             "on the construction site.",
              base=[ch.frame, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values())])
 
     def power(self):

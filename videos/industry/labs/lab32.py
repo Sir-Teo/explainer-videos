@@ -1,6 +1,6 @@
 """Lab 32: the Works' marketplace by take rate, ad load and delivery promise; the cost of an order against volume; take
 rates; a seller's dollar; Amazon's revenue, advertising and segment profit; e-commerce's share; a direct brand's
-customers; and this series' call."""
+customers; and our call."""
 
 from explainer.industry.works import marketplace
 from videos.coursekit import labs
@@ -55,7 +55,7 @@ def run(seed=0):
     Dr = R["direct"]
     lab.row("a direct brand: lifetime value at $30 / $60 / $90 a customer", " / ".join(f"${Dr['life'][c]:.0f}" for c in (30.0, 60.0, 90.0)))
     Cl = R["called"]
-    lab.row(f"this series' call: Census e-commerce share for 2027 Q4 at {Cl['line']:.1f}% or more", f"probability {100 * Cl['prob']:.0f}%")
+    lab.row(f"our call: Census e-commerce share for 2027 Q4 at {Cl['line']:.1f}% or more", f"probability {100 * Cl['prob']:.0f}%")
 
     fig, (ax1, ax2) = labs.figure(2)
     ax1.plot([100 * t for t in T], [s["revenue"] / 1e9 for s in T.values()], color=labs.GOLD, lw=1.8, label="revenue")

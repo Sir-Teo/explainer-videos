@@ -31,7 +31,7 @@ class Models(VoiceoverScene):
              "the maker, it owns the stock, sets the price and takes the risk of not selling it. The whole forty dollars "
              "is its revenue, and most of it goes out again to pay for the goods. <bookmark mark='b'/> If a separate "
              "seller listed it, the website never owns it. Its revenue is only its fees, say twelve dollars, and the rest "
-             "belongs to the seller. Same parcel, same doorstep; a third of the revenue, and a far higher share of it kept.",
+             "belongs to the seller. Same parcel, same doorstep; under a third of the revenue, and a far higher share of it kept.",
              base=[line, tag], steps=[left, right])
 
     def amazon(self):
@@ -46,8 +46,8 @@ class Models(VoiceoverScene):
         o, t = H["online"], H["3p"]
         beat(self,
              "Amazon is both. <bookmark mark='a'/> Its own shop sold "
-             f"{o[2015]:.0f} billion dollars of goods in 2015 and {o[2025]:.0f} billion in 2025. <bookmark mark='b'/> Its fees "
-             f"from other sellers rose from {t[2015]:.0f} billion to {t[2025]:.0f} billion, more than ten times over, and "
+             f"{o[2015]:.0f} billion dollars of goods in 2015 and {o[2025]:.0f} billion ten years later. <bookmark mark='b'/> Its fees "
+             "from other sellers grew faster, more than ten times over in the same decade, and "
              "those fees stand for a much larger value of goods, because each dollar of fees is only a slice of a sale. "
              "<bookmark mark='c'/> Amazon does not publish what third-party sellers sell in total, so neither chart shows "
              "how big the marketplace really is.",
@@ -68,7 +68,7 @@ class Models(VoiceoverScene):
              f"<bookmark mark='a'/> Shopify, which sells shops their software and payments and leaves the selling to them, "
              f"takes about {T['Shopify']:.0f} cents. <bookmark mark='b'/> Shopee, which Sea calls the largest e-commerce platform in Southeast Asia, "
              f"{T['Shopee']:.1f}. <bookmark mark='c'/> eBay, {T['eBay']:.1f}. <bookmark mark='d'/> Etsy, where many of the "
-             f"goods are handmade or one of a kind, {T['Etsy']:.1f}. In this series' reading, the more a seller depends on "
+             f"goods are handmade or one of a kind, {T['Etsy']:.1f}. As we read it, the more a seller depends on "
              "the platform for its buyers, the more the platform can charge.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], rows[3]])
 
@@ -96,9 +96,9 @@ class Models(VoiceoverScene):
                    tx("the marketplace: owns nothing, earns a take rate, needs both sides", 18, MARKET),
                    tx("the toll road: sells the tools, takes a few cents of every sale", 18, TOOLS)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "In this series' reading, e-commerce is three businesses under one word. <bookmark mark='a'/> The shop, which "
+             "Put together, e-commerce is three businesses under one word. <bookmark mark='a'/> The shop, which "
              "earns a retail margin and carries the stock. <bookmark mark='b'/> The marketplace, which owns nothing and "
              "earns a take rate. <bookmark mark='c'/> And the toll road, which sells the tools. The biggest companies "
              "combine them, and the next chapter follows a seller's dollar through the combination.",

@@ -34,8 +34,9 @@ class Outro(VoiceoverScene):
         hall = draw.data_hall(4.4, halls=4).move_to([-2.4, -0.2, 0])
         tower = draw.cooling_tower(1.6).move_to([3.4, 0.2, 0])
         nxt = tx("Next: Part 38, Advertising", 26, STOCK, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A data hall and a power station. Next time: advertising, the business that paid for so much of the "
-                            "free internet these halls serve."):
+        with self.voiceover("Much of what these halls serve, the searches, the videos, the feeds, costs the people using it "
+                            "nothing. Someone is paying for all that computing. Who, for what exactly, and how do they know "
+                            "it worked? Next time: advertising."):
             self.play(LaggedStart(FadeIn(hall), FadeIn(tower), lag_ratio=0.3), run_time=2.0)
             self.play(Rotate(hall.fans, angle=PI, run_time=1.5), FadeIn(nxt))
         self.clear_scene()

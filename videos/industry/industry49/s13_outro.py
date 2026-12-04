@@ -32,8 +32,10 @@ class Outro(VoiceoverScene):
         pb = draw.price_board(2.8).move_to([0, 0.4, 0])
         hb = draw.hub(6, r=1.0, color=STOCK, node=CLEAR).move_to([4.0, 0.4, 0])
         nxt = tx("Next: Act IX, People. Part 50, Hospitals and Doctors", 26, STOCK, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A stamp, a price board and a hub: the toll booths of finance. That closes Act Eight, on money. Next, Act "
-                            "Nine, on the industries of people, begins with hospitals and doctors."):
+        with self.voiceover("Every toll in this part was collected on money. The next bill is for a body: a night in a hospital "
+                            "bed, an operation, a visit to the doctor. And the person in the bed is usually not the one who pays most of it. "
+                            "So who sets the price of a hospital stay, and why is it so hard to find out in advance? Next time, "
+                            "hospitals and doctors, and a new act, on the industries that care for people."):
             self.play(LaggedStart(FadeIn(st), FadeIn(pb), FadeIn(hb), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

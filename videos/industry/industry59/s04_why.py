@@ -77,7 +77,7 @@ class Why(VoiceoverScene):
         src = source("Agarwal and Gort, Journal of Law and Economics (2001), abstract via RePEc", size=12)
         beat(self,
              "<bookmark mark='a'/> Third, the head start itself, and it has shrunk. Rajshree Agarwal and Michael Gort studied "
-             f"{get('ag59.n'):.0f} major new products. Around 1900 the first maker had on average almost "
+             "a century of major new products. Around 1900 the first maker had on average almost "
              f"{get('ag59.early'):.0f} years before rivals entered. <bookmark mark='b'/> For innovations of 1967 to 1986, "
              f"{get('ag59.late'):.1f} years. They put it down mainly to know-how moving more easily between firms. "
              "<bookmark mark='c'/> A first mover's lead now has to be won by growing, not by being alone.",

@@ -24,10 +24,10 @@ class Intermission(VoiceoverScene):
         src = source("Census Bureau, quarterly e-commerce retail sales as a percent of total sales, via FRED", size=12)
         beat(self,
              "An intermission, and three pictures from the Census Bureau, which has measured online shopping since the "
-             f"end of 1999. <bookmark mark='a'/> Then it was {E[min(E)]:.1f} per cent of American retail sales. It climbed "
+             f"last months of the twentieth century. <bookmark mark='a'/> Then it was {E[min(E)]:.1f} per cent of American retail sales. It climbed "
              "steadily, about half a point a year. <bookmark mark='b'/> In the spring of 2020, with shops shut, it jumped to "
-             f"{E[k20]:.0f} per cent, then fell back as they reopened. <bookmark mark='c'/> It passed that peak again only in "
-             f"2024, and in 2026 stands at {E[last]:.1f} per cent: the pandemic pulled the future forward a few years, and "
+             f"{E[k20]:.0f} per cent, then fell back as they reopened. <bookmark mark='c'/> It passed that peak again only four "
+             f"years later, and now stands at {E[last]:.1f} per cent: the pandemic pulled the future forward a few years, and "
              "the old slow climb resumed.",
              base=[hd, ch.frame, src], steps=[ch.lines["online share"], m1, m2])
 
@@ -38,10 +38,10 @@ class Intermission(VoiceoverScene):
         lab = tx("American e-commerce retail sales, $bn a year (not adjusted for prices)", 18, GREY_A).to_edge(UP, buff=0.9)
         src = source("Census Bureau, quarterly e-commerce retail sales (not seasonally adjusted), via FRED", size=12)
         beat(self,
-             "In dollars: <bookmark mark='a'/> about "
-             f"{S[2000]:.0f} billion dollars in 2000, {S[2010]:.0f} billion in 2010 and {S[2019]:.0f} billion in 2019. "
-             f"<bookmark mark='b'/> {S[2020]:.0f} billion in 2020. <bookmark mark='c'/> And {S[2025] / 1e3:.2f} trillion "
-             "in 2025: more than Amazon's whole revenue, because much of it is other shops' websites, cars, groceries and "
+             "Second, the same thing in dollars. <bookmark mark='a'/> About "
+             f"{S[2000]:.0f} billion dollars at the turn of the century, and "
+             f"{S[2019]:.0f} billion just before the pandemic. <bookmark mark='b'/> {S[2020]:.0f} billion in its first "
+             f"year. <bookmark mark='c'/> And {S[2025] / 1e3:.2f} trillion in 2025: more than Amazon's whole revenue, because much of it is other shops' websites, cars, groceries and "
              "everything sold through marketplaces by others.",
              base=[lab, src], steps=[VGroup(*cols[:3]), cols[3], cols[4]])
 
@@ -54,7 +54,7 @@ class Intermission(VoiceoverScene):
         crowd = draw.crowd(16, h=0.4, cols=8).move_to([0, -2.2, 0])
         src = source("Census Bureau, via FRED", size=12)
         beat(self,
-             "And the picture that surprises people most. <bookmark mark='a'/> After a quarter of a century of growth, "
+             "And third, the picture that surprises people most. <bookmark mark='a'/> After a quarter of a century of growth, "
              f"online shopping is {s:.0f} per cent of American retail. <bookmark mark='b'/> The other "
              f"{100 - s:.0f} per cent is still bought in person: in supermarkets, at petrol pumps, in car showrooms and "
              "chemists. The giants of the last chapters were built on the first sliver.",

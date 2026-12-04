@@ -30,10 +30,9 @@ class World(VoiceoverScene):
              "Start with where borrowers get their money. <bookmark mark='a'/> In America, banks provide less than a third of "
              "the credit that companies and households owe. The rest comes through markets: bonds that companies sell to "
              "investors, and mortgages packaged into securities and sold on. <bookmark mark='b'/> In Europe and Britain banks "
-             "provide about half or more. <bookmark mark='c'/> In India, Japan and Korea, about two thirds. "
+             "provide about half or more. <bookmark mark='c'/> In India, Japan and Korea, six or seven dollars in every ten. "
              f"<bookmark mark='d'/> In China, nearly all of it, {W['bank_share']['China']:.0f} per cent, by lending or by "
-             "holding the borrowers' bonds. Economists call the two ends market-based and bank-based systems. In a bank-based "
-             "system, the banks are the economy's credit.",
+             "holding the borrowers' bonds. Economists call the two ends market-based and bank-based systems.",
              base=[hd, rows.axis, src], steps=[rows[:1], rows[1:3], rows[3:6], rows[6:]])
 
     def china(self):
@@ -53,10 +52,10 @@ class World(VoiceoverScene):
              f"<bookmark mark='b'/> {W['china_state']['China Construction Bank']:.0f} per cent of China Construction Bank, "
              f"<bookmark mark='c'/> {W['china_state']['Agricultural Bank']:.0f} per cent of the Agricultural Bank "
              f"<bookmark mark='d'/> and {W['china_state']['Bank of China']:.0f} per cent of Bank of China. Their annual reports "
-             "speak of serving the real economy, and they lend where policy points. <bookmark mark='e'/> As the benchmark loan "
-             "rate was cut, ICBC's margin fell by more than a third in four years, and in 2025 the state put new "
-             "capital into two of the four. With the state as owner, few depositors doubt them; the price is a thinner margin "
-             "and lending that serves policy before shareholders.",
+             "speak of serving the real economy, and they lend where policy points. <bookmark mark='e'/> In four years "
+             "ICBC's margin shrank by more than a third, and in 2025 the state put new "
+             "capital into two of the four. The trade: an owner nobody doubts, at the price of a thinner margin and lending "
+             "that follows policy.",
              base=[src], steps=list(c) + [nim])
 
     def negative(self):
@@ -80,9 +79,9 @@ class World(VoiceoverScene):
              "<bookmark mark='b'/> Europe's earned about half that while the European Central Bank charged banks for the money "
              f"they parked with it, from 2014 to 2022, at worst {abs(W['ecb_neg']):.1f} per cent a year. "
              "<bookmark mark='c'/> Japan's megabanks earned less still, and in some years nothing. <bookmark mark='d'/> The Bank "
-             f"of Japan's rate was minus {abs(W['boj_neg']):.1f} per cent from 2016 until March 2024. Chapter four explains "
-             "why: a bank cannot pay its depositors less than nothing, so when rates go below zero the spread on deposits "
-             f"disappears. With Japan's rate back up to {W['boj_rate']:.2f} per cent, its banks are earning more again.",
+             f"of Japan's rate was minus {abs(W['boj_neg']):.1f} per cent from 2016 until March 2024. As chapter four showed, "
+             "a bank cannot pay depositors less than nothing, so below zero its spread on deposits disappears. With Japan's "
+             f"rate back up to {W['boj_rate']:.2f} per cent, its banks are earning more again.",
              base=[ch.frame, src], steps=[VGroup(L["America's four largest"], Lb["America's four largest"]),
                                           VGroup(L["Europe's five"], Lb["Europe's five"]),
                                           VGroup(L["Japan's megabanks"], Lb["Japan's megabanks"]), neg])
@@ -121,12 +120,11 @@ class World(VoiceoverScene):
         beat(self,
              "For all the software, banking still runs on people. <bookmark mark='a'/> The Agricultural Bank of China employs "
              f"about {W['abc_staff'] / 1e3:.0f} thousand people and ICBC about {W['icbc_staff'] / 1e3:.0f} thousand, from "
-             f"{W['icbc_outlets']:,.0f} outlets; JPMorgan, the world's most profitable bank, about "
+             f"{W['icbc_outlets']:,.0f} outlets; JPMorgan, which makes more profit than either, about "
              f"{W['jpm_staff'] / 1e3:.0f} thousand. <bookmark mark='b'/> In America the branch is in retreat. Commercial banks "
              f"ran the most branches in {W['br_peak_y']:.0f}, and have closed about {(W['br_peak'] - W['br_last']) / 1e3:.0f} "
              "thousand since. "
-             f"<bookmark mark='c'/> Yet they still employ about {W['staff_last'] / 1e6:.1f} million people. After interest, "
-             "a bank's largest cost is still its staff.",
+             f"<bookmark mark='c'/> Yet they still employ about {W['staff_last'] / 1e6:.1f} million people.",
              base=[hd, src], steps=[bars, sp, note])
 
     def lesson(self):
@@ -139,6 +137,5 @@ class World(VoiceoverScene):
              "Four systems, then. <bookmark mark='a'/> America raises much of its credit in markets, while China, Japan and "
              "Korea raise it in banks. <bookmark mark='b'/> Where the state owns the banks, it steers their lending and stands "
              "behind their losses. <bookmark mark='c'/> Below-zero rates took the spread away from Europe's and Japan's banks "
-             "for most of a decade. <bookmark mark='d'/> And India keeps state and private banks side by side, and is watching "
-             "the private ones win.",
+             "for most of a decade. <bookmark mark='d'/> And India keeps state and private banks side by side.",
              base=[head("Four ways to run a banking system")], steps=list(g))

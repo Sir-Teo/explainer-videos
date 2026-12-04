@@ -2123,7 +2123,8 @@ MEDTECH_COMPANIES = [(1613103, "MDT", "USD"), (1800, "ABT", "USD"), (885725, "BS
                      (1136869, "ZBH", "USD"), (10456, "BAX", "USD"), (1093557, "DXCM", "USD"), (1145197, "PODD", "USD"),
                      (943819, "RMD", "USD"), (313616, "DHR", "USD"), (97745, "TMO", "USD"), (1110803, "ILMN", "USD"),
                      (920148, "LH", "USD"), (1022079, "DGX", "USD"), (1478242, "IQV", "USD"), (1090872, "A", "USD"),
-                     (313216, "PHG", "EUR"), (1097149, "ALGN", "USD"), (1757898, "STE", "USD")]
+                     (313216, "PHG", "EUR"), (1097149, "ALGN", "USD"), (1757898, "STE", "USD"),
+                     (1167379, "ALC", "USD")]  # Alcon (Switzerland), Form 20-F
 
 
 def sec_medtech():

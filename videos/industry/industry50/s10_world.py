@@ -51,9 +51,9 @@ class World(VoiceoverScene):
         hd = tx("Health spending as a share of GDP, latest year", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("WHO Global Health Expenditure Database, via the World Bank", size=12)
         beat(self,
-             f"<bookmark mark='a'/> As a share of the economy, the United States spends about {W['USA']['gdp']:.0f} per cent; "
-             f"Germany and Switzerland about twelve, Britain and Japan about eleven. <bookmark mark='b'/> China spends about "
-             f"{W['CHN']['gdp']:.0f} per cent, Singapore {W['SGP']['gdp']:.1f}, India {W['IND']['gdp']:.1f}.",
+             "<bookmark mark='a'/> As a share of the economy, the United States spends about a sixth; the other rich countries "
+             "here, from Germany to Japan, between a tenth and an eighth. <bookmark mark='b'/> Korea spends a little under a tenth, "
+             "China and Singapore about one dollar in twenty, and India about one in thirty.",
              base=[rows.axis, hd, src], steps=[rows[:7], rows[7:]])
 
     def pocket(self):
@@ -64,10 +64,10 @@ class World(VoiceoverScene):
         hd = tx("Share of health spending paid by patients themselves", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("WHO Global Health Expenditure Database, via the World Bank", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Who pays at the point of care differs even more. In India patients pay about {W['IND']['oop']:.0f} "
-             f"per cent of all health spending themselves; in Mexico {W['MEX']['oop']:.0f}; in China {W['CHN']['oop']:.0f}; in "
-             f"Singapore, which makes people save into health accounts, {W['SGP']['oop']:.0f}. <bookmark mark='b'/> In Britain, Japan, "
-             f"America, Germany and France, a tenth to a seventh.",
+             "<bookmark mark='a'/> Who pays at the point of care differs even more. In India and Mexico patients pay more than two "
+             "fifths of all health spending themselves; in Korea and China about a third; in Singapore, which makes people save "
+             "into health accounts, about a quarter. <bookmark mark='b'/> In Britain, Japan, America, Germany and France, roughly "
+             "a tenth to a seventh.",
              base=[rows.axis, hd, src], steps=[rows[:5], rows[5:]])
 
     def models(self):
@@ -83,7 +83,7 @@ class World(VoiceoverScene):
                 row.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' map: descriptions are this series' reading; no figures shown", size=12)
         beat(self,
-             "How do they do it? By this series' reading, in very different ways. <bookmark mark='a'/> In Britain the state both pays "
+             "How do they do it? In very different ways, as we read their systems. <bookmark mark='a'/> In Britain the state both pays "
              "and owns most hospitals. <bookmark mark='b'/> Germany has many non-profit sickness funds that negotiate prices together. "
              "<bookmark mark='c'/> Japan sets one national price list for every hospital and doctor. <bookmark mark='d'/> Singapore "
              "makes people save for their own care, insures the large bills and runs public hospitals. <bookmark mark='e'/> India and "
@@ -99,7 +99,7 @@ class World(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> America spends about twice what other rich countries spend per person, <bookmark mark='b'/> and "
+             "Abroad, then. <bookmark mark='a'/> America spends about twice what other rich countries spend per person, <bookmark mark='b'/> and "
              "its people live shorter lives than most of theirs. <bookmark mark='c'/> Most others set one price for the same care, "
              "whoever pays. <bookmark mark='d'/> And what patients pay at the bedside varies from a tenth to nearly half of all "
              "spending.",

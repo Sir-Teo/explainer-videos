@@ -24,9 +24,10 @@ class Liner(VoiceoverScene):
         src = source("Alphaliner, as quoted in ZIM's Forms 20-F for 2023 and 2025", size=12)
         beat(self,
              "Who runs the network? <bookmark mark='a'/> At the end of 2025 three companies, MSC of Switzerland, Maersk of "
-             f"Denmark and CMA CGM of France, controlled {L['top3']:.1f} per cent of the world's container ship capacity, up "
-             f"from {L['top3_23']:.1f} per cent two years before. <bookmark mark='b'/> Everyone else shared the rest. Lines "
-             "share ships with each other in alliances, so a box booked with one may ride on another's vessel.",
+             "Denmark and CMA CGM of France, controlled almost half of the world's container ship capacity, a little more "
+             "than two years before. <bookmark mark='b'/> Everyone else shared the rest. Lines also share ships with each "
+             "other in alliances, so a box booked with one may ride on another's vessel: the network is run jointly even "
+             "where the companies compete for the cargo.",
              base=[vessel, src], steps=[[bar[0], labs[0]], [bar[1], labs[1]]])
 
     def fleet(self):
@@ -43,10 +44,11 @@ class Liner(VoiceoverScene):
         c.arrange(DOWN, buff=0.6).move_to([5.0, 0.2, 0])
         src = source("ZIM Integrated Shipping Services, Form 20-F for 2025", size=12)
         beat(self,
-             f"And who owns the ships? <bookmark mark='a'/> ZIM operated {total} ships at the end of 2025. "
-             f"<bookmark mark='b'/> It owned {owned} of them. <bookmark mark='c'/> The other {total - owned} it chartered in, "
-             "rented from shipowners by the month or for years at a time, most of them on charters with more than a year to "
-             "run.",
+             "And who owns the ships? <bookmark mark='a'/> ZIM operated a hundred and twenty-eight ships at the end of 2025. "
+             "<bookmark mark='b'/> It owned sixteen of them. <bookmark mark='c'/> The other hundred and twelve it chartered "
+             "in, rented from shipowners by the month or for years at a time, most of them on charters with more than a year "
+             "to run. A line that rents its ships can grow without buying them, and shrink by handing them back, but it pays "
+             "the rent whatever the freight.",
              base=[src], steps=[g, c[0], c[1]])
 
     def zones(self):
@@ -58,10 +60,9 @@ class Liner(VoiceoverScene):
         src = source("ZIM Integrated Shipping Services, Form 20-F for 2025", size=12)
         beat(self,
              "A line also sells many routes at many prices. <bookmark mark='a'/> In 2025 ZIM's boxes between Asia and the "
-             f"Mediterranean, through Suez or round Africa, paid {Z['Cross-Suez']:,.0f} dollars a TEU, and across the Pacific "
-             f"{Z['Pacific']:,.0f}, the trade where it carried most, {L['pacific_teu']:,.0f} thousand TEU. "
-             f"<bookmark mark='b'/> Within Asia, {Z['Intra-Asia']:,.0f}: short voyages, many rivals. The long routes through "
-             "the narrow places paid most.",
+             "Mediterranean, through Suez or round Africa, paid almost two thousand dollars a TEU, and those across the "
+             "Pacific, the trade where it carried most, a little less. <bookmark mark='b'/> Within Asia, under a thousand: "
+             "short voyages, many rivals. The long routes through the narrow places paid most.",
              base=[lab, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:])])
 
     def margins(self):
@@ -78,7 +79,7 @@ class Liner(VoiceoverScene):
         z = L["zim_margin"]
         beat(self,
              "Renting ships to the lines is a different business from running them. <bookmark mark='a'/> ZIM's margin swung "
-             f"from {100 * z[2021]:.0f} per cent of revenue in 2021 to a loss of {abs(100 * z[2023]):.0f} per cent in 2023. "
+             "from more than two fifths of its revenue in 2021 to a loss of more than half in 2023. "
              "<bookmark mark='b'/> Global Ship Lease and Costamare, which own container ships and charter them to lines on "
              "fixed rates for years, kept between about a third and a half of each dollar from 2022 to 2025, through the bust "
              "of 2023 as well. The line takes the freight market's risk; the lessor takes the line's credit.",

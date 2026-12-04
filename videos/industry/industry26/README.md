@@ -9,7 +9,8 @@ and its third-quarter 2026 results; Realty Income's Forms 10-K since 2015; WeWor
 November 2026; Gupta, Mittal and Van Nieuwerburgh's study of offices after the pandemic (2022); the SEC company facts of
 thirty-four landlords, managers, services firms, a lender and WeWork; the Federal Reserve's commercial property price
 index, bank loans and delinquencies, the Treasury yield, the Census Bureau's construction spending and e-commerce share
-and the BLS's rents (all via FRED); and the Works' building. The answer: a building is worth its income divided by a
+and the BLS's rents (all via FRED); the latest annual results of China Resources Land, Sun Hung Kai Properties,
+Mitsui Fudosan, DLF, Vonovia and SEGRO; and the Works' building. The answer: a building is worth its income divided by a
 rate, and at low rates small changes in the rate move the price a great deal; its income moves more than its rent,
 because its costs are fixed; what a landlord really owns is its leases, and a long promise from a strong tenant is worth
 most; and when income and the rate both move against a building, its loan decides who loses. Warehouses filled as
@@ -24,8 +25,9 @@ and on value = net operating income / capitalization rate. From there it covers:
   costs, $10.0m of income, bought at 5% for $200m with a $130m loan at 4% for seven years and $70m of your own, keeping
   $4.8m a year (6.9%). In 2026 it is 65% let at $48: rent $12.5m, costs $9.5m, income $3.0m (rent down 34%, income down
   70%); at 7.5% it is worth $39.7m, against the $130m loan. A lender at 7% offers the least of 60% of value ($23.8m),
-  income covering interest 1.25 times ($34.1m) and a 10% debt yield ($29.8m): $23.8m, a gap of $106.2m. Pay in, hand back
-  the keys (you lose $70m, the lender about $90m), or ask for time with income covering 57% of the old interest. A
+  income covering interest 1.25 times ($34.1m) and a 10% debt yield ($29.8m): $23.8m, a gap of $106.2m. The viewer is
+  asked to pause and choose: pay in, hand back the keys, or ask for time; then the film shows what each costs (you lose
+  $70m, the lender about $90m; income covers 57% of the old interest, and many lenders wait). A
   warehouse bought the same year, its rents up by half, is worth $271m against $222m and refinances with $4.8m to spare;
 - a bond with a roof: a one-point rise in the rate takes 20% off the value at 4%, 17% at 5%, 12% at 7.5%; the curve of
   value against rate; Realty Income's buying yield (6.6% in 2015, 5.5% in 2021, 7.4% in 2024, 7.3% in 2025) against the
@@ -54,9 +56,17 @@ and on value = net operating income / capitalization rate. From there it covers:
 - who owns them, and who runs them: the REIT's 90% rule; Blackstone's $319bn of real estate; all the listed owners in this
   film, about $0.8tn of assets, against $22.8tn of American commercial property; BREIT's rationed withdrawals from
   November 2022; CBRE's $40.5bn of revenue, half from running other people's buildings, and margins of about 3 cents;
-- the landscape, November 2026: thirty-three companies by revenue and margin; and the map of the business;
+- the landscape, November 2026: thirty-three American companies by revenue and margin (five-year medians); the largest
+  owners and builders beyond America, latest full year in dollars at 2025 average rates: China Resources Land ($39.2bn of
+  revenue, 9 cents kept, 98 malls), Mitsui Fudosan ($18.1bn, 10 cents), Sun Hung Kai Properties ($12.1bn, 23 cents),
+  Vonovia ($7.6bn, 55 cents reported, 23 without revaluations), SEGRO ($0.96bn, 76 and 68) and DLF ($0.94bn, 54 cents,
+  41% of it its share of a rental company two-thirds owned with GIC); why owners that value their buildings each year
+  (Vonovia, SEGRO, Sun Hung Kai, China Resources Land) report swinging profits while American landlords and Mitsui Fudosan
+  carry buildings at cost: Vonovia's revaluations from +EUR7.4bn (2021) to -EUR10.7bn (2023) and +EUR1.4bn (2025), its
+  profit from -EUR6.8bn (2023) to +EUR4.2bn (2025), its rental earnings steady at about EUR2.4bn; and the map of the
+  business. America, China and Hong Kong, Japan, India and Europe are all measured;
 - *Called it?*: WeWork's $3.0 trillion opportunity and its bankruptcy; BXP's promise of higher occupancy by the end of
-  2026; and this series' call that BXP's occupancy will be 91.0% or more at the end of 2027 (55%);
+  2026; and our call that BXP's occupancy will be 91.0% or more at the end of 2027 (55%);
 - income over a rate: the five answers.
 
 ## Build it
@@ -77,7 +87,7 @@ accounts (`sec_property.csv`) and FRED's property, credit and rate series (`fred
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | What is a building worth? | The Fed's price index; the office study; value as income over a rate; the title |
-| 1 | Run it: your loan comes due | The 2019 deal; 2026's income; the value; the lender's three tests; three choices; the warehouse |
+| 1 | Run it: your loan comes due | The 2019 deal; 2026's income; the value; the lender's three tests; the choice, with a pause; what each costs; the warehouse |
 | 2 | A bond with a roof | One point of rate; the curve; Realty Income's buying yield; the spread; income against occupancy |
 | 3 | The lease is the asset | The net lease; the tower lease; WeWork's mismatch and losses; the lesson |
 | 4 | Other people's money | A dollar of rent; interest cover; banks' loans; delinquencies; maturities |
@@ -86,8 +96,8 @@ accounts (`sec_property.csv`) and FRED's property, credit and rate series (`fred
 | 6 | Offices after 2020 | BXP's occupancy; cities; renewal rents; Hudson Pacific; Alexandria; the flight to quality |
 | 7 | Shops, sheds and the internet | E-commerce; Simon; Macerich; Prologis; development |
 | 8 | Who owns them, and who runs them | The REIT rule; Blackstone; BREIT; CBRE; the services firms' margins |
-| 9 | The landscape, November 2026 | Revenue against margin; the map |
-| 10 | Called it? | WeWork; BXP's promise; this series' call |
+| 9 | The landscape, November 2026 | America's revenue against margin; the owners beyond America; Vonovia and revaluation; the map |
+| 10 | Called it? | WeWork; BXP's promise; our call |
 | — | Income over a rate | The five answers; Part 27, shipping and ports |
 
 ## What is computed, and from what
@@ -103,7 +113,13 @@ less one, so Prologis's 6.7% yield and 25.4% margin imply 6.7 / 1.254 = 5.34%. T
 series rebased to the first quarter of 2001; the real index divides it by the CPI-U. Realty Income's buying yields are the
 initial cash yields (2019-2025) or contractual lease rates (2015-2018) it reports on each year's investments. Annual series
 are averages of monthly or quarterly values. Margins are net income attributable to the parent over revenue, the median of
-the last five fiscal years.
+the last five fiscal years. For the owners beyond America, the latest full year from each annual report (2025; the year to
+March 2026 for Mitsui Fudosan and DLF; to June 2026 for Sun Hung Kai), converted at the Federal Reserve's 2025 average
+exchange rates (H.10); 'core' is the company's own profit measure without revaluations of investment property (underlying
+profit, core net profit, adjusted earnings, Adjusted profit after tax). Vonovia's revenue is its Group segment revenue.
+
+Chapters 6, 9 and 10 (`s08_office`, `s11_landscape`, `s12_called`) are dated (`DATED` in `manifest.py`) and are re-rendered
+at a yearly refresh; the rest are durable.
 
 ## Problems and solutions
 
@@ -158,13 +174,15 @@ it is a rough comparison, not WeWork's own figure.)
 - **Stabilized yield, development margin:** a new building's income once let, over its cost; its value over its cost, less
   one.
 - **Impairment:** a write-down of an asset's book value to what it is now expected to be worth.
+- **Revaluation (fair value):** valuing let buildings at market value every year and counting the change in profit, as Vonovia, SEGRO,
+  Sun Hung Kai and China Resources Land do; American landlords and Mitsui Fudosan carry buildings at cost less depreciation.
 
 ## Lab and interactive
 
 - `python -m videos.industry.labs 26`: the Works' office and warehouse in 2019 and 2026 and the lender's three tests; one
   point of rate; Realty Income's buying yield against the Treasury; income against occupancy; WeWork; Prologis's dollar of
   rent and interest cover; banks' loans and delinquencies; the sectors' margins and occupancy; BXP's offices; e-commerce,
-  Simon and Prologis; Blackstone and CBRE; the landscape; and this series' call.
+  Simon and Prologis; Blackstone and CBRE; the landscape; and our call.
 - The interactive (course site): refinance a building. Choose the share let, the rent, the running costs and the cap rate,
   and see the income, the value, what a lender will lend and the gap to the old loan; then move the rate and watch the
   value curve.
@@ -179,10 +197,14 @@ Every figure is in the Register (`explainer/industry/data/rows_p26.py`) or the F
   Income's Forms 10-K for 2015-2024; The We Company's Form S-1 of 14 August 2019 and WeWork's Form 8-K of 7 November 2023;
   the company facts of thirty-four companies.
 - The Federal Reserve: Financial Stability Reports of October 2023 and November 2026.
+- Annual results: China Resources Land (year to December 2025) and Sun Hung Kai Properties (year to June 2026), via HKEX;
+  Mitsui Fudosan, Financial Results and Business Highlights for FY2025 (May 2026); DLF, audited consolidated results for the
+  year to March 2026, its Q4 FY26 earnings call and DLF Cyber City Developers' Sustainability Report FY2025-26; Vonovia,
+  Annual Report 2025 (consolidated financial statements and key figures); SEGRO, results for 2025 (20 February 2026).
 - Arpit Gupta, Vrinda Mittal and Stijn Van Nieuwerburgh, 'Work From Home and the Office Real Estate Apocalypse', NBER
   Working Paper 30526, September 2022.
 - The Census Bureau's construction spending definitions.
 - FRED: the Federal Reserve's commercial real estate price index (Z.1), commercial real estate loans (H.8) and their
   delinquency rate; the 10-year Treasury yield and Moody's Baa yield; the Census Bureau's construction spending on offices
   and commercial buildings and e-commerce's share of retail; the BLS's producer prices for lessors of nonresidential
-  buildings and the CPI.
+  buildings and the CPI; the Federal Reserve's 2025 average exchange rates (H.10).

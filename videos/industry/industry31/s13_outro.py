@@ -32,12 +32,18 @@ class Outro(VoiceoverScene):
              base=[head("Pennies, turned fast")], steps=list(g))
 
     def close(self):
-        shop = draw.shop(3.0, color=GROCER).move_to([-3.0, 0.4, 0])
-        cart = draw.cart(1.6).move_to([0.6, 0.0, 0])
-        pk = draw.parcel(0.9).move_to([3.4, 0.0, 0])
-        nxt = tx("Next: Part 32, E-commerce", 26, CLUB, bold=True).move_to([0, -2.4, 0])
-        with self.voiceover("A shop, a trolley, and a parcel. Next time: e-commerce, and whether selling online is a shop, a "
-                            "toll road or an advertising business."):
-            self.play(LaggedStart(FadeIn(shop), FadeIn(cart), FadeIn(pk), lag_ratio=0.3), run_time=2.0)
+        shop = draw.shop(3.0, color=GROCER).move_to([-4.2, 0.5, 0])
+        cart = draw.cart(1.6).move_to([-1.2, 0.2, 0])
+        ph = draw.phone(1.0).move_to([1.4, 0.4, 0])
+        pk = draw.parcel(0.9).move_to([3.8, 0.1, 0])
+        q = tx("A parcel on the step by breakfast: who earned what on it?", 22, WHITE, bold=True).move_to([0, -1.6, 0])
+        nxt = tx("Next: Part 32, E-commerce", 26, CLUB, bold=True).move_to([0, -2.6, 0])
+        with self.voiceover("Now leave the trolley in the car park and pick up a phone. Something ordered at midnight is "
+                            "on the doorstep by breakfast. Who made money on it: the shop that sold it, the marketplace "
+                            "that took a cut, or the seller who paid to be shown first? Next time, Part thirty-two: "
+                            "e-commerce."):
+            self.play(LaggedStart(FadeIn(shop), FadeIn(cart), lag_ratio=0.3), run_time=1.6)
+            self.play(LaggedStart(FadeIn(ph), FadeIn(pk, shift=LEFT * 0.3), lag_ratio=0.4), run_time=1.6)
+            self.play(FadeIn(q, shift=UP * 0.1), run_time=1.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

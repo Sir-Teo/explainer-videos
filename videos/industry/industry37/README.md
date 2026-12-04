@@ -7,7 +7,8 @@ Alphabet, Equinix, Digital Realty, CoreWeave and Constellation Energy; Amazon's 
 of 2026; Amazon's 10-Ks for 2006 and 2015; Microsoft's and Oracle's 10-Ks for fiscal 2026; the SEC company facts of
 twenty-two cloud, landlord, equipment, network and power companies; the EPA's 2007 report to Congress and Lawrence Berkeley
 National Laboratory's data-centre energy reports of 2016 and 2026; the Census Bureau's construction spending; the BLS's
-hosting prices, jobs and electricity prices; and the Works' cloud region. The answer: by building capacity a year ahead
+hosting prices, jobs and electricity prices; the Forms 20-F of Alibaba, GDS, Nebius and Sify and SAKURA internet's
+results; and the Works' cloud region. The answer: by building capacity a year ahead
 of demand and keeping a fifth of it spare so customers never wait; by buying servers by the million and keeping them busy
 until they wear out; and by pooling so many customers that their peaks cancel, which favours the biggest. It runs on
 electricity, now the scarcest input of all, and on a bet, larger every year, that today's chips will earn their keep.
@@ -19,7 +20,8 @@ to $379bn. From there it covers:
 
 - Run it: a cloud region for eight years. In the Works, a region with 100 MW of computers, 80 MW rented, demand growing
   25% a year give or take 12 points, $18m of revenue a year per MW in use; servers at $30m a MW over six years, the hall at
-  $11m over 25. Capacity is ordered a year ahead; customers turned away leave, and half never return. Building 15% short of
+  $11m over 25. Capacity is ordered a year ahead; customers turned away leave, and half never return. The viewer chooses
+  a buffer first (15% short, the rule, 5%, 20% or 40% ahead), with a pause before the answer. Building 15% short of
   the rule turns away 14% of demand and ends with 213 MW of demand against 304; the best buffer, +5%, earns $9.7bn over
   eight years with 80% of capacity in use; at +60%, $2.0bn. Servers written off over four years instead of six cut the
   margin from 36% to 18%;
@@ -48,11 +50,22 @@ to $379bn. From there it covers:
   44% to 19% as rents fall up to 30%; CoreWeave from 70 MW to 850 MW, 3.1 GW contracted, $5.1bn of revenue, a $1.2bn loss,
   $21bn of debt and Microsoft as 67% of revenue; what the build depends on;
 - the landscape, November 2026: twenty-one clouds, builders, landlords, equipment makers, networks and power companies by
-  revenue and five-year median margin; capital spending per dollar of revenue; the map;
+  revenue and five-year median margin; capital spending per dollar of revenue; leaders beyond America in their latest year,
+  in dollars: Alibaba's Cloud Intelligence Group ($22.3bn, revenue up 34%, 9.0 cents of adjusted EBITA a dollar), GDS
+  ($1.6bn, a 0.5-cent operating loss after writing down halls by RMB 1.56bn), Nebius ($0.53bn, an operating loss larger
+  than its revenue, $4.1bn of equipment bought, a Microsoft contract worth up to $17.4bn), SAKURA internet ($0.23bn, a
+  1.1-cent loss) and Sify ($0.51bn, 6.7 cents; 192 MW built, 128 MW in operation); the map, with GDS, Sify and SAKURA
+  added;
 - *Called it?*: the EPA's 2007 forecast of more than 100 TWh by 2011 against 70 TWh in 2014; LBNL's 2016 forecast of 73 TWh
-  in 2020 against 60-80 around 2017 and 192 in 2024; and this series' call of 60% that the Census Bureau's first estimate
+  in 2020 against 60-80 around 2017 and 192 in 2024; and our call of 60% that the Census Bureau's first estimate
   of data-centre construction for September 2027 is at least $125bn a year; what to watch;
-- factories for computing: the answer, and Part 38, advertising.
+- factories for computing: the answer, and Part 38's question: much of what these halls serve is free to its users, so
+  who pays for it, for what, and how do they know it worked?
+
+The landscape covers all five regions the series follows: America; China (Alibaba Cloud and GDS measured, Huawei and
+Tencent named); Europe (Nebius, based in Amsterdam, measured); Japan (SAKURA internet measured, NTT Data named); and India
+(Sify measured). The landscape and *Called it?* are the dated chapters, re-rendered at each yearly refresh; the rest are
+durable.
 
 ## Build it
 
@@ -73,7 +86,7 @@ accounts (`sec_cloud.csv`), the Census Bureau's construction spending (`census_d
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | A bookshop's spare computers | Amazon's 2006 products; AWS's profit in 2015; the three clouds today; the spending race; the title |
-| 1 | Run it: a cloud region for eight years | The region; its costs; the rule; two runs; every buffer; the trade; server life; the lesson |
+| 1 | Run it: a cloud region for eight years | The region; its costs; the rule; your choice of buffer; two runs; every buffer; the trade; server life; the lesson |
 | 2 | A data hall and its dollar | The building; inside a hall; PUE; against an office; the dollar; how full; the real margins |
 | 3 | The server and its life | Spreading the cost; Amazon's changes; the others; how much it matters; what ends a server's life |
 | 4 | Pooling: why the big get cheaper | One company; two hundred; the square-root law; the price menu; the lesson |
@@ -82,9 +95,9 @@ accounts (`sec_cloud.csv`), the Census Bureau's construction spending (`census_d
 | 6 | Landlords and meeting rooms | The model; Equinix; the network effect; Digital Realty; rent per foot; a landlord's yield; the pipeline |
 | 7 | Power: the binding constraint | Use; share; a small cost; Three Mile Island; what takes longest |
 | 8 | The AI build | The AI hall; its dollar; chip life; rent; CoreWeave; its customers and debt; the risks |
-| 9 | The landscape, November 2026 | Revenue against margin; capital intensity; the map |
-| 10 | Called it? | The EPA's 2007 forecast; LBNL's 2016 forecast; what the misses share; this series' call; what to watch |
-| — | Factories for computing | The answer; Part 38, advertising |
+| 9 | The landscape, November 2026 | Revenue against margin; capital intensity; beyond America; the map |
+| 10 | Called it? | The EPA's 2007 forecast; LBNL's 2016 forecast; what the misses share; our call; what to watch |
+| — | Factories for computing | The answer; Part 38's question, advertising |
 
 ## What is computed, and from what
 
@@ -99,7 +112,10 @@ the same random shocks for every buffer. The AI hall puts $90m of accelerators i
 $4m of staff. Pooling covers the combined peak of n independent customers, each with mean 1 and a coefficient of variation
 of 0.5, 99% of the time, under a normal approximation. A landlord's hall costs $11m a MW, is 85% leased at $180 a kW a month
 and spends 35% of rent on running it. Margins in the landscape are medians of the last five fiscal years (AWS and Google
-Cloud: their segments, 2023-25).
+Cloud: their segments, 2023-25). The table beyond America shows each company's latest fiscal year: revenue in dollars and
+operating income per dollar of revenue (Alibaba's cloud: adjusted EBITA, its segment measure); Alibaba's yuan at the H.10
+average for April 2025 to March 2026 (7.1002), GDS's at the 2025 average (7.1875), SAKURA internet's yen and Sify's rupees
+at the averages for April 2025 to March 2026 (150.74 and 88.37); Nebius reports in dollars.
 
 ## Problems and solutions
 
@@ -156,7 +172,7 @@ $0.44m, 6.8%. Rents: 1,462 / 5.266 = $278 and 2,506 / 15.783 = $159 a square foo
 
 - `python -m videos.industry.labs 37`: the Works' region by buffer and server life; a megawatt's dollar; pooling; the AI
   hall by chip life and rent; a landlord's yield; segments, backlogs and capital spending; construction; the electricity
-  forecasts; and this series' call.
+  forecasts; and the film's call.
 - The interactive (course site): run a cloud region. Set the buffer, demand growth and its spread, the share of
   turned-away customers who never return, the servers' life and the price of power, and see one run of capacity against
   demand and eight years' profit by buffer.
@@ -168,8 +184,11 @@ Every figure is in the Register (`explainer/industry/data/rows_p37.py`) or the F
 
 - SEC EDGAR: the Forms 10-K for 2025 of Amazon, Alphabet, Equinix, Digital Realty, CoreWeave and Constellation Energy;
   Amazon's 10-Ks for 2006 and 2015; Amazon's and Alphabet's 10-Qs for the third quarter of 2026; Microsoft's and Oracle's
-  10-Ks for fiscal 2026; the company facts of twenty-two companies.
+  10-Ks for fiscal 2026; the company facts of twenty-two companies; the Forms 20-F of Alibaba Group for the year to March
+  2026 (Cloud Intelligence Group), GDS Holdings and Nebius Group for 2025, and Sify Technologies for the year to March 2026.
+- SAKURA internet, summary of financial results for the fiscal year ended March 31, 2026 (English translation).
 - US EPA, *Report to Congress on Server and Data Center Energy Efficiency* (August 2007); Lawrence Berkeley National
   Laboratory, *United States Data Center Energy Usage Report* (June 2016) and its *2025 Update* (June 2026), both via OSTI.
 - The Census Bureau's value of private construction put in place; FRED: the BLS's producer price index for data
-  processing and hosting, employment in computing infrastructure and hosting, average electricity prices and the CPI.
+  processing and hosting, employment in computing infrastructure and hosting, average electricity prices and the CPI; the
+  Federal Reserve's H.10 yuan, yen and rupee rates.

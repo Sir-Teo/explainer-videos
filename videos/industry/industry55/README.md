@@ -8,7 +8,9 @@ Madison Square Garden Sports (year to June 2026), Atlanta Braves Holdings, TKO, 
 SEC company facts of fifteen clubs, promoters, ticket sellers, bookmakers and data firms; the BLS's ticket prices and
 employment and the Census Bureau's revenue surveys via FRED; the Supreme Court's decision in Murphy v. NCAA; Minnesota's
 Department of Revenue on the 2012 stadium law and the House's table of the taxes that followed; Bradbury, Coates and
-Humphreys's 2023 survey of stadium studies; and the Works' league and stadium. The answer: because a league sells a contest
+Humphreys's 2023 survey of stadium studies; beyond America and Europe, the Indian cricket board's announcement of the IPL's
+media rights for 2023-2027, HYBE's business report for 2025 and Damai Entertainment's results for the year to March 2026;
+and the Works' league and stadium. The answer: because a league sells a contest
 that rivals must make together, so the rivals agree rules no other industry could, one seller for the rights, shared money,
 caps and drafts; because the law allows it, by statute for television since 1961 and through bargaining with the players for
 the rest; and because those rules move money between owners, players, fans and, through stadiums, taxpayers, while beside the
@@ -18,12 +20,13 @@ It opens in Green Bay, where the NFL's only publicly owned club received $453.2m
 2026, reported a net income of $132.5m and holds a reserve of $701m; America's sports teams took in $8.8bn in 1998 and
 $41.6bn in 2022. From there it covers:
 
-- Run it: be the commissioner of the Works' thirty-club league, with markets from $61m to $417m a season and $100m a club of
-  television money. With no rules, records spread 1.79 times as much as luck's, players get 22% of revenue and every club
-  profits. Pooling 40% of local revenue leaves the spread at 1.83 but cuts the payroll from $1,929m to $1,153m and nearly
-  triples the smallest club's profit; paying half the television money by results tightens the table to 1.32 and raises
-  payrolls; a $100m cap with a $70m floor brings it to 0.64; a draft raises the number of different champions in forty
-  seasons from 6 to 10;
+- Run it: be the commissioner of the Works' thirty-club league and choose one of four rules (share local money, pay the
+  television money by results, a cap with a floor, a draft) before seeing what each does; markets from $61m to $417m a
+  season and $100m a club of television money. With no rules, records spread 1.79 times as much as luck's, players get 22%
+  of revenue and every club profits. Pooling 40% of local revenue leaves the spread at 1.83 but cuts the payroll from
+  $1,929m to $1,153m and nearly triples the smallest club's profit; paying half the television money by results tightens the
+  table to 1.32 and raises payrolls; a $100m cap with a $70m floor brings it to 0.64; a draft raises the number of different
+  champions in forty seasons from 6 to 10;
 - a team needs its rivals: Neale's peculiar economics; winning as a relative good (twice the talent wins 67% of games, four
   times 80%); luck's spread, 5.5 points of winning percentage in an 82-game season; the Noll-Scully ratio; thirty firms or
   one;
@@ -51,11 +54,15 @@ $41.6bn in 2022. From there it covers:
   in 2020 and $25.2bn in 2025; the UFC's 57% and WWE's 52% adjusted EBITDA margins; the Census's teams, promoters and
   performing arts companies; the antitrust suit;
 - the landscape in December 2026: revenue and median pre-tax margins of fifteen listed companies; betting since Murphy v.
-  NCAA (2018), with Flutter at $16.4bn and DraftKings from $0.6bn to $6.1bn; the map;
+  NCAA (2018), with Flutter at $16.4bn and DraftKings from $0.6bn to $6.1bn; beyond America and Europe, the Indian Premier
+  League's media rights for 2023-2027, sold by the cricket board for INR 48,390 crore (about $1.2bn a season at 2022's
+  rates, more than half the Premier League's $2.2bn a season), HYBE's concert revenue in Korea (KRW 763.9bn in 2025, almost
+  equal to its recorded music and more than twice 2023's) and Damai's live business in China (CNY 2.28bn in the year to
+  March 2026, 52% kept after direct costs and marketing); the map, with Asia's leagues;
 - Called it?: Minnesota's Department of Revenue forecast in May 2012 that the stadium law's electronic pull-tabs would lift
   lawful gambling taxes from a $36.9m base by $35.2m in fiscal 2013 and $57.9m a year after, to a $94.8m target by 2016.
   Receipts were $37.0m, $43.7m, $49.5m and $56.9m, 60% of the target, and had not reached it by 2020: wrong, by a wide margin.
-  This series' call: from December 2026 to December 2027 the price index for admission to sporting events will rise more
+  Our call: from December 2026 to December 2027 the price index for admission to sporting events will rise more
   than all prices, at 55%.
 
 ## Build it
@@ -69,7 +76,8 @@ python -m pytest tests/industry                            # the Register and th
 ```
 
 Every figure is a row of the Register (`explainer/industry/data/rows_p55.py`) or comes from the Filing Room: the companies'
-accounts (`sec_sport.csv`) and the price, employment, revenue and recession series (`fred_sport.csv`).
+accounts (`sec_sport.csv`) and the price, employment, revenue and recession series (`fred_sport.csv`). Rupees, won, yuan
+and pounds are converted at the Federal Reserve's H.10 monthly rates (`fred_banks.csv`), averaged over the year named.
 
 ## Chapters
 
@@ -85,9 +93,9 @@ accounts (`sec_sport.csv`) and the price, employment, revenue and recession seri
 | 6 | The players' share | Bound, free, bargained; the Works' share by rule; Manchester United's staff; transfer fees; the Braves' budget; the lesson |
 | 7 | Stadiums | Truist Park; its cost a year; The Battery; an impact study against the net; the evidence; Minnesota; the lesson |
 | 8 | Concerts, fights and tickets | Live Nation's scale; revenue and profit by business; the pandemic; TKO; the Census; the antitrust suit; the lesson |
-| 9 | The landscape, December 2026 | Revenue; margins; betting since 2018; the map |
-| 10 | Called it? | The forecast; the receipts; the gap; the verdict; this series' call; what to watch |
-| — | Rivals who share | The answer; five numbers; Part 56 |
+| 9 | The landscape, December 2026 | Revenue; margins; betting since 2018; beyond America and Europe; the map |
+| 10 | Called it? | The forecast; the receipts; the gap; the verdict; our call; what to watch |
+| — | Rivals who share | The answer; what to carry away; Part 56's question |
 
 ## What is computed, and from what
 
@@ -167,7 +175,7 @@ the yearly amortization, and what profit or loss does the sale book?*
 
 - `python -m videos.industry.labs 55`: the Packers; teams' revenue; the Works' league under seven sets of rules; the draft;
   luck; the revenue mixes; the leagues' taxes; closed and open leagues; the price of a seat; Truist Park and the impact study;
-  Live Nation's businesses; Minnesota's forecast scored; and this series' call.
+  Live Nation's businesses; Minnesota's forecast scored; and our call.
 - The interactive (course site): be the commissioner. Pool local revenue, pay television money by results, set a cap and a
   floor, let owners spend to win and add relegation; see the table, each club's profit, the players' share and the
   Noll-Scully ratio.
@@ -187,3 +195,9 @@ Every figure is in the Register (`explainer/industry/data/rows_p55.py`) or the F
   Analysis, 'Lawful Gambling Tax Receipt Detail', October 2021.
 - Bradbury, Coates and Humphreys, 'The impact of professional sports franchises and venues on local economies: a
   comprehensive survey', Journal of Economic Surveys 37(4), 2023.
+- Board of Control for Cricket in India, media advisory, 'BCCI announces the successful bidders for acquiring the Media
+  Rights for the Indian Premier League Seasons 2023-2027', 15 June 2022 (bcci.tv).
+- HYBE Co., Ltd., business report (사업보고서) for 2025, filed on the Financial Supervisory Service's DART, 20 March 2026,
+  section II.4, sales by product.
+- Damai Entertainment Holdings (formerly Alibaba Pictures Group), annual results announcement for the year ended 31 March
+  2026, HKEX, 27 May 2026.

@@ -33,15 +33,16 @@ class Outro(VoiceoverScene):
              base=[head("Income over a rate")], steps=list(g))
 
     def close(self):
-        tower = draw.office_tower(1.0).move_to([-4.6, -0.6, 0])
-        draw.light(tower.windows, 0.87)
-        shed = draw.warehouse(2.2).move_to([-1.4, -0.4, 0])
-        mall = draw.mall(2.0).move_to([1.8, -0.4, 0])
-        mast = draw.cell_tower(1.8).move_to([4.8, -0.2, 0])
+        shed = draw.warehouse(2.6).move_to([-3.6, -0.2, 0])
+        box = draw.shoebox(0.9).move_to([-3.6, 1.5, 0])
+        vessel = draw.ship(4.2).move_to([2.6, -0.2, 0])
         nxt = tx("Next: Part 27, Shipping and Ports", 26, VALUE, bold=True).move_to([0, -2.8, 0])
-        with self.voiceover("An office, a shed, a mall and a mast: four bonds with roofs, priced by the same formula and "
-                            "ruined or enriched by its two numbers. Next time, Act Five, moving: shipping and ports, and how "
-                            "moving a tonne across an ocean became nearly free."):
-            self.play(LaggedStart(FadeIn(tower), FadeIn(shed), FadeIn(mall), FadeIn(mast), lag_ratio=0.4), run_time=2.4)
+        with self.voiceover("Picture one of those full warehouses, outside a city in Ohio. On a shelf inside is a box of "
+                            "trainers made in Vietnam, ten thousand miles away by sea. In 2025 the voyage cost that pair of "
+                            "trainers less than a dollar; in 2022 it had cost three times what it did before the pandemic. "
+                            "Next time, Act Five, moving: shipping and ports. How did moving a tonne across an ocean become "
+                            "nearly free, and why is it never safe?"):
+            self.play(LaggedStart(FadeIn(shed), FadeIn(box, shift=DOWN * 0.2), FadeIn(vessel, shift=LEFT * 0.4), lag_ratio=0.5),
+                      run_time=2.4)
             self.play(FadeIn(nxt))
         self.clear_scene()

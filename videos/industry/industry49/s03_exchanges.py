@@ -64,7 +64,7 @@ class Exchanges(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> What trades there? On an average day of 2025, {A['interest rates'][2025] / 1000:.1f} million "
              "contracts on interest rates, the bets and hedges on where borrowing costs go; <bookmark mark='b'/> "
-             f"{A['equity indexes'][2025] / 1000:.1f} million on stock indexes; <bookmark mark='c'/> then energy, "
+             "about half as many on stock indexes; <bookmark mark='c'/> then energy, "
              "<bookmark mark='d'/> farm goods, <bookmark mark='e'/> metals <bookmark mark='f'/> and currencies: "
              f"{A['total'][2025] / 1000:.1f} million contracts a day in all.",
              base=[hd, src], steps=list(bars))
@@ -105,10 +105,10 @@ class Exchanges(VoiceoverScene):
         src = source("Nasdaq, Form 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> Stock exchanges keep less of what they collect. Nasdaq's revenue was {n['total']:.1f} billion "
-             f"dollars in 2025, <bookmark mark='b'/> but it paid {n['rebates']:.1f} billion back to the trading firms that post "
-             "orders on its books, to keep them coming, <bookmark mark='c'/> and passed on other fees. <bookmark mark='d'/> It kept "
-             f"{n['net']:.1f} billion, and {n['non_trading']:.0f} per cent of that came not from trading but from data, listings, "
-             "indexes and software sold to banks.",
+             "dollars in 2025, <bookmark mark='b'/> but it paid almost a third of that back to the trading firms that post "
+             "orders on its books, to keep them coming, <bookmark mark='c'/> and passed on other fees. <bookmark mark='d'/> Of "
+             f"what it kept, {n['non_trading']:.0f} per cent came not from trading but from data, listings, indexes and software "
+             "sold to banks.",
              base=[hd, src], steps=list(w[:3]) + [VGroup(w[3], note)])
 
     def ice(self):
@@ -123,8 +123,8 @@ class Exchanges(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Intercontinental Exchange, which owns the New York Stock Exchange, made "
              f"{I_['exch']:.1f} billion dollars net in its exchanges and kept {100 * I_['exch_op'] / I_['exch']:.0f} per cent of it. "
-             f"<bookmark mark='b'/> It also sells bond prices and data, {I_['fids']:.1f} billion, <bookmark mark='c'/> and software "
-             f"for American mortgages, {I_['mort']:.1f} billion, which barely broke even. <bookmark mark='d'/> More than half its "
+             "<bookmark mark='b'/> It also sells bond prices and data, <bookmark mark='c'/> and software for American mortgages, "
+             "which barely broke even. <bookmark mark='d'/> More than half its "
              "revenue now recurs every year, like a subscription.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
@@ -154,8 +154,9 @@ class Exchanges(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> exchanges sell listing, trading, clearing and data. <bookmark mark='b'/> A futures exchange "
-             "like CME keeps about sixty-five cents of each revenue dollar. <bookmark mark='c'/> Stock exchanges pay much of their "
-             "fees back to traders and earn more and more from data and software. <bookmark mark='d'/> And because liquidity "
-             "attracts liquidity, trading stays where it is.",
+             "What, then, does an exchange really own? <bookmark mark='a'/> Not its four products: a rival can list, match, clear "
+             "and sell data too. <bookmark mark='b'/> A futures exchange like CME turns its crowd of traders into about "
+             "sixty-five cents of profit on each revenue dollar. <bookmark mark='c'/> A stock exchange, where rivals fight for "
+             "every order, pays much of its fees back to the traders and looks for growth in data and software. "
+             "<bookmark mark='d'/> What it owns is the crowd itself, and a crowd stays where the crowd already is.",
              base=[head("Exchanges"), tag], steps=list(g))

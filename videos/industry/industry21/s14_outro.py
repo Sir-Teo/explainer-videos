@@ -35,13 +35,25 @@ class Outro(VoiceoverScene):
 
     def close(self):
         bot = draw.surgical_robot(2.4).move_to([0, 0.6, 0])
+        sh = draw.shelf(7.0, rows=3, n=9).move_to([0, 0.3, 0])
+        pair = VGroup(VGroup(draw.detergent(1.4, "#F2A65A"), tx("a name everyone knows", 16, WHITE, bold=True)).arrange(DOWN, buff=0.15),
+                      VGroup(draw.detergent(1.4, "#C9D3E0"), tx("the shop's own label", 16, GREY_A, bold=True)).arrange(DOWN, buff=0.15)
+                      ).arrange(RIGHT, buff=2.0).move_to([0, 0.4, 0])
         nxt = tx("Next: Part 22, Consumer Goods", 26, PRICE, bold=True).move_to([0, -2.4, 0])
         with self.voiceover("A machine sold once, and an operation billed a thousand times: medical technology earns where "
                             "the surgeon's hands and the hospital's budget meet, and it sells to people who rarely pay the "
-                            "bill themselves. Next time: consumer goods, and why a company "
-                            "can charge double for soap for a hundred years.") as vo:
+                            "bill themselves. <bookmark mark='a'/> Now walk into a supermarket. <bookmark mark='b'/> Two "
+                            "bottles of washing-up liquid stand side by side: one with a name everyone knows, one with the "
+                            "shop's own label and a lower price. <bookmark mark='c'/> Next time: consumer goods, where the "
+                            "one who chooses, the one who uses and the one who pays are the same person, standing in the "
+                            "aisle. Why does she so often reach for the dearer bottle?") as vo:
             self.play(FadeIn(bot, shift=UP * 0.2), run_time=1.5)
             for k in range(3):
                 self.play(*[a.animate.shift(DOWN * 0.08 * (1 if (i + k) % 2 else -1)) for i, a in enumerate(bot.arms)], run_time=0.6)
+            vo.wait_until("a")
+            self.play(FadeOut(bot), FadeIn(sh, shift=UP * 0.2), run_time=1.2)
+            vo.wait_until("b")
+            self.play(FadeOut(sh), LaggedStart(*[FadeIn(p, shift=UP * 0.2) for p in pair], lag_ratio=0.4), run_time=1.6)
+            vo.wait_until("c")
             self.play(FadeIn(nxt))
         self.clear_scene()

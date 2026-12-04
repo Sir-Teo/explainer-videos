@@ -103,7 +103,8 @@ class Works(VoiceoverScene):
         src = source("Danaher Corporation, Form 10-K for 2025 (risk factors; Note on the Veralto Separation)", size=12)
         beat(self,
              "<bookmark mark='a'/> And when a group of businesses no longer fits where Danaher is going, it spins them off: "
-             "it hands them, as a new company, to its own shareholders. <bookmark mark='b'/> Fortive in {int(get('dhr58.fortive'))}, <bookmark mark='c'/> Envista in "
+             "it hands them, as a new company, to its own shareholders. <bookmark mark='b'/> Fortive in "
+             f"{int(get('dhr58.fortive'))}, <bookmark mark='c'/> Envista in "
              f"{int(get('dhr58.envista'))}, <bookmark mark='d'/> Veralto in {int(get('dhr58.veralto'))}. A conglomerate that "
              "prunes itself is still a conglomerate, but a deliberate one.",
              base=[t[0], src], steps=[VGroup(), t[1], t[2], t[3]])

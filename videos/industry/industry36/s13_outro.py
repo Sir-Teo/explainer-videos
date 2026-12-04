@@ -34,8 +34,10 @@ class Outro(VoiceoverScene):
         lap = draw.laptop(2.6).move_to([-2.8, 0.2, 0])
         rack = draw.server_rack(1.6).move_to([2.8, 0.2, 0])
         nxt = tx("Next: Part 37, Cloud and Data Centres", 26, STOCK, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A laptop and a server rack. Next time: cloud and data centres, the factories where software, and "
-                            "now artificial intelligence, actually runs."):
+        with self.voiceover("Every program in this film runs somewhere, and more and more of it runs not on the "
+                            "customer's own computers but in someone else's building, in rows of racks drawing power day "
+                            "and night. Who pays for those buildings, the chips and the power, and how does anyone earn the money "
+                            "back? Next time: cloud and data centres."):
             self.play(LaggedStart(FadeIn(lap), FadeIn(rack), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

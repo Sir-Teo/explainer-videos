@@ -4,7 +4,8 @@ Part 20 of a sixty-four-part series on how each industry works (see [the series 
 [the syllabus](../SYLLABUS.md)), the sixth of Act III, *Making*. It asks: why does a pill that costs cents to make sell for
 dollars, and then one day for cents? It answers with Pfizer's 2012 annual report, the 2025 annual reports of Eli Lilly and
 Merck and Lilly's results releases of February 2025, February 2026 and October 2026; the SEC company facts of fifteen drug,
-biotech and generics companies; BIO, Informa and QLS's study of clinical development success rates, 2011-2020; the FDA's
+biotech and generics companies and of three that file Forms 20-F in their own currencies (Novo Nordisk, Takeda and
+Dr. Reddy's); Jiangsu Hengrui's 2025 annual report; BIO, Informa and QLS's study of clinical development success rates, 2011-2020; the FDA's
 study of generic competition and prices, its generic approvals and its lists of novel drugs; the Centers for Medicare &
 Medicaid Services' fact sheet on the first negotiated prices; the BLS's drug producer prices, the Federal Reserve's
 medicine output and the CPI (via FRED); and the Works' drug company. The answer: most candidate drugs fail, mostly in
@@ -52,10 +53,15 @@ on Keytruda, 49% of Merck's sales, whose main US patent ends in 2028. From there
   39%;
 - biotech: Moderna's revenue from $60m (2019) to $18.5bn (2021) and $1.9bn (2025); Vertex and Regeneron, which keep about a
   third of revenue as profit; big companies buying small ones;
-- the landscape, November 2026: fifteen companies by revenue and median margin, 2021-2025; the dollar of thirteen
-  companies' revenue in 2025 (making 26 cents, research 20, everything else 36, profit 18); and the map of the business;
+- the landscape, November 2026: nineteen companies by revenue and median margin, 2021-2025: fifteen American and
+  European companies that report in dollars and, beyond them, Novo Nordisk (Denmark; $46.7bn, 34%, the most on the chart;
+  its 20-F names it and Lilly as the leaders in obesity medicines), Takeda (Japan; $30.3bn in the year to March 2025, 6%),
+  Jiangsu Hengrui (China; $4.4bn, 21%, about a tenth of its 2025 revenue from licensing its own drugs abroad, to MSD and
+  GSK among others) and Dr. Reddy's (India; $3.9bn in the year to March 2025, 17%, a generic maker that, unlike Teva and
+  Viatris, made money); the dollar of thirteen companies' revenue in 2025 (making 26 cents, research 20, everything else
+  36, profit 18); and the map of the business, by role, with the names this film does not measure;
 - *Called it?*: Lilly's guidance (2025: $58.0-61.0bn against $65.2bn; 2026: $80-83bn, raised in October to $91-92bn) and
-  this series' call that Lilly's 2026 revenue will reach at least $92.0bn (55%);
+  our own call that Lilly's 2026 revenue will reach at least $92.0bn (55%);
 - cents and dollars: the answer, and the trade every country argues over.
 
 ## Build it
@@ -88,8 +94,8 @@ companies' accounts (`sec_pharma.csv`) and FRED's drug producer prices, medicine
 | 8 | The price, and Medicare's turn | The channel and rebates; the first ten drugs; the negotiation's timeline |
 | 9 | A boom: the weight-loss drugs | Tirzepatide; outside America; Lilly's factories; the third quarter of 2026 |
 | 10 | Biotech: the small companies | Moderna's arc; the biotechs that made it; buying the pipeline |
-| 11 | The landscape, November 2026 | Revenue against margin; where the dollar goes; the map of the business |
-| 12 | Called it? | Lilly's guidance; this series' call |
+| 11 | The landscape, November 2026 | Revenue against margin, from America and Europe to Denmark, Japan, China and India; where the dollar goes; the map of the business |
+| 12 | Called it? | Lilly's guidance; our own call |
 | — | Cents and dollars | The answer; Part 21, medical technology |
 
 ## What is computed, and from what
@@ -106,6 +112,15 @@ facts is not its total (0.1% of revenue), so it is left out of research measures
 Regeneron and Novartis, whose facts lack a cost or revenue line for 2025. Producer and consumer prices are annual
 averages, the CPI of eleven months in 2025 (the BLS published no October 2025 CPI); medicine output is the annual average
 of the Federal Reserve's index, set to 1 in 1972. Lipitor's sales are Pfizer's worldwide revenue from it.
+
+The landscape reaches beyond the companies that report in dollars. Novo Nordisk, Takeda and Dr. Reddy's file Forms 20-F in
+Danish kroner, yen and rupees; their revenue is converted at the Federal Reserve's H.10 annual average for the year (Novo's
+2025 at 6.6137 kroner to the dollar; Takeda's and Dr. Reddy's years to March 2025 at 2024's 151.46 yen and 83.66 rupees,
+the latest years in their company facts), and their margins are medians of the five years to 2025 (to March 2025 for the
+two March filers). Jiangsu Hengrui files in Hong Kong: its revenue (RMB 31.6bn in 2025) is converted at 2025's 7.1875
+yuan, and its margin is the median of the four years its first Hong Kong annual report gives (2022-2025). Margins are
+ratios, so the exchange rate moves a company along the chart but not up or down. These four are left out of the dollar and
+of the research totals, which stay with the companies that report every line in dollars.
 
 ## Problems and solutions
 
@@ -174,7 +189,7 @@ spending was about 6 / 0.22 = $27bn, so the negotiated prices would have cost Me
   funnel; success by phase and by disease; the cost per approval, out of pocket and capitalized; research shares; the
   Works' drug and its cliff; the FDA's generic prices; approvals; producer prices and output; Keytruda and Pfizer; the
   Medicare negotiation; tirzepatide and Lilly's factories; the biotech companies; the landscape and the dollar; and the
-  forecasts, with this series' call.
+  forecasts, with our own call.
 - The interactive (course site): the pipeline. Set the phase odds, the stage costs, the cost of capital and the drug's peak
   and exclusivity, and see the cost per approved drug, the drug's value and whether the pipeline pays.
 
@@ -185,10 +200,15 @@ Every figure is in the Register (`explainer/industry/data/rows_p20.py`) or the F
 
 - SEC EDGAR: Pfizer's Form 10-K 2012 (Exhibit 13); the Forms 10-K 2025 of Eli Lilly and Merck; Lilly's Forms 8-K of
   6 February 2025, 4 February 2026 and 29 October 2026; the company facts of Pfizer, Merck, Johnson & Johnson, Eli Lilly,
-  AbbVie, Bristol Myers Squibb, Amgen, Gilead, Vertex, Regeneron, Biogen, Moderna, Teva, Viatris, AstraZeneca and Novartis.
+  AbbVie, Bristol Myers Squibb, Amgen, Gilead, Vertex, Regeneron, Biogen, Moderna, Teva, Viatris, AstraZeneca and Novartis,
+  and of three Form 20-F filers, Novo Nordisk, Takeda and Dr. Reddy's; Novo Nordisk's Form 20-F for 2025 (Item 4.B,
+  Business overview: Wegovy and the obesity market).
+- Jiangsu Hengrui Pharmaceuticals Co., Ltd., *2025 Annual Report* (HKEX, 26 March 2026): revenue and profit, 2022-2025
+  (p. 5); out-licensing revenue and partners (pp. 9 and 13).
 - BIO, Informa Pharma Intelligence and QLS Advisors, *Clinical Development Success Rates 2011-2020* (2021).
 - US Food and Drug Administration: *Generic Competition and Drug Prices: New Evidence Linking Greater Generic Competition
   and Lower Generic Drug Prices* (2019); generic approvals by year; novel drug approvals, 2021-2025.
 - Centers for Medicare & Medicaid Services: fact sheet on the negotiated prices for initial price applicability year 2026.
 - FRED: the BLS's producer price index for pharmaceutical preparations and the CPI-U; the Federal Reserve's industrial
-  production of pharmaceuticals and medicines.
+  production of pharmaceuticals and medicines; the Federal Reserve's H.10 exchange rates (AEXDNUS, AEXJPUS, AEXINUS,
+  AEXCHUS).

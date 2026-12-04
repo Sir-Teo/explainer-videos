@@ -41,8 +41,8 @@ class Advice(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Advice and underwriting rise and fall with confidence. Goldman's fees ran at about "
              f"{ib[2017]:.0f} billion dollars a year before the pandemic. <bookmark mark='b'/> In 2021, with money cheap and "
-             f"companies listing and buying, they reached {ib[2021]:.1f} billion. <bookmark mark='c'/> When rates rose they "
-             f"halved, to {ib[2023]:.1f} billion in 2023. <bookmark mark='d'/> In the first nine months of this year they were "
+             f"companies listing and buying, they reached {ib[2021]:.0f} billion. <bookmark mark='c'/> When rates rose they "
+             f"more than halved, to about {ib[2023]:.0f} billion in 2023. <bookmark mark='d'/> In the first nine months of 2026 they were "
              f"already {A['ib9m26']:.1f} billion.",
              base=[hd, src], steps=[VGroup(*bars[:3]), VGroup(*bars[3:5]), VGroup(*bars[5:7]), VGroup(*bars[7:])])
 
@@ -76,8 +76,8 @@ class Advice(VoiceoverScene):
         gs = next(b for b in F if b["ticker"] == "GS")
         ev = next(b for b in F if b["ticker"] == "EVR")
         beat(self,
-             "Advice needs no balance sheet, so small firms can sell it too. <bookmark mark='a'/> The advisory boutiques, "
-             f"Evercore, Lazard, PJT Partners, Houlihan Lokey and others, pay their people about two-thirds of what they take in: "
+             "Advice needs no balance sheet, so small firms can sell it too. <bookmark mark='a'/> The advisory boutiques, firms "
+             f"that sell only advice, such as Evercore, Lazard, PJT Partners and Houlihan Lokey, pay their people about two-thirds of what they take in: "
              f"Evercore {ev['ratio']:.0f} per cent. <bookmark mark='b'/> Goldman Sachs pays {gs['ratio']:.0f} per cent. A boutique "
              "has almost nothing but its people; a large bank's revenue also pays for its capital, its systems and its "
              "trading floors.",
@@ -85,6 +85,7 @@ class Advice(VoiceoverScene):
 
     def people(self):
         F = {b["ticker"]: b for b in R["advice"]["firms"]}
+        assert R["three"]["gs"]["adv"] > F["EVR"]["revenue"] and 0.7 < R["three"]["ms"]["adv"] / F["EVR"]["revenue"] < 0.8
         c = stat_cards([(bn(F["EVR"]["revenue"], 2), "Evercore's revenue, 2025", GROUP_COL["boutique"]),
                         (bn(R["three"]["gs"]["adv"], 2), "Goldman Sachs's advisory fees alone", GROUP_COL["bulge"]),
                         (bn(R["three"]["ms"]["adv"], 2), "Morgan Stanley's", GROUP_COL["bulge"])], y=0.4, size=40, span=12)
@@ -92,9 +93,9 @@ class Advice(VoiceoverScene):
                   bold=True).to_edge(DOWN, buff=1.0)
         src = source("Evercore, Morgan Stanley and The Goldman Sachs Group, Forms 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The largest boutique in this film, Evercore, took in {F['EVR']['revenue']:.1f} billion dollars last year. "
-             f"<bookmark mark='b'/> Goldman's advice alone brought in {R['three']['gs']['adv']:.1f} billion, <bookmark mark='c'/> "
-             f"Morgan Stanley's {R['three']['ms']['adv']:.1f}. <bookmark mark='d'/> The product is senior bankers with "
+             f"<bookmark mark='a'/> The largest boutique in this film, Evercore, took in {F['EVR']['revenue']:.1f} billion dollars in 2025. "
+             "<bookmark mark='b'/> Goldman's advice alone brought in more than that; <bookmark mark='c'/> Morgan Stanley's, about "
+             "three-quarters as much. <bookmark mark='d'/> The product is senior bankers with "
              "relationships and judgement, and they can leave and take the clients with them. That is why the boutiques pay so "
              "much of their revenue to their people.",
              base=[src], steps=list(c) + [note])
@@ -105,9 +106,9 @@ class Advice(VoiceoverScene):
                  ("fees swing two to one through the cycle", LOSS),
                  ("the product is people, so the people keep most of it", STAFF)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> advice is paid mostly when the deal succeeds. <bookmark mark='b'/> Underwriting dries up "
+             "Advice, then, in four lines. <bookmark mark='a'/> It is paid mostly when the deal succeeds. <bookmark mark='b'/> Underwriting dries up "
              "when markets fall. <bookmark mark='c'/> The fees swing two to one through the cycle. <bookmark mark='d'/> And the "
              "product is people, so the people keep most of the money.",
              base=[head("Advice"), tag], steps=list(g))

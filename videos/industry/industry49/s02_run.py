@@ -29,13 +29,16 @@ class Run(VoiceoverScene):
                 l_.scale_to_fit_width(12.0)
         tag = estimate_tag("the Works: every number is this series' assumption (explainer/industry/works/standard.py)", size=12)
         beat(self,
-             f"The game. <bookmark mark='a'/> A thousand firms pay you {P_['price0']:.0f} thousand dollars a year each. "
+             "The game runs in the Works, the small model economy built in this film's code, where every number is an "
+             f"assumption you could change. <bookmark mark='a'/> A thousand firms pay you {P_['price0']:.0f} thousand dollars a "
+             "year each. "
              f"<bookmark mark='b'/> A rival sells something close for {P_['alt']:.0f} thousand. <bookmark mark='c'/> But leaving you "
              "is expensive: contracts, software and models all name your feed, and rebuilding them costs a typical customer about "
              f"{P_['switch']:.0f} thousand dollars once. <bookmark mark='d'/> A customer leaves when {P_['horizon']:.0f} years of the "
              "price gap add up to more than that. <bookmark mark='e'/> And each customer who leaves makes it easier for the next: "
              "the rival gets better, and people who know it get easier to hire. <bookmark mark='f'/> You set one number: how much "
-             "to raise the price each year.",
+             f"to raise the price each year. Hold it where it is? Raise it {100 * R['run']['best']:.0f} per cent a year, fifteen, "
+             "or twenty-five? Pause here and pick one before the customers decide.",
              base=[tag], steps=list(lines))
 
     def customers(self):
@@ -52,7 +55,8 @@ class Run(VoiceoverScene):
         steps = [VGroup(L[names[r]], Lb[names[r]]) for r in (0.0, b, 0.15, 0.25)]
         c = U["cliff"]
         beat(self,
-             "<bookmark mark='a'/> Hold the price, and almost everyone stays for ever. <bookmark mark='b'/> Raise it "
+             "Here is what the customers do. <bookmark mark='a'/> Hold the price, and almost everyone stays for ever. "
+             "<bookmark mark='b'/> Raise it "
              f"{100 * b:.0f} per cent a year, and a few leave each year; the price rises two and a half times before half are gone, in year "
              f"{c[b]}. <bookmark mark='c'/> Fifteen per cent a year, and half are gone by year {c[0.15]}. <bookmark mark='d'/> "
              f"Twenty-five per cent, and the customers who stayed for years leave in a rush, half of them gone by year {c[0.25]}.",
@@ -108,8 +112,8 @@ class Run(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Why so cautious? Because of the cascade. <bookmark mark='b'/> If each customer's departure did "
              f"not make leaving easier for the others, the owner could raise the price {100 * U['no_spill_best']:.0f} per cent a "
-             "year. <bookmark mark='c'/> Once a rival has a few customers, it gets cheaper to follow them. By this series' reading, "
-             "the owner of a standard fears the first few departures most.",
+             "year. <bookmark mark='c'/> Once a rival has a few customers, it gets cheaper to follow them. So the owner of a "
+             "standard has most to fear from the first few departures, not from any single one.",
              base=[rows.axis, hd, tag], steps=list(rows) + [note])
 
     def lesson(self):
@@ -120,7 +124,9 @@ class Run(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a standard is costly to leave, because contracts, software and models name it. "
-             "<bookmark mark='b'/> Its owner can raise the price year after year. <bookmark mark='c'/> Too fast, and customers leave "
-             "together. <bookmark mark='d'/> The cascade, not the single customer, sets the limit.",
+             "If you picked twenty-five per cent, you collected fastest and had almost no customers left by year ten. The game in "
+             "four lines. "
+             "<bookmark mark='a'/> A standard is costly to leave, because contracts, software and models name it. "
+             "<bookmark mark='b'/> That lets its owner raise the price year after year. <bookmark mark='c'/> Too fast, and "
+             "customers leave together. <bookmark mark='d'/> The cascade, not the single customer, sets the limit.",
              base=[head("Run it: raise the price of a data feed"), tag], steps=list(g))

@@ -48,7 +48,7 @@ class Credit(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         beat(self,
              "<bookmark mark='a'/> Here is that cost for all American banks since 1985: the share of their loans charged off "
-             "each year. In most years it is well under one per cent. <bookmark mark='b'/> In bad years it is three times "
+             "each year. In most years it is under one per cent. <bookmark mark='b'/> In the worst years it is three times "
              f"that. At the end of 2009 it reached {C['co_peak']:.2f} per cent, the worst on this record. In the latest "
              f"quarter it was {C['co_last']:.2f}.",
              base=[ch.frame, recs, src], steps=[VGroup(L["net charge-offs, % of loans a year"], Lb["net charge-offs, % of loans a year"]), pk])
@@ -119,7 +119,9 @@ class Credit(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a bank's main cost is the money it never gets back. <bookmark mark='b'/> Most years that "
-             "is under one per cent of its loans; bad years, three times that. <bookmark mark='c'/> The losses come late, "
-             "overdue first and charged off later. <bookmark mark='d'/> So a bank prices each loan by what it expects to lose.",
+             "Credit, in short. <bookmark mark='a'/> A bank's main cost is the money it never gets back. "
+             "<bookmark mark='b'/> In most years that is under one per cent of its loans, and in the worst, three times that. "
+             "<bookmark mark='c'/> The losses come late: borrowers fall behind first, and are written off later. "
+             "<bookmark mark='d'/> That is why a bank prices each loan by what it expects to lose, and why a bank that prices "
+             "badly finds out years too late.",
              base=[head("Credit"), tag], steps=list(g))

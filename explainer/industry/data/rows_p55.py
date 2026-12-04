@@ -218,3 +218,46 @@ add(
     wk("wk55.mult", 1.6, "times", "the multiplier an economic-impact study applies", 1.2, 2.5),
     wk("wk55.rate", 5, "percent", "the interest rate on a public stadium's bonds", 2, 7),
 )
+
+# Beyond America and Europe (checked 2026-12-03): cricket's media rights in India, a Korean music company's concerts and
+# China's largest ticket seller. Converted to dollars in compute.py at the average of the Federal Reserve's H.10 monthly rates
+# over the year named (the Filing Room's fred_banks extract).
+C3 = "2026-12-03"
+BCCI = ("https://www.bcci.tv/news/article/bcci-announces-the-successful-bidders-for-acquiring-the-media-rights-for-the-indian-"
+        "premier-league-seasons-2023-2027")
+BCCI_S = ("Board of Control for Cricket in India, media advisory, 'BCCI announces the successful bidders for acquiring the Media "
+          "Rights for the Indian Premier League Seasons 2023-2027' (15 June 2022)")
+HYBE = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000802"
+HYBE_S = ("HYBE Co., Ltd., business report (사업보고서) for 2025, filed with the Financial Supervisory Service's DART on 20 March "
+          "2026, II.4 'Sales' (consolidated, KRW million)")
+DAMAI = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0527/2026052701486.pdf"
+DAMAI_S = ("Damai Entertainment Holdings Limited (formerly Alibaba Pictures Group), annual results announcement for the year "
+           "ended 31 March 2026 (HKEX, 27 May 2026), 'Segment Information'")
+
+
+def r3(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C3, kind, note=note, parts=P)
+
+
+add(
+    r3("ipl55.rights", 48390.32, "INR crore", "the Indian Premier League's media rights for the five seasons 2023-2027, sold by "
+       "e-auction on 12-14 June 2022 ('a cumulative figure of INR 48,390.32 crores'; a crore is ten million)", BCCI_S, BCCI,
+       "seasons 2023-2027", kind="press", note="the seller's own announcement of the auction's result"),
+    r3("ipl55.seasons", 5, "seasons", "IPL seasons covered by the 2022 media-rights sale (2023 to 2027)", BCCI_S, BCCI,
+       "seasons 2023-2027", kind="press", note="the seller's own announcement of the auction's result"),
+    r3("hybe55.concerts", 763949, "KRW million", "HYBE's concert revenue (concerts, fan meetings and the like), 2025; 28.83% of "
+       "revenue", HYBE_S, HYBE, "FY2025"),
+    r3("hybe55.concerts23", 359111, "KRW million", "HYBE's concert revenue, 2023", HYBE_S, HYBE, "FY2023"),
+    r3("hybe55.music", 772960, "KRW million", "HYBE's revenue from albums and digital music, 2025; 29.17% of revenue", HYBE_S, HYBE,
+       "FY2025"),
+    r3("hybe55.revenue", 2649870, "KRW million", "HYBE's consolidated revenue, 2025", HYBE_S, HYBE, "FY2025"),
+    r3("damai55.live", 2275.514, "CNY million", "Damai's live entertainment content and technology segment (ticketing, on-site "
+       "services, its own shows): revenue, year to 31 March 2026 (2,057.205 the year before)", DAMAI_S, DAMAI,
+       "FY2026 (to 2026-03-31)"),
+    r3("damai55.live_result", 1185.848, "CNY million", "that segment's result (revenue less cost of sales and services and "
+       "allocated selling and marketing expenses), year to 31 March 2026", DAMAI_S, DAMAI, "FY2026 (to 2026-03-31)"),
+    r3("damai55.shows", 400000, "shows", "shows for which Damai provided ticketing services, year to 31 March 2026 ('over "
+       "400,000 shows')", DAMAI_S, DAMAI, "FY2026 (to 2026-03-31)"),
+    r3("damai55.alibaba", 53.56, "percent", "Alibaba Group's ownership of Damai Entertainment Holdings at 31 March 2026",
+       DAMAI_S, DAMAI, "2026-03-31"),
+)

@@ -30,7 +30,8 @@ class Diag(VoiceoverScene):
              "A laboratory is a factory for tests. <bookmark mark='a'/> Samples arrive by the million, with a form saying "
              "which tests to run and whom to bill: a requisition. <bookmark mark='b'/> Quest handled about "
              f"{D['reqs']:.0f} million of them in 2025, <bookmark mark='c'/> and earned about {D['per_req']:.0f} dollars "
-             "on each. A laboratory makes money on volume: running more samples through the same machines.",
+             "on each. A laboratory makes money on volume: running more samples through the same machines, the same "
+             "couriers and the same software, so that each extra test costs little.",
              base=[src], steps=[tubes, [belt, c[0]], c[1]], after=run)
 
     def pricevol(self):
@@ -43,11 +44,11 @@ class Diag(VoiceoverScene):
         src = source("Quest Diagnostics Incorporated, Form 10-K 2025: revenue per requisition and volume", size=12)
         beat(self,
              "And a laboratory does not set its own price: insurers and governments do. <bookmark mark='a'/> Quest's "
-             f"revenue per requisition fell {abs(P[2023]['rpr']):.1f} per cent in 2023, <bookmark mark='b'/> rose "
-             f"{P[2024]['rpr']:.1f} per cent in 2024, <bookmark mark='c'/> and {P[2025]['rpr']:.1f} per cent in 2025, "
-             f"while its volume grew {P[2025]['vol']:.1f} per cent. <bookmark mark='d'/> Only {P[2025]['org']:.1f} points "
-             "of that growth came from its existing business; most came from laboratories it bought. When the price is "
-             "fixed by the payer, a laboratory grows by getting bigger.",
+             "revenue per requisition fell by almost six per cent in 2023, <bookmark mark='b'/> recovered a little in "
+             "2024, <bookmark mark='c'/> and barely moved in 2025, while its volume grew "
+             f"{P[2025]['vol']:.1f} per cent. <bookmark mark='d'/> Only {P[2025]['org']:.1f} points of that growth "
+             "came from its existing business; most came from laboratories it bought. When the price is fixed by the "
+             "payer, a laboratory grows by getting bigger.",
              base=[tb[0], head("Quest: price against volume"), src], steps=[tb[1], tb[2], tb[3], note])
 
     def covid(self):
@@ -59,9 +60,9 @@ class Diag(VoiceoverScene):
         src = source("Abbott Laboratories, Forms 10-K 2022 and 2025: COVID-19 testing-related sales", size=12)
         beat(self,
              "Test makers ride the same waves as their tests. <bookmark mark='a'/> Abbott sold "
-             f"{cv[2020]:.1f} billion dollars of COVID-19 tests in 2020, <bookmark mark='b'/> {cv[2021]:.1f} billion in "
-             f"2021 and {cv[2022]:.1f} billion in 2022, <bookmark mark='c'/> then {cv[2023]:.1f} billion in 2023 and "
-             f"{cv[2025] * 1e3:.0f} million in 2025. Like the vaccine in Part 20, a test that everyone needed for two years "
+             f"{cv[2020]:.1f} billion dollars of COVID-19 tests in 2020, <bookmark mark='b'/> and more than twice as "
+             "much at the peak, two years later. <bookmark mark='c'/> By 2025 it sold "
+             f"{cv[2025] * 1e3:.0f} million. Like the vaccine in Part 20, a test that everyone needed for two years "
              "became a small business in three.",
              base=[head("Abbott's COVID-19 test sales"), src], steps=[bars_[0], VGroup(bars_[1], bars_[2]), VGroup(*bars_[3:])])
 

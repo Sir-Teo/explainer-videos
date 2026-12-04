@@ -44,12 +44,13 @@ class Called(VoiceoverScene):
         rule = tx("scored on Microsoft's Form 10-K for fiscal 2027: Microsoft Cloud revenue as reported; true if $275bn or more", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Microsoft Cloud revenue reaches at least {C['target']:.0f} billion dollars in "
-             f"the year to June 2027, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> It was "
-             f"{C['cloud26']:.0f} billion last year, up 27 per cent, and grew 30 per cent in the first quarter of this one. The "
-             f"target needs {100 * C['need']:.0f} per cent for the full year: faster than last year, slower than the latest "
-             "quarter. The limit, in this series' reading, is less demand than the data centres and power to serve it. "
-             "<bookmark mark='c'/> Microsoft's annual report for fiscal 2027 will settle it.",
+             "Then a call of our own, to be scored the same way. <bookmark mark='a'/> Microsoft Cloud, the company's "
+             f"name for its rented computing and its online software together, will take in at least {C['target']:.0f} billion "
+             f"dollars in the year to June 2027; we put the chance at {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> It "
+             f"took in {C['cloud26']:.0f} billion last year, up 27 per cent, and grew 30 per cent in the first quarter of this "
+             f"one. The target needs {100 * C['need']:.0f} per cent for the full year: faster than last year, slower than the "
+             "latest quarter. As we read it, the limit is less the demand than the data centres and the power to serve it. "
+             "<bookmark mark='c'/> The verdict will be in Microsoft's annual report for fiscal 2027.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

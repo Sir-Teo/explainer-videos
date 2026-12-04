@@ -48,9 +48,9 @@ class Hook(VoiceoverScene):
                         (f"{H['share']:.0f}%", "of GDP", STOCK)], y=0.5, size=44, span=12.4)
         src = source("CMS Office of the Actuary, National Health Expenditure Accounts (December 2025)", size=12)
         beat(self,
-             f"Ninety-five years on, <bookmark mark='a'/> Americans spent {H['nhe'] / 1000:.2f} trillion dollars on health in 2024, "
-             f"<bookmark mark='b'/> {H['pc']:,} dollars for every person, <bookmark mark='c'/> {H['share']:.0f} per cent of everything "
-             "the country produced.",
+             "Ninety-five years on, <bookmark mark='a'/> Americans spent more than five trillion dollars on health in 2024, "
+             "<bookmark mark='b'/> over fifteen thousand for every man, woman and child, <bookmark mark='c'/> more than a sixth of "
+             "everything the country produced.",
              base=[src], steps=list(c))
 
     def bedside(self):
@@ -62,10 +62,9 @@ class Hook(VoiceoverScene):
         hd = tx("Who pays at the hospital", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         src = source("CMS, National Health Expenditure Accounts: hospital care by source of funds", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In 1970, patients paid {H['oop70']:.0f} per cent of America's hospital bills themselves. "
-             f"<bookmark mark='b'/> In 2024, {H['oop_share']:.1f} per cent: {H['oop']:.0f} billion dollars out of "
-             f"{H['hosp'] / 1000:.2f} trillion. Almost every hospital dollar is paid by someone other than the patient, at a price "
-             "the patient never sees.",
+             f"<bookmark mark='a'/> In 1970, patients paid about one dollar in {100 / H['oop70']:.0f} of America's hospital bills "
+             f"themselves. <bookmark mark='b'/> Now it is one dollar in {100 / H['oop_share']:.0f}. Almost every hospital dollar is "
+             "paid by someone other than the patient, at a price the patient never sees.",
              base=[rows.axis, hd, bed, src], steps=list(rows))
 
     def title(self):

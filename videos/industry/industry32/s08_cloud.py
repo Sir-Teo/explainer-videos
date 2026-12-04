@@ -24,8 +24,9 @@ class Cloud(VoiceoverScene):
         beat(self,
              "First, the subscription. <bookmark mark='a'/> Prime is a membership that includes fast, free delivery on "
              "tens of millions of items, films and series, live sports and more. Amazon's subscription revenue was "
-             f"{S[2015]:.1f} billion dollars in 2015. <bookmark mark='b'/> By 2025, {S[2025]:.1f} billion. In this series' "
-             "reading the fee does two jobs: it pays toward the vans, and it changes the shopper. Once the delivery is "
+             f"{S[2015]:.1f} billion dollars in 2015. <bookmark mark='b'/> Ten years later, {S[2025]:.1f} billion. Amazon calls its "
+             "free-delivery offers 'effective worldwide marketing tools'. As we read it, the fee does two jobs: it pays "
+             "toward the vans, and it changes the shopper. Once the delivery is "
              "already paid for, every extra order feels free, and the member checks Amazon first.",
              base=[ch.frame, van, src], steps=[ch.lines["subscription services"], m])
 
@@ -56,7 +57,7 @@ class Cloud(VoiceoverScene):
         beat(self,
              "Second, the cloud. <bookmark mark='a'/> AWS rents out computing power, storage and software to other "
              "companies, and its operating income rose from "
-             f"{C['aws_op'][2015]:.1f} billion dollars in 2015 to {C['aws_op'][2025]:.1f} billion in 2025. "
+             f"{C['aws_op'][2015]:.1f} billion dollars in 2015 to {C['aws_op'][2025]:.1f} billion over the same ten years. "
              "<bookmark mark='b'/> The shops' earnings were far smaller and far less steady. <bookmark mark='c'/> In 2022 "
              f"the shops lost {abs(S[2022]):.1f} billion dollars, while the cloud "
              f"earned {C['aws_op'][2022]:.1f} billion. Without it, Amazon as a whole would have reported a large operating "
@@ -71,9 +72,9 @@ class Cloud(VoiceoverScene):
                    tx("ads turned the shop's traffic into nearly pure margin", 18, ADS),
                    tx("so the shop could price low and build the network ahead of demand", 18, SHOP)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading; Part 37 covers the cloud", size=12)
+        tag = estimate_tag("our reading; Part 37 covers the cloud", size=12)
         beat(self,
-             "In this series' reading, that is the answer to the letter of 1997. <bookmark mark='a'/> A cloud with steady "
+             "That, as we read it, answers that first letter to shareholders. <bookmark mark='a'/> A cloud with steady "
              "profits, <bookmark mark='b'/> a subscription paid in advance, <bookmark mark='c'/> and advertising on the "
              "shop's own pages <bookmark mark='d'/> let the shop price low and build its network before the orders came. "
              "A rival that has only the shop has to make the shop pay on its own. Part 37 looks at the cloud itself.",

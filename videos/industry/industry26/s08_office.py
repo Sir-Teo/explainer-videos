@@ -30,11 +30,12 @@ class Office(VoiceoverScene):
         draw.light(tower.windows, occ[2025] / 100)
         src = source("BXP, Inc. (Boston Properties), Forms 10-K for 2017-2025; Form 8-K of 27 October 2026", size=12)
         beat(self,
-             f"BXP owns {O['sqft']:.1f} million square feet of some of America's best offices, in Boston, New York, San "
-             f"Francisco, Los Angeles, Seattle and Washington. <bookmark mark='a'/> At the end of 2019 its buildings were "
-             f"{occ[2019]:.1f} per cent let. <bookmark mark='b'/> Occupancy then fell every year for six years, to "
-             f"{occ[2025]:.1f} per cent at the end of 2025. <bookmark mark='c'/> In 2026 it began to climb: "
-             f"{O['q3']:.1f} per cent by September, the fourth quarterly rise in a row, with {O['leased']:.1f} per cent signed.",
+             f"BXP owns more than {O['sqft']:.0f} million square feet of some of America's best offices, in Boston, New "
+             "York, San Francisco, Los Angeles, Seattle and Washington. Its measure of health is occupancy, the share of its "
+             f"space with a tenant paying rent. <bookmark mark='a'/> At the end of 2019 it was {occ[2019]:.0f} per cent. "
+             f"<bookmark mark='b'/> It then fell every year for six years, to {occ[2025]:.1f} per cent at the end of 2025. "
+             "<bookmark mark='c'/> In 2026 it began to climb, for the fourth quarter in a row by September, and counting "
+             f"leases signed but not yet begun, {O['leased']:.0f} per cent of the space was spoken for.",
              base=[ch.frame, tower, src], steps=[[ch.lines["BXP's offices, share let"], m1], m2, m3])
 
     def cities(self):
@@ -47,10 +48,9 @@ class Office(VoiceoverScene):
         src = source("BXP, Inc., Form 10-K for 2025", size=12)
         beat(self,
              "The average hides the cities. <bookmark mark='a'/> In Boston and Washington BXP's buildings were more than "
-             f"ninety per cent let at the end of 2025. <bookmark mark='b'/> In Los Angeles and New York, about "
-             f"{get('bxp.occ.la'):.0f} and {get('bxp.occ.ny'):.0f}. <bookmark mark='c'/> In Seattle and San Francisco, "
-             f"{get('bxp.occ.seattle'):.0f} and {get('bxp.sf'):.0f}: nearly a quarter of the space "
-             "empty.",
+             "ninety per cent let at the end of 2025. <bookmark mark='b'/> In Los Angeles and New York, in the eighties. "
+             "<bookmark mark='c'/> In Seattle and San Francisco, under four fifths: in San Francisco nearly a quarter of "
+             "the space stood empty. One company, one kind of building, the same years: the city made the difference.",
              base=[lab, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:4]), VGroup(*rows[4:])])
 
     def rents(self):
@@ -63,10 +63,10 @@ class Office(VoiceoverScene):
         beat(self,
              "And the rents. When a lease ends and the space is let again, BXP reports the new rent against the old. "
              f"<bookmark mark='a'/> In Boston, new leases in 2025 paid {get('bxp.renew.boston'):.0f} per cent more. "
-             f"<bookmark mark='b'/> Across the whole company, {abs(get('bxp.renew')):.1f} per cent less. "
-             f"<bookmark mark='c'/> In San Francisco, {abs(get('bxp.renew.sf')):.0f} per cent less: a tenant renewing there "
-             "paid about two-thirds of what the space had fetched before. Lower occupancy and lower rent together are Run "
-             "it's office.",
+             "<bookmark mark='b'/> Across the whole company, a little less than before. <bookmark mark='c'/> In San "
+             f"Francisco, {abs(get('bxp.renew.sf')):.0f} per cent less: a new lease there paid about seventy cents for every "
+             "dollar the same space had fetched before. Fewer tenants paying lower rents: that is Run it's office, in a "
+             "real company's books.",
              base=[lab, src], steps=[rows[0], rows[1], rows[2]])
 
     def weakest(self):
@@ -81,9 +81,9 @@ class Office(VoiceoverScene):
         src = source("Hudson Pacific Properties, Form 10-K for 2025 and Forms 10-K via SEC company facts", size=12)
         beat(self,
              "Lower down the market it is worse. <bookmark mark='a'/> Hudson Pacific owns offices and film studios, "
-             f"mostly on America's west coast. It earned a small profit in 2019, 2020 and 2021, then lost money four years running, "
-             f"{abs(H[2025][1]):.2f} billion dollars in 2025 alone, on revenue of {H[2025][0]:.2f} billion. "
-             f"<bookmark mark='b'/> At the end of 2025 only {O['hpp']:.1f} per cent of its offices were let.",
+             "mostly on America's west coast. It earned small profits until 2021, then lost money four years running: in "
+             f"2025 it lost about {100 * abs(H[2025][1]) / H[2025][0]:.0f} cents for every dollar of revenue. "
+             f"<bookmark mark='b'/> By the end of that year only {O['hpp']:.0f} per cent of its offices were let.",
              base=[lab, src], steps=[cols, c])
 
     def labs(self):
@@ -95,10 +95,10 @@ class Office(VoiceoverScene):
         src = source("Alexandria Real Estate Equities, Forms 10-K via SEC company facts", size=12)
         beat(self,
              "It is not only desks. <bookmark mark='a'/> Alexandria lets laboratories to drug and biotechnology companies. "
-             f"Its revenue doubled, from {A[2019][0]:.1f} billion dollars in 2019 to {A[2024][0]:.1f} billion in 2024, as it "
-             f"built. Then it wrote its buildings down: {A[2023][2]:.2f} billion dollars in 2023 and {A[2025][2]:.1f} billion "
-             f"in 2025, when it lost {abs(A[2025][1]):.1f} billion. A laboratory is an office with plumbing, and it met the "
-             "same arithmetic.",
+             "Its revenue doubled between 2019 and 2024, as it built. Then it took impairment charges, a company's "
+             "admission that buildings are worth less than its books say: almost half a billion dollars in 2023, and "
+             f"{A[2025][2]:.1f} billion in 2025, when it lost {abs(A[2025][1]):.1f} billion. A laboratory is an office with "
+             "plumbing, and when the tenants needed less of it, it met the same arithmetic.",
              base=[lab, flask, src], steps=[cols])
 
     def quality(self):
@@ -114,9 +114,9 @@ class Office(VoiceoverScene):
         src = source("SL Green Realty, Form 10-K for 2025; BXP, Inc., Form 10-K for 2025; Gupta, Mittal and Van Nieuwerburgh (2022)", size=12)
         beat(self,
              "So the office has split in two. <bookmark mark='a'/> The newest towers in the best places are filling: SL "
-             f"Green's Manhattan buildings were {get('slg.occ'):.1f} per cent let, counting leases signed but not yet begun. "
-             "<bookmark mark='b'/> Almost nothing new is being built, so, in this series' reading, as old buildings empty, "
-             "tenants crowd into the good ones. <bookmark mark='c'/> The 2022 study expected this, a flight to quality, with "
-             "lower-quality buildings seeing 'much more dramatic swings' than the best. In this series' reading the office is "
-             "not dead; the second-rate office may be.",
+             f"Green's Manhattan buildings were {get('slg.occ'):.0f} per cent let, counting leases signed but not yet begun. "
+             "<bookmark mark='b'/> Almost nothing new is being built, so as tenants leave older buildings, the good ones "
+             "have fewer rivals. <bookmark mark='c'/> The 2022 study expected this, a flight to quality, with "
+             "lower-quality buildings seeing 'much more dramatic swings' than the best. Our own verdict: the office is not "
+             "dead; the second-rate office may be.",
              base=[towers, src], steps=[rows[0], rows[1], rows[2]])

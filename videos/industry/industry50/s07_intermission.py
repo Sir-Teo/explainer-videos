@@ -20,9 +20,9 @@ class Intermission(VoiceoverScene):
         hd = tx("Intermission: sixty-five years of health spending", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("CMS, National Health Expenditure Accounts, 1960-2024; this series' ratio", size=12)
         beat(self,
-             "An intermission, with the national accounts of health. <bookmark mark='a'/> In 1960 Americans spent "
-             f"{T['share'][1960]:.0f} per cent of GDP on health. It rose almost every decade since, to {T['share'][2024]:.0f} per cent "
-             "in 2024. <bookmark mark='b'/> The peak came in 2020, when spending held up while the economy shrank.",
+             "An intermission, with the national accounts of health. <bookmark mark='a'/> In 1960 Americans spent about one dollar "
+             "in twenty of everything they produced on health. The share rose in almost every decade since, to more than one dollar "
+             "in six. <bookmark mark='b'/> The peak came in 2020, when spending held up while the economy shrank.",
              base=[ch.frame, hd, src], steps=[VGroup(L["national health spending"], Lb["national health spending"]), m])
 
     def jobs(self):
@@ -35,10 +35,10 @@ class Intermission(VoiceoverScene):
         src = source("BLS, Current Employment Statistics, via FRED", size=12)
         j, a = T["jobs"], T["amb"]
         beat(self,
-             f"<bookmark mark='a'/> Health care is also America's great employer. Clinics and doctors' offices employed "
-             f"{a[min(a)]:.1f} million people in 1990 and {a[max(a)]:.1f} million now. <bookmark mark='b'/> Hospitals, "
-             f"{j[min(j)]:.1f} million then and {j[max(j)]:.1f} million now. Care has been moving out of the hospital and into the "
-             "clinic.",
+             "<bookmark mark='a'/> Health care is also America's great employer. In 1990, clinics and doctors' offices employed "
+             "fewer people than the hospitals did; they now employ more than three times as many as they did then. "
+             "<bookmark mark='b'/> The hospitals grew too, but more slowly, and the clinics have long since passed them. Care has "
+             "been moving out of the hospital and into the clinic.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def prices(self):
@@ -48,10 +48,9 @@ class Intermission(VoiceoverScene):
                         (f"{T['hosp_price_ratio'] / T['all_price_ratio']:.1f}x", "hospital prices, after inflation", STOCK)], y=0.4, size=44, span=12.4)
         src = source("BLS consumer price indexes (hospital and related services; all items), via FRED; this series' ratios", size=12)
         beat(self,
-             f"<bookmark mark='a'/> And prices. Since {int(T['k0'])} the government's index of hospital prices has risen about "
-             f"{T['hosp_price_ratio']:.0f} times over; <bookmark mark='b'/> all consumer prices, about {T['all_price_ratio']:.1f} "
-             f"times. <bookmark mark='c'/> After inflation, a hospital stay costs about {T['hosp_price_ratio'] / T['all_price_ratio']:.1f} "
-             "times what it did, by this measure.",
+             f"<bookmark mark='a'/> And prices. Since {int(T['k0'])} the government's index of hospital prices has risen more than "
+             "twentyfold; <bookmark mark='b'/> all consumer prices, a little over fivefold. <bookmark mark='c'/> After inflation, by "
+             "this measure, a hospital stay costs more than four times what it did.",
              base=[src], steps=list(c))
 
     def payers(self):
@@ -74,5 +73,5 @@ class Intermission(VoiceoverScene):
              "who pay for them, private insurers above all; Medicaid and traditional Medicare's hospital payments are outside it. "
              f"<bookmark mark='b'/> It has risen about {c:.1f} times. <bookmark mark='c'/> The producer index counts every payer, "
              f"Medicare and Medicaid included. It has risen about {p:.1f} times. Some of the gap is how the indexes are built; the rest, "
-             "on this series' reading, is the payer mix in one picture: the public payers' prices rose slowly and the private ones fast.",
+             "we think, is the payer mix in one picture: the public payers' prices rose slowly and the private ones fast.",
              base=[ch.frame, src], steps=[notes, VGroup(L["consumer index"], Lb["consumer index"]), VGroup(L["producer index"], Lb["producer index"], tag)])

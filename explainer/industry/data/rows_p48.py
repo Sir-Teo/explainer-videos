@@ -187,10 +187,22 @@ def rbi(key, value, unit, definition, fact):
 
 add(
     rbi("rbi48.cy21", 38.73, "billion", "UPI transactions in calendar 2021 (3,873 crore; value Rs 72 lakh crore)", "CY2021"),
+    rbi("rbi48.cy22", 74.04, "billion", "UPI transactions in calendar 2022 (Annex table: H1 3,194.39 crore plus H2 4,209.58 crore)", "CY2022"),
+    rbi("rbi48.cy23", 117.61, "billion", "UPI transactions in calendar 2023 (Annex table: H1 5,183.85 crore plus H2 6,577.03 crore)", "CY2023"),
+    rbi("rbi48.cy24", 172.21, "billion", "UPI transactions in calendar 2024 (Annex table: H1 7,897.07 crore plus H2 9,323.73 crore)", "CY2024"),
     rbi("rbi48.cy25", 228.28, "billion", "UPI transactions in calendar 2025 (22,828 crore; value Rs 300 lakh crore; average ticket Rs 1,313)",
         "CY2025"),
     rbi("rbi48.cagr", 55.8, "percent a year", "compound annual growth of UPI transactions by volume, calendar 2021 to 2025 (43% by value)",
         "CY2021-CY2025"),
+    w("rbi48.sep26", 24.07, "billion", "UPI transactions in September 2026 (240,683.80 lakh; 245,089.58 lakh in August 2026)",
+      "Reserve Bank of India, Payment System Indicators, September 2026 (data provisional)",
+      "https://rbi.org.in/Scripts/PSIUserView.aspx?Id=64", "2026-09", kind="official"),
+    w("rbi48.sep25", 19.63, "billion", "UPI transactions in September 2025 (196,334.33 lakh), the comparison month in the same release",
+      "Reserve Bank of India, Payment System Indicators, September 2026", "https://rbi.org.in/Scripts/PSIUserView.aspx?Id=64", "2025-09",
+      kind="official"),
+    w("rbi48.fy26", 241.62, "billion", "UPI transactions in fiscal 2025-26, April 2025 to March 2026 (2,416,168.86 lakh)",
+      "Reserve Bank of India, Payment System Indicators, September 2026", "https://rbi.org.in/Scripts/PSIUserView.aspx?Id=64",
+      "FY2025-26", kind="official"),
     w("ady48.rev", 2364.2, "EUR million", "Adyen net revenue, 2025 (up 18%, 21% at constant currency)", "Adyen, H2 2025 financial results "
       "(press release and shareholder letter)", ADYEN, "FY2025"),
     w("ady48.ebitda", 1245.7, "EUR million", "Adyen EBITDA, 2025: a 53% margin (50% in 2024)", "Adyen, H2 2025 financial results", ADYEN,
@@ -214,6 +226,8 @@ add(
       "People's Bank of China, Payment System Report (2025)", PBOC, "FY2025", kind="official"),
     w("pbc48.nb_val", 337.81, "CNY trillion", "value of those online payments, 2025", "People's Bank of China, Payment System Report (2025)",
       PBOC, "FY2025", kind="official"),
+    w("pbc48.unionpay", 380.38, "billion", "transactions processed by the UnionPay interbank payment system, 2025 (RMB 279.41 trillion)",
+      "People's Bank of China, Payment System Report (2025)", PBOC, "FY2025", kind="official"),
     w("pbc48.cards", 10.217, "billion", "bank cards in issue in China, end of 2025 (9.521 billion debit; 696 million credit and "
       "debit-credit)", "People's Bank of China, Payment System Report (2025)", PBOC, "2025-12-31", kind="official"),
 )

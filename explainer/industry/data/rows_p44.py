@@ -227,3 +227,29 @@ add(
     wk("wk44.impact", 0.02, "per unit of participation", "price pushed down by selling, per share of each day's volume sold", 0.01, 0.04),
     wk("wk44.participation", 0.20, "share", "share of each day's volume the dealer sells while unwinding", 0.05, 1.0),
 )
+
+# The wider landscape (checked 2026-12-03): CITIC Securities' 2025 annual results, filed with the Hong Kong exchange.
+C2 = "2026-12-03"
+CITIC = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032601930.pdf"
+CITICS = "CITIC Securities Company Limited, Annual Results Announcement for the year ended 31 December 2025 (HKEX, 26 March 2026)"
+
+
+def r2(key, value, unit, definition, fact, note=""):
+    return Row(key, value, unit, definition, CITICS, CITIC, fact, C2, "filing", note=note, parts=P)
+
+
+add(
+    r2("ct44.total25", 104.681538, "RMB billion", "total revenue and other income, 2025 (consolidated statement of profit or loss, p. 142)",
+       "FY2025"),
+    r2("ct44.total24", 85.890252, "RMB billion", "total revenue and other income, 2024 as restated (p. 142)", "FY2024"),
+    r2("ct44.interest25", 18.605086, "RMB billion", "interest expenses, 2025 (p. 142)", "FY2025"),
+    r2("ct44.interest24", 18.8577, "RMB billion", "interest expenses, 2024 (p. 142)", "FY2024"),
+    r2("ct44.staff25", 21.776954, "RMB billion", "staff costs, 2025 (p. 142)", "FY2025"),
+    r2("ct44.pbt25", 39.822903, "RMB billion", "profit before income tax, 2025 (p. 142)", "FY2025"),
+    r2("ct44.pbt24", 28.418475, "RMB billion", "profit before income tax, 2024 (p. 142)", "FY2024"),
+    r2("ct44.fees25", 46.493527, "RMB billion", "fee and commission income, 2025 (p. 142)", "FY2025"),
+    r2("ct44.rank", 1, "flag", "the company 'has ranked first in the industry in terms of operating income and net profit for many "
+       "consecutive years' (p. 33)", "FY2025", note="the company's own description of its rank among China's securities firms"),
+    r2("ct44.volume", 69.77, "percent", "rise in the average daily trading volume of equity funds in China's securities market, 2025 on "
+       "2024 (RMB2.05 trillion a day; p. 25)", "FY2025", note="as the company's results describe the market"),
+)

@@ -26,10 +26,10 @@ class Stadiums(VoiceoverScene):
         src = source("Atlanta Braves Holdings, Form 10-K for 2025", size=12)
         beat(self,
              "<bookmark mark='a'/> In 2017 the Braves left their ballpark in Atlanta for a new one in suburban Cobb County. "
-             f"Truist Park cost about {S['park']:.0f} million dollars. <bookmark mark='b'/> About {S['public']:.0f} million "
-             "came from Cobb County, a local improvement district and the county's stadium authority, <bookmark mark='c'/> "
-             f"and about {S['private']:.0f} million from the Braves. The club runs the park under a {S['lease']}-year agreement "
-             "with the county.",
+             f"Truist Park cost about {S['park']:.0f} million dollars. <bookmark mark='b'/> More than half, about "
+             f"{S['public']:.0f} million, came from Cobb County, a local improvement district and the county's stadium "
+             f"authority, <bookmark mark='c'/> and the rest from the Braves. The club runs the park under a {S['lease']}-year "
+             "agreement with the county.",
              base=[st, hd, rows.axis, src], steps=[VGroup(), rows[0], rows[1]])
 
     def annual(self):
@@ -39,10 +39,9 @@ class Stadiums(VoiceoverScene):
                        y=0.6, size=44, span=10.4)
         tag = estimate_tag(f"this series' arithmetic: an annuity at an assumed {S['rate']:.0f}% rate", size=12)
         beat(self,
-             f"<bookmark mark='a'/> What does {S['public']:.0f} million dollars of public money cost a year? <bookmark mark='b'/> "
-             f"Borrowed at {S['rate']:.0f} per cent and repaid evenly over the {S['lease']} years of the agreement, about "
-             f"{S['annual']:.1f} million dollars a year: a subsidy the county must recover in taxes from extra activity, or "
-             "from its other spending.",
+             f"<bookmark mark='a'/> What does that public money cost a year? <bookmark mark='b'/> Borrowed at {S['rate']:.0f} "
+             f"per cent and repaid evenly over the {S['lease']} years of the agreement, about {S['annual']:.1f} million "
+             "dollars a year: a subsidy the county must recover in taxes from extra activity, or from its other spending.",
              base=[tag], steps=list(c))
 
     def battery(self):
@@ -70,14 +69,13 @@ class Stadiums(VoiceoverScene):
         hd = tx("An economic-impact study against the net", 21, WHITE, bold=True).to_edge(UP, buff=0.4)
         tag = estimate_tag("the Works (league.stadium): this series' assumptions", size=12)
         beat(self,
-             "<bookmark mark='a'/> Cities are often shown economic-impact studies when a stadium is proposed. Here is the "
+             "<bookmark mark='a'/> Cities are often shown economic-impact studies when a stadium is proposed. Try the "
              "arithmetic in the Works. A venue draws a hundred million dollars a year of spending. <bookmark mark='b'/> A "
              f"study multiplies it by {Sx['mult']:.1f} for the spending it sets off, and reports {S['claim']:.0f} million. "
              f"<bookmark mark='c'/> But if {Sx['local']:.0f} per cent of it is local people who would have spent the money in "
-             f"town anyway, on a restaurant or a cinema, only {S['new']:.0f} million is new. <bookmark mark='d'/> And if half "
-             "of that leaves at once, in players' salaries spent elsewhere and the league's share, "
-             f"{S['kept']:.0f} million stays. <bookmark mark='e'/> Multiply that, and the net is {S['net']:.0f} million, a fifth "
-             "of the claim.",
+             f"town anyway, on a restaurant or a cinema, only {S['new']:.0f} million is new. <bookmark mark='d'/> And half of "
+             "that leaves at once, in players' salaries spent elsewhere and the league's share. <bookmark mark='e'/> Multiply "
+             f"what stays, and the net is {S['net']:.0f} million, a fifth of the claim.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def evidence(self):
@@ -107,10 +105,10 @@ class Stadiums(VoiceoverScene):
         src = source("Minnesota Department of Revenue, analysis of H.F. 2958 (the Vikings' stadium), 10 May 2012", size=12)
         beat(self,
              "<bookmark mark='a'/> Sometimes the promises are about how the public's share will be paid. In 2012 Minnesota "
-             "agreed to help pay for a new stadium for the Vikings, its NFL team. <bookmark mark='b'/> The state's share was to "
-             "come from new kinds of charitable gambling, electronic pull-tabs and linked bingo, taxed by the state. "
-             f"<bookmark mark='c'/> The Department of Revenue forecast {C['rise13']:.1f} million dollars of new tax in the first "
-             f"year and {C['rise14']:.1f} million a year after that. <bookmark mark='d'/> We will see what happened in chapter ten.",
+             "agreed to help pay for a new stadium for the Vikings, its NFL team. <bookmark mark='b'/> The state's share was "
+             "to come from new kinds of charitable gambling, electronic pull-tabs and linked bingo, taxed by the state. "
+             "<bookmark mark='c'/> The Department of Revenue forecast tens of millions of dollars of new tax a year. "
+             "<bookmark mark='d'/> We will see what happened in chapter ten.",
              base=[st, src], steps=list(lines))
 
     def lesson_(self):

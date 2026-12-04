@@ -63,8 +63,9 @@ class Hall(VoiceoverScene):
              "The industry grades its buildings with one ratio. <bookmark mark='a'/> Power usage effectiveness: all the power "
              "the building takes, divided by the power that reaches the computers. <bookmark mark='b'/> In the Works' region, "
              f"for every hundred watts that reach a server, <bookmark mark='c'/> another {over:.0f} go on cooling, fans and "
-             f"losses in the wiring: a ratio of {G['pue']:.2f}. <bookmark mark='d'/> A perfect building would score one. In this "
-             "series' reading, the newest halls in cool places come close to it, and older ones in hot places do much worse.",
+             f"losses in the wiring: a ratio of {G['pue']:.2f}. <bookmark mark='d'/> A perfect building would score one. The "
+             "cooler the climate and the newer the design, the closer a building can come, because less of its power goes on "
+             "carrying heat away.",
              base=[tag], steps=[eq, VGroup(bar[0], l1), VGroup(bar[1], l2), note])
 
     def office(self):

@@ -51,14 +51,16 @@ class Reserves(VoiceoverScene):
     def ladder(self):
         cl = R["reserves"]["chain"]
         f = cl["factors"]
+        assert f[2] < 1.08 and f[3] < 1.08   # 'a few per cent after that'
         items = [(f"yr {j + 1} → {j + 2}", x, EXP, f"x{x:.2f}") for j, x in enumerate(f)]
         bars = vbars(items, base_y=-2.0, height=3.4, width=1.4, gap=0.8, size=17, max_value=2.0)
         bars.move_to([0, -0.4, 0])
         hd = tx("How much the paid total grows from one year to the next, on average", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
-        tag = estimate_tag("this series' calculation: the chain-ladder method on the paid triangle", size=12)
+        tag = estimate_tag("our calculation: the chain-ladder method on the paid triangle", size=12)
         beat(self,
              "<bookmark mark='a'/> The oldest method is to learn from the older rows. On average, what had been paid after one "
-             f"year grew {f[0]:.2f} times by the end of the second, then {f[1]:.2f} times, then {f[2]:.2f}, then {f[3]:.2f}. "
+             f"year grew {f[0]:.2f} times by the end of the second, and by less each year after: about {100 * (f[1] - 1):.0f} "
+             "per cent in the third, a few per cent after that. "
              "Multiply each younger row by the growth still to come, and you have a forecast of what it will finally cost. "
              "Actuaries call it the chain ladder.",
              base=[hd, tag], steps=[bars])
@@ -83,13 +85,13 @@ class Reserves(VoiceoverScene):
                    tx(f"${Rs['reserve']:.1f}bn", 34, PREM, bold=True), tx("what Progressive holds for this line, all years", 14, GREY_A)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.08).move_to([4.6, -1.0, 0])
         hd = tx("Each accident year's final cost, forecast, $ billion", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
-        src = source("The Progressive Corporation, 2025 Annual Report; this series' chain ladder", size=12)
+        src = source("The Progressive Corporation, 2025 Annual Report; our chain ladder", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the forecast. The yellow is what each accident year should finally cost; the orange, "
+             "<bookmark mark='a'/> Now the forecast. The yellow is what each accident year should finally cost; the orange, "
              "what has been paid. <bookmark mark='b'/> The difference, the reserve, comes to about "
              f"{sum(cl['reserve']) / 1000:.1f} billion dollars by this crude method. Progressive's own liability for this line, "
-             f"built claim by claim and with other methods, is {Rs['reserve']:.1f} billion. In this series' reading, it is "
-             "usually a car or home insurer's largest debt, and it is an estimate.",
+             f"built claim by claim and with other methods, is {Rs['reserve']:.1f} billion. It is a debt the insurer cannot "
+             "know exactly until the last claim is closed: an estimate.",
              base=[hd, src, key], steps=[VGroup(bars, paid_now), c])
 
     def revisions(self):
@@ -106,12 +108,13 @@ class Reserves(VoiceoverScene):
         src = source("The Progressive Corporation, 2025 Annual Report: incurred claims development by accident year", size=12)
         L, Lb = ch.lines, ch.labels
         ch_ = Rs["change"]
+        assert round(ch_[2021]) == 2 and round(ch_[2022]) == 3 and round(-ch_[2023]) == 3 and 2.5 < -ch_[2024] < -ch_[2023]
         beat(self,
              "And every year the estimate is redone. <bookmark mark='a'/> Progressive's first estimate for the accidents of 2021 "
-             f"turned out {ch_[2021]:.1f} per cent too low; <bookmark mark='b'/> for 2022, {ch_[2022]:.1f} per cent too low. "
-             f"<bookmark mark='c'/> For 2023, {-ch_[2023]:.1f} per cent too high; <bookmark mark='d'/> for 2024, "
-             f"{-ch_[2024]:.1f} per cent too high, so far. When estimates come down, the difference flows into profit; when they "
-             "go up, it comes out. A few per cent of a reserve can be a year's earnings.",
+             "turned out about two per cent too low; <bookmark mark='b'/> for 2022, about three. "
+             "<bookmark mark='c'/> For 2023 it turned out about three per cent too high; <bookmark mark='d'/> for 2024, "
+             "nearly as much, so far. When estimates come down, the difference flows into profit; when they "
+             "go up, it comes out. A few per cent of a large reserve can be a large slice of a year's profit.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def lesson(self):
@@ -120,9 +123,9 @@ class Reserves(VoiceoverScene):
                  ("the reserve is a forecast, redone every year", PREM),
                  ("its errors flow straight into profit", CLAIM)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> claims are paid over years, and the reserve is what is still owed. <bookmark mark='b'/> "
+             "Four lines on reserves. <bookmark mark='a'/> Claims are paid over years, and the reserve is what is still owed. <bookmark mark='b'/> "
              "The triangle shows how each year's claims mature. <bookmark mark='c'/> The reserve is a forecast, redone every "
              "year. <bookmark mark='d'/> And its errors flow straight into profit.",
              base=[head("Reserves"), tag], steps=list(g))

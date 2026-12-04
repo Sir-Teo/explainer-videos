@@ -29,10 +29,11 @@ class Formats(VoiceoverScene):
         src = source("Forms 10-K of Costco (fiscal 2026), Walmart (fiscal 2026), Kroger and Dollar General (fiscal 2025)", size=12)
         beat(self,
              "Four formats, drawn roughly to scale. <bookmark mark='a'/> Costco runs "
-             f"{Fm['cost'][0]} warehouses, averaging about 148 thousand square feet. <bookmark mark='b'/> Walmart's "
+             f"{Fm['cost'][0]} warehouses, averaging about {get('co31.sqft') / 1e3:.0f} thousand square feet. <bookmark mark='b'/> Walmart's "
              f"American business runs {Fm['wmt_us'][0]:,} stores, most of them supercentres selling food and everything "
              f"else. <bookmark mark='c'/> Kroger runs {Fm['kr'][0]:,} supermarkets. <bookmark mark='d'/> Dollar General "
-             f"runs {Fm['dg'][0]:,} small stores, more than any other retailer in America.",
+             f"runs {Fm['dg'][0]:,} small stores, which by its own account makes it America's largest discount retailer by "
+             "number of stores.",
              base=[boxes, labs, src], steps=[c[0], c[1], c[2], c[3]])
 
     def per_store(self):
@@ -43,7 +44,7 @@ class Formats(VoiceoverScene):
                  ("an Albertsons store", 1e3 * Fm["aci"][1] / Fm["aci"][0], GROCER),
                  ("a Dollar General store", 1e3 * Fm["dg"][1] / Fm["dg"][0], DOLLAR)]
         rows = hbars([(n, v, c, f"${v:,.0f}m") for n, v, c in items], max_value=340, x0=0.6, top=1.8, row=0.8, length=5.4, size=17, bar_h=0.42)
-        lab = tx("sales per store a year (company sales over stores, this series' arithmetic)", 16, GREY_A).to_edge(UP, buff=0.8)
+        lab = tx("sales per store a year (company sales over stores, our arithmetic)", 16, GREY_A).to_edge(UP, buff=0.8)
         src = source("Forms 10-K of Costco, Walmart, Kroger, Albertsons and Dollar General; SEC company facts", size=12)
         v = [x[1] for x in items]
         beat(self,
@@ -51,8 +52,8 @@ class Formats(VoiceoverScene):
              f"dollars. <bookmark mark='b'/> A Walmart supercentre, about {v[1]:.0f} million. <bookmark mark='c'/> A Kroger "
              f"or Albertsons supermarket, {v[2]:.0f} and {v[3]:.0f} million. <bookmark mark='d'/> A Dollar General, about "
              f"{v[4]:.1f} million. The club sells a narrow range of big packs to people who drive in and fill a car; the "
-             "dollar store sells small packs to people who drop in on the way home. The supermarket sits between them, and, in "
-             "this series' reading, is squeezed from both sides.",
+             "dollar store sells small packs to people who drop in on the way home. The supermarket sits between them, and, as "
+             "we read it, is squeezed from both sides.",
              base=[rows.axis, lab, src], steps=[rows[0], rows[1], VGroup(rows[2], rows[3]), rows[4]])
 
     def per_foot(self):
@@ -61,7 +62,7 @@ class Formats(VoiceoverScene):
         wpf = 1e9 * Fm["wmt_us"][1] / (Fm["wmt_us"][2] * 1e6)
         items = [("Costco: sales per square foot", cpf, CLUB, f"${cpf:,.0f}"), ("Walmart U.S.: sales per square foot", wpf, MASS, f"${wpf:,.0f}")]
         rows = hbars(items, max_value=2400, x0=0.8, top=1.0, row=1.2, length=5.2, size=18, bar_h=0.6)
-        lab = tx("a year, this series' arithmetic (Costco: warehouses times their average size)", 16, GREY_A).to_edge(UP, buff=0.8)
+        lab = tx("a year, our arithmetic (Costco: warehouses times their average size)", 16, GREY_A).to_edge(UP, buff=0.8)
         src = source("Costco and Walmart, Forms 10-K for fiscal 2026", size=12)
         beat(self,
              "The best single measure of a shop is what each square foot sells. <bookmark mark='a'/> Costco's warehouses "
@@ -78,9 +79,11 @@ class Formats(VoiceoverScene):
         src = source("Dollar General, Form 10-K for fiscal 2025, via SEC company facts", size=12)
         beat(self,
              "The small store's economics are different again. <bookmark mark='a'/> A Dollar General sells about "
-             f"{1e3 * Fm['dg'][1] / Fm['dg'][0]:.1f} million dollars a year, a sixtieth of a Walmart supercentre. "
+             f"{1e3 * Fm['dg'][1] / Fm['dg'][0]:.1f} million dollars a year, about a "
+             f"{['', '', '', '', '', 'fiftieth', 'sixtieth'][round((Fm['wmt_us'][1] / Fm['wmt_us'][0]) / (Fm['dg'][1] / Fm['dg'][0]) / 10)]} "
+             "of the average Walmart store in America. "
              f"<bookmark mark='b'/> But it keeps {M['gross']:.0f} cents of each dollar after paying for the goods, more than "
-             f"Walmart; in this series' reading, because shoppers pay for nearness and small packs. <bookmark mark='c'/> After running thousands of "
+             f"Walmart. The likely reason is that shoppers pay for nearness and small packs. <bookmark mark='c'/> After running thousands of "
              f"tiny stores with a handful of staff each, it ends with {M['net']:.1f} cents: much the same as the giants.",
              base=[src], steps=[c[0], c[1], c[2]])
 
@@ -94,6 +97,6 @@ class Formats(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Dollar General's {Fm['dg'][0]:,} stores, in rural, suburban and urban places alike, are "
              "scattered so thickly that it says about three-quarters of Americans live within five miles of one. "
-             "<bookmark mark='b'/> In this series' reading, it wins not on price but on the trip saved: the shop that is "
-             "closest wins the small, frequent basket.",
+             "<bookmark mark='b'/> Read that way, it wins not on price but on the trip saved: the shop that is closest "
+             "wins the small, frequent basket.",
              base=[src], steps=[dots, q])

@@ -59,10 +59,11 @@ class Customers(VoiceoverScene):
         beat(self,
              "The payer comes third, and in a laboratory you can see who pays for what. <bookmark mark='a'/> Of Quest's "
              f"tests in 2025, {C['mix']['ins'][0]} per cent were billed to health insurers, <bookmark mark='b'/> "
-             f"{C['mix']['gov'][0]} per cent to government payers, which include America's Medicare and Medicaid, <bookmark mark='c'/> and "
-             f"{C['mix']['client'][0]} per cent to doctors, hospitals and employers who order tests in bulk. "
-             f"<bookmark mark='d'/> Patients paid directly for only about {C['mix']['pat'][0]} per cent of tests but "
-             f"{C['mix']['pat'][1]} per cent of the revenue, mostly their share of insured bills.",
+             "about a sixth to government payers, which include America's Medicare and Medicaid, <bookmark mark='c'/> "
+             "and more than a third to doctors, hospitals and employers who order tests in bulk. <bookmark mark='d'/> "
+             "Patients paid directly for only about one test in a hundred, but for "
+             f"{C['mix']['pat'][1]} per cent of the revenue, mostly their share of insured bills. The person "
+             "who gives the blood is almost never the one who is sent the bill.",
              base=[tb[0], head("Who pays a laboratory"), src], steps=list(tb[1:]))
 
     def deductible(self):

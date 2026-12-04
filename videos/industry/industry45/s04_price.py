@@ -30,8 +30,8 @@ class Price(VoiceoverScene):
              f"<bookmark mark='a'/> A premium starts with two numbers: how often claims happen, and how big they are. "
              f"{100 * Pr['freq']:.0f} per cent times {Pr['sev']:,.0f} dollars is {Pr['pure']:.0f} dollars of expected claims, "
              f"called the pure premium. <bookmark mark='b'/> If claims should take {100 * Pr['target']:.0f} cents of each dollar, "
-             f"the premium is about {prem:.0f} dollars. <bookmark mark='c'/> About {Pr['expense'] * prem:.0f} pays for agents, "
-             f"advertising, staff and taxes, <bookmark mark='d'/> and about {parts[2][1]:.0f} is left as margin, before the "
+             f"the premium is about {prem:.0f} dollars. <bookmark mark='c'/> Most of the rest pays for agents, "
+             "advertising, staff and taxes, <bookmark mark='d'/> and a little is left as margin, before the "
              "income on the float.",
              base=[tag], steps=[eq, VGroup(bar[0], labs[0]), VGroup(bar[1], labs[1]), VGroup(bar[2], labs[2])])
 
@@ -54,7 +54,7 @@ class Price(VoiceoverScene):
             rows.add(VGroup(VGroup(slot, box), tx(t, 18, WHITE)).arrange(RIGHT, buff=0.3))
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.14)
         g = VGroup(hd, rows).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([0, 0.1, 0])
-        tag = estimate_tag("this series' summary of common rating factors; they differ by state and country", size=12)
+        tag = estimate_tag("our summary of common rating factors; they differ by state and country", size=12)
         beat(self,
              "Then the insurer splits the pool, because drivers are not alike. <bookmark mark='a'/> It prices each one by what "
              "it can observe: <bookmark mark='b'/> age and experience, <bookmark mark='c'/> the car, <bookmark mark='d'/> where it "
@@ -88,7 +88,7 @@ class Price(VoiceoverScene):
                    tx("so policies leave some of the loss with the customer:", 17, WHITE),
                    tx("an excess (deductible), a no-claims discount, a co-payment", 17, STOCK, bold=True)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
              "<bookmark mark='a'/> There is a second problem after the sale. <bookmark mark='b'/> Once insured, people take a "
              "little less care. <bookmark mark='c'/> So policies leave some of every loss with the customer: <bookmark mark='d'/> "
@@ -98,6 +98,7 @@ class Price(VoiceoverScene):
 
     def prices(self):
         Pr = R["price"]
+        assert abs(Pr["auto_2026"]) < 1   # 'barely moved'
         ser = {"car insurance premiums": (Pr["auto"], PREM), "home insurance premiums": (Pr["home"], CAT), "all consumer prices": (Pr["cpi"], GREY_B)}
         ch = line_chart(ser, x=(2018, 2027), y=(90, 145), xticks=list(range(2018, 2027, 2)), yticks=[90, 100, 110, 120, 130, 140],
                         xfmt=lambda v: f"{int(v)}", yfmt=lambda v: f"{v:.0f}", ylabel="index, January 2018 = 100 (producer prices of "
@@ -111,7 +112,8 @@ class Price(VoiceoverScene):
              f"prices: Allstate's car insurance paid out {R['cycle']['auto23']:.0f} for every 100 of premium in 2023. American "
              f"car insurance premiums rose about {Pr['auto_jump']:.0f} per cent from January 2022. "
              f"<bookmark mark='b'/> Home insurance rose about {Pr['home_jump']:.0f} per cent, <bookmark mark='c'/> against "
-             f"{Pr['cpi_jump']:.0f} per cent for prices in general. This year car insurance prices have stopped rising.",
+             f"{Pr['cpi_jump']:.0f} per cent for prices in general. Since January 2026 car insurance premiums have barely "
+             "moved.",
              base=[ch.frame, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def lesson(self):
@@ -120,9 +122,9 @@ class Price(VoiceoverScene):
                  ("price everyone the same and the best customers leave", CLAIM),
                  ("prices chase costs, a year or two behind", EXP)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a price is the chance of a claim times its size, plus costs and a margin. "
+             "Pricing, then. <bookmark mark='a'/> A price is the chance of a claim times its size, plus costs and a margin. "
              "<bookmark mark='b'/> Insurers split the pool by everything they can observe. <bookmark mark='c'/> Price everyone "
              "the same and the best customers leave. <bookmark mark='d'/> And prices chase costs, a year or two behind.",
              base=[head("Pricing"), tag], steps=list(g))

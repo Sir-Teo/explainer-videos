@@ -139,7 +139,8 @@ PARTS = [
               "61.8 billion in 2025, yet its operating income rose from $8.4bn to $9.9bn and it paid $65bn of dividends; "
               "America's newspapers sold $49.4bn of advertising in 2005 and $9.8bn in 2022, and McClatchy, which paid "
               "$4.6bn for Knight Ridder in 2006, wrote off $3.0bn the next year and went bankrupt in 2020. The viewer "
-              "chooses for a business shrinking 8% a year: run as usual it is worth $0.40bn, harvested $0.94bn, with a "
+              "owns Larkfield Press, an invented group of regional dailies in the Works whose market shrinks 8% a year, "
+              "and chooses before seeing the values: run as usual it is worth $0.40bn, harvested $0.94bn, with a "
               "successor bet $0.98bn, sold to a consolidator that can cut deeper $1.17bn; the faster the decline, the more "
               "the bet is worth. Four shapes of decline (cigarettes, newspaper advertising, department stores, coal) and a "
               "revival (vinyl); why incumbents see it and still fail; newspapers' circulation and advertising, McClatchy, "
@@ -148,7 +149,8 @@ PARTS = [
               "the endgame, with Ghemawat and Nalebuff's result that the largest should leave first and Lieberman's "
               "evidence; and the liabilities that outlive a business. Called it? scores the EIA's 2006 coal outlook "
               "(wrong by two-thirds) and Blockbuster's going-concern warning (right); the series gives 65% that US coal "
-              "production in 2027 is below 2025's.",
+              "production in 2027 is below 2025's. It closes on U. S. Steel, founded in 1901 and sold to Nippon Steel in June "
+              "2025 with a golden share for the US government.",
         handoff="Part 61, one industry in five countries, asks why the same industry looks so different from one "
                 "country to the next.",
         outside="Part 3's accounts, Part 5's drained moats and Part 59's life cycle; Economics, Built's parts on industrial "
@@ -180,10 +182,13 @@ PARTS = [
     Part(
         n=61, level="U", widget="rulebook", prereq=(11, 47, 57),
         question="Why does the same industry look so different from one country to the next?",
-        story="The part follows one industry, steel, through five countries. In 1992 China made 81 million tonnes; by 2020 "
+        story="The part opens in Pittsburgh on 20 November 2025, with a president's letter to U. S. Steel appointing a "
+              "director through the golden share he holds in a company Japanese owners had bought: why would a market "
+              "economy keep such a share? It then "
+              "follows one industry, steel, through five countries. In 1992 China made 81 million tonnes; by 2020 "
               "1,065 million, more than the rest of the world, and in 2025 52% of the world's steel; India rose from 18 "
               "million to 165, second only to China, while America, Japan and Germany stayed flat or fell. The viewer runs "
-              "one steel industry under five rule books in the Works: cheap capital and no exit (Japan and Korea) build "
+              "Harbour Steel, an invented steelmaker in the Works, priced in dollars, under five rule books: cheap capital and no exit (Japan and Korea) build "
               "capacity rather than profit; subsidized entry by local governments (China) builds more than buyers want, at "
               "prices near cost; licences (India before 1991) make steel scarce at twice its cost and incumbents rich; and "
               "the layoff rules decide who carries the slump. What differs, in the World Bank's numbers (credit, "
@@ -327,7 +332,9 @@ PARTS = [
               "3.7 million by 2040. Revenue is $22.6bn (2022), but per death, at constant funeral prices, it fell 15% from "
               "2012 to 2019, while funeral prices rose 3.7% a year against 2.8% for all items since 1987. A model funeral "
               "home of 234 funerals a year takes $1.32m, keeps 25% before head office (SCI's funeral homes 21%), has 71% "
-              "of its costs fixed and breaks even at 159 funerals; each point of cremation share takes $52 a funeral. "
+              "of its costs fixed and breaks even at 159 funerals; the viewer guesses what more cremation does to it "
+              "(at 75% about a third of the profit goes, at 85% three-fifths), and each point of cremation share takes "
+              "$52 a funeral. "
               "Forty-six per cent of funeral firms have fewer than five staff, nine large firms take 21% of receipts, and "
               "SCI handles about 11% of deaths at an 11% return on capital. Deaths, not recessions, make the cycle. The "
               "Board's ten rows are filled but one, value added, marked and bounded; the Census Bureau's 2017 projection "

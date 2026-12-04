@@ -9,6 +9,7 @@ class Run(VoiceoverScene):
              "Chapter one. Run it. You run an online marketplace for a year. You do not own the goods; you bring buyers and "
              "sellers together, deliver the parcels, and take a cut.", lit=("unit", "make"))
         self.sides()
+        self.choose()
         self.base()
         self.take()
         self.who()
@@ -28,12 +29,28 @@ class Run(VoiceoverScene):
         t2 = tx("more sellers bring more buyers", 15, MARKET).next_to(a2, DOWN, buff=0.05)
         tag = estimate_tag("the Works: a two-sided marketplace (explainer/industry/works/marketplace.py)", size=12)
         beat(self,
-             "A marketplace has two kinds of customer. <bookmark mark='a'/> Buyers come for choice, low prices and fast "
+             "Your marketplace runs in the Works, the model companies these films build in code: its buyers and sellers "
+             "are simulated, set to behave the way real ones do, so every choice can be tried. A marketplace has two "
+             "kinds of customer. <bookmark mark='a'/> Buyers come for choice, low prices and fast "
              "delivery. <bookmark mark='b'/> Sellers come for buyers. <bookmark mark='c'/> And each side comes because of "
              "the other: more buyers draw more sellers, and more sellers mean more choice, which draws more buyers. That "
              "loop is why the first marketplace in a country is so hard to dislodge, and why your prices matter twice: "
              "every fee you charge a seller changes how many buyers you have.",
              base=[page, tag], steps=[VGroup(buyers, bl), VGroup(sellers, sl), VGroup(a1, a2, t1, t2)])
+
+    def choose(self):
+        page = draw.web_page(2.6, cols=3, rows=2).move_to([0, 1.7, 0])
+        q = tx("What share of every sale do you charge your sellers?", 20, WHITE, bold=True).next_to(page, DOWN, buff=0.35)
+        c = stat_cards([("15%", "low, to win every seller and buyer", SHOP), ("30%", "in between", ALL),
+                        ("40%", "high, to earn the most on each sale", MARKET)], y=-1.9, size=36, span=12.2)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             "Your first decision is the fee, the share of every sale you keep, which marketplaces call the take rate. "
+             "It covers your commission and the delivery you do for the sellers. <bookmark mark='a'/> You could charge "
+             "fifteen per cent, and pull in every seller and buyer you can. <bookmark mark='b'/> You could charge "
+             "thirty. <bookmark mark='c'/> Or you could charge forty, and earn the most on each sale. Which leaves you "
+             "with the most profit at the end of the year? Pause the film here, and decide before the next picture.",
+             base=[page, q, tag], steps=[c[0], c[1], c[2]])
 
     def base(self):
         U = R["run"]
@@ -45,9 +62,9 @@ class Run(VoiceoverScene):
         tag = estimate_tag(f"the Works: ${U['basket']:.0f} orders, a {100 * U['take']:.0f}% take rate, ads of "
                            f"{100 * U['ad']:.0f}% of sales, two-day delivery", size=12)
         beat(self,
-             f"Start where the Works settles. You charge sellers {100 * U['take']:.0f} per cent of each sale in commission "
-             f"and delivery fees, sell them advertising worth {100 * U['ad']:.0f} per cent more, and promise delivery in two "
-             f"days. <bookmark mark='a'/> {b['buyers'] / 1e6:.0f} million buyers and {b['sellers'] / 1e3:.0f} thousand "
+             f"Thirty per cent is the answer; the next pictures show why. Here is the year it gives you, when you also "
+             f"sell sellers advertising worth {100 * U['ad']:.0f} per cent of their sales and promise delivery in two days. "
+             f"<bookmark mark='a'/> {b['buyers'] / 1e6:.0f} million buyers and {b['sellers'] / 1e3:.0f} thousand "
              f"sellers decide it is worth it. <bookmark mark='b'/> Buyers spend {b['gmv'] / 1e9:.0f} billion dollars a year: "
              "the gross merchandise value, the number every marketplace reports first. <bookmark mark='c'/> You take "
              f"{b['revenue'] / 1e9:.1f} billion of it, and after delivering {b['orders'] / 1e6:.0f} million parcels and "
@@ -69,7 +86,7 @@ class Run(VoiceoverScene):
         m2 = marker(ch.ax, tp, pro[tp], f"most profit: {tp:.0f}%", GOOD, side=DOWN)
         tag = estimate_tag("the Works: sellers pass half of any extra fee into their prices", size=12)
         beat(self,
-             "Your first lever is the take rate. <bookmark mark='a'/> Raise it and you earn more on each sale, but sellers "
+             "Why thirty? Watch what happens as the take rate climbs. <bookmark mark='a'/> Raise it and you earn more on each sale, but sellers "
              "with thin margins leave and the rest raise their prices, so buyers leave too. Revenue rises, then turns over, "
              f"peaking at a take rate of about {tr:.0f} per cent. <bookmark mark='b'/> Profit peaks a little higher, at "
              f"{tp:.0f}, because every lost order is also a parcel you no longer pay to deliver. <bookmark mark='c'/> Push "
@@ -135,7 +152,7 @@ class Run(VoiceoverScene):
         beat(self,
              "Your third lever is speed. <bookmark mark='a'/> Promise next-day delivery and you win "
              f"{D[1.0]['buyers'] / 1e6:.0f} million buyers, but each order costs ${D[1.0]['cost_per_order']:.2f} to deliver "
-             "against eight dollars for two days, because you need more warehouses, closer to people, and more vans running "
+             f"against {D[2.0]['cost_per_order']:.0f} dollars for two days, because you need more warehouses, closer to people, and more vans running "
              f"half full. <bookmark mark='b'/> At two days you make the most. <bookmark mark='c'/> At three you save little "
              "and lose many buyers. Now make the marketplace four times bigger: the network is shared over four times the "
              f"parcels, a one-day order costs ${B[1.0]['cost_per_order']:.2f}, and fast delivery becomes affordable. Speed is "
@@ -149,9 +166,9 @@ class Run(VoiceoverScene):
                    tx("ads are nearly pure profit, until they crowd out what buyers came for", 18, ADS),
                    tx("fast delivery is a fixed cost: it pays only at great scale", 18, DELIV)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' summary of the Works' marketplace", size=12)
+        tag = estimate_tag("a summary of the Works' marketplace", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a marketplace sells to two sides at once. <bookmark mark='b'/> Its fee is bounded "
+             "Four lessons from the year. <bookmark mark='a'/> A marketplace sells to two sides at once. <bookmark mark='b'/> Its fee is bounded "
              "by what both sides can do instead. <bookmark mark='c'/> Its advertising is the most profitable thing it "
              "sells, up to a point. <bookmark mark='d'/> And its delivery promise is a bet on scale. Now to the real "
              "companies, starting with a question that sounds like accounting and is really about the business: who owns "

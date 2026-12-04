@@ -11,6 +11,7 @@ class Run(VoiceoverScene):
         self.app()
         self.market()
         self.per_page()
+        self.pose()
         self.first_year()
         self.users()
         self.total()
@@ -27,7 +28,9 @@ class Run(VoiceoverScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([2.4, 0.0, 0])
         tag = estimate_tag("the Works: a publisher; every input is this series' assumption (explainer/industry/works/ads.py)", size=12)
         beat(self,
-             f"Here is your app. <bookmark mark='a'/> {P['users'] / 1e6:.0f} million people use it, <bookmark mark='b'/> each "
+             "Here is your app. Like every business you run in these films, it belongs to the Works: a model, built in "
+             "the open, whose every assumption you can change. "
+             f"<bookmark mark='a'/> {P['users'] / 1e6:.0f} million people use it, <bookmark mark='b'/> each "
              f"seeing about {P['pages']:.0f} pages a year. <bookmark mark='c'/> With no ads at all it would grow: "
              f"{100 * P['growth']:.0f} per cent new users a year against {100 * P['churn']:.0f} per cent who drift away. "
              "<bookmark mark='d'/> But every ad slot you put on a page drives away another "
@@ -61,12 +64,27 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: 4,000 auctions for each count of slots", size=12)
         beat(self,
              f"Run the auctions. <bookmark mark='a'/> With one ad slot, a thousand pages earn about "
-             f"{1000 * Pg[1]['revenue']:.0f} dollars. <bookmark mark='b'/> Two slots, {1000 * Pg[2]['revenue']:.0f}. "
-             f"<bookmark mark='c'/> Three, {1000 * Pg[3]['revenue']:.0f}. <bookmark mark='d'/> Four, {1000 * Pg[4]['revenue']:.0f}. "
-             f"<bookmark mark='e'/> Six, {1000 * Pg[6]['revenue']:.0f}. <bookmark mark='f'/> Eight, {1000 * Pg[8]['revenue']:.0f}. Each extra slot adds less, because it is clicked "
+             f"{1000 * Pg[1]['revenue']:.0f} dollars. <bookmark mark='b'/> Two slots earn more, <bookmark mark='c'/> and three, "
+             f"{1000 * Pg[3]['revenue']:.0f}. <bookmark mark='d'/> Four, a little more again. <bookmark mark='e'/> Six, more "
+             f"still. <bookmark mark='f'/> Eight, {1000 * Pg[8]['revenue']:.0f}. Each extra slot adds less, because it is clicked "
              f"less and sold to a weaker bidder: the price of a thousand ads falls from {Pg[1]['cpm']:.0f} dollars to "
              f"{Pg[8]['cpm']:.0f}.",
              base=[rows.axis, hd, tag], steps=list(rows))
+
+    def pose(self):
+        g = VGroup(tx("Your choice: how many ad slots on each page?", 24, WHITE, bold=True),
+                   tx("one: users barely notice", 19, USER),
+                   tx("three or four: a middle course", 19, PROFIT),
+                   tx("eight: every page full", 19, LOSS),
+                   tx("Which earns the most over five years, not just this one?", 20, STOCK, bold=True)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.1, 0])
+        tag = estimate_tag("the Works: five years of your app", size=12)
+        beat(self,
+             "Now the choice is yours, and it sets the page for five years. <bookmark mark='a'/> One slot keeps your users "
+             "happy. <bookmark mark='b'/> Three or four is a middle course. <bookmark mark='c'/> Eight fills every page with "
+             "ads. <bookmark mark='d'/> Every slot earns money this year and drives away users in every year after. Which "
+             "earns the most over five years? Pause the film, and pick a number.",
+             base=[tag], steps=[VGroup(g[0], g[1]), g[2], g[3], g[4]])
 
     def first_year(self):
         S = R["run"]["sweep"]
@@ -77,7 +95,7 @@ class Run(VoiceoverScene):
         xl = tx("ad slots per page", 14, GREY_B).next_to(ch.ax, DOWN, buff=0.45)
         tag = estimate_tag("the Works", size=12)
         beat(self,
-             "Now choose. <bookmark mark='a'/> Judged on this year alone, more ads always win: revenue climbs from "
+             "First, the short view. <bookmark mark='a'/> Judged on this year alone, more ads always win: revenue climbs from "
              f"{S[1]['first'] / 1e6:.0f} million dollars with one slot to {S[8]['first'] / 1e6:.0f} million with eight. A "
              "manager paid on this year's numbers fills the page.",
              base=[ch.frame, xl, tag], steps=[VGroup(*ch.lines.values(), *ch.labels.values())])
@@ -121,7 +139,8 @@ class Run(VoiceoverScene):
                  ("so the best ad load is a long-run choice", STOCK)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
-             "So: <bookmark mark='a'/> each page is sold by auction, one slot at a time. <bookmark mark='b'/> Each extra slot "
-             "earns less, clicked less and bought by a weaker bidder. <bookmark mark='c'/> Ads cost users, and users are what "
-             "is being sold. <bookmark mark='d'/> So the best ad load is a long-run choice.",
+             "Four things the app taught. <bookmark mark='a'/> Each page is sold by auction, one slot at a time. "
+             "<bookmark mark='b'/> Each extra slot earns less, clicked less and bought by a weaker bidder. "
+             "<bookmark mark='c'/> Ads cost users, and users are what is being sold. <bookmark mark='d'/> So the best ad load "
+             "is a long-run choice, and a manager paid on this year's numbers will choose too many.",
              base=[head("Run it: what the app taught")], steps=list(g))

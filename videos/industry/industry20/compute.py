@@ -164,7 +164,7 @@ def results() -> dict:
                        profit=tot["profit"] / tot["revenue"],
                        rest=1 - (tot["cost"] + tot["rnd"] + tot["profit"]) / tot["revenue"])
     R["landscape"] = dict(companies=comp, mrna={y: sec["MRNA"][y]["revenue"] for y in (2022, 2025)},
-                          licence=get("hengrui.licence") / get("hengrui.rev"))
+                          licence=get("hengrui.licence") / get("hengrui.rev"), wegovy=get("novo.wegovy"))
 
     R["called"] = dict(g2025=(58.0, get("lly.guide2025")), a2025=get("lly.rev"), g2026=(80.0, get("lly.guide2026")),
                        g2026_oct=(91.0, get("lly.guide2026.oct")), q3=get("lly.q3.2026"), prob=0.55)

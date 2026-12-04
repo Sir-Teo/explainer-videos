@@ -40,13 +40,13 @@ class Base(VoiceoverScene):
         rec = tx(f"recurring: {B['recurring']}% of revenue", 20, GOOD, bold=True).move_to([4.6, -1.6, 0])
         src = source("Intuitive Surgical, Inc., Form 10-K 2025: revenue by kind; recurring revenue", size=12)
         beat(self,
-             "Here is Intuitive's revenue, split by what it sold. <bookmark mark='a'/> In 2023, "
+             "Split Intuitive's revenue by what it sold. <bookmark mark='a'/> In 2023, "
              f"{sum(isrg[2023].values()) / 1e3:.1f} billion dollars; <bookmark mark='b'/> in 2025, "
              f"{sum(isrg[2025].values()) / 1e3:.1f} billion. The green at the bottom is instruments and accessories, "
-             f"{isrg[2025]['instruments'] / 1e3:.1f} billion in 2025, more than robots sold and leased together. "
-             "<bookmark mark='c'/> Add the service contracts and the leases and the company calls "
-             f"{B['recurring']} per cent of its revenue recurring: earned from robots already installed, operation after "
-             "operation, year after year.",
+             "more than the robots sold and leased together. <bookmark mark='c'/> Add the service contracts and the "
+             f"leases and the company calls {B['recurring']} per cent of its revenue recurring: earned from robots "
+             "already installed, operation after operation, year after year. The installed base, the machines already "
+             "in place, is the business.",
              base=[key, src], steps=[stacks[0], VGroup(stacks[1], stacks[2]), rec])
 
     def service(self):
@@ -58,11 +58,10 @@ class Base(VoiceoverScene):
         lab = tx("gross margin, 2025: what is left of each dollar after the cost of what was sold", 16, GREY_A).to_edge(UP, buff=0.9)
         src = source("GE HealthCare Technologies Inc., Form 10-K 2025: sales and costs of products and of services", size=12)
         beat(self,
-             f"The same holds for scanners. GE HealthCare earned {100 * B['gehc_share']:.0f} per cent of its 2025 revenue "
-             "from servicing its machines. <bookmark mark='a'/> On the machines and parts it sold, it kept "
-             f"{100 * B['gehc_gm_products']:.0f} cents of each dollar after their cost; <bookmark mark='b'/> on service, "
-             f"{100 * B['gehc_gm_services']:.0f} cents. A scanner sold is a service contract won, for as long as the scanner "
-             "runs.",
+             "The same holds for scanners. GE HealthCare earned a third of its 2025 revenue from servicing its machines. "
+             "<bookmark mark='a'/> On the machines and parts it sold, it kept about a third of each dollar after their "
+             "cost; <bookmark mark='b'/> on service, about half. A scanner sold is a service contract won, for as long "
+             "as the scanner runs, and the maker's engineers know that scanner better than anyone else.",
              base=[rows.axis, sc, lab, src], steps=[rows[0], rows[1]])
 
     def hospital_bill(self):
@@ -81,13 +80,12 @@ class Base(VoiceoverScene):
         tag = estimate_tag("the middle of Intuitive's ranges and its average instruments revenue per operation, 2025", size=12)
         beat(self,
              "Now look at it from the hospital's side: five years with one robot, at the average three hundred operations "
-             "a year. <bookmark mark='a'/> The robot, at the middle of Intuitive's price range, about "
-             f"{parts['system'] / 1e6:.1f} million dollars, with its first year of service. <bookmark mark='b'/> Four more "
-             f"years of service at the middle of its range: {parts['service'] / 1e6:.2f} million. <bookmark mark='c'/> And "
-             f"instruments, at the {R['hook']['per_op']:,.0f} dollars Intuitive earned on average per operation in 2025: "
-             f"{parts['instruments'] / 1e6:.1f} million, the largest part. <bookmark mark='d'/> About "
+             "a year. <bookmark mark='a'/> The robot, at the middle of Intuitive's price range, with its first year of "
+             "service. <bookmark mark='b'/> Four more years of service, at the middle of its range. "
+             "<bookmark mark='c'/> And instruments, at what Intuitive earned on average per operation in 2025: "
+             f"{parts['instruments'] / 1e6:.1f} million dollars, the largest part. <bookmark mark='d'/> About "
              f"{sp['per_op']:,.0f} dollars an operation in all, half of it for instruments that wear out and must be "
-             "bought again.",
+             "bought again. The price on the robot is about a third of what the hospital will spend.",
              base=[tag], steps=[[bar[0], labs[0]], [bar[1], labs[1]], [bar[2], labs[2]], tot])
 
     def repair(self):

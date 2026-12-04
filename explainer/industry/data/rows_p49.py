@@ -236,3 +236,54 @@ add(
     wk("wk49.sigma", 0.8, "log points", "spread of switching costs across customers", 0.4, 1.2),
     wk("wk49.spill", 0.5, "share", "how much easier switching gets as others leave (1: free once all have left)", 0.0, 0.9),
 )
+
+
+# The landscape abroad, added 2026-12-03: each exchange group's own results, converted at the 2025 average rates in
+# rows_p46 (fx46.*) and, for the Hong Kong dollar, the H.10 rate below.
+C2 = "2026-12-03"
+LSEG = ("https://www.lseg.com/content/dam/lseg/en_us/documents/investor-relations/financial-results/preliminary-results/rns/"
+        "lseg-2025-preliminary-results-rns-26feb2026.pdf")
+DB1 = ("https://www.deutsche-boerse.com/resource/blob/4887536/a68752b1b7c85f9cf530531c0c221dc4/data/"
+       "company-release-q4-2025-en.pdf")
+HKEX = "https://www.hkex.com.hk/News/News-Release/2026/2602262news"
+JPX = "https://www.jpx.co.jp/english/corporate/investor-relations/ir-library/financial-info/E_ER_JPX_Q4FY2025.pdf"
+NSE = "https://archives.nseindia.com/web/pressrelease/2026-05/PR_cc_05052026_20260505191148.pdf"
+
+
+def w(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    Row("fx49.hkd", 7.7956, "HK$ per US$", "annual average exchange rate, 2025 (FRED series AEXHKUS)", "Federal Reserve, H.10 "
+        "foreign exchange rates, annual average, via FRED", "https://fred.stlouisfed.org/series/AEXHKUS", "2025", C2, "official",
+        parts=P),
+    w("lseg49.income", 8986, "GBP million", "LSEG total income excluding recoveries, 2025 (GBP 9,346m including recoveries)",
+      "London Stock Exchange Group, preliminary results for 2025 (26 February 2026)", LSEG, "FY2025"),
+    w("lseg49.pbt", 1969, "GBP million", "LSEG reported profit before tax, 2025, after GBP 1,221m of non-underlying amortisation and "
+      "impairment, 'largely' of purchased intangible assets (mainly Refinitiv)", "London Stock Exchange Group, preliminary results "
+      "for 2025", LSEG, "FY2025"),
+    w("lseg49.adj_pbt", 3338, "GBP million", "LSEG adjusted profit before tax, 2025 (excluding non-underlying items)", "London Stock "
+      "Exchange Group, preliminary results for 2025", LSEG, "FY2025"),
+    w("db49.rev", 6026, "EUR million", "Deutsche Börse Group net revenue, 2025 (EUR 5,189m without the treasury result)", "Deutsche "
+      "Börse Group, Q4 and full-year 2025 company release (12 February 2026)", DB1, "FY2025"),
+    w("db49.ebt", 2857, "EUR million", "Deutsche Börse Group earnings before tax, 2025 (EBITDA EUR 3,512m)", "Deutsche Börse Group, "
+      "Q4 and full-year 2025 company release", DB1, "FY2025"),
+    w("hkex49.rev", 29161, "HKD million", "HKEX revenue and other income, 2025 (revenue HK$23,745m plus net investment income and "
+      "other income)", "Hong Kong Exchanges and Clearing, consolidated financial statements for 2025 (26 February 2026)", HKEX,
+      "FY2025"),
+    w("hkex49.pbt", 21158, "HKD million", "HKEX profit before taxation, 2025", "Hong Kong Exchanges and Clearing, consolidated "
+      "financial statements for 2025", HKEX, "FY2025"),
+    w("jpx49.rev", 198735, "JPY million", "Japan Exchange Group operating revenue, year to 31 March 2026 (up 22.5%)", "Japan Exchange "
+      "Group, consolidated financial results for the year ended 31 March 2026 (28 April 2026)", JPX, "FY2026 (to 2026-03-31)"),
+    w("jpx49.pbt", 116918, "JPY million", "Japan Exchange Group income before income tax, year to 31 March 2026", "Japan Exchange "
+      "Group, consolidated financial results for the year ended 31 March 2026", JPX, "FY2026 (to 2026-03-31)"),
+    w("nse49.income", 18713, "INR crore", "National Stock Exchange of India consolidated total income, year to 31 March 2026 "
+      "(INR 19,177 crore a year earlier)", "National Stock Exchange of India, press release and investor presentation, Q4 FY2026 "
+      "(5 May 2026)", NSE, "FY2026 (to 2026-03-31)"),
+    w("nse49.pbt", 13896, "INR crore", "NSE consolidated profit before tax from continuing operations, year to 31 March 2026",
+      "National Stock Exchange of India, investor presentation, Q4 FY2026", NSE, "FY2026 (to 2026-03-31)"),
+    w("nse49.rank", 1, "rank", "NSE: 'the world's largest derivatives exchange by trading volume (contracts) for calendar year "
+      "2025 as per the statistics maintained by Futures Industry Association (FIA)'", "National Stock Exchange of India, press "
+      "release, 5 May 2026", NSE, "CY2025"),
+)

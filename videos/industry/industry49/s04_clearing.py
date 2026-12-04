@@ -40,8 +40,8 @@ class Clearing(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Netting is the first gain. In the Works, {N['trades']} random trades among {N['dealers']} firms add "
              f"up to {N['gross'] / 1000:.1f} billion dollars. <bookmark mark='b'/> Offsetting each pair's trades against each other "
-             f"leaves {N['bilateral'] / 1000:.1f} billion owed. <bookmark mark='c'/> Offsetting each firm's trades against the whole "
-             f"market, through the clearing house, leaves {N['ccp'] / 1000:.1f} billion: about a seventh of the gross.",
+             "leaves about a third of that owed. <bookmark mark='c'/> Offsetting each firm's trades against the whole "
+             "market, through the clearing house, leaves only about a seventh of the gross.",
              base=[rows.axis, hd, tag], steps=list(rows) + [note])
 
     def margin(self):
@@ -53,7 +53,7 @@ class Clearing(VoiceoverScene):
         beat(self,
              "The second gain is margin. Every clearing firm posts collateral, called a performance bond, against its positions. "
              f"<bookmark mark='a'/> At the end of 2025 CME held {C['pb_cash']:.0f} billion dollars of cash <bookmark mark='b'/> and "
-             f"{C['pb_non']:.0f} billion of securities. <bookmark mark='c'/> It sets the margin to cover at least {C['p99']:.0f} per "
+             f"even more in securities. <bookmark mark='c'/> It sets the margin to cover at least {C['p99']:.0f} per "
              "cent of the price moves it expects.",
              base=[src], steps=list(c) + [q])
 
@@ -89,9 +89,9 @@ class Clearing(VoiceoverScene):
         hd = tx("CME's interest on the margin it holds, 2025", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         src = source("CME Group, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> All that cash earns interest: {C['earn']:.2f} billion dollars in 2025. <bookmark mark='b'/> CME "
-             f"paid {C['paid']:.2f} billion of it back out <bookmark mark='c'/> and kept about {(C['earn'] - C['paid']) * 1000:.0f} "
-             "million. Even the collateral pays a toll.",
+             f"<bookmark mark='a'/> All that cash earns interest: more than {C['earn']:.0f} billion dollars in 2025. "
+             "<bookmark mark='b'/> CME paid most of it back to the firms that posted it <bookmark mark='c'/> and kept about "
+             f"{(C['earn'] - C['paid']) * 1000:.0f} million. Even the collateral pays a toll.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def lesson(self):
@@ -102,8 +102,9 @@ class Clearing(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the clearing house is buyer to every seller and seller to every buyer. <bookmark mark='b'/> "
-             "Netting shrinks what is owed to a fraction of the trades. <bookmark mark='c'/> Margin is set to cover almost "
-             "all the price moves it expects. <bookmark mark='d'/> And in a default, the members insure each other. Once a market's positions sit in "
-             "one clearing house, by this series' reading, moving them elsewhere means giving up all that netting.",
+             "Four things to keep from the clearing house. <bookmark mark='a'/> It is buyer to every seller and seller to every "
+             "buyer. <bookmark mark='b'/> Netting shrinks what is owed to a fraction of the trades. <bookmark mark='c'/> Margin is "
+             "set to cover almost all the price moves it expects. <bookmark mark='d'/> And in a default, the members insure each "
+             "other. That is also why it is so hard to leave: a firm that moves some of its positions to another clearing house "
+             "loses the netting against everything it left behind.",
              base=[head("Clearing: the counterparty in the middle"), tag], steps=list(g))

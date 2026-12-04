@@ -46,10 +46,10 @@ class Owners(VoiceoverScene):
              "Not every owner is listed. <bookmark mark='a'/> Blackstone, a private investment firm, managed "
              f"{O['bx']:.0f} billion dollars of real estate at the end of 2025, on behalf of investors that, in its words, "
              "include pension funds, insurance companies and individual investors. <bookmark mark='b'/> That is more than "
-             "three times the assets of Prologis, the largest listed landlord. <bookmark mark='c'/> And all the listed owners in this film "
-             f"together hold about {O['listed']:.1f} trillion dollars of assets, against {O['fsr_cre'] / 1e3:.1f} trillion "
-             "for all American commercial property in the Federal Reserve's count: most buildings are owned outside the "
-             "stock market.",
+             "three times the assets of Prologis, the largest of the listed landlords in this film. <bookmark mark='c'/> And "
+             "all the American listed owners in this film together hold less than a trillion dollars of assets, against "
+             f"about {O['fsr_cre'] / 1e3:.0f} trillion for all American commercial property in the Federal Reserve's count: "
+             "most buildings are owned outside the stock market.",
              base=[sky, src], steps=[c[0][0], c[0][1], c[1]])
 
     def breit(self):
@@ -64,8 +64,8 @@ class Owners(VoiceoverScene):
         beat(self,
              "And unlisted owners face the same arithmetic, more slowly. <bookmark mark='a'/> Blackstone's property fund for "
              "individual investors, BREIT, saw a rush of requests to withdraw money in late 2022, and from November 2022 paid "
-             "out only part of what was asked. <bookmark mark='b'/> In this series' reading, the reason is the formula: listed "
-             "property shares are priced every second, at today's rates; an unlisted fund is valued by appraisers who move "
+             "out only part of what was asked. <bookmark mark='b'/> The reason is chapter two's formula. Listed property "
+             "shares are priced every second, at today's rates; an unlisted fund is valued by appraisers, who move "
              "slowly. When rates jumped, the listed prices fell at once, the appraisals did not, and investors who could leave "
              "at the appraised value tried to.",
              base=[tag], steps=[q, why])
@@ -81,12 +81,12 @@ class Owners(VoiceoverScene):
         hd = tx(f"CBRE, 2025: ${C['rev']:.1f}bn of revenue", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("CBRE Group, Inc., Form 10-K for 2025", size=12)
         beat(self,
-             "Then there are the companies that look after buildings for their owners. The largest, CBRE, took in "
-             f"{C['rev']:.1f} billion dollars in 2025. <bookmark mark='a'/> Half of it, {C['fm']:.0f} per cent, came from "
-             "running other companies' buildings and offices: cleaning, maintenance, security, energy. "
-             f"<bookmark mark='b'/> {C['pm']:.0f} per cent from managing building projects. <bookmark mark='c'/> Leasing, the "
-             f"business of finding tenants, {C['lease']:.0f} per cent, <bookmark mark='d'/> and selling buildings only "
-             f"{C['sales']:.0f}. <bookmark mark='e'/> The largest name in commercial property is mostly a services company.",
+             "Then there are the companies that look after buildings for their owners. The largest, CBRE, took in about "
+             f"{C['rev']:.0f} billion dollars in 2025. <bookmark mark='a'/> Half of it came from running other companies' "
+             "buildings and offices: cleaning, maintenance, security, energy. <bookmark mark='b'/> About a fifth from "
+             "managing building projects. <bookmark mark='c'/> Leasing, the business of finding tenants, about a ninth, "
+             "<bookmark mark='d'/> and selling buildings only about one dollar in twenty. <bookmark mark='e'/> The largest "
+             "name in commercial property is mostly a services company.",
              base=[hd, src], steps=[[bar[i], labs[i]] for i in range(5)])
 
     def services(self):
@@ -101,9 +101,8 @@ class Owners(VoiceoverScene):
         src = source("CBRE, JLL and Cushman & Wakefield, Forms 10-K via SEC company facts; CBRE Form 10-K for 2025", size=12)
         cb = S["CBRE"]
         beat(self,
-             "And they keep little of it. <bookmark mark='a'/> CBRE kept "
-             f"{100 * cb[2025][1]:.1f} cents of each dollar in 2025, JLL {100 * S['JLL'][2025][1]:.1f}, and Cushman & "
-             f"Wakefield under one. <bookmark mark='b'/> {R['owners']['cbre']['passthrough']:.0f} per cent of CBRE's revenue is "
-             "passed straight through, mostly the wages of people working in its clients' buildings. The owners keep the "
-             "rent; the people who look after the buildings keep a fee.",
+             "And they keep little of it. <bookmark mark='a'/> CBRE and JLL each kept about three cents of each dollar in "
+             "2025, and Cushman & Wakefield under one. <bookmark mark='b'/> About two fifths of CBRE's revenue is passed "
+             "straight through, mostly the wages of people working in its clients' buildings. The owners keep the rent; "
+             "the people who look after the buildings keep a fee.",
              base=[ch.frame, zero, src], steps=[[ch.lines[k] for k in S] + [ch.labels[k] for k in S], pt])

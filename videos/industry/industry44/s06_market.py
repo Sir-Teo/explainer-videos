@@ -66,11 +66,11 @@ class Market(VoiceoverScene):
         hd = tx("Goldman Sachs's markets revenue, 2025", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         src = source("The Goldman Sachs Group, Form 10-K for 2025 (intermediation and financing)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> At Goldman last year, trading bonds, currencies and commodities for clients brought in "
-             f"{M['ficc_i']:.1f} billion dollars, <bookmark mark='b'/> and lending to clients against them "
-             f"{M['ficc_f']:.1f}. <bookmark mark='c'/> Trading shares, {M['eq_i']:.1f} billion; <bookmark mark='d'/> lending to "
-             f"funds that buy shares, {M['eq_f']:.1f}. The lending, which bankers call financing, is now "
-             f"{100 * (M['ficc_f'] + M['eq_f']) / (M['ficc_i'] + M['ficc_f'] + M['eq_i'] + M['eq_f']):.0f} per cent of it.",
+             f"<bookmark mark='a'/> At Goldman in 2025, trading bonds, currencies and commodities for clients brought in "
+             f"{M['ficc_i']:.0f} billion dollars, <bookmark mark='b'/> and lending to clients against them about "
+             f"{M['ficc_f']:.0f} more. <bookmark mark='c'/> Trading shares, {M['eq_i']:.0f} billion; <bookmark mark='d'/> lending "
+             f"to funds that buy shares, {M['eq_f']:.0f}. The lending, which bankers call financing, is now more than a third of "
+             "the whole.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def var(self):
@@ -82,10 +82,10 @@ class Market(VoiceoverScene):
         note = tx("value-at-risk: a loss the desk expects to exceed on only one day in twenty", 16, GREY_B).to_edge(DOWN, buff=1.0)
         src = source("The Goldman Sachs Group, Form 10-K for 2025 (95% one-day VaR)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> How much risk does that take? Goldman's own measure says that on an average day of 2025 its "
-             f"trading positions could lose {M['var']:.0f} million dollars on one day in twenty. <bookmark mark='b'/> In fact, no "
+             "<bookmark mark='a'/> How much risk does that take? Goldman's own measure is value-at-risk: a loss its positions "
+             f"should exceed on only one day in twenty. On an average day of 2025 it was {M['var']:.0f} million dollars. <bookmark mark='b'/> In fact, no "
              "day in 2025 lost more than that. <bookmark mark='c'/> Over the year its markets businesses brought in "
-             f"{mk:.0f} billion dollars. In this series' reading, a modern trading floor earns mostly from the flow of clients' "
+             f"{mk:.0f} billion dollars. As we read those figures, a modern trading floor earns mostly from the flow of clients' "
              "trades and loans, not from big bets.",
              base=[src], steps=list(c) + [note])
 
@@ -102,23 +102,23 @@ class Market(VoiceoverScene):
         beat(self,
              "Some of the market-making moved to machines. <bookmark mark='a'/> When the electronic market maker Virtu applied to "
              f"list its shares, it reported that from 2009 to 2013 it had lost money on {M['vt_losing']} trading day out of "
-             f"{M['vt_days']:,}: tiny spreads, on millions of trades, hedged within seconds. <bookmark mark='b'/> Last year it took "
-             f"in {M['vt_rev']:.1f} billion dollars with about {M['vt_staff']:,} employees, about {ph['Virtu']:.1f} million each, "
-             f"against about {ph['Goldman Sachs']:.1f} million at Goldman Sachs and {ph['Morgan Stanley']:.1f} at Morgan Stanley. "
-             "In this series' reading, the machines took the small, fast trades in shares and the simplest bonds; the banks "
-             "keep the large, awkward and bespoke ones.",
+             f"{M['vt_days']:,}: tiny spreads, on millions of trades, hedged within seconds. <bookmark mark='b'/> In 2025 it took "
+             f"in {M['vt_rev']:.1f} billion dollars with about a thousand employees: {ph['Virtu']:.1f} million dollars each, "
+             f"against about {ph['Goldman Sachs']:.1f} million at Goldman Sachs and less than one million at Morgan Stanley. "
+             "As we read it, the machines have taken the small, fast trades in shares and the simplest bonds; the banks keep the "
+             "large, awkward and bespoke ones.",
              base=[src], steps=[top, VGroup(rows.axis, hd2, rows)])
 
     def lesson(self):
         lines = [("a market maker sells immediacy, for the spread", EQ),
                  ("its risk is what it is left holding", FICC),
-                 ("the big banks now earn as much from lending to traders", FIN),
+                 ("lending to traders is over a third of the markets money", FIN),
                  ("machines took the small, fast trades; banks keep the awkward ones", MACHINE)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a market maker sells immediacy, and is paid the spread. <bookmark mark='b'/> Its risk is "
-             "whatever it is left holding. <bookmark mark='c'/> The big banks now earn almost as much from lending to traders as "
-             "from trading with them. <bookmark mark='d'/> And machines took the small, fast trades; the banks keep the large and "
+             "What a market maker does, in four lines. <bookmark mark='a'/> It sells immediacy, and is paid the spread. "
+             "<bookmark mark='b'/> Its risk is whatever it is left holding. <bookmark mark='c'/> At Goldman, lending to traders "
+             "is now more than a third of the markets money. <bookmark mark='d'/> And machines took the small, fast trades; the banks keep the large and "
              "awkward ones.",
              base=[head("Making markets"), tag], steps=list(g))

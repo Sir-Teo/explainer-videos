@@ -38,8 +38,8 @@ class Social(VoiceoverScene):
         src = source("Meta Platforms, Forms 10-K for 2025 and 10-Q for the third quarter of 2026", size=12)
         beat(self,
              f"<bookmark mark='a'/> Meta sold {S['ads'][2023]:.0f} billion dollars of advertising in 2023, <bookmark mark='b'/> "
-             f"{S['ads'][2024]:.0f} billion in 2024 <bookmark mark='c'/> and {S['ads'][2025]:.0f} billion in 2025. "
-             f"<bookmark mark='d'/> In the third quarter of 2026 it was growing {100 * (S['q3'] / S['q3p'] - 1):.0f} per cent a "
+             f"{S['ads'][2024]:.0f} billion the next year <bookmark mark='c'/> and {S['ads'][2025]:.0f} billion in 2025. "
+             f"<bookmark mark='d'/> In the latest quarter it was growing {100 * (S['q3'] / S['q3p'] - 1):.0f} per cent a "
              "year, faster than Google's search.",
              base=[hd, src], steps=[bars[0], bars[1], bars[2], note])
 
@@ -52,9 +52,9 @@ class Social(VoiceoverScene):
         src = source("Meta Platforms, Form 10-K for 2025", size=12)
         beat(self,
              "Meta tells its shareholders how the growth splits. <bookmark mark='a'/> Revenue is the number of ads shown times "
-             f"their average price. <bookmark mark='b'/> In 2025 it showed {S['impr']} per cent more ads, <bookmark mark='c'/> at "
+             f"their average price. <bookmark mark='b'/> Last year it showed {S['impr']} per cent more ads, <bookmark mark='c'/> at "
              f"prices {S['price']} per cent higher, <bookmark mark='d'/> and the two multiply to about "
-             f"{100 * ((1 + S['impr'] / 100) * (1 + S['price'] / 100) - 1):.0f} per cent more revenue. In the third quarter of 2026 "
+             f"{100 * ((1 + S['impr'] / 100) * (1 + S['price'] / 100) - 1):.0f} per cent more revenue. In the latest quarter "
              "the mix shifted toward price: ten per cent more ads at fourteen per cent higher prices.",
              base=[src], steps=[eq, c[0], c[1], c[2]])
 
@@ -67,8 +67,9 @@ class Social(VoiceoverScene):
         src = source("Meta Platforms, Form 10-K for 2025", size=12)
         beat(self,
              f"<bookmark mark='a'/> Meta counts {S['dap']:.2f} billion daily users. "
-             f"<bookmark mark='b'/> Over 2025 it earned {S['arpp']:.2f} dollars for each of them. In this series' reading, the "
-             "average hides a wide range: an advertiser pays far more to reach someone with money to spend.",
+             f"<bookmark mark='b'/> Over the year it earned {S['arpp']:.2f} dollars for each of them. The "
+             "average hides a wide range, because an advertiser pays far more to reach someone with money to spend than someone "
+             "scrolling past with none.",
              base=[src], steps=[crowd, c])
 
     def margins(self):
@@ -79,7 +80,7 @@ class Social(VoiceoverScene):
         hd = tx("Meta's two businesses, 2025", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Meta Platforms, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The apps made {S['foa']:.0f} billion dollars of operating income in 2025, 52 cents of each "
+             f"<bookmark mark='a'/> The apps made {S['foa']:.0f} billion dollars of operating income that year, just over half of each "
              f"dollar of revenue. <bookmark mark='b'/> Reality Labs, the headsets and glasses Meta is betting on next, lost "
              f"{abs(S['rl']):.0f} billion. Advertising pays for the bet.",
              base=[rows.axis, hd, src], steps=list(rows))
@@ -94,7 +95,7 @@ class Social(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> In 2012, the year it listed its shares, Facebook took in {S['meta_hist'][2012]:.0f} billion "
              f"dollars. In 2025, {S['meta_hist'][2025]:.0f} billion. <bookmark mark='b'/> Operating income followed, with a dip in "
-             "2022 that, in this series' reading, came from Apple's privacy change and heavy spending hitting at once.",
+             "2022, the year Apple's privacy change, which chapter seven takes up, landed on top of heavy spending.",
              base=[ch.frame, src], steps=[VGroup(L["revenue"], Lb["revenue"]), VGroup(L["operating income"], Lb["operating income"])])
 
     def youtube(self):
@@ -106,6 +107,6 @@ class Social(VoiceoverScene):
         src = source("Alphabet, Form 10-K for 2025", size=12)
         beat(self,
              "Video works the same way. <bookmark mark='a'/> YouTube's advertising brought in "
-             f"{S['yt'][2023]:.1f} billion dollars in 2023 <bookmark mark='b'/> and {S['yt'][2025]:.1f} billion in 2025. It is the "
+             f"{S['yt'][2023]:.1f} billion dollars in 2023 <bookmark mark='b'/> and {S['yt'][2025]:.1f} billion two years later. It is the "
              "old business of television, selling viewers to advertisers, through a new door.",
              base=[t, src], steps=list(c))

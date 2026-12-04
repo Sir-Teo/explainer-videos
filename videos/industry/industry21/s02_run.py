@@ -39,13 +39,15 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).move_to([1.4, 1.9, 0])
         tag = estimate_tag("the Works: illustrative hospitals and costs, Intuitive's price ranges", size=12)
         beat(self,
-             f"Here is the market. <bookmark mark='a'/> A hundred and one hospitals could use your robot, and they differ "
-             f"in how many robotic operations they would do: from {U['volumes'][0]:.0f} a year to {U['volumes'][-1]:.0f}. "
-             f"<bookmark mark='b'/> In our model each operation is worth {U['value']:,.0f} dollars more to a hospital than "
-             f"the open or keyhole alternative, and uses {U['instrument']:,.0f} dollars of your instruments. "
-             f"<bookmark mark='c'/> You can sell each robot for {U['price'] / 1e6:.0f} million dollars, with a service "
-             f"contract, <bookmark mark='d'/> or place it free, service included, and charge {U['fee']:,.0f} dollars an "
-             "operation on top of the instruments.",
+             "This market lives in the Works, the model companies built in code for these films, where a robot maker can "
+             "try a pricing plan without risking a real one. <bookmark mark='a'/> A hundred and one hospitals could "
+             "use your robot, and they differ in how many robotic operations they would do: the smallest "
+             f"{U['volumes'][0]:.0f} a year, the largest {U['volumes'][-1]:.0f}. <bookmark mark='b'/> Each operation is worth "
+             f"{U['value']:,.0f} dollars more to a hospital than the open or keyhole alternative, and uses "
+             f"{U['instrument']:,.0f} dollars of your instruments. <bookmark mark='c'/> You can sell each robot for "
+             f"{U['price'] / 1e6:.0f} million dollars, with a service contract, <bookmark mark='d'/> or place it free, "
+             f"service included, and charge {U['fee']:,.0f} dollars an operation on top of the instruments. Which "
+             "earns you more, and which reaches more patients? Pause here, and choose.",
              base=[frame, bot, tag], steps=[bars, offer[0], offer[1], offer[2]])
 
     def sell(self):
@@ -64,7 +66,7 @@ class Run(VoiceoverScene):
              f"and the service, which here means doing at least {S['threshold']:.0f} operations a year. <bookmark mark='b'/> "
              f"{S['buyers']} hospitals buy. <bookmark mark='c'/> Counting the price, the service and the instruments, your "
              f"robots are worth about {S['value'] / 1e6:.0f} million dollars to you, <bookmark mark='d'/> and they do "
-             f"{S['ops']:,.0f} operations a year. The small hospitals go without.",
+             "only the big hospitals' operations. The small hospitals go without, and so do their patients.",
              base=[frame, bars, tag], steps=[[thr, tl], [buy.animate.set_fill(DEVICE, 0.95).build(), c[0]], c[1], c[2]])
 
     def place(self):
@@ -81,10 +83,11 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: seven years at 8%", size=12)
         beat(self,
              f"Now place them. <bookmark mark='a'/> With no price to pay, every hospital takes a robot: all {P['takers']}. "
-             f"<bookmark mark='b'/> Together they do {P['ops']:,.0f} operations a year, many more patients. "
-             "<bookmark mark='c'/> But you carry the risk of an idle machine: below about "
-             f"{P['breakeven']:.0f} operations a year a placed robot never earns back its cost, and {P['losers']} hospitals are "
-             f"that small. <bookmark mark='d'/> In all, your robots are worth about {P['value'] / 1e6:.0f} million dollars.",
+             "<bookmark mark='b'/> Together they do about a quarter more operations than the buyers did: many more "
+             "patients. <bookmark mark='c'/> But now you carry the risk of an idle machine: below about "
+             f"{P['breakeven']:.0f} operations a year a placed robot never earns back its cost, and {P['losers']} "
+             "hospitals are that small. <bookmark mark='d'/> In all, your robots are worth about "
+             f"{P['value'] / 1e6:.0f} million dollars.",
              base=[frame, bars, tag], steps=[[win.animate.set_fill(PRICE, 0.95).build(), lose.animate.set_fill(PRICE, 0.95).build(), c[0]],
                                              c[2], [lose.animate.set_fill(BAD, 0.95).build(), be, bl], c[1]])
 
@@ -97,12 +100,14 @@ class Run(VoiceoverScene):
         note = tx("A fee per operation charges each hospital by how much it uses the machine.", 19, WHITE, bold=True).move_to([0, -1.4, 0])
         tag = estimate_tag("the Works' robot market", size=12)
         beat(self,
-             f"So which? <bookmark mark='a'/> Selling earns you more here: {S['value'] / 1e6:.0f} million against "
-             f"{P['value'] / 1e6:.0f}. <bookmark mark='b'/> Placing reaches {P['takers'] - S['buyers']} more hospitals and "
-             f"{P['ops'] - S['ops']:,.0f} more operations a year. <bookmark mark='c'/> And at a fee of about "
-             f"{U['match']:,.0f} dollars an operation, placing would pay you as well as selling. <bookmark mark='d'/> A fee "
-             "per use is a price that grows with use: the hospitals that operate most pay most, and the small ones can "
-             "start without the capital. The maker, in return, carries the risk that its machine sits idle.",
+             "So which did you choose? <bookmark mark='a'/> If you sold, you earned more here: "
+             f"{S['value'] / 1e6:.0f} million against {P['value'] / 1e6:.0f}. <bookmark mark='b'/> If you placed, "
+             f"you reached {P['takers'] - S['buyers']} more hospitals and their patients. <bookmark mark='c'/> And the "
+             "two are closer than they look: at a fee of about "
+             f"{U['match']:,.0f} dollars an operation, placing would pay you as well as selling. <bookmark mark='d'/> "
+             "A fee per use is a price that grows with use: the hospitals that operate most pay most, and the small "
+             "ones can start without finding millions up front. The maker, in return, carries the risk that its "
+             "machine sits idle.",
              base=[tag], steps=[c[0], c[1], c[2], note])
 
     def real(self):
@@ -118,8 +123,8 @@ class Run(VoiceoverScene):
                      size=12)
         beat(self,
              f"Intuitive does both. <bookmark mark='a'/> At the end of 2025, {U['leased']:,} of its "
-             f"{R['hook']['base']:,} robots were leased rather than sold, <bookmark mark='b'/> and {U['usage']:,} of those "
-             f"were paid for by use, up from {U['usage23']:,} two years before. <bookmark mark='c'/> Its lease revenue rose "
-             f"from {lr[2023]:,.0f} million dollars in 2023 to {lr[2025]:,.0f} million in 2025. The machine is increasingly "
-             "priced like the operations it does.",
+             f"{R['hook']['base']:,} robots were leased rather than sold, <bookmark mark='b'/> and {U['usage']:,} "
+             "of those were paid for by use, three quarters more than two years before. <bookmark mark='c'/> Its "
+             "lease revenue grew by about three quarters too. The machine "
+             "is increasingly priced like the operations it does.",
              base=[src, lab], steps=[c[0], c[1], bars_])

@@ -54,22 +54,40 @@ class Landscape(VoiceoverScene):
         beat(self,
              "Between the customer and the insurer stand the brokers, who place large companies' risks with insurers and are paid "
              f"commissions and fees, with no claims to pay. <bookmark mark='a'/> The largest, Marsh McLennan, took in "
-             f"{Lm['rev']:.0f} billion dollars last year and kept {100 * Lm['op'] / Lm['rev']:.0f} per cent as operating "
-             "income. <bookmark mark='b'/> Aon, Gallagher and WTW follow. In this series' reading, the brokers are the toll "
-             "collectors of insurance, the subject of Part 49.",
+             f"{Lm['rev']:.0f} billion dollars in 2025 and kept {100 * Lm['op'] / Lm['rev']:.0f} per cent as operating "
+             "income. <bookmark mark='b'/> Aon, Gallagher and WTW follow. A broker takes a toll on every policy it places and "
+             "carries none of the risk: the kind of business Part 49 finds again in exchanges, raters and data.",
              base=[rows.axis, hd, src, note], steps=[rows[:1], rows[1:]])
 
     def world(self):
-        names = [("Lloyd's", "a market of syndicates in London", CAT), ("Munich Re, Swiss Re", "the largest reinsurers", RE),
-                 ("Allianz, AXA, Zurich", "Europe's composite insurers", PREM), ("Ping An, China Life", "China's giants", LIFE),
-                 ("LIC of India, Japan Post Insurance", "state-owned life insurers", STOCK)]
-        g = VGroup(*[VGroup(tx(n, 18, c, bold=True), tx(d, 15, GREY_A)).arrange(RIGHT, buff=0.35) for n, d, c in names]
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.0, 0])
-        tag = estimate_tag("this series' map; these firms do not file with the SEC, so their figures are not shown", size=12)
+        L = R["landscape"]
+        W = sorted(L["world"], key=lambda w: -w["usd"])
+        col = {"China": LIFE, "Germany": RE, "India": STOCK, "Japan": PREM}
+        items = [(w["name"], w["usd"], col[w["country"]], bn(w["usd"], 0)) for w in W]
+        rows = hbars(items, max_value=90, x0=-0.9, top=1.35, row=0.92, length=6.0, size=18, bar_h=0.36)
+        whats = [tx(f"{w['country']}: {w['what']}, {w['year']}", 12, GREY_B).next_to(r[0], DOWN, buff=0.07).align_to(r[0], RIGHT)
+                 for w, r in zip(W, rows)]
+        notes = [tx(w["note"], 13, GREY_A).next_to(r[1], DOWN, buff=0.08).align_to(r[1], LEFT) for w, r in zip(W, rows)]
+        lloyd = VGroup(tx("Lloyd's of London", 19, CAT, bold=True),
+                       tx("a market of syndicates, backed by capital from around the world", 15, GREY_A)).arrange(RIGHT, buff=0.3)
+        lloyd.move_to([0, 2.45, 0])
+        hd = tx("Outside America, in dollars", 22, WHITE, bold=True).to_edge(UP, buff=0.45)
+        caveat = tx("Insurance revenue is close to premiums earned; ordinary income adds investment income", 13, GREY_B).move_to([0, -2.45, 0])
+        tag = estimate_tag("at the Fed's average exchange rate over each year", size=12)
+        src = source("Munich Re and Japan Post annual reports; Ping An's results (HKEX); IRDAI Annual Report 2024-25; FRED", size=12)
+        g = {w["name"]: w for w in W}
+        pa, mr = g["Ping An"], g["Munich Re"]
+        prog = max(c["premiums"] or 0 for c in L["companies"])
+        assert [w["name"] for w in W] == ["Ping An", "Munich Re", "LIC", "Japan Post Insurance"]
+        assert abs(pa["usd"] / prog - 1) < 0.1 and 0.6 < L["lic_policies"] / 100 < 0.7 and 0.35 < L["jp_gov"] / 100 < 0.4
         beat(self,
-             "<bookmark mark='a'/> Outside America, the map changes. Lloyd's of London, the old coffee-shop market, is now a "
-             "market of syndicates backed by capital from around the world. <bookmark mark='b'/> The largest reinsurers are "
-             "German and Swiss. <bookmark mark='c'/> Europe's composites sell every kind of insurance. <bookmark mark='d'/> "
-             "China's are among the largest life insurers anywhere, <bookmark mark='e'/> and in India and Japan the state still "
-             "owns giants. None of them files accounts with the SEC, so this film shows their names but not their numbers.",
-             base=[tag], steps=list(g))
+             "<bookmark mark='a'/> Outside America, the map changes. Lloyd's of London, which began in a coffee house, is now a "
+             "market of syndicates backed by capital from around the world. <bookmark mark='b'/> China's Ping An took in about "
+             f"{pa['usd']:.0f} billion dollars of insurance revenue in 2025, close to Progressive's premiums, and its property and "
+             f"casualty arm ran at a combined ratio of {L['pa_pc_cr']:.0f}. <bookmark mark='c'/> Munich Re, the German reinsurer, took in "
+             f"about {mr['usd']:.0f} billion; on the property and casualty risks it reinsures, its combined ratio was "
+             f"{L['mr_cr']:.0f}. <bookmark mark='d'/> In India the state still writes most life insurance: LIC, the public "
+             f"insurer, took {100 * L['lic_share']:.0f} per cent of the country's life premiums in the year to March 2025, and "
+             "sold about two of every three new policies. <bookmark mark='e'/> And Japan Post Insurance, the post office's life "
+             f"insurer, is half owned by Japan Post Holdings, in which the government holds about {L['jp_gov']:.0f} per cent.",
+             base=[hd, rows.axis, caveat, tag, src], steps=[lloyd] + [[r, w_, n] for r, w_, n in zip(rows, whats, notes)])

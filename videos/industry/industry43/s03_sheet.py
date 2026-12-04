@@ -44,8 +44,8 @@ class Sheet(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> So for every dollar of their own, banks hold about {lev:.0f} dollars of assets. "
              f"<bookmark mark='b'/> That is the whole trade. It multiplies the owners' returns, and it means that losing one dollar "
-             f"in {lev:.0f} of what the bank owns loses everything the owners put in. No other industry in this series runs on "
-             "so thin a slice of its own money.",
+             f"in {lev:.0f} of what the bank owns loses everything the owners put in. A family that buys a house with a tenth "
+             "down is in the same position: if the price falls by a tenth, its whole stake is gone.",
              base=[src], steps=[bars, note])
 
     def deposits(self):
@@ -58,8 +58,9 @@ class Sheet(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         beat(self,
              f"<bookmark mark='a'/> And they are fewer every year: {S['inst0']:,.0f} insured institutions in 1984, "
-             f"{S['inst_last']:,.0f} today. Some failed; far more were bought. Running a bank has costs that do not grow with its "
-             "size, systems, compliance and brands, so the bigger ones have kept buying the smaller.",
+             f"{S['inst_last']:,.0f} today. Some failed; far more were bought. Much of what it costs to run a bank, its systems, "
+             "its compliance with the rules and its brand, does not grow with its size, which is one reason the bigger ones "
+             "have kept buying the smaller.",
              base=[ch.frame, src], steps=[VGroup(L["insured banks and savings institutions"], Lb["insured banks and savings institutions"])])
 
     def jpm(self):
@@ -80,11 +81,12 @@ class Sheet(VoiceoverScene):
         lines = [("a bank owns loans and bonds, paid for mostly with deposits", DEP),
                  ("its owners' equity is about a tenth of what it owns", EQUITY),
                  ("so a small loss on the assets is a large loss to the owners", LOSS),
-                 ("and the industry keeps consolidating", STOCK)]
+                 ("and there are fewer banks every year", STOCK)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a bank owns loans and bonds, paid for mostly with deposits. <bookmark mark='b'/> Its owners' "
-             "money is about a tenth of what it owns. <bookmark mark='c'/> A small loss on the assets is a large loss to the "
-             "owners. <bookmark mark='d'/> And the industry keeps consolidating.",
+             "Four things to keep from this balance sheet. <bookmark mark='a'/> A bank owns loans and bonds, paid for mostly "
+             "with deposits. <bookmark mark='b'/> Its owners' money is about a tenth of what it owns, <bookmark mark='c'/> so a "
+             "small loss on the assets is a large loss to the owners. <bookmark mark='d'/> And there are fewer banks every "
+             "year.",
              base=[head("The balance sheet"), tag], steps=list(g))

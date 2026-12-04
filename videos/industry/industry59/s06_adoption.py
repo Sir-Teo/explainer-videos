@@ -61,8 +61,9 @@ class Adoption(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> And the market followed the cost. For twenty years the world put a few hundred to a "
              f"thousand tonnes a year into orbit. In 2025, about {P[2025]:,.0f} tonnes, <bookmark mark='b'/> "
-             f"{S['spx_pay'][2025]:,.0f} of them by SpaceX, and {100 * S['starlink_pay'][2025] / S['spx_pay'][2025]:.0f} per cent of "
-             "those on flights carrying its own Starlink satellites. Cheaper launch made new customers, and the largest new "
+             + ("most" if S['spx_pay'][2025] > P[2025] / 2 else "many") + " of them by SpaceX, and "
+             + ("most" if S['starlink_pay'][2025] > S['spx_pay'][2025] / 2 else "many") + " of those on flights carrying its "
+             "own Starlink satellites. Cheaper launch made new customers, and the largest new "
              "customer was the launcher itself.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["payload put into orbit"], ch.labels["payload put into orbit"]),
                                           VGroup(ch.lines["of which by SpaceX"], ch.labels["of which by SpaceX"])])

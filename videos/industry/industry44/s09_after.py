@@ -27,8 +27,8 @@ class After(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> As a partnership in 1998, Goldman held about {A['lev'][1998]:.0f} dollars of assets for each "
              f"dollar of its partners' capital. <bookmark mark='b'/> At the end of 2007, as a listed company, "
-             f"{A['lev'][2007]:.0f}. On 21 September 2008, in the crisis, it became a bank holding company, regulated by the "
-             f"Federal Reserve with the capital rules of Part 43. <bookmark mark='c'/> Goldman now holds {A['lev'][2025]:.1f} dollars of "
+             f"{A['lev'][2007]:.0f}. In September 2008, in the crisis, it became a bank holding company, regulated by the "
+             f"Federal Reserve under the capital rules of Part 43. <bookmark mark='c'/> At the end of 2025 it held {A['lev'][2025]:.1f} dollars of "
              "assets for each dollar of equity.",
              base=[hd, src], steps=list(bars))
 
@@ -41,10 +41,10 @@ class After(VoiceoverScene):
         hd = tx("Goldman Sachs: return on common equity", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("The Goldman Sachs Group, Forms 10-K for 2007 and 2025 and 10-Q to September 2026", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Less leverage means lower returns on the same business. In 2007 Goldman earned "
-             f"{A['roe'][2007]:.1f} per cent on its shareholders' money. <bookmark mark='b'/> Last year, {A['roe'][2025]:.0f}. "
-             f"<bookmark mark='c'/> This year so far, in a boom for trading and deals, {A['roe9m26']:.1f}. In this series' "
-             "reading, safer and less spectacular, which is what the rules intended.",
+             "<bookmark mark='a'/> Less leverage means lower returns on the same business. The return on equity is the year's "
+             f"profit per dollar of the shareholders' money: in 2007 Goldman's was about {A['roe'][2007]:.0f} per cent. "
+             f"<bookmark mark='b'/> In 2025, {A['roe'][2025]:.0f}. <bookmark mark='c'/> In the first nine months of 2026, in a boom for trading "
+             f"and deals, {A['roe9m26']:.0f}. Safer and less spectacular: that is what the new rules were for.",
              base=[hd, src], steps=list(bars))
 
     def revenue(self):
@@ -75,8 +75,8 @@ class After(VoiceoverScene):
                      "for 2025", size=12)
         beat(self,
              "Then the bonus pool. <bookmark mark='a'/> Had the partners of 1998 been paid as employees, pay would have taken "
-             f"about {A['comp'][1998]:.0f} per cent of Goldman's revenue: close to half. "
-             f"<bookmark mark='b'/> In 2007, {A['comp'][2007]:.0f} per cent. <bookmark mark='c'/> Last year, "
+             "close to half of Goldman's revenue. "
+             f"<bookmark mark='b'/> In 2007, {A['comp'][2007]:.0f} per cent. <bookmark mark='c'/> In 2025, "
              f"{A['comp'][2025]:.0f}. <bookmark mark='d'/> Morgan Stanley, with its army of financial advisers, pays "
              f"{A['ms_comp']:.0f}.",
              base=[rows.axis, hd, src], steps=list(rows))
@@ -89,10 +89,10 @@ class After(VoiceoverScene):
         src = source("The Goldman Sachs Group, Forms 10-K for 2007 and 2025; this series' division", size=12)
         beat(self,
              f"<bookmark mark='a'/> Per person, Goldman spent about {A['per_head'][2007]:,.0f} thousand dollars on pay and "
-             f"benefits in 2007. <bookmark mark='b'/> Last year, about {A['per_head'][2025]:,.0f} thousand, before any "
-             f"allowance for eighteen years of inflation. <bookmark mark='c'/> It has many more people, {A['staff'][2025]:,}. "
-             "In this series' reading, the shareholders and the regulators "
-             "have taken back much of what the partnership's ghost used to pay itself.",
+             f"benefits in 2007. <bookmark mark='b'/> In 2025, about {A['per_head'][2025]:,.0f} thousand, before any "
+             "allowance for eighteen years of inflation. <bookmark mark='c'/> It has many more people: about forty-seven thousand, "
+             "against about thirty thousand in 2007. As we read these numbers, the shareholders and the regulators have taken "
+             "back much of what the old partnership used to pay itself.",
              base=[src], steps=list(c))
 
     def lesson(self):
@@ -103,7 +103,7 @@ class After(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> leverage fell from over twenty-five to about fifteen to one. <bookmark mark='b'/> Returns "
+             "After 2008, in four lines. <bookmark mark='a'/> Leverage fell from over twenty-five to about fifteen to one. <bookmark mark='b'/> Returns "
              "fell from over thirty per cent to about fifteen, rising again in good years. <bookmark mark='c'/> Pay fell from "
              "about half of revenue to a third. <bookmark mark='d'/> The firms became banks: safer, steadier and less spectacular.",
              base=[head("After 2008"), tag], steps=list(g))

@@ -5,8 +5,9 @@ Part 48 of a sixty-four-part series on how each industry works (see [the series 
 hard to compete with them? It answers with Visa's Form 10-K for fiscal 2026 and its own history page; the 2025 Forms 10-K of
 Mastercard, American Express, PayPal, Block, Fiserv and Western Union and Affirm's for the year to June 2026; the Federal
 Reserve's debit card interchange statistics for 2024 and its consumer credit and currency series; the Banco Central do
-Brasil's annual report on Pix; press reports of NPCI's UPI statistics and of the Reserve Bank of India's Payments Vision
-2025; the SEC company facts of eleven listed firms; and the Works' card network. The answer: your own bank takes most of the
+Brasil's annual report on Pix; the Reserve Bank of India's Payments Vision 2025, Payment System Report and monthly payment
+system indicators; the People's Bank of China's payment system report for 2025; the reports of Adyen, PayPay and Paytm;
+the SEC company facts of eleven listed firms; and the Works' card network. The answer: your own bank takes most of the
 shop's fee, the interchange, and pays your rewards out of it; the shop's bank and its processor take a cut; the network
 takes a thin slice of trillions of dollars and keeps most of it as profit; a rival needs shops and cardholders at once, and
 has neither; and the rivals that have won at scale, India's UPI and Brazil's Pix, were built by the state and kept cheap for
@@ -35,14 +36,18 @@ operating income from $45.9bn of net revenue, 61%. From there it covers:
   in 2021, and $2.49 trillion of currency, 4.4% of GDP in 1980 and 9.2% in 2021;
 - acquirers, processors and wallets: the chain from terminal to network; revenues from PayPal's $33.2bn to Shift4's $4.2bn;
   Square's $250bn in 5.9 billion sales; Block's $8.5bn of bitcoin revenue; tokens; Visa's margin against PayPal's;
-- account to account: UPI's 25.47 billion payments in October 2026 against Visa's 28 billion a month worldwide; 84 billion
-  to 242 billion a year in three years; Pix's 1.22 to 7.10 billion a month between banks; the deferred UPI fee;
+- account to account: UPI's 24.07 billion payments in September 2026 (the Reserve Bank's count) against Visa's 28 billion
+  a month worldwide; 39 billion to 228 billion a year from 2021 to 2025; Pix's 1.22 to 7.10 billion a month between banks; the deferred UPI fee;
 - across borders, and buy now, pay later: Western Union's 3.3% of $107bn sent abroad; Affirm's volume from $26.6bn to
   $50.2bn, its revenue 8.5% of volume, its credit losses and funding costs;
-- the landscape, November 2026: revenue and five-year median operating margins of eleven listed firms; the private firms
-  and the world;
-- *Called it?*: the RBI's expectation of 50% a year for UPI against 56%, 42% and 30%: almost exactly right for two years,
-  then slower; and this series' call of 60% that UPI processes 30 billion payments in a month of 2027;
+- the landscape, November 2026: revenue and five-year median operating margins of eleven listed American firms; leaders
+  abroad in dollars, Adyen ($2.67bn of net revenue in 2025, 53% EBITDA margin), PayPay ($2.55bn in the year to March 2026,
+  21% operating margin) and Paytm ($0.97bn, 6% EBITDA margin, its first full year of profit); China's 1,325 billion online
+  payments through non-bank firms and UnionPay's 380 billion interbank transactions against Visa's 336 billion; the names
+  the charts leave out;
+- *Called it?*: the RBI's expectation of 50% a year for UPI to December 2025 against its own count, 55.8% a year from 2021
+  to 2025: beaten, though yearly growth fell from 91% in 2022 to 33% in 2025; and our call of 60% that UPI processes 30
+  billion payments in a month of 2027;
 - a slice of every purchase: the answer, and Part 49, the toll collectors.
 
 ## Build it
@@ -73,8 +78,8 @@ accounts (`sec_cards.csv`) and the credit and currency series (`fred_cards.csv`)
 | 6 | Acquirers, processors and wallets | The chain; revenues; Square; Block; wallets; margins; the lesson |
 | 7 | Account to account: UPI and Pix | How it works; a month; years; Pix; the fee; against cards; the lesson |
 | 8 | Across borders, and buy now, pay later | Crossing a border; Western Union; take rates; pay in four; Affirm's growth; its money; the lesson |
-| 9 | The landscape, November 2026 | Revenue; margins; the private firms; the world |
-| 10 | Called it? | The RBI's forecast; the score; the verdict; this series' call; the path; what to watch |
+| 9 | The landscape, November 2026 | Revenue; margins; leaders abroad; China; names the charts leave out |
+| 10 | Called it? | The RBI's forecast; the score by calendar year; the verdict; our call; the path; what to watch |
 | — | A slice of every purchase | The answer; Part 49, the toll collectors |
 
 ## What is computed, and from what
@@ -88,7 +93,11 @@ acceptance times usage, and the best interchange maximizes it. Who pays: shops r
 of their sales, for everyone; a card user gets rewards back. Visa's take is its fiscal 2026 revenue (before and after client
 incentives) over its calendar 2025 payments volume, a rough ratio. UPI's monthly comparison divides Visa's and Mastercard's
 yearly transactions by twelve. The landscape's margins are medians of operating income over revenue for the last five fiscal
-years; American Express reports no operating income and is left out of them.
+years; American Express reports no operating income and is left out of them. Adyen's, PayPay's and Paytm's figures are
+converted at the Federal Reserve's 2025 average rates (US$1.1306 a euro, ¥149.57 and ₹87.15 a dollar), so PayPay's and
+Paytm's years to March 2026 use a calendar-year rate; their margins use the measure each reports (EBITDA for Adyen and
+Paytm, operating profit for PayPay). UPI's yearly counts sum the RBI's half-yearly figures, and its growth in *Called it?*
+compares calendar years.
 
 ## Problems and solutions
 
@@ -167,5 +176,10 @@ Every figure is in the Register (`explainer/industry/data/rows_p48.py`), the tab
   consumer credit, credit card interest and delinquency rates, currency in circulation and GDP.
 - Banco Central do Brasil, *Relatório Anual do SPI 2025* (Pix).
 - Visa, *Our history* (the company's own account of BankAmericard).
-- NPCI's UPI statistics, the RBI's Payments Vision 2025 and the Ministry of Finance's annual count, as reported by Inc42,
-  Business Standard, The Free Press Journal and Outlook Business.
+- Reserve Bank of India: *Payments Vision 2025* (June 2022, section 3.6); *Payment System Report, December 2025* (UPI by
+  half-year, 2021 to 2025, and the 55.8% growth rate); *Payment System Indicators, September 2026*.
+- People's Bank of China, *Payment System Report (2025)* (non-bank online payments, UnionPay, bank cards).
+- Adyen, H2 2025 financial results; PayPay Corporation, Form 20-F for the year to 31 March 2026; One 97 Communications
+  (Paytm), Q4 FY2026 earnings release; converted at the Federal Reserve's 2025 average exchange rates (H.10).
+- NPCI's UPI count for October 2026, the fiscal-year counts the lab prints, and the deferral of the UPI merchant fee, as
+  reported by Inc42, Business Standard, The Free Press Journal and Outlook Business (NPCI's own site could not be read).

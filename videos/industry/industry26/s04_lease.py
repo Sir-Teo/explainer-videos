@@ -27,11 +27,12 @@ class Lease(VoiceoverScene):
         c.shift(RIGHT * 1.6)
         src = source("Realty Income Corporation, Form 10-K for 2025", size=12)
         beat(self,
-             "Start with the simplest landlord. <bookmark mark='a'/> Realty Income owns pharmacies, grocery stores, gyms, "
+             "Begin with the simplest landlord. <bookmark mark='a'/> Realty Income owns pharmacies, grocery stores, gyms, "
              "warehouses and the like, each let to one tenant on a net lease: the tenant pays the rent and also the property "
-             f"taxes, the insurance and the repairs. <bookmark mark='b'/> At the end of 2025 it owned {L['props']:,.0f} "
-             f"properties, <bookmark mark='c'/> {L['occ']:.1f} per cent of them let, <bookmark mark='d'/> and the buildings "
-             f"it bought in 2025 came with leases averaging {L['term']:.1f} years. Its income is close to a bond's coupon, "
+             f"taxes, the insurance and the repairs. <bookmark mark='b'/> At the end of 2025 it owned more than "
+             f"{L['props'] // 1000:.0f} thousand properties, <bookmark mark='c'/> all but about one in a hundred of them let, "
+             f"<bookmark mark='d'/> and the buildings it bought in 2025 came with leases averaging about {L['term']:.0f} "
+             "years. Its income is close to a bond's coupon, "
              "with the tenant's business standing behind it, which is why it is priced like one.",
              base=[doc, shop, src], steps=[q, c[0], c[1], c[2]])
 
@@ -50,7 +51,7 @@ class Lease(VoiceoverScene):
              f"{L['sites']:,.0f} communications sites at the end of 2025, renting space on each to the mobile networks. "
              "<bookmark mark='b'/> Its leases run five to ten years and cannot be cancelled, with rent that rises, usually "
              "every year. Each extra network that hangs its antennas on a mast pays rent for space the owner has already "
-             "built, which is the reason, in this series' reading, that towers keep a large share of each dollar.",
+             "built, so most of that extra rent is kept: that is how towers keep a large share of each dollar.",
              base=[t, src, tag], steps=[c[0], [c[1]]])
 
     def mismatch(self):
@@ -87,9 +88,8 @@ class Lease(VoiceoverScene):
                      tx("bankruptcy protection", 18, WHITE)).arrange(DOWN, buff=0.12).move_to([4.4, 0.6, 0])
         src = source("WeWork Inc., Forms 10-K via SEC company facts; Form 8-K of 7 November 2023", size=12)
         beat(self,
-             f"<bookmark mark='a'/> It lost {abs(W[2019][1]):.1f} billion dollars in 2019, {abs(W[2020][1]):.1f} billion in "
-             f"2020, {abs(W[2021][1]):.1f} billion in 2021 and {abs(W[2022][1]):.1f} billion in 2022, on revenue of about "
-             "three billion a year. When members left in the pandemic, the rent to the landlords did not stop. "
+             "<bookmark mark='a'/> It lost between two and four and a half billion dollars in every year from 2019 to "
+             "2022, on revenue of about three billion a year. When members left in the pandemic, the rent to the landlords did not stop. "
              "<bookmark mark='b'/> On 6 November 2023 WeWork filed for bankruptcy protection. The leases were long; the "
              "promises from its members were short; the gap was its losses.",
              base=[lab, rev, src], steps=[cols, end])

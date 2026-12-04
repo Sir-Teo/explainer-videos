@@ -44,12 +44,18 @@ class Outro(VoiceoverScene):
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
-        a = draw.rocket(1.8).move_to([-4.2, 0.2, 0])
-        b = draw.car(1.8).move_to([0, -0.1, 0])
-        c = draw.factory(1.8).move_to([4.2, 0.2, 0])
-        nxt = tx("Next: Part 60, Decline", 26, NEW, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A rocket, a driverless car and a factory: two industries being born, and one that was born "
-                            "long ago. Next time, the other end of the life cycle: decline."):
-            self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
+        r = get("mo60.ship25") / get("mo60.ship15")
+        part = "half as many" if 0.45 <= r <= 0.55 else f"{100 * (1 - r):.0f} per cent fewer"
+        a = draw.rocket(1.8).move_to([-3.6, 0.3, 0])
+        arr = Arrow([-2.2, 0.3, 0], [1.6, 0.3, 0], buff=0.1, stroke_width=4, color=GREY_B)
+        b = draw.cigarette_pack(1.2).move_to([3.4, 0.3, 0])
+        src = source("Altria, Forms 10-K for 2015 and 2025: cigarette shipments in the United States (Part 60)", size=12)
+        nxt = tx("Next: Part 60, Decline", 26, NEW, bold=True).move_to([0, -2.5, 0])
+        with self.voiceover("Industries are born, and in time they grow old. In 2025 Altria, which sells Marlboro in "
+                            f"America, shipped {part} cigarettes as ten years before, and its operating profit was higher "
+                            "than it had been then. How can an industry be dying and a fortune at the same time? Next time: "
+                            "decline."):
+            self.play(FadeIn(a), run_time=1.0)
+            self.play(GrowArrow(arr), FadeIn(b), FadeIn(src), run_time=1.6)
             self.play(FadeIn(nxt))
         self.clear_scene()

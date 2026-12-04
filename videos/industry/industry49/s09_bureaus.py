@@ -56,11 +56,11 @@ class Bureaus(VoiceoverScene):
         q = tx("up on 'both a higher unit price and an increase in volume of mortgage origination scores'", 16, GREY_A).to_edge(DOWN, buff=0.6)
         src = source("FICO, Form 10-K for fiscal 2026", size=12)
         beat(self,
-             f"<bookmark mark='a'/> FICO's revenue from scores sold to lenders was {b2b[2024] * 1000:.0f} million dollars in fiscal "
-             f"2024, <bookmark mark='b'/> {b2b[2025] * 1000:.0f} million in 2025 <bookmark mark='c'/> and {b2b[2026]:.2f} billion in "
-             "2026: double in two years. FICO's own explanation is a higher price per score, and more mortgage scores. The Run it "
-             "feed again: by this series' reading, a score that lenders, rules and mortgage buyers all name is very hard to switch "
-             "away from.",
+             f"<bookmark mark='a'/> In fiscal 2024 FICO earned about {b2b[2024]:.1f} billion dollars from scores sold to lenders. "
+             f"<bookmark mark='b'/> The next year, more. <bookmark mark='c'/> And in 2026, {b2b[2026]:.1f} billion: double in two "
+             "years. FICO's own explanation is a higher price per score, and more mortgage scores. It is the Run it feed again: a "
+             "score that lenders, rules and mortgage buyers all name is very hard to switch away from, so its owner can keep "
+             "raising the price.",
              base=[hd, src], steps=list(bars[:2]) + [VGroup(bars[2], q)])
 
     def consumers(self):
@@ -72,9 +72,8 @@ class Bureaus(VoiceoverScene):
         src = source("FICO, Form 10-K for fiscal 2026", size=12)
         beat(self,
              "<bookmark mark='a'/> And the borrowers pay too. People who buy their own score, usually through a bureau's website, "
-             f"earned FICO about {b2c[2024] * 1000:.0f} million dollars in fiscal 2024, <bookmark mark='b'/> {b2c[2025] * 1000:.0f} "
-             f"million in 2025 <bookmark mark='c'/> and {b2c[2026] * 1000:.0f} million in 2026. The score is sold to both sides of "
-             "every loan.",
+             f"earned FICO about {b2c[2024] * 1000:.0f} million dollars in fiscal 2024, <bookmark mark='b'/> a little more the next "
+             f"year <bookmark mark='c'/> and {b2c[2026] * 1000:.0f} million in 2026. The score is sold to both sides of every loan.",
              base=[rows.axis, hd, src], steps=list(rows[:2]) + [VGroup(rows[2], note)])
 
     def margins(self):
@@ -103,7 +102,8 @@ class Bureaus(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> lenders hand over their data, then pay to read it back. <bookmark mark='b'/> Three bureaus "
-             "hold the files, and one formula sets the score. <bookmark mark='c'/> FICO's revenue from lenders doubled in two years. "
-             "<bookmark mark='d'/> And by this series' reading, the formula written into the rules earns the most of all.",
+             "Who wins in credit scoring, then? <bookmark mark='a'/> Not the lenders, who hand over their data and then pay to read "
+             "it back. <bookmark mark='b'/> Three bureaus hold the files, but one formula sets the score, <bookmark mark='c'/> and "
+             "its owner doubled its revenue from lenders in two years. <bookmark mark='d'/> The formula written into the rules "
+             "earns the most of all.",
              base=[head("Credit bureaus and scores"), tag], steps=list(g))

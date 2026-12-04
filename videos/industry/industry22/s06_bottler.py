@@ -52,8 +52,8 @@ class Bottler(VoiceoverScene):
         src = source("The Coca-Cola Company, Form 10-K 2025: concentrate and finished product operations", size=12)
         beat(self,
              "Coca-Cola does run some bottlers itself. <bookmark mark='a'/> Of the cases sold in 2025, "
-             f"{B['conc_vol']} per cent came from concentrate it sold to bottlers, and {100 - B['conc_vol']} per cent from "
-             f"finished drinks it made and sold itself. <bookmark mark='b'/> But the finished drinks brought it "
+             f"{B['conc_vol']} per cent came from concentrate it sold to bottlers, and the rest from finished drinks it made "
+             "and sold itself. <bookmark mark='b'/> But the finished drinks brought it "
              f"{100 - B['conc_rev']} per cent of its revenue: a case it bottles brings in far more money than a case of concentrate. Its own report "
              "says finished drinks bring more revenue but lower gross margins than concentrate. So where it can, Coca-Cola "
              "sells the syrup and lets others fill the bottles.",
@@ -67,8 +67,8 @@ class Bottler(VoiceoverScene):
         how = tx(f"{B['cases']:.1f} billion unit cases a year x 24 servings / 365 days", 16, GREY_A).move_to([0, -1.8, 0])
         tag = estimate_tag("this series' arithmetic from the Coca-Cola Company's Form 10-K 2025", size=12)
         beat(self,
-             "Scale makes the arrangement work. <bookmark mark='a'/> Thirty-three point eight billion unit cases, each "
-             "twenty-four servings, spread over a year, <bookmark mark='b'/> is about "
+             "Scale makes the arrangement work. <bookmark mark='a'/> All those cases, each of twenty-four servings, spread "
+             "over a year, <bookmark mark='b'/> come to about "
              f"{E['servings_day'] / 1e9:.1f} billion servings of the system's drinks every day. <bookmark mark='c'/> Coca-Cola's "
              f"net profit works out at about {E['profit_serving']:.1f} cents a serving. Small on each one; multiplied by "
              "billions a day, it pays for the advertising that keeps the name in every one of those countries, and leaves "

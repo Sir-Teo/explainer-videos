@@ -91,7 +91,8 @@ add(
     r("kr31.ocado2020", 1, "flag", "'The future success of the digital business will also depend on the efficiency and cost "
       "effectiveness of fulfilling orders across our modalities, whether in store, in pickup-only locations, and through customer "
       "fulfillment centers powered by Ocado'", "Kroger, Form 10-K for fiscal 2020", KR20, "2021-03"),
-    r("aci31.stores", 2244, "stores", "stores operated at 28 February 2026 in 35 states and D.C., under 22 banners",
+    r("aci31.stores", 2244, "stores", "stores operated at 28 February 2026 in 35 states and D.C., under '22 well known banners "
+      "including Albertsons, Safeway, Vons, Pavilions, Randalls, Tom Thumb, Carrs, Jewel-Osco, ACME, Shaw's, Star Market, ...'",
       "Albertsons Companies, Form 10-K for fiscal 2025", ACI, "2026-02-28"),
     r("dg31.stores", 20959, "stores", "'the largest discount retailer in the United States by number of stores, with 20,959 stores' at "
       "27 February 2026; 'approximately 75% of the U.S. population located within five miles of a Dollar General store'",

@@ -28,11 +28,11 @@ class Called(VoiceoverScene):
         a, b, c = C["g"]
         beat(self,
              "ZIM first. In March 2026, with its sale to Hapag-Lloyd agreed, it gave no forecast for the year at all. "
-             f"<bookmark mark='a'/> In August it expected adjusted earnings before interest, tax, depreciation and amortization "
-             f"of {a[1]:.1f} to {a[2]:.1f} billion dollars. <bookmark mark='b'/> Seven weeks later, {b[1]:.1f} to {b[2]:.1f}. "
-             f"<bookmark mark='c'/> Six weeks after that, {c[1]:.1f} to {c[2]:.1f}: half as much again as in August, for a year "
-             "already three-quarters over. If a line cannot forecast its own year from inside it, nobody outside can forecast "
-             "freight.",
+             "<bookmark mark='a'/> In August it expected adjusted earnings before interest, tax, depreciation and "
+             "amortization, a measure of cash profit before the costs of its ships and debts, of between two and two and a "
+             "half billion dollars. <bookmark mark='b'/> Seven weeks later, nearly three. <bookmark mark='c'/> Six weeks "
+             "after that, more than three: half as much again as in August, for a year already three-quarters over. If a "
+             "line cannot forecast its own year from inside it, nobody outside can forecast freight.",
              base=[pa, lab, src], steps=[[bars[0], labs[0]], [bars[1], labs[1]], [bars[2], labs[2]]])
 
     def cycle(self):
@@ -49,8 +49,8 @@ class Called(VoiceoverScene):
              f"Alphaliner, reported that the fleet had grown only {B['g21']:.1f} per cent that year, <bookmark mark='b'/> while "
              f"demand was projected to grow {C['d21']:.1f}: more cargo than ships, for a second year. <bookmark mark='c'/> The "
              "lines ordered accordingly. The ships arrived in 2024 and 2025, when the fleet grew ten and seven per cent; and "
-             f"ZIM's freight fell from {R['cycle']['rate'][2021]:,.0f} dollars a TEU to {R['cycle']['rate'][2023]:,.0f}. It was "
-             "Run it, exactly.",
+             "by 2023, as the first of them came, ZIM's freight a TEU had already fallen by more than half. It was Run it, "
+             "exactly.",
              base=[rows[0], src], steps=[rows[1], rows[2], rows[3]])
 
     def ours(self):
@@ -66,10 +66,12 @@ class Called(VoiceoverScene):
         rule = tx("scored on the companies' announcements of completion, or of a lapse, by 30 June 2027", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             "Now ours, and not on freight. <bookmark mark='a'/> We say Hapag-Lloyd's purchase of ZIM will be completed by 30 "
-             f"June 2027, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: the companies agreed it in "
-             "February 2026, ZIM's shareholders approved it in April, and the target is the first quarter of 2027, leaving a "
-             "quarter to spare. Against: the State of Israel holds a golden share in ZIM, its original application was "
-             "terminated, and a new one had still to be filed in November. <bookmark mark='c'/> The companies' announcements "
-             "will settle it, and the call stays in the log either way.",
+             "Last, a forecast of our own, logged so that it can be checked, and not on freight. <bookmark mark='a'/> "
+             "Hapag-Lloyd's purchase of ZIM will be completed by the end of June 2027. We put the chance at "
+             f"{100 * C['prob']:.0f} per cent: better than even, short of sure. <bookmark mark='b'/> Why lean yes? The "
+             "companies agreed it in February 2026, ZIM's shareholders approved it in April, and the target is the first "
+             "quarter of 2027, leaving a quarter to spare. Why not more? The State of Israel holds a golden share in ZIM, a "
+             "right to block certain changes of control; the original application to Israel was terminated, and a new one "
+             "had still to be filed in November. <bookmark mark='c'/> The companies' announcements will settle it, and the "
+             "call stays in the log either way.",
              base=[tag], steps=[claim, why, rule])

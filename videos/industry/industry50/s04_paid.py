@@ -72,8 +72,8 @@ class Paid(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> Medicare, the largest single payer, changed its rules in {P_['year']}. Until then Medicare paid hospitals what "
              "they said their care had cost, so a hospital that spent more was paid more. Then it switched to a fixed price for each "
-             "kind of case. <bookmark mark='b'/> By this series' reading, that is one reason hospital stays are short today: at "
-             f"HCA, the largest listed hospital company in this film, {C['alos']} days on average.",
+             "kind of case. <bookmark mark='b'/> A price per case rewards the short stay, as the Works showed, and stays are short "
+             "today: at HCA, the largest listed hospital company, patients stay under five days on average.",
              base=[src], steps=[q, note])
 
     def lesson(self):

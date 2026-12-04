@@ -136,7 +136,7 @@ def results() -> dict:
                       autoship=get("ch32.autoship"), aws=get("am32.aws"), q3_aws=get("am32.q3.aws"))
 
     # the world
-    rate = get("pdd32.usd")
+    rate = get("fx.cny25")
     R["world"] = dict(pdd={2023: (get("pdd32.oms23"), get("pdd32.ts23")), 2025: (get("pdd32.oms"), get("pdd32.ts"))},
                       pdd_rev={y: sec["PDD"][y]["revenue"] / rate for y in sorted(sec["PDD"]) if y >= 2018},
                       jd=(get("jd32.product"), get("jd32.market"), get("jd32.logi")), baba_cmr=get("ba32.cmr"),
@@ -155,17 +155,29 @@ def results() -> dict:
                                   for t in ("BIRD", "WRBY", "FIGS", "RVLV", "W", "CHWY", "ETSY", "EBAY") if g(t, "marketing")},
                        wayfair_repeat=80.3, aov=get("w32.aov"))
 
-    # landscape
+    # landscape: the SEC's filers with a five-year median margin, yuan at the Fed's 2025 average rate (the same rate as the
+    # rings); and, as rings, four companies that report outside the SEC's system, with a single year's margin
+    CHINA = ("PDD", "JD", "BABA", "VIPS")
+    REGION = {"MELI": "Latin America", "SE": "Southeast Asia", "JMIA": "Africa", "GLBE": "Israel", "SHOP": "Canada",
+              "CPNG": "Korea"}
     comp = []
     for tk, (nm, grp, rk) in NAMES.items():
         if tk not in sec:
             continue
         ys = sorted(sec[tk])
         y = ys[-1]
-        div = get(rk) if rk else 1.0
+        div = get("fx.cny25") if rk else 1.0
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in ys if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"] / div, margin=float(np.median(mm)), fy=y, tk=tk))
-    R["landscape"] = dict(companies=comp)
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"] / div, margin=float(np.median(mm)), fy=y, tk=tk,
+                         report=False, region="China" if tk in CHINA else REGION.get(tk, "America")))
+    for key, nm, grp, region, rate in (("zal32", "Zalando", "mixed", "Europe", get("fx.eur25")),
+                                       ("merc32", "Mercari", "market", "Japan", 1 / get("fx.jpy25")),
+                                       ("meesho32", "Meesho", "market", "India", 1 / get("fx.inr25")),
+                                       ("eternal32", "Eternal (Zomato)", "delivery", "India", 1 / get("fx.inr25"))):
+        comp.append(dict(name=nm, group=grp, rev=get(f"{key}.rev") * rate, margin=get(f"{key}.net") / get(f"{key}.rev"), fy=2025,
+                         tk=key, report=True, region=region))
+    R["landscape"] = dict(companies=comp, zal_cust=get("zal32.cust"),
+                          eternal_x=get("eternal32.rev") / get("eternal32.rev25"))
 
     R["called"] = dict(wish=R["direct"]["wish"], mau=get("wish32.mau"), drop=get("wish32.drop"), sale=get("wish32.sale"),
                        sm=get("wish32.sm"), line=19.0, prob=0.45, share=R["traffic"]["share"], last_share=R["traffic"]["last_share"])
@@ -195,7 +207,8 @@ def main():
     D = R["direct"]
     print("direct", {c: [round(x) for x in v] for c, v in D["cac"].items()}, D["payback"], {c: round(v) for c, v in D["life"].items()})
     print("wish", D["wish"], {k: round(v, 1) for k, v in D["mkt_share"].items()})
-    print("landscape", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"]) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
+    print("landscape ($bn)", sorted([(c["name"], round(c["rev"], 1), round(100 * c["margin"], 1), c["fy"], c["region"])
+                                     for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 
 if __name__ == "__main__":

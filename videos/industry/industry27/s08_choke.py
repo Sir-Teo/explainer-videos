@@ -27,13 +27,12 @@ class Choke(VoiceoverScene):
             dots.add(VGroup(d, lab))
         src = source("IMF PortWatch, daily transit calls through chokepoints (estimates from ship positions), 2025 averages", size=12)
         beat(self,
-             "Here are six of them, with the number of ships that passed each in an average day of 2025. "
-             f"<bookmark mark='a'/> The Suez Canal, {K['Suez Canal'][2025]:.0f}, and at the other end of the Red Sea the "
-             f"strait of Bab el-Mandeb, {K['Bab el-Mandeb Strait'][2025]:.0f}. <bookmark mark='b'/> The long way round Africa, "
-             f"past the Cape of Good Hope, {K['Cape of Good Hope'][2025]:.0f}. <bookmark mark='c'/> The Panama Canal, "
-             f"{K['Panama Canal'][2025]:.0f}. <bookmark mark='d'/> The Strait of Hormuz, the mouth of the Gulf, "
-             f"{K['Strait of Hormuz'][2025]:.0f}. <bookmark mark='e'/> And the Strait of Malacca, between Asia's factories and "
-             f"everything west of them, {K['Malacca Strait'][2025]:.0f}.",
+             "Here are six of them, each with the ships that passed it on an average day of 2025. <bookmark mark='a'/> The "
+             "Suez Canal and, at the other end of the Red Sea, the strait of Bab el-Mandeb, each with a few dozen. "
+             "<bookmark mark='b'/> The long way round Africa, past the Cape of Good Hope, now busier than either. "
+             "<bookmark mark='c'/> The Panama Canal, about thirty a day. <bookmark mark='d'/> The Strait of Hormuz, the mouth "
+             "of the Gulf, more than eighty. <bookmark mark='e'/> And the Strait of Malacca, between Asia's factories and "
+             "everything west of them, the busiest of all, with well over two hundred.",
              base=[wm, src], steps=[VGroup(dots[0], dots[2]), dots[5], dots[1], dots[4], dots[3]])
 
     def redsea(self):
@@ -47,11 +46,11 @@ class Choke(VoiceoverScene):
         K = R["choke"]["annual"]
         src = source("IMF PortWatch, daily chokepoint transit calls; ZIM, Form 20-F for 2023", size=12)
         beat(self,
-             "The Red Sea first. <bookmark mark='a'/> Traffic through Suez rose to about "
-             f"{K['Suez Canal'][2023]:.0f} ships a day in 2023. <bookmark mark='b'/> Then, from the end of 2023, Yemen's "
+             "The Red Sea first. <bookmark mark='a'/> Traffic through Suez rose to more than seventy ships a day in 2023. "
+             "<bookmark mark='b'/> Then, from the end of 2023, Yemen's "
              "Houthis attacked ships in the Red Sea, which, in ZIM's words, 'forced many ocean carriers to reroute some of "
-             f"their vessels to alternative, longer and more expensive routes'. Suez fell to {K['Suez Canal'][2024]:.0f} a day in "
-             f"2024 and has stayed near {K['Suez Canal'][2026]:.0f}.",
+             "their vessels to alternative, longer and more expensive routes'. Traffic through Suez fell by almost half in "
+             "2024, and has stayed there.",
              base=[ch.frame, src], steps=[[ch.lines["Suez Canal"], ch.labels["Suez Canal"]], [ch.lines["Bab el-Mandeb"], ch.labels["Bab el-Mandeb"]]])
 
     def cape(self):
@@ -64,11 +63,10 @@ class Choke(VoiceoverScene):
                         width=9.2, height=4.4, center=(-1.0, -0.45))
         src = source("IMF PortWatch, daily chokepoint transit calls", size=12)
         beat(self,
-             "Where did the ships go? <bookmark mark='a'/> Round Africa. Traffic past the Cape of Good Hope went from about "
-             f"{K['Cape of Good Hope'][2023]:.0f} ships a day in 2023 to {K['Cape of Good Hope'][2024]:.0f} in 2024. "
-             f"<bookmark mark='b'/> Since 2024 about twice as many ships have rounded the Cape as used the canal: "
-             f"{K['Cape of Good Hope'][2025]:.0f} a day against {K['Suez Canal'][2025]:.0f} in 2025. The detour makes each voyage between Asia and Europe much longer, so the same cargo "
-             "needs more ships: a blockade soaks up the surplus that the boom's orders had created.",
+             "Where did the ships go? <bookmark mark='a'/> Round Africa. Traffic past the Cape of Good Hope almost doubled "
+             "from 2023 to 2024. <bookmark mark='b'/> Since then more than twice as many ships have rounded the Cape as used "
+             "the canal. The detour makes each voyage between Asia and Europe much longer, so the same cargo needs more "
+             "ships, each of them at sea for more days: a blockade soaks up the surplus that the boom's orders had created.",
              base=[ch.frame, src], steps=[[ch.lines["Cape of Good Hope"], ch.labels["Cape of Good Hope"]],
                                           [ch.lines["Suez Canal"], ch.labels["Suez Canal"]]])
 
@@ -83,9 +81,9 @@ class Choke(VoiceoverScene):
         m = marker(ch.ax, lo, M[lo], f"low: {M[lo]:.0f} a day", BAD, side=DOWN)
         src = source("IMF PortWatch, daily chokepoint transit calls", size=12)
         beat(self,
-             "Not every closure is war. <bookmark mark='a'/> The Panama Canal lifts ships over a hill of fresh water, and "
-             f"its traffic fell from about {K[2022]:.0f} ships a day in 2022 <bookmark mark='b'/> to as few as {M[lo]:.0f} "
-             f"a day in the low months that followed, before recovering to about {K[2025]:.0f} in 2025.",
+             "Not every closure is war. <bookmark mark='a'/> The Panama Canal lifts ships over a hill of fresh water, and its "
+             "traffic fell from more than thirty ships a day in 2022 <bookmark mark='b'/> to "
+             "about twenty in its worst month, early in 2024, before recovering in 2025.",
              base=[ch.frame, src], steps=[ch.lines["Panama Canal"], m])
 
     def malacca(self):
@@ -99,9 +97,9 @@ class Choke(VoiceoverScene):
         m2 = marker(ch.ax, 2025.5, K[2025], f"2025: {K[2025]:.0f} a day", CHOKE_COL["Malacca Strait"], side=UP)
         src = source("IMF PortWatch, daily chokepoint transit calls", size=12)
         beat(self,
-             "And the busiest of them never closed. <bookmark mark='a'/> About "
-             f"{K[2019]:.0f} ships a day passed the Strait of Malacca in 2019, between Singapore and Sumatra, <bookmark mark='b'/> "
-             f"and {K[2025]:.0f} in 2025, more than the Suez Canal, Bab el-Mandeb and the Cape of Good Hope put together.",
+             "And the busiest of them never closed. <bookmark mark='a'/> About a hundred and seventy ships a day passed the "
+             "Strait of Malacca in 2019, between Singapore and Sumatra, <bookmark mark='b'/> and more than two hundred and "
+             "thirty in 2025, more than the Suez Canal, Bab el-Mandeb and the Cape of Good Hope put together.",
              base=[ch.frame, src], steps=[[ch.lines["Malacca Strait"], m1], m2])
 
     def hormuz(self):
@@ -118,9 +116,9 @@ class Choke(VoiceoverScene):
                WHITE).to_edge(UP, buff=0.6)
         src = source("IMF PortWatch, daily chokepoint transit calls; Frontline plc, third-quarter 2026 report", size=12)
         beat(self,
-             f"And in 2026, the largest of all. <bookmark mark='a'/> About {K['hormuz_2025']:.0f} ships a day passed the "
-             f"Strait of Hormuz in 2025, about {K['hormuz_tank25']:.0f} of them tankers. <bookmark mark='b'/> In March 2026, "
-             f"with war in the region, traffic fell to about {K['hormuz_mar']:.0f} a day, and by November it was "
-             f"{K['hormuz_last']:.0f}: the strait, as the tanker owner Frontline put it, 'substantially disrupted for "
-             "commercial traffic'. The next chapter is what that did to the ships that carry oil.",
+             "And in 2026, the largest of all. <bookmark mark='a'/> More than eighty ships a day passed the Strait of Hormuz "
+             "in 2025, more than half of them tankers. <bookmark mark='b'/> In March 2026, with war in the region, traffic "
+             "fell to about three a day, and in November it was still about three: the strait, as the tanker owner Frontline "
+             "put it, 'substantially disrupted for commercial traffic'. The next chapter is what that did to the ships that "
+             "carry oil.",
              base=[ch.frame, src, q], steps=[[ch.lines["Strait of Hormuz"], m1], m2])

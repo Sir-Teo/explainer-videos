@@ -28,9 +28,8 @@ class Ads(VoiceoverScene):
         beat(self,
              "Procter and Gamble spends heavily to be remembered. <bookmark mark='a'/> It spent "
              f"{A['pg'][2018]:.1f} billion dollars on television, print, radio, digital and in-store advertising in fiscal "
-             f"2018, <bookmark mark='b'/> and {A['pg'][2026]:.1f} billion in fiscal 2026, about {100 * sh[2026]:.0f} cents of "
-             f"every dollar of sales, and {100 * (A['pg'][2026] / A['pg'][2025] - 1):.0f} per cent more than the year before. "
-             "Sales grew by three per cent that year; the advertising grew faster.",
+             f"2018, <bookmark mark='b'/> and almost half as much again in fiscal 2026, about {100 * sh[2026]:.0f} cents of "
+             "every dollar of sales. That year its sales grew by three per cent and its advertising by a tenth.",
              base=[tv, lab, src], steps=[VGroup(*bars_[:4]), VGroup(*bars_[4:])])
 
     def memory(self):
@@ -60,8 +59,8 @@ class Ads(VoiceoverScene):
         src = source("Forms 10-K via SEC company facts: advertising expense over revenue", size=12)
         beat(self,
              "Across the industry, advertising takes from three to thirteen cents of each dollar. <bookmark mark='a'/> Colgate "
-             f"spent {100 * A['Colgate-Palmolive']:.0f} per cent of its sales on advertising, P&G and Church and Dwight about "
-             f"{100 * A['Church & Dwight']:.0f}, Coca-Cola {100 * A['Coca-Cola']:.0f}. <bookmark mark='b'/> PepsiCo, much of "
+             f"spent {100 * A['Colgate-Palmolive']:.0f} per cent of its sales on advertising; P&G, Church and Dwight and "
+             f"Coca-Cola about {100 * A['Church & Dwight']:.0f}. <bookmark mark='b'/> PepsiCo, much of "
              f"whose sales are snacks and bottling, {100 * A['PepsiCo']:.1f}; and Philip Morris International, "
              f"{100 * A['Philip Morris International']:.1f}: a cigarette maker can spend little on advertising and still "
              "keep among the highest margins in this film, for reasons chapter seven comes to.",
@@ -75,7 +74,7 @@ class Ads(VoiceoverScene):
         beat(self,
              "And a name, once built, carries a whole company. <bookmark mark='a'/> Coca-Cola sells waters, juices, teas, coffees and sports drinks, but "
              f"<bookmark mark='b'/> the drinks carrying the Coca-Cola name itself made up {B['coke_share']} per cent of all "
-             f"the {B['cases']:.1f} billion cases its system sold in 2025: almost half of everything, under one name.",
+             "the cases its system sold in 2025: almost half of everything, under one name.",
              base=[src], steps=[cans, t])
 
     def scale(self):
@@ -89,8 +88,8 @@ class Ads(VoiceoverScene):
         src = source("Forms 10-K: P&G advertising costs (fiscal 2026); Clorox (fiscal 2025) and Church & Dwight (2025) revenue via "
                      "SEC company facts", size=12)
         beat(self,
-             "And scale is the point. <bookmark mark='a'/> P&G's advertising budget alone, "
-             f"{H['ads']:.1f} billion dollars, <bookmark mark='b'/> is larger than the entire sales of Clorox, "
+             "And scale is the point. <bookmark mark='a'/> P&G's advertising budget alone <bookmark mark='b'/> is larger "
+             "than the entire sales of Clorox, "
              f"{comp['Clorox']['rev']:.1f} billion, <bookmark mark='c'/> or of Church and Dwight, "
              f"{comp['Church & Dwight']['rev']:.1f} billion. A television campaign costs the same whether it sells a "
              "million bottles or a hundred million, so the brand that sells the most pays the least per bottle to be "

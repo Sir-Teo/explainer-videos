@@ -55,10 +55,10 @@ class Box(VoiceoverScene):
         src = source("World Bank, World Development Indicators: container port traffic", size=12)
         c = dict(top)
         beat(self,
-             f"And where. <bookmark mark='a'/> China's ports handled {c['China']:.0f} million TEU in {P['year']}, five times "
-             f"America's {c['United States']:.0f} million. <bookmark mark='b'/> Then Singapore, {c['Singapore']:.0f} million, "
-             "more than any country but those two, then South Korea, Malaysia, Vietnam and India: a map of where the "
-             "world's goods are made and where its ships meet.",
+             f"And where. <bookmark mark='a'/> China's ports handled about {c['China']:.0f} million TEU in {P['year']}, five "
+             "times as many as America's. <bookmark mark='b'/> Then Singapore, a single city-state, which handled more than any "
+             "country but those two; then South Korea, Malaysia, Vietnam and India: a map of where the world's goods are "
+             "made and where its ships meet.",
              base=[lab, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:])])
 
     def volume(self):
@@ -70,9 +70,9 @@ class Box(VoiceoverScene):
         vessel = draw.ship(2.4).move_to([0, -2.1, 0])
         src = source("ZIM Integrated Shipping Services, Forms 20-F for 2020 and 2025", size=12)
         beat(self,
-             f"One line's share of it: <bookmark mark='a'/> ZIM carried {a / 1e3:.2f} million TEU in 2019 <bookmark mark='b'/> "
-             f"and {b / 1e3:.2f} million in 2025, {100 * (b / a - 1):.0f} per cent more, with {int(R['liner']['ships'])} ships, "
-             "most of them rented. Volume grows steadily; it is the price of carrying it that leaps.",
+             "One line's share of it: <bookmark mark='a'/> ZIM carried almost three million TEU in 2019 "
+             "<bookmark mark='b'/> and about three and two-thirds million in 2025, almost a third more, with a hundred and "
+             "twenty-eight ships, most of them rented. Volume grows steadily; it is the price of carrying it that leaps.",
              base=[lab, vessel, src], steps=[rows[0], rows[1]])
 
     def fleet(self):
@@ -84,8 +84,8 @@ class Box(VoiceoverScene):
         src = source("Alphaliner, as quoted in ZIM's Forms 20-F for 2021 and 2025", size=12)
         beat(self,
              "And the ships that carry them. <bookmark mark='a'/> At the end of 2021 the world's container ships could carry "
-             f"about {B['fleet21']:.0f} million TEU between them. <bookmark mark='b'/> By the end of 2025, "
-             f"{B['fleet']:.1f} million, in about {B['ships']:,.0f} ships: a third more in four years. "
-             f"<bookmark mark='c'/> And another {B['order']:.1f} million TEU was on order, a third of the fleet again. "
-             "Chapter four is why.",
+             "about twenty-five million TEU between them. <bookmark mark='b'/> By the end of 2025, more than thirty-three "
+             "million, in about six thousand seven hundred ships: a third more in four years. <bookmark mark='c'/> And "
+             "another eleven million TEU was on order, a third of the fleet again, ships contracted for at the shipyards and "
+             "still to be delivered. Chapter four is why so many were ordered at once.",
              base=[vessel, src], steps=[c[0], c[1], c[2]])

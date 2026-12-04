@@ -51,10 +51,10 @@ class Called(VoiceoverScene):
             fit(m)
         tag = estimate_tag("this series' verdict; Joby's 2026 date was still open on 2 December 2026", size=12)
         beat(self,
-             "<bookmark mark='a'/> The verdict: wrong on the date, both times. <bookmark mark='b'/> Rocket Lab's fourth "
-             "quarter of 2026 became 2027 within nine months. <bookmark mark='c'/> Joby's 2025 became 2026, a year then nearly "
-             "over. <bookmark mark='d'/> In this series' reading, a newborn's dates slip because the technology, not the "
-             "calendar, sets the pace; part 57's factory promise slipped the same way.",
+             "<bookmark mark='a'/> The verdict: wrong on the date, both times. <bookmark mark='b'/> Rocket Lab's first launch "
+             "moved back a year within nine months. <bookmark mark='c'/> Joby's first passengers moved back a year too, into a "
+             "year then nearly over. <bookmark mark='d'/> Our reading: a newborn's dates slip because the technology, not the calendar, sets "
+             "the pace. Part 57's factory promise slipped the same way.",
              base=[tag], steps=list(g))
 
     def open_(self):
@@ -63,10 +63,10 @@ class Called(VoiceoverScene):
                         (f"{A['wrd_target']:,.0f}", "WeRide's projection for the same date", CORE)], y=0.6, size=44, span=10.0)
         src = source("Pony AI and WeRide, Forms 20-F for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Two more dates are still open. Pony.ai said it was on track for over {A['pony_target']:,.0f} "
-             f"robotaxis by the end of 2026; <bookmark mark='b'/> WeRide projected {A['wrd_target']:,.0f}. Their next annual "
-             "reports, due in the spring of 2027, will show whether robotaxi makers keep their dates better than rocket and "
-             "air-taxi makers.",
+             "<bookmark mark='a'/> Two more dates are still open, both from chapter eight: the fleet Pony.ai said it was on "
+             "track to reach by the end of this year, <bookmark mark='b'/> and WeRide's projection for the same date. Their next annual "
+             "reports, due in the spring, will show whether robotaxi makers keep their dates better than rocket and air-taxi "
+             "makers.",
              base=[src], steps=list(c))
 
     def ours(self):
@@ -85,12 +85,12 @@ class Called(VoiceoverScene):
         fit(rule)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours, on the shakeout in launch. <bookmark mark='a'/> We say that in 2027 SpaceX will carry more than "
-             f"{C['threshold']} per cent of the payload mass the world puts into orbit, and give it {100 * C['prob']:.0f} per "
-             "cent. <bookmark mark='b'/> For: reuse and its own satellites keep its costs low and its demand high, and rivals' "
-             f"rockets keep slipping. Against: its share has fallen from {C['share24']:.0f} to {C['share26']:.0f} per cent in "
-             "two years, and one long grounding would cut it sharply. <bookmark mark='c'/> McDowell's catalogue will settle it "
-             "early in 2028.",
+             f"Our own call is on the shakeout in launch. <bookmark mark='a'/> In 2027, we expect SpaceX to carry more than "
+             f"{C['threshold']} per cent of the payload mass the world puts into orbit, with a probability of "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: reuse and its own satellites keep its costs low and its "
+             "demand high, and rivals' rockets keep slipping. Against: its share has fallen two years running while China's "
+             "launches grow, and one long grounding would cut it sharply. <bookmark mark='c'/> Jonathan McDowell's public "
+             "catalogue of every launch will decide it early in 2028.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

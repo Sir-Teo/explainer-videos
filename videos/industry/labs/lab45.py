@@ -1,6 +1,7 @@
 """Lab 45: the Works' insurer through a soft and a hard market; pooling with and without a shared catastrophe; a premium and
 adverse selection; Progressive's claims triangle and the chain ladder; the combined ratio and the float; Allstate's and
-RenaissanceRe's cycle; a reinsurance layer; a life insurer's balance sheet; and Progressive's goal and this series' call."""
+RenaissanceRe's cycle; a reinsurance layer; a life insurer's balance sheet; China's, Germany's, India's and Japan's giants in
+dollars; and Progressive's goal and our call."""
 
 from explainer.industry.works import insurer
 from videos.coursekit import labs
@@ -51,9 +52,13 @@ def run(seed=0):
     lab_.row("a $500m-xs-$500m layer pays on 300 / 600 / 900 / 1,200", " / ".join(f"{v:.0f}" for k, v in Ct["layer"]["losses"].items() if k <= 1200))
     Lf = R["life"]
     lab_.row("MetLife: assets; equity; leverage; investment income", f"${Lf['assets']:.0f}bn; ${Lf['equity']:.1f}bn; {Lf['lev']:.0f}x; ${Lf['nii']:.1f}bn")
+    for w in R["landscape"]["world"]:
+        lab_.row(f"{w['name']} ({w['country']}): {w['what']}, {w['year']}", f"${w['usd']:.1f}bn; {w['note']}")
+    rt = R["landscape"]["rates"]
+    lab_.row("exchange rates used: EUR in $; CNY, JPY and INR per $", f"{rt['eur']:.4f}; {rt['cny']:.4f}; {rt['jpy']:.2f}; {rt['inr']:.2f}")
     C = R["called"]
     lab_.row("Progressive's 96 goal met, 1996-2025", f"{C['met']} of {C['years']} (missed {', '.join(str(y) for y in C['missed'])})")
-    lab_.row(f"this series' call: Progressive 2027 combined ratio {C['target']:.0f} or higher",
+    lab_.row(f"our call: Progressive 2027 combined ratio {C['target']:.0f} or higher",
              f"2025 {C['cr25']:.1f}; 10 months of 2026 {C['cr10m']}; October {C['cr_oct']}; probability {100 * C['prob']:.0f}%")
 
     fig, (ax1, ax2) = labs.figure(2)

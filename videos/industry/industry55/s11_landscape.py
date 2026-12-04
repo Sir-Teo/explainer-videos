@@ -15,6 +15,7 @@ class Landscape(VoiceoverScene):
         self.revenue()
         self.margins()
         self.betting()
+        self.world()
         self.map()
 
     def revenue(self):
@@ -43,12 +44,12 @@ class Landscape(VoiceoverScene):
         src = source("Forms 10-K and 20-F via SEC company facts; this series' medians", size=12)
         g = {c["ticker"]: c for c in C}
         beat(self,
-             f"<bookmark mark='a'/> Margins are thin almost everywhere. Churchill Downs kept a median {g['CHDN']['margin']:.0f} "
-             f"cents of pre-tax profit on the dollar; MSG Entertainment {g['MSGE']['margin']:.0f}; TKO, Sportradar, Sphere and "
-             f"Live Nation four or five. <bookmark mark='b'/> The listed clubs hover around nothing or below it, and the newer "
-             "online bookmakers and data firms have mostly lost money while they bought customers. In this series' reading, "
-             "the value in sport sits in the scarce things, the leagues' rights and the best players, and those are mostly "
-             "privately held.",
+             "<bookmark mark='a'/> Margins are thin almost everywhere. Churchill Downs kept a median "
+             f"{g['CHDN']['margin']:.0f} cents of pre-tax profit on the dollar; MSG Entertainment {g['MSGE']['margin']:.0f}; "
+             "TKO, Sportradar, Sphere and Live Nation four or five. <bookmark mark='b'/> The listed clubs hover around "
+             "nothing or below it, and the newer online bookmakers and data firms have mostly lost money while they bought "
+             "customers. Our reading: the value in sport sits in the scarce things, the leagues' rights and the best players, "
+             "and those are mostly privately held.",
              base=[rows.axis, hd, src], steps=[rows[:7], rows[7:]])
 
     def betting(self):
@@ -63,31 +64,59 @@ class Landscape(VoiceoverScene):
         lab = tx(f"May {L['murphy']}: Murphy v. NCAA", 13, GREY_B).next_to(ch.ax.c2p(2018.37, 16), RIGHT, buff=0.1)
         src = source("SEC company facts (Forms 10-K); the Supreme Court, Murphy v. NCAA (No. 16-476)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The fastest change is betting. In May {L['murphy']} the Supreme Court struck down the federal "
-             "law that had stopped most states from authorizing sports betting. <bookmark mark='b'/> Flutter, which owns "
-             f"FanDuel, reported {L['flut'][2025]:.1f} billion dollars of revenue in 2025, worldwide. <bookmark mark='c'/> "
-             f"DraftKings went from {L['dkng'][2020]:.1f} billion in 2020 to {L['dkng'][2025]:.1f} billion. "
-             f"<bookmark mark='d'/> Churchill Downs, built on horse racing, {L['chdn'][2025]:.1f} billion. The case had begun "
-             "when the NCAA and three professional leagues sued to stop New Jersey's betting law.",
+             f"<bookmark mark='a'/> The fastest change is betting. In May {L['murphy']} the Supreme Court struck down the "
+             "federal law that had stopped most states from authorizing sports betting. <bookmark mark='b'/> Flutter, which "
+             "owns FanDuel, has grown by almost three-quarters since 2022, worldwide. <bookmark mark='c'/> DraftKings grew "
+             f"almost tenfold from 2020, to {L['dkng'][2025]:.1f} billion dollars last year. <bookmark mark='d'/> Churchill "
+             "Downs, built on horse racing, nearly tripled from the year of the ruling. The case had begun when the NCAA and "
+             "three professional leagues sued to stop New Jersey's betting law.",
              base=[ch.frame, src], steps=[VGroup(law, lab)] + [VGroup(ch.lines[n], ch.labels[n]) for n in ser])
+
+    def world(self):
+        W = R["world"]
+        col = {"Europe": BIG, "India": OWNER, "Korea": PLAYER, "China": PUBLIC}
+        items = [(n, v, col[g], bn(v, 2)) for n, v, g in W["rows"]]
+        rows = hbars(items, max_value=2.6, x0=1.3, top=1.95, row=0.8, length=4.4, size=16, bar_h=0.44)
+        hd = tx("Beyond America: rights and live money, US$ billion a year", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
+        note = tx(f"Damai kept {W['damai_margin']:.0f}% of its live revenue after direct costs and marketing; "
+                  f"Alibaba owns {W['damai_owner']:.0f}% of it", 14, PUBLIC).next_to(rows, DOWN, buff=0.45)
+        fit(note)
+        src = source("BCCI media advisory (15 June 2022); Manchester United 20-F; HYBE business report for 2025 (DART, 20 March "
+                     "2026); Damai Entertainment results (HKEX, 27 May 2026); at H.10 rates averaged over each year", size=11)
+        beat(self,
+             "<bookmark mark='a'/> Beyond America and Europe the same pieces turn up with different owners. Start with the "
+             f"yardstick: a season of the Premier League on British screens, about {W['pl']:.1f} billion dollars. "
+             "<bookmark mark='b'/> India's richest competition, cricket's Indian Premier League, belongs to the national "
+             "cricket board, which sold its media rights by auction in 2022 for the five seasons from 2023: about "
+             f"{W['ipl']:.1f} billion dollars a season, more than half the Premier League's British price. As in America, the league "
+             "sells for everyone, and the board, not the teams, holds the rights. <bookmark mark='c'/> In Korea the live "
+             "money is music. HYBE, the company behind BTS, now takes almost as much from concerts and fan meetings as from "
+             "albums and streaming, and more than twice its concert money of two years before. <bookmark mark='d'/> And in "
+             "China the ticket seller is Damai, majority-owned by Alibaba, which sold tickets for more than four hundred "
+             "thousand shows in its latest year. Its live business kept about half its revenue after the costs of the "
+             "service and its marketing. As at Ticketmaster, the margin is in the ticket machine, not on the stage.",
+             base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2], VGroup(rows[3], note)])
 
     def map(self):
         names = [("American leagues", "NFL, NBA, MLB, NHL, MLS; college sport", CLUB),
                  ("European football", "Premier League, La Liga, Bundesliga, Serie A, UEFA", BIG),
-                 ("Owned by promoters", "Formula One and MotoGP (Liberty), UFC and WWE (TKO), the IPL (BCCI)", TV),
+                 ("Leagues in Asia", "the IPL (BCCI), Nippon Professional Baseball, the J.League, the KBO, the Chinese Super League", OWNER),
+                 ("Owned by promoters", "Formula One and MotoGP (Liberty), UFC and WWE (TKO)", TV),
                  ("Listed clubs", "Manchester United, Borussia Dortmund, Juventus, Braves, MSG Sports", SMALL),
-                 ("Live and tickets", "Live Nation, AEG, CTS Eventim, Sphere, MSG Entertainment, StubHub", LIVE),
+                 ("Live and tickets", "Live Nation, AEG, CTS Eventim, HYBE, Damai, Sphere, MSG Entertainment, StubHub", LIVE),
                  ("Betting and data", "Flutter, DraftKings, Entain, Churchill Downs, Sportradar, Genius", BET),
                  ("Buyers of rights", "Disney's ESPN, NBCUniversal, Paramount, Fox, Amazon, Netflix, Sky, DAZN", GATE)]
         g = VGroup(*[VGroup(tx(n, 16, c, bold=True), tx(d, 14, GREY_A)).arrange(RIGHT, buff=0.3) for n, d, c in names]
-                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.1, 0])
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 0.1, 0])
         for row in g:
             fit(row)
         tag = estimate_tag("this series' map: names are this series' selection; no figures shown", size=12)
         beat(self,
-             "<bookmark mark='a'/> And the map. The American leagues, and college sport beside them. <bookmark mark='b'/> "
-             "Europe's football leagues and UEFA. <bookmark mark='c'/> Competitions owned by a promoter or a governing body: "
-             "Formula One, the UFC, cricket's Indian Premier League. <bookmark mark='d'/> The few listed clubs. "
-             "<bookmark mark='e'/> Promoters, venues and ticket sellers. <bookmark mark='f'/> Bookmakers and data firms. "
-             "<bookmark mark='g'/> And the buyers of rights: broadcasters and, more and more, streamers.",
+             "<bookmark mark='a'/> Last, everyone else, with names but no figures. The American leagues, and college sport "
+             "beside them. <bookmark mark='b'/> Europe's football leagues and UEFA. <bookmark mark='c'/> Asia's leagues: "
+             "cricket's IPL, baseball in Japan and Korea, football in Japan and China. <bookmark mark='d'/> Competitions "
+             "owned by a promoter: Formula One, MotoGP, the UFC and WWE. <bookmark mark='e'/> The few listed clubs. "
+             "<bookmark mark='f'/> Promoters, venues and ticket sellers, from Live Nation to Damai. <bookmark mark='g'/> "
+             "Bookmakers and data firms. <bookmark mark='h'/> And the buyers of rights: broadcasters and, more and more, "
+             "streamers.",
              base=[tag], steps=list(g))

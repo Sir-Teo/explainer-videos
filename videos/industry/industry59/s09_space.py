@@ -26,8 +26,10 @@ class Space(VoiceoverScene):
                         width=8.2, height=4.4, center=(-1.0, -0.35))
         src = source("GCAT (CC BY 4.0), orbital launch attempts by year", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The world tried {S['att'][2010]} orbital launches in 2010 and {S['att'][2025]} in 2025. "
-             f"<bookmark mark='b'/> SpaceX went from {S['spx'][2010]} to {S['spx'][2025]}: most of the growth is one company.",
+             f"<bookmark mark='a'/> In fifteen years the world's orbital launch attempts went from {S['att'][2010]} a year to "
+             f"{S['att'][2025]}. <bookmark mark='b'/> "
+             + ("Most" if S['spx'][2025] - S['spx'][2010] > (S['att'][2025] - S['att'][2010]) / 2 else "Much")
+             + " of that growth is one company: SpaceX.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["all orbital attempts"], ch.labels["all orbital attempts"]),
                                           VGroup(ch.lines["SpaceX"], ch.labels["SpaceX"])])
 
@@ -41,10 +43,11 @@ class Space(VoiceoverScene):
                         width=8.2, height=4.4, center=(-1.0, -0.35), nudge={"share of launches": -0.12})
         src = source(f"GCAT (CC BY 4.0); {last} to 30 November; this series' shares", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Its share of the world's launches rose from a few per cent to about {S['spx_share'][2025]:.0f} "
-             "per cent; "
-             f"<bookmark mark='b'/> its share of the mass put into orbit, to {S['spx_pay_share'][2025]:.0f} per cent in 2025, "
-             f"and {S['spx_pay_share'][last]:.0f} so far in {last}. In the language of "
+             "<bookmark mark='a'/> Its share of the world's launches rose from a few per cent to "
+             + ("about half" if 45 <= S['spx_share'][2025] <= 55 else f"about {S['spx_share'][2025]:.0f} per cent")
+             + f"; <bookmark mark='b'/> its share of the mass put into orbit, to {S['spx_pay_share'][2025]:.0f} per cent in "
+             "2025, " + ("a little less so far this year. " if S['spx_pay_share'][last] < S['spx_pay_share'][2025] else
+                         "and more so far this year. ") + "In the language of "
              "chapter two, one firm got cheap first and grew, and the rest face its price.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["share of launches"], ch.labels["share of launches"]),
                                           VGroup(ch.lines["share of payload mass"], ch.labels["share of payload mass"])])
@@ -58,8 +61,9 @@ class Space(VoiceoverScene):
         hd = tx("Organizations making an orbital launch attempt, by year", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("GCAT (CC BY 4.0): distinct launching organizations; joint launches counted as one", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Yet the number of organizations trying is still rising: {S['orgs'][2015]} in 2015, "
-             f"{S['orgs'][2025]} in 2025. <bookmark mark='b'/> Entry has not stopped. In the Works' terms, launch is in "
+             f"<bookmark mark='a'/> Yet the number of organizations trying is still rising: in 2025 it was "
+             f"{times(S['orgs'][2025] / S['orgs'][2015])} what it had been ten years before. <bookmark mark='b'/> Entry has not "
+             "stopped. In the Works' terms, launch is in "
              "its rush, with the leader's cost per kilogram, chapter five showed, already far below what most newcomers can "
              "manage: the shape that comes before a shakeout.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:4]), VGroup(*rows[4:])])
@@ -73,9 +77,10 @@ class Space(VoiceoverScene):
         hd = tx("Orbital launch attempts by Chinese organizations, state and private", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source(f"GCAT (CC BY 4.0): organizations with country code CN; {last} to 30 November", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The other half of the rush is in China: {S['china'][2015]} Chinese launch attempts in 2015, "
-             f"<bookmark mark='b'/> {S['china'][2025]} in 2025, by the state's rocket academies and by a crowd of private "
-             "companies, several of them on the intermission's list. Two countries, two rushes, one far further along.",
+             f"<bookmark mark='a'/> The other half of the rush is in China. Chinese organizations made {S['china'][2015]} "
+             f"launch attempts in 2015, <bookmark mark='b'/> and {times(S['china'][2025] / S['china'][2015])} as many in 2025, "
+             "by the state's rocket academies and by a crowd of private companies, several of them on the intermission's "
+             "list. Two countries, two rushes, one far further along.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:3]), VGroup(*rows[3:])])
 
     def customers(self):
@@ -87,8 +92,9 @@ class Space(VoiceoverScene):
         lines_beat(self,
                    "<bookmark mark='a'/> Who are the customers? Governments, for science, defence and navigation, and to carry "
                    "crews. <bookmark mark='b'/> Companies, for communications and imaging satellites. <bookmark mark='c'/> And, "
-                   f"more and more, the launchers themselves: {S['starlink'][2025]} of SpaceX's {S['spx'][2025]} launches in 2025 "
-                   "carried its own Starlink satellites. <bookmark mark='d'/> A launcher that is its own biggest customer is, in "
+                   "more and more, the launchers themselves: "
+                   + ("most" if S['starlink'][2025] > S['spx'][2025] / 2 else "many")
+                   + " of SpaceX's launches in 2025 carried its own Starlink satellites. <bookmark mark='d'/> A launcher that is its own biggest customer is, in "
                    "Part 58's terms, a giant in the making.",
                    lines, "GCAT (flights named Starlink); this series' reading")
 

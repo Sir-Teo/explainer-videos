@@ -43,11 +43,11 @@ class Called(VoiceoverScene):
         hd = tx("AOL Time Warner: promised and delivered", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("AOL Time Warner, Form 10-K for 2002", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The promise: about {C['ebitda_proj']:.0f} billion dollars. <bookmark mark='b'/> In 2001, the "
-             f"first full year, the combined company reported {C['ebitda01']:.1f} billion; revenue was {C['rev01']:.1f} billion. "
-             f"<bookmark mark='c'/> In 2002, {C['ebitda02']:.1f} billion. <bookmark mark='d'/> And in 2002 it reported a net "
-             f"loss of {C['loss02']:.1f} billion dollars, driven by write-offs of the value it had paid for: "
-             f"{C['cum']:.1f} billion when it adopted a new accounting rule, and {C['impair']:.1f} billion more at the year's end.",
+             "<bookmark mark='a'/> First, the promise. <bookmark mark='b'/> In 2001, the first full year, the combined company "
+             f"reported {C['ebitda01']:.1f} billion. <bookmark mark='c'/> In 2002, {C['ebitda02']:.1f} billion. "
+             f"<bookmark mark='d'/> And in 2002 it reported a net loss of {C['loss02']:.1f} billion dollars, most of it from "
+             "writing down the value of what it had paid for: part when it adopted a new accounting rule for goodwill, the "
+             "premium paid over a business's assets, and the rest at the year's end.",
              base=[rows.axis, hd, src], steps=list(rows) + [c])
 
     def verdict(self):
@@ -57,14 +57,14 @@ class Called(VoiceoverScene):
                    tx(f"the value paid for: about ${C['cum'] + C['impair']:.0f} billion written off within three years", 18, LOSS),
                    tx("the advisers' fees, mostly paid on completion, were earned in January 2001", 18, UW)).arrange(DOWN, aligned_edge=LEFT, buff=0.32
                                                                                                      ).move_to([0, 0.3, 0])
-        tag = estimate_tag("this series' scoring", size=12)
+        tag = estimate_tag("our scoring", size=12)
         get("aol44.closed")
         beat(self,
              "<bookmark mark='a'/> Scored: wrong. <bookmark mark='b'/> Operating earnings came in about a fifth below the "
              f"promise in both years. <bookmark mark='c'/> And about {C['cum'] + C['impair']:.0f} billion dollars of the value "
              "paid for was written off within three years. <bookmark mark='d'/> The advisers' fees, most of them payable on "
-             "completion, were earned when the merger closed, in January 2001. In this series' reading, a merger's projected synergies "
-             "are the most optimistic number in finance, and nobody who projects them is paid on whether they arrive.",
+             "completion, were earned when the merger closed, in January 2001. Management made the forecast; the advisers were "
+             "paid on whether the deal closed, not on whether the forecast came true.",
              base=[tag], steps=[g[0], g[1], g[2], g[3]])
 
     def ours(self):
@@ -78,16 +78,15 @@ class Called(VoiceoverScene):
                        "against: the firm said its backlog of fees fell in the third quarter"], size=15).move_to([0, -0.9, 0])
         rule = tx("scored on Goldman Sachs's Form 10-K for 2027: 'Investment banking fees' as reported; true if $12.0bn or more", 15,
                   GREY_B).to_edge(DOWN, buff=0.7)
-        tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
+        tag = estimate_tag("our call, logged in explainer/industry/calls.py", size=12)
         get("gs44.backlog")
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Goldman Sachs's investment banking fees for 2027 will be at least "
-             f"{C['target']:.0f} billion dollars, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it took "
-             f"in {C['ib9m26']:.1f} billion in the first nine months of this year, "
-             f"{100 * (C['ib9m26'] / C['ib9m25'] - 1):.0f} per cent more than a year before, and is on course for about "
-             f"{C['est26']:.1f} billion. Against: these fees halved in two years the last time rates rose, and the firm reported "
-             "that its backlog of future fees fell in the third quarter. <bookmark mark='c'/> Its annual report for 2027 will "
-             "settle it.",
+             "Our turn, written down where it can be checked. <bookmark mark='a'/> Goldman Sachs's investment banking fees for "
+             f"2027 will reach at least {C['target']:.0f} billion dollars; we put the chance at a little better than even, "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: it took in {C['ib9m26']:.1f} billion in the first nine "
+             "months of 2026, two-fifths more than a year before, and is on course for close to thirteen billion. Against: "
+             "these fees more than halved in two years the last time rates rose, and the firm reported that its backlog of future "
+             "fees fell in the third quarter. <bookmark mark='c'/> Its annual report for 2027, due early in 2028, decides it.",
              base=[tag], steps=[claim, why, rule])
 
     def path(self):
@@ -100,12 +99,14 @@ class Called(VoiceoverScene):
                         height=4.2, center=(-1.0, -0.45))
         tgt = DashedLine(ch.ax.c2p(2017, C["target"]), ch.ax.c2p(2028, C["target"]), color=STOCK, stroke_width=2)
         tl = tx(f"our call for 2027: ${C['target']:.0f}bn", 15, STOCK, bold=True).next_to(ch.ax.c2p(2018, C["target"]), UP, buff=0.1)
-        src = source("The Goldman Sachs Group, Forms 10-K and 10-Q; this series' call", size=12)
+        src = source("The Goldman Sachs Group, Forms 10-K and 10-Q; our call", size=12)
+        assert 0.35 < C["ib9m26"] / C["ib9m25"] - 1 < 0.45 and 12.5 < C["est26"] < 13   # 'two-fifths more', 'close to thirteen'
         L, Lb = ch.lines, ch.labels
         beat(self,
-             f"<bookmark mark='a'/> Here is the path: about {ib[2017]:.0f} billion a year before the pandemic, "
-             f"{ib[2021]:.1f} in 2021, {ib[2023]:.1f} in 2023, and about {C['est26']:.1f} this year. <bookmark mark='b'/> The "
-             "call says next year stays near this year's level, about a tenth below it at worst.",
+             "<bookmark mark='a'/> The path so far, as chapter four told it: the boom of 2021, the slump when rates rose, and "
+             "close to thirteen billion in 2026. "
+             "<bookmark mark='b'/> The call says next year holds roughly 2026's pace, falling no more than about "
+             f"{100 * (1 - C['target'] / C['est26']):.0f} per cent below it.",
              base=[ch.frame, src], steps=[VGroup(L["Goldman Sachs: investment banking fees"], Lb["Goldman Sachs: investment banking fees"]),
                                           VGroup(tgt, tl)])
 
@@ -115,7 +116,7 @@ class Called(VoiceoverScene):
                    tx("financing revenue: the lending to funds, and its next Archegos", 18, FIN),
                    tx("whether the machines and private lenders take more of the balance sheet", 18, MACHINE)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
              "Three things to watch. <bookmark mark='a'/> New listings, their fees and their first-day jumps. "
              "<bookmark mark='b'/> Financing: the fast-growing lending to funds, and whether it has another Archegos in it. "

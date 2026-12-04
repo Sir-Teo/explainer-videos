@@ -50,7 +50,8 @@ class Intermission(VoiceoverScene):
         lo = sorted(T["spread"].values())
         rank = 100 * sum(1 for v in lo if v < T["last_v"]) / len(lo)
         beat(self,
-             f"<bookmark mark='a'/> In the latest month, Aaa bonds yielded {T['aaa_last']:.2f} per cent <bookmark mark='b'/> and Baa "
-             f"bonds {T['baa_last']:.2f}. <bookmark mark='c'/> A gap of {T['last_v']:.2f} points: narrower than in "
-             f"{100 - rank:.0f} per cent of the months since 1919. Lenders are calm, and by this series' reading calm is when ratings are tested least.",
+             f"<bookmark mark='a'/> In the latest month, Aaa bonds yielded about {T['aaa_last']:.1f} per cent <bookmark mark='b'/> "
+             "and Baa bonds a little more. <bookmark mark='c'/> The gap, under half a point, was narrower than in "
+             f"{100 - rank:.0f} per cent of the months since 1919. Lenders are calm. The last time the grades were tested hard, the "
+             f"gap was about {T['peak08_v'] / T['last_v']:.0f} times as wide.",
              base=[src], steps=list(c))

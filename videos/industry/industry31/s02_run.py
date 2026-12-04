@@ -10,6 +10,7 @@ class Run(VoiceoverScene):
              "short drive, and two cents of profit on every dollar if nothing goes wrong.", lit=("unit", "make"))
         self.store()
         self.dollar()
+        self.choose()
         self.price()
         self.cut()
         self.staff()
@@ -24,10 +25,14 @@ class Run(VoiceoverScene):
                         (f"{100 * U['base']['margin']:.1f}%", "left as profit", GOOD)], y=-2.0, size=34, span=11)
         tag = estimate_tag("the Works: a supermarket with Kroger's gross margin and this series' assumptions for its costs", size=12)
         beat(self,
-             "Here is the store. <bookmark mark='a'/> It sells fifty million dollars a year; Kroger's revenue divided by its "
-             f"supermarkets comes to about fifty-five million each, pharmacies and fuel included. <bookmark mark='b'/> After paying for the goods it keeps {100 * U['gm']:.1f} cents of each "
-             "dollar, Kroger's own gross margin in 2025. <bookmark mark='c'/> And after the staff, the rent and everything "
-             f"else, {100 * U['base']['margin']:.1f} cents is left: {U['base']['profit'] / 1e6:.2f} million dollars a year.",
+             "Your store is one of the Works, the model companies these films build in code, each set against a real "
+             "company's accounts; this one is matched to Kroger, the largest of America's supermarket companies. "
+             "<bookmark mark='a'/> It sells fifty million dollars a year; Kroger's revenue divided by its supermarkets "
+             "comes to about fifty-five million each, pharmacies and fuel included. <bookmark mark='b'/> What is left "
+             "after paying for the goods is called the gross margin, and here it is "
+             f"{100 * U['gm']:.1f} cents of each dollar, Kroger's own figure for 2025. <bookmark mark='c'/> And after the "
+             f"staff, the rent and everything else, {100 * U['base']['margin']:.1f} cents is left: "
+             f"{U['base']['profit'] / 1e6:.2f} million dollars a year.",
              base=[shop, shelf, tag], steps=[c[0], c[1], c[2]])
 
     def dollar(self):
@@ -49,6 +54,22 @@ class Run(VoiceoverScene):
              f"<bookmark mark='e'/> {100 * parts[4][1]:.1f} cents is yours.",
              base=[hd, tag], steps=[VGroup(bar[i], labs[i]) for i in range(5)])
 
+    def choose(self):
+        U = R["run"]
+        shelf = draw.shelf(4.4, rows=3, n=7).move_to([0, 1.6, 0])
+        q = tx("Your rivals are a short drive away. Where do you set your prices against theirs?", 19, WHITE, bold=True
+               ).next_to(shelf, DOWN, buff=0.35)
+        c = stat_cards([("-3%", "cheaper, to win shoppers from them", BAD), ("0%", "level with them", ALL),
+                        ("+3%", "dearer, to earn more on every basket", MASS)], y=-1.9, size=34, span=12.2)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             "Now your first decision, the price on every shelf. <bookmark mark='a'/> You could undercut your rivals by "
+             "three per cent and hope to fill the car park. <bookmark mark='b'/> You could stay level with them. "
+             "<bookmark mark='c'/> Or you could charge three per cent more, and earn more on every basket from the "
+             "shoppers who stay. Which leaves you with the most profit at the end of the year? Pause the film here, "
+             "and decide before the next picture.",
+             base=[shelf, q, tag], steps=[c[0], c[1], c[2]])
+
     def price(self):
         U = R["run"]
         bp = {(p - 1) * 100: v / 1e6 for p, v in U["by_price"].items()}
@@ -61,8 +82,10 @@ class Run(VoiceoverScene):
         m2 = marker(ch.ax, 3, U["by_price"][1.03] / 1e6, f"3% dearer: ${U['by_price'][1.03] / 1e6:.2f}m", BAD, side=RIGHT)
         tag = estimate_tag(f"the Works: for each 1% dearer, about {abs(U['elasticity']):.1f}% fewer sales (shoppers have rivals nearby)", size=12)
         beat(self,
-             "Your first lever is price. <bookmark mark='a'/> Your shoppers have other stores nearby, so if you are one per "
-             f"cent dearer than them you lose about {abs(U['elasticity']):.1f} per cent of your sales. <bookmark mark='b'/> "
+             "Level wins, narrowly. <bookmark mark='a'/> Your shoppers have other stores nearby, so for every one per "
+             f"cent you are dearer than them you lose about {abs(U['elasticity']):.1f} per cent of your sales, and for every "
+             "one per cent cheaper you win about as many. The curve of profit peaks right where you are. "
+             "<bookmark mark='b'/> "
              f"Cut prices three per cent and you win shoppers, but profit falls to {U['by_price'][0.97] / 1e6:.2f} million. "
              f"<bookmark mark='c'/> Raise them three per cent and it falls to {U['by_price'][1.03] / 1e6:.2f} million, as "
              "shoppers drift away. Competition has already put your prices about where they should be: the thin margin is "
@@ -120,15 +143,16 @@ class Run(VoiceoverScene):
              base=[rows.axis, lab, tag], steps=[rows[0], rows[1], VGroup(rows[2], rows[3])])
 
     def lesson(self):
+        U = R["run"]
         g = VGroup(tx("What Run it shows", 22, WHITE, bold=True),
                    tx("three-quarters of every dollar is the goods; the rest is staff, rent and the lorries", 18, GOODS),
                    tx("the price is set by the rivals down the road, not by the store", 18, MASS),
-                   tx("a 1% price cut needs 6% more sales to pay for itself", 18, BAD),
+                   tx(f"a 1% price cut needs {100 * U['cut1_need']:.0f}% more sales to pay for itself", 18, BAD),
                    tx("so the money is made by running the store well, and running many of them", 18, GOOD)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' summary of the Works' store", size=12)
+        tag = estimate_tag("a summary of the Works' store", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> three-quarters of each dollar is the goods. <bookmark mark='b'/> The price is set by "
+             "Four things to take out of the store. <bookmark mark='a'/> Three-quarters of each dollar is the goods. <bookmark mark='b'/> The price is set by "
              "the rivals down the road. <bookmark mark='c'/> A small price war wipes out the profit. <bookmark mark='d'/> "
              "The money is made by running each store a little better than the next, and by running thousands of them "
              "with the same lorries, the same warehouses and the same buyers. That is what the rest of this film is about.",

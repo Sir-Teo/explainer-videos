@@ -17,3 +17,7 @@ SCENES = [
     ("s12_called", "Called", "10. Called it?"),
     ("s13_outro", "Outro", "Double, for a hundred years"),
 ]
+
+# Chapters re-rendered at a yearly refresh (SYLLABUS §1.3): tobacco's latest year, the latest growth, the landscape and
+# the call. The rest (the brand's dollar, advertising, the shelf, the bottlers, pricing power) is durable.
+DATED = ("s09_tobacco", "s10_growth", "s11_landscape", "s12_called")

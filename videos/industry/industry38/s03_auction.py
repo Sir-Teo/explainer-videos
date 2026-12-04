@@ -84,9 +84,9 @@ class Auction(VoiceoverScene):
         beat(self,
              "What makes the prices high is competition. <bookmark mark='a'/> With only two advertisers for a page, a thousand "
              f"pages earn {1000 * Cc[ns[0]]:.0f} dollars in the Works. <bookmark mark='b'/> Four, {1000 * Cc[ns[1]]:.0f}. "
-             f"<bookmark mark='c'/> Ten, {1000 * Cc[ns[2]]:.0f}. <bookmark mark='d'/> Twenty, {1000 * Cc[ns[3]]:.0f}. In this "
-             "series' reading, this is why the platforms court millions of small advertisers with self-service tools: every "
-             "extra bidder raises the price for all the others.",
+             f"<bookmark mark='c'/> Ten, {1000 * Cc[ns[2]]:.0f}. <bookmark mark='d'/> Twenty, {1000 * Cc[ns[3]]:.0f}. That is one "
+             "reason the platforms court millions of small advertisers with self-service tools, pages where anyone with a "
+             "card can buy an ad in minutes: every extra bidder raises the price for all the others.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
     def reserve(self):
@@ -115,6 +115,6 @@ class Auction(VoiceoverScene):
         src = source("Alphabet, Form 10-K for 2025", size=12)
         beat(self,
              "The real auctions report only averages. <bookmark mark='a'/> In 2025 Google sold six per cent more clicks on its "
-             "search pages than in 2024, <bookmark mark='b'/> at an average price seven per cent higher. More searches with "
+             "search pages than the year before, <bookmark mark='b'/> at an average price seven per cent higher. More searches with "
              "ads, and more competition for each, compound.",
              base=[src], steps=list(c))

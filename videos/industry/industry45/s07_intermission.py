@@ -23,8 +23,8 @@ class Intermission(VoiceoverScene):
              f"insuring business vehicles rose about {Pr['com_jump']:.0f} per cent, <bookmark mark='b'/> homes {Pr['home18']:.0f} per cent, "
              f"<bookmark mark='c'/> private cars {Pr['auto18']:.0f} per cent, <bookmark mark='d'/> against {Pr['cpi18']:.0f} per "
              "cent for prices in general. Over eight years, by these measures, insurance prices have only kept up with "
-             "inflation or lagged it. In this series' reading, the sharp rises since 2022 were mostly a catch-up with claims that "
-             "had got dearer first.",
+             "inflation or lagged it. As chapter three showed, claims got dearer first; the sharp price rises since 2022 came "
+             "after them.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def assets(self):
@@ -37,11 +37,12 @@ class Intermission(VoiceoverScene):
         src = source("Federal Reserve, Financial Accounts of the United States (Z.1), via FRED", size=12)
         L, Lb = ch.lines, ch.labels
         li, pc = T["life"], T["pc"]
+        assert li[min(li)] < 0.5   # 'under half a trillion'
         beat(self,
              "An intermission, with the Federal Reserve's accounts of what American insurers own. <bookmark mark='a'/> Life "
              f"insurers held about {li[max(li)]:.1f} trillion dollars of financial assets in the latest quarter, up from "
-             f"{1000 * li[min(li)]:.0f} billion in 1980. <bookmark mark='b'/> Property and casualty insurers held "
-             f"{pc[max(pc)]:.1f} trillion. In this series' reading, that is the float, added up across a country.",
+             "under half a trillion in 1980. <bookmark mark='b'/> Property and casualty insurers held "
+             f"{pc[max(pc)]:.1f} trillion. Most of it is held for policyholders: the float, added up across a country.",
              base=[ch.frame, hd, src], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def jobs(self):
@@ -61,8 +62,8 @@ class Intermission(VoiceoverScene):
         um = draw.umbrella(2.6, color=PREM).move_to([0, 0.4, 0])
         rain = VGroup(*[Line([x, 2.6, 0], [x - 0.15, 2.0, 0], color="#7EC8F5", stroke_width=2) for x in np.linspace(-3, 3, 11)])
         note = tx("insurance turns a large, uncertain loss for one into a small, certain cost for many", 19, STOCK, bold=True).to_edge(DOWN, buff=1.0)
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "<bookmark mark='a'/> In this series' reading, that is what all those people sell. <bookmark mark='b'/> They turn a "
+             "<bookmark mark='a'/> That is what all those people sell. <bookmark mark='b'/> They turn a "
              "large, uncertain loss for one person into a small, certain cost for many, and they keep the money in between.",
              base=[tag], steps=[VGroup(um, rain), note])

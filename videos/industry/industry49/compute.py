@@ -139,7 +139,22 @@ def results() -> dict:
         ms = [100 * sec[tk][y]["pretax"] / sec[tk][y]["revenue"] for y in ys
               if yy - 4 <= y <= yy and sec[tk][y].get("pretax") is not None and sec[tk][y].get("revenue")]
         comp.append(dict(ticker=tk, name=nm, group=grp, fy=yy, revenue=rev, margin=(float(np.median(ms)) if len(ms) >= 3 else None)))
-    R["landscape"] = dict(companies=comp)
+    # exchange groups abroad, in dollars at 2025 average rates (fx46.*, fx49.hkd), pre-tax margins on their own reports
+    cy = max(sec["CME"])
+    gbp, eur, hkd, jpy, inr = get("fx46.gbp"), get("fx46.eur"), get("fx49.hkd"), get("fx46.jpy"), get("fx46.inr")
+    world = [dict(name="CME Group", where="America", fy="2025", revenue=sec["CME"][cy]["revenue"],
+                  margin=100 * sec["CME"][cy]["pretax"] / sec["CME"][cy]["revenue"]),
+             dict(name="LSEG", where="Britain", fy="2025", revenue=get("lseg49.income") * gbp / 1000,
+                  margin=100 * get("lseg49.pbt") / get("lseg49.income"), adj=100 * get("lseg49.adj_pbt") / get("lseg49.income")),
+             dict(name="Deutsche Börse", where="Germany", fy="2025", revenue=get("db49.rev") * eur / 1000,
+                  margin=100 * get("db49.ebt") / get("db49.rev")),
+             dict(name="HKEX", where="Hong Kong", fy="2025", revenue=get("hkex49.rev") / hkd / 1000,
+                  margin=100 * get("hkex49.pbt") / get("hkex49.rev")),
+             dict(name="Japan Exchange Group", where="Japan", fy="to March 2026", revenue=get("jpx49.rev") / jpy / 1000,
+                  margin=100 * get("jpx49.pbt") / get("jpx49.rev")),
+             dict(name="NSE", where="India", fy="to March 2026", revenue=get("nse49.income") * 10 / inr / 1000,
+                  margin=100 * get("nse49.pbt") / get("nse49.income"))]
+    R["landscape"] = dict(companies=comp, world=world, nse_rank=get("nse49.rank"))
 
     # Called it?
     R["called"] = dict(aaa=get("fcic49.aaa"), six=get("fcic49.six"), perday=get("fcic49.perday"), down06=get("fcic49.down06"),
@@ -161,6 +176,7 @@ def main():
     print("clearing", R["clearing"])
     print("data", R["data"])
     print("index", R["index"])
+    print("world", [(w["name"], round(w["revenue"], 2), round(w["margin"], 1)) for w in R["landscape"]["world"]])
     T = R["traffic"]
     print("traffic", T["peak"], round(T["peak_v"], 2), T["peak08"], round(T["peak08_v"], 2), T["last"], round(T["last_v"], 2), T["aaa_last"], T["baa_last"])
     print("ratings", {k: v for k, v in R["ratings"].items() if k != "shares"})

@@ -40,8 +40,8 @@ class Hook(VoiceoverScene):
              f"<bookmark mark='a'/> In 2025 Alphabet sold {H['google']:.0f} billion dollars of advertising. <bookmark mark='b'/> "
              f"Meta, the owner of Facebook, Instagram and WhatsApp, {H['meta']:.0f} billion. <bookmark mark='c'/> Amazon, which "
              f"sells space on its own shop pages, {H['amazon']:.0f} billion. <bookmark mark='d'/> For comparison, the agency "
-             f"group Omnicom, which buys advertising on behalf of brands, took in {H['omc']:.0f} billion in all. In this series' "
-             "reading, the agencies were long the centre of this business; now the money runs through a handful of machines.",
+             f"group Omnicom, which buys advertising on behalf of brands, took in {H['omc']:.0f} billion in all. The agencies "
+             "were once the centre of this business; now the money runs through a handful of machines.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def person(self):

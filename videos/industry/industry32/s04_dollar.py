@@ -24,14 +24,14 @@ class Dollar(VoiceoverScene):
         hd = tx(f"a ${b:.0f} order on a marketplace, as the Works prices it", 20, WHITE, bold=True).to_edge(UP, buff=0.8)
         pk = draw.parcel(0.9).move_to([-5.6, -2.2, 0])
         tag = estimate_tag(f"the Works: a {get('am32.referral'):.0f}% referral fee as on Amazon's price list; the other fees, ads and "
-                           "the goods' cost are this series' assumptions", size=12)
+                           "the goods' cost are assumptions", size=12)
         beat(self,
              f"<bookmark mark='a'/> Of the forty dollars, about {D['goods']:.0f} paid the factory for the goods. "
              f"<bookmark mark='b'/> A referral fee of fifteen per cent, {D['referral']:.0f} dollars, goes to the platform "
              f"for the sale. <bookmark mark='c'/> About {D['fulfil']:.0f} more pays it to store, pick, pack and deliver the "
              f"parcel. <bookmark mark='d'/> {D['ads']:.2f} went on ads to be seen in the first place. <bookmark mark='e'/> "
              f"The seller keeps {D['keep']:.2f}, from which it pays its own staff, its photographs, its returns and its "
-             "unsold stock. The platform's share, fees and ads together, is close to a third of the price.",
+             "unsold stock. The platform's share, fees and ads together, is more than a third of the price.",
              base=[hd, pk, tag], steps=[VGroup(bar[i], labs[i]) for i in range(5)])
 
     def fees(self):
@@ -63,12 +63,13 @@ class Dollar(VoiceoverScene):
                      f"separately, Amazon recorded ${get('am32.ftc.settle'):.1f}bn in 2025 to settle another FTC lawsuit"], size=17).move_to([0, -0.9, 0])
         src = source("FTC press release, 26 September 2023; Amazon, Forms 10-K for 2023 and 2025, 10-Q for 2025 Q3", size=12)
         beat(self,
-             "Not everyone thinks a third is the whole story. <bookmark mark='a'/> In September 2023 the Federal Trade "
+             "Not everyone thinks a third, or a little more, is the whole story. <bookmark mark='a'/> In September 2023 the Federal Trade "
              f"Commission sued Amazon, saying that with all its fees together many sellers pay close to "
              f"{D['ftc']:.0f} per cent of their revenue to Amazon. That is an allegation, not a finding. <bookmark mark='b'/> "
              "The complaint says Amazon holds a monopoly and keeps it through its pricing rules, its advertising, the design "
              "of Prime and the promotion of its own products. <bookmark mark='c'/> Amazon disputes it, and the case is still "
-             "being fought. <bookmark mark='d'/> In 2025 Amazon paid 2.5 billion dollars to settle a different FTC lawsuit. "
+             f"being fought. <bookmark mark='d'/> In 2025 Amazon paid {get('am32.ftc.settle'):.1f} billion dollars to settle a "
+             "different FTC lawsuit. "
              "Whatever the courts decide, the question is the one Run it asked: what can sellers do instead?",
              base=[src], steps=[q, VGroup(b[0], b[1]), b[2], b[3]])
 
@@ -84,7 +85,7 @@ class Dollar(VoiceoverScene):
         src = source("Amazon.com, Form 10-K for 2025", size=12)
         beat(self,
              "Now look from the platform's side. <bookmark mark='a'/> Amazon's sellers paid it "
-             f"{D['amzn_3p']:.0f} billion dollars in 2025 in commissions and delivery fees, <bookmark mark='b'/> and "
+             f"{D['amzn_3p']:.0f} billion dollars that year in commissions and delivery fees, <bookmark mark='b'/> and "
              f"advertisers, many of them the same sellers, another {D['amzn_ads']:.0f} billion. <bookmark mark='c'/> But "
              f"moving parcels cost Amazon {D['amzn_ship']:.0f} billion in shipping <bookmark mark='d'/> and "
              f"{D['amzn_fulfil']:.0f} billion to run its warehouses, take payments and answer customers. Those costs also "

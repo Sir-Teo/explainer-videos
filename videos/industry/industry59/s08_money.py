@@ -26,8 +26,8 @@ class Money(VoiceoverScene):
         t = ctable(rows, col_x=[-6.4, -2.4, 0.2, 3.2], top=2.0, row_h=0.62, size=16, colors=[WHITE, LIVE, DEAD, NEW])
         src = source("SEC company facts (Forms 10-K and 20-F): revenue and operating income, 2020-2025; this series' sums", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here are six listed companies in industries still being born. <bookmark mark='b'/> From 2020 "
-             f"to 2025 the two air-taxi makers, Joby and Archer, had almost no revenue and lost about "
+             "<bookmark mark='a'/> Here are six listed companies in industries still being born. <bookmark mark='b'/> In the six "
+             f"years to 2025 the two air-taxi makers, Joby and Archer, had almost no revenue and lost about "
              f"{-M['JOBY']['opinc']:.1f} and {-M['ACHR']['opinc']:.1f} billion dollars from operations. "
              "<bookmark mark='c'/> Virgin Galactic, the space-tourism company, and QuantumScape, the battery maker, much the "
              "same. IonQ, the quantum-computer maker, and Pony.ai, the robotaxi company, have customers, but lost several "
@@ -63,9 +63,9 @@ class Money(VoiceoverScene):
         src = source("IonQ, Forms 10-K (SEC company facts)", size=12)
         M = R["money"]["IONQ"]
         beat(self,
-             "<bookmark mark='a'/> The revenue can grow fast from nothing. IonQ's went from about "
-             f"{I[2021] * 1000:.0f} million dollars in 2021 to {I[2025] * 1000:.0f} million in 2025. <bookmark mark='b'/> Its "
-             f"operating loss in 2025 was {-M['op25'] * 1000:,.0f} million: the business was growing, and so was the bill.",
+             "<bookmark mark='a'/> The revenue can grow fast from nothing. IonQ's went from almost nothing in 2021 to "
+             f"{I[2025] * 1000:.0f} million dollars in 2025. <bookmark mark='b'/> But its operating loss that year was "
+             f"{-M['op25'] * 1000:,.0f} million: the business was growing, and so was the bill.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:-1]), rows[-1]])
 
     def planet(self):

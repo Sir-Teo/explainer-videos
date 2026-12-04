@@ -38,8 +38,9 @@ class Dollar(VoiceoverScene):
         src = source("Walmart, Form 10-K for fiscal 2026: Walmart U.S. segment", size=12)
         beat(self,
              "The American stores are the core of it. <bookmark mark='a'/> Walmart U.S. sold "
-             f"{get('wm31.us.sales'):.0f} billion dollars of goods in the year to January 2026 <bookmark mark='b'/> at an "
-             f"operating margin of {get('wm31.us.op'):.1f} per cent, <bookmark mark='c'/> which comes to about "
+             f"{get('wm31.us.sales'):.0f} billion dollars of goods in the year to January 2026. <bookmark mark='b'/> Its "
+             f"operating margin, operating profit as a share of sales, was {get('wm31.us.op'):.1f} per cent, "
+             "<bookmark mark='c'/> which comes to about "
              f"{get('wm31.us.sales') * get('wm31.us.op') / 100:.0f} billion dollars, <bookmark mark='d'/> from "
              f"{get('wm31.us.units'):,} stores. Five cents in the dollar, earned on almost half a trillion dollars of sales.",
              base=[shops, src], steps=[c[0], c[1], c[2], c[3]])
@@ -66,10 +67,12 @@ class Dollar(VoiceoverScene):
         beat(self,
              "Now line up the retailers by what they keep. <bookmark mark='a'/> Costco and BJ's, the warehouse clubs, keep "
              f"only {M['Costco']['gross']:.0f} and {bj:.0f} cents of each dollar after "
-             "paying for the goods. <bookmark mark='b'/> The supermarkets, Walmart and Target, about a quarter. "
+             "paying for the goods. <bookmark mark='b'/> The supermarkets and the big general stores, Kroger, Walmart, "
+             "Albertsons and Target, about a quarter. "
              "<bookmark mark='c'/> The dollar stores and Sprouts, which sells fresh and organic food, more than a third. "
-             "But follow each line to its green end: after running the shops, almost all of them keep between one and "
-             f"seven cents. Costco {M['Costco']['net']:.1f}, Walmart {M['Walmart']['net']:.1f}, Kroger {M['Kroger']['net']:.1f}.",
+             "But follow each line to its green end, the net margin, what is kept after running the shops, paying "
+             f"interest and paying tax. None keeps more than seven cents: Costco {M['Costco']['net']:.1f}, Walmart "
+             f"{M['Walmart']['net']:.1f}, and Kroger and Albertsons less than one in their latest year.",
              base=[pa, key, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:6]), VGroup(*rows[6:])])
 
     def kroger(self):
@@ -90,15 +93,16 @@ class Dollar(VoiceoverScene):
              base=[hd, src], steps=[VGroup(bar[i], labs[i]) for i in range(3)])
 
     def reading(self):
-        g = VGroup(tx("Why the margin is thin, in this series' reading", 21, WHITE, bold=True),
+        g = VGroup(tx("Why the margin is thin: a reading of the accounts", 21, WHITE, bold=True),
                    tx("shoppers can compare the price of milk and bread in a glance", 18, MASS),
                    tx("rivals are a short drive or a click away", 18, ONLINE),
                    tx("and the goods are the same brands, from the same suppliers, in every store", 18, GOODS),
                    tx("so the only lasting edge is cost: buying, moving and selling for less", 18, GOOD)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("a reading, not a filed fact", size=12)
         beat(self,
-             "Why so thin? In this series' reading, <bookmark mark='a'/> shoppers know the price of milk and bread, "
+             "Why so thin? The filings give the numbers, not the reasons, so what follows is our reading of them. "
+             "<bookmark mark='a'/> Shoppers know the price of milk and bread, "
              "<bookmark mark='b'/> a rival is always a short drive or a click away, <bookmark mark='c'/> and most of the "
              "goods are the same brands in every store. <bookmark mark='d'/> So the only edge that lasts is cost: buying "
              "for less, moving for less and selling for less than anyone else, at a scale nobody else can match. Every other "

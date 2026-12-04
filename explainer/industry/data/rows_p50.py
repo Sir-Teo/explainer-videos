@@ -28,6 +28,7 @@ COOPER = "https://cowles.yale.edu/sites/default/files/2023-01/Updated_the_price_
 COOPER_S = ("Cooper, Craig, Gaynor and Van Reenen, 'The Price Ain't Right? Hospital Prices and Health Spending on the Privately "
             "Insured', Quarterly Journal of Economics 134(1), 2019")
 BCBS = "https://www.texastribune.org/2019/12/16/blue-cross-and-blue-shield-texas-90-years-service-began-teachers/"
+BCBS_NR = "https://bcbstx.com/newsroom/news-releases/2024/95-years-strong-celebrates-milestone-anniversary"
 
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
@@ -44,7 +45,13 @@ def hca(key, value, unit, definition, fact="FY2025"):
 
 def bcbs(key, value, unit, definition):
     return r(key, value, unit, definition, "Blue Cross and Blue Shield of Texas, '90 years of service began with teachers' (Texas Tribune, "
-             "2019)", BCBS, "1929-12", kind="press", note="the insurer's own account of its origin")
+             "2019)", BCBS, "1929-12", kind="press", note="the insurer's own account of its origin: sponsor content written by a "
+             "BCBSTX executive and placed on the Texas Tribune's site, not the Tribune's reporting; checked 2026-12-03")
+
+
+def bcbs_nr(key, value, unit, definition):
+    return r(key, value, unit, definition, "Blue Cross and Blue Shield of Texas, news release '95 years strong' (20 December 2024)",
+             BCBS_NR, "1929-12-20", kind="filing", note="the insurer's own account of its origin; checked 2026-12-03")
 
 
 def nhe(key, value, unit, definition, fact="2024"):
@@ -61,11 +68,11 @@ def cooper(key, value, unit, definition):
 
 add(
     # the Baylor plan
-    bcbs("bc50.1929", 1929, "year", "in December 1929 Justin Ford Kimball, overseeing Baylor University Hospital in Dallas, found that many "
-         "of the unpaid bills were teachers'"),
-    bcbs("bc50.cents", 50, "cents a month", "a teacher could prepay 50 cents a month, $6.00 a year, to cover a 21-day stay at a Baylor "
-         "hospital, including operating room, anesthesia and laboratory charges"),
-    bcbs("bc50.days", 21, "days", "days of hospital stay covered by the Baylor plan"),
+    bcbs("bc50.1929", 1929, "year", "in December 1929 Justin Ford Kimball, in a new job overseeing Baylor University Hospital in Dallas, "
+         "found that many of the unpaid bills were teachers' (the insurer's news release of 2024 dates the plan to 20 December 1929)"),
+    bcbs_nr("bc50.cents", 50, "cents a month", "a teacher could prepay 50 cents a month, $6.00 a year, to cover a 21-day stay at a Baylor "
+         "hospital (the 2019 account adds: including operating room, anesthesia and laboratory charges)"),
+    bcbs_nr("bc50.days", 21, "days", "days of hospital stay covered by the Baylor plan"),
     bcbs("bc50.enrolled", 75, "percent", "share of Dallas educators who enrolled ('some 75%'); the plan grew into Blue Cross and Blue Shield "
          "of Texas"),
 
@@ -171,4 +178,59 @@ add(
     wk("wk50.p_medicaid", 14300, "US$ per case", "Medicaid's price per admission", 9000, 18000),
     wk("wk50.p_comm", 28500, "US$ per case", "private insurers' negotiated price per admission", 20000, 40000),
     wk("wk50.wages", 5, "percent a year", "growth of staff cost per day in Run it", 2, 8),
+)
+
+
+# The landscape abroad, added 2026-12-03: the leading private groups' own results (converted at the 2025 average rates in
+# rows_p46, fx46.*) and the official hospital counts of China and Japan.
+C2 = "2026-12-03"
+FSE = "https://www.fresenius.com/sites/default/files/2026-02/20260225_fse_presserelease_q4_2025.pdf"
+APOLLO = "https://archives.nseindia.com/corporate/APOLLOHOSP_20052026181700_SE_outcome_Board_Meeting.pdf"
+NHC = ("https://www.nhc.gov.cn/guihuaxxs/c100133/202512/f1c3a3c617484a27a1a26a468afbaeee/files/"
+       "2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1"
+       "%E5%85%AC%E6%8A%A5-20251201161542231.pdf")
+NHC_S = "National Health Commission of China, Statistical Bulletin on the Development of Health in China, 2024 (December 2025)"
+MHLW = "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/02sisetu06.pdf"
+MHLW_S = "Ministry of Health, Labour and Welfare of Japan, Survey of Medical Institutions 2024, summary of results (tables 3 and 6)"
+
+
+def w(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    w("fse50.rev", 13550, "EUR million", "Fresenius Helios revenue, 2025 (Helios Germany EUR 8,121m, Helios Spain EUR 5,429m)",
+      "Fresenius, press release on Q4 and full-year 2025 (25 February 2026)", FSE, "FY2025"),
+    w("fse50.ebit", 1328, "EUR million", "Fresenius Helios EBIT before special items, 2025: a 9.8% margin (Germany 8.2%, Spain 12.3%)",
+      "Fresenius, press release on Q4 and full-year 2025", FSE, "FY2025"),
+    w("fse50.hospitals", 140, "hospitals", "'With around 140 hospitals and countless outpatient facilities, Fresenius Helios is the "
+      "leading private hospital operator in Germany and Spain, treating around 27 million patients every year'", "Fresenius, press "
+      "release on Q4 and full-year 2025", FSE, "2026-02"),
+    w("apl50.rev", 12555, "INR crore", "Apollo Hospitals Enterprise, healthcare services (hospitals) revenue, year to 31 March 2026 "
+      "(INR 11,147 crore a year earlier); the group's consolidated revenue was INR 25,229 crore", "Apollo Hospitals Enterprise, "
+      "results release for Q4 FY2026, filed with the National Stock Exchange of India (20 May 2026)", APOLLO,
+      "FY2026 (to 2026-03-31)"),
+    w("apl50.ebitda", 24.4, "percent", "Apollo's healthcare services EBITDA margin, year to 31 March 2026 (EBITDA INR 3,069 crore)",
+      "Apollo Hospitals Enterprise, results release for Q4 FY2026", APOLLO, "FY2026 (to 2026-03-31)"),
+    w("apl50.beds", 8131, "beds", "Apollo's operating beds at 31 March 2026 (excluding AHLL and managed beds); occupancy 68% in the "
+      "quarter to March 2026", "Apollo Hospitals Enterprise, results release for Q4 FY2026", APOLLO, "2026-03-31"),
+    w("nhc50.public_n", 11754, "hospitals", "public hospitals in China, end of 2024 (11,772 a year earlier)", NHC_S, NHC, "2024-12-31",
+      kind="official"),
+    w("nhc50.private_n", 26956, "hospitals", "private (non-public) hospitals in China, end of 2024", NHC_S, NHC, "2024-12-31",
+      kind="official"),
+    w("nhc50.public_beds", 69.0, "percent", "public hospitals' share of hospital beds in China, end of 2024", NHC_S, NHC, "2024-12-31",
+      kind="official"),
+    w("nhc50.public_adm", 82.3, "percent", "public hospitals' share of hospital admissions in China, 2024 (209.596 million of them; "
+      "private hospitals 45.024 million)", NHC_S, NHC, "2024", kind="official"),
+    w("mhlw50.n", 8060, "hospitals", "hospitals in Japan, 1 October 2024 (8,122 a year earlier)", MHLW_S, MHLW, "2024-10-01",
+      kind="official"),
+    w("mhlw50.mc_n", 5626, "hospitals", "hospitals run by medical corporations (iryo hojin), 1 October 2024: 69.8% of all hospitals",
+      MHLW_S, MHLW, "2024-10-01", kind="official"),
+    w("mhlw50.mc_beds", 56.3, "percent", "medical corporations' share of hospital beds, 1 October 2024 (827,323 of 1,469,845)", MHLW_S,
+      MHLW, "2024-10-01", kind="official"),
+    w("mhlw50.public_n", 1546, "hospitals", "hospitals run by the state (317), public medical institutions (1,182) and social "
+      "insurance bodies (47), 1 October 2024", MHLW_S, MHLW, "2024-10-01", kind="official"),
+    w("mhlw50.public_beds", 29.8, "percent", "their share of hospital beds (8.3% + 20.5% + 1.0%), 1 October 2024", MHLW_S, MHLW,
+      "2024-10-01", kind="official"),
+    w("mhlw50.beds", 1469845, "beds", "hospital beds in Japan, 1 October 2024", MHLW_S, MHLW, "2024-10-01", kind="official"),
 )

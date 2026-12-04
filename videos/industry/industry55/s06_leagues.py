@@ -61,11 +61,10 @@ class Leagues(VoiceoverScene):
         hd = tx("Manchester United, year to June 2026", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Manchester United plc, Form 20-F for the year to 30 June 2026", size=12)
         beat(self,
-             "<bookmark mark='a'/> Open leagues push clubs to spend. Manchester United "
-             f"took in {L['mu_rev']:.0f} million pounds. <bookmark mark='b'/> It spent {L['mu_staff_abs']:.0f} million on staff, "
-             f"mostly players' wages, about {L['mu_staff']:.0f} per cent of revenue. <bookmark mark='c'/> And "
-             f"{L['mu_amort']:.0f} million more in amortization: transfer fees paid to other clubs for players, spread over their "
-             f"contracts. Together, {L['mu_ratio']:.0f} per cent of revenue. <bookmark mark='d'/> It lost "
+             "<bookmark mark='a'/> Open leagues push clubs to spend. Take Manchester United's revenue again. "
+             f"<bookmark mark='b'/> It spent {L['mu_staff']:.0f} per cent of it on staff, mostly players' wages. "
+             "<bookmark mark='c'/> And more again in amortization: transfer fees paid to other clubs for players, spread over "
+             f"their contracts. Together, {L['mu_ratio']:.0f} per cent of revenue. <bookmark mark='d'/> It lost "
              f"{-L['mu_loss']:.0f} million pounds.",
              base=[rows.axis, hd, src], steps=list(rows))
 
@@ -92,7 +91,7 @@ class Leagues(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> So Europe's football authorities now cap spending as a share of revenue. UEFA allows clubs "
              f"in its competitions to spend at most {L['uefa']:.0f} per cent of revenue on wages, transfers and agents' fees. "
-             f"<bookmark mark='b'/> From 2026 the Premier League sets a green line at {L['green']:.0f} per cent, "
+             f"<bookmark mark='b'/> From this season the Premier League sets a green line at {L['green']:.0f} per cent, "
              f"<bookmark mark='c'/> and a red line at {L['red']:.0f}: between the two a club pays a levy, and above the red "
              "line it breaks the rules. These caps are shares of each club's own income, so a rich club may still spend far "
              "more than a poor one.",
@@ -105,11 +104,11 @@ class Leagues(VoiceoverScene):
                         (mn(L["gb_net"], 1), "net income, with investment gains and the ESPN stake", CLUB)], y=0.4, size=38, span=12.4)
         src = source("Green Bay Packers' reports of 2025 and 2026 (packers.com)", size=12)
         beat(self,
-             "<bookmark mark='a'/> In a closed league with a cap the picture is calmer. The Packers made an operating profit of "
-             f"{L['gb_op25']:.1f} million dollars in the year to March 2025. <bookmark mark='b'/> The next year, new contracts "
-             "and the accounting for released and traded players turned that into a small operating loss, which the club calls "
-             "an anomaly. <bookmark mark='c'/> Investment gains and the league's equally shared stake in ESPN, received for "
-             f"selling it the NFL Network, still left net income of {L['gb_net']:.1f} million.",
+             "<bookmark mark='a'/> In a closed league with a cap the picture is calmer. The Packers made an operating profit "
+             f"of {L['gb_op25']:.1f} million dollars in the year to March 2025. <bookmark mark='b'/> The next year, new "
+             "contracts and the accounting for released and traded players turned that into a small operating loss, which the "
+             "club calls an anomaly. <bookmark mark='c'/> Investment gains and the league's equally shared stake in ESPN, "
+             "received for selling it the NFL Network, still left the net income we met at the start.",
              base=[src], steps=list(c))
 
     def f1(self):
@@ -119,11 +118,11 @@ class Leagues(VoiceoverScene):
         car = draw.race_car(2.4).move_to([0, -1.8, 0])
         src = source("Liberty Media Corporation, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Formula One is closed too: ten teams in 2025 and an eleventh, Cadillac, from 2026, under an "
-             "agreement with the owner and the sport's governing body. "
-             f"In 2025 it paid the teams {L['f1_teams']:,.0f} million dollars from a prize fund, <bookmark mark='b'/> "
-             f"{L['f1_share']:.0f} per cent of its revenue, shared mainly by their places in earlier constructors' "
-             "championships, with something for long success and heritage, under the Concorde Agreement that began in 2026.",
+             "<bookmark mark='a'/> Formula One is closed too: ten teams last year and an eleventh, Cadillac, this year, under "
+             f"an agreement with the owner and the sport's governing body. In 2025 it paid the teams {L['f1_teams']:,.0f} "
+             "million dollars from a prize fund, <bookmark mark='b'/> more than a third of its revenue, shared mainly by "
+             "their places in earlier constructors' championships, with something for long success and heritage, under the "
+             "Concorde Agreement that began this year.",
              base=[car, src], steps=list(c))
 
     def works(self):
@@ -138,10 +137,10 @@ class Leagues(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The Works shows why. <bookmark mark='b'/> Owners who maximize profit in a closed league "
              f"pay players about {100 * U['none']['players_share']:.0f} per cent of revenue and all make money. "
-             "<bookmark mark='c'/> Owners who care about winning, and spend whatever comes in, pay about half and make nothing. "
-             "<bookmark mark='d'/> Add relegation, and the clubs near the bottom must spend to survive, so "
+             "<bookmark mark='c'/> Owners who care about winning, and spend whatever comes in, pay about half and make "
+             "nothing. <bookmark mark='d'/> Add relegation, and the clubs near the bottom must spend to survive, so "
              f"{U['open']['losers']} of thirty expect to lose money once the risk of going down is counted. "
-             "<bookmark mark='e'/> Add owners willing to put in money of their own, and every club loses. In this reading, "
+             "<bookmark mark='e'/> Add owners willing to put in money of their own, and every club loses. On this evidence, "
              "European football's losses are less a failure of management than the result of the league's design and of what "
              "its owners want.",
              base=[t[0], tag], steps=[VGroup()] + list(t[1:]))

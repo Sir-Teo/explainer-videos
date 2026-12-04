@@ -29,7 +29,7 @@ class Three(VoiceoverScene):
             t.move_to(box)
             cols.add(VGroup(box, t))
         cols.arrange(RIGHT, buff=0.4).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
              "An investment bank is three businesses that share a name. <bookmark mark='a'/> It advises companies on buying and "
              "selling each other, for a fee that is mostly paid only if the deal happens. <bookmark mark='b'/> It sells new shares "
@@ -50,13 +50,14 @@ class Three(VoiceoverScene):
         src = source("The Goldman Sachs Group, Form 10-K for 2025 (other items of $1.2bn not shown)", size=12)
         order = [0, 1, 2, 3, 4, 5, 6, 7]
         beat(self,
-             f"Here is Goldman Sachs's money last year, {T['nr25']:.0f} billion dollars, by what it was paid for. "
-             f"<bookmark mark='a'/> Advice on deals: {g['adv']:.1f} billion. <bookmark mark='b'/> Selling new shares, "
-             f"{g['ecm']:.1f}, <bookmark mark='c'/> and new bonds, {g['dcm']:.1f}. <bookmark mark='d'/> Trading bonds, currencies "
-             f"and commodities, what the firm calls FICC, {g['ficc_i']:.1f}, <bookmark mark='e'/> and lending against them, "
-             f"{g['ficc_f']:.1f}. <bookmark mark='f'/> Trading shares, {g['eq_i']:.1f}, <bookmark mark='g'/> and lending to "
-             f"funds that buy shares, {g['eq_f']:.1f}. <bookmark mark='h'/> And managing money for institutions and rich "
-             f"families, {g['awm']:.1f}.",
+             f"Take Goldman Sachs's money in 2025, {T['nr25']:.0f} billion dollars, and sort it by what it was paid for. "
+             f"<bookmark mark='a'/> Advice on deals, {g['adv']:.1f} billion. <bookmark mark='b'/> Selling new shares "
+             "<bookmark mark='c'/> and new bonds for companies: together with the advice, the deals, about "
+             f"{T['ib']:.0f} billion. <bookmark mark='d'/> Trading bonds, currencies and commodities, which the firm calls FICC: "
+             "fixed income, currencies and commodities. <bookmark mark='e'/> Then lending against them. "
+             "<bookmark mark='f'/> Trading shares, <bookmark mark='g'/> and lending to funds that buy shares. "
+             "<bookmark mark='h'/> And the largest single piece: managing money for institutions and rich families, "
+             f"{g['awm']:.1f} billion.",
              base=[hd, src], steps=[tm[i] for i in order])
 
     def mix(self):
@@ -106,9 +107,9 @@ class Three(VoiceoverScene):
         src = source("Morgan Stanley, Form 10-K for 2025 (investment management not shown)", size=12)
         beat(self,
              f"<bookmark mark='a'/> Its old rival, Morgan Stanley, earned {M['isg']:.0f} billion dollars from deals and markets "
-             f"last year. <bookmark mark='b'/> And almost as much, {M['wm']:.0f} billion, from its financial advisers and the "
-             "savings of millions of families. In this series' reading, both firms have spent the years since 2008 adding "
-             "businesses that pay steadily to the ones that pay in booms.",
+             f"in 2025. <bookmark mark='b'/> And almost as much, {M['wm']:.0f} billion, from its financial advisers and the "
+             "savings of millions of families. As we read them, both firms have spent the years since 2008 adding businesses "
+             "that pay steadily, like managing savings, to the ones that pay in booms.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def lesson(self):
@@ -117,9 +118,9 @@ class Three(VoiceoverScene):
                  ("markets: spreads and interest on a large balance sheet", EQ),
                  ("today the markets and the money managed are most of the money", AWM)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> advice earns a fee, mostly if the deal happens. <bookmark mark='b'/> Underwriting earns a "
-             "cut of the money raised. <bookmark mark='c'/> Markets earn spreads and interest on a large balance sheet. "
+             "One roof, three ways of being paid. <bookmark mark='a'/> Advice earns a fee, mostly if the deal happens. "
+             "<bookmark mark='b'/> Underwriting earns a cut of the money raised. <bookmark mark='c'/> Markets earn spreads and interest on a large balance sheet. "
              "<bookmark mark='d'/> And today the markets and the money managed for others are most of the money.",
              base=[head("Three businesses"), tag], steps=list(g))

@@ -56,11 +56,11 @@ class Landscape(VoiceoverScene):
              "How do America's airlines compare with the rest of the world? This chart sets the largest groups of each "
              "region side by side, in dollars, with what each kept from a dollar of revenue. <bookmark mark='a'/> America's "
              "three biggest lead on size, and Delta keeps the most of them. <bookmark mark='b'/> Europe has three groups of "
-             "almost the same size, Lufthansa, IAG and Air France-KLM, each built by merging national airlines across "
-             "borders. Ryanair, far smaller, keeps more of each dollar than any of them. <bookmark mark='c'/> China's three "
-             "state-controlled groups are each about as big as Southwest, and kept next to nothing. <bookmark mark='d'/> "
-             "Japan Airlines, and Korean Air, now with Asiana, are smaller and steadier. <bookmark mark='e'/> And Emirates, "
-             "one airline from one city, is bigger than Southwest and kept fifteen cents in the dollar, more than any group "
+             "almost the same size, Lufthansa, IAG and Air France-KLM, not far behind them. Ryanair, far smaller, keeps more "
+             "of each dollar than any of them. <bookmark mark='c'/> China's three state-controlled groups are each a little "
+             "smaller than Southwest, and kept next to nothing or lost a little. <bookmark mark='d'/> Japan Airlines, and "
+             "Korean Air, now with Asiana, are smaller again, and kept a few cents each. <bookmark mark='e'/> And Emirates, "
+             "a single airline based in Dubai, is bigger than Southwest and kept fifteen cents in the dollar, more than any group "
              "on the chart. <bookmark mark='f'/> India's leader is missing: IndiGo's accounts could not be reached for this "
              "film, but by the regulator's count it carries nearly two of every three passengers flying within India.",
              base=[rows.axis, hl, hr, hd, src], steps=[pick("America"), pick("Europe"), pick("China"), pick("Japan", "Korea"),
@@ -97,7 +97,7 @@ class Landscape(VoiceoverScene):
              "include the pandemic's tail. <bookmark mark='a'/> The big American network airlines kept a few cents of each "
              f"dollar, Delta about {100 * g['Delta']['margin']:.0f}, American close to nothing. <bookmark mark='b'/> The "
              "low-cost and ultra-low-cost airlines sit around zero or below it. <bookmark mark='c'/> From abroad, Copa, "
-             "the Panamanian network airline, and Ryanair keep well above ten cents. <bookmark mark='d'/> And at the top, "
+             "from Panama, and Ryanair keep more than ten cents. <bookmark mark='d'/> And at the top, "
              f"the lessors: AerCap about {100 * g['AerCap']['margin']:.0f} cents. The owners of the planes keep more than "
              "the airlines that fly them, wherever the airline is.",
              base=[pa, zero, xl, hd, key, src], steps=steps)

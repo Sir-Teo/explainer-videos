@@ -40,7 +40,7 @@ class Hook(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> That is the problem at the heart of this film. A card nobody holds is a card no shop accepts, "
              "<bookmark mark='b'/> and a card no shop accepts is a card nobody wants. <bookmark mark='c'/> Payments are a market "
-             "with two sides that have to be built at the same time, and whoever solves that, by this series' reading, is very "
+             "with two sides that have to be built at the same time. Whoever solves that puzzle first, the film will argue, is very "
              "hard to dislodge.",
              base=[card_, shop, tag], steps=[VGroup(a1, l1), VGroup(a2, l2), note])
 

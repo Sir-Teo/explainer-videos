@@ -11,9 +11,10 @@ WORLD = ("Europe", "Japan", "China", "India")
 
 class Landscape(VoiceoverScene):
     def construct(self):
-        card(self, 9, "The landscape, November 2026", "Who sells America its groceries and everyday goods, and who keeps the most?",
+        card(self, 9, "The landscape, November 2026", "Who sells the groceries, in America and beyond, and who keeps the most?",
              "Chapter nine. The landscape, as of November 2026: mass merchants, clubs, supermarkets, dollar stores, "
-             "convenience chains and the online giant, by size and by what they keep.", lit=("moat", "change"))
+             "convenience chains and the online giant, in America and in four of the world's other big markets, by size "
+             "and by what they keep.", lit=("moat", "change"))
         self.scatter()
         self.map()
 
@@ -80,7 +81,7 @@ class Landscape(VoiceoverScene):
         cols = [("United States", MASS, ["Walmart", "Costco", "Kroger", "Albertsons", "Target", "Publix", "H-E-B", "Aldi US"]),
                 ("Discount and dollar", DOLLAR, ["Dollar General", "Dollar Tree", "Aldi", "Lidl", "Five Below", "Ollie's"]),
                 ("Europe", GROCER, ["Schwarz (Lidl, Kaufland)", "Aldi", "Tesco", "Carrefour", "Ahold Delhaize", "Edeka", "Rewe"]),
-                ("Asia", ONLINE, ["Seven & i", "Aeon", "CR Vanguard", "Reliance Retail", "DMart", "Coupang"]),
+                ("Asia", ONLINE, ["Seven & i", "Aeon", "Sun Art", "CR Vanguard", "Reliance Retail", "DMart", "Coupang"]),
                 ("Clubs", CLUB, ["Costco", "Sam's Club", "BJ's", "PriceSmart"]),
                 ("Online", ONLINE, ["Amazon", "Instacart", "Ocado", "Walmart.com"])]
         gr = VGroup()
@@ -90,13 +91,16 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.2, 0], aligned_edge=UL)
             gr.add(box)
-        note = tx("Names only where this film has not measured them: Publix, H-E-B, Aldi, Lidl, Schwarz, Tesco, Carrefour, Ahold Delhaize, "
-                  "Edeka, Rewe, Seven & i, Aeon, CR Vanguard, Reliance Retail, DMart, Coupang, Instacart and Ocado", 13, GREY_B).to_edge(DOWN, buff=0.6)
+        note = tx("Names only where this film has not measured them: Publix, H-E-B, Aldi, Lidl, Schwarz, Tesco, Carrefour, "
+                  "Edeka, Rewe, Seven & i, CR Vanguard, Reliance Retail, Coupang, Instacart and Ocado", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> America's big chains. <bookmark mark='b'/> The discounters, including Aldi "
-             "and Lidl. <bookmark mark='c'/> "
-             "Europe's grocers. <bookmark mark='d'/> Asia's, from Japan's convenience stores to India's new chains. "
-             "<bookmark mark='e'/> The clubs. <bookmark mark='f'/> And the online grocers and delivery platforms.",
+             "Who sells the groceries, then, market by market. <bookmark mark='a'/> In America, the national chains, and "
+             "regional ones such as Publix and H-E-B. <bookmark mark='b'/> The discounters, among them the two German "
+             "chains, Aldi and Lidl. <bookmark mark='c'/> In Europe, Britain's Tesco, France's Carrefour, Germany's Edeka "
+             "and Rewe, and Lidl's owner, the Schwarz group. <bookmark mark='d'/> In Asia, Japan's Seven and i and Aeon, "
+             "China's Sun Art and CR Vanguard, India's Reliance Retail and DMart, and Coupang, the Korean online "
+             "retailer. <bookmark mark='e'/> The warehouse clubs. <bookmark mark='f'/> And the online grocers and "
+             "delivery platforms, which Part 32 takes up.",
              base=[head("The map of the business"), note], steps=list(gr))

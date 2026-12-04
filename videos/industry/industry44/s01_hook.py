@@ -22,11 +22,11 @@ class Hook(VoiceoverScene):
         src = source("The Goldman Sachs Group, prospectus of 3 May 1999 (Form 424B4)", size=12)
         beat(self,
              f"In 1998 one of the most famous firms on Wall Street, founded by Marcus Goldman in {H['founded']}, was still a "
-             "partnership, run by partners whose own money was in the firm. <bookmark mark='a'/> Its partners had "
-             f"{H['capital98']:.1f} billion dollars of their own money in the firm, and with it, and borrowed money, it held "
-             f"{H['assets98']:.0f} billion dollars of securities and loans: about {H['lev98']:.0f} dollars for each of theirs. "
+             "partnership: the people who ran it owned it, and their own money was in it. <bookmark mark='a'/> They had about "
+             f"six billion dollars there. With that, and a great deal of borrowed money, the firm held {H['assets98']:.0f} billion "
+             f"dollars of securities and loans: about {H['lev98']:.0f} dollars for each dollar of the partners' own. "
              f"<bookmark mark='b'/> That year it earned, before tax and before paying the partners, {H['roc98']} per cent on their "
-             "capital.",
+             "money. A good year on that much borrowing is a very good year for the owners; a bad one could take everything they had.",
              base=[src], steps=[VGroup(bs, heads), c])
 
     def ipo(self):
@@ -43,11 +43,10 @@ class Hook(VoiceoverScene):
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([3.4, 0.2, 0])
         src = source("The Goldman Sachs Group, prospectus of 3 May 1999 (Form 424B4)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> In May 1999 it sold shares to the public at {H['price']:.0f} dollars each. "
-             f"<bookmark mark='b'/> And of every share's price, {H['fee']:.2f} dollars, about {H['fee_pct']:.0f} per cent, went to "
-             "the banks that sold the shares. By its own count, the firm had led the world's share offerings for the five years "
-             f"before, with {H['ipo_share']:.0f} per cent of the money raised in new listings; it still paid the fee to sell its "
-             "own.",
+             f"<bookmark mark='a'/> In May 1999 the partners sold part of the firm to the public, at {H['price']:.0f} dollars a "
+             "share. <bookmark mark='b'/> Of every share's price, a little over four per cent went to the banks that sold the "
+             "shares. By its own count the firm had led the world's share offerings for the five years before. Even so, it paid "
+             "the fee to sell its own.",
              base=[src], steps=[tk, fee])
 
     def now(self):
@@ -57,10 +56,11 @@ class Hook(VoiceoverScene):
                        y=0.4, size=38, span=12.4)
         src = source("The Goldman Sachs Group, prospectus of 3 May 1999; Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> It took in {H['nr98']:.1f} billion dollars of net revenue that year. <bookmark mark='b'/> In "
-             f"2025, {H['nr25']:.0f} billion. <bookmark mark='c'/> It had about {H['staff99']:,} people <bookmark mark='d'/> and "
-             f"now has {H['staff25']:,}. This film asks what those revenues are paid for: what an investment bank sells, what it "
-             "costs to make, and who keeps the money.",
+             f"<bookmark mark='a'/> Its net revenue in 1998, what was left after paying interest on all that borrowing, was "
+             f"{H['nr98']:.1f} billion dollars. <bookmark mark='b'/> In 2025 it was {H['nr25']:.0f} billion. <bookmark mark='c'/> "
+             "It had about thirteen thousand people then, <bookmark mark='d'/> and about forty-seven thousand at the end of 2025. "
+             "Where does that much money come from? This film asks what an investment bank sells, what it costs to make, and "
+             "who keeps the money: the staff, the owners, or the clients.",
              base=[src], steps=list(c))
 
     def title(self):

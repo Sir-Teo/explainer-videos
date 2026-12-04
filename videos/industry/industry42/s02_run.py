@@ -61,15 +61,24 @@ class Run(VoiceoverScene):
     def options(self):
         M = R["run"]["model"]
         b = R["run"]["best"]
-        opts = VGroup(
-            VGroup(tx("A.  $2 a million tokens", 24, CLOUD, bold=True),
-                   tx("just above the cost of serving: sell a great deal", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06),
-            VGroup(tx(f"B.  ${b} a million tokens", 24, LAB, bold=True),
-                   tx("a premium for being better: sell less, keep more of each sale", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06),
-            VGroup(tx("C.  $20 a million tokens", 24, STOCK, bold=True),
-                   tx("a luxury price: only those who need the very best will pay", 16, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([1.2, 0.2, 0])
-        chip = draw.chip_package(1.8).move_to([-4.8, 0.3, 0])
+        spec = [("A", "$2", CLOUD, 12, 1, "just above the cost of serving:", "sell a great deal"),
+                ("B", f"${b}", LAB, 6, 4, "a premium for being better:", "sell less, keep more of each sale"),
+                ("C", "$20", STOCK, 2, 10, "a luxury price:", "only those who need the very best")]
+        cards = VGroup()
+        for letter, price, col, buyers, coins, l1, l2 in spec:
+            panel = RoundedRectangle(corner_radius=0.15, width=3.8, height=4.3, stroke_color=col, stroke_width=2.5,
+                                     fill_color=PANEL, fill_opacity=1)
+            top = VGroup(tx(letter, 36, col, bold=True), draw.price_tag(price, 1.4, col)).arrange(RIGHT, buff=0.4)
+            who = VGroup(draw.crowd(buyers, 0.34, GREY_A, cols=6), tx("customers", 13, GREY_B)).arrange(DOWN, buff=0.1)
+            keep = VGroup(draw.coin_stack(coins, 0.26), tx("kept per sale", 13, GREY_B)).arrange(DOWN, buff=0.1)
+            mid = VGroup(who, keep).arrange(RIGHT, buff=0.45, aligned_edge=DOWN)
+            cap = VGroup(tx(l1, 14, GREY_A), tx(l2, 14, GREY_A)).arrange(DOWN, buff=0.05)
+            top.move_to(panel.get_top() + DOWN * 0.8)
+            mid.move_to(panel.get_center()).align_to(panel.get_center() + DOWN * 0.55, DOWN)
+            cap.next_to(mid, DOWN, buff=0.4)
+            body = VGroup(top, mid, cap)
+            cards.add(VGroup(panel, body))
+        cards.arrange(RIGHT, buff=0.35).move_to([0, 0.45, 0])
         ask = tx("Pause, and pick one.", 22, WHITE, bold=True).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("the Works", size=12)
         beat(self,
@@ -78,7 +87,7 @@ class Run(VoiceoverScene):
              "better, and keep more of every sale. <bookmark mark='c'/> Or twenty: a luxury price for the customers who need "
              f"the very best, whatever the rival charges. Remember the training bill of {M['train'] / 1e9:.0f} billion. "
              "<bookmark mark='d'/> Pause the film here, and pick one.",
-             base=[chip, tag], steps=[opts[0], opts[1], opts[2], ask])
+             base=[tag], steps=[cards[0], cards[1], cards[2], ask])
 
     def sweep(self):
         U = R["run"]

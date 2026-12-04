@@ -27,11 +27,10 @@ class Live(VoiceoverScene):
                         (f"{L['venues']:.0f}", "venues it owns, runs or books", CLUB)], y=-1.3, size=34, span=12.6)
         src = source("Live Nation Entertainment, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Live Nation, a concert promoter that merged with Ticketmaster, put on "
-             f"events for {L['fans']:.0f} million fans in 2025, at 55,000 events for more than 11,000 artists. "
-             f"<bookmark mark='b'/> Ticketmaster sold {L['tickets']:.0f} million tickets that carried its fees, "
-             f"<bookmark mark='c'/> worth {L['gtv']:.1f} billion dollars. <bookmark mark='d'/> And the company owns, operates, "
-             f"books or holds a stake in {L['venues']:.0f} venues.",
+             "<bookmark mark='a'/> Live Nation, a concert promoter that merged with Ticketmaster, put on events for "
+             f"{L['fans']:.0f} million fans in 2025, at tens of thousands of events. <bookmark mark='b'/> Ticketmaster sold "
+             f"{L['tickets']:.0f} million tickets that carried its fees, <bookmark mark='c'/> worth {L['gtv']:.1f} billion "
+             "dollars. <bookmark mark='d'/> And the company owns, operates, books or holds a stake in hundreds of venues.",
              base=[stg, src], steps=list(c))
 
     def segments(self):
@@ -42,10 +41,10 @@ class Live(VoiceoverScene):
         hd = tx("Live Nation's revenue by business, 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Live Nation Entertainment, Form 10-K for 2025 (segment results)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> By revenue, concerts dominate: {L['concerts'][0] / 1000:.1f} billion dollars, almost all of "
-             "it ticket money that passes through to artists and the costs of the show. <bookmark mark='b'/> Ticketing brought "
-             f"{L['ticketing'][0] / 1000:.1f} billion, <bookmark mark='c'/> and sponsorship and advertising "
-             f"{L['sponsorship'][0] / 1000:.1f} billion.",
+             f"<bookmark mark='a'/> By revenue, concerts dominate: {L['concerts'][0] / 1000:.1f} billion dollars, almost all "
+             "of it ticket money that passes through to artists and the costs of the show. <bookmark mark='b'/> Ticketing "
+             f"brought {L['ticketing'][0] / 1000:.1f} billion, <bookmark mark='c'/> and sponsorship and advertising less than "
+             "half as much again.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def margins(self):
@@ -55,15 +54,13 @@ class Live(VoiceoverScene):
         rows = hbars(items, max_value=1000, x0=-0.6, top=1.4, row=1.0, length=5.0, size=19, bar_h=0.55)
         hd = tx("Live Nation's operating income by business, 2025", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("Live Nation Entertainment, Form 10-K for 2025 (segment results)", size=12)
-        d = R["live"]["direct"]
         beat(self,
              "<bookmark mark='a'/> By profit the picture turns over. Concerts earned an operating income of "
-             f"{L['concerts'][1]:.0f} million dollars, {100 * L['concerts'][1] / L['concerts'][0]:.1f} per cent of their revenue: "
-             f"{d / 1000:.1f} billion went in direct costs, mostly to artists. <bookmark mark='b'/> Ticketing earned "
-             f"{L['ticketing'][1]:.0f} million, {100 * L['ticketing'][1] / L['ticketing'][0]:.0f} per cent of its revenue. "
-             f"<bookmark mark='c'/> Sponsorship earned {L['sponsorship'][1]:.0f} million, "
-             f"{100 * L['sponsorship'][1] / L['sponsorship'][0]:.0f} per cent. The concerts are the reason fans come; the "
-             "fees and the sponsors' banners are where the company makes its money.",
+             f"{L['concerts'][1]:.0f} million dollars, less than half a cent on each dollar of revenue: more than four dollars "
+             f"in five went in direct costs, mostly to artists. <bookmark mark='b'/> Ticketing earned {L['ticketing'][1]:.0f} "
+             f"million, {100 * L['ticketing'][1] / L['ticketing'][0]:.0f} per cent of its revenue. <bookmark mark='c'/> "
+             f"Sponsorship earned {L['sponsorship'][1]:.0f} million, more than half of what it took in. The concerts are the "
+             "reason fans come; the fees and the sponsors' banners are where the company makes its money.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], rows[2]])
 
     def path(self):
@@ -78,9 +75,9 @@ class Live(VoiceoverScene):
         hd = tx("Live Nation's revenue", 21, WHITE, bold=True).to_edge(UP, buff=0.5)
         beat(self,
              f"<bookmark mark='a'/> The business can stop dead. Live Nation took in {L['lyv'][2019]:.1f} billion dollars in "
-             f"2019. <bookmark mark='b'/> In 2020, with gatherings banned, {L['lyv'][2020]:.1f} billion. "
-             f"<bookmark mark='c'/> Then demand came back with a rush: {L['lyv'][2025]:.1f} billion in 2025, more than double "
-             "the year before the pandemic.",
+             "2019. <bookmark mark='b'/> In 2020, with gatherings banned, less than a fifth of that. <bookmark mark='c'/> "
+             f"Then demand came back with a rush: {L['lyv'][2025]:.1f} billion last year, more than double the year before the "
+             "pandemic.",
              base=[ch.frame, hd, src], steps=[ch.lines["Live Nation's revenue"], m, m2])
 
     def tko(self):
@@ -95,10 +92,10 @@ class Live(VoiceoverScene):
         src = source("TKO Group Holdings, Form 10-K for 2025 (adjusted EBITDA as the company defines it)", size=12)
         beat(self,
              "<bookmark mark='a'/> Fighting and wrestling are leagues owned outright by a promoter, and the margins show it. "
-             f"The UFC took in {L['ufc'][0]:,.0f} million dollars in 2025 <bookmark mark='b'/> and kept {L['ufc'][1]:.0f} "
-             f"million as adjusted EBITDA, {100 * L['ufc'][1] / L['ufc'][0]:.0f} per cent of revenue. <bookmark mark='c'/> WWE "
-             f"took in {L['wwe'][0]:,.0f} million <bookmark mark='d'/> and kept {L['wwe'][1]:.0f} million, "
-             f"{100 * L['wwe'][1] / L['wwe'][0]:.0f} per cent. There are no club owners to share it with.",
+             f"The UFC took in {L['ufc'][0]:,.0f} million dollars in 2025 <bookmark mark='b'/> and kept more than half of it "
+             "as adjusted EBITDA, roughly the profit before interest, taxes and the wearing out of its assets. "
+             f"<bookmark mark='c'/> WWE took in {L['wwe'][0]:,.0f} million <bookmark mark='d'/> and kept a little over half. "
+             "There are no club owners to share it with.",
              base=[rows.axis, hd, oc, src], steps=list(rows))
 
     def census(self):
@@ -111,11 +108,11 @@ class Live(VoiceoverScene):
                         width=8.0, height=4.2, center=(-1.4, -0.4), nudge={"performing arts companies": -0.1})
         src = source("Census Bureau, Service Annual Survey via FRED (taxable employer firms)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Across America, the Census Bureau's surveys show the shape of it. Sports teams and clubs "
-             f"took in {L['teams'][2022]:.1f} billion dollars in 2022. <bookmark mark='b'/> Promoters of concerts, sports and "
-             f"other events, {L['promo'][2022]:.1f} billion, up from {L['promo'][1998]:.1f} billion in 1998. "
-             f"<bookmark mark='c'/> Performing arts companies, theatre, dance and music groups, {L['arts'][2022]:.1f} billion, "
-             f"up from {L['arts'][1998]:.1f} billion: far more slowly.",
+             "<bookmark mark='a'/> Across America, the Census Bureau's surveys show the shape of it. Sports teams and clubs, "
+             "as we saw, took in almost five times as much in 2022 as in 1998. <bookmark mark='b'/> Promoters of concerts, "
+             f"sports and other events grew about sixfold, to {L['promo'][2022]:.1f} billion dollars. <bookmark mark='c'/> "
+             f"Performing arts companies, theatre, dance and music groups, grew only by half, to {L['arts'][2022]:.1f} "
+             "billion: far more slowly.",
              base=[ch.frame, src], steps=[VGroup(ch.lines[n], ch.labels[n]) for n in ser])
 
     def antitrust(self):
@@ -138,6 +135,6 @@ class Live(VoiceoverScene):
                 ("the fees and the sponsors carry the profits", TICKET),
                 ("a league owned by its promoter keeps far more", OWNER),
                 ("and controlling the venue and the ticket invites the regulator", PUBLIC)],
-               "So: <bookmark mark='a'/> on stage, the artists take most of the money. <bookmark mark='b'/> The ticket fees and the "
+               "Live, then. <bookmark mark='a'/> On stage, the artists take most of the money. <bookmark mark='b'/> The ticket fees and the "
                "sponsors carry the profits. <bookmark mark='c'/> A league owned outright by its promoter keeps far more than one "
                "owned by its clubs. <bookmark mark='d'/> And controlling the venue and the ticket at once invites the regulator.")

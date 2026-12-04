@@ -22,7 +22,7 @@ class Outro(VoiceoverScene):
             if r_.width > 12.8:
                 r_.scale_to_fit_width(12.8)
         beat(self,
-             "So is selling online a shop, a toll road or an advertising business? <bookmark mark='a'/> It is a shop, "
+             "Back to the question: is selling online a shop, a toll road or an advertising business? <bookmark mark='a'/> It is a shop, "
              "with a shop's thin margin, when the platform owns the stock. <bookmark mark='b'/> It is a marketplace when "
              "it does not, and its fee is bounded by what both sides can do instead. <bookmark mark='c'/> It is a toll "
              "road for the firms that sell the tools. <bookmark mark='d'/> And for the biggest, it is above all an "
@@ -32,12 +32,23 @@ class Outro(VoiceoverScene):
              base=[head("A shop, a toll road and an ad business")], steps=list(g))
 
     def close(self):
-        lap = draw.laptop(2.0).move_to([-3.6, 0.4, 0])
-        wh = draw.warehouse(2.6, docks=4, trucks=1).move_to([0.4, 0.4, 0])
-        vn = draw.van(1.4, color=SHOP).move_to([3.8, 0.1, 0])
-        nxt = tx("Next: Part 33, The Middlemen", 26, MARKET, bold=True).move_to([0, -2.4, 0])
-        with self.voiceover("A screen, a shed and a van. Next time: the middlemen, the wholesalers and distributors who "
-                            "sit between the makers and the shops, and why they are still there."):
-            self.play(LaggedStart(FadeIn(lap), FadeIn(wh), FadeIn(vn), lag_ratio=0.3), run_time=2.0)
+        pk = draw.parcel(0.9).move_to([4.6, 0.5, 0])
+        wh = draw.warehouse(2.2, docks=4, trucks=1).move_to([1.6, 0.5, 0])
+        pl = draw.pallet(1.4).move_to([-1.4, 0.4, 0])
+        fc = draw.factory(2.0).move_to([-4.4, 0.6, 0])
+        arrows = VGroup(*[Arrow(a.get_left(), b.get_right(), buff=0.15, color=GREY_B, stroke_width=3)
+                          for a, b in ((pk, wh), (wh, pl), (pl, fc))])
+        q = tx("Between the factory and the shop: who, and why are they still there?", 22, WHITE, bold=True).move_to([0, -1.5, 0])
+        if q.width > 12.8:
+            q.scale_to_fit_width(12.8)
+        nxt = tx("Next: Part 33, The Middlemen", 26, MARKET, bold=True).move_to([0, -2.6, 0])
+        with self.voiceover("Now follow a parcel backwards: out of the van, through the shed, to the pallet it came off, "
+                            "and to the factory before that. Between the maker and almost every shop, pharmacy and "
+                            "restaurant stands a firm that neither made the goods nor sells them to you. Why has the "
+                            "internet not cut it out? Next time, Part thirty-three: the middlemen."):
+            self.play(FadeIn(pk), run_time=0.8)
+            self.play(LaggedStart(*[AnimationGroup(GrowArrow(a), FadeIn(m)) for a, m in zip(arrows, (wh, pl, fc))],
+                                  lag_ratio=0.6), run_time=3.0)
+            self.play(FadeIn(q, shift=UP * 0.1), run_time=1.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

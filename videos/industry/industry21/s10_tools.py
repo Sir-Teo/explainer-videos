@@ -24,12 +24,13 @@ class Tools(VoiceoverScene):
         fl = draw.flask(0.9, TOOLS).move_to([-6.0, 2.6, 0])
         src = source("Forms 10-K via SEC company facts: revenue, latest fiscal year", size=12)
         beat(self,
-             "Here are five of them, by revenue in their latest year. <bookmark mark='a'/> Thermo Fisher, the largest, "
-             f"{items[0][1]:.1f} billion dollars: instruments, laboratory chemicals and the manufacturing of medicines for "
-             f"others. <bookmark mark='b'/> Danaher, {T['rev']['Danaher']:.1f} billion of diagnostics and tools. "
-             f"<bookmark mark='c'/> IQVIA, {T['rev']['IQVIA']:.1f} billion, which runs clinical trials for drug makers, "
-             "the trials of Part 20. <bookmark mark='d'/> And Agilent and Illumina, which make laboratory instruments and "
-             "gene sequencers. When drug companies spend on research, these companies sell to them.",
+             "Line up five of them by revenue in their latest year. <bookmark mark='a'/> Thermo Fisher, the largest, "
+             f"{items[0][1]:.1f} billion dollars: instruments, laboratory chemicals and the manufacturing of medicines "
+             "for others. <bookmark mark='b'/> Danaher, about half its size, in diagnostics and tools. "
+             "<bookmark mark='c'/> IQVIA, which runs clinical trials for drug makers, the trials of Part 20. "
+             "<bookmark mark='d'/> And Agilent and Illumina, which make laboratory instruments and gene sequencers. "
+             "When drug companies spend on research, these companies sell to them: they are the picks and shovels of "
+             "medicine, sold to everyone who digs.",
              base=[rows.axis, fl, head("The suppliers to medicine"), src],
              steps=[[rows[0], roles[0]], [rows[1], roles[1]], [rows[2], roles[2]], [VGroup(*rows[3:]), VGroup(*roles[3:])]])
 
@@ -45,9 +46,9 @@ class Tools(VoiceoverScene):
         src = source("Thermo Fisher Scientific Inc., Forms 10-K via SEC company facts: revenue", size=12)
         beat(self,
              "Picks and shovels ride the same waves as the miners. <bookmark mark='a'/> Thermo Fisher sold "
-             f"{tm[2019]:.1f} billion dollars in 2019. <bookmark mark='b'/> In the pandemic years its sales jumped, to "
-             f"{tm[2020]:.1f} billion in 2020 and {tm[2022]:.1f} billion in 2022. "
-             f"<bookmark mark='c'/> Then demand settled: {tm[2025]:.1f} billion in 2025, still well above where it began.",
+             f"{tm[2019]:.1f} billion dollars in 2019. <bookmark mark='b'/> In the pandemic years its sales jumped by "
+             "three quarters, as laboratories everywhere tested and searched for vaccines. <bookmark mark='c'/> Then "
+             f"demand settled: {tm[2025]:.1f} billion in 2025, still well above where it began.",
              base=[ch.frame, src], steps=[m1, [ch.lines["Thermo Fisher"], m2], m3])
 
     def iqvia(self):
@@ -63,7 +64,8 @@ class Tools(VoiceoverScene):
         beat(self,
              "The trials of Part 20 are a business of their own. <bookmark mark='a'/> IQVIA, which runs clinical trials "
              f"for drug companies, among other services, had {iq[2011]:.1f} billion dollars of revenue in 2011, as its "
-             f"predecessor Quintiles. <bookmark mark='b'/> In 2025 it had {iq[2025]:.1f} billion. A drug company that spends a fifth "
+             f"predecessor Quintiles. <bookmark mark='b'/> In 2025 it had {iq[2025]:.1f} billion, after a merger and years "
+             "of growth. A drug company that spends a fifth "
              "of its revenue on research buys much of that research from others.",
              base=[ch.frame, fl, src], steps=[m0, [ch.lines["IQVIA"], m1]])
 
@@ -79,8 +81,8 @@ class Tools(VoiceoverScene):
                       ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([4.6, 0.0, 0])
         src = source("Illumina, Inc., Forms 10-K via SEC company facts: revenue and net income", size=12)
         beat(self,
-             "And tools can stall. <bookmark mark='a'/> Illumina, whose machines read DNA, grew from "
-             f"{il[2012]:.1f} billion dollars of revenue in 2012 to {il[2022]:.1f} billion in 2022, <bookmark mark='b'/> "
-             f"then shrank a little, to {il[2025]:.1f} billion in 2025, and reported losses from 2022 to 2024 before "
-             "returning to profit. A maker of tools grows only as fast as its customers' research and testing.",
+             "And tools can stall. <bookmark mark='a'/> Illumina, whose machines read DNA, quadrupled its revenue in the "
+             f"ten years to 2022, <bookmark mark='b'/> then shrank a little, to {il[2025]:.1f} billion dollars in "
+             "2025, and reported losses from 2022 to 2024 before returning to profit. A maker of tools grows only as "
+             "fast as its customers' research and testing.",
              base=[ch.frame, src], steps=[ch.lines["Illumina"], loss])

@@ -33,12 +33,15 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([3.4, -1.2, 0])
         tag = estimate_tag("the Works: an illustrative brand and store label", size=12)
         beat(self,
-             f"Here is the shelf. <bookmark mark='a'/> Your detergent sells for {U['price']:.0f} dollars; "
+             "This shelf is in the Works, the model companies built in code for these films, where you can try a plan "
+             f"on a brand without risking a real one. <bookmark mark='a'/> Your detergent sells for {U['price']:.0f} dollars; "
              f"<bookmark mark='b'/> the store's own label, beside it, for {U['store']:.0f}. "
              f"<bookmark mark='c'/> Shoppers buy {U['units'] / 1e6:.0f} million bottles of the two a year, and {100 * U['target']:.0f} "
              f"per cent of them pay double for yours. Yours costs {U['cost']:.0f} dollars to make and ship. You spend "
              f"{U['ads']:.0f} million dollars a year on advertising, and its effect wears off: a fifth of what people "
-             "remember is gone after a year unless you top it up.",
+             "remember is gone after a year unless you top it up. This year you can hold, keeping both the advertising and "
+             "the price; cut the advertising to nothing; or cut your price to eight dollars. Which would you do? Pause "
+             "here, and choose.",
              base=[sh, tag], steps=[[jug, l1], [store, l2], facts])
 
     def profits(self):
@@ -54,10 +57,10 @@ class Run(VoiceoverScene):
         note = tx(f"year one: cutting the advertising earns ${y1['cut'] - y1['hold']:.0f}m more", 16, BAD, bold=True).move_to([4.4, -0.4, 0])
         tag = estimate_tag("the Works' brand", size=12)
         beat(self,
-             f"Three choices. <bookmark mark='a'/> Hold: keep advertising and keep the price, and you earn about "
-             f"{y1['hold']:,.0f} million dollars a year after advertising. <bookmark mark='b'/> Cut the advertising to "
-             f"nothing, and the first year looks better: {y1['cut']:,.0f} million, because the {U['ads']:.0f} million "
-             "is saved and most shoppers still remember you. Then the memory fades, your share slips, and profit falls "
+             f"Here is what each choice does to your profit. <bookmark mark='a'/> Hold, and you earn about "
+             f"{y1['hold']:,.0f} million dollars a year after advertising. <bookmark mark='b'/> Cut the advertising, and "
+             f"the first year looks better, {y1['cut']:,.0f} million, because the budget is saved and most shoppers still "
+             "remember you. Then the memory fades, your share slips, and profit falls "
              f"every year after, to {Ch['cut']['rows'][-1]['profit']:,.0f} million in year eight. <bookmark mark='c'/> Cut "
              f"the price to eight dollars instead, and you win many more shoppers but earn {y1['promote']:,.0f} million: "
              "every bottle carries two dollars less.",
@@ -73,7 +76,7 @@ class Run(VoiceoverScene):
         end = marker(ch.ax, 8, 100 * Ch["cut"]["rows"][-1]["share"], f"{100 * Ch['cut']['rows'][-1]['share']:.0f}%", BAD, side=DOWN)
         tag = estimate_tag("the Works' brand", size=12)
         beat(self,
-             f"Look at the shoppers. <bookmark mark='a'/> Holding keeps your share at {100 * U['target']:.0f} per cent. "
+             "Look at the shoppers. <bookmark mark='a'/> Holding keeps your share where it is. "
              f"<bookmark mark='b'/> Cutting the advertising lets it slide, year after year, to "
              f"{100 * Ch['cut']['rows'][-1]['share']:.0f} per cent by year eight: shoppers drift to the cheaper bottle once "
              f"they stop being reminded why yours is worth more. <bookmark mark='c'/> The price cut wins "
@@ -107,7 +110,7 @@ class Run(VoiceoverScene):
         note = tx("Advertising is a cost you pay every year to keep a premium you earn every year.", 19, WHITE, bold=True).move_to([0, -1.5, 0])
         tag = estimate_tag("the Works' brand, eight years at 8%", size=12)
         beat(self,
-             "Add up eight years, discounted. <bookmark mark='a'/> Holding is worth about "
+             "So which did you choose? Add up eight years, discounted. <bookmark mark='a'/> Holding is worth about "
              f"{Ch['hold']['npv'] / 1e3:.1f} billion dollars. <bookmark mark='b'/> Cutting the advertising, "
              f"{Ch['cut']['npv'] / 1e3:.1f} billion: the best first year, and a billion dollars lost over eight. "
              f"<bookmark mark='c'/> Cutting the price, {Ch['promote']['npv'] / 1e3:.1f} billion. <bookmark mark='d'/> That is "

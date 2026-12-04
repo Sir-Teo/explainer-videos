@@ -46,7 +46,7 @@ class Approval(VoiceoverScene):
         beat(self,
              "In America a device reaches the market by one of two main roads. <bookmark mark='a'/> Most use the 510(k): "
              "the maker shows the FDA that its device is substantially equivalent to one already legally on the market, "
-             "and the device is cleared. <bookmark mark='b'/> Devices of the highest risk, such as many heart valves and "
+             "the predicate: used for the same purpose, and as safe and as effective. Then the device is cleared. <bookmark mark='b'/> Devices of the highest risk, such as many heart valves and "
              "implanted defibrillators, need premarket approval, which usually requires clinical studies showing they are "
              "safe and effective. <bookmark mark='c'/> And a new kind of device of low or moderate risk, with nothing to "
              "compare it to, can take a third road, the De Novo request. <bookmark mark='d'/> The higher the risk, the "
@@ -70,12 +70,12 @@ class Approval(VoiceoverScene):
         src = source("US Food and Drug Administration via openFDA: 510(k), De Novo and original PMA decisions by year", size=12)
         beat(self,
              f"Count them. <bookmark mark='a'/> From 2021 to 2025 the FDA cleared about {F['k510_5']:,.0f} devices a year "
-             "through the 510(k). <bookmark mark='b'/> It granted about "
+             "by comparison. <bookmark mark='b'/> It granted about "
              f"{F['denovo_5']:.0f} De Novo requests a year, <bookmark mark='c'/> and approved about {F['pma_5']:.0f} "
              "entirely new high-risk devices. For every device that had to prove itself from scratch, about a hundred "
              "came to market by comparison with something already there. That is one reason devices change by small steps: "
-             "each new model is cleared against the last. Every one of these decisions since 1976 is public, in the FDA's "
-             "own records.",
+             "each new model is cleared against the last. Every one of these decisions is public, in the FDA's own "
+             "records.",
              base=[key, src], steps=[[g1, l1], [g2, l2], [g3, l3]])
 
     def panels(self):
@@ -85,11 +85,12 @@ class Approval(VoiceoverScene):
         rows = hbars(items, x0=-0.6, top=2.2, row=0.58, length=6.0, size=16, bar_h=0.36)
         src = source("US Food and Drug Administration via openFDA: 510(k) clearances in 2025 by review panel", size=12)
         beat(self,
-             "Where do they come from? Here are the 510(k) clearances of 2025 by the FDA panel that reviewed them. "
-             f"<bookmark mark='a'/> Radiology led, with {top[0][1]}: scanners and the software that reads their images. "
-             f"<bookmark mark='b'/> Then orthopedics, {top[1][1]}: screws, plates, joints. <bookmark mark='c'/> General and "
-             f"plastic surgery, {top[2][1]}, and the heart, {top[3][1]}. <bookmark mark='d'/> Down to dental, "
-             "neurology and the hospital's general supplies.",
+             "Where do they come from? Sort a year's clearances by the medical specialty the FDA files them under. "
+             f"<bookmark mark='a'/> In 2025 radiology led, with {top[0][1]}: scanners and the software that reads their "
+             "images. <bookmark mark='b'/> Then orthopedics: screws, plates, joints. <bookmark mark='c'/> General and "
+             "plastic surgery, and the heart. <bookmark mark='d'/> Down to dental, neurology and the hospital's general "
+             "supplies. Some radiology clearances are programs, not machines: software that reads an image can itself "
+             "be a medical device.",
              base=[rows.axis, head("510(k) clearances in 2025, by review panel"), src],
              steps=[rows[0], rows[1], VGroup(rows[2], rows[3]), VGroup(*rows[4:])])
 
@@ -107,6 +108,6 @@ class Approval(VoiceoverScene):
              "Class I: a reasonable probability that using the product will cause serious harm or death. "
              "<bookmark mark='b'/> Counted by the products named in its reports, Class I recalls have swung between "
              f"about {min(rc.values())} and {rc[hi]} a year since 2012. <bookmark mark='c'/> One recall can name many "
-             f"products: in 2023 the {rc[2023]} came from {F['c1_events']} recall events, the largest naming {F['c1_max']}. "
+             f"products: in 2023 a single recall named {F['c1_max']}. "
              "A device cleared by comparison is watched after it is sold.",
              base=[head("Products in Class I device recalls, by year"), src], steps=[note, VGroup(*bars_[:7]), VGroup(*bars_[7:])])

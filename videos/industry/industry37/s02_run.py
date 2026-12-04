@@ -11,6 +11,7 @@ class Run(VoiceoverScene):
         self.region()
         self.costs()
         self.rule()
+        self.pose()
         self.paths()
         self.sweep()
         self.table()
@@ -28,8 +29,9 @@ class Run(VoiceoverScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.2, 0.0, 0])
         tag = estimate_tag("the Works: a cloud region; every input is this series' assumption (explainer/industry/works/cloud.py)", size=12)
         beat(self,
-             "Here is your region. The industry counts its size not in computers but in the electricity they draw, in "
-             f"megawatts. <bookmark mark='a'/> You have {G['capacity0']:.0f} megawatts of computers ready. <bookmark mark='b'/> "
+             "Here is your region. It stands in the Works, the model companies this film builds so that any number can "
+             "be changed and the rest watched as they move. The industry counts a region's size not in computers but in "
+             f"the electricity they draw, in megawatts. <bookmark mark='a'/> You have {G['capacity0']:.0f} megawatts of computers ready. <bookmark mark='b'/> "
              f"Customers rent {G['demand0']:.0f} of them this year. <bookmark mark='c'/> Demand grows by about "
              f"{100 * G['growth']:.0f} per cent a year, but any year could be {100 * G['sigma']:.0f} points better or worse. "
              f"<bookmark mark='d'/> And each megawatt in use brings in about {G['rev'] / 1e6:.0f} million dollars a year: the "
@@ -84,6 +86,24 @@ class Run(VoiceoverScene):
              "Order too much, and the servers lose value in empty rooms.",
              base=[line, tag], steps=[VGroup(now, ready, arc, rack, hall), rule_, VGroup(miss, gone), VGroup(over, empty)])
 
+    def pose(self):
+        g = VGroup(tx("Your choice: how far ahead do you build?", 24, WHITE, bold=True),
+                   tx("A.  fifteen per cent short of the rule: fewer idle servers", 18, LOSS),
+                   tx("B.  exactly the rule", 18, GREY_A),
+                   tx("C.  five per cent ahead", 18, STOCK),
+                   tx("D.  twenty per cent ahead", 18, AWS),
+                   tx("E.  forty per cent ahead: no customer ever turned away", 18, HALL),
+                   tx("Which earns the most over eight years?", 20, PROFIT, bold=True)
+                   ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).move_to([0, 0.1, 0])
+        tag = estimate_tag("the Works: the same eight years of luck for every choice", size=12)
+        beat(self,
+             "Now the decision is yours. <bookmark mark='a'/> Building short saves money on servers that would sit idle. "
+             "<bookmark mark='b'/> You could follow the rule exactly, <bookmark mark='c'/> or build ahead of it by a little, "
+             "<bookmark mark='d'/> or by more, <bookmark mark='e'/> or by so much that no customer is ever turned away. "
+             "<bookmark mark='f'/> Which buffer earns the most over eight years? Pause the film, and pick one before the "
+             "region runs.",
+             base=[tag], steps=[VGroup(g[0], g[1]), g[2], g[3], g[4], g[5], g[6]])
+
     def paths(self):
         P = R["run"]["paths"]
         best = R["run"]["best"]
@@ -99,8 +119,8 @@ class Run(VoiceoverScene):
         L = ch.lines
         Lb = ch.labels
         beat(self,
-             "Run it twice, with the same luck. <bookmark mark='a'/> A cautious manager orders fifteen per cent less than "
-             "the rule says. Capacity creeps up, <bookmark mark='b'/> demand keeps bumping into it, and every year some "
+             "Start with two of the choices, run with the same luck. <bookmark mark='a'/> A cautious manager orders fifteen "
+             "per cent less than the rule says. Capacity creeps up, <bookmark mark='b'/> demand keeps bumping into it, and every year some "
              f"customers leave. After eight years demand is {lo[-1]['demand']:.0f} megawatts. <bookmark mark='c'/> A manager "
              "who orders five per cent more than the rule builds ahead, <bookmark mark='d'/> and demand, never turned away, "
              f"reaches {hi[-1]['demand']:.0f}. The customers you turn away do not just cost a year's sales: they take their "
@@ -169,7 +189,8 @@ class Run(VoiceoverScene):
                  ("servers are most of the cost; their assumed life moves the profit", SERVER)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
-             "So: <bookmark mark='a'/> capacity is ordered a year before it is sold. <bookmark mark='b'/> A customer you turn "
-             "away takes their growth to a rival. <bookmark mark='c'/> So the best region runs a fifth empty, on purpose. "
-             "<bookmark mark='d'/> And the servers are most of the cost, so how long they are assumed to last moves the profit.",
+             "What did eight years of the region teach? <bookmark mark='a'/> That capacity is ordered a year before it is "
+             "sold. <bookmark mark='b'/> That a customer you turn away takes their growth to a rival. <bookmark mark='c'/> "
+             "That the best region therefore runs a fifth empty, on purpose. <bookmark mark='d'/> And that servers are so much "
+             "of the cost that how long they are assumed to last moves the profit.",
              base=[head("Run it: what the region taught")], steps=list(g))

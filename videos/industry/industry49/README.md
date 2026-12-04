@@ -5,7 +5,8 @@ Part 49 of a sixty-four-part series on how each industry works (see [the series 
 lending or investing a dollar? It answers with the 2025 Forms 10-K of CME Group, Intercontinental Exchange, Nasdaq, Cboe,
 S&P Global, Moody's, MSCI, Equifax, TransUnion, BNY and State Street, FICO's and FactSet's for their fiscal 2026 and CME's
 10-Q to September 2026; the SEC's staff report on rating agencies for 2025; the Financial Crisis Inquiry Commission's report;
-a study of the first bond ratings; Moody's Aaa and Baa yields since 1919; the SEC company facts of fourteen listed firms; and
+a study of the first bond ratings; Moody's Aaa and Baa yields since 1919; the SEC company facts of fourteen listed firms;
+the 2025 results of LSEG, Deutsche Börse and HKEX and the results to March 2026 of Japan Exchange Group and India's NSE; and
 the Works' toll collectors. The answer: exchanges take a toll on every trade and sell the prices back; clearing houses stand
 in the middle and hold the margin; index makers license a list; rating agencies sell a grade to the borrower; bureaus and
 score makers sell lenders their own data back; custodians hold the securities for a hundredth of a per cent. Each owns a
@@ -35,12 +36,15 @@ Moody's $4.1bn, at operating margins near 64%, and three agencies held 93% of al
 - credit bureaus and scores: lenders' data sold back; Equifax, TransUnion and FICO; FICO's scores sold to lenders, $0.71bn to
   $1.42bn in two years, and its 90% segment margin;
 - custody and the moats: BNY's $59.3tn and State Street's $53.8tn; about $99 a year on every $1m; the three moats;
-- the landscape, December 2026: revenue and five-year median pre-tax margins of fourteen listed firms; the private firms and
-  the rest of the world;
+- the landscape, December 2026: revenue and five-year median pre-tax margins of fourteen listed American firms; exchange
+  groups abroad in dollars, with what each kept before tax: LSEG $11.85bn (22%, or 37% before writing off the data business
+  it bought), Deutsche Börse $6.81bn (47%), HKEX $3.74bn (73%), Japan Exchange Group $1.33bn (59%) and NSE $2.15bn (74%),
+  against CME's $6.52bn (82%); the names that publish no figures we can use;
 - *Called it?*: the mortgage ratings of 2006 and 2007 (Moody's downgraded 83% of its 2006 Aaa tranches; 76% and 89% of the
-  investment-grade tranches of 2006 and 2007 went to junk): badly wrong; and this series' call of 60% that CME's average
+  investment-grade tranches of 2006 and 2007 went to junk): badly wrong; and our call of 60% that CME's average
   daily volume is 32 million contracts or more in 2027;
-- a fee every time money moves: the answer, and Act IX, beginning with Part 50, hospitals and doctors.
+- a fee every time money moves: the answer, and a question for Part 50, hospitals and doctors: who sets the price of a
+  hospital stay, and why is it so hard to find out in advance?
 
 ## Build it
 
@@ -70,8 +74,8 @@ by product line and the SEC's shares of ratings outstanding) or comes from the F
 | 6 | Rating agencies | The history; revenue; the cycle; shares; the licence; rating shopping; the lesson |
 | 7 | Credit bureaus and scores | The loop; revenue; FICO's lenders; consumers; margins; the lesson |
 | 8 | Custody, and why the moats hold | What custodians do; their size; the fee; its growth; three moats; the lesson |
-| 9 | The landscape, December 2026 | Revenue; margins; the private firms; the world |
-| 10 | Called it? | A rating as a forecast; the volume; the score; the verdict; this series' call; the path |
+| 9 | The landscape, December 2026 | Revenue; margins; exchange groups abroad; names without figures |
+| 10 | Called it? | A rating as a forecast; the volume; the score; the verdict; our call; the path |
 | — | A fee every time money moves | The answer; Act IX and Part 50 |
 
 ## What is computed, and from what
@@ -87,6 +91,11 @@ quality plus normal noise and the issuer publishes the best of K grades. CME's t
 fees over volume times rate per contract. Index and custody fee rates are fees over assets: upper bounds, since the fees
 also come from other funds and the assets include some only administered. The landscape's margins are medians of pre-tax
 income over revenue for the last five fiscal years; ICE's and Nasdaq's are on revenue before rebates and fees passed on.
+The exchange groups abroad are converted at the Federal Reserve's 2025 average rates (US$1.3192 a pound, US$1.1306 a euro,
+HK$7.7956, ¥149.57 and ₹87.15 a dollar; JPX's and NSE's years to March 2026 use the calendar-year rate), and their margins
+are profit before tax over each group's own top line: LSEG's total income excluding recoveries, Deutsche Börse's net
+revenue, HKEX's revenue and other income, JPX's operating revenue and NSE's consolidated total income. CME's, for
+comparison, is its latest year's.
 
 ## Problems and solutions
 
@@ -160,4 +169,8 @@ Every figure is in the Register (`explainer/industry/data/rows_p49.py`), the tab
 - SEC Office of Credit Ratings, *Staff Report on Nationally Recognized Statistical Rating Organizations* (2025).
 - Financial Crisis Inquiry Commission, *The Financial Crisis Inquiry Report* (2011), pp. xxv and 222-224.
 - Bernstein, Frydman and Hilt, 'The Value of Ratings: Evidence from their Introduction in Securities Markets' (2024).
-- FRED: Moody's seasoned Aaa and Baa corporate bond yields.
+- FRED: Moody's seasoned Aaa and Baa corporate bond yields; the Federal Reserve's H.10 annual average exchange rates.
+- London Stock Exchange Group, preliminary results for 2025 (26 February 2026); Deutsche Börse Group, full-year 2025
+  company release (12 February 2026); Hong Kong Exchanges and Clearing, consolidated financial statements for 2025;
+  Japan Exchange Group, consolidated results for the year ended 31 March 2026; National Stock Exchange of India, Q4 FY2026
+  press release and investor presentation (5 May 2026).

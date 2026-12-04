@@ -169,7 +169,21 @@ def results() -> dict:
         comp.append(dict(ticker=tk, name=nm, group=grp, fy=yy, revenue=rev, margin=(float(np.median(ms)) if len(ms) >= 3 else None)))
     pay = {NAMES[tk][0]: 100 * sec[tk][max(sec[tk])]["salaries"] / sec[tk][max(sec[tk])]["revenue"] for tk in NAMES
            if sec.get(tk) and sec[tk][max(sec[tk])].get("salaries") and sec[tk][max(sec[tk])].get("revenue")}
-    R["landscape"] = dict(companies=comp, pay=pay, hca_share=100 * get("hc50.rev") / get("nh50.hosp"))
+    # abroad: the leading private groups in dollars at 2025 average rates; China's and Japan's hospitals by owner
+    hy = max(sec["HCA"])
+    abroad = [dict(name="HCA Healthcare", where="America", revenue=sec["HCA"][hy]["revenue"],
+                   margin=100 * sec["HCA"][hy]["pretax"] / sec["HCA"][hy]["revenue"], measure="pre-tax"),
+              dict(name="Fresenius Helios", where="Germany, Spain", revenue=get("fse50.rev") * get("fx46.eur") / 1000,
+                   margin=100 * get("fse50.ebit") / get("fse50.rev"), measure="EBIT"),
+              dict(name="Apollo Hospitals", where="India", revenue=get("apl50.rev") * 10 / get("fx46.inr") / 1000,
+                   margin=get("apl50.ebitda"), measure="EBITDA")]
+    owners = dict(cn_public=get("nhc50.public_n"), cn_private=get("nhc50.private_n"), cn_public_beds=get("nhc50.public_beds"),
+                  cn_public_adm=get("nhc50.public_adm"), jp_n=get("mhlw50.n"), jp_mc=get("mhlw50.mc_n"),
+                  jp_mc_beds=get("mhlw50.mc_beds"), jp_public=get("mhlw50.public_n"), jp_public_beds=get("mhlw50.public_beds"),
+                  jp_beds=get("mhlw50.beds"), helios_n=get("fse50.hospitals"), apollo_beds=get("apl50.beds"))
+    listed = sum(c["revenue"] for c in comp if c["group"] == "hospital" and c["revenue"])
+    R["landscape"] = dict(companies=comp, pay=pay, hca_share=100 * get("hc50.rev") / get("nh50.hosp"), abroad=abroad, owners=owners,
+                          listed_share=100 * listed / get("nh50.hosp"))
 
     # Called it?
     g_actual = 100 * ((nhe["nhe"][2024] / nhe["nhe"][2014]) ** (1 / 10) - 1)
@@ -182,6 +196,7 @@ def results() -> dict:
 
 def main():
     R = results()
+    print("abroad", [(a["name"], round(a["revenue"], 2), round(a["margin"], 1)) for a in R["landscape"]["abroad"]])
     for k in ("hook", "prices", "mix", "costs", "outside", "called"):
         v = R[k]
         print(k, {a: b for a, b in v.items() if a not in ("share_path", "hosp", "amn", "lines", "hca", "works", "works_dollars", "types")})

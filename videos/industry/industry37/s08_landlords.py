@@ -84,7 +84,7 @@ class Landlords(VoiceoverScene):
         src = source("Digital Realty, Form 10-K for 2025 (annualized rent)", size=12)
         beat(self,
              f"The second kind of landlord leases whole halls. Digital Realty owned or had stakes in {L['dlr']} data centres "
-             "at the end of 2025, and it splits its leases by size. <bookmark mark='a'/> Small leases, a megawatt or less, "
+             "at the end of its latest year, and it splits its leases by size. <bookmark mark='a'/> Small leases, a megawatt or less, "
              f"filled {s_sf:.1f} million square feet <bookmark mark='b'/> and paid {s_r:.2f} billion dollars a year of rent. "
              f"<bookmark mark='c'/> Big leases filled three times the space, {b_sf:.1f} million square feet, "
              f"<bookmark mark='d'/> but paid less than twice the rent: {b_r:.2f} billion.",
@@ -103,7 +103,7 @@ class Landlords(VoiceoverScene):
         beat(self,
              "Divide the rent by the space. <bookmark mark='a'/> Small tenants pay about "
              f"{1e3 * s_r / s_sf:.0f} dollars a square foot a year, because they come for the connections. <bookmark mark='b'/> "
-             f"Big tenants, in this series' reading often a single cloud taking a whole hall, pay about {1e3 * b_r / b_sf:.0f}. <bookmark mark='c'/> "
+             f"Big tenants, which can be a single cloud taking a whole hall, pay about {1e3 * b_r / b_sf:.0f}. <bookmark mark='c'/> "
              "It is the difference between renting a meeting room in the middle of town and renting a warehouse at the edge "
              "of it.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], note])

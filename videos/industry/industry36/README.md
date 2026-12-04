@@ -5,8 +5,8 @@ Part 36 of a sixty-four-part series on how each industry works (see [the series 
 copy costs nothing? It answers with the Forms 10-K of Microsoft and Atlassian (fiscal 2026), Oracle (to May 2026),
 Salesforce, Snowflake, CrowdStrike and Workday (to January 2026), Adobe (fiscal 2025), ServiceNow and Datadog (2025);
 Microsoft's and Salesforce's latest 10-Qs; Adobe's 10-K for fiscal 2013; Salesforce's investor-day exhibits of 2021 and 2022;
-the SEC company facts of thirty-one software companies; the BEA's software investment, the BLS's software prices and
-programmers' jobs; and the Works' software company. The answer: a great deal, at scale, because the costs stay put while
+the SEC company facts of thirty-one software companies; Kingdee's, Trend Micro's and Infosys's own annual results; the
+BEA's software investment, the BLS's software prices and programmers' jobs; and the Works' software company. The answer: a great deal, at scale, because the costs stay put while
 revenue grows; but finding each customer is expensive and they are won at a loss; subscriptions turn one sale into a stream
 paid in advance; lock-in keeps the stream flowing; and artificial intelligence makes each answer cost something again. A
 software company is worth what its customers will keep paying for the next copy.
@@ -18,9 +18,10 @@ revenue and operating income since 2009. From there it covers:
 - Run it: a software company for five years. In the Works, a company with $200m of annual recurring revenue (ARR), a 78%
   gross margin and 100 salespeople each bringing in $450,000 a year; in the first year $45m of new business, $22m from
   customers who stay and $17m lost; selling costs $70m and pays back in about 24 months. With no new hires growth slows from
-  25% to 13% while the operating margin climbs from 23% to 44%. An extra $30m a year ends five years with $561m of ARR spent
-  on engineers, $588m half and half and $581m on salespeople, and $706m, $596m and $440m of cash. A 10% price rise adds about
-  $9m of ARR;
+  25% to 13% while the operating margin climbs from 23% to 44%. Two choices, each posed before its answer, with a pause to
+  decide: where an extra $30m a year should go (salespeople, engineers or half and half), and whether a 10% price rise ends
+  with more revenue or less. The extra money ends five years with $561m of ARR spent on engineers, $588m half and half and
+  $581m on salespeople, and $706m, $596m and $440m of cash. The price rise adds about $9m of ARR;
 - all fixed, all up front: Salesforce's dollar (22 cents to deliver, 14 to engineering, 35 to selling, 20 of operating
   income); Microsoft's licences and devices at 19 cents to deliver against 35 for services; seven companies' cost
   structures; stock pay from 8 cents a dollar at Salesforce and Adobe to 34 at Snowflake;
@@ -44,10 +45,18 @@ revenue and operating income since 2009. From there it covers:
   free cash flow from $74bn to $67bn; its cloud gross margin down to 66%; Oracle's capital spending of $56bn and free cash
   flow of -$24bn; seats against agents;
 - the landscape, November 2026: thirty-one companies by revenue and five-year median operating margin; operating income in
-  dollars; the map;
-- *Called it?*: Salesforce's target of more than $50bn of revenue for fiscal 2026, set in 2021, against $41.5bn; and this
-  series' call of 55% that Microsoft Cloud revenue reaches $275bn in fiscal 2027; what to watch;
-- paid for the next copy: the answer, and Part 37, cloud and data centres.
+  dollars; leaders beyond America in their latest year, in dollars (SAP $41.6bn of revenue with 19.5 cents of net profit
+  a dollar; China's Kingdee $1.0bn and 1.3 cents, its first profit after a loss in 2024, with cloud services 82.5% of
+  revenue; Japan's Trend Micro $1.8bn and 12.5 cents; India's Infosys $20.2bn and 16.5 cents, about $61,000 of revenue per
+  employee against Microsoft's $1.5m); the map, with Yonyou, Check Point, TCS and Accenture named;
+- *Called it?*: Salesforce's target of more than $50bn of revenue for fiscal 2026, set in 2021, against $41.5bn; and our
+  call of 55% that Microsoft Cloud revenue reaches $275bn in fiscal 2027; what to watch;
+- paid for the next copy: the answer, and Part 37's question: who pays for the buildings, chips and power that software
+  runs on, and how is the money earned back?
+
+The landscape covers all five regions the series follows: America; Europe (SAP measured, Dassault named); China (Kingdee
+measured, Yonyou named); Japan (Trend Micro measured); and India (Infosys measured, Zoho and TCS named). The landscape and
+*Called it?* are the dated chapters, re-rendered at each yearly refresh; the rest are durable.
 
 ## Build it
 
@@ -76,9 +85,9 @@ accounts (`sec_soft.csv`) and the BEA's, BLS's and Federal Reserve's series (`fr
 | 6 | Selling it | Salesforce's selling and margin; growth against cash; net new ARR; self-service |
 | 7 | Lock-in and platforms | The system of record; what churn is worth; bundles; other ways to stay |
 | 8 | When the copy stops being free | Microsoft's capital spending and cash; gross margins; Oracle; seats and agents |
-| 9 | The landscape, November 2026 | Revenue against margin; operating income in dollars; the map |
-| 10 | Called it? | Salesforce's target; this series' call; what to watch |
-| — | Paid for the next copy | The answer; Part 37, cloud and data centres |
+| 9 | The landscape, November 2026 | Revenue against margin; operating income in dollars; beyond America; the map |
+| 10 | Called it? | Salesforce's target; our call; what to watch |
+| — | Paid for the next copy | The answer; Part 37's question, cloud and data centres |
 
 ## What is computed, and from what
 
@@ -93,7 +102,9 @@ rise reprices renewals over four quarters, adds three points of churn for a year
 elasticity of 1.5. Lifetime value discounts gross profit at 10% a year. The J-curve sells a licence for three years'
 subscription plus 20% a year of maintenance; after the switch, new customers subscribe and a third of licence owners convert
 each year. Margins in the landscape are medians of the last five fiscal years; SAP's euros are converted at the Federal
-Reserve's annual average rate.
+Reserve's annual average rate. The table beyond America shows each company's latest fiscal year: revenue in dollars and
+net profit attributable to shareholders per dollar of revenue; Kingdee's yuan at the H.10 average for 2025 (7.1875),
+Trend Micro's yen at the 2025 average (149.57); Infosys reports in dollars.
 
 ## Problems and solutions
 
@@ -158,7 +169,12 @@ Every figure is in the Register (`explainer/industry/data/rows_p36.py`) or the F
 - SEC EDGAR: the Forms 10-K of Microsoft and Atlassian for fiscal 2026, Oracle for fiscal 2026, Salesforce, Snowflake,
   CrowdStrike and Workday for fiscal 2026, Adobe for fiscal 2025 and fiscal 2013, ServiceNow and Datadog for 2025;
   Microsoft's 10-Q for the first quarter of fiscal 2027 and Salesforce's for the second; Salesforce's Forms 8-K of
-  September 2021 and 2022; the company facts of thirty software companies and SAP's Form 20-F.
+  September 2021 and 2022; the company facts of thirty software companies and SAP's Form 20-F; Infosys's Form 20-F for the
+  year to 31 March 2026 (revenue, net profit, employees).
+- Kingdee International Software Group, annual results for 2025 (HKEX announcement): revenue, profit attributable to
+  owners, cloud services' share of revenue.
+- Trend Micro, annual report for fiscal 2025 (the year to 31 December 2025): net sales and net income attributable to
+  owners of the parent.
 - FRED: the BEA's private fixed investment in software and in information processing equipment and software, and GDP; the
   BLS's producer price index for software publishers, the CPI, and employment in computer systems design and in
-  information; the Federal Reserve's dollar-euro rate.
+  information; the Federal Reserve's dollar-euro, yuan and yen rates (H.10).

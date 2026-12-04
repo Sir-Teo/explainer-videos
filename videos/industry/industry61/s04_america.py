@@ -81,6 +81,11 @@ class America(VoiceoverScene):
                        (2025, f"raised to {A['tariff25']:.0f}%")], width=10.0, size=16, y=-0.2, colors=[NEW, DEAD])
         hd = tx("What America's state did instead: tax the steel at the border", 21, WHITE, bold=True).to_edge(UP, buff=0.6)
         ship = draw.container(1.6).move_to([-5.2, -2.4, 0])
+        cl = draw.coil(0.45).move_to([-3.3, -2.4, 0])
+        buyers = VGroup(draw.car(1.7), draw.house_frame(1.2)).arrange(RIGHT, buff=0.5, aligned_edge=DOWN).move_to([4.2, -2.35, 0])
+        pay = tx("who pays: every buyer of steel", 14, GREY_A).next_to(buyers, UP, buff=0.15)
+        c = stat_cards([(f"{A['tariff18']:.0f}%", "the tariff, March 2018", NEW),
+                        (f"{A['tariff25']:.0f}%", "the tariff, June 2025", DEAD)], y=1.55, size=34, span=8.0)
         src = source("Proclamation 9705 of March 8, 2018, 83 FR 11625; Proclamation 10947 of June 3, 2025, 90 FR 24199", size=12)
         beat(self,
              "<bookmark mark='a'/> What the American state did instead was use the border. In March 2018 the President "
@@ -88,7 +93,7 @@ class America(VoiceoverScene):
              "that imports and the world's 'global excess capacity' threatened 'to impair the national security'. "
              f"<bookmark mark='b'/> In June 2025 it was doubled. A tariff protects the mills without owning them: the "
              "price is paid by every American company that buys steel, from carmakers to builders.",
-             base=[tl.line, hd, src, ship], steps=list(tl.events))
+             base=[tl.line, hd, src, ship, cl, buyers, pay], steps=[VGroup(tl.events[0], c[0]), VGroup(tl.events[1], c[1])])
 
     def deal(self):
         c = stat_cards([(f"${get('x61.price'):.0f}", "a share, Nippon Steel's offer for U. S. Steel, December 2023", JP),

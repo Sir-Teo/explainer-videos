@@ -16,6 +16,7 @@ class Landscape(VoiceoverScene):
         self.scatter()
         self.share()
         self.dollars()
+        self.beyond()
         self.map()
 
     def scatter(self):
@@ -86,13 +87,54 @@ class Landscape(VoiceoverScene):
              "Count it in dollars. <bookmark mark='a'/> On a typical year's margin, Alphabet earns about "
              f"{items[0][1]:.0f} billion dollars of operating income, and Meta about {items[1][1]:.0f}. <bookmark mark='b'/> "
              f"AppLovin, Omnicom, Lamar and The New York Times between them, about {sum(i[1] for i in items[2:6]):.0f} billion. "
-             "<bookmark mark='c'/> The Trade Desk, Pinterest and Snap, close to nothing. In this series' reading, attention "
-             "pays those who own it at scale and few others.",
+             "<bookmark mark='c'/> The Trade Desk, Pinterest and Snap, close to nothing. Attention "
+             "pays those who own it at scale, and few others.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:6]), VGroup(*rows[6:])])
+
+    def beyond(self):
+        B = R["beyond"]
+        X = R["beyond_x"]
+        rows = [["", "home", "what it sells", "revenue", "of its revenue"]]
+        cols = [None]
+        for b in B:
+            c = GROUP_COL[b["group"]]
+            rows.append([b["name"], b["home"], b["what"], f"${b['rev']:.1f}bn", "agency" if b["group"] == "agency" else f"{100 * b['share']:.0f}%"])
+            cols.append([c, GREY_A, GREY_A, c, GREY_A])
+        t = table(rows, col_x=[-6.7, -3.6, -1.6, 3.4, 5.2], top=2.3, row_h=0.62, size=15, colors=cols)
+        hd = head("Beyond America: the large sellers elsewhere, latest fiscal year, in dollars", 20)
+        foot = tx("advertising and marketing revenue as each company reports it (Alibaba's includes some commissions; LY's is its "
+                  "media business); WPP: all revenue", 13, GREY_B).to_edge(DOWN, buff=0.75)
+        if foot.width > 13:
+            foot.scale_to_fit_width(13)
+        src = source("Forms 20-F of Alibaba (year to March 2026), PDD, Baidu and WPP (2025); Tencent's and LY Corporation's annual "
+                     "results; converted at H.10 average rates", size=11)
+        idx = {b["name"]: i + 1 for i, b in enumerate(B)}
+        beat(self,
+             "Those charts are American, because they are built from filings made to America's securities regulator. Here are "
+             "the largest sellers of advertising elsewhere, each one's latest year turned into dollars. <bookmark mark='a'/> "
+             "In China, as in America, the shop has become an ad network. Alibaba's fees from merchants who pay to be seen on "
+             f"its shops, with some commissions mixed in, came to about {B[idx['Alibaba'] - 1]['rev']:.0f} billion dollars, a "
+             "third of everything the group took in; PDD, the owner of Pinduoduo, made about "
+             f"{B[idx['PDD'] - 1]['rev']:.0f} billion the same way, half of its revenue. <bookmark mark='b'/> Tencent's ads, in "
+             f"Weixin and its other apps, brought in about {B[idx['Tencent'] - 1]['rev']:.0f} billion, up nearly a fifth, "
+             "on more ads at higher prices. <bookmark mark='c'/> Baidu, China's search engine, is going the other way: its "
+             "marketing revenue has fallen by about a sixth "
+             "in two years, 'primarily due to our ongoing AI transformation', the company says. Keep that in mind for chapter "
+             "ten. <bookmark mark='d'/> In Japan, LY Corporation, the owner of Yahoo! JAPAN and LINE, sells about "
+             f"{B[idx['LY Corporation'] - 1]['rev']:.0f} billion dollars a year through its media business, mostly "
+             "advertising; its search ads shrank while the ads in LINE's business accounts grew, and the internet now takes "
+             "half of all the money spent "
+             "on advertising in Japan. <bookmark mark='e'/> And London's WPP, an agency group about the size of Omnicom, "
+             f"kept less than {100 * X['wpp_margin'] + 0.5:.0f} cents of each dollar as operating profit. The pattern holds "
+             "everywhere: whoever owns the users and the shop collects; whoever sits between pays.",
+             base=[t[0], hd, foot, src],
+             steps=[VGroup(t[idx["Alibaba"]], t[idx["PDD"]]), t[idx["Tencent"]], t[idx["Baidu"]], t[idx["LY Corporation"]],
+                    t[idx["WPP"]]])
 
     def map(self):
         cols = [("Platforms", GROUP_COL["platform"], ["Google and YouTube", "Meta", "Amazon", "Microsoft", "ByteDance (TikTok)",
-                                                      "Tencent, Baidu", "Pinterest, Snap, Reddit"]),
+                                                      "Alibaba, PDD", "Tencent, Baidu", "LY Corporation",
+                                                      "Pinterest, Snap, Reddit"]),
                 ("Ad technology", GROUP_COL["adtech"], ["The Trade Desk", "AppLovin", "Magnite", "PubMatic", "Criteo", "Taboola",
                                                         "DoubleVerify"]),
                 ("Agencies", GROUP_COL["agency"], ["Omnicom (with IPG)", "WPP", "Publicis", "Dentsu", "Havas"]),
@@ -106,12 +148,13 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.3, 0], aligned_edge=UL)
             gr.add(box)
-        note = tx("Names only where this film has not measured them: ByteDance, Tencent, Publicis, Dentsu, Havas, JCDecaux, Clear "
+        note = tx("Names only where this film has not measured them: Microsoft, ByteDance, Publicis, Dentsu, Havas, JCDecaux, Clear "
                   "Channel Outdoor, Nielsen and Circana", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The platforms, including China's ByteDance, the owner of TikTok, and Tencent. "
+             "Last, every trade on one page. <bookmark mark='a'/> The platforms, with China's ByteDance, the owner of TikTok, "
+             "which publishes no accounts, beside the ones just measured. "
              "<bookmark mark='b'/> The ad-technology firms. <bookmark mark='c'/> The agency groups, from New York, London, Paris "
              "and Tokyo. <bookmark mark='d'/> The publishers, with the broadcasters that Part 39 takes up. <bookmark mark='e'/> "
              "The billboard owners. <bookmark mark='f'/> And the measurers, whose numbers decide who gets paid.",

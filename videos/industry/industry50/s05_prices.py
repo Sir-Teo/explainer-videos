@@ -42,11 +42,10 @@ class Prices(VoiceoverScene):
         note = tx(f"costs were {P_['ctc']:.1f}% of charges: the list is about ten times what care costs", 18, STOCK, bold=True).to_edge(DOWN, buff=1.1)
         src = source("HCA Healthcare, Form 10-K for 2025; charges are this series' arithmetic (costs over the cost-to-charges ratio)", size=12)
         beat(self,
-             f"How far apart are they? HCA reports that its patient care costs were {P_['ctc']:.1f} per cent of its gross charges in "
-             f"2025. <bookmark mark='a'/> So its charges at list prices came to about {P_['charges']:,.0f} billion dollars. "
-             f"<bookmark mark='b'/> It was paid {P_['rev']:.1f} billion, about {P_['collected']:.0f} per cent of the list. "
-             f"<bookmark mark='c'/> And its care cost {P_['care_costs']:.1f} billion. The list price is about ten times the cost, and "
-             "about nine times what anyone pays.",
+             "How far apart are they? HCA reports that in 2025 its costs of patient care came to under a tenth of its gross "
+             f"charges. <bookmark mark='a'/> So its charges at list prices came to about {P_['charges']:,.0f} billion dollars. "
+             "<bookmark mark='b'/> It was actually paid about a ninth of that. <bookmark mark='c'/> And its care cost it a little "
+             "less than it was paid. The list price is about ten times the cost of the care.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
     def uncomp(self):
@@ -60,7 +59,7 @@ class Prices(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> The list matters most when nobody pays. HCA counts {P_['uncomp']:.1f} billion dollars of "
              "uncompensated care in 2025, charity and unpaid bills valued at list prices. <bookmark mark='b'/> At cost, it says, that "
-             f"care was worth {P_['uncomp_cost']:.1f} billion. Both numbers are honest; they answer different questions.",
+             "care was worth about a tenth as much. Both numbers are honest; they answer different questions.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
     def study(self):
@@ -92,8 +91,8 @@ class Prices(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the chargemaster is a list price almost nobody pays. <bookmark mark='b'/> At HCA, charges were "
-             "about ten times the cost of care. <bookmark mark='c'/> Private prices vary by insurer, by hospital and by town. "
+             "Four lines from the price list. <bookmark mark='a'/> The chargemaster is a list price almost nobody pays. "
+             "<bookmark mark='b'/> At HCA, charges were about ten times the cost of care. <bookmark mark='c'/> Private prices vary by insurer, by hospital and by town. "
              "<bookmark mark='d'/> So there is no single price for a hospital stay, even inside the hospital: there are as many prices "
              "as there are payers.",
              base=[head("The price list nobody pays"), tag], steps=list(g))

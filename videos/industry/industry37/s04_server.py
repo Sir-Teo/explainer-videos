@@ -85,7 +85,7 @@ class Server(VoiceoverScene):
              "How much does the guess matter? <bookmark mark='a'/> In the Works' region, going from five years to six adds "
              f"{100 * L[6]['margin'] - 100 * L[5]['margin']:.0f} points to the operating margin. <bookmark mark='b'/> At Amazon, "
              f"the 1.4 billion dollars that the 2025 change cost is about {100 * H['amzn_cost'] / H['awsop'][2025]:.0f} per cent of "
-             "AWS's operating income. In this series' reading, anyone who doubts the AI build should start here: if the chips "
+             "AWS's operating income. Anyone who doubts the AI build might start here: if the chips "
              "wear out, economically, faster than the accounts assume, today's profits are overstated.",
              base=[tag], steps=list(c))
 
@@ -99,7 +99,7 @@ class Server(VoiceoverScene):
                   bold=True).to_edge(DOWN, buff=0.8)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading, a server's life is not when it breaks. <bookmark mark='a'/> An old rack still works "
+             "A server's working life does not end when it breaks. <bookmark mark='a'/> An old rack still works "
              "after six years. <bookmark mark='b'/> But a newer generation does the same work in less space with less power, "
              "and space and power, as chapter seven shows, are now the scarce things. <bookmark mark='c'/> The old server dies "
              "when the new one earns enough more to pay for the swap. The faster the chips improve, the shorter that life.",

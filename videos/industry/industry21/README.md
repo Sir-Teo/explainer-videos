@@ -54,11 +54,14 @@ people around one purchase. From there it covers:
 - China's procurement: where the robots are (6,364 in the US, 2,168 in Europe, 1,993 in Asia, 581 elsewhere);
   volume-based procurement in Stryker's, Abbott's and GE HealthCare's words; China's quota of 559 surgical robots (2023)
   and its provinces' caps on charges for robotic surgery;
-- the landscape, November 2026: twenty-one companies by revenue and median margin; a dollar of thirteen device makers'
+- the landscape, November 2026: twenty-five companies by revenue and median margin (Illumina off the chart), four of them
+  from outside America and ringed: Mindray (China, about 32 cents), Olympus (Japan, 15), Alcon (Switzerland, 9) and
+  Philips (the Netherlands, losses in 2022-2024 after its 2021 Respironics recall); India's market, $11bn in 2020 and 1.5%
+  of the world's, by its government's 2023 policy, which aims at 10-12% within 25 years; a dollar of thirteen device makers'
   revenue (making 39 cents, research 8, everything else 40, profit 12) beside Part 20's drug makers (26, 20, 36, 18); and
   the map of the business;
 - *Called it?*: Intuitive's procedure guidance (2025: 13-16% against 18%; 2026: 13-15%, narrowed to 14-15%), why it
-  forecasts operations, and this series' call that it will report 2026 growth of 15% or more (45%);
+  forecasts operations, and our call that it will report 2026 growth of 15% or more (45%);
 - the three customers: the five answers.
 
 ## Build it
@@ -91,7 +94,7 @@ accounts (`sec_medtech.csv`), FRED's prices, output and jobs (`fred_medtech.csv`
 | 8 | Picks and shovels | The suppliers; Thermo Fisher; IQVIA; Illumina |
 | 9 | China's procurement | Where the robots are; volume-based procurement; its effects; the robot quota |
 | 10 | The landscape, November 2026 | Revenue against margin; the device dollar beside the drug dollar; the map |
-| 11 | Called it? | Intuitive's guidance; why operations; this series' call |
+| 11 | Called it? | Intuitive's guidance; why operations; our call |
 | — | The three customers | The five answers; Part 22, consumer goods |
 
 ## What is computed, and from what
@@ -109,7 +112,9 @@ report: 510(k)s found substantially equivalent; De Novo decisions (numbers begin
 (supplement number empty); Class I recall products (each product in an enforcement report). Margins are profit
 attributable to the parent over revenue, by fiscal year (Medtronic's ends in April, BD's in September, ResMed's in June,
 Steris's in March; a year ending in the first week of January counts as the one before); the landscape uses the median of
-2021-2025. The device dollar sums thirteen device makers' latest fiscal years (Abbott, with its nutrition and medicines, is
+2021-2025 (Olympus's five years to March 2022-2026). Companies outside America are converted to dollars at the Federal
+Reserve's 2025 average exchange rates (H.10: $1.1306 a euro, 149.57 yen and 7.1875 yuan a dollar); Olympus's year to
+March 2026 uses 2025's rate; margins are ratios and need no conversion. The device dollar sums thirteen device makers' latest fiscal years (Abbott, with its nutrition and medicines, is
 left out). Producer and consumer prices are annual averages (eleven months of CPI in 2025: the BLS published no October 2025
 CPI); output is the Federal Reserve's annual average, 1972 = 1.
 
@@ -177,7 +182,7 @@ puts acquisitions' contribution to revenue at about 6.7%, since the laboratories
   the fee that pays as well; Medtronic's segments, GE HealthCare's products and services, Dexcom and Quest; the FDA's
   roads and recalls; Quest's payers, price and volume; the installed base and a hospital's five years; Abbott's tests;
   prices and output; pulsed field ablation; the tools companies; the robots by region; the landscape and the device
-  dollar; and Intuitive's forecasts, with this series' call.
+  dollar; and Intuitive's forecasts, with our call.
 - The interactive (course site): sell or place. Set the robot's price, the fee an operation, the hospitals' gain an
   operation and the instrument price, and see which hospitals buy or take one, the maker's value both ways, the
   operations done and the placements that lose money.
@@ -191,7 +196,11 @@ Every figure is in the Register (`explainer/industry/data/rows_p21.py`) or the F
   and Edwards Lifesciences; Medtronic's Form 10-K for fiscal 2026; Abbott's Form 10-K 2022; Intuitive's Form 10-Q for the
   third quarter of 2026 and Forms 8-K of 23 January 2025, 22 January 2026 and 20 October 2026; the company facts of
   Medtronic, Abbott, Boston Scientific, Stryker, Intuitive, Edwards, BD, Zimmer Biomet, Baxter, Dexcom, Insulet, ResMed,
-  Danaher, Thermo Fisher, Illumina, Labcorp, Quest, IQVIA, Agilent, Philips, Align, Steris and GE HealthCare.
+  Danaher, Thermo Fisher, Illumina, Labcorp, Quest, IQVIA, Agilent, Philips, Alcon, Align, Steris and GE HealthCare;
+  Forms 20-F for 2025 of Koninklijke Philips and Alcon.
+- Olympus Corporation, Annual Securities Report for the 158th fiscal year (to March 2026); Shenzhen Mindray Bio-Medical
+  Electronics, Annual Report summaries for 2025 and 2023 (CNINFO); Government of India, Department of Pharmaceuticals,
+  National Medical Devices Policy, 2023; the Federal Reserve's H.10 annual exchange rates via FRED.
 - US Food and Drug Administration via openFDA: 510(k) and PMA decisions and device recall enforcement reports.
 - FRED: the BLS's producer price indexes for surgical and medical instruments and for surgical appliances, its employment
   in miscellaneous durable goods manufacturing and the CPI-U; the Federal Reserve's industrial production of medical

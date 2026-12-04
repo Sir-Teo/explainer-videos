@@ -4,6 +4,14 @@ JPMorgan Chase's Form 10-K for 2025 and 10-Q to September 2026; SVB Financial Gr
 Reserve's *Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank* (28 April 2023); Walter
 Bagehot's *Lombard Street* (1873).  Series are the Filing Room's SEC and FRED extracts (the FDIC's Quarterly Banking Profile,
 the Federal Reserve's H.8 and charge-off rates).
+
+Added 2026-12-03 (the second and third blocks): the 2025 annual reports of ICBC, China Construction Bank, the Agricultural
+Bank of China and Bank of China and the State Bank of India's for 2025-26; the Forms 20-F of SMFG, KB Financial, Shinhan,
+Woori, HDFC Bank and ICICI Bank; BNP Paribas's consolidated financial statements for 2025; the Federal Reserve's H.10
+exchange rates on each balance-sheet date (via FRED); the Bank of Japan's and the ECB's policy rates; the FDIC's Quarterly
+Banking Profile for the third quarter of 2026, its special assessment rule and its options for deposit insurance reform; the
+Federal Reserve's stress-test results of 24 June 2026 and its reserve requirements; the Bank of England's *Money creation in
+the modern economy* (2014); the Fedwire Funds Service's annual statistics; and JPMorgan Chase's noninterest revenue by line.
 """
 
 from explainer.industry.register import Row, add

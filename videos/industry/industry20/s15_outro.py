@@ -37,11 +37,23 @@ class Outro(VoiceoverScene):
 
     def close(self):
         caps = VGroup(*[draw.capsule(0.8, BRAND if i % 2 else GENERIC) for i in range(7)]).arrange(RIGHT, buff=0.3).move_to([0, 0.6, 0])
+        rob = draw.surgical_robot(2.6).move_to([-2.6, 0.5, 0])
+        who = VGroup(tx("uses it: the surgeon", 18, LAB, bold=True), tx("buys it: the hospital", 18, BRAND, bold=True),
+                     tx("pays: the insurer", 18, GOV, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([2.6, 0.5, 0])
         nxt = tx("Next: Part 21, Medical Technology", 26, PRICE, bold=True).move_to([0, -2.4, 0])
         with self.voiceover("Medicines that cost a fortune to discover and almost nothing to copy: an industry that runs "
-                            "on the law as much as on chemistry. Next time: medical technology, where the product is a machine "
-                            "and the customer is often a surgeon.") as vo:
+                            "on the law as much as on chemistry. <bookmark mark='a'/> Now picture an operating theatre. The "
+                            "patient is asleep; across the room a surgeon sits at a console, moving a robot's arms with her "
+                            "hands. <bookmark mark='b'/> The hospital bought the robot, the surgeon chose to use it, and an "
+                            "insurer will pay for the operation. <bookmark mark='c'/> Next time: medical technology. When the "
+                            "one who uses a product, the one who chooses it and the one who pays for it are three different "
+                            "people, who is the customer?") as vo:
             self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.2) for c in caps], lag_ratio=0.15), run_time=2)
             self.play(*[c.animate.set_color(GENERIC) for c in caps], run_time=2)
+            vo.wait_until("a")
+            self.play(FadeOut(caps), FadeIn(rob, shift=UP * 0.2), run_time=1.2)
+            vo.wait_until("b")
+            self.play(LaggedStart(*[FadeIn(w, shift=LEFT * 0.2) for w in who], lag_ratio=0.4), run_time=2.0)
+            vo.wait_until("c")
             self.play(FadeIn(nxt))
         self.clear_scene()

@@ -13,7 +13,7 @@ GOAL = ("Count Intuitive's robots, operations and instruments; sell a robot or p
         "read the four businesses in Medtronic's, GE HealthCare's, Dexcom's and Quest's accounts; count the FDA's two roads "
         "and its recalls; see who pays a laboratory, and price against volume; cost a hospital's five years with one robot; "
         "follow Abbott's tests and pulsed field ablation; compare device prices with all prices; place the tools companies; "
-        "split a device dollar beside a drug dollar; and score Intuitive's forecasts, with this series' call.")
+        "split a device dollar beside a drug dollar; and score Intuitive's forecasts, with our call.")
 TASKS = [
     "With medtech.Market().sell(price=P) and .place(fee=f), find the robot price that maximizes the maker's value from "
     "selling and the fee that maximizes it from placing. Which earns more at its best, and how many operations does each "
@@ -80,6 +80,10 @@ def run(seed=0):
     lab.row("Boston Scientific electrophysiology, $bn: 2023 / 2024 / 2025", " / ".join(f"{v / 1e3:.2f}" for v in bm["ep"].values()))
     lab.row("tools revenue, $bn: " + " / ".join(R["tools"]["rev"]), " / ".join(f"{v:.1f}" for v in R["tools"]["rev"].values()))
 
+    world = [c for c in R["landscape"]["companies"] if c.get("region")]
+    lab.row("beyond America (" + ", ".join(f"{c['name']}, {c['region']}" for c in world) + "): revenue $bn / median margin",
+            "; ".join(f"{c['rev']:.1f} / {100 * c['margin']:.0f}%" for c in world))
+
     dl = R["dollar"]
     lab.row(f"a dollar of {dl['n']} device makers' revenue, cents: making / research / everything else / profit",
             " / ".join(f"{100 * dl[k_]:.0f}" for k_ in ("make", "research", "rest", "profit")))
@@ -88,7 +92,7 @@ def run(seed=0):
     lab.row("Intuitive's guidance: 2025 range / actual; 2026 range, narrowed",
             f"{cd['g2025'][0]}-{cd['g2025'][1]}% / {cd['a2025']}%; {cd['g2026'][0]}-{cd['g2026'][1]}%, "
             f"{cd['g2026_oct'][0]}-{cd['g2026_oct'][1]}%")
-    lab.row("this series' call: 2026 da Vinci operations up 15% or more", f"probability {100 * cd['prob']:.0f}%")
+    lab.row("our call: 2026 da Vinci operations up 15% or more", f"probability {100 * cd['prob']:.0f}%")
 
     fig, (ax1, ax2) = labs.figure(2)
     vols = np.array(u["volumes"])

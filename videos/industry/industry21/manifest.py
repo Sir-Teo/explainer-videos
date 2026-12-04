@@ -18,3 +18,7 @@ SCENES = [
     ("s13_called", "Called", "11. Called it?"),
     ("s14_outro", "Outro", "The three customers"),
 ]
+
+# Chapters whose figures and names will age: the ablation boom, the tool makers' recent years, China's procurement,
+# the landscape and the call. The rest (the customers, the two roads, the installed base, the laboratory) is durable.
+DATED = ("s09_boom", "s10_tools", "s11_china", "s12_landscape", "s13_called")

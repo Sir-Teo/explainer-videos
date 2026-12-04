@@ -62,10 +62,16 @@ def run(seed=0):
     lab_.row("Goldman pay ratio 1998 / 2007 / 2025", " / ".join(f"{v:.1f}%" for v in Af["comp"].values()))
     Cn = R["conflicts"]
     lab_.row("2003 settlement: firms; total; AOL adviser's fee on completion", f"{Cn['firms']:.0f}; ${Cn['total']}bn; ${Cn['ssb_done']}m of ${Cn['ssb']}m")
+    Lg = {c["name"]: c for c in R["landscape"]["companies"]}
+    lab_.row("revenue in dollars: Deutsche Bank; Nomura; CITIC Securities",
+             "; ".join(f"${Lg[n]['usd']:.1f}bn" for n in ("Deutsche Bank", "Nomura", "CITIC Securities")))
+    ct = Lg["CITIC Securities"]
+    lab_.row("CITIC Securities 2025: pay; pre-tax margin; revenue growth",
+             f"{100 * ct['comp_ratio']:.0f}%; {100 * ct['margin']:.0f}%; {100 * ct['growth']:.0f}%")
     C = R["called"]
     lab_.row("AOL Time Warner: promised EBITDA; 2001; 2002; 2002 net loss",
              f"${C['ebitda_proj']}bn; ${C['ebitda01']:.1f}bn; ${C['ebitda02']:.1f}bn; ${C['loss02']:.1f}bn")
-    lab_.row(f"this series' call: Goldman 2027 IB fees at least ${C['target']:.0f}bn",
+    lab_.row(f"our call: Goldman 2027 IB fees at least ${C['target']:.0f}bn",
              f"2026 near ${C['est26']:.1f}bn; probability {100 * C['prob']:.0f}%")
 
     fig, (ax1, ax2) = labs.figure(2)

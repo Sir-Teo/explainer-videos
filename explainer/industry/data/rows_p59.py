@@ -162,3 +162,15 @@ add(
     eu("eu59.srv14.2", 75.83, 2, "one to four employees"),
     eu("eu59.srv14.3", 65.27, 3, "one to four employees"),
 )
+
+# the state at birth, in Europe: ESA's European Launcher Challenge, checked 2026-12-03
+ESA = "https://www.esa.int/Newsroom/Press_Releases/European_Launcher_Challenge_preselected_challengers_unveiled"
+ESA_S = "European Space Agency, press release 'European Launcher Challenge preselected challengers unveiled', 7 July 2025"
+add(
+    Row("esa59.elc.n", 5, "companies", "young launch companies preselected for ESA's European Launcher Challenge (Isar "
+        "Aerospace, Maiaspace, Orbital Express Launch, PLD Space, Rocket Factory Augsburg)", ESA_S, ESA, "2025-07-07", C3,
+        "official", parts=P),
+    Row("esa59.elc.eur", 169, "million euros", "ESA's earmarked target per challenger, covering launch services ESA buys for "
+        "2026-2030 (Component A) and a launch-capacity upgrade demonstration (Component B)", ESA_S, ESA, "2025-07-07", C3,
+        "official", parts=P),
+)

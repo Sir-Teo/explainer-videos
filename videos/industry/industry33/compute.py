@@ -162,10 +162,18 @@ def results() -> dict:
         ys = sorted(sec[tk])
         y = ys[-1]
         mm = [sec[tk][k]["profit"] / sec[tk][k]["revenue"] for k in ys if y - 4 <= k <= y and sec[tk][k].get("profit") is not None]
-        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"], margin=float(np.median(mm)), fy=y, tk=tk))
+        comp.append(dict(name=nm, group=grp, rev=sec[tk][y]["revenue"], margin=float(np.median(mm)), fy=y, tk=tk, report=False,
+                         region="America"))
+    # companies that report outside the SEC: a single year, drawn as rings; Mitsui's yen at its own average rate,
+    # the rest at the Federal Reserve's 2025 annual averages (H.10)
     comp.append(dict(name="Mitsui & Co.", group="trading", rev=get("mi33.rev") / fx, margin=get("mi33.profit") / get("mi33.rev"),
-                     fy=2025, tk="MITSUI"))
-    R["landscape"] = dict(companies=comp)
+                     fy=2025, tk="MITSUI", report=True, region="Japan"))
+    for key, nm, grp, region, rate in (("sino33", "Sinopharm", "drugs", "China", 1 / get("fx.cny25")),
+                                       ("rexel33", "Rexel", "industrial", "Europe", get("fx.eur25")),
+                                       ("red33", "Redington", "tech", "India", 1 / get("fx.inr25"))):
+        comp.append(dict(name=nm, group=grp, rev=get(f"{key}.rev") * rate, margin=get(f"{key}.net") / get(f"{key}.rev"),
+                         fy=2025, tk=key, report=True, region=region))
+    R["landscape"] = dict(companies=comp, sino_recv=get("sino33.recv") / get("sino33.rev") * 365, sino_terms=get("sino33.terms"))
 
     R["called"] = dict(q2rev=get("cd33.q2rev"), loss=get("cd33.loss"), fc=get("mi33.fc"), fc_may=get("mi33.fc.may"),
                        h1=get("mi33.h1"), prev=get("mi33.profit"), prob=0.55)

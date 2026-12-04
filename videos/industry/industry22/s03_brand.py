@@ -46,9 +46,9 @@ class Brand(VoiceoverScene):
                         tx("Olay, SK-II, Always, Charmin, Bounty, Dawn, Febreze, Vicks ...", 16, BRAND)).arrange(DOWN, buff=0.08).move_to([0, -1.6, 0])
         src = source("The Procter & Gamble Company, Form 10-K for fiscal 2026: advertising and research costs; major brands", size=12)
         beat(self,
-             "Compare the two ways P&G spends on the future. <bookmark mark='a'/> On advertising, "
-             f"{E['ads']:.1f} billion dollars in fiscal 2026. <bookmark mark='b'/> On research and development, "
-             f"{E['rnd']:.1f} billion, about a fifth as much. <bookmark mark='c'/> The company does invent: new detergents, "
+             "Compare the two ways P&G spends on the future. <bookmark mark='a'/> On advertising, the sum we met at the "
+             f"start. <bookmark mark='b'/> On research and development, {E['rnd']:.1f} billion dollars in fiscal 2026, about "
+             "a fifth as much. <bookmark mark='c'/> The company does invent: new detergents, "
              "new razors, new nappies. But most of what it spends on keeping its premium goes on making sure shoppers "
              "remember the names, many of them decades old.",
              base=[rows.axis, src], steps=[rows[0], rows[1], brands])
@@ -68,7 +68,7 @@ class Brand(VoiceoverScene):
              "dollar after the cost of what they sell. <bookmark mark='b'/> Colgate keeps "
              f"{100 * G['Colgate-Palmolive']:.0f}, P&G {100 * G['Procter & Gamble']:.0f}. <bookmark mark='c'/> Food makers, "
              f"whose ingredients are a bigger share of the price, keep less: Hershey {100 * G['Hershey']:.0f}, Mondelez "
-             f"{100 * G['Mondelez']:.0f}. And Coca-Cola Consolidated, a bottler that fills and delivers Coca-Cola's drinks "
-             f"in parts of America, keeps {100 * G['Coca-Cola Consolidated']:.0f}, against Coca-Cola's {100 * G['Coca-Cola']:.0f}. "
+             f"{100 * G['Mondelez']:.0f}. And a bottler that fills and delivers Coca-Cola's drinks keeps far less than "
+             "Coca-Cola itself, as chapter five will show. "
              "The more of the price that is the name, and the less that is the stuff, the wider the gap.",
              base=[rows.axis, lab, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:6]), VGroup(*rows[6:])])

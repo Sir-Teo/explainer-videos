@@ -43,10 +43,11 @@ class Roe(VoiceoverScene):
                      "taxes and other: this series' remainder", size=12)
         beat(self,
              "Put the pieces together for all American banks over the last four quarters. <bookmark mark='a'/> The spread "
-             f"brought in {P['nii']:.0f} billion dollars. <bookmark mark='b'/> Fees, for cards, accounts, advice and trading, "
-             f"another {P['fees']:.0f}. <bookmark mark='c'/> Staff, buildings and systems cost {P['costs']:.0f}. "
-             f"<bookmark mark='d'/> Credit losses, in a good year, {P['provisions']:.0f}. <bookmark mark='e'/> Taxes and the "
-             f"rest, {P['other']:.0f}. <bookmark mark='f'/> Left for the owners: {P['net']:.0f} billion dollars.",
+             f"brought in the most, about {P['nii']:.0f} billion dollars. <bookmark mark='b'/> Fees, the other half from "
+             "chapter five, added about half as much again. <bookmark mark='c'/> Staff, buildings and systems took more than "
+             "half of all that back. <bookmark mark='d'/> Credit losses, in a good year like this one, took a small slice. "
+             f"<bookmark mark='e'/> Taxes took theirs. <bookmark mark='f'/> Left for the owners: about {P['net']:.0f} billion "
+             "dollars.",
              base=[hd, src], steps=list(w))
 
     def ratio(self):
@@ -97,20 +98,20 @@ class Roe(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> The best-run large bank does better: JPMorgan earned {Ro['jpm_roe']} per cent on its owners' "
              f"money last year. <bookmark mark='b'/> Its return on assets was {Ro['jpm_roa']:.2f} per cent, about the industry's, "
-             f"<bookmark mark='c'/> and it spent {Ro['jpm_overhead']} cents of each dollar of revenue on running itself. In this "
-             "series' reading, what separates good banks from ordinary ones is mostly cheap deposits, low costs, and losses that "
-             "stay low in bad years.",
+             f"<bookmark mark='c'/> and it spent {Ro['jpm_overhead']} cents of each dollar of revenue on running itself. What "
+             "separates good banks from ordinary ones is mostly three things: cheap deposits, low costs, and losses that stay "
+             "low in bad years.",
              base=[bk, src], steps=list(c))
 
     def lesson(self):
         lines = [("profit is about one per cent of what a bank owns", LOAN),
-                 ("leverage turns it into a twelve per cent return for the owners", EQUITY),
+                 (f"leverage turns it into about a {R['roe']['roe']:.0f} per cent return for the owners", EQUITY),
                  ("spread and fees in; costs, losses and taxes out", FEE),
                  ("and leverage multiplies losses just the same", LOSS)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
              "So: <bookmark mark='a'/> a bank's profit is about one per cent of what it owns. <bookmark mark='b'/> Leverage turns "
-             "that into a return of about twelve per cent for its owners. <bookmark mark='c'/> Spread and fees come in; costs, "
+             f"that into a return of about {R['roe']['roe']:.0f} per cent for its owners. <bookmark mark='c'/> Spread and fees come in; costs, "
              "losses and taxes go out. <bookmark mark='d'/> And leverage multiplies losses just the same.",
              base=[head("Return on equity"), tag], steps=list(g))

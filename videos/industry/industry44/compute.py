@@ -167,7 +167,22 @@ def results() -> dict:
         rr = sec[tk][yy]
         comp.append(dict(ticker=tk, name=nm, group=grp, revenue=rr["revenue"], currency=rr["currency"], fy=yy, margin=float(np.median(m)),
                          comp_ratio=(rr["comp"] / rr["revenue"]) if rr.get("comp") else None))
-    R["landscape"] = dict(companies=comp)
+    # CITIC Securities from its Hong Kong results: revenue net of interest expense, as the American firms report it.
+    # One year only, so its margin is 2025's, not a five-year median.
+    ct_net = {y: get(f"ct44.total{y % 100}") - get(f"ct44.interest{y % 100}") for y in (2024, 2025)}
+    comp.append(dict(ticker="6030.HK", name="CITIC Securities", group="foreign", revenue=ct_net[2025], currency="CNY", fy=2025,
+                     margin=get("ct44.pbt25") / ct_net[2025], comp_ratio=get("ct44.staff25") / ct_net[2025], one_year=True,
+                     margin24=get("ct44.pbt24") / ct_net[2024], growth=ct_net[2025] / ct_net[2024] - 1, volume=get("ct44.volume"),
+                     rank=get("ct44.rank"), fees=get("ct44.fees25")))
+    # dollars at the year's average rate from the Fed's annual series (Nomura's year to March 2026 at 2025's rate)
+    fx: dict = collections.defaultdict(dict)
+    for r_ in read("fred_auto"):
+        if r_["series"] in ("AEXUSEU", "AEXJPUS", "AEXCHUS"):
+            fx[r_["series"]][int(str(r_["month"])[:4])] = r_["value"]
+    per_usd = {"USD": 1.0, "EUR": 1 / fx["AEXUSEU"][2025], "JPY": fx["AEXJPUS"][2025], "CNY": fx["AEXCHUS"][2025]}
+    for c in comp:
+        c["usd"] = c["revenue"] / per_usd[c["currency"]] if c["currency"] in per_usd else None
+    R["landscape"] = dict(companies=comp, rates=dict(eur=fx["AEXUSEU"][2025], jpy=fx["AEXJPUS"][2025], cny=fx["AEXCHUS"][2025]))
 
     # Called it?
     ib26 = get("gs44.ib9m26") + get("gs44.ibq3")

@@ -13,7 +13,7 @@ Items:
     tanker      Frontline's earnings a day, its breakeven and the tanker orderbook; tanker and bulk owners' profits
     ports       the largest container countries; the forwarders; the Jones Act
     extra       the intermission's series: deep-sea freight prices, Brent, American imports
-    landscape   the companies by revenue and margin
+    landscape   the companies by revenue and margin; the leading lines, a shipowner and a port operator beyond America
     called      ZIM's 2026 guidance, three times; this series' call
 """
 
@@ -84,6 +84,7 @@ def results() -> dict:
     m = ship.Market()
     P = m.path()
     R["run"] = dict(path={k: [float(x) for x in v] for k, v in P.items()}, follow=m.owner("follow"), against=m.owner("against"),
+                    steady=m.owner("follow", hi=-1e9),          # orders whenever it may: one ship every three years
                     lag=m.lag, breakeven=m.breakeven, opex=m.opex, floor=m.floor, top=m.top, knee=m.knee,
                     curve={round(u, 3): m.earnings(u) for u in np.arange(0.7, 1.001, 0.01)})
 
@@ -111,7 +112,8 @@ def results() -> dict:
     ppi = _annual(f["PCU483111483111"], need=11)
     R["cycle"] = dict(rate=rate, q={q: get(f"zim.rate.{q}") for q in QUARTERS}, zim=zim, maersk=mae,
                       ppi={y: ppi[y] / ppi[2019] for y in ppi if 2005 <= y <= 2025},
-                      ppi_m={_ym(k): v / ppi[2019] for k, v in f["PCU483111483111"].items() if k >= "2015-01"})
+                      ppi_m={_ym(k): v / ppi[2019] for k, v in f["PCU483111483111"].items() if k >= "2015-01"},
+                      ppi22=max(v / ppi[2019] for k, v in f["PCU483111483111"].items() if k.startswith("2022")))
 
     # the liner business
     lessors = {NAMES[tk][0]: {y: sec[tk][y]["profit"] / sec[tk][y]["revenue"] for y in range(2019, 2026) if y in sec[tk]}
@@ -153,7 +155,9 @@ def results() -> dict:
     # the intermission
     brent = _annual(f["MCOILBRENTEU"], need=10)
     imp = _annual(f["BOPTIMP"], need=9)
-    R["extra"] = dict(ppi_long={y: ppi[y] / ppi[1989] for y in ppi if y >= 1989}, brent={y: brent[y] for y in brent if y >= 2005},
+    p26 = [v for k, v in f["PCU483111483111"].items() if k.startswith("2026")]
+    R["extra"] = dict(ppi_long={y: ppi[y] / ppi[1989] for y in ppi if y >= 1989}, ppi_2026=float(np.mean(p26)) / ppi[1989],
+                      ppi_2026_n=len(p26), brent={y: brent[y] for y in brent if y >= 2005},
                       brent_now=f["MCOILBRENTEU"][max(f["MCOILBRENTEU"])], brent_m=max(f["MCOILBRENTEU"]),
                       imports={y: 12 * imp[y] / 1e6 for y in imp if 2005 <= y})
 
@@ -168,7 +172,24 @@ def results() -> dict:
         comp.append(dict(name=nm, group=grp, rev=rr["revenue"], margin=float(np.median(mm)), fy=y, tk=tk))
     mm = [mae[y][1] / mae[y][0] for y in range(2021, 2026)]
     comp.append(dict(name="Maersk", group="liner", rev=mae[2025][0], margin=float(np.median(mm)), fy=2025, tk="MAERSK", ebit=True))
-    R["landscape"] = dict(companies=comp)
+    # beyond America: (name, home, what, revenue in $bn, kept in the boom year, kept in the last year, years)
+    cny, jpy, inr = get("p27.fx.cny"), get("p27.fx.jpy"), get("p27.fx.inr")
+    world = [dict(name="COSCO Shipping", home="China", what="container lines (COSCO, OOCL), terminals",
+                  rev=get("cosco.rev.2025") / cny / 1e3, boom=get("cosco.net.2022") / get("cosco.rev.2022"),
+                  last=get("cosco.net.2025") / get("cosco.rev.2025"), fy="2022, 2025"),
+             dict(name="Hapag-Lloyd", home="Germany", what="container line; ZIM's buyer", rev=get("hlag.rev.2025") / 1e3,
+                  boom=get("hlag.net.2022") / get("hlag.rev.2022"), last=get("hlag.net.2025") / get("hlag.rev.2025"),
+                  fy="2022, 2025"),
+             dict(name="ONE", home="Japan", what="container line of NYK, MOL and K Line", rev=get("one.rev.fy25") / jpy / 1e3,
+                  boom=get("one.net.fy22") / get("one.rev.fy22"), last=get("one.net.fy25") / get("one.rev.fy25"),
+                  fy="years to March 2023, 2026"),
+             dict(name="NYK", home="Japan", what="car carriers, bulk, logistics; 38% of ONE", rev=get("nyk.rev.fy25") / jpy / 1e3,
+                  boom=get("nyk.net.fy22") / get("nyk.rev.fy22"), last=get("nyk.net.fy25") / get("nyk.rev.fy25"),
+                  fy="years to March 2023, 2026", equity=get("nyk.equity.fy22") / get("nyk.net.fy22")),
+             dict(name="Adani Ports", home="India", what="ports and their logistics", rev=get("apsez.rev.fy25") * 10 / inr / 1e3,
+                  boom=get("apsez.net.fy22") / get("apsez.rev.fy22"), last=get("apsez.net.fy25") / get("apsez.rev.fy25"),
+                  fy="years to March 2023, 2026", port=get("apsez.port.fy25") / get("apsez.rev.fy25"))]
+    R["landscape"] = dict(companies=comp, world=world)
 
     R["called"] = dict(g=[("19 August", get("zim.g.aug.lo"), get("zim.g.aug.hi")), ("6 October", get("zim.g.oct.lo"), get("zim.g.oct.hi")),
                           ("18 November", get("zim.g.nov.lo"), get("zim.g.nov.hi"))],
@@ -183,7 +204,7 @@ def main():
     H = R["hook"]
     print("hook", {y: round(v, 2) for y, v in H["per_pair"].items()}, "suez before", round(H["before"], 1), "low", H["low"], H["low_day"])
     U = R["run"]
-    for k in ("follow", "against"):
+    for k in ("follow", "against", "steady"):
         o = U[k]
         print(k, len(o["ships"]), round(o["avg_price"], 1), round(o["ret"], 2), round(o["profit"]), round(o["avg_earn_at_delivery"], 1))
     D = R["day"]
@@ -205,6 +226,7 @@ def main():
     E = R["extra"]
     print("extra", round(E["ppi_long"][2025], 2), {y: round(v) for y, v in E["brent"].items() if y >= 2019}, round(E["brent_now"], 1), E["brent_m"],
           {y: round(v, 2) for y, v in E["imports"].items() if y >= 2019})
+    print("world", [(w["name"], round(w["rev"], 2), round(100 * w["boom"], 1), round(100 * w["last"], 1)) for w in R["landscape"]["world"]])
     print("landscape", sorted([(c["name"], round(c["rev"], 2), round(100 * c["margin"], 1)) for c in R["landscape"]["companies"]], key=lambda t: -t[1]))
 
 

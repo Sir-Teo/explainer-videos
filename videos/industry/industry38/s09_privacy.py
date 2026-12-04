@@ -88,8 +88,8 @@ class Privacy(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> targeting sorts ads to the people they are worth most to. <bookmark mark='b'/> Taking it "
+             "Three effects, and one winner. <bookmark mark='a'/> Targeting sorts ads to the people they are worth most to. <bookmark mark='b'/> Taking it "
              "away destroys value, mostly the advertisers'. <bookmark mark='c'/> It also weakens the measurement that justifies "
-             "the spending. <bookmark mark='d'/> And in this series' reading, the companies that lose least are those whose "
+             "the spending. <bookmark mark='d'/> And the companies likely to lose least are those whose "
              "users log in and buy on their own sites: Google, Meta and, above all, Amazon, which is the next chapter.",
              base=[head("Privacy: what changes"), tag], steps=list(g))

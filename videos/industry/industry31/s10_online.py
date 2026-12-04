@@ -24,14 +24,14 @@ class Online(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         cart = draw.cart(1.4).move_to([-3.0, -2.2, 0])
         van = draw.van(1.8, color=ONLINE).move_to([3.0, -2.2, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
              "Think about who does the work. <bookmark mark='a'/> In a store, the shopper walks the aisles, picks every "
              "item, queues, carries and drives home, all unpaid. <bookmark mark='b'/> Online, the grocer pays someone to "
              "pick and pack the order and keep it cold, <bookmark mark='c'/> and pays again for the van to the door, the "
              "costly last mile of Part 29. On a two-cent margin, someone has to pay for all that work: the shopper, in fees "
-             "and higher prices, or the grocer, in profit. In this series' reading, that is why online grocery grew slowly "
-             "for twenty years: the work the shopper did for free has a price as soon as someone else does it.",
+             "and higher prices, or the grocer, in profit. That is the problem every online grocer has to solve: the work "
+             "the shopper did for free has a price as soon as someone else does it.",
              base=[tag], steps=[VGroup(g[:2], cart), g[2], VGroup(g[3], van)])
 
     def jump(self):

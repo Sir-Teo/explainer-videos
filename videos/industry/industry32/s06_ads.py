@@ -21,7 +21,7 @@ class Ads(VoiceoverScene):
         organic = VGroup(*[pg.tiles[i] for i in (2, 3, 5, 7)])
         tag = estimate_tag("illustration: a results page", size=12)
         beat(self,
-             "Here is a results page. <bookmark mark='a'/> The places that matter most are the first ones, and on the big "
+             "Picture a page of search results. <bookmark mark='a'/> The places that matter most are the first ones, and on the big "
              "marketplaces many of them are sold: sellers bid, in an auction run for each search, to put their product "
              "there, and pay when someone clicks. <bookmark mark='b'/> More are sold further down. <bookmark mark='c'/> "
              "The rest are what the site's own ranking chose. For the platform this is close to perfect revenue: no "
@@ -51,29 +51,29 @@ class Ads(VoiceoverScene):
                         yfmt=lambda v: f"${v:.0f}bn", ylabel="Amazon, $bn a year (the shops: North America and International segments)",
                         width=8.2, height=4.3, center=(-1.4, -0.45), nudge={"the shops' operating income": -0.3})
         m = marker(ch.ax, 2022, S[2022], f"2022: -${abs(S[2022]):.1f}bn", BAD, side=RIGHT)
-        tag = estimate_tag("this series' reading: Amazon does not report what its advertising earns", size=12)
+        tag = estimate_tag("our reading: Amazon does not report what its advertising earns", size=12)
         beat(self,
-             "Now set that beside the shops' profit. <bookmark mark='a'/> The advertising revenue: "
-             f"{A[2019]:.0f} billion dollars in 2019, {A[2025]:.0f} billion in 2025. <bookmark mark='b'/> The operating income "
+             "Now set that beside the shops' profit. <bookmark mark='a'/> First the advertising revenue, the same climb as "
+             f"before, drawn as a line. <bookmark mark='b'/> Then the operating income "
              f"of all Amazon's shops, at home and abroad, from {S[2019]:.0f} billion to {S[2025]:.0f} billion, "
              f"<bookmark mark='c'/> with a loss of {abs(S[2022]):.1f} billion in 2022. In every year the advertising revenue "
              "is larger than the shops' entire profit. Amazon does not say what its ads earn after costs; but an ad costs "
-             "little to serve, so in this series' reading the ads may be most of the profit and the selling of goods, on "
-             "its own, close to break-even.",
+             "little to serve, so, as we read it, the ads may be most of the profit and the selling of goods, on its "
+             "own, close to break-even.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["advertising revenue"], ch.labels["advertising revenue"]),
                                          VGroup(ch.lines["the shops' operating income"], ch.labels["the shops' operating income"]), m])
 
     def others(self):
         A = R["ads"]
-        c = stat_cards([(f"${A['ebay']:.1f}bn", "eBay's advertising, 2025, up 22%", ADS),
-                        (f"${A['etsy']:.2f}bn", "Etsy's services: mostly on-site ads", ADS),
+        c = stat_cards([(f"${A['ebay']:.1f}bn", "eBay's advertising, 2025, up 18% like for like", ADS),
+                        (f"${A['etsy']:.2f}bn", "Etsy's services: on-site ads and shipping labels", ADS),
                         (f"{A['pdd_share']:.0f}%", "of PDD's revenue is 'online marketing services'", ADS)], y=0.4, size=36, span=12.4)
         src = source("eBay and Etsy, Forms 10-K for 2025; PDD Holdings, Form 20-F for 2025", size=12)
         beat(self,
              "It is the same everywhere. <bookmark mark='a'/> eBay's advertising, mostly sellers promoting their own "
-             f"listings, brought in {A['ebay']:.1f} billion dollars in 2025, up twenty-two per cent while the rest grew five. "
-             "<bookmark mark='b'/> Etsy's services, mostly its on-site ads, grew eleven per cent in a year when what buyers "
-             f"spent fell. <bookmark mark='c'/> And PDD, the Chinese company behind Pinduoduo and Temu, earns "
+             f"listings, brought in {A['ebay']:.1f} billion dollars in 2025, up about eighteen per cent on a like-for-like "
+             "basis, three times as fast as the rest of its revenue. <bookmark mark='b'/> Etsy's services, its on-site "
+             "ads and shipping labels, grew eleven per cent in a year when what buyers spent fell. <bookmark mark='c'/> And PDD, the Chinese company behind Pinduoduo and Temu, earns "
              f"{A['pdd_share']:.0f} per cent of its revenue from what it calls online marketing services: merchants paying "
              "to be seen.",
              base=[src], steps=[c[0], c[1], c[2]])

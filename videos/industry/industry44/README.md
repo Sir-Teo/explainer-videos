@@ -7,7 +7,8 @@ keeps them? It answers with the Goldman Sachs Group's prospectus of May 1999, it
 2025; the Credit Suisse Special Committee's report on Archegos (July 2021); the SEC's release on the 2003 research settlement;
 America Online and Time Warner's joint proxy statement of May 2000 and AOL Time Warner's 10-K for 2002; Jay Ritter's IPO
 statistics; the Federal Reserve's financial accounts and the BLS's employment series; the SEC company facts of seventeen
-firms; and the Works' dealer. The answer: the fees pay for advice, sold by senior people and paid mostly when deals close; for
+firms; CITIC Securities' 2025 annual results, filed in Hong Kong; and the Works' dealer, one of the model companies the
+series builds in code. The answer: the fees pay for advice, sold by senior people and paid mostly when deals close; for
 underwriting, at seven per cent on a mid-sized listing, with a first-day jump that usually costs the company more; for
 immediacy, a dealer buying now what a client cannot sell now and carrying the risk of what it is left holding; and for
 financing, lending to traders, steady until a client fails. Of the money, the people keep between a third and two-thirds, a
@@ -19,9 +20,10 @@ banks that sold them. From there it covers:
 
 - Run it: buy a block. A fund must sell $500m of shares, three days of the stock's volume, for one price. Rivals bid about 3%
   below the market; 30% of sellers know of a 4% fall to come; the dealer sells the block back at a fifth of each day's
-  volume over fifteen days. The best discount is 2.9%: it wins 54% of the calls and makes $6.8m when it wins, give or take
-  $25m, with 39% of the blocks won losing money, and $3.7m a call on average. A 1% bid wins almost every block and loses
-  money on them;
+  volume over fifteen days. The viewer chooses a bid first: A, 1% below the market; B, 3%, the rivals' average; or C, 5%.
+  A wins almost every block and loses $2.6m a call; C rarely wins and makes $0.4m; B makes $3.7m. The best discount is
+  2.9%: it wins 54% of the calls and makes $6.8m when it wins, give or take $25m, with 39% of the blocks won losing money,
+  and $3.7m a call on average;
 - three businesses: advice, underwriting and markets; Goldman's $58.3bn of 2025 revenue by business (16% advice and
   underwriting, 53% markets, 29% asset and wealth management), against 40% from deals in 1998; Morgan Stanley's $33.1bn from
   institutional securities and $31.8bn from wealth management;
@@ -43,11 +45,15 @@ banks that sold them. From there it covers:
   (2025), and per employee from $661k to $399k;
 - conflicts of interest: one firm on several sides of the same shares; the 2003 settlement with ten firms, about $1.4bn;
   separating research from banking; AOL's adviser paid $47.5m of its $60m fee only on completion;
-- the landscape, November 2026: five kinds of firm; pay against pre-tax margin for fifteen firms; revenue; the big banks'
-  investment banks;
+- the landscape, November 2026: five kinds of firm, with Nomura, Deutsche Bank and CITIC Securities from abroad; pay
+  against pre-tax margin for fifteen firms (CITIC Securities, 2025 only: 25% of revenue to staff, 46% kept, in a year when
+  daily trading in China's shares and funds rose 70%); revenue in dollars, from Morgan Stanley's $70.6bn and Goldman's
+  $58.3bn to Deutsche Bank's $35.5bn (the whole bank), Nomura's $14.5bn and CITIC Securities' $12.0bn (up 28%); the big
+  banks' investment banks;
 - *Called it?*: AOL and Time Warner's promise of about $11bn of EBITDA in the first full year, against $9.1bn and $8.7bn and
-  a $98.7bn net loss in 2002; and this series' call of 55% that Goldman's investment banking fees for 2027 reach $12bn;
-- what the fees are for: the answer, and Part 45, insurance.
+  a $98.7bn net loss in 2002; and our call of 55% that Goldman's investment banking fees for 2027 reach $12bn;
+- what the fees are for: the answer; then a row of houses and a storm at sea, premiums paid and claims unknown, which sets
+  up Part 45, insurance.
 
 ## Build it
 
@@ -68,7 +74,7 @@ and BLS's series (`fred_ib.csv`).
 | # | Chapter | What it does |
 |---|---|---|
 | 0 | The last partnership | Goldman in 1998; its IPO and fee; then and now; the title |
-| 1 | Run it: buy a block | The call; rivals; after you buy; how fast to sell; the best bid; the risk; the lesson |
+| 1 | Run it: buy a block | The call; rivals; choose a bid (A, B or C); after you buy; how fast to sell; the best bid; the risk; the lesson |
 | 2 | Three businesses under one roof | Advice, underwriting, markets; Goldman's revenue; the mix; 1998; Morgan Stanley; the lesson |
 | 3 | The underwriting fee | How an IPO is sold; exactly 7%; big deals; the first-day jump; left on the table; the lesson |
 | 4 | Advice: fees through the cycle | A merger's advisers; Goldman's fees; advice against underwriting; the boutiques; people; the lesson |
@@ -77,9 +83,11 @@ and BLS's series (`fred_ib.csv`).
 | 6 | Prime brokerage: lending to funds | How it works; its growth; Archegos's leverage; the warnings; the price; the brokers; the lesson |
 | 7 | After 2008: leverage, returns and pay | Leverage; return on equity; revenue; the pay ratio; pay per head; the lesson |
 | 8 | Conflicts of interest | Four roles; the 2003 settlement; the rules; fees on completion; the lesson |
-| 9 | The landscape, November 2026 | Five kinds of firm; pay against margin; revenue; the big banks |
-| 10 | Called it? | AOL Time Warner's promise; the outcome; the verdict; this series' call; the path; what to watch |
-| — | What the fees are for | The answer; Part 45, insurance |
+| 9 | The landscape, November 2026 | Five kinds of firm; pay against margin; revenue in dollars; the big banks |
+| 10 | Called it? | AOL Time Warner's promise; the outcome; the verdict; our call; the path; what to watch |
+| — | What the fees are for | The answer; a storm and a promise whose cost comes last: Part 45, insurance |
+
+Dated chapters, re-rendered at a yearly refresh: 4, 6, 7, 9 and 10 (`DATED` in `manifest.py`); the rest are durable.
 
 ## What is computed, and from what
 
@@ -93,7 +101,11 @@ five days, so each slice sold on day t has lost 4% times min(t, 5) / 5. Capital 
 deviations) at a 15% annual cost for the days held. The profit if the dealer wins is the discount less impact, the expected
 news loss and the capital charge; its standard deviation adds the spread between informed and uninformed sellers. The
 landscape's margins are medians of pre-tax income over revenue net of interest expense for the last five fiscal years;
-pay ratios are compensation over the same revenue for the latest year. Fees on IPOs are each year's proceeds-weighted mean
+pay ratios are compensation over the same revenue for the latest year. CITIC Securities reports under Hong Kong standards,
+with interest and fee expenses among its operating expenses; its revenue here is total revenue and other income less
+interest expenses, to match the American firms' net revenues, and its margin and pay ratio are 2025's alone. Revenue in
+dollars uses 2025's average rates from the Federal Reserve's annual series (euros 1.1306 dollars; 149.57 yen and 7.1875 yuan
+to the dollar); Nomura's year to March 2026 is converted at 2025's rate. Fees on IPOs are each year's proceeds-weighted mean
 gross spread times its proceeds, an estimate.
 
 ## Problems and solutions
@@ -162,7 +174,10 @@ Every figure is in the Register (`explainer/industry/data/rows_p44.py`), the tab
   the Credit Suisse Group Special Committee's Report on Archegos Capital Management (Form 6-K, 29 July 2021); America Online
   and Time Warner's joint proxy statement-prospectus (Form S-4/A, 19 May 2000); AOL Time Warner's 10-K for 2002; the company
   facts of seventeen firms.
+- HKEXnews: CITIC Securities Company Limited, Annual Results Announcement for the year ended 31 December 2025 (26 March
+  2026): the consolidated statement of profit or loss (p. 142), the market in 2025 (p. 25) and its rank (p. 33).
 - U.S. Securities and Exchange Commission, press release 2003-54 (28 April 2003).
 - Jay R. Ritter, Initial Public Offerings: Updated Statistics and Underwriting Statistics, University of Florida (2025-2026).
 - FRED: the Federal Reserve's financial accounts (nonfinancial corporate equities and debt securities; security brokers and
-  dealers' financial assets) and the BLS's employment in securities, commodity contracts and other financial investments.
+  dealers' financial assets), the BLS's employment in securities, commodity contracts and other financial investments, and
+  the Federal Reserve's annual exchange rates (AEXUSEU, AEXJPUS, AEXCHUS).

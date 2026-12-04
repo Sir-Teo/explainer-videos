@@ -38,9 +38,8 @@ class Pricing(VoiceoverScene):
                      size=12)
         beat(self,
              "P&G splits each year's sales growth into what it sold more of and what it charged more for. "
-             "<bookmark mark='a'/> In fiscal 2020 to 2022, volume did most of the work: "
-             f"{Pr[2020]['vol']:+d}, {Pr[2021]['vol']:+d} and {Pr[2022]['vol']:+d} per cent, with prices up "
-             f"{Pr[2022]['price']} per cent by 2022. <bookmark mark='b'/> Then, in the year to June 2023, P&G raised its "
+             "<bookmark mark='a'/> From fiscal 2020 to 2022, volume did most of the work, growing every year while prices "
+             "barely moved until the last. <bookmark mark='b'/> Then, in the year to June 2023, P&G raised its "
              f"prices {Pr[2023]['price']} per cent, and its volume fell only {abs(Pr[2023]['vol'])} per cent. "
              f"<bookmark mark='c'/> Prices rose another {Pr[2024]['price']} per cent the next year, and since then barely "
              "at all, while volume has stayed flat. Nine points of price for three of volume: most shoppers paid the new "

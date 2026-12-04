@@ -19,10 +19,11 @@ class Intermission(VoiceoverScene):
         lab = tx("sales of American grocery stores, $bn a year", 17, GREY_A).to_edge(UP, buff=1.0)
         src = source("Census Bureau, monthly retail sales of grocery stores (seasonally adjusted), via FRED", size=12)
         beat(self,
-             "An intermission, and four pictures. <bookmark mark='a'/> Americans spent about "
-             f"{G[2000]:.0f} billion dollars at grocery stores in 2000 and {G[2019]:.0f} billion in 2019. "
-             f"<bookmark mark='b'/> In 2020, with restaurants shut, {G[2020]:.0f} billion. <bookmark mark='c'/> In 2025, "
-             f"{G[2025]:.0f} billion: a little more than in 2020, mostly because prices rose.",
+             "An intermission, and five pictures of the shops' world, from the government's statistics. <bookmark mark='a'/> Americans spent about "
+             f"{G[2000]:.0f} billion dollars at grocery stores at the turn of the century, and {G[2019]:.0f} billion just "
+             "before the pandemic. <bookmark mark='b'/> In its first year, with restaurants shut, "
+             f"{G[2020]:.0f} billion. <bookmark mark='c'/> In 2025, {G[2025]:.0f} billion, about a fifth more again; "
+             "but food prices rose by a quarter over the same years, so the trolleys did not get any fuller.",
              base=[hd, lab, src], steps=[VGroup(*cols[:3]), cols[3], cols[4]])
 
     def prices(self):
@@ -34,7 +35,7 @@ class Intermission(VoiceoverScene):
         src = source("BLS, CPI-U for food at home and all items, via FRED", size=12)
         beat(self,
              "Second, prices. <bookmark mark='a'/> Prices in general rose about "
-             f"{100 * (c[2025] / c[2019] - 1):.0f} per cent from 2019 to 2025. <bookmark mark='b'/> Food bought to eat at "
+             f"{100 * (c[2025] / c[2019] - 1):.0f} per cent in the six years to 2025. <bookmark mark='b'/> Food bought to eat at "
              f"home rose {100 * (f[2025] / f[2019] - 1):.0f} per cent, most of it in 2022 and 2023. Shoppers noticed, and "
              "grocers took much of the blame, though their margins, as chapter two showed, stayed thin.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["all consumer prices"], ch.labels["all consumer prices"]),
@@ -66,10 +67,9 @@ class Intermission(VoiceoverScene):
         m = marker(ch.ax, last, J[last], f"2026: {J[last] / 1e3:.1f}m", MASS, side=DOWN)
         src = source("BLS, all employees in retail trade, via FRED", size=12)
         beat(self,
-             "And all of retail together. <bookmark mark='a'/> Between thirteen and sixteen million Americans have worked in "
-             f"shops of every kind through this century, <bookmark mark='b'/> {J[last] / 1e3:.1f} million in 2026. In this "
-             "series' reading, retail is one of the country's largest employers, which is why its wages and its automation are "
-             "political questions as well as business ones.",
+             "Fourth, all of retail together. <bookmark mark='a'/> Between thirteen and sixteen million Americans have worked in "
+             f"shops of every kind through this century, <bookmark mark='b'/> {J[last] / 1e3:.1f} million now. With so many "
+             "jobs at stake, its wages and its automation are political questions as well as business ones.",
              base=[ch.frame, src], steps=[ch.lines["retail trade"], m])
 
     def ecom(self):
@@ -82,7 +82,7 @@ class Intermission(VoiceoverScene):
         m = marker(ch.ax, last, E[last], f"2026: {E[last]:.1f}%", ONLINE, side=LEFT)
         src = source("Census Bureau, quarterly e-commerce retail sales as a percent of total, via FRED", size=12)
         beat(self,
-             "And fourth, the screen. <bookmark mark='a'/> Online sales were about one per cent of American retail in "
-             f"2000. <bookmark mark='b'/> By 2026, {E[last]:.0f} per cent. Groceries are the hardest thing to sell online, "
+             "And fifth, the screen. <bookmark mark='a'/> Online sales were less than one per cent of American retail at "
+             f"the turn of the century. <bookmark mark='b'/> Now, {E[last]:.0f} per cent. Groceries are the hardest thing to sell online, "
              "chilled, heavy and wanted within hours, and chapter eight shows what that costs.",
              base=[ch.frame, src], steps=[ch.lines["online share"], m])

@@ -52,9 +52,8 @@ class Capital(VoiceoverScene):
              "Then the rules set the cushion: the owners' common equity, as a share of those risk-weighted assets. "
              f"<bookmark mark='a'/> Every American bank must hold at least {Cp['minimum']:.1f} per cent. <bookmark mark='b'/> "
              f"The largest must hold more: JPMorgan's requirement, with the extra buffers for size and for stress, was "
-             f"{Cp['req']:.1f} per cent. <bookmark mark='c'/> It held {Cp['cet1']:.1f}: {Cp['capital']:.0f} billion dollars of "
-             f"common equity against {Cp['rwa'] / 1e3:.2f} trillion of risk-weighted assets, about {Cp['excess']:.0f} billion more "
-             "than the rule demanded: money it could have paid to its owners, and kept instead.",
+             f"{Cp['req']:.1f} per cent. <bookmark mark='c'/> It held {Cp['cet1']:.1f}, about {Cp['excess']:.0f} billion dollars "
+             "more than the rule demanded: money it could have paid to its owners, and kept instead.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def svb(self):
@@ -70,8 +69,8 @@ class Capital(VoiceoverScene):
              "2022, above its peers. <bookmark mark='b'/> But its bonds carried little or no risk weight, and the loss on the "
              f"bonds it meant to hold, {Ra['htm_loss']:.1f} billion dollars, did not count against its capital at all. "
              f"<bookmark mark='c'/> Even the smaller loss on its other bonds, {Cp['aoci']:.1f} billion, it was allowed to leave "
-             f"out, as a bank of its size. Against {Ra['equity']:.1f} billion of owners' money. In this series' reading, the "
-             "cushion measured the risk that borrowers would not pay; what broke the bank was the risk in rates, and a run.",
+             f"out, as a bank of its size. Against {Ra['equity']:.1f} billion of owners' money. The cushion was built to "
+             "measure the risk that borrowers would not pay; what broke the bank was the risk in rates, and a run.",
              base=[src], steps=[c[0], c[1], VGroup(c[2], note)])
 
     def tradeoff(self):
@@ -87,8 +86,8 @@ class Capital(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> This is why bankers argue with regulators. With the same profit on its assets, a bank "
              "funded with less equity earns more on each dollar of it: more than twenty per cent at six per cent equity, under "
-             "ten at sixteen. More cushion makes a bank safer and its owners' return lower. In this series' reading, every "
-             "capital rule is an argument about where to stand on this chart.",
+             "ten at sixteen. More cushion makes a bank safer and its owners' return lower. Every capital rule, in the end, is "
+             "an argument about where on this chart to stand.",
              base=[hd, tag], steps=[bars])
 
     def lesson(self):

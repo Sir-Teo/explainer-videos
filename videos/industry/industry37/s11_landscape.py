@@ -17,6 +17,7 @@ class Landscape(VoiceoverScene):
              "landlords, the equipment makers, the networks and the power companies.", lit=("moat", "change"))
         self.scatter()
         self.intensity()
+        self.beyond()
         self.map()
 
     def scatter(self):
@@ -47,13 +48,14 @@ class Landscape(VoiceoverScene):
         g = {c["name"]: c for c in C}
         pc = lambda n: 100 * g[n]["margin"]  # noqa: E731
         beat(self,
-             "The whole business in one picture. <bookmark mark='a'/> The clouds: AWS kept a median "
+             "Here is the whole business: size along the bottom, and up the side the share of each dollar of revenue kept as "
+             "operating income. <bookmark mark='a'/> The clouds: AWS kept a median "
              f"{pc('AWS'):.0f} cents of each dollar over three years, Google Cloud {pc('Google Cloud'):.0f}, Oracle as a whole "
-             f"{pc('Oracle'):.0f}, CoreWeave about nothing. <bookmark mark='b'/> Microsoft and Meta, whose own data centres run "
-             f"their software and apps, {pc('Microsoft'):.0f} and {pc('Meta'):.0f}. <bookmark mark='c'/> The landlords, "
-             f"Equinix {pc('Equinix'):.0f}, Digital Realty {pc('Digital Realty'):.0f}: property margins. <bookmark mark='d'/> The "
-             f"equipment makers, from Dell at {pc('Dell'):.0f} cents, assembling servers, to Arista at {pc('Arista'):.0f}, selling "
-             f"the switches that wire them together. <bookmark mark='e'/> The networks, Akamai and Cloudflare. "
+             "nearly a third, and CoreWeave about nothing. <bookmark mark='b'/> Microsoft and Meta, whose own data centres run "
+             "their software and apps, keep around two-fifths. <bookmark mark='c'/> The landlords, Equinix and Digital Realty, "
+             "keep property margins, between a tenth and a fifth. <bookmark mark='d'/> The equipment makers range from Dell, "
+             f"which assembles servers and keeps about {pc('Dell'):.0f} cents, to Arista, which sells the switches that wire them "
+             f"together and keeps {pc('Arista'):.0f}. <bookmark mark='e'/> The networks, Akamai and Cloudflare. "
              "<bookmark mark='f'/> And the power companies, Constellation and Vistra, now part of the same story.",
              base=[pa, xl, hd, key, zero, src],
              steps=[groups["cloud"], groups["builder"], groups["landlord"], groups["equipment"], groups["network"], groups["power"]])
@@ -64,22 +66,57 @@ class Landscape(VoiceoverScene):
         items = [(n, min(100 * C[n]["capex"], 240), GROUP_COL[C[n]["group"]], f"{100 * C[n]['capex']:.0f}¢") for n in names]
         rows = hbars(items, max_value=250, x0=-0.6, top=2.5, row=0.52, length=6.0, size=15, bar_h=0.32)
         hd = tx("Capital spending per dollar of revenue, latest fiscal year", 20, WHITE, bold=True).to_edge(UP, buff=0.35)
-        src = source("Forms 10-K via SEC company facts; this series' ratio; bars above 240 cents cut short", size=12)
+        src = source("Forms 10-K via SEC company facts; capital spending over revenue; bars above 240 cents cut short", size=12)
         beat(self,
-             "Now measure who is building. <bookmark mark='a'/> The new AI landlords and clouds spend several times their "
+             "Who is doing the building? <bookmark mark='a'/> The new AI landlords and clouds spend several times their "
              f"revenue: Applied Digital {100 * C['Applied Digital']['capex']:.0f} cents for every dollar it took in, CoreWeave "
-             f"{100 * C['CoreWeave']['capex']:.0f}. <bookmark mark='b'/> Oracle {100 * C['Oracle']['capex']:.0f}, Equinix "
-             f"{100 * C['Equinix']['capex']:.0f}, Microsoft and Meta about {100 * C['Microsoft']['capex']:.0f}. "
-             f"<bookmark mark='c'/> And the companies that sell them the equipment spend almost nothing: Dell "
-             f"{100 * C['Dell']['capex']:.0f} cents, Arista {100 * C['Arista']['capex']:.0f}. The builders carry the risk; the "
-             "suppliers are paid on delivery.",
+             f"{100 * C['CoreWeave']['capex']:.0f}. <bookmark mark='b'/> Oracle most of a dollar, Equinix about half, Microsoft "
+             "and Meta about a third. <bookmark mark='c'/> And the companies that sell them the equipment spend almost nothing "
+             "on buildings and machines of their own: a few cents in the dollar at Dell and Arista. The builders carry the "
+             "risk; the suppliers are paid on delivery.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:2]), VGroup(*rows[2:8]), VGroup(*rows[8:])])
+
+    def beyond(self):
+        B = R["beyond"]
+        X = R["beyond_x"]
+        rows = [["", "home", "what it does", "revenue", "profit per $"]]
+        cols = [None]
+        for b in B:
+            c = AI if b["group"] == "ai" else GROUP_COL[b["group"]]
+            rows.append([b["name"], b["home"], b["what"], f"${b['rev']:.2f}bn" if b["rev"] < 1 else f"${b['rev']:.1f}bn",
+                         f"{100 * b['margin']:.1f}c"])
+            cols.append([c, GREY_A, GREY_A, c, PROFIT if b["margin"] > 0 else LOSS])
+        t = table(rows, col_x=[-6.7, -3.4, -1.3, 3.3, 5.2], top=2.3, row_h=0.62, size=15, colors=cols)
+        hd = head("Beyond America: leaders elsewhere, latest fiscal year, in dollars", 20)
+        foot = tx("operating income per dollar of revenue (Alibaba Cloud: adjusted EBITA, the measure Alibaba reports for it)", 13,
+                  GREY_B).to_edge(DOWN, buff=0.75)
+        src = source("Forms 20-F of Alibaba (year to March 2026), GDS and Nebius (2025) and Sify (year to March 2026); SAKURA "
+                     "internet's results to March 2026; converted at H.10 average rates", size=11)
+        idx = {b["name"]: i + 1 for i, b in enumerate(B)}
+        beat(self,
+             "That chart is American, because it is built from filings made to America's securities regulator. Here are "
+             "five companies from elsewhere, each one's latest year turned into dollars. <bookmark mark='a'/> China's largest "
+             f"public cloud is Alibaba's: its revenue grew by about a third, and it kept about {100 * B[0]['margin']:.0f} cents of each "
+             "dollar on Alibaba's own measure, about a quarter of what AWS keeps. China's landlords had a harder year: GDS wrote "
+             "down some of its halls by about a seventh of a year's revenue, blaming lower prices and slower move-ins, and "
+             "ended with a small operating loss. <bookmark mark='b'/> Nebius, an AI cloud based in Amsterdam, "
+             f"spent nearly {X['nb_capex']:.0f} dollars on equipment for every dollar it took in, and lost more than it sold; a "
+             "five-year contract with Microsoft is worth up to about "
+             f"{X['nb_msft']:.0f} billion dollars. <bookmark mark='c'/> In Japan, SAKURA internet, chosen as one of the "
+             "suppliers of the government's cloud, slipped into a small operating loss as the depreciation on its AI chips "
+             "and the cost of its hiring rose. "
+             "<bookmark mark='d'/> And India's Sify, which says it opened the country's first commercial data centre in 2000, "
+             "keeps about seven cents, with a third of the capacity it has built not yet in operation. Everywhere the pattern of this chapter "
+             "holds: the builders spend first and hope the tenants follow.",
+             base=[t[0], hd, foot, src],
+             steps=[VGroup(t[idx["Alibaba Cloud"]], t[idx["GDS"]]), t[idx["Nebius"]], t[idx["SAKURA internet"]], t[idx["Sify"]]])
 
     def map(self):
         cols = [("Clouds", GROUP_COL["cloud"], ["Amazon Web Services", "Microsoft Azure", "Google Cloud", "Oracle", "Alibaba Cloud",
-                                                "Huawei Cloud", "Tencent Cloud"]),
+                                                "Huawei Cloud", "Tencent Cloud", "SAKURA internet"]),
                 ("AI clouds", AI, ["CoreWeave", "Nebius", "Lambda"]),
-                ("Landlords", GROUP_COL["landlord"], ["Equinix", "Digital Realty", "NTT Data", "Iron Mountain", "Applied Digital"]),
+                ("Landlords", GROUP_COL["landlord"], ["Equinix", "Digital Realty", "NTT Data", "GDS", "Sify", "Iron Mountain",
+                                                     "Applied Digital"]),
                 ("Equipment", GROUP_COL["equipment"], ["Nvidia (Part 15)", "Dell", "Super Micro", "HPE", "Arista", "Cisco", "Ciena",
                                                        "Vertiv", "Schneider Electric"]),
                 ("Networks", GROUP_COL["network"], ["Cloudflare", "Akamai", "submarine-cable owners"]),
@@ -91,16 +128,16 @@ class Landscape(VoiceoverScene):
                 box.scale_to_fit_width(2.1)
             box.move_to([-6.2 + 2.2 * i, 2.3, 0], aligned_edge=UL)
             gr.add(box)
-        note = tx("Names only where this film has not measured them: Alibaba, Huawei, Tencent, Nebius, Lambda, NTT Data, Nvidia "
-                  "and Schneider Electric", 13, GREY_B).to_edge(DOWN, buff=0.6)
+        note = tx("Names only where this film has not measured them: Huawei, Tencent, Lambda, NTT Data, Nvidia and Schneider "
+                  "Electric", 13, GREY_B).to_edge(DOWN, buff=0.6)
         if note.width > 13:
             note.scale_to_fit_width(13)
         beat(self,
-             "And the map. <bookmark mark='a'/> The clouds, with China's own three, Alibaba, Huawei and Tencent, serving a "
-             "market the American clouds barely reach. <bookmark mark='b'/> The new AI clouds. <bookmark mark='c'/> The "
-             "landlords, with Japan's NTT. <bookmark mark='d'/> The equipment makers, including "
-             "the chip designer Nvidia, which Part 15 met and Part 42 returns to, and the power and cooling suppliers. "
-             "<bookmark mark='e'/> The networks, including the cables under the oceans. <bookmark mark='f'/> And the power "
-             "companies. In this series' reading, where data may be stored is now also politics: Europe's rules and India's "
-             "and China's push to keep their citizens' data at home all mean more halls, nearer the people they serve.",
+             "Every name on one page. <bookmark mark='a'/> The clouds, with China's own three, Alibaba, Huawei and Tencent, "
+             "serving a market the American clouds barely reach, and Japan's SAKURA. <bookmark mark='b'/> The new AI clouds. "
+             "<bookmark mark='c'/> The landlords, with Japan's NTT, China's GDS and India's Sify. <bookmark mark='d'/> The "
+             "equipment makers, including the chip designer Nvidia, which Part 15 met and Part 42 returns to, and the power and "
+             "cooling suppliers. <bookmark mark='e'/> The networks, including the cables under the oceans. <bookmark mark='f'/> "
+             "And the power companies. Where data may be stored is now politics too: rules that keep citizens' data at home "
+             "mean more halls, nearer the people they serve.",
              base=[head("The map of the business"), note], steps=list(gr))

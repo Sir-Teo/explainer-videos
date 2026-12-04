@@ -139,7 +139,22 @@ def results() -> dict:
         mm = list(margins(tk).values())
         comp.append(dict(name=nm, group=grp, rev=r["revenue"], margin=float(np.median(mm)) if mm else r["profit"] / r["revenue"],
                          fy=max(sec[tk])))
-    R["landscape"] = dict(companies=comp)
+    # beyond America: their own reports, in dollars at the Federal Reserve's 2025 average rates (H.10)
+    fx: dict = collections.defaultdict(dict)
+    for r in read("fred_auto"):
+        if str(r["series"]).startswith("AEX"):
+            fx[r["series"]][int(str(r["month"])[:4])] = r["value"]
+    eur, jpy, cny, inr = fx["AEXUSEU"][2025], fx["AEXJPUS"][2025], fx["AEXCHUS"][2025], get("p22.fx.inr25")
+    comp += [dict(name="Unilever", group="home", rev=get("ul.rev") * eur / 1e3, margin=get("ul.m5"), fy=2025,
+                  region="the United Kingdom", currency="EUR"),
+             dict(name="Kao", group="home", rev=get("kao.rev") / jpy / 1e3, margin=get("kao.m5"), fy=2025, region="Japan",
+                  currency="JPY"),
+             dict(name="Hindustan Unilever", group="home", rev=get("hul.rev") / 100 / inr, margin=get("hul.m5"), fy=2026,
+                  region="India", currency="INR"),
+             dict(name="Kweichow Moutai", group="drink", rev=get("moutai.rev") / cny / 1e3, margin=get("moutai.m5"), fy=2025,
+                  region="China", currency="CNY")]
+    R["landscape"] = dict(companies=comp, world=dict(fx=dict(eur=eur, jpy=jpy, cny=cny, inr=inr), ul_bmi=get("ul.bmi"),
+                                                     ul_india=get("ul.india") * eur / 1e3, moutai_gm=get("moutai.gm")))
 
     R["extra"] = dict(hsy_gm=(get("hsy.gm.2024"), get("hsy.gm.2025")), hsy_price=get("hsy.price"), gis_trade=get("gis.trade"),
                       gis_vol=get("gis.vol"), chd_top4=get("chd.top4"),

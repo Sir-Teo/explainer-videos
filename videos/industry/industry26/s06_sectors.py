@@ -58,11 +58,11 @@ class Sectors(VoiceoverScene):
         lab = tx("share let, end of 2025", 18, GREY_A).move_to([0, 1.8, 0])
         src = source("Forms 10-K for 2025 of Realty Income, Simon Property Group, Prologis and BXP", size=12)
         beat(self,
-             "And how full they are. <bookmark mark='a'/> Realty Income's single-tenant buildings were "
-             f"{get('o.occ'):.1f} per cent let at the end of 2025. <bookmark mark='b'/> Simon's malls and outlets "
-             f"{get('spg.occ'):.1f}. <bookmark mark='c'/> Prologis's warehouses {get('pld.occ'):.1f}. "
-             f"<bookmark mark='d'/> BXP's offices, some of the best in America, {get('bxp.occ'):.1f}: the one kind of building "
-             "on this list whose tenants found they needed less of it.",
+             "And how full they are. <bookmark mark='a'/> At the end of 2025 Realty Income's single-tenant buildings were "
+             "all but full. <bookmark mark='b'/> Simon's malls and outlets were about "
+             f"{get('spg.occ'):.0f} per cent let, <bookmark mark='c'/> and Prologis's warehouses about {get('pld.occ'):.0f}. "
+             f"<bookmark mark='d'/> BXP's offices, some of the best in America, about {get('bxp.occ'):.0f}: the one kind of "
+             "building on this list whose tenants found they needed less of it.",
              base=[lab, src], steps=list(c))
 
     def why(self):
@@ -78,8 +78,8 @@ class Sectors(VoiceoverScene):
                 r_.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' reading of the margins", size=12)
         beat(self,
-             "Why so different? In this series' reading, <bookmark mark='a'/> a storage unit, a mall or a warehouse needs "
-             "little from its landlord once it is built: the tenant does the work and often pays the costs. "
+             "Why so different? <bookmark mark='a'/> A storage unit, a mall or a warehouse needs little from its landlord "
+             "once it is built: the tenant does the work and often pays the costs. "
              "<bookmark mark='b'/> A tower earns again from every network on the same mast. <bookmark mark='c'/> Data centres "
              "and senior homes are operating businesses inside buildings: power and cooling in one, nurses and meals in the "
              "other, and their margins look like those of the businesses they are. <bookmark mark='d'/> And offices are "

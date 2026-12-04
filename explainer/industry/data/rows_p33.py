@@ -4,6 +4,7 @@ The Forms 10-K of McKesson (fiscal 2026, to 31 March 2026), Cencora (fiscal 2026
 (fiscal 2026, to 30 June 2026), Sysco (fiscal 2026, to 27 June 2026), US Foods, W.W. Grainger and Bunge (2025); Mitsui &
 Co.'s consolidated results for the years to March 2026 and the half-year to September 2026 (Tokyo Stock Exchange filings);
 Chemdex's prospectus of July 1999 and Ventro's 10-K for 2000.  Series are the Filing Room's SEC and FRED extracts.
+The landscape's reports from outside the SEC (Sinopharm, Rexel, Redington) were checked 2026-12-03.
 """
 
 from explainer.industry.register import Row, add
@@ -22,10 +23,20 @@ CHEMDEX = SEC + "1047499/0001012870-99-002531.txt"
 VENTRO = SEC + "1047499/000109581101001551/f69503e10-k.txt"
 MITSUI = "https://www.mitsui.com/jp/en/ir/library/meeting/pdf/en_263_4q_ta.pdf"
 MITSUI_H1 = "https://www.mitsui.com/jp/en/ir/library/meeting/pdf/en_273_2q_ta.pdf"
+C2 = "2026-12-03"
+SINO = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300021.pdf"
+REXEL = "https://www.rexel.com/app/uploads/2026/02/Rexel-Financial-statements-2025-12-EN.pdf"
+REDINGTON = "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_157355_13052026211725_iXBRL_WEB.html"
+REDINGTON_P = "https://redingtongroup.com/wp-content/uploads/2026/05/Corporate-Presentation-2026-03.02.26-FINAL.pdf"
 
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    """A row checked on the later date (the landscape's reports from outside the SEC's filing system)."""
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
 
 
 def mck(key, value, unit, definition, fact="FY2026 (to 2026-03-31)"):
@@ -123,6 +134,37 @@ add(
       MITSUI_H1, "2026-11-04"),
     r("mi33.h1", 574.9, "JPY billion", "profit attributable to owners of the parent, six months to 30 September 2026 (423.7 a year before)",
       "Mitsui & Co., consolidated financial results for the six months to 30 September 2026, 4 November 2026", MITSUI_H1, "2026-09-30"),
+
+    # The landscape's companies from outside the SEC's filing system (rings in the chart; converted at the H.10 rates of rows_p29)
+    r2("sino33.rev", 575.167877, "CNY billion", "Sinopharm Group revenue, year to 31 December 2025 (RMB 575,167,877 thousand; "
+       "584,507,930 a year before)", "Sinopharm Group, annual results announcement for the year ended 31 December 2025, HKEX, "
+       "23 March 2026 (consolidated statement of profit or loss, p. 5)", SINO, "FY2025"),
+    r2("sino33.net", 7.155094, "CNY billion", "Sinopharm Group profit attributable to owners of the parent, 2025 (RMB 7,155,094 "
+       "thousand)", "Sinopharm Group, annual results announcement for 2025, HKEX, 23 March 2026 (p. 6)", SINO, "FY2025"),
+    r2("sino33.recv", 205.62231, "CNY billion", "Sinopharm Group trade and notes receivables, net of expected credit losses, 31 "
+       "December 2025 (RMB 205,622,310 thousand; trade receivables alone 194,613,010)", "Sinopharm Group, annual results "
+       "announcement for 2025, HKEX, 23 March 2026 (note 13)", SINO, "2025-12-31"),
+    r2("sino33.terms", 210, "days", "'sales are made on credit terms generally ranging from 30 to 210 days' (all businesses but retail "
+       "pharmacy)", "Sinopharm Group, annual results announcement for 2025, HKEX, 23 March 2026 (note 13)", SINO, "2025-12-31"),
+    r2("rexel33.rev", 19.4146, "EUR billion", "Rexel sales, 2025 (EUR 19,414.6m; 19,285.1m a year before); 1,876 branches in 17 "
+       "countries", "Rexel, consolidated financial statements and activity report, 31 December 2025 (income statement; "
+       "business overview)", REXEL, "FY2025"),
+    r2("rexel33.net", 0.5889, "EUR billion", "Rexel net income attributed to ordinary shareholders, 2025 (EUR 588.9m; net income "
+       "591.4m)", "Rexel, consolidated financial statements, 31 December 2025 (earnings per share note)", REXEL, "FY2025"),
+    r2("red33.rev", 1191.6236, "INR billion", "Redington consolidated revenue from operations, year to 31 March 2026 (Rs "
+       "1,19,16,236 lakh)", "Redington, audited consolidated financial results for the year ended 31 March 2026, NSE integrated "
+       "filing of 13 May 2026", REDINGTON, "FY to 2026-03-31"),
+    r2("red33.net", 14.9022, "INR billion", "Redington consolidated profit attributable to owners of the parent, year to 31 March "
+       "2026 (Rs 1,49,022 lakh; total profit 1,28,415 lakh after non-controlling interests' losses)", "Redington, audited "
+       "consolidated financial results for the year ended 31 March 2026, NSE integrated filing of 13 May 2026", REDINGTON,
+       "FY to 2026-03-31"),
+    r2("sino33.desc", 1, "flag", "'a pharmaceutical distribution enterprise with the widest network coverage, the most complete "
+       "distribution layout and the leading comprehensive strength in China'; it distributes 'to hospitals, other distributors, "
+       "retail pharmacy stores and clinics'", "Sinopharm Group, annual results announcement for 2025, HKEX, 23 March 2026 (chairman's "
+       "statement; segment note)", SINO, "2026-03-23"),
+    r2("red33.desc", 1, "flag", "'Distributing entire gamut of IT products namely Smartphone, PCs, server, storage, networking, solar, "
+       "3D printing, etc.'; 'presence across 40 markets'; about 440 brands, more than 70,000 channel partners and 163 warehouses",
+       "Redington, corporate presentation, Q4 FY2026 (slide 3)", REDINGTON_P, "FY to 2026-03-31"),
 
     # Chemdex
     r("cd33.claim", 1, "flag", "'The life sciences research products industry is particularly well suited for business-to-business e-commerce "

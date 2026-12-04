@@ -48,7 +48,7 @@ class Fees(VoiceoverScene):
              f"savings: about {L['asset_management']:.0f} billion dollars a year, charged as a small slice of the money managed. "
              "<bookmark mark='b'/> Then come the fees a bank charges companies for advice and for selling their shares and bonds, "
              "and the fees on loans and accounts themselves: arranging a credit line, running a company's payroll and payments. "
-             "<bookmark mark='c'/> Last, trading for clients and everything else, the business of the next film. Each line is "
+             "<bookmark mark='c'/> Last, trading for clients and everything else, the business of the next film. Most of it is "
              "paid for a service, not for taking a risk on a borrower.",
              base=[hd, rows.axis, src], steps=[rows[:1], rows[1:5], rows[5:]])
 
@@ -85,8 +85,7 @@ class Fees(VoiceoverScene):
              "in reserves at the central bank, as in chapter three. <bookmark mark='a'/> The Federal Reserve's own wire system "
              f"carried about {F['fw_count']:.0f} million of those transfers last year, <bookmark mark='b'/> worth about "
              f"{F['fw_daily']:.1f} trillion dollars on an average day. <bookmark mark='c'/> At that pace, a sum as large as every "
-             "deposit in every American bank passes through it in less than a week. A bank that runs a company's payments "
-             "holds that company's cash on the way through, which is one of the cheapest deposits there is.",
+             "deposit in every American bank passes through it in less than a week.",
              base=[h, src], steps=[c[0], c[1], note])
 
     def why(self):

@@ -193,3 +193,60 @@ add(
       "and Mako Partial Knee' (over one million Mako Total Knee procedures)", "Stryker Corporation, Form 10-K 2025", SYK25,
       "2025"),
 )
+
+# Beyond America (added 2026-12-03): Europe from Forms 20-F (Philips and Alcon's accounts are in sec_medtech), Japan from
+# Olympus's annual securities report, China from Mindray's annual report summaries on CNINFO, India from its government's
+# device policy; dollars at the Federal Reserve's H.10 annual averages (fred_auto).
+C2 = "2026-12-03"
+OLY26 = "https://www.olympus-global.com/ir/data/pdf/annual_fy2026_en.pdf"
+MR25 = "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059011.PDF"
+MR23 = "https://static.cninfo.com.cn/finalpage/2024-04-27/1219856116.PDF"
+PHG25 = SEC + "313216/000162828026009470/phg-20251231.htm"
+ALC25 = SEC + "1167379/000116737926000014/alc-20251231.htm"
+NMDP = "https://pharma-dept.gov.in/sites/default/files/Gazette%20Notification%20%20National%20Medical%20Devices%20Policy%202023.pdf"
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note=""):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P)
+
+
+add(
+    r2("olympus.rev", 1010676, "JPY million", "revenue (IFRS), fiscal year to March 2026 (years to March 2022-2025: 750,123, "
+       "881,923, 925,752, 997,332)", "Olympus Corporation, Annual Securities Report for the 158th fiscal year (English "
+       "translation; Key Financial Data, p. 4)", OLY26, "FY to 2026-03"),
+    r2("olympus.m5", 0.154, "share of revenue", "profit attributable to owners of parent over revenue, median of the five "
+       "years to March 2022-2026 (115,742/750,123, 143,432/881,923, 242,566/925,752, 117,855/997,332, 68,172/1,010,676, "
+       "JPY million; the year to March 2024 includes discontinued operations)", "Olympus Corporation, Annual Securities "
+       "Report for the 158th fiscal year (Key Financial Data, p. 4)", OLY26, "FY to 2022-03 to 2026-03"),
+    r2("olympus.gi", 697359, "JPY million", "Gastrointestinal Solutions Division revenue (GI endoscopy, GI endotherapy, "
+       "medical service), year to March 2026; in Surgical Endoscopy 'sales declined in China, where the competitive "
+       "environment is becoming increasingly intense mainly due to the impact of policies favoring domestic products'; "
+       "U.S. tariffs, ship-holds for certain products and the quality and regulatory transformation project Elevate weighed "
+       "on profit", "Olympus Corporation, Annual Securities Report for the 158th fiscal year (pp. 8, 39 and 41)", OLY26,
+       "FY to 2026-03"),
+    r2("mindray.rev", 33282.2, "RMB million", "operating revenue, 2025, down 9.38% (2021-2024: 25,269.6, 30,365.6, "
+       "34,931.9, 36,725.7)", "Shenzhen Mindray Bio-Medical Electronics Co., Ltd., 2025 Annual Report summary (CNINFO; key "
+       "accounting data, p. 66) and 2023 Annual Report summary (p. 38)", MR25, "2025"),
+    r2("mindray.m5", 0.317, "share of revenue", "net profit attributable to shareholders over operating revenue, median of "
+       "2021-2025 (8,001.6/25,269.6, 9,607.2/30,365.6, 11,582.2/34,931.9, 11,668.5/36,725.7, 8,135.8/33,282.2, RMB "
+       "million)", "Shenzhen Mindray Bio-Medical Electronics Co., Ltd., Annual Report summaries 2025 (p. 66) and 2023 "
+       "(p. 38)", MR25, "2021-2025", note="2021-2022 from " + MR23),
+    r2("mindray.intl", 0.53, "share of revenue", "international revenue RMB 17,650.4m (+7.40%), 53% of the total; domestic "
+       "revenue RMB 15,631.8m (-22.97%) after volume-based procurement of reagents, DRG/DIP payment reform and tighter "
+       "hospital budgets", "Shenzhen Mindray Bio-Medical Electronics Co., Ltd., 2025 Annual Report summary (pp. 3-4)", MR25,
+       "2025"),
+    r2("philips.recall", 1025, "EUR million", "'cash payment of EUR 1,025 million for Respironics recall-related medical "
+       "monitoring and personal injury settlements in 2025'; Philips 'continued to work under the consent decree "
+       "requirements for Respironics in the US' after the 2021 voluntary recall of CPAP and BiPAP devices, and FDA "
+       "observations at three sites 'resulted in a warning letter in September 2025'", "Koninklijke Philips N.V., Form 20-F "
+       "for 2025", PHG25, "2025"),
+    r2("alcon.sales", 10.3, "US$ billion", "net sales, 2025; 'we are the number one company by global market share in the "
+       "ophthalmic surgical market and in the vision care market'; its Surgical business 'is supported by the largest "
+       "installed base of equipment worldwide, which we use to cross-promote our surgical consumables and IOLs'",
+       "Alcon Inc., Form 20-F for 2025 (Item 4, Business overview)", ALC25, "2025"),
+    r2("india.market", 11, "US$ billion", "'The market size of the medical devices sector in India is estimated to be $11 "
+       "billion (approximately, Rs 90,000 Cr) in 2020 and its share in the global medical device market is estimated to be "
+       "1.5%'; the policy aims at a '10-12% share in the expanding global market over the next 25 years'",
+       "Government of India, Department of Pharmaceuticals, National Medical Devices Policy, 2023 (Gazette notification "
+       "of 2 May 2023, paras 1.2 and 3.1)", NMDP, "2020", kind="official"),
+)

@@ -95,7 +95,7 @@ class Hook(VoiceoverScene):
         src = source("Amazon.com, Form 10-K for 2025: segment information", size=12)
         beat(self,
              "And the profit. <bookmark mark='a'/> Amazon's shops in North America earned "
-             f"{O['na'][2025]:.1f} billion dollars of operating income in 2025, <bookmark mark='b'/> and abroad "
+             f"{O['na'][2025]:.1f} billion dollars of operating income that year, <bookmark mark='b'/> and abroad "
              f"{O['intl'][2025]:.1f} billion. <bookmark mark='c'/> The cloud earned {O['aws'][2025]:.1f} billion. "
              f"<bookmark mark='d'/> A business that is {100 * get('am32.aws') / H['rev']:.0f} per cent of the revenue made "
              f"{100 * H['aws_share']:.0f} per cent of the profit. So what exactly is the online shop?",

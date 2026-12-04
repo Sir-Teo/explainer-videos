@@ -37,7 +37,7 @@ class Turns(VoiceoverScene):
              "Here is the trick that makes thin margins work. <bookmark mark='a'/> A tin of beans reaches a Walmart shelf "
              f"and sits there, on average, about {w['inv_days']:.0f} days before it is sold. <bookmark mark='b'/> But "
              f"Walmart pays the supplier who made it, on average, after about {w['pay_days']:.0f} days. It has sold the beans "
-             "before it pays for them.",
+             "before it pays for them. The money it holds in between, the suppliers' money, is called the float.",
              base=[line, lab, src], steps=[VGroup(inv, il, tin), VGroup(pay, pl, note, held, hl)])
 
     def shelves(self):
@@ -67,9 +67,9 @@ class Turns(VoiceoverScene):
              f"{F['Walmart']['funded']:.1f} billion dollars more than it had tied up in goods; Costco, "
              f"{F['Costco']['funded']:.1f} billion. Amazon, which pays its suppliers about "
              f"{F['Amazon']['pay_days']:.0f} days after buying, {F['Amazon']['funded']:.0f} billion. <bookmark mark='b'/> "
-             f"Dollar General is the other way round: its goods sit {F['Dollar General']['inv_days']:.0f} days, and it "
-             "carries them with its own money. The suppliers are, in effect, lending the biggest retailers their stock for "
-             "free.",
+             "Albertsons and Dollar General are the other way round. Albertsons pays its suppliers quickly for fresh "
+             f"food; Dollar General's goods sit {F['Dollar General']['inv_days']:.0f} days. Both carry part of their stock "
+             "with their own money. For the biggest, the suppliers are, in effect, lending them their stock for free.",
              base=[rows.axis, lab, src], steps=[VGroup(*rows[:4]), VGroup(*rows[4:])])
 
     def turns(self):
@@ -88,5 +88,6 @@ class Turns(VoiceoverScene):
              f"sales a year, so it earns about {c['margin'] * c['turns']:.0f} per cent a year on what it owns. "
              "<bookmark mark='b'/> Walmart, Target and Dollar General keep a little more and turn a little slower. "
              f"<bookmark mark='c'/> Kroger turns fast too, but kept only {k['margin']:.1f} cents in its last year, after "
-             "writing off its automated warehouses: about two per cent a year. Margin times turns is the whole game.",
+             "writing off its automated warehouses: about two per cent a year. Margin times turns, the profit on each sale "
+             "times the number of sales each dollar of assets makes, is the whole game.",
              base=[src, t[0]], steps=[t[1], VGroup(t[2], t[3], t[4]), t[5]])

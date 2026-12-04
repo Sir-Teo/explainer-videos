@@ -38,21 +38,25 @@ class Outro(VoiceoverScene):
                         y=-1.3, size=30, span=9.6)
         src = source("Packers' report; Manchester United 20-F; Braves Holdings and Live Nation 10-Ks", size=12)
         beat(self,
-             f"Five numbers to keep. <bookmark mark='a'/> {H['national']:.0f} million dollars of national money for a club in a "
-             f"small Wisconsin city. <bookmark mark='b'/> {get('mu55.pl_rights'):.1f} billion pounds for four years of English "
-             f"football on British screens. <bookmark mark='c'/> {L['mu_ratio']:.0f} per cent of a great club's revenue spent on "
-             f"players' wages and transfer fees. <bookmark mark='d'/> {S['public']:.0f} million dollars of public money for one "
-             "ballpark. <bookmark mark='e'/> And less than half a cent of profit on each dollar of concert tickets.",
+             "What to carry away. <bookmark mark='a'/> A small city keeps a great team because its league sells television "
+             "rights as one and shares the money: hundreds of millions of dollars a year for every club. <bookmark mark='b'/> "
+             "Rights sold together are worth billions; England's top division sold four seasons on British screens in the "
+             "largest sports media deal ever made there. <bookmark mark='c'/> In an open league a great club spends most of "
+             "its revenue on players' wages and transfer fees, and can still lose money. <bookmark mark='d'/> A new ballpark "
+             "took hundreds of millions of public money, which the evidence says rarely comes back. <bookmark mark='e'/> And "
+             "the largest promoter keeps less than half a cent of profit on each dollar of concert tickets; its money is in "
+             "the fees.",
              base=[src], steps=list(c1) + list(c2))
 
     def close(self):
-        a = draw.trophy(1.6).move_to([-4.2, 0.4, 0])
-        b = draw.stadium(2.6).move_to([0, 0.4, 0])
-        c = draw.ticket(1.8, TICKET, "ADMIT ONE").move_to([4.2, 0.4, 0])
+        a = draw.stadium(2.6).move_to([-4.2, 0.4, 0])
+        b = draw.pylon(1.8).move_to([0, 0.3, 0])
+        c = draw.solar_panel(1.6).move_to([4.2, 0.4, 0])
         nxt = tx("Next: Part 56, The Energy Transition", 26, GATE, bold=True).move_to([0, -2.7, 0])
-        with self.voiceover("A trophy, a stadium and a ticket: what the rivals compete for, what the public helps build, and what "
-                            "the fans pay. Next time, Act Ten begins, and the series reads its industries as one system: the "
-                            "energy transition."):
+        with self.voiceover("After the last game of the night the floodlights go off and the crowd heads home. Everything in the show ran on "
+                            "electricity: the lights, the giant screens, the streams to millions of phones. The way that electricity is made "
+                            "is being rebuilt, with solar panels, turbines, batteries and new lines. What does it cost to rebuild an energy "
+                            "system, and who is making the equipment? Next time, Act Ten begins: the energy transition."):
             self.play(LaggedStart(FadeIn(a), FadeIn(b), FadeIn(c), lag_ratio=0.3), run_time=2.0)
             self.play(FadeIn(nxt))
         self.clear_scene()

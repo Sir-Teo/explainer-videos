@@ -44,8 +44,9 @@ class Rates(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Its price falls until its small payments give a buyer the going rate. "
              f"<bookmark mark='b'/> At four and a half per cent it is worth about {Ra['prices'][4.5]:.0f} dollars: a loss of "
-             f"{100 - Ra['prices'][4.5]:.0f} per cent on the safest asset there is. The rule of thumb is that a bond's price "
-             "falls by about its duration, in years, times the rise in rates: the longer the bond, the larger the loss.",
+             f"{100 - Ra['prices'][4.5]:.0f} per cent on the safest asset there is. A rule of thumb: a bond's price falls by "
+             "about its duration, roughly the average wait in years for its payments, times the rise in rates. The longer the "
+             "bond, the larger the loss.",
              base=[hd, tag], steps=[VGroup(*bars[:1]), VGroup(*bars[1:])])
 
     def yields(self):

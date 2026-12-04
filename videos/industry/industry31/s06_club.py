@@ -5,7 +5,7 @@ from videos.industry.industry31.common import *  # noqa: F403
 
 class Club(VoiceoverScene):
     def construct(self):
-        card(self, 5, "Paying to shop", "Why do 84 million households pay Costco for the right to shop there?",
+        card(self, 5, "Paying to shop", f"Why do {get('co31.members'):.0f} million paid members pay Costco for the right to shop there?",
              "Chapter five. Paying to shop. The warehouse club turns the retailer's thin margin inside out: sell the goods "
              "at nearly cost, and charge for the door.", lit=("moat", "dollar"))
         self.members()
@@ -29,11 +29,11 @@ class Club(VoiceoverScene):
 
     def split(self):
         C = R["club"]
-        parts = [("merchandise, sold at an 11% gross margin", (C["op"] - C["fees"]) / C["op"], GOODS), ("membership fees", C["fees"] / C["op"], CLUB)]
+        parts = [(f"merchandise, sold at a {C['merch_margin']:.0f}% gross margin", (C["op"] - C["fees"]) / C["op"], GOODS), ("membership fees", C["fees"] / C["op"], CLUB)]
         bar = viz.bar_split(parts, 1.0, width=12.0, height=0.9).move_to([0, 0.6, 0])
         labs = VGroup(*[VGroup(tx(f"{100 * v:.0f}%", 22, c, bold=True), tx(n, 14, GREY_A)).arrange(DOWN, buff=0.06).next_to(bar[i], DOWN, buff=0.2)
                         for i, (n, v, c) in enumerate(parts)])
-        hd = tx(f"Costco's ${C['op']:.1f}bn of operating income, fiscal 2026: where it came from (this series' split)", 19, WHITE, bold=True).to_edge(UP, buff=0.8)
+        hd = tx(f"Costco's ${C['op']:.1f}bn of operating income, fiscal 2026: where it came from (our split)", 19, WHITE, bold=True).to_edge(UP, buff=0.8)
         src = source("Costco Wholesale, Form 10-K for fiscal 2026; SEC company facts", size=12)
         beat(self,
              f"Split Costco's {C['op']:.1f} billion dollars of operating income in two. <bookmark mark='a'/> On "
@@ -41,7 +41,7 @@ class Club(VoiceoverScene):
              "running the warehouses, far less than a supermarket, and after running them the goods contributed only about "
              f"{100 * parts[0][1]:.0f} per cent of the profit. <bookmark mark='b'/> The membership fees, "
              f"{C['fees']:.1f} billion dollars with almost no cost attached, made up the other {100 * parts[1][1]:.0f} per "
-             "cent. Costco is, in this series' reading, a subscription business that happens to sell groceries.",
+             "cent. Costco is, as we read it, a subscription business that happens to sell groceries.",
              base=[hd, src], steps=[VGroup(bar[0], labs[0]), VGroup(bar[1], labs[1])])
 
     def executive(self):
@@ -83,8 +83,9 @@ class Club(VoiceoverScene):
         beat(self,
              f"<bookmark mark='a'/> And the members come back: {C['renew']:.1f} per cent renewed in the United States and "
              f"Canada, <bookmark mark='b'/> {C['renew_ww']:.1f} per cent worldwide. <bookmark mark='c'/> Its own label, "
-             "Kirkland Signature, carries 'generally' higher margins than the national brands, Costco says. Low prices "
-             "keep members renewing; renewals pay the profit; and the profit lets the prices stay low. In this series' "
-             "reading, it is a loop rivals find very hard to break into, because copying it means years of selling at cost "
+             "Kirkland Signature, goods sold under Costco's own name rather than a maker's, carries 'generally' "
+             "higher margins than the national brands, Costco says. Low prices keep members renewing; renewals pay the "
+             "profit; and the profit lets the prices stay low. It is a loop, and a rival would find it very hard to break "
+             "into, because copying it means years of selling at cost "
              "before enough members arrive to pay for the warehouses.",
              base=[cartg, src], steps=[c[0], c[1], c[2]])

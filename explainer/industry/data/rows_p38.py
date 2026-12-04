@@ -5,6 +5,10 @@ of 2026 of Alphabet, Meta and The Trade Desk; the memorandum opinions in *United
 5 August 2024) and remedies (2 September 2025) and in the advertising-technology case (E.D. Va., 17 April 2025); Google's
 announcements on third-party cookies of 14 January 2020, 22 April 2025 and 17 October 2025; and Blake, Nosko and Tadelis's
 eBay experiment (NBER Working Paper 20171, 2014).  Series are the Filing Room's SEC and FRED extracts.
+
+Added 2026-12-03 for the landscape beyond America: the Forms 20-F of Alibaba (fiscal year to March 2026), PDD, Baidu and
+WPP (2025); Tencent's 2025 annual results (HKEX); LY Corporation's results for the fiscal year to March 2026; the Federal
+Reserve's H.10 pound rate for 2025.
 """
 
 from explainer.industry.register import Row, add
@@ -29,10 +33,21 @@ CHROME20 = "https://blog.chromium.org/2020/01/building-more-private-web-path-tow
 PS25 = "https://privacysandbox.com/news/privacy-sandbox-next-steps/"
 PS25B = "https://privacysandbox.com/news/update-on-plans-for-privacy-sandbox-technologies/"
 EBAY = "https://www.nber.org/papers/w20171"
+C2 = "2026-12-03"  # rows added in the editing pass of December 2026: the landscape beyond America
+BABA = SEC + "1577552/000119312526231755/baba-20260331.htm"
+PDD = SEC + "1737806/000110465926050727/pdd-20251231x20f.htm"
+BIDU = SEC + "1329099/000119312526109289/d38065d20f.htm"
+WPP = SEC + "806968/000162828026019643/wpp-20251231.htm"
+TCEHY = "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf"
+LYC = "https://data.swcms.net/file/lycorp-ir/dam/jcr:977c1536-eca8-4f95-b8ed-5b6df7c8e884/140120260507518939.pdf"
 
 
 def r(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
     return Row(key, value, unit, definition, source, url, fact, C, kind, note=note, parts=P, **kw)
+
+
+def r2(key, value, unit, definition, source, url, fact, kind="filing", note="", **kw):
+    return Row(key, value, unit, definition, source, url, fact, C2, kind, note=note, parts=P, **kw)
 
 
 def go(key, value, unit, definition, fact="2025"):
@@ -175,4 +190,45 @@ add(
     wk("wk38.annoy", 0.025, "a year per slot", "extra share of users lost a year for each ad slot on a page", 0.005, 0.05),
     wk("wk38.agency", 0.05, "share", "an agency's fee on media it buys", 0.02, 0.15),
     wk("wk38.data", 0.05, "share", "data, verification and measurement fees on the open web", 0.02, 0.1),
+
+    # Beyond America: sellers of advertising outside the Filing Room's extract, from their own filings
+    r2("ba38.cmr", 343.867, "CNY billion", "customer management revenue of Alibaba China E-commerce Group, fiscal year to 31 March "
+       "2026 (RMB 326,769m a year before): fees from merchants 'charged primarily on cost-per-click (CPC) basis, cost-per-thousand "
+       "impressions basis, time basis and cost-per-sale basis'", "Alibaba Group, Form 20-F for fiscal 2026, Item 5", BABA,
+       "FY to 2026-03-31"),
+    r2("ba38.rev", 1023.670, "CNY billion", "Alibaba Group's total revenue, fiscal 2026", "Alibaba Group, Form 20-F for fiscal 2026, "
+       "Item 5", BABA, "FY to 2026-03-31"),
+    r2("pd38.mkt", 217.783, "CNY billion", "PDD Holdings' revenues from online marketing services and others, 2025 (RMB 197,934.2m in "
+       "2024): fees for 'matching product listings appearing in search or browsing results' and display marketing",
+       "PDD Holdings, Form 20-F for 2025, Item 5", PDD, "2025"),
+    r2("pd38.rev", 431.8457, "CNY billion", "PDD Holdings' total revenues, 2025", "PDD Holdings, Form 20-F for 2025, Item 5", PDD, "2025"),
+    r2("tc38.mkt", 144.973, "CNY billion", "Tencent's revenues from Marketing Services, 2025 (RMB 121,374m in 2024; +19%, 'primarily "
+       "driven by growth in pricing and ad impressions')", "Tencent Holdings, annual results announcement for 2025, HKEX, 18 March "
+       "2026, p. 7", TCEHY, "2025"),
+    r2("tc38.rev", 751.766, "CNY billion", "Tencent's total revenues, 2025", "Tencent Holdings, annual results announcement for 2025, "
+       "HKEX, 18 March 2026, p. 7", TCEHY, "2025"),
+    r2("bd38.mkt", 67.837, "CNY billion", "Baidu's revenue from online marketing services, 2025 (RMB 81,203m in 2023 and 78,563m in "
+       "2024), which declined 'primarily due to our ongoing AI transformation, which impacted the monetization approach'",
+       "Baidu, Form 20-F for 2025, Item 3 (risk factors) and notes to the consolidated financial statements", BIDU, "2025"),
+    r2("bd38.mkt23", 81.203, "CNY billion", "Baidu's revenue from online marketing services, 2023", "Baidu, Form 20-F for 2025, notes "
+       "to the consolidated financial statements", BIDU, "2023"),
+    r2("bd38.rev", 129.079, "CNY billion", "Baidu's total revenues, 2025 (online marketing RMB 67,837m and others RMB 61,242m)",
+       "Baidu, Form 20-F for 2025, notes to the consolidated financial statements", BIDU, "2025"),
+    r2("ly38.media", 735.1, "JPY billion", "revenue of LY Corporation's Media Business (search, display and account advertising on "
+       "Yahoo! JAPAN and LINE, and other media), fiscal year to 31 March 2026", "LY Corporation, results for the fiscal year ended "
+       "March 31, 2026 (IFRS), p. 4", LYC, "FY to 2026-03-31"),
+    r2("ly38.rev", 2036.366, "JPY billion", "LY Corporation's consolidated revenue, fiscal year to 31 March 2026",
+       "LY Corporation, results for the fiscal year ended March 31, 2026 (IFRS), p. 1", LYC, "FY to 2026-03-31"),
+    r2("ly38.jp_net", 4.0459, "JPY trillion", "internet advertising spending in Japan, 2025, of total advertising spending of JPY "
+       "8.0623 trillion, 'according to Dentsu Inc.'", "LY Corporation, results for the fiscal year ended March 31, 2026 (IFRS), "
+       "p. 9, citing Dentsu's Advertising Expenditures in Japan", LYC, "2025", kind="official"),
+    r2("ly38.jp_all", 8.0623, "JPY trillion", "total advertising spending in Japan, 2025, 'according to Dentsu Inc.'",
+       "LY Corporation, results for the fiscal year ended March 31, 2026 (IFRS), p. 9, citing Dentsu's Advertising Expenditures "
+       "in Japan", LYC, "2025", kind="official"),
+    r2("wp38.rev", 13.550, "GBP billion", "WPP's revenue, 2025", "WPP plc, Form 20-F for 2025", WPP, "2025"),
+    r2("wp38.op", 0.382, "GBP billion", "WPP's operating profit, 2025", "WPP plc, Form 20-F for 2025", WPP, "2025"),
+    r2("wp38.staff", 98655, "employees", "WPP's employees at 31 December 2025, excluding associates", "WPP plc, Form 20-F for 2025",
+       WPP, "2025-12-31"),
+    Row("fx38.gbp.2025", 1.3192, "US$ per GBP", "annual average, 2025", "Federal Reserve H.10 via FRED (AEXUSUK)",
+        "https://fred.stlouisfed.org/series/AEXUSUK", "2025", C2, "official", parts=(38,)),
 )

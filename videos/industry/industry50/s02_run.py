@@ -11,6 +11,7 @@ class Run(VoiceoverScene):
         self.hospital()
         self.payers()
         self.squeeze()
+        self.choose()
         self.raise_()
         self.close()
         self.lesson()
@@ -27,11 +28,12 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to([2.0, 0.4, 0])
         tag = estimate_tag("the Works: every number is this series' assumption (explainer/industry/works/hospital.py)", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Your hospital has {P_['beds']} beds, about {100 * P_['occupancy']:.0f} per cent full, and patients "
-             f"stay {P_['alos']} days on average. <bookmark mark='b'/> That is about {b['cases']:,.0f} admissions a year. "
-             f"<bookmark mark='c'/> Each costs about {b['cost_case']:,.0f} dollars once staff, supplies and the buildings are "
-             f"counted. <bookmark mark='d'/> You take in {b['revenue'] / 1e6:.0f} million dollars and keep {100 * b['margin']:.1f} per "
-             "cent.",
+             "The hospital lives in the Works: a made-up hospital whose every number is written into this film's code, so any of "
+             "them can be changed and the game run again. <bookmark mark='a'/> Its three hundred beds are nearly three quarters "
+             "full, and patients stay about five days. <bookmark mark='b'/> That makes some sixteen and a half thousand admissions "
+             "a year. <bookmark mark='c'/> Each costs a little over eighteen thousand dollars once staff, supplies and the "
+             "buildings are counted. <bookmark mark='d'/> You take in over three hundred million dollars a year and keep under "
+             "three cents of each.",
              base=[h, tag], steps=list(lines))
 
     def payers(self):
@@ -64,9 +66,25 @@ class Run(VoiceoverScene):
         tag = estimate_tag(f"the Works: wages +{100 * U['wages']:.0f}% a year, Medicare's price +2.6%, Medicaid's +1%", size=12)
         beat(self,
              f"<bookmark mark='a'/> Now the squeeze. Your staff cost rises {100 * U['wages']:.0f} per cent a year; Medicare raises its "
-             "price about two and a half, Medicaid one. Do nothing, and your margin falls below zero in year two and to "
-             f"{100 * p[-1]['margin']:.0f} per cent by year five.",
+             "price about two and a half, Medicaid one. Do nothing, and your margin falls below zero in year two, and by year five "
+             f"you lose about {-100 * p[-1]['margin']:.0f} cents on every dollar you take in.",
              base=[ch.frame, zero, tag], steps=[VGroup(L["margin, if you do nothing"], Lb["margin, if you do nothing"])])
+
+    def choose(self):
+        b = R["run"]["best"]
+        lines = VGroup(tx(f"raise private insurers' prices: 3%, {100 * b:.0f}% or 10% a year", 21, PRIVATE, bold=True),
+                       tx("close the maternity unit, which loses money", 21, MEDICAID, bold=True),
+                       tx("staff more thinly: fewer staff hours for each patient-day", 21, STAFF, bold=True),
+                       tx("pause, and pick one", 21, STOCK, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to([0, -0.1, 0])
+        hd = tx("Your levers", 24, WHITE, bold=True).to_edge(UP, buff=0.7)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             "You have three levers. <bookmark mark='a'/> Raise the one price you negotiate, private insurers': by three per cent "
+             f"a year, by {100 * b:.0f}, or by ten. <bookmark mark='b'/> Close the maternity unit, which loses money. "
+             "<bookmark mark='c'/> Or staff more thinly, with fewer staff hours for each patient in a bed. <bookmark mark='d'/> "
+             "Which would you pull? Pause here and choose before the board runs them. The first two come now; the third waits "
+             "for chapter six, where the costs are.",
+             base=[hd, tag], steps=list(lines))
 
     def raise_(self):
         U = R["run"]
@@ -82,10 +100,10 @@ class Run(VoiceoverScene):
         L, Lb = ch.lines, ch.labels
         tag = estimate_tag("the Works: above a 6% yearly rise, insurers move patients to cheaper hospitals", size=12)
         beat(self,
-             "The obvious lever is the one price you negotiate. <bookmark mark='a'/> Raise private insurers' prices three per cent a "
-             f"year and you still slide into loss. <bookmark mark='b'/> {100 * b:.0f} per cent a year holds the margin and lifts it. "
-             "<bookmark mark='c'/> Ten per cent, and insurers start steering their members to cheaper hospitals: you lose the very "
-             "patients who pay. By this series' reading, this sum lies behind the steady rise in private hospital prices.",
+             "First, the price. <bookmark mark='a'/> Raise private insurers' prices three per cent a year and you still slide into "
+             f"loss. <bookmark mark='b'/> {100 * b:.0f} per cent a year holds the margin and lifts it. <bookmark mark='c'/> Ten per "
+             "cent, and insurers start steering their members to cheaper hospitals: you lose the very patients who pay. We think "
+             "this sum lies behind the steady rise in private hospital prices.",
              base=[ch.frame, zero, tag], steps=[VGroup(L[k], Lb[k]) for k in ser])
 
     def close(self):
@@ -102,12 +120,13 @@ class Run(VoiceoverScene):
         note = tx("the margin recovers; the town's mothers drive to the next county", 18, STOCK, bold=True).to_edge(DOWN, buff=0.8)
         tag = estimate_tag("the Works: maternity is mostly Medicaid and needs staff on call around the clock", size=12)
         beat(self,
-             "<bookmark mark='a'/> The other lever is to stop doing something. Your maternity unit brings in "
-             f"{ln['revenue'] / 1e6:.0f} million dollars, mostly from Medicaid, <bookmark mark='b'/> but costs {ln['cost'] / 1e6:.0f} "
-             "million, because babies arrive at any hour and the unit must be staffed around the clock. <bookmark mark='c'/> With it, "
-             f"your margin is {100 * U['base']['margin']:.1f} per cent; <bookmark mark='d'/> without it, {100 * U['closed']['margin']:.1f}. "
-             "<bookmark mark='e'/> Close it, and the margin recovers while the town's mothers drive to the next county. By this "
-             "series' reading, that is how services disappear from towns.",
+             "<bookmark mark='a'/> Second, stop doing something. Your maternity unit brings in "
+             f"{ln['revenue'] / 1e6:.0f} million dollars, mostly from Medicaid, <bookmark mark='b'/> but costs about "
+             f"{-ln['loss'] / 1e6:.0f} million more than that, because babies arrive at any hour and the unit must be staffed around "
+             "the clock. <bookmark mark='c'/> With it, you keep under three cents on the dollar; <bookmark mark='d'/> without it, "
+             "about seven. <bookmark mark='e'/> Close it, and the margin recovers while the town's mothers drive to the next "
+             "county. In the Works, that is how a service leaves a town: not because nobody needs it, but because it does not "
+             "pay.",
              base=[axis, hd, tag], steps=list(rows) + [note])
 
     def lesson(self):
@@ -118,7 +137,9 @@ class Run(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the Works", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> a hospital's costs are mostly people, and wages rise every year. <bookmark mark='b'/> Public "
-             "payers set their prices by rule, below the average cost. <bookmark mark='c'/> Private insurers pay the difference, and "
-             "more. <bookmark mark='d'/> So boards raise private prices, or close what loses money.",
+             "If you raised private prices, the insurers paid, and through them the employers who buy their cover. If you closed "
+             "maternity, the town paid. Either way, four things to keep. <bookmark mark='a'/> A hospital's costs are mostly "
+             "people, and wages rise every year. <bookmark mark='b'/> Public payers set their prices by rule, below the average "
+             "cost. <bookmark mark='c'/> Private insurers pay the difference, and more. <bookmark mark='d'/> So boards raise "
+             "private prices, or close what loses money.",
              base=[head("Run it: balance the hospital's budget"), tag], steps=list(g))

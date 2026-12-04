@@ -27,11 +27,11 @@ class Called(VoiceoverScene):
         src = source("EPA (2007); LBNL, United States Data Center Energy Usage Report (2016)", size=12)
         beat(self,
              "In 2007 the Environmental Protection Agency reported to Congress on the electricity used by servers and data "
-             f"centres. <bookmark mark='a'/> They had used {C['epa06']} billion kilowatt-hours in 2006, double the figure for "
-             "2000, and on the trend of the day the agency warned they could nearly double again by 2011, to more than a "
+             f"centres. <bookmark mark='a'/> They had used {C['epa06']} billion kilowatt-hours in 2006, double the figure six "
+             "years before, and on the trend of the day the agency warned they could nearly double again within five years, to more than a "
              f"hundred billion. <bookmark mark='b'/> In 2016 the national laboratory at Berkeley counted again. Its estimate for "
-             f"2014 was {C['lb14']} billion. <bookmark mark='c'/> Use had grown only four per cent between 2010 and 2014. The "
-             "forecast was too high by about half.",
+             f"2014 was {C['lb14']} billion. <bookmark mark='c'/> Over the four years before that, use had grown only four per "
+             "cent. The forecast was too high by about half.",
              base=[rows.axis, src], steps=[VGroup(q, rows[0], rows[1]), rows[2], verdict])
 
     def lbnl(self):
@@ -51,9 +51,10 @@ class Called(VoiceoverScene):
              "The laboratory then made its own forecast. <bookmark mark='a'/> The EPA's had overshot. <bookmark mark='b'/> "
              "Berkeley's 2016 report expected the plateau to last: about "
              f"{C['lb20']} billion kilowatt-hours in 2020, as efficiency and the move to big, efficient cloud halls offset "
-             "the growth in computing. <bookmark mark='c'/> It held for a few years. The laboratory's latest report says use "
-             "was roughly sixty to eighty billion around 2017, then about a hundred and fifty to two hundred by 2023, "
-             f"<bookmark mark='d'/> and {C['lb24']} billion in 2024. The second forecast was too low by more than half.",
+             "the growth in computing. <bookmark mark='c'/> It held for a few years. Then, as the laboratory's latest report "
+             "tells it, use began to climb steeply, <bookmark mark='d'/> "
+             f"to {C['lb24']} billion in 2024: more than two and a half times what the report had expected "
+             "for 2020.",
              base=[ch.frame, src], steps=[VGroup(L["EPA's 2007 forecast"], Lb["EPA's 2007 forecast"]),
                                           VGroup(L["LBNL's 2016 forecast"], Lb["LBNL's 2016 forecast"]),
                                           VGroup(L["the estimates"], Lb["the estimates"]), verdict])
@@ -65,11 +66,11 @@ class Called(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading, the two misses are the same mistake. <bookmark mark='a'/> In 2007 the forecasters drew "
+             "As we read them, the two misses are the same mistake. <bookmark mark='a'/> In 2007 the forecasters drew "
              "the boom of the early 2000s forward, and the industry got more efficient instead: virtualization, pooling, "
              "better buildings. <bookmark mark='b'/> In 2016 they drew the plateau forward, and artificial intelligence arrived. "
              "<bookmark mark='c'/> Both extended the last trend and missed the turn. That is worth remembering when reading the "
-             f"forecast of {R['power']['lb30']} billion for 2030.",
+             "laboratory's newest forecast, for the end of this decade.",
              base=[head("What the misses share"), tag], steps=list(g))
 
     def ours(self):
@@ -89,13 +90,14 @@ class Called(VoiceoverScene):
                 t.scale_to_fit_width(12.8)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py; scored on the Census release of November 2027", size=12)
         beat(self,
-             "Now ours. <bookmark mark='a'/> We say the Census Bureau's first estimate of data-centre construction for "
-             f"September 2027 will be at least {C['target']:.0f} billion dollars a year, and give it {100 * C['prob']:.0f} per "
-             f"cent. <bookmark mark='b'/> It was {C['dc_last']:.0f} billion this September, against {C['dc_yago']:.0f} billion a "
-             f"year before. Reaching {C['target']:.0f} needs only another {100 * (C['target'] / C['dc_last'] - 1):.0f} per cent, "
-             "far less than the last year's growth, and the clouds' backlogs and spending plans point up. "
-             "<bookmark mark='c'/> Against it: power, which the building cannot outrun, and the chance that the AI build "
-             "pauses. The Census Bureau's release in November 2027 will settle it.",
+             "Forecasting is easy to mock afterwards, so here is one of ours, logged before the answer is known. "
+             "<bookmark mark='a'/> The Census Bureau's first estimate of data-centre construction for September 2027 will be "
+             f"at least {C['target']:.0f} billion dollars a year. We rate it {100 * C['prob']:.0f} per cent likely. "
+             f"<bookmark mark='b'/> It was {C['dc_last']:.0f} billion this September, against {C['dc_yago']:.0f} billion a year "
+             f"before. The mark needs only another {100 * (C['target'] / C['dc_last'] - 1):.0f} per cent, far less than the "
+             "last year's growth, and the clouds' backlogs and spending plans point up. <bookmark mark='c'/> Against it: "
+             "power, which the building cannot outrun, and the chance that the AI build pauses. The Bureau's release in "
+             "November 2027 will tell us whether we were right.",
              base=[tag], steps=[claim, VGroup(ch.frame, *ch.lines.values(), *ch.labels.values()), VGroup(goal, gl)])
 
     def watch(self):

@@ -22,10 +22,10 @@ class Outside(VoiceoverScene):
         hd = tx("America's health spending by kind of care, 2024", 22, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("CMS, National Health Expenditure Accounts, Table 2", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Hospitals are the largest piece of American health spending, {T['hospital'] / 1000:.2f} trillion "
-             f"dollars in 2024. <bookmark mark='b'/> Doctors and clinics come next, {T['physician'] / 1000:.2f} trillion. "
-             f"<bookmark mark='c'/> Then prescription drugs, {T['drugs']:.0f} billion, which Part 51 follows, <bookmark mark='d'/> "
-             "nursing homes, <bookmark mark='e'/> care at home <bookmark mark='f'/> and dentists.",
+             "Step back from the hospital. <bookmark mark='a'/> Hospitals are the largest piece of American health spending, almost "
+             "a third of it. <bookmark mark='b'/> Doctors and clinics come next, about a fifth. <bookmark mark='c'/> Then "
+             "prescription drugs, which Part 51 follows, <bookmark mark='d'/> nursing homes, <bookmark mark='e'/> care at home "
+             "<bookmark mark='f'/> and dentists.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def doctors(self):
@@ -44,7 +44,8 @@ class Outside(VoiceoverScene):
              "<bookmark mark='b'/> Medicare's fee schedule sets the pattern, and private insurers usually pay some multiple of it. "
              "<bookmark mark='c'/> More and more doctors no longer own their practices but work for hospitals, insurers or investors, "
              "which changes who decides where patients are sent. <bookmark mark='d'/> And the number of doctors is limited by the "
-             "number of training places, which Medicare largely funds. These are this series' reading; Part 51 follows the insurers.",
+             "number of training places, which Medicare largely funds. That is our reading of how doctors are paid; Part 51 follows "
+             "the insurers who pay them.",
              base=[st, tag], steps=list(lines))
 
     def surgery(self):
@@ -56,9 +57,9 @@ class Outside(VoiceoverScene):
         src = source("Tenet Healthcare, Form 10-K for 2025", size=12)
         beat(self,
              "<bookmark mark='a'/> Much surgery has left the hospital for centres where patients go home the same day. Tenet's "
-             f"surgery centre business, USPI, took in {get('tn50.amb24'):.1f} billion dollars in 2024 <bookmark mark='b'/> and "
-             f"{O['tn_amb']:.1f} billion in 2025. <bookmark mark='c'/> It handled {O['tn_cases']:,} cases. By this series' reading, "
-             "this is where the profitable, predictable operations go, leaving hospitals with the emergencies and the very sick.",
+             f"surgery centre business, USPI, took in {get('tn50.amb24'):.1f} billion dollars in 2024 <bookmark mark='b'/> and about "
+             "a seventh more in 2025. <bookmark mark='c'/> It handled about half a million cases. This, as we read it, is where the "
+             "profitable, predictable operations go, leaving hospitals with the emergencies and the very sick.",
              base=[rows.axis, hd, src], steps=list(rows) + [note])
 
     def dialysis(self):
@@ -68,9 +69,9 @@ class Outside(VoiceoverScene):
         iv = draw.iv_drip(1.6).move_to([5.6, -1.9, 0])
         src = source("DaVita, Form 10-K for 2025", size=12)
         beat(self,
-             f"<bookmark mark='a'/> Dialysis is another. DaVita alone treated about {O['dv_patients']:,} Americans with failing "
-             f"kidneys, <bookmark mark='b'/> three times a week, {O['dv_tx']:.1f} million treatments in 2025, <bookmark mark='c'/> at "
-             f"about {O['dv_per']:.0f} dollars each on average. A chain of clinics, not a hospital, and paid, like the hospitals, "
+             "<bookmark mark='a'/> Dialysis is another. DaVita alone treated about two hundred thousand Americans with failing "
+             "kidneys, <bookmark mark='b'/> three times a week, nearly thirty million treatments in 2025, "
+             f"<bookmark mark='c'/> at about {O['dv_per']:.0f} dollars each on average. A chain of clinics, not a hospital, and paid, like the hospitals, "
              "mostly by Medicare at a set price and a little by private insurers at a much higher one.",
              base=[src, iv], steps=list(c))
 

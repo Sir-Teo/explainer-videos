@@ -25,8 +25,8 @@ class Called(VoiceoverScene):
         beat(self,
              "WeWork first. <bookmark mark='a'/> In its 2019 filing to go public, it estimated its opportunity at "
              f"{C['we_tam']:.1f} trillion dollars, across 255 million potential members in 280 cities. <bookmark mark='b'/> "
-             f"From 2019 to 2022 its revenue was between {min(v[0] for v in W.values()):.1f} and "
-             f"{max(v[0] for v in W.values()):.1f} billion dollars a year, and it lost money in every one of those years. "
+             "From 2019 to 2022 its revenue was about three billion dollars a year, and it lost money in every one of those "
+             "years. "
              "<bookmark mark='c'/> It filed for bankruptcy protection in November 2023. The forecast measured how many people "
              "might want a desk; the business depended on how long they would promise to pay for one.",
              base=[src], steps=[q, [c[0], c[1]], c[2]])
@@ -43,8 +43,8 @@ class Called(VoiceoverScene):
              "Then BXP. <bookmark mark='a'/> In February 2026 it told shareholders it was on track to raise occupancy by the "
              "end of the year, as it had promised investors in September 2025. <bookmark mark='b'/> It was "
              f"{C['occ25']:.1f} per cent occupied at the end of 2025 <bookmark mark='c'/> and {C['q3']:.1f} by September 2026, "
-             f"<bookmark mark='d'/> with {C['leased']:.1f} per cent signed. So far, it is keeping that promise; the year-end "
-             "figure comes in January.",
+             f"<bookmark mark='d'/> with nearly {C['leased']:.0f} per cent signed. So far, it is keeping that promise; the "
+             "year-end figure comes in January.",
              base=[src], steps=[q, c[0], c[1], c[2]])
 
     def ours(self):
@@ -59,11 +59,12 @@ class Called(VoiceoverScene):
         rule = tx("scored on BXP's results for 2027, due January 2028", 15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say BXP's occupancy will be {C['call']:.0f} per cent or more at the end of "
-             f"2027, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> For: {C['leased']:.1f} per cent of its "
-             "space is already leased, so signed tenants alone would carry it most of the way; it has gained four quarters "
-             "running; and almost no new offices are being built to compete. Against: its occupancy fell every year from 2019 "
-             "to 2025, San Francisco is still a quarter empty, and a weaker economy or tenants leaving at the end of their "
-             "leases could undo the gains. <bookmark mark='c'/> BXP's results for 2027 will settle it, and the call stays in "
-             "the log either way.",
+             "Our own forecast now, written down so it can be checked. <bookmark mark='a'/> At the end of 2027, BXP's "
+             f"occupancy will be {C['call']:.0f} per cent or more. We put the chance at {100 * C['prob']:.0f} per cent: a "
+             "little better than a coin toss. <bookmark mark='b'/> Why lean yes? Almost all of the space it needs is already "
+             "leased, so tenants who have signed would carry it most of the way; it has gained four quarters running; and "
+             "almost no new offices are being built to compete. Why not more confident? Its occupancy fell every year from "
+             "2019 to 2025, San Francisco is still nearly a quarter empty, and a weaker economy, or tenants leaving when their "
+             "leases end, could undo the gains. <bookmark mark='c'/> BXP's results for 2027, due in January 2028, will show "
+             "whether we were right, and the call stays on the record either way.",
              base=[tag], steps=[claim, why, rule])

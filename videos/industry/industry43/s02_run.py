@@ -12,6 +12,7 @@ class Run(VoiceoverScene):
              "Chapter one. Run it. You run a bank, and the economy is booming. Everyone wants to borrow. How fast do you grow?",
              lit=("unit", "dollar"))
         self.board()
+        self.choose()
         self.vintage()
         self.seasoning()
         self.roe()
@@ -31,7 +32,8 @@ class Run(VoiceoverScene):
                        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([2.8, 0.1, 0])
         tag = estimate_tag("the Works: every number is this series' assumption (explainer/industry/works/bank.py)", size=12)
         beat(self,
-             "Here is the bank. <bookmark mark='a'/> It owns loans, bonds and a little cash, a hundred units in all, paid for by "
+             "Your bank lives in the Works: model companies built in code for these films, whose numbers come from how each "
+             "business runs. <bookmark mark='a'/> It owns loans, bonds and a little cash, a hundred units in all, paid for by "
              f"{100 - Bk['equity0']:.0f} units of other people's deposits and {Bk['equity0']:.0f} of its owners' money. "
              f"<bookmark mark='b'/> Its loans earn {100 * Bk['loan_yield']:.0f} per cent; its deposits cost it about "
              f"{100 * Bk['beta'] * Bk['policy']:.1f}. <bookmark mark='c'/> Running it costs {100 * Bk['cost']:.1f} per cent of its "
@@ -39,6 +41,22 @@ class Run(VoiceoverScene):
              f"loans it makes will never be repaid. <bookmark mark='e'/> And the economy will boom for {Bk['boom']} years, then "
              "fall into recession.",
              base=[bs, heads, tag], steps=list(lines))
+
+    def choose(self):
+        opts = stat_cards([("5%", "a year: only your usual borrowers", EQUITY), ("10%", "a year: a little faster than normal", STOCK),
+                           ("15%", "a year: win customers from rivals", STOCK), ("30%", "a year: lend to almost everyone who asks", LOSS)],
+                          y=0.5, size=44, span=12.4)
+        bk = draw.bank_building(1.9, sign="BANK").move_to([0, -2.3, 0])
+        hd = tx("Your decision: how fast do your loans grow while the boom lasts?", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
+        tag = estimate_tag("the Works", size=12)
+        beat(self,
+             "Before the boom starts you set one number: how fast your loans grow each year. <bookmark mark='a'/> Five per cent "
+             "keeps you with the borrowers you know. <bookmark mark='b'/> Ten is a little faster than normal. "
+             "<bookmark mark='c'/> Fifteen means winning customers from your rivals. <bookmark mark='d'/> Thirty means lending "
+             "to almost everyone who asks, and in a boom every new loan pays interest from the first month. Your owners want "
+             "profit; your regulator wants you standing in ten years. Pause the film, choose your number, and then watch what "
+             "each one does.",
+             base=[hd, bk, tag], steps=list(opts))
 
     def vintage(self):
         V = R["run"]["vintage"]
@@ -142,8 +160,9 @@ class Run(VoiceoverScene):
                  ("the best banks hold back when everyone is lending", DEP)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         beat(self,
-             "So: <bookmark mark='a'/> a bank sells something whose cost it learns only years later: the losses on its loans. "
-             "<bookmark mark='b'/> Growth flatters its profits until the loans season. <bookmark mark='c'/> Equity is the "
-             "cushion, and growth spends it. <bookmark mark='d'/> In this series' reading, the best banks are the ones that hold "
-             "back when everyone is lending.",
+             "If you chose thirty, the boom made you look like a genius for three years and then closed your bank. What it "
+             "teaches: <bookmark mark='a'/> a bank sells something whose cost it learns only years later, the losses on its "
+             "loans. <bookmark mark='b'/> Growth flatters its profits until those loans season, as bankers say: until they are "
+             "old enough to go bad. <bookmark mark='c'/> Equity is the cushion, and growth spends it. <bookmark mark='d'/> So "
+             "the banks that last are the ones that hold back when everyone else is lending.",
              base=[head("Run it: what the boom taught")], steps=list(g))

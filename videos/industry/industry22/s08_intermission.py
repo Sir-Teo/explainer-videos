@@ -43,7 +43,7 @@ class Intermission(VoiceoverScene):
         beat(self,
              "Second, the advertising. <bookmark mark='a'/> P&G's advertising fell to "
              f"{sh[lo]:.1f} per cent of its sales in fiscal {lo}, the year it raised prices most, <bookmark mark='b'/> and "
-             f"rose to {sh[2026]:.1f} per cent by fiscal 2026. Once prices stopped rising, the spending on being remembered "
+             "climbed back by fiscal 2026 to the share chapter three found. Once prices stopped rising, the spending on being remembered "
              "went back up.",
              base=[ch.frame, src], steps=[[ch.lines["advertising"], m1], m2])
 
@@ -58,7 +58,7 @@ class Intermission(VoiceoverScene):
         src = source("BLS, CPI-U: tobacco and smoking products and all items (NSA), annual averages, via FRED", size=12)
         beat(self,
              "Third, the exception. <bookmark mark='a'/> Tobacco prices in America have risen "
-             f"{Hs['x']['tobacco']:.0f} times since {Hs['base']}, against {Hs['cpi_x']:.1f} for everything; "
+             f"{Hs['x']['tobacco']:.0f} times over the same years; "
              f"<bookmark mark='b'/> against all prices, cigarettes cost {rel[2025]:.1f} times what they did. Taxes are "
              "part of that, since the index counts the price the smoker pays. The rest is the makers' own pricing, and the "
              "next chapter shows how they get away with it.",

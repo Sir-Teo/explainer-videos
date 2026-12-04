@@ -39,7 +39,7 @@ class Called(VoiceoverScene):
              "regulators and the ads industry held 'divergent perspectives' on the change. <bookmark mark='b'/> In April "
              "2025 Google said it would keep its current approach and leave the choice to users. <bookmark mark='c'/> In "
              "October 2025 it retired most of the replacement technologies, citing low adoption. <bookmark mark='d'/> Nearly "
-             "seven years after the promise, Chrome still supports third-party cookies. In this series' reading, the plumbing "
+             "seven years after the promise, Chrome still supports third-party cookies. The plumbing "
              "of the open web's advertising proved harder to replace than to condemn.",
              base=[src, t[0]], steps=[t[1], t[2], t[3], verdict])
 
@@ -56,12 +56,13 @@ class Called(VoiceoverScene):
                   15, GREY_B).to_edge(DOWN, buff=0.7)
         tag = estimate_tag("this series' call, logged in explainer/industry/calls.py; the 2026 estimate is this series' arithmetic", size=12)
         beat(self,
-             f"Now ours. <bookmark mark='a'/> We say Google's search revenue reaches at least {C['target']:.0f} billion dollars "
-             f"in 2027, and give it {100 * C['prob']:.0f} per cent. <bookmark mark='b'/> It grew {100 * C['g25']:.0f} per cent in "
-             f"2025 and {100 * C['g_ytd']:.0f} per cent in the first nine months of 2026, which puts this year near "
+             f"Our own forecast is about the business the chatbots were meant to kill. <bookmark mark='a'/> Google's search "
+             f"revenue, we think, will reach at least {C['target']:.0f} billion dollars in 2027; we put the chance at "
+             f"{100 * C['prob']:.0f} per cent. <bookmark mark='b'/> It grew {100 * C['g25']:.0f} per cent last year and "
+             "faster in the first nine months of this one, which puts this year near "
              f"{C['est26']:.0f} billion; 2027 then needs about {100 * C['need']:.0f} per cent. Against it: growth slowed to "
              f"{100 * C['g_q3']:.0f} per cent in the latest quarter, and answers written by AI may take some of the searches "
-             "and clicks the business is built on. <bookmark mark='c'/> Alphabet's annual report for 2027 will settle it.",
+             "and clicks the business is built on. <bookmark mark='c'/> The answer will be in Alphabet's annual report for that year.",
              base=[tag], steps=[claim, why, rule])
 
     def watch(self):

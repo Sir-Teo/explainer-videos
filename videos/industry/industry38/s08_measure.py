@@ -43,7 +43,7 @@ class Measure(VoiceoverScene):
         beat(self,
              "The only clean answer is an experiment. <bookmark mark='a'/> Split people, or places, at random. Show one group "
              "the ads <bookmark mark='b'/> and not the other. <bookmark mark='c'/> The difference in what they buy is what the "
-             "ads did. In this series' reading, few advertisers run such tests, because they are costly and the answers noisy.",
+             "ads did. Such tests are rare: the group without ads may buy less, which costs money, and the answers are noisy.",
              base=[tag], steps=[a, b, eq])
 
     def brand(self):
@@ -83,8 +83,8 @@ class Measure(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading of the eBay study", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> credit is easy to count, but cause needs an experiment. <bookmark mark='b'/> Ads shown to "
+             "What did eBay learn? <bookmark mark='a'/> Credit is easy to count, but cause needs an experiment. <bookmark mark='b'/> Ads shown to "
              "people already on their way buy nothing. <bookmark mark='c'/> The eBay study found ads did move new and occasional "
-             "customers. <bookmark mark='d'/> And in this series' reading, the platforms that can run experiments at scale, "
-             "on their own users, can prove their value best, which is part of why budgets have moved to them.",
+             "customers. <bookmark mark='d'/> And the platforms that can run experiments at scale, "
+             "on their own users, can prove their value best, which goes some way to explain why budgets have moved to them.",
              base=[head("Does it work? What the experiment taught"), tag], steps=list(g))

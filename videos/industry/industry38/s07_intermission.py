@@ -20,8 +20,8 @@ class Intermission(VoiceoverScene):
         beat(self,
              "An intermission, and three pictures. <bookmark mark='a'/> In 1987 American newspaper publishers employed about "
              f"{N[min(N)]:.0f} thousand people. In 2025, {N[max(N)]:.0f} thousand: one in six. Newspapers were paid for by "
-             "classified and display advertising, and in this series' reading, most of that money now goes to search, "
-             "feeds and marketplaces. Part 60, on how industries decline, comes back to the newspapers.",
+             "classified and display advertising; the small ads for jobs, homes and cars went to websites that do nothing "
+             "else, and much of the rest to search, feeds and marketplaces. Part 60, on how industries decline, comes back to the newspapers.",
              base=[ch.frame, hd, src], steps=[VGroup(*ch.lines.values(), *ch.labels.values())])
 
     def prices(self):
@@ -36,7 +36,7 @@ class Intermission(VoiceoverScene):
         k = lambda s_: s_[max(s_)]  # noqa: E731
         beat(self,
              f"<bookmark mark='a'/> Consumer prices have risen {k(T['cpi']) - 100:.0f} per cent since 2009. "
-             f"<bookmark mark='b'/> The price of advertising space in print has not moved: {k(T['print_']):.0f} against 100. "
+             "<bookmark mark='b'/> The price of advertising space in print has barely moved in all that time. "
              f"<bookmark mark='c'/> Broadcast television time costs {100 - k(T['tv']):.0f} per cent less, and "
              f"<bookmark mark='d'/> radio time {100 - k(T['radio']):.0f} per cent less, even before allowing for inflation. When "
              "audiences leave, the price of reaching what is left falls with them.",

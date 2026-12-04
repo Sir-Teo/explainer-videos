@@ -27,7 +27,7 @@ class Cartel(VoiceoverScene):
         t = ctable(rows, col_x=[-6.4, -2.6, 0.9], top=2.4, row_h=0.62, size=16, colors=[WHITE, GREY_A, TV])
         src = source("Forms 10-K of MSG Sports (2026), Atlanta Braves Holdings and Liberty Media (2025); Manchester United's Form 20-F (2026)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Here is the commissioner's toolkit, with examples from the clubs' own filings. "
+             "<bookmark mark='a'/> Lay out the commissioner's toolkit, with examples from the clubs' own filings. "
              "<bookmark mark='b'/> Sell the media rights together. <bookmark mark='c'/> Share revenue, so that rich clubs pay "
              "poor ones. <bookmark mark='d'/> Cap payrolls, or tax them above a line. <bookmark mark='e'/> Set a floor, so "
              "the poor must spend. <bookmark mark='f'/> Hold a draft, so the worst team picks first. <bookmark mark='g'/> Or "
@@ -41,10 +41,10 @@ class Cartel(VoiceoverScene):
         src = source("Madison Square Garden Sports Corp., Form 10-K for the year to June 2026", size=12)
         beat(self,
              "<bookmark mark='a'/> In the biggest market in America, sharing is a large bill. Madison Square Garden Sports, "
-             "which owns basketball's Knicks and hockey's Rangers, recorded about "
-             f"{C['sharing']:.1f} million dollars of league revenue sharing expense in the year to June 2026. "
-             f"<bookmark mark='b'/> On top of that, {C['lux']:.1f} million dollars of luxury tax, because the Knicks' payroll "
-             "was over the NBA's line. Both sums go to other clubs.",
+             f"which owns basketball's Knicks and hockey's Rangers, recorded about {C['sharing']:.1f} million dollars of "
+             "league revenue sharing expense in its latest financial year. <bookmark mark='b'/> On top of that, "
+             f"{C['lux']:.1f} million dollars of luxury tax, because the Knicks' payroll was over the NBA's line. Both sums go "
+             "to other clubs.",
              base=[src], steps=list(c))
 
     def luxury(self):
@@ -60,10 +60,10 @@ class Cartel(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> The NBA's tax rises with the overshoot. Each season has a tax line set from projected "
              f"league revenue, and brackets of about {C['bracket']:.1f} million dollars above it. <bookmark mark='b'/> In the "
-             f"first bracket a club pays a dollar of tax for every dollar of salary over. <bookmark mark='c'/> Three to four "
+             "first bracket a club pays a dollar of tax for every dollar of salary over. <bookmark mark='c'/> Three to four "
              f"brackets over, {P['rate_hi']:.2f} dollars. <bookmark mark='d'/> And more again beyond that. "
-             f"<bookmark mark='e'/> So a club one bracket over pays about {P['first']:.1f} million dollars in tax, on top of "
-             "the salaries themselves.",
+             "<bookmark mark='e'/> So a club a whole bracket over pays that much again in tax, on top of the salaries "
+             "themselves.",
              base=[t[0], src], steps=list(t[1:]) + [ex])
 
     def cbt(self):
@@ -76,9 +76,9 @@ class Cartel(VoiceoverScene):
         note = tx("plus surcharges for clubs $20m or more over", 16, GREY_A).to_edge(DOWN, buff=1.0)
         src = source("Atlanta Braves Holdings, Form 10-K for 2025 (MLB's agreement with its players for 2022-2026)", size=12)
         beat(self,
-             "<bookmark mark='a'/> Baseball has no cap, but it taxes high payrolls. In 2026 the line is "
-             f"{C['cbt']:.0f} million dollars. <bookmark mark='b'/> A club over it for the first time pays {C['cbt_rates'][0]:.0f} "
-             f"per cent on the excess; <bookmark mark='c'/> {C['cbt_rates'][1]:.0f} per cent in a second straight year; "
+             f"<bookmark mark='a'/> Baseball has no cap, but it taxes high payrolls. This year the line is {C['cbt']:.0f} "
+             f"million dollars. <bookmark mark='b'/> A club over it for the first time pays {C['cbt_rates'][0]:.0f} per cent "
+             f"on the excess; <bookmark mark='c'/> {C['cbt_rates'][1]:.0f} per cent in a second straight year; "
              f"<bookmark mark='d'/> {C['cbt_rates'][2]:.0f} per cent in a third, plus surcharges for clubs far over. A club "
              "twenty million over pays four, six or ten million, depending on its history.",
              base=[rows.axis, hd, note, src], steps=[VGroup()] + list(rows))
@@ -125,7 +125,7 @@ class Cartel(VoiceoverScene):
                 ("sharing moves money to owners; it barely moves the table", GATE),
                 ("caps and taxes hold back the rich clubs' spending", PUBLIC),
                 ("they are legal by statute or by bargaining with the players", PLAYER)],
-               "So: <bookmark mark='a'/> rivals on the field agree how to sell, share and pay. <bookmark mark='b'/> Sharing moves "
+               "The cartel's rules, then. <bookmark mark='a'/> Rivals on the field agree how to sell, share and pay. <bookmark mark='b'/> Sharing moves "
                "money from players to owners and from rich owners to poor ones, but barely moves the table. "
                "<bookmark mark='c'/> Caps and taxes are what hold back the rich clubs. <bookmark mark='d'/> And the whole "
                "arrangement is legal either by statute or because it was bargained with the players.")

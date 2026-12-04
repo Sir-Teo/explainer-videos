@@ -44,8 +44,9 @@ class Conflicts(VoiceoverScene):
              "In the internet boom the pull became a scandal: regulators investigated 'undue influence of investment banking "
              "interests on securities research'. <bookmark mark='a'/> In April 2003 the SEC, the state regulators and "
              f"the exchanges settled with {C['firms']:.0f} firms: {C['penalties']:.0f} million dollars of penalties and "
-             f"disgorgement, <bookmark mark='b'/> {C['research']:.1f} million to pay for independent research for investors, "
-             f"<bookmark mark='c'/> and {C['education']:.0f} million for investor education. About {C['total']:.1f} billion "
+             "disgorgement, that is, handing back profits, <bookmark mark='b'/> about "
+             f"{C['research']:.0f} million to pay for independent research for investors, "
+             f"<bookmark mark='c'/> and the rest for investor education. About {C['total']:.1f} billion "
              "dollars in all.",
              base=[hd, src], steps=[VGroup(bars[0], labs[0]), VGroup(bars[1], labs[1]), VGroup(bars[2], labs[2])])
 
@@ -80,8 +81,8 @@ class Conflicts(VoiceoverScene):
              f"America Online agreed to pay its adviser {C['ssb']:.0f} million dollars. <bookmark mark='a'/> Five million on signing. "
              "<bookmark mark='b'/> Seven and a half million when the shareholders approved. <bookmark mark='c'/> And "
              f"{C['ssb_done']:g} million, four-fifths of it, only if the merger was completed. <bookmark mark='d'/> Time Warner's "
-             "adviser, Morgan Stanley, was paid in the same way, and the proxy statement said so. In this series' reading, that "
-             "is normal, and an adviser paid mostly on completion is paid to complete.",
+             "adviser, Morgan Stanley, was paid in the same way, and the proxy statement said so. That is normal practice. But an "
+             "adviser paid mostly on completion is paid to complete.",
              base=[hd, src], steps=[VGroup(bars[0], labs[0]), VGroup(bars[1], labs[1]), VGroup(bars[2], labs[2]), note])
 
     def lesson(self):
@@ -90,9 +91,9 @@ class Conflicts(VoiceoverScene):
                  ("advice is paid mostly when deals close", UW),
                  ("disclosure tells you the incentive; it does not remove it", ADV)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> one firm sits on several sides of the same shares. <bookmark mark='b'/> In 2003 ten firms "
+             "Four points on conflicts. <bookmark mark='a'/> One firm sits on several sides of the same shares. <bookmark mark='b'/> In 2003 ten firms "
              "paid about 1.4 billion dollars over research that regulators said was bent by banking. <bookmark mark='c'/> Advice "
              "is paid mostly when deals close. <bookmark mark='d'/> And disclosure tells you the incentive; it does not remove it.",
              base=[head("Conflicts of interest"), tag], steps=list(g))

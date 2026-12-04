@@ -27,7 +27,7 @@ class Day(VoiceoverScene):
         beat(self,
              "A ship pushing through water needs power that rises with the cube of its speed. <bookmark mark='a'/> In the "
              "Works, a large container ship at twenty knots burns about a hundred tonnes of fuel a day. "
-             f"<bookmark mark='b'/> At sixteen knots, a fifth slower, it burns about {100 * 0.8 ** 3:.0f}: half. "
+             "<bookmark mark='b'/> At sixteen knots, a fifth slower, it burns about half as much. "
              "<bookmark mark='c'/> Per mile travelled the saving is the square of the speed: slowing down by a fifth cuts "
              "the fuel for each voyage by about a third.",
              base=[ch.frame, vessel, tag], steps=[[ch.lines["fuel burned a day"], m1], m2, eq])
@@ -45,12 +45,12 @@ class Day(VoiceoverScene):
         tag = estimate_tag("the Works: 11,000 miles, fuel at $600 a tonne, the ship's other costs $40,000 a day", size=12)
         beat(self,
              "Now a voyage of eleven thousand miles, roughly Asia to northern Europe. <bookmark mark='a'/> At twenty knots "
-             f"it takes {a['days']:.0f} days and burns about {a['fuel_cost'] / 1e6:.2f} million dollars of fuel, "
-             "<bookmark mark='b'/> and the ship's other costs, its capital, crew, insurance and repairs, come to "
-             f"{a['ship_cost'] / 1e6:.2f} million. <bookmark mark='c'/> At sixteen knots it takes {b['days']:.0f} days and "
-             f"burns {b['fuel_cost'] / 1e6:.2f} million of fuel, <bookmark mark='d'/> while the extra days cost "
-             f"{b['ship_cost'] / 1e6:.2f} million. In all, {b['total'] / 1e6:.2f} million against {a['total'] / 1e6:.2f}: the "
-             "slower voyage is cheaper.",
+             f"it takes about {a['days']:.0f} days, and the fuel costs about {a['fuel_cost'] / 1e6:.1f} million dollars. "
+             "<bookmark mark='b'/> The ship's other costs, its capital, crew, insurance and repairs, add about "
+             f"{a['ship_cost'] / 1e6:.1f} million more. <bookmark mark='c'/> At sixteen knots the voyage takes almost a week "
+             "longer, and the fuel bill falls by more than a third. <bookmark mark='d'/> The extra days cost about a quarter "
+             "of a million dollars, and the fuel saves about twice that: in all, the slower voyage is cheaper by about a "
+             "quarter of a million. The ship is a fixed cost; the fuel is the one cost the captain controls.",
              base=[rows.axis, tag], steps=[rows[0], rows[1], rows[2], [rows[3], t1, t2]])
 
     def speed(self):
@@ -80,6 +80,7 @@ class Day(VoiceoverScene):
         beat(self,
              "And the dearer the fuel, the slower the ships. <bookmark mark='a'/> In the Works, at three hundred dollars a "
              f"tonne the cheapest speed is about {D['best'][300]:.0f} knots; at nine hundred, about {D['best'][900]:.0f}. "
-             f"<bookmark mark='b'/> For a real line it matters: ZIM's fuel and energy were {D['bunker']:.1f} per cent of its "
-             "operating costs in 2025, and more than twenty-eight per cent in each of the two years before.",
+             "<bookmark mark='b'/> For a real line it matters: ZIM's fuel and energy were about a quarter of its operating "
+             "costs in 2025, and more than twenty-eight per cent in each of the two years before. A line that slows its "
+             "ships when fuel is dear is doing exactly this arithmetic.",
              base=[lab, src], steps=[VGroup(*rows), q])

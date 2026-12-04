@@ -3,9 +3,9 @@
 Part 59 of a sixty-four-part series on how each industry works (see [the series plan](../README.md) and
 [the syllabus](../SYLLABUS.md)), the fourth of Act X, *Systems*. It asks: how does a new industry begin, and why do most of
 its first companies die? It answers with Jonathan McDowell's catalogue of every orbital launch (GCAT); the Census Bureau's
-Business Dynamics Statistics by firm age; Our World in Data's launch costs; the SEC company facts of fourteen listed
+Business Dynamics Statistics by firm age; Eurostat's business demography; Our World in Data's launch costs; the SEC company facts of fourteen listed
 newborns; Pony.ai's and WeRide's Forms 20-F for 2025; Eli Lilly's, Rocket Lab's and Joby's Forms 10-K and their latest
-10-Qs; the abstracts of Klepper (1996, 2007, 2010), Klepper and Simons (2000), Buenstorf and Klepper (2009), Jovanovic and
+10-Qs; the European Space Agency's European Launcher Challenge; the abstracts of Klepper (1996, 2007, 2010), Klepper and Simons (2000), Buenstorf and Klepper (2009), Jovanovic and
 MacDonald (1994), Agarwal and Gort (2001) and Agarwal and Bayus (2002); and the Works' life cycle. The answer: a new
 industry draws a crowd while its price is high and nobody yet knows the best way to make the product; the firms that grow
 first get cheaper fastest, because an improvement in how the product is made pays on every unit; the price falls, newcomers
@@ -17,7 +17,8 @@ It opens on launch: in 2025, 37 organizations tried to put something into orbit 
 7 of the world's 87 orbital launches in 2015, made 52% of them and carried 84% of the payload mass. From there it covers:
 
 - Run it: twenty entrants. The viewer picks the five of twenty that will still be producing fifty years on, knowing only
-  each one's entry year, starting cost and starting output. Nine are left at year 30; five at year 50 (A, C, D, F and I),
+  each one's entry year, starting cost and starting output, and asked whether to back the early, the cheap or the big
+  ones. Nine are left at year 30; five at year 50 (A, C, D, F and I),
   all of them entered in the first five years and none of them started cheapest. S, with the lowest cost of all (0.71 of a
   typical first entrant's), entered in year 13 and left in year 34; moved to year 2 it would have ended with 93% of the
   market. F, the winner with 49%, would have left in year 25 had it entered in year 12;
@@ -33,7 +34,9 @@ It opens on launch: in 2025, 37 organizations tried to put something into orbit 
 - where entrants come from: related industries and spin-offs; Detroit's car cluster traced to four early successful firms
   and their spin-offs, Akron's tyres and Silicon Valley's chips grown the same way (Klepper; Buenstorf and Klepper); 508,777
   new American employer firms in 2023; of those born in 2018, 78% still in business at age one and 54% at five; on average
-  47.5% of a year's new firms last five years (1980-2018); in 2023, 26.6% of one-year-old firms died, against 6.3% of firms
+  47.5% of a year's new firms last five years (1980-2018); in Europe, where Eurostat counts firms with no employees too,
+  81% of the EU's new firms reach age one and 57% age three (reaching those ages in 2024), and 88% and 65% of those with
+  one to four employees: the same shape; in 2023, 26.6% of one-year-old firms died, against 6.3% of firms
   aged 21 and over;
 - adoption and the cost curve: an S-curve of demand; launch at $65,400 a kilogram of capacity on the Space Shuttle, $8,100
   on Atlas V, $23,100 on Electron, $2,600 on Falcon 9 and $1,500 on Falcon Heavy; the payload put into orbit, 916 tonnes in
@@ -54,11 +57,21 @@ It opens on launch: in 2025, 37 organizations tried to put something into orbit 
   against $1.65 for a driven ride, and $0.78 to $2.00 on other assumptions;
 - others in infancy, and the state at birth: Eli Lilly's tirzepatide, $16.5bn in 2024 and $36.5bn in 2025 (Mounjaro
   $23.0bn, Zepbound $13.5bn), 56% of the company's revenue; quantum computers; air taxis, waiting for certification; the
-  state as first customer, funder, rule-maker and standard-setter;
+  state as first customer, funder, rule-maker and standard-setter, in America (Rocket Lab's Space Force and CHIPS Act
+  agreements) and in Europe (ESA's target of EUR 169m for each of five young launch companies, Germany's Isar Aerospace
+  among them, partly to buy their launches);
 - Called it?: Rocket Lab's 'Neutron's first launch is now targeted for Q4 2026' (February 2026) became 2027 by November;
   Joby's 'commercial passenger operations in 2025' (February 2024) was still 'first passengers in 2026' in November 2026:
   wrong on the date, both. This series' call: in 2027 SpaceX will carry more than 75% of the payload mass put into orbit,
   at 65%.
+- the close sets up Part 60 with tobacco: Altria shipped half as many cigarettes in America in 2025 as in 2015, while its
+  operating profit rose. How can an industry be dying and a fortune at once?
+
+`DATED` in `manifest.py` (chapters re-rendered at a yearly refresh): the intermission, financing the rush, space,
+autonomy, others in infancy and the state, and Called it?. The part has no landscape chapter. Its survival statistics are
+American (the Census Bureau's) with Europe's (Eurostat's) beside them; its newborns span America, China (Pony.ai, WeRide,
+the Chinese launch companies), Japan, Korea, Australia, Germany and India (the intermission's launch companies); its
+financing chapter uses companies that file with America's securities regulator, because their accounts are public.
 
 ## Build it
 
@@ -82,7 +95,7 @@ comes from the Filing Room: orbital launches by year and organization (`gcat_lau
 | 1 | Run it: twenty entrants | The table; the rules; year 30; the answer; the losers; what if; the survivors' shares; the lesson |
 | 2 | The life cycle, measured | Producers, entries and exits; four stages; the price; concentration; survival by cohort; the record; the lesson |
 | 3 | Why the shakeout | Costs by entrant; Klepper's argument; the gap; the dominant design; head starts; takeoff; the lesson |
-| 4 | Where entrants come from, and how long they last | Spin-offs; clusters; births; a cohort's path; deaths by age; five-year survival over time; the lesson |
+| 4 | Where entrants come from, and how long they last | Spin-offs; clusters; births; a cohort's path; Europe beside America; deaths by age; five-year survival over time; the lesson |
 | 5 | Adoption and the cost curve | The S-curve; launch costs; payload; the chasm; the lesson |
 | — | Intermission | Twenty new launch companies; the count; first tries and first successes |
 | 6 | Financing the rush | Six newborns' accounts; seven compared; IonQ; Planet; rushes of capital; the lesson |
@@ -90,7 +103,7 @@ comes from the Filing Room: orbital launches by year and organization (`gcat_lau
 | 8 | Autonomy | Fleets; revenue; a robotaxi mile; against a driven one; the range; the lesson |
 | 9 | Others in infancy, and the state at birth | Tirzepatide; its share; the scale; quantum computers; air taxis; the state; the lesson |
 | 10 | Called it? | Neutron's date; Joby's dates; the verdict; fleets to come; this series' call; what to watch |
-| — | Born, and mostly dead | The answer; five numbers; Part 60 |
+| — | Born, and mostly dead | The answer; five numbers; Part 60's question, on tobacco |
 
 ## What is computed, and from what
 
@@ -179,6 +192,8 @@ Every figure is in the Register (`explainer/industry/data/rows_p59.py`) or the F
 
 - J. McDowell, General Catalog of Artificial Space Objects (GCAT): launch list and organizations (CC BY 4.0).
 - US Census Bureau, Business Dynamics Statistics, firm age tables (2023 release).
+- Eurostat, business demography by size class (`bd_size`): survival rates of EU27 enterprises, 2024.
+- European Space Agency, 'European Launcher Challenge preselected challengers unveiled' (press release, 7 July 2025).
 - Our World in Data, cost of space launches to low Earth orbit (after Roberts, CSIS Aerospace Security, 2022).
 - SEC company facts: IonQ, Rigetti, D-Wave, Joby, Archer, Rocket Lab, AST SpaceMobile, Intuitive Machines, Firefly, Pony
   AI, WeRide, QuantumScape, Virgin Galactic, Planet Labs.

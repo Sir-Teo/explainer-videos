@@ -17,16 +17,17 @@ class Float(VoiceoverScene):
 
     def yield_(self):
         H = R["hook"]
+        assert H["float25"] * 0.01 < 2   # 'less than two billion'
         rates = (0.01, 0.02, 0.04, 0.05)
         items = [(f"invested at {100 * r:.0f}%", H["float25"] * r, FLOAT, bn(H["float25"] * r, 1)) for r in rates]
         rows = hbars(items, max_value=10, x0=0.4, top=1.6, row=0.85, length=5.2, size=17, bar_h=0.5)
         hd = tx(f"A year's income on {bn(H['float25'], 0)} of float, before tax", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
-        tag = estimate_tag("this series' arithmetic: float times a yield", size=12)
+        tag = estimate_tag("our arithmetic: float times a yield", size=12)
         beat(self,
              "The arithmetic is simple and large. <bookmark mark='a'/> Invested at one per cent, as when interest rates were "
-             f"near zero, {H['float25']:.0f} billion dollars of float earns about {H['float25'] * 0.01:.1f} billion a year. "
-             f"<bookmark mark='b'/> At two, {H['float25'] * 0.02:.1f}. <bookmark mark='c'/> At four, {H['float25'] * 0.04:.1f}. "
-             f"<bookmark mark='d'/> At five, {H['float25'] * 0.05:.1f}. That is why insurers' profits rise and fall with "
+             "near zero, Berkshire's float earns less than two billion dollars a year. "
+             "<bookmark mark='b'/> At two per cent, twice that. <bookmark mark='c'/> At four, four times. "
+             f"<bookmark mark='d'/> At five, about {H['float25'] * 0.05:.0f} billion. That is why insurers' profits rise and fall with "
              "interest rates as well as with storms, and why an insurer can sometimes afford to lose a little on its policies.",
              base=[rows.axis, hd, tag], steps=list(rows))
 
@@ -41,7 +42,7 @@ class Float(VoiceoverScene):
         car = draw.car(1.8, color=PREM).move_to([0, 2.0, 0])
         src = source("Berkshire Hathaway, Form 10-K for 2025 (GEICO)", size=12)
         beat(self,
-             f"Here is a dollar of car insurance premium at GEICO, Berkshire's motor insurer, last year. <bookmark mark='a'/> "
+             f"Follow a dollar of car insurance premium at GEICO, Berkshire's motor insurer, in 2025. <bookmark mark='a'/> "
              f"{G['lr']:.1f} cents went to claims and the cost of handling them. <bookmark mark='b'/> {G['er']:.1f} cents to "
              f"everything else: advertising, staff, systems. <bookmark mark='c'/> {100 - G['cr']:.1f} cents were left over: an "
              "underwriting profit.",
@@ -76,7 +77,7 @@ class Float(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Insurers add those up into one number. Claims over premiums is the loss ratio. "
              "<bookmark mark='b'/> Costs over premiums is the expense ratio. <bookmark mark='c'/> Together they make the combined "
-             f"ratio: {G['cr']:.1f} for GEICO last year. <bookmark mark='d'/> Below 100, the policies themselves make money. "
+             f"ratio: {G['cr']:.1f} for GEICO in 2025. <bookmark mark='d'/> Below 100, the policies themselves make money. "
              "Above 100, they lose it, and only the investment income can make up the difference.",
              base=[src, prem, pl], steps=[[eq[0], lr, labs[0]], [VGroup(eq[1], eq[2]), er, labs[1]], [VGroup(eq[3], eq[4]), hundred, res], note])
 
@@ -114,11 +115,11 @@ class Float(VoiceoverScene):
         goal = DashedLine(pa.ax.c2p(1995.5, F["goal"]), pa.ax.c2p(2025.5, F["goal"]), color=STOCK, stroke_width=2)
         gl = tx(f"its goal: {F['goal']} or better", 15, STOCK, bold=True).next_to(pa.ax.c2p(2025.4, F["goal"]), UP, buff=0.08, aligned_edge=RIGHT)
         src = source("The Progressive Corporation, Annual Reports for 2005, 2010, 2015, 2020 and 2025", size=12)
-        worst = max(cr, key=cr.get)
+        assert [y for y, v in cr.items() if v > F["goal"]] == [1999, 2000]   # 'only twice, around the turn of the century'
         beat(self,
-             f"<bookmark mark='a'/> Progressive, which wrote {R['cycle']['pgr_npw'][2025]:.0f} billion dollars of premiums last year, "
-             f"has run on one rule for decades: grow as fast as it can, at a combined ratio of {F['goal']} or better. <bookmark mark='b'/> Here are "
-             f"thirty years. The ratio was above {F['goal']} only in 1999 and 2000, at worst {cr[worst]:.1f}. In 2025 it was "
+             "<bookmark mark='a'/> Progressive, the car insurer whose reserves we followed in chapter four, "
+             f"has run on one rule for decades: grow as fast as it can, at a combined ratio of {F['goal']} or better. <bookmark mark='b'/> Look back "
+             "thirty years. It broke its rule only twice, in the two years around the turn of the century. In 2025 it was "
              f"{cr[2025]:.1f}. At least four cents of profit on nearly every premium dollar for thirty years, plus the float.",
              base=[pa, src, goal, gl], steps=[VGroup(*bars[:3]), VGroup(*bars[3:])])
 
@@ -135,11 +136,11 @@ class Float(VoiceoverScene):
         get("bk45.negcost")
         src = source("Berkshire Hathaway, Form 10-K for 2025", size=12)
         beat(self,
-             "<bookmark mark='a'/> Berkshire's insurers made underwriting profits in each of the last three years: "
-             f"{uw[2023]:.1f}, {uw[2024]:.1f} and {uw[2025]:.1f} billion dollars. <bookmark mark='b'/> So the "
+             "<bookmark mark='a'/> Berkshire's insurers made underwriting profits in each of the last three years, "
+             f"{uw[2025]:.1f} billion dollars in the latest. <bookmark mark='b'/> So the "
              f"{H['float25']:.0f} billion of float cost them less than nothing; the firm says the cost of float was negative in "
-             "each year. In this series' reading, that is the business model in one sentence: be paid to borrow other people's "
-             "money, and invest it for the long run.",
+             "each year. That is the business model in one sentence: be paid to borrow other people's money, and invest it for "
+             "the long run.",
              base=[hd, src], steps=[bars, c])
 
     def lesson(self):
@@ -148,9 +149,9 @@ class Float(VoiceoverScene):
                  ("the float is premium held until claims are paid", FLOAT),
                  ("at or below 100, the float is free money to invest", PREM)]
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
-        tag = estimate_tag("this series' reading", size=12)
+        tag = estimate_tag("our reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> the combined ratio is claims plus costs per hundred of premium. <bookmark mark='b'/> "
+             "Two numbers to keep. <bookmark mark='a'/> The combined ratio is claims plus costs per hundred of premium. <bookmark mark='b'/> "
              "Below 100, the policies make money. <bookmark mark='c'/> The float is premium held until claims are paid. "
              "<bookmark mark='d'/> And at or below 100, the float is free money to invest.",
              base=[head("The combined ratio and the float"), tag], steps=list(g))

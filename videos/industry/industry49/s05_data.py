@@ -59,12 +59,11 @@ class Data(VoiceoverScene):
         key = VGroup(tx("purple: data and analytics firms", 14, DATA), tx("blue: exchanges", 14, EXCH)).arrange(RIGHT, buff=0.6).to_edge(DOWN, buff=0.9)
         src = source("Forms 10-K of S&P Global, Moody's, ICE, Nasdaq and CME for 2025, and FactSet's for fiscal 2026", size=12)
         beat(self,
-             "<bookmark mark='a'/> Data is sold by firms that analyse it as well as by the exchanges that make it. S&P Global's "
-             f"Market Intelligence took in {get('sp49.mi'):.1f} billion dollars; <bookmark mark='b'/> Moody's Analytics "
-             f"{get('mo49.ma'):.1f}; <bookmark mark='c'/> FactSet {D['fds']:.1f}. <bookmark mark='d'/> Among the exchanges, ICE's "
-             f"bond prices and data made {D['ice_fids']:.1f} billion, <bookmark mark='e'/> Nasdaq's data, listings and indexes "
-             f"{D['ndaq_cap']:.1f}, <bookmark mark='f'/> and CME's data {D['cme']:.1f}. Bloomberg, the best-known terminal maker, is "
-             "private and publishes no accounts.",
+             "<bookmark mark='a'/> Data is sold by firms that analyse it as well as by the exchanges that make it. The largest "
+             f"here is S&P Global's Market Intelligence, at {get('sp49.mi'):.1f} billion dollars; <bookmark mark='b'/> Moody's "
+             "Analytics <bookmark mark='c'/> and FactSet follow. <bookmark mark='d'/> Among the exchanges, ICE's bond prices and "
+             "data come first, <bookmark mark='e'/> then Nasdaq's data, listings and indexes, <bookmark mark='f'/> then CME's "
+             "data, under a billion. Bloomberg, the best-known terminal maker, is private and publishes no accounts.",
              base=[rows.axis, hd, key, src], steps=list(rows))
 
     def factset(self):
@@ -79,8 +78,8 @@ class Data(VoiceoverScene):
         beat(self,
              "<bookmark mark='a'/> Not every data seller keeps an exchange's margins. FactSet, which sells research terminals and data "
              "feeds to investment firms, has kept between a quarter and a third of its revenue as operating profit, "
-             f"{D['fds_margin'][last]:.0f} per cent in its latest year. By this series' reading, data that anyone can gather earns "
-             "less than data that only one firm makes.",
+             f"{D['fds_margin'][last]:.0f} per cent in its latest year. The likely reason: much of what FactSet sells, others can "
+             "gather and sell too, while an exchange is the only source of its own prices.",
              base=[ch.frame, src], steps=[VGroup(L["FactSet: operating income over revenue"], Lb["FactSet: operating income over revenue"])])
 
     def lesson(self):
@@ -91,7 +90,8 @@ class Data(VoiceoverScene):
         g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "So: <bookmark mark='a'/> trading makes prices, and the exchange sells them back. <bookmark mark='b'/> Data revenue can "
-             "grow faster than trading. <bookmark mark='c'/> The only seller of its own prices sets their price, which is the Run it "
-             "feed in real life. <bookmark mark='d'/> And data that anyone can gather earns less.",
+             "Where does that leave the data business? <bookmark mark='a'/> Every trade makes a price, and its exchange holds it "
+             "first. <bookmark mark='b'/> So data revenue can grow faster than the trading behind it, <bookmark mark='c'/> and the "
+             "only seller of its own prices sets their price: the Run it feed, in real life. <bookmark mark='d'/> Data that anyone "
+             "can gather earns less, because there the customer has somewhere else to go.",
              base=[head("Market data: the feed nobody can trade without"), tag], steps=list(g))
