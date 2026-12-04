@@ -35,7 +35,8 @@ the Census's are every employer firm), so each cell carries its scope, and the s
 line is much broader than the industry (semiconductors inside all computers and electronics), its three cells are marked
 ``broad``: shown with their scope, but left out of every ranking.  Return on capital and capital intensity are left
 blank for the industries whose raw material is money (banks, dealers, fund managers, payments), where invested capital
-includes the money lent or held and the ratio says nothing comparable. A cell the
+includes the money lent or held and the ratio says nothing comparable.  Where Damodaran's group is far wider than the
+industry and one listed firm dominates it (death care), the listed-company rows come from that firm's 10-Ks. A cell the
 sources cannot fill is a gap with a reason, never a guess.  Parts 1-7 (the method) and 57-63 (systems and the job) have
 no column of their own; Part 61's steel is Part 11's column.
 """
@@ -77,6 +78,9 @@ class Spec:
     cr4: str = ""             # one six-digit NAICS 2022 industry for concentration
     gaps: tuple = ()          # (row key, reason) for cells the sources cannot fill
     broad: str = ""           # when the BEA line is much broader than the industry: what it holds, e.g. "all computers and electronics"
+    filer: tuple = ()         # (Filing Room extract, ticker, name): take the listed-company rows from one filer's 10-Ks
+                              # where Damodaran's group is far wider than the industry (death care in "Business &
+                              # Consumer Services"); the cost of capital stays the group's
 
 
 SPECS = [
@@ -146,6 +150,7 @@ SPECS = [
     Spec(55, "Sports and live entertainment", ("7112", "7113"), 83, "Entertainment", "711211"),
     Spec(56, "Renewable power", ("221114", "221115"), 10, "Green & Renewable Energy", "221114", broad="all utilities"),
     Spec(64, "Death care", ("8122",), 88, "Business & Consumer Services", "812210",
+         filer=("sec_deathcare", "SCI", "Service Corporation International"),
          gaps=(("va", "not published for an industry this small: at least its payroll, less than its receipts"),
                ("growth", "the BEA does not publish death care apart"), ("cycle", "the BEA does not publish death care apart"))),
 ]
@@ -248,6 +253,8 @@ def _cell(s: Spec, key: str) -> Cell:
         val = min(gfc, cov, 0.0)
         txt = f"{gfc:+.0f}% in 2008-09, {cov:+.0f}% in 2020{tail}"
         return Cell(key, val, txt, f"BEA line {s.bea}: {q['industry']}, current dollars", SOURCE[key], broad=wide)
+    if s.filer and key in ("gross", "capital", "rnd", "roic"):
+        return _filer_cell(s, key)
     if key in ("gross", "capital", "rnd"):
         d = dam.get(s.dam)
         if d is None:
@@ -279,6 +286,34 @@ def _cell(s: Spec, key: str) -> Cell:
         val = _num(r["cr4"])
         return Cell(key, val, f"{val:.0f}%", f"NAICS 2022 {s.cr4}: {r['name']}", SOURCE[key])
     raise KeyError(key)
+
+
+def _filer_cell(s: Spec, key: str) -> Cell:
+    """A listed-company row from one filer's 10-Ks: the latest year, or the median year of 2015-2025 for the return."""
+    extract, ticker, who = s.filer
+    yrs = {int(r["year_end"][:4]): r for r in _rows(extract) if r["ticker"] == ticker}
+    last = yrs[max(yrs)]
+    src = f"{who}, Forms 10-K (SEC company facts)"
+    scope = f"{who} ({ticker}), the one large listed firm, {max(yrs)}"
+    rev, cap = _num(last["revenue"]), _num(last["debt"]) + _num(last["equity"])
+    if key == "gross":
+        val = 100 * _num(last["gross_profit"]) / rev
+        return Cell(key, val, f"{val:.0f}% ({ticker})", scope, src)
+    if key == "capital":
+        val = cap / rev
+        return Cell(key, val, f"${val:.2f} per $1 of revenue ({ticker})", scope, src)
+    if key == "rnd":
+        rd = _num(last["rd"])
+        val = 100 * rd / rev if rd else 0.0
+        return Cell(key, val, f"{val:.1f}% ({ticker})" if rd else f"none reported ({ticker})", scope, src)
+    rs = [0.75 * _num(r["opinc"]) / (_num(r["debt"]) + _num(r["equity"])) for y, r in sorted(yrs.items())
+          if 2015 <= y <= 2025 and _num(r["opinc"]) and _num(r["debt"]) and _num(r["equity"])]
+    med = 100 * statistics.median(rs)
+    _, _, _, _, roc, _ = _data()
+    wacc = 100 * statistics.median(_num(r["wacc"]) for r in roc.get(s.dam, []) if _num(r["wacc"]) is not None)
+    return Cell(key, med, f"{med:.0f}% ({med - wacc:+.0f} points over its cost; {ticker})",
+                f"{who} ({ticker}): operating income after a 25% tax over debt plus equity, {len(rs)} years; cost of "
+                f"capital: Damodaran's {s.dam}", src)
 
 
 @functools.lru_cache(maxsize=None)

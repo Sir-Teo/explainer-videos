@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOKMARK = re.compile(r"<bookmark[^>]*/>")
 GAP_OPEN, GAP_CLOSE = "\x02", "\x03"  # a computed value inside a paragraph: GAP_OPEN expression GAP_CLOSE
 COMPUTED_SCRIPTS = ("board_beat", "across_beat")  # beats that write their script from data (tools/lecture_length.py)
-NARRATING = {"rows_scene": 3, "beat": 1, "lines_beat": 1}  # helpers that speak a script passed as this positional argument (also tools/lecture_length.py)
+NARRATING = {"rows_scene": 3, "beat": 1, "lines_beat": 1, "lesson": 3}  # helpers that speak a script passed as this positional argument (also tools/lecture_length.py)
 CHAPTER_CARDS = {"card_section": 3, "chapter": 3}  # helpers that open a chapter: (scene, n, title, question)
 NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
                 "sixteen seventeen eighteen nineteen twenty").split()
@@ -123,7 +123,7 @@ def _spoken(call: ast.Call, consts: dict, path: Path | None = None) -> Paragraph
     if name in COMPUTED_SCRIPTS and path is not None:  # a beat that writes its own script (Industry, Built's Board)
         from lecture_length import computed_script  # noqa: PLC0415
         close = next((k.value for k in call.keywords if k.arg == "close"), None)
-        text = computed_script(name, path)
+        text = computed_script(name, path, call, keys=("intro",))  # a close may be an f-string: read it below
         if close is not None:
             text += " " + (_text(close, consts) or "")
         return Paragraph(_clean(text))

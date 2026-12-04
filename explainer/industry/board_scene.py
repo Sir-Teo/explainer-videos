@@ -54,6 +54,13 @@ def _num(x: float, digits: int = 0) -> str:
 
 def say_cell(cell: B.Cell) -> str:
     """The cell as a narrator says it, in words a general viewer can hold."""
+    said = _say_cell(cell)
+    if said and cell.source.endswith("(SEC company facts)"):    # a row taken from one filer's accounts (Spec.filer)
+        said += ", going by the accounts of its one large listed firm"
+    return said
+
+
+def _say_cell(cell: B.Cell) -> str:
     v, k = cell.value, cell.row
     if v is None:
         return ""
@@ -136,14 +143,15 @@ def _words(part: int, key: str) -> str:
     return f"{VERB.get(key, 'it is')} {hi if B.percentile(part, key) >= 0.5 else lo}"
 
 
-def board_say(part: int, close: str = "") -> str:
-    """The beat's narration, with bookmarks a, b, c for the three groups of rows."""
+def board_say(part: int, close: str = "", intro: str | None = None) -> str:
+    """The beat's narration, with bookmarks a, b, c for the three groups of rows.  ``intro`` replaces the opening
+    sentences that say what the Board is, for a chapter that has already said it."""
     col = B.column(part)
     nm = B.name(part).lower()
-    lines = [
-        f"<bookmark mark='a'/> One more view: the Board. It sets all {len(B.SPECS)} industries these films cover on the "
-        "same ten rows, measured the same way from the same public sources, so any two can be compared. Each small dot "
-        f"is one industry; the bright one is {nm}."]
+    if intro is None:
+        intro = (f"One more view: the Board. It sets all {len(B.SPECS)} industries these films cover on the same ten "
+                 "rows, measured the same way from the same public sources, so any two can be compared.")
+    lines = [f"<bookmark mark='a'/> {intro} Each small dot is one industry; the bright one is {nm}."]
     for (g, keys), mk in zip(GROUPS, "abc"):
         pick = _pick(part, keys)
         if g != "size":
@@ -228,16 +236,17 @@ def board_mobjects(part: int, top: float = 2.35, row_h: float = 0.47):
     note = []
     if any(c.broad for c in col.values()):
         note.append(f"grey: a wider BEA line ({B.BY_PART[B.ALIASES.get(part, part)].broad}), not ranked")
+    filer = B.BY_PART[B.ALIASES.get(part, part)].filer
     src = source("Census SUSB and Economic Census 2022; BEA value added by industry; Damodaran, January 2026"
-                 + ("; " + note[0] if note else ""), size=12)
+                 + (f"; {filer[1]}'s Forms 10-K" if filer else "") + ("; " + note[0] if note else ""), size=12)
     base.append(src)
     return base, steps
 
 
-def board_beat(scene, part: int, close: str = "", say: str | None = None):
+def board_beat(scene, part: int, close: str = "", say: str | None = None, intro: str | None = None):
     """Play the Board beat for ``part`` in ``scene`` (any :class:`IndustryScene`)."""
     base, steps = board_mobjects(part)
-    beat(scene, say if say is not None else board_say(part, close), base=base, steps=steps)
+    beat(scene, say if say is not None else board_say(part, close, intro), base=base, steps=steps)
 
 
 # ------------------------------------------------------------------------------------------- reading across the Board
@@ -323,8 +332,9 @@ def across_mobjects(part: int | None = None):
         me = Circle(radius=0.12, stroke_color=I.TEXT, stroke_width=2, fill_color=I.ACCENT, fill_opacity=1).move_to(
             pa.ax.c2p(lx(c[part]), r[part]))
         base_dots.add(me, tx(B.name(part), 13, I.ACCENT, bold=True).next_to(me, LEFT, buff=0.08))
+    filers = "; ".join(f"{B.name(s.part).lower()}: {s.filer[1]}'s Forms 10-K" for s in B.SPECS if s.filer)
     src = source("the Board: Damodaran's US industries, January 2026 (capital per dollar of sales; return on capital, "
-                 "2015-2025)", size=12)
+                 f"2015-2025){'; ' + filers if filers else ''}", size=12)
     return [head, pa, xl, base_dots, src], [VGroup(), steps[0], steps[1]]
 
 

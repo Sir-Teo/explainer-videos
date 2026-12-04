@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry43.common import *  # noqa: F403
 
 OFFSET = {"ICBC": UP, "Agricultural Bank": DOWN, "China Construction Bank": UP, "Bank of China": DOWN, "JPMorgan Chase": UP,
@@ -22,6 +23,7 @@ class Landscape(VoiceoverScene):
         self.meaning()
         self.profits()
         self.tail()
+        board_beat(self, PART)
 
     def method(self):
         L = R["landscape"]

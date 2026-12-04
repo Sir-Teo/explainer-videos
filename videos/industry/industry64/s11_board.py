@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import across_beat, board_beat
 from explainer.industry.works import report as W
 from videos.industry.industry64.common import *  # noqa: F403
 
@@ -11,8 +12,12 @@ class Board(VoiceoverScene):
              lit=("unit", "make", "money", "who", "state", "next"))
         self.rows_()
         self.gap()
-        self.checklist()
+        board_beat(self, PART, intro="Now set those rows beside every other industry these films cover, each measured "
+                                     "the same way.")
         self.reading()
+        across_beat(self, PART, close="Death care, going by its one large listed firm, sits with the heavy ones, "
+                                      "and earns about the heavy third's median.")
+        self.checklist()
         self.lesson_()
 
     def rows_(self):

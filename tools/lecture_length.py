@@ -50,16 +50,19 @@ KIT_SPEECH = {"ask": ("say", "reveal"), "predict": ("narration",), "reveal": ("n
               "checkpoint": ("narration", "answers_narration"), "wrong_idea": ("narration", "right_narration"),
               "chapter": ("said",)}
 KIT_PAUSE = {"ask": 12, "predict": 10, "checkpoint": 16, "wrong_idea": 5, "chapter": 6, "title": 16}
-NARRATING = {"rows_scene": 3, "beat": 1, "lines_beat": 1}  # scene helpers that speak a script passed as this positional argument
+NARRATING = {"rows_scene": 3, "beat": 1, "lines_beat": 1, "lesson": 3}  # scene helpers that speak a script passed as this positional argument
 COMPUTED_SCRIPTS = ("board_beat", "across_beat")  # Industry, Built: beats whose narration is written from the Board
 
 
-def computed_script(name: str, path: Path) -> str:
-    """The narration of a beat that writes its own script (``board_beat(self, PART)``, ``across_beat(self)``)."""
+def computed_script(name: str, path: Path, call: ast.Call | None = None, keys=("intro", "close")) -> str:
+    """The narration of a beat that writes its own script (``board_beat(self, PART)``, ``across_beat(self)``), with
+    the call's plain-string ``keys`` arguments passed through."""
     from explainer.industry import board_scene
+    kw = {k.arg: k.value.value for k in (call.keywords if call is not None else ())
+          if k.arg in keys and isinstance(k.value, ast.Constant) and isinstance(k.value.value, str)}
     if name == "board_beat":
-        return board_scene.board_say(int(re.search(r"industry(\d+)", str(path)).group(1)))
-    return board_scene.across_say()
+        return board_scene.board_say(int(re.search(r"industry(\d+)", str(path)).group(1)), **kw)
+    return board_scene.across_say(**{k: v for k, v in kw.items() if k == "close"})
 
 
 def narration_words(path: Path, cls: str) -> int:
@@ -82,7 +85,7 @@ def narration_words(path: Path, cls: str) -> int:
                 words += KIT_PAUSE.get(call.func.attr, 0)
                 continue
             if isinstance(call.func, ast.Name) and call.func.id in COMPUTED_SCRIPTS:
-                words += len(BOOKMARK.sub(" ", computed_script(call.func.id, path)).split())
+                words += len(BOOKMARK.sub(" ", computed_script(call.func.id, path, call)).split())
                 continue
             if isinstance(call.func, ast.Attribute) and (call.func.attr == "voiceover" or call.func.attr.endswith("_voiceover")) and call.args:
                 arg = call.args[0]
