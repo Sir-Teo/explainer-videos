@@ -28,7 +28,7 @@ class Autonomy(VoiceoverScene):
              f"<bookmark mark='a'/> Two Chinese companies listed in America report their fleets. Pony.ai ran over "
              f"{A['pony_fleet']:,.0f} robotaxis in March 2026 <bookmark mark='b'/> and aimed for over {A['pony_target']:,.0f} "
              f"by the end of the year. <bookmark mark='c'/> WeRide had {A['wrd_fleet']:,.0f}, <bookmark mark='d'/> and "
-             f"projected {A['wrd_target']:,.0f}. A few thousand cars in all.",
+             f"projected {times(A['wrd_target'] / A['wrd_fleet'])} as many. A few thousand cars in all.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def revenue(self):

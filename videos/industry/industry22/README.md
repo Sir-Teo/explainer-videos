@@ -46,10 +46,13 @@ advertising; Walmart 16% of its sales, its ten largest customers 43%. From there
   to $16.9bn (41%);
 - where growth comes from: P&G's segments (beauty +7%, fabric and home care +2%); Colgate's emerging markets, 45% of
   sales; Monster from $2.1bn (2012) to $8.3bn (2025); P&G's first quarter of fiscal 2027, +4% with volume +2;
-- the landscape, November 2026: twenty-one companies by revenue and median margin; advertising against gross margin;
-  and the map of the business;
+- the landscape, November 2026: twenty-five companies by revenue and median margin, four of them from beyond America and
+  ringed: Unilever (about 12 cents, with brand and marketing investment at 16.1% of turnover), Kao (Japan, about 7, 42.9% of
+  its sales outside Japan), Hindustan Unilever (India, 17; 61.90% owned by Unilever) and Kweichow Moutai (China, about 50,
+  off the top of the chart; its flagship liquor's gross margin 93.5%); advertising against gross margin; and the map of
+  the business;
 - *Called it?*: P&G's organic sales guidance (fiscal 2025: 3-5% against 2%; fiscal 2026: 0-4% against 1%; fiscal 2027:
-  1-3%, first quarter 4%), what the year needs (about 2.7% a quarter for 3%) and this series' call that fiscal 2027 will
+  1-3%, first quarter 4%), what the year needs (about 2.7% a quarter for 3%) and our call that fiscal 2027 will
   reach 3% or more (40%);
 - double, for a hundred years: the five answers.
 
@@ -81,7 +84,7 @@ accounts (`sec_consumer.csv`) and FRED's consumer and producer prices (`fred_con
 | 7 | Tobacco: price against volume | Altria's bridge; the margin and the law; Marlboro; PMI's smoke-free products |
 | 8 | Where growth comes from | P&G's segments; Colgate's emerging markets; Monster; P&G's latest quarter |
 | 9 | The landscape, November 2026 | Revenue against margin; advertising against gross margin; the map |
-| 10 | Called it? | P&G's guidance, three years; what the year needs; this series' call |
+| 10 | Called it? | P&G's guidance, three years; what the year needs; our call |
 | — | Double, for a hundred years | The five answers; Part 23, fashion and luxury |
 
 ## What is computed, and from what
@@ -94,7 +97,11 @@ steady stock. P&G's dollar takes gross margin, advertising and operating margin 
 between gross and operating profit under selling, research and running the company. Gross margins are 1 - cost of sales /
 revenue in the latest fiscal year; margins in the landscape are profit attributable to the parent over revenue, the median of
 2021-2025, by fiscal year (P&G and Clorox end in June, General Mills and Conagra in May, Constellation in February,
-Brown-Forman and Smucker in April, Campbell's in August). Revenues below the cost of sales are dropped as narrower tags
+Brown-Forman and Smucker in April, Campbell's in August). Beyond America, the landscape takes each company's own report:
+Unilever's 2023-2025 from continuing operations (the Ice Cream business was demerged in 2025) and 2021-2022 as reported;
+Kao's calendar years; Hindustan Unilever's years to March 2022-2026; Kweichow Moutai's calendar years. Revenue is turned
+into dollars at the Federal Reserve's 2025 average rates (H.10: $1.1306 a euro; 149.57 yen, 7.1875 yuan and 87.15 rupees a
+dollar); margins are ratios and need no conversion. Revenues below the cost of sales are dropped as narrower tags
 (General Mills tags only part of its sales as Revenues in 2019-2024); Kraft Heinz and Smucker tag no total revenue in recent
 years and are left out. Consumer prices are annual averages of the BLS's not-seasonally-adjusted indexes (eleven months in
 2025: the BLS published no October 2025 CPI). Servings a day are 33.8 billion unit cases × 24 / 365; net profit per serving
@@ -157,8 +164,8 @@ most of the work against a market shrinking by a tenth a year.
 
 - `python -m videos.industry.labs 22`: P&G's double and its dollar; the Run it brand under the three choices and the
   store label; gross margins and advertising across the makers; Walmart's shares; Coca-Cola's two halves; P&G's volume and
-  price; consumer prices; Hershey; Altria's bridge and PMI's smoke-free revenue; the landscape; and P&G's forecasts, with
-  this series' call.
+  price; consumer prices; Hershey; Altria's bridge and PMI's smoke-free revenue; the landscape, with the four companies
+  from beyond America; and P&G's forecasts, with our call.
 - The interactive (course site): run a brand. Set the advertising, the price, the store label's price and how fast
   advertising wears off, and see the brand's share and profit year by year and over eight years.
 
@@ -172,6 +179,10 @@ Every figure is in the Register (`explainer/industry/data/rows_p22.py`) or the F
   Church & Dwight, Kimberly-Clark and Hershey; the Forms 10-K for fiscal 2026 of Clorox, General Mills and Costco; the
   company facts of P&G, Unilever, Colgate-Palmolive, Kimberly-Clark, Clorox, Church & Dwight, Estee Lauder, Coca-Cola,
   PepsiCo, Mondelez, Kraft Heinz, General Mills, Hershey, Altria, Philip Morris International, Constellation, Brown-Forman,
-  Diageo, AB InBev, Keurig Dr Pepper, Conagra, Smucker, Campbell's, Monster and Coca-Cola Consolidated.
+  Diageo, AB InBev, Keurig Dr Pepper, Conagra, Smucker, Campbell's, Monster and Coca-Cola Consolidated; Unilever's
+  Form 20-F for 2025.
+- Kao Corporation, Annual Securities Report for the 120th fiscal year (2025); Kweichow Moutai, Annual Reports 2025 and
+  2023 (English versions, CNINFO); Hindustan Unilever, Integrated Annual Report 2025-26; the Federal Reserve's H.10 annual
+  exchange rates via FRED.
 - FRED: the BLS's CPI-U for personal care, tobacco and smoking products, food at home and all items, and its producer price
   index for soap, cleaning compounds and toilet preparations.

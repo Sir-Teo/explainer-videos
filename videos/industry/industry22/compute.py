@@ -14,7 +14,7 @@ Items:
     tobacco     Altria: volume against price, and the margin
     history     consumer prices of personal care, food and tobacco against all items (FRED)
     landscape   the companies by revenue and margin
-    called      P&G's organic sales guidance against outcomes; this series' call
+    called      P&G's organic sales guidance against outcomes; our call
 """
 
 from __future__ import annotations

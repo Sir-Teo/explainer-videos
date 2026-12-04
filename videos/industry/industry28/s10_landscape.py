@@ -28,8 +28,7 @@ class Landscape(VoiceoverScene):
              "First, who is big. <bookmark mark='a'/> Four airlines dominate America: Delta, United, American and "
              f"Southwest. <bookmark mark='b'/> Then Alaska, which bought Hawaiian, JetBlue, Frontier and Allegiant. "
              f"<bookmark mark='c'/> Of the revenue of these eight, the four largest took {100 * L['top4']:.0f} per cent in "
-             "2025. Alaska's purchase of Hawaiian, in 2024, was only the latest of the mergers that have left a few airlines "
-             "with most of America's flying.",
+             "2025, as chapter twelve showed.",
              base=[rows.axis, lab, src], steps=[VGroup(*rows[:4]), VGroup(*rows[4:]), tot])
 
     def world(self):
@@ -53,8 +52,8 @@ class Landscape(VoiceoverScene):
         def pick(*regions):
             return VGroup(*[VGroup(rows[i], kept[i]) for i, w in enumerate(W) if w[1] in regions])
         beat(self,
-             "How do America's airlines compare with the rest of the world? This chart sets the largest groups of each "
-             "region side by side, in dollars, with what each kept from a dollar of revenue. <bookmark mark='a'/> America's "
+             "How do America's airlines compare with the rest of the world? Set the largest groups of each region side by "
+             "side, in dollars, with what each kept from a dollar of revenue. <bookmark mark='a'/> America's "
              "three biggest lead on size, and Delta keeps the most of them. <bookmark mark='b'/> Europe has three groups of "
              "almost the same size, Lufthansa, IAG and Air France-KLM, not far behind them. Ryanair, far smaller, keeps more "
              "of each dollar than any of them. <bookmark mark='c'/> China's three state-controlled groups are each a little "

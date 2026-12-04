@@ -28,7 +28,7 @@ class Intermission(VoiceoverScene):
              "An intermission, with the newborns of one industry. <bookmark mark='a'/> These are the new companies that have "
              f"tried to put a rocket into orbit since 2006, from SpaceX to Skyroot, {len(S['new'])} of them, from America, "
              "China, Japan, Korea, Australia, Germany and India. <bookmark mark='b'/> In red, the ones that have not tried "
-             f"since {S['last'] - 2}. The rush is on; the shakeout has begun.",
+             "in the last two years. The rush is on; the shakeout has begun.",
              base=[hd, src, t[0]], steps=[VGroup(*t[1:]), VGroup()])
 
     def read(self):

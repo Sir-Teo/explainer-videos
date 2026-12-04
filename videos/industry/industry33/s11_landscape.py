@@ -3,7 +3,7 @@ from __future__ import annotations
 from videos.industry.industry33.common import *  # noqa: F403
 
 OFFSET = {"McKesson": UP, "Cencora": DOWN, "Cardinal Health": LEFT, "Mitsui & Co.": UP, "Sysco": RIGHT, "ADM": UP, "Bunge": LEFT,
-          "Performance Food": DOWN, "TD Synnex": DL, "US Foods": DOWN, "UNFI": DOWN, "Arrow": UP, "Avnet": DOWN,
+          "Performance Food": DOWN, "TD Synnex": UL, "US Foods": DOWN, "UNFI": DOWN, "Arrow": UP, "Avnet": DOWN,
           "Genuine Parts": RIGHT, "WESCO": DOWN, "CDW": LEFT, "Grainger": UP, "Henry Schein": DOWN, "Andersons": DOWN, "Fastenal": UP,
           "Core & Main": DOWN, "Watsco": UP, "Pool Corp": UP, "Applied Industrial": RIGHT, "SiteOne": DOWN,
           "Chefs' Warehouse": DOWN, "MSC Industrial": LEFT, "ScanSource": DOWN, "Owens & Minor": DOWN, "Global Industrial": LEFT,

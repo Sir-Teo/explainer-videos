@@ -19,7 +19,9 @@ PARTS = [
               "against its bottler's 40%. P&G raised prices 9% in fiscal 2023 and lost 3% of volume; Hershey's margin fell "
               "from 47.3% to 33.5% on cocoa and tariffs. Altria shipped 10% fewer cigarettes in 2025 and offset most of it "
               "with price, at a 63% margin; Marlboro has led for over fifty years; PMI's smoke-free products reached 41% of "
-              "its revenue. P&G's guidance ran high in fiscal 2025 and 2026; the series gives fiscal 2027 organic growth of "
+              "its revenue. Beyond America, Unilever kept a median 12 cents of each dollar and spends 16.1% of turnover on "
+              "brands and marketing, Kao (Japan) 7, Hindustan Unilever (India) 17, and Kweichow Moutai (China) about 50, "
+              "its flagship liquor at a 93.5% gross margin. P&G's guidance ran high in fiscal 2025 and 2026; the series gives fiscal 2027 organic growth of "
               "3% or more 40%.",
         handoff="Part 23, fashion and luxury, turns to two industries that sell clothes and run on opposite rules.",
         outside="Percentages and present value; Part 3's accounts; Part 4's fixed costs; Part 5's moats; Economics, Built's "

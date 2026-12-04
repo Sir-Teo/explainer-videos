@@ -32,12 +32,15 @@ class Outro(VoiceoverScene):
              base=[head("Nearly free, and never safe")], steps=list(g))
 
     def close(self):
-        vessel = draw.ship(3.4, boxes=18).move_to([-3.6, -0.2, 0])
-        crane = draw.quay_crane(2.4).move_to([1.2, 0.2, 0])
-        tk = draw.tanker(3.0).move_to([4.6, -0.6, 0])
+        box = draw.shoebox(0.9).move_to([-5.0, -0.4, 0])
+        vessel = draw.ship(3.4, boxes=18).move_to([-1.6, -0.6, 0])
+        plane = draw.plane(3.0).move_to([3.6, 1.0, 0])
         nxt = tx("Next: Part 28, Airlines", 26, RATE, bold=True).move_to([0, -2.6, 0])
-        with self.voiceover("A ship, a crane and a tanker: the machine that made distance cheap. Next time, the industry that "
-                            "made it fast, and has lost money over most of its history: airlines."):
-            self.play(LaggedStart(FadeIn(vessel), FadeIn(crane), FadeIn(tk), lag_ratio=0.4), run_time=2.4)
+        with self.voiceover("Back to the pair of trainers, which crossed an ocean in a steel box, slowly, for well under a "
+                            "dollar. Not everything can spend weeks at sea: some cargo, and most travellers, go by air. Next "
+                            "time, Act Five takes to the sky: airlines. Flying has grown cheaper and cheaper for the people "
+                            "who fly, so why did one of the world's most famous investors write that a capitalist at Kitty "
+                            "Hawk should have shot Orville Wright down?"):
+            self.play(LaggedStart(FadeIn(box), FadeIn(vessel), FadeIn(plane, shift=UP * 0.3), lag_ratio=0.4), run_time=2.4)
             self.play(FadeIn(nxt))
         self.clear_scene()

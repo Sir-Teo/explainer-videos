@@ -13,7 +13,7 @@ GOAL = ("Measure how far P&G's prices sit above its costs and where the gap goes
         "see what cutting the advertising or the price does over eight years; compare gross margins and advertising across "
         "the makers; read the retailer's share of each maker's sales; split Coca-Cola's concentrate from its bottlers; test "
         "pricing power in P&G's volume and price and in consumer prices; follow Hershey, Altria and PMI; place the companies; "
-        "and score P&G's forecasts, with this series' call.")
+        "and score P&G's forecasts, with our call.")
 TASKS = [
     "With brand.Brand().run([A] * 8), try steady budgets A from $0m to $300m a year. Which maximizes eight-year value, and "
     "what share does it reach by year eight? Is the Works' brand advertising too little?",
@@ -69,11 +69,15 @@ def run(seed=0):
     lab.row("Altria 2025: volume / price effects $m; margin; Marlboro share", f"{t['volfx']:,} / +{t['price']:,}; {t['margin']}%; {t['share']}%")
     lab.row("PMI smoke-free revenue, $bn: 2023 / 2025", f"{e['pm_sf'][2023] / 1e3:.1f} / {e['pm_sf'][2025] / 1e3:.1f}")
 
+    world = [c_ for c_ in R["landscape"]["companies"] if c_.get("region")]
+    lab.row("beyond America (" + ", ".join(f"{c_['name']}, {c_['region']}" for c_ in world) + "): revenue $bn / median margin",
+            "; ".join(f"{c_['rev']:.1f} / {100 * c_['margin']:.0f}%" for c_ in world))
+
     c = R["called"]
     lab.row("P&G organic guidance: FY25 / actual; FY26 / actual; FY27; Q1",
             f"{c['g25'][0]}-{c['g25'][1]}% / {c['a25']}%; {c['g26'][0]}-{c['g26'][1]}% / {c['a26']}%; "
             f"{c['g27'][0]}-{c['g27'][1]}%; {c['q1']}%")
-    lab.row("this series' call: P&G fiscal 2027 organic growth 3% or more", f"probability {100 * c['prob']:.0f}%")
+    lab.row("our call: P&G fiscal 2027 organic growth 3% or more", f"probability {100 * c['prob']:.0f}%")
 
     fig, (ax1, ax2) = labs.figure(2)
     for k, col in (("hold", labs.GOLD), ("cut", labs.RED), ("promote", labs.BLUE)):
