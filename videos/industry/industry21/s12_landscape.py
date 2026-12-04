@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry20.compute import results as drug_results
 from videos.industry.industry21.common import *  # noqa: F403
 
@@ -20,6 +21,7 @@ class Landscape(VoiceoverScene):
              "what it sells?", lit=("moat", "change"))
         self.scatter()
         self.dollar()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

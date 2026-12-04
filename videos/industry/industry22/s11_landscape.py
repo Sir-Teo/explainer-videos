@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry22.common import *  # noqa: F403
 
 OFFSET = {"Procter & Gamble": UP, "PepsiCo": DOWN, "Coca-Cola": UP, "AB InBev": DOWN, "Mondelez": UP, "Altria": UP,
@@ -18,6 +19,7 @@ class Landscape(VoiceoverScene):
              "what they charge?", lit=("moat", "change"))
         self.scatter()
         self.admargin()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

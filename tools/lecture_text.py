@@ -127,24 +127,49 @@ def _spoken(call: ast.Call, consts: dict, path: Path | None = None) -> Paragraph
         if close is not None:
             text += " " + (_text(close, consts) or "")
         return Paragraph(_clean(text))
-    if name.endswith("voiceover") and isinstance(call.func, ast.Attribute):
-        arg = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg == "text"), None)
-    elif name in NARRATING and len(call.args) > NARRATING[name]:
-        arg = call.args[NARRATING[name]]
-    elif name == "chapter" and any(k.arg == "said" for k in call.keywords):  # a watch kit's card speaks its line
-        arg = next(k.value for k in call.keywords if k.arg == "said")
-    elif name in CHAPTER_CARDS:
+    if name in CHAPTER_CARDS and not (name == "chapter" and any(k.arg == "said" for k in call.keywords)):
         q = call.args[CHAPTER_CARDS[name]] if len(call.args) > CHAPTER_CARDS[name] else None
         text = _text(q, consts) if q is not None else None
         return Paragraph(_clean(_tex_plain(text)), "q") if text else None
-    elif name.endswith("_section"):
-        arg = next((k.value for k in call.keywords if k.arg == "narration"), call.args[3] if len(call.args) > 3 else None)
+    arg = _narration_arg(call)
     if arg is None:
         return None
+    return _paragraph(arg, consts)
+
+
+def _narration_arg(call: ast.Call):
+    """The argument a narrating call speaks, if it is one."""
+    name = _call_name(call)
+    if name.endswith("voiceover") and isinstance(call.func, ast.Attribute):
+        return call.args[0] if call.args else next((k.value for k in call.keywords if k.arg == "text"), None)
+    if name in NARRATING and len(call.args) > NARRATING[name]:
+        return call.args[NARRATING[name]]
+    if name == "chapter" and any(k.arg == "said" for k in call.keywords):  # a watch kit's card speaks its line
+        return next(k.value for k in call.keywords if k.arg == "said")
+    if name.endswith("_section"):
+        return next((k.value for k in call.keywords if k.arg == "narration"), call.args[3] if len(call.args) > 3 else None)
+    return None
+
+
+def _paragraph(arg, consts: dict) -> Paragraph | None:
     text = _clean(_text(arg, consts) or "")
     if len(re.sub(f"{GAP_OPEN}.*?{GAP_CLOSE}", " ", text).split()) < 2:
         return None  # nothing but computed values: nothing to read
     return Paragraph(text)
+
+
+def held_scripts(fn) -> dict:
+    """{name: [value, ...]}: the scripts a function keeps in a local variable before a narrating call speaks it
+    (``say = ("...")`` in each branch of an ``if``, then ``beat(self, say, ...)``), in source order."""
+    out: dict = {}
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            v = node.value
+            if isinstance(v, (ast.Constant, ast.JoinedStr, ast.BinOp)) and _text(v, {}) is not None:
+                out.setdefault(node.targets[0].id, []).append(v)
+    for vs in out.values():
+        vs.sort(key=lambda v: (v.lineno, v.col_offset))
+    return out
 
 
 def _tex_plain(text: str) -> str:
@@ -197,6 +222,7 @@ def scene_paragraphs(path: Path, cls: str) -> list[Paragraph]:
 
     def walk(fn):
         visited.add(fn.name)
+        held, spoken = held_scripts(fn), set()
         for node in _ordered(fn):
             if isinstance(node, ast.Call):
                 if id(node) in seen:
@@ -205,6 +231,11 @@ def scene_paragraphs(path: Path, cls: str) -> list[Paragraph]:
                 p = _spoken(node, consts, path)
                 if p:
                     out.append(p)
+                    continue
+                arg = _narration_arg(node)       # a script held in a local variable: each of its values, once
+                if isinstance(arg, ast.Name) and arg.id not in consts and arg.id in held and arg.id not in spoken:
+                    spoken.add(arg.id)
+                    out.extend(q for q in (_paragraph(v, consts) for v in held[arg.id]) if q)
             elif (isinstance(node.value, ast.Name) and node.value.id == "self" and node.attr in methods
                   and node.attr not in visited):
                 walk(methods[node.attr])

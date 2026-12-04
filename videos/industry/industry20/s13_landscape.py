@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from explainer.industry.beats import column_cards
 
 from videos.industry.industry20.common import *  # noqa: F403
@@ -16,6 +17,7 @@ class Landscape(VoiceoverScene):
              lit=("moat", "change"))
         self.scatter()
         self.dollar()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

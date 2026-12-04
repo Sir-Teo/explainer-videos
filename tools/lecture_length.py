@@ -70,6 +70,30 @@ def narration_words(path: Path, cls: str) -> int:
     for node in ast.walk(ast.parse(path.read_text())):
         if not (isinstance(node, ast.ClassDef) and node.name == cls):
             continue
+        held = {}                                   # scripts kept in a local variable, then spoken by name
+        for fn in ast.walk(node):
+            if isinstance(fn, ast.FunctionDef):
+                for a in ast.walk(fn):
+                    if (isinstance(a, ast.Assign) and len(a.targets) == 1 and isinstance(a.targets[0], ast.Name)
+                            and isinstance(a.value, (ast.Constant, ast.JoinedStr, ast.BinOp))):
+                        held.setdefault((fn.name, a.targets[0].id), []).append(a.value)
+        counted = set()
+        for fn in [n for n in ast.walk(node) if isinstance(n, ast.FunctionDef)]:
+            for call in ast.walk(fn):
+                if not isinstance(call, ast.Call):
+                    continue
+                arg = (call.args[0] if isinstance(call.func, ast.Attribute) and call.func.attr.endswith("voiceover") and call.args
+                       else call.args[NARRATING[call.func.id]] if isinstance(call.func, ast.Name) and call.func.id in NARRATING
+                       and len(call.args) > NARRATING[call.func.id] else None)
+                key = (fn.name, getattr(arg, "id", None))
+                if isinstance(arg, ast.Name) and key in held and key not in counted:
+                    counted.add(key)
+                    for v in held[key]:
+                        for sub in ast.walk(v):
+                            if isinstance(sub, ast.Constant) and isinstance(sub.value, str):
+                                words += len(BOOKMARK.sub(" ", sub.value).split())
+                            elif isinstance(sub, ast.FormattedValue):
+                                words += 3
         for call in ast.walk(node):
             if not isinstance(call, ast.Call):
                 continue
