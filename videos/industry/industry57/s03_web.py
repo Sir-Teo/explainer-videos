@@ -12,6 +12,7 @@ class Web(VoiceoverScene):
         self.visibility()
         self.rules()
         self.complements()
+        self.prices()
         self.lesson_()
 
     def tiers(self):
@@ -83,6 +84,42 @@ class Web(VoiceoverScene):
              "comes back. A shortage of something that is a sliver of the car's cost sets the pace for the whole car.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["fuel lines made"], ch.labels["fuel lines made"]),
                                           VGroup(ch.lines["cars made"], ch.labels["cars made"])])
+
+    def prices(self):
+        from explainer.industry.works.world import Deck, pass_through
+        crude = 100.0
+        P = {r["item"]: r for r in pass_through(crude=crude)}
+        groups = [[("ship fuel (Part 8)", "ship fuel", SHOCK), ("jet fuel (Part 8)", "jet fuel", SHOCK),
+                   ("diesel at the pump (Part 8)", "diesel", SHOCK)],
+                  [("a voyage, Asia to Europe (Part 26)", "Asia-Europe voyage", STOCK),
+                   ("an airline seat-mile (Part 28)", "seat-mile", STOCK), ("a truck mile (Part 27)", "truck mile", STOCK)],
+                  [("ethylene, world price (Part 12)", "ethylene (world price)", NODE),
+                   ("an ethane cracker's cost (Part 12)", "ethylene (ethane cracker)", SAFE),
+                   ("electricity (Part 13)", "electricity", GREY_B), ("steel from a minimill (Part 11)", "steel (minimill)", GREY_B),
+                   ("a chip wafer (Part 15)", "wafer", GREY_B)]]
+        items = [(name, P[k]["change"], col, f"{P[k]['change']:+.0f}%") for g in groups for name, k, col in g]
+        rows = hbars(items, max_value=45, x0=0.4, top=2.35, row=0.43, length=5.2, size=15, bar_h=0.28)
+        hd = tx(f"A price travels the web: crude from ${Deck().crude:.0f} to ${crude:.0f} a barrel", 21, WHITE,
+                bold=True).to_edge(UP, buff=0.35)
+        tag = estimate_tag("the Works: each price set by its own part's model company, crude alone changed",
+                           size=12)
+        c, sp = P["crude"]["change"], P["ship's best speed"]
+        beat(self,
+             "<bookmark mark='a'/> Prices travel along the web too, and the model companies of the earlier films, the "
+             "Works, are linked so that one price can be followed down it. Raise crude oil from "
+             f"{Deck().crude:.0f} dollars a barrel to {crude:.0f}, by about {c:.0f} per cent. Ship fuel rises by the same, "
+             f"jet fuel by about {P['jet fuel']['change']:.0f} per cent, and diesel at the pump by about "
+             f"{P['diesel']['change']:.0f}, because the refiner's margin and the cost of getting it to the pump do not "
+             "move with crude. <bookmark mark='b'/> By the time it reaches what customers buy, the rise has thinned, "
+             "because fuel is only part of each cost: a voyage from Asia to Europe costs about "
+             f"{P['Asia-Europe voyage']['change']:.0f} per cent more, even after the ship slows from {sp['before']:.1f} "
+             f"knots to {sp['after']:.1f} to save fuel, a seat-mile about {P['seat-mile']['change']:.0f}, a truck mile "
+             f"about {P['truck mile']['change']:.0f}. <bookmark mark='c'/> And some prices do not follow at all. "
+             "Electricity is set by gas, not oil, so the minimill and the chip fab feel none of it here. The world price "
+             f"of ethylene rises about {P['ethylene (world price)']['change']:.0f} per cent, because it is set by the "
+             "crackers that run on oil, while a cracker that runs on gas sees its cost fall, since the by-products it "
+             "sells are priced off oil. A shock follows the links, not the distance.",
+             base=[rows.axis, hd, tag], steps=[rows[:3], rows[3:6], rows[6:]])
 
     def lesson_(self):
         lesson(self, "Chains are webs",
