@@ -51,18 +51,21 @@ class Called(VoiceoverScene):
 
     def verdict(self):
         C = R["called"]
-        g = VGroup(tx(f"2021 to 2025: {C['cagr']:.1f}% a year on average, by the Reserve Bank's count", 20, IN, bold=True),
-                   tx(f"the forecast: {C['target']:.0f}%", 20, STOCK, bold=True),
-                   tx("scored: beaten, though growth slowed every year", 24, IN, bold=True)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([0, 0.4, 0])
+        items = [("UPI's growth, 2021 to 2025, by the Reserve Bank's count", C["cagr"], IN, f"{C['cagr']:.1f}% a year"),
+                 ("the forecast", C["target"], STOCK, f"{C['target']:.0f}% a year")]
+        rows = hbars(items, max_value=70, x0=-0.4, top=1.6, row=1.1, length=5.6, size=18, bar_h=0.6)
+        hd = tx("UPI's payments: growth a year on average", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
+        verdict = tx("scored: beaten, though growth slowed every year", 24, IN, bold=True).move_to([0, -1.0, 0])
         why = tx("each new user and shop adds a smaller share to a larger base", 16, GREY_A).to_edge(DOWN, buff=1.2)
         tag = estimate_tag("the score and the reason are our reading", size=12)
+        g = [rows[0], rows[1], verdict]
         beat(self,
              "<bookmark mark='a'/> Taken over the whole period, from 2021 to 2025, the Reserve Bank's own report puts UPI's "
              f"growth at {C['cagr']:.1f} per cent a year, <bookmark mark='b'/> against a forecast of {C['target']:.0f}. "
              "<bookmark mark='c'/> Scored: beaten. But the average hides the shape: growth was fastest at the start and slowed "
              "every year after. <bookmark mark='d'/> That is what happens as a network fills its country: each new user and each "
              "new shop adds a smaller share to a larger base.",
-             base=[tag], steps=[g[0], g[1], g[2], why])
+             base=[rows.axis, hd, tag], steps=[g[0], g[1], g[2], why])
 
     def ours(self):
         C = R["called"]
