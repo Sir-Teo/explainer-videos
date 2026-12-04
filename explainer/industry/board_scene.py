@@ -104,7 +104,7 @@ def _say_cell(cell: B.Cell) -> str:
         parts = cell.text.split(", ")
         gfc = float(parts[0].split("%")[0])
         cov = float(parts[1].split("%")[0])
-        when = "in 2008 and 2009" if gfc <= cov else "in 2020"
+        when = "in the recession of 2008 and 2009" if gfc <= cov else "in 2020"
         return f"its value added fell about {_num(abs(v))} per cent {when}"
     if k == "growth":
         if v < -0.05:

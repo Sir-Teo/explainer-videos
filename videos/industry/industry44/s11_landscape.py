@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry44.common import *  # noqa: F403
 
 SIDE = {"Goldman Sachs": UP, "Morgan Stanley": UP, "Jefferies": DOWN, "Evercore": UR, "Lazard": DOWN, "PJT Partners": RIGHT,
@@ -15,6 +16,7 @@ class Landscape(VoiceoverScene):
         self.kinds()
         self.scatter()
         self.revenue()
+        board_beat(self, PART)
         self.big()
 
     def kinds(self):
