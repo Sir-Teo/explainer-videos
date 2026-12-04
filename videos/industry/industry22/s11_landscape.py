@@ -8,7 +8,7 @@ OFFSET = {"Procter & Gamble": UP, "PepsiCo": DOWN, "Coca-Cola": UP, "AB InBev": 
 CALLOUT = {"Colgate-Palmolive": (1.45, 0.16), "Keurig Dr Pepper": (1.3, 0.205), "General Mills": (1.45, 0.085),
            "Kimberly-Clark": (1.42, 0.05), "Estee Lauder": (1.24, -0.025), "Clorox": (0.66, 0.045),
            "Coca-Cola Consolidated": (0.78, 0.01), "Campbell's": (0.9, 0.035), "Conagra": (1.1, 0.035),
-           "Unilever": (1.8, 0.155), "Kao": (1.22, 0.025)}
+           "Unilever": (1.8, 0.155), "Kao": (1.02, 0.012)}
 
 
 class Landscape(VoiceoverScene):

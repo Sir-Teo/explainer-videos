@@ -33,7 +33,7 @@ class Luxury(VoiceoverScene):
         beat(self,
              f"Take a euro of Hermès's revenue in 2025. <bookmark mark='a'/> About {100 * (1 - gm):.0f} cents paid for making "
              "what it sold. <bookmark mark='b'/> Roughly as much again ran its shops, paid its staff and its "
-             "marketing. <bookmark mark='c'/> And {100 * roi:.0f} cents was left as operating profit. <bookmark mark='d'/> "
+             f"marketing. <bookmark mark='c'/> And {100 * roi:.0f} cents was left as operating profit. <bookmark mark='d'/> "
              f"Compare NIKE, where making the product took {100 * R['dollar']['make']:.0f} cents of each dollar. Hermès "
              f"sells what it makes for about {1 / (1 - gm):.1f} times what it cost to make.",
              base=[bag, src], steps=[[bar[0], labs[0]], [bar[1], labs[1]], [bar[2], labs[2]], nk])
