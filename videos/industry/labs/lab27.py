@@ -1,4 +1,4 @@
-"""Lab 27: the Works' shipping market and the owner's two rules, a voyage at different speeds, ZIM's freight and profits,
+"""Lab 27: the Works' shipping market and the owner's three rules, a voyage at different speeds, ZIM's freight and profits,
 the fleet and the orderbook, chokepoint traffic, Frontline's earnings, the forwarders, the landscape and this series' call
 on Hapag-Lloyd and ZIM."""
 
@@ -14,7 +14,8 @@ GOAL = ("Price a ship's day from its utilization and see why the boom builds the
         "and state a dated call on a merger.")
 TASKS = [
     "With ship.Market(lag=l).owner(rule), shorten the delivery lag from three years to one, then lengthen it to five. How "
-    "do the two rules' returns change? Why does a longer lag make following the market worse?",
+    "do the returns of following the market, going against it and ordering steadily (owner('follow', hi=-1e9)) change? "
+    "Why does a longer lag make following the market worse?",
     "With ship.Market(herd=h).path(), let the industry order less in booms (h = 0.1) and more (h = 0.35). How high do "
     "earnings go, how long do busts last, and what happens to the gap between the two rules?",
     "With ship.best_speed(fuel_price, ship_day=d), raise the ship's other daily cost from $40,000 to $80,000 (a dearer, newer "
@@ -31,11 +32,11 @@ def run(seed=0):
             " / ".join(f"${H['per_pair'][y]:.2f}" for y in (2019, 2022, 2025)))
     lab.row("Suez Canal, March 2021: ships a day before; lowest day", f"{H['before']:.0f}; {H['low']:.0f} on {H['low_day']}")
     U = R["run"]
-    for k in ("follow", "against"):
+    for k, how in (("follow", "following the market"), ("against", "going against the market"), ("steady", "ordering steadily")):
         o = U[k]
-        lab.row(f"the Works' owner, {k} the market: ships; average price $m; earnings at delivery $k/day; return",
+        lab.row(f"the Works' owner, {how}: ships; average price $m; earnings at delivery $k/day; return",
                 f"{len(o['ships'])}; {o['avg_price']:.0f}; {o['avg_earn_at_delivery']:.0f}; {100 * o['ret']:+.0f}%")
-    assert U["against"]["ret"] > U["follow"]["ret"]
+    assert U["against"]["ret"] > U["steady"]["ret"] > U["follow"]["ret"]
     D = R["day"]
     lab.row("11,000-mile voyage: days / fuel t / cost $m at 20 knots; at 16 knots",
             f"{D['v20']['days']:.1f} / {D['v20']['fuel_t']:,.0f} / {D['v20']['total'] / 1e6:.2f}; "

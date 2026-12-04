@@ -49,13 +49,25 @@ class Rules(VoiceoverScene):
              base=[src], steps=[c[0], c[1], c[2], bk])
 
     def america(self):
-        tl = timeline([(2022.78, "first controls on the best chips for China"), (2023.81, "widened to more chips"),
-                       (2025.04, "the diffusion rule: licences by tier of country"),
-                       (2026.88, "diffusion rule withdrawn; controls on data centres abroad that serve Chinese firms")],
-                      width=12.0, size=14, y=0.2, colors=[RIVAL, RIVAL, LOSS, CLOUD])
-        for e, t in zip(tl.events, ("Oct 2022", "Oct 2023", "Jan 2025", "Nov 2026")):
-            e[2][0].become(tx(t, 15, e[0].get_color(), bold=True).move_to(e[2][0]))
-        hd = tx("America's rulebook: who may buy the chips", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
+        chips3 = VGroup(*[draw.chip_package(0.8) for _ in range(3)]).arrange(RIGHT, buff=0.1)
+        spec = [("Oct 2022", RIVAL, draw.chip_package(1.4), ("licences to sell the", "best chips to China")),
+                ("Oct 2023", RIVAL, chips3, ("widened to", "more chips")),
+                ("Jan 2025", LOSS, draw.world_map(2.4, color="#4A5A78", stroke=LOSS), ("every country in a tier,", "each with its own", "licence rules")),
+                ("Nov 2026", CLOUD, draw.data_hall(2.2, halls=2), ("tiers withdrawn; controls", "on data centres abroad", "serving Chinese firms"))]
+        cards = VGroup()
+        for date, col, pic, lines in spec:
+            panel = RoundedRectangle(corner_radius=0.15, width=2.95, height=4.5, stroke_color=col, stroke_width=2.5,
+                                     fill_color=PANEL, fill_opacity=1)
+            d = tx(date, 20, col, bold=True).move_to(panel.get_top() + DOWN * 0.45)
+            if pic.width > 2.3:
+                pic.scale_to_fit_width(2.3)
+            if pic.height > 1.6:
+                pic.scale_to_fit_height(1.6)
+            pic.move_to(panel.get_center() + UP * 0.4)
+            cap = VGroup(*[tx(t, 15, GREY_A) for t in lines]).arrange(DOWN, buff=0.05).move_to(panel.get_center() + DOWN * 1.1)
+            cards.add(VGroup(panel, d, pic, cap))
+        cards.arrange(RIGHT, buff=0.25).move_to([0, -0.2, 0])
+        hd = tx("America's rulebook: who may buy the chips", 22, WHITE, bold=True).to_edge(UP, buff=0.55)
         src = source("Bureau of Industry and Security, Federal Register: 87 FR 62186, 88 FR 73458, 90 FR 4544, 91 FR 74970", size=12)
         beat(self,
              "Now the governments, starting with America, whose rulebook is about hardware. <bookmark mark='a'/> In October "
@@ -64,7 +76,7 @@ class Rules(VoiceoverScene):
              "world into tiers, each with its own licence rules. <bookmark mark='d'/> That rule was never enforced. The next administration dropped "
              "it in May 2025, and in November 2026 withdrew it formally, replacing it with controls on data centres abroad "
              "that rent computing to Chinese companies. America regulates AI chiefly through what it lets others buy.",
-             base=[tl.line, hd, src], steps=list(tl.events))
+             base=[hd, src], steps=list(cards))
 
     def europe(self):
         L = R["law"]

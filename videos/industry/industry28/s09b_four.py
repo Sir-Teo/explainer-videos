@@ -23,8 +23,14 @@ class Four(VoiceoverScene):
     def mergers(self):
         ev = [(2005, "US Airways\n+ America West"), (2008, "Delta\n+ Northwest"), (2010, "United\n+ Continental"),
               (2011, "Southwest\n+ AirTran"), (2013, "American\n+ US Airways"), (2024, "Alaska\n+ Hawaiian")]
-        tl = timeline(ev, width=12.4, size=14, y=0.2, colors=[ALL, SKY, BIZ, CASH, FUEL, LEISURE])
-        hd = tx("The mergers that made America's four", 20, WHITE, bold=True).to_edge(UP, buff=0.5)
+        tl = timeline(ev, width=12.4, size=14, y=-0.3, colors=[ALL, SKY, BIZ, CASH, FUEL, LEISURE])
+        hd = tx("The mergers that made America's four", 20, WHITE, bold=True).to_edge(UP, buff=0.35)
+        nine = VGroup(*[draw.plane(0.95) for _ in range(9)]).arrange(RIGHT, buff=0.22)
+        nine = VGroup(nine, tx("2005: nine major airlines", 15, GREY_A)).arrange(RIGHT, buff=0.35).move_to([0, 2.55, 0])
+        four = VGroup(*[draw.plane(1.4) for _ in range(4)]).arrange(RIGHT, buff=0.4)
+        for p_, c_ in zip(four, (SKY, BIZ, FUEL, CASH)):
+            p_.set_color(c_)
+        four = VGroup(four, tx("2013: four", 16, WHITE, bold=True)).arrange(RIGHT, buff=0.35).move_to([0, -2.75, 0])
         src = source("US v. US Airways Group and AMR Corp., complaint (2013), paragraphs 34 and 36; Forms 10-K of American and Alaska Air Group", size=12)
         F = R["four"]
         beat(self,
@@ -34,7 +40,7 @@ class Four(VoiceoverScene):
              "AirTran. <bookmark mark='e'/> In 2013 American and US Airways merged, after the department had sued to stop "
              f"them, and {F['nine']:.0f} had become {F['four']:.0f}. <bookmark mark='f'/> In 2024 Alaska bought Hawaiian: the "
              "consolidation goes on among the smaller airlines too.",
-             base=[tl.line, hd, src], steps=list(tl.events))
+             base=[tl.line, hd, nine, src], steps=[*tl.events[:4], [tl.events[4], four], tl.events[5]])
 
     def share(self):
         F = R["four"]
@@ -57,9 +63,10 @@ class Four(VoiceoverScene):
              base=[src], steps=[[pg, lab], q])
 
     def blocked(self):
-        p1 = VGroup(draw.plane(1.8), tx("JetBlue", 17, FUEL, bold=True)).arrange(DOWN, buff=0.12).move_to([-4.0, 1.0, 0])
-        p2 = VGroup(draw.plane(1.8), tx("Spirit", 17, BAD, bold=True)).arrange(DOWN, buff=0.12).move_to([0.0, 1.0, 0])
-        gv = draw.gavel(1.8).move_to([4.2, 1.0, 0])
+        p1 = VGroup(draw.plane(2.9), tx("JetBlue", 18, FUEL, bold=True)).arrange(DOWN, buff=0.12).move_to([-4.3, 1.2, 0])
+        plus = tx("+", 40, WHITE, bold=True).move_to([-1.9, 1.3, 0])
+        p2 = VGroup(draw.plane(2.9), tx("Spirit", 18, BAD, bold=True)).arrange(DOWN, buff=0.12).move_to([0.5, 1.2, 0])
+        gv = draw.gavel(2.4).move_to([4.6, 1.2, 0])
         g = bullets(["March 2023: the Justice Department, six states and Washington DC sue to stop the deal",
                      "17 January 2024: the court grants a permanent injunction",
                      "March 2024: the deal is called off; JetBlue writes off $532m",
@@ -71,7 +78,7 @@ class Four(VoiceoverScene):
              "court blocked the deal for good. <bookmark mark='c'/> The law protected Spirit's low fares from a merger. It "
              "could not protect them from Spirit's own costs: within months Spirit was in bankruptcy, the first of two times, "
              "as chapter nine showed.",
-             base=[src], steps=[VGroup(p1, p2), gv, g])
+             base=[src], steps=[VGroup(p1, plus, p2), gv, g])
 
     def ventures(self):
         g = draw.world_map(width=12.6, lon=(-130.0, 140.0), lat=(-45.0, 62.0)).move_to([0, -0.35, 0])

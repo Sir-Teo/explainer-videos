@@ -99,9 +99,10 @@ class Market(VoiceoverScene):
                      ).arrange(DOWN, buff=0.1).to_edge(UP, buff=0.7)
         hd2 = tx("revenue per employee, 2025", 16, GREY_A).next_to(rows, UP, buff=0.25)
         src = source("Virtu Financial, Form S-1 (March 2014) and Form 10-K for 2025; Goldman Sachs and Morgan Stanley, Forms 10-K for 2025", size=12)
+        assert M["vt_losing"] == 1   # 'just one'
         beat(self,
              "Some of the market-making moved to machines. <bookmark mark='a'/> When the electronic market maker Virtu applied to "
-             f"list its shares, it reported that from 2009 to 2013 it had lost money on {M['vt_losing']} trading day out of "
+             f"list its shares, it reported that from 2009 to 2013 it had lost money on just one trading day out of "
              f"{M['vt_days']:,}: tiny spreads, on millions of trades, hedged within seconds. <bookmark mark='b'/> In 2025 it took "
              f"in {M['vt_rev']:.1f} billion dollars with about a thousand employees: {ph['Virtu']:.1f} million dollars each, "
              f"against about {ph['Goldman Sachs']:.1f} million at Goldman Sachs and less than one million at Morgan Stanley. "

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry47.common import *  # noqa: F403
 
 
@@ -13,6 +14,7 @@ class Landscape(VoiceoverScene):
         self.europe()
         self.softbank()
         self.regulators()
+        board_beat(self, PART)
         self.names()
 
     def aum(self):

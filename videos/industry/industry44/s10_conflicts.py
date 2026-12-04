@@ -73,7 +73,7 @@ class Conflicts(VoiceoverScene):
                       tx("$7.5m on the vote", 14, STAFF, bold=True).next_to(bars[1], DOWN, buff=0.2),
                       tx(f"${C['ssb_done']:g}m only if the merger completes", 16, UW, bold=True).next_to(bars[2], DOWN, buff=0.2))
         hd = tx(f"America Online's fee to its adviser, Salomon Smith Barney, 2000: ${C['ssb']:.0f}m", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
-        note = tx(f"Time Warner's adviser, Morgan Stanley: $12.5m on signing, $47.5m on completion, up to $15m more", 15, GREY_A
+        note = tx("Time Warner's adviser, Morgan Stanley: $12.5m on signing, $47.5m on completion, up to $15m more", 15, GREY_A
                   ).move_to([0, -1.9, 0])
         src = source("America Online and Time Warner, joint proxy statement-prospectus (Form S-4/A, 19 May 2000)", size=12)
         beat(self,

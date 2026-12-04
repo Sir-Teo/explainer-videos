@@ -97,6 +97,9 @@ class Seat(VoiceoverScene):
         lab = tx("grey: how full the planes had to be to cover costs at 2025's fares; coloured: how full they were", 16,
                  GREY_A).to_edge(UP, buff=0.8)
         tag = estimate_tag("this series' arithmetic from each Form 10-K for 2025: cost per seat-mile over revenue per passenger-mile", size=12)
+        cab = draw.cabin(rows=12, seats=(3, 3), size=0.15, gap=0.03)
+        fill(cab, 50, 6)
+        art = VGroup(draw.plane(2.2), cab).arrange(RIGHT, buff=6.0).move_to([0, 2.05, 0])
         d, l, s_ = be["Delta"], be["Southwest"], be["Spirit"]
         beat(self,
              "Turn the same numbers around and ask: how full must a plane be to pay for itself? <bookmark mark='a'/> At "
@@ -104,7 +107,7 @@ class Seat(VoiceoverScene):
              "needed about the same and flew barely above it, a thin cushion. <bookmark mark='c'/> Spirit, at its fares, "
              "needed its "
              f"planes about {s_[0]:.0f} per cent full, every flight, all year. It flew {s_[1]:.0f}.",
-             base=[g.frame, lab, tag], steps=[g.rows[0], g.rows[1], g.rows[2]])
+             base=[g.frame, lab, art, tag], steps=[g.rows[0], g.rows[1], g.rows[2]])
 
     def southwest(self):
         S = R["seat"]

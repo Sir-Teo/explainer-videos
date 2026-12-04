@@ -34,14 +34,22 @@ class Open(VoiceoverScene):
 
     def who(self):
         O = R["open"]
-        tl = timeline([(2024.56, "Meta's Llama 3.1: free unless you have 700 million users a month"),
-                       (2025.05, "DeepSeek-R1: MIT licence, 'distill and commercialize freely'"),
-                       (2025.59, "OpenAI's gpt-oss: Apache 2.0, its first open language model since GPT-2")],
-                       width=11.6, size=15, y=0.2, colors=[LAB, RIVAL, CLOUD])
-        tl.events[0][2][0].become(tx("July 2024", 16, LAB, bold=True).move_to(tl.events[0][2][0]))
-        tl.events[1][2][0].become(tx("January 2025", 16, RIVAL, bold=True).move_to(tl.events[1][2][0]))
-        tl.events[2][2][0].become(tx("August 2025", 16, CLOUD, bold=True).move_to(tl.events[2][2][0]))
-        hd = tx("Given away: three open-weight releases", 22, WHITE, bold=True).to_edge(UP, buff=0.8)
+        spec = [("July 2024", "Meta's Llama 3.1", LAB, ("free to use, unless you have", f"{O['mau'] / 1e6:.0f} million users a month")),
+                ("January 2025", "DeepSeek-R1", RIVAL, ("MIT licence: 'distill and", "commercialize freely'")),
+                ("August 2025", "OpenAI's gpt-oss", CLOUD, ("Apache 2.0: its first open", "language model since GPT-2"))]
+        cards = VGroup()
+        for date, name, col, lines in spec:
+            panel = RoundedRectangle(corner_radius=0.15, width=3.9, height=4.7, stroke_color=col, stroke_width=2.5,
+                                     fill_color=PANEL, fill_opacity=1)
+            d = tx(date, 20, col, bold=True).move_to(panel.get_top() + DOWN * 0.45)
+            net = draw.neural_net(2.2, (3, 4, 4, 2), col).next_to(d, DOWN, buff=0.3)
+            dl = VGroup(Arrow(UP * 0.3, DOWN * 0.3, color=col, stroke_width=4, buff=0), draw.laptop(0.8)).arrange(RIGHT, buff=0.2)
+            dl.next_to(net, DOWN, buff=0.15)
+            nm = tx(name, 19, WHITE, bold=True).next_to(dl, DOWN, buff=0.2)
+            lic = VGroup(*[tx(t, 15, GREY_A) for t in lines]).arrange(DOWN, buff=0.05).next_to(nm, DOWN, buff=0.12)
+            cards.add(VGroup(panel, d, net, dl, nm, lic))
+        cards.arrange(RIGHT, buff=0.35).move_to([0, -0.2, 0])
+        hd = tx("Given away: three open-weight releases", 22, WHITE, bold=True).to_edge(UP, buff=0.55)
         src = source("Meta, Llama 3.1 licence; DeepSeek, release note of 20 January 2025; OpenAI, 'Introducing gpt-oss', 5 August 2025", size=12)
         beat(self,
              "And some of the best models are open. <bookmark mark='a'/> Meta published its Llama models free to use, "
@@ -49,7 +57,7 @@ class Open(VoiceoverScene):
              "Meta for a licence. <bookmark mark='b'/> In January 2025 DeepSeek released its reasoning model, which it said "
              "was on a par with OpenAI's, under a licence that lets anyone use it, change it and sell it. <bookmark mark='c'/> And that "
              "August even OpenAI published two open-weight models, the larger able to run on a single accelerator.",
-             base=[tl.line, hd, src], steps=list(tl.events))
+             base=[hd, src], steps=list(cards))
 
     def meta(self):
         O = R["open"]

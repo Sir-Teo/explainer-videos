@@ -42,11 +42,11 @@ class Prime(VoiceoverScene):
         bars.move_to([0, -0.4, 0])
         hd = tx("Goldman Sachs: equities financing revenue, $ billion", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
         src = source("The Goldman Sachs Group, Forms 10-K for 2025 and 10-Q to September 2026", size=12)
+        assert 1.35 < P["eqf"][2025] / P["eqf"][2023] < 1.45 and P["eqf9m26"] > P["eqf"][2025]   # 'about two-fifths more', 'more than in all of 2025'
         beat(self,
              f"<bookmark mark='a'/> It is a large and growing business. Goldman's lending to share traders brought in "
-             f"about {P['eqf'][2023]:.0f} billion dollars in 2023 and {P['eqf'][2025]:.1f} billion in 2025. "
-             f"<bookmark mark='b'/> In the first nine months of 2026 it brought in {P['eqf9m26']:.1f} billion, more than in "
-             "all of 2025. Lending against collateral looks steadier than trading, which may be why the banks have leaned "
+             f"{P['eqf'][2025]:.1f} billion dollars in 2025, about two-fifths more than in 2023. "
+             "<bookmark mark='b'/> In the first nine months of 2026 it brought in more than in all of 2025. Lending against collateral looks steadier than trading, which may be why the banks have leaned "
              "into it.",
              base=[hd, src], steps=[VGroup(*bars[:3]), VGroup(*bars[3:])])
 
@@ -98,8 +98,9 @@ class Prime(VoiceoverScene):
                          .arrange(DOWN, buff=0.1) for n in names]).arrange(RIGHT, buff=0.35).move_to([0, 0.5, 0])
         note = tx("each broker saw its own slice of the positions; none saw the whole", 18, STOCK, bold=True).move_to([0, -1.8, 0])
         src = source("Credit Suisse Group, Special Committee report on Archegos Capital Management, 29 July 2021", size=12)
+        assert P["brokers"] + 1 == 7   # 'at least seven', as listed
         beat(self,
-             f"<bookmark mark='a'/> Archegos used at least {P['brokers'] + 1} prime brokers, the report says: Credit Suisse, "
+             "<bookmark mark='a'/> Archegos used at least seven prime brokers, the report says: Credit Suisse, "
              "Morgan Stanley, Jefferies, Nomura, Wells Fargo, Deutsche Bank and UBS. <bookmark mark='b'/> As we read the report, "
              "each broker saw only its own part of the positions, and the brokers that sold first lost least: a run, "
              "like a bank run, among the lenders.",

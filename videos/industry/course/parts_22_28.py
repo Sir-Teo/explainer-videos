@@ -298,8 +298,8 @@ PARTS = [
                 "moats; Part 8's oil; Part 18's aircraft makers; Economics, Built's pricing (Littlewood's rule, overbooking "
                 "and dynamic prices) and its revenue-management part.",
         objectives={
-            "U": ["Explain why a perishable seat and a fixed cost tempt every airline to fill the last seat at any price.",
-                  "Explain why an airline's profit depends on which travellers get which seats, not only on how full it is.",
+            "U": ["Explain why a perishable seat and a fixed cost tempt an airline to fill the last seat at any price, and why its "
+                  "profit depends on which travellers get which seats, not only on how full it is.",
                   "Explain why the banks that buy miles and the lessors that own planes earn steadier money than airlines.",
                   "Explain how hubs, slots and mergers let some airlines escape competition, and why labour costs stay fixed."],
             "M": ["Apply Littlewood's rule to find how many seats to protect for a higher fare.",

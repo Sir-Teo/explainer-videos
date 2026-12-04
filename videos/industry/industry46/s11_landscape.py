@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry46.common import *  # noqa: F403
 
 
@@ -12,6 +13,7 @@ class Landscape(VoiceoverScene):
         self.margins()
         self.growth()
         self.private()
+        board_beat(self, PART)
         self.world()
 
     def revenue(self):

@@ -32,17 +32,18 @@ class Loyalty(VoiceoverScene):
         L = R["loyalty"]
         items = [("card and partner payments to American, 2025", L["aal"], CARD, f"${L['aal']:.1f}bn"),
                  ("American's net income, 2025", L["aal_profit"], GOOD, f"${L['aal_profit']:.2f}bn")]
-        rows = hbars(items, max_value=10, x0=0.4, top=1.2, row=1.2, length=6.0, size=18, bar_h=0.6)
+        rows = hbars(items, max_value=10, x0=0.4, top=1.5, row=1.2, length=6.0, size=18, bar_h=0.6)
+        art = VGroup(draw.pay_card(2.4, color=CARD, brand="AIRLINE"), draw.plane(2.6)).arrange(RIGHT, buff=1.2).move_to([0, -1.75, 0])
         src = source("American Airlines Group, Form 10-K for 2025; SEC company facts", size=12)
         beat(self,
              "At American the gap is wider. <bookmark mark='a'/> Its co-branded credit card and other partners paid it "
              f"{L['aal']:.1f} billion dollars in cash in 2025. <bookmark mark='b'/> Its net income was "
              f"{1e3 * L['aal_profit']:.0f} million: the card money was more than fifty times the profit.",
-             base=[rows.axis, src], steps=[rows[0], rows[1]])
+             base=[rows.axis, art, src], steps=[rows[0], rows[1]])
 
     def owed(self):
         L = R["loyalty"]
-        cab = draw.cabin(rows=20, seats=(3, 3), size=0.16, gap=0.03).move_to([-3.2, 0.4, 0])
+        cab = draw.cabin(rows=16, seats=(3, 3), size=0.22, gap=0.04).move_to([-3.4, 0.4, 0])
         fill(cab, 0, 0, empty_col=CARD)
         c = VGroup(tx(f"${L['skymiles']:.1f}bn", 48, CARD, bold=True),
                    tx("of SkyMiles revenue Delta had been paid for", 17, GREY_A),

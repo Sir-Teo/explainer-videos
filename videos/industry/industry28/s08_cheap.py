@@ -32,8 +32,8 @@ class Cheap(VoiceoverScene):
 
     def spirit(self):
         a, b = R["cheap"]["planes"]
-        row1 = VGroup(*[draw.plane(0.42) for _ in range(int(a // 8))]).arrange_in_grid(rows=3, buff=(0.05, 0.08)).move_to([-3.4, 0.3, 0])
-        row2 = VGroup(*[draw.plane(0.42) for _ in range(int(b // 8))]).arrange_in_grid(rows=3, buff=(0.05, 0.08)).move_to([3.4, 0.3, 0])
+        row1 = VGroup(*[draw.plane(0.62) for _ in range(int(a // 8))]).arrange_in_grid(rows=4, buff=(0.06, 0.12)).move_to([-3.4, 0.6, 0])
+        row2 = VGroup(*[draw.plane(0.62) for _ in range(int(b // 8))]).arrange_in_grid(rows=4, buff=(0.06, 0.12)).move_to([3.4, 0.6, 0])
         l1 = tx(f"end of 2024: {a:.0f} aircraft", 18, ALL, bold=True).next_to(row1, DOWN, buff=0.3)
         l2 = tx(f"end of 2025: {b:.0f}", 18, BAD, bold=True).next_to(row2, DOWN, buff=0.3)
         steps = bullets(["November 2024: Chapter 11", "March 2025: out of bankruptcy", "August 2025: Chapter 11 again"],
@@ -57,6 +57,8 @@ class Cheap(VoiceoverScene):
                      xticks=[75, 77, 79, 81], xfmt=lambda v: f"{v:.0f}%", size=16)
         lab = tx("Southwest, 2024 (grey) to 2025: bag fees from 28 May 2025, assigned seats from 27 January 2026", 16,
                  GREY_A).to_edge(UP, buff=0.7)
+        side = VGroup(draw.plane(1.7), draw.briefcase(1.1), draw.ticket(1.5, color=CASH, text="SEAT 12A")).arrange(
+            DOWN, buff=0.45).move_to([5.9, -0.3, 0])
         src = source("Southwest Airlines, Form 10-K for 2025", size=12)
         beat(self,
              "Even Southwest changed course. For decades it let every passenger check two bags free and board without an "
@@ -65,7 +67,7 @@ class Cheap(VoiceoverScene):
              "carried fewer passengers, <bookmark mark='c'/> and its planes were less full. Yet it reports that "
              f"more than {C['luv_q4']:.0f} per cent of 2025's operating income came in the fourth quarter, once the changes had "
              "taken hold: fewer passengers, each paying more.",
-             base=[lab, src], steps=[d, e, g])
+             base=[lab, side, src], steps=[d, e, g])
 
     def why(self):
         g = VGroup(tx("Why the cheapest lost", 22, WHITE, bold=True),

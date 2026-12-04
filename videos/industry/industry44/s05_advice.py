@@ -57,10 +57,11 @@ class Advice(VoiceoverScene):
                         nudge={"advice": 0.2, "underwriting": -0.2})
         src = source("The Goldman Sachs Group, Forms 10-K for 2019, 2022 and 2025", size=12)
         L, Lb = ch.lines, ch.labels
+        assert uw[2022] < uw[2021] / 3   # 'more than two-thirds'
         beat(self,
              f"<bookmark mark='a'/> Advice is the steadier part: between {min(ad.values()):.1f} and {max(ad.values()):.1f} "
              "billion a year. <bookmark mark='b'/> Underwriting swings harder, because when markets fall companies simply stop "
-             f"raising money: from {uw[2021]:.1f} billion in 2021 to {uw[2022]:.1f} the next year.",
+             "raising money: it fell by more than two-thirds from 2021 to 2022.",
              base=[ch.frame, src], steps=[VGroup(L["advice"], Lb["advice"]), VGroup(L["underwriting"], Lb["underwriting"])])
 
     def boutiques(self):

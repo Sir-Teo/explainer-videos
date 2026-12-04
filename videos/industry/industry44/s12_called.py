@@ -29,7 +29,7 @@ class Called(VoiceoverScene):
              "cable and magazine company. The shareholders were told what to expect. <bookmark mark='a'/> A revenue base of more than "
              f"{C['rev_proj']:.0f} billion dollars in the first full year, <bookmark mark='b'/> operating earnings before "
              f"depreciation and amortisation of about {C['ebitda_proj']:.0f} billion, <bookmark mark='c'/> including about "
-             f"{C['synergy']:.0f} billion of synergies: savings and new revenue from putting the two together.",
+             "a billion of synergies: savings and new revenue from putting the two together.",
              base=[src, t[0]], steps=[t[1], t[2], t[3]])
 
     def outcome(self):
@@ -59,9 +59,10 @@ class Called(VoiceoverScene):
                                                                                                      ).move_to([0, 0.3, 0])
         tag = estimate_tag("our scoring", size=12)
         get("aol44.closed")
+        assert C["synergy"] == 1.0 and 95 < C["cum"] + C["impair"] < 105   # 'about a billion', 'about a hundred billion'
         beat(self,
              "<bookmark mark='a'/> Scored: wrong. <bookmark mark='b'/> Operating earnings came in about a fifth below the "
-             f"promise in both years. <bookmark mark='c'/> And about {C['cum'] + C['impair']:.0f} billion dollars of the value "
+             "promise in both years. <bookmark mark='c'/> And about a hundred billion dollars of the value "
              "paid for was written off within three years. <bookmark mark='d'/> The advisers' fees, most of them payable on "
              "completion, were earned when the merger closed, in January 2001. Management made the forecast; the advisers were "
              "paid on whether the deal closed, not on whether the forecast came true.",

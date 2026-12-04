@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry23.common import *  # noqa: F403
 
 OFFSET = {"NIKE": UP, "TJX": UP, "LVMH": UP, "Hermès": UP, "Inditex (Zara)": UP, "Ross": DOWN, "Macy's": RIGHT,
@@ -20,6 +21,7 @@ class Landscape(VoiceoverScene):
              "Chapter ten. The landscape, as of November 2026. Who sells the world's clothes, shoes and bags, and who keeps "
              "the most of what they charge?", lit=("moat", "change"))
         self.scatter()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

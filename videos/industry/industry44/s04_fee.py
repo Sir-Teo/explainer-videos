@@ -91,19 +91,19 @@ class Fee(VoiceoverScene):
     def left(self):
         F = R["fee"]
         pv = F["pop_vs_fee"]
+        assert 4.5 < pv[2021][0] / pv[2021][1] < 5 and pv[2025][0] / pv[2025][1] > 3   # 'nearly five times', 'several times'
         items = []
         for y in (1999, 2021, 2025):
             items.append((f"{y}: left on the table", pv[y][0], EQ, bn(pv[y][0], 1)))
             items.append((f"{y}: fees", pv[y][1], UW, bn(pv[y][1], 1)))
         rows = hbars(items, max_value=40, x0=0.6, top=2.0, row=0.7, length=5.4, size=16, bar_h=0.42)
         hd = tx("What American IPOs cost their issuers, $ billion", 22, WHITE, bold=True).to_edge(UP, buff=0.6)
-        src = source("Jay R. Ritter, IPO statistics (Tables 1 and 11); fees are this series' estimate: each year's proceeds-weighted spread times its proceeds",
+        src = source("Jay R. Ritter, IPO statistics (Tables 1 and 11); fees are our estimate: each year's proceeds-weighted spread times its proceeds",
                      size=12)
         beat(self,
              f"<bookmark mark='a'/> Add it up. In 1999 the first-day jumps handed investors {pv[1999][0]:.0f} billion dollars "
              f"<bookmark mark='b'/> that the companies could have raised, about ten times what they paid in fees. "
-             f"<bookmark mark='c'/> In 2021, {pv[2021][0]:.0f} billion <bookmark mark='d'/> against fees of about "
-             f"{pv[2021][1]:.0f}. <bookmark mark='e'/> In 2025, {pv[2025][0]:.0f} billion, <bookmark mark='f'/> several times "
+             f"<bookmark mark='c'/> In 2021, <bookmark mark='d'/> nearly five times. <bookmark mark='e'/> In 2025, {pv[2025][0]:.0f} billion, <bookmark mark='f'/> several times "
              f"the fees again. Since 1980 the money left on the table has come to about {F['total_left']:.0f} billion dollars. "
              "The underpricing usually costs a company more than the fee.",
              base=[rows.axis, hd, src], steps=list(rows))

@@ -20,8 +20,9 @@ class Hook(VoiceoverScene):
                    tx(f"{H['roc98']}%", 44, PROFIT, bold=True), tx("pre-tax return on the partners' capital, 1998", 15, GREY_A)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to([3.2, 0.0, 0])
         src = source("The Goldman Sachs Group, prospectus of 3 May 1999 (Form 424B4)", size=12)
+        assert 1860 <= H["founded"] < 1870   # 'the eighteen-sixties'
         beat(self,
-             f"In 1998 one of the most famous firms on Wall Street, founded by Marcus Goldman in {H['founded']}, was still a "
+             f"In 1998 one of the most famous firms on Wall Street, founded by Marcus Goldman in the eighteen-sixties, was still a "
              "partnership: the people who ran it owned it, and their own money was in it. <bookmark mark='a'/> They had about "
              f"six billion dollars there. With that, and a great deal of borrowed money, the firm held {H['assets98']:.0f} billion "
              f"dollars of securities and loans: about {H['lev98']:.0f} dollars for each dollar of the partners' own. "

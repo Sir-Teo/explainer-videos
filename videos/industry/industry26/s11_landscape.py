@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry26.common import *  # noqa: F403
 
 OFFSET = {"CBRE": UP, "JLL": UP, "Blackstone": UP, "Welltower": DOWN, "American Tower": UP, "Equinix": UP, "Prologis": UP,
@@ -19,6 +20,7 @@ class Landscape(VoiceoverScene):
         self.scatter()
         self.world()
         self.revalue()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

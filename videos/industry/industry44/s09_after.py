@@ -57,10 +57,11 @@ class After(VoiceoverScene):
         src = source("The Goldman Sachs Group, Form 10-K for 2007; Forms 10-K via SEC company facts (revenues net of interest expense)", size=12)
         L, Lb = ch.lines, ch.labels
         first = min(y for y, v in rv.items() if v > A["rev"][2007])
+        assert all(rv[y] < 0.8 * A["rev"][2007] for y in range(2011, 2020) if y in rv)   # 'well below that'
         beat(self,
              f"<bookmark mark='a'/> In 2007 Goldman took in {A['rev'][2007]:.0f} billion dollars. <bookmark mark='b'/> After the "
-             f"crisis its revenue settled around {rv[2016]:.0f} billion for most of a decade, and did not pass the 2007 figure "
-             f"until {first}, with inflation in between.",
+             "crisis its revenue settled well below that for most of a decade, and did not pass it again until the boom of "
+             f"{first}, with inflation in between.",
              base=[ch.frame, src], steps=[m, VGroup(L["Goldman Sachs: net revenues"], Lb["Goldman Sachs: net revenues"])])
 
     def ratio(self):
@@ -73,12 +74,13 @@ class After(VoiceoverScene):
         hd = tx("Pay as a share of net revenues", 22, WHITE, bold=True).to_edge(UP, buff=0.7)
         src = source("The Goldman Sachs Group, prospectus of 3 May 1999 (pro forma) and Forms 10-K for 2007 and 2025; Morgan Stanley, Form 10-K "
                      "for 2025", size=12)
+        assert A["ms_comp"] > A["comp"][2025]   # 'a larger share'
         beat(self,
              "Then the bonus pool. <bookmark mark='a'/> Had the partners of 1998 been paid as employees, pay would have taken "
              "close to half of Goldman's revenue. "
              f"<bookmark mark='b'/> In 2007, {A['comp'][2007]:.0f} per cent. <bookmark mark='c'/> In 2025, "
              f"{A['comp'][2025]:.0f}. <bookmark mark='d'/> Morgan Stanley, with its army of financial advisers, pays "
-             f"{A['ms_comp']:.0f}.",
+             "a larger share.",
              base=[rows.axis, hd, src], steps=list(rows))
 
     def head_(self):

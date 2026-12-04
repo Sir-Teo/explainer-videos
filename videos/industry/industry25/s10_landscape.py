@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry25.common import *  # noqa: F403
 
 OFFSET = {"Home Depot": UP, "Lowe's": UP, "Lennar": DOWN, "D.R. Horton": UP, "Builders FirstSource": DOWN, "NVR": UP,
@@ -18,6 +19,7 @@ class Landscape(VoiceoverScene):
              "Chapter eight. The landscape, as of November 2026. The builders, the suppliers, the lenders and the brokers, "
              "by size and by what they keep.", lit=("moat", "change"))
         self.scatter()
+        board_beat(self, PART)
         self.map()
 
     def scatter(self):

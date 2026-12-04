@@ -45,20 +45,20 @@ class Hubs(VoiceoverScene):
              base=[hd, tag], steps=[[m, lm], [h, lh]])
 
     def bank(self):
-        y_in, y_out, x0 = 1.2, -1.2, -5.6
+        y_in, y_out, x0 = 1.55, -1.55, -5.6
         ax = Arrow([x0, 0, 0], [5.9, 0, 0], buff=0, stroke_color=GREY_B, stroke_width=2, max_tip_length_to_length_ratio=0.02)
         tl = VGroup(tx("arrivals", 15, LEISURE, bold=True).move_to([-5.0, y_in + 0.75, 0]),
                     tx("departures", 15, BIZ, bold=True).move_to([4.6, y_out - 0.75, 0]),
                     tx("time at the hub", 13, GREY_B).next_to(ax, DOWN, buff=0.1).align_to(ax, RIGHT))
-        arr = VGroup(*[draw.plane(0.75).move_to([x0 + 0.4 + 0.62 * k, y_in, 0]) for k in range(7)])
-        dep = VGroup(*[draw.plane(0.75).move_to([0.9 + 0.62 * k, y_out, 0]) for k in range(7)])
+        arr = VGroup(*[draw.plane(0.95).move_to([x0 + 0.5 + 0.85 * k, y_in, 0]) for k in range(7)])
+        dep = VGroup(*[draw.plane(0.95).move_to([0.6 + 0.85 * k, y_out, 0]) for k in range(7)])
         for p_ in arr:
             p_.set_color(LEISURE)
         for p_ in dep:
             p_.set_color(BIZ)
-        people = draw.crowd(14, h=0.32, color=ALL, cols=7).move_to([-0.6, 0.0, 0])
-        swap = VGroup(Arrow([-2.4, y_in - 0.3, 0], [-1.2, 0.3, 0], buff=0.05, stroke_color=ALL, stroke_width=3),
-                      Arrow([0.0, -0.3, 0], [1.2, y_out + 0.3, 0], buff=0.05, stroke_color=ALL, stroke_width=3))
+        people = draw.crowd(21, h=0.4, color=ALL, cols=7).move_to([-0.3, 0.0, 0])
+        swap = VGroup(Arrow([-2.6, y_in - 0.35, 0], [-1.6, 0.45, 0], buff=0.05, stroke_color=ALL, stroke_width=3),
+                      Arrow([1.0, -0.45, 0], [2.0, y_out + 0.35, 0], buff=0.05, stroke_color=ALL, stroke_width=3))
         tag = estimate_tag("an illustration of a connecting bank, not a timetable", size=12)
         beat(self,
              "A hub works in waves, which airlines call banks. <bookmark mark='a'/> Dozens of flights land within a short "

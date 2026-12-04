@@ -51,7 +51,7 @@ def ctable(rows, col_x, top: float = 2.0, row_h: float = 0.55, size: float = 16,
     return table(rows, col_x=col_x, top=top, row_h=row_h, size=size, colors=cc)
 
 
-def lesson(scene, title: str, lines, say: str, tag: str = "this series' reading"):
+def lesson(scene, title: str, lines, say: str, tag: str = "our reading"):
     g = VGroup(*[tx(t, 20, c, bold=True) for t, c in lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, -0.1, 0])
     for m in g:
         fit(m)

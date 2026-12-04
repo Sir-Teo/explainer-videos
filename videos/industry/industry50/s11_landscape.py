@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry50.common import *  # noqa: F403
 
 
@@ -14,6 +15,7 @@ class Landscape(VoiceoverScene):
         self.nonprofits()
         self.abroad()
         self.owners()
+        board_beat(self, PART)
         self.names()
 
     def revenue(self):

@@ -283,9 +283,10 @@ PARTS = [
                 "and the cost of capital; AI, Built for what a model is; Economics, Built's automation and frontier models.",
         objectives={
             "U": ["Explain the five layers of the AI stack and why the chip layer keeps the most of each dollar today.",
-                  "Explain why a model's price is set by its lead in quality rather than by its cost to serve, and why the lead decays.",
-                  "Explain how the clouds, the labs and the chip makers are tied together by commitments, stakes and revenue.",
-                  "Explain what a token is, how training differs from serving, and why open-weight models put a floor under prices."],
+                  "Explain why a model's price is set by its lead in quality rather than by its cost to serve, why the lead "
+                  "decays, and why open-weight models put a floor under prices.",
+                  "Explain what a token is, how training a model differs from serving it, and how the clouds, the labs and "
+                  "the chip makers are tied together by commitments, stakes and revenue."],
             "M": ["Compute a model's best price and payback from its training cost, serving cost and a rival's price.",
                   "Compute the yearly revenue needed to repay a year's capital spending at a given life and return.",
                   "Compute a GPU cluster's yearly profit under different depreciation lives and hourly rents."],
