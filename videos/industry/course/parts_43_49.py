@@ -31,11 +31,11 @@ PARTS = [
         outside="Part 3's accounts and Part 6's cycle; Economics, Built's banks (Diamond and Dybvig, Bagehot's lender, deposit "
                 "betas and bond losses); Quant, Built's crisis models; the FDIC's and the Federal Reserve's statistics.",
         objectives={
-            "U": ["Explain what a bank owns and owes, and why its owners' equity is only about a tenth of its assets.",
+            "U": ["Explain what a bank owns and owes, how its loans create deposits, and why its owners' equity is only about "
+                  "a tenth of its assets.",
                   "Explain how a bank earns its spread, why a low deposit beta is its moat, and why its losses arrive years late.",
-                  "Explain how rising rates cut the value of long bonds, and why a bank can be run on even when it reports a profit.",
-                  "Explain how a bank's loan creates a deposit, and what deposit insurance, a lender of last resort and capital "
-                  "rules each buy and cost."],
+                  "Explain how rising rates cut the value of long bonds, why a bank can be run on even when it reports a profit, "
+                  "and what deposit insurance, a lender of last resort and capital rules each buy and cost."],
             "M": ["Compute return on equity as return on assets times leverage, and take a year's profit apart into its pieces.",
                   "Compute a bond's price at a new interest rate, and a deposit beta from a deposit rate and the policy rate.",
                   "Compute who is paid in a first-come, first-served run with a fire-sale discount, with and without insurance."],

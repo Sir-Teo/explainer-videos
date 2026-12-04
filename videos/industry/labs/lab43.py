@@ -15,8 +15,6 @@ GOAL = ("Grow a bank through a boom and meet the losses later; read the balance 
 TASKS = [
     "With bank.Bank(severity=s).run(g), raise the recession's multiplier from 3 to 5. Which boom growth now earns the most "
     "over ten years, and at what growth does the bank first breach the 4.5% minimum?",
-    "With bank.Bank(beta=b).run(0.10), let depositors demand 70% of the policy rate instead of 40%. How much of the bank's "
-    "return on equity in the boom does a less loyal deposit base cost it?",
     "With bank.bond_value(0.015, n, r), price a 1.5% bond with 2, 5 and 30 years left at 4.5%. Which bank would have been "
     "hurt most by 2022: one holding two-year Treasuries or one holding thirty-year mortgage bonds, and why?",
     "In results()['landscape'], each company keeps its assets and profit in its own currency (assets_local, profit_local). "

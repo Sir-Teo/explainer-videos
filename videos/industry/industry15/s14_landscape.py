@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry.board_scene import board_beat
 from videos.industry.industry15.common import *  # noqa: F403
 
 L0 = np.log10(3)
@@ -19,6 +20,7 @@ class Landscape(VoiceoverScene):
              "Chapter sixteen. The landscape, November 2026.", lit=("sold", "moat", "change"))
         self.bubbles()
         self.others()
+        board_beat(self, PART)
         self.watch()
 
     def bubbles(self):

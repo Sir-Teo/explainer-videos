@@ -36,8 +36,8 @@ PARTS = [
                 "keeps the least of it.",
         outside="Percentages, logarithms and exponentials; Part 4's fixed and variable costs; Part 5's moats; Part 6's cycle.",
         objectives={
-            "U": ["Explain how a chip is made, and why a fab costs the same whether it is full or empty.",
-                  "Explain the split between fabless designers, foundries and integrated makers, and why it happened.",
+            "U": ["Explain how a chip is made, why a fab costs the same whether it is full or empty, and why the industry "
+                   "split into fabless designers, foundries and integrated makers.",
                   "Explain why the most advanced chips come from a few fabs, one foundry and one maker of machines.",
                   "Explain the four ways a chip is priced, and why people, packagers and suppliers keep fabs clustered "
                   "even as governments pay to move them."],
