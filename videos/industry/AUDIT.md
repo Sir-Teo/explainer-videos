@@ -218,3 +218,28 @@ run reads the frames somewhat fuller than these tables do.
   animation written for each beat (a figure counting up, a flow that runs), not a change in the kit.
 - The films are code only from Part 18 on; nothing here has been rendered at full quality, and the moving camera
   costs render time (a moving frame is redrawn every frame).
+
+## The second pass, and what it left
+
+A second pass (SYLLABUS §9) edited every narration, widened every landscape to the five regions, and put the Board
+in every industry's landscape chapter. What it could not do, part by part:
+
+- **Regions not measured** (named on the map, with the reason on screen or in the README): India in Parts 19, 21, 38,
+  41 and 44 (Part 28 has India's market shares only, from the regulator); Korea in Parts 27 (HMM's filings would not
+  load), 34 and 41 (HYBE named only); Europe, India, Japan and Korea in Part 39, which measures America and China.
+- **Sites that would not serve their filings:** ANA and IndiGo (Part 28), Oriental Land, IHCL and EIH, Lemon Tree,
+  Seibu and JPX (Part 35), HYBE, Nexon and Ubisoft (Parts 40 and 41), the BSE and Escorts (Part 19), the Department of
+  Transportation's note on its fare-premium method (Part 28, a 403), and EUR-Lex for the EU's slot regulation (Part 28,
+  which drops it).
+- **Read from a copy, not the company's own site:** JAL's results (an Infomart mirror), Emirates' annual report (the
+  copy filed with the Bundestag's lobby register) and India's airline shares (a Tijori Finance copy of the DGCA's
+  table), in Part 28; Baylor's 1929 plan (sponsored content on the Texas Tribune's site), in Part 50.
+- **Figures that stand in for another:** Alibaba Cloud's adjusted EBITA for operating profit (Part 37); Alibaba's
+  advertising, which includes some commissions, and LY's media business for its advertising (Part 38, with Dentsu's
+  figures for Japan cited through LY); Japan Post Insurance's ordinary income, which includes investment income (Part
+  45, labelled on screen).
+- **Press-sourced rows:** UPI's October 2026 month, its fiscal years 2023-2025 and the merchant fee (Part 48).
+- **Fractions spoken as words** ("a sixth", "nearly a fifth"), checked by an assert against the data where a scene
+  computes them, are still words a refresh must re-read (Part 38 has several).
+- **Nothing is rendered.** The pass was checked by dry runs (`tools/industry_audit.py`), the Register, the course
+  checks and the lecture notes recorded from those dry runs; the films from Part 18 on are still code only.
