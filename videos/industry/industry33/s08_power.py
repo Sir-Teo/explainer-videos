@@ -41,9 +41,10 @@ class Power(VoiceoverScene):
              f"purchasing organizations that negotiate for thousands of hospitals and pharmacies together, bought "
              f"{P['top10']:.0f} per cent of everything it sold. <bookmark mark='b'/> Cencora's five largest suppliers sold it "
              f"{P['supp']:.0f} per cent of what it bought. <bookmark mark='c'/> And sometimes buyers join forces with a "
-             "wholesaler: Cardinal Health and CVS Health buy generic medicines together through a venture called Red Oak "
-             "Sourcing. In this series' reading, where the makers are many, as in generics, the middleman can bargain; where "
-             "a maker owns a patent, it cannot.",
+             "wholesaler: Cardinal Health and CVS Health buy generic medicines, the copies made once a patent has run out, "
+             "together through a venture called Red Oak Sourcing. As we read it, where the makers are many, as in "
+             "generics, the middleman can play them against each other and bargain; where one maker owns a patent, it "
+             "cannot.",
              base=[tag], steps=[t[1], t[2], t[3]])
 
     def opioids(self):

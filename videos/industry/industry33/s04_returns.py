@@ -26,8 +26,9 @@ class Returns(VoiceoverScene):
              f"{M['Cardinal Health']['net']:.1f} and {M['McKesson']['net']:.1f} cents of each dollar. <bookmark mark='b'/> "
              f"The food distributors, Sysco and US Foods, about two. <bookmark mark='c'/> Arrow, which distributes electronic "
              f"components, {M['Arrow']['net']:.1f}. <bookmark mark='d'/> And the industrial suppliers, Grainger and Fastenal, "
-             f"{M['Grainger']['net']:.0f} and {M['Fastenal']['net']:.0f}: they sell screws, gloves and spare parts in small "
-             "quantities, and in this series' reading a buyer who needs one part today does not haggle over its price.",
+             f"{M['Grainger']['net']:.0f} and {M['Fastenal']['net']:.0f}. They sell screws, gloves and spare parts in small "
+             "quantities, to people for whom the part is a tiny cost and the wait for it a large one: a buyer who needs "
+             "one part today, to get a machine running, has little reason to haggle over its price.",
              base=[rows.axis, hd, src], steps=[VGroup(*rows[:3]), VGroup(*rows[3:5]), rows[5], VGroup(*rows[6:])])
 
     def days(self):
@@ -62,12 +63,15 @@ class Returns(VoiceoverScene):
         t = table(rows, col_x=[-6.6, -3.6, -1.6, -0.9, 3.4, 4.1], top=1.6, row_h=0.8, size=18, colors=cols)
         tag = estimate_tag("this series' reading: on the money a drug wholesaler's owners actually put in, the return is far higher", size=12)
         beat(self,
-             "Put the two together: return equals margin times turns, as in Part 31. <bookmark mark='a'/> McKesson's "
+             "Put the two together. A company's turns are how many dollars of sales each dollar of its assets brings in "
+             "over a year; and its return on those assets is its margin times its turns, as Part 31 showed for the "
+             "grocers. <bookmark mark='a'/> McKesson's "
              f"{M['McKesson']['net']:.1f} cents, turned {M['McKesson']['turns']:.1f} times a year, makes "
              f"{M['McKesson']['net'] * M['McKesson']['turns']:.1f} per cent on its assets, and much of what those assets hold is "
-             "stock and customers' debts that its suppliers' credit pays for. <bookmark mark='b'/> Sysco, "
-             f"{M['Sysco']['net'] * M['Sysco']['turns']:.1f}. <bookmark mark='c'/> Arrow, whose stock and credit to customers "
-             f"are heavy, {M['Arrow']['net'] * M['Arrow']['turns']:.1f}. <bookmark mark='d'/> Fastenal, with a fat margin "
+             "stock and customers' debts that its suppliers' credit pays for. <bookmark mark='b'/> Sysco, with a fatter "
+             f"margin but slower turns, {M['Sysco']['net'] * M['Sysco']['turns']:.1f}. <bookmark mark='c'/> Arrow, whose "
+             "stock and credit to customers are heavy, turns its assets only about once a year, and makes "
+             f"{M['Arrow']['net'] * M['Arrow']['turns']:.1f}. <bookmark mark='d'/> Fastenal, with a fat margin "
              f"and slow turns, {M['Fastenal']['net'] * M['Fastenal']['turns']:.0f}. There is more than one way to be a good "
              "middleman, but there is no way to be a slow one on a thin margin.",
              base=[t[0], tag], steps=[t[1], t[2], t[3], t[4]])

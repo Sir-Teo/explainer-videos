@@ -37,7 +37,7 @@ class Outro(VoiceoverScene):
         plane = draw.plane(3.0).move_to([3.6, 1.0, 0])
         nxt = tx("Next: Part 28, Airlines", 26, RATE, bold=True).move_to([0, -2.6, 0])
         with self.voiceover("Back to the pair of trainers, which crossed an ocean in a steel box, slowly, for well under a "
-                            "dollar. Not everything can spend weeks at sea: some cargo, and most travellers, go by air. Next "
+                            "dollar. Not everything can spend weeks at sea: some cargo, and people, go by air. Next "
                             "time, Act Five takes to the sky: airlines. Flying has grown cheaper and cheaper for the people "
                             "who fly, so why did one of the world's most famous investors write that a capitalist at Kitty "
                             "Hawk should have shot Orville Wright down?"):

@@ -86,7 +86,7 @@ class Landscape(VoiceoverScene):
         steps = [[t[0], t[by["COSCO Shipping"]]], t[by["Hapag-Lloyd"]], t[by["ONE"]], t[by["NYK"]], t[by["Adani Ports"]]]
         beat(self,
              "Beyond America, from each company's own annual report. <bookmark mark='a'/> COSCO Shipping of China, which "
-             "also owns the Hong Kong line OOCL, took in about thirty billion dollars in 2025, and kept twenty-eight cents of "
+             "also owns the line OOCL, took in about thirty billion dollars in 2025, and kept twenty-eight cents of "
              "each dollar in the boom of 2022 but fourteen in 2025. <bookmark mark='b'/> Hapag-Lloyd of Germany, the line "
              "buying ZIM, kept almost half of each dollar in 2022, and a twentieth in 2025. <bookmark mark='c'/> Japan's "
              "shipowners NYK, Mitsui O.S.K. Lines and K Line put their container businesses into one company in 2017: "

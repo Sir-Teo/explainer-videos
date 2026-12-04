@@ -28,8 +28,8 @@ class Trading(VoiceoverScene):
              f"<bookmark mark='a'/> Mitsui's revenue was {T['rev'] / 1e3:.1f} trillion yen. <bookmark mark='b'/> Its gross "
              f"profit, what it kept after paying for what it sold, {T['gp']:,.0f} billion: under ten yen in a hundred. "
              f"<bookmark mark='c'/> Its share of the profits of companies it partly owns, from Australian iron ore mines to "
-             f"gas projects, {T['equity']:,.0f} billion. <bookmark mark='d'/> Dividends from other holdings, "
-             f"{T['div']:,.0f} billion. <bookmark mark='e'/> And profit for its owners, {T['profit']:,.0f} billion yen: more "
+             f"gas projects, {T['equity']:,.0f} billion. <bookmark mark='d'/> Dividends from other holdings, more again. "
+             "<bookmark mark='e'/> And profit for its owners, {T['profit']:,.0f} billion yen: more "
              "than half of it from being an owner, not a trader.",
              base=[hd, rows.axis, src], steps=[rev, rows[0], rows[1], rows[2], rows[3]])
 
@@ -47,9 +47,9 @@ class Trading(VoiceoverScene):
              f"{cf['metals and mines']:.0f} billion yen. <bookmark mark='b'/> Energy, mostly oil and gas: "
              f"{cf['energy']:.0f} billion. <bookmark mark='c'/> Machinery and infrastructure, chemicals and the rest, less. "
              f"<bookmark mark='d'/> And lifestyle, the food, retail and health businesses closest to old-fashioned trading: "
-             f"{cf['lifestyle (food, retail, health)']:.0f} billion. In this series' reading, the trading house solved the "
-             "middleman's problem of thin margins by buying stakes in the things it used to trade, which also means it now "
-             "carries the owner's risk: when iron ore or oil prices fall, so do its profits.",
+             f"{cf['lifestyle (food, retail, health)']:.0f} billion, almost nothing. The trading house escaped the middleman's "
+             "thin margins by buying stakes in the things it used to trade, which also means it now carries the owner's "
+             "risk: when iron ore or oil prices fall, so do its profits.",
              base=[rows.axis, hd, src], steps=[rows[0], rows[1], VGroup(*rows[2:6]), rows[6]])
 
     def risk(self):
@@ -85,6 +85,7 @@ class Trading(VoiceoverScene):
              "moving crops from where they are grown to where they are needed. <bookmark mark='b'/> On "
              f"{T['bunge']['rev']:.0f} billion dollars of revenue in 2025 it kept {T['bunge']['net']:.1f} cents a dollar. "
              f"<bookmark mark='c'/> ADM, {T['adm']['net']:.1f}. Like Mitsui, both own much of what sits between the field "
-             "and the buyer, from grain elevators to crushing plants and port terminals; in this series' reading, owning "
-             "the bottlenecks is where a trader's margin is safest.",
+             "and the buyer, from grain elevators to crushing plants, where soybeans become oil and meal, and port "
+             "terminals. A trader that owns the bottleneck every crop must pass through is far harder to cut out than one "
+             "that only arranges the deal.",
              base=[src], steps=[q, VGroup(t[0], t[1], ship), t[2]])

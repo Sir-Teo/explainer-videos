@@ -30,11 +30,13 @@ class Kinds(VoiceoverScene):
         hd = tx("A dollar of sales: the goods (brown), the distributor's costs (colour), its operating profit (white)", 18, WHITE, bold=True).to_edge(UP, buff=0.5)
         src = source("Forms 10-K via SEC company facts, latest year", size=12)
         beat(self,
-             f"<bookmark mark='a'/> McKesson keeps {K['McKesson']['gross']:.1f} cents of each dollar after paying for the "
-             f"goods. <bookmark mark='b'/> Sysco keeps {K['Sysco']['gross']:.0f}. <bookmark mark='c'/> Arrow, "
-             f"{K['Arrow']['gross']:.0f}. <bookmark mark='d'/> Grainger, {K['Grainger']['gross']:.0f}. <bookmark mark='e'/> "
-             f"Fastenal, {K['Fastenal']['gross']:.0f}. And yet the white slivers at the end, the operating profit, run only "
-             f"from {K['McKesson']['op']:.1f} cents to {K['Fastenal']['op']:.0f}: most of what each keeps pays for the work.",
+             "Look first at what each kind of middleman keeps of a dollar after paying for the goods it sells on, its "
+             f"gross margin. <bookmark mark='a'/> McKesson, the drug wholesaler, keeps {K['McKesson']['gross']:.1f} cents. "
+             f"<bookmark mark='b'/> Sysco, which feeds restaurants, keeps {K['Sysco']['gross']:.0f}. <bookmark mark='c'/> "
+             "Arrow, with its electronic parts, somewhere in between. <bookmark mark='d'/> Grainger, with its maintenance "
+             f"supplies, far more, <bookmark mark='e'/> and Fastenal the most of all, {K['Fastenal']['gross']:.0f}. And yet "
+             f"the white slivers at the end, the operating profit, run only from {K['McKesson']['op']:.1f} cents to "
+             f"{K['Fastenal']['op']:.0f}: most of what each keeps pays for the work.",
              base=[hd, src], steps=list(rows))
 
     def why(self):
@@ -47,7 +49,7 @@ class Kinds(VoiceoverScene):
         t = table(rows, col_x=[-6.6, -3.9, 0.6], top=1.6, row_h=0.8, size=17, colors=cols)
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "Why so different? In this series' reading, because the work per dollar is so different. "
+             "Why so different? Because the work in each dollar is so different. "
              "<bookmark mark='a'/> A tote of medicines is worth thousands of dollars and weighs a few kilos, so the work is "
              "small beside the value. <bookmark mark='b'/> A restaurant's order is heavy, cheap per kilo and must be kept "
              "cold. <bookmark mark='c'/> An electronics distributor carries parts and credit for factories through "
@@ -67,7 +69,7 @@ class Kinds(VoiceoverScene):
              "The electronics distributors show what holding stock really means. <bookmark mark='a'/> Avnet carried about "
              f"{D['Avnet']['inv']:.0f} days of chips and parts at the end of its last year, <bookmark mark='b'/> TD Synnex, "
              f"which mostly sells computers and software, {D['TD Synnex']['inv']:.0f}. <bookmark mark='c'/> On a profit of "
-             f"{M['Avnet']['net']:.1f} cents a dollar, that stock is the whole bet. In this series' reading, in a shortage, "
+             f"{M['Avnet']['net']:.1f} cents a dollar, that stock is the whole bet. In a shortage, "
              "like the chip shortage of Part 15, a distributor with parts on the shelf can sell them to any factory that "
              "has stopped; in a glut, the same shelves are full of parts nobody wants, and the margin is lost in "
              "write-downs.",

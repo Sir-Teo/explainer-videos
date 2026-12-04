@@ -70,8 +70,8 @@ class Called(VoiceoverScene):
              "Hapag-Lloyd's purchase of ZIM will be completed by the end of June 2027. We put the chance at "
              f"{100 * C['prob']:.0f} per cent: better than even, short of sure. <bookmark mark='b'/> Why lean yes? The "
              "companies agreed it in February 2026, ZIM's shareholders approved it in April, and the target is the first "
-             "quarter of 2027, leaving a quarter to spare. Why not more? The State of Israel holds a golden share in ZIM, a "
-             "right to block certain changes of control; the original application to Israel was terminated, and a new one "
+             "quarter of 2027, leaving a quarter to spare. Why not more? The State of Israel holds a golden share in ZIM, and "
+             "the deal needs its approval under it; the original application to Israel was terminated, and a new one "
              "had still to be filed in November. <bookmark mark='c'/> The companies' announcements will settle it, and the "
              "call stays in the log either way.",
              base=[tag], steps=[claim, why, rule])

@@ -19,11 +19,12 @@ class Intermission(VoiceoverScene):
         lab = tx("sales of American merchant wholesalers, $ trillion a year", 18, GREY_A).to_edge(UP, buff=1.0)
         src = source("Census Bureau, monthly wholesale trade (seasonally adjusted), via FRED", size=12)
         beat(self,
-             "An intermission, and four pictures of the part of the economy nobody sees. <bookmark mark='a'/> American "
-             f"merchant wholesalers sold about {S[1992]:.1f} trillion dollars of goods in 1992, <bookmark mark='b'/> "
-             f"{S[2010]:.1f} trillion in 2010, <bookmark mark='c'/> and {S[2025]:.1f} trillion in 2025: more than all American "
-             "shops sold, because much of what wholesalers sell goes to factories, builders, hospitals and restaurants, not "
-             "only to shops.",
+             "An intermission, and four pictures of the part of the economy nobody sees. Merchant wholesalers are the "
+             "firms that buy goods, own them for a while and sell them on, mostly to other businesses. "
+             f"<bookmark mark='a'/> In 1992 America's sold about {S[1992]:.1f} trillion dollars of goods. "
+             "<bookmark mark='b'/> By 2010 that had more than doubled, <bookmark mark='c'/> and in 2025 it reached "
+             f"{S[2025]:.1f} trillion: more than all American shops sold, because much of what wholesalers sell goes to "
+             "factories, builders, hospitals and restaurants, not only to shops.",
              base=[hd, lab, src], steps=[VGroup(*cols[:2]), VGroup(*cols[2:4]), VGroup(*cols[4:])])
 
     def ratio(self):
@@ -37,11 +38,11 @@ class Intermission(VoiceoverScene):
         m2 = marker(ch.ax, l, Rt[l], f"2026: {Rt[l]:.2f}", IND, side=DOWN + LEFT)
         src = source("Census Bureau, wholesale inventories to sales ratio, via FRED", size=12)
         beat(self,
-             "Second, the stock. <bookmark mark='a'/> In 1992 wholesalers held "
-             f"{Rt[f]:.2f} months of sales on their shelves. <bookmark mark='b'/> In 2026, {Rt[l]:.2f}. Better forecasting, "
-             "faster trucks and daily orders have let them carry less for each dollar they sell, though the ratio jumped "
-             "when demand collapsed in 2009, for a few weeks in the spring of 2020, and again in 2022 and 2023 as firms "
-             "rebuilt their stocks after the shortages.",
+             "Second, the stock, counted as months of sales sitting on the shelves. <bookmark mark='a'/> In 1992 "
+             f"wholesalers held {Rt[f]:.2f} months. <bookmark mark='b'/> In 2026, {Rt[l]:.2f}. Better forecasting, faster "
+             "trucks and daily orders have let them carry less for each dollar they sell. The line jumps only when sales "
+             "suddenly fall and the goods are stranded: in the financial crisis, briefly when the pandemic shut the shops, "
+             "and again after the shortages, as firms rebuilt their stocks.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["months of stock"], m1), m2])
 
     def jobs(self):
@@ -80,10 +81,11 @@ class Intermission(VoiceoverScene):
         dl, nl, cl = d[max(d)], n[max(n)], cpi[max(cpi)]
         beat(self,
              "And fourth, the price of the service itself. The Bureau of Labor Statistics measures what wholesalers charge "
-             "for what they do: the margin between what they pay and what they sell for. <bookmark mark='a'/> Since 2005 "
-             f"consumer prices have risen to {cl:.0f} on this scale. <bookmark mark='b'/> Wholesalers' margins on durable "
-             f"goods to {dl:.0f}, <bookmark mark='c'/> and on everything else to {nl:.0f}, with a jump during the shortages "
-             "of 2021 and 2022. Whatever the internet did, it did not make the middleman's service cheap.",
+             "for what they do: the margin between what they pay and what they sell for. <bookmark mark='a'/> On a scale "
+             f"where 2005 is a hundred, consumer prices have risen to {cl:.0f}. <bookmark mark='b'/> The price of "
+             "wholesalers' service on durable goods, the things that last, like machines and furniture, has risen to "
+             f"{dl:.0f}, <bookmark mark='c'/> and on everything else, from groceries to medicines, to {nl:.0f}, with a jump "
+             "during the shortages. Whatever the internet did, it did not make the middleman's service cheap.",
              base=[ch.frame, src], steps=[VGroup(ch.lines["all consumer prices"], ch.labels["all consumer prices"]),
                                          VGroup(ch.lines["durable goods wholesalers' margins"], ch.labels["durable goods wholesalers' margins"]),
                                          VGroup(ch.lines["nondurable goods wholesalers' margins"], ch.labels["nondurable goods wholesalers' margins"])])

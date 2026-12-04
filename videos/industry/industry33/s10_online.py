@@ -39,13 +39,13 @@ class Online(VoiceoverScene):
         t = table(rows, col_x=[-6.4, -2.0, 0.2, 3.4], top=1.2, row_h=0.9, size=19, colors=cols)
         src = source("W.W. Grainger, Form 10-K for 2025: segment results", size=12)
         beat(self,
-             f"<bookmark mark='a'/> The high-touch business sold {O['ht']['sales']:.0f} billion dollars in 2025, kept "
-             f"{O['ht']['gm']:.0f} cents of each dollar after the goods, and earned {O['ht']['om']:.0f} cents of operating "
-             f"profit. <bookmark mark='b'/> The online business sold {O['ea']['sales']:.1f} billion, kept {O['ea']['gm']:.0f} "
-             f"cents and earned {O['ea']['om']:.1f}. It grew sixteen per cent in the year against two for the high-touch "
-             "business, but it earns less on each dollar: in this series' reading, a buyer comparing prices on a screen pays "
-             "less for the same glove than one whose rep keeps the stockroom full. And notice that the online business is "
-             "still a distributor: it buys the goods, stores them and ships them. Only the salesperson has gone.",
+             f"<bookmark mark='a'/> The high-touch business sold {O['ht']['sales']:.0f} billion dollars in 2025 and earned "
+             f"{O['ht']['om']:.0f} cents of operating profit on each dollar. <bookmark mark='b'/> The online business sold "
+             f"{O['ea']['sales']:.1f} billion and earned {O['ea']['om']:.1f}. It grew sixteen per cent in the year against "
+             "two for the high-touch business, but it keeps less of each dollar, at every step from the goods to the "
+             "profit. The reason is not hard to see: a buyer comparing prices on a screen pays less for the same glove "
+             "than one whose rep keeps the stockroom full. And notice that the online business is still a distributor: it "
+             "buys the goods, stores them and ships them. Only the salesperson has gone.",
              base=[t[0], src], steps=[t[1], t[2]])
 
     def reading(self):
@@ -57,7 +57,7 @@ class Online(VoiceoverScene):
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([0, 0.2, 0])
         tag = estimate_tag("this series' reading", size=12)
         beat(self,
-             "In this series' reading: <bookmark mark='a'/> the internet moved the order onto a screen. "
+             "Put the chapter together. <bookmark mark='a'/> The internet moved the order onto a screen. "
              "<bookmark mark='b'/> It made prices easier to compare, and thinned the margin where buyers compare. "
              "<bookmark mark='c'/> But it did not move the stock, the credit or the truck: someone still has to hold the "
              "goods and bring them tomorrow. <bookmark mark='d'/> So the distributors became online businesses themselves, "

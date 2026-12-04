@@ -51,8 +51,9 @@ class Three(VoiceoverScene):
              f"of a town's pharmacies, a driver manages {a['stops']:.0f} stops, at {a['cps']:.0f} dollars each. "
              f"<bookmark mark='b'/> Serving two-fifths, {b['stops']:.0f} stops, at {b['cps']:.0f} dollars. On a delivery of "
              f"{U['route_drop']:,.0f} dollars of medicine the difference is {100 * (a['share'] - b['share']):.2f} cents on the "
-             f"dollar: about a tenth of the whole operating margin of {100 * (U['gm'] - U['opex']):.1f} cents. In a business "
-             "this thin, the biggest local player can undercut the rest and still earn more.",
+             "dollar. That sounds like nothing, until you set it beside the whole operating margin, the cent and a half left "
+             "after every cost: it is about a tenth of it. In a business this thin, the biggest local player can undercut "
+             "the rest and still earn more.",
              base=[ch.frame, tag], steps=[VGroup(ch.lines["cost a stop"], m1), m2])
 
     def size(self):
@@ -70,7 +71,7 @@ class Three(VoiceoverScene):
              f"<bookmark mark='a'/> The three took in {H['big3_rev']:.0f} billion dollars in their latest years. "
              f"<bookmark mark='b'/> America's merchant wholesalers of drugs, all of them, sold about "
              f"{T['drugs'][y] * 1e3:,.0f} billion in {y}. Allowing for the parts of the three's revenue earned abroad or "
-             "outside drug wholesaling, in this series' reading they handle the great majority of America's medicines.",
+             "outside drug wholesaling, our arithmetic says they handle most of America's medicines.",
              base=[rows.axis, note, src, tag], steps=[rows[0], rows[1]])
 
     def customers(self):

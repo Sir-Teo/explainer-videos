@@ -7,7 +7,7 @@ class Landscape(VoiceoverScene):
     def construct(self):
         card(self, 9, "The landscape, November 2026", "Who are the insurers, and which earn the most on their capital?",
              "Chapter nine. The landscape, as of November 2026: car and home insurers, commercial insurers, reinsurers, life "
-             "insurers, the brokers and two newcomers.", lit=("moat", "change"))
+             "insurers, the brokers, two newcomers, and the giants outside America.", lit=("moat", "change"))
         self.premiums()
         self.returns()
         self.brokers()

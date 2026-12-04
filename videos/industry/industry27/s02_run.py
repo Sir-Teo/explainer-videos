@@ -105,7 +105,7 @@ class Run(VoiceoverScene):
         tag = estimate_tag("the Works: at most one order every three years", size=12)
         beat(self,
              "This is when each rule ordered. <bookmark mark='a'/> The follower ordered at the tops: "
-             f"{WORD[n['follow']]} ships, each as a boom was under way. <bookmark mark='b'/> The contrarian ordered in the "
+             f"{WORD[n['follow']]} ships, each while earnings were high. <bookmark mark='b'/> The contrarian ordered in the "
              f"troughs: {WORD[n['against']]} ships. <bookmark mark='c'/> And the steady owner, {WORD[n['steady']]}, one every "
              "three years, in good times and bad.",
              base=[ch.frame, ch.lines["earnings a day"], tag], steps=[[lf, fo], [la, ag], [ls, st]])

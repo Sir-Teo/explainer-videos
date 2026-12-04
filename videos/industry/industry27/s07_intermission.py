@@ -17,7 +17,7 @@ class Intermission(VoiceoverScene):
                         ylabel="producer prices for deep-sea freight transportation, 1989 = 1", width=9.4, height=4.4,
                         center=(-0.6, -0.45), label_end=False)
         k = max(E["ppi_long"], key=E["ppi_long"].get)
-        m1 = marker(ch.ax, 2025, E["ppi_long"][2025], f"2025: x{E['ppi_long'][2025]:.1f}", RATE, side=LEFT)
+        m1 = marker(ch.ax, 2025, E["ppi_long"][2025], f"2025: x{E['ppi_long'][2025]:.1f}", RATE, side=DOWN)
         m2 = marker(ch.ax, 2026, E["ppi_2026"], f"2026, first {E['ppi_2026_n']} months: x{E['ppi_2026']:.1f}", BAD, side=LEFT)
         hd = tx("Intermission: freight, oil and imports", 22, WHITE, bold=True).to_edge(UP, buff=0.3)
         src = source("BLS, producer price index for deep sea freight transportation (annual averages), via FRED", size=12)
