@@ -337,25 +337,34 @@ def _fill(p: Paragraph, candidates: list) -> Paragraph:
     pattern = re.compile("(.+?)".join(re.escape(x) for x in parts), re.S)
     for line in candidates:
         m = pattern.fullmatch(line)
-        if m and all(len(g) <= 40 or g.strip() in opts for g, opts in zip(m.groups(), options)):
+        if m and all(len(g) <= 40 or any(o.fullmatch(g) for o in opts) for g, opts in zip(m.groups(), options)):
             return Paragraph(line, p.kind)
     return p
 
 
-def _branches(expr: str) -> set[str]:
-    """The words a gap can only be, when it is a choice between literal strings (``'a' if x else 'b'``), so a long
-    phrase may fill it; any other gap is a computed value, and only a short one is trusted to fill it."""
+def _branches(expr: str) -> list:
+    """What a gap can only be, when it is a choice between written phrases (``'a' if x else 'b'``, or an f-string
+    branch whose own computed parts are short), as patterns, so a long phrase may fill it; any other gap is a
+    computed value, and only a short one is trusted to fill it."""
     try:
         node = ast.parse(expr, mode="eval").body
     except SyntaxError:
-        return set()
-    out = set()
+        return []
+    branches = []
     while isinstance(node, ast.IfExp):
-        if isinstance(node.body, ast.Constant) and isinstance(node.body.value, str):
-            out.add(node.body.value.strip())
+        branches.append(node.body)
         node = node.orelse
-    if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        out.add(node.value.strip())
+    branches.append(node)
+    out = []
+    for b in branches:
+        if isinstance(b, ast.Constant) and isinstance(b.value, str):
+            body = re.escape(b.value.strip())
+        elif isinstance(b, ast.JoinedStr):
+            body = "".join(re.escape(v.value) if isinstance(v, ast.Constant) else ".{1,40}?" for v in b.values).strip()
+        else:
+            continue
+        if body:
+            out.append(re.compile(r"\s*" + body + r"\s*", re.S))
     return out
 
 
