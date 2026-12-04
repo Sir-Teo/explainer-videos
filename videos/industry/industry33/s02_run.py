@@ -11,6 +11,7 @@ class Run(VoiceoverScene):
         self.picture()
         self.dollar()
         self.money()
+        self.choose()
         self.service()
         self.drop()
         self.lesson()
@@ -28,7 +29,9 @@ class Run(VoiceoverScene):
                        y=-2.2, size=30, span=8)
         tag = estimate_tag("the Works: a distributor with McKesson's margins and payment terms (explainer/industry/works/distributor.py)", size=12)
         beat(self,
-             "Here is the business. <bookmark mark='a'/> Makers ship you pallets of medicine every week or two. "
+             "Here is the business. It lives in the Works, the model companies these films build in code, so that every "
+             "choice can be tried; this one has McKesson's own margins and payment terms. <bookmark mark='a'/> Makers "
+             "ship you pallets of medicine every week or two. "
              "<bookmark mark='b'/> You hold it in one warehouse. <bookmark mark='c'/> And every day your vans take small "
              "totes to pharmacies, a few boxes of this and a few of that, so that none of them needs a stockroom. "
              f"<bookmark mark='d'/> You sell {U['sales'] / 1e9:.0f} billion dollars a year and keep "
@@ -54,8 +57,9 @@ class Run(VoiceoverScene):
              f"Follow a dollar. <bookmark mark='a'/> {100 * parts[0][1]:.1f} cents goes straight to the maker of the "
              f"medicine. <bookmark mark='b'/> Magnify the rest. {100 * parts[1][1]:.1f} cents pays for the warehouse, the "
              f"vans, the drivers and the people who pick each order. <bookmark mark='c'/> {100 * parts[2][1]:.1f} cents is "
-             f"left. <bookmark mark='d'/> That sliver is the whole business: on your {U['sales'] / 1e9:.0f} billion dollars "
-             f"of sales, about {b['op'] / 1e6:.0f} million dollars of operating profit.",
+             "left. <bookmark mark='d'/> That sliver is the whole business. But a sliver of a very large number is still "
+             "a large number: because you serve a whole region rather than one street, it comes to about "
+             f"{b['op'] / 1e6:.0f} million dollars of operating profit.",
              base=[hd, tag], steps=[VGroup(bar[0], l0), VGroup(bar[1], guide, zoom[0], l1), VGroup(bar[2], zoom[1], l2), cap])
 
     def money(self):

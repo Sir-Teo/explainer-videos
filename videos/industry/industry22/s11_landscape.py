@@ -58,7 +58,8 @@ class Landscape(VoiceoverScene):
         g = {c["name"]: c for c in C}
         W = R["landscape"]["world"]
         with self.voiceover(
-            "Here is the industry in one picture: each company by its revenue and by what it typically kept of each dollar. "
+            "Where do the brands sit? Each dot is a company, placed by its revenue and by what it typically kept of each "
+            "dollar. "
             f"<bookmark mark='a'/> The home and personal care makers: P&G, the largest, kept about {100 * g['Procter & Gamble']['margin']:.0f} "
             f"cents; Colgate and Church and Dwight about {100 * g['Colgate-Palmolive']['margin']:.0f}; Clorox and Estee "
             "Lauder less, about six. <bookmark mark='b'/> The food makers, from Hershey's "
@@ -75,9 +76,9 @@ class Landscape(VoiceoverScene):
             "brands and marketing. Kao, Japan's maker of Attack detergent and Merries nappies, kept about seven, with more "
             "than two fifths of its sales outside Japan. Hindustan Unilever, three fifths owned by Unilever and India's "
             f"largest maker of everyday goods by its own account, kept {100 * g['Hindustan Unilever']['margin']:.0f}. "
-            "And far off the top of the chart, Kweichow Moutai, which distils China's best-known baijiu, a liquor made "
-            "from sorghum, kept about half of every yuan it took. Making its flagship liquor cost it less than seven cents "
-            "of each yuan of its price: the clearest case in this film of a price that is nearly all name."
+            "And far off the top of the chart, Kweichow Moutai, which distils baijiu, China's grain liquor, from sorghum, "
+            "kept about half of every yuan it took. Making its flagship Moutai liquor cost less than seven per cent of what "
+            "it sold for: the clearest case in this film of a price that is nearly all name."
         ) as vo:
             self.play(FadeIn(pa), FadeIn(zero), FadeIn(xl), FadeIn(hd), FadeIn(key), FadeIn(src), run_time=1.0)
             for mk, grp in zip("abcde", ("home", "food", "drink", "tobacco", "world")):

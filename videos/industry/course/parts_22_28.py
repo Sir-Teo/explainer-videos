@@ -233,13 +233,16 @@ PARTS = [
               "blocked it in March 2021. The viewer owns ships for thirty years in a market where a ship earns $10k a day "
               "when the fleet is idle and $100k when it is full, and ships ordered today arrive in three: ordering with the "
               "market buys ships at $112m that arrive into the bust and returns 8%; ordering against it buys at $66m and "
-              "returns 136%. Fuel a day rises with the cube of speed, so ships sail slowly. The world's ports handled 913m TEU "
+              "returns 136%; ordering steadily, one ship every three years, returns 87%. Fuel a day rises with the cube of "
+              "speed, so ships sail slowly. The world's ports handled 913m TEU "
               "in 2024; the fleet grew from 25m TEU to 33.3m in four years, with 11.3m more on order. ZIM's freight went "
               "from $1,009 a TEU in 2019 to $3,240 in 2022 and $1,203 in 2023; it earned $4.6bn in 2021 and lost $2.7bn in "
               "2023, while the lessors that rent it ships kept steady margins. Houthi attacks halved traffic through Suez "
               "and nearly doubled it round the Cape; in 2026 the Strait of Hormuz fell from 85 ships a day to about three, "
               "and Frontline's tankers earned $148,500 a day against a $24,100 breakeven. Forwarders keep steady thin "
-              "margins; the Jones Act protects half of Matson's ocean revenue. The series gives 60% that Hapag-Lloyd "
+              "margins; the Jones Act protects half of Matson's ocean revenue. Beyond America the lines fell the same way: "
+              "Hapag-Lloyd kept 49 cents of each dollar in 2022 and 5 in 2025, COSCO Shipping 28 and 14, ONE 51 and under "
+              "one (in its years to March), while India's Adani Ports, which owns quays, kept a quarter and then a third. The series gives 60% that Hapag-Lloyd "
               "completes its purchase of ZIM by 30 June 2027.",
         handoff="Part 28, airlines, turns to the industry that made distance fast and has lost money over most of its history.",
         outside="Cubes and squares; expected value; Part 4's fixed costs; Part 6's cycle; Part 8's oil; Part 24's toll roads; "

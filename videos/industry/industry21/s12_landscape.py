@@ -58,7 +58,7 @@ class Landscape(VoiceoverScene):
         W = R["landscape"]["world"]
         cents = lambda n: f"{100 * g[n]['margin']:.0f}"
         with self.voiceover(
-            "Here is the industry in one picture: each company by its revenue and by what it typically kept of each dollar. "
+            "Set every company on one chart, across by its revenue and up by what it typically kept of each dollar. "
             "<bookmark mark='a'/> The device makers spread widely. Edwards, with its heart valves, and Intuitive, with its "
             f"robots, kept about {cents('Edwards')} and {cents('Intuitive')} cents; Medtronic and Stryker about "
             f"{cents('Medtronic')} and {cents('Stryker')}; Baxter, which sells hospital supplies, lost money. "
