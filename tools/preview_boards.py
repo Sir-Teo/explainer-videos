@@ -38,9 +38,10 @@ def _stills(job):
     module, cls, method, width = job
     import manim as mn
     import numpy as np
-    from manim.utils import tex_file_writing
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from shared_tex import share
 
-    tex_file_writing.delete_nonsvg_files = lambda *a, **k: None  # previews run side by side and would delete each other's files
+    share()
     from PIL import Image
 
     mn.config.update({"pixel_width": width, "pixel_height": width * 9 // 16, "text_dir": f"/tmp/boards_{os.getpid()}/texts",

@@ -47,6 +47,10 @@ def run_scene(module: str, cls: str, out: str) -> None:
     config.disable_caching = True
     config.frame_rate = 5       # nothing is drawn: enough steps to keep the timing
     config.media_dir = str(Path(out).with_suffix(""))
+    sys.path.insert(0, str(ROOT / "tools"))
+    from shared_tex import share
+
+    share()         # typeset each line once, not once per audit
     from explainer.director import box, is_tag, is_text
 
     Scene = getattr(importlib.import_module(module), cls)
@@ -98,7 +102,9 @@ def run_scene(module: str, cls: str, out: str) -> None:
             while f and not (f.f_code.co_filename.replace("\\", "/").rsplit("/", 1)[-1].startswith("s")
                              and "/videos/" in f.f_code.co_filename.replace("\\", "/")):
                 f = f.f_back
-            rows.append([dt, not still, last["size"] * zoom if last["size"] else None,
+            big = getattr(self, "_big", None)       # said large by the director: that is what is read, until it is filed
+            size = min(w.font_size for w in big[0].words) if big and big[0] in self.mobjects else last["size"]
+            rows.append([dt, not still, size * zoom if size else None,
                          bool(on) and not any(picture(m) for m in on),
                          f.f_code.co_name if f else "", last["size"], last.get("text", "")])
             return r
