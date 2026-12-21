@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ40.common import *  # noqa: F403
 
 
@@ -95,23 +98,11 @@ class Practice(VoiceoverScene):
 
     def precision(self):
         P = load("practice")
-        rows = [(rf"Gini, \ {P['n']:,} people", P["gini"], "{:.3f}", 1.0),
-                (r"Gini, \ 200 people", P["gini_small"], "{:.3f}", 1.0),
-                (rf"top 1\% share, \ {P['n']:,} people", P["top1"], "{:.1f}\\%", 100.0),
-                (r"top 1\% share, \ 200 people", P["top1_small"], "{:.1f}\\%", 100.0)]
-        lines = VGroup()
-        for k, (nm, v, fmt, sc) in enumerate(rows):
-            y = 1.4 - 0.95 * k
-            lo, hi = v["value"] - 1.96 * v["se"], v["value"] + 1.96 * v["se"]
-            lines.add(VGroup(
-                label(nm, font_size=21, color=WHITE).next_to(np.array([-0.6, y, 0]), LEFT, buff=0.2),
-                label((fmt.format(sc * v["value"])) + rf" \ (95\%: \ {fmt.format(sc * lo)} to {fmt.format(sc * hi)})",
-                      font_size=21, color=E.ACCENT if k % 2 else MIDDLE).next_to(np.array([-0.4, y, 0]), RIGHT,
-                                                                                 buff=0.1)))
-        head = label(r"a sample is not the population", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
-        foot = label(r"the top of a distribution is where samples are thinnest: \ tax records, \ not surveys, \ for "
-                     r"top shares", font_size=19, color=GREY_A).to_edge(DOWN, buff=0.7)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
+        def bar(key, k, fmt, c, w):
+            # an estimate and its interval, drawn in proportion to its error
+            v = P[key]
+            return VGroup(label(fmt.format(k * v["value"]), font_size=80, color=c), VGroup(Line(LEFT * w / 2, RIGHT * w / 2, color=c, stroke_width=7), Dot(radius=0.14, color=WHITE))).arrange(DOWN, buff=0.25)
         with self.voiceover(
             "And every number from a sample comes with uncertainty, largest at the top. <bookmark mark='a'/> With "
             f"{P['n']:,} of the Island's people, the Gini is {P['gini']['value']:.2f}, give or take two "
@@ -120,9 +111,11 @@ class Practice(VoiceoverScene):
             "interval spans several points; <bookmark mark='d'/> from two hundred, two people in the top percent, "
             "it is too wide to be useful. That is why top shares come from tax records, which cover everyone who files."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, l_ in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l_, shift=RIGHT * 0.1))
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.people(6, MIDDLE, 1.2, 3), B.pic("gauge_face", 2.2), buff=1.0), r"every number from a sample is uncertain, most at the top", E.ACCENT),
+                B.Panel(bar("gini", 1.0, r"{:.2f}", LORENZ, 2.0), rf"the Gini, from {P['n']:,} people".replace(",", "{,}"), LORENZ),
+                B.Panel(VGroup(bar("gini", 1.0, r"{:.2f}", LORENZ, 2.0), bar("gini_small", 1.0, r"{:.2f}", LOSS, 2.0 * P["gini_small"]["se"] / P["gini"]["se"])).arrange(DOWN, buff=0.7), r"from 200 people: wider", LOSS),
+                B.Panel(B.row(B.people(20, TOP, 0.8, 10), bar("top1", 100.0, r"{:.1f}\%", TOP, 2.6), buff=0.9), r"the top one percent's share rests on twenty people", TOP),
+                B.Panel(B.row(B.people(2, TOP, 1.1), bar("top1_small", 100.0, r"{:.1f}\%", LOSS, 2.6 * P["top1_small"]["se"] / P["top1"]["se"]), D.folder(1.6), buff=0.8), r"or on two. so top shares come from tax records", LOSS),
+            ], tag=tag)
         self.clear_scene()

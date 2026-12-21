@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ60.common import *  # noqa: F403
 
 
@@ -13,19 +16,11 @@ class Dynamic(VoiceoverScene):
         self.evidence()
 
     def bellman(self):
-        rows = VGroup(
-            label(r"the state: \ $t$ days into the sale, \ $x$ seats left", font_size=24, color=WHITE),
-            MathTex(r"V_t(x) = \max_{p}\; \mathbb{E}\Big[\, p \min(D, x) + V_{t+1}\big(x - \min(D, x)\big) \Big], "
-                    r"\quad D \sim \text{Poisson}\big(\lambda_t e^{-p/\mu_t}\big)", font_size=32, color=E.ACCENT),
-            label(r"start at the last day, \ $V_{60}(x) = 0$: \ an empty seat at departure is worth nothing",
-                  font_size=21, color=GREY_A),
-            label(r"step back one day at a time: \ for every $x$, \ try every fare, \ keep the best", font_size=21,
-                  color=GREY_A),
-            label(r"$V_t(x) - V_t(x - 1)$: \ the value of one more seat today, \ the fare's floor", font_size=21,
-                  color=OPT),
-        ).arrange(DOWN, buff=0.4).move_to(DOWN * 0.1)
         tag = published_tag(r"Gallego and van Ryzin, \ Management Science (1994); \ Bellman (1957)", corner=DL,
-                            font_size=12)
+                            font_size=16)
+        def seats(n, left):
+            # a cabin with some seats still for sale
+            return VGroup(*[RoundedRectangle(corner_radius=0.07, width=0.36, height=0.36, stroke_width=0, fill_color=LEIS if k >= n - left else GREY_D, fill_opacity=0.95) for k in range(n)]).arrange_in_grid(cols=6 if n > 8 else 4, buff=0.12)
         with self.voiceover(
             "The Play-it's best policy comes from dynamic programming, the tool of Part fifty-one. <bookmark "
             "mark='a'/> The state is how far into the sale we are, and how many seats are left. <bookmark "
@@ -38,10 +33,14 @@ class Dynamic(VoiceoverScene):
             "seats and x minus one is what one more seat is worth today, and no fare below it makes sense: it is "
             "Littlewood's comparison, made every day."
         ) as vo:
-            self.play(FadeIn(tag))
-            for k, mk in enumerate("abcde"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.plane(3.6), B.pic("two_paths", 2.0), buff=1.0), r"the best policy comes from dynamic programming", E.ACCENT),
+                B.Panel(B.row(B.named(B.pic("clock", 1.8), r"how far in", AIR, 48), B.named(seats(24, 9), r"seats left", LEIS, 48), buff=1.6), r"the state: two numbers", AIR),
+                B.Panel(MathTex(r"V_t(x) = \max_p\ \mathbb{E}\big[\,p\,\min(D, x) + V_{t+1}(x - \min(D, x))\,\big]", font_size=110), r"today's sales, plus what's left for tomorrow", OPT),
+                B.Panel(B.row(D.plane(3.0), seats(8, 3), label(r"\$0", font_size=170, color=COST), buff=0.8), r"work backwards: at departure, an empty seat is worth nothing", COST),
+                B.Panel(B.row(*[B.named(B.pic("clock", 1.0 + 0.0 * k), t, GREY_A, 42) for k, t in enumerate((r"3 days", r"2 days", r"1 day", r"departure"))], B.arrow(1.4, OPT).flip(), buff=0.8), r"step back a day at a time: for each seat count, the best fare", OPT),
+                B.Panel(MathTex(r"\underbrace{V_{t+1}(x) - V_{t+1}(x-1)}_{\text{what one more seat is worth}}", font_size=140, color=LEIS), r"never sell it for less. Littlewood's rule, every day", LEIS),
+            ], tag=tag)
         self.clear_scene()
 
     def policy(self):

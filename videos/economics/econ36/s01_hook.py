@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ36.common import *  # noqa: F403
 
 
@@ -80,13 +83,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why do similar countries trade similar goods?", font_size=26, color=ARCH),
-            label(r"why does trade fall so fast with distance, \ and stop at borders?", font_size=26, color=FISH),
-            label(r"why do so few firms export, \ and what happens to the rest?", font_size=26, color=FIRM),
-            label(r"what did imports from China do to American towns?", font_size=26, color=CHINA),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "This part's question: why is most trade between similar countries, and what did a generation of "
             "imports from China do? <bookmark mark='a'/> Why do similar countries trade similar goods? "
@@ -94,10 +90,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='c'/> Why do so few firms export, and what happens to the rest? <bookmark mark='d'/> "
             "And what did the surge of imports from China do to the American towns that made the same things?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.ship(3.4), D.world_map(4.2, color=GREY_C), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"who really trades with whom, and what did it do?", E.ACCENT),
+                B.Panel(B.row(D.car(2.8, color=USA), VGroup(B.arrow(1.8), B.arrow(1.8).flip()).arrange(DOWN, buff=0.4), D.car(2.8, color=GBR), buff=0.7), r"why do similar countries swap similar goods?", FISH),
+                B.Panel(B.row(B.plot((lambda x: 0.12 / (x + 0.14), GAIN), w=3.8, h=2.3, names=((r"distance", 0.6, -0.14, GREY_A),)), B.pic("lock", 1.7), buff=1.0), r"why does it fade so fast, and stop at borders? (schematic)", GAIN),
+                B.Panel(B.row(B.many(lambda j: D.factory(0.8), 10, 5, 0.2), B.arrow(), D.ship(2.6), buff=0.8), r"why do so few firms export?", FIRM),
+                B.Panel(B.row(D.ship(3.0), B.arrow(), B.crossed(D.factory(2.2)), D.house(1.6), buff=0.7), r"and what did imports from China do to the towns that made the same?", CHINA),
+            ])
         self.clear_scene()
 
     def title(self):

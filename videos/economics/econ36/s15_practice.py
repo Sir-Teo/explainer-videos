@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ36.common import *  # noqa: F403
 
 
@@ -13,17 +16,7 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"the people who do this", font_size=27, color=E.ACCENT),
-            label(r"trade-policy modellers: \ quantitative models with real trade shares, \ at ministries and "
-                  r"the ITC", font_size=21, color=GAIN),
-            label(r"supply-chain strategists: \ where to source, \ how much to stock, \ what a tariff costs",
-                  font_size=21, color=ARCH),
-            label(r"trade economists at firms and banks: \ gravity, \ pass-through, \ exposure", font_size=21,
-                  color=FISH),
-            label(r"local and regional analysts: \ which places a shock will hit", font_size=21, color=CHINA),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"USITC; \ OECD TiVA; \ CEPII", corner=DR, font_size=12)
+        tag = published_tag(r"USITC; \ OECD TiVA; \ CEPII", corner=DR, font_size=16)
         with self.voiceover(
             "Who does this for a living? <bookmark mark='a'/> Trade ministries and agencies like America's "
             "International Trade Commission run quantitative models built on real trade shares, the hat algebra of "
@@ -33,10 +26,13 @@ class Practice(VoiceoverScene):
             "measure pass-through. <bookmark mark='d'/> And regional economists now map which places a shock will "
             "hit, the lesson of the China shock."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), D.ship(3.2), buff=1.0), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(D.capitol(2.4), D.laptop(2.4), D.certificate(2.0, title="TREATY"), buff=0.8), r"trade ministries: what would this agreement do?", GAIN),
+                B.Panel(B.row(D.warehouse(2.2), B.pic("two_paths", 2.0), D.parcel(1.6), buff=0.9), r"supply-chain planners: where to buy, how much to stock", FIRM),
+                B.Panel(B.row(D.bank_building(2.3), B.pic("scatter", 2.0), D.price_tag("$", 1.7), buff=0.9), r"banks: gravity, and who bears a tariff", FISH),
+                B.Panel(B.row(D.world_map(4.2, color=GREY_C), D.magnifier(1.1), D.house(1.7), buff=0.7), r"and regional economists: which places will it hit?", CHINA),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

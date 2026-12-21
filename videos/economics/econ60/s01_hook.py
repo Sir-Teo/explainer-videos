@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ60.common import *  # noqa: F403
 
 
@@ -95,14 +98,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what do firms say they do, \ and why?", font_size=26, color=FIRM),
-            label(r"how do you learn what buyers will pay?", font_size=26, color=TEST),
-            label(r"how should a price move as seats sell and the date nears?", font_size=26, color=AIR),
-            label(r"versions, \ bundles, \ promotions, \ and one price for every store", font_size=26, color=SHOP),
-            label(r"and when costs jump, \ how much reaches the shelf?", font_size=26, color=PPI),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: how do firms actually set prices, and how much of the theory do they use? <bookmark "
             "mark='a'/> What do firms say they do, and why? <bookmark mark='b'/> How do you learn what buyers "
@@ -110,10 +105,14 @@ class Hook(VoiceoverScene):
             "mark='d'/> Why sell versions and bundles, run promotions, and charge one price in every store? "
             "<bookmark mark='e'/> And when costs jump, how much reaches the shelf?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.price_tag("$ ?", 2.8), D.person(2.2, color=FIRM), D.book(2.0), buff=0.9), r"how do firms really set prices?", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=FIRM), B.bubble(r"cost, plus a bit", FIRM, 66), buff=0.6), r"what do they say they do, and why?", FIRM),
+                B.Panel(B.row(B.people(3, LEIS, 1.5), D.price_tag("$ ?", 1.9), D.magnifier(1.0), buff=0.9), r"how do you learn what buyers will pay?", TEST),
+                B.Panel(B.row(D.plane(3.4), B.pic("clock", 1.8), D.price_tag("$ up", 1.8), buff=0.7), r"how should a price move as the seats sell?", AIR),
+                B.Panel(B.row(D.parcel(1.2), D.parcel(1.7), D.parcel(2.3), D.price_tag("SALE", 2.0), D.shop(1.8), buff=0.6, edge=DOWN), r"why versions, bundles, sales, one price everywhere?", SHOP),
+                B.Panel(B.row(D.wheat(1.9), B.named(B.coins(5, 1.7, color=COST), r"costs jump", COST, 46), B.arrow(), D.cart(1.9), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"and when costs jump, how much reaches the shelf?", PPI),
+            ])
         self.clear_scene()
 
     def title(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ40.common import *  # noqa: F403
 
 
@@ -60,7 +63,6 @@ class PlayIt(VoiceoverScene):
 
     def reveal(self):
         G = load("guess")
-        cards = self.cards
         tag = data_tag(r"Piketty and Saez (2022 update); \ Federal Reserve DFA via FRED; \ Chetty et al. (2014, "
                        r"2017)", corner=DR, font_size=11)
         with self.voiceover(
@@ -73,8 +75,11 @@ class PlayIt(VoiceoverScene):
             f"{100 * G['absmob1984']:.0f} percent out-earn their parents, against {100 * G['absmob1940']:.0f} percent "
             "of those born in 1940. Keep your guesses: each of these numbers has a chapter."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, c in zip("abcd", cards):
-                vo.wait_until(mk)
-                self.play(FadeIn(c[2], scale=1.2), FadeIn(c[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("exam", 2.4), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"here are the answers", E.ACCENT),
+                B.Panel(B.row(B.people(5, TOP, 1.2, 5, lit=(0,), other=GREY_D), B.donut(G["top1_income"] / 100, TOP, r=1.2, says=rf"{G['top1_income']:.1f}\%"), buff=1.0), r"of all income, to the richest one percent, in 2022", TOP),
+                B.Panel(B.row(B.donut(G["top1_wealth"] / 100, WEALTH, r=1.35, says=rf"{G['top1_wealth']:.1f}\%")), r"of all wealth, about a third", WEALTH),
+                B.Panel(B.bars([(100 * G["q5q1"], rf"{100 * G['q5q1']:.1f}\%", r"as it is", CHILD), (20, r"20\%", r"if parents didn't matter", GREY_B)], width=1.8, buff=3.4), r"from the bottom fifth to the top", CHILD),
+                B.Panel(B.bars([(100 * G["absmob1940"], rf"{100 * G['absmob1940']:.0f}\%", r"born in 1940", GREY_B), (100 * G["absmob1984"], rf"{100 * G['absmob1984']:.0f}\%", r"born in 1984", PARENT)], width=1.8, buff=3.0), r"children who out-earn their parents", PARENT),
+            ], tag=tag)
         self.clear_scene()

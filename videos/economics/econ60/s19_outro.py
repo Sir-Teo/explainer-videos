@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ60.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -61,36 +64,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        C, J, X, P, L, M, B, H, Ch, Pt, Bd = (load(x) for x in (
-            "costplus", "conjoint", "experiment", "playit", "rm", "menu", "bundle", "hilo", "chain", "passthrough",
-            "bandit"))
+        C, J, X, P, L, M, B_, Pt = (load(x) for x in ("costplus", "conjoint", "experiment", "playit", "rm", "menu", "bundle", "passthrough"))
         Rr = P["rules"]
         items = [
-            (rf"cost-plus survives: \ a fixed markup earned {100 * C['fixed']:.1f}\% of the best", FIRM),
-            (rf"conjoint: \ wifi worth \${J['wtp']['wifi']:.1f}, \ legroom \${J['wtp']['legroom']:.1f}", TEST),
-            (rf"interference: \ the A/B test +{100 * X['naive']:.1f} points, \ the truth +{100 * X['global']:.1f}",
-             COST),
-            (rf"Play it: \ start low and raise, \ \${Rr['start low, raise']['mean']:,.0f} a flight"
-             .replace(",", "{,}"), LEIS),
-            (rf"Littlewood: \ protect {L['littlewood']['y_star']} seats while P(sell high) $> p_L/p_H$", BUS),
-            (rf"overbooking: \ {L['overbooking']['best']} tickets for 100 seats", AIR),
-            (r"dynamic programming: \ a fare for every day and every seat left", OPT),
-            (rf"versions: \ three earn {M['menu']['profit']:.3f}, \ one {M['menu']['profit_one']:.3f}", AIR),
-            (rf"bundles: \ {B['rows'][-1]['revenue_per_good']:.2f} per good in a bundle of 100, \ against 0.25", OPT),
-            (r"reference prices: \ high-low beats everyday low when shoppers value a deal", BUS),
-            (rf"food pass-through: \ {Pt['cum'][-1]:.2f} in quiet years; \ more in 2021--23", PPI),
-            (r"Thompson sampling: \ learn the price while charging it", LEIS),
+            (B.say_(rf"{100 * C['fixed']:.1f}\%", FIRM, 72), r"of the best, from a fixed markup", FIRM),
+            (B.row(B.say_(rf"\${J['wtp']['legroom']:.1f}", TEST, 64), D.plane(1.4), buff=0.2), r"legroom, priced from choices", TEST),
+            (B.row(label(rf"$+{100 * X['naive']:.1f}$", font_size=46, color=GREY_B), B.arrow(0.6), label(rf"$+{100 * X['global']:.1f}$", font_size=52, color=COST), buff=0.15), r"points: the test, then the truth", COST),
+            (D.price_tag("$ up", 1.7), rf"start low, raise: \${Rr['start low, raise']['mean']:,.0f} a flight".replace(",", "{,}").replace("low{,}", "low,"), LEIS),
+            (B.say_(rf"{L['littlewood']['y_star']}", BUS, 80), r"seats kept for late, dear buyers", BUS),
+            (B.say_(rf"{L['overbooking']['best']}", AIR, 80), r"tickets, for 100 seats", AIR),
+            (B.table_(1.8, 1.3), r"a fare for every state", OPT),
+            (B.row(D.parcel(0.7), D.parcel(1.0), D.parcel(1.4), buff=0.15, edge=DOWN), r"versions, damaged on purpose", AIR),
+            (B.say_(rf"{B_['rows'][-1]['revenue_per_good']:.2f}", OPT, 76), r"a good in big bundles, not 0.25", OPT),
+            (D.price_tag("SALE", 1.7), r"the regular price makes the deal", BUS),
+            (B.say_(rf"{Pt['cum'][-1]:.2f}", PPI, 76), r"of a food cost, passed on", PPI),
+            (B.row(B.pic("dice", 1.0), D.price_tag("$", 1.1), buff=0.25), r"learn a price while charging it", LEIS),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 60, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del H, Ch, Bd
+        head = label(r"Part 60, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty in twelve lines. <bookmark mark='r1'/> Cost-plus survives because the top is flat and the "
             "elasticity unknown. <bookmark mark='r2'/> Conjoint choices reveal what features are worth. <bookmark "
@@ -103,10 +93,7 @@ class Outro(VoiceoverScene):
             "<bookmark mark='r12'/> And prices can be learned while they are set."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

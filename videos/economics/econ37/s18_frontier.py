@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ37.common import *  # noqa: F403
 
 
@@ -50,16 +53,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"remote work: \ do ideas still need the face-to-face city?", font_size=21, color=CITY),
-            label(r"the climate: \ heat, \ floods and rising seas on valuable land", font_size=21, color=RENT),
-            label(r"density and emissions: \ do compact cities pollute less per person?", font_size=21, color=GAIN),
-            label(r"sorting: \ how much of the big-city premium is the city?", font_size=21, color=WAGE),
-            label(r"housing: \ how much output do tight cities really cost?", font_size=21, color=GOLD),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
         tag = published_tag(r"Barrero, \ Bloom and Davis; \ Hsieh and Moretti (2019); \ Greaney (2026)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The frontier's open questions. <bookmark mark='a'/> Remote work: if ideas spread face to face, as "
             "Marshall thought, can a city's learning survive when its workers meet less? <bookmark mark='b'/> The "
@@ -70,8 +65,12 @@ class Frontier(VoiceoverScene):
             "who chooses to live there? <bookmark mark='e'/> And housing: how much output do tight cities cost the "
             "nation, a number that moved by two orders of magnitude in one comment."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.3), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"the open questions", E.ACCENT),
+                B.Panel(B.row(D.laptop(2.2), D.house(1.8), B.pic("light_bulb", 1.6), B.crossed(B.people(3, ISLAND, 1.2)), buff=0.8), r"can a city still learn if we meet less?", TEAL),
+                B.Panel(B.row(B.city(3.4), D.storm(2.0), D.sailboat(1.8), buff=0.7), r"rising seas: defend where, retreat where?", LOSS),
+                B.Panel(B.row(B.city(2.8), B.crossed(D.car(2.2, color=ROAD)), B.coins(4, 1.4), buff=0.8), r"dense cities burn less fuel. but they're richer, too", AMENITY),
+                B.Panel(B.row(D.mortarboard(2.0), B.arrow(), B.city(3.0), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"is it the city, or who comes to live there?", WAGE),
+                B.Panel(B.row(D.house(1.9), B.pic("lock", 1.6), B.coins(6, 2.0), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"and what do tight cities cost the nation?", RENT),
+            ], tag=tag)
         self.clear_scene()

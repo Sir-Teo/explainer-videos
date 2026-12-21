@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ37.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -52,53 +55,37 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        S, T, M, A, Z, C, R, H, B, TR, P, W = (load(x) for x in (
-            "schelling", "thunen", "mono", "agglo", "zipf", "cp", "towns", "housing", "berlin", "transport", "place",
-            "wfh"))
+        S, M, A, Z, C, R, H, B_, W = (load(x) for x in ("schelling", "mono", "agglo", "zipf", "cp", "towns", "housing", "berlin", "wfh"))
         chk = H["chk"]
         items = [
-            (rf"Schelling: \ content with a third alike, \ {100 * S['start']:.0f}\% $\to$ {100 * S['final']:.0f}\% "
-             r"alike", TEAL),
-            (r"von Th\"unen: \ four rings; \ a railway pushes grain from 35 to 70 km", FARM),
-            (rf"the city: \ rent falls {M['grad']:.1f}\% a km; \ the car: \ edge {M['base']['edge']:.0f} $\to$ "
-             rf"{M['car']['edge']:.0f} km", CITY),
-            (rf"agglomeration: \ across towns {A['naive']:.3f}, \ movers {A['movers']:.3f}, \ France 0.02", WAGE),
-            (rf"Zipf: \ America's top 100, \ {Z['zeta_100']:.2f}; \ Gibrat's towns, \ {Z['gibrat_zeta']:.2f}", GOLD),
-            (rf"core and periphery: \ break {C['break']:.2f}, \ sustain {C['sustain']:.2f}", RENT),
-            (rf"spatial equilibrium: \ Harbour +10\%: \ rents +{100 * R['prod']['dlogr']:.0f}\%, \ utility "
-             rf"+{100 * R['prod']['dv']:.1f}\% everywhere", AMENITY),
-            (rf"housing: \ Saiz 0.60 to 5.45; \ prices since 2000, \ correlation {H['corr']:.2f}", RENT),
-            (r"rent control: \ tenants 20\% less mobile, \ rental supply $-$15\%", CITY),
-            (rf"Moving to Opportunity: \ +\${chk['gain']:,} a year, \ +{chk['pct']}\%, \ if moved before 13", GAIN),
-            (rf"Berlin: \ $\lambda$ = 0.07; \ the line city, \ near the Wall {100 * B['division'][-1]:+.0f}\%", WHITE),
-            (rf"transport and places: \ highways $-$18\% a city; \ working from home {W['last12']:.0f}\% of days",
-             ROAD),
+            (B.row(label(rf"{100 * S['start']:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{100 * S['final']:.0f}\%", font_size=60, color=TEAL), buff=0.2), r"alike, from mild preferences", TEAL),
+            (VGroup(*[Circle(radius=r, stroke_width=0, fill_color=c, fill_opacity=0.9) for r, c in ((0.75, FARM), (0.52, AMENITY), (0.28, GOLD))]), r"rings: land to the top bidder", FARM),
+            (B.plot((lambda x: 0.85 * 2.718 ** (-2 * x), RENT), w=2.3, h=1.4), rf"rent falls {M['grad']:.1f}\% a kilometre", CITY),
+            (B.row(label(f"{A['naive']:.3f}", font_size=48, color=GREY_B), B.arrow(0.7), label(f"{A['movers']:.3f}", font_size=54, color=WAGE), buff=0.2), r"density's pay, less the talent", WAGE),
+            (B.row(B.city(1.5), B.city(0.9), B.city(0.5), buff=0.15, edge=DOWN), r"Zipf's law, from luck", GOLD),
+            (D.locomotive(1.9), r"cheap transport can tip a country", RENT),
+            (D.scales(1.7), r"wages, rents, amenities balance", AMENITY),
+            (D.price_tag("RENT", 1.7), r"booms become rents", RENT),
+            (B.row(B.pic("lock", 1.0), D.house(1.2), buff=0.2), r"rent control: helps tenants, shrinks supply", CITY),
+            (B.say_(rf"$+{chk['pct']}\%$", GAIN, 76), r"pay, if moved as a child", GAIN),
+            (B.say_(rf"${100 * B_['division'][-1]:+.0f}\%$", WHITE, 72), r"near a wall, in the line city", WHITE),
+            (B.row(D.laptop(1.3), label(rf"{W['last12']:.0f}\%", font_size=60, color=ROAD), buff=0.2), r"of days, worked from home", ROAD),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 37, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        _ = (T, TR, P)
+        head = label(r"Part 37, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part thirty-seven in twelve lines. <bookmark mark='a'/> Mild preferences sort a board of coins. Land "
-            "goes to whoever bids most, so crops and then commuters arrange themselves in rings, and rents fall "
-            "with distance from the centre; cars spread cities out and lifts build them up. Density makes workers "
-            "more productive, by less than it seems, because talent sorts into cities. City sizes follow Zipf's "
-            "law, which random proportional growth explains. Falling transport costs can tip a country suddenly "
-            "into a core and a periphery. In spatial equilibrium, wages, rents and amenities move together, and "
-            "local booms become rents, above all where housing is hard to build. Rent control protects sitting "
-            "tenants and shrinks the supply. Better neighbourhoods raise the earnings of children who move young. "
-            "The Berlin Wall measured how local agglomeration is. And transport, and now remote work, keep "
+            "Part thirty-seven in twelve lines. <bookmark mark='r1'/> Mild preferences sort a board of coins. <bookmark mark='r2'/> Land "
+            "goes to whoever bids most, so crops and then commuters arrange themselves in rings, <bookmark mark='r3'/> and rents fall "
+            "with distance from the centre; cars spread cities out and lifts build them up. <bookmark mark='r4'/> Density makes workers "
+            "more productive, by less than it seems, because talent sorts into cities. <bookmark mark='r5'/> City sizes follow Zipf's "
+            "law, which random proportional growth explains. <bookmark mark='r6'/> Falling transport costs can tip a country suddenly "
+            "into a core and a periphery. <bookmark mark='r7'/> In spatial equilibrium, wages, rents and amenities move together, <bookmark mark='r8'/> and "
+            "local booms become rents, above all where housing is hard to build. <bookmark mark='r9'/> Rent control protects sitting "
+            "tenants and shrinks the supply. <bookmark mark='r10'/> Better neighbourhoods raise the earnings of children who move young. "
+            "<bookmark mark='r11'/> The Berlin Wall measured how local agglomeration is. <bookmark mark='r12'/> And transport, and now remote work, keep "
             "redrawing the map."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

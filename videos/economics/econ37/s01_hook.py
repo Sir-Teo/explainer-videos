@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ37.common import *  # noqa: F403
 
 
@@ -97,13 +100,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why do people and firms crowd together, \ and pay so much to do it?", font_size=26, color=CITY),
-            label(r"why are cities' sizes so regular, \ and their rents so high?", font_size=26, color=RENT),
-            label(r"what does a place do to the people who grow up in it?", font_size=26, color=AMENITY),
-            label(r"can policy move activity, \ and should it?", font_size=26, color=GAIN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "This part's question: why is economic activity piled up in a few places, and what does that do to the "
             "people in them? <bookmark mark='a'/> Why do people and firms crowd together, and pay so much to do it? "
@@ -111,10 +107,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='c'/> What does a place do to the children who grow up in it? <bookmark mark='d'/> And "
             "can policy move economic activity, and should it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.wheat(1.7), D.house(1.0), B.city(4.4), label("?", font_size=170, color=E.ACCENT), buff=0.6, edge=DOWN), r"why does it all pile up in a few places?", E.ACCENT),
+                B.Panel(B.row(B.people(12, ISLAND, 1.0, 4), B.city(2.6), D.price_tag("$ up", 1.8), buff=0.8), r"why crowd together, and pay so much for it?", RENT),
+                B.Panel(B.row(B.city(4.0), B.city(2.4), B.city(1.5), B.city(0.9), buff=0.6, edge=DOWN), r"why are city sizes so regular?", GOLD),
+                B.Panel(B.row(D.person(1.3, color=GAIN), D.house(1.7), B.arrow(), D.person(2.3, color=GAIN), label("?", font_size=160, color=E.ACCENT), buff=0.7, edge=DOWN), r"what does a place do to its children?", GAIN),
+                B.Panel(B.row(D.capitol(2.2), B.arrow(), D.factory(1.9), B.city(2.2), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"can policy move it, and should it?", CITY),
+            ])
         self.clear_scene()
 
     def title(self):

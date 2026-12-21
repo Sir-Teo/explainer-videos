@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ60.common import *  # noqa: F403
 
 
@@ -12,17 +15,6 @@ class Experiments(VoiceoverScene):
         self.interference()
 
     def design(self):
-        rows = VGroup(
-            label(r"split buyers at random: \ half see the old price, \ half a 10\% discount", font_size=23,
-                  color=TEST),
-            label(r"compare how often each half books: \ the difference is the effect", font_size=23, color=WHITE),
-            label(r"randomization removes every other difference between the halves", font_size=21,
-                  color=GREY_A),
-            label(r"but it assumes one buyer's price does not change another's outcome", font_size=23,
-                  color=COST),
-            label(r"in a market with scarce rooms, \ seats or listings, \ it does", font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        head = label(r"the A/B test", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Firms that sell online can do better than ask: they can experiment. <bookmark mark='a'/> Split buyers "
             "at random; show half the old price and half a ten percent discount. <bookmark mark='b'/> Compare how "
@@ -32,10 +24,14 @@ class Experiments(VoiceoverScene):
             "not change what happens to another buyer. <bookmark mark='e'/> In a market where something is scarce, "
             "rooms, seats, listings, drivers, that assumption fails."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mk in enumerate("abcde"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.laptop(2.6), D.flask(2.0), buff=1.0), r"don't ask. experiment", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 1.8), B.named(B.row(B.people(3, GREY_B, 0.9, 3), D.price_tag("$", 1.2), buff=0.3), r"the old price", GREY_A, 46), B.named(B.row(B.people(3, TEST, 0.9, 3), D.price_tag("-10%", 1.4), buff=0.3), r"ten percent off", TEST, 46), buff=0.9), r"split buyers at random", TEST),
+                B.Panel(B.bars([(1.0, r"", r"old price", GREY_B), (1.35, r"", r"discount", TEST)], width=1.8, buff=2.8), r"compare how often each half buys (schematic)", TEST),
+                B.Panel(B.row(B.people(6, GREY_B, 1.1, 3), label("=", font_size=140), B.people(6, TEST, 1.1, 3), buff=1.0), r"nothing else differs, so trust it", GAIN),
+                B.Panel(B.row(D.person(2.1, color=GREY_B), VGroup(B.arrow(2.6), Cross(Square(1.0), stroke_color=E.MISS, stroke_width=10)), D.person(2.1, color=TEST), buff=0.8), r"if your price doesn't change what happens to me", FIRM),
+                B.Panel(B.row(D.bed(2.2), D.ticket(1.9), D.car(2.2, color=COST), D.house(1.6), buff=0.8), r"but where things are scarce, it does", COST),
+            ])
         self.clear_scene()
 
     def interference(self):

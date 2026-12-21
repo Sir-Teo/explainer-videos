@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ36.common import *  # noqa: F403
 
 
@@ -13,17 +16,7 @@ class Frontier(VoiceoverScene):
         self.gains()
 
     def questions(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"market power: \ when a few large firms trade, \ do gains go to markups or to buyers?",
-                  font_size=21, color=FIRM),
-            label(r"services: \ the fastest-growing trade, \ and the hardest to measure", font_size=21, color=FISH),
-            label(r"time: \ elasticities of one in a year and two in a decade; \ which governs the gains?",
-                  font_size=21, color=ARCH),
-            label(r"adjustment: \ why workers and places recover so slowly from shocks", font_size=21, color=CHINA),
-            label(r"geography: \ why activity clusters in a few places \ (Part 37)", font_size=21, color=GAIN),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
-        tag = published_tag(tables.BOEHM_2023.tag + r"; \ Autor, \ Dorn and Hanson (2013)", corner=DR, font_size=12)
+        tag = published_tag(tables.BOEHM_2023.tag + r"; \ Autor, \ Dorn and Hanson (2013)", corner=DR, font_size=16)
         with self.voiceover(
             "The frontier. <bookmark mark='a'/> Market power: when trade is dominated by a few large firms, how much "
             "of its gain goes into markups rather than lower prices? <bookmark mark='b'/> Services: the fastest-"
@@ -33,10 +26,14 @@ class Frontier(VoiceoverScene):
             "hit by the China shock were still worse off a decade later. <bookmark mark='e'/> And geography: why "
             "economic activity clusters in a few places at all, the subject of the next part."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.3), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"the frontier", E.ACCENT),
+                B.Panel(B.row(D.factory(2.6), D.price_tag("$ up", 1.9), B.coins(5, 1.7), buff=0.9), r"big firms: how much of the gain is markup?", FIRM),
+                B.Panel(B.row(D.laptop(2.4), D.headset(1.7), D.plane(2.6), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"services: fastest growing, and hardest to measure", ARCH),
+                B.Panel(B.bars([(1, r"1", r"the first year", GREY_B), (2, r"2", r"after a decade", GAIN)], width=1.8, buff=2.8), r"the elasticity grows. so which one counts?", GAIN),
+                B.Panel(B.row(B.crossed(D.factory(2.1)), B.pic("hourglass", 1.8), D.house(1.7), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"why were hit towns still worse off ten years on?", CHINA),
+                B.Panel(B.row(B.city(3.6), D.wheat(2.2), buff=1.0), r"and why does it all cluster? the next part", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def gains(self):

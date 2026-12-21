@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ36.common import *  # noqa: F403
 
 
@@ -15,28 +18,8 @@ class EK(VoiceoverScene):
         K = load("ek")
         A, S = np.array(K["analytic"]), np.array(K["simulated"])
         names = (r"the Island", r"the Archipelago", r"the Far Isle")
-        eq = MathTex(r"\pi_{ni} = \frac{T_i (w_i d_{ni})^{-\theta}}{\sum_k T_k (w_k d_{nk})^{-\theta}}", font_size=40,
-                     color=WHITE).to_edge(UP, buff=0.4)
-        grid, sim = VGroup(), VGroup()
-        for n in range(3):
-            for i in range(3):
-                w_ = label(f"{100 * A[n, i]:.1f}\\%", font_size=22, color=WHITE)
-                g_ = label(f"{100 * S[n, i]:.1f}\\%", font_size=17, color=ARCH)
-                VGroup(w_, g_).arrange(DOWN, buff=0.06).move_to(np.array([-1.6 + 2.4 * i, 0.9 - 1.0 * n, 0]))
-                grid.add(w_)
-                sim.add(g_)
-        rows = VGroup(*[label(nm, font_size=18, color=GREY_A).move_to(np.array([-4.6, 0.9 - 1.0 * n, 0]))
-                        for n, nm in enumerate(names)])
-        cols = VGroup(*[label(nm, font_size=18, color=GREY_A).move_to(np.array([-1.6 + 2.4 * i, 1.7, 0]))
-                        for i, nm in enumerate(names)])
-        foot = VGroup(
-            label(r"each row: \ where a buyer's spending goes; \ white by formula, \ gold from 20,000 simulated goods",
-                  font_size=18, color=GREY_A),
-            label(r"the formula is gravity: \ size ($T$), \ costs ($w$), \ distance ($d$)", font_size=20,
-                  color=GAIN),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.5)
         tag = published_tag(r"Eaton and Kortum, \ \emph{Econometrica} 70(5) (2002); \ the Island", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "In 2002 Jonathan Eaton and Samuel Kortum turned Ricardo into a model of many countries. "
             "<bookmark mark='a'/> Each country draws its productivity in each of a continuum of goods at random, "
@@ -49,16 +32,13 @@ class EK(VoiceoverScene):
             "with those that are far away. Comparative advantage, with enough goods, produces gravity, and theta is "
             "the trade elasticity of Part thirty-five's formula."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows), FadeIn(cols), LaggedStart(*[FadeIn(g) for g in grid],
-                                                                            lag_ratio=0.1), run_time=2.0)
-            vo.wait_until("a")
-            self.play(FadeIn(eq))
-            vo.wait_until("b")
-            self.play(Indicate(eq, color=WHITE, scale_factor=1.03))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(g) for g in sim], lag_ratio=0.1), FadeIn(foot[0]), run_time=2.0)
-            vo.wait_until("d")
-            self.play(FadeIn(foot[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.pic("dice", 1.1) for _ in range(4)], B.arrow(), D.world_map(3.8, color=GREY_C), buff=0.45), r"Ricardo, for a whole world", E.ACCENT),
+                B.Panel(B.row(B.named(B.pic("dice", 1.5), r"luck, by good", ARCH, 46), B.arrow(), *[B.named(D.price_tag(f"$ {k}", 1.4), r"cheapest" if k == 4 else r"\ ", GAIN if k == 4 else GREY_A, 46) for k in (7, 4, 9)], buff=0.7), r"buyers take the cheapest, delivered (an example)", GAIN),
+                B.Panel(MathTex(r"\pi_{ni} = \frac{T_i\,(w_i\, d_{ni})^{-\theta}}{\sum_k T_k\,(w_k\, d_{nk})^{-\theta}}", font_size=130), r"each supplier's share of what you spend", E.ACCENT),
+                B.Panel(VGroup(*[label(t, font_size=52, color=c) for row in [("", *names)] for t, c in [(x if x else r"buyer", GREY_A) for x in row]], *[m for n in range(3) for m in (label(names[n], font_size=52, color=GREY_A), *[VGroup(label(rf"{100 * A[n, i]:.1f}", font_size=60, color=WHITE), label(rf"{100 * S[n, i]:.1f}", font_size=60, color=TARIFF)).arrange(RIGHT, buff=0.3) for i in range(3)])]).arrange_in_grid(cols=4, buff=(0.7, 0.4)), r"\%, by the formula, and by 20{,}000 simulated goods: they agree", TARIFF),
+                B.Panel(B.row(B.named(D.factory(2.2), r"big, able: more", GAIN, 48), B.named(B.row(D.ship(1.9), B.arrow(2.0), buff=0.2), r"far away: less", LAND, 48), buff=1.5), r"it's gravity, out of comparative advantage", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def prices(self):

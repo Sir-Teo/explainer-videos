@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ36.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,55 +60,36 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        I_, K, P, G, F, M, E_, H, C, T, Ch = (load(x) for x in (
-            "intra", "krugman", "playit", "gravity", "firms", "melitz", "ek", "hat", "china", "tariffs", "chains"))
+        I_, K, G, F, M, H, T = (load(x) for x in ("intra", "krugman", "gravity", "firms", "melitz", "hat", "tariffs"))
         Ix = tables.IDEAL_X.data
-        u, c, d = H["regions"].index("USA"), H["regions"].index("CHN"), H["regions"].index("DEU")
+        u = H["regions"].index("USA")
         items = [
-            (rf"the box: \ loading \${Ix['hand']:.2f} a ton by hand, \ under {100 * Ix['box']:.0f} cents in "
-             r"containers", ARCH),
-            (rf"two-way trade: \ capital goods {I_['capital goods']['gl2025']:.2f} (2025), \ cars "
-             rf"{I_['cars and parts']['gl1967']:.2f} (1967)", FISH),
-            (rf"variety: \ two islands, \ real wages +{100 * K['gain2']:.0f}\%; \ 55\% of demand, \ "
-             rf"{100 * K['hm_55']:.0f}\% of firms", ARCH),
-            (rf"Play it: \ Spain to Portugal \${P['pairs']['PRT']['actual']:.0f}bn, \ Japan "
-             rf"\${P['pairs']['JPN']['actual']:.1f}bn", GAIN),
-            (rf"gravity: \ distance {G['ols'][2]:.2f} (OLS), \ {G['ppml'][0]:.2f} (PPML); \ borders $\times$"
-             rf"{G['mccallum']} (McCallum)", WHITE),
-            (rf"firms: \ {100 * F['share_exporters']:.0f}\% export, \ selling {100 * F['sales_share_exporters']:.0f}\% "
-             r"of output", FIRM),
-            (rf"Melitz: \ {100 * M['exit_share']:.0f}\% exit, \ productivity +{100 * M['welfare_gain']:.1f}\%", TARIFF),
-            (rf"Eaton-Kortum: \ formula and simulation within {100 * E_['max_gap']:.1f} points", ARCH),
-            (rf"gains: \ autarky costs America {100 * H['acr'][u]:.1f}\%, \ Germany {100 * H['acr'][d]:.1f}\%; \ "
-             rf"US-China +25\%: \ {100 * H['welfare'][u]:+.2f}\%, \ {100 * H['welfare'][c]:+.2f}\%", GAIN),
-            (rf"China: \ \${C['imp1991']:.0f}bn $\to$ \${C['imp2007']:.0f}bn; \ {C['adh_beta']:.3f} points per "
-             r"\$1,000", CHINA),
-            (rf"tariffs: \ passed in full; \ buyers $-$\${T['buyers_loss'] / 1e9:.0f}bn, \ net $-$"
-             rf"\${T['net_loss'] / 1e9:.1f}bn; \ 2025: \ {T['rate2025']:.1f}\%", TARIFF),
-            (rf"chains: \ China's value added \${Ch['china_va']:.2f} an iPhone; \ elasticity 0.76 $\to$ 2", WHITE),
+            (B.row(label(rf"\${Ix['hand']:.2f}", font_size=50, color=GREY_B), B.arrow(0.7), label(rf"\${Ix['box']:.2f}", font_size=54, color=ARCH), buff=0.2), r"to load a ton, by the box", ARCH),
+            (B.row(D.car(1.3, color=USA), D.car(1.3, color=GBR), buff=0.25), r"rich countries swap like for like", FISH),
+            (B.row(D.bottle(1.2, FISH), D.bottle(1.2, CLOTH), D.bottle(1.2, WINE), buff=0.2), r"variety, and scale", ARCH),
+            (B.row(D.factory(1.5), D.factory(0.8), buff=0.2, edge=DOWN), r"the larger market makes more", GAIN),
+            (B.plot((lambda x: 0.12 / (x + 0.14), WHITE), w=2.3, h=1.4), rf"distance fades it; borders: $\times${G['mccallum']}", WHITE),
+            (B.donut(F["share_exporters"], FIRM, r=0.72), r"of firms export", FIRM),
+            (B.say_(rf"$+{100 * M['welfare_gain']:.1f}\%$", TARIFF, 72), r"productivity, and no firm improved", TARIFF),
+            (B.pic("dice", 1.4), r"luck, by good, gives gravity", ARCH),
+            (B.say_(rf"{100 * H['acr'][u]:.1f}\%", GAIN, 76), r"what no trade would cost America", GAIN),
+            (B.crossed(D.factory(1.4)), r"the China shock hit places", CHINA),
+            (B.say_(rf"$-$\${T['buyers_loss'] / 1e9:.0f}bn", TARIFF, 64), r"tariffs: the buyers paid", TARIFF),
+            (D.phone(1.4), r"trade in tasks, along chains", WHITE),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 36, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 36, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part thirty-six in twelve lines. <bookmark mark='a'/> The container made shipping cheap. Rich countries "
-            "trade the same kinds of goods in both directions. Love of variety and economies of scale explain it, "
-            "and give the larger market more than its share of an industry. Trade falls with distance, as gravity "
-            "says, and borders cut it further. Exporters are few, large and productive, and opening to trade moves "
-            "output to them, raising productivity without any firm improving. Comparative advantage, with a "
-            "distribution, produces gravity, and three models give one formula for the gains, a few percent for "
-            "large economies. The China shock cost particular places a great deal. Tariffs fell on American buyers. "
-            "And trade is increasingly in tasks along value chains, with an elasticity that grows with time."
+            "Part thirty-six in twelve lines. <bookmark mark='r1'/> The container made shipping cheap. <bookmark mark='r2'/> Rich countries "
+            "trade the same kinds of goods in both directions. <bookmark mark='r3'/> Love of variety and economies of scale explain it, "
+            "<bookmark mark='r4'/> and give the larger market more than its share of an industry. <bookmark mark='r5'/> Trade falls with distance, as gravity "
+            "says, and borders cut it further. <bookmark mark='r6'/> Exporters are few, large and productive, <bookmark mark='r7'/> and opening to trade moves "
+            "output to them, raising productivity without any firm improving. <bookmark mark='r8'/> Comparative advantage, with a "
+            "distribution, produces gravity, <bookmark mark='r9'/> and three models give one formula for the gains, a few percent for "
+            "large economies. <bookmark mark='r10'/> The China shock cost particular places a great deal. <bookmark mark='r11'/> Tariffs fell on American buyers. "
+            "<bookmark mark='r12'/> And trade is increasingly in tasks along value chains, with an elasticity that grows with time."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

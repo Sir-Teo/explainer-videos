@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ40.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -54,58 +57,38 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        P, M, T, Pa, S, W, K, I_, G, C, Pl, Wo = (load(x) for x in (
-            "parade", "measures", "top", "pareto", "speed", "wealth", "kuznets", "ige", "gatsby", "chetty", "places",
-            "world"))
+        P, T, Pa, S, W, I_, C, Pl, Wo = (load(x) for x in ("parade", "top", "pareto", "speed", "wealth", "ige", "chetty", "places", "world"))
         items = [
-            (rf"the parade: \ average height at minute {P['minute_mean']:.0f}; \ the top 0.01\% at "
-             rf"{P['h_top001']:.0f} m", TOP),
-            (rf"measures: \ the Island's Gini {M['m']['gini']['value']:.2f} $\pm$ {M['m']['gini']['se']:.2f}; \ "
-             r"crossing curves need ethics", LORENZ),
-            (rf"top shares: \ a U, \ {T['at']['1928']['top1']:.0f}\% $\to$ {T['at']['1970']['top1']:.0f}\% $\to$ "
-             rf"{T['at']['2022']['top1']:.0f}\%; \ the after-tax rise disputed", LOSS),
-            (rf"Pareto: \ $\alpha$ {Pa['a1970']:.1f} in 1970, \ {Pa['a2022']:.1f} in 2022; \ random growth gives the "
-             r"tail", TOP),
-            (rf"speed: \ pure random growth {S['hl_pure']:.0f} years, \ fast types {S['hl_types']:.0f}", TYPES),
-            (rf"wealth: \ top 1\% {W['last']['top1']:.0f}\%; \ $\alpha$ {W['last']['alpha']:.2f}; \ $r - g$ fattens "
-             r"the tail", WEALTH),
-            (r"Kuznets: \ an inverted U from migration; \ the data drew a U \ (partly right)", MIDDLE),
-            (rf"the elasticity: \ one year {I_['rows'][0]['ige']:.2f}, \ fifteen {I_['rows'][-1]['ige']:.2f}, \ truth "
-             rf"{I_['beta']:.2f}", PARENT),
-            (rf"Gatsby: \ unequal places, \ less mobility \ (correlation {G['corr_am']:.2f})", CHILD),
-            (rf"ranks: \ slope {C['slope']:.2f}; \ bottom to top {100 * C['q5q1']:.1f}\%; \ out-earning parents "
-             rf"{100 * C['absmob'][0]:.0f}\% $\to$ {100 * C['absmob'][-1]:.0f}\%", CHILD),
-            (rf"places: \ {100 * Pl['pick_q'][0]:.1f}\% in Charlotte, \ {100 * Pl['pick_q'][5]:.1f}\% in San Jose; \ "
-             r"moving young helps", GAIN),
-            (rf"the world: \ between countries {Wo['all'][0]:.2f} $\to$ {Wo['all'][-1]:.2f}, \ thanks to China and "
-             r"India", MIDDLE),
+            (B.row(D.person(0.4, color=BOTTOM), D.person(0.7, color=MIDDLE), D.person(1.6, color=TOP), buff=0.15, edge=DOWN), rf"average height, at minute {P['minute_mean']:.0f}", TOP),
+            (B.plot((lambda x: x, GREY_B), (lambda x: x ** 2.6, LORENZ), w=2.2, h=1.4), r"every measure watches one part", LORENZ),
+            (B.row(*[label(rf"{T['at'][y]['top1']:.0f}\%", font_size=46, color=TOP) for y in ("1928", "1970", "2022")], buff=0.25), r"the top 1\%: 1928, 1970, 2022", LOSS),
+            (B.row(label(f"{Pa['a1970']:.1f}", font_size=54, color=GREY_B), B.arrow(0.8), label(f"{Pa['a2022']:.1f}", font_size=60, color=TOP), buff=0.2), r"Pareto's exponent: a fatter tail", TOP),
+            (B.row(label(rf"{S['hl_pure']:.0f}", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{S['hl_types']:.0f}", font_size=60, color=TYPES), buff=0.2), r"years to adjust, if some grow fast", TYPES),
+            (B.say_(rf"{W['last']['top1']:.0f}\%", WEALTH, 80), r"of wealth, to the top 1\%", WEALTH),
+            (B.plot((lambda x: 0.15 + 2.8 * x * (1 - x), MIDDLE), w=2.3, h=1.4), r"Kuznets: migration's arithmetic", MIDDLE),
+            (B.row(label(f"{I_['rows'][0]['ige']:.2f}", font_size=50, color=GREY_B), B.arrow(0.7), label(f"{I_['rows'][-1]['ige']:.2f}", font_size=56, color=PARENT), buff=0.2), r"one year of income, then fifteen", PARENT),
+            (B.row(D.person(1.4, color=PARENT), D.person(0.9, color=CHILD), buff=0.2, edge=DOWN), r"unequal places move less", CHILD),
+            (B.say_(f"{C['slope']:.2f}", CHILD, 80), r"of a rank, handed down", CHILD),
+            (D.house(1.4), r"where you grow up matters", GAIN),
+            (D.world_map(2.4, color=GREY_B), r"between countries, more equal", MIDDLE),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 40, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 40, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part forty in twelve lines. <bookmark mark='a'/> In Pen's parade, average height arrives only in the "
-            "last third of the hour, and the giants come at the end. Every measure of inequality watches some part "
-            "of the distribution, and when Lorenz curves cross, ranking societies takes a value judgement. America's "
+            "Part forty in twelve lines. <bookmark mark='r1'/> In Pen's parade, average height arrives only in the "
+            "last third of the hour, and the giants come at the end. <bookmark mark='r2'/> Every measure of inequality watches some part "
+            "of the distribution, and when Lorenz curves cross, ranking societies takes a value judgement. <bookmark mark='r3'/> America's "
             "top shares traced a U over the century, though how much the top pulled away after taxes and transfers "
-            "is disputed. Top incomes follow Pareto's law, and random growth with turnover explains why; the tail "
-            "fattened faster than pure random growth allows, which points to a few fast-growing incomes. Wealth is "
-            "more concentrated still, and a point or two of r minus g fattens its tail. Kuznets's inverted U "
-            "described the arithmetic of migration, not the century that followed. The intergenerational "
-            "elasticity is understated by one year of income, and countries and places with more inequality have "
-            "less mobility. A child's rank rises about a third of a percentile for each percentile of the parents', "
-            "half of children now out-earn their parents, and where a child grows up matters, most when the child "
-            "is young. Between countries, the world has become more equal, mostly through China and India."
+            "is disputed. <bookmark mark='r4'/> Top incomes follow Pareto's law, and random growth with turnover explains why; <bookmark mark='r5'/> the tail "
+            "fattened faster than pure random growth allows, which points to a few fast-growing incomes. <bookmark mark='r6'/> Wealth is "
+            "more concentrated still, and a point or two of r minus g fattens its tail. <bookmark mark='r7'/> Kuznets's inverted U "
+            "described the arithmetic of migration, not the century that followed. <bookmark mark='r8'/> The intergenerational "
+            "elasticity is understated by one year of income, <bookmark mark='r9'/> and countries and places with more inequality have "
+            "less mobility. <bookmark mark='r10'/> A child's rank rises about a third of a percentile for each percentile of the parents', "
+            "half of children now out-earn their parents, <bookmark mark='r11'/> and where a child grows up matters, most when the child "
+            "is young. <bookmark mark='r12'/> Between countries, the world has become more equal, mostly through China and India."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

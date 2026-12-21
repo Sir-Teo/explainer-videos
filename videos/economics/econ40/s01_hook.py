@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ40.common import *  # noqa: F403
 
 GROUND = -3.0
@@ -136,17 +139,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how should inequality be measured, \ and what does each measure hide?", font_size=26,
-                  color=LORENZ),
-            label(r"why do incomes and wealth have such long tails, \ and why did they grow?", font_size=26,
-                  color=TOP),
-            label(r"do children escape where they started, \ and where in America do they?", font_size=26,
-                  color=CHILD),
-            label(r"what has happened to the world's distribution, \ and does it matter?", font_size=26,
-                  color=MIDDLE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "This part asks how unequal incomes and wealth are, why, and whether children escape where they "
             "started. <bookmark mark='a'/> How should inequality be measured, and what does each measure hide? "
@@ -155,10 +147,13 @@ class Hook(VoiceoverScene):
             "America do they? <bookmark mark='d'/> And what has happened to the distribution of the whole world, "
             "and does any of it matter?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(0.6, color=BOTTOM), D.person(0.9, color=BOTTOM), D.person(1.3, color=MIDDLE), D.person(3.4, color=TOP), label("?", font_size=170, color=E.ACCENT), buff=0.6, edge=DOWN), r"how unequal, why, and can children escape?", E.ACCENT),
+                B.Panel(B.row(B.plot((lambda x: x, GREY_B), (lambda x: x ** 2.6, LORENZ), w=3.8, h=2.5), B.pic("eye_crossed", 1.7), buff=1.0), r"how should it be measured, and what does a measure hide? (schematic)", LORENZ),
+                B.Panel(B.plot((lambda x: 0.9 * 2.718 ** (-((x - 0.17) / 0.09) ** 2 / 2) if x < 0.17 else 0.9 / (1 + 9 * (x - 0.17)) ** 1.7, TOP)), r"why the long tail, and why did it grow? (schematic)", TOP),
+                B.Panel(B.row(D.person(2.3, color=PARENT), B.arrow(), D.person(1.5, color=CHILD), B.pic("two_paths", 2.0), buff=0.8), r"do children leave their parents' place?", CHILD),
+                B.Panel(B.row(D.world_map(5.0, color=GREY_C), D.scales(2.4), buff=0.8), r"and the whole world? does it matter?", MIDDLE),
+            ])
         self.clear_scene()
 
     def title(self):
