@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -14,17 +17,8 @@ class Frontier(VoiceoverScene):
         self.open_()
 
     def question(self):
-        rows = VGroup(
-            label(r"spring 2020: \ restaurants, \ cinemas and airlines shut by law", font_size=24, color=PRICE),
-            label(r"a supply shock: \ those goods simply cannot be bought", font_size=24, color=OUTPUT),
-            label(r"in AS--AD, \ a supply shock raises prices; \ but prices and inflation fell that spring",
-                  font_size=23, color=GREY_A),
-            label(r"Guerrieri, \ Lorenzoni, \ Straub and Werning, \ 2022: \ Keynesian supply shocks", font_size=24,
-                  color=E.ACCENT),
-            label(r"a supply shock that cuts demand by more than itself", font_size=24, color=SPEND),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Guerrieri, \ Lorenzoni, \ Straub and Werning, \ AER 112(5) (2022): \ 1437--1474",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The frontier starts in the spring of 2020. <bookmark mark='a'/> Restaurants, cinemas and airlines were "
             "shut, by law. <bookmark mark='b'/> That is a supply shock: those things simply could not be bought. "
@@ -34,27 +28,17 @@ class Frontier(VoiceoverScene):
             "in 2022. <bookmark mark='e'/> A supply shock can be Keynesian: it can cut demand by more than it cuts "
             "supply."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("cell_virus", 2.6), label(r"spring 2020", font_size=100, color=E.ACCENT), buff=1.0), r"the frontier starts here", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.restaurant(2.4)), B.crossed(D.film_roll(1.9)), B.crossed(D.plane(3.0)), buff=1.0), r"shut, by law", GREY_A),
+                B.Panel(B.row(D.cart(2.6), B.crossed(D.shop(2.8)), buff=1.0), r"a supply shock: it can't be bought", OUTPUT),
+                B.Panel(B.row(B.named(Arrow(DOWN, UP, buff=0, stroke_width=16, color=GREY_B), r"textbook: prices up", GREY_B, 40), B.named(Arrow(UP, DOWN, buff=0, stroke_width=16, color=PRICE), r"that spring: down", PRICE, 40), buff=2.2), r"but prices fell, even where shops were open", PRICE),
+                B.Panel(B.row(B.people(4, E.ACCENT, 1.8), label(r"2022", font_size=110, color=E.ACCENT), buff=1.0), r"four economists explained it", GREY_A),
+                B.Panel(B.bars([(2, "", r"supply falls", OUTPUT), (3, "", r"demand falls", SPEND)], width=1.8, buff=2.6), r"a Keynesian supply shock (schematic)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def mechanism(self):
-        rows = VGroup(
-            label(r"with one sector, \ never: \ a supply shock always leaves too much demand, \ not too little",
-                  font_size=22, color=GREY_A),
-            label(r"with two sectors: \ the waiter loses income, \ and stops spending in the open sector too",
-                  font_size=22, color=PRICE),
-            label(r"and if households cannot borrow against better times, \ the loss of income spills over",
-                  font_size=22, color=SAVE),
-            label(r"if goods are poor substitutes, \ money not spent on dinners is saved, \ not spent on books",
-                  font_size=22, color=SPEND),
-            label(r"so: \ fiscal stimulus is weaker, \ because the multiplier runs through closed shops",
-                  font_size=22, color=GOV),
-            label(r"monetary policy, \ if not stuck at zero, \ can matter more: \ by keeping firms alive",
-                  font_size=22, color=COUPON),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "How? <bookmark mark='a'/> In an economy with one good, it cannot happen: if supply falls, there is "
             "always too much demand, not too little. <bookmark mark='b'/> With two sectors it can. A waiter in a "
@@ -67,23 +51,18 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='f'/> And monetary policy, as long as it is not stuck at zero, can do more, by keeping "
             "firms alive until they can reopen."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(label("?", font_size=260, color=E.ACCENT), r"how?", E.ACCENT),
+                B.Panel(B.row(D.shop(3.0), B.many(lambda k: D.person(1.1, color=SPEND), 5, 5, 0.15), buff=1.0), r"one good: too many buyers, never too few", GREY_A),
+                B.Panel(B.then(B.crossed(D.restaurant(2.2)), D.person(2.0, color=PRICE), B.crossed(D.book(1.5))), r"the waiter stops buying books", PRICE),
+                B.Panel(B.row(D.person(2.4, color=PRICE), B.crossed(D.pay_card(2.8)), buff=1.0), r"no borrowing, so the loss spills over", PRICE),
+                B.Panel(B.row(B.crossed(D.burger(2.0)), B.arrow(), B.coins(5, 2.2, color=SAVE), buff=0.9), r"dinner money is saved, not spent on books", SAVE),
+                B.Panel(B.row(D.note_bill(2.6), B.arrow(), B.crossed(D.restaurant(2.6)), buff=0.9), r"stimulus can't run through shut shops", GOV),
+                B.Panel(B.row(D.bank_building(2.8), B.arrow(), D.shop(2.8), B.pic("clock", 1.9), buff=0.7), r"but easy money can keep them alive", RATE),
+            ])
         self.clear_scene()
 
     def open_(self):
-        rows = VGroup(
-            label(r"open questions", font_size=30, color=E.ACCENT),
-            label(r"how much of a slump is demand, \ and how much supply? \ the answer changes the policy",
-                  font_size=23, color=SPEND),
-            label(r"how long is the short run? \ do slumps leave scars on capacity (hysteresis)?", font_size=23,
-                  color=PRICE),
-            label(r"how big are multipliers when rates are at zero, \ or when the slump is local? \ (Part 32)",
-                  font_size=23, color=GOV),
-            label(r"can a central bank escape the trap by promises alone? \ (Part 31)", font_size=23, color=COUPON),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.1)
         with self.voiceover(
             "The questions still open. <bookmark mark='a'/> How much of any slump is a shortage of demand, and how "
             "much a loss of supply? The answer decides the policy. <bookmark mark='b'/> How long is the short run, "
@@ -92,8 +71,11 @@ class Frontier(VoiceoverScene):
             "one region and not the rest? <bookmark mark='d'/> And can a central bank stuck at zero escape by "
             "promises alone?"
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("light_bulb", 3.0), r"still open", E.ACCENT),
+                B.Panel(B.row(D.cart(2.6), D.scales(2.8), D.factory(2.8), buff=1.0), r"a shortage of demand, or a loss of supply?", SPEND),
+                B.Panel(B.plot((lambda x: 0.2 + 0.7 * x, GREY_B), (lambda x: 0.2 + 0.7 * x if x < 0.35 else 0.12 + 0.62 * x, PRICE)), r"does a long slump leave scars? (schematic)", OUTPUT),
+                B.Panel(B.row(D.capitol(2.8), label(r"$\times\, ?$", font_size=170, color=GOV), buff=0.9), r"how big are multipliers, and when?", GOV),
+                B.Panel(B.row(D.bank_building(2.8), B.bubble(r"I promise", RATE, 54), buff=0.4), r"can promises alone lift an economy off zero?", RATE),
+            ])
         self.clear_scene()

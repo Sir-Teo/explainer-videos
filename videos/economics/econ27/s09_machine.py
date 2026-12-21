@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -19,17 +22,8 @@ class Machine(VoiceoverScene):
         self.lessons()
 
     def history(self):
-        rows = VGroup(
-            label(r"Bill Phillips, \ a New Zealand engineer studying at the LSE, \ 1949", font_size=24,
-                  color=E.ACCENT),
-            label(r"the first machine built in a garage in Croydon", font_size=23, color=GREY_A),
-            label(r"income is water; \ spending, \ saving, \ taxes and imports are flows through valves",
-                  font_size=23, color=WATER),
-            label(r"about fourteen were built, \ for universities and central banks", font_size=23, color=GREY_A),
-            label(r"the same Phillips drew the Phillips curve, \ in 1958 \ (Part 28)", font_size=23, color=RATE),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"the Science Museum Group and Engineering New Zealand's histories of the machine",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "In 1949, a New Zealand engineer studying economics at the London School of Economics, Bill Phillips, "
             "built the Keynesian economy out of water. <bookmark mark='a'/> The first machine was built in a garage "
@@ -39,10 +33,13 @@ class Machine(VoiceoverScene):
             "built, for universities and central banks. <bookmark mark='d'/> Nine years later, the same Phillips "
             "drew the curve that bears his name, the subject of Part twenty-eight."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.tank(2.2, level=0.7, liquid=WATER), D.tap(2.0), D.tank(2.2, level=0.35, liquid=WATER), buff=0.6), r"1949: an economy made of water", WATER),
+                B.Panel(B.row(D.house(2.6), D.wrench(2.2), D.tank(1.8, level=0.5, liquid=WATER), buff=0.8), r"built in a garage in Croydon", GREY_A),
+                B.Panel(VGroup(D.tank(2.0, level=0.8, liquid=WATER), VGroup(*[B.named(VGroup(B.arrow(1.4, c), D.drop(0.8, color=c)).arrange(RIGHT, buff=0.2), t, c, 36) for t, c in ((r"consumption", SPEND), (r"saving, taxes, imports", SAVE), (r"investment, government", GOV))]).arrange(DOWN, buff=0.35)).arrange(RIGHT, buff=0.9), r"income falls through pipes, and is pumped back", WATER),
+                B.Panel(B.many(lambda k: D.tank(1.0, level=0.5, liquid=WATER), 14, 7, 0.3), r"about fourteen were built", GREY_A),
+                B.Panel(B.plot((lambda x: 0.12 / (x + 0.13), PRICE)), r"the same Phillips: his curve is Part 28", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def flows(self):
@@ -116,16 +113,6 @@ class Machine(VoiceoverScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = VGroup(
-            label(r"what a hydraulic model gets right", font_size=28, color=E.ACCENT),
-            label(r"stocks and flows must add up: \ every dollar spent is someone's income", font_size=23,
-                  color=WATER),
-            label(r"adjustment takes time, \ and leaks set the multiplier", font_size=23, color=SAVE),
-            label(r"what it leaves out", font_size=26, color=HOLD),
-            label(r"expectations: \ water does not anticipate the valve being opened", font_size=23, color=GREY_A),
-            label(r"prices: \ in the machine, \ nothing gets cheaper when demand is short", font_size=23,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "What does a model made of water get right? <bookmark mark='a'/> That stocks and flows must add up: "
             "every dollar spent is someone's income, and nothing disappears. <bookmark mark='b'/> That adjustment "
@@ -136,8 +123,12 @@ class Machine(VoiceoverScene):
             "prices. In the machine, nothing gets cheaper when demand is short. In a real economy it does, slowly. "
             "That is the next question."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.tank(2.8, level=0.6, liquid=WATER), label("?", font_size=160, color=E.ACCENT), buff=1.0), r"what does water get right?", E.ACCENT),
+                B.Panel(B.then(D.person(2.0, color=SPEND), D.note_bill(2.0), D.person(2.0, color=OUTPUT)), r"your spending is someone's income", WATER),
+                B.Panel(B.row(B.pic("clock", 2.4), D.tap(2.4), buff=1.4), r"change takes time, and leaks matter", WATER),
+                B.Panel(B.row(B.crossed(D.tank(2.6, level=0.5, liquid=WATER)), label("?", font_size=160, color=HOLD), buff=1.0), r"and what does it leave out?", HOLD),
+                B.Panel(B.row(D.person(2.6, color=HOLD), B.bubble(r"it opens next year", HOLD, 48), buff=0.4), r"people see the valve coming", HOLD),
+                B.Panel(B.row(D.price_tag("$3", 2.0), B.arrow(), D.price_tag("$2", 2.0), B.pic("hourglass", 2.0), buff=0.6), r"and prices do fall, slowly", PRICE),
+            ])
         self.clear_scene()

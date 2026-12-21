@@ -111,7 +111,7 @@ class Flows(VoiceoverScene):
             "theory of how workers and jobs meet."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(D.tap(2.4) , D.tank(3.4, level=0.4), buff=0.4), r"the tub settles when inflow equals outflow", E.ACCENT),
+                B.Panel(B.row(D.tap(2.4) , D.tank(3.4, level=0.4, liquid=WORKER), buff=0.4), r"the tub settles when inflow equals outflow", E.ACCENT),
                 B.Panel(MathTex(r"u^* = \frac{s}{s+f}", font_size=150), r"in over in-plus-out", WHITE),
                 B.Panel(B.bars([(100 * f["mean_f"], rf"{100 * f['mean_f']:.0f}\%", r"of the jobless find work", MATCH), (100 * f["mean_s"], rf"{100 * f['mean_s']:.0f}\%", r"of the employed lose it", SEP)], width=1.8, buff=3.2), r"every month, on average, since 1948", GREY_A),
                 B.Panel(B.say_(rf"{100 * u:.1f}\%", WORKER, 220), r"close to the average unemployment rate", WORKER),

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 MONEY = "#F2C14E"
@@ -80,18 +83,12 @@ class Bees(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = VGroup(
-            label(r"Meade's example failed as an example: \ the spillover had a price", font_size=25, color=E.ACCENT),
-            label(r"a few hundred farmers and beekeepers, \ crops that stay put, \ hives that can be counted",
-                  font_size=23),
-            label(r"when contracts are cheap, \ Coase is right: \ people bargain the spillover away", font_size=24,
-                  color=GOOD),
-            label(r"the same market still runs: \ its largest part now in California's almond groves", font_size=22,
-                  color=GREY_A),
-            label(r"but the lesson is about bargaining costs, \ not about bees: \ smoke over a city has no Cheung",
-                  font_size=23, color=SMOKE),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Cheung, JLE 16(1) (1973)", corner=DR, font_size=13)
+        tag = published_tag(r"Cheung, JLE 16(1) (1973)", corner=DR, font_size=16)
+        def beehive(h=2.4):
+            g = VGroup(*[RoundedRectangle(width=w, height=0.42, corner_radius=0.2, stroke_width=0, fill_color="#F2B53A" if j % 2 else "#E0A02A", fill_opacity=1)
+                         for j, w in enumerate((1.0, 1.6, 2.0, 2.1, 1.9))]).arrange(DOWN, buff=0.03)
+            g.add(Circle(0.17, stroke_width=0, fill_color="#3A2A14", fill_opacity=1).move_to(g[3]))
+            return g.scale(h / g.height)
         with self.voiceover(
             "So Meade's example failed as an example. <bookmark mark='a'/> The spillover Meade chose had a price. "
             "<bookmark mark='b'/> It is not hard to see why: a few hundred farmers and beekeepers, crops that stay "
@@ -101,8 +98,12 @@ class Bees(VoiceoverScene):
             "<bookmark mark='e'/> But the lesson is about the cost of bargaining, not about bees. Smoke spread over "
             "a city, or sulphur over a continent, has no Cheung to find its contracts, because there are none."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.crossed(D.book(2.2)), beehive(), buff=1.4), r"Meade's example failed as an example", E.ACCENT),
+                B.Panel(B.row(beehive(), D.price_tag("$", 2.4), buff=1.0), r"the spillover had a price", E.ACCENT),
+                B.Panel(B.row(B.people(3, GOOD, 1.7), beehive(1.8), D.truck(3.0), buff=0.9), r"a few hundred farmers, hives you can count", GREY_A),
+                B.Panel(B.row(B.people(2, DEMAND, 2.2), D.certificate(2.8, title="CONTRACT"), buff=1.0), r"cheap contracts: Coase is right", DEMAND),
+                B.Panel(B.row(*[beehive(1.3) for _ in range(5)], buff=0.6), r"today it runs in California's almond groves", FISH),
+                B.Panel(B.row(D.coal_plant(2.6), D.skyline(4.0), buff=0.8), r"but smoke over a city has no contracts", SOCIAL),
+            ], tag=tag)
         self.clear_scene()

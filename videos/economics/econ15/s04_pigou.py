@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -62,19 +65,7 @@ class Pigou(VoiceoverScene):
 
     def notzero(self):
         k = load("kiln")
-        rows = VGroup(
-            label(rf"with the tax, \ Bo still fires {k['q_social']:.0f} pots, \ and still spoils some of Ana's fish",
-                  font_size=24),
-            label(rf"the damage that remains: \ {k['damage_social']:.0f} shells' worth a season, \ down from "
-                  rf"{k['damage_market']:.0f}", font_size=24, color=SMOKE),
-            label(r"the right amount of smoke is not zero: \ the last pots are worth more than the fish they spoil",
-                  font_size=24, color=E.ACCENT),
-            label(r"the tax charges the damage at the margin, \ not the total: \ the price of one more pot's smoke",
-                  font_size=23, color=GREY_A),
-            label(r"and Bo can cut the damage any way he likes: \ a taller chimney, \ better wood, \ fewer pots",
-                  font_size=23, color=GOOD),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
-        tag = agora_tag(corner=DR, font_size=15)
+        tag = agora_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Notice what the tax does not do. <bookmark mark='a'/> With it, Bo still fires thirty-six pots, and still "
             "spoils some of Ana's fish. <bookmark mark='b'/> The damage that remains is worth about three hundred and "
@@ -84,22 +75,17 @@ class Pigou(VoiceoverScene):
             "total. <bookmark mark='e'/> And it leaves Bo free to cut the damage in whatever way is cheapest for him: "
             "a taller chimney, drier wood, or fewer pots. A rule that dictated the chimney could not do that."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.price_tag("TAX", 2.6), D.factory(3.0), buff=1.0), r"notice what the tax does not do", E.ACCENT),
+                B.Panel(B.row(label(rf"{k['q_social']:.0f} pots", font_size=130, color=BO), B.pic("fish", 2.2), buff=1.2), r"Bo still fires, and still spoils some fish", BO),
+                B.Panel(B.bars([(k["damage_market"], f"{k['damage_market']:.0f}", r"before", SMOKE), (k["damage_social"], f"{k['damage_social']:.0f}", r"after", SOCIAL)], width=1.8, buff=2.6), r"the damage, in shells a season", SOCIAL),
+                B.Panel(B.row(B.crossed(label(r"$0$", font_size=230, color=SMOKE)), D.scales(3.0), buff=1.4), r"the right amount of smoke is not zero", E.ACCENT),
+                B.Panel(B.row(B.many(lambda j: Square(0.7, stroke_width=0, fill_color=BO if j < 5 else SOCIAL, fill_opacity=1), 6, 6, 0.15), label(r"$+1$", font_size=110, color=SOCIAL), buff=0.8), r"it charges the next pot's smoke, not the total", GREY_A),
+                B.Panel(B.row(B.named(Rectangle(width=0.6, height=2.2, stroke_width=0, fill_color="#B5654A", fill_opacity=1), r"taller chimney", GOOD, 38), B.named(D.flame(1.6), r"drier wood", GOOD, 38), B.named(D.urn(1.5), r"fewer pots", GOOD, 38), buff=1.6, edge=DOWN), r"and Bo picks the cheapest way to cut", GOOD),
+            ], tag=tag)
         self.clear_scene()
 
     def positive(self):
-        rows = VGroup(
-            label(r"a positive spillover works the same way, \ with the sign reversed", font_size=25, color=GOOD),
-            label(r"pay the maker the benefit of one more unit to others: \ a Pigouvian subsidy", font_size=24),
-            label(r"vaccination subsidies, \ research grants and tax credits, \ grants for planting trees",
-                  font_size=24, color=GOOD),
-            label(r"the hard part is not the theory: \ it is measuring the damage, \ or the benefit", font_size=24,
-                  color=E.ACCENT),
-            label(r"chapter fifteen comes back to how that is done", font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "The same logic runs the other way. <bookmark mark='a'/> When a choice benefits others, the remedy is a "
             "subsidy: <bookmark mark='b'/> pay the maker what one more unit is worth to everyone else. "
@@ -108,8 +94,12 @@ class Pigou(VoiceoverScene):
             "part is putting a number on the damage, or the benefit, at the margin. <bookmark mark='e'/> Chapter "
             "fifteen comes back to how economists do that."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(label(r"$+$", font_size=220, color=GOOD), B.people(4, GOOD, 1.6), buff=1.0), r"the same logic runs the other way", E.ACCENT),
+                B.Panel(B.row(D.capitol(2.6), B.arrow(), B.coins(4, 1.7), buff=0.8), r"when others gain, subsidize", GOOD),
+                B.Panel(B.row(D.person(2.4, color=GOOD), B.arrow(), B.people(5, SOCIAL, 1.4), label(r"$= \$\,?$", font_size=100, color=GOOD), buff=0.6), r"pay what one more is worth to everyone else", GREY_A),
+                B.Panel(B.row(*[B.named(m, t, GOOD, 38) for m, t in ((D.vial(1.9), r"vaccination"), (D.flask(1.9), r"research"), (VGroup(D.wheat(1.9)), r"trees and land"))], buff=1.6), r"Pigou's idea at work", GOOD),
+                B.Panel(B.row(D.magnifier(1.3), label(r"\$ ?", font_size=170, color=HOLD), buff=1.0), r"the hard part is the number", HOLD),
+                B.Panel(B.row(D.calculator(2.0), D.spreadsheet(w=3.6, h=2.6), buff=1.0), r"chapter fifteen: how they do it", GREY_B),
+            ])
         self.clear_scene()

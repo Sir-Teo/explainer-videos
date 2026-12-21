@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -86,19 +89,8 @@ class Depression(VoiceoverScene):
         self.clear_scene()
 
     def say(self):
-        rows = VGroup(
-            label(r"what the classics said", font_size=28, color=E.ACCENT),
-            label(r"Say, \ 1803: \ every sale is also a purchase, \ so there can be no general glut", font_size=23,
-                  color=GREY_A),
-            label(r"Keynes's summary of it: \ supply creates its own demand", font_size=23, color=OUTPUT),
-            label(r"if workers are idle, \ wages fall until it pays to hire them; \ if goods go unsold, \ prices fall",
-                  font_size=22, color=GREY_A),
-            label(r"so a slump should cure itself", font_size=24, color=OUTPUT),
-            label(r"but in the co-op, \ a coupon earned need not be spent: \ money can be held", font_size=24,
-                  color=COUPON),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Say, \emph{Trait\'e d'\'economie politique} (1803); \ Keynes, \emph{The General "
-                            r"Theory} (1936), \ ch.\ 2", corner=DR, font_size=12)
+                            r"Theory} (1936), \ ch.\ 2", corner=DR, font_size=16)
         with self.voiceover(
             "What did economists expect? <bookmark mark='a'/> Jean-Baptiste Say had argued in 1803 that every sale "
             "is also a purchase: people produce in order to buy, so there can be no general glut of everything at "
@@ -109,8 +101,12 @@ class Depression(VoiceoverScene):
             "spent on an evening out. It can be held. When everyone wants to hold more money, the sale and the "
             "purchase come apart."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("speech", 3.0), r"what did economists expect?", E.ACCENT),
+                B.Panel(B.then(D.person(1.9, color=SPEND), B.note_(r"sells", GREY_B, 46), B.note_(r"buys", SPEND, 46)), r"Say, 1803: every sale is also a purchase", GREY_A),
+                B.Panel(B.row(D.factory(2.8), B.arrow(), D.cart(2.8), buff=0.8), r"supply creates its own demand", E.ACCENT),
+                B.Panel(B.row(D.price_tag("$3", 1.9), B.arrow(0.9), D.price_tag("$2", 1.9), B.arrow(0.9), D.price_tag("SOLD", 2.2), buff=0.35), r"unsold? the price falls until it sells", PRICE),
+                B.Panel(B.plot((lambda x: 0.8 - 2.2 * x * (1 - x), GREY_B)), r"so a slump cures itself, given time (schematic)", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=COUPON), D.ticket(2.4, text="COUPON"), B.pic("lock", 2.0), buff=0.7), r"but a coupon can be earned, and held", COUPON),
+            ], tag=tag)
         self.clear_scene()

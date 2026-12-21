@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -13,18 +16,8 @@ class Wages(VoiceoverScene):
         self.spike()
 
     def keynes(self):
-        rows = VGroup(
-            label(r"the classical cure: \ wages fall until it pays to hire everyone", font_size=24, color=GREY_A),
-            label(r"Keynes's two objections", font_size=27, color=E.ACCENT),
-            label(r"1. \ \ money wages are sticky: \ workers resist cuts to their own pay, \ firm by firm",
-                  font_size=23, color=RATE),
-            label(r"2. \ \ even if all wages fell, \ prices would follow, \ and real wages might not fall at all",
-                  font_size=23, color=PRICE),
-            label(r"falling prices also raise the burden of debts fixed in money \ (Fisher, \ 1933)", font_size=22,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Keynes, \emph{The General Theory}, \ chs.\ 2 and 19; \ Fisher, \ Econometrica 1(4) "
-                            r"(1933)", corner=DR, font_size=12)
+                            r"(1933)", corner=DR, font_size=16)
         with self.voiceover(
             "The classical answer to a slump was that wages fall until it pays firms to hire everyone who wants "
             "work. <bookmark mark='a'/> Keynes had two objections. <bookmark mark='b'/> First, money wages are "
@@ -35,24 +28,18 @@ class Wages(VoiceoverScene):
             "raise the real burden of debts that are fixed in money, which Irving Fisher called debt deflation, "
             "in 1933. That makes spending fall further."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.coins(5, 2.4), B.arrow(), B.coins(3, 1.4), B.arrow(), B.people(4, OUTPUT, 1.5), buff=0.6), r"the old answer: let wages fall", GREY_A),
+                B.Panel(B.row(*[B.note_(t, HOLD, 90, 1.8) for t in "12"], buff=1.4), r"Keynes had two objections", E.ACCENT),
+                B.Panel(B.row(B.named(D.person(2.2, color=PRICE), r"my pay, cut", PRICE, 42), B.people(4, GREY_B, 1.6), buff=1.2), r"1. a cut feels like falling behind the others", PRICE),
+                B.Panel(B.row(B.named(B.bars([(3, "", "", RATE), (2, "", "", RATE)], width=0.9, buff=0.2, height=2.2), r"wages", RATE, 42), B.named(B.bars([(3, "", "", PRICE), (2, "", "", PRICE)], width=0.9, buff=0.2, height=2.2), r"prices", PRICE, 42), label(r"$\Rightarrow$ no change", font_size=70), buff=1.0), r"2. if prices follow, nothing real is cut", GREY_A),
+                B.Panel(B.row(B.named(B.coins(6, 2.4, color=PRICE), r"the debt", PRICE, 42), label(r"vs", font_size=70), B.named(B.coins(2, 0.9), r"the pay", GREY_A, 42), buff=1.2, edge=DOWN), r"and debts, fixed in money, weigh more", PRICE),
+            ], tag=tag)
         self.clear_scene()
 
     def bewley(self):
-        rows = VGroup(
-            label(r"Truman Bewley asked the people who set pay", font_size=27, color=E.ACCENT),
-            label(r"336 managers, \ union leaders and employment counsellors, \ interviewed in 1992 and 1993, \ "
-                  r"during a recession", font_size=22, color=GREY_A),
-            label(r"almost none had cut pay", font_size=24, color=RATE),
-            label(r"the reason they gave: \ morale; \ a cut feels like an insult, \ and good workers leave first",
-                  font_size=23, color=SPEND),
-            label(r"so firms laid some people off rather than cut everyone's pay", font_size=23, color=PRICE),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Bewley, \emph{Why Wages Don't Fall during a Recession} (1999); \ Howitt's review",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Why are wages sticky? Truman Bewley went and asked. <bookmark mark='a'/> In 1992 and 1993, during a "
             "recession, he interviewed three hundred and thirty-six managers, union leaders and employment "
@@ -62,10 +49,13 @@ class Wages(VoiceoverScene):
             "other jobs, leave first. <bookmark mark='d'/> So firms preferred to lay some people off and keep "
             "everyone else's pay, and the burden of the slump fell on the unemployed."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.6, color=E.ACCENT), B.bubble(r"why not cut pay?", E.ACCENT, 48), buff=0.4), r"Truman Bewley went and asked", E.ACCENT),
+                B.Panel(B.row(B.people(24, GREY_B, 0.8, 8, buff=0.12), label(r"336", font_size=150), buff=1.0), r"managers, union leaders, counsellors, in a recession", GREY_A),
+                B.Panel(B.row(B.crossed(B.coins(3, 1.6)), B.people(5, GREY_C, 1.5), B.bubble(r"I'd take less", GREY_B, 42), buff=0.7), r"almost none had cut, though others would work for less", GREY_A),
+                B.Panel(B.row(B.people(3, GREY_B, 1.7), B.arrow(), D.person(2.4, color=PRICE), D.briefcase(1.6), buff=0.6), r"morale: cut pay, and the best leave first", PRICE),
+                B.Panel(B.row(B.people(6, OUTPUT, 1.6, 6, lit=(0, 1, 2, 3)), buff=1), r"so a few lost everything, and the rest nothing", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def spike(self):

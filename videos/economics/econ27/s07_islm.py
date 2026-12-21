@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -13,19 +16,7 @@ class ISLM(VoiceoverScene):
         self.policy()
 
     def derive(self):
-        rows = VGroup(
-            label(r"Hicks, \ 1937: \ ``Mr.\ Keynes and the `Classics'\,''", font_size=26, color=E.ACCENT),
-            label(r"IS: \ the goods market, \ where spending equals output", font_size=23, color=SPEND),
-            MathTex(r"Y = \frac{a - bT + I_0 + G - d\,r}{1-b}", font_size=38, color=SPEND),
-            label(r"a higher interest rate cuts investment, \ so less output: \ IS slopes down", font_size=22,
-                  color=GREY_A),
-            label(r"LM: \ the money market, \ where the money people want equals the money there is", font_size=23,
-                  color=RATE),
-            MathTex(r"\frac{M}{P} = k\,Y - h\,i", font_size=38, color=RATE),
-            label(r"more income means more money wanted, \ so a higher rate clears it: \ LM slopes up",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.22).move_to(UP * 0.1)
-        tag = published_tag(r"Hicks, \ Econometrica 5(2) (1937): \ 147--159", corner=DR, font_size=12)
+        tag = published_tag(r"Hicks, \ Econometrica 5(2) (1937): \ 147--159", corner=DR, font_size=16)
         with self.voiceover(
             "Keynes's book was long and hard. In 1937 John Hicks turned it into two curves, in a paper called "
             "Mister Keynes and the Classics. <bookmark mark='a'/> The first is the I S curve: every pair of income "
@@ -38,19 +29,15 @@ class ISLM(VoiceoverScene):
             "income needs a higher interest rate to keep money demand equal to the fixed supply: the curve slopes "
             "up."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[5]))
-            vo.wait_until("f")
-            self.play(FadeIn(rows[6]))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.book(2.6), B.arrow(), B.plot((lambda x: 0.9 - 0.75 * x, SPEND), (lambda x: 0.1 + 0.75 * x, RATE), w=3.8, h=2.8), buff=0.9), r"1937: Hicks turns the book into two curves", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.9 - 0.75 * x, SPEND), names=((r"IS", 1.0, 0.15, SPEND),)), r"spending equals output", SPEND),
+                B.Panel(B.row(label(r"$i \uparrow$", font_size=130, color=RATE), B.arrow(), B.crossed(D.tower_crane(2.8)), buff=0.9), r"a higher rate stops the cranes", INVEST),
+                B.Panel(B.plot((lambda x: 0.9 - 0.75 * x, SPEND), names=((r"higher rate", 0.36, 0.95, RATE), (r"less output", 0.42, 0.18, OUTPUT))), r"so the curve slopes down", SPEND),
+                B.Panel(B.plot((lambda x: 0.1 + 0.75 * x, RATE), names=((r"LM", 1.0, 0.85, RATE),)), r"money wanted equals money there is", RATE),
+                B.Panel(B.row(B.named(D.cart(2.4), r"richer: want more", OUTPUT, 40), B.named(label(r"$i \uparrow$", font_size=130, color=RATE), r"costlier: want less", RATE, 40), buff=2.0), r"how much money do people want?", GREY_A),
+                B.Panel(B.plot((lambda x: 0.9 - 0.75 * x, SPEND), (lambda x: 0.1 + 0.75 * x, RATE), names=((r"IS", 1.0, 0.15, SPEND), (r"LM", 1.0, 0.85, RATE))), r"one slopes down, the other up", RATE),
+            ], tag=tag)
         self.clear_scene()
 
     def _axes(self):

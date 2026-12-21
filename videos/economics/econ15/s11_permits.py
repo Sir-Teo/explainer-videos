@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -15,18 +18,8 @@ class Permits(VoiceoverScene):
         self.called()
 
     def idea(self):
-        rows = VGroup(
-            label(r"John Dales, \ 1968: \ instead of a price, \ fix the quantity, \ and sell the right to it",
-                  font_size=24),
-            label(r"the state caps total emissions, \ and issues permits that add up to the cap", font_size=24,
-                  color=SOCIAL),
-            label(r"a firm that can cut cheaply cuts more, \ and sells its spare permits", font_size=24, color=GOOD),
-            label(r"a firm for which cutting is dear buys them", font_size=24, color=DEMAND),
-            label(r"the cap is met by whoever cuts most cheaply: \ the permit's price is the cost of the last tonne cut",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Dales, Pollution, Property and Prices (1968); \ Montgomery, JET 5(3) (1972)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The third remedy turns Coase's idea into policy. <bookmark mark='a'/> In 1968 the Canadian economist "
             "John Dales proposed that, instead of setting a price on pollution, the state should fix the quantity, "
@@ -37,10 +30,14 @@ class Permits(VoiceoverScene):
             "the last tonne: a Pigouvian tax, discovered by the market. David Montgomery proved in 1972 that it "
             "reaches the cap at the least total cost."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(2, DEMAND, 1.9), B.arrow(), D.capitol(2.6), buff=0.9), r"Coase's idea, turned into policy", E.ACCENT),
+                B.Panel(B.row(D.certificate(2.8, title="PERMIT"), label(r"1968", font_size=120, color=E.ACCENT), buff=1.0), r"Dales: sell the right, and fix the quantity", E.ACCENT),
+                B.Panel(B.many(lambda j: D.certificate(1.5, title="1 TONNE"), 12, 6, 0.15), r"permits that add up to the cap", E.ACCENT),
+                B.Panel(B.row(D.factory(2.8), D.wrench(1.7), B.arrow(1.4, GOOD), B.many(lambda j: D.certificate(1.2, title="1"), 3, 3, 0.1), buff=0.5), r"cheap to clean up? cut more, sell the spare", GOOD),
+                B.Panel(B.row(D.coal_plant(2.8), B.arrow(1.4, SOCIAL).flip(), B.many(lambda j: D.certificate(1.2, title="1"), 3, 3, 0.1), buff=0.6), r"costly to clean up? buy them", SOCIAL),
+                B.Panel(B.row(D.price_tag("$", 2.4), label("=", font_size=120), D.price_tag("TAX", 2.4), buff=0.8), r"a Pigouvian tax, found by the market", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def record(self):

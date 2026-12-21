@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -60,17 +63,7 @@ class Thrift(VoiceoverScene):
     def induced(self):
         T = load("thrift")
         g = T["induced"]
-        rows = VGroup(
-            label(rf"now let investment rise with income: \ $I = {T['I']:.0f} + {T['h']}\,Y$", font_size=25,
-                  color=INVEST),
-            label(r"firms build more when they sell more", font_size=23, color=GREY_A),
-            label(rf"income: \ {g['Y0']:,.0f} $\to$ {g['Y1']:,.0f}", font_size=25, color=PRICE),
-            label(rf"saving: \ {g['S0']:.0f} $\to$ {g['S1']:.0f}: \ an attempt to save more ends with less",
-                  font_size=25, color=PRICE),
-            label(r"the paradox of thrift: \ Mandeville's bees (1714), \ and Keynes's chapter 23", font_size=21,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "It can be worse. <bookmark mark='a'/> Suppose investment is not fixed, but rises with income, "
             "because firms build more when they sell more. <bookmark mark='b'/> Then thrift that cuts spending also "
@@ -79,24 +72,17 @@ class Thrift(VoiceoverScene):
             "save more ends with less saved. <bookmark mark='e'/> It is called the paradox of thrift. Bernard "
             "Mandeville's Fable of the Bees made a version of the point in 1714, and Keynes quoted it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=SAVE), B.coins(5, 2.2), buff=0.9), r"it can be worse", E.ACCENT),
+                B.Panel(B.then(D.cart(2.2), D.factory(2.4), D.tower_crane(2.6)), r"firms build more when they sell more", INVEST),
+                B.Panel(B.then(B.crossed(D.cart(2.2)), B.crossed(D.tower_crane(2.6))), r"so thrift cuts building too", INVEST),
+                B.Panel(B.bars([(g["Y0"], f"{g['Y0']:,.0f}".replace(",", "{,}"), r"before", GREY_B), (g["Y1"], f"{g['Y1']:,.0f}".replace(",", "{,}"), r"after", OUTPUT)], width=1.8, buff=2.6), r"income falls", OUTPUT),
+                B.Panel(B.bars([(g["S0"], f"{g['S0']:.0f}", r"before", GREY_B), (g["S1"], f"{g['S1']:.0f}", r"after", SAVE)], width=1.8, buff=2.6), r"and so does saving itself", SAVE),
+                B.Panel(B.row(D.book(2.2), label(r"1714", font_size=120, color=GREY_A), buff=1.0), r"the paradox of thrift: Mandeville saw it first", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def meaning(self):
-        rows = VGroup(
-            label(r"what it does and does not say", font_size=28, color=E.ACCENT),
-            label(r"it holds when output is set by demand: \ idle workers, \ idle machines", font_size=23,
-                  color=OUTPUT),
-            label(r"at full employment, \ saving pays for investment and raises future income \ (Part 20)",
-                  font_size=23, color=INVEST),
-            label(r"so thrift is a vice in a slump and a virtue in a boom: \ the same act, \ two economies",
-                  font_size=23, color=GREY_A),
-            label(r"2009: \ households, \ firms and governments all tried to save at once", font_size=23,
-                  color=PRICE),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Be careful what this says. <bookmark mark='a'/> It holds when output is set by demand: when there are "
             "idle workers and idle machines, so that spending less means producing less. <bookmark mark='b'/> At "
@@ -106,8 +92,11 @@ class Thrift(VoiceoverScene):
             "<bookmark mark='d'/> After 2008, households paying down debts, firms hoarding cash and governments "
             "cutting deficits all tried to save at once, and the argument returned."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("shield_check", 3.0), r"be careful what this says", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.gear(1.2)), B.people(4, GREY_C, 1.7), buff=1.0), r"it needs idle machines and idle workers", GREY_A),
+                B.Panel(B.then(B.coins(4, 1.8, color=SAVE), D.tower_crane(2.6), D.factory(2.6)), r"at full employment, saving builds the future", INVEST),
+                B.Panel(B.row(B.named(B.coins(4, 1.8, color=PRICE), r"in a slump: a vice", PRICE, 42), B.named(B.coins(4, 1.8, color=SAVE), r"in a boom: a virtue", SAVE, 42), buff=2.2), r"the same act, in two economies", E.ACCENT),
+                B.Panel(B.row(B.named(D.house(1.9), r"paying debts", SAVE, 38), B.named(D.factory(2.2), r"hoarding cash", SAVE, 38), B.named(D.capitol(2.0), r"cutting deficits", SAVE, 38), buff=1.3), r"after 2008, all at once", GREY_A),
+            ])
         self.clear_scene()

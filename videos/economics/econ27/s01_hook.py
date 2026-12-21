@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from explainer.industry import draw as D
 from videos.economics.econ27.common import *  # noqa: F403
 
@@ -104,24 +106,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why does output fall when nothing has destroyed the capacity to produce?", font_size=26,
-                  color=PRICE),
-            label(r"why do prices and wages not simply fall until everyone is employed?", font_size=26,
-                  color=RATE),
-            label(r"and what can a government or a central bank do about it?", font_size=26, color=GOV),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "In the 1930s the whole world asked the co-op's question. How can a whole economy be short of buyers? "
             "<bookmark mark='a'/> Why does output fall when no war or flood has destroyed the capacity to produce "
             "it? <bookmark mark='b'/> Why do prices and wages not simply fall until everyone who wants work has it? "
             "<bookmark mark='c'/> And what, if anything, can a government or a central bank do about it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(12, GREY_B, 0.9, 4, buff=0.12), B.crossed(D.cart(2.6)), buff=1.2), r"a whole economy, short of buyers?", E.ACCENT),
+                B.Panel(B.row(D.factory(3.4), B.crossed(D.flame(1.8)), B.pic("lock", 2.0), buff=1.0), r"nothing was destroyed, so why does output fall?", OUTPUT),
+                B.Panel(B.row(D.price_tag("$2", 2.2), B.arrow(), D.price_tag("$1", 2.2), label("?", font_size=150, color=PRICE), buff=0.6), r"why don't prices and wages just fall?", PRICE),
+                B.Panel(B.row(D.capitol(2.8), D.bank_building(2.8, sign="FED"), buff=1.4), r"and can anyone do anything about it?", GOV),
+            ])
         self.clear_scene()
 
     def title(self):

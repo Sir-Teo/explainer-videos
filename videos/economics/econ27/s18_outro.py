@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -58,38 +61,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        co, d, cr, th, L, M, W, A, o, s = (load(x) for x in ("coop_path", "depression", "cross", "thrift", "islm",
-                                                            "moniac", "wages", "asad", "okun", "spells"))
+        co, d, cr, th, L, W, o = (load(x) for x in ("coop_path", "depression", "cross", "thrift", "islm", "wages", "okun"))
         items = [
-            (rf"the co-op: \ {co['before']:.2f} evenings a week, \ then {co['after']:.2f} once coupons are printed",
-             COUPON),
-            (rf"1929--33: \ output $-${d['gnp_fall']:.0f}\%, \ prices $-${d['price_fall']:.0f}\%; \ Say's law fails",
-             PRICE),
-            (r"Play it: \ hoarding is wise for you and ruinous for all", SAVE),
-            (r"the co-op as a model: \ output set by demand, \ or by capacity", OUTPUT),
-            (rf"effective demand; \ the multiplier $1/(1-b) = {cr['base']['multiplier']:.1f}$, \ Kahn's series",
-             SPEND),
-            (rf"the paradox of thrift: \ saving {th['induced']['S0']:.0f} $\to$ {th['induced']['S1']:.0f}", SAVE),
-            (rf"IS--LM: \ the fiscal multiplier {L['fiscal_mult']:.2f} with crowding out", RATE),
-            (rf"the trap: \ money does nothing, \ spending {L['trap_fiscal_mult']:.1f}; \ Japan; \ Krugman", GOV),
-            (rf"Phillips's machine: \ a multiplier of {M['multiplier']:.2f}, \ in water", WATER),
-            (rf"sticky wages: \ Bewley; \ {100 * W['share_zero']:.0f}\% at exactly zero; \ AS--AD and the "
-             r"synthesis", RATE),
-            (r"gold, \ money (Romer), \ then war; \ Hayek, \ Friedman, \ Lucas; \ Keynes's peace, \ partly right",
-             COUPON),
-            (rf"Okun's coefficient {o['beta']:.2f}; \ expansions {s['exp_mean_post']:.0f} months, \ recessions "
-             rf"{s['rec_mean_post']:.0f}; \ Keynesian supply shocks", OUTPUT),
+            (D.ticket(2.0, text="COUPON"), r"a co-op short of coupons", COUPON),
+            (B.row(B.say_(rf"$-{d['gnp_fall']:.0f}\%$", OUTPUT, 64), B.say_(rf"$-{d['price_fall']:.0f}\%$", PRICE, 64), buff=0.4), r"output and prices, 1929--33", PRICE),
+            (B.row(D.person(1.6, color=SAVE), B.people(6, PRICE, 0.7, 3, buff=0.08), buff=0.4), r"wise for one, ruinous for all", SAVE),
+            (D.factory(2.0), r"output set by demand", OUTPUT),
+            (B.say_(rf"$\times {cr['base']['multiplier']:.1f}$", SPEND, 90), r"Kahn's multiplier", SPEND),
+            (B.bars([(th["induced"]["S0"], f"{th['induced']['S0']:.0f}", "", GREY_B), (th["induced"]["S1"], f"{th['induced']['S1']:.0f}", "", SAVE)], height=1.6, buff=0.8), r"try to save more, save less", SAVE),
+            (B.plot((lambda x: 0.9 - 0.75 * x, SPEND), (lambda x: 0.1 + 0.75 * x, RATE)), r"IS and LM", RATE),
+            (B.say_(r"0\%", GOV, 90), r"at zero, spending works", GOV),
+            (D.tank(1.7, level=0.6, liquid=WATER), r"the economy, in water", WATER),
+            (B.donut(W["share_zero"], RATE), r"of raises stuck at zero (simulated)", RATE),
+            (D.gold_bar(1.9), r"gold and money ended it; war finished it", COUPON),
+            (D.calculator(1.2), r"the forecaster's facts", OUTPUT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 27, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del A
+        head = label(r"Part 27, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-seven in twelve lines. <bookmark mark='a'/> A babysitting co-op fell into recession for "
             "want of coupons, and recovered when more were printed. America's output and prices both fell by about "
@@ -104,7 +91,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

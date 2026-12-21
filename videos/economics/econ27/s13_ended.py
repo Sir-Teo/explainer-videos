@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -13,20 +16,8 @@ class Ended(VoiceoverScene):
         self.war()
 
     def gold(self):
-        rows = VGroup(
-            label(r"the gold standard: \ every currency convertible into gold at a fixed price", font_size=23,
-                  color=COUPON),
-            label(r"to defend it, \ a central bank losing gold must raise rates and shrink its money", font_size=23,
-                  color=PRICE),
-            label(r"Britain left in September 1931; \ the United States in 1933; \ France and the gold bloc held "
-                  r"on until 1936", font_size=22, color=GREY_A),
-            label(r"Eichengreen and Sachs, \ 1985: \ the earlier a country left gold, \ the sooner it recovered",
-                  font_size=23, color=OUTPUT),
-            label(r"\emph{Golden Fetters} (1992): \ the gold standard spread the Depression and held countries in it",
-                  font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Eichengreen and Sachs, \ JEH 45(4) (1985): \ 925--946; \ Eichengreen, \emph{Golden "
-                            r"Fetters} (1992)", corner=DR, font_size=12)
+                            r"Fetters} (1992)", corner=DR, font_size=16)
         with self.voiceover(
             "What ended the Depression? The first answer is gold. <bookmark mark='a'/> Under the gold standard, "
             "every currency could be converted into gold at a fixed price. <bookmark mark='b'/> A central bank that "
@@ -37,10 +28,14 @@ class Ended(VoiceoverScene):
             "recovered. <bookmark mark='e'/> In Eichengreen's phrase, gold was a set of golden fetters: it spread "
             "the Depression from country to country, and held each one in it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.gold_bar(3.2), label("?", font_size=160, color=E.ACCENT), buff=1.0), r"what ended the Depression?", E.ACCENT),
+                B.Panel(B.row(D.note_bill(3.0), label("=", font_size=120), D.gold_bar(2.4), buff=0.8), r"every currency was a fixed weight of gold", COUPON),
+                B.Panel(B.then(B.crossed(D.gold_bar(2.0)), label(r"$i \uparrow$", font_size=110, color=RATE), B.crossed(D.factory(2.4))), r"losing gold? raise rates, even in a slump", RATE),
+                B.Panel(B.row(*[VGroup(label(y, font_size=80, color=c), label(t, font_size=42, color=c)).arrange(DOWN, buff=0.3) for y, t, c in ((r"1931", r"Britain", OUTPUT), (r"1933", r"United States", COUPON), (r"1936", r"France", PRICE))], buff=1.5), r"when they left gold", GREY_A),
+                B.Panel(B.plot((lambda x: 0.75 - 2.4 * x * (1 - x) if x < 0.3 else 0.246 + 0.85 * (x - 0.3), OUTPUT), (lambda x: 0.75 - 1.0 * x if x < 0.6 else 0.15 + 0.5 * (x - 0.6), PRICE), names=((r"left early", 1.0, 0.85, OUTPUT), (r"left late", 1.0, 0.36, PRICE))), r"the sooner out, the sooner better (schematic)", OUTPUT),
+                B.Panel(B.row(D.gold_bar(2.4), B.pic("chain_break", 2.4), buff=1.0), r"golden fetters", COUPON),
+            ], tag=tag)
         self.clear_scene()
 
     def money(self):
@@ -89,20 +84,8 @@ class Ended(VoiceoverScene):
     def war(self):
         f = load("film")
         d = load("depression")
-        rows = VGroup(
-            label(r"and then the war", font_size=28, color=E.ACCENT),
-            label(rf"industrial production: \ {f['peak29']:.1f} in 1929, \ {f['peak_war']:.1f} at the wartime peak "
-                  r"\ (2017 $= 100$)", font_size=23, color=OUTPUT),
-            label(r"unemployment fell to the lowest rates on record", font_size=23, color=OUTPUT),
-            label(r"the biggest fiscal expansion in American history, \ financed partly by money", font_size=23,
-                  color=GOV),
-            label(r"Keynes's theory, \ tested by accident, \ at a scale no peacetime government would have tried",
-                  font_size=22, color=E.ACCENT),
-            label(rf"and still: \ output had passed 1929's level by {d['gnp_back']}, \ before any war spending",
-                  font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = data_tag(r"Federal Reserve: \ industrial production; \ BEA: \ real GNP; \ via FRED", corner=DR,
-                       font_size=12)
+                       font_size=16)
         with self.voiceover(
             "And then the war. <bookmark mark='a'/> American industrial production, which had been "
             f"{f['peak29']:.0f} in 1929 on today's index, reached about {f['peak_war']:.0f} at its wartime peak, "
@@ -113,8 +96,12 @@ class Ended(VoiceoverScene):
             f"Output had already passed its 1929 level by {d['gnp_back']}, before any war spending. Gold and money "
             "did the first part of the work; the war finished it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.fighter(4.0), D.ship(3.4), buff=0.8), r"and then the war", E.ACCENT),
+                B.Panel(B.bars([(f["peak29"], f"{f['peak29']:.0f}", r"1929", GREY_B), (f["peak_war"], f"{f['peak_war']:.0f}", r"wartime peak", OUTPUT)], width=1.8, buff=2.6), r"factory output, more than doubled", OUTPUT),
+                B.Panel(B.people(40, OUTPUT, 0.75, 20, buff=0.1, lit=tuple(range(39))), r"unemployment: the lowest on record (schematic)", OUTPUT),
+                B.Panel(B.row(D.capitol(3.0), B.arrow(), B.many(lambda k: D.note_bill(1.2), 12, 4, 0.12), buff=0.8), r"the biggest fiscal push America ever made", GOV),
+                B.Panel(B.row(D.flask(2.8), D.book(2.0), buff=1.2), r"Keynes's theory, tested by accident", E.ACCENT),
+                B.Panel(B.row(B.named(D.gold_bar(2.2), rf"first: back by {d['gnp_back']}", COUPON, 40), B.arrow(), B.named(D.fighter(3.0), r"then: finished", GOV, 40), buff=0.8), r"but the order matters", GREY_A),
+            ], tag=tag)
         self.clear_scene()

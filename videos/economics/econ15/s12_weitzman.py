@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 TAXC = "#7BD88F"
@@ -37,15 +40,7 @@ class Weitzman(VoiceoverScene):
         self.carbon()
 
     def setup_(self):
-        rows = VGroup(
-            label(r"with perfect knowledge, \ a tax and a cap do the same: \ set either, \ get the other", font_size=24),
-            label(r"but the regulator must choose before it knows what cutting will cost", font_size=24, color=SOCIAL),
-            label(r"a tax fixes the price, \ and lets the quantity cut move with the costs", font_size=24, color=TAXC),
-            label(r"a cap fixes the quantity, \ and lets the price move", font_size=24, color=QUOTAC),
-            label(r"Martin Weitzman, \ 1974: \ which mistake is cheaper depends on two slopes", font_size=25,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Weitzman, RES 41(4) (1974)", corner=DR, font_size=13)
+        tag = published_tag(r"Weitzman, RES 41(4) (1974)", corner=DR, font_size=16)
         with self.voiceover(
             "Pigou sets a price; Dales sets a quantity. Does it matter which? <bookmark mark='a'/> With perfect "
             "knowledge, no: set the right tax and the market cuts the right amount; set the right cap and the market "
@@ -55,10 +50,14 @@ class Weitzman(VoiceoverScene):
             "Martin Weitzman showed that which mistake is cheaper depends on two slopes: how fast the benefit of "
             "cutting falls, and how fast its cost rises."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.price_tag("$", 2.4), r"a price", GOOD, 44), B.named(D.certificate(2.6, title="CAP"), r"a quantity", DEMAND, 44), buff=2.2), r"does it matter which?", E.ACCENT),
+                B.Panel(B.row(B.pic("light_bulb", 2.4), D.price_tag("$", 2.0), label("=", font_size=120), D.certificate(2.2, title="CAP"), buff=0.7), r"if you know everything: no", GREY_A),
+                B.Panel(B.row(D.capitol(2.6), B.pic("eye_crossed", 2.4), label(r"cost?", font_size=90, color=HOLD), buff=0.9), r"but regulators choose before they know", HOLD),
+                B.Panel(B.row(D.price_tag("$", 2.2), B.pic("lock", 1.6), B.bars([(1.5, "", "", GOOD), (2.5, "", "", GOOD), (2, "", "", GOOD)], width=0.8, buff=0.2, height=2.4), buff=0.8), r"a tax: price fixed, cuts move", GOOD),
+                B.Panel(B.row(D.certificate(2.4, title="CAP"), B.pic("lock", 1.6), B.plot((lambda x: 0.45 + 0.35 * np.sin(12 * x), DEMAND), w=3.4, h=2.2), buff=0.8), r"a cap: cuts fixed, price moves", DEMAND),
+                B.Panel(B.plot((lambda x: 0.9 - 0.35 * x, SOCIAL), (lambda x: 0.05 + 0.9 * x, PRIVATE), names=((r"benefit", 1.0, 0.52, SOCIAL), (r"cost", 1.0, 0.95, PRIVATE))), r"Weitzman, 1974: it depends on two slopes", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def panels(self):
@@ -95,18 +94,8 @@ class Weitzman(VoiceoverScene):
         self.clear_scene()
 
     def carbon(self):
-        rows = VGroup(
-            label(r"carbon dioxide does its damage as a stock, \ built up over decades", font_size=24),
-            label(r"one more year's tonne barely changes the stock: \ the benefit of cutting it is nearly flat",
-                  font_size=24, color=DEMAND),
-            label(r"so for carbon, \ Weitzman's rule favours a price \ (William Pizer, \ 2002)", font_size=24,
-                  color=TAXC),
-            label(r"a hybrid: \ a cap with a ceiling and a floor on the permit's price \ (Roberts and Spence, \ 1976)",
-                  font_size=23, color=QUOTAC),
-            label(r"part forty-eight takes up climate", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Pizer, J. Public Econ. 85(3) (2002); \ Roberts and Spence, J. Public Econ. 5 (1976)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The rule has a famous application. <bookmark mark='a'/> Carbon dioxide does its damage as a stock, "
             "built up over decades. <bookmark mark='b'/> One more year's tonne barely changes the stock, so the "
@@ -115,8 +104,12 @@ class Weitzman(VoiceoverScene):
             "floor on the permit's price, which Marc Roberts and Michael Spence proposed in 1976, and which several "
             "carbon markets now use. <bookmark mark='e'/> Part forty-eight takes up climate in full."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.coal_plant(2.8), D.plane(3.0), D.car(2.6), buff=0.8), r"the rule's famous application", E.ACCENT),
+                B.Panel(D.tank(4.6, level=0.7, liquid=SMOKE), r"carbon does its damage as a stock", SMOKE),
+                B.Panel(B.row(D.drop(1.3, color=SMOKE), B.arrow(), D.tank(3.6, level=0.7, liquid=SMOKE), buff=0.8), r"one more year barely changes the level", GREY_A),
+                B.Panel(B.row(D.price_tag("$", 3.0), B.pic("shield_check", 2.4), buff=1.0), r"so a price wins, as Pizer found in 2002", GOOD),
+                B.Panel(B.plot((lambda x: min(0.75, max(0.3, 0.5 + 0.45 * np.sin(11 * x))), DEMAND), (lambda x: 0.8, GREY_B), (lambda x: 0.25, GREY_B), names=((r"ceiling", 1.0, 0.8, GREY_B), (r"floor", 1.0, 0.25, GREY_B))), r"or a hybrid: a cap with a ceiling and a floor", DEMAND),
+                B.Panel(B.row(D.world_map(6.4, color=GREY_D)), r"Part 48: climate in full", GREY_B),
+            ], tag=tag)
         self.clear_scene()

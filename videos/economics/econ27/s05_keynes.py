@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -14,16 +17,7 @@ class Keynes(VoiceoverScene):
 
     def book(self):
         C = load("cross")
-        rows = VGroup(
-            label(r"Keynes, \ \emph{The General Theory of Employment, Interest and Money}, \ 1936", font_size=24,
-                  color=E.ACCENT),
-            label(r"effective demand: \ firms produce what they expect to sell", font_size=24, color=OUTPUT),
-            label(r"so output, \ and employment, \ are set by planned spending", font_size=24, color=SPEND),
-            label(rf"consumption rises with income, \ but by less: \ $C = a + b\,(Y - T)$, \ with $b = {C['b']}$ "
-                  r"on the Island", font_size=23, color=SPEND),
-            label(r"$b$: \ the marginal propensity to consume", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Keynes, \emph{The General Theory} (1936), \ chs.\ 3, 8--10", corner=DR, font_size=12)
+        tag = published_tag(r"Keynes, \emph{The General Theory} (1936), \ chs.\ 3, 8--10", corner=DR, font_size=16)
         with self.voiceover(
             "In 1936 John Maynard Keynes published The General Theory of Employment, Interest and Money. "
             "<bookmark mark='a'/> Its starting point is effective demand. Firms produce what they expect to sell, "
@@ -34,10 +28,13 @@ class Keynes(VoiceoverScene):
             f"taxes. <bookmark mark='d'/> That {C['b']} is the marginal propensity to consume: the share of an "
             "extra dollar of income that is spent."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(2.6), label(r"1936", font_size=130, color=E.ACCENT), buff=1.0), r"Keynes, \emph{The General Theory}", E.ACCENT),
+                B.Panel(B.then(B.bubble(r"what will sell?", SPEND, 48), D.factory(2.4), B.people(3, OUTPUT, 1.4)), r"firms make what they expect to sell", SPEND),
+                B.Panel(B.row(B.people(8, GREY_B, 1.2, 8, lit=(0, 1, 2, 3, 4)), buff=1), r"so spending sets jobs, not willingness (schematic)", OUTPUT),
+                B.Panel(B.say_(rf"$C = 200 + {C['b']}\,(Y - T)$", SPEND, 120), r"spending rises with income, but by less", SPEND),
+                B.Panel(B.donut(C["b"], SPEND), r"of an extra dollar is spent", SPEND),
+            ], tag=tag)
         self.clear_scene()
 
     def cross(self):

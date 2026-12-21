@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 YOU = "#7BD88F"
@@ -91,18 +94,8 @@ class PlayIt(VoiceoverScene):
         self.clear_scene()
 
     def dilemma(self):
-        rows = VGroup(
-            label(r"what is best for each \ is worst for all: \ a prisoner's dilemma with four players", font_size=25,
-                  color=E.ACCENT),
-            label(r"the extra 0.6 of every shell you give \ lands on the other three: \ a spillover", font_size=24,
-                  color=POT),
-            label(r"so the pot is a public good, \ and the shells you keep are free riding", font_size=24,
-                  color=SOCIAL),
-            label(r"in laboratories since the 1970s, \ people give about half at first", font_size=24, color=GREY_A),
-            label(r"what happens next, \ round after round, \ is chapter seven", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Marwell and Ames (1979); \ Ledyard, in the Handbook of Experimental Economics (1995)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "This is part eleven's prisoner's dilemma, with four players. <bookmark mark='a'/> What is best for each "
             "of you is worst for all of you. <bookmark mark='b'/> The reason is a spillover: of the one point six "
@@ -112,8 +105,12 @@ class PlayIt(VoiceoverScene):
             "1970s. On a first play, people put in about half. <bookmark mark='e'/> What happens when they play "
             "again, and again, is chapter seven."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[D.person(2.2, color=c) for c in (YOU, ANA, BO, DARA)], buff=0.6), r"the prisoner's dilemma, with four players", E.ACCENT),
+                B.Panel(B.row(B.named(D.person(2.2, color=YOU), r"best for each", YOU, 42), label(r"$\neq$", font_size=130), B.named(B.people(4, POT, 1.5), r"best for all", POT, 42), buff=1.0), r"best alone is worst together", YOU),
+                B.Panel(B.bars([(0.4, r"0.4", r"back to you", YOU), (1.2, r"1.2", r"to the other three", POT)], width=1.8, buff=2.6), r"where each shell you put in goes", POT),
+                B.Panel(B.row(D.person(2.4, color=YOU), B.coins(4, 1.7), B.people(3, POT, 1.5), buff=0.8), r"keep your shells, and ride free", GREY_A),
+                B.Panel(B.donut(0.5, POT, says=r"half"), r"in the laboratory, people put in about", POT),
+                B.Panel(B.row(B.pic("repeat", 2.8), label("?", font_size=170, color=E.ACCENT), buff=1.0), r"and when they play again, and again?", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

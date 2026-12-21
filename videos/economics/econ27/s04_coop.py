@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -14,17 +17,7 @@ class Coop(VoiceoverScene):
 
     def rules(self):
         c = load("coop_path")
-        rows = VGroup(
-            label(r"Agora's co-op: \ the rules", font_size=28, color=E.ACCENT),
-            label(rf"each couple wants {c['target']:.0f} coupons in reserve", font_size=23, color=SAVE),
-            label(rf"at its reserve, \ it wants to go out on {100 * c['p']:.0f}\% of weeks; \ with fewer coupons, "
-                  r"\ less often", font_size=23, color=SPEND),
-            label(r"below its reserve it is keen to sit; \ above it, \ less and less keen", font_size=23, color=SAVE),
-            label(r"an evening needs one couple going out and one sitting: \ evenings $=$ the shorter queue",
-                  font_size=23, color=OUTPUT),
-            label(r"the number of coupons never changes, \ unless the board prints", font_size=23, color=COUPON),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Here is the co-op as Agora runs it. <bookmark mark='a'/> Each couple wants "
             f"{c['target']:.0f} coupons in reserve. <bookmark mark='b'/> A couple at its reserve wants to go out "
@@ -35,10 +28,14 @@ class Coop(VoiceoverScene):
             "never changes, unless the board prints more. Notice what is not in the model: no couple is lazy, no "
             "sitter is unskilled, and nobody's taste for evenings out ever changes."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.house(2.4), D.ticket(2.6, text="1 EVENING"), D.house(2.4), buff=0.8), r"how the co-op runs", E.ACCENT),
+                B.Panel(B.many(lambda k: D.ticket(1.3, text="1"), int(c["target"]), 5, 0.2), r"each couple wants this many in reserve", COUPON),
+                B.Panel(B.many(lambda k: Circle(0.45, stroke_width=0, fill_color=SPEND if k < round(10 * c["p"]) else GREY_D, fill_opacity=1), 10, 10, 0.2), r"with a full reserve: out about 3 weeks in 10", SPEND),
+                B.Panel(B.plot((lambda x: 0.92 - 0.8 / (1 + 2.72 ** (-14 * (x - 0.5))), SAVE), names=((r"short", 0.15, -0.12, GREY_B), (r"flush", 0.88, -0.12, GREY_B))), r"the shorter of coupons, the keener to sit (schematic)", SAVE),
+                B.Panel(B.row(B.people(5, SAVE, 1.5), B.people(2, SPEND, 1.5), buff=1.6), r"evenings are set by the shorter queue", OUTPUT),
+                B.Panel(B.row(B.many(lambda k: D.ticket(1.1, text="1"), 12, 4, 0.12), B.pic("lock", 2.0), buff=1.0), r"and the number of coupons never changes", COUPON),
+            ], tag=tag)
         self.clear_scene()
 
     def curve(self):
@@ -87,19 +84,6 @@ class Coop(VoiceoverScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = VGroup(
-            label(r"three lessons the co-op teaches", font_size=28, color=E.ACCENT),
-            label(r"1. \ \ a general glut is possible when people want to hold more money than there is",
-                  font_size=23, color=SAVE),
-            label(r"2. \ \ output can be set by spending, \ not by what the economy could produce", font_size=23,
-                  color=OUTPUT),
-            label(r"3. \ \ the cure need not be a change in anyone's character: \ more money will do", font_size=23,
-                  color=COUPON),
-            label(r"the real co-op first tried rules, \ obliging members to go out; \ more coupons worked",
-                  font_size=21, color=GREY_A),
-            label(r"and a co-op cannot cut the price of an evening: \ a real economy can, \ slowly (chapter 9)",
-                  font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "Three lessons. <bookmark mark='a'/> First, a general glut is possible after all: when people want to "
             "hold more money than there is, they try to sell more than they buy, and everyone fails at once. "
@@ -110,8 +94,12 @@ class Coop(VoiceoverScene):
             "The co-op fixed the price of an evening in coupons. In a real economy, prices and wages could fall, "
             "making each coupon worth more. Chapter nine asks why they fall so slowly."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, COUPON, 90, 1.8) for t in "123"], buff=1.0), r"three lessons", E.ACCENT),
+                B.Panel(B.row(B.people(6, SAVE, 1.3, 3), B.arrow(), B.crossed(D.cart(2.6)), buff=0.9), r"1. everyone can fail to sell at once", SAVE),
+                B.Panel(B.row(D.factory(2.8), B.bars([(10, "", r"could make", GREY_B), (6, "", r"does make", OUTPUT)], width=1.3, buff=0.9), buff=1.4), r"2. spending can set output (schematic)", OUTPUT),
+                B.Panel(B.row(B.crossed(D.wrench(2.2)), B.many(lambda k: D.ticket(1.2, text="1"), 9, 3, 0.15), buff=1.4), r"3. no one need change: more money will do", COUPON),
+                B.Panel(B.row(B.crossed(B.note_(r"new rules", GREY_B, 54)), B.arrow(), B.many(lambda k: D.ticket(1.2, text="1"), 6, 3, 0.15), buff=0.8), r"the real co-op: rules failed, coupons worked", COUPON),
+                B.Panel(B.row(D.price_tag("$2", 2.2), B.arrow(), D.price_tag("$1", 2.2), D.person(2.2, color=GREY_B), buff=0.7), r"but in life prices could fall. why so slowly?", PRICE),
+            ])
         self.clear_scene()

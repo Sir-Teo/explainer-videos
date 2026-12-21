@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -40,21 +43,8 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def places(self):
-        rows = VGroup(
-            label(r"a regulator's question: \ what is a tonne of this pollutant worth not emitting?", font_size=24,
-                  color=E.ACCENT),
-            label(r"cost--benefit analysis: \ value the damage, \ including the value of lives saved", font_size=23),
-            label(r"designing a market: \ the cap, \ how permits are handed out, \ banking, \ a price floor and "
-                  r"ceiling", font_size=23, color=SOCIAL),
-            label(r"designing a charge: \ where the cordon runs, \ how it varies by hour, \ who is exempt, \ where "
-                  r"the money goes", font_size=23, color=ROAD),
-            label(r"and politics: \ a tax is visible, \ a rule's cost is hidden in prices", font_size=23,
-                  color=GREY_A),
-            label(r"part fifty-eight scores a bill; \ part forty-eight prices carbon; \ part sixteen auctions spectrum",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Coase, JLE 2 (1959); \ Costello, Gaines and Lynham, Science 321 (2008)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "What does an economist do in this work? <bookmark mark='a'/> The regulator's first question is what a "
             "tonne of a pollutant is worth not emitting. <bookmark mark='b'/> Cost-benefit analysis answers it by "
@@ -68,8 +58,13 @@ class Practice(VoiceoverScene):
             "with politicians. <bookmark mark='f'/> Part fifty-eight scores a bill, part forty-eight prices carbon, "
             "and part sixteen auctions the spectrum."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.6, color=E.ACCENT), D.briefcase(2.2), D.hardhat(1.6), buff=0.8), r"what does an economist do here?", E.ACCENT),
+                B.Panel(B.row(D.coal_plant(2.6), label(r"$1$ tonne $= \$\,?$", font_size=96, color=E.ACCENT), buff=0.9), r"what is a tonne worth not emitting?", E.ACCENT),
+                B.Panel(B.row(D.scales(3.2), B.people(4, GOOD, 1.6), buff=1.0), r"weigh the damage, lives included", GREY_A),
+                B.Panel(B.row(B.named(D.certificate(2.2, title="CAP"), r"how many", DEMAND, 38), B.named(B.people(3, DEMAND, 1.3), r"to whom", DEMAND, 38), B.named(D.bank_building(1.9), r"banked?", DEMAND, 38), B.named(B.pic("fish", 1.4), r"even for fish", FISH, 38), buff=0.9), r"design the market", DEMAND),
+                B.Panel(B.row(B.named(D.toll_road(2.6), r"where", ROAD, 40), B.named(B.pic("clock", 1.9), r"when", ROAD, 40), B.named(D.ambulance(2.0), r"who is exempt", ROAD, 40), buff=1.3), r"design the charge", ROAD),
+                B.Panel(B.row(B.named(D.invoice(1.8), r"a tax: on every bill", SOCIAL, 40), B.named(B.pic("eye_crossed", 2.0), r"a rule: hidden", GREY_B, 40), buff=2.0), r"politicians like what doesn't show", SOCIAL),
+                B.Panel(B.row(*[B.named(m, t, GREY_B, 40) for m, t in ((D.capitol(2.0), r"Part 58"), (D.coal_plant(1.9), r"Part 48"), (D.gavel(1.9), r"Part 16"))], buff=1.6), r"a bill, carbon, the spectrum", GREY_B),
+            ], tag=tag)
         self.clear_scene()

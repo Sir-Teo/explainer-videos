@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -14,20 +17,8 @@ class Frontier(VoiceoverScene):
         self.open()
 
     def problem(self):
-        rows = VGroup(
-            label(r"Pigou's tax needs a number: \ the damage of one more unit", font_size=25, color=E.ACCENT),
-            label(r"but pollution isn't assigned at random: \ dirty places differ in a hundred other ways",
-                  font_size=24, color=SOCIAL),
-            label(r"the answer is part four's: \ find something that moves pollution and nothing else", font_size=24,
-                  color=GOOD),
-            label(r"Kenneth Chay and Michael Greenstone, \ 2003: \ the 1981--82 recession cut pollution unevenly \ "
-                  r"across counties", font_size=22, color=GREY_A),
-            label(r"where pollution fell more, \ fewer babies died", font_size=24, color=GOOD),
-            label(r"Tatyana Deryugina and coauthors, \ 2019: \ days when the wind blows pollution in, \ and the "
-                  r"deaths of older people", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Chay and Greenstone, QJE 118(3) (2003); \ Deryugina, Heutel, Miller, Molitor and Reif, "
-                            r"AER 109(12) (2019)", corner=DR, font_size=12)
+                            r"AER 109(12) (2019)", corner=DR, font_size=16)
         with self.voiceover(
             "The frontier of this part is measurement. <bookmark mark='a'/> Pigou's tax needs a number: the damage "
             "done by one more unit. <bookmark mark='b'/> But pollution isn't handed out at random. The dirtiest "
@@ -39,10 +30,15 @@ class Frontier(VoiceoverScene):
             "Deryugina and coauthors used the wind: on days when it blows a city's pollution toward a county, more "
             "older people there die, and spend more on hospital care."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.magnifier(1.3), D.calculator(1.8), buff=1.0), r"the frontier is measurement", E.ACCENT),
+                B.Panel(B.row(D.price_tag("TAX", 2.8), label(r"$= \,?$", font_size=170, color=E.ACCENT), buff=0.8), r"what does one more unit do?", E.ACCENT),
+                B.Panel(B.row(B.named(VGroup(D.coal_plant(1.8), D.house(1.2)).arrange(RIGHT, buff=0.2), r"dirty, poorer, older\ldots", SOCIAL, 38), B.named(VGroup(D.house(1.6), D.house(1.6)).arrange(RIGHT, buff=0.2), r"clean, richer, younger\ldots", GREY_B, 38), buff=1.4), r"places differ in a hundred ways (an example)", HOLD),
+                B.Panel(B.row(B.pic("dice", 2.4), B.arrow(), D.coal_plant(2.6), buff=0.9), r"find something that moves only the smoke", GREY_A),
+                B.Panel(B.row(B.crossed(D.factory(2.8)), label(r"1981--82", font_size=110, color=PRIVATE), buff=1.0), r"a recession that cleared some skies", PRIVATE),
+                B.Panel(B.row(B.named(Arrow(UP, DOWN, buff=0, stroke_width=16, color=SMOKE), r"smoke", SMOKE, 42), B.named(Arrow(UP, DOWN, buff=0, stroke_width=16, color=SOCIAL), r"infant deaths", SOCIAL, 42), buff=2.6), r"where pollution fell more, fewer babies died", SOCIAL),
+                B.Panel(B.row(D.skyline(3.2), VGroup(*[B.arrow(1.8, GREY_A) for _ in range(3)]).arrange(DOWN, buff=0.4), D.hospital(2.6), buff=0.6), r"2019: use the wind", GOOD),
+            ], tag=tag)
         self.clear_scene()
 
     def ezpass(self):
@@ -91,18 +87,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open(self):
-        head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"how should damages decades away be counted today? \ part forty-eight's discount rate",
-                  font_size=23),
-            label(r"what is a forest, \ a wetland, \ a species worth, \ beyond what anyone pays for it?",
-                  font_size=23, color=FISH),
-            label(r"when the spillover crosses borders, \ who bargains, \ and who enforces?", font_size=23,
-                  color=SOCIAL),
-            label(r"can new data, \ from satellites and sensors, \ price spillovers that were invisible?",
-                  font_size=23, color=GOOD),
-            label(r"next: \ markets designed on purpose: \ auctions", font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Open questions follow. How should damages that arrive decades from now be counted today? That is part "
             "forty-eight's fight over the discount rate. <bookmark mark='b'/> What is a forest, a wetland or a species "
@@ -111,8 +95,11 @@ class Frontier(VoiceoverScene):
             "sensors, price spillovers that used to be invisible? <bookmark mark='e'/> And next: markets designed on "
             "purpose, starting with auctions."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(rows[0], shift=UP * 0.1))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.row(B.pic("hourglass", 2.8), D.scales(2.6), buff=1.2), r"how do we count damage decades away?", SOCIAL),
+                B.Panel(B.row(B.pic("forest", 3.0), label(r"\$ ?", font_size=150, color=FISH), buff=1.0), r"what is a forest worth, beyond its use?", FISH),
+                B.Panel(B.row(D.world_map(6.4, color=GREY_D), label("?", font_size=150, color=DEMAND), buff=0.5), r"across borders, who bargains?", DEMAND),
+                B.Panel(B.row(D.satellite(3.2), B.arrow(), D.coal_plant(2.2), buff=0.8), r"can satellites price what we couldn't see?", GOOD),
+                B.Panel(B.row(D.gavel(3.0), label(r"next", font_size=90, color=GREY_B), buff=1.0), r"markets designed on purpose: auctions", GREY_B),
+            ])
         self.clear_scene()

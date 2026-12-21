@@ -30,7 +30,7 @@ class InsOuts(VoiceoverScene):
             "Shimer's."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(D.tap(2.4), D.tank(3.4, level=0.55), label("?", font_size=150, color=E.ACCENT), buff=0.5), r"two pipes: which one changed?", E.ACCENT),
+                B.Panel(B.row(D.tap(2.4), D.tank(3.4, level=0.55, liquid=WORKER), label("?", font_size=150, color=E.ACCENT), buff=0.5), r"two pipes: which one changed?", E.ACCENT),
                 B.Panel(B.row(B.pic("clipboard", 2.8), B.people(8, WORKER, 1.1, 4, lit=(0, 1, 2)), buff=1.2), r"how many have looked for under five weeks?", GREY_A),
                 B.Panel(B.row(B.named(B.people(4, WORKER, 1.5), r"this month's", WORKER, 38), label(r"$-$", font_size=100), B.named(B.people(2, MATCH, 1.5), r"found work", MATCH, 38), label("+", font_size=100), B.named(B.people(1, SEP, 1.5), r"new", SEP, 38), buff=0.6), r"next month's unemployed", GREY_B),
                 B.Panel(MathTex(r"F_t = 1 - \frac{u_{t+1} - u^{<5\,\text{wk}}_{t+1}}{u_t}, \quad f_t = -\ln(1 - F_t)", font_size=84, color=WORKER), r"so the finding rate can be read off", SEP),

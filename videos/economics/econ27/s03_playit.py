@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 CHIP = ("#7EC8F5", "#C9A0FF")
@@ -52,17 +55,7 @@ class PlayIt(VoiceoverScene):
     def reveal(self):
         P = load("coop_path")
         rate = P["before"] / P["sitters_before"]
-        rows = VGroup(
-            label(r"for you, \ hoarding is sensible: \ you are short of your reserve", font_size=24, color=SAVE),
-            label(r"but everyone in the co-op is short, \ so everyone chooses B", font_size=24, color=GREY_A),
-            label(rf"each week, \ {100 * P['sitters_before']:.0f}\% of couples offer to sit, \ "
-                  rf"but only {100 * P['goers_before']:.0f}\% go out", font_size=24, color=PRICE),
-            label(rf"so an offer to sit finds a job only {100 * rate:.0f}\% of the time: \ hoarding is slow",
-                  font_size=24, color=PRICE),
-            label(r"what is wise for each couple is ruinous for the co-op: \ the fallacy of composition",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "There is no wrong answer for you alone. <bookmark mark='a'/> If you chose B, you were sensible: you "
             "are short of your reserve, and sitting is how you build it. <bookmark mark='b'/> But every couple in "
@@ -73,8 +66,12 @@ class PlayIt(VoiceoverScene):
             "coupons are not there to be earned. <bookmark mark='e'/> What is wise for each couple is ruinous for "
             "the co-op as a whole. Economists call it the fallacy of composition, and it is the heart of this part."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=YOU), B.pic("speech", 2.2), buff=0.8), r"for you alone, there is no wrong answer", E.ACCENT),
+                B.Panel(B.row(B.note_(r"B", YOU, 100, 1.8), D.person(2.4, color=YOU), D.ticket(2.2, text="+1"), buff=0.7), r"sitting builds your reserve: sensible", YOU),
+                B.Panel(B.many(lambda k: B.note_(r"B", YOU, 44, 0.9), 27, 9, 0.18), r"but every couple is short, so everyone chooses it", SAVE),
+                B.Panel(B.bars([(100 * P["sitters_before"], rf"{100 * P['sitters_before']:.0f}\%", r"offer to sit", SAVE), (100 * P["goers_before"], rf"{100 * P['goers_before']:.0f}\%", r"go out", SPEND)], width=1.8, buff=2.6), r"couples, each week, in Agora's co-op", GREY_A),
+                B.Panel(B.donut(rate, COUPON), r"of offers to sit find a job", COUPON),
+                B.Panel(B.row(B.named(D.person(2.0, color=OUTPUT), r"wise for one", OUTPUT, 42), B.named(B.people(6, PRICE, 1.0, 3, buff=0.1), r"ruinous for all", PRICE, 42), buff=2.2), r"the fallacy of composition", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

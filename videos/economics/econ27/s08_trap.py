@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -97,20 +100,8 @@ class Trap(VoiceoverScene):
     def promise(self):
         L = load("islm")
         sm, d, p = L["slump_money"], L["deflation"], L["promise"]
-        rows = VGroup(
-            label(r"Krugman, \ 1998: \ ``It's baaack''", font_size=27, color=E.ACCENT),
-            label(r"what matters for investment is the real rate: \ $r = i - \pi^e$", font_size=24, color=RATE),
-            label(rf"at $i = 0$ with prices expected to fall 2\%: \ $r = 2\%$, \ income {d['Y']:.0f}", font_size=24,
-                  color=PRICE),
-            label(rf"at $i = 0$ with prices expected to rise 2\%: \ $r = -2\%$, \ income {p['Y']:.0f}",
-                  font_size=24, color=OUTPUT),
-            label(r"so a central bank at zero should promise to keep money easy after the slump, \ "
-                  r"credibly to be irresponsible", font_size=22, color=COUPON),
-            label(r"later: \ forward guidance, \ bond purchases, \ inflation targets (Part 31)", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Krugman, \ ``It's baaack: \ Japan's slump and the return of the liquidity trap'', \ "
-                            r"BPEA 1998(2): \ 137--205", corner=DR, font_size=12)
+                            r"BPEA 1998(2): \ 137--205", corner=DR, font_size=16)
         with self.voiceover(
             "In 1998, Paul Krugman wrote a paper about Japan called It's baaack, and asked what a central bank "
             "could do at zero. <bookmark mark='a'/> His answer starts from the real interest rate. Investment "
@@ -123,8 +114,12 @@ class Trap(VoiceoverScene):
             "credibly promise to be irresponsible. <bookmark mark='e'/> The tools central banks used after 2008, "
             "forward guidance and large purchases of bonds, grew from that idea. Part thirty-one takes them up."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bank_building(3.0), label(r"0\%", font_size=170, color=RATE), buff=1.0), r"1998, Japan: what can a central bank do at zero?", E.ACCENT),
+                B.Panel(B.say_(r"$r = i - \pi^e$", RATE, 170), r"the rate minus the inflation people expect", RATE),
+                B.Panel(B.bars([(sm["Y"], f"{sm['Y']:,.0f}".replace(",", "{,}"), r"steady prices", GREY_B), (d["Y"], f"{d['Y']:,.0f}".replace(",", "{,}"), r"prices falling 2\%", PRICE)], width=1.8, buff=2.6, top=p["Y"]), r"expect falling prices, and income falls more", PRICE),
+                B.Panel(B.bars([(sm["Y"], f"{sm['Y']:,.0f}".replace(",", "{,}"), r"steady prices", GREY_B), (p["Y"], f"{p['Y']:,.0f}".replace(",", "{,}"), r"prices rising 2\%", OUTPUT)], width=1.8, buff=2.6, top=p["Y"]), r"expect rising prices, and it recovers", OUTPUT),
+                B.Panel(B.row(D.bank_building(2.6), B.bubble(r"I'll be irresponsible", HOLD, 48), buff=0.4), r"and people have to believe it", HOLD),
+                B.Panel(B.row(B.named(B.pic("speech", 2.0), r"promises", RATE, 42), B.named(D.certificate(2.6, title="BONDS"), r"purchases", RATE, 42), buff=2.0), r"after 2008, both were tried", GREY_A),
+            ], tag=tag)
         self.clear_scene()

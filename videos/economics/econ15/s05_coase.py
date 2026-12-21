@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 CATTLE = "#E8C07D"
@@ -118,23 +121,7 @@ class Coase(VoiceoverScene):
     def costs(self):
         c = load("coase")
         runs = c["runs"]
-        rows = VGroup(
-            label(r"but bargaining is rarely free: \ finding each other, \ agreeing, \ enforcing", font_size=24),
-            label(rf"in Agora, \ the bargain gains the two of them \${runs['0']['gain_from_bargain']:.2f}", font_size=24,
-                  color=CROP),
-            label(rf"let it cost \$2 to strike: \ with the rancher liable, \ the herd is still "
-                  rf"{runs['2']['liable']}; \ with the rancher not liable, \ it stays {runs['2']['not_liable']}",
-                  font_size=23, color=SOCIAL),
-            label(r"when bargaining is costly, \ who holds the right decides what happens", font_size=25,
-                  color=E.ACCENT),
-            label(r"Coase's own conclusion: \ the law should place rights where bargaining would put them",
-                  font_size=23, color=GREY_A),
-            label(r"a few neighbours can bargain; \ a million people downwind of a power station cannot", font_size=23,
-                  color=SMOKE),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.1)
-        hc = label(r"Sturges v.\ Bridgman, \ 1879: \ a confectioner's pestles and a doctor's consulting room",
-                   font_size=20, color=GREY_B).to_edge(DOWN, buff=0.75)
-        tag = published_tag(r"Coase, JLE 3 (1960); \ the numbers: \ Agora", corner=DR, font_size=13)
+        tag = published_tag(r"Coase, JLE 3 (1960); \ the numbers: \ Agora", corner=DR, font_size=16)
         with self.voiceover(
             "The theorem is usually misread as a claim that the law doesn't matter. Coase meant the opposite. "
             "<bookmark mark='a'/> Bargaining is rarely free: the parties must find each other, agree, and enforce "
@@ -148,10 +135,13 @@ class Coase(VoiceoverScene):
             "<bookmark mark='f'/> A few neighbours can bargain. A million people downwind of a power station cannot, "
             "and that is where Pigou comes back."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-                if mk == "e":
-                    self.play(FadeIn(hc))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.book(2.2), B.crossed(B.bubble(r"the law doesn't matter", GREY_B, 48)), buff=0.7), r"Coase meant the opposite", E.ACCENT),
+                B.Panel(B.then(B.note_(r"find each other", GREY_B, 44), B.note_(r"agree", GREY_B, 44), B.note_(r"enforce", GREY_B, 44)), r"bargaining is rarely free", GREY_A),
+                B.Panel(B.row(D.cow(2.4), label(rf"$+\${runs['0']['gain_from_bargain']:.2f}$", font_size=120, color=GOOD), buff=1.0), r"what a bargain over the third steer gains", DEMAND),
+                B.Panel(B.row(B.named(B.many(lambda j: D.cow(1.5), runs["2"]["liable"], 2, 0.2), r"rancher liable", GOOD, 40), B.named(B.many(lambda j: D.cow(1.5), runs["2"]["not_liable"], 3, 0.2), r"rancher not liable", SOCIAL, 40), buff=1.6), r"if striking the bargain costs \$2", SOCIAL),
+                B.Panel(B.row(D.scales(3.0), D.certificate(2.8, title="RIGHT"), buff=1.2), r"now who holds the right decides", SOCIAL),
+                B.Panel(B.row(B.named(D.shop(2.4), r"a confectioner", GREY_A, 40), B.pic("bell_ring", 1.8), B.named(D.stethoscope(1.8), r"a doctor", GREY_A, 40), buff=1.1), r"1879: put rights where a bargain would have", GREY_A),
+                B.Panel(B.row(D.coal_plant(2.8), B.arrow(), B.people(40, GREY_B, 0.62, 10, buff=0.1), buff=0.7), r"a million people can't bargain: back to Pigou", HOLD),
+            ], tag=tag)
         self.clear_scene()

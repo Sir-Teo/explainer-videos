@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 OWNERS = ["#F2C14E", "#7EC8F5", "#7BD88F", "#F29E8E"]
@@ -123,19 +126,17 @@ class Public(VoiceoverScene):
         self.clear_scene()
 
     def lighthouse(self):
-        rows = VGroup(
-            label(r"the lighthouse: \ the textbooks' public good, \ from Mill to Samuelson", font_size=25,
-                  color=POT),
-            label(r"Ronald Coase, \ 1974: \ many of Britain's lighthouses were built and run privately", font_size=23),
-            label(r"paid for by light dues, \ collected from ships in port", font_size=23, color=GOOD),
-            label(r"the trick: \ the light was free, \ but the harbour was not", font_size=24, color=E.ACCENT),
-            label(r"critics: \ the dues were set and enforced by the state, \ under patents from the Crown",
-                  font_size=22, color=GREY_A),
-            label(r"both are right: \ private provision of a public good needs a way to exclude, \ and often a state",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.1)
         tag = published_tag(r"Coase, JLE 17(2) (1974); \ Van Zandt, JLS 22(1) (1993); \ Bertrand, CJE 30(3) (2006)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
+        def lighthouse(h=3.0):
+            tower = VGroup(*[Polygon([-0.5 + 0.045 * j, 0.45 * j, 0], [0.5 - 0.045 * j, 0.45 * j, 0], [0.455 - 0.045 * j, 0.45 * (j + 1), 0], [-0.455 + 0.045 * j, 0.45 * (j + 1), 0],
+                                     stroke_width=0, fill_color="#E8554E" if j % 2 else "#EEF1F6", fill_opacity=1) for j in range(6)])
+            lamp = Square(0.42, stroke_width=0, fill_color="#F6C453", fill_opacity=1).next_to(tower, UP, buff=0)
+            cap = Triangle(stroke_width=0, fill_color="#3A4454", fill_opacity=1).scale(0.3).next_to(lamp, UP, buff=0)
+            beams = VGroup(*[Polygon(lamp.get_center(), lamp.get_center() + np.array([s * 2.0, 0.35, 0]), lamp.get_center() + np.array([s * 2.0, -0.35, 0]),
+                                     stroke_width=0, fill_color="#F6C453", fill_opacity=0.28) for s in (-1, 1)])
+            g = VGroup(beams, tower, lamp, cap)
+            return g.scale(h / g.height)
         with self.voiceover(
             "The lighthouse has a history of its own. <bookmark mark='a'/> From John Stuart Mill to Samuelson, it was "
             "the textbook's example of a good that only a government could provide. <bookmark mark='b'/> In 1974 "
@@ -147,8 +148,13 @@ class Public(VoiceoverScene):
             "they make the lesson: private provision of a public good needs some way to exclude those who don't "
             "pay, and the way is often lent by a state."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(lighthouse(3.4), r"the lighthouse has a history of its own", E.ACCENT),
+                B.Panel(B.row(D.book(2.2), B.arrow(), D.capitol(2.8), buff=0.9), r"the textbook: only a government could", GREY_A),
+                B.Panel(B.row(lighthouse(3.0), D.person(2.2, color=PRIVATE), label(r"1974", font_size=100, color=PRIVATE), buff=0.9), r"Coase: many were built by private owners", DEMAND),
+                B.Panel(B.row(D.ship(3.4), B.arrow(), B.coins(4, 1.6), D.quay_crane(2.4), buff=0.6), r"ships paid light dues in port", DEMAND),
+                B.Panel(B.row(B.named(lighthouse(2.4), r"can't be withheld", GREY_B, 40), B.named(VGroup(D.quay_crane(1.9), B.pic("lock", 1.1)).arrange(RIGHT, buff=0.3), r"can be", GOOD, 40), buff=2.2), r"the trick: tie the light to the harbour", GOOD),
+                B.Panel(B.row(D.certificate(3.0, title="BY THE CROWN"), D.capitol(2.6), buff=1.0), r"but the state set the dues, and enforced them", SOCIAL),
+                B.Panel(B.row(lighthouse(2.6), D.scales(2.8), D.capitol(2.4), buff=1.0), r"private provision, with a borrowed gate", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

@@ -765,14 +765,15 @@ def platform(w: float = 3.0, color: str = "#F2C14E") -> VGroup:
     return g
 
 
-def tank(w: float = 1.4, level: float = 0.5, color: str = "#C9D3E0") -> VGroup:
-    """A round storage tank seen from the side, cut open: shell, roof and the oil inside (``g.oil``) at ``level``."""
+def tank(w: float = 1.4, level: float = 0.5, color: str = "#C9D3E0", liquid: str = CRUDE) -> VGroup:
+    """A round storage tank seen from the side, cut open: shell, roof and the oil (or another ``liquid``'s colour)
+    inside (``g.oil``) at ``level``."""
     h = 0.7 * w
     shell = Rectangle(width=w, height=h, stroke_color=color, stroke_width=2, fill_color="#20262F",
                       fill_opacity=1).move_to([0, h / 2, 0])
     roof = Arc(radius=w * 0.9, start_angle=PI / 2 - 0.58, angle=1.16, stroke_color=color, stroke_width=2).move_to(
         [0, h + 0.07 * w, 0])
-    oil_ = Rectangle(width=w * 0.96, height=max(h * level * 0.96, 0.001), stroke_width=0, fill_color=CRUDE,
+    oil_ = Rectangle(width=w * 0.96, height=max(h * level * 0.96, 0.001), stroke_width=0, fill_color=liquid,
                      fill_opacity=1).move_to([0, 0.02 * h + h * level * 0.48, 0])
     g = VGroup(shell, oil_, roof)
     g.oil, g.h, g.w = oil_, h, w

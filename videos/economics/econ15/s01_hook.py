@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -98,14 +101,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how much damage is too much, \ and is the right amount zero?", font_size=29, color=SOCIAL),
-            label(r"should the state tax the damage, \ or let the people involved bargain?", font_size=29,
-                  color=DEMAND),
-            label(r"who pays for what everyone shares, \ and who looks after the commons?", font_size=29,
-                  color=POT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Part fourteen was about two people and a contract. This part is about everyone outside the contract. "
             "What happens when my choice lands on you, and nobody pays? <bookmark mark='a'/> How much damage is too "
@@ -113,10 +108,12 @@ class Hook(VoiceoverScene):
             "people involved bargain it away? <bookmark mark='c'/> And who pays for what everyone shares, and who "
             "looks after what nobody owns?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.factory(2.8), B.arrow(), D.person(2.6, color=SOCIAL), buff=0.7), r"my choice lands on you, and nobody pays", E.ACCENT),
+                B.Panel(B.row(D.factory(3.2), label(r"$0$?", font_size=170, color=SMOKE), buff=1.0), r"is the right amount of damage zero?", SMOKE),
+                B.Panel(B.row(B.named(D.capitol(2.6), r"tax it", PRIVATE, 42), label(r"or", font_size=66), B.named(B.people(2, DEMAND, 2.0), r"bargain", DEMAND, 42), buff=1.1), r"who should fix it?", PRIVATE),
+                B.Panel(B.row(B.named(B.pic("light_bulb", 2.4), r"shared by all", GOOD, 42), B.named(B.pic("fish", 2.4), r"owned by none", FISH, 42), buff=2.2), r"and who pays, and who looks after it?", FISH),
+            ])
         self.clear_scene()
 
     def title(self):

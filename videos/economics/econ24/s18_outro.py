@@ -63,7 +63,7 @@ class Outro(VoiceoverScene):
         j, p, d, v, f, n = (load(k) for k in ("jolts", "playit", "dmp", "volatility", "flows", "natural"))
         st = d["steady"]
         items = [
-            (D.tank(2.0, level=0.4), rf"{j['mean_hires'] / 1000:.1f} million hired a month", WORKER),
+            (D.tank(2.0, level=0.4, liquid=WORKER), rf"{j['mean_hires'] / 1000:.1f} million hired a month", WORKER),
             (B.note_(f"{p['reservation']:.1f}", YOU, 60), r"take the first offer this good", YOU),
             (D.scales(1.9), r"stop when looking costs what it gains", BENEFIT),
             (B.plot((lambda x: 0.12 / (x + 0.12), TIGHT)), r"the Beveridge curve", TIGHT),

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 ACOL = "#7EC8F5"
@@ -17,19 +20,8 @@ class Networks(VoiceoverScene):
         self.ideas()
 
     def networks(self):
-        rows = VGroup(
-            label(r"a telephone is worth more \ the more people you can call with it", font_size=25),
-            label(r"so each new subscriber makes everyone else's phone more valuable, \ unpaid: \ a positive spillover",
-                  font_size=23, color=GOOD),
-            label(r"Jeffrey Rohlfs, \ 1974: \ demand for a network can have more than one equilibrium", font_size=23,
-                  color=GREY_A),
-            label(r"a small network nobody joins, \ or a large one everyone does: \ which you get depends on how it "
-                  r"starts", font_size=23, color=DEMAND),
-            label(r"the same for languages, \ payment systems, \ software, \ social media, \ plugs and rail gauges",
-                  font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Rohlfs, Bell Journal 5(1) (1974); \ Katz and Shapiro, AER 75(3) (1985)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "Some spillovers come from joining. <bookmark mark='a'/> A telephone is worth more the more people you "
             "can call with it. <bookmark mark='b'/> So each new subscriber makes everyone else's telephone more "
@@ -40,10 +32,14 @@ class Networks(VoiceoverScene):
             "<bookmark mark='e'/> The same goes for languages, payment systems, software, social media, and even "
             "electric plugs and the gauge of a railway."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("hubs", 3.2), r"some spillovers come from joining", E.ACCENT),
+                B.Panel(B.row(B.named(D.desk_phone(1.7), r"one: useless", GREY_B, 42), B.named(B.many(lambda j: D.desk_phone(0.9), 9, 3, 0.2), r"many: a network", E.ACCENT, 42), buff=2.2), r"a telephone needs someone to call", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=GOOD), B.arrow(), B.people(6, SOCIAL, 1.2, 3), buff=0.8), r"each newcomer helps all the rest, unpaid", GOOD),
+                B.Panel(B.row(B.named(Dot(radius=0.5, color=GREY_B), r"tiny", GREY_B, 42), label(r"or", font_size=66), B.named(Dot(radius=1.3, color=GOOD), r"huge", GOOD, 42), buff=1.4), r"1974: more than one equilibrium", DEMAND),
+                B.Panel(B.row(B.named(B.people(1, GREY_B, 1.5), r"no one joins: it's small", GREY_B, 38), B.named(B.people(12, GOOD, 0.8, 6, buff=0.1), r"all join: it's large", GOOD, 38), buff=1.8), r"which you get depends on the start", HOLD),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 38) for m, t in ((B.pic("speech", 1.7), r"language"), (D.pay_card(2.0), r"payments"), (D.feed_phone(2.0), r"social media"), (D.locomotive(2.4), r"rail gauge"))], buff=0.9), r"and so with all of these", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def lockin(self):
@@ -92,19 +88,7 @@ class Networks(VoiceoverScene):
         self.clear_scene()
 
     def ideas(self):
-        rows = VGroup(
-            label(r"an idea is non-rival: \ my using it doesn't use it up", font_size=25, color=POT),
-            label(r"and hard to exclude: \ others learn from it, \ copy it, \ build on it", font_size=24,
-                  color=GOOD),
-            label(r"so research pays society more than it pays the firm that does it: \ too little is done",
-                  font_size=24, color=SOCIAL),
-            label(r"Adam Jaffe, \ Manuel Trajtenberg and Rebecca Henderson, \ 1993: \ patents cite patents from "
-                  r"nearby", font_size=22, color=GREY_A),
-            label(r"the remedies: \ patents, \ which exclude for a while; \ subsidies and public research",
-                  font_size=24, color=E.ACCENT),
-            label(r"part twenty-one makes ideas the engine of growth", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Jaffe, Trajtenberg and Henderson, QJE 108(3) (1993)", corner=DR, font_size=13)
+        tag = published_tag(r"Jaffe, Trajtenberg and Henderson, QJE 108(3) (1993)", corner=DR, font_size=16)
         with self.voiceover(
             "The largest spillover of all may be ideas. <bookmark mark='a'/> An idea is non-rival: my using the "
             "Pythagorean theorem leaves it whole for you. <bookmark mark='b'/> And it is hard to exclude others from: "
@@ -116,8 +100,13 @@ class Networks(VoiceoverScene):
             "right that excludes others for a while; research grants and public laboratories subsidize. "
             "<bookmark mark='f'/> Part twenty-one makes ideas the engine of growth."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("light_bulb", 3.2), r"the largest spillover may be ideas", GOOD),
+                B.Panel(B.row(*[VGroup(MathTex(r"a^2 + b^2 = c^2", font_size=52, color=GOOD), D.person(1.6, color=c)).arrange(DOWN, buff=0.35) for c in (ANA, BO, DARA)], buff=0.9), r"my using it leaves it whole for you", GOOD),
+                B.Panel(B.row(B.pic("light_bulb", 2.4), B.crossed(B.pic("lock", 2.2)), buff=1.4), r"and it is hard to keep in", GREY_A),
+                B.Panel(B.bars([(1.4, "", r"to the inventor", PRIVATE), (3, "", r"to society", GOOD)], width=1.8, buff=2.6), r"so the market does too little (schematic)", SOCIAL),
+                B.Panel(B.row(D.certificate(2.6, title="PATENT"), B.arrow(), D.certificate(2.6, title="PATENT"), D.skyline(3.2), buff=0.5), r"1993: patents cite their neighbours", DEMAND),
+                B.Panel(B.row(B.named(D.certificate(2.4, title="PATENT"), r"a right, for a while", DEMAND, 40), B.named(D.flask(2.0), r"a subsidy", GOOD, 40), buff=2.0), r"Coase's remedy, and Pigou's", E.ACCENT),
+                B.Panel(B.row(B.pic("light_bulb", 2.4), D.engine(2.6), buff=1.0), r"Part 21: the engine of growth", GREY_B),
+            ], tag=tag)
         self.clear_scene()

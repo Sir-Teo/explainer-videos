@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -70,16 +73,8 @@ class Commons(VoiceoverScene):
         self.clear_scene()
 
     def tragedy(self):
-        rows = VGroup(
-            label(r"Garrett Hardin, \ 1968: \ ``freedom in a commons brings ruin to all''", font_size=25, color=SOCIAL),
-            label(r"Hardin's remedies: \ private property, \ or coercion by the state", font_size=24),
-            label(r"the northern cod off Newfoundland: \ fished for five centuries", font_size=24, color=FISH),
-            label(r"2 July 1992: \ the stock has collapsed; \ fishing is stopped", font_size=24, color=SOCIAL),
-            label(r"about 30,000 people in Newfoundland and Labrador lose their work: \ the largest layoff in Canada's "
-                  r"history", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Hardin, Science 162 (1968); \ the cod moratorium (Fisheries and Oceans Canada, 1992)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "In 1968 the biologist Garrett Hardin gave the problem a name. <bookmark mark='a'/> Freedom in a commons, "
             "Hardin wrote, brings ruin to all. <bookmark mark='b'/> Hardin's remedies were private property, or coercion by "
@@ -88,10 +83,14 @@ class Commons(VoiceoverScene):
             "<bookmark mark='e'/> About thirty thousand people in Newfoundland and Labrador lost their work, the "
             "largest layoff in Canada's history, and the cod have not fully come back."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(label(r"1968", font_size=130, color=E.ACCENT), D.book(2.2), buff=1.0), r"Garrett Hardin gave it a name", E.ACCENT),
+                B.Panel(B.many(lambda j: D.cow(1.3), 12, 6, 0.2), r"freedom in a commons ruins it for all", E.ACCENT),
+                B.Panel(B.row(B.named(D.certificate(2.6, title="DEED"), r"private property", PRIVATE, 42), label(r"or", font_size=66), B.named(D.capitol(2.4), r"the state", PRIVATE, 42), buff=1.0), r"Hardin's two remedies", GREY_A),
+                B.Panel(B.row(*[B.pic("fish", 1.4) for _ in range(5)], buff=0.35), r"the northern cod: five centuries of fishing", FISH),
+                B.Panel(B.row(B.crossed(D.ship(3.6)), label(r"2 July 1992", font_size=90, color=SOCIAL), buff=0.9), r"the stock collapsed, and Canada stopped it", SOCIAL),
+                B.Panel(B.row(B.people(30, GREY_C, 0.75, 10, buff=0.12), label(r"30{,}000", font_size=110, color=SOCIAL), buff=0.9), r"jobs lost, and the cod aren't fully back", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def ostrom(self):

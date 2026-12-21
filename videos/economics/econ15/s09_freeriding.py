@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -14,19 +17,8 @@ class FreeRiding(VoiceoverScene):
         self.cities()
 
     def types(self):
-        rows = VGroup(
-            label(r"on a first play, \ people put in about half: \ more than theory's nothing, \ less than "
-                  r"everything", font_size=23),
-            label(r"Urs Fischbacher, \ Simon Gächter and Ernst Fehr, \ 2001: \ ask people what they'd give \ "
-                  r"for each amount the others give", font_size=22, color=GREY_A),
-            label(r"about half are conditional cooperators: \ they give more when others give more", font_size=24,
-                  color=GOOD),
-            label(r"about a third are free riders: \ they give nothing whatever others do", font_size=24,
-                  color=SOCIAL),
-            label(r"and conditional cooperators match others a little less than fully", font_size=24, color=DEMAND),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Ledyard (1995); \ Fischbacher, Gächter and Fehr, Economics Letters 71(3) (2001)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Chapter one's game has been played in laboratories thousands of times. <bookmark mark='a'/> On a first "
             "play, people put in about half: more than the nothing that self-interest predicts, and less than the "
@@ -37,10 +29,14 @@ class FreeRiding(VoiceoverScene):
             "<bookmark mark='e'/> And the conditional cooperators matched the others a little less than fully. That "
             "small shortfall is enough to unravel a group, round by round."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.flask(2.6), B.people(4, POT, 1.7), buff=1.1), r"played in laboratories thousands of times", E.ACCENT),
+                B.Panel(B.bars([(0.02, r"0", r"self-interest", GREY_B), (50, r"about half", r"what people give", POT), (100, r"all", r"best for the group", GOOD)], width=1.6, buff=1.7), r"on a first play", POT),
+                B.Panel(B.row(D.person(2.4, color=E.ACCENT), B.bubble(r"what if they give 5? or 10?", E.ACCENT, 46), buff=0.4), r"2001: how much would you give, then?", GREY_A),
+                B.Panel(B.people(10, GOOD, 1.4, lit=(0, 1, 2, 3, 4)), r"about half give when others give", GOOD),
+                B.Panel(B.people(9, SOCIAL, 1.5, lit=(0, 1, 2)), r"about a third give nothing, whatever", SOCIAL),
+                B.Panel(B.bars([(v, "", "", POT) for v in (10, 8.4, 7, 5.8, 4.8, 3.9, 3.2)], width=0.8, buff=0.25), r"a small shortfall unravels it (schematic)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def rounds(self):
@@ -98,17 +94,7 @@ class FreeRiding(VoiceoverScene):
         self.clear_scene()
 
     def cities(self):
-        rows = VGroup(
-            label(r"Benedikt Herrmann, \ Christian Thöni and Simon Gächter, \ 2008: \ the same game in sixteen cities",
-                  font_size=22),
-            label(r"in some, \ punishment fell on free riders, \ and cooperation rose", font_size=24, color=GOOD),
-            label(r"in others, \ free riders punished the cooperators back: \ antisocial punishment", font_size=24,
-                  color=SOCIAL),
-            label(r"and there punishment did little good", font_size=24, color=SOCIAL),
-            label(r"what sustains a public good is not punishment itself, \ but the norms behind who gets punished",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
-        tag = published_tag(r"Herrmann, Thöni and Gächter, Science 319 (2008)", corner=DR, font_size=13)
+        tag = published_tag(r"Herrmann, Thöni and Gächter, Science 319 (2008)", corner=DR, font_size=16)
         with self.voiceover(
             "There is a twist. <bookmark mark='a'/> In 2008 Benedikt Herrmann, Christian Thöni and Simon Gächter ran "
             "the game with punishment in sixteen cities around the world. <bookmark mark='b'/> In some, punishment "
@@ -118,8 +104,12 @@ class FreeRiding(VoiceoverScene):
             "help. <bookmark mark='e'/> What sustains a public good is not the power to punish, but the norms that "
             "decide who gets punished. Chapter eight finds the same in the commons."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.gavel(2.8), label("?", font_size=160, color=HOLD), buff=1.0), r"there is a twist", E.ACCENT),
+                B.Panel(B.many(lambda j: D.skyline(1.7, seed=j + 1), 16, 8, 0.25), r"the game with punishment, in sixteen cities", GREY_A),
+                B.Panel(B.row(D.gavel(2.2), B.arrow(), D.person(2.0, color=SOCIAL), B.coins(5, 2.2, color=GOOD), buff=0.7), r"in some, free riders paid, and giving rose", GOOD),
+                B.Panel(B.row(D.person(2.2, color=SOCIAL), B.arrow(1.8, SOCIAL), B.crossed(D.person(2.2, color=GOOD)), buff=0.6), r"in others, the givers were punished", SOCIAL),
+                B.Panel(B.row(D.gavel(2.4), B.crossed(B.coins(5, 2.2)), buff=1.4), r"there, punishment did little good", GREY_A),
+                B.Panel(B.row(B.people(5, GOOD, 1.8), D.scales(2.4), buff=1.0), r"it is the norms that sustain it", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

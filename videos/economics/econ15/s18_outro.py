@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -56,31 +59,20 @@ class Outro(VoiceoverScene):
     def recap(self):
         k, lh, f, b, ac = (load(x) for x in ("kiln", "lighthouse", "fishery", "bottleneck", "acid"))
         items = [
-            (r"Meade's fable, \ and Cheung's beekeepers: \ the spillover had a price", DEMAND),
-            (r"the shared pot: \ keep your shells, \ and all end with 20 instead of 32", POT),
-            (rf"the kiln: \ {k['q_market']:.0f} pots, \ not {k['q_social']:.0f}; \ a triangle of "
-             rf"{k['dwl']:.0f} shells", SOCIAL),
-            (rf"Pigou: \ a tax of {k['tax']:.0f} a pot; \ the right amount of smoke isn't zero", GOOD),
-            (r"Coase: \ bargaining makes the rule irrelevant, \ unless bargaining is costly", DEMAND),
-            (rf"public goods: \ add the values; \ {lh['g_star']:.0f} hours of light, \ not {lh['g_nash']:.0f}; \ "
-             r"the lighthouse's harbour", PRIVATE),
-            (r"free riding decays; \ punishment restores it, \ where norms aim it well", POT),
-            (rf"the commons: \ {f['e_oa']:.0f} boats and no rent; \ cod in 1992; \ Ostrom's principles", FISH),
-            (r"the acid-rain market: \ a third less sulphur, \ cheaply; \ benefits fifty times the costs", SOCIAL),
-            (r"Weitzman: \ a price when cost is steeper, \ a cap when benefit is", GOOD),
-            (rf"the bottleneck: \ a {b['max_wait_min']:.0f}-minute queue; \ a toll halves the cost; \ Stockholm",
-             ROAD),
-            (r"networks lock in; \ ideas spill over; \ new roads fill; \ the damage, \ measured", E.ACCENT),
+            (D.price_tag("$", 1.8), r"the bees' spillover had a price", DEMAND),
+            (B.bars([(32, r"32", "", GOOD), (20, r"20", "", POT)], height=1.6, buff=0.8), r"give all, or keep all", POT),
+            (B.bars([(k["q_market"], f"{k['q_market']:.0f}", "", BO), (k["q_social"], f"{k['q_social']:.0f}", "", SOCIAL)], height=1.6, buff=0.8), r"pots: the market's, and the best", SOCIAL),
+            (D.price_tag("TAX", 2.0), r"smoke priced, but not zero", GOOD),
+            (B.people(2, DEMAND, 1.6), r"cheap bargains make the rule irrelevant", DEMAND),
+            (B.bars([(lh["g_star"], f"{lh['g_star']:.0f}", "", PRIVATE), (lh["g_nash"], f"{lh['g_nash']:.0f}", "", GREY_B)], height=1.6, buff=0.8), r"hours of light: best, and given", PRIVATE),
+            (D.gavel(1.8), r"punishment helps, if norms aim it", POT),
+            (B.pic("fish", 1.7), r"open to all, worth nothing", FISH),
+            (D.certificate(2.0, title="PERMIT"), r"acid rain: benefits $50\times$ the costs", SOCIAL),
+            (B.plot((lambda x: 0.9 - 0.35 * x, SOCIAL), (lambda x: 0.05 + 0.9 * x, PRIVATE)), r"price or cap? compare the slopes", GOOD),
+            (D.toll_road(2.0), r"a toll halves the cost of the rush", ROAD),
+            (B.pic("light_bulb", 1.9), r"ideas spill over", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 15, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 15, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifteen in twelve lines. <bookmark mark='a'/> Meade's fable of the bees was wrong as an example: "
             "Cheung found the beekeepers' contracts. In the shared pot, keeping your shells is best for you, and "
@@ -97,7 +89,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

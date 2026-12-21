@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -14,16 +17,6 @@ class Practice(VoiceoverScene):
         self.cycles()
 
     def desk(self):
-        rows = VGroup(
-            label(r"a forecast is still built from the spending side", font_size=27, color=E.ACCENT),
-            label(r"$Y = C + I + G + NX$: \ forecast each part, \ then add", font_size=24, color=SPEND),
-            label(r"consumption from income and wealth; \ investment from orders, \ rates and profits", font_size=22,
-                  color=GREY_A),
-            label(r"the government's budget, \ with its multipliers; \ trade from the world's growth", font_size=22,
-                  color=GOV),
-            label(r"then compare with potential output: \ the output gap, \ and what it means for jobs and prices",
-                  font_size=22, color=OUTPUT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Ninety years on, much of the work at a forecasting desk still starts from Keynes's accounting. "
             "<bookmark mark='a'/> Output is consumption plus investment plus government purchases plus net exports, "
@@ -33,10 +26,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> Then compare the total with what the economy could produce: the output gap, "
             "which tells the desk what to expect for unemployment and inflation."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.laptop(3.2), D.book(1.9), buff=1.0), r"ninety years on, the desk still uses this", E.ACCENT),
+                B.Panel(MathTex(r"Y = C + I + G + NX", font_size=150), r"forecast each, and add them up", WHITE),
+                B.Panel(B.row(B.named(D.cart(2.4), r"from income", SPEND, 40), B.named(D.tower_crane(2.4), r"from orders and rates", INVEST, 40), buff=2.2), r"households, then firms", GREY_A),
+                B.Panel(B.row(B.named(D.capitol(2.4), r"the budget", GOV, 40), B.named(D.ship(3.2), r"partners' growth", OUTPUT, 40), buff=2.0), r"the government, then the world", GREY_A),
+                B.Panel(B.bars([(10, "", r"could produce", GREY_B), (9, "", r"will produce", OUTPUT)], width=1.8, buff=2.4), r"the gap says what to expect (schematic)", RATE),
+            ])
         self.clear_scene()
 
     def gap(self):

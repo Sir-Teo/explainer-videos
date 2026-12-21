@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ15.common import *  # noqa: F403
 
 
@@ -91,16 +94,6 @@ class Wedge(VoiceoverScene):
         self.clear_scene()
 
     def signs(self):
-        rows = VGroup(
-            label(r"a negative spillover: \ too much of it \ (smoke, \ noise, \ traffic, \ carbon)", font_size=24,
-                  color=SOCIAL),
-            label(r"a positive spillover: \ too little of it \ (vaccination, \ research, \ a tidy garden, \ the bees)",
-                  font_size=24, color=GOOD),
-            label(r"the market isn't wrong about the costs it sees: \ it can't see the others", font_size=24,
-                  color=GREY_A),
-            label(r"three remedies: \ a price on the spillover, \ a bargain over it, \ or a rule", font_size=26,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "The kiln is a negative spillover. <bookmark mark='a'/> When a choice imposes costs on others, the market "
             "makes too much of it: smoke, noise, traffic, carbon. <bookmark mark='b'/> When a choice benefits "
@@ -110,8 +103,11 @@ class Wedge(VoiceoverScene):
             "and the next chapters take them in turn: put a price on the spillover, let the people involved bargain "
             "over it, or write a rule."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.factory(3.0), label(r"$-$", font_size=200, color=SMOKE), buff=0.8), r"the kiln is a negative spillover", SMOKE),
+                B.Panel(B.row(*[B.named(m, t, SMOKE, 38) for m, t in ((D.factory(2.0), r"smoke"), (D.microphone(1.8), r"noise"), (D.car(2.4), r"traffic"), (D.coal_plant(2.0), r"carbon"))], buff=0.9), r"costs on others: the market makes too much", SMOKE),
+                B.Panel(B.row(*[B.named(m, t, GOOD, 38) for m, t in ((D.vial(1.9), r"vaccines"), (D.flask(1.9), r"research"), (D.house(1.9, color=GOOD), r"a tidy garden"))], buff=1.3), r"gains to others: it makes too little", GOOD),
+                B.Panel(B.row(B.pic("eye_crossed", 2.8), D.scales(2.8), buff=1.2), r"it weighs well, but it can't see them", GREY_A),
+                B.Panel(B.row(B.named(D.price_tag("$", 2.0), r"price it", PRIVATE, 42), B.named(B.people(2, DEMAND, 1.7), r"bargain", DEMAND, 42), B.named(D.certificate(2.2, title="LAW"), r"write a rule", E.ACCENT, 42), buff=1.5), r"three remedies", E.ACCENT),
+            ])
         self.clear_scene()
