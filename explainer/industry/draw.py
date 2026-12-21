@@ -548,6 +548,20 @@ def ship(w: float = 3.0, boxes: int = 12) -> VGroup:
     return g
 
 
+def sailboat(w: float = 2.4, color: str = "#B5793C", sail: str = "#EEF1F6") -> VGroup:
+    """A small wooden sailing boat: hull, mast, mainsail and jib (``g.sails``)."""
+    hull = Polygon([-0.5 * w, 0.2 * w, 0], [0.5 * w, 0.2 * w, 0], [0.34 * w, 0, 0], [-0.36 * w, 0, 0],
+                   stroke_width=0, fill_color=color, fill_opacity=1)
+    mast = Line([-0.02 * w, 0.2 * w, 0], [-0.02 * w, 1.05 * w, 0], stroke_width=5, color="#8B6B45")
+    main = Polygon([0.02 * w, 0.27 * w, 0], [0.42 * w, 0.27 * w, 0], [0.02 * w, 1.02 * w, 0],
+                   stroke_width=0, fill_color=sail, fill_opacity=0.95)
+    jib = Polygon([-0.06 * w, 0.27 * w, 0], [-0.36 * w, 0.27 * w, 0], [-0.06 * w, 0.85 * w, 0],
+                  stroke_width=0, fill_color=sail, fill_opacity=0.75)
+    g = VGroup(hull, mast, main, jib)
+    g.sails = VGroup(main, jib)
+    return g
+
+
 def server_rack(h: float = 1.6, lit: float = 0.7) -> VGroup:
     frame = RoundedRectangle(corner_radius=0.04, width=0.5 * h, height=h, stroke_color=STEEL, stroke_width=2,
                              fill_color="#161B25", fill_opacity=1)
@@ -2534,7 +2548,10 @@ def price_tag(text: str = "$40", w: float = 0.9, color: str = "#F6C453", cut: bo
     body = Polygon([-0.5 * w, 0.22 * w, 0], [0.3 * w, 0.22 * w, 0], [0.5 * w, 0, 0], [0.3 * w, -0.22 * w, 0], [-0.5 * w, -0.22 * w, 0],
                    stroke_width=0, fill_color=color, fill_opacity=1)
     hole = Circle(radius=0.04 * w, stroke_width=0, fill_color="#0E1117", fill_opacity=1).move_to([0.32 * w, 0, 0])
-    lab = tx(text, 22 * w, "#0E1117", bold=True).move_to([-0.1 * w, 0, 0])
+    lab = tx(text, 22 * w, "#0E1117", bold=True)
+    if lab.width > 0.7 * w:                                      # a word, not a price: keep it off the hole
+        lab.scale(0.7 * w / lab.width)
+    lab.move_to([-0.1 * w, 0, 0])
     g = VGroup(body, hole, lab)
     g.label = lab
     g.strike = Line(lab.get_corner(DOWN + LEFT), lab.get_corner(UP + RIGHT), stroke_color="#E8554E", stroke_width=4)

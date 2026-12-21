@@ -21,8 +21,9 @@ from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np
-from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, UP, WHITE, Arc, Arrow, Create, Dot, FadeIn, FadeOut, Line, Rectangle,
-                   ManimColor, RoundedRectangle, VGroup, VMobject, interpolate_color)
+from manim.constants import LineJointType
+from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, UP, WHITE, Arc, Arrow, Create, Dot, FadeIn, FadeOut, Line,
+                   Rectangle, ManimColor, RoundedRectangle, VGroup, VMobject, interpolate_color, Polygon, Circle)
 
 from explainer.analysis import label
 
@@ -169,10 +170,59 @@ def say_(words, color=WHITE, size=90):
 
 
 def crossed(m, color="#F25F5C", width=12):
-    r = 0.5 * max(min(m.width, m.height), 0.8)
     c = m.get_center()
+    if m.width > 3 * m.height:                                   # words: one line through them, not a cross on the middle letters
+        d = 0.5 * m.width * RIGHT + 0.3 * m.height * UP
+        return VGroup(m, Line(c - 1.06 * d, c + 1.06 * d, stroke_width=width, color=color))
+    r = 0.5 * max(min(m.width, m.height), 0.8)
     return VGroup(m, Line(c + r * (LEFT + UP), c + r * (RIGHT + DOWN), stroke_width=width, color=color),
                   Line(c + r * (LEFT + DOWN), c + r * (RIGHT + UP), stroke_width=width, color=color))
+
+
+def table_(w=3.0, h=2.0, cols=5, rows=6, head="#5BC98C"):
+    """A spreadsheet on light paper (the drawing library's is as dark as the films' background)."""
+    from .industry import draw as D
+
+    g = D.spreadsheet(cols, rows, w, h, head=head, fill="#E9EDF3", line="#A9B4C4")
+    rng = np.random.default_rng(3)
+    cw, rh = w / cols, h / rows
+    g.add(*[Line(ORIGIN, RIGHT * cw * rng.uniform(0.3, 0.65), stroke_width=5, color="#7C8AA0")
+            .move_to([-w / 2 + cw * (c + 0.5), h / 2 - rh * (r + 0.5), 0]) for r in range(1, rows) for c in range(1, cols)])
+    return g
+
+
+def city(w=4.4, seed=4, lit=0.45):
+    """A skyline at dusk, light enough to see on the films' background."""
+    from .industry import draw as D
+
+    g = D.skyline(w, seed)
+    g[0].set_fill("#52658A", 1)
+    g.windows.set_fill("#38476A", 1)
+    D.light(g.windows, lit, off="#38476A")
+    return g
+
+
+def tower(w=1.4, lit=0.6, **kw):
+    """An office tower, light enough to see on the films' background."""
+    from .industry import draw as D
+
+    g = D.office_tower(w, **kw)
+    seen = set(map(id, g.windows.get_family()))
+    for m in g.get_family():
+        if id(m) not in seen and m.fill_opacity and m.fill_color.to_hex() in ("#1E2633", "#2A3446", "#232C3B", "#1A2130"):
+            m.set_fill("#52658A", 1)
+    g.windows.set_fill("#38476A", 1)
+    D.light(g.windows, lit, off="#38476A")
+    return g
+
+
+def door(h=2.8, color="#C98A4B"):
+    """A plain door, ajar on a lit room."""
+    w = 0.52 * h
+    frame = Rectangle(width=w, height=h, stroke_width=10, stroke_color="#8A5A2B", fill_color="#FFE9A8", fill_opacity=1)
+    leaf = Polygon([-w / 2, -h / 2, 0], [-w / 2, h / 2, 0], [0.12 * w, 0.42 * h, 0], [0.12 * w, -0.58 * h, 0], stroke_width=0,
+                   fill_color=color, fill_opacity=1)
+    return VGroup(frame, leaf, Circle(radius=0.028 * h, stroke_width=0, fill_color="#F6C453", fill_opacity=1).move_to([0.0, -0.06 * h, 0]))
 
 
 def many(make, n, cols, buff=0.2):
@@ -228,9 +278,9 @@ def sheet(assets, liabilities, unit=0.036, width=2.5, size=30):
     return VGroup(column(assets, -width / 2 - 0.08), column(liabilities, width / 2 + 0.08), base)
 
 
-def curve(f, x0, x1, color=WHITE, width=8, n=80):
-    m = VMobject(stroke_color=color, stroke_width=width)
-    return m.set_points_smoothly([np.array([x, f(x), 0]) for x in np.linspace(x0, x1, n)])
+def curve(f, x0, x1, color=WHITE, width=8, n=200):
+    m = VMobject(stroke_color=color, stroke_width=width, joint_type=LineJointType.ROUND)
+    return m.set_points_as_corners([np.array([x, f(x), 0]) for x in np.linspace(x0, x1, n)])
 
 
 def frame_(w, h, color="#4A5568"):
