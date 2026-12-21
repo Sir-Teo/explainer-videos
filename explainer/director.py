@@ -12,6 +12,11 @@ chooses the shot for it:
   legible on a phone.  A shot is only taken if it is *clean*: it holds the whole thing revealed, it never cuts
   through a line of text or the edge of a card, and it does not leave a picture to look at words.  If no clean closer shot exists the
   camera stays wide;
+* **what is said must be readable**: if the words revealed are smaller than 28 as filmed, the camera may go in as far as
+  :attr:`Directed.READ_ZOOM` for them; if no shot can enlarge them (a sentence as wide as the frame), they are said
+  large in the empty part of the frame and go to their own place before the next reveal (``explainer/spotlight.py``);
+  if the frame has no empty part, the picture dims for as long as a sentence takes to read (
+  ``SPOTLIGHT = False`` on a class turns that off);
 * **it does not fidget**: if what is revealed is already in the frame, or the next bookmark is about to land, the
   camera stays where it is;
 * **the last seconds of a line show everything again**, framed to what is there: four lines of text in the middle of
@@ -35,9 +40,12 @@ import os
 from contextlib import contextmanager
 
 import numpy as np
-from manim import DOWN, AnimationGroup, FadeIn, FadeOut, MovingCameraScene, ValueTracker, Wait, rate_functions
+from manim import (DOWN, UP, AnimationGroup, FadeIn, FadeOut, MovingCameraScene, Rectangle, ValueTracker, VGroup,
+                   Wait, config, rate_functions)
 from manim.animation.animation import prepare_animation
 
+from explainer import spotlight
+from explainer.entrances import regroup
 from explainer.voiceover import VoiceoverScene
 
 FRAME_W, FRAME_H = 128 / 9, 8.0
@@ -111,7 +119,7 @@ def union(boxes):
 
 
 # --------------------------------------------------------------------------------------------------- choosing a shot
-ZOOMS = (1.12, 1.18, 1.26, 1.34, 1.42, 1.5, 1.6)
+ZOOMS = (1.12, 1.18, 1.26, 1.34, 1.42, 1.5, 1.6, 1.75, 1.9, 2.1)
 
 
 def _seen(boxes, x0, x1, y0, y1):
@@ -130,10 +138,11 @@ def _touch(boxes, b, pad):
 
 
 def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.35, zooms=ZOOMS,
-              cards=()):
+              cards=(), need=1.0):
     """``(cx, cy, width)`` of the best clean shot of ``target`` (a box) given everything on screen, or None if the
     wide shot is better.  ``pins`` are the tags that travel with the camera (their boxes in the wide frame);
-    ``wordy`` says the target is only words, so a picture is not left for it.  Pure geometry: the same layout always
+    ``wordy`` says the target is only words, so a picture is not left for it, unless they cannot be read from further
+    off than a zoom of ``need``.  Pure geometry: the same layout always
     gives the same shot."""
     tx0, tx1, ty0, ty1 = target
     tcx, tcy = (tx0 + tx1) / 2, (ty0 + ty1) / 2
@@ -191,6 +200,8 @@ def best_shot(target, text, marks, pins=(), wordy=False, max_zoom=1.6, margin=0.
                 left = float(words[outside].sum()) / max(float(words.sum()), 1e-6) if len(text) else 0.0
                 v = (2.0 * (z - 1) - there * ((3.0 if wordy else 2.0) * cut + (2.0 if wordy else 0.5) * out)
                      - 1.1 * off - 0.35 * left)
+                if need > 1.0 and z >= need - 1e-6:
+                    v += 1.2
                 if v > value + 1e-9:
                     best, value = (float(cx), float(cy), float(w)), v
     return best
@@ -202,6 +213,12 @@ class Directed:
 
     DIRECT = True
     MAX_ZOOM = 1.6
+    READ_ZOOM = 2.1     # as close as it goes for words that are too small to read otherwise
+    SPOTLIGHT = True
+    FILE = 0.55         # seconds a line said large takes to go to its place
+    READING = 16.0      # characters a second, for a sentence said over a dimmed picture
+    OVER_LEAST = 36     # characters: a shorter line is never worth dimming a picture for
+    OVER_REST = 6.0     # seconds a picture stays before it can be dimmed again
     MOVE = 1.2          # seconds a camera move takes
     MIN_SHOT = 2.4      # a shot is held at least this long before the camera goes in on something else
     LAST_LOOK = 3.6     # with this much of a line left after the last reveal, pull back to the whole picture
@@ -216,6 +233,9 @@ class Directed:
         self._wide = 0              # nested ``with self.wide()``
         self._moved_at = -1e9       # when the camera last moved
         self._by_hand = False       # the scene is moving the camera itself
+        self._big_until = None      # when what was said over a dimmed picture has been read
+        self._over_next = 0.0       # no sooner than this again
+        self._big = None            # (words said large, what they stand for, what made way for them)
         self.shots: list[dict] = []  # what the director did, for the audit and the tests
 
     # ------------------------------------------------------------------------------------------ for a scene to use
@@ -328,7 +348,7 @@ class Directed:
             elif a.mobject is not None and not isinstance(a, FadeOut):
                 yield a.mobject
 
-    def _shot_for(self, boxes, wordy=False, coming=()):
+    def _shot_for(self, boxes, wordy=False, coming=(), need=1.0):
         if not boxes:
             return None
         pins = self._pins()
@@ -337,7 +357,13 @@ class Directed:
         if any(getattr(x, "wide_shot", False) for m in on for x in m.get_family()):
             return None
         text, marks, cards = units(on)
-        return best_shot(union(boxes), text, marks, [p[2] for _, p in pins], wordy, self.MAX_ZOOM, cards=cards)
+        if wordy:       # a chart is lines without area: for words, it counts as the whole picture it is
+            whole = [box(m) for m in on if not is_text(m) and spotlight.read(m, box, is_text) is None]
+            whole = [b for b in whole if b and (b[1] - b[0]) * (b[3] - b[2]) > 2.0]
+            if whole:
+                marks = np.concatenate([marks, np.array(whole, float)])
+        closest = max(self.MAX_ZOOM, min(self.READ_ZOOM, need * 1.12))
+        return best_shot(union(boxes), text, marks, [p[2] for _, p in pins], wordy, closest, cards=cards, need=need)
 
     def _whole(self, coming=()):
         """The shot that holds everything on screen: the wide frame, or closer if there is little on it."""
@@ -349,13 +375,18 @@ class Directed:
     def _in_frame(self, boxes, margin=0.15) -> bool:
         f = self._frame()
         x0, x1, y0, y1 = union(boxes)
+        if not self._is_home():     # a tag travelling in the corner must not be under it
+            tags = [box(m) for m, _ in self._pins()]
+            if any(b and np.any(_touch(np.array(boxes, float).reshape(-1, 4), b, 0.04)) for b in tags):
+                return False
         return (x0 - margin >= f.get_left()[0] and x1 + margin <= f.get_right()[0]
                 and y0 - margin >= f.get_bottom()[1] and y1 + margin <= f.get_top()[1])
 
     def _gap(self) -> float:
         """Seconds of narration until the next bookmark, or until the line ends."""
         el = self._vo.elapsed()
-        ahead = [t for t in (self._vo.mark_time(m) for m in self._vo.marks) if t > el + 0.05]
+        now = el + 0.05 + 1.0 / self.renderer.camera.frame_rate     # a wait ends up to a frame before its bookmark
+        ahead = [t for t in (self._vo.mark_time(m) for m in self._vo.marks) if t > now]
         return max(0.0, (min(ahead) if ahead else self._vo.duration) - el)
 
     # ------------------------------------------------------------------------------------------- the scene's verbs
@@ -366,6 +397,13 @@ class Directed:
             try:
                 yield tr
                 left = tr.duration - tr.elapsed()
+                if self._big and left >= self.LAST_LOOK:
+                    hold = min(0.6 * left, left - 2.0)
+                    if self._big_until is not None:
+                        hold = max(0.1, min(hold, self._big_until - self.renderer.time))
+                    VoiceoverScene.wait(self, hold)
+                    self._file()
+                    left = tr.duration - tr.elapsed()
                 if self._directing() and not self._is_home() and left >= self.LAST_LOOK:
                     whole = self._whole()
                     if self._far(whole):
@@ -390,27 +428,198 @@ class Directed:
             return None
         if not anims or all(isinstance(a, Wait) for a in anims):
             return super().play(*anims, **kw)
-        anims = tuple(self._entrance(a) for a in anims)
+        self._file(instead=anims)
+        plain, anims = anims, tuple(self._entrance(a) for a in anims)
+        lively = anims
         if not self._directing():
-            return super().play(*anims, **kw)
+            super().play(*anims, **kw)
+            regroup(self, plain, lively)
+            return None
 
         for k in [k for k in kw if not k.startswith("subcaption")]:     # as manim applies them, but before the
             v = kw.pop(k)                                               # camera's own move joins the others
             for a in anims:
                 setattr(a, k, v)
         gap = self._gap()
+        small = self._small(plain)
         self._pace(anims, gap)
+        opening = not self._opened
         shot, move = self._decide(anims, gap)
+        large = self._say_large(small, shot, move, gap, anims)
+        if large is None and not opening:       # no clean shot, no room: go in for the words even if it cuts a picture
+            need = self._need(list(self._coming(anims)))
+            if need > 1.0:
+                shot, move = self._decide(anims, gap, need)
+            if self._say_over(small, shot, move, gap, plain, kw):
+                return None
+        if large is not None:
+            big, homes, gone, rest = large
+            rest = [*rest, *[FadeOut(m, run_time=0.4) for m in gone]]
+            t = max([a.run_time for a in rest] + [0.8])
+            back = [] if self._is_home() else [prepare_animation(a) for a in self._move(None, max(t, self.MOVE))]
+            super().play(FadeIn(big, shift=0.12 * UP, run_time=min(t, 0.9)), *rest, *back, **kw)
+            regroup(self, plain, lively)
+            if back:
+                self._drop_frame()
+                self._note(None)
+            self._big = (big, homes, gone)
+            self.shots.append({"time": round(self.renderer.time, 2), "large": round(big.words[0].font_size)})
+            return None
         if move:
             going = {id(x) for a in anims if a.mobject is not None for x in a.mobject.get_family()}
             going |= {id(x) for m in self._coming(anims) for x in m.get_family()}
             t = max(self.MOVE, min(1.8, max(a.run_time for a in anims)))
             anims += tuple(a for a in map(prepare_animation, self._move(shot, t)) if id(a.mobject) not in going)
         super().play(*anims, **kw)
+        regroup(self, plain, lively)
         if move:
             self._drop_frame()
             self._note(shot)
         return None
+
+    # --------------------------------------------------------------------------------- said large, then put away
+    def _small(self, anims):
+        """The reveals among ``anims`` that are words: ``[(index, mobject, what it says), ...]``."""
+        out = []
+        for i, a in enumerate(anims):
+            if type(a) is FadeIn and a.mobject is not None:
+                items = spotlight.read(a.mobject, box, is_text)
+                if items and not is_tag(box(a.mobject)):
+                    out.append((i, a.mobject, items))
+        return out
+
+    def _need(self, coming) -> float:
+        """The zoom at which the sentences in ``coming`` can be read."""
+        sizes = []
+        for m in coming:
+            items = spotlight.read(m, box, is_text)
+            if items and spotlight.says_something(items):
+                sizes.append(spotlight.size(items))
+        return max(1.0, spotlight.READ / min(sizes)) if sizes else 1.0
+
+    def _say_large(self, small, shot, move, gap, anims):
+        """``(the words set large, what they stand for, the other animations)``, or None if they can be read as they
+        are, there is no room, or no time to read them."""
+        if not self.SPOTLIGHT or not small or gap < 3.0:
+            return None
+        alone = [x for x in small if spotlight.says_something(x[2])]
+        small = alone or small      # a sentence is said large; a short name that comes with it is put in its place
+        items = [t for _, _, ts in sorted(small, key=lambda x: (-round(box(x[1])[3], 1), box(x[1])[0])) for t in ts]
+        if not spotlight.says_something(items):
+            return None
+        zoom = FRAME_W / (shot[2] if move and shot else FRAME_W if move else self._frame().width)
+        if spotlight.size(items) * zoom >= spotlight.READ - 0.5:
+            return None
+        mine = {id(m) for _, m, _ in small}
+        rest = [a for i, a in enumerate(anims) if i not in {i for i, _, _ in small}]
+        there = [m for m in self.mobjects if m is not self._frame()] + [m for m in self._coming(rest) if id(m) not in mine]
+        if any(getattr(x, "wide_shot", False) for m in there for x in m.get_family()):
+            return None
+        blocks, said = [], []
+        for m in there:         # a picture is taken whole, the empty middle of a chart included
+            home = getattr(m, "_tag_home", None)
+            b = home[2] if home is not None and not self._is_home() else box(m)
+            if b is None:
+                continue
+            if home is None and b[3] < 3.0 and m in self.mobjects and spotlight.read(m, box, is_text):
+                said.append((m, b))     # words the viewer has had
+            elif (b[1] - b[0]) * (b[3] - b[2]) > 0.55 * FRAME_W * FRAME_H:
+                text, marks, _ = units([m])
+                blocks += [*map(tuple, text), *map(tuple, marks)]
+            else:
+                blocks.append(b)
+        b = union([box(m) for _, m, _ in small])
+        homes = [m for _, m, _ in small]
+        if any(spotlight.points_at(m, box, is_text) for m in homes):    # its dot belongs on the chart, now: the
+            blocks += [box(m) for m in homes]                           # large words are a second copy
+            rest, homes = [a for a in anims], []
+        near = ((b[0] + b[1]) / 2, (b[2] + b[3]) / 2)
+        found, gone = spotlight.place(items, blocks + [x for _, x in said], near), []
+        if found is None and said:      # the frame is full of lines already said: they make way, and come back
+            found = spotlight.place(items, blocks, near)
+            if found:
+                gone = [m for m, _ in said]
+        if found is None:
+            return None
+        from explainer.analysis import wrapped_label
+        big = spotlight.set_large(items, *found, wrapped_label)
+        return None if big is None else (big, homes, gone, rest)
+
+    def _say_over(self, small, shot, move, gap, plain, kw) -> bool:
+        """The last resort: a whole sentence that no shot can enlarge, on a frame with no room.  The picture dims for
+        as long as the sentence takes to read, and comes back with the sentence in its place."""
+        now = self.renderer.time
+        small = [x for x in small if spotlight.says_something(x[2])]
+        items = [t for _, _, ts in small for t in ts]
+        length = sum(len(spotlight._plain(t[0])) for t in items)
+        if not self.SPOTLIGHT or length < self.OVER_LEAST or now < self._over_next:
+            return False
+        read = 1.0 + length / self.READING
+        if gap < min(read, 4.0) + self.FILE + 0.6:
+            return False
+        zoom = FRAME_W / (shot[2] if move and shot else FRAME_W if move else self._frame().width)
+        if spotlight.size(items) * zoom >= 0.85 * spotlight.READ:
+            return False
+        mine = {i for i, _, _ in small}
+        rest = [a for i, a in enumerate(plain) if i not in mine]
+        if any(type(a).__name__ not in ("Indicate", "FadeOut", "Flash", "Circumscribe") for a in rest):
+            return False            # something is being drawn: it is to be seen
+        from explainer.analysis import wrapped_label
+        found = spotlight.place(items, [], (0.0, 0.0))
+        words = found and spotlight.set_large(items, *found, wrapped_label)
+        if words is None:
+            return False
+        veil = Rectangle(width=FRAME_W + 1, height=FRAME_H + 1, stroke_width=0, fill_color=config.background_color,
+                         fill_opacity=0.93)
+        big = VGroup(veil, *words).set_z_index(90)
+        words.words.set_z_index(91)
+        big.words, big.veil = words.words, veil
+        back = [] if self._is_home() else [prepare_animation(a) for a in self._move(None, self.MOVE)]
+        rest = [a for a in rest if isinstance(a, FadeOut)]
+        super().play(FadeIn(big, run_time=0.7), *rest, *back, **kw)
+        if back:
+            self._drop_frame()
+            self._note(None)
+        self._big = (big, [m for _, m, _ in small], [])
+        self._big_until = self.renderer.time + read
+        self._over_next = self.renderer.time + read + self.OVER_REST
+        self.shots.append({"time": round(self.renderer.time, 2), "large": round(big.words[0].font_size), "over": True})
+        return True
+
+    def _file(self, instead=()):
+        """Put what was said large in its own place, at its own size."""
+        if not self._big:
+            return
+        (big, homes, gone), self._big, self._big_until = self._big, None, None
+        if big not in self.mobjects:                # the scene has been cleared
+            return
+        leaving = {id(x) for a in instead if isinstance(a, FadeOut) and a.mobject is not None
+                   for x in a.mobject.get_family()}
+        if id(big) in leaving:                      # everything goes, the large words with it
+            return
+        if not homes:
+            super().play(FadeOut(big), *[FadeIn(m) for m in gone if id(m) not in leaving], run_time=self.FILE)
+            return
+        b = union([box(m) for m in homes])
+        if hasattr(big, "veil"):
+            homes = [m for m in homes if id(m) not in leaving]
+            super().play(FadeOut(big), *map(FadeIn, homes), run_time=self.FILE)
+            return
+        at = np.array([(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, 0.0])
+        away = FadeOut(big, target_position=at, scale=min(1.0, (b[1] - b[0]) / max(big.width, 0.1)))
+        super().play(away, *[FadeIn(m) for m in gone + homes if id(m) not in leaving], run_time=self.FILE)
+
+    def wait(self, duration=1.0, *a, **k):
+        """Before the next bookmark lands, what was said large is already in its place."""
+        if self._big and duration > self.FILE + 0.6 and not a and not k and self._vo is not None:
+            read = duration if self._big_until is None else self._big_until - self.renderer.time
+            first = max(0.1, min(duration - self.FILE, read))
+            super().wait(first)
+            self._file()
+            if duration - first - self.FILE > 1.0 / self.renderer.camera.frame_rate:
+                super().wait(duration - first - self.FILE)
+            return None
+        return super().wait(duration, *a, **k)
 
     def _pace(self, anims, gap):
         """A drawing followed by seconds of talk is drawn while it is talked about."""
@@ -431,7 +640,7 @@ class Directed:
         x, y, _ = f.get_center()
         return abs(f.width - w) > 0.5 or abs(x - cx) > 0.6 or abs(y - cy) > 0.45
 
-    def _decide(self, anims, gap):
+    def _decide(self, anims, gap, need=1.0):
         """``(shot, whether the camera has to move)`` for a reveal with ``gap`` seconds before the next one."""
         home = self._is_home()
         boxes = self._targets(anims)
@@ -448,13 +657,16 @@ class Directed:
         if gap < 2.0 or (not settled and home):     # no time to look: stay, or step back so it is seen
             return (None, False) if home or inside else (self._whole(coming), True)
         wordy = not len(units(coming)[1])
-        shot = self._shot_for(boxes, wordy, coming)
+        shot = self._shot_for(boxes, wordy, coming, need)
         if shot is None:
             shot = self._whole(coming)
         return shot, self._far(shot) or not inside
 
     def clear_scene(self, *keep, extra=(), **kw):
         self._drop_frame()
+        if self._big and any(m in keep for m in self._big[1] + self._big[2]):
+            self._file()
+        self._big = None
         extra = [prepare_animation(a) for a in extra]
         if not self._is_home() and not any(a.mobject is self._frame() for a in extra):
             extra += self._move(None, kw.get("run_time", 1.0), tags=False)

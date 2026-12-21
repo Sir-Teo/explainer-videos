@@ -1,0 +1,66 @@
+# number | title | words on the thumbnail | picture
+1 | How Can You Know What You Can't See? Statistics From Zero | WHAT CAN / DATA / KNOW? | hist
+2 | How to Reason Exactly About Chance | WHO / WINS? | dice
+3 | Why Do the Same Few Shapes Keep Appearing? | KICKED / BY A / HORSE | horse
+4 | The Only Linear Algebra Statistics Needs | THE HAT / MATRIX | matrix
+5 | What Does Knowing One Thing Tell You About Another? | IF THIS, / THEN / WHAT? | ellipse_cloud
+6 | Why Does Averaging Work? | 787 / GUESSES | ox
+7 | How Does a Computer Make Random Numbers? | NOT / RANDOM | dice
+8 | How Can One Sample Tell You How Wrong It Is? | HOW / WRONG? | bell
+9 | How Statisticians Counted German Tanks | HOW MANY / TANKS? | army_tank
+10 | What Is a p-Value, Really? | IS IT / LUCK? | teacup
+11 | What Does 95% Confident Actually Promise? | 95% / SURE? | intervals
+12 | How Do You Draw the Best Line Through Noise? | THE / BEST LINE | scatter
+13 | How to Design an Experiment That Can't Fool You | WHICH / PLOT? | field_plots
+14 | The Chart That Could Have Saved Challenger | 31°F | rocket
+15 | How Should Data Change Your Mind? | CHANGE / YOUR / MIND | billiard
+16 | The Bootstrap: Statistics by Resampling | USE IT / AGAIN | repeat
+17 | Why Two Trends Always Look Related | NONSENSE / CORRELATION | two_trends
+18 | How 2.4 Million Answers Got the Election Wrong | 2.4 MILLION / WRONG | clipboard
+19 | Who Wrote It? How Machines Learn to Predict | HAMILTON / OR / MADISON? | quill
+20 | Does Salt Raise Your Blood Pressure? | SALT? | salt
+21 | How Are Estimates Actually Computed? | DOWN / THE HILL | contour
+22 | Why Does Maximum Likelihood Work? | THE MOST / LIKELY | likelihood
+23 | When Your Regression Software Is Wrong | WRONG / DIGITS | calculator
+24 | How to Model Yes, No, and How Many | HOW MANY / BEETLES? | logistic
+25 | Why Shrinking Every Estimate Makes Them Better | 18 / HITTERS | shrink
+26 | Eight Schools: Bayesian Statistics Done Honestly | EIGHT / SCHOOLS | schoolhouse
+27 | How Computers Solve Impossible Integrals: MCMC | WALK / AT / RANDOM | random_walk
+28 | How to Choose a Model Without Fooling Yourself | IT'S ALL / NOISE | magnifier
+29 | How to Draw a Curve Through Data | HOW / SMOOTH? | bumps
+30 | What Survives When Some Data Are Wrong? | ONE BAD / POINT | outlier
+31 | How to See in Twenty Dimensions | A MAP FROM / DISTANCES | map_dots
+32 | How to Solve for 1,000 Unknowns With 100 Equations | 100 / EQUATIONS / 1,000 / UNKNOWNS | sparse
+33 | Why a Dead Salmon Passed a Significance Test | ASK 1,000 / QUESTIONS | fish
+34 | Can Any AI Prediction Come With a Guarantee? | GUARANTEED | conformal
+35 | What Does It Mean for One Thing to Cause Another? | WHAT / IF? | two_paths
+36 | Can You Prove Cause Without an Experiment? | NO / EXPERIMENT | causal_graph
+37 | How a Water Pump Proved What Causes Cholera | THE GRAND / EXPERIMENT | water_pump
+38 | Why the Nile Remembers: Long Memory in Time Series | THE NILE / REMEMBERS | river
+39 | How to Predict Gold Where Nobody Has Drilled | DRILL / HERE? | gold_bar
+40 | How to Average Lives You Haven't Finished Watching | STILL / ALIVE | km_steps
+41 | The Bombers That Didn't Come Back | WHERE / TO PUT / ARMOUR? | bomber
+42 | Can You Pass a Master's Exam in Statistics? | ONE / LETTER | envelope
+43 | What Exactly Is a Random Variable? | WHAT IS / RANDOM? | dice
+44 | What Can Be Proved About Randomness Over Time? | 20,000 / LETTERS | book
+45 | Stein's Paradox: Why the Obvious Estimate Loses | THE AVERAGE / LOSES | shrink
+46 | What Is the Best Possible Test? | THE BEST / TEST | rejection
+47 | What Is the Best Possible Estimator? | TOO GOOD / TO BE / TRUE | dip
+48 | How Fast Does Data Become the Truth? | EVERY / CURVE / AT ONCE | ecdf
+49 | How to Estimate One Number in an Infinite Model | ONE / NUMBER | tangent
+50 | The Limits of Estimation: What Nobody Can Do | NOBODY / CAN DO / BETTER | floor_line
+51 | What Randomness Looks Like in 1,000 Dimensions | 1,000 / DIMENSIONS | sphere
+52 | More Unknowns Than Data: What Can Be Learned? | NOISE / HAS A / SHAPE | spectrum
+53 | Do Bayesians Ever Find the Truth? | WRONG / FOREVER? | likelihood
+54 | Why Does Machine Learning Generalize at All? | IT / MEMORIZED / EVERYTHING | double_descent
+55 | Can You Pass a Statistics PhD Exam? | 12 PROOFS. / 6 HOURS | exam
+56 | You Peeked at the Data. Now What? | YOU / PEEKED | eye
+57 | What Can You Guarantee With No Assumptions? | NO / ASSUMPTIONS | conformal
+58 | Can You Check the Results Every Day? | STOP / NOW? | betting
+59 | When Classical Statistics Breaks | WALD WAS / WRONG | bell_shift
+60 | What Can You Trust When the Data Are Corrupted? | THE TEST / SET MOVED | outlier
+61 | How Far Apart Are Two Distributions? | MOVING / EARTH | transport
+62 | How to Find Causes When the Textbook Fails | WHEN TO / START? | causal_graph
+63 | The Governor Who Was Found in Anonymous Data | ANONYMOUS? | mask
+64 | Is the Best AI Really the Best? | NUMBER / ONE? | trophy
+65 | How Is New Statistical Knowledge Made? | BACK TO / THE START | hist

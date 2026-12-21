@@ -33,3 +33,20 @@ def lively(anim, top=True):
         parts = [lively(FadeIn(c, shift=0.08 * UP), top=False) for c in m.submobjects]
         return LaggedStart(*parts, lag_ratio=0.25, run_time=anim.run_time)
     return anim
+
+
+def regroup(scene, plain, played):
+    """A group brought on part by part is on stage as its parts.  Put the group itself back in their place, as a plain
+    fade would have left it: otherwise it loses what it knows (``.wide_shot``), and the next ``Indicate(group)`` puts it
+    in front of everything drawn on it since."""
+    for p, a in zip(plain, played):
+        m = p.mobject if a is not p else None
+        if m is None or not isinstance(a, LaggedStart):
+            continue
+        at = [next((i for i, x in enumerate(scene.mobjects) if x is c), None) for c in m.submobjects]
+        if None in at:
+            continue
+        rest = [x for i, x in enumerate(scene.mobjects) if i not in at]
+        first = min(at)
+        rest.insert(first - sum(i < first for i in at), m)
+        scene.mobjects = rest

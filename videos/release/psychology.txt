@@ -1,0 +1,63 @@
+# number | title | words on the thumbnail | picture
+1 | Can You Measure a Mind? | MEASURE / A MIND | head_ruler
+2 | The Horse That Seemed to Do Arithmetic | HOW DID / HE KNOW? | horse
+3 | What Does a Score on a Personality Test Mean? | WHAT'S / A 7? | gauge_face
+4 | The Study That Seemed to Show We See the Future | HE FELT THE / FUTURE | crystal
+5 | How Does a Thought Travel Down a Nerve? | INSIDE / A NEURON | neuron
+6 | How Learning Rewires Your Synapses | REWIRED | synapse
+7 | The Iron Rod That Went Through a Man's Brain | A ROD / THROUGH / THE BRAIN | brain_rod
+8 | The Dead Salmon That Lit Up a Brain Scanner | IT WAS / DEAD | fish
+9 | How Much of You Is in Your Genes? | TWO MEN / CALLED / JIM | helix
+10 | What a Month in a Cave Does to Your Body Clock | A MONTH / IN THE / DARK | clock
+11 | What Is the Smallest Difference You Can Notice? | WHICH IS / HEAVIER? | weights
+12 | Did You See It, or Just Say So? | SIGNAL / OR NOISE? | radar
+13 | What Does the Eye Tell the Brain? | NOT A / CAMERA | eye
+14 | Why Optical Illusions Work: Seeing Is Guessing | SAME / COLOUR | two_squares
+15 | Why You Hear Sounds That Aren't There | THE MISSING / NOTE | wave
+16 | What Did Pavlov's Dogs Really Learn? | WHAT DID / HE LEARN? | bell_ring
+17 | What Dopamine Actually Does | IT'S NOT / PLEASURE | spike
+18 | Why Half of People Miss the Gorilla | DID YOU / SEE IT? | ball_pass
+19 | How Much Can You Hold in Your Head? | SEVEN? / FOUR. | slots
+20 | How Memory Works: Storing and Finding | WHERE / IS IT? | bookshelf
+21 | Why You Remember Things That Never Happened | IT NEVER / HAPPENED | crash
+22 | Is a Penguin a Bird? How the Mind Sorts the World | IS IT / A BIRD? | penguin
+23 | How Do Children Learn to Talk? | COLORLESS / GREEN / IDEAS | speech
+24 | The Four-Card Puzzle Most People Get Wrong | WHICH / CARDS? | four_cards
+25 | Why Decisions Take the Time They Take | LEFT OR / RIGHT? | dots_motion
+26 | Why We Fear Losses More Than We Like Gains | SAVE 200 / OR LOSE 400? | prospect
+27 | Seeing Without Knowing You See | BLIND, / BUT SEES | eye_crossed
+28 | What Makes You Do Anything at All? | WHY GET / UP? | lever
+29 | Do You Run Because You're Afraid, or the Reverse? | FEAR / OR FLIGHT | bear
+30 | What Does a Baby Know? | IS IT / STILL / THERE? | cradle
+31 | Is Your Life Decided by Age Two? | TOO / LATE? | growth_line
+32 | What Does an IQ Test Really Measure? | WHAT IS / IQ? | matrix_puzzle
+33 | Do You Have a Personality? | WHO / ARE YOU? | big_five
+34 | Would You Have Pressed the Switch? | 450 / VOLTS | shock
+35 | Why We Get Other People, and Ourselves, Wrong | $1 / TO LIE | note_bill
+36 | How Little It Takes to Make an Enemy | US / vs / THEM | two_crowds
+37 | Would You Turn Down Free Money? | TAKE IT / OR / LEAVE IT | coin
+38 | Is Psychology Only About Americans? | THE / WEIRDEST / PEOPLE | world
+39 | Who Decides What Is a Mental Illness? | SANE IN / AN INSANE / PLACE | door
+40 | How Fear and Depression Go Wrong | WHY WE / GIVE UP | cloud_head
+41 | Why the Brain Hears Voices | THE FACE / ISN'T / THERE | hollow_mask
+42 | Does Talking to a Therapist Actually Work? | DOES IT / WORK? | two_chairs
+43 | Can a Famous Finding Survive Being Repeated? | DO IT / AGAIN | repeat
+44 | How Do You Measure What You Can't See? | HIDDEN / CAUSES | latent
+45 | How Tests Compare People Who Got Different Questions | DIFFERENT / QUESTIONS | item_curves
+46 | How the Wording of a Question Changes the Answer | HOW DO / YOU ASK? | clipboard
+47 | When Is a Finding About People True of You? | AVERAGE / ≠ YOU | spaghetti
+48 | The Learning Curve No Animal Ever Had | NOBODY / LEARNS / LIKE THIS | steps
+49 | 70 Teams, One Brain Scan, Different Answers | 70 TEAMS. / ONE SCAN | brain
+50 | How to Read a Hundred Studies at Once | 100 / STUDIES | forest
+51 | Why Good Pilots Crash Good Planes | PILOT / ERROR? | plane
+52 | Why Fewer Keystrokes Made It Slower | TWO THIRDS / OF A / SECOND | cursor
+53 | Do Job Interviews Work? | HIRED / BY GUT | briefcase
+54 | What Is the Best Way to Study? | STOP / REREADING | book
+55 | Do Nudges Work? | ONE / SENTENCE | envelope
+56 | Can You Trust an Eyewitness? | CERTAIN. / AND WRONG | lineup
+57 | Does Stress Really Make You Ill? | STRESS / → SICK? | cell_virus
+58 | Is Your Brain a Prediction Machine? | IT / PREDICTS | waves_match
+59 | Can a Computer Diagnose the Mind? | MATHS / FOR MINDS | brain_grid
+60 | What AI and Psychology Can Teach Each Other | DOES IT / THINK? | robot_head
+61 | How Psychology Is Fixing Itself | START / OVER | wrench
+62 | Was Kant Right That Psychology Can't Be a Science? | WAS KANT / RIGHT? | head_ruler

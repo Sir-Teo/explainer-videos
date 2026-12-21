@@ -52,6 +52,7 @@ def label(text: str, color=WHITE, font_size=32, **kw) -> Tex:
     t = Tex(text, color=color, font_size=font_size, **kw)
     if t.width > MAX_TEXT_WIDTH:
         t.width = MAX_TEXT_WIDTH
+    t.prose = text      # what it says, so that it can be set again at another size (explainer/spotlight.py)
     return t
 
 
@@ -380,6 +381,12 @@ def wrapped_label(text: str, max_width: float, font_size=22, color=WHITE) -> Tex
     """A label broken into left-aligned lines no wider than ``max_width`` (at word boundaries outside math), rather
     than shrunk; only a single word too wide for a line is ever scaled down."""
     text = _zh(text)
+    t = _wrap(text, max_width, font_size, color)
+    t.prose = text
+    return t
+
+
+def _wrap(text: str, max_width: float, font_size=22, color=WHITE) -> Tex:
     t = label(text, font_size=font_size, color=color)
     if r"\\" in text:  # explicit line breaks: the lines flush left, as a paragraph
         t = Tex(r"\begin{tabular}{@{}l@{}}" + text + r"\end{tabular}", color=color, font_size=font_size)

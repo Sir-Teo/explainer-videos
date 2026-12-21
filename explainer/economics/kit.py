@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from manim import ORIGIN
 
-from explainer.ai.viz import axes
+from explainer.ai.viz import axes, readable_axes
 from explainer.economics import chapter_card
 
 
@@ -74,3 +74,11 @@ def year_axis(x_range, y_range, x_length=11.0, y_length=4.8, xticks=None, yticks
     return axes(list(x_range), list(y_range), x_length=x_length, y_length=y_length, xlabel=xlabel, ylabel=ylabel,
                 xticks=xticks, yticks=yticks, xfmt=lambda v: f"{v:.0f}", yfmt=fmt, center=center,
                 font_size=font_size)
+
+
+def plane(x_range, y_range, center=ORIGIN, x_length=5.6, y_length=5.2, xticks=None, yticks=None, xlabel="",
+          ylabel="", font_size=19, xfmt=None, yfmt=None):
+    """The axes every part draws on.  ``font_size`` is the smallest the type may be: it is set as large as fits."""
+    return readable_axes(list(x_range), list(y_range), x_length=x_length, y_length=y_length, xticks=xticks,
+                         yticks=yticks, xlabel=xlabel, ylabel=ylabel, font_size=font_size, center=center, xfmt=xfmt,
+                         yfmt=yfmt)

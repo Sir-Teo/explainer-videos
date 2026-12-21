@@ -1,0 +1,69 @@
+# number | title | words on the thumbnail | picture
+1 | Who Feeds Paris? How Millions Eat With Nobody in Charge | NOBODY / IS IN / CHARGE | loaf
+2 | What Actually Sets a Price? | SUPPLY / vs / DEMAND | scissors
+3 | What GDP Measures, and What It Leaves Out | WHAT IS / GDP? | gauge_face
+4 | How Economists Tell Cause From Coincidence | CAUSE / OR LUCK? | scatter
+5 | Can Your Shopping Reveal What You Really Want? | WHAT DO / YOU WANT? | trolley
+6 | When Prices Rise, How Much Poorer Are You? | THE PRICE / WENT UP | price_tag
+7 | Why We Choose Badly About Risk and the Future | NOW / OR LATER? | hourglass
+8 | Why Do Companies Exist at All? | WHY / FIRMS? | factory
+9 | Can Selfish Traders Reach the Best Outcome? | THE INVISIBLE / HAND, / PROVED | edgeworth
+10 | How Monopolies Set Prices, and Charge You More | THEY SET / THE PRICE | monopoly
+11 | Game Theory: When Your Best Move Depends on Mine | YOUR / MOVE | payoff
+12 | Why Rivals Fight, and When They Stop | RIVALS / OR / CARTEL? | pumps
+13 | Why Used Cars Are Lemons, and What a Degree Signals | IT'S A / LEMON | car
+14 | How to Pay Someone You Can't Watch | WHO IS / WATCHING? | eye
+15 | Who Pays for Pollution and Traffic? | YOUR SMOKE, / MY LUNGS | coal_plant
+16 | How to Sell Something When Nobody Knows Its Value | GOING, / GOING... | gavel
+17 | How Economists Match Kidneys, Schools and Doctors | MATCHED, / NOT SOLD | matching
+18 | Why No Voting System Is Perfect | NO FAIR / VOTE | cycle3
+19 | Why Was Almost Everyone Poor Until 1800? | EVERYONE / WAS / POOR | hockey
+20 | Can a Country Save Its Way to Being Rich? | SAVE / TO GROW? | coins_up
+21 | Where Does Economic Growth Come From? | IDEAS / DON'T / RUN OUT | bulb
+22 | How Much of Your Pay Should You Spend? | SPEND / OR SAVE? | fund_jar
+23 | What Is a Share Worth? | WHAT'S IT / WORTH? | certificate
+24 | Why Are There Jobs and Jobless at the Same Time? | JOBS / AND / JOBLESS | briefcase
+25 | What Is Money, and What Happens When There's Too Much? | IT'S ONLY / PAPER | note_bill
+26 | How a Bank Can Die in 36 Hours | BANK / RUN | bank_building
+27 | How Can a Whole Economy Run Short of Buyers? | NOBODY / IS BUYING | shop
+28 | Can You Buy Jobs With Inflation? | JOBS / FOR / INFLATION | phillips
+29 | Are Recessions Nobody's Fault? | NOBODY'S / FAULT? | cycle_wave
+30 | Why Printing Money Moves the Real Economy | PRICES / GET STUCK | steps
+31 | What Does a Central Bank Actually Do? | WHATEVER / IT TAKES | euro
+32 | How Much Government Debt Is Too Much? | HOW MUCH / DEBT? | capitol
+33 | Why Nobody Sees a Financial Crisis Coming | NOBODY / SAW IT | dominoes
+34 | What Decides Exchange Rates? | THE DAY / THE POUND / BROKE | coin_pound
+35 | Why Trade Makes Countries Richer, and Some People Poorer | WHO / LOSES? | container
+36 | What Cheap Imports From China Did to America | THE / CHINA / SHOCK | ship
+37 | Why Everyone Crowds Into a Few Cities | WHY / CITIES? | towers
+38 | What Happens When You Raise the Minimum Wage? | MINIMUM / WAGE | burger
+39 | Why Are Some People Paid So Much More? | SAME CV. / TWO / NAMES | two_docs
+40 | How Unequal Are We, and Can Children Escape It? | THE / 1% | lorenz
+41 | Who Really Pays a Tax? | TAX / THE RICH? | laffer
+42 | What Should the State Insure You Against? | WHO / CATCHES / YOU? | umbrella
+43 | How to Catch a Monopoly You Can't See | HIDDEN / MARK-UP | cereal_box
+44 | Why Big Tech Is Hard to Beat, and to Regulate | WINNER / TAKES / ALL | hubs
+45 | Why You Pay for a Gym You Never Visit | PAID. / NEVER / WENT | dumbbell
+46 | Why Do the Poor Stay Poor, and What Helps? | WHAT / WORKS? | well
+47 | Why Governments Choose Wasteful Policies | WHO / GAINS? | span
+48 | What Is a Tonne of CO2 Worth? | THE PRICE / OF CARBON | thermometer
+49 | Crime, Marriage, Addiction: the Economist's View | IS LOVE / A MARKET? | rings
+50 | Should the State Pay You for Having Children? | $300 / A CHILD | cradle
+51 | How to Solve an Economy That Has No Formula | NO / FORMULA | laptop
+52 | Why Averages Fool Macroeconomics | THERE IS NO / AVERAGE | heights
+53 | How to Persuade Without Lying | PERSUADE. / DON'T LIE | scales
+54 | How Economists Predict What People Will Choose | PREDICT / THE CHOICE | locomotive
+55 | How Do We Know What a Rate Rise Did? | DID IT / WORK? | impulse
+56 | Can You Pass an Economics PhD Exam? | 12 / QUESTIONS | exam
+57 | Can Anyone Forecast a Recession? | NOBODY / CALLED IT | storm
+58 | How Governments Decide a Bridge Is Worth It | WORTH / IT? | tower_crane
+59 | How Economists Win or Lose a Merger in Court | MERGER / BLOCKED | stapler
+60 | How Companies Really Set Prices | WHY THAT / PRICE? | plane
+61 | What Economists Do Inside Uber and Google | SURGE / PRICING | phone
+62 | Why Are Some Companies So Much Better Run? | CLEAN / FLOORS | bucket
+63 | How One Factory's Failure Stops the World | ONE PART / MISSING | chain_break
+64 | Should an Algorithm Decide Who Gets Bail? | JAIL / OR BAIL? | bars_cell
+65 | What Happens to Work if AI Can Do It? | YOUR / JOB? | robot_arm
+66 | What Happens When Trade Becomes a Weapon? | TARIFF / WAR | world
+67 | How Much of Economics Is Actually True? | IS IT / TRUE? | two_humps
+68 | Did New York's Congestion Charge Work? | $9 TO / DRIVE IN | taxi

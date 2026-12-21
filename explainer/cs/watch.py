@@ -189,8 +189,8 @@ def lively(anim, top=True):
 class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
     """A narrated scene with a camera, and the watch standard's set pieces."""
 
-    def play(self, *anims, **kw):
-        return super().play(*[lively(a) for a in anims], **kw)
+    def _entrance(self, anim):      # asked by the director, once it has read what the animation brings on
+        return lively(anim)
 
     # ------------------------------------------------------------------ the camera
     def frame_center(self):

@@ -59,7 +59,7 @@ def run_scene(module: str, cls: str, out: str) -> None:
             fs = getattr(m, "font_size", None)
             b = box(m)
             if fs and b and not is_tag(b):
-                yield float(fs), (b[1] - b[0])
+                yield float(fs), (b[1] - b[0]), str(getattr(m, "tex_string", ""))[:60]
             return
         for s in m.submobjects:
             yield from sizes(s)
@@ -88,12 +88,19 @@ def run_scene(module: str, cls: str, out: str) -> None:
                     except Exception:
                         pass
             if new:     # the widest line revealed: a sentence, not its tick marks
-                last["size"] = max(new, key=lambda s: s[1])[0]
+                last["size"], _, last["text"] = max(new, key=lambda s: s[1])
             frame = getattr(self.camera, "frame", None)
             zoom = FRAME_W / frame.width if frame is not None else 1.0
             on = [m for m in self.mobjects if m is not frame]
+            over = [m for m in on if hasattr(m, "veil")]
+            on = over or on         # a picture dimmed under a sentence is not on show
+            f = sys._getframe(1)        # the scene's own method (a beat), for --small
+            while f and not (f.f_code.co_filename.replace("\\", "/").rsplit("/", 1)[-1].startswith("s")
+                             and "/videos/" in f.f_code.co_filename.replace("\\", "/")):
+                f = f.f_back
             rows.append([dt, not still, last["size"] * zoom if last["size"] else None,
-                         bool(on) and not any(picture(m) for m in on)])
+                         bool(on) and not any(picture(m) for m in on),
+                         f.f_code.co_name if f else "", last["size"], last.get("text", "")])
             return r
 
         def clear_scene(self, *a, **k):
@@ -170,6 +177,8 @@ def main() -> int:
     ap.add_argument("videos", nargs="+")
     ap.add_argument("--scenes", nargs="*")
     ap.add_argument("--compare", action="store_true", help="the director off, then on")
+    ap.add_argument("--small", type=int, default=0, metavar="N",
+                    help="also list the N beats that hold too-small words longest: seconds, size as filmed, the words")
     ap.add_argument("-j", type=int, default=4)
     a = ap.parse_args()
     failed = []
@@ -183,6 +192,15 @@ def main() -> int:
             if not a.compare:
                 for s in scenes:
                     print(line("  " + s["scene"], summary([s])))
+            if a.small and on:
+                held: dict = {}
+                for sc in scenes:
+                    for r in sc["rows"]:
+                        if r[2] and r[2] < FLOOR - 0.05:
+                            h = held.setdefault((sc["scene"], r[4]), [0.0, r[2], r[5], r[6]])
+                            h[0] += r[0]
+                for (sc, beat), (sec, z, fs, words) in sorted(held.items(), key=lambda kv: -kv[1][0])[:a.small]:
+                    print(f"    {sec:5.0f}s  {z:4.0f} filmed ({fs:.0f} set)  {sc}.{beat}: {words}")
             tag = v + (" (director)" if on else " (wide)") if a.compare else v
             print(line(tag, summary(scenes)) + ("" if a.scenes else f"   to ch. 1: {scenes[0]['seconds']:.0f}s"))
     for e in failed:

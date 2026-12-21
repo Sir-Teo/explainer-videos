@@ -23612,7 +23612,7 @@
     "How much testing does selection save?": "测试选择能省下多少？",
     "share of the test suite a change can affect": "一项变更可能影响的测试套件比例",
     "each of the library's 177 modules, \\ changed in turn": "库的 177 个模块，\\ 依次逐个修改",
-    "median: \\ 1\\% of the 200 test modules": "中位数：\\ 200 个测试模块的 1\\%",
+    "median: \\ 1\\% of the 201 test modules": "中位数：\\ 201 个测试模块的 1\\%",
     "mean: \\ 4.7\\%; \\ 72\\% of modules need under 5\\%": "平均：\\ 4.7\\%；\\ 72\\% 的模块需要不到 5\\%",
     "the cost is a correct graph: \\ a dependency that the graph misses \\ (a file read at run time, \\ a dynamic import) \\ is a test that should have run and did not": "代价是一张正确的图：\\ 图漏掉的一个依赖 \\ （运行时读取的文件，\\ 动态导入），\\ 就是一个本该运行却没有运行的测试",
     "Continuous delivery": "持续交付",

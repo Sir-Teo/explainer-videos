@@ -583,6 +583,9 @@ def band(ax, xs, lo, hi, color, opacity=0.18) -> VMobject:
     return Polygon(*top, *bot, stroke_width=0, fill_color=color, fill_opacity=opacity)
 
 
+TICK, NAME = 23.0, 28.0     # what readable_axes aims at, on manim's scale
+
+
 def axes(x_range, y_range, x_length=6.0, y_length=3.6, xlabel="", ylabel="", xticks=None, yticks=None,
          xfmt=None, yfmt=None, font_size=20, center=ORIGIN, log_x=False) -> VGroup:
     """Plain axes with a few tick labels and names; ``ax`` is the first element. ``log_x``: x_range in log10."""
@@ -622,6 +625,58 @@ def axes(x_range, y_range, x_length=6.0, y_length=3.6, xlabel="", ylabel="", xti
     g.ax = ax
     g.move_to(center)
     return g
+
+
+def readable_axes(x_range, y_range, x_length=6.0, y_length=3.6, xlabel="", ylabel="", xticks=None, yticks=None,
+                  xfmt=None, yfmt=None, font_size=20, center=ORIGIN, log_x=False) -> VGroup:
+    """:func:`axes` with type a phone can show.  The frame of the chart is exactly where ``axes`` puts it at
+    ``font_size``; its numbers and names are then grown by :func:`grow_type`."""
+    g = axes(x_range, y_range, x_length, y_length, xlabel, ylabel, xticks, yticks, xfmt, yfmt, font_size, center, log_x)
+    ax = g.ax
+    names = [m for m in (getattr(g, "xlabel", None), getattr(g, "ylabel", None)) if m is not None]
+    ticks = [m for m in g.submobjects[1:] if not any(m is n for n in names)]
+    left, foot = ax.c2p(x_range[0], y_range[0])[:2]
+    below = [m for m in ticks if m.get_top()[1] < foot and m.get_center()[0] >= left - 0.05]
+    beside = [m for m in ticks if not any(m is b for b in below)]
+    grow_type(below, beside, getattr(g, "xlabel", None), getattr(g, "ylabel", None), x_length, font_size, font_size + 2)
+    return g
+
+
+def grow_type(below, beside, xname, yname, x_length, tick_size, name_size):
+    """Set a chart's numbers and names as near :data:`TICK` and :data:`NAME` as they fit, never smaller than they are:
+    numbers keep clear of each other, a name is no longer than its axis (or than it was), nothing leaves the frame."""
+    k = max(1.0, TICK / tick_size)
+    if len(below) > 1:
+        row = sorted(below, key=lambda m: m.get_x())
+        k = min([k] + [(b.get_x() - a.get_x() - 0.12) / max((a.width + b.width) / 2, 1e-3)
+                       for a, b in zip(row, row[1:])])
+    for m in below:
+        m.scale(max(k, 1.0), about_point=m.get_top())
+    k = max(1.0, TICK / tick_size)
+    if len(beside) > 1:
+        col = sorted(beside, key=lambda m: m.get_y())
+        k = min([k] + [(b.get_y() - a.get_y() - 0.06) / max((a.height + b.height) / 2, 1e-3)
+                       for a, b in zip(col, col[1:])])
+    for m in beside:
+        edge = m.get_right()
+        m.scale(max(k, 1.0), about_point=edge)
+        if m.get_left()[0] < -6.95:
+            m.scale(max((edge[0] + 6.95) / m.width, 1e-3), about_point=edge)
+    if xname is not None:
+        n = xname
+        top, x = n.get_top()[1], n.get_x()
+        if below:
+            top = min(top, min(m.get_bottom()[1] for m in below) - 0.1)
+        grow = max(1.0, min(NAME / name_size, max(x_length, n.width) / n.width))
+        room = 3.9 + top                    # down to the foot of the frame
+        if n.height * grow > room:
+            grow = max(1.0, room / n.height)
+        n.scale(grow).move_to([x, top - n.height / 2, 0])
+    if yname is not None:
+        n = yname
+        corner = n.get_corner(DL)
+        grow = max(1.0, min(NAME / name_size, max(x_length, n.width) / n.width))
+        n.scale(grow, about_point=corner)
 
 
 def legend(items, font_size=20, buff=0.18) -> VGroup:

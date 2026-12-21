@@ -218,8 +218,8 @@ def degree_strip(part: int, width=12.4, font_size=20) -> VGroup:
 class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
     """A narrated scene with a camera, livelier entrances, and the watch kit's set pieces."""
 
-    def play(self, *anims, **kw):
-        return super().play(*[lively(a) for a in anims], **kw)
+    def _entrance(self, anim):      # asked by the director, once it has read what the animation brings on
+        return lively(anim)
 
     # ------------------------------------------------------------------ the camera
     def frame_center(self):

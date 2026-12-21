@@ -1,0 +1,62 @@
+# number | title | words on the thumbnail | picture
+1 | Is There a Question No Computer Can Answer? | CAN IT / STOP? | tape
+2 | The $1,000 Puzzle That Could Never Be Solved | 14 ↔ 15 | fifteen
+3 | How Do Switches Compute? | BUILT / FROM / SWITCHES | gate
+4 | Why YouTube's View Counter Ran Out of Numbers | 2,147,483,647 | counter_wrap
+5 | How Does a Circuit Remember? | IT / REMEMBERS | latch
+6 | How Logic Gates Become a Computer | BUILD A / COMPUTER | chip
+7 | How a CPU Works on Five Things at Once | FIVE / AT ONCE | pipeline
+8 | Why Your CPU Runs Your Code Out of Order | OUT OF / ORDER | shuffle
+9 | Why Memory Is Slow and Programs Aren't | STILL / WAITING | clock
+10 | Why Computers Stopped Getting Faster | THE CLOCK / STOPPED | plateau
+11 | How One Input Can Take Over a Program | ONE BYTE / TOO FAR | stack_smash
+12 | How Six Characters Brought Down Websites | (a+)+$ | explosion
+13 | How a Program Writes Programs | CODE THAT / WRITES / CODE | code_page
+14 | What if Everything Were a Function? | JUST / λ | lambda
+15 | Who Cleans Up Your Program's Memory? | WHO / CLEANS / UP? | bucket
+16 | Can Thinking Beat a Faster Computer? | THINK / vs / SILICON | curves_race
+17 | How Can You Look Up Anything Instantly? | FOUND / IN ONE / STEP | hash
+18 | Seven Bridges, and Everything a Graph Can Tell You | SEVEN / BRIDGES | graph
+19 | The Few Ideas Behind Most Algorithms | A MILLION / DIGITS | multiply_tree
+20 | Why Flipping Coins Makes Algorithms Better | FLIP / A COIN | coin
+21 | How Do You Search a Library in Microseconds? | FIND / QUEEQUEG | magnifier
+22 | Why Geometry Breaks Computers | LEFT OR / RIGHT? | orient
+23 | How to Find the Best, and Prove It's the Best | PROVE / IT'S BEST | polytope
+24 | Same Big-O, So Why Is One So Much Faster? | SAME / BIG-O | bars_two
+25 | The Questions No Algorithm Will Ever Settle | IMPOSSIBLE | tiles
+26 | P versus NP: Is Finding Harder Than Checking? | P = NP? | maze
+27 | How to Check a Proof Without Reading It | DON'T / READ IT | seal
+28 | How Does a Scratched CD Still Play? | SCRATCHED / STILL / PLAYS | disc
+29 | What Makes a Secret Code Unbreakable? | BREAK / THIS | lock
+30 | How Strangers Share a Secret in Public | EVERYONE / IS / LISTENING | key
+31 | How One Processor Runs a Thousand Programs | ONE CPU / 1,000 / PROGRAMS | slices
+32 | How Every Program Gets Its Own Memory | SAME / ADDRESS | pagetable
+33 | Why 1 + 1 = 1 When Two Threads Count | 1 + 1 = 1 | threads
+34 | How Data Survives a Power Cut | PULL / THE PLUG | power_cut
+35 | How a Database Answers a Question | ONE LINE / OF SQL | btree
+36 | How Does a Message Cross the Internet? | HOW DOES / IT GET / THERE? | hops
+37 | How the Internet Loses Data and Still Works | LOST. / SENT / AGAIN | envelope
+38 | How Computers Agree When Some Have Crashed | WHO / IS THE / LEADER? | raft
+39 | Can Your Data Be Everywhere at Once? | PICK / TWO? | ring
+40 | Why Big Software Breaks | THE / SOFTWARE / CRISIS | blocks_tower
+41 | How Git Actually Works | GIT IS / A GRAPH | commits
+42 | What Happens When You Type a URL? | TYPE. / ENTER. | browser
+43 | Why Network Calls Are Not Function Calls | EIGHT / LIES | cable_cut
+44 | How Do You Know Users Like It? | A OR B? | ab
+45 | What Is the Cloud, Really? | SOMEONE / ELSE'S / COMPUTER | cloud
+46 | How to Count Things That Never Stop Arriving | IT NEVER / STOPS | stream
+47 | How a Search Engine Finds Ten Pages Among Billions | 10 / AMONG / BILLIONS | results
+48 | System Design From a Napkin | ON A / NAPKIN | napkin
+49 | System Design: Eight Apps Everyone Uses | EIGHT / APPS | phone
+50 | Why Sites Stay Down After the Fix | FIXED. / STILL / DOWN | outage
+51 | How Does a Computer Draw Light? | EVERY / RAY | render_sphere
+52 | When Can You Trust a Computed Answer? | ROUNDED / OFF | missile
+53 | What Can a Quantum Computer Really Do? | NOT / MAGIC | qubit
+54 | Can You Prove a Program Has No Bugs? | ZERO / BUGS | shield_check
+55 | The Backdoor That Isn't in the Source Code | TRUST / NOTHING | trojan
+56 | How to Hear the Shape of a Network | WHAT / EIGENVALUES / KNOW | expander
+57 | When Can a Machine Learn From Examples? | HOW MANY / EXAMPLES? | separator
+58 | What Does a Program Mean? | SAME / PROGRAM? | two_docs
+59 | What Can Computers Do When Some of Them Lie? | ONE OF US / IS LYING | raft
+60 | Why AI Runs on Special Chips | ONE JOB, / FAST | wafer
+61 | How Is Computer Science Research Done? | FIND OUT / FIRST | light_bulb

@@ -40,16 +40,23 @@ def axes(x_range, y_range, x_length=7.0, y_length=3.8, x_label=None, y_label=Non
     ax = Axes(x_range=x_range, y_range=y_range, x_length=x_length, y_length=y_length,
               axis_config={"color": GREY_D, "include_numbers": False, "include_ticks": True})
     g = VGroup(ax)
+    below = beside = VGroup()
+    xname = yname = None
     if xticks is not None:
-        g.add(VGroup(*[label(fx(x), font_size=font, color=GREY_B).next_to(ax.c2p(x, y_range[0]), DOWN, buff=0.1)
-                       for x in xticks]))
+        below = VGroup(*[label(fx(x), font_size=font, color=GREY_B).next_to(ax.c2p(x, y_range[0]), DOWN, buff=0.1)
+                         for x in xticks])
+        g.add(below)
     if yticks is not None:
-        g.add(VGroup(*[label(fy(y), font_size=font, color=GREY_B).next_to(ax.c2p(x_range[0], y), LEFT, buff=0.1)
-                       for y in yticks]))
+        beside = VGroup(*[label(fy(y), font_size=font, color=GREY_B).next_to(ax.c2p(x_range[0], y), LEFT, buff=0.1)
+                          for y in yticks])
+        g.add(beside)
     if x_label:
-        g.add(label(x_label, font_size=17, color=GREY_A).next_to(ax, DOWN, buff=0.45))
+        xname = label(x_label, font_size=17, color=GREY_A).next_to(ax, DOWN, buff=0.45)
+        g.add(xname)
     if y_label:
-        g.add(label(y_label, font_size=17, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(ax, LEFT))
+        yname = label(y_label, font_size=17, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(ax, LEFT)
+        g.add(yname)
+    grow_type(list(below), list(beside), xname, yname, x_length, font, 17)
     g.ax = ax
     return g
 

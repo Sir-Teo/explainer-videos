@@ -200,3 +200,31 @@ def test_every_unpublished_series_is_directed():
     for c in (WatchScene, StatsScene, Econ, Psych):
         assert issubclass(c, d.Directed) and issubclass(c, MovingCameraScene)
     assert issubclass(IndustryScene, MovingCameraScene)     # or its push-in is filmed as a frozen frame
+
+
+def test_a_group_brought_on_part_by_part_is_still_that_group():
+    """The viewer's stage keeps the camera still, and drawing attention to it does not put it over what it holds."""
+    from manim import Indicate, Square
+
+    from explainer.cs.watch import WatchScene
+    from explainer.stats.watch import StatsScene
+
+    for cls in (d.DirectedScene, StatsScene, WatchScene):
+        class Film(cls):
+            def construct(self):
+                self._vo = Line(self, 100.0, {})
+                box = Rectangle(width=9, height=5, fill_opacity=1)
+                stage, thing = VGroup(box, Square(0.3).move_to(box.get_corner(UP + LEFT))), VGroup(Circle(0.4), Square())
+                stage.wide_shot = True
+                self.play(FadeIn(stage))
+                self.play(FadeIn(thing))
+                self.kept = stage in self.mobjects and thing in self.mobjects
+                self.play(Indicate(stage))
+                self.on = [m for m in self.mobjects if m in (stage, thing)]
+                self.want = [stage, thing]
+
+        with tempconfig({"quality": "low_quality", "frame_rate": 5, "dry_run": True, "verbosity": "ERROR",
+                         "progress_bar": "none"}):
+            s = Film()
+            s.render()
+        assert s.kept and s.on == s.want and s._is_home(), cls.__name__

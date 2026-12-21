@@ -8,7 +8,7 @@ import numpy as np
 from explainer.economics import *  # noqa: F403
 from explainer.economics.agora import climate  # noqa: F401
 from explainer.economics.data import tables  # noqa: F401
-from explainer.economics.kit import chapter, dollars, money_words, pct, say_num, say_pct, year_axis  # noqa: F401
+from explainer.economics.kit import chapter, dollars, money_words, pct, plane, say_num, say_pct, year_axis  # noqa: F401
 
 from .compute import FILM_SECONDS, TRUTH, film_time, load  # noqa: F401
 
@@ -49,14 +49,6 @@ def card(scene, n: int, title: str, question: str, say: str, lit=(), scale=("wor
          hold: float = 0.0):
     """The chapter card of this part, narrated, then cleared."""
     chapter(scene, PART, ASK, n, title, question, say, lit=lit, scale=scale, horizon=horizon, hold=hold)
-
-
-def plane(x_range, y_range, center=ORIGIN, x_length=5.6, y_length=5.2, xticks=None, yticks=None, xlabel="",
-          ylabel="", font_size=19, xfmt=None, yfmt=None):
-    from explainer.ai.viz import axes
-
-    return axes(list(x_range), list(y_range), x_length=x_length, y_length=y_length, xticks=xticks, yticks=yticks,
-                xlabel=xlabel, ylabel=ylabel, font_size=font_size, center=center, xfmt=xfmt, yfmt=yfmt)
 
 
 def path(ax, xs, ys, color=WHITE, width=3.0, xr=None, yr=None, smooth=True):

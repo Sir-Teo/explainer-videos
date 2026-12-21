@@ -16,27 +16,32 @@ def dial_rows(dial, lo, hi, ticks, unit, x0=-0.2, x1=6.3, top=2.75, step=0.47, l
     axis_y = top - step * (n - 1) - 0.45
     axis = Line([x0, axis_y, 0], [x1, axis_y, 0], color=GREY_C, stroke_width=2)
     tk = VGroup(*[VGroup(Line([X(v), axis_y - 0.06, 0], [X(v), axis_y + 0.06, 0], color=GREY_C),
-                         MathTex(f"{v:g}", font_size=20, color=GREY_B).move_to([X(v), axis_y - 0.28, 0]))
+                         MathTex(f"{v:g}", font_size=26, color=GREY_B).move_to([X(v), axis_y - 0.28, 0]))
                   for v in ticks])
-    un = label(unit, font_size=17, color=GREY_B).next_to(tk, DOWN, buff=0.1)
-    rows = VGroup()
+    un = label(unit, font_size=26, color=GREY_B)
+    if un.width > 7.6:
+        un.width = 7.6
+    un.next_to(tk, DOWN, buff=0.12).shift(RIGHT * min(0.0, 6.9 - un.get_right()[0]))
+    rows, big = VGroup(), min(1.0, step / 0.56)      # tight rows are set a little smaller
     for k, e in enumerate(dial.estimates):
         y = top - step * k
         c = DESIGN_COLOR.get(e.design, GREY_B)
         # an author list is shortened to its first name; the film's own rows ("this film (...)") are shown whole
         who = e.who.split(",")[0] + r" et al." if ("," in e.who and not e.who.startswith("this film")) else e.who
         who = who.replace("&", r"\&")
-        t = VGroup(label(rf"{who} ({e.year}) \ $\cdot$ \ {e.design}", font_size=17, color=WHITE),
-                   label(tex_safe(e.sample), font_size=12, color=GREY_B)).arrange(DOWN, aligned_edge=RIGHT, buff=0.03)
-        if t.width > 6.4:
-            t.width = 6.4
+        t = VGroup(label(rf"{who} ({e.year}) \ $\cdot$ \ {e.design}", font_size=23 * big, color=WHITE),
+                   label(tex_safe(e.sample), font_size=15 * big, color=GREY_B)).arrange(DOWN, aligned_edge=RIGHT, buff=0.04)
+        room = x0 - 0.3 + 6.9
+        for line in t:
+            if line.width > room:
+                line.scale(room / line.width, about_edge=RIGHT)
         t.move_to([x0 - 0.3, y, 0], aligned_edge=RIGHT)
         g = VGroup(t)
         if e.lo is not None and e.hi is not None:
             g.add(Line([X(e.lo), y, 0], [X(e.hi), y, 0], color=c, stroke_width=3))
         v = e.value if not log else max(e.value, 10 ** lo)
         dot = Dot([X(v), y, 0], radius=0.085, color=c)
-        val = label(fmt.format(e.value), font_size=15, color=c).next_to(dot, UP, buff=0.04)
+        val = label(fmt.format(e.value), font_size=22 * big, color=c).next_to(dot, UP, buff=0.04)
         g.add(dot, val)
         rows.add(g)
     return VGroup(axis, tk, un), rows

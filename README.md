@@ -99,6 +99,7 @@ export EXPLAINER_TTS=server EXPLAINER_VOICE=qwen3-calm-a
 python tools/narrate.py analysis1 --lang en                        # then --lang zh
 python tools/build.py analysis1 -q k --fps 60 --crf 16 [--lang zh]
 python tools/package_uploads.py                                    # YouTube / Bilibili kits in renders/upload/
+python tools/release_kit.py econ26                                 # an unreleased film's title, thumbnail and description
 ```
 
 Chinese narration lives in `videos/analysis/analysisN/narration_zh.json`, on-screen text in `videos/analysis/analysis_text_zh.json`

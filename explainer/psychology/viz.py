@@ -30,13 +30,14 @@ import re
 import numpy as np
 
 from explainer.ai.viz import *  # noqa: F401,F403
+from explainer.ai.viz import readable_axes as axes  # noqa: F401  (every chart's numbers and names, as large as they fit)
 from explainer.analysis import label, wrapped_label
 from explainer.psychology.style import P, STATUS_COLOR
 
 CARD_FILL = "#0B0F17"
 PANEL_FILL = "#121722"
 
-__all__ = ["care_card", "CARE_HELP", "little_person", "gear", "head_outline", "butterfly", "FACULTIES", "homunculus_map", "demo_stage",
+__all__ = ["axes", "care_card", "CARE_HELP", "little_person", "gear", "head_outline", "butterfly", "FACULTIES", "homunculus_map", "demo_stage",
            "countdown_ring", "trial_strip", "stage_bar", "study_card", "status_chip", "ledger_card", "ledger_board",
            "pool_cloud", "panel", "CARD_FILL", "PANEL_FILL", "heading", "hist", "quote_card", "OBJECTIONS",
            "wager_board", "point_cards", "flow_chain", "quadrant", "pyramid", "rings", "theory_card", "verdict_row"]
