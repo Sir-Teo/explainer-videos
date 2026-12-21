@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -17,15 +20,6 @@ class Accounting(VoiceoverScene):
         self.inside()
 
     def equation(self):
-        rows = VGroup(
-            MathTex(r"Y = A\,K^{\alpha}\,(hL)^{1-\alpha}", font_size=50),
-            MathTex(r"\underbrace{g_Y}_{\text{output}} = \underbrace{\alpha\, g_K}_{\text{capital}} + "
-                    r"\underbrace{(1-\alpha)(g_L + g_h)}_{\text{hours and skills}} + "
-                    r"\underbrace{g_A}_{\text{the residual}}", font_size=40),
-            MathTex(r"g_A = g_Y - \alpha\, g_K - (1-\alpha)(g_L + g_h)", font_size=46, color=TFP),
-        ).arrange(DOWN, buff=0.6).move_to(UP * 0.7)
-        notes = label(r"$\alpha$ from the national accounts: \ one minus labour's share of income", font_size=22,
-                      color=GREY_A).next_to(rows, DOWN, buff=0.5)
         with self.voiceover(
             "The model also gives a way to take growth apart. <bookmark mark='a'/> Write output as technology, A, "
             "times capital to the alpha, times hours worked, made more skilled by human capital h, to the one minus "
@@ -35,12 +29,13 @@ class Accounting(VoiceoverScene):
             "over: the residual, also called total factor productivity. <bookmark mark='d'/> The weight alpha comes "
             "from the national accounts: under competition, it is capital's share of income."
         ) as vo:
-            self.play(Write(rows[0]), run_time=1.6)
-            for mk, r in zip("bc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(Write(r), run_time=1.6)
-            vo.wait_until("d")
-            self.play(FadeIn(notes))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.wrench(2.2), D.gear(1.1, color=TFP), buff=1.0), r"take growth apart", E.ACCENT),
+                B.Panel(MathTex(r"Y = A\,K^{\alpha}\,(h L)^{1 - \alpha}", font_size=170), r"technology, capital, and skilled hours", OUTPUT),
+                B.Panel(MathTex(r"g_Y = \alpha\, g_K + (1 - \alpha)\, g_{hL} + g_A", font_size=130), r"growth is a weighted sum", CAPITAL),
+                B.Panel(B.stack([(r"hours and skills", 1.4, HUMAN), (r"capital", 1.4, CAPITAL), (r"left over: the residual", 1.6, TFP)]), r"measure all but $A$ (schematic)", TFP),
+                B.Panel(B.donut(0.38, CAPITAL, says=r"$\alpha$"), r"the weight: capital's share of income", CAPITAL),
+            ])
         self.clear_scene()
 
     def solow57(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -118,20 +121,7 @@ class EastAsia(VoiceoverScene):
         self.clear_scene()
 
     def hsieh(self):
-        rows = VGroup(
-            label(r"Chang-Tai Hsieh, \ 2002: \ measure the residual from prices instead", font_size=25,
-                  color=E.ACCENT),
-            MathTex(r"g_A = s_K\, g_r + s_L\, g_w", font_size=48),
-            label(r"if capital piled up as fast as the national accounts say, \ its return should have collapsed",
-                  font_size=22, color=GREY_A),
-            label(r"in Singapore it did not: \ the price-based residual is more than 2 points a year higher",
-                  font_size=22, color=RATE),
-            label(r"Taiwan: \ about 1 point higher; \ Korea and Hong Kong: \ the two roughly agree", font_size=22,
-                  color=GREY_A),
-            label(r"so either Singapore's investment figures are overstated, \ or its returns are; \ the dispute "
-                  r"is about data", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Hsieh, AER 92(3) (2002): \ 502--526, \ abstract", corner=DR, font_size=12)
+        tag = published_tag(r"Hsieh, AER 92(3) (2002): \ 502--526, \ abstract", corner=DR, font_size=16)
         with self.voiceover(
             "The verdict was challenged. <bookmark mark='a'/> Chang-Tai Hsieh measured the residual a second way, "
             "from prices rather than quantities. <bookmark mark='b'/> If output per unit of input is rising, the "
@@ -144,10 +134,15 @@ class EastAsia(VoiceoverScene):
             "one of the data sets is wrong: Singapore's investment figures, or its interest rates. The argument "
             "became one about measurement."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.gavel(2.4), B.table_(w=3.0, h=2.0), buff=1.0), r"the verdict was challenged", E.ACCENT),
+                B.Panel(B.row(B.crossed(B.many(lambda j: D.factory(1.2), 4, 2, 0.2)), B.arrow(), D.price_tag("$", 2.4), buff=0.9), r"Hsieh: measure from prices, not quantities", RATE),
+                B.Panel(B.row(B.named(D.house(1.7), r"what capital rents for", CAPITAL, 42), label("+", font_size=110), B.named(D.note_bill(2.2), r"what work is paid", LABOUR, 42), buff=0.9), r"more from less? then pay must rise", TFP),
+                B.Panel(B.plot((lambda x: 0.85 - 0.65 * x, GREY_B), names=((r"what should have happened", 0.62, 0.86, GREY_A),)), r"so much capital should have sunk its return (schematic)", RATE),
+                B.Panel(B.row(B.say_(r"$+2$ points a year", TFP, 120)), r"Singapore: it didn't sink, so more productivity", TFP),
+                B.Panel(B.bars([(2, r"over 2", r"Singapore", TFP), (1, r"about 1", r"Taiwan", TFP), (0.06, r"about 0", r"Korea, Hong Kong", GREY_B)], width=1.6, buff=1.8), r"prices less quantities, in points a year", TFP),
+                B.Panel(B.row(B.table_(w=2.6, h=1.8), label(r"$\neq$", font_size=120, color=HOLD), B.table_(w=2.6, h=1.8), buff=0.8), r"one identity, so one data set is wrong", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def slowing(self):

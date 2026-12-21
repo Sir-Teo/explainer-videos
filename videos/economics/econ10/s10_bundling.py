@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 TOUR = "#7BD88F"
@@ -13,18 +16,8 @@ class Bundling(VoiceoverScene):
         self.cloud()
 
     def idea(self):
-        rows = VGroup(
-            label(r"two visitors, \ two goods: \ the crossing and the reef tour", font_size=27),
-            label(r"Ana values the crossing at \$8 and the tour at \$2; \ Chidi the reverse", font_size=25),
-            label(r"separately: \ \$8 each and one sale apiece, \ or \$2 each and two: \ \$16 at most", font_size=25,
-                  color=GREY_A),
-            label(r"together, \ for \$10: \ both buy, \ \$20", font_size=27, color=PROFIT),
-            label(r"the bundle evens out what people will pay: \ it works when tastes are negatively correlated",
-                  font_size=24, color=E.ACCENT),
-            label(r"Stigler (1963): \ why film distributors sold films in blocks", font_size=22, color=GREY_B),
-        ).arrange(DOWN, buff=0.38)
         tag = published_tag(r"Stigler, Supreme Court Review (1963); Adams and Yellen, QJE 90(3) (1976)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "A different trick: sell two things together. <bookmark mark='a'/> Bo also runs a reef tour on the far "
             "island. <bookmark mark='b'/> Ana would pay eight dollars for the crossing and two for the tour; Chidi "
@@ -36,10 +29,15 @@ class Bundling(VoiceoverScene):
             "<bookmark mark='f'/> George Stigler used the idea in 1963 to explain why film studios rented films to "
             "cinemas in blocks."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.parcel(2.2), label("+", font_size=130), D.parcel(2.2), buff=0.8), r"a different trick: sell two together", E.ACCENT),
+                B.Panel(B.row(B.named(D.sailboat(1.9), r"the crossing", BO, 44), B.named(B.pic("fish", 1.5), r"the reef tour", CS, 44), buff=2.2), r"Bo sells both", BO),
+                B.Panel(B.row(*[B.named(B.row(B.named(label(rf"\${a}", font_size=84, color=BO), r"crossing", BO, 34), B.named(label(rf"\${z}", font_size=84, color=CS), r"tour", CS, 34), buff=0.6), who, GREY_A, 46) for who, a, z in ((r"Ana", 8, 2), (r"Chidi", 2, 8))], buff=2.4), r"what each would pay", GREY_A),
+                B.Panel(B.row(D.price_tag("$8", 2.0), D.price_tag("$8", 2.0), B.arrow(), label(r"\$16", font_size=150, color=PROFIT), buff=0.7), r"apart: one of each sold", PROFIT),
+                B.Panel(B.row(D.price_tag("$10", 2.6), B.people(2, GREY_B, 1.8), B.arrow(), label(r"\$20", font_size=150, color=PROFIT), buff=0.7), r"together: both buy", PROFIT),
+                B.Panel(B.row(B.stack([(r"crossing", 8, BO), (r"tour", 2, CS)], height=2.8, width=1.2, size=36), B.stack([(r"crossing", 2, BO), (r"tour", 8, CS)], height=2.8, width=1.2, size=36), buff=1.2), r"the parts differ; the bundle doesn't", E.ACCENT),
+                B.Panel(B.row(*[D.film_roll(1.4) for _ in range(4)], buff=0.5), r"Stigler, 1963: why films were rented in blocks", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def cloud(self):

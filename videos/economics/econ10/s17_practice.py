@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from scipy.stats import norm
 
 from videos.economics.econ10.common import *  # noqa: F403
@@ -17,18 +20,6 @@ class Practice(VoiceoverScene):
         self.rule()
 
     def fences(self):
-        head = label(r"an airline fare menu is second-degree discrimination", font_size=32, color=E.ACCENT).to_edge(
-            UP, buff=0.5)
-        rows = VGroup(
-            label(r"the same seat, \ sold at many prices, \ each with its own conditions", font_size=25),
-            label(r"book three weeks ahead, \ stay over a Saturday night, \ no refunds: \ cheap", font_size=25,
-                  color=EARLY),
-            label(r"book the day before, \ fly home the same day, \ change it if you like: \ dear", font_size=25,
-                  color=LATE),
-            label(r"the conditions are fences: \ cheap for those who would pay little, \\ irksome for those who "
-                  r"would pay a lot", font_size=24),
-            label(r"Dupuit's roofless carriage, \ a century and a half on", font_size=26, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "The menus of chapter six are everywhere in travel. <bookmark mark='a'/> An airline sells the same seat "
             "at many prices, each with its own conditions. <bookmark mark='b'/> Book three weeks ahead, stay over "
@@ -37,10 +28,14 @@ class Practice(VoiceoverScene):
             "are fences. They cost a tourist little, and a business traveller a great deal, so each picks the fare "
             "meant for them. <bookmark mark='e'/> It is Dupuit's roofless carriage, a century and a half on."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.plane(3.4), D.price_tag("$ ?", 2.2), buff=0.9), r"the menus are everywhere in travel", E.ACCENT),
+                B.Panel(B.row(*[D.ticket(2.2, text=t) for t in ("$79", "$140", "$310", "$620")], buff=0.35), r"one seat, many prices (an example)", MR),
+                B.Panel(B.row(B.pic("clock", 1.9), D.bed(2.2), B.crossed(D.invoice(1.6)), D.price_tag("$", 1.6), buff=0.8), r"weeks ahead, a Saturday night, no refund: low", STUD),
+                B.Panel(B.row(D.briefcase(2.2), D.price_tag("$$$", 2.6), buff=1.0), r"tomorrow, back by evening, changeable: high", TOWN),
+                B.Panel(B.row(B.named(D.person(1.9, color=STUD), r"costs a tourist little", STUD, 42), Line(UP * 1.4, DOWN * 1.4, stroke_width=14, color=GREY_B), B.named(D.person(1.9, color=TOWN), r"costs a traveller on business a lot", TOWN, 42), buff=0.7), r"conditions are fences", E.ACCENT),
+                B.Panel(B.row(D.railcar(3.4), B.arrow(), D.plane(3.0), buff=0.9), r"Dupuit's roofless carriage, still running", GREY_A),
+            ])
         self.clear_scene()
 
     def rule(self):

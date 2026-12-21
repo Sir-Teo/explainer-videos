@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 CRUSOE = island.CAST["crusoe"].color
@@ -15,16 +18,7 @@ class Durable(VoiceoverScene):
         self.remedies()
 
     def temptation(self):
-        rows = VGroup(
-            label(r"Crusoe sells boats, \ which last; \ buyers value one at \$0 to \$1{,}000, \ evenly spread",
-                  font_size=25),
-            label(r"a one-off monopoly price: \ \$500, \ sold to the top half", font_size=25, color=PROFIT),
-            label(r"next season, \ the buyers below \$500 are still there: \ why not sell to them at less?",
-                  font_size=25),
-            label(r"buyers know it, \ so even eager ones wait for the cut", font_size=25, color=HOLD),
-            label(r"Crusoe competes with his own future self", font_size=27, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4)
-        tag = published_tag(r"Coase, Journal of Law and Economics 15(1) (1972)", corner=DR, font_size=14)
+        tag = published_tag(r"Coase, Journal of Law and Economics 15(1) (1972)", corner=DR, font_size=16)
         with self.voiceover(
             "In 1972 Ronald Coase noticed a problem for any monopolist of something that lasts. "
             "<bookmark mark='a'/> Crusoe now sells boats, which last for years. Buyers value one at anything from "
@@ -35,10 +29,14 @@ class Durable(VoiceoverScene):
             "cut. <bookmark mark='e'/> Crusoe is competing with his own future self, and the faster he can cut his "
             "price, the fiercer that competition is."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=GREY_A), D.sailboat(2.2), B.pic("hourglass", 2.2), buff=0.8), r"Coase, 1972: what if it lasts?", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.9 * (1 - x), BO), names=((r"\$1{,}000", 0.14, 1.0, BO), (r"\$0", 1.0, 0.03, BO))), r"what buyers would pay for a boat", BO),
+                B.Panel(B.row(D.price_tag("$500", 2.6), B.arrow(), B.people(8, PROFIT, 1.2, 8, lit=(0, 1, 2, 3), other=GREY_D), buff=0.7), r"sold once: the top half buys", PROFIT),
+                B.Panel(B.row(B.people(4, GREY_B, 1.4), B.arrow().flip(), D.price_tag("$250", 2.4), buff=0.8), r"next season the rest still want one (an example)", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=TOWN), B.bubble(r"I'll wait for the cut", TOWN, 52), buff=0.4), r"and the buyers know it", TOWN),
+                B.Panel(B.row(B.named(D.person(2.2, color=HOLD), r"now", GREY_A, 44), label(r"vs", font_size=70), B.named(D.person(2.2, color=HOLD), r"next season", GREY_A, 44), buff=1.2), r"competing with your future self", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def prices(self):
@@ -94,15 +92,6 @@ class Durable(VoiceoverScene):
         self.clear_scene()
 
     def remedies(self):
-        head = label(r"how a durable-goods monopolist fights back", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"rent instead of sell: \ a renter has no future self to compete with", font_size=25),
-            label(r"commit: \ limited editions, \ broken moulds, \ a promise to refund the difference", font_size=25),
-            label(r"make it last less: \ planned obsolescence (Bulow, 1986)", font_size=25),
-            label(r"build a reputation for not cutting", font_size=25),
-            label(r"the general lesson: \ market power needs commitment, \ and time erodes it", font_size=26,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "So a monopolist of something durable looks for ways to tie its own hands. <bookmark mark='a'/> It can "
             "rent instead of selling: a firm that rents has no future self to compete with. <bookmark mark='b'/> It "
@@ -111,8 +100,12 @@ class Durable(VoiceoverScene):
             "argued in 1986. <bookmark mark='d'/> Or it can build a reputation for never cutting. "
             "<bookmark mark='e'/> The general lesson: market power needs commitment, and time erodes it."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=HOLD), B.pic("lock", 2.2), buff=0.9), r"so tie your own hands", E.ACCENT),
+                B.Panel(B.row(D.sailboat(2.2), D.price_tag("RENT", 2.6), buff=0.9), r"rent, don't sell", BO),
+                B.Panel(B.row(*[B.named(m, t, MR, 42) for m, t in ((D.certificate(2.2, title="1 OF 100"), r"limited editions"), (B.crossed(D.press(1.8)), r"moulds destroyed"), (D.invoice(1.6), r"refunds if it falls"))], buff=1.2), r"commit", MR),
+                B.Panel(B.row(B.crossed(D.sailboat(2.2)), B.pic("hourglass", 2.2), buff=1.0), r"make it last less", DWL),
+                B.Panel(B.row(D.price_tag("$500", 2.6), B.pic("shield_check", 2.2), buff=0.9), r"or never cut: a reputation", PROFIT),
+                B.Panel(B.row(B.note_(r"market power", PROFIT, 54), B.pic("hourglass", 2.0), buff=0.8), r"time erodes it", HOLD),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -126,14 +129,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def dispute(self):
-        rows = VGroup(
-            label(r"the critics: \ Daron Acemoglu and Carlos Molina, \ 2022", font_size=25, color=HOLD),
-            label(r"give each country its own constant, \ as Islam did, \ and the change in convergence largely "
-                  r"disappears", font_size=22, color=GREY_A),
-            label(r"so is the world converging, \ or are poor countries converging to their own, \ lower, \ steady "
-                  r"states?", font_size=22, color=GREY_A),
-            label(r"the same argument as in chapter six, \ thirty years on", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Acemoglu and Molina, \emph{Converging to Converge?} \ NBER Macroeconomics Annual 36 "
                             r"(2022)", corner=DR, font_size=11)
         with self.voiceover(
@@ -144,10 +139,12 @@ class Frontier(VoiceoverScene):
             "states. <bookmark mark='c'/> It is chapter six's argument again, thirty years on, and the dial on the "
             "speed of convergence will be reset by whoever settles it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, color=E.ACCENT), B.pic("speech", 2.0), D.person(2.2, color=HOLD), buff=0.8), r"the finding is disputed", E.ACCENT),
+                B.Panel(B.row(B.many(lambda j: Line(ORIGIN, RIGHT * 1.1, stroke_width=9, color=[SOUTH, NORTH, OUTPUT, HOLD][j % 4]), 8, 2, 0.35), B.arrow(), B.note_(r"no change", GREY_B, 60), buff=0.9), r"give each its own constant, and it fades", HOLD),
+                B.Panel(B.plot((lambda x: 0.85, NORTH), (lambda x: 0.1 + 0.75 * (1 - 2.72 ** (-3 * x)), GREY_B), (lambda x: 0.1 + 0.35 * (1 - 2.72 ** (-5 * x)), SOUTH), names=((r"the rich", 1.0, 0.88, NORTH), (r"to theirs?", 1.0, 0.74, GREY_B), (r"or to its own?", 1.0, 0.45, SOUTH))), r"converging, but to where? (schematic)", SOUTH),
+                B.Panel(B.row(B.pic("repeat", 2.4), B.pic("gauge_face", 2.4), buff=1.0), r"chapter six's argument, thirty years on", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):

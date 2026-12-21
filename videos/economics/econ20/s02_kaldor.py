@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -95,14 +98,6 @@ class Kaldor(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = VGroup(
-            label(r"facts 1--4: \ the economy grows along a balanced path", font_size=26, color=OUTPUT),
-            label(r"fact 5: \ held for decades; \ labour's share has fallen since about 2000 \ (Part 39)",
-                  font_size=24, color=LABOUR),
-            label(r"fact 6: \ countries are not on one path", font_size=26, color=E.ACCENT),
-            label(r"the model to come explains 1--5 \ in one stroke, \ and 6 only partly", font_size=26,
-                  color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "So, sixty years on: <bookmark mark='a'/> the first four facts still describe the richest economy: output "
             "and capital per worker grow together at a steady rate, with a steady return and a steady ratio of one to "
@@ -111,7 +106,11 @@ class Kaldor(VoiceoverScene):
             "that countries are not all on one path. <bookmark mark='d'/> The model in chapter three explains the "
             "first five in a single stroke. The sixth is harder, and it is what the rest of this part is about."
         ) as vo:
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("hourglass", 2.4), B.say_(r"60 years on", E.ACCENT, 96), buff=0.9), r"do Kaldor's six facts hold?", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.15 + 0.6 * x, OUTPUT), (lambda x: 0.28 + 0.6 * x, CAPITAL), names=((r"capital", 1.0, 0.88, CAPITAL), (r"output", 1.0, 0.73, OUTPUT))), r"1 to 4: balanced growth (schematic)", OUTPUT),
+                B.Panel(B.plot((lambda x: 0.7 if x < 0.7 else 0.7 - 0.45 * (x - 0.7), LABOUR), names=((r"2000", 0.7, -0.13, GREY_A), (r"labour's share", 0.3, 0.84, LABOUR))), r"5: held for decades, then slipped (schematic)", LABOUR),
+                B.Panel(B.plot(*[((lambda x, a=a, z=z: a + z * x, c)) for a, z, c in ((0.5, 0.4, NORTH), (0.2, 0.55, SOUTH), (0.12, 0.05, HOLD))]), r"6: not all on one path (schematic)", HOLD),
+                B.Panel(B.row(*[B.note_(str(k), OUTPUT if k < 6 else HOLD, 70, 1.4) for k in range(1, 7)], buff=0.4), r"one model explains five. the sixth is harder", E.ACCENT),
+            ])
         self.clear_scene()

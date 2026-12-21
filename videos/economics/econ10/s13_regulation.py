@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 CAPC = "#F28C6F"
@@ -70,18 +73,6 @@ class Regulation(VoiceoverScene):
         self.clear_scene()
 
     def caps(self):
-        head = label(r"price caps", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"cap the price instead: \ it may rise each year by inflation minus $X$", font_size=26),
-            label(r"proposed by Stephen Littlechild in 1983, \ for British Telecom, \ privatized in 1984", font_size=23,
-                  color=GREY_A),
-            label(r"now the firm keeps whatever it saves: \ a reason to cut costs, \ not to gold-plate", font_size=25,
-                  color=CS),
-            label(r"but when the cap is reset, \ low costs are rewarded with a lower cap: \ the ratchet", font_size=25,
-                  color=HOLD),
-            label(r"every regulator trades incentives against rents: \ Part 14 has the theory", font_size=25,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "The alternative is to cap the price, not the profit. <bookmark mark='a'/> Each year the price may rise "
             "by inflation minus some figure, X, the expected gain in efficiency. <bookmark mark='b'/> Stephen "
@@ -92,8 +83,12 @@ class Regulation(VoiceoverScene):
             "incentive. <bookmark mark='e'/> Every regulator trades the firm's incentive to be efficient against "
             "the profit it is allowed to keep. Part fourteen has the theory."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(rows[0], shift=UP * 0.1))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.price_tag("CAP", 2.6), r"the price", MR, 46), B.named(B.crossed(B.coins(4, 1.6)), r"not the profit", GREY_A, 46), buff=2.0), r"the alternative", E.ACCENT),
+                B.Panel(B.say_(r"inflation $-\ X$", MR, 150), r"how much the price may rise each year", MR),
+                B.Panel(B.row(D.desk_phone(1.8), B.arrow(), D.tap(1.8), D.flame(1.6), D.pylon(2.2), buff=0.8), r"1983: first telephones, then water, gas, power", GREY_A),
+                B.Panel(B.row(D.factory(2.6), B.crossed(D.gold_bar(1.8)), B.arrow(), B.coins(5, 1.9), buff=0.8), r"keep what you save: so cut costs", PROFIT),
+                B.Panel(B.row(B.pic("repeat", 2.2), B.arrow(), D.price_tag("CAP", 1.7), buff=0.9), r"the catch: cut a lot, get a tighter cap", DWL),
+                B.Panel(B.row(B.named(D.gear(0.9), r"efficiency", CS, 44), D.scales(2.6), B.named(B.coins(4, 1.5), r"profit", PROFIT, 44), buff=1.0), r"every regulator's trade", E.ACCENT),
+            ])
         self.clear_scene()

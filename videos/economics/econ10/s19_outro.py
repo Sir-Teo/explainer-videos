@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -54,33 +57,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        f, m, t, s, r, d, lw, pt = (load(x) for x in ("ferry", "monopoly", "third", "screen", "rides", "durable",
-                                                      "littlewood", "passthrough"))
+        f, m, t, s, r, d, lw, pt = (load(x) for x in ("ferry", "monopoly", "third", "screen", "rides", "durable", "littlewood", "passthrough"))
         items = [
-            (r"Dupuit's roofless carriage: \ a price made worse on purpose", E.ACCENT),
-            (rf"the ferry: \ the best fare \${f['best_fare']:.2f}, \ and the crossings it turns away", BO),
-            (r"marginal revenue = marginal cost; \ the Lerner index is one over the elasticity", MR),
-            (rf"what it costs: \ Harberger's triangle \ (\${m['dwl']:.0f} of \${m['cs_competitive']:.0f}), \ "
-             r"Posner's rectangle", DWL),
-            (r"first degree: \ all the surplus, \ none wasted", PROFIT),
-            (rf"third degree: \ students at \${t['discriminate']['p'][0]:.2f}, \ a market opened", STUD),
-            (rf"second degree: \ a menu that sorts, \ the low type's quality cut to {s['qL']:.2f}", TOWN),
-            (rf"two-part tariffs and bundles: \ Oi's \${r['two']['fee']:.0f} fee, \ Adams and Yellen", CS),
-            (rf"durable goods: \ Coase, \ a first price of \${1000 * d['rows'][-1]['first_price']:.0f} with daily cuts",
-             HOLD),
-            (r"natural monopoly, \ Ramsey prices, \ gold plating, \ price caps, \ monopsony", GREY_A),
-            (rf"pass-through: \ coffee's {pt['elasticity']:.2f} after six quarters; \ markups, \ contested", BEAN),
-            (rf"Littlewood's {lw['protect_best']} seats; \ prices learned by machine", E.ACCENT),
+            (D.railcar(2.2), r"made worse on purpose", E.ACCENT),
+            (B.row(D.sailboat(1.4), label(rf"\${f['best_fare']:.2f}", font_size=60, color=BO), buff=0.25), r"Bo's best fare", BO),
+            (MathTex(r"L = \tfrac{1}{\varepsilon}", font_size=76, color=MR), r"the Lerner index", MR),
+            (B.bars([(m["cs_competitive"], rf"\${m['cs_competitive']:.0f}", "", CS), (m["dwl"], rf"\${m['dwl']:.0f}", "", DWL)], height=1.5, buff=0.8), r"Harberger: the waste is small", DWL),
+            (B.coins(6, 1.6, color=PROFIT), r"a price each: all taken, none wasted", PROFIT),
+            (B.row(D.mortarboard(1.5), label(rf"\${t['discriminate']['p'][0]:.2f}", font_size=60, color=STUD), buff=0.25), r"a market opened", STUD),
+            (B.pic("clipboard", 1.7), r"a menu that sorts", TOWN),
+            (D.ferris_wheel(1.8), r"a fee, and a price a ride", CS),
+            (B.pic("hourglass", 1.6), r"competing with its own future", HOLD),
+            (D.tap(1.5), r"who pays for the pipes?", GREY_A),
+            (B.say_(f"{pt['elasticity']:.2f}", BEAN, 84), r"of a bean's price reaches the shelf", BEAN),
+            (B.row(label(f"{lw['protect_best']}", font_size=84, color=E.ACCENT), D.plane(1.7), buff=0.2), r"Littlewood's seats", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 10, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 10, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part ten in twelve lines. <bookmark mark='a'/> Dupuit's roofless carriage made a product worse on "
             "purpose. Bo's best fare was about five dollars sixty, and it turned crossings away that were worth "
@@ -96,7 +88,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

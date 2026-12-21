@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 
@@ -63,20 +66,7 @@ class TwoPart(VoiceoverScene):
     def two(self):
         r = load("rides")
         t = r["two"]
-        rows = VGroup(
-            label(r"now two kinds of visitor: \ two in three want $10 - p$ rides, \ the keen third $16 - p$",
-                  font_size=26),
-            label(r"one fee for all, \ so it can be no more than the smaller visitor's surplus", font_size=25,
-                  color=GREY_A),
-            label(rf"rides at cost: \ fee \${t['fee_at_cost']:.0f}, \ profit \${t['profit_at_cost']:.0f} from three "
-                  r"visitors", font_size=25),
-            label(rf"rides at \${t['p']:.0f}: \ fee \${t['fee']:.0f}, \ profit \${t['profit']:.0f}; \ the keen "
-                  rf"visitor alone: \${t['profit_without_smallest']:.0f}", font_size=25, color=PROFIT),
-            label(r"the price per ride rises above cost: \ it charges the keen visitors more, \ in proportion to "
-                  r"use", font_size=24, color=E.ACCENT),
-            label(r"the ride price does the sorting; \ the fee collects from everyone", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.36)
-        tag = published_tag(r"Oi, Quarterly Journal of Economics 85(1) (1971)", corner=DR, font_size=14)
+        tag = published_tag(r"Oi, Quarterly Journal of Economics 85(1) (1971)", corner=DR, font_size=16)
         with self.voiceover(
             "Real visitors differ. <bookmark mark='a'/> Suppose two visitors in three want ten minus p rides, and "
             "the third, a keen one, wants sixteen minus p. <bookmark mark='b'/> If everyone pays the same fee, it "
@@ -88,8 +78,13 @@ class TwoPart(VoiceoverScene):
             "ride. <bookmark mark='f'/> The ride price does the sorting, and the fee collects from everyone. This "
             "is Oi's answer to his Disneyland dilemma."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.ferris_wheel(3.0), B.people(4, GREY_B, 1.4), buff=1.0), r"real visitors differ", E.ACCENT),
+                B.Panel(B.plot((lambda x: max(0, 0.6 * (1 - x / 0.625)), STUD), (lambda x: 0.92 * (1 - x), TOWN), names=((r"two in three", 0.22, 0.12, STUD), (r"one in three: keen", 0.75, 0.62, TOWN))), r"how many rides each wants", GREY_A),
+                B.Panel(B.row(D.ticket(3.0, text="ENTRY"), label(r"$\leq$", font_size=110), D.person(2.0, color=STUD), buff=0.8), r"one fee: no more than the smaller surplus", STUD),
+                B.Panel(B.row(B.named(label(rf"\${t['fee_at_cost']:.0f}", font_size=130, color=MR), r"to enter", MR, 44), B.named(label(r"at cost", font_size=80, color=GREY_A), r"a ride", GREY_A, 44), B.named(label(rf"\${t['profit_at_cost']:.0f}", font_size=130, color=PROFIT), r"from three", PROFIT, 44), buff=1.6), r"rides at cost", PROFIT),
+                B.Panel(B.row(B.named(label(rf"\${t['fee']:.0f}", font_size=130, color=MR), r"to enter", MR, 44), B.named(label(rf"\${t['p']:.0f}", font_size=130, color=TOWN), r"a ride", TOWN, 44), B.named(label(rf"\${t['profit']:.0f}", font_size=130, color=PROFIT), r"from three", PROFIT, 44), buff=1.8), r"dearer rides, a cheaper gate: better", PROFIT),
+                B.Panel(B.row(D.person(2.2, color=TOWN), B.many(lambda j: D.ticket(1.1, text="RIDE"), 10, 5, 0.15), buff=0.9), r"the keen ride more, so they pay more", TOWN),
+                B.Panel(B.row(B.named(D.ticket(2.4, text="RIDE"), r"sorts", TOWN, 46), B.named(D.ticket(2.4, text="ENTRY"), r"collects", MR, 46), buff=2.0), r"Oi's answer to the Disneyland dilemma", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

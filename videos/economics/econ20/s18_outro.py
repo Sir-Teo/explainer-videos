@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -63,32 +66,20 @@ class Outro(VoiceoverScene):
         us = ac["countries"]["USA"]
         cc = co["1960-2019"]["conditional"]
         items = [
-            (r"the two Koreas: \ one people, \ two systems, \ a ratio of 26 to 1", SOUTH),
-            (rf"Kaldor's facts: \ steady growth of {pc(k['g_ypw'])} a year, \ steady ratios, \ a labour share now "
-             r"slipping", OUTPUT),
-            (r"Harrod--Domar: \ a knife edge, \ and the financing gap that Easterly tested", SAVE),
-            (r"Solow: \ saving sets the level; \ only technology sets the long-run growth rate", CAPITAL),
-            (rf"Play it: \ the golden rule, \ save capital's share; \ {pc(pl['jump']['level_gain'], 0)} more income "
-             r"from doubling saving", CONS),
-            (r"the speed: \ 5\% a year in the textbook, \ 1--2\% in the data", BREAK),
-            (rf"convergence: \ conditional, \ {pc(cc['lambda'])} a year; \ absolute, \ none until 2000", E.ACCENT),
-            (rf"growth accounting: \ the residual, \ {100 * us['tfp_share_per_hour']:.0f}\% of US growth per hour",
-             TFP),
-            (r"East Asia: \ perspiration, \ with an argument about Singapore's data", COUNTRY["SGP"][1]),
-            (rf"development accounting: \ the factors explain {d['share_factors']:.2f}--{d['success']:.2f} of "
-             r"the variance", HUMAN),
-            (r"Lucas: \ 58 times the return, \ predicted; \ about 1.5, \ measured", RATE),
-            (r"Ramsey, \ China, \ two dials, \ potential output, \ and convergence at last", GREY_A),
+            (B.bars([(26, r"26", "", SOUTH), (1, r"1", "", NORTH)], height=1.6, buff=0.8), r"one people, two systems", SOUTH),
+            (B.plot((lambda x: 0.15 + 0.65 * x, OUTPUT), w=3.0, h=1.5), rf"steady growth: {pc(k['g_ypw'])} a year", OUTPUT),
+            (B.pic("two_paths", 1.6), r"Harrod and Domar's knife edge", SAVE),
+            (B.plot((lambda x: 0.1 + 0.75 * x ** 0.45, CAPITAL), w=3.0, h=1.5), r"saving lifts the level, not the pace", CAPITAL),
+            (B.say_(rf"$+{100 * pl['jump']['level_gain']:.0f}\%$", CONS, 76), r"income, from doubling saving", CONS),
+            (B.say_(r"1--2\%", BREAK, 76), r"of the gap closes a year", BREAK),
+            (B.say_(pc(cc["lambda"]), E.ACCENT, 76), r"a year, once countries are alike", E.ACCENT),
+            (B.donut(us["tfp_share_per_hour"], TFP, r=0.8), r"of US growth: the residual", TFP),
+            (D.factory(2.0), r"East Asia: perspiration, disputed", COUNTRY["SGP"][1]),
+            (D.gear(0.75, color=TFP), r"the poor get less from what they have", HUMAN),
+            (B.bars([(58, r"58", r"predicted", RATE), (1.5, r"1.5", r"measured", GREY_B)], height=1.3, buff=0.8), r"India's return over America's", RATE),
+            (B.pic("gauge_face", 1.6), r"two dials, and catching up at last", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 20, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 20, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty in twelve lines. <bookmark mark='a'/> The two Koreas: one people, two systems, and a ratio "
             "of twenty-six to one. Kaldor's facts still hold, except labour's share. Harrod and Domar's model stood "
@@ -104,7 +95,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

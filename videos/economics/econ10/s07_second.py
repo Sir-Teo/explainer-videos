@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 DECK = "#9FB8F2"
@@ -17,16 +20,6 @@ class SecondDegree(VoiceoverScene):
 
     def problem(self):
         s = load("screen")
-        rows = VGroup(
-            label(r"two kinds of passenger, \ who look the same", font_size=27),
-            label(rf"most ({100 * (1 - s['share_hi']):.0f}\%) value comfort $q$ at $1 \times q$; \ "
-                  rf"some ({100 * s['share_hi']:.0f}\%) at $2 \times q$", font_size=25),
-            label(r"comfort costs Bo $q^2/2$ to provide", font_size=25, color=GREY_A),
-            label(r"if Bo could tell them apart: \ deck with comfort 1 for \$1, \ cabin with comfort 2 for \$4",
-                  font_size=24, color=GREY_A),
-            label(r"but then the comfort-lovers buy the deck: \ $2 \times 1 - 1 = 1$, \ better than $2 \times 2 - 4 = 0$",
-                  font_size=24, color=HOLD),
-        ).arrange(DOWN, buff=0.38).to_edge(UP, buff=0.8)
         with self.voiceover(
             "Often the seller can't see who is who. <bookmark mark='a'/> Suppose Bo's passengers come in two kinds "
             "that look alike. <bookmark mark='b'/> Seven in ten care a little about comfort, and value it at one "
@@ -36,10 +29,14 @@ class SecondDegree(VoiceoverScene):
             "dollar, and a cabin with two units for four dollars. <bookmark mark='e'/> But he can't. And at those "
             "prices the comfort-lovers would buy the deck seat: it gives them a dollar of surplus, the cabin none."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("eye_crossed", 2.6), B.people(6, GREY_B, 1.2, 3), buff=0.9), r"often you can't see who is who", E.ACCENT),
+                B.Panel(B.row(D.sailboat(2.4), D.person(2.2, color=GREY_B), label("=", font_size=110), D.person(2.2, color=GREY_B), label("?", font_size=140, color=E.ACCENT), buff=0.5), r"Bo's passengers come in two kinds that look alike", BO),
+                B.Panel(B.row(B.people(10, STUD, 1.3, 10, lit=tuple(range(7)), other=TOWN), buff=1), r"seven like comfort a little; three, twice as much", TOWN),
+                B.Panel(B.plot((lambda x: 0.04 + 0.85 * x * x, DWL), names=((r"comfort", 0.86, -0.13, GREY_A), (r"its cost", 0.62, 0.72, DWL))), r"comfort costs Bo more and more", DWL),
+                B.Panel(B.row(B.named(VGroup(D.person(1.7, color=STUD), D.price_tag("$1", 1.5)).arrange(RIGHT, buff=0.3), r"a deck seat", STUD, 44), B.named(VGroup(D.person(1.7, color=TOWN), D.price_tag("$4", 1.5)).arrange(RIGHT, buff=0.3), r"a cabin", TOWN, 44), buff=2.0), r"what he'd sell each, if he could tell", BO),
+                B.Panel(B.row(D.person(2.2, color=TOWN), B.arrow(), D.price_tag("$1", 2.2), B.crossed(D.price_tag("$4", 2.2)), buff=0.7), r"but the comfort-lover buys the deck seat", DWL),
+            ])
         self.clear_scene()
 
     def menu(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 HOURS = 0.004          # an assumed growth of hours worked, a year (not a forecast)
@@ -58,21 +61,8 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def debt(self):
-        rows = VGroup(
-            MathTex(r"b_{t+1} = \frac{1+r}{1+g}\, b_t + d_t", font_size=50),
-            label(r"$b$: \ debt $\div$ GDP \ $\cdot$ \ $d$: \ the primary deficit $\div$ GDP", font_size=21,
-                  color=GREY_A),
-            label(r"if $r > g$, \ debt grows of itself unless the budget runs surpluses", font_size=23,
-                  color=LABOUR),
-            label(r"if $r < g$, \ a debt ratio can fall with no surplus at all \ (Blanchard, \ 2019)", font_size=23,
-                  color=CONS),
-            label(r"Ramsey's economy has $r = \rho + \theta g > g$: \ $r < g$ is a sign of saving beyond the golden "
-                  r"rule", font_size=22, color=RATE),
-            label(r"Abel, Mankiw, Summers and Zeckhauser (1989): \ capital earns more than is invested, \ year after "
-                  r"year: \ the US is not over-saving", font_size=20, color=GREY_A),
-        ).arrange(DOWN, buff=0.35).move_to(UP * 0.1)
         tag = published_tag(r"Blanchard, AER 109(4) (2019); \ Abel, Mankiw, Summers and Zeckhauser, REStud 56(1) "
-                            r"(1989)", corner=DR, font_size=12)
+                            r"(1989)", corner=DR, font_size=16)
         with self.voiceover(
             "The second use is the long-term budget. <bookmark mark='a'/> Debt as a share of output evolves with the "
             "interest rate, r, and the growth rate, g. <bookmark mark='b'/> Each year the ratio is multiplied by one "
@@ -87,10 +77,15 @@ class Practice(VoiceoverScene):
             "what is invested, year after year. By that test, they found, the United States and the other large "
             "economies are not."
         ) as vo:
-            self.play(Write(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.capitol(2.8), B.table_(w=3.0, h=2.0), buff=1.0), r"the second use: the long-term budget", E.ACCENT),
+                B.Panel(B.row(B.say_(r"$r$", HOLD, 190), label(r"vs", font_size=70), B.say_(r"$g$", OUTPUT, 190), buff=1.0), r"the interest rate against growth", GREY_A),
+                B.Panel(MathTex(r"d' = \frac{1 + r}{1 + g}\, d + \text{deficit}", font_size=140), r"each year's debt, over output", HOLD),
+                B.Panel(B.plot((lambda x: 0.2 + 0.1 * (2.72 ** (2 * x) - 1), HOLD)), r"$r > g$: debt feeds itself (schematic)", HOLD),
+                B.Panel(B.plot((lambda x: 0.8 * 2.72 ** (-0.9 * x), OUTPUT)), r"$r < g$: it can shrink with no surplus (schematic)", OUTPUT),
+                B.Panel(B.row(B.say_(r"$r = \rho + \theta g > g$", RATE, 130)), r"Ramsey says which is normal", RATE),
+                B.Panel(B.row(B.named(B.coins(6, 2.2, color=CAPITAL), r"what capital earns", CAPITAL, 42), label(r"$>$", font_size=130), B.named(B.coins(4, 1.5, color=SAVE), r"what is invested", SAVE, 42), buff=0.9, edge=DOWN), r"a test with no interest rate: America isn't over-saving", CAPITAL),
+            ], tag=tag)
         self.clear_scene()
 
     def jobs(self):

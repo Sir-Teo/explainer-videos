@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 
@@ -63,27 +66,7 @@ class ThirdDegree(VoiceoverScene):
     def welfare(self):
         t = load("third")
         u, d = t["uniform"], t["discriminate"]
-        head = VGroup(*[label(x, font_size=22, color=GREY_A) for x in ("", r"one fare", r"two fares")])
-        rows = [(r"crossings a day", f"{u['q']:.1f}", f"{d['q']:.1f}", WHITE),
-                (r"Bo's profit", rf"\${u['profit']:.0f}", rf"\${d['profit']:.0f}", PROFIT),
-                (r"passengers' surplus", rf"\${u['cs']:.0f}", rf"\${d['cs']:.0f}", CS),
-                (r"total", rf"\${u['welfare']:.0f}", rf"\${d['welfare']:.0f}", E.ACCENT)]
-        grid = VGroup(head)
-        for name, a_, b_, col in rows:
-            grid.add(VGroup(label(name, font_size=24, color=col), label(a_, font_size=24, color=col),
-                            label(b_, font_size=24, color=col)))
-        for k, row in enumerate(grid):
-            for c, x in zip(row, (-5.6, -1.6, 0.8)):
-                c.move_to([x, 2.0 - 0.6 * k, 0], aligned_edge=LEFT)
-        notes = VGroup(
-            label(r"here discrimination helps everyone: \ it opens a market one price had closed", font_size=24,
-                  color=CS),
-            label(r"but not always: \ if one price already served both groups, \\ two prices with straight-line "
-                  r"demands leave output the same and lower welfare (Schmalensee, 1981)", font_size=22, color=HOLD),
-            label(r"Varian (1985): \ discrimination can raise welfare only if it raises output", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).to_edge(DOWN, buff=0.5)
-        tag = published_tag(r"Schmalensee, AER 71(1) (1981); Varian, AER 75(4) (1985)", corner=DR, font_size=13)
+        tag = published_tag(r"Schmalensee, AER 71(1) (1981); Varian, AER 75(4) (1985)", corner=DR, font_size=16)
         with self.voiceover(
             "Is that good or bad? Add it up. <bookmark mark='a'/> With one fare, forty-seven and a half crossings a "
             "day; with two, seventy-two and a half. Bo's profit rises from four hundred and fifty-one dollars to five "
@@ -95,13 +78,11 @@ class ThirdDegree(VoiceoverScene):
             "unchanged and lower total welfare. <bookmark mark='d'/> Hal Varian's general test: discrimination can "
             "raise welfare only if it raises output."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in grid[1:]], lag_ratio=0.5), run_time=3)
-            vo.wait_until("b")
-            self.play(FadeIn(notes[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(notes[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.scales(3.0), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"is that good or bad? add it up", E.ACCENT),
+                B.Panel(VGroup(*[VGroup(label(n, font_size=44, color=c), *[Rectangle(width=v / s * 3.4, height=0.42, stroke_width=0, fill_color=k, fill_opacity=0.95) for v, k in ((a, GREY_C), (z, c))]).arrange(DOWN, buff=0.12, aligned_edge=LEFT) for n, a, z, s, c in ((r"crossings", u["q"], d["q"], d["q"], WHITE), (r"Bo's profit", u["profit"], d["profit"], d["profit"], PROFIT), (r"passengers' surplus", u["cs"], d["cs"], d["cs"], CS))]).arrange(RIGHT, buff=0.7, aligned_edge=DOWN), r"one fare (grey), then two: all three rise", CS),
+                B.Panel(B.row(D.sailboat(2.2), B.arrow().flip(), B.people(5, STUD, 1.4), D.mortarboard(1.8), buff=0.7), r"two prices opened a market: the students cross", STUD),
+                B.Panel(B.row(B.named(B.bars([(3, "", "", GREY_B), (3, "", "", GREY_B)], height=2.0, width=0.9, buff=0.4), r"output: the same", GREY_A, 42), B.named(B.bars([(3, "", "", CS), (2.4, "", "", DWL)], height=2.0, width=0.9, buff=0.4), r"welfare: lower", DWL, 42), buff=2.0), r"but if both were served already\dots\ (schematic)", DWL),
+                B.Panel(B.row(B.note_(r"welfare up", CS, 54), B.arrow(), B.note_(r"output must be up", E.ACCENT, 54), buff=0.7), r"Varian's test", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

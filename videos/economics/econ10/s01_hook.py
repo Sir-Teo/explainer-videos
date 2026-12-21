@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 
@@ -137,23 +140,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what price does a single seller choose, \ and what does it cost the rest of us?", font_size=29,
-                  color=PROFIT),
-            label(r"how does she charge different buyers different prices?", font_size=29, color=STUD),
-            label(r"and what should a regulator do about it?", font_size=29, color=CS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Part nine assumed that nobody sets prices. This part asks: what does a seller do when the price is hers "
             "to set? <bookmark mark='a'/> What price does a single seller choose, and what does it cost everyone "
             "else? <bookmark mark='b'/> How does she charge different buyers different prices? <bookmark mark='c'/> "
             "And what should a regulator do about it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.6, color=BO), D.price_tag("$ ?", 2.8), buff=0.9), r"what if the price is yours to set?", E.ACCENT),
+                B.Panel(B.row(D.price_tag("$", 2.4, color=BO), B.arrow(), B.people(6, GREY_B, 1.2, 3), buff=0.9), r"what price, and what does it cost the rest?", DWL),
+                B.Panel(B.row(*[VGroup(D.price_tag(t, 1.6), D.person(1.6, color=c)).arrange(DOWN, buff=0.25) for t, c in (("$9", TOWN), ("$4", STUD), ("$2", CS))], buff=1.2), r"can each buyer pay a different price? (an example)", STUD),
+                B.Panel(B.row(D.capitol(2.8), D.scales(2.6), buff=1.0), r"and what should a regulator do?", GREY_A),
+            ])
         self.clear_scene()
 
     def title(self):

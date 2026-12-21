@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -122,14 +125,6 @@ class China(VoiceoverScene):
         self.clear_scene()
 
     def ahead(self):
-        rows = VGroup(
-            label(r"what the model says about the next decades", font_size=28, color=E.ACCENT),
-            label(r"reallocation ends when the state firms have shed their workers", font_size=23, color=GREY_A),
-            label(r"investment near half of output is far above the golden rule's third", font_size=23, color=SAVE),
-            label(r"so growth must come from the residual, \ or slow", font_size=23, color=TFP),
-            label(r"the misallocation dial \ (Parts 9 and 21) \ measures how much is left to gain", font_size=22,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "What does the model say about China's future? <bookmark mark='a'/> Reallocation runs out once the "
             "state firms have shed their workers. <bookmark mark='b'/> An investment rate near half of output is far "
@@ -138,8 +133,11 @@ class China(VoiceoverScene):
             "<bookmark mark='d'/> How much productivity is still to be gained by moving capital and workers to "
             "better uses is a dial this series opened in part nine, and returns to in part twenty-one."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.city(4.4), B.arrow(), label("?", font_size=180, color=E.ACCENT), buff=0.8), r"what does the model say about China?", E.ACCENT),
+                B.Panel(B.row(D.factory(2.4), B.people(3, GREY_B, 1.2), B.arrow(), D.factory(2.8), B.people(6, OUTPUT, 1.0, 3), buff=0.6), r"moving workers runs out", OUTPUT),
+                B.Panel(B.bars([(48, r"near half", r"invested", SAVE), (33, r"a third", r"the golden rule", CONS)], width=1.8, buff=2.8), r"already far past what pays", SAVE),
+                B.Panel(B.plot((lambda x: 0.1 + 0.75 * x ** 0.5, GREY_B), (lambda x: 0.1 + 0.8 * x, TFP), names=((r"with new ideas", 1.0, 0.94, TFP), (r"without", 1.0, 0.8, GREY_B))), r"so: productivity, or a slowdown (schematic)", TFP),
+                B.Panel(B.row(B.pic("gauge_face", 2.8), B.say_(r"Part 21", GREY_B, 80), buff=0.9), r"how much is left to gain? a dial", GREY_B),
+            ])
         self.clear_scene()

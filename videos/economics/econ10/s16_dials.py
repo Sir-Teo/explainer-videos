@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ10.common import *  # noqa: F403
 
@@ -14,23 +17,7 @@ class Dials(VoiceoverScene):
 
     def method(self):
         d = load("dlw")
-        head = label(r"marginal cost is never in the accounts: \ how do you measure a markup?", font_size=28,
-                     color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"a firm that minimizes cost buys each flexible input until its price \\ equals marginal cost "
-                  r"times what it adds to output", font_size=24),
-            MathTex(r"\mu = \frac{p}{MC} = \theta_V \cdot \frac{p\,Q}{P_V\,V}", font_size=46, color=E.ACCENT),
-            label(r"$\theta_V$: \ the output elasticity of a flexible input $V$, \ from an estimated production "
-                  r"function (Part 8)", font_size=22, color=GREY_A),
-            label(r"$p\,Q / P_V V$: \ sales over what the input cost, \ straight from the accounts", font_size=22,
-                  color=GREY_A),
-            label(rf"Agora's check: \ $\theta = {d['theta']:.1f}$, \ sales over materials {d['ratio']:.1f}, \ so "
-                  rf"$\mu = {d['measured']:.2f}$; \ the firm's true markup is {d['true']:.2f}", font_size=23,
-                  color=E.AGORA),
-            label(r"De Loecker and Warzynski (2012); \ the idea goes back to Hall (1988)", font_size=20,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
-        tag = agora_tag(corner=DR, font_size=15)
+        tag = agora_tag(corner=DR, font_size=16)
         with self.voiceover(
             "This part's dial is the size of markups in real economies. The trouble is that no firm reports its "
             "marginal cost. <bookmark mark='a'/> But a firm that minimizes its costs keeps buying each flexible "
@@ -43,14 +30,15 @@ class Dials(VoiceoverScene):
             "formula gives one point two five exactly. <bookmark mark='f'/> Jan De Loecker and Frederic Warzynski "
             "made this practical in 2012, building on an idea of Robert Hall's."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(rows[1]))
-            for mk, r in zip("cdef", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("gauge_face", 2.8), D.folder(2.2), B.say_(r"marginal cost: ?", GREY_B, 60), buff=0.7), r"no firm reports it", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=BO), D.bale(1.8), B.arrow(), D.factory(2.6), buff=0.7), r"but a careful firm buys each input just so far", BO),
+                B.Panel(MathTex(r"\text{markup} = \theta \times \frac{\text{sales}}{\text{spent on the input}}", font_size=110), r"rearranged", MR),
+                B.Panel(B.row(B.say_(r"$\theta$", MR, 190), B.pic("scatter", 2.6), buff=1.0), r"$\theta$ must be estimated", MR),
+                B.Panel(B.row(B.table_(w=3.6, h=2.4), buff=1), r"the ratio is in the accounts", GREY_A),
+                B.Panel(B.say_(rf"${d['theta']:.1f} \times {d['ratio']:.1f} = {d['measured']:.2f}$", PROFIT, 150), r"checked in Agora: exactly the true markup", PROFIT),
+                B.Panel(B.row(D.book(2.2), label(r"2012", font_size=130, color=E.ACCENT), buff=1.0), r"De Loecker and Warzynski made it practical", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def dial(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 PERS = "#C9A0FF"
@@ -109,19 +112,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"fairness: \ is it acceptable to charge people more because of who they are?", font_size=24),
-            label(r"strategy: \ buyers who know they are being read change what they reveal", font_size=24),
-            label(r"collusion: \ Calvano, Calzolari, Denicol\`o and Pastorello (2020): \ learning algorithms, \\ "
-                  r"in simulated markets, \ taught themselves to keep prices high and to punish price cuts",
-                  font_size=23, color=HOLD),
-            label(r"Assad, Clark, Ershov and Xu (2024), \ German petrol stations: \\ in local duopolies, "
-                  r"margins rose only when both stations adopted pricing software", font_size=23, color=HOLD),
-            label(r"the economics of prices set by machines: \ Parts 12, 44 and 60", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.55)
         tag = published_tag(r"Calvano et al., AER 110(10) (2020); Assad et al., JPE 132(3) (2024), abstracts", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "Prices set by machines raise questions economics is still working on. <bookmark mark='a'/> Fairness: "
             "is it acceptable to charge people more because of who they are, or where they live? "
@@ -134,8 +126,12 @@ class Frontier(VoiceoverScene):
             "pricing software. <bookmark mark='e'/> Competition among a few sellers, human or machine, is the subject of "
             "Part twelve, and Parts forty-four and sixty return to the machines."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(tag))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("robot_head", 2.6), D.price_tag("$ ?", 2.4), buff=1.0), r"prices set by machines raise questions", E.ACCENT),
+                B.Panel(B.row(D.house(2.0), D.person(1.9), D.scales(2.4), buff=1.0), r"fairness: more, for where you live?", DWL),
+                B.Panel(B.row(D.person(2.4, color=STUD), B.pic("mask", 1.8), D.cart(2.0), buff=0.8), r"strategy: buyers learn to play along", STUD),
+                B.Panel(B.row(B.pic("robot_head", 2.1), D.price_tag("$$$", 2.2), B.pic("robot_head", 2.1), buff=0.7), r"collusion: they taught themselves, untold", HOLD),
+                B.Panel(B.row(*[VGroup(B.pic("robot_head", 1.3), D.price_tag("PETROL", 2.0)).arrange(DOWN, buff=0.25) for _ in range(2)], buff=1.4), r"German petrol: only when both used software", HOLD),
+                B.Panel(B.row(*[B.note_(t, GREY_B, 50, 2.8) for t in (r"Part 12", r"Part 44", r"Part 60")], buff=0.5), r"where it is taken further", GREY_B),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -14,24 +17,7 @@ class Lucas(VoiceoverScene):
 
     def puzzle(self):
         lit = load("lucas")["lit"]
-        rows = VGroup(
-            MathTex(r"y = A\,k^{\alpha} \;\Rightarrow\; r = \alpha A k^{\alpha-1} = \alpha A^{1/\alpha}\, "
-                    r"y^{\frac{\alpha-1}{\alpha}}", font_size=40),
-            MathTex(r"\frac{r_{\text{India}}}{r_{\text{US}}} = \Big(\frac{y_{\text{US}}}{y_{\text{India}}}\Big)^"
-                    r"{\frac{1-\alpha}{\alpha}}", font_size=44),
-            MathTex(rf"= {lit['ratio_y']}^{{1.5}} \approx {lit['raw']:.0f}", font_size=56, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.7)
-        notes = VGroup(
-            label(r"with the same technology $A$, \ the marginal product of capital falls with income", font_size=21,
-                  color=GREY_A),
-            label(r"Lucas, \ 1988 data: \ US income per worker 15 times India's; \ $\alpha = 0.4$", font_size=21,
-                  color=GREY_A),
-            label(r"capital should earn 58 times as much in India: \ all new investment should go there",
-                  font_size=23, color=RATE),
-        )
-        for n_, r in zip(notes, rows):
-            n_.next_to(r, DOWN, buff=0.12)
-        tag = published_tag(r"Lucas, AER 80(2) (1990): \ 92--96", corner=DR, font_size=12)
+        tag = published_tag(r"Lucas, AER 80(2) (1990): \ 92--96", corner=DR, font_size=16)
         with self.voiceover(
             "In 1990 Robert Lucas asked a question that the Solow model makes hard to answer. "
             "<bookmark mark='a'/> If two countries share a technology, the one with less capital per worker has the "
@@ -41,11 +27,12 @@ class Lucas(VoiceoverScene):
             f"share at 0.4, capital should have earned about {lit['raw']:.0f} times as much in India. Every dollar "
             "of new investment in the world should have gone to India and countries like it. It did not."
         ) as vo:
-            self.play(FadeIn(tag), Write(rows[0]), FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(Write(rows[1]), FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(Write(rows[2]), FadeIn(notes[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.6, color=RATE), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"Robert Lucas's question, 1990", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.08 + 0.85 * 2.72 ** (-3.2 * x), RATE), names=((r"income", 0.88, -0.13, GREY_A), (r"the return on capital", 0.55, 0.6, RATE))), r"same technology? the poorer should pay more", RATE),
+                B.Panel(MathTex(r"\frac{r_{\text{poor}}}{r_{\text{rich}}} = \Big(\frac{y_{\text{rich}}}{y_{\text{poor}}}\Big)^{\frac{1 - \alpha}{\alpha}}", font_size=130), r"only incomes matter", RATE),
+                B.Panel(B.row(B.named(B.say_(rf"{lit['ratio_y']}$\times$", OUTPUT, 120), r"richer", OUTPUT, 44), B.arrow(), B.named(B.say_(rf"{lit['raw']:.0f}$\times$", RATE, 160), r"the return, in India", RATE, 44), buff=1.0), r"so all the world's money should go there. it didn't", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def answers(self):

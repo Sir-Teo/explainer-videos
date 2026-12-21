@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -21,17 +24,7 @@ class Levels(VoiceoverScene):
             MathTex(r"y = \Big(\frac{K}{Y}\Big)^{\frac{\alpha}{1-\alpha}}\; h \;\; A^{\frac{1}{1-\alpha}}",
                     font_size=50, color=E.ACCENT),
         ).arrange(DOWN, buff=0.7).move_to(UP * 0.9)
-        notes = VGroup(
-            label(r"capital intensity", font_size=22, color=CAPITAL),
-            label(r"schooling", font_size=22, color=HUMAN),
-            label(r"productivity", font_size=22, color=TFP),
-        )
         b = rows[1]
-        notes[0].next_to(b, DOWN, buff=0.3).align_to(b, LEFT).shift(RIGHT * 0.6)
-        notes[1].next_to(b, DOWN, buff=0.3).shift(RIGHT * 0.55)
-        notes[2].next_to(b, DOWN, buff=0.3).align_to(b, RIGHT)
-        why = label(r"a richer country, \ with higher $A$, \ builds more capital: \ the ratio $K/Y$ does not, \ so "
-                    r"credit for that capital goes to $A$", font_size=21, color=GREY_A).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Growth accounting splits growth over time. Development accounting splits levels across countries. "
             "<bookmark mark='a'/> Income per worker is productivity times capital per worker to the alpha, times "
@@ -42,40 +35,19 @@ class Levels(VoiceoverScene):
             "more capital, so capital per worker partly reflects productivity. The ratio of capital to output does "
             "not, so the extra capital that productivity induces is credited to productivity."
         ) as vo:
-            self.play(Write(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(rows[1]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(n_) for n_ in notes], lag_ratio=0.4))
-            vo.wait_until("d")
-            self.play(FadeIn(why))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.plot((lambda x: 0.15 + 0.7 * x, OUTPUT), w=3.2, h=2.2), r"growth: over time", GREY_A, 42), B.named(B.bars([(4, "", "", OUTPUT), (0.8, "", "", OUTPUT)], height=2.2, width=0.9, buff=0.5), r"development: across countries", OUTPUT, 42), buff=1.8, edge=DOWN), r"two kinds of accounting", E.ACCENT),
+                B.Panel(MathTex(r"y = A\,k^{\alpha}\,h^{1 - \alpha}", font_size=180), r"productivity, capital, schooling", OUTPUT),
+                B.Panel(B.row(MathTex(r"k", font_size=170, color=GREY_B), B.arrow(), MathTex(r"\frac{K}{Y}", font_size=150, color=CAPITAL), buff=1.0), r"Hall and Jones swap in a ratio", CAPITAL),
+                B.Panel(B.row(B.named(D.factory(2.2), r"capital intensity", CAPITAL, 42), label(r"$\times$", font_size=100), B.named(D.mortarboard(2.2), r"schooling", HUMAN, 42), label(r"$\times$", font_size=100), B.named(D.gear(0.85, color=TFP), r"productivity", TFP, 42), buff=0.7), r"income is three factors multiplied", OUTPUT),
+                B.Panel(B.row(D.gear(0.95, color=TFP), B.arrow(), D.factory(2.8), buff=0.9), r"why? better technology brings its own capital", TFP),
+            ])
         self.clear_scene()
 
     def hall_jones(self):
         d = load("development")
         hj = d["lit"]["hj_1988"]
-        row = VGroup(
-            label(rf"{hj['y']}", font_size=56, color=OUTPUT),
-            MathTex(r"=", font_size=56),
-            label(rf"{hj['ky']}", font_size=56, color=CAPITAL),
-            MathTex(r"\times", font_size=56),
-            label(rf"{hj['h']}", font_size=56, color=HUMAN),
-            MathTex(r"\times", font_size=56),
-            label(rf"{hj['A']}", font_size=56, color=TFP),
-        ).arrange(RIGHT, buff=0.35).move_to(UP * 0.4)
-        names = VGroup(
-            label(r"output per worker, \\ five richest $\div$ five poorest", font_size=18, color=OUTPUT),
-            label(r"capital \\ intensity", font_size=18, color=CAPITAL),
-            label(r"schooling", font_size=18, color=HUMAN),
-            label(r"productivity", font_size=18, color=TFP),
-        )
-        for n_, m in zip(names, (row[0], row[2], row[4], row[6])):
-            n_.next_to(m, DOWN, buff=0.3)
-        head = label(r"Hall and Jones, \ 1999: \ 127 countries in 1988", font_size=28, color=E.ACCENT).to_edge(
-            UP, buff=0.7)
-        kicker = label(r"without the productivity gap, \ the richest would be only about four times richer",
-                       font_size=23, color=GREY_A).to_edge(DOWN, buff=0.8)
-        tag = published_tag(r"Hall and Jones, QJE 114(1) (1999): \ 83--116", corner=DR, font_size=12)
+        tag = published_tag(r"Hall and Jones, QJE 114(1) (1999): \ 83--116", corner=DR, font_size=16)
         with self.voiceover(
             "Hall and Jones did it for a hundred and twenty-seven countries in 1988. <bookmark mark='a'/> Output per "
             f"worker in the five richest countries was {hj['y']} times that in the five poorest. "
@@ -84,14 +56,14 @@ class Levels(VoiceoverScene):
             "<bookmark mark='e'/> With no differences in productivity, the richest countries would have been only "
             "about four times richer than the poorest, not thirty."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(row[0]), FadeIn(row[1]), FadeIn(names[0]))
-            for mk, k in zip("bcd", (2, 4, 6)):
-                vo.wait_until(mk)
-                self.play(FadeIn(row[k - 1]), FadeIn(row[k]), FadeIn(names[k // 2]))
-            vo.wait_until("e")
-            self.play(FadeIn(kicker))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(label(r"127", font_size=170), D.world_map(6.2, color=GREY_D), buff=0.6), r"countries, in 1988", GREY_A),
+                B.Panel(B.bars([(hj["y"], rf"{hj['y']}$\times$", r"the richest five", OUTPUT), (1, r"1", r"the poorest five", GREY_B)], width=1.8, buff=2.8), r"output per worker", OUTPUT),
+                B.Panel(B.row(D.factory(3.0), B.say_(rf"$\times\ {hj['ky']}$", CAPITAL, 150), buff=0.9), r"capital intensity", CAPITAL),
+                B.Panel(B.row(D.mortarboard(3.0), B.say_(rf"$\times\ {hj['h']}$", HUMAN, 150), buff=0.9), r"schooling", HUMAN),
+                B.Panel(B.row(D.gear(1.2, color=TFP), B.say_(rf"$\times\ {hj['A']}$", TFP, 150), buff=0.9), r"productivity", TFP),
+                B.Panel(B.bars([(30, r"30$\times$", r"as it is", OUTPUT), (4, r"4$\times$", r"with equal productivity", TFP)], width=1.8, buff=2.8), r"how much richer they'd be", TFP),
+            ], tag=tag)
         self.clear_scene()
 
     def today(self):
@@ -158,27 +130,13 @@ class Levels(VoiceoverScene):
     def countries(self):
         d = load("development")
         lab = d["labels"]
-        rows = VGroup()
-        head = VGroup(*[label(t, font_size=21, color=c) for t, c in (
-            (r"relative to the US, \ 2019", GREY_A), (r"output per worker", OUTPUT), (r"capital intensity", CAPITAL),
-            (r"schooling", HUMAN), (r"productivity", TFP))])
-        xs = [-4.6, -1.3, 1.1, 3.2, 5.2]
-        for m, x in zip(head, xs):
-            m.move_to([x, 2.4, 0])
-        for i, c in enumerate(("KOR", "CHN", "BRA", "IND", "NGA", "ETH")):
-            if c not in lab:
-                continue
-            v = lab[c]
-            y = 1.6 - i * 0.62
-            cells = VGroup(label(COUNTRY[c][0], font_size=22, color=COUNTRY[c][1]).move_to([xs[0], y, 0]),
-                           label(f"{v['y']:.2f}", font_size=22, color=OUTPUT).move_to([xs[1], y, 0]),
-                           label(f"{v['ky']:.2f}", font_size=22, color=CAPITAL).move_to([xs[2], y, 0]),
-                           label(f"{v['h']:.2f}", font_size=22, color=HUMAN).move_to([xs[3], y, 0]),
-                           label(f"{v['A']:.2f}", font_size=22, color=TFP).move_to([xs[4], y, 0]))
-            rows.add(cells)
-        kicker = label(r"poor countries are not short of capital relative to their output: \ they use everything less "
-                       r"productively", font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.5)
         ind = lab["IND"]
+        six = [c for c in ("KOR", "CHN", "BRA", "IND", "NGA", "ETH") if c in lab]
+        
+        def share(v, color, name, h=2.4):
+            frame = Rectangle(width=1.3, height=h, stroke_color=GREY_C, stroke_width=4)
+            fill = Rectangle(width=1.3, height=max(h * min(v, 1.35), 0.04), stroke_width=0, fill_color=color, fill_opacity=0.95).align_to(frame, DOWN)
+            return B.named(VGroup(fill, frame, label(f"{v:.2f}", font_size=48, color=WHITE).next_to(VGroup(fill, frame), UP, buff=0.12)), name, color, 40)
         with self.voiceover(
             "Six countries, each relative to the United States. <bookmark mark='a'/> Read across India's row. Its "
             f"output per worker is {ind['y']:.2f} of America's. Its capital intensity is {ind['ky']:.2f}: India has "
@@ -188,14 +146,11 @@ class Levels(VoiceoverScene):
             "one everywhere, schooling lower, and productivity lowest of all. Poor countries are not mainly short of "
             "capital. They get less out of everything they have. Why, is the subject of the next part."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(r_) for r_ in rows], lag_ratio=0.2), run_time=2)
-            ii = [i for i, c in enumerate(("KOR", "CHN", "BRA", "IND", "NGA", "ETH")) if c in lab].index(3)
-            vo.wait_until("a")
-            self.play(Indicate(rows[ii][1]), Indicate(rows[ii][2]))
-            vo.wait_until("b")
-            self.play(Indicate(rows[ii][3]))
-            vo.wait_until("c")
-            self.play(Indicate(rows[ii][4]))
-            vo.wait_until("d")
-            self.play(FadeIn(kicker))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.named(D.person(1.5, color=COUNTRY[c][1]), COUNTRY[c][0], COUNTRY[c][1], 34) for c in six], buff=0.7), r"six countries, against the United States", E.ACCENT),
+                B.Panel(B.row(share(ind["y"], OUTPUT, r"output"), share(ind["ky"], CAPITAL, r"capital intensity"), buff=2.0), r"India: poor, but not short of capital", CAPITAL),
+                B.Panel(share(ind["h"], HUMAN, r"schooling"), r"India's schooling, against America's", HUMAN),
+                B.Panel(B.row(share(ind["ky"], CAPITAL, r"capital"), label(r"$\times$", font_size=80), share(ind["h"], HUMAN, r"schooling"), label(r"$\times$", font_size=80), share(ind["A"], TFP, r"productivity"), label("=", font_size=80), share(ind["y"], OUTPUT, r"output"), buff=0.4), r"multiply the three", OUTPUT),
+                B.Panel(B.row(*[B.named(VGroup(*[Rectangle(width=0.5, height=max(2.2 * min(lab[k][q], 1.4), 0.05), stroke_width=0, fill_color=c, fill_opacity=0.95) for k in six]).arrange(RIGHT, buff=0.1, aligned_edge=DOWN), t, c, 42) for q, t, c in (("ky", r"capital", CAPITAL), ("h", r"schooling", HUMAN), ("A", r"productivity", TFP))], buff=0.9, edge=DOWN), r"all six: productivity is lowest", TFP),
+            ])
         self.clear_scene()

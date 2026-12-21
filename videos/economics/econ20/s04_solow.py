@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -55,22 +58,6 @@ class Solow(VoiceoverScene):
         self.clear_scene()
 
     def accumulation(self):
-        rows = VGroup(
-            MathTex(r"\dot K = sY - \delta K", font_size=46),
-            MathTex(r"\frac{\dot k}{k} = \frac{\dot K}{K} - \frac{\dot A}{A} - \frac{\dot L}{L} = \frac{sY}{K} - "
-                    r"\delta - g - n", font_size=42),
-            MathTex(r"\dot k = s\,k^{\alpha} - (n + g + \delta)\,k", font_size=58, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.55).move_to(UP * 0.6)
-        notes = VGroup(
-            label(r"saved output becomes capital; \ a share $\delta$ wears out", font_size=21, color=SAVE),
-            label(r"$k$ is a ratio: \ its growth rate is the top's less the bottom's", font_size=21, color=GREY_A),
-            label(r"investment \ minus \ what keeps $k$ from shrinking: \ break-even investment", font_size=22,
-                  color=BREAK),
-        )
-        for n_, r in zip(notes, rows):
-            n_.next_to(r, DOWN, buff=0.12)
-        island_ = label(r"island: \ $s = 15\%$, \ $n = 1\%$, \ $g = 2\%$, \ $\delta = 5\%$", font_size=24,
-                        color=CAPITAL).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "Now the accumulation. <bookmark mark='a'/> Each year a share s of output is saved and becomes new "
             "capital, and a share delta of the old capital wears out. <bookmark mark='b'/> Capital per effective "
@@ -82,14 +69,13 @@ class Solow(VoiceoverScene):
             "people increase by one percent a year, technology by two, and five percent of its boats and nets wear "
             "out."
         ) as vo:
-            self.play(Write(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(notes[0]))
-            for mk, r, n_ in zip("bc", rows[1:], notes[1:]):
-                vo.wait_until(mk)
-                self.play(Write(r), FadeIn(n_))
-            vo.wait_until("d")
-            self.play(FadeIn(island_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.factory(2.4), B.arrow(), D.factory(2.8), B.arrow(), D.factory(3.2), buff=0.6), r"how capital piles up", CAPITAL),
+                B.Panel(B.row(B.named(B.arrow(2.2, SAVE), r"saved: $s$ of output", SAVE, 42), D.tank(2.6, level=0.6, liquid=CAPITAL), B.named(B.arrow(2.2, HOLD), r"worn out: $\delta$", HOLD, 42), buff=0.7), r"in, and out", CAPITAL),
+                B.Panel(MathTex(r"\frac{\dot k}{k} = \frac{\dot K}{K} - g - n", font_size=150), r"a ratio: capital, less technology, less people", CAPITAL),
+                B.Panel(MathTex(r"\dot k = s\,k^{\alpha} - (n + g + \delta)\,k", font_size=140), r"what is invested, less what it takes to stand still", E.ACCENT),
+                B.Panel(B.bars([(15, r"15\%", r"saved", SAVE), (1, r"1\%", r"people", LABOUR), (2, r"2\%", r"technology", TFP), (5, r"5\%", r"wear", HOLD)], width=1.3, buff=1.0), r"the Island's numbers", GREY_A),
+            ])
         self.clear_scene()
 
     def diagram(self):
@@ -140,18 +126,6 @@ class Solow(VoiceoverScene):
         self.clear_scene()
 
     def balanced(self):
-        rows = VGroup(
-            label(r"in the steady state $k$ is constant, \ so:", font_size=27, color=E.ACCENT),
-            label(r"1. \ output per worker grows at $g$", font_size=24, color=OUTPUT),
-            label(r"2. \ capital per worker grows at $g$ too", font_size=24, color=CAPITAL),
-            label(r"3. \ the return on capital, \ $\alpha k^{\alpha-1} - \delta$, \ is constant", font_size=24,
-                  color=RATE),
-            label(r"4. \ capital $\div$ output, \ $k^{1-\alpha}$, \ is constant", font_size=24, color=BREAK),
-            label(r"5. \ labour's share is $1-\alpha$, \ capital's $\alpha$: \ constant", font_size=24,
-                  color=LABOUR),
-            label(r"6. \ different growth rates? \ only on the way to a steady state, \ or with different $A$",
-                  font_size=24, color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(UP * 0.1)
         with self.voiceover(
             "Now look back at Kaldor's list. <bookmark mark='a'/> In the steady state capital per effective worker "
             "stands still, so per actual worker, output grows at technology's rate g. <bookmark mark='b'/> So does "
@@ -162,10 +136,15 @@ class Solow(VoiceoverScene):
             "only in two ways: countries on their way to a steady state, or countries with different technology. "
             "Hold on to that: the rest of the part tests both."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[B.note_(str(k), GREY_B, 70, 1.4) for k in range(1, 7)], buff=0.4), r"now look back at Kaldor's list", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.15 + 0.65 * x, OUTPUT)), r"1. output per worker grows at $g$", OUTPUT),
+                B.Panel(B.plot((lambda x: 0.25 + 0.65 * x, CAPITAL)), r"2. so does capital per worker", CAPITAL),
+                B.Panel(B.plot((lambda x: 0.5, RATE)), r"3. the return on capital stays put", RATE),
+                B.Panel(B.plot((lambda x: 0.6, CAPITAL)), r"4. so does capital over output", CAPITAL),
+                B.Panel(B.donut(2 / 3, LABOUR, says=r"$1 - \alpha$"), r"5. and labour's share", LABOUR),
+                B.Panel(B.row(*[B.note_(str(k), OUTPUT if k < 6 else HOLD, 70, 1.4) for k in range(1, 7)], buff=0.4), r"five in one stroke. the sixth is on trial", HOLD),
+            ])
         self.clear_scene()
 
     def more_saving(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -53,26 +56,6 @@ class Ramsey(VoiceoverScene):
         self.clear_scene()
 
     def euler(self):
-        rows = VGroup(
-            MathTex(r"H = \frac{c^{1-\theta}}{1-\theta} + \mu\,\big[k^{\alpha} - c - (n+g+\delta)k\big]",
-                    font_size=42),
-            MathTex(r"\frac{\partial H}{\partial c} = 0:\quad c^{-\theta} = \mu", font_size=40),
-            MathTex(r"\dot\mu = \beta\mu - \frac{\partial H}{\partial k} = \mu\,\big[\beta + n + g + \delta - "
-                    r"\alpha k^{\alpha-1}\big]", font_size=38),
-            MathTex(r"\frac{\dot c}{c} = \frac{\alpha k^{\alpha-1} - \delta - \rho - \theta g}{\theta}",
-                    font_size=54, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.4)
-        notes = VGroup(
-            label(r"$\mu$: \ what a unit of capital is worth, \ in utility", font_size=20, color=GREY_A),
-            label(r"eat until a unit of consumption is worth what a unit of capital is", font_size=20,
-                  color=GREY_A),
-            label(r"with $\beta = \rho - n - (1-\theta) g$, \ $-\theta\,\dot c/c = \dot\mu/\mu$", font_size=18,
-                  color=GREY_B),
-            label(r"the Euler equation: \ consumption grows when capital earns more than impatience demands",
-                  font_size=21, color=E.ACCENT),
-        )
-        notes[0].next_to(rows, DOWN, buff=0.35)
-        notes[3].next_to(rows, DOWN, buff=0.35)
         with self.voiceover(
             "The tool is the Hamiltonian, the dynamic version of a Lagrangian. <bookmark mark='a'/> It adds to "
             "today's utility the value of today's addition to capital, with mu the shadow value of a unit of capital. "
@@ -83,13 +66,13 @@ class Ramsey(VoiceoverScene):
             "Consumption per effective worker grows when the net return on capital exceeds the rate of impatience "
             "plus theta times technology's growth, and shrinks when it falls short."
         ) as vo:
-            self.play(Write(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(notes[0]))
-            for mk, r in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(Write(r))
-            self.play(FadeOut(notes[0]), FadeIn(notes[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.wrench(2.4), B.say_(r"$\mathcal{H}$", E.ACCENT, 200), buff=1.0), r"the tool: a Hamiltonian", E.ACCENT),
+                B.Panel(MathTex(r"\mathcal{H} = u(c) + \mu\,\dot k", font_size=170), r"today's pleasure, plus today's saving at its value", SAVE),
+                B.Panel(B.row(D.cart(2.4), label("=", font_size=120), D.factory(2.6), buff=0.9), r"eat until a bite is worth as much as capital", CONS),
+                B.Panel(MathTex(r"\frac{\dot\mu}{\mu} = \text{impatience} - \text{what capital earns}", font_size=104), r"how capital's value drifts", CAPITAL),
+                B.Panel(MathTex(r"\frac{\dot c}{c} = \frac{1}{\theta}\big(f'(k) - \delta - \rho - \theta g\big)", font_size=130), r"consumption grows when capital out-earns impatience", CONS),
+            ])
         self.clear_scene()
 
     def axes_(self, r):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ20.common import *  # noqa: F403
 
 
@@ -101,24 +104,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 42, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how much of growth comes from capital, \ and how much from something else?", font_size=28,
-                  color=CAPITAL),
-            label(r"do poor countries catch up with rich ones?", font_size=28, color=OUTPUT),
-            label(r"if capital is scarce in poor countries, \ why doesn't it flow there?", font_size=28,
-                  color=RATE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: can a country save its way to being rich? <bookmark mark='a'/> How much of "
             "growth comes from piling up capital, and how much from something else? <bookmark mark='b'/> Do poor "
             "countries, which have little capital, catch up with rich ones? <bookmark mark='c'/> And if capital is "
             "scarce where people are poor, and so should earn more there, why doesn't it flow to them?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.coins(6, 2.4, color=SAVE), B.arrow(), B.city(4.4), label("?", font_size=160, color=E.ACCENT), buff=0.6), r"can a country save its way to riches?", E.ACCENT),
+                B.Panel(B.stack([(r"piling up capital", 1, CAPITAL), (r"something else", 1, TFP)]), r"how much growth comes from each? (schematic)", CAPITAL),
+                B.Panel(B.plot((lambda x: 0.75 + 0.1 * x, NORTH), (lambda x: 0.1 + 0.7 * x ** 0.8, SOUTH), names=((r"rich", 0.12, 0.88, NORTH), (r"poor?", 0.3, 0.12, SOUTH))), r"do poor countries catch up? (schematic)", SOUTH),
+                B.Panel(B.row(B.named(D.bank_building(2.4), r"rich", NORTH, 46), B.crossed(B.arrow(2.4)), B.named(D.wrench(1.8), r"poor", SOUTH, 46), buff=0.9), r"why doesn't capital flow where it's scarce?", RATE),
+            ])
         self.clear_scene()
 
     def solow(self):

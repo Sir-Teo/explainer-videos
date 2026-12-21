@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ10.common import *  # noqa: F403
 
 
@@ -62,17 +65,6 @@ class FirstDegree(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        head = label(r"what perfect discrimination needs", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"to know each buyer's value: \ rarely possible, \ though data are bringing it closer", font_size=25),
-            label(r"to stop resale: \ a ticket with a name on it, \ a service that can't be passed on", font_size=25),
-            label(r"efficiency and equity part company: \\ the allocation is efficient, \ the surplus all goes to "
-                  r"the seller", font_size=25, color=PROFIT),
-            label(r"in practice, \ sellers sort buyers into groups, \ or let them sort themselves: \ next", font_size=25,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
-        hc = label(r"the classification is A.\ C.\ Pigou's (1920): \ first, \ second and third degree", font_size=21,
-                   color=GREY_B).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "So perfect discrimination needs two things. <bookmark mark='a'/> The seller must know each buyer's "
             "value, which is rarely possible, though data are bringing it closer, as the frontier chapter shows. "
@@ -82,9 +74,11 @@ class FirstDegree(VoiceoverScene):
             "see, or design menus that make buyers sort themselves. Arthur Pigou named the three kinds in 1920, "
             "and we take the other two next."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-            self.play(FadeIn(hc))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(t, E.ACCENT, 90, 1.8) for t in "12"], buff=1.4), r"perfect discrimination needs two things", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=BO), D.magnifier(1.1), D.person(2.2, color=GREY_B), D.folder(2.0), buff=0.7), r"1. know what each buyer would pay", BO),
+                B.Panel(B.row(D.person(2.0, color=STUD), B.crossed(D.ticket(2.8, text="NAME")), D.person(2.0, color=TOWN), buff=0.8), r"2. no reselling: so tickets carry names", STUD),
+                B.Panel(B.row(B.named(D.gear(0.95, color=CS), r"efficient", CS, 46), B.pic("chain_break", 2.0), B.named(D.scales(2.2), r"fair?", DWL, 46), buff=1.0), r"two ideas part company", DWL),
+                B.Panel(B.row(*[B.note_(t, MR, 46, 3.2) for t in (r"1. each person", r"2. a menu", r"3. a group")], buff=0.5), r"Pigou's three kinds, 1920", MR),
+            ])
         self.clear_scene()
