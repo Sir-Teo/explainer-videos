@@ -75,7 +75,7 @@ class EM(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.plot((lambda x: 0.8 if x < 0.45 else max(0.1, 0.8 - 1.9 * (x - 0.45)), CRISIS), w=4.2, h=2.6), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"why so violent? (schematic)", CRISIS),
-                B.Panel(B.row(D.factory(2.2), B.arrow().flip(), D.note_bill(2.6), D.world_map(3.0, color=GREY_D), buff=0.6), r"original sin: they can borrow only in dollars", RATE),
+                B.Panel(B.row(D.factory(2.2), B.arrow().flip(), D.note_bill(2.6), D.world_map(3.0, color=GREY_C), buff=0.6), r"original sin: they can borrow only in dollars", RATE),
                 B.Panel(B.row(label(r"\$1 million", font_size=100, color=RATE), label("=", font_size=90), label(rf"{before:.1f} million baht", font_size=100, color=GREY_B), buff=0.5), r"June 1997", GREY_A),
                 B.Panel(B.bars([(before, f"{before:.1f}", r"June 1997", GREY_B), (after, f"{after:.1f}", r"January 1998", CRISIS)], width=1.8, buff=2.8), rf"the same debt, in millions of baht: {after / before:.1f} times as much", CRISIS),
                 B.Panel(B.row(B.named(D.sailboat(2.0), r"helps exporters", OUTPUT, 44), B.named(B.crossed(D.factory(2.0)), r"ruins borrowers", CRISIS, 44), B.named(B.crossed(D.bank_building(2.0)), r"and their banks", CRISIS, 44), buff=1.0), r"Fisher's debt deflation, through the exchange rate", CRISIS),

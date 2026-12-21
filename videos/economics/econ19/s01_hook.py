@@ -91,7 +91,7 @@ class Hook(VoiceoverScene):
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(B.plot((lambda x: 0.08 if x < 0.82 else 0.08 + 0.85 * ((x - 0.82) / 0.18) ** 1.6, GDP), w=5.4, h=3.0), label("?", font_size=190, color=E.ACCENT), buff=0.9), r"almost everyone was poor. what changed? (schematic)", E.ACCENT),
                 B.Panel(B.row(B.people(10, POP, 1.1, 5), D.wheat(2.0), B.pic("lock", 1.8), buff=0.8), r"what kept people near subsistence?", POP),
-                B.Panel(B.row(D.world_map(4.2, color=GREY_D), D.factory(2.4), label(r"1800", font_size=110, color=UK), buff=0.7), r"why there, and why then?", UK),
+                B.Panel(B.row(D.world_map(4.2, color=GREY_C), D.factory(2.4), label(r"1800", font_size=110, color=UK), buff=0.7), r"why there, and why then?", UK),
                 B.Panel(B.row(B.named(B.row(D.person(1.8), B.people(5, BIRTH, 0.8, 5), buff=0.3), r"poor", GREY_A, 46), B.arrow(), B.named(B.row(D.person(1.8, color=GDP), B.people(2, BIRTH, 0.8, 2), buff=0.3), r"richer", GDP, 46), buff=0.8), r"and why did the richer have fewer children? (schematic)", BIRTH),
             ])
         self.clear_scene()

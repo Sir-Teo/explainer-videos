@@ -64,7 +64,7 @@ class Frontier(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
                 B.Panel(B.row(D.note_bill(3.0), B.pic("hourglass", 2.2), buff=1.0), r"how long will the dollar rule?", USD),
-                B.Panel(B.row(D.sailboat(2.2), B.pic("repeat", 2.0), D.world_map(3.4, color=GREY_D), buff=0.8), r"does floating shield anyone from the global cycle?", RES),
+                B.Panel(B.row(D.sailboat(2.2), B.pic("repeat", 2.0), D.world_map(3.4, color=GREY_C), buff=0.8), r"does floating shield anyone from the global cycle?", RES),
                 B.Panel(B.row(B.pic("lock", 2.2), B.many(lambda j: D.gold_bar(1.0), 6, 3, 0.15), buff=1.0), r"when are controls and reserves right?", CALM),
                 B.Panel(B.row(B.pic("ring", 2.4), B.pic("chain_break", 2.2), buff=1.0), r"what makes a currency union last?", DEM),
                 B.Panel(B.plot((lambda x: 0.85 * 2.72 ** (-1.3 * x), PRICE), (lambda x: 0.08, GREY_B)), r"and why is parity so slow? (schematic)", PRICE),

@@ -32,7 +32,7 @@ class Frontier(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("hourglass", 2.4), D.magnifier(1.2), buff=0.9), r"how deep do the roots go?", E.ACCENT),
-                B.Panel(B.row(D.world_map(5.4, color=GREY_D), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"who caught it first, and why?", UK),
+                B.Panel(B.row(D.world_map(5.4, color=GREY_C), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"who caught it first, and why?", UK),
                 B.Panel(B.row(B.named(D.wrench(1.7), r"tools, 1000 BC and 1500", TECH, 44), B.arrow(), B.named(B.coins(6, 1.9), r"income today", GDP, 44), buff=1.1), r"Comin, Easterly and Gong: one predicts the other", TECH),
                 B.Panel(B.row(B.pic("light_bulb", 1.6), B.arrow(), B.pic("speech", 1.7), B.arrow(), B.pic("hourglass", 1.7), buff=0.7), r"distance slows ideas: language and custom, not genes", EDU),
                 B.Panel(B.row(B.pic("scatter", 2.4), B.say_(r"diversity, income", GREY_A, 90), buff=0.9), r"Ashraf and Galor went further", GREY_A),
@@ -101,7 +101,7 @@ class Frontier(VoiceoverScene):
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"still open", E.ACCENT),
                 B.Panel(B.row(B.named(B.arrow(2.6, GDP), r"inevitable?", GDP, 50), label(r"or", font_size=60), B.named(B.pic("dice", 1.8), r"an accident?", GREY_A, 50), buff=1.4), r"was the escape bound to come?", E.ACCENT),
-                B.Panel(B.row(D.world_map(4.6, color=GREY_D), B.pic("chain_break", 2.2), buff=0.9), r"how much came from empire, slavery and colonial trade?", DEATH),
+                B.Panel(B.row(D.world_map(4.6, color=GREY_C), B.pic("chain_break", 2.2), buff=0.9), r"how much came from empire, slavery and colonial trade?", DEATH),
                 B.Panel(B.row(D.factory(2.2), B.arrow(), D.laptop(2.4), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"can poor countries do it faster now? Part 46", IN),
                 B.Panel(B.row(B.named(B.people(8, POP, 0.9, 4), r"now", GREY_A, 44), B.arrow(), B.named(B.people(3, POP, 0.9, 3), r"later", GREY_A, 44), B.pic("light_bulb", 1.5), label("?", font_size=130, color=E.ACCENT), buff=0.6), r"fewer people: fewer ideas?", POP),
             ])

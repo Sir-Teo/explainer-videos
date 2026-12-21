@@ -80,7 +80,7 @@ class Measure(VoiceoverScene):
             "found the effects at most somewhat smaller in recessions, when extensions also reach more people."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(D.world_map(4.8, color=GREY_D), D.magnifier(1.1), buff=0.8), r"the same numbers, measured many ways", E.ACCENT),
+                B.Panel(B.row(D.world_map(4.8, color=GREY_C), D.magnifier(1.1), buff=0.8), r"the same numbers, measured many ways", E.ACCENT),
                 B.Panel(B.row(B.named(B.say_(r"$+10\%$", GAIN, 110), r"the benefit", GAIN, 46), B.arrow(), B.named(B.say_(rf"$+{U['meyer_lo'] * 10:.0f}$--${U['meyer_hi'] * 10:.0f}\%$", COST, 110), r"time out of work", COST, 46), buff=0.9), r"America, state by state", COST),
                 B.Panel(B.row(B.bars([(20, r"20 weeks", r"just under", GREY_B), (30, r"30 weeks", r"just over", UNEMP)], height=2.0, width=1.1, buff=1.3), B.arrow(), B.named(B.say_(rf"$-{U['ccw_ext_lo']}$ to $-{U['ccw_ext_hi']}\%$", COST, 100), r"finding a job", COST, 44), buff=0.8), r"Austria: either side of a rule", UNEMP),
                 B.Panel(B.row(D.note_bill(2.4), B.arrow(), B.named(B.say_(rf"$-{U['ccw_severance_lo']}$ to $-{U['ccw_severance_hi']}\%$", LIQ, 100), r"finding a job", LIQ, 44), buff=0.9), r"a lump sum does it too, with nothing to lose by working", LIQ),

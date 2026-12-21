@@ -70,9 +70,9 @@ class Imbalances(VoiceoverScene):
             "panic, including one that started in America."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(D.capitol(2.8), D.world_map(4.4, color=GREY_D), buff=0.8), r"America's position is peculiar", E.ACCENT),
+                B.Panel(B.row(D.capitol(2.8), D.world_map(4.4, color=GREY_C), buff=0.8), r"America's position is peculiar", E.ACCENT),
                 B.Panel(B.row(D.person(2.6, color=DEM), B.bubble(r"an exorbitant privilege", DEM, 58), buff=0.4), r"France's finance minister, 1960s", DEM),
-                B.Panel(B.row(D.certificate(3.0, title="TREASURY"), B.arrow(), D.world_map(3.8, color=GREY_D), buff=0.7), r"it borrows in its own money, cheaply", USD),
+                B.Panel(B.row(D.certificate(3.0, title="TREASURY"), B.arrow(), D.world_map(3.8, color=GREY_C), buff=0.7), r"it borrows in its own money, cheaply", USD),
                 B.Panel(B.row(B.named(D.bank_building(2.4), r"the world's banker", USD, 44), VGroup(B.say_(r"owes: safe bonds, low pay", CALM, 52), B.say_(r"owns: shares and firms, more", OUTPUT, 52)).arrange(DOWN, buff=0.5, aligned_edge=LEFT), buff=0.9), r"it earns more than it pays", OUTPUT),
                 B.Panel(B.row(B.say_(rf"$-{abs(B_['niip_last']):.0f}\%$ of GDP", USD, 110), D.umbrella(2.4), buff=0.9), r"cheaper than it looks; and in a crisis it pays out", USD),
                 B.Panel(B.row(B.people(6, GREY_B, 1.1, 3), B.arrow(), D.certificate(2.2, title="SAFE"), buff=0.8), r"too few safe assets, so everyone wants these", CALM),

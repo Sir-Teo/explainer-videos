@@ -103,7 +103,7 @@ class Quantity(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("clock", 2.8), label(r"1 year?", font_size=120, color=E.ACCENT), buff=1.0), r"but not year by year", E.ACCENT),
-                B.Panel(B.row(D.world_map(6.0, color=GREY_D), label(commas(w["annual_n"]), font_size=110), buff=0.6), r"country-years with inflation below 10\%", GREY_A),
+                B.Panel(B.row(D.world_map(6.0, color=GREY_C), label(commas(w["annual_n"]), font_size=110), buff=0.6), r"country-years with inflation below 10\%", GREY_A),
                 B.Panel(B.row(B.donut(w["annual_corr"], PRICE, says=f"{w['annual_corr']:.2f}"), B.pic("scatter", 2.8), buff=1.6), r"correlation with the same year's inflation", PRICE),
                 B.Panel(B.plot((lambda x: 0.3 + 0.35 * x + 0.16 * np.sin(18 * x), MONEY), (lambda x: 0.25 + 0.35 * x + 0.05 * np.sin(18 * x - 2), PRICE)), r"money and prices drift apart, then meet (schematic)", GREY_A),
                 B.Panel(B.row(B.named(B.pic("hourglass", 2.2), r"decades: together", MONEY, 40), B.named(B.pic("clock", 2.2), r"a year or two: apart", GREY_B, 40), buff=2.0), r"the series' fact", WHITE),

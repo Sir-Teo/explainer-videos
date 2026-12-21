@@ -60,7 +60,7 @@ class Frontier(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
-                B.Panel(B.row(B.pic("dice", 2.2), D.world_map(4.4, color=GREY_D), buff=0.9), r"Eaton and Kortum, 2002: productivity drawn at random", WINE),
+                B.Panel(B.row(B.pic("dice", 2.2), D.world_map(4.4, color=GREY_C), buff=0.9), r"Eaton and Kortum, 2002: productivity drawn at random", WINE),
                 B.Panel(B.row(D.gear(0.75), B.arrow(), D.engine(1.7), B.arrow(), D.car(2.4), buff=0.6), r"how large, when parts are traded too?", GAIN),
                 B.Panel(B.row(D.capitol(2.2), B.arrow(), D.factory(2.4), label("?", font_size=150, color=E.ACCENT), buff=0.7), r"can policy change what a country is good at?", TARIFF),
                 B.Panel(B.row(D.person(2.2, color=GAIN), D.person(2.2, color=CRISIS), B.pic("hourglass", 2.0), buff=0.9), r"who gains inside, and how long does it take?", CRISIS),

@@ -32,7 +32,7 @@ class IMF(VoiceoverScene):
             "change that would have surprised it in 1997."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(D.world_map(4.4, color=GREY_D), B.coins(6, 2.2, color=RES), buff=0.8), r"Bretton Woods, 1944: a lender to countries", RES),
+                B.Panel(B.row(D.world_map(4.4, color=GREY_C), B.coins(6, 2.2, color=RES), buff=0.8), r"Bretton Woods, 1944: a lender to countries", RES),
                 B.Panel(B.row(B.coins(5, 1.8, color=RES), B.arrow().flip(), D.certificate(2.8, title="CONDITIONS"), buff=0.8), r"loans, with conditions", DEM),
                 B.Panel(B.row(*[B.named(m, t, c, 40) for m, t, c in ((B.say_(r"\%\,$\uparrow$", RATE, 110), r"high rates", RATE), (B.crossed(D.capitol(1.9)), r"tight budgets", OUTPUT), (B.crossed(D.bank_building(1.9)), r"weak banks shut", CRISIS))], buff=1.2), r"Asia, 1997--98", CRISIS),
                 B.Panel(B.row(B.plot((lambda x: 0.8 - 0.6 * x, CRISIS), w=3.2, h=2.1), D.scales(2.4), D.person(2.2, color=GREY_B), buff=0.8), r"Stiglitz: austerity in the middle of a collapse (schematic)", CRISIS),

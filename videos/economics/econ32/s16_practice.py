@@ -29,7 +29,7 @@ class Practice(VoiceoverScene):
                 B.Panel(B.row(D.briefcase(2.4), D.capitol(2.8), buff=1.0), r"who does this for a living?", E.ACCENT),
                 B.Panel(B.row(D.folder(2.4), B.arrow(), D.price_tag("$ ?", 2.2), buff=0.9), r"budget offices: what will this bill cost?", TAX),
                 B.Panel(B.row(*[B.named(D.certificate(1.6 + 0.5 * k, title="BOND"), t, DEBT, 42) for k, t in enumerate((r"months", r"years", r"decades"))], buff=0.9, edge=DOWN), r"debt managers: how much, for how long", DEBT),
-                B.Panel(B.row(D.world_map(4.6, color=GREY_D), D.magnifier(1.1), buff=0.8), r"the IMF and ministries: is it sustainable?", RATE),
+                B.Panel(B.row(D.world_map(4.6, color=GREY_C), D.magnifier(1.1), buff=0.8), r"the IMF and ministries: is it sustainable?", RATE),
                 B.Panel(B.row(B.say_(r"$r - g$", RATE, 120), VGroup(Line(LEFT * 1.6, RIGHT * 1.6, stroke_width=70, color=GREY_D), Dot(radius=0.2, color=OUTPUT)), buff=1.2), r"their tools: this part's, with honest bands", OUTPUT),
             ], tag=tag)
         self.clear_scene()

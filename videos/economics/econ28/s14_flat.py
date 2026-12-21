@@ -82,7 +82,7 @@ class Flat(VoiceoverScene):
                 B.Panel(B.plot((lambda x: 0.45 - 0.1 * x, INFL)), r"why so flat?", INFL),
                 B.Panel(B.row(B.named(B.say_(r"2\%", EXPECT, 130), r"what everyone expects", EXPECT, 42), B.pic("lock", 2.2), buff=1.4), r"1. expectations are anchored", EXPECT),
                 B.Panel(B.row(D.bank_building(2.6), B.pic("eye_crossed", 2.4), buff=1.0), r"2. good policy hides the curve", CB),
-                B.Panel(B.row(D.world_map(4.8, color=GREY_D), D.price_tag("$", 2.0), B.pic("lock", 1.5), buff=0.6), r"3. or it is flatter: world competition, fewer changes", GREY_A),
+                B.Panel(B.row(D.world_map(4.8, color=GREY_C), D.price_tag("$", 2.0), B.pic("lock", 1.5), buff=0.6), r"3. or it is flatter: world competition, fewer changes", GREY_A),
                 B.Panel(B.row(B.many(lambda j: Square(0.5, stroke_width=0, fill_color=UNEMP, fill_opacity=0.35 + 0.6 * ((j * 7) % 10) / 10), 24, 8, 0.12), D.bank_building(2.2), buff=0.9), r"compare states: one bank, many job markets", UNEMP),
                 B.Panel(B.stack([(r"changed expectations", 4, EXPECT), (r"slack", 1, UNEMP)]), r"what beat the great inflation, then? (schematic)", E.ACCENT),
             ], tag=tag)

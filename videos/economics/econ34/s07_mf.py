@@ -26,7 +26,7 @@ class MF(VoiceoverScene):
             "or out. <bookmark mark='d'/> What adjusts depends on the exchange-rate regime."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(D.world_map(4.6, color=GREY_D), B.plot((lambda x: 0.9 - 0.75 * x, OUTPUT), (lambda x: 0.12 + 0.75 * x, RATE), w=3.6, h=2.4), buff=0.8), r"Mundell and Fleming: IS-LM, opened to the world", E.ACCENT),
+                B.Panel(B.row(D.world_map(4.6, color=GREY_C), B.plot((lambda x: 0.9 - 0.75 * x, OUTPUT), (lambda x: 0.12 + 0.75 * x, RATE), w=3.6, h=2.4), buff=0.8), r"Mundell and Fleming: IS-LM, opened to the world", E.ACCENT),
                 B.Panel(B.row(D.price_tag("CHEAP", 2.2), B.arrow(), D.sailboat(2.0), D.parcel(1.8), buff=0.7), r"a cheap currency sells more abroad", OUTPUT),
                 B.Panel(B.row(D.note_bill(2.6), label("=", font_size=110), D.note_bill(2.6), buff=0.8), r"money demand: as before", GREY_A),
                 B.Panel(B.row(MathTex(r"i = i^*", font_size=200, color=RATE), B.coins(5, 1.9), buff=1.2), r"any gap would bring a flood of money", RATE),

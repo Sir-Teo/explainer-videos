@@ -57,7 +57,7 @@ class Levels(VoiceoverScene):
             "about four times richer than the poorest, not thirty."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(label(r"127", font_size=170), D.world_map(6.2, color=GREY_D), buff=0.6), r"countries, in 1988", GREY_A),
+                B.Panel(B.row(label(r"127", font_size=170), D.world_map(6.2, color=GREY_C), buff=0.6), r"countries, in 1988", GREY_A),
                 B.Panel(B.bars([(hj["y"], rf"{hj['y']}$\times$", r"the richest five", OUTPUT), (1, r"1", r"the poorest five", GREY_B)], width=1.8, buff=2.8), r"output per worker", OUTPUT),
                 B.Panel(B.row(D.factory(3.0), B.say_(rf"$\times\ {hj['ky']}$", CAPITAL, 150), buff=0.9), r"capital intensity", CAPITAL),
                 B.Panel(B.row(D.mortarboard(3.0), B.say_(rf"$\times\ {hj['h']}$", HUMAN, 150), buff=0.9), r"schooling", HUMAN),

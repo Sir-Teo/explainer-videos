@@ -29,7 +29,7 @@ class Modern(VoiceoverScene):
             "stopped rising almost at once."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(D.world_map(7.0, color=GREY_D)), r"the twenty-first century has had its own", E.ACCENT),
+                B.Panel(B.row(D.world_map(7.0, color=GREY_C)), r"the twenty-first century has had its own", E.ACCENT),
                 B.Panel(B.row(D.tractor(2.6), B.crossed(D.field(3.4)), buff=1.0), r"from 2000: farms seized, output falls", GREY_A),
                 B.Panel(B.row(D.capitol(2.4), D.press(2.4), B.many(lambda k: D.note_bill(1.1), 9, 3, 0.12), buff=0.8), r"deficits paid by printing", PRICE),
                 B.Panel(B.row(D.price_tag("1", 1.5), B.arrow(0.8), D.price_tag("2", 1.5), B.arrow(0.8), D.price_tag("4", 1.5), B.arrow(0.8), D.price_tag("8", 1.5), buff=0.25), r"November 2008: doubling about every day", PRICE),

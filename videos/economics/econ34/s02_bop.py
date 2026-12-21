@@ -29,7 +29,7 @@ class BOP(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(D.calculator(2.0), D.scales(2.8), buff=1.0), r"accounting first: it settles arguments", E.ACCENT),
-                B.Panel(B.row(D.parcel(2.0), B.arrow().flip(), D.world_map(3.8, color=GREY_D), D.note_bill(2.0), buff=0.7), r"what comes in must be paid for", PRICE),
+                B.Panel(B.row(D.parcel(2.0), B.arrow().flip(), D.world_map(3.8, color=GREY_C), D.note_bill(2.0), buff=0.7), r"what comes in must be paid for", PRICE),
                 B.Panel(MathTex(r"\text{current account} + \text{financial account} = 0", font_size=110), r"import more, and you sell assets or borrow", USD),
                 B.Panel(MathTex(r"Y = C + I + G + NX", font_size=170), r"Part 3's accounts say it another way", OUTPUT),
                 B.Panel(MathTex(r"CA = S - I", font_size=200), r"saving, less investment", OUTPUT),

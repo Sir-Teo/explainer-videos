@@ -145,7 +145,7 @@ class Institutions(VoiceoverScene):
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(D.certificate(3.0, title="A LANDMARK"), D.magnifier(1.2), buff=0.9), r"famous, and attacked", E.ACCENT),
                 B.Panel(B.people(64, GREY_B, 0.62, 16, buff=0.1, lit=tuple(range(28))), r"only 28 of 64 had their own mortality data", HOLD),
-                B.Panel(B.row(D.world_map(5.4, color=GREY_D), B.arrow(), B.note_(r"borrowed rates", HOLD, 50), buff=0.6), r"the other 36 used someone else's", HOLD),
+                B.Panel(B.row(D.world_map(5.4, color=GREY_C), B.arrow(), B.note_(r"borrowed rates", HOLD, 50), buff=0.6), r"the other 36 used someone else's", HOLD),
                 B.Panel(VGroup(DoubleArrow(LEFT * 5.4, RIGHT * 5.4, stroke_width=10, color=HOLD), Dot(ORIGIN, radius=0.2, color=WHITE)), r"corrected, the intervals often had no end", GREY_A),
                 B.Panel(B.row(B.pic("cell_virus", 2.4), B.arrow(2.0, MORT), B.coins(3, 1.4), buff=0.8), r"and disease may still cost income directly", MORT),
                 B.Panel(B.row(D.person(2.2, color=INST), B.pic("speech", 2.0), D.person(2.2, color=HOLD), buff=0.8), r"they replied; it isn't settled", GREY_A),

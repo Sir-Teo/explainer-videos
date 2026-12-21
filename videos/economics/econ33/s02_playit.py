@@ -66,7 +66,7 @@ class PlayIt(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(*[B.note_(str(k), CREDIT, 80, 1.3) for k in range(1, 9)], buff=0.25), r"eight credit booms, chosen by a rule", YOU),
-                B.Panel(B.row(D.world_map(4.4, color=GREY_D), B.plot((lambda x: 0.15 + 0.7 * x ** 1.4, CREDIT), w=3.4, h=2.2), buff=0.8), r"18 rich countries: the biggest rise in lending in each (schematic)", CREDIT),
+                B.Panel(B.row(D.world_map(4.4, color=GREY_C), B.plot((lambda x: 0.15 + 0.7 * x ** 1.4, CREDIT), w=3.4, h=2.2), buff=0.8), r"18 rich countries: the biggest rise in lending in each (schematic)", CREDIT),
                 B.Panel(B.row(B.pic("shield_check", 2.0), B.plot((lambda x: 0.2 + 0.6 * x, OUTPUT), w=3.6, h=2.2), buff=1.0), r"no crisis yet, and still growing", OUTPUT),
                 B.Panel(B.row(D.person(2.4, color=YOU), B.pic("two_paths", 2.4), D.bank_building(2.2), buff=0.8), r"which ended in a banking crisis within three years?", YOU),
                 B.Panel(B.bars([(100 * P["base_rate"], rf"{100 * P['base_rate']:.0f}\%", r"in a year", GREY_B), (100 * P["odds"]["base"], rf"{100 * P['odds']['base']:.0f}\%", r"in three", CRISIS)], width=1.8, buff=2.8), r"the usual chance of a crisis", CRISIS),

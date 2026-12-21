@@ -86,7 +86,7 @@ class Hook(VoiceoverScene):
                 B.Panel(B.row(B.donut(0.5, TFP, says=r"half?"), D.factory(2.8), D.mortarboard(2.2), buff=1.0), r"the growth that capital can't explain", E.ACCENT),
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=170, color=IDEA), buff=0.9), r"what is an idea, economically?", IDEA),
                 B.Panel(B.row(B.pic("light_bulb", 2.0), B.arrow(), B.bars([(4, "", "", TFP), (0.8, "", "", GREY_B)], width=1.4, buff=1.0), buff=0.8), r"why do some countries use them so much better?", TFP),
-                B.Panel(B.row(*[B.named(m, t, INST, 38) for m, t in ((D.capitol(2.0), r"institutions"), (D.world_map(3.6, color=GREY_D), r"geography"), (B.people(3, INST, 1.4), r"culture"))], buff=1.1), r"and what decides it?", INST),
+                B.Panel(B.row(*[B.named(m, t, INST, 38) for m, t in ((D.capitol(2.0), r"institutions"), (D.world_map(3.6, color=GREY_C), r"geography"), (B.people(3, INST, 1.4), r"culture"))], buff=1.1), r"and what decides it?", INST),
             ])
         self.clear_scene()
 

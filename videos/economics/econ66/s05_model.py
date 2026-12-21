@@ -31,7 +31,7 @@ class Model(VoiceoverScene):
             "it is small in the short run and larger later."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(D.world_map(5.2, color=GREY_D), D.price_tag("TARIFF", 2.2), buff=0.8), r"now, a tariff in Part 36's model", E.ACCENT),
+                B.Panel(B.row(D.world_map(5.2, color=GREY_C), D.price_tag("TARIFF", 2.2), buff=0.8), r"now, a tariff in Part 36's model", E.ACCENT),
                 B.Panel(MathTex(r"\text{share} \;\propto\; (\text{wage} \times \text{tariff})^{-\theta}", font_size=130), r"dearer suppliers lose share, at a rate theta", TARIFF),
                 B.Panel(B.row(B.many(lambda j: D.factory(1.0), 13, 7, 0.22), buff=1), r"the twelve largest economies, and the rest", ROW),
                 B.Panel(B.row(D.price_tag("TARIFF", 2.0), B.arrow(), D.capitol(2.2), B.arrow(), B.people(4, US, 1.1), buff=0.6), r"the revenue goes back to who collects it", US),

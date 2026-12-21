@@ -75,7 +75,7 @@ class Fixes(VoiceoverScene):
                 B.Panel(B.plot((lambda x: 0.85 - 0.6 * x, INFL), names=((r"more independent", 0.72, -0.13, GREY_A), (r"inflation", 0.2, 0.92, INFL))), r"1993: more independence, less inflation (schematic)", INFL),
                 B.Panel(B.row(B.pic("scatter", 2.6), label("?", font_size=170, color=HOLD), buff=0.9), r"a correlation: which came first?", HOLD),
                 B.Panel(B.row(*[B.named(m, t, CB, 42) for m, t in ((B.say_(r"2\%", CB, 90), r"a number"), (B.pic("clock", 1.7), r"a deadline"), (D.person(1.7, color=CB), r"a name"))], buff=1.6), r"New Zealand, 1990 (schematic)", CB),
-                B.Panel(B.row(D.world_map(6.4, color=GREY_D), label(r"2\%", font_size=130, color=CB), buff=0.6), r"dozens followed; the Fed in 2012", CB),
+                B.Panel(B.row(D.world_map(6.4, color=GREY_C), label(r"2\%", font_size=130, color=CB), buff=0.6), r"dozens followed; the Fed in 2012", CB),
                 B.Panel(B.row(D.certificate(2.8, title="PROMISE"), B.arrow(), B.pic("clipboard", 2.4), buff=0.9), r"a promise the public can check", E.ACCENT),
             ], tag=tag)
         self.clear_scene()

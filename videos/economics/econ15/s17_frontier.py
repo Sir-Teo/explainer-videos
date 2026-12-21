@@ -98,7 +98,7 @@ class Frontier(VoiceoverScene):
             B.storyboard(self, vo, "bcde", [
                 B.Panel(B.row(B.pic("hourglass", 2.8), D.scales(2.6), buff=1.2), r"how do we count damage decades away?", SOCIAL),
                 B.Panel(B.row(B.pic("forest", 3.0), label(r"\$ ?", font_size=150, color=FISH), buff=1.0), r"what is a forest worth, beyond its use?", FISH),
-                B.Panel(B.row(D.world_map(6.4, color=GREY_D), label("?", font_size=150, color=DEMAND), buff=0.5), r"across borders, who bargains?", DEMAND),
+                B.Panel(B.row(D.world_map(6.4, color=GREY_C), label("?", font_size=150, color=DEMAND), buff=0.5), r"across borders, who bargains?", DEMAND),
                 B.Panel(B.row(D.satellite(3.2), B.arrow(), D.coal_plant(2.2), buff=0.8), r"can satellites price what we couldn't see?", GOOD),
                 B.Panel(B.row(D.gavel(3.0), label(r"next", font_size=90, color=GREY_B), buff=1.0), r"markets designed on purpose: auctions", GREY_B),
             ])

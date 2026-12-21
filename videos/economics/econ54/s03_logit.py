@@ -53,7 +53,7 @@ class Logit(VoiceoverScene):
             "actually made most probable."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(B.crossed(D.world_map(3.4, color=GREY_D)), B.arrow(), D.person(2.8, color=DATA), buff=0.9), r"start from a person, not a zone", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.world_map(3.4, color=GREY_C)), B.arrow(), D.person(2.8, color=DATA), buff=0.9), r"start from a person, not a zone", E.ACCENT),
                 B.Panel(B.row(B.named(B.row(B.pic("clock", 1.6), B.coins(3, 1.2), buff=0.4), r"seen: minutes, dollars", MODEL, 42), label("+", font_size=110), B.named(B.row(B.pic("cloud", 1.5), D.briefcase(1.4), buff=0.4), r"unseen: weather, a heavy bag", GREY_B, 42), buff=0.8), r"what makes them choose", DATA),
                 B.Panel(B.plot((lambda x: 0.05 + 0.85 / (1 + 2.72 ** (-11 * (x - 0.5))), BUS), names=((r"the bus is better by\dots", 0.72, -0.13, GREY_A), (r"chance of the bus", 0.2, 0.8, BUS))), r"the logit", BUS),
                 B.Panel(MathTex(r"L(\beta) = P_1 \times P_2 \times P_3 \times \cdots", font_size=130), r"how probable was what everyone did?", EST),

@@ -142,9 +142,9 @@ class Tested(VoiceoverScene):
             "broad pattern, technology turning into people, is not."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
-                B.Panel(B.row(D.magnifier(1.3), D.world_map(4.4, color=GREY_D), buff=0.9), r"the second prediction is bolder", E.ACCENT),
+                B.Panel(B.row(D.magnifier(1.3), D.world_map(4.4, color=GREY_C), buff=0.9), r"the second prediction is bolder", E.ACCENT),
                 B.Panel(B.row(D.wrench(1.9), B.arrow(), B.people(12, POP, 0.9, 6), B.crossed(B.coins(3, 1.1)), buff=0.7), r"better technology buys people, not income", POP),
-                B.Panel(B.row(D.world_map(4.6, color=GREY_D), label(r"years 1--1500", font_size=100), buff=0.8), r"Ashraf and Galor test it", TECH),
+                B.Panel(B.row(D.world_map(4.6, color=GREY_C), label(r"years 1--1500", font_size=100), buff=0.8), r"Ashraf and Galor test it", TECH),
                 B.Panel(B.row(B.named(B.row(D.wheat(2.0), B.people(12, POP, 0.8, 4), buff=0.4), r"farmed early", POP, 46), B.named(B.row(D.wheat(1.1), B.people(3, GREY_B, 0.8, 3), buff=0.4), r"farmed late", GREY_A, 46), buff=1.8), r"far more people on the land (schematic)", POP),
                 B.Panel(B.row(B.named(B.coins(2, 0.8), r"farmed early", GREY_A, 46), label(r"$\approx$", font_size=130), B.named(B.coins(2, 0.8), r"farmed late", GREY_A, 46), buff=1.4), r"but no richer, each of them", GDP),
                 B.Panel(B.row(B.named(D.person(2.2), r"1800", GREY_A, 48), label(r"$\approx$ ?", font_size=130), B.named(D.person(2.2, color=WAGE), r"hunter-gatherer", WAGE, 48), buff=1.2), r"Gregory Clark went further", WAGE),

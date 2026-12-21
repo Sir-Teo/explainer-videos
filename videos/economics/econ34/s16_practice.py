@@ -26,7 +26,7 @@ class Practice(VoiceoverScene):
             "the IMF's country desks judge what reserves a country needs and design programmes when it runs out."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(D.briefcase(2.4), D.world_map(4.2, color=GREY_D), buff=0.9), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(D.briefcase(2.4), D.world_map(4.2, color=GREY_C), buff=0.9), r"who does this for a living?", E.ACCENT),
                 B.Panel(B.row(D.bank_building(2.4), B.many(lambda j: D.gold_bar(1.0), 6, 3, 0.15), B.pic("shield_check", 1.8), buff=0.8), r"reserve managers: safe, and easy to sell", RES),
                 B.Panel(B.row(D.person(2.4, color=GBP), B.pic("dice", 2.0), buff=0.9), r"strategists forecast; the honest ones know chapter 5", GBP),
                 B.Panel(B.row(D.factory(2.4), B.pic("lock", 1.9), B.say_(r"\pounds\,\$", USD, 130), buff=0.9), r"treasurers hedge, not guess", CALM),

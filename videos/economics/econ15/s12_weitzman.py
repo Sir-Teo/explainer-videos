@@ -110,6 +110,6 @@ class Weitzman(VoiceoverScene):
                 B.Panel(B.row(D.drop(1.3, color=SMOKE), B.arrow(), D.tank(3.6, level=0.7, liquid=SMOKE), buff=0.8), r"one more year barely changes the level", GREY_A),
                 B.Panel(B.row(D.price_tag("$", 3.0), B.pic("shield_check", 2.4), buff=1.0), r"so a price wins, as Pizer found in 2002", GOOD),
                 B.Panel(B.plot((lambda x: min(0.75, max(0.3, 0.5 + 0.45 * np.sin(11 * x))), DEMAND), (lambda x: 0.8, GREY_B), (lambda x: 0.25, GREY_B), names=((r"ceiling", 1.0, 0.8, GREY_B), (r"floor", 1.0, 0.25, GREY_B))), r"or a hybrid: a cap with a ceiling and a floor", DEMAND),
-                B.Panel(B.row(D.world_map(6.4, color=GREY_D)), r"Part 48: climate in full", GREY_B),
+                B.Panel(B.row(D.world_map(6.4, color=GREY_C)), r"Part 48: climate in full", GREY_B),
             ], tag=tag)
         self.clear_scene()

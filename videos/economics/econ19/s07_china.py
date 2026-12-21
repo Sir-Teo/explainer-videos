@@ -30,7 +30,7 @@ class China(VoiceoverScene):
             "between Europe and Asia happen?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.world_map(5.2, color=GREY_D), label(r"China", font_size=120, color=CN), buff=0.8), r"the obvious place for an escape", CN),
+                B.Panel(B.row(D.world_map(5.2, color=GREY_C), label(r"China", font_size=120, color=CN), buff=0.8), r"the obvious place for an escape", CN),
                 B.Panel(B.row(*[B.named(m, t, CN, 42) for m, t in ((D.book(1.7), r"printing"), (D.note_bill(1.9), r"paper money"), (compass, r"the compass"), (D.flame(1.6), r"cast iron"), (B.pic("exam", 1.6), r"exams"))], buff=0.7), r"all of these were Chinese first", CN),
                 B.Panel(B.row(D.person(2.4), D.flask(1.9), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"Joseph Needham: so why did science take off in Europe?", E.ACCENT),
                 B.Panel(B.plot((lambda x: 0.15 + 0.05 * x if x < 0.5 else 0.175 + 0.75 * (2 * x - 1) ** 1.8, UK), (lambda x: 0.15 + 0.05 * x, CN), names=((r"Europe", 1.0, 0.9, UK), (r"Asia", 1.0, 0.2, CN))), r"economists: why the great divergence? (schematic)", E.ACCENT),

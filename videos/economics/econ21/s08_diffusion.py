@@ -29,9 +29,9 @@ class Diffusion(VoiceoverScene):
             "appropriate technology."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(B.pic("light_bulb", 2.6), B.arrow(), D.world_map(5.6, color=GREY_D), buff=0.7), r"usable by all at once? not in practice", E.ACCENT),
+                B.Panel(B.row(B.pic("light_bulb", 2.6), B.arrow(), D.world_map(5.6, color=GREY_C), buff=0.7), r"usable by all at once? not in practice", E.ACCENT),
                 B.Panel(B.row(B.named(D.locomotive(3.4), r"steam", IDEA, 42), B.arrow(2.4), B.named(D.laptop(2.8), r"the personal computer", IDEA, 42), buff=0.9), r"fifteen technologies, traced", IDEA),
-                B.Panel(B.row(D.world_map(6.0, color=GREY_D), label(r"166", font_size=150), buff=0.6), r"countries, over two centuries", GREY_A),
+                B.Panel(B.row(D.world_map(6.0, color=GREY_C), label(r"166", font_size=150), buff=0.6), r"countries, over two centuries", GREY_A),
                 B.Panel(B.say_(r"45 years", E.ACCENT, 180), r"from invention to adoption, on average", E.ACCENT),
                 B.Panel(B.donut(0.25, HOLD, says=r"$\geq \frac{1}{4}$"), r"of income gaps, from these lags alone", HOLD),
                 B.Panel(B.row(D.robot_arm(2.6), B.arrow(), D.person(2.2, color=GREY_B), label("?", font_size=140, color=HOLD), buff=0.7), r"and rich countries' tools may not fit", GREY_A),

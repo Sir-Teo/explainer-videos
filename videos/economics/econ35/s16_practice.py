@@ -31,7 +31,7 @@ class Practice(VoiceoverScene):
                 B.Panel(B.row(D.person(2.0, color=ISLAND), B.pic("speech", 1.7), D.person(2.0, color=ARCH), D.laptop(2.2), buff=0.6), r"negotiators, and those who price each concession", GAIN),
                 B.Panel(B.row(D.parcel(2.2), D.magnifier(1.0), B.table_(2.6, 1.8), buff=0.8), r"customs: what is it, what's it worth, where was it made?", PRICE),
                 B.Panel(B.row(D.gavel(2.2), D.factory(2.4), buff=1.0), r"agencies: has an industry been injured?", CRISIS),
-                B.Panel(B.row(D.world_map(3.8, color=GREY_D), D.scales(2.4), B.plot((lambda x: 0.2 + 0.6 * x, GAIN), (lambda x: 0.2 + 0.35 * x, GREY_B), w=2.8, h=1.9), buff=0.7), r"the WTO: what would trade have been without it?", TARIFF),
+                B.Panel(B.row(D.world_map(3.8, color=GREY_C), D.scales(2.4), B.plot((lambda x: 0.2 + 0.6 * x, GAIN), (lambda x: 0.2 + 0.35 * x, GREY_B), w=2.8, h=1.9), buff=0.7), r"the WTO: what would trade have been without it?", TARIFF),
             ], tag=tag)
         self.clear_scene()
 

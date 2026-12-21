@@ -102,7 +102,7 @@ class Hook(VoiceoverScene):
                 B.Panel(B.row(B.say_(r"\pounds", GBP, 200), B.arrow(), B.say_(r"\$ ?", USD, 200), buff=0.9), r"what sets one money's price in another?", E.ACCENT),
                 B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((D.cart(2.0), r"goods?", PRICE), (B.say_(r"\%", RATE, 130), r"interest?", RATE), (B.pic("dice", 1.6), r"nothing?", GREY_A))], buff=1.6), r"what pins it down?", E.ACCENT),
                 B.Panel(B.row(*[B.named(m, t, c, 40) for m, t, c in ((B.pic("lock", 1.7), r"a fixed currency", DEM), (B.pic("repeat", 1.7), r"free capital", RES), (D.bank_building(2.0), r"its own interest rate", RATE))], buff=1.0), r"why not all three?", CRISIS),
-                B.Panel(B.row(B.plot((lambda x: 0.75 if x < 0.55 else 0.75 - 1.3 * (x - 0.55), CRISIS), w=3.6, h=2.2), D.world_map(4.4, color=GREY_D), buff=0.8), r"why do they crash, and who runs the world's money?", USD),
+                B.Panel(B.row(B.plot((lambda x: 0.75 if x < 0.55 else 0.75 - 1.3 * (x - 0.55), CRISIS), w=3.6, h=2.2), D.world_map(4.4, color=GREY_C), buff=0.8), r"why do they crash, and who runs the world's money?", USD),
             ])
         self.clear_scene()
 

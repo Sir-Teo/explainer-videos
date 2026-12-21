@@ -33,7 +33,7 @@ class Practice(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(D.capitol(2.6), D.laptop(2.8), buff=1.0), r"a tool governments use every week", E.ACCENT),
-                B.Panel(B.row(D.house(1.7), D.factory(2.2), D.capitol(1.9), D.world_map(2.8, color=GREY_D), buff=0.6), r"a whole economy at once", PLAN),
+                B.Panel(B.row(D.house(1.7), D.factory(2.2), D.capitol(1.9), D.world_map(2.8, color=GREY_C), buff=0.6), r"a whole economy at once", PLAN),
                 B.Panel(B.row(B.table_(3.8, 2.6), buff=1), r"built on an input-output table", CC),
                 B.Panel(B.row(B.table_(2.6, 1.8), label("=", font_size=120), D.laptop(2.8), buff=0.8), r"calibration: match one year exactly", CC),
                 B.Panel(B.row(D.invoice(1.8), B.arrow(), D.scales(2.2), B.arrow(), B.named(D.price_tag("$ ?", 2.0), r"new prices", E.ACCENT, 44), buff=0.6), r"then change a tax, and solve again", E.ACCENT),
