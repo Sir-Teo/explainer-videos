@@ -4,7 +4,7 @@
   "the same": "一样多",
   "three against one": "三个对一个",
   "\\texttt{Square} extends \\texttt{Rectangle}; setting its width \\\\ also sets its height. A valid subtype?": "\\texttt{Square} 继承 \\texttt{Rectangle}；设置它的宽度\\\\ 也会设置高度。合法的子类型吗？",
-  "Import cycles in this repository's library:": "这个代码库的库里的导入循环：",
+  "Import cycles in this repository:": "这个代码库里的导入循环：",
   "a few": "有几个",
   "In object-oriented code, which is easy to add?": "在面向对象的代码里，哪个容易添加？",
   "a new kind of data": "一种新的数据",

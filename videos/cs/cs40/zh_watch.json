@@ -3,7 +3,7 @@
  "Three in the flowchart design, one in the design that hides the decision.": "流程图式的设计要改三个，隐藏了这个决定的设计只改一个。",
  "A Square class extends Rectangle, and setting its width also sets its height. Is it a valid subtype?": "一个Square类继承了Rectangle，设置它的宽度也会设置它的高度。这是一个合法的子类型吗？",
  "No. Code that sets a rectangle's width expects its height to stay put.": "不是。设置矩形宽度的代码，期望它的高度保持不变。",
- "Does this repository's own library have any cycles of imports?": "这个代码库自己的库里，有导入的循环吗？",
+ "Does this repository have any cycles of imports?": "这个代码库里，有导入的循环吗？",
  "Five, found by Part 18's strongly connected components.": "有五个，是用第18部分的强连通分量找出来的。",
  "In object-oriented code, which is easy to add: a new kind of data, or a new operation on all of them?": "在面向对象的代码里，哪个容易添加：一种新的数据，还是一个作用于所有数据的新操作？",
  "A new kind of data: one new class. A new operation touches every class. Functional code is the reverse.": "一种新的数据：一个新的类。新操作要改动每一个类。函数式代码正好相反。",
@@ -28,7 +28,7 @@
  "The Post Office's Horizon system showed money missing at branch counters, and hundreds were prosecuted. What was the cause?": "邮局的Horizon系统显示各营业网点的柜台少了钱，几百人被起诉。原因是什么？",
  "Bugs in the software, which the Post Office insisted were impossible.": "软件里的错误，而邮局一口咬定那是不可能的。",
  "Train a model that predicts each word from the two before it. Which is more predictable: the novels, or this repository's code?": "训练一个根据前两个词预测每个词的模型。哪个更可预测：小说，还是这个代码库的代码？",
- "The code: four and a half bits per token against eight per word.": "代码：每个记号四点五位，而小说每个词八位。",
+ "The code: a little over four bits per token against eight per word.": "代码：每个记号四位多一点，而小说每个词八位。",
  "Last checkpoint. What is Conway's law? And how should you give an estimate?": "最后一个检查点。康威定律是什么？你应该怎样给出一个估计？",
  "Systems mirror the communication structure of the teams that build them. And as a range or a percentile, never a single date.": "系统会映照出构建它的团队的沟通结构。而估计要给出一个范围或一个百分位，永远不要只给一个日期。"
 }

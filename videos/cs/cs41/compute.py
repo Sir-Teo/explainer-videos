@@ -121,8 +121,9 @@ def compute_merge() -> dict:
 
 
 def compute_delta() -> dict:
-    from explainer.cs.vcs import git as G
-    return G.delta_history("videos/cs/SYLLABUS.md")
+    """The repository of Part 40's snapshot, 6 November 2026 (explainer/cs/se/snapshot.py)."""
+    from explainer.cs.se import snapshot
+    return snapshot.load("delta")
 
 
 def compute_builds() -> dict:
@@ -161,33 +162,8 @@ def compute_canary() -> dict:
 
 
 def compute_affected() -> dict:
-    from collections import defaultdict
-
-    from explainer.cs.se import repo as R
-    g = R.import_graph()
-    rev = defaultdict(set)
-    for a, bs in g["edges"].items():
-        for b in bs:
-            rev[b].add(a)
-    tests = [m for m in g["modules"] if m.startswith("tests.")]
-
-    def affected(m):
-        seen, st = {m}, [m]
-        while st:
-            x = st.pop()
-            for y in rev[x]:
-                if y not in seen:
-                    seen.add(y)
-                    st.append(y)
-        return seen
-    rows = []
-    for m in ("explainer.cs.pebble.asm", "explainer.cs.dist.raft", "explainer.cs.se.kwic", "explainer.cs",
-              "explainer.tts"):
-        if m not in g["modules"]:
-            continue
-        s = affected(m)
-        rows.append({"module": m, "modules_affected": len(s) - 1, "tests_affected": sum(1 for t in tests if t in s)})
-    return {"rows": rows, "tests": len(tests), "modules": len(g["modules"])}
+    from explainer.cs.se import snapshot
+    return snapshot.load("affected")
 
 
 def compute_corrupt() -> dict:
@@ -201,8 +177,8 @@ def compute_editgraph() -> dict:
 
 
 def compute_sizes() -> dict:
-    from explainer.cs.vcs import git as G
-    return G.repo_sizes()
+    from explainer.cs.se import snapshot
+    return snapshot.load("sizes")
 
 
 def compute_cache() -> dict:
@@ -217,32 +193,8 @@ def compute_trace() -> dict:
 
 
 def compute_selection() -> dict:
-    from collections import defaultdict
-
-    from explainer.cs.se import repo as R
-    g = R.import_graph()
-    rev = defaultdict(set)
-    for a, bs in g["edges"].items():
-        for b in bs:
-            rev[b].add(a)
-    tests = {m for m in g["modules"] if m.startswith("tests.")}
-    fr = []
-    for m in g["modules"]:
-        if not m.startswith("explainer."):
-            continue
-        seen, st = {m}, [m]
-        while st:
-            x = st.pop()
-            for y in rev[x]:
-                if y not in seen:
-                    seen.add(y)
-                    st.append(y)
-        fr.append(len(seen & tests) / len(tests))
-    fr.sort()
-    n = len(fr)
-    buckets = [sum(1 for x in fr if lo <= x < lo + 0.1 or (lo >= 0.9 and x == 1.0)) for lo in [i / 10 for i in range(10)]]
-    return {"modules": n, "tests": len(tests), "median": fr[n // 2], "mean": sum(fr) / n,
-            "under_5pct": sum(1 for x in fr if x < 0.05) / n, "hist": buckets}
+    from explainer.cs.se import snapshot
+    return snapshot.load("selection")
 
 
 def compute_smallgraph() -> dict:

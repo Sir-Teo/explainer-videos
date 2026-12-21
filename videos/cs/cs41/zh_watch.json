@@ -7,7 +7,7 @@
  "About ten: binary search over history.": "大约十次：在历史上做二分查找。",
  "Checkpoint. Why can you trust a commit's name? And what does a three-way merge compare?": "检查点。为什么你可以信任一次提交的名字？三方合并比较的是什么？",
  "It is the hash of the commit's content, which names its tree and its parents, all the way back. And each branch against their common ancestor.": "它是提交内容的哈希，而内容指名了它的目录树和它的父提交，一路追溯回去。而三方合并比较的是每个分支和它们的共同祖先。",
- "The syllabus has been committed forty times. Packed by git, how much space does its whole history take?": "这份教学大纲已经提交了四十次。被git打包之后，它的全部历史占多少空间？",
+ "The syllabus has been committed forty-six times. Packed by git, how much space does its whole history take?": "这份教学大纲已经提交了四十六次。被git打包之后，它的全部历史占多少空间？",
  "Not much more than one copy: each version is stored as a small delta against a similar one.": "比一份拷贝多不了多少：每个版本都存成相对于一个相似版本的小增量。",
  "You restore an older version of a source file, so its modification time goes back. What does Make do?": "你恢复了一个源文件的旧版本，所以它的修改时间倒退了。Make会怎么做？",
  "It may skip the rebuild: the output looks newer. Hashing the content doesn't make that mistake.": "它可能跳过重建：输出看起来更新。对内容做哈希就不会犯这个错误。",

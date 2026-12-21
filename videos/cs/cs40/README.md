@@ -24,10 +24,15 @@ The instruments are in `explainer/cs/se/` (tested in `tests/test_cs40_se.py`):
   tasks; Kanban work-in-progress limits and Little's law; a model of technical debt; merge conflicts against how
   often branches are integrated.
 
+The repository's numbers are frozen: `explainer/cs/se/snapshot.json`, measured at commit `9ac8003892` (6 November 2026)
+by `python -m explainer.cs.se.snapshot`, so the films say the same thing whenever, and in whatever clone, they are built.
+Part 41 reads the same snapshot.
+
 ## Chapters
 
-* **Hook.** Garmisch, October 1968: the software crisis, OS/360, Brooks' law. The software you are watching: 2,587
-  Python modules, 614,570 lines, 5,564 imports, 5 import cycles, 2 imports against the layering.
+* **Hook.** Garmisch, October 1968: the software crisis, OS/360, Brooks' law. The software you are watching, as it
+  stood on 6 November 2026: 2,624 Python modules, 621,364 lines, 5,646 imports, 5 import cycles, 3 imports against the
+  layering, 1,315 commits in its first month.
 * **1. Complexity, and Parnas' rule.** Essential and accidental complexity ("No Silver Bullet"). KWIC built twice
   (31 index lines, identical): storing words packed touches 3 of 5 modules (16 lines) against 1 of 6 (9 lines);
   storing shifts in full 3 against 1; sorting on demand 2 against 1; the input format 1 and 1. Information hiding;
@@ -35,8 +40,9 @@ The instruments are in `explainer/cs/se/` (tested in `tests/test_cs40_se.py`):
 * **2. Abstraction and contracts.** Abstract data types, representation invariants and abstraction functions;
   design by contract; Square fails the Rectangle property on the first random trial, shrunk to (w, h) = (0, 1);
   Liskov and Wing's rules. Hyrum's law; semantic versioning; Python's dictionary order.
-* **3. Coupling, measured.** Layers: 2,292 imports from scenes to library, 2 the wrong way
-  (`explainer.ai.novels` → `videos.ai.ai1`). Instability: 1,694 modules at I ≈ 1, 232 near 0; the most depended-upon
+* **3. Coupling, measured.** Layers: 2,338 imports from scenes to library, 3 the wrong way
+  (`explainer.ai.novels` → `videos.ai.ai1`, twice, and the measuring module itself, `explainer.cs.se.repo` →
+  `videos.cs.cs31`). Instability: 1,719 modules at I ≈ 1, 234 near 0; the most depended-upon
   packages. Five cycles (one in the library's root); dependency inversion. Logical coupling in the history: the
   instructions file, the syllabus and the series plan change together because they store one fact three times.
 * **4. Design.** SOLID with a counterexample for each; six patterns where the series used them; Norvig's 16 of 23;
@@ -62,8 +68,8 @@ The instruments are in `explainer/cs/se/` (tested in `tests/test_cs40_se.py`):
   σ = 0.3, 0.6, 1.0; four parallel streams 1%. The cone of uncertainty; reference-class forecasting.
 * **11. The profession.** Licenses from MIT to AGPL; open-source economics and Heartbleed. The Post Office Horizon
   scandal and the 737 MAX. Privacy by design, accessibility, Therac-25, the ACM Code.
-* **12. Frontier: evidence, and machines that code.** Mining repositories; code is natural (a trigram model: 4.3
-  bits per token on this repository's code, 8.0 on the novels). HumanEval's pass@k and SWE-bench; tests as an
+* **12. Frontier: evidence, and machines that code.** Mining repositories; code is natural (a trigram model: 4.2
+  bits per token on this repository's code, 8.1 on the novels). HumanEval's pass@k and SWE-bench; tests as an
   incomplete oracle, shown by our assembler's surviving mutants. Four open problems, and the ★ research problem.
 * **Outro.** Recap, payoffs, practice, problems, next part.
 

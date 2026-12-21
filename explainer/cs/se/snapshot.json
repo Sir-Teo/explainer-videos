@@ -1,0 +1,2159 @@
+{
+ "rev": "9ac8003892",
+ "date": "2026-11-06",
+ "repo": {
+  "n_modules": 2624,
+  "n_edges": 5646,
+  "lines": 621364,
+  "cycles": [
+   [
+    "explainer",
+    "explainer.tts",
+    "explainer.voiceover"
+   ],
+   [
+    "videos.ai.ai21.compute",
+    "videos.ai.ai21.exact",
+    "videos.ai.ai21.fewstep",
+    "videos.ai.ai21.textlm",
+    "videos.ai.ai21.train2d"
+   ],
+   [
+    "videos.ai.ai31.compute",
+    "videos.ai.ai31.lm_tools"
+   ],
+   [
+    "videos.ai.ai11.charopt",
+    "videos.ai.ai11.compute",
+    "videos.ai.ai11.nets"
+   ],
+   [
+    "videos.ai.ai28.compute",
+    "videos.ai.ai28.objectives",
+    "videos.ai.ai28.think"
+   ]
+  ],
+  "cross": {
+   "explainer (library) -> explainer (library)": 195,
+   "explainer (library) -> videos (scenes)": 3,
+   "tests -> explainer (library)": 284,
+   "tests -> tools": 17,
+   "tests -> videos (scenes)": 129,
+   "tools -> explainer (library)": 64,
+   "tools -> tools": 15,
+   "tools -> videos (scenes)": 9,
+   "videos (scenes) -> explainer (library)": 2338,
+   "videos (scenes) -> videos (scenes)": 2592
+  },
+  "upward": 3,
+  "top": [
+   {
+    "module": "explainer.cs",
+    "ca": 733,
+    "ce": 2,
+    "I": 0.0027210884353741495,
+    "lines": 484
+   },
+   {
+    "module": "explainer.ai",
+    "ca": 607,
+    "ce": 5,
+    "I": 0.008169934640522876,
+    "lines": 407
+   },
+   {
+    "module": "explainer",
+    "ca": 337,
+    "ce": 4,
+    "I": 0.011730205278592375,
+    "lines": 13
+   },
+   {
+    "module": "explainer.analysis",
+    "ca": 163,
+    "ce": 7,
+    "I": 0.041176470588235294,
+    "lines": 654
+   },
+   {
+    "module": "explainer.ai.cache",
+    "ca": 78,
+    "ce": 3,
+    "I": 0.037037037037037035,
+    "lines": 139
+   },
+   {
+    "module": "explainer.cs.pebble",
+    "ca": 52,
+    "ce": 3,
+    "I": 0.05454545454545454,
+    "lines": 18
+   },
+   {
+    "module": "videos.cs.cs7.common",
+    "ca": 51,
+    "ce": 4,
+    "I": 0.07272727272727272,
+    "lines": 179
+   },
+   {
+    "module": "videos.cs.cs8.common",
+    "ca": 50,
+    "ce": 4,
+    "I": 0.07407407407407407,
+    "lines": 294
+   },
+   {
+    "module": "videos.ai.ai1.compute",
+    "ca": 49,
+    "ce": 4,
+    "I": 0.07547169811320754,
+    "lines": 1664
+   },
+   {
+    "module": "videos.cs.cs6.common",
+    "ca": 49,
+    "ce": 3,
+    "I": 0.057692307692307696,
+    "lines": 215
+   },
+   {
+    "module": "explainer.cs.algo",
+    "ca": 46,
+    "ce": 0,
+    "I": 0.0,
+    "lines": 18
+   },
+   {
+    "module": "videos.cs.cs11.common",
+    "ca": 44,
+    "ce": 5,
+    "I": 0.10204081632653061,
+    "lines": 68
+   }
+  ],
+  "part_edges": {
+   "cs10->cs6": 2,
+   "cs10->cs7": 1,
+   "cs10->cs8": 1,
+   "cs10->cs9": 2,
+   "cs11->cs6": 2,
+   "cs11->cs7": 1,
+   "cs11->cs8": 1,
+   "cs12->cs11": 1,
+   "cs12->cs6": 1,
+   "cs12->cs7": 1,
+   "cs12->cs8": 1,
+   "cs13->cs11": 1,
+   "cs13->cs6": 2,
+   "cs13->cs7": 2,
+   "cs13->cs8": 2,
+   "cs13->cs10": 1,
+   "cs13->cs12": 1,
+   "cs14->cs11": 1,
+   "cs14->cs12": 1,
+   "cs14->cs6": 1,
+   "cs14->cs7": 1,
+   "cs14->cs8": 1,
+   "cs15->cs11": 1,
+   "cs15->cs6": 1,
+   "cs15->cs7": 1,
+   "cs15->cs8": 2,
+   "cs15->cs13": 1,
+   "cs16->cs11": 1,
+   "cs16->cs6": 2,
+   "cs16->cs7": 1,
+   "cs16->cs8": 2,
+   "cs16->cs13": 1,
+   "cs17->cs11": 1,
+   "cs17->cs16": 2,
+   "cs17->cs6": 2,
+   "cs17->cs7": 1,
+   "cs17->cs8": 2,
+   "cs17->cs13": 1,
+   "cs17->cs9": 1,
+   "cs18->cs11": 1,
+   "cs18->cs16": 1,
+   "cs18->cs6": 1,
+   "cs18->cs7": 1,
+   "cs18->cs8": 1,
+   "cs19->cs11": 1,
+   "cs19->cs16": 2,
+   "cs19->cs6": 1,
+   "cs19->cs7": 1,
+   "cs19->cs8": 1,
+   "cs19->cs18": 1,
+   "cs20->cs11": 1,
+   "cs20->cs16": 2,
+   "cs20->cs6": 2,
+   "cs20->cs7": 1,
+   "cs20->cs8": 2,
+   "cs20->cs13": 1,
+   "cs20->cs9": 1,
+   "cs21->cs11": 1,
+   "cs21->cs16": 2,
+   "cs21->cs6": 2,
+   "cs21->cs7": 1,
+   "cs21->cs8": 1,
+   "cs22->cs11": 1,
+   "cs22->cs16": 1,
+   "cs22->cs6": 1,
+   "cs22->cs7": 1,
+   "cs22->cs8": 1,
+   "cs23->cs11": 1,
+   "cs23->cs16": 1,
+   "cs23->cs6": 1,
+   "cs23->cs7": 1,
+   "cs23->cs8": 1,
+   "cs23->cs9": 1,
+   "cs24->cs11": 1,
+   "cs24->cs16": 2,
+   "cs24->cs6": 1,
+   "cs24->cs7": 1,
+   "cs24->cs8": 1,
+   "cs24->cs17": 1,
+   "cs25->cs11": 1,
+   "cs25->cs16": 2,
+   "cs25->cs6": 1,
+   "cs25->cs7": 1,
+   "cs25->cs8": 1,
+   "cs26->cs11": 1,
+   "cs26->cs16": 1,
+   "cs26->cs6": 1,
+   "cs26->cs7": 1,
+   "cs26->cs8": 1,
+   "cs27->cs11": 1,
+   "cs27->cs16": 1,
+   "cs27->cs6": 1,
+   "cs27->cs7": 1,
+   "cs27->cs8": 1,
+   "cs28->cs11": 1,
+   "cs28->cs16": 1,
+   "cs28->cs6": 1,
+   "cs28->cs7": 1,
+   "cs28->cs8": 1,
+   "cs29->cs11": 1,
+   "cs29->cs16": 1,
+   "cs29->cs6": 2,
+   "cs29->cs7": 1,
+   "cs29->cs8": 1,
+   "cs3->cs2": 3,
+   "cs30->cs11": 1,
+   "cs30->cs16": 1,
+   "cs30->cs6": 1,
+   "cs30->cs7": 1,
+   "cs30->cs8": 1,
+   "cs31->cs11": 1,
+   "cs31->cs16": 2,
+   "cs31->cs30": 1,
+   "cs31->cs6": 1,
+   "cs31->cs7": 1,
+   "cs31->cs8": 1,
+   "cs31->cs17": 1,
+   "cs32->cs11": 1,
+   "cs32->cs30": 1,
+   "cs32->cs31": 2,
+   "cs32->cs6": 1,
+   "cs32->cs7": 1,
+   "cs32->cs8": 1,
+   "cs32->cs17": 1,
+   "cs33->cs11": 1,
+   "cs33->cs30": 1,
+   "cs33->cs31": 1,
+   "cs33->cs6": 1,
+   "cs33->cs7": 1,
+   "cs33->cs8": 1,
+   "cs33->cs10": 1,
+   "cs33->cs32": 1,
+   "cs34->cs11": 1,
+   "cs34->cs30": 1,
+   "cs34->cs31": 2,
+   "cs34->cs6": 2,
+   "cs34->cs7": 1,
+   "cs34->cs8": 1,
+   "cs34->cs17": 1,
+   "cs35->cs11": 1,
+   "cs35->cs30": 1,
+   "cs35->cs31": 2,
+   "cs35->cs34": 1,
+   "cs35->cs6": 2,
+   "cs35->cs7": 1,
+   "cs35->cs8": 1,
+   "cs36->cs11": 1,
+   "cs36->cs30": 1,
+   "cs36->cs31": 1,
+   "cs36->cs34": 1,
+   "cs36->cs6": 1,
+   "cs36->cs7": 1,
+   "cs36->cs8": 1,
+   "cs37->cs11": 1,
+   "cs37->cs30": 1,
+   "cs37->cs31": 2,
+   "cs37->cs34": 1,
+   "cs37->cs6": 1,
+   "cs37->cs7": 1,
+   "cs37->cs8": 1,
+   "cs38->cs31": 1,
+   "cs38->cs37": 1,
+   "cs38->cs6": 1,
+   "cs38->cs7": 1,
+   "cs38->cs8": 1,
+   "cs39->cs31": 2,
+   "cs39->cs37": 1,
+   "cs39->cs7": 1,
+   "cs39->cs8": 1,
+   "cs40->cs31": 1,
+   "cs40->cs37": 1,
+   "cs40->cs7": 1,
+   "cs40->cs8": 1,
+   "cs41->cs31": 1,
+   "cs41->cs37": 1,
+   "cs41->cs40": 1,
+   "cs41->cs7": 1,
+   "cs41->cs8": 1,
+   "cs6->cs1": 1,
+   "cs6->cs3": 1,
+   "cs7->cs6": 2,
+   "cs8->cs6": 2,
+   "cs8->cs7": 2,
+   "cs9->cs6": 2,
+   "cs9->cs7": 1,
+   "cs9->cs8": 2
+  },
+  "by_package": {
+   "videos.ai": {
+    "modules": 846,
+    "lines": 247319
+   },
+   "videos.cs": {
+    "modules": 893,
+    "lines": 170857
+   },
+   "videos.analysis": {
+    "modules": 185,
+    "lines": 46364
+   },
+   "explainer.cs": {
+    "modules": 143,
+    "lines": 44323
+   },
+   "videos.physics": {
+    "modules": 116,
+    "lines": 32015
+   },
+   "videos.ml": {
+    "modules": 84,
+    "lines": 21357
+   },
+   "videos.math": {
+    "modules": 40,
+    "lines": 10165
+   },
+   "videos.markets": {
+    "modules": 41,
+    "lines": 8932
+   },
+   "explainer.ai": {
+    "modules": 8,
+    "lines": 2026
+   },
+   "explainer.analysis": {
+    "modules": 6,
+    "lines": 1341
+   },
+   "tests.test_ai6_gboost_count_cues": {
+    "modules": 1,
+    "lines": 1141
+   },
+   "explainer.lm": {
+    "modules": 5,
+    "lines": 886
+   },
+   "explainer.tts": {
+    "modules": 1,
+    "lines": 827
+   },
+   "tests.test_production_handoff_overlay": {
+    "modules": 1,
+    "lines": 612
+   },
+   "tools.qa_series": {
+    "modules": 1,
+    "lines": 515
+   },
+   "tests.test_ai14_source_repairs": {
+    "modules": 1,
+    "lines": 472
+   },
+   "tests.test_ai7_cache_contracts": {
+    "modules": 1,
+    "lines": 434
+   },
+   "explainer.fluids": {
+    "modules": 4,
+    "lines": 428
+   },
+   "tests.test_ai5_cache_contract": {
+    "modules": 1,
+    "lines": 422
+   },
+   "tests.test_ai2_correctness": {
+    "modules": 1,
+    "lines": 418
+   },
+   "tools.package_uploads": {
+    "modules": 1,
+    "lines": 408
+   },
+   "tests.test_ai6_cache_contracts": {
+    "modules": 1,
+    "lines": 397
+   },
+   "tests.test_ai11_frozen_contract": {
+    "modules": 1,
+    "lines": 394
+   },
+   "tests.test_ai13_reviewed_source": {
+    "modules": 1,
+    "lines": 382
+   },
+   "tools.tts_server": {
+    "modules": 1,
+    "lines": 379
+   },
+   "explainer.style": {
+    "modules": 1,
+    "lines": 366
+   },
+   "tests.test_ai1_entropy_prefix_timing": {
+    "modules": 1,
+    "lines": 361
+   },
+   "tools.qa_motion": {
+    "modules": 1,
+    "lines": 352
+   },
+   "explainer.voiceover": {
+    "modules": 1,
+    "lines": 340
+   },
+   "tests.test_ai4_narration_review": {
+    "modules": 1,
+    "lines": 326
+   },
+   "tests.test_ai4_producer_contracts": {
+    "modules": 1,
+    "lines": 319
+   },
+   "tests.test_ai1_probability_timing": {
+    "modules": 1,
+    "lines": 310
+   },
+   "tests.test_ai3_visual_math": {
+    "modules": 1,
+    "lines": 300
+   },
+   "tests.test_ai3_cache_integrity": {
+    "modules": 1,
+    "lines": 293
+   },
+   "tests.test_ai7_bilingual_claims": {
+    "modules": 1,
+    "lines": 288
+   },
+   "explainer.data": {
+    "modules": 2,
+    "lines": 286
+   },
+   "tests.test_ai1_prefix_decoder_timing": {
+    "modules": 1,
+    "lines": 278
+   },
+   "tests.test_ai6_scene_teaching_repairs": {
+    "modules": 1,
+    "lines": 273
+   },
+   "tests.test_ai29_independent_science": {
+    "modules": 1,
+    "lines": 260
+   },
+   "tools.make": {
+    "modules": 1,
+    "lines": 257
+   },
+   "tests.test_cs_pebble_core": {
+    "modules": 1,
+    "lines": 253
+   },
+   "tests.test_ai11_consumer_repairs": {
+    "modules": 1,
+    "lines": 250
+   },
+   "tests.test_ai10_scene_inputs": {
+    "modules": 1,
+    "lines": 247
+   },
+   "tests.test_ai5_decoding_review": {
+    "modules": 1,
+    "lines": 247
+   },
+   "tools.build": {
+    "modules": 1,
+    "lines": 241
+   },
+   "tests.test_ai3_narration_review": {
+    "modules": 1,
+    "lines": 239
+   },
+   "tests.test_ai3_qa_integrity": {
+    "modules": 1,
+    "lines": 235
+   },
+   "tests.test_ai1_crossentropy_timing": {
+    "modules": 1,
+    "lines": 227
+   },
+   "tests.test_production_handoff_crossentropy_overlay": {
+    "modules": 1,
+    "lines": 225
+   },
+   "tests.test_qa_integrity": {
+    "modules": 1,
+    "lines": 224
+   },
+   "tests.test_ai3_numerical_repairs": {
+    "modules": 1,
+    "lines": 223
+   },
+   "tests.test_cs34_storage": {
+    "modules": 1,
+    "lines": 217
+   },
+   "tests.test_ai5_theory_scenes": {
+    "modules": 1,
+    "lines": 216
+   },
+   "explainer.zh_text": {
+    "modules": 1,
+    "lines": 213
+   },
+   "explainer.zh_templates": {
+    "modules": 1,
+    "lines": 210
+   },
+   "tests.test_ai14_evaluation_protocols": {
+    "modules": 1,
+    "lines": 204
+   },
+   "tests.test_ai11_race_plot": {
+    "modules": 1,
+    "lines": 203
+   },
+   "tests.test_cs31_os": {
+    "modules": 1,
+    "lines": 198
+   },
+   "tests.test_ai9_plotting": {
+    "modules": 1,
+    "lines": 195
+   },
+   "tests.test_ai11_schedule_plot": {
+    "modules": 1,
+    "lines": 192
+   },
+   "tests.test_production_handoff_entropy_prefix_overlay": {
+    "modules": 1,
+    "lines": 192
+   },
+   "tests.test_ai27_baseline_precision_v2": {
+    "modules": 1,
+    "lines": 191
+   },
+   "tools.qa_report": {
+    "modules": 1,
+    "lines": 190
+   },
+   "tests.test_cs12_lang": {
+    "modules": 1,
+    "lines": 188
+   },
+   "tests.test_ai11_cache_only_guard": {
+    "modules": 1,
+    "lines": 187
+   },
+   "tests.test_ai11_race_protocol": {
+    "modules": 1,
+    "lines": 187
+   },
+   "tests.test_production_handoff_probability_dwell_overlay": {
+    "modules": 1,
+    "lines": 187
+   },
+   "tests.test_contour_segments": {
+    "modules": 1,
+    "lines": 186
+   },
+   "tests.test_ai4_scene_semantics": {
+    "modules": 1,
+    "lines": 183
+   },
+   "tests.test_ai9_scoring_cohorts": {
+    "modules": 1,
+    "lines": 181
+   },
+   "tests.test_cs36_net": {
+    "modules": 1,
+    "lines": 180
+   },
+   "tests.test_ai21_reviewed_inputs": {
+    "modules": 1,
+    "lines": 179
+   },
+   "tests.test_production_handoff_probability_overlay": {
+    "modules": 1,
+    "lines": 179
+   },
+   "tests.test_ai4_first_five_math": {
+    "modules": 1,
+    "lines": 177
+   },
+   "explainer.lang": {
+    "modules": 1,
+    "lines": 176
+   },
+   "tools.colab_tts_worker": {
+    "modules": 1,
+    "lines": 175
+   },
+   "tests.test_ai1_surprise_timing": {
+    "modules": 1,
+    "lines": 173
+   },
+   "tests.test_ai11_source_repairs": {
+    "modules": 1,
+    "lines": 171
+   },
+   "tests.test_ai2_search_censoring": {
+    "modules": 1,
+    "lines": 171
+   },
+   "tests.test_ai9_math_plots": {
+    "modules": 1,
+    "lines": 171
+   },
+   "tests.test_ai30_grok_metrics": {
+    "modules": 1,
+    "lines": 169
+   },
+   "tests.test_cs17_ds": {
+    "modules": 1,
+    "lines": 168
+   },
+   "tests.test_cs19_paradigms": {
+    "modules": 1,
+    "lines": 168
+   },
+   "tests.test_cs18_graphs": {
+    "modules": 1,
+    "lines": 167
+   },
+   "tests.test_cs24_practice": {
+    "modules": 1,
+    "lines": 167
+   },
+   "tests.test_ai3_retrieval_scene": {
+    "modules": 1,
+    "lines": 165
+   },
+   "tests.test_qa_motion": {
+    "modules": 1,
+    "lines": 165
+   },
+   "tools.qa_audio": {
+    "modules": 1,
+    "lines": 164
+   },
+   "tests.test_ai4_tail_review": {
+    "modules": 1,
+    "lines": 163
+   },
+   "tests.test_cs22_geometry": {
+    "modules": 1,
+    "lines": 161
+   },
+   "tests.test_ai6_score_contracts": {
+    "modules": 1,
+    "lines": 159
+   },
+   "tools.colab_fleet": {
+    "modules": 1,
+    "lines": 158
+   },
+   "tests.test_production_handoff_surprise_overlay": {
+    "modules": 1,
+    "lines": 157
+   },
+   "tests.test_cs9_cache": {
+    "modules": 1,
+    "lines": 155
+   },
+   "tests.test_ai4_mid_head_math": {
+    "modules": 1,
+    "lines": 154
+   },
+   "tools.colab_narrate": {
+    "modules": 1,
+    "lines": 154
+   },
+   "tests.test_ai7_counting_scene_claims": {
+    "modules": 1,
+    "lines": 153
+   },
+   "tests.test_ai28_reviewed_source": {
+    "modules": 1,
+    "lines": 146
+   },
+   "tools.test_part23_presentation": {
+    "modules": 1,
+    "lines": 146
+   },
+   "tests.test_ai1_production_word_mapping": {
+    "modules": 1,
+    "lines": 143
+   },
+   "tests.test_ai31_science": {
+    "modules": 1,
+    "lines": 143
+   },
+   "tests.test_cs13_compiler": {
+    "modules": 1,
+    "lines": 143
+   },
+   "tests.test_cs21_strings": {
+    "modules": 1,
+    "lines": 143
+   },
+   "tests.test_ai2_head_review": {
+    "modules": 1,
+    "lines": 142
+   },
+   "tests.test_ai11_outro_mini_plot": {
+    "modules": 1,
+    "lines": 141
+   },
+   "tests.test_cs28_codes": {
+    "modules": 1,
+    "lines": 141
+   },
+   "tests.test_cs4_arithmetic": {
+    "modules": 1,
+    "lines": 140
+   },
+   "tests.test_cs8_ooo": {
+    "modules": 1,
+    "lines": 140
+   },
+   "tests.test_cs33_conc": {
+    "modules": 1,
+    "lines": 139
+   },
+   "tools.zh_lines": {
+    "modules": 1,
+    "lines": 139
+   },
+   "tests.test_ai13_smoother_pages_dependency": {
+    "modules": 1,
+    "lines": 138
+   },
+   "tests.test_cs7_pipeline": {
+    "modules": 1,
+    "lines": 138
+   },
+   "tests.test_ai7_latent_model_claims": {
+    "modules": 1,
+    "lines": 137
+   },
+   "tests.test_ai5_numerical_contracts": {
+    "modules": 1,
+    "lines": 136
+   },
+   "tests.test_cs27_proofs": {
+    "modules": 1,
+    "lines": 135
+   },
+   "tests.test_subtitle_model_versions": {
+    "modules": 1,
+    "lines": 135
+   },
+   "tests.test_ai3_rotation_paths": {
+    "modules": 1,
+    "lines": 133
+   },
+   "tests.test_cs23_optim": {
+    "modules": 1,
+    "lines": 132
+   },
+   "tests.test_cs30_pubkey": {
+    "modules": 1,
+    "lines": 132
+   },
+   "tests.test_ai18_reviewed_source": {
+    "modules": 1,
+    "lines": 131
+   },
+   "tests.test_ai7_estimator_cohorts": {
+    "modules": 1,
+    "lines": 130
+   },
+   "tests.test_cs35_db": {
+    "modules": 1,
+    "lines": 130
+   },
+   "tests.test_ai11_quadratic_metrics": {
+    "modules": 1,
+    "lines": 127
+   },
+   "tests.test_ai11_hook_step_replay": {
+    "modules": 1,
+    "lines": 125
+   },
+   "tests.test_ai2_planning_censoring": {
+    "modules": 1,
+    "lines": 125
+   },
+   "tests.test_cs10_parallel": {
+    "modules": 1,
+    "lines": 122
+   },
+   "tests.test_cs6_cpu": {
+    "modules": 1,
+    "lines": 119
+   },
+   "tests.test_cs20_randomized": {
+    "modules": 1,
+    "lines": 118
+   },
+   "tests.test_ai26_replay_contracts": {
+    "modules": 1,
+    "lines": 117
+   },
+   "tools.colab_push": {
+    "modules": 1,
+    "lines": 117
+   },
+   "tests.test_ai1_arithmetic_timing": {
+    "modules": 1,
+    "lines": 116
+   },
+   "tests.test_text_zh_add": {
+    "modules": 1,
+    "lines": 116
+   },
+   "tests.test_ai5_plotting": {
+    "modules": 1,
+    "lines": 115
+   },
+   "tests.test_cs32_vm": {
+    "modules": 1,
+    "lines": 115
+   },
+   "tools.translate_narration": {
+    "modules": 1,
+    "lines": 115
+   },
+   "tests.test_ai1_cache": {
+    "modules": 1,
+    "lines": 113
+   },
+   "tests.test_cs26_complexity": {
+    "modules": 1,
+    "lines": 113
+   },
+   "tools.colab_factory": {
+    "modules": 1,
+    "lines": 113
+   },
+   "tests.test_ai5_decoding_visual_geometry": {
+    "modules": 1,
+    "lines": 111
+   },
+   "tests.test_ai20_sampling_cache": {
+    "modules": 1,
+    "lines": 110
+   },
+   "tests.test_ai7_bayesian_scene_claims": {
+    "modules": 1,
+    "lines": 110
+   },
+   "tools.lecture_length": {
+    "modules": 1,
+    "lines": 110
+   },
+   "tests.test_ai3_outro_trail": {
+    "modules": 1,
+    "lines": 108
+   },
+   "tests.test_ai21_scientific_contracts": {
+    "modules": 1,
+    "lines": 107
+   },
+   "tests.test_cs5_memory": {
+    "modules": 1,
+    "lines": 106
+   },
+   "tests.test_ai4_quadratic_motion": {
+    "modules": 1,
+    "lines": 105
+   },
+   "tests.test_cs41_vcs": {
+    "modules": 1,
+    "lines": 105
+   },
+   "tests.test_zh_templates": {
+    "modules": 1,
+    "lines": 105
+   },
+   "tests.test_cs14_types": {
+    "modules": 1,
+    "lines": 104
+   },
+   "tools.collect_text": {
+    "modules": 1,
+    "lines": 104
+   },
+   "tools.publish": {
+    "modules": 1,
+    "lines": 104
+   },
+   "tests.test_cs11_link": {
+    "modules": 1,
+    "lines": 102
+   },
+   "tools.export_script": {
+    "modules": 1,
+    "lines": 100
+   },
+   "tests.test_ai19_numerical_edges": {
+    "modules": 1,
+    "lines": 99
+   },
+   "tests.test_ai7_gp_viewport": {
+    "modules": 1,
+    "lines": 98
+   },
+   "tests.test_ai7_replay_likelihoods": {
+    "modules": 1,
+    "lines": 98
+   },
+   "tools.attest_ai3_cache": {
+    "modules": 1,
+    "lines": 98
+   },
+   "tests.test_cs37_transport": {
+    "modules": 1,
+    "lines": 97
+   },
+   "tests.test_cs29_crypto": {
+    "modules": 1,
+    "lines": 94
+   },
+   "tests.test_cs1_machines": {
+    "modules": 1,
+    "lines": 93
+   },
+   "tests.test_ai5_endpoint_geometry_repairs": {
+    "modules": 1,
+    "lines": 91
+   },
+   "tests.test_ai29_belief_visual": {
+    "modules": 1,
+    "lines": 90
+   },
+   "tests.test_ai29_metr_plot": {
+    "modules": 1,
+    "lines": 90
+   },
+   "tests.test_cs11_running": {
+    "modules": 1,
+    "lines": 90
+   },
+   "tools.dead_air": {
+    "modules": 1,
+    "lines": 90
+   },
+   "tests.test_ai4_derivative_tangent": {
+    "modules": 1,
+    "lines": 87
+   },
+   "tests.test_ai2_blocks_producer": {
+    "modules": 1,
+    "lines": 86
+   },
+   "tests.test_cs15_runtime": {
+    "modules": 1,
+    "lines": 84
+   },
+   "tests.test_cs38_dist": {
+    "modules": 1,
+    "lines": 84
+   },
+   "tests.test_cs40_se": {
+    "modules": 1,
+    "lines": 84
+   },
+   "tools.text_zh_add": {
+    "modules": 1,
+    "lines": 82
+   },
+   "tests.test_ai29_metr_precision": {
+    "modules": 1,
+    "lines": 81
+   },
+   "tests.test_cs39_replicas": {
+    "modules": 1,
+    "lines": 81
+   },
+   "tests.test_ai22_macs": {
+    "modules": 1,
+    "lines": 80
+   },
+   "tools.test_part23_recap": {
+    "modules": 1,
+    "lines": 80
+   },
+   "tests.test_ai7_outro_cues": {
+    "modules": 1,
+    "lines": 78
+   },
+   "tests.test_cs16_sorts": {
+    "modules": 1,
+    "lines": 78
+   },
+   "tools.check_narration": {
+    "modules": 1,
+    "lines": 77
+   },
+   "tools.smoke": {
+    "modules": 1,
+    "lines": 77
+   },
+   "tests.test_ai1_roadmap_timing": {
+    "modules": 1,
+    "lines": 76
+   },
+   "tools.zh_follow_numbers": {
+    "modules": 1,
+    "lines": 76
+   },
+   "tests.test_ai29_agent_fit": {
+    "modules": 1,
+    "lines": 75
+   },
+   "tests.test_ai1_mi_cache": {
+    "modules": 1,
+    "lines": 74
+   },
+   "tests.test_ai17_teaching_corrections": {
+    "modules": 1,
+    "lines": 73
+   },
+   "tests.test_ai9_math_narration": {
+    "modules": 1,
+    "lines": 72
+   },
+   "tools.test_part23_ctc_lattice": {
+    "modules": 1,
+    "lines": 72
+   },
+   "tests.test_autodiff_zero_power": {
+    "modules": 1,
+    "lines": 71
+   },
+   "tests.test_cs3_logic": {
+    "modules": 1,
+    "lines": 71
+   },
+   "tests.test_ai7_final_source_polish": {
+    "modules": 1,
+    "lines": 70
+   },
+   "tests.test_make_dependencies": {
+    "modules": 1,
+    "lines": 70
+   },
+   "tools.test_part23_acoustic_math": {
+    "modules": 1,
+    "lines": 69
+   },
+   "tools.migrate_ai_numbers": {
+    "modules": 1,
+    "lines": 67
+   },
+   "tests.test_ai5_hook_score": {
+    "modules": 1,
+    "lines": 66
+   },
+   "tools.contact_sheet": {
+    "modules": 1,
+    "lines": 66
+   },
+   "tools.test_part23_roadmap_claims": {
+    "modules": 1,
+    "lines": 65
+   },
+   "tests.test_ai6_hbars_geometry": {
+    "modules": 1,
+    "lines": 64
+   },
+   "tests.test_cs25_computability": {
+    "modules": 1,
+    "lines": 63
+   },
+   "tools.qa_scene": {
+    "modules": 1,
+    "lines": 63
+   },
+   "tests.test_ai5_dart_prefix": {
+    "modules": 1,
+    "lines": 62
+   },
+   "tests.test_ai19_grammar_synthetic": {
+    "modules": 1,
+    "lines": 60
+   },
+   "tests.test_ai22_timestep_fd": {
+    "modules": 1,
+    "lines": 60
+   },
+   "tests.test_ai1_layout": {
+    "modules": 1,
+    "lines": 59
+   },
+   "tests.test_ai1_mi": {
+    "modules": 1,
+    "lines": 58
+   },
+   "tests.test_cs39_scale": {
+    "modules": 1,
+    "lines": 58
+   },
+   "tools.check_reviewed_render_inputs": {
+    "modules": 1,
+    "lines": 57
+   },
+   "tests.test_ai30_scientific_validation": {
+    "modules": 1,
+    "lines": 56
+   },
+   "tests.test_novels_cache": {
+    "modules": 1,
+    "lines": 56
+   },
+   "tests.test_tts_cpu_batch": {
+    "modules": 1,
+    "lines": 56
+   },
+   "tests.test_ai1_download": {
+    "modules": 1,
+    "lines": 55
+   },
+   "explainer.cache_lock": {
+    "modules": 1,
+    "lines": 54
+   },
+   "tests.test_lineage_cache": {
+    "modules": 1,
+    "lines": 54
+   },
+   "tests.test_cloud_layout": {
+    "modules": 1,
+    "lines": 53
+   },
+   "tests.test_numeric_captions": {
+    "modules": 1,
+    "lines": 53
+   },
+   "tests.test_ai29_kl_free_nats": {
+    "modules": 1,
+    "lines": 52
+   },
+   "tests.test_ai2_proof_routes": {
+    "modules": 1,
+    "lines": 51
+   },
+   "tools.narrate": {
+    "modules": 1,
+    "lines": 51
+   },
+   "tools.test_part23_cascade": {
+    "modules": 1,
+    "lines": 50
+   },
+   "tests.test_ai9_text_layout": {
+    "modules": 1,
+    "lines": 49
+   },
+   "tests.test_ai29_fast_label": {
+    "modules": 1,
+    "lines": 48
+   },
+   "tests.test_ai19_attention_synthetic": {
+    "modules": 1,
+    "lines": 47
+   },
+   "tests.test_ai23_visual_regressions": {
+    "modules": 1,
+    "lines": 47
+   },
+   "tests.test_ai29_domain_randomization": {
+    "modules": 1,
+    "lines": 47
+   },
+   "tests.test_ai9_early_math": {
+    "modules": 1,
+    "lines": 46
+   },
+   "tests.test_qa_bounds": {
+    "modules": 1,
+    "lines": 46
+   },
+   "tests.test_ai19_frontier_bytes": {
+    "modules": 1,
+    "lines": 45
+   },
+   "tests.test_ai21_motion_clock": {
+    "modules": 1,
+    "lines": 45
+   },
+   "tests.test_ai22_unified_scope": {
+    "modules": 1,
+    "lines": 45
+   },
+   "tests.test_ai26_connect4_synthetic": {
+    "modules": 1,
+    "lines": 45
+   },
+   "tests.test_ai7_scoreboard_recap": {
+    "modules": 1,
+    "lines": 45
+   },
+   "tests.test_cs2_counting": {
+    "modules": 1,
+    "lines": 45
+   },
+   "tests.test_ai19_speculative_synthetic": {
+    "modules": 1,
+    "lines": 44
+   },
+   "tests.test_ai22_clip_claims": {
+    "modules": 1,
+    "lines": 42
+   },
+   "tools.check_part23_qa_inputs": {
+    "modules": 1,
+    "lines": 41
+   },
+   "tests.test_ai22_video_synthetic": {
+    "modules": 1,
+    "lines": 39
+   },
+   "tests.test_tts_cache": {
+    "modules": 1,
+    "lines": 39
+   },
+   "tests.test_ai1_lm_resume": {
+    "modules": 1,
+    "lines": 38
+   },
+   "tests.test_ai19_grammar_stopping": {
+    "modules": 1,
+    "lines": 36
+   },
+   "tests.test_plot_gaps": {
+    "modules": 1,
+    "lines": 36
+   },
+   "tests.test_ai17_coalescing": {
+    "modules": 1,
+    "lines": 35
+   },
+   "tests.test_ai3_tail_neighbours": {
+    "modules": 1,
+    "lines": 33
+   },
+   "tests.test_ai30_probe_labels": {
+    "modules": 1,
+    "lines": 32
+   },
+   "tests.test_learning_bounds": {
+    "modules": 1,
+    "lines": 31
+   },
+   "tests.test_ai19_memory_map": {
+    "modules": 1,
+    "lines": 30
+   },
+   "tests.test_ai22_token_arithmetic": {
+    "modules": 1,
+    "lines": 30
+   },
+   "tests.test_ai19_serving_trace": {
+    "modules": 1,
+    "lines": 29
+   },
+   "tests.test_ai22_latent_comparisons": {
+    "modules": 1,
+    "lines": 29
+   },
+   "tools.test_part23_input_preflight": {
+    "modules": 1,
+    "lines": 29
+   },
+   "tests.test_ai6_fisher": {
+    "modules": 1,
+    "lines": 28
+   },
+   "tests.test_ai7_cohort_edges": {
+    "modules": 1,
+    "lines": 26
+   },
+   "tests.fixtures": {
+    "modules": 1,
+    "lines": 25
+   },
+   "tools.test_reviewed_render_preflight": {
+    "modules": 1,
+    "lines": 24
+   },
+   "explainer.paths": {
+    "modules": 1,
+    "lines": 23
+   },
+   "tests.test_scaling_sweeps": {
+    "modules": 1,
+    "lines": 23
+   },
+   "tests.test_ai19_rotation_invariance": {
+    "modules": 1,
+    "lines": 22
+   },
+   "tests.test_ai29_genie_caption": {
+    "modules": 1,
+    "lines": 22
+   },
+   "tests.test_ai29_trace_caveat": {
+    "modules": 1,
+    "lines": 22
+   },
+   "tests.test_text_tables": {
+    "modules": 1,
+    "lines": 22
+   },
+   "tests.test_dead_air": {
+    "modules": 1,
+    "lines": 21
+   },
+   "explainer.compat": {
+    "modules": 1,
+    "lines": 20
+   },
+   "tests.test_ai29_world_axis": {
+    "modules": 1,
+    "lines": 19
+   },
+   "tests.test_ai19_rounding_agreement": {
+    "modules": 1,
+    "lines": 16
+   },
+   "tests.test_ai22_motion_units": {
+    "modules": 1,
+    "lines": 16
+   },
+   "explainer": {
+    "modules": 1,
+    "lines": 13
+   },
+   "videos": {
+    "modules": 1,
+    "lines": 1
+   }
+  },
+  "instability_hist": [
+   234,
+   39,
+   62,
+   46,
+   12,
+   58,
+   59,
+   28,
+   37,
+   1719
+  ],
+  "isolated": 330,
+  "upward_edges": [
+   [
+    "explainer.ai.novels",
+    "videos.ai.ai1"
+   ],
+   [
+    "explainer.ai.novels",
+    "videos.ai.ai1.compute"
+   ],
+   [
+    "explainer.cs.se.repo",
+    "videos.cs.cs31.compute"
+   ]
+  ]
+ },
+ "history": {
+  "commits": 1315,
+  "first": "2026-10-07",
+  "last": "2026-11-06",
+  "added": 969819,
+  "deleted": 143435,
+  "files_touched": 3937,
+  "most_touched": [
+   [
+    "videos/ai/ai_text_zh.json",
+    202
+   ],
+   [
+    "README.md",
+    61
+   ],
+   [
+    "explainer/tts.py",
+    55
+   ],
+   [
+    "docs/qa/STATUS.md",
+    50
+   ],
+   [
+    "videos/cs/SYLLABUS.md",
+    46
+   ],
+   [
+    "videos/cs/cs_text_zh.json",
+    44
+   ],
+   [
+    "CLAUDE.md",
+    38
+   ],
+   [
+    "videos/ai/SYLLABUS.md",
+    37
+   ],
+   [
+    "videos/ai/AI_ZH_GUIDE.md",
+    34
+   ],
+   [
+    "videos/cs/README.md",
+    33
+   ],
+   [
+    "explainer/ai/__init__.py",
+    25
+   ],
+   [
+    "videos/ai/ai10/zh_lines.py",
+    23
+   ]
+  ]
+ },
+ "cochange": {
+  "commits": 1271,
+  "used": 1227,
+  "pairs": [
+   {
+    "a": "videos/ai/AI_ZH_GUIDE.md",
+    "b": "videos/ai/SYLLABUS.md",
+    "support": 27,
+    "conf_ab": 0.8181818181818182,
+    "conf_ba": 0.7297297297297297
+   },
+   {
+    "a": "CLAUDE.md",
+    "b": "videos/cs/SYLLABUS.md",
+    "support": 24,
+    "conf_ab": 1.0,
+    "conf_ba": 0.7058823529411765
+   },
+   {
+    "a": "CLAUDE.md",
+    "b": "videos/cs/README.md",
+    "support": 22,
+    "conf_ab": 0.9166666666666666,
+    "conf_ba": 1.0
+   },
+   {
+    "a": "videos/cs/README.md",
+    "b": "videos/cs/SYLLABUS.md",
+    "support": 22,
+    "conf_ab": 1.0,
+    "conf_ba": 0.6470588235294118
+   },
+   {
+    "a": "videos/ai/SYLLABUS.md",
+    "b": "videos/ai/ai_text_zh.json",
+    "support": 13,
+    "conf_ab": 0.35135135135135137,
+    "conf_ba": 0.06842105263157895
+   },
+   {
+    "a": "videos/ai/ai23/text_zh_add.json",
+    "b": "videos/ai/ai_text_zh.json",
+    "support": 12,
+    "conf_ab": 0.9230769230769231,
+    "conf_ba": 0.06315789473684211
+   },
+   {
+    "a": "videos/cs/SYLLABUS.md",
+    "b": "videos/cs/cs_text_zh.json",
+    "support": 12,
+    "conf_ab": 0.35294117647058826,
+    "conf_ba": 0.3333333333333333
+   },
+   {
+    "a": "videos/ai/ai23/text_zh_add.json",
+    "b": "videos/ai/ai23/text_zh_src.py",
+    "support": 11,
+    "conf_ab": 0.8461538461538461,
+    "conf_ba": 0.9166666666666666
+   },
+   {
+    "a": "explainer/style.py",
+    "b": "explainer/tts.py",
+    "support": 11,
+    "conf_ab": 0.7857142857142857,
+    "conf_ba": 0.22448979591836735
+   },
+   {
+    "a": "videos/ai/AI_ZH_GUIDE.md",
+    "b": "videos/ai/ai_text_zh.json",
+    "support": 11,
+    "conf_ab": 0.3333333333333333,
+    "conf_ba": 0.05789473684210526
+   },
+   {
+    "a": "videos/ai/ai25/s04_sets.py",
+    "b": "videos/ai/ai25/s06_wl.py",
+    "support": 10,
+    "conf_ab": 0.8333333333333334,
+    "conf_ba": 0.9090909090909091
+   },
+   {
+    "a": "videos/ai/ai25/s08_rotations.py",
+    "b": "videos/ai/ai25/s12_af3.py",
+    "support": 10,
+    "conf_ab": 0.8333333333333334,
+    "conf_ba": 0.9090909090909091
+   },
+   {
+    "a": "videos/ai/ai23/text_zh_src.py",
+    "b": "videos/ai/ai_text_zh.json",
+    "support": 10,
+    "conf_ab": 0.8333333333333334,
+    "conf_ba": 0.05263157894736842
+   },
+   {
+    "a": "videos/ai/ai18/s15_precision.py",
+    "b": "videos/ai/ai18/zh_lines.py",
+    "support": 10,
+    "conf_ab": 0.8333333333333334,
+    "conf_ba": 0.6666666666666666
+   },
+   {
+    "a": "videos/ai/ai10/s07_why.py",
+    "b": "videos/ai/ai10/zh_lines.py",
+    "support": 10,
+    "conf_ab": 0.8333333333333334,
+    "conf_ba": 0.47619047619047616
+   },
+   {
+    "a": "README.md",
+    "b": "explainer/tts.py",
+    "support": 10,
+    "conf_ab": 0.18181818181818182,
+    "conf_ba": 0.20408163265306123
+   },
+   {
+    "a": "videos/ai/ai25/s18_search.py",
+    "b": "videos/ai/ai25/zh_lines.py",
+    "support": 9,
+    "conf_ab": 0.9,
+    "conf_ba": 0.5625
+   },
+   {
+    "a": "videos/ai/ai18/s15_precision.py",
+    "b": "videos/ai/ai18/s16_stability.py",
+    "support": 9,
+    "conf_ab": 0.75,
+    "conf_ba": 0.9
+   },
+   {
+    "a": "videos/ai/ai29/narration_zh.json",
+    "b": "videos/ai/ai29/zh_lines.py",
+    "support": 9,
+    "conf_ab": 0.8181818181818182,
+    "conf_ba": 0.6923076923076923
+   },
+   {
+    "a": "videos/ai/ai25/s08_rotations.py",
+    "b": "videos/ai/ai25/s14_weather.py",
+    "support": 9,
+    "conf_ab": 0.75,
+    "conf_ba": 0.8181818181818182
+   },
+   {
+    "a": "videos/ai/ai10/s14_charlstm.py",
+    "b": "videos/ai/ai10/zh_lines.py",
+    "support": 9,
+    "conf_ab": 0.75,
+    "conf_ba": 0.42857142857142855
+   },
+   {
+    "a": "explainer/analysis/__init__.py",
+    "b": "explainer/tts.py",
+    "support": 9,
+    "conf_ab": 0.5,
+    "conf_ba": 0.1836734693877551
+   },
+   {
+    "a": "videos/ai/ai25/s14_weather.py",
+    "b": "videos/ai/ai25/s16_materials.py",
+    "support": 8,
+    "conf_ab": 0.7272727272727273,
+    "conf_ba": 1.0
+   },
+   {
+    "a": "videos/ai/ai25/s17_proofs.py",
+    "b": "videos/ai/ai25/s18_search.py",
+    "support": 8,
+    "conf_ab": 1.0,
+    "conf_ba": 0.8
+   },
+   {
+    "a": "videos/ai/ai25/s05_messages.py",
+    "b": "videos/ai/ai25/s06_wl.py",
+    "support": 8,
+    "conf_ab": 1.0,
+    "conf_ba": 0.7272727272727273
+   },
+   {
+    "a": "videos/ai/ai24/s07_collapse.py",
+    "b": "videos/ai/ai24/s08_byol.py",
+    "support": 8,
+    "conf_ab": 0.8,
+    "conf_ba": 0.8888888888888888
+   },
+   {
+    "a": "videos/ai/ai24/s11_scale.py",
+    "b": "videos/ai/ai24/s15_embed.py",
+    "support": 8,
+    "conf_ab": 0.7272727272727273,
+    "conf_ba": 0.8888888888888888
+   },
+   {
+    "a": "videos/ai/ai25/s06_wl.py",
+    "b": "videos/ai/ai25/s07_depth.py",
+    "support": 8,
+    "conf_ab": 0.7272727272727273,
+    "conf_ba": 0.8888888888888888
+   },
+   {
+    "a": "videos/ai/ai25/s10_evoformer.py",
+    "b": "videos/ai/ai25/s11_structure.py",
+    "support": 8,
+    "conf_ab": 0.7272727272727273,
+    "conf_ba": 0.8888888888888888
+   },
+   {
+    "a": "videos/ai/ai25/s08_rotations.py",
+    "b": "videos/ai/ai25/s09_folding.py",
+    "support": 8,
+    "conf_ab": 0.6666666666666666,
+    "conf_ba": 0.8888888888888888
+   },
+   {
+    "a": "videos/ai/ai20/s16_budget.py",
+    "b": "videos/ai/ai20/zh_lines.py",
+    "support": 8,
+    "conf_ab": 0.8,
+    "conf_ba": 0.7272727272727273
+   },
+   {
+    "a": "videos/ai/ai24/s03_pretext.py",
+    "b": "videos/ai/ai24/s06_sphere.py",
+    "support": 8,
+    "conf_ab": 0.8,
+    "conf_ba": 0.8
+   },
+   {
+    "a": "videos/ai/ai24/s03_pretext.py",
+    "b": "videos/ai/ai24/s11_scale.py",
+    "support": 8,
+    "conf_ab": 0.8,
+    "conf_ba": 0.7272727272727273
+   },
+   {
+    "a": "videos/ai/ai24/s06_sphere.py",
+    "b": "videos/ai/ai24/s11_scale.py",
+    "support": 8,
+    "conf_ab": 0.8,
+    "conf_ba": 0.7272727272727273
+   },
+   {
+    "a": "videos/ai/ai24/s14_budget.py",
+    "b": "videos/ai/ai24/zh_lines.py",
+    "support": 8,
+    "conf_ab": 0.8,
+    "conf_ba": 0.5333333333333333
+   },
+   {
+    "a": "videos/ai/ai25/s06_wl.py",
+    "b": "videos/ai/ai25/s18_search.py",
+    "support": 8,
+    "conf_ab": 0.7272727272727273,
+    "conf_ba": 0.8
+   },
+   {
+    "a": "videos/ai/ai25/s08_rotations.py",
+    "b": "videos/ai/ai25/s18_search.py",
+    "support": 8,
+    "conf_ab": 0.6666666666666666,
+    "conf_ba": 0.8
+   },
+   {
+    "a": "videos/ai/ai25/s12_af3.py",
+    "b": "videos/ai/ai25/s18_search.py",
+    "support": 8,
+    "conf_ab": 0.7272727272727273,
+    "conf_ba": 0.8
+   },
+   {
+    "a": "videos/ai/ai10/s13_lstm.py",
+    "b": "videos/ai/ai10/zh_lines.py",
+    "support": 8,
+    "conf_ab": 0.8,
+    "conf_ba": 0.38095238095238093
+   },
+   {
+    "a": "videos/ai/ai25/s06_wl.py",
+    "b": "videos/ai/ai25/s08_rotations.py",
+    "support": 8,
+    "conf_ab": 0.7272727272727273,
+    "conf_ba": 0.6666666666666666
+   }
+  ],
+  "most_changed": [
+   [
+    "videos/ai/ai_text_zh.json",
+    190
+   ],
+   [
+    "README.md",
+    55
+   ],
+   [
+    "explainer/tts.py",
+    49
+   ],
+   [
+    "videos/ai/SYLLABUS.md",
+    37
+   ],
+   [
+    "videos/cs/cs_text_zh.json",
+    36
+   ],
+   [
+    "videos/cs/SYLLABUS.md",
+    34
+   ],
+   [
+    "videos/ai/AI_ZH_GUIDE.md",
+    33
+   ],
+   [
+    "CLAUDE.md",
+    24
+   ],
+   [
+    "videos/cs/README.md",
+    22
+   ],
+   [
+    "videos/ai/ai22/text_zh_add.json",
+    21
+   ],
+   [
+    "videos/ai/ai10/zh_lines.py",
+    21
+   ],
+   [
+    "explainer/ai/__init__.py",
+    20
+   ]
+  ]
+ },
+ "natural": {
+  "code_tokens": 406471,
+  "english_tokens": 406471,
+  "code_bits": 4.2392935260015765,
+  "english_bits": 8.065982518586479,
+  "code_unigram_bits": 6.506284811956204,
+  "english_unigram_bits": 8.66700841384665
+ },
+ "affected": {
+  "rows": [
+   {
+    "module": "explainer.cs.pebble.asm",
+    "modules_affected": 763,
+    "tests_affected": 22
+   },
+   {
+    "module": "explainer.cs.dist.raft",
+    "modules_affected": 16,
+    "tests_affected": 1
+   },
+   {
+    "module": "explainer.cs.se.kwic",
+    "modules_affected": 28,
+    "tests_affected": 1
+   },
+   {
+    "module": "explainer.cs",
+    "modules_affected": 768,
+    "tests_affected": 10
+   },
+   {
+    "module": "explainer.tts",
+    "modules_affected": 1948,
+    "tests_affected": 71
+   }
+  ],
+  "tests": 201,
+  "modules": 2624
+ },
+ "selection": {
+  "modules": 177,
+  "tests": 201,
+  "median": 0.009950248756218905,
+  "mean": 0.04736205975770863,
+  "under_5pct": 0.8022598870056498,
+  "hist": [
+   152,
+   15,
+   2,
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "sizes": {
+  "reachable_objects": 18143,
+  "objects": 18143,
+  "kinds": {
+   "commit": 1315,
+   "tree": 6180,
+   "blob": 10648
+  },
+  "uncompressed_bytes": 582307065,
+  "on_disk_bytes": 31734315,
+  "head_files": 2957,
+  "head_bytes": 63160412,
+  "commits": 1315
+ },
+ "delta": {
+  "path": "videos/cs/SYLLABUS.md",
+  "versions": 46,
+  "rows": [
+   {
+    "rev": "6727658a",
+    "bytes": 148321,
+    "loose": 63603,
+    "delta": 63603
+   },
+   {
+    "rev": "b82d3e7f",
+    "bytes": 214814,
+    "loose": 89846,
+    "delta": 41837
+   },
+   {
+    "rev": "2448bcc2",
+    "bytes": 214967,
+    "loose": 89913,
+    "delta": 174
+   },
+   {
+    "rev": "fee1cc7c",
+    "bytes": 215330,
+    "loose": 89938,
+    "delta": 210
+   },
+   {
+    "rev": "ee2a6ce8",
+    "bytes": 215500,
+    "loose": 89970,
+    "delta": 185
+   },
+   {
+    "rev": "4b4917f8",
+    "bytes": 215688,
+    "loose": 89963,
+    "delta": 205
+   },
+   {
+    "rev": "140e1eac",
+    "bytes": 215927,
+    "loose": 89992,
+    "delta": 236
+   },
+   {
+    "rev": "514eb8fa",
+    "bytes": 241836,
+    "loose": 99947,
+    "delta": 11792
+   },
+   {
+    "rev": "1e37ba2f",
+    "bytes": 241845,
+    "loose": 99931,
+    "delta": 250
+   },
+   {
+    "rev": "3f8d6d17",
+    "bytes": 242607,
+    "loose": 100123,
+    "delta": 1015
+   },
+   {
+    "rev": "7718c63a",
+    "bytes": 243219,
+    "loose": 100313,
+    "delta": 498
+   },
+   {
+    "rev": "fc1d1d02",
+    "bytes": 243503,
+    "loose": 100435,
+    "delta": 482
+   },
+   {
+    "rev": "201f2c42",
+    "bytes": 244188,
+    "loose": 100686,
+    "delta": 531
+   },
+   {
+    "rev": "d8df902a",
+    "bytes": 244243,
+    "loose": 100661,
+    "delta": 306
+   },
+   {
+    "rev": "2e03da15",
+    "bytes": 245407,
+    "loose": 101085,
+    "delta": 754
+   },
+   {
+    "rev": "da486957",
+    "bytes": 245427,
+    "loose": 101071,
+    "delta": 406
+   },
+   {
+    "rev": "5d973c4c",
+    "bytes": 247677,
+    "loose": 102009,
+    "delta": 2117
+   },
+   {
+    "rev": "76c11143",
+    "bytes": 249121,
+    "loose": 102570,
+    "delta": 2113
+   },
+   {
+    "rev": "f612f470",
+    "bytes": 251291,
+    "loose": 103594,
+    "delta": 2457
+   },
+   {
+    "rev": "17b9834e",
+    "bytes": 251820,
+    "loose": 103731,
+    "delta": 406
+   },
+   {
+    "rev": "dfa972b0",
+    "bytes": 254397,
+    "loose": 104749,
+    "delta": 2529
+   },
+   {
+    "rev": "53d95b1b",
+    "bytes": 256915,
+    "loose": 105695,
+    "delta": 2436
+   },
+   {
+    "rev": "506facb2",
+    "bytes": 259514,
+    "loose": 106703,
+    "delta": 2923
+   },
+   {
+    "rev": "8f4953f7",
+    "bytes": 261849,
+    "loose": 107503,
+    "delta": 2526
+   },
+   {
+    "rev": "5471fa8c",
+    "bytes": 264306,
+    "loose": 108593,
+    "delta": 2747
+   },
+   {
+    "rev": "9e1f42ec",
+    "bytes": 266258,
+    "loose": 109361,
+    "delta": 2707
+   },
+   {
+    "rev": "0e4acfcb",
+    "bytes": 269490,
+    "loose": 110633,
+    "delta": 2917
+   },
+   {
+    "rev": "3da018d9",
+    "bytes": 273358,
+    "loose": 112234,
+    "delta": 3200
+   },
+   {
+    "rev": "6e2d0735",
+    "bytes": 276784,
+    "loose": 113610,
+    "delta": 2873
+   },
+   {
+    "rev": "7bca93fa",
+    "bytes": 279594,
+    "loose": 114758,
+    "delta": 2880
+   },
+   {
+    "rev": "66898ac2",
+    "bytes": 281343,
+    "loose": 115448,
+    "delta": 2425
+   },
+   {
+    "rev": "bd3c0bb2",
+    "bytes": 282052,
+    "loose": 115673,
+    "delta": 505
+   },
+   {
+    "rev": "e7f22523",
+    "bytes": 282789,
+    "loose": 115907,
+    "delta": 516
+   },
+   {
+    "rev": "d2e033e2",
+    "bytes": 283841,
+    "loose": 116283,
+    "delta": 816
+   },
+   {
+    "rev": "b1c414bc",
+    "bytes": 284753,
+    "loose": 116636,
+    "delta": 1042
+   },
+   {
+    "rev": "6d059574",
+    "bytes": 285847,
+    "loose": 117084,
+    "delta": 759
+   },
+   {
+    "rev": "8f9ab150",
+    "bytes": 286921,
+    "loose": 117514,
+    "delta": 758
+   },
+   {
+    "rev": "ae7ef013",
+    "bytes": 287853,
+    "loose": 117868,
+    "delta": 639
+   },
+   {
+    "rev": "9f26613b",
+    "bytes": 288780,
+    "loose": 118183,
+    "delta": 637
+   },
+   {
+    "rev": "e9956fd6",
+    "bytes": 289776,
+    "loose": 118519,
+    "delta": 648
+   },
+   {
+    "rev": "08eb70a3",
+    "bytes": 291200,
+    "loose": 119015,
+    "delta": 856
+   },
+   {
+    "rev": "8bda3f54",
+    "bytes": 292648,
+    "loose": 119511,
+    "delta": 2360
+   },
+   {
+    "rev": "fed05136",
+    "bytes": 294182,
+    "loose": 120093,
+    "delta": 2379
+   },
+   {
+    "rev": "341148a4",
+    "bytes": 295706,
+    "loose": 120692,
+    "delta": 955
+   },
+   {
+    "rev": "b9a61faa",
+    "bytes": 296933,
+    "loose": 121155,
+    "delta": 772
+   },
+   {
+    "rev": "878aabcf",
+    "bytes": 298428,
+    "loose": 121697,
+    "delta": 924
+   }
+  ],
+  "loose_total": 4904498,
+  "delta_total": 174306
+ }
+}

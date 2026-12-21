@@ -30,8 +30,9 @@ The instruments are in `explainer/cs/vcs/` (tested in `tests/test_cs41_vcs.py`):
   ort; how git paints the graph to find them. Myers' edit graph for ABCABBA → CBABAC (D = 5, four letters kept). A
   three-way merge that keeps both sides' changes, and one that conflicts; rerere. Merge against rebase,
   cherry-pick. Bisect: commit 637 of 1,000 in 10 tests; a million commits in 20.
-* **3. Storing history.** Forty versions of this series' syllabus: 4.2 MB stored whole, 154 KB as deltas. This
-  repository: 159 commits, 17,440 objects, 861 MB of current files, 888 MB of objects ever, 695 MB packed. The delta
+* **3. Storing history.** Forty-six versions of this series' syllabus: 4.7 MB stored whole, 170 KB as deltas. This
+  repository on 6 November 2026 (Part 40's snapshot): 1,315 commits, 18,143 objects, 60 MB of current files, 555 MB of
+  objects ever, 30 MB packed. The delta
   window and depth. Google's monorepo; shallow, partial and sparse clones. Patch theory (Darcs, Pijul); CRDTs.
 * **4. Build systems.** Make (1976) and topological order. On 202 targets: a comment edit costs make 3 rebuilds and a
   hashing build 1; a fresh checkout costs make 202 and the hashing build 0. Recursive make considered harmful. A
@@ -46,7 +47,7 @@ The instruments are in `explainer/cs/vcs/` (tested in `tests/test_cs41_vcs.py`):
 * **6. Continuous integration.** Trunk-based development, pre- and post-submit tests, flaky tests. A merge queue on
   20,000 changes: with 1% bad changes, batches of 64 need 0.125 test runs per change; with 10% bad, batches of 4 are
   best (0.61). Test selection over this repository's import graph: the KWIC module reaches 1 test module, the
-  assembler 22, the narration engine 71 of 200; the median library module 1%.
+  assembler 22, the narration engine 71 of 201; the median library module 1%.
 * **7. Continuous delivery.** Blue/green, canaries, progressive rollout, feature flags; shadow traffic, dark launches
   and kill switches. A canary that must detect a doubled 0.1% error rate: caught 1%, 7%, 32%, 80% and 100% of the time
   at 1,000 to 100,000 requests (α = 0.01). Expand–contract migrations. Knight Capital (2012). Roll back or roll

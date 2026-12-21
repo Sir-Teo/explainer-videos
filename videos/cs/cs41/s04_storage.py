@@ -17,9 +17,9 @@ class Storage(WatchScene):
         self.chapter(3, r"Storing history", r"How can every version of everything fit?", lit=(2005, 2016), extra=((2005, r"packfiles"), (2016, r"Potvin and Levenberg: \ Google's monorepo")), part=PART, said="Chapter three. Storing history.")
 
     def packs(self):
-        self.ask(r"The syllabus, committed 40 times. \\ Packed with deltas, history takes...",
-                 [r"forty copies' worth", r"little more than one copy"], 1,
-                 say="The syllabus has been committed forty times. Packed by git, how much space does its whole history take?",
+        self.ask(r"The syllabus, committed 46 times. \\ Packed with deltas, history takes...",
+                 [r"forty-six copies' worth", r"little more than one copy"], 1,
+                 say="The syllabus has been committed forty-six times. Packed by git, how much space does its whole history take?",
                  reveal="Not much more than one copy: each version is stored as a small delta against a similar one.")
         d = load("delta")
         rows = d["rows"]
@@ -43,9 +43,10 @@ class Storage(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([4.2, 0.0, 0])
         with self.voiceover(
             "If every version of every file is a whole object, history should be enormous. <bookmark mark='a'/> "
-            "This repository's syllabus has been committed forty times, growing to three hundred kilobytes. Stored "
-            "whole, even compressed, the forty versions take four megabytes. <bookmark mark='b'/> Stored as the "
-            "difference from the version before, a hundred and fifty kilobytes: nearly thirty times less. "
+            "This repository's syllabus had been committed forty-six times when we wrote this part, growing to three "
+            "hundred kilobytes. Stored whole, even compressed, those versions take almost five megabytes. "
+            "<bookmark mark='b'/> Stored as the difference from the version before, a hundred and seventy "
+            "kilobytes: nearly thirty times less. "
             "<bookmark mark='c'/> Git does this when it packs objects: it finds similar objects, often versions of "
             "the same path, and stores all but one as deltas, copy instructions and new bytes, the same idea as "
             "Part 21's diff, in chains of bounded depth so that reading any version stays fast. The object names do "
@@ -137,20 +138,19 @@ class Storage(WatchScene):
         tab = grid_table([r"this repository", r""], rows, widths=[6.0, 4.0], row_h=0.48, font_size=21, mono_cols=())
         tab.next_to(head, DOWN, buff=0.55).set_x(0)
         lines = VGroup(
-            wrapped_label(r"the whole history costs barely more than one snapshot: \ most files were added once and "
-                          r"rarely changed, \ and the ones that change \ (the syllabus, \ the translation tables) \ "
-                          r"pack into deltas", 12.4, font_size=21, color=YES),
+            wrapped_label(r"every version of everything, \ packed, \ is half the size of one plain copy of the latest files", 12.4,
+                          font_size=28, color=YES),
             wrapped_label(r"a \textbf{shallow clone} \ (\texttt{--depth 1}) \ would fetch only the last commit's "
                           r"objects; \ a \textbf{partial clone} \ (\texttt{--filter=blob:none}) \ fetches file contents "
                           r"only when they are needed", 12.4, font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "How much does history cost in practice? We asked this repository. <bookmark mark='a'/> A hundred and "
-            "sixty commits, seventeen thousand objects. The current commit's files take about nine hundred "
-            "megabytes. Every object ever stored, uncompressed, is only a little more, and packed on disk it is "
-            "less than the snapshot alone. <bookmark mark='b'/> Most files here were written once and rarely "
-            "changed, and the few that change constantly, like the syllabus and the translation tables, pack into "
-            "deltas. <bookmark mark='c'/> For repositories whose history is far larger than any snapshot, a shallow "
+            "How much does history cost in practice? We asked this repository. <bookmark mark='a'/> After its "
+            "first month: thirteen hundred commits, eighteen thousand objects. The latest files take about sixty "
+            "megabytes. Every version of every file ever committed, nine times that. And packed on disk, the "
+            "whole history takes thirty megabytes. <bookmark mark='b'/> Half the size of one plain copy: the "
+            "files that change constantly, like the syllabus and the translation tables, were nearly all "
+            "repetition, and deltas store repetition once. <bookmark mark='c'/> For repositories whose history is far larger than any snapshot, a shallow "
             "clone fetches only the latest commit, and a partial clone defers each file's contents until something "
             "actually reads it."
         ) as vo:

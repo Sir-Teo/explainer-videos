@@ -41,7 +41,7 @@ class Outro(WatchScene):
         with self.voiceover(
             "What we built in this part. Parnas' index, built two ways, and changes that cost three modules or one. "
             "Abstract types, contracts, and a square that is not a rectangle. This repository measured: its layers, "
-            "its two upward imports, its five cycles, and the stability of its core. SOLID, patterns and the "
+            "its three upward imports, its five cycles, and the stability of its core. SOLID, patterns and the "
             "expression problem. Flaky tests found and bisected, a fuzzer that crashed our assembler twenty-four ways, "
             "and a mutation score that coverage hid. Code shown to be more predictable than prose. Debt as a "
             "model, and evidence that much folklore lacks. Little's law for work in progress, Conway's law, Brooks' "

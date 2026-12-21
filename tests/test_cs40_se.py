@@ -88,5 +88,35 @@ class TestProcess(unittest.TestCase):
         self.assertEqual(process.channels(12), 66)
 
 
+class Snapshot(unittest.TestCase):
+    """Parts 40 and 41 say the repository's numbers aloud: they must be the frozen snapshot's."""
+
+    def test_the_spoken_numbers(self):
+        from explainer.cs.se import snapshot
+        r, h, z = snapshot.load("repo"), snapshot.load("history"), snapshot.load("sizes")
+        self.assertEqual(round(r["n_modules"], -2), 2600)
+        self.assertEqual(round(r["lines"], -5), 600_000)
+        self.assertTrue(5500 < r["n_edges"] < 6000)
+        self.assertEqual((len(r["cycles"]), r["upward"]), (5, 3))
+        self.assertEqual([b.split(".")[2] for _, b in r["upward_edges"]], ["ai1", "ai1", "cs31"])
+        self.assertEqual(sum(c[0].startswith("explainer") for c in r["cycles"]), 1)
+        self.assertEqual(round(h["commits"], -2), 1300)
+        self.assertEqual(round(z["objects"], -3), 18_000)
+        self.assertEqual(round(z["on_disk_bytes"] / 2 ** 20), 30)
+        self.assertAlmostEqual(z["on_disk_bytes"] / z["head_bytes"], 0.5, places=1)
+        self.assertEqual(round(z["uncompressed_bytes"] / z["head_bytes"]), 9)
+
+    def test_part_41(self):
+        from explainer.cs.se import snapshot
+        d, s = snapshot.load("delta"), snapshot.load("selection")
+        self.assertEqual(d["versions"], 46)
+        self.assertEqual(round(d["delta_total"] / 1024, -1), 170)
+        self.assertEqual(round(s["under_5pct"], 1), 0.8)
+        self.assertTrue(sum(s["hist"][4:]) == 0)                        # nothing reaches 40% of the tests
+        tests = {x["module"]: x["tests_affected"] for x in snapshot.load("affected")["rows"]}
+        self.assertEqual((tests["explainer.cs.se.kwic"], tests["explainer.cs.pebble.asm"], tests["explainer.tts"]),
+                         (1, 22, 71))
+
+
 if __name__ == "__main__":
     unittest.main()

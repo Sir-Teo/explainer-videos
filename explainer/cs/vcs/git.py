@@ -202,7 +202,7 @@ def merge3(base, ours, theirs):
 
 # ---------------------------------------------------------------- deltas on a real file's history
 
-def delta_history(path: str, root=None, limit: int = 40):
+def delta_history(path: str, root=None, limit: int | None = None):
     """Every committed version of ``path`` in this repository: its zlib size as a loose object, against the size
     of a line delta from the previous version (what a packfile stores instead)."""
     import difflib
@@ -210,7 +210,7 @@ def delta_history(path: str, root=None, limit: int = 40):
     from pathlib import Path
     root = Path(root) if root else Path(__file__).resolve().parents[3]
     revs = subprocess.run(["git", "-C", str(root), "log", "--format=%H", "--reverse", "--", path],
-                          capture_output=True, text=True, check=True).stdout.split()[-limit:]
+                          capture_output=True, text=True, check=True).stdout.split()[-(limit or 0):]
     rows, prev = [], None
     for r in revs:
         data = subprocess.run(["git", "-C", str(root), "show", f"{r}:{path}"], capture_output=True,

@@ -128,7 +128,7 @@ class Frontier(WatchScene):
         self.ask(r"A trigram model: on the novels, or on this repository's code, \\ which is more predictable?",
                  [r"the novels", r"the code"], 1,
                  say="Train a model that predicts each word from the two before it. Which is more predictable: the novels, or this repository's code?",
-                 reveal="The code: four and a half bits per token against eight per word.")
+                 reveal="The code: a little over four bits per token against eight per word.")
         n = load("natural")
         head = label(r"Code is natural", font_size=36).to_edge(UP, buff=0.3)
         top = 9.0
@@ -163,8 +163,8 @@ class Frontier(WatchScene):
             "Here is a finding from that evidence base that we can replicate in a minute. <bookmark mark='a'/> Train "
             "a trigram model, which predicts each word from the two before it, on four fifths of the thirty "
             "novels, and measure its surprise on the last fifth: about eight bits per word. "
-            "<bookmark mark='b'/> Do the same on the Python code of this repository's library, token by token: four "
-            "and a half bits. Code is far more predictable than prose. <bookmark mark='c'/> Abram Hindle and his "
+            "<bookmark mark='b'/> Do the same on the Python code of this repository's library, token by token: a "
+            "little over four bits. Code is far more predictable than prose. <bookmark mark='c'/> Abram Hindle and his "
             "colleagues found the same in 2012 for Java and C, and called it the naturalness of software. It is why "
             "code completion works, and it is the observation that grew into today's code-writing models."
         ) as vo:

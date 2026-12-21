@@ -155,9 +155,9 @@ def metrics(g=None):
             "part_edges": {f"{a}->{b}": v for (a, b), v in parts.items()}}
 
 
-def git_history(root: Path = ROOT, limit: int | None = None):
-    """Commits, and lines added and deleted per file, from ``git log --numstat``."""
-    cmd = ["git", "-C", str(root), "log", "--numstat", "--format=@%H %ad", "--date=short"]
+def git_history(root: Path = ROOT, rev: str = "HEAD"):
+    """Commits up to ``rev``, and lines added and deleted per file, from ``git log --numstat``."""
+    cmd = ["git", "-C", str(root), "log", rev, "--numstat", "--format=@%H %ad", "--date=short"]
     out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
     commits = []
     churn = Counter()
@@ -184,12 +184,13 @@ def git_history(root: Path = ROOT, limit: int | None = None):
             "files_touched": len(touches)}
 
 
-def co_change(root: Path = ROOT, max_files: int = 30, min_support: int = 4, exclude=("docs/", "media/", "renders/")):
+def co_change(root: Path = ROOT, max_files: int = 30, min_support: int = 4, exclude=("docs/", "media/", "renders/"),
+              rev: str = "HEAD"):
     """Logical coupling (Gall, Hajek and Jazayeri 1998): pairs of files that change in the same commits.  Commits
     touching more than ``max_files`` files are skipped (bulk changes say little).  For each pair: support (commits
     changing both) and confidence (support over the commits changing the first)."""
     from itertools import combinations
-    out = subprocess.run(["git", "-C", str(root), "log", "--name-only", "--format=tformat:COMMIT"], capture_output=True,
+    out = subprocess.run(["git", "-C", str(root), "log", rev, "--name-only", "--format=tformat:COMMIT"], capture_output=True,
                          text=True, check=True).stdout
     commits, cur = [], []
     for ln in out.splitlines():

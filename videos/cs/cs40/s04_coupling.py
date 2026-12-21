@@ -40,17 +40,20 @@ class Coupling(WatchScene):
         t1 = Arrow(tools.get_bottom(), lib.get_left() + UP * 0.1, buff=0.08, color=HEAD, stroke_width=2)
         t2 = Arrow(tests.get_bottom(), lib.get_right() + UP * 0.1, buff=0.08, color=LAM, stroke_width=2)
         bad = r["upward_edges"]
-        note = wrapped_label(rf"\texttt{{{bad[0][0].replace('_', chr(92) + '_')}}} imports \texttt{{{bad[0][1]}}}: \ "
-                             r"the library reaches into one video to reuse how it loads the novels", 12.0,
-                             font_size=19, color=NO).to_edge(DOWN, buff=0.3)
+        note = VGroup(
+            label(rf"\texttt{{{bad[0][0]}}} $\to$ \texttt{{{bad[0][1]}}}, \ twice: \ it borrows the code that "
+                  r"loads the novels", font_size=24, color=NO),
+            label(rf"\texttt{{{bad[-1][0]}}} $\to$ \texttt{{{bad[-1][1]}}}: \ the module that counted these "
+                  r"arrows", font_size=24, color=NO)).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             "This repository has a layered design, a rule that no file states but every file is supposed to obey. "
             "<bookmark mark='a'/> The library, explainer, holds the shared instruments: the Pebble machine, the "
             "simulators, the drawing helpers. The scenes, in videos, use the library. <bookmark mark='b'/> Over two "
-            "thousand imports go downward, from scenes to library, as they should. <bookmark mark='c'/> And two go "
-            "up. One library module, which loads the thirty novels, reaches into the first AI video to reuse its "
-            "code. It works today; it means the library cannot be used without that video, and a change to the "
-            "video can break every part that loads the novels. <bookmark mark='d'/> Tools and tests sit beside the "
+            "thousand imports go downward, from scenes to library, as they should. <bookmark mark='c'/> And three go "
+            "up. Two come from one library module, which loads the thirty novels and reaches into the first AI "
+            "video to reuse its code. It works today; it means the library cannot be used without that video, and a "
+            "change to the video can break every part that loads the novels. The third is the module that counted "
+            "these arrows: our own measuring tool breaks the rule it checks. <bookmark mark='d'/> Tools and tests sit beside the "
             "library and depend on it too."
         ) as vo:
             self.play(FadeIn(head))
@@ -120,8 +123,8 @@ class Coupling(WatchScene):
         self.clear_scene()
 
     def cycles(self):
-        self.ask(r"Import cycles in this repository's library:", [r"none", r"a few"], 1,
-                 say="Does this repository's own library have any cycles of imports?",
+        self.ask(r"Import cycles in this repository:", [r"none", r"a few"], 1,
+                 say="Does this repository have any cycles of imports?",
                  reveal="Five, found by Part 18's strongly connected components.")
         r = load("repo")
         head = label(r"Cycles, \ and inverting a dependency", font_size=36).to_edge(UP, buff=0.3)
@@ -185,15 +188,17 @@ class Coupling(WatchScene):
         tab = grid_table([r"file", r"changes together with", r"commits", r"confidence"], rows,
                          widths=[4.6, 4.6, 1.5, 1.8], row_h=0.46, font_size=18, mono_cols=())
         tab.next_to(head, DOWN, buff=0.6).set_x(0)
-        for k in range(1, 4):
+        fact = {"CLAUDE.md", "videos/cs/SYLLABUS.md", "videos/cs/README.md"}      # three files, one fact
+        same = [k for k, r in enumerate(c["pairs"][:5], 1) if {r["a"], r["b"]} <= fact]
+        for k in same:
             tab.cells[k][3].set_color(NO)
         lines = VGroup(
-            label(rf"this repository's history: \ {h['commits']} commits, \ {c['used']} of them small enough to "
+            label(rf"this repository's history: \ {h['commits']:,} commits, \ {c['used']} of them small enough to "
                   r"read as one change", font_size=20, color=GREY_A),
             wrapped_label(r"\textbf{logical coupling} \ (Gall, Hajek and Jazayeri, 1998): \ files that always "
                           r"change together depend on each other, \ whatever the imports say", 12.4, font_size=21,
                           color=HEAD),
-            wrapped_label(r"the top three are one fact, \ the parts built so far, \ written in three files: \ every "
+            wrapped_label(r"the three in red are one fact, \ the parts built so far, \ written in three files: \ every "
                           r"part must edit all three \ --- \ \textit{shotgun surgery}; \ the fix is one source of "
                           r"truth that the others are generated from", 12.4, font_size=21, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.45)
@@ -211,7 +216,7 @@ class Coupling(WatchScene):
             vo.wait_until("a")
             self.play(FadeIn(tab), FadeIn(lines[1]))
             vo.wait_until("b")
-            self.play(*[Indicate(VGroup(*tab.cells[k]), color=NO) for k in (1, 2, 3)])
+            self.play(*[Indicate(VGroup(*tab.cells[k]), color=NO) for k in same])
             vo.wait_until("c")
             self.play(FadeIn(lines[2]))
         self.wait(0.4)

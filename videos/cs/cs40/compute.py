@@ -42,28 +42,14 @@ def compute_kwic() -> dict:
 
 
 def compute_repo() -> dict:
-    from explainer.cs.se import repo as R
-    m = R.metrics()
-    per = m.pop("per")
-    by_pkg = {}
-    for name, v in per.items():
-        top = ".".join(name.split(".")[:2])
-        d = by_pkg.setdefault(top, {"modules": 0, "lines": 0})
-        d["modules"] += 1
-        d["lines"] += v["lines"]
-    inst = sorted(v["I"] for v in per.values() if v["ca"] + v["ce"])
-    m["by_package"] = dict(sorted(by_pkg.items(), key=lambda kv: -kv[1]["lines"]))
-    m["instability_hist"] = [sum(1 for x in inst if lo <= x < lo + 0.1 or (lo == 0.9 and x == 1.0))
-                             for lo in [i / 10 for i in range(10)]]
-    m["isolated"] = sum(1 for v in per.values() if v["ca"] + v["ce"] == 0)
-    m["upward_edges"] = [[a, b] for a, bs in R.import_graph(packages=("explainer", "videos"))["edges"].items()
-                         for b in bs if a.startswith("explainer") and b.startswith("videos")]
-    return m
+    """This repository on 6 November 2026, frozen (explainer/cs/se/snapshot.py): the narration says these numbers."""
+    from explainer.cs.se import snapshot
+    return snapshot.load("repo")
 
 
 def compute_history() -> dict:
-    from explainer.cs.se import repo as R
-    return R.git_history()
+    from explainer.cs.se import snapshot
+    return snapshot.load("history")
 
 
 def compute_lsp() -> dict:
@@ -124,8 +110,8 @@ def compute_kanban() -> dict:
 
 
 def compute_cochange() -> dict:
-    from explainer.cs.se import repo as R
-    return R.co_change()
+    from explainer.cs.se import snapshot
+    return snapshot.load("cochange")
 
 
 def compute_merges() -> dict:
@@ -137,8 +123,8 @@ def compute_merges() -> dict:
 
 
 def compute_natural() -> dict:
-    from explainer.cs.se import repo as R
-    return R.naturalness(tokens=400_000)
+    from explainer.cs.se import snapshot
+    return snapshot.load("natural")
 
 
 def compute_fuzz() -> dict:

@@ -175,8 +175,8 @@ class Ci(WatchScene):
             "How much does selection save in this repository? <bookmark mark='a'/> We changed each of the library's "
             "modules in turn, in imagination, and counted the test modules that could be affected. "
             "<bookmark mark='b'/> For the median module, one percent of the tests. On average, under five percent, "
-            "and for nearly three quarters of the modules less than that. A full run is needed only for the few "
-            "modules at the root of everything. <bookmark mark='c'/> The saving rests on the graph being right: a "
+            "and for four fifths of the modules less than that. Even the modules at the root of everything reach only "
+            "about a third. <bookmark mark='c'/> The saving rests on the graph being right: a "
             "dependency the graph does not see, a file read at run time or an import computed from a string, is a "
             "test that should have run and did not."
         ) as vo:

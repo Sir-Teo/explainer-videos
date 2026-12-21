@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, load)
@@ -83,43 +85,48 @@ class Hook(WatchScene):
         if other:
             groups.append(("other", other))
         total = sum(n for _, n in groups)
-        cols, step = 110, 0.114
-        squares = VGroup()
+        # the squares fill a fixed band, however many modules there are
+        width, height = 12.6, 3.1
+        cols = math.ceil(math.sqrt(total * width / height))
+        step = min(width / cols, height / math.ceil(total / cols))
+        rows = [VGroup() for _ in range(math.ceil(total / cols))]
         k = 0
         for gi, (name, n) in enumerate(groups):
             for _ in range(n):
                 x, y = k % cols, k // cols
-                squares.add(Square(step * 0.8, stroke_width=0, fill_color=PKC[gi % len(PKC)],
-                                   fill_opacity=0.85).move_to([-6.2 + x * step, 2.85 - y * step, 0]))
+                rows[y].add(Square(step * 0.8, stroke_width=0, fill_color=PKC[gi % len(PKC)],
+                                   fill_opacity=0.85).move_to([(x - (cols - 1) / 2) * step, 2.75 - y * step, 0]))
                 k += 1
-        keys = VGroup(*[label(rf"\texttt{{{name.replace('_', chr(92) + '_')}}}: \ {n:,}", font_size=18,
+        squares = VGroup(*rows)
+        keys = VGroup(*[label(rf"\texttt{{{name.replace('_', chr(92) + '_')}}}: \ {n:,}", font_size=27,
                               color=PKC[i % len(PKC)]) for i, (name, n) in enumerate(groups)]).arrange_in_grid(
-            rows=2, buff=(0.6, 0.18), col_alignments="l" * 4)
-        keys.next_to(squares, DOWN, buff=0.4).set_x(0)
+            rows=2, buff=(0.5, 0.16), col_alignments="l" * 4)
+        keys.next_to(squares, DOWN, buff=0.3).set_x(0)
         stats = VGroup(
-            label(rf"{total:,} Python modules, \ {r['lines']:,} lines", font_size=22, color=WHITE),
-            label(rf"{r['n_edges']:,} imports between them", font_size=22, color=GREY_A),
-            label(rf"{len(r['cycles'])} import cycles, \ {r['upward']} imports that break the layering", font_size=22,
-                  color=NO),
-            label(rf"{hist['commits']} commits between {hist['first']} and {hist['last']}", font_size=20,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.18)
-        stats.next_to(keys, DOWN, buff=0.5).set_x(0)
+            label(rf"{total:,} modules, \ {r['lines']:,} lines", font_size=36, color=WHITE),
+            label(rf"{r['n_edges']:,} imports", font_size=36, color=GREY_A),
+            label(rf"{len(r['cycles'])} import cycles, \ {r['upward']} the wrong way", font_size=36, color=NO),
+            label(rf"{hist['commits']:,} commits in the first month", font_size=36, color=HEAD),
+        ).arrange_in_grid(rows=2, buff=(0.9, 0.24), col_alignments="ll")
+        stats.next_to(keys, DOWN, buff=0.4).set_x(0)
+        day = label(r"this repository on 6 November 2026", font_size=20, color=GREY_B).to_corner(DR, buff=0.25)
         with self.voiceover(
             "This part is about software as something large and long-lived, built and changed by many hands. So "
             "the first specimen is the software that made this series. <bookmark mark='a'/> Each square is one "
             "Python module of this repository, coloured by where it lives: the shared library, the scenes of each "
-            "series, the tools and the tests. <bookmark mark='b'/> About two and a half thousand modules and six "
-            "hundred thousand lines, joined by five and a half thousand imports. <bookmark mark='c'/> We will "
+            "series, the tools and the tests. <bookmark mark='b'/> On the day we wrote this part, two thousand "
+            "six hundred modules and six hundred thousand lines, joined by more than five and a half thousand imports. <bookmark mark='c'/> We will "
             "measure it like any other system: its dependencies, its cycles, the places where its own rules are "
-            "broken. There are five import cycles, and two imports that run the wrong way between its layers. "
-            "<bookmark mark='d'/> And it has a history: about a hundred and sixty commits in its first five days, every one of "
+            "broken. There are five import cycles, and three imports that run the wrong way between its layers. "
+            "<bookmark mark='d'/> And it has a history: thirteen hundred commits in its first month, every one of "
             "them recorded, which we will mine for a kind of coupling no import statement shows. It is not a large "
             "system by industrial standards, but it is large enough to show every problem in this part."
-        ) as vo:
-            self.play(FadeIn(head))
+        ) as vo, self.wide():
+            grey = squares.copy().set_fill(GREY_D)
+            self.play(FadeIn(head), LaggedStart(*[FadeIn(s) for s in grey], lag_ratio=0.3), run_time=5)
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(s) for s in squares], lag_ratio=0.0008), run_time=3)
+            self.play(FadeOut(grey), LaggedStart(*[FadeIn(s) for s in squares], lag_ratio=0.3), FadeIn(day),
+                      run_time=3)
             self.play(FadeIn(keys))
             vo.wait_until("b")
             self.play(FadeIn(stats[0]), FadeIn(stats[1]))
