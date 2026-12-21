@@ -210,7 +210,7 @@ RICARDO_1817 = Table(
     where="chapter 7",
     read="Library of Economics and Liberty (econlib.org)",
     checked="2026-11-18",
-    data={"england": {"cloth": 100, "wine": 120}, "portugal": {"cloth": 90, "wine": 80},
+    data={"England": {"cloth": 100, "wine": 120}, "Portugal": {"cloth": 90, "wine": 80},
           "units": "the labour of so many men for a year"},
 )
 
@@ -2098,16 +2098,6 @@ SAMUELSON_ULAM = Table(
                    "doctrine for themselves or to believe it after it was explained to them."},
     note="the wording of Ulam's question and the date it was asked differ between accounts; the film says 'as "
          "Samuelson told it'",
-)
-RICARDO_1817 = Table(
-    key="ricardo_1817",
-    cite="D. Ricardo, On the Principles of Political Economy and Taxation (John Murray, 1817), chapter 7, \"On Foreign "
-         "Trade\"",
-    tag="Ricardo (1817), ch. 7",
-    where="the four numbers: the labour of men for a year to make a quantity of cloth and of wine",
-    read="the standard text of chapter 7",
-    checked="2026-11-20",
-    data={"England": {"cloth": 100, "wine": 120}, "Portugal": {"cloth": 90, "wine": 80}},
 )
 BERNHOFEN_BROWN_2004 = Table(
     key="bernhofen_brown_2004",

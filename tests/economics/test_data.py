@@ -94,3 +94,12 @@ def test_kuznets_tables_add_up():
     assert abs(sum(b["boskin_1996"]) - b["boskin_total"]) < 1e-9
     assert abs(sum(b["lebow_rudd_2003"]) - b["lebow_rudd_total"]) < 1e-9
     assert abs(sum(b["moulton_2018"]) - b["moulton_total"]) < 1e-9
+
+
+def test_no_table_is_defined_twice():
+    # a second RICARDO_1817 once replaced the first, and Part 1 could no longer be computed from an empty cache
+    import re
+    from pathlib import Path
+
+    names = re.findall(r"^([A-Z][A-Z0-9_]*) = Table\(", Path(tables.__file__).read_text(encoding="utf-8"), re.M)
+    assert len(names) > 100 and not {n for n in names if names.count(n) > 1}

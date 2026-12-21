@@ -129,7 +129,7 @@ def compute_ricardo() -> dict:
     for k in ("fish", "coconuts"):
         assert r["total_trade"][k] >= r["total_alone"][k] - 1e-9
     rc = tables.RICARDO_1817.data
-    eng, por = rc["england"], rc["portugal"]
+    eng, por = rc["England"], rc["Portugal"]
     return {**r, "joint": cr.joint_frontier(r),
             "ricardo": {"england": eng, "portugal": por,
                         "england_oc_wine": eng["wine"] / eng["cloth"], "portugal_oc_wine": por["wine"] / por["cloth"]}}
