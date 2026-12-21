@@ -61,7 +61,7 @@ def run(seed=0):
     logA = rng.normal(0, p["sd_logA"], p["n"])
     for sd in p["sd_wedge"]:
         m = ge.misallocation(logA, rng.normal(0, sd, p["n"]), sigma=p["sigma"])
-        lab.row(f"misallocation, wedge sd {sd}: output lost (direct; lognormal formula)",
+        lab.row(f"misallocation, wedge sd {sd}: output to gain (direct; lognormal formula)",
                 f"{100 * m['gain']:.0f}%; {100 * m['lognormal']:.0f}%")
 
     d = data.ajr()

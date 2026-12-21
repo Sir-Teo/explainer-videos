@@ -64,10 +64,10 @@ class Misallocation(VoiceoverScene):
         h1 = hist(a1, lo["log_tfpr"], CONS)
         h2 = hist(a2, hi["log_tfpr"], WEDGE)
         t1 = VGroup(label(rf"island A: \ sd {lo['sd_log_tfpr']:.2f}", font_size=21, color=CONS),
-                    label(rf"output lost: \ {pc(lo['gain'], 0)} \ (formula {pc(lo['lognormal'], 0)})", font_size=19,
+                    label(rf"output to gain: \ {pc(lo['gain'], 0)} \ (formula {pc(lo['lognormal'], 0)})", font_size=19,
                           color=GREY_A)).arrange(DOWN, buff=0.1).next_to(a1, UP, buff=0.25)
         t2 = VGroup(label(rf"island B: \ sd {hi['sd_log_tfpr']:.2f}", font_size=21, color=WEDGE),
-                    label(rf"output lost: \ {pc(hi['gain'], 0)} \ (formula {pc(hi['lognormal'], 0)})", font_size=19,
+                    label(rf"output to gain: \ {pc(hi['gain'], 0)} \ (formula {pc(hi['lognormal'], 0)})", font_size=19,
                           color=GREY_A)).arrange(DOWN, buff=0.1).next_to(a2, UP, buff=0.25)
         head = label(rf"{commas(p['n'])} plants, \ the same physical productivities, \ two sets of wedges; \ "
                      rf"$\sigma = {p['sigma']:g}$", font_size=21, color=GREY_A).to_edge(UP, buff=0.3)
@@ -78,9 +78,9 @@ class Misallocation(VoiceoverScene):
             f"standard deviation of about {lo['sd_log_tfpr']:.2f} in logs. Moving labour until revenue products are "
             f"equal would raise output by {100 * lo['gain']:.0f} percent; the formula says "
             f"{100 * lo['lognormal']:.0f}. <bookmark mark='b'/> In economy B the wedges are larger, a standard "
-            f"deviation of {hi['sd_log_tfpr']:.2f}, and the loss is {100 * hi['gain']:.0f} percent. Because the "
-            "loss grows with the variance of the wedges, a spread less than twice as wide brings a loss more than four "
-            "times as large. "
+            f"deviation of {hi['sd_log_tfpr']:.2f}, and the same move would raise it by {100 * hi['gain']:.0f} "
+            "percent. Because the gain grows with the variance of the wedges, a spread less than twice as wide leaves "
+            "more than four times as much to gain. "
             "<bookmark mark='c'/> Same people, same plants, same technology: very different output."
         ) as vo:
             self.play(FadeIn(head), FadeIn(a1), FadeIn(a2), FadeIn(tag))

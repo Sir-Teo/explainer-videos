@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -58,49 +61,36 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        l_, r, a, b, p, j = (load(k) for k in ("light", "romer", "ah", "bloom", "plants", "ajr"))
+        l_, r, b, p, j = (load(k) for k in ("light", "romer", "bloom", "plants", "ajr"))
         items = [
-            (rf"the price of light: \ about {commas(round(l_['ratio_1800_1992'], -3))} times cheaper, \ 1800 to 1992",
-             LIGHT),
-            (r"ideas are non-rival: \ increasing returns, \ and room for monopoly", IDEA),
-            (r"AK and learning by doing: \ growth without end, \ on a knife edge", OUTPUT),
-            (rf"Romer: \ research for profit; \ {pc(r['g'], 0)} a year on the island; \ too little research", RESEARCH),
-            (rf"creative destruction: \ too much research for small steps, \ too little for large", WEDGE),
-            (rf"harder to find: \ researchers $\times${b['effort_factor']}, \ research productivity $\div${b['productivity_factor']}",
-             HOLD),
-            (r"diffusion: \ 45 years on average from invention to adoption", OUTPUT),
-            (rf"misallocation: \ {pc(p['economies'][p['hi']]['gain'], 0)} of output lost on the island with wide wedges",
-             WEDGE),
-            (rf"settler mortality: \ 2SLS {j['iv']:.2f} against OLS {j['ols']:.2f}, \ and Albouy's critique", INST),
-            (r"borders: \ the Koreas, \ Nogales, \ the mita's 25\%", INST),
-            (r"directed technical change: \ the premium rises with supply only if $\sigma > 2$", SKILL),
-            (r"patents, \ a dial on research \ (social return 30--58\%), \ and an empty planet", GREY_A),
+            (B.pic("light_bulb", 1.4), rf"{commas(round(l_['ratio_1800_1992'], -3))} times cheaper light", LIGHT),
+            (D.book(1.4), r"ideas: use one, and it's still there", IDEA),
+            (B.plot((lambda x: 0.1 + 0.8 * x * x, OUTPUT), w=2.2, h=1.4), r"growth without end, on a knife edge", OUTPUT),
+            (B.say_(pc(r["g"], 0), RESEARCH, 76), r"a year, and too little research", RESEARCH),
+            (B.crossed(D.factory(1.5)), r"the new destroys the old", WEDGE),
+            (B.row(label(rf"$\times{b['effort_factor']}$", font_size=52, color=GREY_B), label(rf"$\div{b['productivity_factor']}$", font_size=58, color=HOLD), buff=0.3), r"more researchers, less from each", HOLD),
+            (B.say_(r"45", OUTPUT, 84), r"years, from invention to adoption", OUTPUT),
+            (B.say_(pc(p["economies"][p["hi"]]["gain"], 0), WEDGE, 76), r"more output, with the widest wedges gone", WEDGE),
+            (B.row(label(f"{j['ols']:.2f}", font_size=48, color=GREY_B), B.arrow(0.6), label(f"{j['iv']:.2f}", font_size=54, color=INST), buff=0.15), r"institutions: OLS, then 2SLS", INST),
+            (B.row(D.house(1.2), DashedLine(UP * 0.7, DOWN * 0.7, color=INST, stroke_width=5), D.house(0.7), buff=0.25, edge=ORIGIN), r"borders tell the same story", INST),
+            (B.pic("two_paths", 1.3), r"invention follows profit", SKILL),
+            (D.certificate(1.8, title="PATENT"), r"patents: a dial. and an empty planet?", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 21, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 21, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part twenty-one in twelve lines. <bookmark mark='a'/> The labour cost of light fell about forty-five "
-            "thousand times between 1800 and 1992. Ideas are non-rival, which brings increasing returns and needs "
-            "monopoly or public money to pay for them. AK models grow for ever, on a knife edge. Romer's economy "
-            "invents for profit and does too little of it. Creative destruction can bring too much research or too "
-            "little, depending on the size of the steps. Researchers multiplied twenty-three times while research "
-            "productivity fell forty-one times: ideas are getting harder to find. Countries adopt technologies "
-            "forty-five years after their invention, on average. Misallocation can cost tens of percent of output. "
-            "Settler mortality, as an instrument, says institutions explain most income differences among former "
-            "colonies, if it is valid. Borders tell the same story. The direction of invention responds to profit. "
-            "And patents, a dial on the return to research, and a planet that may empty."
+            "Part twenty-one in twelve lines. <bookmark mark='r1'/> The labour cost of light fell about forty-five "
+            "thousand times between 1800 and 1992. <bookmark mark='r2'/> Ideas are non-rival, which brings increasing returns and needs "
+            "monopoly or public money to pay for them. <bookmark mark='r3'/> AK models grow for ever, on a knife edge. <bookmark mark='r4'/> Romer's economy "
+            "invents for profit and does too little of it. <bookmark mark='r5'/> Creative destruction can bring too much research or too "
+            "little, depending on the size of the steps. <bookmark mark='r6'/> Researchers multiplied twenty-three times while research "
+            "productivity fell forty-one times: ideas are getting harder to find. <bookmark mark='r7'/> Countries adopt technologies "
+            "forty-five years after their invention, on average. <bookmark mark='r8'/> Misallocation can cost tens of percent of output. "
+            "<bookmark mark='r9'/> Settler mortality, as an instrument, says institutions explain most income differences among former "
+            "colonies, if it is valid. <bookmark mark='r10'/> Borders tell the same story. <bookmark mark='r11'/> The direction of invention responds to profit. "
+            "<bookmark mark='r12'/> And patents, a dial on the return to research, and a planet that may empty."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
-        del a
+            B.mosaic(self, items, run_time=46.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

@@ -144,7 +144,7 @@ $\ln(Y_{\text{eff}}/Y) = \sigma v/2$ in the one-factor model.*
 $L_i \propto A_i^{\sigma-1}\tau_i^{-\sigma}$. Substituting, $Y \propto (\sum A^{\sigma-1}\tau^{1-\sigma})^{1/e} /
 \sum A^{\sigma-1}\tau^{-\sigma}$, and the efficient allocation sets $\tau_i = 1$. With $\ln\tau \sim N(0, v)$ independent
 of $A$ and many plants, $E\tau^{1-\sigma} = e^{(\sigma-1)^2v/2}$ and $E\tau^{-\sigma} = e^{\sigma^2 v/2}$, so
-$Y/Y_{\text{eff}} = e^{[\sigma(\sigma-1) - \sigma^2]v/2} = e^{-\sigma v/2}$. With $\sigma = 3$ and sd 0.65, the loss is
+$Y/Y_{\text{eff}} = e^{[\sigma(\sigma-1) - \sigma^2]v/2} = e^{-\sigma v/2}$. With $\sigma = 3$ and sd 0.65, equalizing revenue products would raise output by
 $e^{1.5 \times 0.42} - 1 \approx 88\%$, as Agora finds on 4,000 plants (with 400 plants the sample misses the tails).
 
 **7.** *Settler mortality: with the first stage $-0.61$ and the reduced form $-0.57$, compute the 2SLS estimate, and
