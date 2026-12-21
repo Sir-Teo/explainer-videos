@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -15,24 +18,7 @@ class Residents(VoiceoverScene):
 
     def britain(self):
         r = load("roth")
-        rows = [c for c in r["clearinghouses"] if c[0] not in ("osteopaths before 1994", "osteopaths from 1994",
-                                                                 "pharmacists")]
-        head = label(r"Britain's natural experiment: \ a different clearinghouse in each region", font_size=26,
-                     color=E.ACCENT).to_edge(UP, buff=0.35)
-        hdr = VGroup(label(r"market", font_size=20, color=GREY_B).move_to([-3.4, 2.5, 0]),
-                     label(r"stable?", font_size=20, color=GREY_B).move_to([0.6, 2.5, 0]),
-                     label(r"still in use?", font_size=20, color=GREY_B).move_to([3.2, 2.5, 0]))
-        grid = VGroup()
-        for i, (name, stable, used) in enumerate(rows):
-            y = 1.9 - 0.52 * i
-            grid.add(VGroup(label(name, font_size=21, color=WHITE if i else STABLE).move_to([-3.4, y, 0]),
-                            label("yes" if stable else "no", font_size=22,
-                                  color=STABLE if stable else REJECT).move_to([0.6, y, 0]),
-                            label("yes" if used else "no", font_size=22,
-                                  color=STABLE if used else REJECT).move_to([3.2, y, 0])))
-        foot = label(r"the two unstable survivors each matched one medical school to one hospital", font_size=21,
-                     color=GREY_A).to_edge(DOWN, buff=0.8)
-        tag = published_tag(r"Roth, AER 81(3) (1991); \ Roth, Nobel lecture (2012)", corner=DR, font_size=13)
+        tag = published_tag(r"Roth, AER 81(3) (1991); \ Roth, Nobel lecture (2012)", corner=DR, font_size=16)
         with self.voiceover(
             "In 1984 Roth showed that the doctors' clearinghouse produced stable matches, and argued that this was "
             "why it had survived: a match that a doctor and a hospital could both profitably walk away from would "
@@ -45,13 +31,13 @@ class Residents(VoiceoverScene):
             "at the London Hospital, but each matched the students of one medical school to the jobs of one "
             "hospital, where it was hard to act on an instability."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr), FadeIn(grid[0]), FadeIn(tag))
-            vo.wait_until("b")
-            self.play(FadeIn(grid[1]), FadeIn(grid[2]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(g) for g in grid[3:7]], lag_ratio=0.4), run_time=2.5)
-            vo.wait_until("d")
-            self.play(FadeIn(grid[7]), FadeIn(grid[8]), FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.hospital(3.0), B.pic("lock", 2.2), buff=1.2), r"stable, so it survived?", E.ACCENT),
+                B.Panel(B.many(lambda k: B.named(D.hospital(1.6), (r"Edinburgh", r"Cardiff", r"Birmingham", r"Newcastle", r"Sheffield", r"London")[k], GREY_A, 30), 6, 3, 0.45), r"Britain: each region built its own", E.ACCENT),
+                B.Panel(B.row(*[B.named(D.hospital(2.4), t, STABLE, 40) for t in (r"Edinburgh 1969", r"Cardiff")], buff=2.0), r"stable, and still in use", STABLE),
+                B.Panel(B.row(*[B.named(B.crossed(D.hospital(1.8)), t, REJECT, 32) for t in (r"Birmingham", r"Edinburgh 1967", r"Newcastle", r"Sheffield")], buff=0.7), r"unstable, and abandoned", REJECT),
+                B.Panel(B.row(*[B.named(VGroup(D.schoolhouse(1.6), B.arrow(0.8), D.hospital(1.6)).arrange(RIGHT, buff=0.2), t, HELD, 38) for t in (r"Cambridge", r"London Hospital")], buff=1.4), r"two unstable ones lived: one school, one hospital", HELD),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):
@@ -84,21 +70,8 @@ class Residents(VoiceoverScene):
     def couples(self):
         r = load("roth")
         w = r["women_students"]
-        rows = VGroup(
-            label(rf"1950s: \ almost no women in American medical schools; \ 1970s: \ about "
-                  rf"{w['1970s'] * 100:.0f}\%; \ now about half", font_size=23),
-            label(r"married couples got jobs far apart, \ and began to arrange jobs outside the match", font_size=23,
-                  color=REJECT),
-            label(r"a couple wants a pair of jobs: \ with couples, \ a stable matching may not even exist",
-                  font_size=23, color=HELD),
-            label(r"1995: \ Roth and Elliott Peranson are asked to redesign the match", font_size=23, color=PROPOSE),
-            label(r"1998: \ applicants ask, \ couples rank pairs of jobs, \ and the algorithm searches for stability",
-                  font_size=23, color=STABLE),
-            label(rf"about {r['nrmp_positions']:,} positions a year by 2012; \ the design now runs dozens of medical "
-                  r"markets".replace(",", "{,}", 1), font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Roth and Peranson, AER 89(4) (1999); \ Roth, Nobel lecture (2012)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "The American match met its own crisis. <bookmark mark='a'/> In the 1950s there were almost no women "
             "in American medical schools; by the 1970s about a tenth of students were women, and today about half. "
@@ -111,8 +84,13 @@ class Residents(VoiceoverScene):
             "<bookmark mark='f'/> By 2012 the match placed about twenty-five thousand doctors a year, and the same "
             "design runs dozens of other medical markets."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, rr in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(rr, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.stethoscope(2.6), D.person(2.6, color=E.ACCENT), buff=1.0), r"the American match meets its own crisis", E.ACCENT),
+                B.Panel(B.bars([(1.5, r"almost none", r"1950s", GREY_B), (100 * w["1970s"], rf"{100 * w['1970s']:.0f}\%", r"1970s", PROPOSE), (50, r"about half", r"today", PROPOSE)], width=1.7, buff=1.6), r"women among medical students", PROPOSE),
+                B.Panel(B.row(D.person(2.2, color=REJECT), DashedLine(LEFT * 2.6, RIGHT * 2.6, stroke_width=7, color=GREY_B), D.person(2.2, color=REJECT), buff=0.5), r"couples were sent to jobs far apart", REJECT),
+                B.Panel(B.row(B.people(2, HELD, 2.2, buff=0.05), B.arrow(), D.hospital(2.0), D.hospital(2.0), buff=0.6), r"a couple wants a pair of jobs", HELD),
+                B.Panel(B.row(B.people(2, PROPOSE, 2.2, buff=0.5), D.blueprint(2.6), buff=1.2), r"1995: Roth and Peranson redesign it", PROPOSE),
+                B.Panel(B.then(B.people(2, STABLE, 1.9, buff=0.05), B.note_(r"pairs of jobs", STABLE, 46), D.magnifier(0.9)), r"1998: couples rank pairs", STABLE),
+                B.Panel(B.say_(rf"{r['nrmp_positions']:,}".replace(",", "{,}"), E.ACCENT, 170), r"doctors placed a year, by 2012 (about)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

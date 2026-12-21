@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -20,18 +23,8 @@ class Mechanisms(VoiceoverScene):
         self.checklist()
 
     def rules(self):
-        rows = VGroup(
-            label(r"a mechanism: \ a rule that turns what people say into what happens", font_size=26, color=MECH),
-            label(r"an auction, \ a vote, \ a school assignment, \ a tax: \ all mechanisms", font_size=24),
-            label(r"people know things the designer doesn't: \ their values, \ their preferences, \ their costs",
-                  font_size=24, color=GREY_A),
-            label(r"and they'll say whatever gets them the most, \ given how others play", font_size=24,
-                  color=REJECT),
-            label(r"Leonid Hurwicz, \ from 1960: \ design the rule knowing it will be played", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Hurwicz (1960, 1972); \ the Nobel prize to Hurwicz, Maskin and Myerson (2007)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The Boston rule is a mechanism. <bookmark mark='a'/> A mechanism is any rule that turns what people "
             "say into what happens. <bookmark mark='b'/> An auction is one, and so is a vote, a school assignment, "
@@ -42,10 +35,14 @@ class Mechanisms(VoiceoverScene):
             "they will be played as games. He shared the 2007 Nobel prize for it, with Eric Maskin and Roger "
             "Myerson."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.gear(1.5), r"the Boston rule is a mechanism", MECH),
+                B.Panel(B.then(B.bubble(r"what we say", WHITE, 46), D.gear(1.0, color=MECH), B.note_(r"what happens", MECH, 46)), r"words in, outcomes out", MECH),
+                B.Panel(B.row(B.named(D.gavel(2.2), r"auction", GREY_A, 38), B.named(B.pic("clipboard", 1.9), r"vote", GREY_A, 38), B.named(D.schoolhouse(2.0), r"school place", GREY_A, 38), B.named(D.calculator(1.4), r"tax", GREY_A, 38), buff=1.0), r"all of them mechanisms", WHITE),
+                B.Panel(B.row(*[VGroup(B.pic("lock", 0.9), D.person(1.8, color=c)).arrange(DOWN, buff=0.2) for c in (ANA, BO, DARA, FRIDAY)], buff=0.9), r"each knows things the designer doesn't", GREY_A),
+                B.Panel(B.row(B.pic("mask", 2.2), B.coins(5, 2.2), buff=1.2), r"and says whatever pays best", REJECT),
+                B.Panel(B.row(D.person(2.8, color=E.ACCENT), D.blueprint(3.0), buff=0.9), r"Hurwicz: design it knowing it will be played", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def picture(self):
@@ -94,33 +91,12 @@ class Mechanisms(VoiceoverScene):
         self.clear_scene()
 
     def checklist(self):
-        head = label(r"what a designer wants, \ and what each rule delivers", font_size=28,
-                     color=E.ACCENT).to_edge(UP, buff=0.35)
-        cols = [r"efficient", r"truth is safe", r"voluntary", r"pays for itself", r"stable"]
-        rules = [
-            (r"Vickrey--Clarke--Groves", ["y", "y", "y", "n", "-"], MONEY),
-            (r"double auction", ["n", "n", "y", "y", "-"], HELD),
-            (r"the Boston rule", ["n", "n", "y", "y", "n"], REJECT),
-            (r"deferred acceptance", ["~", "~", "y", "y", "y"], STABLE),
-            (r"top trading cycles", ["y", "y", "y", "y", "n"], KIDNEY),
-        ]
-        xs = [-2.3, -0.2, 1.7, 3.5, 5.4]
-        hdr = VGroup(*[label(c, font_size=20, color=GREY_B).move_to([x, 2.3, 0]) for c, x in zip(cols, xs)])
-        sym = {"y": (r"\checkmark", STABLE), "n": (r"\times", REJECT), "~": (r"\sim", HELD), "-": (r"\cdot", GREY_C)}
-        rows = VGroup()
-        for i, (name, marks, c) in enumerate(rules):
-            y = 1.55 - 0.72 * i
-            g = VGroup(label(name, font_size=22, color=c).move_to([-5.8, y, 0], aligned_edge=LEFT))
-            for m, x in zip(marks, xs):
-                s, col = sym[m]
-                g.add(MathTex(s, font_size=38, color=col).move_to([x, y, 0]))
-            rows.add(g)
-        foot = VGroup(
-            label(r"$\sim$: \ for the proposing side only; \ efficient among stable matchings for them", font_size=19,
-                  color=GREY_A),
-            label(r"no rule ticks every box: \ Gibbard and Satterthwaite (1973, 1975) for votes, \ Myerson and "
-                  r"Satterthwaite (1983) for trade", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.45)
+        def ticks(name, marks):
+            want = (r"efficient", r"truthful", r"voluntary", r"pays its way", r"stable")
+            look = {"y": (r"\checkmark", STABLE), "n": (r"\times", REJECT), "~": (r"\sim", HELD), "-": (r"\cdot", GREY_C)}
+            g = VGroup(*[VGroup(MathTex(look[m][0], font_size=110, color=look[m][1]), label(w, font_size=34, color=GREY_A)).arrange(DOWN, buff=0.35)
+                         for m, w in zip(marks, want)]).arrange(RIGHT, buff=0.6, aligned_edge=DOWN)
+            return VGroup(label(name, font_size=56), g).arrange(DOWN, buff=0.6)
         with self.voiceover(
             "Here is what a designer usually wants. The outcome should be efficient. Telling the truth should be "
             "safe. Taking part should be voluntary, with nobody worse off than if they had stayed away. The rule "
@@ -133,10 +109,13 @@ class Mechanisms(VoiceoverScene):
             "cycles, in chapter nine, is efficient and truthful but not stable. <bookmark mark='f'/> No rule ticks "
             "every box, and there are theorems saying none can."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            vo.wait_until("f")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.many(lambda k: B.note_((r"efficient", r"truth is safe", r"voluntary", r"pays its way", r"stable")[k], GREY_B, 40, 3.4), 5, 3, 0.35), r"five things a designer wants", E.ACCENT),
+                B.Panel(ticks(r"Vickrey--Clarke--Groves", "yyyn-"), r"truthful, but needs outside money", MONEY),
+                B.Panel(ticks(r"double auction", "nnyy-"), r"pays its way, but loses trades", HELD),
+                B.Panel(ticks(r"the Boston rule", "nnyyn"), r"fails on truth, and on stability", REJECT),
+                B.Panel(ticks(r"deferred acceptance", "~~yyy"), r"stable; truthful for the side that asks", STABLE),
+                B.Panel(ticks(r"top trading cycles", "yyyyn"), r"efficient and truthful, not stable", KIDNEY),
+                B.Panel(B.crossed(B.many(lambda k: Square(0.8, stroke_width=6, stroke_color=STABLE), 5, 5, 0.35)), r"no rule can tick every box", E.ACCENT),
+            ])
         self.clear_scene()

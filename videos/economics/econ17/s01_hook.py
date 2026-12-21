@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -141,23 +144,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"can a rule make people want to tell the truth?", font_size=29, color=MECH),
-            label(r"can it give an outcome nobody wants to break, \ with a pair who'd rather go off together?",
-                  font_size=28, color=STABLE),
-            label(r"and when the rules are wrong, \ what happens to a market?", font_size=29, color=REJECT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Part sixteen designed markets with prices. This part asks whether a market can be engineered when "
             "prices cannot do the work. <bookmark mark='a'/> Can a rule make it safe for people to say what they "
             "really want? <bookmark mark='b'/> Can it find an outcome nobody wants to break, with no pair who would "
             "rather go off together? <bookmark mark='c'/> And when the rules are wrong, what happens to a market?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, rr in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(rr, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.crossed(D.price_tag("$", 2.6)), B.pic("matching", 3.0), buff=1.6), r"when prices can't do the work", E.ACCENT),
+                B.Panel(B.row(D.person(2.8, color=MECH), B.bubble(r"what I really want", MECH, 48), buff=0.4), r"can a rule make the truth safe?", MECH),
+                B.Panel(B.row(B.people(2, STABLE, 2.4, buff=0.05), B.pic("ring", 2.0), buff=1.2), r"an outcome nobody wants to break?", STABLE),
+                B.Panel(B.pic("maze", 3.4), r"and what if the rules are wrong?", REJECT),
+            ])
         self.clear_scene()
 
     def title(self):

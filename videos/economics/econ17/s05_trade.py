@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -61,20 +64,8 @@ class Trade(VoiceoverScene):
         self.clear_scene()
 
     def subsidy(self):
-        t = load("trade")
-        rows = VGroup(
-            label(r"why: \ run Vickrey's rule on both sides", font_size=26, color=MECH),
-            label(r"the buyer pays the seller's cost; \ the seller receives the buyer's value", font_size=24),
-            label(r"truth is safe for both, \ and every good trade happens", font_size=24, color=STABLE),
-            label(rf"but each trade leaves a gap, \ $v - c$, \ that someone outside must pay: \ "
-                  rf"{t['exact']['efficient']:.3f} on average, \ the whole surplus", font_size=24, color=MONEY),
-            label(r"by the envelope argument of part sixteen, \ every efficient truthful rule costs as much", font_size=23,
-                  color=GREY_A),
-            label(r"so bargaining under private information always wastes some trades: \ the market's own friction",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Myerson and Satterthwaite, JET 29(2) (1983); \ Chatterjee and Samuelson, Oper.\ Res.\ "
-                            r"31(5) (1983)", corner=DR, font_size=12)
+                            r"31(5) (1983)", corner=DR, font_size=16)
         with self.voiceover(
             "There is a short way to see why. <bookmark mark='a'/> Run Vickrey's rule on both sides at once. "
             "<bookmark mark='b'/> The buyer pays the seller's cost, and the seller receives the buyer's value. "
@@ -85,8 +76,13 @@ class Trade(VoiceoverScene):
             "with truthful reports costs the same. <bookmark mark='f'/> So when values are private, bargaining "
             "always wastes some good trades. It is a friction in the market itself, and no designer can remove it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.6, color=BO), D.scales(3.0), D.person(2.6, color=DARA), buff=0.8), r"a short way to see why", MECH),
+                B.Panel(B.row(B.named(D.person(2.2, color=BO), r"buyer", BO, 40), D.gavel(2.4), B.named(D.person(2.2, color=DARA), r"seller", DARA, 40), buff=1.2), r"Vickrey's rule, on both sides at once", MECH),
+                B.Panel(B.bars([(0.35, r"$c$", r"the buyer pays", BO), (0.8, r"$v$", r"the seller receives", DARA)], width=1.8, buff=2.6), r"each faces the other's number", WHITE),
+                B.Panel(B.row(B.people(2, STABLE, 2.4), B.pic("shield_check", 2.4), buff=1.2), r"truth is safe, and every good trade happens", STABLE),
+                B.Panel(B.row(B.bars([(0.35, r"paid in", "", BO), (0.8, r"paid out", "", DARA)], width=1.5, buff=0.8), label(r"gap: $\frac{1}{6}$", font_size=110, color=MONEY), buff=1.6), r"someone outside must fill the gap", MONEY),
+                B.Panel(B.row(*[B.note_(r"any such rule", GREY_B, 36) for _ in range(2)], label(r"$= \frac{1}{6}$", font_size=110, color=MONEY), buff=0.6), r"every efficient, truthful rule costs as much", GREY_A),
+                B.Panel(B.row(B.named(D.person(2.0, color=BO), r"worth 60", BO, 40), B.crossed(B.arrow(2.6, GREY_B)), B.named(D.person(2.0, color=DARA), r"costs 50", DARA, 40), buff=0.8), r"so some good trades never happen (an example)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

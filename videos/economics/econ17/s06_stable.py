@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 APPS = ("ana", "bo", "chidi", "dara")
@@ -114,19 +117,7 @@ class Stable(VoiceoverScene):
         self.clear_scene()
 
     def proof(self):
-        rows = VGroup(
-            label(r"it ends: \ nobody asks the same workshop twice", font_size=25),
-            label(r"everyone ends up placed, \ if there are places and everyone is acceptable", font_size=24,
-                  color=GREY_A),
-            label(r"it is stable: \ if Ana prefers a workshop to her own, \ she asked it first", font_size=24,
-                  color=STABLE),
-            label(r"and it turned her away, \ for someone it liked better; \ and a workshop's holdings only improve",
-                  font_size=24, color=STABLE),
-            label(r"so that workshop prefers whoever it ends with to Ana: \ no blocking pair", font_size=25,
-                  color=E.ACCENT),
-            label(r"Gale and Shapley, \ 1962: \ a stable matching always exists", font_size=25, color=PROPOSE),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
-        tag = published_tag(r"Gale and Shapley, Amer.\ Math.\ Monthly 69(1) (1962)", corner=DR, font_size=13)
+        tag = published_tag(r"Gale and Shapley, Amer.\ Math.\ Monthly 69(1) (1962)", corner=DR, font_size=16)
         with self.voiceover(
             "Why does it always work? <bookmark mark='a'/> It must end, because no apprentice asks the same "
             "workshop twice. <bookmark mark='b'/> With enough places and everyone acceptable, everyone ends up "
@@ -137,8 +128,13 @@ class Stable(VoiceoverScene):
             "<bookmark mark='f'/> That is Gale and Shapley's theorem of 1962: a stable matching always exists, "
             "and the algorithm finds one."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("matching", 3.4), r"why does it always work?", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=PROPOSE), B.crossed(B.note_(r"asked", GREY_B, 44)), B.crossed(B.note_(r"asked", GREY_B, 44)), B.arrow(), B.note_(r"next", PROPOSE, 44), buff=0.5), r"nobody asks twice, so it ends", GREY_A),
+                B.Panel(B.row(*[VGroup(D.person(1.4, color=PROPOSE), D.shop(1.5)).arrange(DOWN, buff=0.25) for _ in range(5)], buff=0.6), r"everyone ends up placed", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=ANA), B.arrow(2.0, ANA), D.shop(2.6), buff=0.7), r"Ana prefers this one? she asked it first", STABLE),
+                B.Panel(B.row(B.crossed(D.person(2.2, color=ANA)), D.shop(2.6), D.person(2.2, color=STABLE), D.trophy(1.6), buff=0.7), r"and it chose someone it liked better", STABLE),
+                B.Panel(B.row(D.person(2.4, color=ANA), B.crossed(B.arrow(2.4, GREY_B)), D.shop(2.6), buff=0.7), r"no pair wants to run off together", E.ACCENT),
+                B.Panel(B.row(B.people(2, STABLE, 2.4, buff=0.1), label(r"1962", font_size=130, color=PROPOSE), buff=1.4), r"Gale and Shapley: it always exists", PROPOSE),
+            ], tag=tag)
         self.clear_scene()

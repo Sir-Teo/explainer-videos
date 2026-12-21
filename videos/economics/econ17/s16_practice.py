@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -38,21 +41,8 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def work(self):
-        rows = VGroup(
-            label(r"learn the market's rules and frictions: \ who wants what, \ who may decide, \ what is forbidden",
-                  font_size=22),
-            label(r"choose the algorithm: \ stability, \ efficiency, \ safety of the truth; \ who asks",
-                  font_size=22, color=STABLE),
-            label(r"handle the details theory leaves out: \ couples, \ siblings, \ ties, \ quotas, \ capacities",
-                  font_size=22, color=HELD),
-            label(r"simulate it on last year's lists before anyone relies on it", font_size=22, color=PROPOSE),
-            label(r"explain it to parents, \ doctors and surgeons, \ and persuade them to trust it", font_size=22,
-                  color=E.ACCENT),
-            label(r"then evaluate: \ the match's lotteries are experiments \ (chapter twelve)", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Roth, Econometrica 70(4) (2002), ``The Economist as Engineer''", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "Roth called this work the economist as engineer. <bookmark mark='a'/> It starts by learning the "
             "market: who wants what, who has the right to decide, and what is forbidden. <bookmark mark='b'/> Then "
@@ -63,8 +53,13 @@ class Practice(VoiceoverScene):
             "surgeons, and persuading them to trust it, which is often the hardest part. "
             "<bookmark mark='f'/> And finally evaluating, using the lotteries the match itself runs."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.6, color=E.ACCENT), D.wrench(2.2), D.hardhat(1.6), buff=0.9), r"the economist as engineer", E.ACCENT),
+                B.Panel(B.row(D.magnifier(1.3), B.people(5, GREY_B, 1.5), buff=0.9), r"learn who wants what, and who decides", GREY_A),
+                B.Panel(B.row(D.scales(3.0), B.pic("matching", 2.6), buff=1.4), r"choose the algorithm, and who asks", STABLE),
+                B.Panel(B.many(lambda j: B.note_((r"couples", r"siblings", r"ties", r"quotas")[j], HELD, 46, 3.6), 4, 2, 0.4), r"the details theory leaves out", HELD),
+                B.Panel(B.row(D.laptop(3.4), D.spreadsheet(w=3.6, h=2.6), buff=1.0), r"run it on last year's lists", PROPOSE),
+                B.Panel(B.row(D.person(2.4, color=E.ACCENT), B.bubble(r"trust me", E.ACCENT, 46), B.people(5, GREY_B, 1.3), buff=0.5), r"explain it, the hardest part", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 2.4), B.arrow(), D.flask(2.6), buff=0.9), r"then learn from its lotteries", GREY_A),
+            ], tag=tag)
         self.clear_scene()

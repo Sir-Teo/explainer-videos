@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -15,17 +18,6 @@ class Lottery(VoiceoverScene):
         self.denver()
 
     def problem(self):
-        rows = VGroup(
-            label(r"do pupils at a sought-after school do better because of the school, \ or because of who applies?",
-                  font_size=23, color=E.ACCENT),
-            label(r"comparing its pupils with everyone else mixes the two", font_size=23, color=REJECT),
-            label(r"but when a school is oversubscribed, \ a match gives out its places partly by lottery",
-                  font_size=23, color=HELD),
-            label(r"among applicants of the same type, \ who wins is chance: \ an experiment, \ built into the "
-                  r"market", font_size=23, color=STABLE),
-            label(r"the catch: \ the chance of an offer differs by type \ (siblings first, \ say), \ so compare "
-                  r"within types", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "The match has one more gift, for researchers. <bookmark mark='a'/> Do pupils at a sought-after school "
             "do better because of the school, or because of who chooses to apply to it? "
@@ -36,10 +28,14 @@ class Lottery(VoiceoverScene):
             "offer differs by type. Siblings of current pupils may come first, for example. So the comparison must "
             "be made within types."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.schoolhouse(2.8), B.pic("dice", 2.2), buff=1.4), r"a gift for researchers", E.ACCENT),
+                B.Panel(B.row(B.named(D.schoolhouse(2.4), r"the school?", SCHOOL, 42), label(r"or", font_size=64), B.named(B.people(3, HELD, 1.5), r"who applies?", HELD, 42), buff=1.0), r"why do its pupils do better?", E.ACCENT),
+                B.Panel(B.row(B.people(4, HELD, 1.7), B.crossed(label("=", font_size=130)), B.people(4, GREY_B, 1.7), buff=0.8), r"comparing with everyone mixes the two", REJECT),
+                B.Panel(B.row(B.people(12, HELD, 0.95, 6, buff=0.2, lit=(1, 4, 7, 10)), B.pic("dice", 2.2), D.schoolhouse(2.2), buff=0.8), r"too many applicants: draw lots", HELD),
+                B.Panel(B.row(B.named(B.people(3, STABLE, 1.7), r"won the draw", STABLE, 40), B.named(B.people(3, GREY_B, 1.7), r"lost the draw", GREY_B, 40), buff=2.0), r"pure chance: an experiment in the market", STABLE),
+                B.Panel(B.row(B.named(VGroup(D.person(1.9, color=HELD), D.person(1.3, color=HELD)).arrange(RIGHT, buff=0.1, aligned_edge=DOWN), r"sibling there: better odds", HELD, 36), B.named(D.person(1.9, color=GREY_B), r"no sibling", GREY_B, 36), buff=2.2), r"so compare like with like", GREY_A),
+            ])
         self.clear_scene()
 
     def agora(self):

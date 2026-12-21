@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -46,19 +49,8 @@ class Failures(VoiceoverScene):
         self.clear_scene()
 
     def unravel(self):
-        rows = VGroup(
-            label(r"unravelling is everywhere that a scarce match is decided early", font_size=25, color=E.ACCENT),
-            label(r"clerks for American federal judges: \ hired earlier and earlier, \ despite repeated agreements "
-                  r"to wait", font_size=22),
-            label(r"medical fellowships, \ college football's bowl games, \ new lawyers and economists", font_size=22,
-                  color=GREY_A),
-            label(r"each employer gains by moving first, \ so an agreement to wait must be enforced, \ or made "
-                  r"safe to keep", font_size=22, color=REJECT),
-            label(r"a clearinghouse makes waiting safe: \ nothing is lost by joining at the agreed time",
-                  font_size=23, color=STABLE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Avery, Jolls, Posner and Roth, U.\ Chicago Law Rev.\ 68 (2001); \ Niederle and Roth "
-                            r"(2003)", corner=DR, font_size=12)
+                            r"(2003)", corner=DR, font_size=16)
         with self.voiceover(
             "Unravelling turns up wherever a scarce match is decided early. <bookmark mark='a'/> American federal "
             "judges have hired their clerks earlier and earlier, despite repeated agreements among the judges to "
@@ -67,10 +59,13 @@ class Failures(VoiceoverScene):
             "agreement to wait must be enforced, or made safe to keep. <bookmark mark='d'/> A clearinghouse makes "
             "waiting safe: anyone who joins at the agreed time loses nothing by having waited."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.pic("clock", h) for h in (3.0, 2.2, 1.5)], buff=0.8), r"earlier, and earlier, and earlier", E.ACCENT),
+                B.Panel(B.row(D.gavel(3.0), B.people(3, GREY_B, 1.6), buff=1.2), r"judges hiring their clerks", GREY_A),
+                B.Panel(B.row(B.named(D.stethoscope(1.9), r"fellowships", GREY_A, 38), B.named(D.football(1.9), r"bowl games", GREY_A, 38), B.named(D.briefcase(1.9), r"new lawyers", GREY_A, 38), buff=1.6), r"it happens everywhere", GREY_A),
+                B.Panel(B.row(D.person(2.6, color=REJECT), B.arrow(1.8, REJECT), B.people(4, GREY_C, 1.6), buff=0.8), r"whoever moves first gains", REJECT),
+                B.Panel(B.row(B.people(6, STABLE, 1.5), B.pic("clock", 2.4), buff=1.0), r"a clearinghouse makes waiting safe", STABLE),
+            ], tag=tag)
         self.clear_scene()
 
     def repugnance(self):

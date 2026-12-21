@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,32 +56,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        r, lt, kd, tr = load("roth"), load("lottery"), load("kidneys"), load("trade")
+        r, kd, tr = load("roth"), load("kidneys"), load("trade")
         items = [
-            (r"interns hired two years early; \ exploding offers; \ a clearinghouse in 1952", REJECT),
-            (r"Play it: \ the Boston rule punished the truth; \ deferred acceptance did not", YOU),
-            (r"the revelation principle: \ look only at rules where truth is safe", MECH),
-            (r"Clarke's rule: \ pay for the harm you do; \ the budget can't balance", MONEY),
-            (rf"no perfect bargain: \ {tr['share']['double'] * 100:.0f}\% of the gains at best", HELD),
-            (r"Gale and Shapley: \ a stable matching always exists; \ the asking side gets its best", STABLE),
-            (r"Britain's test: \ stable clearinghouses survived; \ couples and the 1998 redesign", STABLE),
-            (rf"school choice: \ Boston's switch; \ New York's {r['nyc']['unassigned_before']:,} unplaced fell to "
-             rf"{r['nyc']['unassigned_after']:,}".replace(",", "{,}"), SCHOOL),
-            (rf"huts and kidneys: \ trading cycles; \ cycles and a chain gave all {kd['with_chains']} patients a kidney",
-             KIDNEY),
-            (r"thick, \ uncongested, \ safe; \ unravelling; \ repugnance", REJECT),
-            (r"the assignment game: \ matching with money, \ a lattice of prices", MONEY),
-            (r"lotteries as experiments; \ the elite illusion; \ refugees; \ cutoffs as prices", E.ACCENT),
+            (D.stethoscope(1.8), r"a clearinghouse for doctors, 1952", REJECT),
+            (D.person(1.6, color=YOU), r"Boston's rule punished the truth", YOU),
+            (D.gear(0.9, color=MECH), r"look only at truthful rules", MECH),
+            (B.row(D.bridge(2.4), B.coins(3, 1.2, color=MONEY), buff=0.3), r"Clarke: pay for the harm you do", MONEY),
+            (B.donut(tr["share"]["double"], HELD), r"of the gains from trade, at best", HELD),
+            (B.pic("matching", 2), r"a stable match always exists", STABLE),
+            (B.row(D.hospital(1.6), D.hospital(1.6), buff=0.3), r"in Britain, the stable survived", STABLE),
+            (B.bars([(r["nyc"]["unassigned_before"], r"30,000", "", GREY_B), (r["nyc"]["unassigned_after"], r"3,000", "", SCHOOL)], height=1.6, buff=0.8), r"New York's unplaced pupils", SCHOOL),
+            (B.people(kd["with_chains"], KIDNEY, 0.8, 4), r"every patient gets a kidney", KIDNEY),
+            (B.pic("clock", 1.8), r"thick, uncongested, safe", REJECT),
+            (B.row(B.pic("matching", 1.6), D.price_tag("$", 1.2), buff=0.3), r"with money: a lattice of prices", MONEY),
+            (B.pic("dice", 1.8), r"lotteries are experiments", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 17, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 17, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part seventeen in twelve lines. <bookmark mark='a'/> The interns' market unravelled and then "
             "congested, until a clearinghouse in 1952 fixed it. In Play it, the Boston rule punished you for telling "
@@ -96,7 +89,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

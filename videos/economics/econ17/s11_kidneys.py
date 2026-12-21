@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 HUTS = ("ana", "bo", "chidi", "dara")
@@ -63,21 +66,18 @@ class Kidneys(VoiceoverScene):
 
     def why(self):
         k = load("roth")["kidney"]
-        rows = VGroup(
-            label(r"a healthy person can give a kidney to someone they love: \ if their blood and tissue match",
-                  font_size=23),
-            label(r"often they don't: \ the donor is willing, \ but can't give to their own patient", font_size=23,
-                  color=REJECT),
-            label(r"and selling a kidney is illegal almost everywhere: \ no price can help", font_size=23,
-                  color=GREY_A),
-            label(r"so swap: \ my donor gives to your patient, \ yours to mine", font_size=25, color=KIDNEY),
-            label(rf"surgeries at the same time, \ so nobody backs out: \ {k['two_way_rooms']} operating rooms for a "
-                  rf"swap of two, \ {k['three_way_rooms']} for three", font_size=22, color=HELD),
-            label(r"2004: \ Roth, \ Tayfun Sönmez and Utku Ünver design a clearinghouse for it, \ with New England's "
-                  r"surgeons", font_size=22, color=STABLE),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Roth, Sönmez and Ünver, QJE 119(2) (2004); \ Roth, Nobel lecture (2012)", corner=DR,
-                            font_size=13)
+                            font_size=16)
+        def kidney(col, h=2.4):
+            q = np.linspace(0, TAU, 60)
+            m = VMobject(stroke_width=0, fill_color=col, fill_opacity=1)
+            m.set_points_smoothly([np.array([(1 - 0.42 * np.exp(-((a - PI) / 0.55) ** 2)) * np.cos(a) * 0.75, 1.15 * np.sin(a), 0]) for a in q])
+            return m.scale(h / m.height)
+        
+        def swap():
+            a, b_ = (VGroup(D.person(1.7, color=STABLE), D.person(1.7, color=HELD)).arrange(RIGHT, buff=4.2) for _ in range(2))
+            g = VGroup(a, b_).arrange(DOWN, buff=0.7)
+            return VGroup(g, Arrow(a[0].get_right(), b_[1].get_left(), buff=0.3, stroke_width=10, color=KIDNEY), Arrow(b_[0].get_right(), a[1].get_left(), buff=0.3, stroke_width=10, color=KIDNEY))
         with self.voiceover(
             "Kidneys are the life-and-death version. <bookmark mark='a'/> A healthy person can give a kidney to a "
             "relative or friend with kidney failure, if their blood and tissues are compatible. "
@@ -89,10 +89,15 @@ class Kidneys(VoiceoverScene):
             "<bookmark mark='f'/> In 2004 Roth, Tayfun Sönmez and Utku Ünver designed a clearinghouse for such "
             "swaps, and helped New England's surgeons start one."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(kidney(KIDNEY), kidney(KIDNEY).flip(), buff=0.6), r"the life-and-death version", KIDNEY),
+                B.Panel(B.row(B.named(D.person(2.2, color=STABLE), r"donor", STABLE, 40), B.arrow(1.6, KIDNEY), kidney(KIDNEY, 1.6), B.arrow(1.6, KIDNEY), B.named(D.person(2.2, color=HELD), r"patient", HELD, 40), buff=0.4), r"you can give one to someone you love", KIDNEY),
+                B.Panel(B.row(D.person(2.4, color=STABLE), B.crossed(B.arrow(2.6, KIDNEY)), D.person(2.4, color=HELD), buff=0.6), r"willing, but not a match", REJECT),
+                B.Panel(B.row(kidney(GREY_B, 2.2), B.crossed(D.price_tag("$", 2.8)), buff=1.4), r"and no price can help", GREY_A),
+                B.Panel(swap(), r"so swap: mine to yours, yours to mine", KIDNEY),
+                B.Panel(B.row(B.named(B.many(lambda k: D.bed(1.5), k["two_way_rooms"], 2, 0.3), r"a swap of two", HELD, 38), B.named(B.many(lambda k: D.bed(1.5), k["three_way_rooms"], 3, 0.3), r"a swap of three", HELD, 38), buff=1.6), r"all at once, so nobody backs out", HELD),
+                B.Panel(B.row(B.people(3, STABLE, 2.0, buff=0.35), D.surgical_robot(2.4), buff=1.2), r"2004: a clearinghouse for swaps", STABLE),
+            ], tag=tag)
         self.clear_scene()
 
     def graph(self, kd):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 
@@ -14,22 +17,7 @@ class Schools(VoiceoverScene):
         self.china()
 
     def boston(self):
-        rows = VGroup(
-            label(r"2003: \ Atila Abdulkadiroğlu and Tayfun Sönmez look at how cities assign school places",
-                  font_size=23),
-            label(r"many used the Boston rule: \ it tries to give as many families as possible their first choice",
-                  font_size=23, color=SCHOOL),
-            label(r"but listing a popular school first, \ and missing, \ can cost you your second choice too",
-                  font_size=23, color=REJECT),
-            label(r"so families who know the game list safe schools first; \ families who don't, \ lose",
-                  font_size=23, color=REJECT),
-            label(r"their proposal: \ deferred acceptance with students asking: \ the truth is safe, \ and no "
-                  r"student envies a place they had the better claim to", font_size=22, color=STABLE),
-            label(r"Boston adopted it, \ and other cities followed", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        if rows.width > 13.0:
-            rows.scale_to_fit_width(13.0)
-        tag = published_tag(r"Abdulkadiroğlu and Sönmez, AER 93(3) (2003)", corner=DR, font_size=13)
+        tag = published_tag(r"Abdulkadiroğlu and Sönmez, AER 93(3) (2003)", corner=DR, font_size=16)
         with self.voiceover(
             "School places are the largest matching market most people ever meet. <bookmark mark='a'/> In 2003 "
             "Atila Abdulkadiroğlu and Tayfun Sönmez looked at how American cities were giving them out. "
@@ -41,10 +29,15 @@ class Schools(VoiceoverScene):
             "asking: the truth is safe, and no student loses a place to someone with a weaker claim to it. "
             "<bookmark mark='f'/> Boston adopted it, and other cities followed."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[D.schoolhouse(2.4) for _ in range(4)], buff=0.6), r"the biggest match most of us meet", SCHOOL),
+                B.Panel(B.row(D.schoolhouse(2.8), D.magnifier(1.1), buff=1.0), r"2003: two economists look at the rules", E.ACCENT),
+                B.Panel(B.row(D.trophy(2.4), B.note_(r"most first choices", SCHOOL, 54), buff=0.9), r"it sounds good", SCHOOL),
+                B.Panel(B.row(B.crossed(B.note_(r"1st choice", GREY_B, 48)), B.crossed(B.note_(r"2nd choice", GREY_B, 48)), B.note_(r"3rd", REJECT, 48), buff=0.5), r"miss the first, and lose the second too", REJECT),
+                B.Panel(B.row(B.named(D.person(3.0, color=STABLE), r"knows the game", STABLE, 38), B.named(D.person(1.9, color=REJECT), r"honest", REJECT, 38), buff=2.0, edge=DOWN), r"honest families paid for it", REJECT),
+                B.Panel(B.row(B.people(4, STABLE, 1.6), B.pic("shield_check", 2.4), buff=1.2), r"their fix: the truth is safe, the claims are fair", STABLE),
+                B.Panel(B.then(D.schoolhouse(2.4), B.many(lambda k: D.schoolhouse(1.3), 6, 3, 0.25)), r"Boston adopted it, and others followed", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def newyork(self):
@@ -95,19 +88,7 @@ class Schools(VoiceoverScene):
         self.clear_scene()
 
     def china(self):
-        rows = VGroup(
-            label(r"China's university places: \ millions of students, \ one exam, \ province by province",
-                  font_size=24),
-            label(r"the old sequential rule: \ like Boston's, \ a missed first choice could sink a strong student",
-                  font_size=23, color=REJECT),
-            label(r"the ``parallel'' rule: \ several choices treated together, \ then the next group",
-                  font_size=23, color=HELD),
-            label(r"Yan Chen and Onur Kesten (2017): \ it lies between Boston's rule and deferred acceptance",
-                  font_size=23, color=STABLE),
-            label(r"safer to tell the truth, \ more stable, \ than the rule it replaced", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Chen and Kesten, JPE 125(1) (2017)", corner=DR, font_size=13)
+        tag = published_tag(r"Chen and Kesten, JPE 125(1) (2017)", corner=DR, font_size=16)
         with self.voiceover(
             "The largest school match of all is for China's universities. <bookmark mark='a'/> Millions of "
             "students sit the national examination each year and are placed province by province. "
@@ -118,10 +99,12 @@ class Schools(VoiceoverScene):
             "Kesten showed that it lies between Boston's rule and deferred acceptance: <bookmark mark='e'/> safer "
             "to be honest under, and more stable, than the rule it replaced."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcde", rows):
-                if mk == "a":
-                    continue
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.mortarboard(2.6), B.people(24, SCHOOL, 0.8, 8, buff=0.12), buff=1.2), r"the largest school match of all", SCHOOL),
+                B.Panel(B.then(B.people(18, GREY_B, 0.8, 6, buff=0.12), B.pic("exam", 2.4), D.mortarboard(2.2)), r"millions of students, one exam", GREY_A),
+                B.Panel(B.row(D.person(2.2, color=REJECT), B.crossed(B.note_(r"1st choice", GREY_B, 50)), D.trophy(1.6).set_opacity(0.25), buff=0.7), r"aim too high, and fall", REJECT),
+                B.Panel(B.row(VGroup(*[B.note_(t, HELD, 44, 1.5) for t in "123"]).arrange(RIGHT, buff=0.12), B.arrow(), VGroup(*[B.note_(t, GREY_B, 44, 1.5) for t in "456"]).arrange(RIGHT, buff=0.12), buff=0.6), r"the parallel rule: a few choices at a time", HELD),
+                B.Panel(VGroup(Line(LEFT * 5, RIGHT * 5, stroke_width=10, color=GREY_C), Dot(ORIGIN, radius=0.28, color=STABLE), label(r"Boston", font_size=48, color=REJECT).move_to(LEFT * 4.4 + UP * 0.8), label(r"deferred acceptance", font_size=48, color=STABLE).move_to(RIGHT * 3.2 + UP * 0.8), label(r"parallel", font_size=48, color=HELD).move_to(DOWN * 0.8)), r"it lies between the two", STABLE),
+                B.Panel(B.pic("shield_check", 3.2), r"safer to be honest than before", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

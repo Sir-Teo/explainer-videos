@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 APPS = ("ana", "bo", "chidi", "dara")
@@ -61,18 +64,8 @@ class Lattice(VoiceoverScene):
         self.clear_scene()
 
     def truth(self):
-        rows = VGroup(
-            label(r"for the side that asks, \ telling the truth is a dominant strategy", font_size=25, color=PROPOSE),
-            label(r"Dubins and Freedman (1981); \ Roth (1982)", font_size=20, color=GREY_A),
-            label(r"for the side that is asked, \ a well-judged lie can sometimes pay", font_size=25, color=REJECT),
-            label(r"no stable rule makes the truth safe for everyone \ (Roth 1982)", font_size=24, color=GREY_A),
-            label(r"but in a large market, \ almost nobody on either side can gain by lying", font_size=25,
-                  color=STABLE),
-            label(r"so a designer chooses who asks, \ and in large markets it hardly matters: \ the doctors switched "
-                  r"in 1998", font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Dubins and Freedman, Amer.\ Math.\ Monthly 88(7) (1981); \ Roth, Math.\ Oper.\ Res.\ "
-                            r"7(4) (1982); \ Roth and Peranson, AER 89(4) (1999)", corner=DR, font_size=12)
+                            r"7(4) (1982); \ Roth and Peranson, AER 89(4) (1999)", corner=DR, font_size=16)
         with self.voiceover(
             "Who asks matters for honesty too. <bookmark mark='a'/> For the side that asks, telling the truth is a "
             "dominant strategy: no list you could write gets you a better partner. <bookmark mark='b'/> Lester "
@@ -84,8 +77,13 @@ class Lattice(VoiceoverScene):
             "<bookmark mark='f'/> So a designer chooses who asks, and in a large market the choice hardly changes "
             "anything. The doctors' match switched to applicants asking in 1998, as chapter seven tells."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.6, color=PROPOSE), B.arrow(2.0), D.person(2.6, color=REJECT), buff=0.8), r"who asks matters for honesty", E.ACCENT),
+                B.Panel(B.row(D.person(2.6, color=PROPOSE), B.pic("shield_check", 2.6), buff=1.0), r"for the side that asks, truth is safe", PROPOSE),
+                B.Panel(B.row(B.named(D.diploma(2.4), r"1981", GREY_A, 44), B.named(D.diploma(2.4), r"1982", GREY_A, 44), buff=1.8), r"proved twice", GREY_A),
+                B.Panel(B.row(D.person(2.6, color=REJECT), B.pic("mask", 2.2), buff=0.9), r"the side that is asked can gain by a lie", REJECT),
+                B.Panel(B.row(B.pic("shield_check", 2.4), B.crossed(B.pic("shield_check", 2.4)), buff=2.0), r"no stable rule protects both", GREY_A),
+                B.Panel(B.people(45, STABLE, 0.75, 15, buff=0.12), r"but in a crowd, almost no lie pays", STABLE),
+                B.Panel(B.row(D.stethoscope(2.6), label(r"1998", font_size=120, color=E.ACCENT), buff=1.2), r"the doctors switched who asks", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 WHO = ("ana", "bo", "chidi", "dara")
@@ -67,20 +70,8 @@ class VCG(VoiceoverScene):
     def pivot(self):
         b = load("bridge")
         net = b["net"]
-        rows = VGroup(
-            label(r"Clarke's rule: \ build if the reported net values add up to zero or more", font_size=24,
-                  color=MECH),
-            label(r"and charge anyone whose report changes the decision \ the net loss it causes the others",
-                  font_size=24, color=MONEY),
-            label(rf"without Ana, \ the others add up to {sum(net) - net[0]:+.0f}: \ no bridge", font_size=24),
-            label(rf"so Ana is pivotal, \ and pays {b['tax'][0]:.0f} shells on top of her share", font_size=25,
-                  color=MONEY),
-            label(r"nobody else changes the decision: \ they pay nothing extra", font_size=23, color=GREY_A),
-            label(r"each person's payoff is now everyone's net value: \ the truth is the best report, \ whatever "
-                  r"others say", font_size=23, color=STABLE),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Vickrey, J. Finance (1961); \ Clarke, Public Choice 11 (1971); \ Groves, Econometrica "
-                            r"41(4) (1973)", corner=DR, font_size=12)
+                            r"41(4) (1973)", corner=DR, font_size=16)
         with self.voiceover(
             "Edward Clarke in 1971 and Theodore Groves in 1973 found a way to make the truth pay, extending "
             "Vickrey's idea. <bookmark mark='a'/> Ask each person what the bridge is worth, and build it if the "
@@ -93,10 +84,15 @@ class VCG(VoiceoverScene):
             "value, so the best report is the truth, whatever the others say. It is Vickrey's second-price auction "
             "again: pay for the harm you do."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.bubble(r"the truth?", MONEY, 50), B.coins(5, 2.4, color=MONEY), buff=1.0), r"a way to make the truth pay", MECH),
+                B.Panel(B.then(B.people(4, MECH, 1.3), label(r"total $\geq 0$?", font_size=64, color=MECH), D.bridge(3.0)), r"build if the values add up", MECH),
+                B.Panel(B.row(D.person(2.6, color=MONEY), B.arrow(), B.people(3, REJECT, 1.6), buff=0.8), r"changed the decision? pay for the harm", MONEY),
+                B.Panel(B.row(label(rf"${sum(net) - net[0]:+.0f}$", font_size=150, color=REJECT), B.crossed(D.bridge(3.4)), buff=1.4), r"without Ana: no bridge", REJECT),
+                B.Panel(B.row(D.person(2.6, color=ANA), B.coins(5, 2.6, color=MONEY), label(rf"{b['tax'][0]:.0f}", font_size=130, color=MONEY), buff=0.8), r"so Ana is pivotal, and pays", MONEY),
+                B.Panel(B.row(*[D.person(2.2, color=c) for c in (BO, DARA, FRIDAY)], label(r"0", font_size=130, color=GREY_B), buff=0.7), r"nobody else pays anything extra", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=STABLE), label("=", font_size=110), B.people(4, STABLE, 1.5), buff=0.8), r"your gain is everyone's gain: tell the truth", STABLE),
+            ], tag=tag)
         self.clear_scene()
 
     def flaws(self):

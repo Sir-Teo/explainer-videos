@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ17.common import *  # noqa: F403
 
 ORDER = ("boatyard", "kiln", "loft")
@@ -138,17 +141,6 @@ class PlayIt(VoiceoverScene):
         p = load("playit")
         gets = {tuple(r["report"]): r["gets"] for r in p["boston_reports"]}
         lie = gets[("kiln", "boatyard", "loft")]
-        rows = VGroup(
-            label(r"list the kiln first instead:", font_size=26, color=YOU),
-            label(r"round 1: \ you and Dara both apply to the kiln; \ your lottery number is better", font_size=23),
-            label(rf"you get {PLACE_NAMES[lie]}, \ your second choice; \ Dara ends at the net loft", font_size=24,
-                  color=STABLE),
-            label(r"under the Boston rule, \ listing your true favourite first can cost you your second choice",
-                  font_size=24, color=REJECT),
-            label(r"and it is unfair: \ Dara got the kiln though you wanted it and drew the better number",
-                  font_size=23, color=GREY_A),
-            label(r"a family that plays the system beats one that tells the truth", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         with self.voiceover(
             "Now suppose you had put the kiln first. <bookmark mark='a'/> In round one, you and Dara both apply "
             "to the kiln, and your lottery number is better than Dara's. <bookmark mark='b'/> You get the kiln, your "
@@ -159,28 +151,21 @@ class PlayIt(VoiceoverScene):
             "tells the truth, and in Boston, Atila Abdulkadiroğlu and Tayfun Sönmez pointed out in 2003, the rule "
             "rewarded families who knew that."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.note_(r"1. kiln", YOU, 60), B.note_(r"2. boatyard", GREY_B, 60), buff=0.6), r"suppose you put the kiln first", YOU),
+                B.Panel(B.row(D.person(2.4, color=YOU), D.rotary_kiln(3.2), D.person(2.4, color=DARA), buff=0.9), r"you and Dara both ask for it", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=YOU), B.arrow(), B.note_(PLACE_NAMES[lie], STABLE, 60), buff=0.8), r"you get your second choice", STABLE),
+                B.Panel(B.row(B.named(B.crossed(B.note_(r"the truth", GREY_B, 56)), r"loses the kiln", REJECT, 40), B.named(B.note_(r"a lie", YOU, 56), r"wins it", STABLE, 40), buff=2.2), r"the Boston rule punishes honesty", REJECT),
+                B.Panel(B.row(B.named(D.person(2.2, color=YOU), r"better number", YOU, 38), B.named(D.person(2.2, color=DARA), r"got the kiln", DARA, 38), buff=2.4), r"and it was unfair", GREY_A),
+                B.Panel(B.row(D.person(3.0, color=E.ACCENT), D.person(1.7, color=GREY_B), buff=1.4, edge=DOWN), r"playing the system beats telling the truth", E.ACCENT),
+            ])
         self.clear_scene()
 
     def da(self):
         p = load("playit")
         best = p["da"]["you"]
-        rows = VGroup(
-            label(r"the alternative: \ deferred acceptance", font_size=28, color=STABLE),
-            label(r"each workshop only holds its best applicants so far; \ nothing is final until the end",
-                  font_size=23),
-            label(r"you apply to the boatyard: \ held for Ana, \ not you; \ then to the kiln, \ where you displace "
-                  r"Dara", font_size=22, color=GREY_A),
-            label(rf"you get {PLACE_NAMES[best]} by telling the truth; \ no list you could write does better",
-                  font_size=24, color=STABLE),
-            label(r"in 2005 Boston switched to it; \ chapter five shows why it works", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Abdulkadiroğlu and Sönmez, AER 93(3) (2003); \ Roth, Nobel lecture (2012)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "There is another way to run the same lists. <bookmark mark='a'/> In deferred acceptance, a workshop "
             "only holds on to its best applicants so far, and nothing is final until nobody is turned away. "
@@ -189,8 +174,11 @@ class PlayIt(VoiceoverScene):
             "kiln by telling the truth, and no list you could write would do better. <bookmark mark='d'/> Boston "
             "switched to this rule in 2005, and chapter five shows why it works."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("two_paths", 3.0)), r"another way to run the same lists", STABLE),
+                B.Panel(B.row(D.person(2.2, color=HELD), B.note_(r"held, for now", HELD, 54), buff=0.7), r"nothing is final until the end", HELD),
+                B.Panel(B.then(D.person(2.0, color=YOU), B.crossed(B.note_(r"boatyard", GREY_B, 46)), B.note_(r"kiln", STABLE, 46)), r"turned down, you ask the kiln, and beat Dara", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=YOU), B.note_(PLACE_NAMES[best], STABLE, 60), buff=0.8), r"you get it by telling the truth", STABLE),
+                B.Panel(B.row(D.schoolhouse(3.0), label(r"2005", font_size=120, color=E.ACCENT), buff=1.2), r"Boston switched to this rule", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

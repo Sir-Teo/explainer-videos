@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ17.common import *  # noqa: F403
 
@@ -14,19 +17,8 @@ class Dials(VoiceoverScene):
 
     def houses(self):
         nw = load("schools")["newton_waltham"]
-        rows = VGroup(
-            label(r"across one street, \ outside Boston:", font_size=25),
-            label(rf"a three-bedroom house in Newton: \ \${nw['newton']:,}".replace(",", "{,}"), font_size=25,
-                  color=HELD),
-            label(rf"a similar one in Waltham: \ \${nw['waltham']:,}".replace(",", "{,}"), font_size=25,
-                  color=GREY_A),
-            label(rf"Newton's high-school pupils proficient in math: \ {nw['proficient_newton'] * 100:.0f}\%; \ "
-                  rf"Waltham's: \ {nw['proficient_waltham'] * 100:.0f}\%", font_size=23, color=SCHOOL),
-            label(r"parents pay for the schools: \ but is a school with stronger pupils a better school?",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Abdulkadiroğlu, Angrist and Pathak, Econometrica 82(1) (2014), introduction (2008 "
-                            r"dollars)", corner=DR, font_size=12)
+                            r"dollars)", corner=DR, font_size=16)
         with self.voiceover(
             "Parents pay a great deal for schools. <bookmark mark='a'/> Across a single street outside Boston, a "
             "three-bedroom house in Newton sold, on average, for about four hundred and twelve thousand dollars, "
@@ -35,10 +27,13 @@ class Dials(VoiceoverScene):
             "seventy-eight percent of Waltham's. <bookmark mark='d'/> But is a school whose pupils score higher a "
             "better school, or just a school with stronger pupils? This part opens a dial for that."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.house(2.6), D.price_tag("$", 2.2), D.schoolhouse(2.8), buff=0.9), r"parents pay for schools", E.ACCENT),
+                B.Panel(B.row(D.house(3.0, color=HELD), label(rf"\${nw['newton']:,}".replace(",", "{,}"), font_size=100, color=HELD), buff=1.0), r"in Newton, on average", HELD),
+                B.Panel(B.bars([(nw["newton"], rf"\${nw['newton'] / 1000:.0f}k", r"Newton", HELD), (nw["waltham"], rf"\${nw['waltham'] / 1000:.0f}k", r"Waltham", GREY_B)], width=1.8, buff=2.4), r"across one street", GREY_A),
+                B.Panel(B.row(B.donut(nw["proficient_newton"], HELD), B.donut(nw["proficient_waltham"], GREY_B), buff=2.4), r"pupils proficient in math: Newton, Waltham", SCHOOL),
+                B.Panel(B.row(D.schoolhouse(2.8), label("?", font_size=140, color=E.ACCENT), B.people(4, SCHOOL, 1.7), buff=1.0), r"a better school, or stronger pupils?", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def dial(self):
