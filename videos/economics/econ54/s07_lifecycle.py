@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -90,30 +93,6 @@ class LifeCycle(VoiceoverScene):
     def results(self):
         L = load("lifecycle")
         th, se, tr = L["theta"], L["se"], L["truth"]
-        rows = VGroup(
-            VGroup(label(r"", font_size=20), label(r"start", font_size=20, color=GREY_A),
-                   label(r"truth", font_size=20, color=TRUTHC), label(r"estimate", font_size=20, color=EST),
-                   label(r"standard error", font_size=20, color=THEORY)),
-            VGroup(label(r"patience, \ $\beta$", font_size=21, color=PATIENCE),
-                   label(f"{L['start'][0]:.2f}", font_size=21, color=GREY_A),
-                   label(f"{tr[0]:.3f}", font_size=21, color=TRUTHC), label(f"{th[0]:.4f}", font_size=21, color=EST),
-                   label(f"{se[0]:.4f}", font_size=21, color=THEORY)),
-            VGroup(label(r"caution, \ $\gamma$", font_size=21, color=CAUTION),
-                   label(f"{L['start'][1]:.1f}", font_size=21, color=GREY_A),
-                   label(f"{tr[1]:.2f}", font_size=21, color=TRUTHC), label(f"{th[1]:.3f}", font_size=21, color=EST),
-                   label(f"{se[1]:.3f}", font_size=21, color=THEORY)),
-        )
-        grid = VGroup(*[c for r in rows for c in r]).arrange_in_grid(rows=3, cols=5, buff=(0.7, 0.35),
-                                                                      col_alignments="lcccc").move_to(UP * 1.6)
-        notes = VGroup(
-            label(rf"{L['evals']} guesses, \ each a solved and simulated economy", font_size=21, color=GREY_A),
-            label(rf"$J = {L['J']:.1f}$ \ on {L['df']} degrees of freedom: \ the model fits \ (p = {L['p_J']:.2f})",
-                  font_size=21, color=GAIN),
-            label(rf"the two estimates' correlation: \ {L['corr']:.4f}".replace("-", "{-}"), font_size=21,
-                  color=E.ACCENT),
-            label(r"the data pin down a line in the plane, \ and the curvature of the profiles a point on it",
-                  font_size=21, color=WHITE),
-        ).arrange(DOWN, buff=0.3).next_to(grid, DOWN, buff=0.6)
         with self.voiceover(
             f"The search started far away, at patience {L['start'][0]:.2f} and caution {L['start'][1]:.0f}. "
             f"<bookmark mark='a'/> After {L['evals']} guesses, each one a solved and simulated economy, it "
@@ -126,13 +105,11 @@ class LifeCycle(VoiceoverScene):
             "the subtle curvature of the profiles. With real data, where the model is never exactly right, that "
             "is a thin thread to hang a number on."
         ) as vo:
-            self.play(FadeIn(VGroup(*rows[0])), FadeIn(rows[1][:3]), FadeIn(rows[2][:3]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1][3:]), FadeIn(rows[2][3:]), FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(notes[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(label(rf"{L['start'][0]:.2f}", font_size=130, color=PATIENCE), r"patience", PATIENCE, 46), B.named(label(rf"{L['start'][1]:.0f}", font_size=130, color=CAUTION), r"caution", CAUTION, 46), buff=2.4), r"the search starts far away", GREY_A),
+                B.Panel(B.row(B.named(label(rf"{th[0]:.4f}", font_size=130, color=PATIENCE), rf"patience, planted {tr[0]:.2f}", PATIENCE, 42), B.named(label(rf"{th[1]:.2f}", font_size=130, color=CAUTION), rf"caution, planted {tr[1]:.0f}", CAUTION, 42), buff=1.8), rf"after {L['evals']} whole economies: found", TRUTHC),
+                B.Panel(B.row(B.say_(rf"$J = {L['J']:.1f}$", THEORY, 150), B.pic("shield_check", 2.0), buff=1.0), r"the model fits, as it should: it made the data", THEORY),
+                B.Panel(B.say_(rf"${L['corr']:.4f}$", ERR, 210), r"the correlation of the two estimates: the warning", ERR),
+                B.Panel(VGroup(B.frame_(6.6, 3.5), Ellipse(width=6.4, height=0.22, stroke_width=0, fill_color=ERR, fill_opacity=0.9).rotate(-0.42).move_to([3.3, 1.75, 0]), Dot([3.3, 1.75, 0], radius=0.13, color=WHITE), label(r"patience", font_size=40, color=PATIENCE).move_to([5.8, -0.4, 0]), label(r"caution", font_size=40, color=CAUTION).move_to([1.1, 3.2, 0])), r"a sharp line, and a thin thread picks the point (schematic)", ERR),
+            ])
         self.clear_scene()

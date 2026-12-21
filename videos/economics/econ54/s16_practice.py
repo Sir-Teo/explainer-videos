@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -13,23 +16,8 @@ class Practice(VoiceoverScene):
         self.called()
 
     def places(self):
-        rows = VGroup(
-            label(r"transport appraisal: \ the value of time, \ from logit models of travellers' choices",
-                  font_size=22, color=DATA),
-            label(r"competition authorities: \ demand estimated, \ then a merger simulated \ (Part 43)",
-                  font_size=22, color=EST),
-            label(r"central banks: \ whole models of the economy, \ estimated with Bayesian priors", font_size=22,
-                  color=PATIENCE),
-            label(r"firms: \ demand and willingness to pay, \ from prices that vary or are varied on purpose",
-                  font_size=22, color=CAUTION),
-            label(r"UberX in 2015: \ demand estimated from surge prices, \ about \$2.9 billion of consumer surplus "
-                  r"in four cities", font_size=22, color=GAIN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        head = label(r"estimation at work", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Smets and Wouters, \ AER 97(3) (2007); \ Cohen, \ Hahn, \ Hall, \ Levitt and "
-                            r"Metcalfe, \ NBER WP 22627 (2016)", corner=DR, font_size=12)
+                            r"Metcalfe, \ NBER WP 22627 (2016)", corner=DR, font_size=16)
         with self.voiceover(
             "Where is this done for a living? <bookmark mark='a'/> In transport ministries, where the value of "
             "time from logit models like McFadden's decides which roads and railways get built. <bookmark "
@@ -42,10 +30,14 @@ class Practice(VoiceoverScene):
             "surge prices to trace out demand for rides, and estimated that in 2015 UberX gave its riders about "
             "two point nine billion dollars of consumer surplus in four American cities."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(B.pic("clock", 1.7), B.arrow(), D.locomotive(2.8), D.bridge(2.8), buff=0.7), r"transport: which roads and railways get built", RAIL),
+                B.Panel(B.row(D.shop(2.0), label("+", font_size=100), D.shop(2.0), B.arrow(), D.price_tag("$ ?", 2.0), buff=0.6), r"competition: what a merger does to prices", LOSS),
+                B.Panel(B.row(D.bank_building(2.8), B.named(B.plot((lambda x: 0.05 + 0.8 * 2.72 ** (-22 * (x - 0.5) ** 2), PATIENCE), w=3.0, h=1.7), r"a prior", PATIENCE, 44), buff=1.1), r"central banks: outside evidence goes in as a prior", PATIENCE),
+                B.Panel(B.row(D.price_tag("$9", 1.9), D.price_tag("$12", 1.9), B.arrow(), D.laptop(2.6), buff=0.7), r"firms: prices varied on purpose (an example)", MODEL),
+                B.Panel(B.row(D.car(2.6), B.named(B.say_(r"\$2.9 billion", GAIN, 110), r"in four cities, 2015", GREY_A, 44), buff=0.9), r"what UberX was worth to riders beyond the fare", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

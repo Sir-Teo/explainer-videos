@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -12,19 +15,7 @@ class Relational(VoiceoverScene):
         self.curve()
 
     def setup_(self):
-        R = load("relational")
-        rows = VGroup(
-            label(r"a firm promises a bonus for good work; \ effort cannot be written into a contract", font_size=22,
-                  color=WHITE),
-            label(r"after the work is done, \ the firm could keep the bonus", font_size=22, color=ERR),
-            label(r"but then the relationship ends, \ and with it all future surplus", font_size=22, color=SENDER),
-            label(r"so the promise is kept if the bonus is no more than the future is worth:", font_size=22,
-                  color=WHITE),
-            MathTex(r"b \;\le\; \frac{\delta}{1 - \delta}\,\big(\text{surplus per period}\big)", font_size=38,
-                    color=THEORY),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to(UP * 0.2)
-        rows[4].shift(RIGHT * 1.5)
-        tag = published_tag(r"Bull, \ QJE (1987); \ Levin, \ AER 93(3) (2003)", corner=DR, font_size=12)
+        tag = published_tag(r"Bull, \ QJE (1987); \ Levin, \ AER 93(3) (2003)", corner=DR, font_size=16)
         with self.voiceover(
             "The last idea is the oldest kind of incentive: a promise kept because the future matters. <bookmark "
             "mark='a'/> A firm promises a bonus for good work, but the quality of the work cannot be written into "
@@ -35,11 +26,14 @@ class Relational(VoiceoverScene):
             "minus delta times the surplus each period. Clive Bull stated it in 1987; Jonathan Levin worked out "
             "the best such contracts in 2003."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
-        del R
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=SENDER), B.pic("ring", 1.8), D.person(2.4, color=RECEIVER), buff=0.8), r"a promise, kept because the future matters", E.ACCENT),
+                B.Panel(B.row(B.coins(4, 1.6), B.crossed(D.certificate(2.8, title="CONTRACT")), buff=1.0), r"a bonus no court would enforce", SENDER),
+                B.Panel(B.row(D.factory(2.8), B.coins(5, 1.8), B.crossed(B.arrow()), D.person(2.0, color=RECEIVER), buff=0.7), r"the work is done: the firm could keep it", LOSS),
+                B.Panel(B.row(D.person(2.0, color=RECEIVER), B.arrow(), B.crossed(D.factory(2.8)), buff=0.8), r"but then the worker goes, and the future with them", LOSS),
+                B.Panel(B.row(B.named(B.coins(3, 1.3), r"the bonus", SENDER, 46), label(r"$\leq$", font_size=120), B.named(B.coins(8, 2.6, color=GAIN), r"the future", GAIN, 46), buff=1.0, edge=DOWN), r"so the promise is credible if\dots", GAIN),
+                B.Panel(MathTex(r"\text{bonus} \leq \frac{\delta}{1 - \delta} \times \text{surplus}", font_size=130), r"Bull, 1987; Levin, 2003", THEORY),
+            ], tag=tag)
         self.clear_scene()
 
     def curve(self):

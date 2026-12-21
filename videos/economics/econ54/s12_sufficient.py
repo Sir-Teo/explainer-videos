@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -13,17 +16,7 @@ class Sufficient(VoiceoverScene):
         self.limit()
 
     def idea(self):
-        eq = MathTex(r"\frac{dW}{db} \;\propto\; \underbrace{\frac{u'(c_u) - u'(c_e)}{u'(c_e)}}_{\text{the gain: the "
-                     r"consumption drop}} \;-\; \underbrace{\frac{\varepsilon_{1-e,\,b}}{e}}_{\text{the cost: an "
-                     r"elasticity}}", font_size=38, color=THEORY).move_to(UP * 1.4)
-        rows = VGroup(
-            label(r"Part 42's formula for unemployment insurance: \ two numbers, \ measured directly", font_size=22,
-                  color=WHITE),
-            label(r"true in any model of search, \ saving or borrowing that leads to the same two numbers",
-                  font_size=22, color=GAIN),
-            label(r"the bridge: \ structural logic, \ reduced-form evidence", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.35).next_to(eq, DOWN, buff=0.8)
-        tag = published_tag(r"Chetty, \ Annual Review of Economics 1 (2009)", corner=DR, font_size=12)
+        tag = published_tag(r"Chetty, \ Annual Review of Economics 1 (2009)", corner=DR, font_size=16)
         with self.voiceover(
             "Structural estimation asks a lot: every primitive of the model, measured. Raj Chetty pointed to a "
             "shortcut. <bookmark mark='a'/> For many policy questions, the welfare effect of a small change "
@@ -35,13 +28,12 @@ class Sufficient(VoiceoverScene):
             "Chetty called these sufficient statistics: a bridge between structural logic and reduced-form "
             "evidence."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eq), FadeIn(rows[0]), run_time=1.5)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.many(lambda j: D.gear(0.42, color=[MODEL, THEORY, EST][j % 3]), 9, 3, 0.1), B.pic("two_paths", 2.3), buff=1.1), r"measure every part? Chetty found a shortcut", E.ACCENT),
+                B.Panel(B.row(B.named(D.umbrella(2.0), r"gain: a softer fall in spending", GAIN, 42), D.scales(2.2), B.named(B.pic("clock", 1.8), r"cost: longer unemployment", LOSS, 42), buff=0.8), r"a higher benefit needs only two numbers", THEORY),
+                B.Panel(B.row(*[B.note_(t, GREY_B, 50, 2.8) for t in (r"search", r"saving", r"borrowing")], B.arrow(), B.note_(r"2 numbers", THEORY, 56, 3.2), buff=0.4), r"whatever the details inside", THEORY),
+                B.Panel(B.row(B.named(D.gear(0.8, color=MODEL), r"structure", MODEL, 46), D.bridge(4.0), B.named(B.pic("scatter", 1.7), r"evidence", DATA, 46), buff=0.6), r"sufficient statistics: a bridge", THEORY),
+            ], tag=tag)
         self.clear_scene()
 
     def check(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -84,18 +87,6 @@ class Design(VoiceoverScene):
         self.clear_scene()
 
     def bce(self):
-        rows = VGroup(
-            label(r"recommend an action to each player, \ depending on the state", font_size=23, color=SENDER),
-            label(r"obedience: \ given what the recommendation reveals, \ following it is best", font_size=23,
-                  color=RECEIVER),
-            label(r"every such rule is a Bayes correlated equilibrium, \ found by a linear programme", font_size=23,
-                  color=THEORY),
-            label(r"with no state, \ it is Aumann's correlated equilibrium of Part 11", font_size=23,
-                  color=GREY_A),
-            label(r"the same arithmetic designs stress-test disclosures, \ ratings and alerts", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        head = label(r"Bayes correlated equilibrium", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "The general method has a simple shape. <bookmark mark='a'/> Think of any information policy as "
             "recommending an action to each player, depending on the state. <bookmark mark='b'/> It works only if "
@@ -107,8 +98,12 @@ class Design(VoiceoverScene):
             "regulators should disclose about banks' stress tests, how ratings should be designed, and when "
             "alerts should sound."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.wrench(2.2), D.folder(2.4), buff=1.0), r"a general method, with a simple shape", E.ACCENT),
+                B.Panel(B.row(D.person(2.3, color=SENDER), *[VGroup(B.note_(t, c, 40, 2.0), D.person(1.5, color=RECEIVER)).arrange(DOWN, buff=0.25) for t, c in ((r"invest", GAIN), (r"wait", LOSS), (r"invest", GAIN))], buff=0.8), r"any policy: a recommendation to each", SENDER),
+                B.Panel(B.row(D.person(2.4, color=RECEIVER), B.bubble(r"I'd do that anyway", GAIN, 56), buff=0.4), r"obedient: each one wants to follow it", GAIN),
+                B.Panel(B.row(D.laptop(3.0), MathTex(r"\max\ \sum_{a,\theta} v(a,\theta)\,x(a,\theta)", font_size=84), buff=0.8), r"the best one is a linear programme", THEORY),
+                B.Panel(B.row(B.say_(r"no state", GREY_A, 80), B.arrow(), B.say_(r"Aumann, Part 11", THEORY, 80), buff=0.8), r"correlated equilibrium", THEORY),
+                B.Panel(B.row(*[B.named(m, t, c, 44) for m, t, c in ((D.bank_building(2.2), r"stress tests", CONTROL), (B.say_(r"AAA", SIGNAL, 100), r"ratings", SIGNAL), (B.say_(r"!", ERR, 150), r"alerts", ERR))], buff=1.6), r"what to disclose, and when to sound", E.ACCENT),
+            ])
         self.clear_scene()

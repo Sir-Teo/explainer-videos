@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -99,32 +102,8 @@ class Types(VoiceoverScene):
 
     def table(self):
         T = load("types")
-        head = VGroup(label(r"", font_size=20), label(r"truth", font_size=20, color=TRUTHC),
-                      label(r"ignore the types", font_size=20, color=ERR),
-                      label(r"two hidden types, \ by EM", font_size=20, color=EST))
-        r1 = VGroup(label(r"how the trip looks", font_size=20, color=WHITE),
-                    label(f"{T['truth']['b']:.2f}", font_size=21, color=TRUTHC),
-                    label(f"{T['pooled_b']:.2f}", font_size=21, color=ERR),
-                    label(f"{T['mix_b']:.2f}", font_size=21, color=EST))
-        r2 = VGroup(label(r"habit: \ last week's choice", font_size=20, color=WHITE),
-                    label(r"0", font_size=21, color=TRUTHC),
-                    label(f"{T['pooled_lag']:.2f} \\ ({T['pooled_lag_se']:.2f})", font_size=21, color=ERR),
-                    label(f"{T['mix_lag']:.2f}", font_size=21, color=EST))
-        r3 = VGroup(label(r"share who dislike the bus", font_size=20, color=WHITE),
-                    label(f"{T['truth']['share_low']:.2f}", font_size=21, color=TRUTHC),
-                    label(r"--", font_size=21, color=ERR), label(f"{T['mix_share']:.2f}", font_size=21, color=EST))
-        grid = VGroup(*head, *r1, *r2, *r3).arrange_in_grid(rows=4, cols=4, buff=(0.6, 0.35),
-                                                             col_alignments="lccc").move_to(UP * 1.2)
-        notes = VGroup(
-            label(r"spurious state dependence: \ who people are, \ mistaken for what they did last week",
-                  font_size=21, color=ERR),
-            label(r"the mixture asks, \ person by person, \ how likely each type is, \ then refits: \ the EM "
-                  r"algorithm", font_size=21, color=EST),
-            label(r"habit and heterogeneity call for opposite policies: \ a free week builds a habit, \ or does "
-                  r"nothing", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).next_to(grid, DOWN, buff=0.6)
         tag = published_tag(r"Heckman (1981); \ Heckman and Singer, \ Econometrica 52(2) (1984)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Now estimate. <bookmark mark='a'/> Ignore the types, and fit one logit to everybody. The response to "
             f"how the trip looks comes out at {T['pooled_b']:.2f}, too small: the hidden differences between people "
@@ -139,13 +118,11 @@ class Types(VoiceoverScene):
             "habit, a free week of buses is a good investment; if it does not, it is a gift to people who would "
             "have ridden anyway."
         ) as vo:
-            self.play(FadeIn(VGroup(*head)), FadeIn(VGroup(*r1[:2], *r2[:2], *r3[:2])), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(r1[2]), FadeIn(r3[2]))
-            vo.wait_until("b")
-            self.play(FadeIn(r2[2]), FadeIn(notes[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(r1[3]), FadeIn(r2[3]), FadeIn(r3[3]), FadeIn(notes[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.people(6, BUS, 1.2, 3), B.people(6, CAR, 1.2, 3), buff=1.0), r"now estimate", E.ACCENT),
+                B.Panel(B.bars([(T["truth"]["b"], f"{T['truth']['b']:.2f}", r"the truth", TRUTHC), (T["pooled_b"], f"{T['pooled_b']:.2f}", r"one logit for all", ERR)], width=1.8, buff=2.6), r"ignore the types: the response comes out too small", ERR),
+                B.Panel(B.row(B.pic("repeat", 2.3), B.named(label(f"{T['pooled_lag']:.2f}", font_size=150, color=ERR), r"the truth: 0", TRUTHC, 46), buff=1.0), r"and a strong habit that doesn't exist", ERR),
+                B.Panel(B.row(*[B.named(label(f"{v:.2f}", font_size=110, color=c), n, c, 42) for v, n, c in ((T["mix_b"], r"response", EST), (T["mix_share"], r"share of bus-haters", BUS), (T["mix_lag"], r"habit", GAIN))], buff=1.3), r"allow two hidden types: all three come right", GAIN),
+                B.Panel(B.row(B.named(D.ticket(2.2, text="FREE"), r"habit: an investment", GAIN, 44), label(r"or", font_size=60), B.named(D.ticket(2.2, text="FREE"), r"no habit: a gift", LOSS, 44), buff=1.0), r"a free week of buses", BUS),
+            ], tag=tag)
         self.clear_scene()

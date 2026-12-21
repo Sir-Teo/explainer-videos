@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -34,23 +37,8 @@ class Logit(VoiceoverScene):
         self.rail()
 
     def derive(self):
-        eqs = VGroup(
-            MathTex(r"U_{ij} = \underbrace{\beta_{\text{time}}\,\text{minutes}_{ij} + \beta_{\text{cost}}\,"
-                    r"\text{dollars}_{ij} + \alpha_j}_{V_{ij}\ :\ \text{what we see}} + "
-                    r"\underbrace{\varepsilon_{ij}}_{\text{what we do not}}", font_size=38, color=THEORY),
-            MathTex(r"\varepsilon \sim \text{extreme value} \;\Longrightarrow\; \Pr(i \text{ takes the bus}) = "
-                    r"\frac{e^{V_{i,\text{bus}}}}{e^{V_{i,\text{car}}} + e^{V_{i,\text{bus}}}}", font_size=38,
-                    color=THEORY),
-            MathTex(r"\log L(\beta) = \sum_{i=1}^{n} \log \Pr(\text{the choice } i \text{ made} \mid \beta)",
-                    font_size=38, color=EST),
-        ).arrange(DOWN, buff=0.6).move_to(UP * 0.5)
-        notes = VGroup(
-            label(r"each commuter takes whichever option gives more utility", font_size=20, color=GREY_A),
-            label(r"maximum likelihood: \ the parameters that make the choices people actually made most probable",
-                  font_size=20, color=EST),
-        ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.5)
         tag = published_tag(r"McFadden, \ in Zarembka (ed.), \ Frontiers in Econometrics (1974)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "McFadden's model starts from a person, not a zone. <bookmark mark='a'/> Commuter i gets some utility "
             "from each way of getting to work. Part of it we can see: the minutes and the dollars, weighted by "
@@ -64,15 +52,13 @@ class Logit(VoiceoverScene):
             "likelihood. <bookmark mark='d'/> Maximum likelihood takes the weights that make the choices people "
             "actually made most probable."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eqs[0]), FadeIn(notes[0]), run_time=1.5)
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1], shift=UP * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(eqs[2], shift=UP * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[1]), Indicate(eqs[2], color=WHITE, scale_factor=1.03))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.crossed(D.world_map(3.4, color=GREY_D)), B.arrow(), D.person(2.8, color=DATA), buff=0.9), r"start from a person, not a zone", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(B.pic("clock", 1.6), B.coins(3, 1.2), buff=0.4), r"seen: minutes, dollars", MODEL, 42), label("+", font_size=110), B.named(B.row(B.pic("cloud", 1.5), D.briefcase(1.4), buff=0.4), r"unseen: weather, a heavy bag", GREY_B, 42), buff=0.8), r"what makes them choose", DATA),
+                B.Panel(B.plot((lambda x: 0.05 + 0.85 / (1 + 2.72 ** (-11 * (x - 0.5))), BUS), names=((r"the bus is better by\dots", 0.72, -0.13, GREY_A), (r"chance of the bus", 0.2, 0.8, BUS))), r"the logit", BUS),
+                B.Panel(MathTex(r"L(\beta) = P_1 \times P_2 \times P_3 \times \cdots", font_size=130), r"how probable was what everyone did?", EST),
+                B.Panel(VGroup(B.plot((lambda x: 0.1 + 0.8 * 2.72 ** (-16 * (x - 0.55) ** 2), EST)), Dot([0.55 * 6.6, 0.9 * 3.5, 0], radius=0.16, color=E.ACCENT)), r"take the top of the hill", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def curve(self):
@@ -151,26 +137,15 @@ class Logit(VoiceoverScene):
 
     def results(self):
         C = load("commuters")
-        names = [r"a minute, \ $\beta_{\text{time}}$", r"a dollar, \ $\beta_{\text{cost}}$",
-                 r"the bus itself, \ $\alpha_{\text{bus}}$"]
-        rows = VGroup(VGroup(label(r"", font_size=20), label(r"truth", font_size=20, color=TRUTHC),
-                             label(r"estimate", font_size=20, color=EST), label(r"standard error", font_size=20,
-                                                                                color=THEORY)))
-        for nm, t, b, s in zip(names, C["truth"], C["b"], C["se"]):
-            rows.add(VGroup(label(nm, font_size=20, color=WHITE),
-                            label(f"{t:.3f}".replace("-", "{-}"), font_size=21, color=TRUTHC),
-                            label(f"{b:.3f}".replace("-", "{-}"), font_size=21, color=EST),
-                            label(f"{s:.3f}", font_size=21, color=THEORY)))
-        grid = VGroup(*[c for r in rows for c in r]).arrange_in_grid(rows=4, cols=4, buff=(0.7, 0.3),
-                                                                      col_alignments="lccc")
-        grid.move_to(UP * 1.4)
         vot = MathTex(r"\text{value of time} = 60 \times \frac{\beta_{\text{time}}}{\beta_{\text{cost}}} = "
                       rf"\${C['vot']:.2f} \pm {C['se_vot']:.2f} \text{{ an hour}}", font_size=38, color=EST)
-        vot.next_to(grid, DOWN, buff=0.7)
-        truth = label(rf"planted: \ \${C['vot_truth']:.2f} an hour", font_size=22, color=TRUTHC).next_to(vot, DOWN,
-                                                                                                    buff=0.3)
-        note_ = label(r"the ratio of two weights: \ a price nobody posted, \ read off choices", font_size=21,
-                      color=GREY_A).next_to(truth, DOWN, buff=0.4)
+        def band(k, name, color, w=2.7):
+            # the estimate and its interval of 1.5 standard errors on a line, the planted value a white tick
+            b_, s_, t_ = C["b"][k], C["se"][k], C["truth"][k]
+            line = Line(LEFT * w / 2, RIGHT * w / 2, stroke_width=16, color=color)
+            dot = Dot(ORIGIN, radius=0.16, color=color)
+            tick = Line(DOWN * 0.45, UP * 0.45, stroke_width=9, color=WHITE).move_to(RIGHT * (t_ - b_) / (1.5 * s_) * w / 2)
+            return B.named(VGroup(line, dot, tick), name, color, 42)
         with self.voiceover(
             "The estimates. <bookmark mark='a'/> Each lies within one and a half standard errors of the value we "
             "planted. <bookmark mark='b'/> The number transport planners most want is a ratio: how many dollars a "
@@ -180,13 +155,12 @@ class Logit(VoiceoverScene):
             "off the choices people made. It is the number that goes into every appraisal of a new road or "
             "railway."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows[1:]], lag_ratio=0.4), run_time=1.5)
-            vo.wait_until("b")
-            self.play(Write(vot), FadeIn(truth))
-            vo.wait_until("c")
-            self.play(FadeIn(note_))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.magnifier(1.2), B.say_(r"$\hat\beta$", EST, 200), buff=1.0), r"the estimates", EST),
+                B.Panel(B.row(*[band(k, nm, col) for k, nm, col in ((0, r"a minute", MODEL), (1, r"a dollar", GAIN), (2, r"the bus itself", BUS))], buff=1.0), r"each planted value (white) within 1.5 standard errors", TRUTHC),
+                B.Panel(B.row(B.named(B.pic("clock", 2.0), r"an hour", MODEL, 46), label("=", font_size=120), B.named(label(rf"\${C['vot']:.2f}", font_size=150, color=EST), rf"give or take {C['se_vot']:.2f}; planted \${C['vot_truth']:.2f}", TRUTHC, 40), buff=0.9), r"what an hour is worth to a commuter", EST),
+                B.Panel(B.row(B.crossed(D.price_tag("$", 2.0)), B.arrow(), D.locomotive(2.8), D.bridge(2.8), buff=0.7), r"a price nobody posted, in every new road and railway", RAIL),
+            ])
         self.clear_scene()
 
     def rail(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -61,38 +64,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        H, C, Gm, M, L, T, F, S, Sc = (load(x) for x in (
-            "history", "commuters", "gmm", "ma1", "lifecycle", "types", "fragile", "sufficient", "school"))
+        H, C, Gm, M, L, T, F, S, Sc = (load(x) for x in ("history", "commuters", "gmm", "ma1", "lifecycle", "types", "fragile", "sufficient", "school"))
         items = [
-            (rf"structural: \ a line through history says {100 * H['charge_line']:.0f}\% drive; \ the logit "
-             rf"{100 * H['charge_logit']:.0f}\%".replace("-", "{-}"), MODEL),
-            (rf"the logit: \ an hour is worth \${C['vot']:.2f} \ (planted \${C['vot_truth']:.2f})", DATA),
-            (r"a new railway: \ the logit draws from car and bus too evenly", RAIL),
-            (r"the Play it: \ patience and caution move every fact alike", CAUTION),
-            (rf"GMM: \ Euler conditions, \ no solving; \ a mispriced asset, \ $J = {Gm['bad_J']:.0f}$", THEORY),
-            (rf"simulation: \ indirect inference, \ error {M['ii']['rmse']:.2f} against {M['naive']['rmse']:.2f}",
-             PATIENCE),
-            (rf"the life cycle: \ truth recovered; \ the estimates' correlation {L['corr']:.4f}".replace("-", "{-}"),
-             EST),
-            (rf"hidden types: \ a habit of {T['pooled_lag']:.2f} if ignored, \ {T['mix_lag']:.2f} with them",
-             CAUTION),
-            (rf"identification: \ 1\% more wealth moves caution "
-             rf"{abs(F['efficient']['actual'][1]) / L['se'][1]:.0f} standard errors", ERR),
-            (r"calibration: \ the borrowed number sets the estimated one; \ report the fit", PATIENCE),
-            (rf"sufficient statistics: \ right nearby; \ {100 * S['b_const']:.0f}\% for {100 * S['bstar']:.0f}\% "
-             r"far away", THEORY),
-            (rf"validation and bounds: \ {100 * Sc['label']['predicted_effect']:.0f} points predicted, "
-             rf"{100 * Sc['label']['experimental_effect']:.0f} found; \ intervals first", GAIN),
+            (D.gear(0.7, color=MODEL), r"knows why, so it can say what if", MODEL),
+            (B.row(B.pic("clock", 1.3), label(rf"\${C['vot']:.2f}", font_size=60, color=DATA), buff=0.25), r"what an hour is worth", DATA),
+            (D.locomotive(2.0), r"a new railway: nests fix the logit", RAIL),
+            (B.pic("matching", 1.5), r"patience, caution: one footprint", CAUTION),
+            (B.say_(rf"$J = {Gm['bad_J']:.0f}$", THEORY, 72), r"the J-test catches the bad one", THEORY),
+            (D.laptop(1.9), r"no formula? simulate", PATIENCE),
+            (B.say_(rf"${L['corr']:.4f}$", EST, 68), r"the truth, on a narrow ridge", EST),
+            (B.row(label(f"{T['pooled_lag']:.2f}", font_size=60, color=ERR), B.arrow(0.8), label(f"{T['mix_lag']:.2f}", font_size=60, color=GAIN), buff=0.2), r"a habit from nowhere", CAUTION),
+            (B.say_(rf"1\% $\to$ {abs(F['efficient']['actual'][1]) / L['se'][1]:.0f} s.e.", ERR, 60), r"a small slip, a big move", ERR),
+            (B.pic("maze", 1.5), r"a borrowed number decides the rest", PATIENCE),
+            (D.bridge(2.2), r"right nearby, wrong far away", THEORY),
+            (D.schoolhouse(1.9), r"the best test: an unseen experiment", GAIN),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 54, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 54, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-four in twelve lines. <bookmark mark='r1'/> A structural model knows why people choose, so "
             "it can be asked about a world nobody has seen; a pattern fitted to history cannot. <bookmark "
@@ -111,10 +98,7 @@ class Outro(VoiceoverScene):
             "are an experiment the model never saw, and the bounds the data allow before we assume anything."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8)
         self.clear_scene()
 
     def problems(self):

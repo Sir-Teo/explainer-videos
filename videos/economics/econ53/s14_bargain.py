@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -53,23 +56,7 @@ class Bargaining(VoiceoverScene):
         self.clear_scene()
 
     def rubinstein(self):
-        Bg = load("bargain")
-        rows = Bg["rubinstein"]
-        eq = MathTex(r"x^* = \frac{1 - \delta_2}{1 - \delta_1 \delta_2}", r"\;\xrightarrow{\;\delta_1 = \delta_2 = "
-                     r"\delta\;}\; \frac{1}{1 + \delta}", font_size=42, color=THEORY).move_to(UP * 2.0)
-        steps = VGroup(
-            label(r"Ann offers, \ Bob accepts or counter-offers next round; \ waiting shrinks the pie", font_size=21,
-                  color=WHITE),
-            label(r"the unique subgame-perfect equilibrium: \ the first offer is accepted, \ at once", font_size=21,
-                  color=GAIN),
-        ).arrange(DOWN, buff=0.25).next_to(eq, DOWN, buff=0.5)
-        tab = VGroup(label(r"patience $\delta$", font_size=19, color=GREY_A),
-                     label(r"first proposer's share", font_size=19, color=GREY_A))
-        for r in rows:
-            tab.add(label(f"{r['delta']}", font_size=20, color=WHITE), label(f"{r['first']:.3f}", font_size=20,
-                                                                             color=SENDER))
-        tab.arrange_in_grid(rows=len(rows) + 1, cols=2, buff=(0.8, 0.18)).next_to(steps, DOWN, buff=0.45)
-        tag = published_tag(r"Rubinstein, \ Econometrica 50(1) (1982)", corner=DR, font_size=12)
+        tag = published_tag(r"Rubinstein, \ Econometrica 50(1) (1982)", corner=DR, font_size=16)
         with self.voiceover(
             "Ariel Rubinstein modelled the haggling itself, in 1982. <bookmark mark='a'/> Ann makes an offer; Bob "
             "accepts or makes a counter-offer next round; every round of delay shrinks what is left. <bookmark "
@@ -79,35 +66,20 @@ class Bargaining(VoiceoverScene):
             "and approaching one half as the delay between offers shrinks, which is where Nash's rule would put "
             "it. With complete information, there is no delay at all."
         ) as vo:
-            self.play(Write(eq), FadeIn(tag), run_time=1.8)
-            vo.wait_until("a")
-            self.play(FadeIn(steps[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(steps[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(tab), run_time=1.4)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, color=SENDER), B.donut(0.5, SENDER, says=r"\$"), D.person(2.4, color=RECEIVER), buff=0.8), r"Ariel Rubinstein, 1982: the haggling itself", E.ACCENT),
+                B.Panel(B.row(*[Circle(radius=x, stroke_width=0, fill_color=GAIN, fill_opacity=0.9) for x in (1.25, 1.0, 0.78, 0.58, 0.42)], buff=0.6), r"offer, counter-offer: each delay shrinks the pie", LOSS),
+                B.Panel(B.row(D.person(2.3, color=SENDER), B.bubble(r"take this", SENDER, 58), D.person(2.3, color=RECEIVER), B.bubble(r"done", RECEIVER, 58), buff=0.35), r"one equilibrium: the first offer is taken at once", GAIN),
+                B.Panel(B.row(MathTex(r"\frac{1}{1 + \delta}", font_size=170), B.bars([(2 / 3, r"$\tfrac23$", r"$\delta = \tfrac12$", SENDER), (1 / 2, r"$\to \tfrac12$", r"$\delta \to 1$", GREY_B)], height=1.9, width=1.1, buff=1.0), buff=1.6), r"the first share: patience is all", SENDER),
+            ], tag=tag)
         self.clear_scene()
 
     def coase(self):
         Bg = load("bargain")
         co = Bg["coase"]
         s, p1 = co["best"], co["best"]["p1"]
-        rows = VGroup(
-            label(rf"a seller; \ a buyer who values the good at {Bg['v_high']:.0f} or {Bg['v_low']:.1f}, "
-                  rf"\ equally likely; \ two periods, \ discount {Bg['delta']}", font_size=21, color=WHITE),
-            label(rf"with commitment: \ price {Bg['v_high']:.0f} for ever: \ profit {co['commitment_profit']:.2f}",
-                  font_size=21, color=GREY_A),
-            label(r"without: \ once the high-value buyer has bought, \ the seller will cut the price", font_size=21,
-                  color=ERR),
-            label(rf"the high-value buyer foresees it: \ she pays at most {p1:.2f} today", font_size=21,
-                  color=WEAK),
-            label(rf"the best the seller can do: \ {p1:.2f} now, \ {s['p2']:.1f} later: \ profit {s['profit']:.2f}",
-                  font_size=21, color=SENDER),
-            label(rf"the low-value buyer waits: \ delay, \ with probability {s['delay']:.1f}", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(UP * 0.1)
         tag = published_tag(r"Coase, \ JLE 15(1) (1972); \ Fudenberg and Tirole (1991), \ ch. 10", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Add private information, and delay appears. <bookmark mark='a'/> A seller faces a buyer who values "
             f"the good at {Bg['v_high']:.0f} or {Bg['v_low']:.1f}, equally likely, over two periods. <bookmark "
@@ -119,8 +91,13 @@ class Bargaining(VoiceoverScene):
             "a deal that both want is delayed, purely because of what the seller does not know. Ronald Coase "
             "argued that a monopolist selling a durable good, unable to commit, competes with its own future self."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("mask", 2.2), B.arrow(), B.pic("hourglass", 2.4), buff=0.9), r"add a secret, and delay appears", E.ACCENT),
+                B.Panel(B.row(D.person(2.3, color=SENDER), label("?", font_size=140, color=E.ACCENT), B.named(D.person(1.9, color=STRONG), rf"values it at {Bg['v_high']:.0f}", STRONG, 44), label(r"or", font_size=60), B.named(D.person(1.9, color=WEAK), rf"at {Bg['v_low']:.1f}", WEAK, 44), buff=0.7), r"which buyer is it?", E.ACCENT),
+                B.Panel(B.row(D.price_tag(f"{Bg['v_high']:.0f}", 2.8), B.pic("lock", 2.0), buff=1.0), rf"able to commit: charge {Bg['v_high']:.0f}, never cut", SENDER),
+                B.Panel(B.row(B.crossed(B.pic("lock", 1.8)), B.arrow(), D.price_tag(f"{s['p2']:.1f}", 2.2), D.person(2.0, color=WEAK), buff=0.8), r"but he will cut, once only the low one is left", LOSS),
+                B.Panel(B.row(D.person(2.4, color=STRONG), B.bubble(rf"then only {p1:.2f} today", STRONG, 56), buff=0.4), r"and the high one sees it coming", STRONG),
+                B.Panel(B.row(B.named(label(f"{p1:.2f}", font_size=140, color=STRONG), r"now", GREY_A, 48), B.arrow(), B.named(label(f"{s['p2']:.1f}", font_size=140, color=WEAK), r"later", GREY_A, 48), buff=1.0), r"the seller's best plan", SENDER),
+                B.Panel(B.row(D.person(2.3, color=WEAK), B.pic("hourglass", 2.2), buff=0.9), r"a deal both want, delayed by a secret", LOSS),
+            ], tag=tag)
         self.clear_scene()

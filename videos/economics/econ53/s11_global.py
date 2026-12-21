@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -54,17 +57,6 @@ class Global(VoiceoverScene):
     def threshold(self):
         G = load("global")
         th = G["flat"]["theta"]
-        steps = VGroup(
-            label(r"guess: \ everyone attacks when their signal is below some $x^*$", font_size=22, color=SENDER),
-            label(r"then the regime falls when $\theta$ is below some $\theta^*$", font_size=22, color=ERR),
-            label(r"the speculator who sees exactly $x^*$ must be indifferent: \ "
-                  r"$\Pr(\theta \le \theta^* \mid x^*) = c$",
-                  font_size=22, color=BELIEF),
-            label(r"the share attacking at $\theta^*$ is $\theta^*$; \ for that speculator it is uniform: \ "
-                  r"$\theta^* = 1 - c$", font_size=22, color=THEORY),
-            label(rf"here: \ the regime falls if and only if its strength is below {th:.1f}", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.2)
         with self.voiceover(
             "The argument fits on a card. <bookmark mark='a'/> Suppose everyone attacks when their signal is below "
             "some cutoff. <bookmark mark='b'/> Then the regime falls when its strength is below some threshold. "
@@ -76,9 +68,14 @@ class Global(VoiceoverScene):
             f"{th:.1f}. The sunspot is gone: the fundamentals decide, through what everyone thinks everyone else "
             "sees."
         ) as vo:
-            for mk, s_ in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.note_(r"5 steps", E.ACCENT, 70, 4.0), buff=1), r"the argument fits on a card", E.ACCENT),
+                B.Panel(B.row(B.people(8, LOSS, 1.3, 8, lit=(0, 1, 2, 3), other=GREY_D), buff=1), r"attack if your signal is below a cutoff", LOSS),
+                B.Panel(B.row(B.crossed(D.capitol(2.6)), label(r"if weaker than $\theta^*$", font_size=64, color=ERR), buff=0.9), r"then the regime falls below a threshold", ERR),
+                B.Panel(MathTex(r"P(\text{it falls} \mid \text{her signal}) = c", font_size=120), r"at the cutoff, attack and stay are worth the same", BELIEF),
+                B.Panel(B.bars([(1, "", "", RECEIVER)] * 9, height=1.5, width=0.62, buff=0.1), r"others attacking: 0 to all, equally likely", RECEIVER),
+                B.Panel(B.row(B.named(MathTex(r"\theta^* = 1 - c", font_size=130), rf"$1 - {G['c']} = {th:.1f}$", GAIN, 64), B.crossed(D.sun(1.0)), buff=1.4), r"the sunspot is gone: fundamentals decide", GAIN),
+            ])
         self.clear_scene()
 
     def public(self):

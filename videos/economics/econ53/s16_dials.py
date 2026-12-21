@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ53.common import *  # noqa: F403
 
@@ -41,18 +44,8 @@ class Dials(VoiceoverScene):
         self.clear_scene()
 
     def persuasion(self):
-        rows = VGroup(
-            label(r"how persuasive is persuasion, \ in the field?", font_size=26, color=E.ACCENT),
-            label(r"the persuasion rate: \ of those who hear a message \\ and did not already agree, \ the share who "
-                  r"change their behaviour", font_size=22, color=WHITE),
-            label(r"Fox News's arrival in cable markets, \ 1996--2000: \\ 3 to 8\% of viewers who were not already "
-                  r"Republican \\ voted Republican \ (11 to 28\% on narrower audience measures)", font_size=21,
-                  color=SENDER),
-            label(r"far from total, \ far from zero: \ beliefs move, \ but not as much as a designer would like",
-                  font_size=22, color=BELIEF),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(UP * 0.2)
         tag = published_tag(r"DellaVigna and Kaplan, \ QJE 122(3) (2007); \ DellaVigna and Gentzkow, \ ARE (2010)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "And how persuasive is persuasion in the field? <bookmark mark='a'/> Stefano DellaVigna and Matthew "
             "Gentzkow measure it by the persuasion rate: of the people who receive a message and did not already "
@@ -63,8 +56,10 @@ class Dials(VoiceoverScene):
             "from zero. Beliefs move, but real receivers are not the perfect Bayesians of the theory, and the "
             "evidence on how much they move is still being gathered."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("speech", 2.0), B.arrow(), B.people(5, RECEIVER, 1.4), label("?", font_size=150, color=E.ACCENT), buff=0.6), r"how persuasive is persuasion?", E.ACCENT),
+                B.Panel(B.row(B.people(12, RECEIVER, 1.05, 6, lit=(0,), other=GREY_C), buff=1), r"of those not already convinced, who changes? (schematic)", RECEIVER),
+                B.Panel(B.row(D.tv(3.2), B.say_(r"3--8\%", DATA, 170), buff=1.0), r"Fox News arrives, 1996--2000", DATA),
+                B.Panel(B.row(B.crossed(B.say_(r"0", GREY_B, 110)), B.pic("gauge_face", 2.6), B.crossed(B.say_(r"all", GREY_B, 110)), buff=1.0), r"far from total, and far from zero", BELIEF),
+            ], tag=tag)
         self.clear_scene()

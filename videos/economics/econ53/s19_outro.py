@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,35 +60,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        Pr, C, Ct, Bq, D, Cs, Ch, G, R, Bg = (load(x) for x in (
-            "prosecutor", "concav", "cheap", "beer", "design", "cascade", "chain", "global", "relational", "bargain"))
-        r05 = next(r for r in Ct["rows"] if abs(r["b"] - 0.05) < 1e-9)
+        Pr, C, Ct, Bq, D_, Cs, Ch, G, R, Bg = (load(x) for x in ("prosecutor", "concav", "cheap", "beer", "design", "cascade", "chain", "global", "relational", "bargain"))
         items = [
-            (rf"the prosecutor: \ 30\% guilty, \ {100 * Pr['optimal']:.0f}\% convicted, \ nobody fooled", SENDER),
-            (r"Bayesian games: \ each type's best response, \ on average over the others", RECEIVER),
-            (r"off the path: \ the intuitive criterion keeps beer, \ drops quiche", BELIEF),
-            (rf"cheap talk: \ a bias of 0.05 allows {r05['N']} messages; \ a quarter, \ none", SIGNAL),
-            (rf"persuasion: \ the concave closure at the prior: \ {C['at_prior']:.1f}", SENDER),
-            (rf"many receivers: \ {D['best']:.1f} investors by design, \ {D['full']:.1f} by full disclosure", THEORY),
-            (r"Blackwell: \ better for everyone only if the other is a garbling", BELIEF),
-            (r"common knowledge: \ no agreeing to disagree; \ almost is not enough", RECEIVER),
-            (rf"global games: \ the regime falls below {G['flat']['theta']:.1f}; \ sharp public news, \ three "
-             r"equilibria", ERR),
-            (rf"cascades: \ {100 * Cs['limit_wrong']:.1f}\% of queues wrong for ever", LOSS),
-            (rf"reputation: \ entry only in the last {Ch['k_star']} towns; \ Coase: \ delay "
-             rf"{Bg['coase']['best']['delay']:.1f}", WEAK),
-            (rf"relational contracts: \ as good as a contract from $\delta = {R['delta_star']:.1f}$", GAIN),
+            (B.row(label(r"30\%", font_size=56, color=GREY_B), B.arrow(0.8), label(rf"{100 * Pr['optimal']:.0f}\%", font_size=72, color=SENDER), buff=0.2), r"convicted, with no lie told", SENDER),
+            (B.pic("mask", 1.4), r"each type's best, on average", RECEIVER),
+            (B.pic("two_paths", 1.5), r"off the path, beliefs must be sensible", BELIEF),
+            (B.pic("speech", 1.4), r"talk says as much as interests agree", SIGNAL),
+            (B.plot((lambda x: 0.15 + 0.3 * abs(np.sin(6.3 * x)) + 0.3 * x, GREY_B), (lambda x: 0.2 + 0.62 * x ** 0.6, SENDER), w=2.8, h=1.5), r"the concave closure, at the prior", SENDER),
+            (B.people(6, THEORY, 0.8, 3), r"obedient advice coordinates many", THEORY),
+            (B.row(B.pic("eye", 1.0), label(r"$>$", font_size=60), B.pic("cloud", 0.9), buff=0.25), r"better, if the other is a garbling", BELIEF),
+            (B.pic("matching", 1.4), r"no agreeing to disagree", RECEIVER),
+            (D.capitol(1.7), r"a little noise picks one ending", ERR),
+            (B.people(5, LOSS, 1.0), rf"{100 * Cs['limit_wrong']:.1f}\% of herds: wrong for ever", LOSS),
+            (B.pic("hourglass", 1.5), r"reputations bite; secrets delay", WEAK),
+            (B.pic("ring", 1.4), r"promises kept, for the future's sake", GAIN),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 53, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del Bq
+        head = label(r"Part 53, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-three in twelve lines. <bookmark mark='r1'/> A prosecutor who cannot lie can double the "
             "convictions by designing the investigation. <bookmark mark='r2'/> In a Bayesian game each type plays "
@@ -102,10 +92,7 @@ class Outro(VoiceoverScene):
             "enforce are kept when the future matters enough."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8)
         self.clear_scene()
 
     def problems(self):

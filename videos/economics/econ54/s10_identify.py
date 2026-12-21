@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -13,20 +16,8 @@ class Identify(VoiceoverScene):
         self.fragile()
 
     def idea(self):
-        rows = VGroup(
-            label(r"identified: \ with unlimited data, \ only one value of the parameters fits", font_size=22,
-                  color=THEORY),
-            label(r"the Play it: \ four facts, \ one line of values \ (weakly identified)", font_size=22,
-                  color=CAUTION),
-            label(r"Rust's buses: \ the discount factor, \ barely identified \ (Part 44's Dial)", font_size=22,
-                  color=GREY_A),
-            label(r"what identifies: \ variation that moves one parameter's footprint and not another's", font_size=22,
-                  color=GAIN),
-            label(r"in practice: \ which moments does this estimate lean on?", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(UP * 0.2)
-        eq = MathTex(r"\Lambda = -\left(G'WG\right)^{-1} G'W", font_size=40, color=THEORY).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Koopmans (1949); \ Andrews, \ Gentzkow and Shapiro, \ QJE 132(4) (2017)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Behind every estimate is a question that has nothing to do with sample size. <bookmark mark='a'/> A "
             "parameter is identified if, with unlimited data, only one value of it would fit. Tjalling Koopmans "
@@ -39,11 +30,14 @@ class Identify(VoiceoverScene):
             "with one matrix, built from the same pieces as the standard errors. It says how far each estimate "
             "moves when each moment moves a little."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
-            self.play(Write(eq))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.crossed(B.many(lambda j: Dot(radius=0.09, color=DATA), 60, 12, 0.14)), label("?", font_size=170, color=E.ACCENT), buff=1.0), r"a question more data can't answer", E.ACCENT),
+                B.Panel(VGroup(B.plot((lambda x: 0.1 + 0.8 * 2.72 ** (-40 * (x - 0.5) ** 2), EST)), Dot([3.3, 0.9 * 3.5, 0], radius=0.16, color=WHITE)), r"identified: only one value would fit", EST),
+                B.Panel(B.plot((lambda x: 0.8 - 0.25 * (abs(x - 0.5) * 2) ** 8, ERR)), r"the Play it: a whole line fits as well (schematic)", ERR),
+                B.Panel(B.row(D.wrench(2.0), B.named(B.say_(r"$\beta$", PATIENCE, 170), r"barely matters", GREY_A, 44), buff=1.2), r"Rust's buses: the discount factor hardly shows", PATIENCE),
+                B.Panel(B.row(B.named(B.bars([(1, "", "", DATA), (2.4, "", "", CAUTION), (1.1, "", "", DATA)], height=1.9, width=0.6, buff=0.25), r"moves with this one", CAUTION, 42), B.named(B.bars([(2.2, "", "", PATIENCE), (1, "", "", DATA), (1, "", "", DATA)], height=1.9, width=0.6, buff=0.25), r"moves with the other", PATIENCE, 42), buff=1.8, edge=DOWN), r"each needs a footprint of its own (schematic)", DATA),
+                B.Panel(B.row(B.pic("scatter", 2.0), B.arrow(), B.table_(w=3.0, h=2.0), B.arrow(), B.say_(r"$\hat\theta$", EST, 150), buff=0.6), r"one matrix: which facts is it leaning on?", EST),
+            ], tag=tag)
         self.clear_scene()
 
     def bars(self):
@@ -102,18 +96,7 @@ class Identify(VoiceoverScene):
         F = load("fragile")
         L = load("lifecycle")
         e = F["efficient"]
-        rows = VGroup(
-            label(r"suppose the survey overstates every household's wealth by 1\%", font_size=23, color=CAUTION),
-            label(rf"the matrix predicts: \ $\hat\gamma$ moves by {e['pred'][1]:+.2f}".replace("-", "{-}"),
-                  font_size=23, color=THEORY),
-            label(rf"estimating again: \ it moves by {e['actual'][1]:+.2f}".replace("-", "{-}"), font_size=23,
-                  color=EST),
-            label(rf"its standard error: \ {L['se'][1]:.2f}, \ so the shift is "
-                  rf"{abs(e['actual'][1]) / L['se'][1]:.0f} standard errors", font_size=23, color=ERR),
-            label(r"a standard error measures noise, \ not a wrong assumption about the data", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(UP * 0.1)
-        tag = island_tag(r"simulated: \ the Island's households", corner=DR, font_size=13)
+        tag = island_tag(r"simulated: \ the Island's households", corner=DR, font_size=16)
         with self.voiceover(
             "So test it. <bookmark mark='a'/> Suppose the survey overstated every household's wealth by one "
             "percent, a tiny error by the standards of any real survey. <bookmark mark='b'/> Adding up the pink "
@@ -125,8 +108,12 @@ class Identify(VoiceoverScene):
             "about an assumption that is slightly wrong. The sensitivity matrix shows which assumptions matter, "
             "and a careful paper reports it beside the estimates."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.magnifier(1.2), B.say_(r"test it", E.ACCENT, 110), buff=0.9), r"what if one fact is a little off?", E.ACCENT),
+                B.Panel(B.row(B.pic("clipboard", 2.3), B.say_(r"$+1\%$", DATA, 170), buff=1.0), r"a survey overstates wealth by one percent", DATA),
+                B.Panel(B.row(B.table_(w=2.8, h=1.9), B.arrow(), B.say_(rf"${e['pred'][1]:+.2f}$", CAUTION, 150), buff=0.8), r"the matrix predicts: caution moves", CAUTION),
+                B.Panel(B.row(D.laptop(2.8), B.arrow(), B.say_(rf"${e['actual'][1]:+.2f}$", CAUTION, 150), buff=0.8), r"estimated all over again: it was right", GAIN),
+                B.Panel(B.row(B.say_(rf"{abs(e['actual'][1]) / L['se'][1]:.0f}", ERR, 230), buff=1), r"standard errors, from a tiny slip", ERR),
+                B.Panel(B.row(B.named(B.pic("dice", 1.9), r"a new sample: in the standard error", GREY_A, 40), B.named(B.pic("chain_break", 1.9), r"a wrong assumption: not in it", ERR, 40), buff=1.2), r"so show the matrix beside the estimates", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ54.common import *  # noqa: F403
 
 
@@ -89,23 +92,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what makes a model's parameters worth measuring?", font_size=26, color=MODEL),
-            label(r"how are they measured: \ likelihood, \ moments, \ simulation?", font_size=26, color=EST),
-            label(r"what in the data pins down which parameter?", font_size=26, color=DATA),
-            label(r"and how would we know if the answer were wrong?", font_size=26, color=ERR),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: how is a model's hidden machinery measured from the choices it predicts? <bookmark "
             "mark='a'/> What makes a model's parameters worth measuring at all? <bookmark mark='b'/> How are they "
             "measured: by likelihood, by moments, by simulation? <bookmark mark='c'/> What in the data pins down "
             "which parameter? <bookmark mark='d'/> And how would we know if the answer were wrong?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.row(D.gear(0.9, color=MODEL), D.gear(0.7, color=THEORY), buff=0.05), B.arrow().flip(), D.magnifier(1.1), B.arrow().flip(), B.people(4, DATA, 1.2, 2), buff=0.6), r"measuring hidden machinery from people's choices", E.ACCENT),
+                B.Panel(B.row(B.say_(r"$\beta,\ \gamma,\ \lambda$", MODEL, 170), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"why measure a parameter at all?", MODEL),
+                B.Panel(B.row(*[B.named(m, t, c, 44) for m, t, c in ((B.plot((lambda x: 0.1 + 0.8 * 2.72 ** (-18 * (x - 0.5) ** 2), EST), w=2.6, h=1.8), r"likelihood", EST), (B.pic("scatter", 1.9), r"moments", DATA), (D.laptop(2.4), r"simulation", MODEL))], buff=1.2, edge=DOWN), r"how?", EST),
+                B.Panel(B.row(B.pic("scatter", 2.4), B.arrow(), B.pic("matching", 2.4), buff=0.9), r"which fact pins down which number?", DATA),
+                B.Panel(B.row(B.pic("gauge_face", 2.6), B.pic("eye_crossed", 2.2), buff=1.0), r"and would we know if it were wrong?", ERR),
+            ])
         self.clear_scene()
 
     def title(self):

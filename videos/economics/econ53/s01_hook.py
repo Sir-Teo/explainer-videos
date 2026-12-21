@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -101,23 +104,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what do people infer from what they are shown?", font_size=26, color=BELIEF),
-            label(r"when does talk carry information, \ and how much?", font_size=26, color=SIGNAL),
-            label(r"what is the best way to reveal, \ and what can it achieve?", font_size=26, color=SENDER),
-            label(r"and what happens when many people learn from each other?", font_size=26, color=RECEIVER),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: how does someone who controls only what others learn get them to do what she wants? "
             "<bookmark mark='a'/> What do people infer from what they are shown? <bookmark mark='b'/> When does "
             "talk carry information, and how much? <bookmark mark='c'/> What is the best way to reveal, and what "
             "can it achieve? <bookmark mark='d'/> And what happens when many people learn from each other?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.6, color=SENDER), B.pic("speech", 1.9), B.arrow(), D.person(2.6, color=RECEIVER), buff=0.6), r"you control only what others learn", E.ACCENT),
+                B.Panel(B.row(B.pic("eye", 2.2), B.arrow(), D.person(2.6, color=RECEIVER), B.pic("light_bulb", 1.8), buff=0.7), r"what do people infer from what they're shown?", BELIEF),
+                B.Panel(B.row(D.person(2.4, color=SENDER), B.bubble(r"trust me", SIGNAL, 60), label("?", font_size=160, color=E.ACCENT), buff=0.5), r"when does talk carry information?", SIGNAL),
+                B.Panel(B.row(D.folder(2.6), D.magnifier(1.2), buff=0.9), r"what's the best way to reveal?", SENDER),
+                B.Panel(B.row(B.people(5, RECEIVER, 1.5), B.pic("eye", 1.6), B.people(5, RECEIVER, 1.5), buff=0.6), r"and when many learn from each other?", RECEIVER),
+            ])
         self.clear_scene()
 
     def title(self):

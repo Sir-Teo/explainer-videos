@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -99,20 +102,18 @@ class Bayesian(VoiceoverScene):
         self.clear_scene()
 
     def value(self):
-        B = load("bayes")
-        rows = VGroup(
-            label(rf"firm 1's expected profit, \ not knowing: \ {B['profit1']:.2f}", font_size=24, color=SENDER),
-            label(rf"if it could learn firm 2's cost first: \ {B['full_profit1']:.2f}", font_size=24, color=WHITE),
-            label(r"information has value only because it changes what you do", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.4)
+        By = load("bayes")
         with self.voiceover(
             "How much is the missing information worth to firm 1? <bookmark mark='a'/> Not knowing, it expects a "
-            f"profit of {B['profit1']:.2f}. <bookmark mark='b'/> If it could learn firm 2's cost before choosing, "
-            f"{B['full_profit1']:.2f}. <bookmark mark='c'/> The difference is small here because firm 1's best "
+            f"profit of {By['profit1']:.2f}. <bookmark mark='b'/> If it could learn firm 2's cost before choosing, "
+            f"{By['full_profit1']:.2f}. <bookmark mark='c'/> The difference is small here because firm 1's best "
             "choice moves only a little with what it learns; information is worth something only when it would "
             "change what you do. That idea returns in chapter seven, with Blackwell."
         ) as vo:
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.factory(2.6), B.pic("eye_crossed", 2.0), D.factory(2.6), buff=0.8), r"what is the missing fact worth to firm 1?", E.ACCENT),
+                B.Panel(B.row(B.pic("eye_crossed", 2.2), B.arrow(), label(f"{By['profit1']:.2f}", font_size=170, color=RECEIVER), buff=0.8), r"not knowing", RECEIVER),
+                B.Panel(B.row(B.pic("eye", 2.2), B.arrow(), label(f"{By['full_profit1']:.2f}", font_size=170, color=GAIN), buff=0.8), r"knowing", GAIN),
+                B.Panel(B.row(B.named(B.pic("two_paths", 2.2), r"changes what you do: worth something", GAIN, 40), B.named(B.pic("repeat", 1.8), r"same choice either way: worth nothing", GREY_A, 40), buff=1.0), r"information is worth what it changes", E.ACCENT),
+            ])
         self.clear_scene()

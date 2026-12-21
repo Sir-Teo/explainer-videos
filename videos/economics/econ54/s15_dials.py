@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ54.common import *  # noqa: F403
 
@@ -35,19 +38,6 @@ class Dials(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        rows = VGroup(
-            label(r"each method leans on different facts:", font_size=24, color=E.ACCENT),
-            label(r"the laboratory: \ small gambles, \ where any smooth utility should be nearly neutral",
-                  font_size=21, color=WHITE),
-            label(r"labour supply and consumption: \ how hours and spending respond to wages and windfalls",
-                  font_size=21, color=PATIENCE),
-            label(r"finance: \ how returns move with consumption, \ the Euler equation of Chapter 4", font_size=21,
-                  color=EST),
-            label(r"surveys: \ hypothetical gambles over a whole lifetime's income", font_size=21, color=DATA),
-            label(r"one $\gamma$ in a model that is not quite right: \ each set of facts asks for its own value",
-                  font_size=22, color=ERR),
-            label(r"the $J$-test's lesson, \ at the scale of a whole field", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).move_to(UP * 0.1)
         with self.voiceover(
             "Each method leans on different facts, exactly as the sensitivity matrix showed for one estimate. "
             "<bookmark mark='a'/> The laboratory uses small gambles, where any smooth utility function should be "
@@ -60,10 +50,15 @@ class Dials(VoiceoverScene):
             "mark='f'/> It is the J-test's rejection from Chapter four, at the scale of a whole field: the "
             "conditions cannot all hold with a single number."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("gauge_face", 2.8), B.say_(r"$\gamma$", CAUTION, 190), buff=1.0), r"each method leans on different facts", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 2.0), B.coins(2, 0.9), B.arrow(), B.crossed(B.plot((lambda x: 0.9 * x ** 0.4, CAUTION), w=2.6, h=1.8)), buff=0.7), r"small gambles: not the curve of utility", CAUTION),
+                B.Panel(B.row(B.pic("clock", 1.9), D.note_bill(2.4), D.cart(2.0), buff=1.0), r"work and spending, after a raise or a windfall", GAIN),
+                B.Panel(B.row(D.certificate(2.6, title="SHARE"), D.cart(2.0), buff=1.0), r"finance: returns that move with consumption", MODEL),
+                B.Panel(B.row(B.pic("clipboard", 2.2), B.pic("dice", 2.0), B.many(lambda j: B.coins(5, 1.1), 3, 3, 0.2), buff=0.8), r"surveys: a lifetime's income, never truly at stake", DATA),
+                B.Panel(B.row(*[B.say_(r"$\gamma$", c, 90 + 40 * k) for k, c in enumerate((GAIN, DATA, MODEL, CAUTION))], buff=1.0, edge=DOWN), r"a model not quite right: a value for each", CAUTION),
+                B.Panel(B.row(B.say_(r"$J$", ERR, 190), B.crossed(B.say_(r"one $\gamma$", GREY_B, 100)), buff=1.2), r"chapter 4's rejection, for a whole field", ERR),
+            ])
         self.clear_scene()
 
     def patience(self):

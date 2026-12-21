@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -14,17 +17,8 @@ class Dynamic(VoiceoverScene):
         self.intuitive()
 
     def pbe(self):
-        rows = VGroup(
-            label(r"a strategy for every player, \ at every point where they move", font_size=23, color=SENDER),
-            label(r"a belief at every point, \ about what has happened before", font_size=23, color=BELIEF),
-            label(r"strategies are best responses, \ given the beliefs", font_size=23, color=RECEIVER),
-            label(r"beliefs follow Bayes's rule wherever it applies", font_size=23, color=THEORY),
-            label(r"and off the path, \ where it does not, \ beliefs are free: \ that is the trouble", font_size=23,
-                  color=ERR),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        head = label(r"perfect Bayesian equilibrium", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(r"Kreps and Wilson, \ Econometrica (1982): \ sequential equilibrium", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "When moves happen in turn and some players know more, a later player learns from what an earlier one "
             "did. The equilibrium has to say what everyone believes. <bookmark mark='a'/> A perfect Bayesian "
@@ -35,10 +29,14 @@ class Dynamic(VoiceoverScene):
             "equilibrium. Bayes's rule says nothing there, and an odd belief about something that should never "
             "happen can hold up a strange equilibrium. Part thirteen met this with Spence's signals."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=SENDER), B.arrow(), B.pic("eye", 1.8), D.person(2.4, color=RECEIVER), buff=0.7), r"later players learn from earlier moves", E.ACCENT),
+                B.Panel(B.row(B.say_(r"1", SENDER, 150), B.pic("two_paths", 2.6), buff=1.0), r"a strategy at every point", SENDER),
+                B.Panel(B.row(B.say_(r"2", BELIEF, 150), D.person(2.3, color=RECEIVER), B.pic("light_bulb", 1.9), buff=0.8), r"a belief at every point", BELIEF),
+                B.Panel(B.row(B.say_(r"3", GAIN, 150), B.pic("light_bulb", 1.8), B.arrow(), B.pic("ring", 2.0), buff=0.8), r"strategies best, given those beliefs", GAIN),
+                B.Panel(B.row(B.say_(r"4", THEORY, 150), MathTex(r"P(\theta \mid s) = \frac{P(s \mid \theta)\,P(\theta)}{P(s)}", font_size=96), buff=0.8), r"beliefs that follow Bayes's rule", THEORY),
+                B.Panel(B.row(B.pic("two_paths", 2.4), label("?", font_size=190, color=ERR), buff=0.7), r"but on the path never taken, Bayes is silent", ERR),
+            ], tag=tag)
         self.clear_scene()
 
     def beer(self):
@@ -93,18 +91,17 @@ class Dynamic(VoiceoverScene):
     def intuitive(self):
         Bq = load("beer")
         q = Bq["pools"]["quiche"]
-        rows = VGroup(
-            label(r"in the quiche equilibrium, \ who could gain by switching to beer?", font_size=24, color=WHITE),
-            label(rf"the weak: \ at best {q['deviation_best']['weak']:.0f}, \ against {q['payoffs']['weak']:.0f} now: "
-                  r"\ never", font_size=23, color=WEAK),
-            label(rf"the strong: \ at best {q['deviation_best']['strong']:.0f}, \ against {q['payoffs']['strong']:.0f} "
-                  r"now: \ possibly", font_size=23, color=STRONG),
-            label(r"so a beer drinker must be strong; \ the bully should not fight", font_size=24, color=BELIEF),
-            label(r"then the strong would switch: \ the quiche equilibrium fails the intuitive criterion",
-                  font_size=24, color=ERR),
-            label(r"the beer equilibrium survives: \ only the weak could gain from quiche, \ and they would be "
-                  r"fought", font_size=22, color=GAIN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(UP * 0.1)
+        def beer(h=2.3):
+            mug = RoundedRectangle(width=0.62 * h, height=0.8 * h, corner_radius=0.06 * h, stroke_width=0, fill_color="#F6C453", fill_opacity=1)
+            handle = Arc(radius=0.2 * h, start_angle=-PI / 2, angle=PI, stroke_width=16, color="#C7D0DC").next_to(mug, RIGHT, buff=-0.02)
+            foam = VGroup(*[Circle(radius=0.13 * h, stroke_width=0, fill_color=WHITE, fill_opacity=1) for _ in range(4)]).arrange(RIGHT, buff=-0.09 * h).move_to(mug.get_top())
+            return VGroup(handle, mug, foam)
+        
+        def quiche(w=2.6):
+            crust = Polygon([-0.5 * w, 0, 0], [0.5 * w, 0, 0], [0.4 * w, -0.24 * w, 0], [-0.4 * w, -0.24 * w, 0], stroke_width=0, fill_color="#C98A4B", fill_opacity=1)
+            top = Ellipse(width=w, height=0.26 * w, stroke_width=0, fill_color="#F6D98A", fill_opacity=1)
+            bits = VGroup(*[Dot([x * w, y * w, 0], radius=0.03 * w, color=c) for x, y, c in ((-0.28, 0.01, "#7BD88F"), (-0.08, 0.05, "#E8554E"), (0.1, -0.03, "#7BD88F"), (0.28, 0.03, "#E8554E"))])
+            return VGroup(crust, top, bits)
         with self.voiceover(
             "Cho and Kreps asked which off-path beliefs are reasonable. <bookmark mark='a'/> In the quiche "
             "equilibrium, who could possibly gain by switching to beer? <bookmark mark='b'/> Not the weak: even "
@@ -117,7 +114,13 @@ class Dynamic(VoiceoverScene):
             "beer equilibrium survives. The same test picks out the least costly separating equilibrium of "
             "Spence's education signals in Part thirteen."
         ) as vo:
-            for mk, r_ in zip("abcdef", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("light_bulb", 2.2), B.crossed(B.pic("cloud", 2.0)), buff=1.1), r"which beliefs are reasonable?", E.ACCENT),
+                B.Panel(B.row(quiche(), B.arrow(), beer(), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"who could gain by switching to beer?", BELIEF),
+                B.Panel(B.row(D.person(2.4, color=WEAK), B.named(label(f"{q['payoffs']['weak']:.0f}", font_size=130, color=GREY_B), r"now", GREY_A, 46), B.arrow(), B.named(label(f"{q['deviation_best']['weak']:.0f}", font_size=130, color=LOSS), r"at best", LOSS, 46), buff=0.7), r"not the weak", WEAK),
+                B.Panel(B.row(D.person(2.4, color=STRONG), B.named(label(f"{q['payoffs']['strong']:.0f}", font_size=130, color=GREY_B), r"now", GREY_A, 46), B.arrow(), B.named(label(f"{q['deviation_best']['strong']:.0f}", font_size=130, color=GAIN), r"at best", GAIN, 46), buff=0.7), r"the strong could", STRONG),
+                B.Panel(B.row(beer(), label("=", font_size=120), D.person(2.4, color=STRONG), buff=0.8), r"so a beer must mean strong: leave them alone", STRONG),
+                B.Panel(B.row(D.person(2.2, color=STRONG), B.arrow(), beer(), B.crossed(quiche()), buff=0.7), r"then the strong switch, and quiche falls apart", ERR),
+                B.Panel(B.row(beer(), B.pic("shield_check", 2.0), D.mortarboard(2.2), buff=0.9), r"beer survives. so does Spence's cheapest signal", GAIN),
+            ])
         self.clear_scene()

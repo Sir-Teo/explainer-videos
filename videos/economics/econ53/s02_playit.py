@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 CHOICES = (0.0, 0.2, 3 / 7, 0.6)
@@ -103,15 +106,6 @@ class PlayIt(VoiceoverScene):
 
     def bayes(self):
         Pr = load("prosecutor")
-        eq = MathTex(r"\Pr(\text{guilty}\mid\text{flag}) = \frac{0.3 \times 1}{0.3 \times 1 + 0.7 \times p}",
-                     r"\;=\; \tfrac{1}{2} \iff p = \tfrac{3}{7}", font_size=40, color=THEORY).move_to(UP * 1.6)
-        rows = VGroup(
-            label(r"the judge is never fooled: \ on average, \ beliefs equal the truth", font_size=22,
-                  color=WHITE),
-            label(rf"of those convicted, \ half are innocent: \ {100 * Pr['innocent_convicted']:.0f} in 100 "
-                  r"defendants", font_size=22, color=INNOCENT),
-            label(r"the prosecutor uses only the judge's own standard of proof", font_size=22, color=SENDER),
-        ).arrange(DOWN, buff=0.35).next_to(eq, DOWN, buff=0.7)
         with self.voiceover(
             "The arithmetic is Bayes's rule. The chance of guilt after a flag is the thirty percent who are guilty, "
             "all flagged, over everyone flagged. Set it equal to one half, and the innocent must be flagged three "
@@ -120,8 +114,10 @@ class PlayIt(VoiceoverScene):
             f"{100 * Pr['innocent_convicted']:.0f} defendants in a hundred. <bookmark mark='c'/> The prosecutor "
             "has used nothing but the judge's own standard of proof. That is the lever this part studies."
         ) as vo:
-            self.play(Write(eq), run_time=2.0)
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(*[Rectangle(width=0.62, height=1.5, stroke_width=0, fill_color=c, fill_opacity=0.95) for c in [GUILTY] * 3 + [INNOCENT] * 3 + [GREY_D] * 4]).arrange(RIGHT, buff=0.16), r"flag the 30 guilty, and as many innocent", GUILTY),
+                B.Panel(B.row(D.scales(3.0), B.say_(r"beliefs right, on average", BELIEF, 76), buff=0.9), r"nobody is fooled", BELIEF),
+                B.Panel(B.donut(0.5, INNOCENT, says=r"half"), rf"but of those convicted, half are innocent: {100 * Pr['innocent_convicted']:.0f} in 100", INNOCENT),
+                B.Panel(B.row(D.gavel(2.6), D.person(2.6, color=SENDER), buff=1.0), r"the lever: the judge's own standard", SENDER),
+            ])
         self.clear_scene()

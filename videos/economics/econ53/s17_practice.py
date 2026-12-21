@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ53.common import *  # noqa: F403
 
 
@@ -13,19 +16,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def places(self):
-        rows = VGroup(
-            label(r"ratings: \ a coarse signal, \ designed by agencies, \ paid for by the issuers", font_size=22,
-                  color=SENDER),
-            label(r"disclosure rules: \ what firms must reveal, \ and when", font_size=22, color=RECEIVER),
-            label(r"stress tests: \ bank-by-bank results, \ published since 2009", font_size=22, color=THEORY),
-            label(r"central banks: \ decisions announced in statements since 1994; \ projections of their own "
-                  r"rate since 2012", font_size=22, color=BELIEF),
-            label(r"platforms: \ which reviews to show, \ which badges to award, \ what to recommend", font_size=22,
-                  color=SIGNAL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        head = label(r"information designers", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who designs information for a living? <bookmark mark='a'/> Rating agencies, whose letter grades are a "
             "deliberately coarse signal, often paid for by the issuers being rated. <bookmark mark='b'/> "
@@ -37,10 +27,14 @@ class Practice(VoiceoverScene):
             "choose which reviews to show, which sellers to badge, and what to recommend: Bayesian persuasion at "
             "the scale of millions."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.folder(2.4), buff=1.0), r"who designs information for a living?", E.ACCENT),
+                B.Panel(B.row(*[B.note_(t, SIGNAL, 70, 2.2) for t in ("AAA", "BBB", "C")], B.arrow().flip(), D.coin(0.6), buff=0.5), r"rating agencies: coarse on purpose, paid by the rated", SIGNAL),
+                B.Panel(B.row(D.certificate(2.6, title="SHARE"), B.arrow(), D.newspaper(2.0), buff=0.9), r"regulators: what firms must disclose, and when", CONTROL),
+                B.Panel(B.row(D.bank_building(2.6), B.pic("clipboard", 2.2), label(r"2009", font_size=100, color=DATA), buff=0.8), r"supervisors: stress tests, bank by bank", DATA),
+                B.Panel(B.row(B.pic("speech", 1.9), B.row(B.named(label(r"1994", font_size=90, color=THEORY), r"a statement", THEORY, 42), B.named(label(r"2012", font_size=90, color=BELIEF), r"its own forecasts", BELIEF, 42), buff=1.0), buff=0.9), r"the Federal Reserve, saying more", THEORY),
+                B.Panel(B.row(D.phone(2.8), *[B.named(m, t, SENDER, 42) for m, t in ((B.say_(r"$\star\star\star$", E.ACCENT, 80), r"reviews"), (B.pic("shield_check", 1.4), r"badges"), (D.cart(1.5), r"suggestions"))], buff=0.9), r"platforms: persuasion by the million", SENDER),
+            ])
         self.clear_scene()
 
     def called(self):
