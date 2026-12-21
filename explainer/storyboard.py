@@ -119,9 +119,26 @@ def arrow(w=1.4, color=WHITE):
     return Arrow(LEFT * w / 2, RIGHT * w / 2, buff=0, stroke_width=9, color=color, max_tip_length_to_length_ratio=0.35)
 
 
-def plot(*curves, w=6.6, h=3.5):
-    """Schematic curves on bare axes: each is (f on 0..1, colour), its values between 0 and 1."""
-    return VGroup(frame_(w, h), *[curve(lambda x, f=f: h * f(x / w), 0.02 * w, w, col, 9) for f, col in curves])
+def plot(*curves, w=6.6, h=3.5, names=()):
+    """Schematic curves on bare axes: each is (f on 0..1, colour), its values between 0 and 1; ``names`` puts words at
+    a place in the same units, ((words, x, y, colour), ...), where x above 1 is beside the axes."""
+    g = VGroup(frame_(w, h), *[curve(lambda x, f=f: h * f(x / w), 0.02 * w, w, col, 9) for f, col in curves])
+    for words, x, y, col in names:
+        t = label(words, font_size=40, color=col).move_to([x * w, y * h, 0])
+        g.add(t.shift(RIGHT * (t.width / 2 + 0.15)) if x >= 1 else t)
+    return g
+
+
+def stack(parts, height=3.2, width=2.2, size=36):
+    """One bar cut into parts, from the bottom up: each is (words, share, colour), named on the right."""
+    total, g, y = sum(v for _, v, _ in parts), VGroup(), 0.0
+    for words, v, col in parts:
+        h = height * v / total
+        b = Rectangle(width=width, height=max(h - 0.05, 0.04), stroke_width=0, fill_color=col, fill_opacity=0.9)
+        b.move_to([0, y + h / 2, 0])
+        g.add(VGroup(b, label(words, font_size=size, color=col).next_to(b, RIGHT, buff=0.3)) if words else b)
+        y += h
+    return g
 
 
 def coins(n=5, h=2.2, color="#F6C453"):

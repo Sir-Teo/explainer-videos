@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -89,20 +92,8 @@ class Natural(VoiceoverScene):
         self.clear_scene()
 
     def callbacks(self):
-        rows = VGroup(
-            label(r"Kroft, \ Lange and Notowidigdo, \ 2013: \ fictitious r\'esum\'es sent to real job postings in "
-                  r"100 cities", font_size=22, color=GREY_A),
-            label(r"the only difference: \ how long the applicant had been unemployed, \ assigned at random",
-                  font_size=23, color=WORKER),
-            label(r"callbacks fell from about 7\% \ to about 4\% \ as the spell lengthened, \ mostly within eight "
-                  r"months", font_size=24, color=SEP),
-            label(r"and fell faster where the labour market was tight: \ there, \ a long spell says more",
-                  font_size=22, color=TIGHT),
-            label(r"the spell itself is held against people: \ duration dependence is partly real", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Kroft, Lange and Notowidigdo, QJE 128(3) (2013): \ 1123--1167", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Kory Kroft, Fabian Lange and Matthew Notowidigdo answered with an experiment. "
             "<bookmark mark='a'/> They sent fictitious résumés to real job postings in a hundred American cities. "
@@ -114,10 +105,14 @@ class Natural(VoiceoverScene):
             "<bookmark mark='e'/> So employers do hold the spell itself against people. The pool is not just sorted; "
             "it is shaped by how long people have been in it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.flask(2.8), B.note_(r"r\'esum\'e", GREY_B, 60), buff=1.0), r"they answered with an experiment", E.ACCENT),
+                B.Panel(B.row(B.many(lambda k: B.note_(r"CV", GREY_B, 34, 1.0), 12, 4, 0.2), B.arrow(), label(r"100 cities", font_size=90), buff=0.8), r"invented applicants, real job ads", GREY_A),
+                B.Panel(B.row(B.named(B.note_(r"out 1 month", MATCH, 46), r"same person", GREY_A, 38), B.named(B.note_(r"out 12 months", SEP, 46), r"same person", GREY_A, 38), buff=1.2), r"only one line differs, at random (an example)", WORKER),
+                B.Panel(B.bars([(7, r"7\%", r"just out", MATCH), (4, r"4\%", r"a long spell", SEP)], width=1.8, buff=2.8), r"called for an interview (about)", SEP),
+                B.Panel(B.row(*[D.shop(1.7) for _ in range(3)], D.person(2.2, color=SEP), B.bubble(r"still looking?", SEP, 40), buff=0.4), r"where jobs are plentiful, a long spell says more", TIGHT),
+                B.Panel(B.row(D.person(2.8, color=SEP), B.pic("hourglass", 2.6), buff=1.0), r"the wait itself is held against you", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def scars(self):

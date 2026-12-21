@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 GOOD_C = (SALT, COCO, FISH)
@@ -60,20 +63,7 @@ class KW(VoiceoverScene):
 
     def values(self):
         k = load("kw")
-        rows = VGroup(
-            MathTex(r"V_c = -c_2 + \beta\,\mathbb{E}\big[\text{what a month's meeting brings}\mid \text{holding "
-                    r"coconuts}\big]", font_size=34, color=COCO),
-            MathTex(r"V_f = -c_3 + \beta\,\mathbb{E}\big[\text{what a month's meeting brings}\mid \text{holding "
-                    r"fish}\big]", font_size=34, color=FISH),
-            label(r"Ana should take fish for coconuts \ if and only if \ $V_f > V_c$", font_size=25, color=WHITE),
-            label(rf"fresh fish \ ($c_3 = {k['c'][2]:g}$): \ $V_f - V_c = {k['fresh_fund']['gain']:.2f}$: \ keep "
-                  r"the coconuts", font_size=24, color=SALT),
-            label(rf"smoked fish \ ($c_3 = {k['c3_smoked']:g}$): \ $V_f - V_c = {k['smoked_spec']['gain']:+.2f}$: \ "
-                  r"take the fish", font_size=24, color=FISH),
-            label(r"each is an equilibrium only if, \ given what everyone else does, \ no one wants to change",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Kiyotaki and Wright, JPE 97(4) (1989): \ 927--954", corner=DR, font_size=12)
+        tag = published_tag(r"Kiyotaki and Wright, JPE 97(4) (1989): \ 927--954", corner=DR, font_size=16)
         with self.voiceover(
             "Nobuhiro Kiyotaki and Randall Wright built this economy in 1989 to show that money can emerge as an "
             "equilibrium of search. Here is Ana's decision. <bookmark mark='a'/> Holding coconuts is worth minus "
@@ -86,10 +76,15 @@ class KW(VoiceoverScene):
             "<bookmark mark='f'/> Each pattern of trade is an equilibrium only if, given what everyone else accepts, "
             "nobody wants to change what they accept."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.6, color=ANA), B.note_(r"coconuts", COCO, 50), label("?", font_size=140), B.note_(r"fish", FISH, 50), buff=0.6), r"Ana's decision", E.ACCENT),
+                B.Panel(MathTex(r"V_c = -c_2 + \beta\,\mathbb{E}[\ldots]", font_size=120, color=COCO), r"coconuts: the cost to keep, plus next month's luck", COCO),
+                B.Panel(MathTex(r"V_f = -c_3 + \beta\,\mathbb{E}[\ldots]", font_size=120, color=FISH), r"fish: the same, with fish's prospects", FISH),
+                B.Panel(MathTex(r"V_f > V_c \;?", font_size=150), r"take the fish only if it is worth more", WHITE),
+                B.Panel(B.row(B.crossed(B.note_(r"fresh fish", FISH, 60)), label(rf"${k['fresh_fund']['gain']:.2f}$", font_size=120, color=SALT), buff=1.0), r"fresh fish spoils: keep the coconuts", SALT),
+                B.Panel(B.row(B.note_(r"smoked fish", FISH, 60), label(rf"${k['smoked_spec']['gain']:+.2f}$", font_size=120, color=FISH), buff=1.0), r"smoked fish keeps: take it", FISH),
+                B.Panel(B.row(B.people(5, GREY_B, 1.8), D.scales(2.6), buff=1.0), r"an equilibrium: no one wants to change", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def region(self):
@@ -145,19 +140,8 @@ class KW(VoiceoverScene):
         self.clear_scene()
 
     def lab_fiat(self):
-        rows = VGroup(
-            label(r"fiat money: \ add a token nobody eats and nobody makes, \ costless to keep", font_size=24,
-                  color=MONEY),
-            label(r"if everyone expects it to be accepted, \ it is accepted: \ an equilibrium", font_size=23,
-                  color=MONEY),
-            label(r"and if everyone expects it not to be, \ it is worthless: \ that is an equilibrium too",
-                  font_size=23, color=PRICE),
-            label(r"the laboratory: \ Duffy and Ochs, \ 1999: \ people played the cheap-to-keep strategies,",
-                  font_size=22, color=GREY_A),
-            label(r"even where speculating would have paid more", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Kiyotaki and Wright (1989); \ Duffy and Ochs, AER 89(4) (1999): \ 847--877", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Kiyotaki and Wright took one more step. <bookmark mark='a'/> Add a token that nobody eats and nobody "
             "makes, that costs nothing to keep. <bookmark mark='b'/> If everyone expects it to be accepted, it is "
@@ -168,8 +152,12 @@ class KW(VoiceoverScene):
             "<bookmark mark='e'/> They mostly played the cheap-to-keep strategies, even in designs where speculating "
             "would have paid them more: money's emergence is easy in theory and slower in practice."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.coin(1.3), label("+", font_size=130), buff=0.8), r"one more step", E.ACCENT),
+                B.Panel(B.row(D.coin(1.2), B.crossed(D.burger(1.8)), B.crossed(D.factory(2.2)), buff=1.1), r"a token nobody eats and nobody makes", MONEY),
+                B.Panel(B.then(D.person(1.9, color=COCO), D.coin(0.6), D.person(1.9, color=FISH), D.coin(0.6), D.person(1.9, color=SALT)), r"everyone expects it to pass, so it passes", MONEY),
+                B.Panel(B.row(D.person(2.2, color=COCO), D.coin(0.7), B.crossed(B.arrow(2.0)), D.person(2.2, color=FISH), buff=0.6), r"nobody expects it to, so it is worthless", PRICE),
+                B.Panel(B.row(D.flask(2.6), B.people(6, GREY_A, 1.2, 3), buff=1.1), r"played for real, with paid volunteers", GREY_A),
+                B.Panel(B.row(B.named(B.people(4, SALT, 1.3), r"kept what was cheap", SALT, 38), B.named(B.people(1, FISH, 1.3), r"speculated", FISH, 38), buff=1.8), r"easy in theory, slower in practice (schematic)", GREY_A),
+            ], tag=tag)
         self.clear_scene()

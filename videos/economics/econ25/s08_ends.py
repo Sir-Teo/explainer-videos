@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 CASES = (("Austria", r"1922", r"League of Nations loan; \\ a new central bank"),
@@ -53,19 +56,7 @@ class Ends(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = VGroup(
-            label(r"Sargent's reading: \ a change of \emph{regime}, \ not a slow squeeze", font_size=26,
-                  color=E.ACCENT),
-            label(r"people believed the new rules: \ budgets balanced, \ the bank forbidden to lend to the state",
-                  font_size=22, color=GREY_A),
-            label(r"so expected inflation collapsed, \ and with it the cost of holding money", font_size=22,
-                  color=MONEY),
-            label(r"people rebuilt the money balances they had fled: \ the quantity of money could grow \\ while "
-                  r"prices held still", font_size=22, color=MONEY),
-            label(r"his critics: \ the ends were less painless than his account suggests \ (Wicker, \ 1986)",
-                  font_size=20, color=GREY_B),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Sargent (1982); \ Wicker (1986)", corner=DR, font_size=12)
+        tag = published_tag(r"Sargent (1982); \ Wicker (1986)", corner=DR, font_size=16)
         with self.voiceover(
             "Sargent's reading was that these were changes of regime, not slow squeezes. "
             "<bookmark mark='a'/> People believed the new rules, because they were written into law and backed by "
@@ -76,10 +67,13 @@ class Ends(VoiceoverScene):
             "reverse. <bookmark mark='d'/> Critics, among them Elmus Wicker, have argued that the stabilizations "
             "were less painless than Sargent's account suggests. The lesson that survived is about credibility."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.crossed(D.press(2.6)), D.certificate(3.0, title="LAW"), buff=1.4), r"not a slow squeeze: a change of regime", E.ACCENT),
+                B.Panel(B.row(D.capitol(2.6), B.crossed(B.arrow(2.0)), D.bank_building(2.6), buff=0.6), r"no more lending to the state, by law", GREY_A),
+                B.Panel(B.plot((lambda x: 0.12 + 1.4 * x if x < 0.55 else 0.08, PRICE)), r"expected inflation collapsed at once (schematic)", MONEY),
+                B.Panel(B.row(B.people(3, MONEY, 1.8), B.arrow(1.4, MONEY).flip(), B.many(lambda k: D.note_bill(1.2), 6, 2, 0.15), buff=0.8), r"people wanted their money back: more notes, still prices", MONEY),
+                B.Panel(B.row(B.pic("speech", 2.4), B.pic("shield_check", 2.4), buff=1.4), r"painless? disputed. credible? that was the lesson", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 STONE = "#C8C2B4"
@@ -93,15 +96,10 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def basement(self):
-        rows = VGroup(
-            label(r"Milton Friedman, \ 1991: \ is that so different from us?", font_size=27, color=E.ACCENT),
-            label(r"in the early 1930s, \ the Bank of France felt richer because drawers of gold in a New York "
-                  r"basement", font_size=22, color=MONEY),
-            label(r"were marked as its own: \ the gold never moved", font_size=22, color=MONEY),
-            label(r"money is what people agree to accept, \ and keep track of", font_size=26, color=WHITE),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.3)
         tag = published_tag(r"Friedman, \ ``The Island of Stone Money'', \ Hoover Institution WP E-91-3 (1991)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
+        def stone(h=2.4):
+            return VGroup(Circle(h / 2, stroke_width=0, fill_color="#9AA3B2", fill_opacity=1), Circle(h / 7, stroke_width=0, fill_color=BLACK, fill_opacity=1))
         with self.voiceover(
             "Milton Friedman retold the story in 1991 and asked whether it is so different from us. "
             "<bookmark mark='a'/> In the early 1930s, he pointed out, the Bank of France felt richer, and America's "
@@ -109,31 +107,27 @@ class Hook(VoiceoverScene):
             "<bookmark mark='b'/> The gold never moved. <bookmark mark='c'/> On Yap and in Paris alike, money was "
             "what people agreed to accept, and kept track of."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(stone(3.0), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"is Yap so different from us?", E.ACCENT),
+                B.Panel(B.row(B.many(lambda k: D.gold_bar(1.1), 6, 3, 0.2), B.arrow(), B.note_(r"Property of France", MONEY, 48), buff=0.7), r"a drawer in New York gets a new label", MONEY),
+                B.Panel(B.row(D.bank_building(2.4, sign="NY"), B.many(lambda k: D.gold_bar(1.0), 6, 3, 0.2), B.crossed(D.ship(2.8)), buff=0.8), r"the gold never moved", MONEY),
+                B.Panel(B.row(stone(2.2), label("=", font_size=110), B.many(lambda k: D.gold_bar(0.9), 6, 3, 0.2), label("=", font_size=110), D.book(1.8), buff=0.7), r"money is what we accept, and keep track of", WHITE),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why would anyone accept a thing they do not want, \ only to pass it on?", font_size=26,
-                  color=MONEY),
-            label(r"why does printing more of it raise prices, \ and sometimes destroy it?", font_size=26,
-                  color=PRICE),
-            label(r"and where does today's money, \ mostly bank deposits, \ come from?", font_size=26, color=BANK),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: what is money, and what happens when there is too much of it? "
             "<bookmark mark='a'/> Why would anyone accept a thing they do not want, only to pass it on? "
             "<bookmark mark='b'/> Why does printing more of it raise prices, and why does printing far too much "
             "destroy it? <bookmark mark='c'/> And where does today's money, which is mostly bank deposits, come from?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.note_bill(4.0), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"what is money?", E.ACCENT),
+                B.Panel(B.then(D.person(2.0, color=MONEY), D.note_bill(1.6), D.person(2.0, color=COCO), D.note_bill(1.6), D.person(2.0, color=FISH)), r"why take a thing only to pass it on?", MONEY),
+                B.Panel(B.row(B.many(lambda k: D.note_bill(1.2), 9, 3, 0.15), B.arrow(), D.price_tag("$$$", 2.8), buff=0.8), r"why does printing more raise prices?", PRICE),
+                B.Panel(B.row(D.bank_building(3.0), B.arrow(), D.phone(2.6), buff=0.9), r"and where do bank deposits come from?", BANK),
+            ])
         self.clear_scene()
 
     def title(self):

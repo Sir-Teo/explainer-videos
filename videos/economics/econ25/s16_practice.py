@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -48,16 +51,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def payments(self):
-        rows = VGroup(
-            label(r"payments: \ moving deposits between banks, \ settled in reserves", font_size=25, color=E.ACCENT),
-            label(r"wholesale: \ Fedwire and its peers settle each payment at once, \ in central bank money",
-                  font_size=22, color=CB),
-            label(r"retail: \ cards, \ transfers and cheques, \ settled in batches between banks", font_size=22,
-                  color=BANK),
-            label(r"instant payments for everyone: \ India's UPI \ (2016), \ Brazil's Pix \ (2020), \ the Fed's "
-                  r"FedNow \ (2023)", font_size=22, color=MONEY),
-            label(r"in Kenya, \ M-Pesa \ (2007) \ made the mobile phone a bank account", font_size=22, color=COCO),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Money's first job is paying. <bookmark mark='a'/> A payment between customers of different banks "
             "moves a deposit from one bank to the other, and the banks settle between themselves in reserves. "
@@ -68,10 +61,14 @@ class Practice(VoiceoverScene):
             "<bookmark mark='e'/> And in Kenya, M-Pesa, launched in 2007, turned the mobile phone into an account "
             "for millions who had none: Kocherlakota's memory, held by a phone company."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.2, color=MONEY), B.arrow(2.0, MONEY), D.person(2.2, color=COCO), buff=0.6), r"money's first job is paying", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.4), B.arrow(2.0, CB), D.bank_building(2.4), buff=0.6).shift(UP), r"the banks settle up in reserves", E.ACCENT),
+                B.Panel(B.then(D.bank_building(2.2), D.bank_building(3.0, sign="FED"), D.bank_building(2.2)), r"big payments: one by one, at once", CB),
+                B.Panel(B.row(D.pay_card(2.8), D.pay_card(2.8, color=MONEY), D.pay_card(2.8, color=COCO), buff=0.5), r"everyday ones: netted, in batches", BANK),
+                B.Panel(B.row(*[B.named(D.phone(2.0), t, MONEY, 36) for t in (r"UPI, 2016", r"Pix, 2020", r"FedNow, 2023")], buff=1.5), r"instant payments spread", MONEY),
+                B.Panel(B.row(D.phone(2.8), label("=", font_size=120), D.bank_building(3.0), buff=0.9), r"Kenya's M-Pesa: the phone is the bank", COCO),
+            ])
         self.clear_scene()
 
     def who(self):

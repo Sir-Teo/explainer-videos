@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,38 +60,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        j, p, m, d, h, v, f, lad, n = (load(k) for k in ("jolts", "playit", "matching", "dmp", "hosios",
-                                                         "volatility", "flows", "ladder", "natural"))
+        j, p, d, v, f, n = (load(k) for k in ("jolts", "playit", "dmp", "volatility", "flows", "natural"))
         st = d["steady"]
         items = [
-            (rf"stocks and flows: \ {j['mean_hires'] / 1000:.1f} million hires a month, \ a net change of "
-             rf"{j['mean_net']:.0f} thousand", WORKER),
-            (rf"Play it: \ take the first offer of at least {p['reservation']:.1f}; \ rule C was almost right", YOU),
-            (r"McCall: \ stop when one more month of looking costs what it gains", BENEFIT),
-            (r"the Beveridge curve: \ along it in booms and slumps, \ out when matching worsens", TIGHT),
-            (rf"the matching function: \ constant returns, \ $\eta \approx {m['f_eta']:.2f}$ in the American data",
-             MATCH),
-            (rf"DMP: \ the Island at $\theta = {st['theta']:.2f}$, \ unemployment {pc(st['u'])} \ and vacancies "
-             rf"{pc(st['v'])}", JOB),
-            (r"Nash bargaining: \ $w = (1-\beta)b + \beta(p + c\theta)$", WAGE),
-            (rf"Hosios: \ net output peaks at $\beta = {h['best']:.2f} = \eta$", WAGE),
-            (rf"the puzzle: \ the data's {v['ratio']:.0f} against the model's {v['shimer']['elasticity']:.1f}; \ "
-             r"Called it? \ partly right", HOLD),
-            (rf"ins and outs: \ job finding, \ {100 * f['share_f']:.0f}\% \ of unemployment's swings", MATCH),
-            (rf"the ladder: \ identical workers earn {lad['w_lo']:.2f} to {lad['w_hi']:.2f}; \ firms have power over "
-             r"wages", MATCH),
-            (rf"the natural rate, \ {n['nrou_2025']:.1f}\%; \ scars that double in recessions; \ two dials; \ "
-             r"remote search", SEP),
+            (D.tank(2.0, level=0.4), rf"{j['mean_hires'] / 1000:.1f} million hired a month", WORKER),
+            (B.note_(f"{p['reservation']:.1f}", YOU, 60), r"take the first offer this good", YOU),
+            (D.scales(1.9), r"stop when looking costs what it gains", BENEFIT),
+            (B.plot((lambda x: 0.12 / (x + 0.12), TIGHT)), r"the Beveridge curve", TIGHT),
+            (D.gear(0.9, color=MATCH), r"people and openings in, hires out", MATCH),
+            (B.say_(rf"$\theta = {st['theta']:.2f}$", JOB, 80), r"openings per searcher, on the Island", JOB),
+            (B.donut(0.5, WAGE, says=r"$\beta$"), r"the wage splits a surplus", WAGE),
+            (B.plot((lambda x: 0.9 - 2.4 * (x - 0.5) ** 2, WAGE)), r"some share gives the most output", WAGE),
+            (B.bars([(v["ratio"], f"{v['ratio']:.0f}", "", HOLD), (v["shimer"]["elasticity"], f"{v['shimer']['elasticity']:.1f}", "", GREY_B)], height=1.6, buff=0.8), r"the data swing; the model doesn't", HOLD),
+            (B.donut(f["share_f"], MATCH), r"of the swings: finding, not losing", MATCH),
+            (B.pic("steps", 1.9), r"a ladder, so firms have power", MATCH),
+            (B.say_(rf"{n['nrou_2025']:.1f}\%", SEP, 90), r"the natural rate, and its scars", SEP),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {txt}", font_size=28, color=col) for k, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 24, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 24, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-four in twelve lines. <bookmark mark='a'/> Millions of jobs begin and end every month "
             "while the net change is small. The best searcher takes the first offer above a reservation wage, and "
@@ -104,7 +92,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

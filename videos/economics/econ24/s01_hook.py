@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -108,22 +111,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how should someone looking for work decide which offer to take?", font_size=26, color=WORKER),
-            label(r"how do workers and jobs meet, \ and what sets the wage when they do?", font_size=26, color=WAGE),
-            label(r"and why does unemployment swing so much more than the theory says?", font_size=26, color=SEP),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: why are there unemployed workers and unfilled jobs at the same time? "
             "<bookmark mark='a'/> How should someone looking for work decide which offer to take? "
             "<bookmark mark='b'/> How do workers and jobs meet, and what sets the wage when they do? "
             "<bookmark mark='c'/> And why does unemployment swing so much more than the theory says it should?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(3, WORKER, 1.8), DashedLine(UP * 1.5, DOWN * 1.5, stroke_width=7, color=GREY_B), D.shop(2.2), D.factory(2.4), buff=0.8), r"people without jobs, jobs without people", E.ACCENT),
+                B.Panel(B.row(D.person(2.6, color=WORKER), B.note_(r"100?", GREY_B, 56), B.note_(r"120?", WAGE, 56), buff=0.8), r"which offer should you take?", WORKER),
+                B.Panel(B.row(D.person(2.4, color=WORKER), B.coins(5, 2.0, color=WAGE), D.factory(2.8), buff=0.9), r"how do they meet, and who sets the wage?", WAGE),
+                B.Panel(B.plot((lambda x: 0.45 + 0.4 * np.sin(12 * x), SEP), (lambda x: 0.45 + 0.05 * np.sin(12 * x), GREY_B)), r"why does it swing so much more than theory? (schematic)", SEP),
+            ])
         self.clear_scene()
 
     def title(self):

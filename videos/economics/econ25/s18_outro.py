@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,37 +63,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        k, w, L, d, b, ba, fi, c, bt = (load(x) for x in ("kw", "world", "laffer", "deficit", "baumol", "base",
-                                                          "fisher", "cia", "barter"))
+        w, ba, c, bt = (load(x) for x in ("world", "base", "cia", "barter"))
         k10 = bt["n"].index(10)
         items = [
-            (r"Yap: \ a stone on the seabed, \ still money", MONEY),
-            (rf"barter: \ 1 chance in {1 / bt['barter'][k10]:.0f} with ten goods; \ money as memory", COCO),
-            (r"Play it: \ salt became the Island's money", SALT),
-            (r"Kiyotaki and Wright: \ smoked fish became money too; \ fiat money rests on expectations", FISH),
-            (r"from Lydia's coins to 15 August 1971", MONEY),
-            (rf"the quantity theory: \ slope {w['slope']:.2f} across {w['n']} countries; \ year by year "
-             rf"{w['annual_corr']:.2f}", MONEY),
-            (r"hyperinflation: \ the inflation tax peaks at $1/\alpha$; \ Cagan's ceiling, \ wrong", PRICE),
-            (r"four ends, \ Zimbabwe and Venezuela: \ a new fiscal regime or a new money", CB),
-            (rf"money demand: \ the square-root rule; \ M1's semi-elasticity {b['semi_pre']:.3f}, \ then "
-             rf"{b['semi_post']:.3f}", MONEY),
-            (rf"banks create deposits by lending; \ M2 fell from {ba['mult_2007']:.1f} to {ba['mult_2014']:.1f} "
-             r"times the base", BANK),
-            (r"Fisher: \ $i \approx r + \pi^e$; \ neutrality and its limits", RATE),
-            (rf"the Friedman rule; \ 10\% inflation costs {100 * c['at']['10']:.1f}\%; \ a dial; \ payments; \ "
-             r"stablecoins", PRICE),
+            (VGroup(Circle(0.9, stroke_width=0, fill_color="#9AA3B2", fill_opacity=1), Circle(0.26, stroke_width=0, fill_color=BLACK, fill_opacity=1)), r"a stone on the seabed, still money", MONEY),
+            (B.say_(rf"1 in {1 / bt['barter'][k10]:.0f}", COCO, 80), r"barter's odds, with ten goods", COCO),
+            (B.note_(r"salt", SALT, 60), r"became the Island's money", SALT),
+            (B.note_(r"smoked fish", FISH, 50), r"became money too", FISH),
+            (D.gold_bar(1.8), r"from Lydia to 15 August 1971", MONEY),
+            (B.pic("scatter", 1.9), rf"inflation tracks money: slope {w['slope']:.2f}", MONEY),
+            (B.plot((lambda x: 3.6 * x * (1 - x), PRICE)), r"printing past the peak", PRICE),
+            (D.certificate(2.0, title="LAW"), r"it ends with a new regime", CB),
+            (D.note_bill(2.2), r"higher rates, less money held", MONEY),
+            (B.bars([(ba["mult_2007"], f"{ba['mult_2007']:.1f}", "", BANK), (ba["mult_2014"], f"{ba['mult_2014']:.1f}", "", GREY_B)], height=1.6, buff=0.8), r"the money multiplier collapsed", BANK),
+            (B.say_(r"$i \approx r + \pi^e$", RATE, 76), r"rates carry expected inflation", RATE),
+            (B.say_(rf"{100 * c['at']['10']:.1f}\%", PRICE, 90), r"the cost of 10\% inflation", PRICE),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 25, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del k, L, d, fi
+        head = label(r"Part 25, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-five in twelve lines. <bookmark mark='a'/> On Yap, a stone on the seabed was still money. "
             "Barter needs a double coincidence, and money works like a public memory. On the Island, salt became "
@@ -105,7 +94,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

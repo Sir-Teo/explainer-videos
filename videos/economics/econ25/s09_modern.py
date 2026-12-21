@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -14,19 +17,7 @@ class Modern(VoiceoverScene):
     def zimbabwe(self):
         hk = load("laffer")["table"]
         z = next(r for r in hk if r["key"] == "zimbabwe")
-        rows = VGroup(
-            label(r"Zimbabwe", font_size=32, color=E.ACCENT),
-            label(r"from 2000: \ farms seized and redistributed; \ farm output and exports fell sharply", font_size=22,
-                  color=GREY_A),
-            label(r"the government's deficits, \ and the central bank's own spending, \ paid by printing",
-                  font_size=22, color=PRICE),
-            label(rf"November 2008: \ {z['monthly_pct'] / 1e9:.1f} billion percent a month; \ prices doubling about "
-                  r"every day", font_size=23, color=PRICE),
-            label(r"January 2009: \ a 100-trillion-dollar note", font_size=23, color=MONEY),
-            label(r"2009: \ the Zimbabwe dollar abandoned for US dollars and rand: \ prices stopped rising",
-                  font_size=23, color=CB),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Hanke and Krus (2012)", corner=DR, font_size=12)
+        tag = published_tag(r"Hanke and Krus (2012)", corner=DR, font_size=16)
         with self.voiceover(
             "The twenty-first century has had its own. <bookmark mark='a'/> In Zimbabwe, from 2000, commercial farms "
             "were seized and redistributed, and farm output and exports fell sharply. <bookmark mark='b'/> The "
@@ -37,25 +28,19 @@ class Modern(VoiceoverScene):
             "country gave up its currency altogether and used American dollars and South African rand. Prices "
             "stopped rising almost at once."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag), FadeIn(rows[1]))
-            for mk, r_ in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.world_map(7.0, color=GREY_D)), r"the twenty-first century has had its own", E.ACCENT),
+                B.Panel(B.row(D.tractor(2.6), B.crossed(D.field(3.4)), buff=1.0), r"from 2000: farms seized, output falls", GREY_A),
+                B.Panel(B.row(D.capitol(2.4), D.press(2.4), B.many(lambda k: D.note_bill(1.1), 9, 3, 0.12), buff=0.8), r"deficits paid by printing", PRICE),
+                B.Panel(B.row(D.price_tag("1", 1.5), B.arrow(0.8), D.price_tag("2", 1.5), B.arrow(0.8), D.price_tag("4", 1.5), B.arrow(0.8), D.price_tag("8", 1.5), buff=0.25), r"November 2008: doubling about every day", PRICE),
+                B.Panel(VGroup(D.note_bill(7.0).set_opacity(0.35), label(r"100{,}000{,}000{,}000{,}000", font_size=62)), r"January 2009: one banknote", MONEY),
+                B.Panel(B.row(B.crossed(B.note_(r"Z\$", GREY_B, 70)), B.arrow(), B.note_(r"US\$", MONEY, 70), B.note_(r"rand", CB, 70), buff=0.7), r"a new money, and prices stopped rising", CB),
+            ], tag=tag)
         self.clear_scene()
 
     def venezuela(self):
-        rows = VGroup(
-            label(r"Venezuela", font_size=32, color=E.ACCENT),
-            label(r"from 2014: \ the price of oil, \ almost all its exports, \ collapsed; \ output fell", font_size=22,
-                  color=GREY_A),
-            label(r"deficits financed by the central bank", font_size=22, color=PRICE),
-            label(r"July 2018: \ the IMF projects inflation of 1{,}000{,}000\% for the year", font_size=23,
-                  color=PRICE),
-            label(r"August 2018: \ five zeros struck off the bol\'{\i}var", font_size=23, color=MONEY),
-            label(r"then, \ in practice, \ the dollar: \ shops priced and paid in dollars", font_size=23, color=CB),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"IMF Western Hemisphere Department, \ statements of July and October 2018", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Venezuela followed the same road a decade later. <bookmark mark='a'/> From 2014 the price of oil, almost "
             "all of its exports, collapsed, and output fell year after year. <bookmark mark='b'/> The government's "
@@ -65,10 +50,14 @@ class Modern(VoiceoverScene):
             "slowed it was the dollar: by the end of the decade many shops priced and took payment in dollars, and "
             "the bolívar's tax base had nearly vanished."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag), FadeIn(rows[1]))
-            for mk, r_ in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.pumpjack(3.2), label("?", font_size=150, color=E.ACCENT), buff=0.8), r"Venezuela, a decade later", E.ACCENT),
+                B.Panel(B.row(D.barrel(2.4), Arrow(UP * 1.3, DOWN * 1.3, buff=0, stroke_width=16, color=PRICE), buff=1.0), r"2014: the price of its oil collapses", GREY_A),
+                B.Panel(B.row(D.capitol(2.6), D.press(2.6), buff=1.0), r"deficits, financed by the central bank", PRICE),
+                B.Panel(B.say_(r"1{,}000{,}000\%", PRICE, 190), r"the IMF's projection for 2018", PRICE),
+                B.Panel(MathTex(r"1\,000\,000 \;\to\; 10", font_size=140, color=MONEY), r"five zeros gone; the printing went on", MONEY),
+                B.Panel(B.row(D.shop(2.8), D.price_tag("US$", 2.6), buff=1.0), r"what slowed it was the dollar", CB),
+            ], tag=tag)
         self.clear_scene()
 
     def same(self):

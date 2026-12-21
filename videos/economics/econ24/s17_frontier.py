@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -16,19 +19,7 @@ class Frontier(VoiceoverScene):
         self.open_()
 
     def postings(self):
-        rows = VGroup(
-            label(r"JOLTS counts openings; \ online postings say what each opening asks for", font_size=24,
-                  color=E.ACCENT),
-            label(r"hundreds of millions of ads, \ scraped and coded by occupation, \ skills, \ pay and place",
-                  font_size=22, color=GREY_A),
-            label(r"Hershbein and Kahn, \ 2018: \ after the Great Recession, \ skill requirements rose most in the "
-                  r"cities it hit hardest", font_size=22, color=JOB),
-            label(r"and stayed up, \ alongside new investment in capital: \ the slump sped up a change in technology",
-                  font_size=22, color=TIGHT),
-            label(r"so a vacancy is not a vacancy: \ the matching function's $V$ has a composition", font_size=23,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Hershbein and Kahn, AER 108(7) (2018): \ 1737--1772", corner=DR, font_size=12)
+        tag = published_tag(r"Hershbein and Kahn, AER 108(7) (2018): \ 1737--1772", corner=DR, font_size=16)
         with self.voiceover(
             "The frontier starts with new data. <bookmark mark='a'/> JOLTS tells us how many openings there are. "
             "Online job postings tell us what each one asks for. <bookmark mark='b'/> Companies that scrape job "
@@ -41,10 +32,14 @@ class Frontier(VoiceoverScene):
             "composition, and a job seeker whose skills no longer match it is searching in a thinner market than "
             "the totals suggest."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.server_rack(2.8), D.magnifier(1.2), buff=1.1), r"the frontier starts with new data", E.ACCENT),
+                B.Panel(B.row(B.named(B.say_(r"8", GREY_B, 170), r"how many", GREY_B, 42), B.named(B.pic("clipboard", 2.6), r"what each one asks for", E.ACCENT, 42), buff=2.2), r"counts against contents (an example)", E.ACCENT),
+                B.Panel(B.many(lambda k: B.note_((r"skills", r"pay", r"place", r"job")[k % 4], (JOB, WAGE, TIGHT, MATCH)[k % 4], 34, 1.8), 12, 4, 0.2), r"hundreds of millions of ads", GREY_A),
+                B.Panel(B.bars([(1.2, "", r"hit lightly", GREY_B), (2.6, "", r"hit hard", JOB)], width=1.8, buff=2.6), r"after the slump, employers asked for more (schematic)", JOB),
+                B.Panel(B.row(B.pic("robot_head", 2.6) , D.factory(3.0), buff=1.0), r"and it stayed: the slump sped up technology", TIGHT),
+                B.Panel(B.row(D.person(2.2, color=WORKER), B.crossed(B.arrow(2.2, GREY_B)), B.note_(r"needs Python", HOLD, 50), buff=0.7), r"a vacancy is not just a vacancy (an example)", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def distance(self):
@@ -89,20 +84,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def remote(self):
-        rows = VGroup(
-            label(r"Hansen, \ Lambert, \ Bloom, \ Davis, \ Sadun and Taska: \ hundreds of millions of postings in "
-                  r"five English-speaking countries", font_size=21, color=GREY_A),
-            label(r"the share of postings that allow remote work at least one day a week, \ 2019 to 2023:",
-                  font_size=23, color=WHITE),
-            label(r"more than tripled in the United States", font_size=27, color=TIGHT),
-            label(r"rose fivefold or more in Australia, \ Canada, \ New Zealand and Britain", font_size=25,
-                  color=TIGHT),
-            label(r"unevenly: \ by city, \ industry, \ occupation and company", font_size=22, color=GREY_A),
-            label(r"if a job need not be near, \ the matching function's market is no longer a city", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Hansen, Lambert, Bloom, Davis, Sadun and Taska, NBER WP 31007 (2023, revised)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Then the pandemic changed where work can be done. <bookmark mark='a'/> Stephen Hansen, Peter Lambert, "
             "Nicholas Bloom, Steven Davis, Raffaella Sadun and Bledi Taska read hundreds of millions of job postings "
@@ -114,10 +97,15 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='f'/> If a job no longer has to be near, the market it is matched in is no longer a "
             "city. That could make matching more efficient, and change who competes with whom."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.laptop(3.0), D.house(2.6), buff=1.0), r"then the pandemic moved the desk", E.ACCENT),
+                B.Panel(B.row(B.many(lambda k: B.note_(r"ad", GREY_B, 34, 1.0), 16, 4, 0.18), D.magnifier(1.2), buff=0.8), r"a language model read the ads", GREY_A),
+                B.Panel(B.row(*[D.house(1.3, color=TIGHT) if k == 2 else D.office_tower(0.8) for k in range(5)], buff=0.8, edge=DOWN), r"can you work from home, a day a week?", WHITE),
+                B.Panel(B.bars([(1, r"$1\times$", r"2019", GREY_B), (3, r"$3\times$ and more", r"2023", TIGHT)], width=1.8, buff=2.4, top=5), r"the United States", TIGHT),
+                B.Panel(B.bars([(1, r"$1\times$", r"2019", GREY_B), (5, r"$5\times$ and more", r"2023", TIGHT)], width=1.8, buff=2.4, top=5), r"Australia, Canada, New Zealand, Britain", TIGHT),
+                B.Panel(D.skyline(8.0), r"very unevenly", GREY_A),
+                B.Panel(B.row(B.crossed(D.skyline(3.4)), B.arrow(), D.world_map(5.0), buff=0.7), r"the market is no longer a city", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):

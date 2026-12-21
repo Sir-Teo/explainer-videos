@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -18,16 +21,7 @@ class Quantity(VoiceoverScene):
         self.us()
 
     def equation(self):
-        rows = VGroup(
-            MathTex(r"M\,V \;=\; P\,Y", font_size=64, color=WHITE),
-            label(r"money $\times$ how often each dollar is spent $=$ the price level $\times$ real output",
-                  font_size=23, color=GREY_A),
-            label(r"an identity: \ it defines velocity $V$", font_size=22, color=GREY_B),
-            MathTex(r"\pi \;\approx\; \Delta\ln M \;+\; \Delta\ln V \;-\; \Delta\ln Y", font_size=46, color=PRICE),
-            label(r"it becomes a theory if velocity is stable and output does not depend on money: \ then inflation "
-                  r"is money growth less output growth", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Fisher, \emph{The Purchasing Power of Money} (1911)", corner=DR, font_size=12)
+        tag = published_tag(r"Fisher, \emph{The Purchasing Power of Money} (1911)", corner=DR, font_size=16)
         with self.voiceover(
             "Irving Fisher wrote the oldest equation in monetary economics in its modern form in 1911. "
             "<bookmark mark='a'/> The stock of money times velocity, how many times a year each dollar is spent, "
@@ -37,10 +31,13 @@ class Quantity(VoiceoverScene):
             "theory when velocity is stable and output grows for its own reasons, as in Act Five. Then, over long "
             "periods, inflation is simply money growth less output growth."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(2.2), label(r"1911", font_size=120, color=E.ACCENT), buff=1.0), r"Irving Fisher writes it down", E.ACCENT),
+                B.Panel(MathTex(r"M\,V = P\,Y", font_size=170), r"money $\times$ how often it is spent = prices $\times$ goods", WHITE),
+                B.Panel(B.row(D.note_bill(2.6), B.pic("repeat", 2.6), label(r"$= V$", font_size=110, color=GREY_B), buff=0.7), r"by itself, only a definition of velocity", GREY_B),
+                B.Panel(MathTex(r"\pi \approx \Delta\ln M + \Delta\ln V - \Delta\ln Y", font_size=110, color=PRICE), r"the same, in growth rates", PRICE),
+                B.Panel(B.bars([(9, "", r"money growth", MONEY), (3, "", r"output growth", COCO), (6, "", r"inflation", PRICE)], width=1.6, buff=1.6), r"in the long run: inflation is what's left (schematic)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def world(self):
@@ -94,17 +91,7 @@ class Quantity(VoiceoverScene):
 
     def short_run(self):
         w = load("world")
-        rows = VGroup(
-            label(r"but not year by year", font_size=30, color=E.ACCENT),
-            label(rf"in {commas(w['annual_n'])} country-years with inflation below 10\%:", font_size=23,
-                  color=GREY_A),
-            label(rf"the correlation of money growth with the same year's inflation: \ {w['annual_corr']:.2f}",
-                  font_size=26, color=PRICE),
-            label(r"velocity moves; \ output moves; \ prices adjust slowly \ (Part 30)", font_size=23, color=GREY_A),
-            label(r"the series' fact: \ across countries and decades, \ inflation tracks money growth; \ over a year "
-                  r"or two, \ it does not", font_size=22, color=WHITE),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = data_tag(r"World Bank, \ WDI", corner=DR, font_size=12)
+        tag = data_tag(r"World Bank, \ WDI", corner=DR, font_size=16)
         with self.voiceover(
             "But only in the long run. <bookmark mark='a'/> Take every year in every country where inflation was "
             "below ten percent, "
@@ -114,10 +101,13 @@ class Quantity(VoiceoverScene):
             "explains why prices are sticky. <bookmark mark='d'/> That is the series' fact: across countries and "
             "decades, inflation tracks money growth; over a year or two, it does not."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("clock", 2.8), label(r"1 year?", font_size=120, color=E.ACCENT), buff=1.0), r"but not year by year", E.ACCENT),
+                B.Panel(B.row(D.world_map(6.0, color=GREY_D), label(commas(w["annual_n"]), font_size=110), buff=0.6), r"country-years with inflation below 10\%", GREY_A),
+                B.Panel(B.row(B.donut(w["annual_corr"], PRICE, says=f"{w['annual_corr']:.2f}"), B.pic("scatter", 2.8), buff=1.6), r"correlation with the same year's inflation", PRICE),
+                B.Panel(B.plot((lambda x: 0.3 + 0.35 * x + 0.16 * np.sin(18 * x), MONEY), (lambda x: 0.25 + 0.35 * x + 0.05 * np.sin(18 * x - 2), PRICE)), r"money and prices drift apart, then meet (schematic)", GREY_A),
+                B.Panel(B.row(B.named(B.pic("hourglass", 2.2), r"decades: together", MONEY, 40), B.named(B.pic("clock", 2.2), r"a year or two: apart", GREY_B, 40), buff=2.0), r"the series' fact", WHITE),
+            ], tag=tag)
         self.clear_scene()
 
     def us(self):

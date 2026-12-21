@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -14,19 +17,8 @@ class Barter(VoiceoverScene):
         self.memory()
 
     def zelie(self):
-        rows = VGroup(
-            label(r"Jevons, \emph{Money and the Mechanism of Exchange}, \ 1875: \ a singer from Paris gives a concert "
-                  r"in the Society Islands", font_size=21, color=GREY_A),
-            label(r"her share of the takings:", font_size=24, color=WHITE),
-            VGroup(label(r"3 pigs", font_size=30, color=COCO), label(r"23 turkeys", font_size=30, color=COCO),
-                   label(r"44 chickens", font_size=30, color=COCO), label(r"5{,}000 coconuts", font_size=30,
-                                                                         color=COCO)).arrange(RIGHT, buff=0.6),
-            label(r"and quantities of bananas, \ lemons and oranges", font_size=22, color=GREY_A),
-            label(r"she could eat almost none of it, \ and there was no one to sell it to: \ she fed the fruit to the "
-                  r"pigs", font_size=23, color=PRICE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.2)
         tag = published_tag(r"Jevons, \emph{Money and the Mechanism of Exchange} (1875), \ ch.\ 1", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "William Stanley Jevons opened his book on money, in 1875, with a story. "
             "<bookmark mark='a'/> Mademoiselle Zélie, a singer from a Paris theatre, gave a concert in the Society "
@@ -36,15 +28,13 @@ class Barter(VoiceoverScene):
             "very little of it herself, and there was nobody to sell it to. So, Jevons reports, the fruit went to "
             "feed the pigs and the poultry."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(x, shift=UP * 0.1) for x in rows[2]], lag_ratio=0.4), run_time=2.5)
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(2.4), label(r"1875", font_size=120, color=E.ACCENT), buff=1.0), r"Jevons opens his book with a story", E.ACCENT),
+                B.Panel(B.row(D.person(2.8, color=MONEY), D.note_glyph(1.6, color=MONEY), B.people(6, GREY_B, 1.1, 3), buff=0.8), r"a singer from Paris, a concert in the Pacific", GREY_A),
+                B.Panel(B.row(*[B.named(m, t, COCO, 40) for m, t in ((D.pig(1.9), r"3 pigs"), (D.chicken(1.4), r"23 turkeys"), (D.chicken(1.4), r"44 chickens"), (Circle(0.65, stroke_width=0, fill_color="#8B5A2B", fill_opacity=1), r"5{,}000 coconuts"))], buff=0.9), r"her share of the takings", WHITE),
+                B.Panel(B.row(*[D.banana(1.6) for _ in range(3)], Circle(0.55, stroke_width=0, fill_color="#F2D04E", fill_opacity=1), Circle(0.6, stroke_width=0, fill_color="#F29A3E", fill_opacity=1), buff=0.6), r"and bananas, lemons and oranges", GREY_A),
+                B.Panel(B.row(D.banana(1.5), D.banana(1.5), B.arrow(), D.pig(2.8), buff=0.7), r"nobody to sell to: the pigs ate well", PRICE),
+            ], tag=tag)
         self.clear_scene()
 
     def coincidence(self):
@@ -85,17 +75,6 @@ class Barter(VoiceoverScene):
 
     def functions(self):
         n = 100
-        rows = VGroup(
-            label(r"money's three jobs", font_size=30, color=E.ACCENT),
-            label(r"a medium of exchange: \ accepted in payment by people who do not want it for itself", font_size=23,
-                  color=MONEY),
-            label(rf"a unit of account: \ prices in one unit; \ with {n} goods, \ {n - 1} prices instead of "
-                  rf"{commas(n * (n - 1) // 2)}", font_size=23, color=COCO),
-            label(r"a store of value: \ a way to carry purchasing power from today to later, \ if prices are stable",
-                  font_size=23, color=CB),
-            label(r"the second and third can be done by other things; \ the first is what makes money money",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Textbooks give money three jobs. <bookmark mark='a'/> It is a medium of exchange: people accept it in "
             "payment though they do not want it for itself, only to pass it on. <bookmark mark='b'/> It is a unit "
@@ -104,24 +83,19 @@ class Barter(VoiceoverScene):
             "purchasing power is stable. <bookmark mark='d'/> Bonds and houses store value; any unit can be used to "
             "count. The first job, being accepted in payment, is what makes money money."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(t, MONEY, 90, 1.8) for t in "123"], buff=1.0), r"money's three jobs", E.ACCENT),
+                B.Panel(B.then(D.person(1.9, color=COCO), D.note_bill(1.8), D.person(1.9, color=FISH), D.note_bill(1.8), D.person(1.9, color=SALT)), r"1. it gets passed on", MONEY),
+                B.Panel(B.bars([(n - 1, f"{n - 1}", r"prices, with money", COCO), (n * (n - 1) // 2, commas(n * (n - 1) // 2), r"prices, without", GREY_B)], width=1.8, buff=2.8), rf"2. it counts: {n} goods, one unit", COCO),
+                B.Panel(B.row(D.note_bill(2.6), B.pic("clock", 2.4), D.cart(2.6), buff=1.0), r"3. it keeps, if prices are stable", CB),
+                B.Panel(B.row(B.named(B.crossed(D.house(1.9)), r"stores value", GREY_B, 38), B.named(D.note_bill(2.8), r"is accepted", MONEY, 38), buff=2.0), r"being accepted is what makes it money", GREY_A),
+            ])
         self.clear_scene()
 
     def memory(self):
-        rows = VGroup(
-            label(r"Narayana Kocherlakota, \ 1998: \ \emph{money is memory}", font_size=28, color=E.ACCENT),
-            label(r"if everyone could see a complete public record of everyone's past trades and gifts,", font_size=22,
-                  color=GREY_A),
-            label(r"credit and reputation could do everything money does", font_size=24, color=BANK),
-            label(r"money is a crude record: \ holding it shows you once gave something of value", font_size=24,
-                  color=MONEY),
-            label(r"Yap's stones were a public ledger; \ so is a bank's database, \ and a blockchain", font_size=22,
-                  color=CB),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Kocherlakota, JET 81(2) (1998): \ 232--251", corner=DR, font_size=12)
+        tag = published_tag(r"Kocherlakota, JET 81(2) (1998): \ 232--251", corner=DR, font_size=16)
+        def stone(h=2.4):
+            return VGroup(Circle(h / 2, stroke_width=0, fill_color="#9AA3B2", fill_opacity=1), Circle(h / 7, stroke_width=0, fill_color=BLACK, fill_opacity=1))
         with self.voiceover(
             "There is a deeper way to see it. <bookmark mark='a'/> Narayana Kocherlakota proved in 1998 that money is "
             "a kind of memory. <bookmark mark='b'/> If everyone could consult a complete public record of who had "
@@ -131,8 +105,12 @@ class Barter(VoiceoverScene):
             "gave something of value in exchange for it. <bookmark mark='e'/> Yap's stones, whose owners everyone "
             "remembered, were a public ledger. So is a bank's database, and so is a blockchain."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.note_bill(2.8), B.arrow(), D.book(2.2), buff=0.8), r"a deeper way to see it", E.ACCENT),
+                B.Panel(B.row(B.pic("brain", 2.8), label("=", font_size=120), D.note_bill(3.0), buff=0.8), r"Kocherlakota, 1998: money is memory", E.ACCENT),
+                B.Panel(B.row(B.people(5, GREY_B, 1.4), D.spreadsheet(w=3.6, h=2.6), buff=1.0), r"suppose everyone could see every past favour", GREY_A),
+                B.Panel(B.row(D.person(2.2, color=BANK), B.bubble(r"you helped Ana; take one", BANK, 44), buff=0.4), r"then no money would be needed", BANK),
+                B.Panel(B.then(D.person(2.2, color=COCO), D.cart(2.0), D.note_bill(2.6)), r"a note says: this person once gave", MONEY),
+                B.Panel(B.row(B.named(stone(1.9), r"Yap", CB, 40), B.named(D.server_rack(2.0), r"a bank", CB, 40), B.named(B.row(*[D.container(0.9) for _ in range(3)], buff=0.1), r"a blockchain", CB, 40), buff=1.6), r"three public ledgers", CB),
+            ], tag=tag)
         self.clear_scene()

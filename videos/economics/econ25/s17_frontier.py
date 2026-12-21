@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -16,16 +19,7 @@ class Frontier(VoiceoverScene):
         self.open_()
 
     def stablecoins(self):
-        rows = VGroup(
-            label(r"a stablecoin: \ a token on a blockchain, \ redeemable one for one in dollars, \ backed by "
-                  r"reserves", font_size=23, color=MONEY),
-            label(r"from about \$205 billion in January 2025 to about \$306 billion by the end of November",
-                  font_size=23, color=MONEY),
-            label(r"July 2025: \ the GENIUS Act, \ America's first federal rules: \ backing one for one in safe assets",
-                  font_size=22, color=CB),
-            label(r"a deposit-like promise, \ issued outside the banking system", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.2)
-        tag = published_tag(r"market size: \ DeFi Llama, \ as reported in December 2025", corner=DR, font_size=12)
+        tag = published_tag(r"market size: \ DeFi Llama, \ as reported in December 2025", corner=DR, font_size=16)
         with self.voiceover(
             "The frontier is new private money. <bookmark mark='a'/> A stablecoin is a token on a blockchain whose "
             "issuer promises to redeem it one for one in dollars, and holds reserves to back the promise. "
@@ -35,26 +29,18 @@ class Frontier(VoiceoverScene):
             "for one in safe assets. <bookmark mark='d'/> A stablecoin is a promise to pay dollars on demand, like a "
             "deposit, issued outside the banking system."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[D.coin(0.9, color=c) for c in (MONEY, CB, COCO)], buff=0.8), r"the frontier is new private money", E.ACCENT),
+                B.Panel(B.row(D.coin(1.2, color=CB), label("=", font_size=120), D.note_bill(3.0), buff=0.9), r"a stablecoin: a token that promises a dollar", MONEY),
+                B.Panel(B.bars([(205, r"\$205bn", r"January 2025", GREY_B), (306, r"\$306bn", r"November 2025", MONEY)], width=1.8, buff=2.6), r"their total value, about", MONEY),
+                B.Panel(B.row(D.capitol(3.0), D.certificate(3.0, title="GENIUS ACT"), buff=1.0), r"July 2025: America's first federal rules", CB),
+                B.Panel(B.row(D.coin(1.0, color=CB), B.crossed(D.bank_building(3.0)), buff=1.4), r"like a deposit, but outside the banks", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def wildcat(self):
-        rows = VGroup(
-            label(r"Gorton and Zhang, \ 2023: \ we have been here before", font_size=27, color=E.ACCENT),
-            label(r"America's free banking era, \ before the Civil War: \ state banks issued their own notes",
-                  font_size=22, color=GREY_A),
-            label(r"notes traded below par, \ at discounts that varied with distance and doubt; \ runs were common",
-                  font_size=22, color=PRICE),
-            label(r"1863: \ the National Bank Act: \ a uniform currency backed by Treasury bonds", font_size=22,
-                  color=CB),
-            label(r"their proposal: \ regulate issuers as banks, \ or offer public digital money", font_size=23,
-                  color=MONEY),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Gorton and Zhang, \ University of Chicago Law Review 90(3) (2023): \ 909--972",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Gary Gorton and Jeffery Zhang argue that we have seen this before. <bookmark mark='a'/> Before the "
             "American Civil War, in the free banking era, state-chartered banks issued their own notes. "
@@ -65,25 +51,16 @@ class Frontier(VoiceoverScene):
             "the central bank offer digital money of its own. Not everyone agrees: George Selgin, among others, "
             "reads that history differently."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("clock", 2.6), B.pic("repeat", 2.6), buff=1.0), r"we have been here before", E.ACCENT),
+                B.Panel(B.row(*[VGroup(D.bank_building(1.9), D.certificate(1.6, title=t)).arrange(DOWN, buff=0.25) for t in ("OHIO", "MAINE", "TEXAS")], buff=1.2), r"every bank printed its own (schematic)", GREY_A),
+                B.Panel(B.row(B.named(D.certificate(2.4, title="$1"), r"near the bank", MONEY, 40), B.arrow(), B.named(D.certificate(2.4, title="$1").set_opacity(0.55), r"far away: worth less", PRICE, 40), buff=0.9), r"value faded with distance and doubt", PRICE),
+                B.Panel(B.row(label(r"1863", font_size=130, color=CB), D.note_bill(3.2), buff=1.0), r"one national currency, backed by Treasuries", CB),
+                B.Panel(B.row(B.named(D.bank_building(2.6), r"treat issuers as banks", BANK, 38), label(r"or", font_size=64), B.named(D.bank_building(2.6, sign="FED"), r"public digital money", CB, 38), buff=1.0), r"their proposal, and not everyone agrees", MONEY),
+            ], tag=tag)
         self.clear_scene()
 
     def cbdc(self):
-        rows = VGroup(
-            label(r"central bank digital currency: \ cash's digital twin, \ a direct claim on the central bank",
-                  font_size=23, color=CB),
-            label(r"the Bahamas \ (2020), \ pilots in China, \ preparation for a digital euro", font_size=22,
-                  color=GREY_A),
-            label(r"the case for: \ public money that never trades below par, \ and competition for payments",
-                  font_size=22, color=MONEY),
-            label(r"the case against: \ deposits could flee banks in a panic, \ and the state could watch every "
-                  r"payment", font_size=22, color=PRICE),
-            label(r"crypto and decentralized finance, \ in depth: \ \emph{Quant, Built}, \ Part 39", font_size=20,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "The public alternative is central bank digital currency: a digital version of cash, a direct claim "
             "on the central bank rather than on a bank. <bookmark mark='a'/> The Bahamas launched one in 2020; China "
@@ -93,10 +70,13 @@ class Frontier(VoiceoverScene):
             "the central bank with a click, and a state could watch every payment. <bookmark mark='d'/> The series' "
             "sister course, Quant, Built, takes up crypto and decentralized finance in Part thirty-nine."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bank_building(3.0, sign="FED"), B.arrow(), D.phone(2.8), buff=0.9), r"cash's digital twin", CB),
+                B.Panel(B.row(*[B.named(D.phone(1.9), t, CB, 36) for t in (r"Bahamas, 2020", r"China: pilots", r"euro: preparing")], buff=1.5), r"who is trying", GREY_A),
+                B.Panel(B.row(D.phone(2.6), label(r"$= \$1$, always", font_size=100, color=MONEY), buff=0.9), r"for: it never trades below par", MONEY),
+                B.Panel(B.row(B.named(VGroup(D.bank_building(2.0), B.arrow(1.2, PRICE), D.bank_building(2.0, sign="FED")).arrange(RIGHT, buff=0.25), r"a run in one click", PRICE, 40), B.named(B.pic("eye", 2.0), r"every payment watched", PRICE, 40), buff=1.6), r"against", PRICE),
+                B.Panel(B.row(D.server_rack(2.6), D.coin(0.9, color=GREY_B), buff=1.0), r"more on crypto: Quant, Built, Part 39", GREY_B),
+            ])
         self.clear_scene()
 
     def open_(self):

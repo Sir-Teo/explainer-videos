@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -93,20 +96,8 @@ class Flows(VoiceoverScene):
     def steady(self):
         f = load("flows")
         u = f["mean_s"] / (f["mean_s"] + f["mean_f"])
-        rows = VGroup(
-            MathTex(r"\text{steady state:}\quad s(1-u) = f u \quad\Longrightarrow\quad u^* = \frac{s}{s+f}",
-                    font_size=44, color=WHITE),
-            label(rf"American averages since 1948 \ (chapter 10 measures them): \ $f \approx {f['mean_f']:.2f}$ a "
-                  rf"month, \ $s \approx {f['mean_s']:.3f}$", font_size=23, color=GREY_A),
-            MathTex(rf"u^* \approx \frac{{{f['mean_s']:.3f}}}{{{f['mean_s']:.3f} + {f['mean_f']:.2f}}} \approx "
-                    rf"{100 * u:.1f}\%", font_size=44, color=WORKER),
-            label(r"the flows are fast: \ more than half the unemployed find work each month, \ so the level "
-                  r"tracks the steady state closely", font_size=22, color=TIGHT),
-            label(r"Davis and Haltiwanger, \ with plant records: \ gross job creation and destruction dwarf the net "
-                  r"change, \ in every industry and every year", font_size=21, color=JOB),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Davis and Haltiwanger, QJE 107(3) (1992); \ Davis, Haltiwanger and Schuh, \emph{Job "
-                            r"Creation and Destruction} (1996)", corner=DR, font_size=12)
+                            r"Creation and Destruction} (1996)", corner=DR, font_size=16)
         with self.voiceover(
             "When the tub settles, inflow equals outflow. <bookmark mark='a'/> s times one minus u equals f times "
             "u, so the steady-state rate is s over s plus f. <bookmark mark='b'/> Chapter ten measures these flows "
@@ -119,8 +110,12 @@ class Flows(VoiceoverScene):
             "jobs created and destroyed dwarf the net change. A market where so much is always moving needs a "
             "theory of how workers and jobs meet."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.tap(2.4) , D.tank(3.4, level=0.4), buff=0.4), r"the tub settles when inflow equals outflow", E.ACCENT),
+                B.Panel(MathTex(r"u^* = \frac{s}{s+f}", font_size=150), r"in over in-plus-out", WHITE),
+                B.Panel(B.bars([(100 * f["mean_f"], rf"{100 * f['mean_f']:.0f}\%", r"of the jobless find work", MATCH), (100 * f["mean_s"], rf"{100 * f['mean_s']:.0f}\%", r"of the employed lose it", SEP)], width=1.8, buff=3.2), r"every month, on average, since 1948", GREY_A),
+                B.Panel(B.say_(rf"{100 * u:.1f}\%", WORKER, 220), r"close to the average unemployment rate", WORKER),
+                B.Panel(B.plot((lambda x: 0.45 + 0.3 * np.sin(8 * x), WORKER), (lambda x: 0.45 + 0.3 * np.sin(8 * x + 0.25), TIGHT)), r"fast flows: the level hugs its target (schematic)", TIGHT),
+                B.Panel(B.bars([(9, "", r"jobs created", MATCH), (8.4, "", r"jobs destroyed", SEP), (0.6, "", r"the net change", WHITE)], width=1.6, buff=1.8), r"inside every industry, constant churn (schematic)", JOB),
+            ], tag=tag)
         self.clear_scene()

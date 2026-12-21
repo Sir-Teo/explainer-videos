@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -30,18 +33,8 @@ class Banks(VoiceoverScene):
 
     def layers(self):
         ba = load("base")
-        rows = VGroup(
-            label(r"three kinds of money", font_size=30, color=E.ACCENT),
-            label(r"currency: \ notes and coins, \ the central bank's liability, \ held by anyone", font_size=23,
-                  color=CB),
-            label(r"reserves: \ banks' accounts at the central bank, \ its other liability, \ held only by banks",
-                  font_size=23, color=CB),
-            label(r"deposits: \ a bank's liability to you, \ the money most people use", font_size=23, color=BANK),
-            label(rf"in the United States today, \ currency is about {100 * ba['currency_share_last']:.0f}\% of M2; "
-                  r"\ in Britain in 2013, \ deposits were 97\% of broad money", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"McLeay, Radia and Thomas, Bank of England Quarterly Bulletin 2014 Q1", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "What is money today? <bookmark mark='a'/> Three things. Currency: notes and coins, which are the "
             "central bank's promise, and which anyone can hold. <bookmark mark='b'/> Reserves: the accounts banks "
@@ -51,10 +44,13 @@ class Banks(VoiceoverScene):
             "percent of M2. In Britain in 2013, the Bank of England counted ninety-seven percent of broad money as "
             "bank deposits. So the question is where deposits come from."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.note_bill(2.4), D.bank_building(2.4, sign="FED"), D.phone(2.6), buff=1.4), r"what is money today?", E.ACCENT),
+                B.Panel(B.row(D.note_bill(3.0), B.coins(4, 1.7), D.person(2.4, color=CB), buff=0.9), r"currency: anyone can hold it", CB),
+                B.Panel(B.row(D.bank_building(2.2), B.arrow(), D.bank_building(3.0, sign="FED"), B.arrow().flip(), D.bank_building(2.2), buff=0.5), r"reserves: only banks can", CB),
+                B.Panel(B.row(D.person(2.4, color=BANK), D.phone(2.8), D.bank_building(2.8), buff=0.9), r"deposits: what your bank owes you", BANK),
+                B.Panel(B.row(B.named(B.donut(ba["currency_share_last"], CB), r"US: currency in M2", CB, 38), B.named(B.donut(0.97, BANK), r"Britain, 2013: deposits", BANK, 38), buff=2.2), r"most money is deposits", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def loan(self):

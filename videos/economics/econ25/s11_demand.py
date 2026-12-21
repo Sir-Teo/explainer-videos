@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 PERIODS = ((1959, 1981, r"1959--1980", MONEY), (1981, 1994, r"1981--1993", PRICE), (1994, 2020, r"1994--2019", CB))
@@ -15,19 +18,8 @@ class Demand(VoiceoverScene):
         self.us()
 
     def trips(self):
-        rows = VGroup(
-            label(r"income $Y$ a month, \ spent evenly; \ bonds pay $i$, \ money pays nothing; \ a trip to the bank "
-                  r"costs $b$", font_size=22, color=GREY_A),
-            label(r"with $n$ trips, \ you hold $Y/(2n)$ in money on average", font_size=23, color=MONEY),
-            MathTex(r"\text{cost} \;=\; i\,\frac{Y}{2n} \;+\; b\,n \quad\Longrightarrow\quad n^* = \sqrt{\frac{iY}{2b}},"
-                    r"\qquad M^* = \sqrt{\frac{bY}{2i}}", font_size=40, color=WHITE),
-            label(r"the square-root rule: \ income elasticity $\tfrac12$, \ interest elasticity $-\tfrac12$",
-                  font_size=24, color=E.ACCENT),
-            label(r"double your income, \ and you hold only 41\% more money: \ economies of scale in cash",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Baumol, QJE 66(4) (1952): \ 545--556; \ Tobin, REStat 38(3) (1956): \ 241--247",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Why hold money at all, when bonds pay interest? Because you need it to pay for things. William Baumol "
             "and James Tobin turned that into arithmetic in the 1950s. <bookmark mark='a'/> You earn Y a month, keep "
@@ -39,10 +31,14 @@ class Demand(VoiceoverScene):
             "<bookmark mark='e'/> Double your income and you hold only forty-one percent more money: there are "
             "economies of scale in managing cash."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.note_bill(2.6), label(r"0\%", font_size=110, color=GREY_B), D.certificate(2.6), label(r"$i$\%", font_size=110, color=RATE), buff=0.7), r"why hold money, when bonds pay?", E.ACCENT),
+                B.Panel(B.then(D.certificate(2.2), D.bank_building(2.2), D.note_bill(2.0), D.cart(2.2)), r"each trip to the bank costs $b$", GREY_A),
+                B.Panel(B.row(B.plot((lambda x: 0.95 * (1 - x), MONEY), w=3.6, h=2.4), B.plot((lambda x: 0.95 * (1 - (4 * x) % 1) / 4 if x < 0.999 else 0, MONEY), w=3.6, h=2.4), buff=1.4), r"one trip, or four: less money in hand", MONEY),
+                B.Panel(MathTex(r"n^* = \sqrt{\frac{iY}{2b}}", font_size=150), r"lost interest against the bother of trips", WHITE),
+                B.Panel(MathTex(r"M^* = \sqrt{\frac{bY}{2i}}", font_size=150, color=E.ACCENT), r"the square-root rule", E.ACCENT),
+                B.Panel(B.row(B.bars([(1, r"1", "", GREY_B), (2, r"2", "", COCO)], width=1.1, buff=0.4), B.arrow(), B.bars([(1, r"1", "", GREY_B), (1.414, r"1.41", "", MONEY)], width=1.1, buff=0.4, top=2), buff=1.0), r"double the income: only 41\% more cash", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def curve(self):

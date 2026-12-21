@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -13,17 +16,6 @@ class Hosios(VoiceoverScene):
         self.thick()
 
     def externalities(self):
-        rows = VGroup(
-            label(r"a firm that opens one more vacancy:", font_size=24, color=JOB),
-            label(r"makes it easier for the unemployed to find work \ (good for them)", font_size=22, color=MATCH),
-            label(r"makes it harder for other firms to fill theirs \ (bad for them)", font_size=22, color=SEP),
-            label(r"the firm counts neither: \ it counts only its own share of the surplus", font_size=23,
-                  color=GREY_A),
-            label(r"too little worker share: \ firms keep too much, \ open too many vacancies", font_size=22,
-                  color=JOB),
-            label(r"too much worker share: \ too few vacancies, \ too much unemployment", font_size=22,
-                  color=WORKER),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "Does this market create the right number of jobs? Think about one more vacancy. "
             "<bookmark mark='a'/> When a firm opens it, two things happen to other people. "
@@ -34,10 +26,15 @@ class Hosios(VoiceoverScene):
             "that get in each other's way. <bookmark mark='f'/> If workers' share is large, firms open too few, "
             "and too many people wait unemployed. Somewhere between, the two effects cancel."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.shop(3.0), label("+1", font_size=140, color=JOB), buff=0.9), r"is one more vacancy good for everyone?", E.ACCENT),
+                B.Panel(B.row(B.people(3, WORKER, 1.7), D.shop(2.6, color=JOB), B.many(lambda k: D.shop(1.4), 3, 3, 0.2), buff=1.0), r"it touches two other groups", JOB),
+                B.Panel(B.then(B.people(3, WORKER, 1.7), D.briefcase(2.4)), r"the unemployed find work a little faster", MATCH),
+                B.Panel(B.row(B.many(lambda k: D.shop(1.8), 3, 3, 0.3), B.pic("clock", 2.2), buff=1.0), r"other firms wait a little longer", SEP),
+                B.Panel(B.row(D.shop(2.6), B.pic("eye_crossed", 2.6), buff=1.2), r"the firm counts neither", GREY_A),
+                B.Panel(B.row(B.donut(0.15, WORKER, says=r"workers"), B.arrow(), B.many(lambda k: D.shop(1.0), 9, 3, 0.15), buff=1.0), r"small worker share: too many vacancies", JOB),
+                B.Panel(B.row(B.donut(0.85, WORKER, says=r"workers"), B.arrow(), B.people(8, SEP, 1.1, 4), buff=1.0), r"large worker share: too many waiting", WORKER),
+            ])
         self.clear_scene()
 
     def curve(self):
@@ -82,18 +79,8 @@ class Hosios(VoiceoverScene):
 
     def thick(self):
         dm = load("diamond")
-        rows = VGroup(
-            label(r"Hosios needs constant returns in matching", font_size=24, color=GREY_A),
-            label(r"Diamond's island has increasing returns: \ the more who search, \ the easier each finds a partner",
-                  font_size=22, color=JOB),
-            label(rf"so it has several equilibria \ (0, \ {dm['equilibria'][1]:.2f}, \ {dm['equilibria'][2]:.2f}), \ "
-                  r"and the low one is a coordination failure", font_size=22, color=SEP),
-            label(r"a slump that nobody chose, \ which everyone's pessimism sustains", font_size=24, color=E.ACCENT),
-            label(r"the estimates of chapter 5 find roughly constant returns, \ so most economists think of this as "
-                  r"a possibility, \ not the normal case", font_size=20, color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Diamond, JPE 90(5) (1982); \ Cooper and John, QJE 103(3) (1988)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Hosios's result needs constant returns in matching. <bookmark mark='a'/> Diamond's island does not "
             "have them. There, the more people climb, the easier each one finds a trading partner: a thick-market "
@@ -104,8 +91,11 @@ class Hosios(VoiceoverScene):
             "find roughly constant returns in real labour markets, so most economists treat Diamond's slump as a "
             "possibility to keep in mind, not as the ordinary state of things."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"2U,\; 2V \;\Rightarrow\; 2M", font_size=130, color=GREY_A), r"Hosios needs constant returns", GREY_A),
+                B.Panel(B.row(B.people(2, JOB, 1.8, buff=0.9), B.arrow(), B.people(10, JOB, 1.2, 5, buff=0.12), buff=0.9), r"Diamond's island: the more, the easier", JOB),
+                B.Panel(VGroup(Line(LEFT * 4.5, RIGHT * 4.5, stroke_width=8, color=GREY_C), *[VGroup(Dot(LEFT * 4.5 + RIGHT * 9 * e / 0.8, radius=0.22, color=c), label(f"{e:.2f}" if e else "0", font_size=52, color=c).move_to(LEFT * 4.5 + RIGHT * 9 * e / 0.8 + UP * 0.75)) for e, c in zip(dm["equilibria"], (SEP, HOLD, MATCH))]), r"three resting places, and the lowest is a trap", SEP),
+                B.Panel(B.row(B.people(5, SEP, 1.7), B.bubble(r"no one's out there", SEP, 46), buff=0.4), r"a slump that pessimism keeps alive", E.ACCENT),
+                B.Panel(B.row(D.magnifier(1.3), MathTex(r"2U,\; 2V \;\Rightarrow\; 2M", font_size=100, color=HOLD), buff=0.9), r"the data: a possibility, not the normal case", HOLD),
+            ], tag=tag)
         self.clear_scene()

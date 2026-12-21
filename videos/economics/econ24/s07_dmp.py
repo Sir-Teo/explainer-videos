@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -16,20 +19,7 @@ class DMP(VoiceoverScene):
 
     def values(self):
         d = load("dmp")
-        rows = VGroup(
-            label(r"a firm may open a vacancy, \ at a cost $c$ a month; \ it is filled at rate $q(\theta)$",
-                  font_size=23, color=JOB),
-            MathTex(r"r\,\mathcal{V} = -c + q(\theta)\,(\mathcal{J} - \mathcal{V})", font_size=40, color=JOB),
-            label(r"a filled job produces $p$, \ pays $w$, \ and breaks up at rate $s$", font_size=23, color=MATCH),
-            MathTex(r"r\,\mathcal{J} = p - w - s\,\mathcal{J} \quad\Longrightarrow\quad \mathcal{J} = \frac{p - w}{r + s}",
-                    font_size=40, color=MATCH),
-            label(r"free entry: \ firms open vacancies until one is worth nothing, \ $\mathcal{V} = 0$", font_size=23,
-                  color=GREY_A),
-            MathTex(r"\frac{c}{q(\theta)} \;=\; \frac{p - w}{r + s} \qquad \text{(job creation)}", font_size=46,
-                    color=E.ACCENT),
-            label(r"expected cost of hiring \ $=$ \ value of the worker hired", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.28).move_to(UP * 0.05)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Now the model that Peter Diamond, Dale Mortensen and Christopher Pissarides built in the 1980s, the "
             "one central banks still use for the labour market. Start with firms. "
@@ -42,16 +32,13 @@ class DMP(VoiceoverScene):
             "c over q, the cost per month times the expected months to fill it, equals the value of the worker "
             "hired. That is the job-creation condition."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Indicate(rows[1], color=WHITE, scale_factor=1.03))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]), FadeIn(rows[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[5]), FadeIn(rows[6]))
-        del d
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.people(3, MATCH, 2.0), D.trophy(1.8), buff=1.2), r"Diamond, Mortensen, Pissarides", E.ACCENT),
+                B.Panel(B.row(B.named(D.shop(2.6), r"vacant", JOB, 42), B.named(B.coins(3, 1.4), r"costs $c$ a month", JOB, 42), B.arrow(), B.named(D.person(2.0, color=MATCH), r"filled at rate $q(\theta)$", MATCH, 42), buff=0.7), r"open a vacancy, pay, and wait", JOB),
+                B.Panel(MathTex(r"\mathcal{J} = \frac{p - w}{r + s}", font_size=150, color=MATCH), r"a filled job: its profit, until it breaks up", MATCH),
+                B.Panel(B.row(*[D.shop(1.9) for _ in range(4)], label(r"$\mathcal{V} = 0$", font_size=100, color=GREY_A), buff=0.5), r"firms keep entering until one more is worth nothing", GREY_A),
+                B.Panel(MathTex(r"\frac{c}{q(\theta)} = \frac{p - w}{r + s}", font_size=140, color=E.ACCENT), r"cost of hiring = value of the hire", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def curves(self):

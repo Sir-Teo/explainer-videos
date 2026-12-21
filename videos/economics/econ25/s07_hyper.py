@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -53,20 +56,8 @@ class Hyper(VoiceoverScene):
         self.clear_scene()
 
     def demand(self):
-        rows = VGroup(
-            label(r"Cagan's demand for real balances", font_size=27, color=E.ACCENT),
-            MathTex(r"\ln \frac{M_t}{P_t} \;=\; -\alpha\,\pi^e_t \;+\; \gamma", font_size=48, color=MONEY),
-            label(r"when people expect prices to rise fast, \ they hold less money: \ they spend wages the day they "
-                  r"are paid", font_size=23, color=GREY_A),
-            label(r"$\alpha$: \ the semi-elasticity, \ in months; \ about 5 for Germany in 1922--23", font_size=23,
-                  color=MONEY),
-            label(r"the inflation tax: \ printing money takes purchasing power from everyone who holds it",
-                  font_size=23, color=PRICE),
-            MathTex(r"\text{real seigniorage} \;=\; \pi \cdot \frac{M}{P} \;=\; \pi\,e^{-\alpha\pi + \gamma}",
-                    font_size=42, color=PRICE),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Cagan, \ in Friedman (ed.), \emph{Studies in the Quantity Theory of Money} (1956): "
-                            r"\ 25--117", corner=DR, font_size=12)
+                            r"\ 25--117", corner=DR, font_size=16)
         with self.voiceover(
             "Cagan's insight was about demand. <bookmark mark='a'/> People choose how much purchasing power to keep "
             "in money. <bookmark mark='b'/> He wrote the log of real balances as falling in proportion to expected "
@@ -77,10 +68,15 @@ class Hyper(VoiceoverScene):
             "<bookmark mark='f'/> The tax rate is inflation; the tax base is real balances. Raise the rate, and the "
             "base shrinks."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.6, color=MONEY), D.note_bill(2.0), B.arrow(), D.cart(2.6), buff=0.6), r"Cagan's insight was about demand", E.ACCENT),
+                B.Panel(B.row(D.person(2.6, color=MONEY), B.many(lambda k: D.note_bill(1.2), 6, 3, 0.15), label("?", font_size=140, color=E.ACCENT), buff=0.8), r"how much do you want to hold?", E.ACCENT),
+                B.Panel(MathTex(r"\ln \frac{M_t}{P_t} = -\alpha\,\pi^e_t + \gamma", font_size=130, color=MONEY), r"less, when you expect prices to rise", MONEY),
+                B.Panel(B.row(B.named(D.note_bill(2.0), r"paid at noon", MONEY, 40), B.arrow(), B.named(D.cart(2.4), r"spent by two", PRICE, 40), buff=0.9), r"so wages are spent within hours (an example)", GREY_A),
+                B.Panel(B.say_(r"$\alpha \approx 5$ months", MONEY, 130), r"in Germany", MONEY),
+                B.Panel(B.row(D.capitol(2.6), B.arrow(1.6, PRICE).flip(), B.people(4, GREY_B, 1.6), buff=0.8), r"printing is a tax on everyone who holds money", PRICE),
+                B.Panel(B.plot((lambda x: 4.6 * x * 2.72 ** (-1.9 * x * 2.6) * 1.1, PRICE)), r"raise the rate, and the base shrinks", PRICE),
+            ], tag=tag)
         self.clear_scene()
 
     def laffer(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 EVENTS = (
@@ -67,18 +70,6 @@ class Paper(VoiceoverScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = VGroup(
-            label(r"commodity money: \ worth something in itself; \ its supply depends on mines", font_size=24,
-                  color=MONEY),
-            label(r"convertible paper: \ a promise to pay commodity money; \ safe while people trust the promise",
-                  font_size=24, color=BANK),
-            label(r"fiat money: \ a promise of nothing; \ accepted because others accept it \ (chapter 3)",
-                  font_size=24, color=CB),
-            label(r"each step saves resources, \ and makes the quantity of money a choice", font_size=25,
-                  color=E.ACCENT),
-            label(r"which raises this part's other question: \ what happens when there is too much of it?",
-                  font_size=22, color=PRICE),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Three kinds of money, then. <bookmark mark='a'/> Commodity money is worth something in itself, so its "
             "supply depends on mines and luck. <bookmark mark='b'/> Convertible paper is a promise to pay the "
@@ -88,8 +79,12 @@ class Paper(VoiceoverScene):
             "money a decision. <bookmark mark='e'/> Which raises the question: what happens when someone decides "
             "there should be much more of it?"
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.gold_bar(2.2), D.certificate(2.6), D.note_bill(2.6), buff=1.0), r"three kinds of money", E.ACCENT),
+                B.Panel(B.row(D.gold_bar(2.6), D.open_pit(4.2), buff=1.0), r"metal: supply depends on mines and luck", MONEY),
+                B.Panel(B.row(D.certificate(3.0), B.arrow(), D.gold_bar(2.4), buff=0.8), r"paper: a promise of metal, while trusted", BANK),
+                B.Panel(B.row(D.note_bill(3.4), B.arrow(), D.note_bill(3.4), buff=0.8), r"fiat: a promise of nothing but itself", CB),
+                B.Panel(B.row(D.person(2.6, color=CB), D.press(2.6), buff=1.0), r"now the quantity is a decision", E.ACCENT),
+                B.Panel(B.many(lambda k: D.note_bill(1.3), 24, 6, 0.12), r"what if someone decides on much more?", PRICE),
+            ])
         self.clear_scene()

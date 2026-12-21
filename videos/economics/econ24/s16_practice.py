@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -66,21 +69,8 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def platforms(self):
-        rows = VGroup(
-            label(r"job platforms are matching functions with an engineering team", font_size=25, color=E.ACCENT),
-            label(r"Horton, \ 2017: \ an online labour market recommended workers to a random half of employers",
-                  font_size=22, color=GREY_A),
-            label(r"those openings were filled about 20\% more often, \ mostly technical jobs with few applicants, \ "
-                  r"with no sign of crowding out", font_size=22, color=MATCH),
-            label(r"Belot, \ Kircher and Muller, \ 2019: \ suggesting other occupations to job seekers in Scotland",
-                  font_size=22, color=GREY_A),
-            label(r"broader searches and more interviews, \ above all for those who had searched narrowly",
-                  font_size=22, color=WORKER),
-            label(r"the matching efficiency $A$ is not a constant of nature: \ it can be engineered", font_size=24,
-                  color=TIGHT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Horton, JOLE 35(2) (2017): \ 345--385; \ Belot, Kircher and Muller, RES 86(4) (2019): "
-                            r"\ 1411--1447", corner=DR, font_size=12)
+                            r"\ 1411--1447", corner=DR, font_size=16)
         with self.voiceover(
             "The second place is a job platform. <bookmark mark='a'/> A job board is a matching function with an "
             "engineering team. <bookmark mark='b'/> John Horton ran an experiment on oDesk, an online labour market: "
@@ -93,10 +83,15 @@ class Practice(VoiceoverScene):
             "searching narrowly. <bookmark mark='f'/> In the model's terms, both raised A, the efficiency of "
             "matching. It is not a constant of nature. It can be engineered."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.laptop(3.6)), r"the second place: a job platform", E.ACCENT),
+                B.Panel(B.row(D.laptop(3.0), D.gear(1.0, color=MATCH), B.people(3, MATCH, 1.5), buff=0.9), r"a matching function, with engineers", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 2.2), B.named(D.shop(2.2), r"gets suggestions", MATCH, 38), B.named(D.shop(2.2), r"gets none", GREY_B, 38), buff=1.2), r"an experiment on half the employers", GREY_A),
+                B.Panel(B.bars([(100, r"100", r"no suggestions", GREY_B), (120, r"120", r"suggestions", MATCH)], width=1.8, buff=2.4), r"openings filled: about 20\% more often", MATCH),
+                B.Panel(B.then(D.person(2.2, color=WORKER), D.search_page(2.6), B.many(lambda k: D.briefcase(0.9), 6, 3, 0.2)), r"Scotland: have you thought of these jobs?", GREY_A),
+                B.Panel(B.row(B.people(2, WORKER, 2.2, buff=0.6), B.bubble(r"when can you start?", MATCH, 44), buff=0.4), r"a wider search, and more interviews", WORKER),
+                B.Panel(B.row(label(r"$A$", font_size=200, color=TIGHT), D.wrench(2.4), buff=1.0), r"matching can be engineered", TIGHT),
+            ], tag=tag)
         self.clear_scene()
 
     def who(self):

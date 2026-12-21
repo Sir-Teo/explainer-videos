@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -125,21 +128,8 @@ class Volatility(VoiceoverScene):
         self.clear_scene()
 
     def repairs(self):
-        rows = VGroup(
-            label(r"twenty years of repairs", font_size=30, color=E.ACCENT),
-            label(r"sticky wages \ (Hall, \ 2005): \ if the wage does not move, \ the whole productivity gain "
-                  r"is profit", font_size=22, color=WAGE),
-            label(r"but wages of \emph{new} hires move with the cycle \ (Pissarides, \ 2009), \ and those are the "
-                  r"ones that matter for hiring", font_size=21, color=GREY_A),
-            label(r"alternating-offer bargaining \ (Hall and Milgrom, \ 2008): \ walking away is not the threat",
-                  font_size=22, color=WAGE),
-            label(r"a small surplus \ (Hagedorn and Manovskii, \ 2008): \ then workers barely prefer working",
-                  font_size=22, color=HOLD),
-            label(r"shocks other than productivity: \ discount rates, \ financial conditions, \ demand",
-                  font_size=22, color=JOB),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Hall, AER 95(1) (2005); \ Hall and Milgrom, AER 98(4) (2008); \ Pissarides, "
-                            r"Econometrica 77(5) (2009)", corner=DR, font_size=12)
+                            r"Econometrica 77(5) (2009)", corner=DR, font_size=16)
         with self.voiceover(
             "Twenty years of repairs followed. <bookmark mark='a'/> Robert Hall's answer was sticky wages: if the "
             "wage does not rise with productivity, the whole gain is profit, and firms rush to hire. "
@@ -152,29 +142,20 @@ class Volatility(VoiceoverScene):
             "are almost as well off as the employed. <bookmark mark='e'/> And other work looks for shocks other "
             "than productivity: to the rate at which firms discount the future, to credit, to demand."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.wrench(2.6), label(r"20 years", font_size=110, color=E.ACCENT), buff=1.0), r"of repairs", E.ACCENT),
+                B.Panel(B.row(B.coins(4, 1.8, color=WAGE), B.pic("lock", 2.0), B.arrow(), B.many(lambda k: D.shop(1.2), 6, 3, 0.2), buff=0.7), r"Hall: sticky wages, so firms rush to hire", WAGE),
+                B.Panel(B.plot((lambda x: 0.45 + 0.35 * np.sin(12 * x), HOLD), (lambda x: 0.45 + 0.04 * np.sin(12 * x), GREY_B), names=((r"new hires", 1.0, 0.24, HOLD), (r"old hands", 1.0, 0.48, GREY_B))), r"but new hires' wages do move (schematic)", GREY_A),
+                B.Panel(B.row(D.person(2.2, color=WORKER), B.bubble(r"60?", WORKER, 50), B.bubble(r"55?", JOB, 50), D.person(2.2, color=JOB), buff=0.4), r"or: the threat is haggling, not walking away", WAGE),
+                B.Panel(B.bars([(100, r"working", "", WORKER), (95.5, r"not working", "", BENEFIT)], width=1.8, buff=2.4), r"or: a tiny surplus, so work barely pays", HOLD),
+                B.Panel(B.row(B.named(D.calculator(1.4), r"discounting", JOB, 38), B.named(D.bank_building(2.2), r"credit", JOB, 38), B.named(D.cart(2.2), r"demand", JOB, 38), buff=1.4), r"or: other shocks altogether", JOB),
+            ], tag=tag)
         self.clear_scene()
 
     def surplus(self):
         v = load("volatility")
         sh, hm = v["shimer"], v["hm"]
-        rows = VGroup(
-            MathTex(r"\frac{d\ln\theta}{d\ln p} \;=\; \underbrace{\frac{r + s + \beta f}{\eta\,(r+s) + \beta f}}"
-                    r"_{\text{between 1 and } 1/\eta} \;\times\; \underbrace{\frac{p}{p - b}}_{\text{one over the "
-                    r"fundamental surplus}}", font_size=40, color=WHITE),
-            label(r"Ljungqvist and Sargent, \ 2017: \ every repair works by shrinking the second factor", font_size=23,
-                  color=E.ACCENT),
-            label(rf"Shimer: \ $p/(p - b) = 1/(1 - {sh['b']:g}) \approx {1 / (1 - sh['b']):.1f}$ \ $\Rightarrow$ \ "
-                  rf"{sh['elasticity']:.1f}", font_size=25, color=JOB),
-            label(rf"Hagedorn and Manovskii: \ $1/(1 - {hm['b']:g}) \approx {1 / (1 - hm['b']):.0f}$ \ $\Rightarrow$ "
-                  rf"\ {hm['elasticity']:.0f}", font_size=25, color=HOLD),
-            label(r"the question becomes: \ how much of a job's output is really left over \ after paying what "
-                  r"the worker could get elsewhere?", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Ljungqvist and Sargent, AER 107(9) (2017): \ 2630--2665", corner=DR, font_size=12)
+        tag = published_tag(r"Ljungqvist and Sargent, AER 107(9) (2017): \ 2630--2665", corner=DR, font_size=16)
         with self.voiceover(
             "In 2017 Lars Ljungqvist and Thomas Sargent showed what all these repairs have in common. "
             "<bookmark mark='a'/> The elasticity of tightness with respect to productivity factors into two "
@@ -188,8 +169,12 @@ class Volatility(VoiceoverScene):
             "measurement: how much of a job's output is left over after paying what the worker could get elsewhere? "
             "If little, small shocks move unemployment a lot."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[D.wrench(1.9) for _ in range(4)], buff=0.6), r"what do all the repairs share?", E.ACCENT),
+                B.Panel(MathTex(r"\frac{d\ln\theta}{d\ln p} = \text{(small)} \times \frac{p}{p - b}", font_size=110), r"only the second factor can be large", WHITE),
+                B.Panel(B.stack([(r"what you'd get elsewhere", 9, BENEFIT), (r"left over", 1, E.ACCENT)]), r"shrink what is left over (schematic)", E.ACCENT),
+                B.Panel(B.bars([(sh["elasticity"], f"{sh['elasticity']:.1f}", r"Shimer", JOB)], width=1.8, top=hm["elasticity"]), r"a big surplus: tightness barely moves", JOB),
+                B.Panel(B.bars([(sh["elasticity"], f"{sh['elasticity']:.1f}", r"Shimer", JOB), (hm["elasticity"], f"{hm['elasticity']:.0f}", r"Hagedorn--Manovskii", HOLD)], width=1.8, buff=2.8), r"a sliver of surplus: it swings", HOLD),
+                B.Panel(B.row(D.magnifier(1.3), B.coins(1, 0.6, color=E.ACCENT), buff=0.9), r"so measure it: how much is really left?", GREY_A),
+            ], tag=tag)
         self.clear_scene()

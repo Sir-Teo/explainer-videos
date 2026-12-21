@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -13,19 +16,7 @@ class InsOuts(VoiceoverScene):
         self.decompose()
 
     def measure(self):
-        rows = VGroup(
-            label(r"the survey counts the unemployed, \ and how many have been looking for less than five weeks",
-                  font_size=23, color=GREY_A),
-            MathTex(r"u_{t+1} \;=\; (1 - F_t)\,u_t \;+\; u^{<5\,\text{wk}}_{t+1} \quad\Longrightarrow\quad F_t = 1 - "
-                    r"\frac{u_{t+1} - u^{<5\,\text{wk}}_{t+1}}{u_t}", font_size=38, color=WORKER),
-            label(r"those still unemployed next month are last month's, \ less those who found work, \ plus the "
-                  r"newly unemployed", font_size=21, color=GREY_B),
-            MathTex(r"f_t = -\ln(1 - F_t) \qquad \text{and } s_t \text{ from the stock's change, with flows within "
-                    r"the month}", font_size=34, color=SEP),
-            label(r"Shimer's method, \ 2005 and 2012; \ the 1994 survey redesign needs a correction \ (here, \ 1.1 on "
-                  r"the short-term count)", font_size=20, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Shimer, RED 15(2) (2012): \ 127--148", corner=DR, font_size=12)
+        tag = published_tag(r"Shimer, RED 15(2) (2012): \ 127--148", corner=DR, font_size=16)
         with self.voiceover(
             "Chapter one's tub has two pipes. When unemployment rises, which one changed? To answer, you need the "
             "flows, and before JOLTS there were none. Robert Shimer found them in a number the Current Population "
@@ -38,15 +29,13 @@ class InsOuts(VoiceoverScene):
             "newly unemployed; Agora scales the short-term count by 1.1 from then on, a correction in the spirit of "
             "Shimer's."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]), Indicate(rows[1], color=WHITE, scale_factor=1.02))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.tap(2.4), D.tank(3.4, level=0.55), label("?", font_size=150, color=E.ACCENT), buff=0.5), r"two pipes: which one changed?", E.ACCENT),
+                B.Panel(B.row(B.pic("clipboard", 2.8), B.people(8, WORKER, 1.1, 4, lit=(0, 1, 2)), buff=1.2), r"how many have looked for under five weeks?", GREY_A),
+                B.Panel(B.row(B.named(B.people(4, WORKER, 1.5), r"this month's", WORKER, 38), label(r"$-$", font_size=100), B.named(B.people(2, MATCH, 1.5), r"found work", MATCH, 38), label("+", font_size=100), B.named(B.people(1, SEP, 1.5), r"new", SEP, 38), buff=0.6), r"next month's unemployed", GREY_B),
+                B.Panel(MathTex(r"F_t = 1 - \frac{u_{t+1} - u^{<5\,\text{wk}}_{t+1}}{u_t}, \quad f_t = -\ln(1 - F_t)", font_size=84, color=WORKER), r"so the finding rate can be read off", SEP),
+                B.Panel(B.row(B.pic("clipboard", 2.6), label(r"$\times\, 1.1$", font_size=130, color=HOLD), buff=1.0), r"after the 1994 redesign, a correction", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def rates(self):

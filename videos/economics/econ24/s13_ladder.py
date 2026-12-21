@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 LADDER_SEED = 7   # one simulated career on the Island's ladder
@@ -17,17 +20,7 @@ class Ladder(VoiceoverScene):
         self.monopsony()
 
     def careers(self):
-        rows = VGroup(
-            label(r"Topel and Ward, \ 1992: \ about 10{,}000 young American men, \ followed from their first jobs",
-                  font_size=23, color=GREY_A),
-            label(r"a typical young man held seven jobs in his first ten years: \ about two-thirds of a career's "
-                  r"total", font_size=24, color=WORKER),
-            label(r"the raises at job changes: \ at least a third of early-career wage growth", font_size=24,
-                  color=MATCH),
-            label(r"so search does not stop at the first job: \ people keep looking, \ and climb", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.2)
-        tag = published_tag(r"Topel and Ward, QJE 107(2) (1992): \ 439--479", corner=DR, font_size=12)
+        tag = published_tag(r"Topel and Ward, QJE 107(2) (1992): \ 439--479", corner=DR, font_size=16)
         with self.voiceover(
             "McCall's searcher stops for good at the first acceptable offer. Real careers do not. "
             "<bookmark mark='a'/> Robert Topel and Michael Ward followed about ten thousand young American men "
@@ -37,10 +30,13 @@ class Ladder(VoiceoverScene):
             "wage growth early in his career. <bookmark mark='d'/> Search does not end with the first job. People "
             "keep looking while they work, and climb."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, color=WORKER), B.pic("steps", 3.0), buff=1.0), r"real careers don't stop at the first job", E.ACCENT),
+                B.Panel(B.row(B.people(24, GREY_B, 0.8, 8, buff=0.12), label(r"10{,}000", font_size=110), buff=1.0), r"young American men, followed for years", GREY_A),
+                B.Panel(B.row(*[D.briefcase(1.35) for _ in range(7)], buff=0.3), r"seven jobs in the first ten years", WORKER),
+                B.Panel(B.donut(0.34, MATCH, says=r"$\geq \frac{1}{3}$"), r"of early raises came from changing jobs", MATCH),
+                B.Panel(B.row(D.person(2.0, color=WORKER), D.magnifier(1.0), B.pic("steps", 3.0), buff=0.9), r"people keep looking, and climb", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def climb(self):
@@ -132,17 +128,7 @@ class Ladder(VoiceoverScene):
         self.clear_scene()
 
     def monopsony(self):
-        rows = VGroup(
-            label(r"in a market without frictions, \ a firm that cut its wage by a cent would lose every worker",
-                  font_size=23, color=GREY_A),
-            label(r"on a ladder it loses some, \ slowly: \ each firm faces an upward-sloping supply of labour",
-                  font_size=23, color=JOB),
-            label(r"so every employer has some power over wages, \ even among many employers", font_size=24,
-                  color=E.ACCENT),
-            label(r"Alan Manning, \emph{Monopsony in Motion}, \ 2003; \ the evidence and the minimum wage: \ Part 38",
-                  font_size=21, color=GREY_B),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.2)
-        tag = published_tag(r"Manning, \emph{Monopsony in Motion} (Princeton, 2003)", corner=DR, font_size=12)
+        tag = published_tag(r"Manning, \emph{Monopsony in Motion} (Princeton, 2003)", corner=DR, font_size=16)
         with self.voiceover(
             "There is a deeper lesson here. <bookmark mark='a'/> In a market without frictions, a firm that cut its "
             "wage by a cent would lose every worker at once. <bookmark mark='b'/> On a job ladder, it loses some, "
@@ -152,8 +138,11 @@ class Ladder(VoiceoverScene):
             "a book around this idea in 2003. Its evidence, and what it implies for the minimum wage, are Part "
             "thirty-eight's."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.factory(3.2), B.coins(4, 1.8, color=WAGE), buff=1.2), r"a deeper lesson about power", E.ACCENT),
+                B.Panel(B.row(D.factory(2.6), label(r"$-1$ cent", font_size=90, color=SEP), B.crossed(B.people(4, WORKER, 1.5)), buff=0.8), r"no frictions: cut a cent, lose everyone", GREY_A),
+                B.Panel(B.row(D.factory(2.6), label(r"$-1$ cent", font_size=90, color=SEP), B.people(6, WORKER, 1.4, 6, lit=(0, 1, 2, 3, 4)), buff=0.7), r"on a ladder: lose a few, slowly", JOB),
+                B.Panel(B.row(*[VGroup(D.factory(2.0), D.person(1.2, color=WORKER)).arrange(DOWN, buff=0.25) for _ in range(4)], buff=0.7), r"so even many employers have some power", E.ACCENT),
+                B.Panel(B.row(D.book(2.0), label(r"Part 38", font_size=90, color=GREY_B), buff=1.0), r"Manning's evidence, and the minimum wage", GREY_B),
+            ], tag=tag)
         self.clear_scene()

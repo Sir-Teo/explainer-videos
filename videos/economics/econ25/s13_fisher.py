@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.common import *  # noqa: F403
 
 
@@ -13,17 +16,8 @@ class Fisher(VoiceoverScene):
         self.neutral()
 
     def equation(self):
-        rows = VGroup(
-            MathTex(r"i \;\approx\; r \;+\; \pi^e", font_size=60, color=RATE),
-            label(r"the nominal rate is the real rate plus the inflation lenders expect", font_size=24, color=GREY_A),
-            label(r"Irving Fisher, \ \emph{Appreciation and Interest}, \ 1896", font_size=21, color=GREY_B),
-            label(r"so in the long run, \ faster money growth means higher interest rates, \ not lower", font_size=24,
-                  color=E.ACCENT),
-            label(r"the opposite of the short run, \ when a central bank lowers rates by supplying reserves \ "
-                  r"(Part 31)", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Fisher, \emph{Appreciation and Interest} (1896); \ \emph{The Theory of Interest} (1930)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Money also shows up in interest rates. <bookmark mark='a'/> A lender who expects prices to rise five "
             "percent a year will want five points more interest, just to stay even. So the nominal interest rate is "
@@ -33,10 +27,13 @@ class Fisher(VoiceoverScene):
             "pushes rates down by supplying reserves, as Part thirty-one will show. The two are reconciled by time: "
             "the first effect is immediate, the second comes as expectations catch up."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, color=RATE), D.note_bill(2.4), B.arrow(), D.person(2.4, color=GREY_B), buff=0.7), r"a lender wants to stay even", E.ACCENT),
+                B.Panel(B.row(B.bars([(3, r"$r$", "", RATE)], width=1.4, height=1.6), label("+", font_size=110), B.bars([(5, r"$\pi^e$", "", PRICE)], width=1.4, height=2.6), label("=", font_size=110), B.stack([(r"$r$", 3, RATE), (r"$\pi^e$", 5, PRICE)], width=1.4), label(r"$i$", font_size=110, color=MONEY), buff=0.6), r"the rate you see = the real rate + expected inflation", RATE),
+                B.Panel(B.row(D.book(2.2), label(r"1896", font_size=120, color=GREY_A), buff=1.0), r"Irving Fisher again", GREY_B),
+                B.Panel(B.row(B.many(lambda k: D.note_bill(1.1), 9, 3, 0.12), B.arrow(), label(r"$i \uparrow$", font_size=150, color=E.ACCENT), buff=0.9), r"in the long run, more money means higher rates", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.45 - 1.6 * x if x < 0.15 else 0.21 + 0.75 * (x - 0.15) ** 0.6, RATE)), r"down first, then up (schematic)", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def data_(self):
@@ -81,19 +78,7 @@ class Fisher(VoiceoverScene):
         self.clear_scene()
 
     def neutral(self):
-        rows = VGroup(
-            label(r"neutrality: \ a one-time doubling of all money doubles all prices, \ and changes nothing real",
-                  font_size=23, color=MONEY),
-            label(r"superneutrality: \ a faster \emph{rate} of money growth changes nothing real either", font_size=23,
-                  color=MONEY),
-            label(r"Sidrauski, \ 1967: \ in the long run, \ with money in the utility function, \ capital is "
-                  r"superneutral", font_size=21, color=GREY_A),
-            label(r"but inflation is a tax on holding money, \ and people spend effort avoiding it: \ not quite "
-                  r"neutral", font_size=22, color=PRICE),
-            label(r"and in the short run, \ with sticky prices, \ money moves output \ (Parts 27 and 30)", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Sidrauski, AER 57(2) (1967): \ 534--544", corner=DR, font_size=12)
+        tag = published_tag(r"Sidrauski, AER 57(2) (1967): \ 534--544", corner=DR, font_size=16)
         with self.voiceover(
             "Two words for what money does not do. <bookmark mark='a'/> Neutrality: a once-and-for-all doubling of "
             "every amount of money, every price and every debt changes nothing real. It is a change of units, like "
@@ -105,8 +90,12 @@ class Fisher(VoiceoverScene):
             "short run, when prices are sticky, money moves output and jobs. That is the subject of Parts "
             "twenty-seven and thirty."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.note_(r"neutral", MONEY, 60), B.note_(r"superneutral", MONEY, 60), buff=0.8), r"two words for what money doesn't do", E.ACCENT),
+                B.Panel(B.row(D.note_bill(2.0), D.price_tag("$2", 1.8), B.arrow(), B.many(lambda k: D.note_bill(1.8), 2, 1, 0.12), D.price_tag("$4", 1.8), buff=0.6), r"double every dollar: only the units change", MONEY),
+                B.Panel(B.plot((lambda x: 0.1 + 0.4 * x, GREY_B), (lambda x: 0.1 + 0.8 * x, MONEY)), r"even a faster rate changes nothing real, in theory", MONEY),
+                B.Panel(B.row(D.factory(3.2), label("=", font_size=120), D.factory(3.2), buff=0.8), r"Sidrauski, 1967: the same capital in the long run", GREY_A),
+                B.Panel(B.row(D.person(2.2, color=PRICE), B.arrow(), D.bank_building(2.4), B.pic("repeat", 2.0), buff=0.7), r"but dodging inflation takes effort", PRICE),
+                B.Panel(B.row(D.price_tag("$2", 2.2), B.pic("lock", 1.9), B.arrow(), D.factory(2.8), buff=0.7), r"and when prices stick, money moves jobs", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

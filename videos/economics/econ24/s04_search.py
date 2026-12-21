@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 
@@ -16,18 +19,8 @@ class Search(VoiceoverScene):
         self.evidence()
 
     def stigler(self):
-        rows = VGroup(
-            label(r"George Stigler, \ 1961: \ prices differ from shop to shop, \ and finding the low one takes time",
-                  font_size=24, color=GREY_A),
-            label(r"his searcher asks a fixed number of shops, \ then buys at the cheapest", font_size=23,
-                  color=JOB),
-            label(r"John McCall, \ 1970: \ a searcher who decides after \emph{each} offer whether to stop", font_size=24,
-                  color=WORKER),
-            label(r"so dispersion and unemployment are not mistakes: \ they are what looking costs", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.2)
         tag = published_tag(r"Stigler, JPE 69(3) (1961): \ 213--225; \ McCall, QJE 84(1) (1970): \ 113--126",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The economics of looking begins with George Stigler in 1961. <bookmark mark='a'/> Prices for the same "
             "thing differ from shop to shop, he observed, and finding the low one takes time. "
@@ -36,24 +29,16 @@ class Search(VoiceoverScene):
             "offer whether to stop. <bookmark mark='d'/> In both, the spread of prices or wages, and the time spent "
             "unemployed, are not mistakes. They are what looking costs, chosen by people doing the best they can."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, color=WORKER), D.magnifier(1.2), buff=0.8), r"the economics of looking", E.ACCENT),
+                B.Panel(B.row(*[VGroup(D.shop(2.2), D.price_tag(t, 1.5)).arrange(DOWN, buff=0.3) for t in ("$12", "$9", "$11")], buff=1.2), r"Stigler, 1961: the same thing, different prices (an example)", GREY_A),
+                B.Panel(B.then(D.shop(1.9), D.shop(1.9), D.shop(1.9), D.price_tag("$9", 1.8)), r"visit a fixed number, then buy the cheapest", JOB),
+                B.Panel(B.row(B.note_(r"offer", GREY_B, 52), B.arrow(), B.note_(r"stop?", WORKER, 52), B.arrow(), B.note_(r"offer", GREY_B, 52), B.arrow(), B.note_(r"stop?", WORKER, 52), buff=0.35), r"McCall, 1970: decide after every one", WORKER),
+                B.Panel(B.row(B.pic("clock", 2.6), D.magnifier(1.1), buff=1.0), r"unemployment is partly what looking costs", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def derive(self):
-        rows = VGroup(
-            MathTex(r"W(w) \;=\; w + \beta w + \beta^2 w + \dots \;=\; \frac{w}{1-\beta}", font_size=42, color=WAGE),
-            label(r"the value of a job at wage $w$, \ kept for ever", font_size=21, color=GREY_B),
-            MathTex(r"U \;=\; b \;+\; \beta\, \mathbb{E}\big[\max\{W(w'),\, U\}\big]", font_size=42, color=WORKER),
-            label(r"the value of looking: \ the benefit now, \ then the better of next month's offer and looking on",
-                  font_size=21, color=GREY_B),
-            MathTex(r"W(w^*) = U \;\Longrightarrow\; w^* - b \;=\; \frac{\beta}{1-\beta} \int_{w^*} (w - w^*)\, "
-                    r"dF(w)", font_size=40, color=E.ACCENT),
-            label(r"the cost of one more month of looking \ $=$ \ the expected gain from one more offer", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.32).move_to(UP * 0.1)
         with self.voiceover(
             "Here is the best rule. <bookmark mark='a'/> A job at wage w, kept for ever, is worth w this month, beta "
             "w next month, and so on: w over one minus beta. <bookmark mark='b'/> Looking is worth the benefit now, "
@@ -65,15 +50,13 @@ class Search(VoiceoverScene):
             "expected amount by which next month's offer beats the reservation wage, valued for ever. Stop when "
             "the two are equal."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]), FadeIn(rows[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[5]), Indicate(rows[4], color=WHITE))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.briefcase(2.4), r"take it", WAGE, 42), D.scales(2.8), B.named(D.magnifier(1.0), r"look on", WORKER, 42), buff=1.0), r"weigh the job against looking on", E.ACCENT),
+                B.Panel(MathTex(r"W(w) = \frac{w}{1-\beta}", font_size=140, color=WAGE), r"a job, kept for ever", WAGE),
+                B.Panel(MathTex(r"U = b + \beta\, \mathbb{E}\big[\max\{W(w'),\, U\}\big]", font_size=100, color=WORKER), r"looking: the benefit now, then the better of two", WORKER),
+                B.Panel(B.plot((lambda x: 0.95 * x, WAGE), (lambda x: 0.5, WORKER), names=((r"$w^*$", 0.53, 0.3, E.ACCENT), (r"a job", 1.0, 0.95, WAGE), (r"looking", 1.0, 0.5, WORKER))), r"they cross once: the reservation wage", E.ACCENT),
+                B.Panel(MathTex(r"w^* - b = \frac{\beta}{1-\beta} \int_{w^*} (w - w^*)\, dF(w)", font_size=92, color=E.ACCENT), r"one more month's cost = one more offer's gain", E.ACCENT),
+            ])
         self.clear_scene()
 
     def picture(self):
@@ -153,20 +136,8 @@ class Search(VoiceoverScene):
         self.clear_scene()
 
     def evidence(self):
-        rows = VGroup(
-            label(r"Katz and Meyer, \ 1990, \ twelve American states' records:", font_size=23, color=GREY_A),
-            label(r"one more week of potential benefits \ $\to$ \ spells about 0.16 to 0.20 weeks longer",
-                  font_size=25, color=BENEFIT),
-            label(r"Card, Chetty and Weber, \ 2007, \ half a million Austrian job losers:", font_size=23,
-                  color=GREY_A),
-            label(r"a severance payment worth two months' pay \ $\to$ \ slower job finding", font_size=25,
-                  color=WORKER),
-            label(r"cash, \ not only incentives: \ the searcher who can afford to wait waits \ (Part 22's lesson)",
-                  font_size=22, color=E.ACCENT),
-            label(r"how to design insurance with both in mind: \ Part 42", font_size=20, color=GREY_B),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Katz and Meyer, J.\ Public Econ.\ 41(1) (1990): \ 45--72; \ Card, Chetty and Weber, "
-                            r"QJE 122(4) (2007): \ 1511--1560", corner=DR, font_size=12)
+                            r"QJE 122(4) (2007): \ 1511--1560", corner=DR, font_size=16)
         with self.voiceover(
             "The evidence agrees with the sign. <bookmark mark='a'/> Lawrence Katz and Bruce Meyer used the records "
             "of unemployment insurance in twelve American states. <bookmark mark='b'/> They found that one more "
@@ -179,8 +150,13 @@ class Search(VoiceoverScene):
             "the same lesson as Part twenty-two's households. <bookmark mark='f'/> How to design insurance with "
             "both effects in mind waits for Part forty-two."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.magnifier(1.3), D.folder(3.0), buff=1.0), r"does the evidence agree?", E.ACCENT),
+                B.Panel(B.row(D.folder(2.6), label(r"12 states", font_size=100, color=GREY_A), buff=1.0), r"Katz and Meyer, 1990: insurance records", GREY_A),
+                B.Panel(B.bars([(1, r"+1 week", r"of benefits", BENEFIT), (0.18, r"+0.16 to 0.20", r"of unemployment", WORKER)], width=1.8, buff=2.8), r"each extra week lengthens a spell a little", BENEFIT),
+                B.Panel(B.row(B.people(24, GREY_B, 0.8, 8, buff=0.12), label(r"500{,}000+", font_size=100), buff=1.0), r"2007: half a million Austrian job losers", GREY_A),
+                B.Panel(B.then(B.coins(2, 1.0), D.person(2.0, color=WORKER), B.pic("clock", 2.2)), r"two months' pay in hand: a slower search", WORKER),
+                B.Panel(B.row(D.person(2.6, color=WORKER), B.coins(4, 1.8), B.bubble(r"I can wait", WORKER, 46), buff=0.5), r"not the incentive: the cash", E.ACCENT),
+                B.Panel(B.row(D.umbrella(2.8, color=BENEFIT), label(r"Part 42", font_size=90, color=GREY_B), buff=1.0), r"designing insurance with both in mind", GREY_B),
+            ], tag=tag)
         self.clear_scene()

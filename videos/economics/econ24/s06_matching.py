@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 URN_SEED = 2   # 8 of 12 openings filled: close to the expected 7.8
@@ -66,18 +69,6 @@ class Matching(VoiceoverScene):
         self.clear_scene()
 
     def function(self):
-        rows = VGroup(
-            MathTex(r"M \;=\; A\, U^{\eta}\, V^{1-\eta}", font_size=52, color=MATCH),
-            label(r"hires each month, \ from searchers $U$ and openings $V$: \ constant returns", font_size=22,
-                  color=GREY_A),
-            MathTex(r"\theta \;=\; \frac{V}{U} \quad \text{(tightness)}", font_size=40, color=TIGHT),
-            MathTex(r"f(\theta) = \frac{M}{U} = A\,\theta^{1-\eta} \qquad q(\theta) = \frac{M}{V} = A\,\theta^{-\eta}",
-                    font_size=40, color=WHITE),
-            label(r"a tighter market: \ easier for workers to find jobs, \ harder for firms to fill them", font_size=23,
-                  color=E.ACCENT),
-            label(r"a congestion externality, \ in both directions: \ each searcher makes the others' search harder",
-                  font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         with self.voiceover(
             "Economists summarize all this with a matching function. <bookmark mark='a'/> The number of hires each "
             "month depends on the number of searchers and the number of openings. Usually it is written as a "
@@ -89,10 +80,14 @@ class Matching(VoiceoverScene):
             "searcher makes it slightly harder for the others, every new vacancy slightly harder for other firms: "
             "an externality that chapter eight returns to."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            for mk, r_ in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(4, WORKER, 1.7, 2), D.gear(1.2, color=MATCH), B.many(lambda k: D.shop(1.3), 4, 2, 0.25), buff=1.0), r"people and openings in, hires out", MATCH),
+                B.Panel(MathTex(r"M = A\, U^{\eta}\, V^{1-\eta}", font_size=140, color=MATCH), r"double both, and hires double", GREY_A),
+                B.Panel(MathTex(r"\theta = \frac{V}{U}", font_size=160, color=TIGHT), r"openings per searcher: tightness", TIGHT),
+                B.Panel(B.plot((lambda x: 0.95 * (x + 0.02) ** 0.5, WORKER), (lambda x: min(1.0, 0.28 / (x + 0.06) ** 0.5), JOB)), r"tighter: easier to find a job, harder to fill one", WHITE),
+                B.Panel(B.row(B.named(VGroup(D.person(1.8, color=WORKER), D.shop(1.4), D.shop(1.4), D.shop(1.4)).arrange(RIGHT, buff=0.2), r"tight", TIGHT, 44), B.named(VGroup(B.people(4, WORKER, 1.3), D.shop(1.4)).arrange(RIGHT, buff=0.25), r"slack", GREY_B, 44), buff=1.4), r"who struggles to find whom?", E.ACCENT),
+                B.Panel(B.row(B.people(5, GREY_B, 1.6), D.person(1.6, color=HOLD), B.arrow(), D.shop(2.2), buff=0.5), r"each new searcher makes it harder for the rest", HOLD),
+            ])
         self.clear_scene()
 
     def estimate(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 CASES = (("benefit up", r"benefit $b$: \ 0.4 $\to$ 0.5", BENEFIT),
@@ -20,18 +23,6 @@ class Bargaining(VoiceoverScene):
         self.shift()
 
     def surplus(self):
-        rows = VGroup(
-            label(r"once a worker and a firm have met, \ walking away costs both of them another search",
-                  font_size=23, color=GREY_A),
-            MathTex(r"S \;=\; \underbrace{(\mathcal{W} - \mathcal{U})}_{\text{worker's gain}} \;+\; "
-                    r"\underbrace{(\mathcal{J} - \mathcal{V})}_{\text{firm's gain}}", font_size=44, color=WHITE),
-            label(r"a \emph{surplus}: \ no market price divides it; \ any wage between the two walk-away points works",
-                  font_size=22, color=E.ACCENT),
-            MathTex(r"\max_w \;(\mathcal{W} - \mathcal{U})^{\beta}\,(\mathcal{J} - \mathcal{V})^{1-\beta}"
-                    r"\quad\Longrightarrow\quad \mathcal{W} - \mathcal{U} = \beta\, S", font_size=42, color=WAGE),
-            label(r"Nash's solution, \ 1950: \ the worker gets a share $\beta$ of the surplus; \ Rubinstein's "
-                  r"alternating offers \ (Part 11) \ give the same split", font_size=21, color=GREY_B),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "In the Beveridge picture there is no auctioneer. So what sets the wage? <bookmark mark='a'/> Once a "
             "worker and a firm have found each other, both are better off together than apart: walking away means "
@@ -43,27 +34,19 @@ class Bargaining(VoiceoverScene):
             "<bookmark mark='e'/> Ariel Rubinstein's game of alternating offers, from Part eleven, gives the same "
             "split when offers come quickly, with beta reflecting how patient each side is."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.crossed(D.gavel(2.8)), label("?", font_size=170, color=E.ACCENT), buff=1.2), r"no auctioneer: what sets the wage?", E.ACCENT),
+                B.Panel(B.row(D.person(2.6, color=WORKER), D.shop(3.0), buff=0.6), r"they have met; walking away means searching again", GREY_A),
+                B.Panel(B.stack([(r"the worker's gain", 1, WORKER), (r"the firm's gain", 1, JOB)]), r"together they create a surplus", WHITE),
+                B.Panel(VGroup(Line(LEFT * 4.5, RIGHT * 4.5, stroke_width=10, color=GREY_C), Line(LEFT * 2.6, RIGHT * 2.6, stroke_width=22, color=WAGE), label(r"worker walks", font_size=44, color=WORKER).move_to([-4.2, 0.9, 0]), label(r"firm walks", font_size=44, color=JOB).move_to([4.2, 0.9, 0])), r"any wage in between would be accepted", WAGE),
+                B.Panel(B.donut(0.5, WAGE, says=r"$\beta$"), r"Nash: the worker gets a share $\beta$", WAGE),
+                B.Panel(B.row(D.person(2.2, color=WORKER), B.bubble(r"60?", WORKER, 50), B.bubble(r"55?", JOB, 50), D.person(2.2, color=JOB), buff=0.4), r"quick offers back and forth: the same split", GREY_B),
+            ])
         self.clear_scene()
 
     def wage(self):
         d = load("dmp")
         st = d["steady"]
-        rows = VGroup(
-            MathTex(r"w \;=\; (1-\beta)\,b \;+\; \beta\,(p + c\,\theta)", font_size=54, color=WAGE),
-            label(r"a weighted average of the worker's fallback and what the worker is worth to the firm",
-                  font_size=23, color=GREY_A),
-            label(r"$c\,\theta$: \ in a tight market, \ the firm saves the expected cost of finding someone else, \ "
-                  r"and the worker gets a share", font_size=22, color=TIGHT),
-            MathTex(rf"w^* = (0.5)(0.4) + (0.5)\big(1 + (0.3)({st['theta']:.2f})\big) = {st['w']:.3f}",
-                    font_size=40, color=E.ACCENT),
-            label(r"put it into job creation: \ one equation in $\theta$ alone", font_size=22, color=GREY_B),
-            MathTex(r"\frac{(r+s)\,c}{q(\theta)} \;+\; \beta\,c\,\theta \;=\; (1-\beta)\,(p - b)", font_size=44,
-                    color=JOB),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         with self.voiceover(
             "Work out the share, and the wage comes out simply. <bookmark mark='a'/> It is a weighted average: one "
             "minus beta times the benefit the worker would get while unemployed, plus beta times what the worker "
@@ -76,10 +59,14 @@ class Bargaining(VoiceoverScene):
             "cost of a hire plus the worker's share of the search cost saved; on the right, the firm's share of "
             "the gap between output and the benefit. Every comparative static in this part comes from this line."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.calculator(2.0), B.coins(5, 2.2, color=WAGE), buff=1.2), r"work out the share", E.ACCENT),
+                B.Panel(MathTex(r"w = (1-\beta)\,b + \beta\,(p + c\,\theta)", font_size=110, color=WAGE), r"part fallback, part what you are worth", WAGE),
+                B.Panel(B.row(D.person(2.2, color=WORKER), B.bubble(r"good luck replacing me", TIGHT, 46), D.shop(2.4), buff=0.4), r"in a tight market you get part of that saving", TIGHT),
+                B.Panel(B.say_(f"$w^* = {st['w']:.3f}$", E.ACCENT, 170), r"on the Island", E.ACCENT),
+                B.Panel(MathTex(r"\frac{(r+s)\,c}{q(\theta)} + \beta c\,\theta = (1-\beta)(p - b)", font_size=100, color=JOB), r"the whole model, in one line", JOB),
+                B.Panel(B.row(B.named(B.coins(3, 1.4, color=JOB), r"the cost of a hire", JOB, 42), D.scales(2.8), B.named(B.coins(3, 1.4, color=MATCH), r"the firm's share", MATCH, 42), buff=1.0), r"everything in this part comes from here", GREY_A),
+            ])
         self.clear_scene()
 
     def statics(self):

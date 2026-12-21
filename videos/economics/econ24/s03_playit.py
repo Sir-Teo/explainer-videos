@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ24.common import *  # noqa: F403
 
 LETTERS = "ABCD"
@@ -109,29 +112,7 @@ class PlayIt(VoiceoverScene):
 
     def score(self):
         p = load("playit")
-        head = VGroup(label(r"rule", font_size=22, color=GREY_B), label(r"on these offers", font_size=22,
-                                                                       color=GREY_B),
-                      label(r"expected, \ before the draw", font_size=22, color=GREY_B),
-                      label(r"as a wage for ever", font_size=22, color=GREY_B))
-        rows = [head]
-        for i, (r, c) in enumerate(zip(p["rules"], CHIP)):
-            rows.append(VGroup(label(rf"{LETTERS[i]}: \ at least {r['R']}", font_size=23, color=c),
-                               label(commas(r["value_here"]) if r["k"] is not None else r"still looking",
-                                     font_size=23, color=c),
-                               label(commas(r["value"]), font_size=23, color=c),
-                               label(f"{r['equivalent']:.1f}", font_size=23, color=c)))
-        rows.append(VGroup(label(r"the best rule", font_size=23, color=E.ACCENT), label(r"", font_size=23),
-                           label(commas(p["best_value"]), font_size=23, color=E.ACCENT),
-                           label(f"{p['reservation']:.1f}", font_size=23, color=E.ACCENT)))
-        xs = (-4.6, -1.3, 1.6, 4.5)
-        for k, row in enumerate(rows):
-            for c, cell in enumerate(row):
-                cell.move_to([xs[c], 2.3 - 0.72 * k, 0])
-        table = VGroup(*rows)
-        note_ = label(rf"the best rule: \ take the first offer of at least {p['reservation']:.1f}, \ the "
-                      r"\emph{reservation wage}; \ C was almost exactly right", font_size=23,
-                      color=E.ACCENT).to_edge(DOWN, buff=0.7)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "How did you do? Score each rule by the present value of everything it brings, benefits while "
             "searching and the wage for ever after. <bookmark mark='a'/> On these particular offers, C did best. But "
@@ -142,10 +123,10 @@ class PlayIt(VoiceoverScene):
             "best possible rule, worked out in the next chapter, takes the first offer of at least "
             f"{p['reservation']:.1f}. If you chose C, you were almost exactly right."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), *[FadeIn(r[:2]) for r in rows[1:5]])
-            vo.wait_until("b")
-            self.play(*[FadeIn(r[2:]) for r in rows[1:5]])
-            vo.wait_until("c")
-            self.play(FadeIn(rows[5]), FadeIn(note_))
-        del table
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("results", 3.0)), r"how did you do?", E.ACCENT),
+                B.Panel(B.row(*[B.named(B.note_(LETTERS[i], c, 90, 1.6), rf"{commas(r['value_here'])}" if r["k"] is not None else r"still looking", c, 36) for i, (r, c) in enumerate(zip(p["rules"], CHIP))], buff=0.8), r"on these offers C won, but luck helps", GREY_A),
+                B.Panel(B.bars([(r["equivalent"] - 80, f"{r['equivalent']:.0f}", LETTERS[i], c) for i, (r, c) in enumerate(zip(p["rules"], CHIP))], width=1.5, buff=1.1), r"what each rule is worth, as a wage for ever", WHITE),
+                B.Panel(B.row(B.note_(LETTERS[2], CHIP[2], 90, 1.6), B.arrow(), label(f"{p['reservation']:.1f}", font_size=150, color=E.ACCENT), buff=0.9), r"the best rule: take the first offer this good", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
