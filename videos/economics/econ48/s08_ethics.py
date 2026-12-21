@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ48.common import *  # noqa: F403
 
 
@@ -17,20 +20,6 @@ class Ethics(VoiceoverScene):
     def ramsey(self):
         S = load("scc")
         g = 100 * S["first_growth"]
-        eq = MathTex(r"r \;=\; \rho \;+\; \eta\, g", font_size=60, color=THEORY).move_to(UP * 1.9)
-        parts = VGroup(
-            VGroup(MathTex(r"\rho", font_size=44, color=STERN),
-                   label(r"pure time preference: \\ how much less a person \\ counts because they \\ live later",
-                         font_size=19, color=WHITE)).arrange(DOWN, buff=0.2),
-            VGroup(MathTex(r"\eta", font_size=44, color=COOL),
-                   label(r"how fast an extra dollar \\ matters less as people \\ grow richer", font_size=19,
-                         color=WHITE)).arrange(DOWN, buff=0.2),
-            VGroup(MathTex(r"g", font_size=44, color=GAIN),
-                   label(rf"growth of consumption \\ per head: \ here \\ about {g:.2f}\% a year", font_size=19,
-                         color=WHITE)).arrange(DOWN, buff=0.2),
-        ).arrange(RIGHT, buff=1.0).move_to(DOWN * 0.6)
-        foot = label(r"future people will be richer, \ so a dollar to them is worth less; \ $\rho$ asks whether they "
-                     r"count less for being later", font_size=20, color=E.ACCENT).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Ramsey, \ Economic Journal (1928)", corner=DR, font_size=11)
         with self.voiceover(
             "Frank Ramsey worked out in 1928 what the discount rate for consumption should be, if a society plans "
@@ -41,12 +30,14 @@ class Ethics(VoiceoverScene):
             "<bookmark mark='e'/> The second term is uncontroversial in kind: if our grandchildren will be richer, "
             "a dollar of damage to them costs them less than a dollar costs us now. The first term is the fight."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq), run_time=1.5)
-            for mk, p_ in zip("bcd", parts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p_, shift=UP * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.3), D.chalkboard(2.6), label(r"1928", font_size=130), buff=0.8), r"Frank Ramsey: how much should the future count?", E.ACCENT),
+                B.Panel(MathTex(r"r", r"\;=\;", r"\rho", r"\;+\;", r"\eta\, g", font_size=230), r"the discount rate is two terms", E.ACCENT),
+                B.Panel(B.row(MathTex(r"\rho", font_size=200, color=STERN), D.person(2.3), B.pic("hourglass", 1.7), D.person(1.3, color=GREY_B), buff=0.8), r"does someone count for less, just for living later?", STERN),
+                B.Panel(B.row(MathTex(r"\eta", font_size=200, color=COOL), B.coins(1, 0.4), label(r"$>$", font_size=110), B.coins(7, 2.3), buff=0.9, edge=ORIGIN), r"how much less a dollar matters to the rich", COOL),
+                B.Panel(B.row(MathTex(r"g", font_size=200, color=GAIN), label(rf"{g:.2f}\%", font_size=160, color=GAIN), buff=1.0), r"and how fast people grow richer, a year", GAIN),
+                B.Panel(B.row(B.named(MathTex(r"\rho", font_size=200, color=STERN), r"the fight", STERN, 50), B.named(MathTex(r"\eta\, g", font_size=200, color=GREY_B), r"agreed, in kind", GREY_A, 50), buff=2.4), r"is it right to care less about the unborn?", STERN),
+            ], tag=tag)
         self.clear_scene()
 
     def two_worlds(self):

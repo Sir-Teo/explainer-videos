@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ48.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,43 +60,24 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        M, B, Fi, Fa, C, D, S, L, Cl, So, P, Pw = (load(x) for x in (
-            "metals", "bet", "fishery", "fao", "climate", "dice", "scc", "tails", "club", "solar", "panel", "power"))
-        O = D["opt"]
+        M, Fi, C, D_, S, L, Cl, P, Pw = (load(x) for x in ("metals", "fishery", "climate", "dice", "scc", "tails", "club", "panel", "power"))
+        O = D_["opt"]
         st = Pw["steps"]
         items = [
-            (rf"the bet: \ 1980--90, \ {100 * M['bundle_8090']:+.0f}\%; \ Ehrlich wins about half of all decades"
-             .replace("-", "{-}"), METAL),
-            (r"Hotelling: \ the rent rises at the rate of interest; \ prices need not, \ and mostly did not", METAL),
-            (rf"the fishery: \ open access, \ stock {Fi['open_end']:.1f}; \ a quota, \ {Fi['quota_end']:.1f}; \ "
-             rf"overexploited: \ {Fa['first']:.0f}\% to {Fa['last']:.0f}\%", FISH),
-            (rf"the climate: \ four equations; \ the last decade, \ {C['decade_model']:.2f}\textdegree \ fitted, \ "
-             rf"{C['decade_obs']:.2f}\textdegree \ measured", HEAT),
-            (rf"the model: \ optimal warming {O['T2100']:.1f}\textdegree \ in 2100, \ \${O['price2050']:.0f} a tonne "
-             r"in 2050", OPT),
-            (rf"the discount rate: \ \${S['by_rate'][0]:.0f} \ at 1\%, \ \${S['by_rate'][4]:.0f} \ at 3\%, \ "
-             rf"\${S['by_rate'][8]:.0f} \ at 5\%", STERN),
-            (rf"ethics: \ near-zero time preference, \ \${S['stern']:.0f}; \ modest, \ \${S['ramsey']:.0f}", STERN),
-            (rf"fat tails: \ the answer follows the cut-off, \ {100 * L['fat'][1]:.0f}\% to {100 * L['fat'][-1]:.0f}\%",
-             HEAT),
-            (r"instruments: \ flat damage favours a price; \ British Columbia, \ 2008--2025; \ the EU above 100",
-             POLICY),
-            (rf"clubs: \ no tariff, \ nobody; \ {100 * Cl['full']:.0f}\%, \ all {Cl['n']}; \ solar: \ "
-             rf"{100 * So['learning_rate']:.0f}\% cheaper each doubling", CLEAN),
-            (rf"damages: \ growth peaks near {P['optimum']:.0f}\textdegree C; \ hot, \ poor places lose", HEAT),
-            (rf"power: \ holding back 2 GW, \ {st[1]['profit'] / st[0]['profit']:.0f} times the profit; \ California, "
-             r"\ 59\% market power", POWER),
+            (D.coin(0.6), r"the bet: close to a coin toss", METAL),
+            (B.row(D.barrel(1.2), D.fund_jar(1.2), buff=0.3), r"the rent rises; prices barely did", METAL),
+            (B.pic("fish", 1.3), r"tradable quotas save fish", FISH),
+            (B.row(label(rf"{C['decade_model']:.2f}$^\circ$", font_size=50, color=MODEL), label(rf"{C['decade_obs']:.2f}$^\circ$", font_size=50, color=OBS), buff=0.35), r"the last decade: model, measured", HEAT),
+            (B.say_(rf"\${O['price2050']:.0f}", OPT, 76), rf"a tonne in 2050, for {O['T2100']:.1f}$^\circ$ by 2100", OPT),
+            (B.row(label(rf"\${S['by_rate'][0]:.0f}", font_size=52, color=STERN), B.arrow(0.7), label(rf"\${S['by_rate'][8]:.0f}", font_size=48, color=GREY_B), buff=0.2), r"discounting at 1\%, then 5\%", STERN),
+            (D.scales(1.7), r"partly an ethical choice", STERN),
+            (D.storm(1.5), r"fat tails: the worst case rules", HEAT),
+            (D.price_tag("$", 1.6), r"flat damage: price beats cap", POLICY),
+            (B.people(4, CLEAN, 0.7, 2), r"clubs hold, with a penalty", CLEAN),
+            (D.sun(0.45), r"hot, poor places lose the most", HEAT),
+            (B.say_(rf"$\times{st[1]['profit'] / st[0]['profit']:.0f}$", POWER, 76), r"profit, from holding a little back", POWER),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 48, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del B
+        head = label(r"Part 48, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-eight in twelve lines. <bookmark mark='r1'/> Simon won his bet, but a decade of metal prices "
             "is close to a coin toss. <bookmark mark='r2'/> Hotelling's rent rises at the rate of interest, while the "
@@ -110,10 +94,7 @@ class Outro(VoiceoverScene):
             "capacity can pay a great deal."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

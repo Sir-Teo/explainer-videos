@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ48.common import *  # noqa: F403
 
 
@@ -107,14 +110,7 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"are we running out of things, \ and what do prices say?", font_size=26, color=METAL),
-            label(r"why are fish and the air used up, \ and what stops it?", font_size=26, color=FISH),
-            label(r"what does warming cost, \ and how should the future be weighed?", font_size=26, color=HEAT),
-            label(r"which policies work: \ taxes, \ permits, \ clubs, \ new technology?", font_size=26,
-                  color=POLICY),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
+        CHILD_ = COOL
         with self.voiceover(
             "Simon's argument works for metals, because metals have prices. This part is about the things that do "
             "not. Its question: what is a tonne of carbon dioxide worth, and what does the answer turn on? "
@@ -123,10 +119,13 @@ class Hook(VoiceoverScene):
             "should the future be weighed against the present? <bookmark mark='d'/> And which policies work: taxes, "
             "permits, clubs of countries, new technology?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.row(D.gold_bar(1.5), D.price_tag("$", 1.2), buff=0.3), r"priced", METAL, 48), B.named(B.row(D.coal_plant(2.4), D.price_tag("?", 1.2), buff=0.3), r"not priced", HEAT, 48), buff=1.6), r"what's a tonne of carbon dioxide worth?", E.ACCENT),
+                B.Panel(B.row(D.barrel(2.0), D.gold_bar(1.8), D.price_tag("$", 1.7), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"are we running out? what do prices say?", METAL),
+                B.Panel(B.row(B.pic("fish", 2.0), B.pic("cloud", 2.2), B.crossed(D.price_tag("$", 1.7)), buff=0.9), r"why are fish and the air used up?", FISH),
+                B.Panel(B.row(B.pic("thermometer", 2.4), D.scales(2.6), B.people(3, CHILD_, 1.0), buff=0.9), r"what does warming cost, and how do we weigh the future?", HEAT),
+                B.Panel(B.row(*[B.named(m, t, POLICY, 42) for m, t in ((D.invoice(1.6), r"taxes"), (D.certificate(2.0, title="PERMIT"), r"permits"), (B.people(3, POLICY, 1.0), r"clubs"), (D.wind_turbine(2.2), r"technology"))], buff=0.9), r"and which policies work?", POLICY),
+            ])
         self.clear_scene()
 
     def title(self):

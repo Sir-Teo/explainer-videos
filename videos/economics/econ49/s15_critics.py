@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ49.common import *  # noqa: F403
 
 
@@ -15,20 +18,6 @@ class Critics(VoiceoverScene):
         self.verdict()
 
     def claim(self):
-        left = VGroup(
-            label(r"Lazear: \ economics imperialism", font_size=26, color=E.ACCENT),
-            label(r"a single model of rational choice, \\ an equilibrium, \ and attention \\ to what can be "
-                  r"measured", font_size=20, color=WHITE),
-            label(r"so it travels: \ to crime, \ the family, \\ law, \ politics, \ religion", font_size=20,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.3)
-        right = VGroup(
-            label(r"the critics", font_size=26, color=HOLD),
-            label(r"people are not only prices: \\ duty, \ shame, \ identity, \\ meaning", font_size=20,
-                  color=WHITE),
-            label(r"and putting a price on a thing \\ can change what it is", font_size=20, color=WHITE),
-        ).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=1.6).move_to(UP * 0.3)
         tag = published_tag(r"Lazear, \ QJE (2000)", corner=DR, font_size=11)
         with self.voiceover(
             "By 2000, Edward Lazear could title a paper Economic Imperialism, and mean it as praise. <bookmark "
@@ -39,15 +28,13 @@ class Critics(VoiceoverScene):
             "moved by prices alone, but by duty, shame, identity and meaning. <bookmark mark='d'/> And they made a "
             "sharper claim, which can be tested: that putting a price on something can change what it is."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(left[0]), run_time=1.0)
-            vo.wait_until("a")
-            self.play(FadeIn(left[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(left[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(right[0]), FadeIn(right[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(right[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.newspaper(2.4), label(r"2000", font_size=150), buff=0.9), r"Edward Lazear: ``Economic Imperialism''. he meant it as praise", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, THEORY, 42) for m, t in ((D.person(1.8, color=THEORY), r"one model of choice"), (D.scales(2.0), r"equilibrium"), (B.pic("gauge_face", 1.6), r"measurement"))], buff=1.3), r"three things the others lacked, he said", THEORY),
+                B.Panel(B.row(B.pic("lock", 1.5), D.house(1.7), D.gavel(1.6), D.capitol(1.8), D.schoolhouse(1.7), buff=0.7), r"so it travelled: crime, family, law, politics, religion", CRIME),
+                B.Panel(B.row(D.price_tag("$", 1.7), label(r"$<$", font_size=120), B.note_(r"duty", HOLD, 50, 2.0), B.note_(r"shame", HOLD, 50, 2.2), B.note_(r"identity", HOLD, 50, 2.6), B.note_(r"meaning", HOLD, 50, 2.6), buff=0.35), r"the critics: people aren't moved by prices alone", HOLD),
+                B.Panel(B.row(B.named(D.person(2.0, color=GAIN), r"a favour", GAIN, 46), B.arrow(), D.price_tag("$", 1.6), B.arrow(), B.named(D.invoice(1.9), r"a purchase", LOSS, 46), buff=0.8), r"and a price can change what a thing is", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def daycare(self):

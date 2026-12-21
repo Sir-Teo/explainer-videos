@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ50.common import *  # noqa: F403
 
@@ -16,15 +19,6 @@ class Dials(VoiceoverScene):
         self.mvpf()
 
     def which(self):
-        rows = VGroup(
-            label(r"how many parents stop working \ $\to$ \ the elasticity of participation", font_size=24,
-                  color=WORK),
-            label(r"what paying for it costs \ $\to$ \ the elasticity of taxable income", font_size=24, color=BUDGET),
-            label(r"what a dollar buys \ $\to$ \ the marginal value of public funds", font_size=24, color=NEW),
-            label(r"how many eligible families claim it \ $\to$ \ take-up \ (chapter five)", font_size=24,
-                  color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45)
-        head = label(r"the numbers the answer depends on", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.7)
         with self.voiceover(
             "Which numbers decide the answer? Not all of economics: a memo should name the handful that matter "
             "and give each its range. <bookmark mark='a'/> How many parents stop working when the reward falls: "
@@ -34,10 +28,13 @@ class Dials(VoiceoverScene):
             "how many eligible families actually claim the payment, has no dial of its own yet; chapter five "
             "takes it up."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.pic("gauge_face", 1.9) for _ in range(3)], B.crossed(D.book(1.8)), buff=0.7), r"name the handful that matter, not all of economics", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=WORK), D.briefcase(1.7), B.arrow(), D.house(1.9), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"1. how many parents stop working?", WORK),
+                B.Panel(B.row(D.invoice(1.9), D.person(2.2, color=OLD), B.arrow(), B.coins(4, 1.5), buff=0.8), r"2. what does it cost to raise the money from the top?", BUDGET),
+                B.Panel(B.row(B.named(D.coin(0.7), r"a dollar spent", BUDGET, 48), B.arrow(), B.named(label("?", font_size=170, color=GAIN), r"buys how much?", GAIN, 48), buff=1.1), r"3. the marginal value of public funds", GAIN),
+                B.Panel(B.row(B.people(5, CHILD, 1.3, 5, lit=(0, 1, 2, 3), other=GREY_D), D.note_bill(1.9), buff=0.9), r"and a fourth: how many ever claim it? (schematic)", HOLD),
+            ])
         self.clear_scene()
 
     def _show(self, dial, title, lo, hi, ticks, unit, say, marks, fmt="{:.2f}"):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ49.common import *  # noqa: F403
 
 
@@ -67,21 +70,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def sum(self):
-        eq = MathTex(r"\text{street if}\quad", r"p", r"\times", r"F", r"\;<\;", r"c", font_size=60)
-        eq[1].set_color(CHANCE)
-        eq[3].set_color(FINE)
-        eq[5].set_color(REGULAR)
-        eq.move_to(UP * 1.6)
-        keys = VGroup(
-            label(r"$p$: \ the chance of a ticket", font_size=22, color=CHANCE),
-            label(r"$F$: \ the fine", font_size=22, color=FINE),
-            label(r"$c$: \ the price of the car park", font_size=22, color=REGULAR),
-        ).arrange(RIGHT, buff=0.8).next_to(eq, DOWN, buff=0.6)
-        ex = VGroup(
-            label(r"a ticket one day in ten, \ a \$30 fine: \ \$3 expected", font_size=22, color=WHITE),
-            label(r"a car park at \$5: \ the street is cheaper", font_size=22, color=WHITE),
-            label(r"the same arithmetic for a theft, \ a tax return, \ a speed limit", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).next_to(keys, DOWN, buff=0.7)
         with self.voiceover(
             "The arithmetic is short. <bookmark mark='a'/> Park in the street if the chance of a ticket times the "
             "fine is less than the price of the car park. <bookmark mark='b'/> Say a warden comes one day in ten "
@@ -91,27 +79,16 @@ class Hook(VoiceoverScene):
             "applies to theft, to cheating on taxes and to speeding, and that most offenders are not different "
             "kinds of people, just people facing different prices."
         ) as vo:
-            self.play(Write(eq), run_time=1.5)
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(k) for k in keys], lag_ratio=0.3), run_time=1.5)
-            vo.wait_until("b")
-            self.play(FadeIn(ex[0], shift=UP * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(ex[1], shift=UP * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(ex[2], shift=UP * 0.1), Indicate(eq, color=WHITE, scale_factor=1.03))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.car(3.0, color=YOU), D.calculator(1.9), buff=1.0), r"the arithmetic is short", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(B.pic("dice", 1.5), label(r"$\times$", font_size=80), D.certificate(1.9, title="FINE"), buff=0.3), r"chance $\times$ fine", FINE, 48), label(r"$<$", font_size=140), B.named(D.coin(0.8), r"the car park", GREY_A, 48), buff=1.0), r"then park in the street", YOU),
+                B.Panel(MathTex(r"\tfrac{1}{10} \times \$30 = \$3", font_size=190, color=FINE), r"a warden one day in ten, a thirty-dollar fine", FINE),
+                B.Panel(B.bars([(3, r"\$3", r"the street", GAIN), (5, r"\$5", r"the car park", GREY_B)], width=1.8, buff=2.8), r"the street is cheaper, if you don't mind risk", GAIN),
+                B.Panel(B.row(B.named(B.crossed(D.shop(1.9)), r"theft", CRIME, 46), B.named(D.calculator(1.7), r"tax", FINE, 46), B.named(D.race_car(2.8), r"speeding", CHANCE, 46), buff=1.1), r"Becker: not different people, just different prices", CRIME),
+            ])
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"crime: \ do prices deter, \ and how would we know?", font_size=26, color=CRIME),
-            label(r"the family: \ time, \ marriage, \ children, \ who decides", font_size=26, color=WOMEN),
-            label(r"schools and health: \ what do they produce, \ and for what?", font_size=26, color=SCHOOL),
-            label(r"addiction, \ and where the method breaks", font_size=26, color=DRUG),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
-        nobel = label(r"1992: \ the Nobel prize, \ for extending the analysis of choice \ to behaviour outside "
-                      r"markets", font_size=24, color=GREY_A).move_to(DOWN * 0.3)
         with self.voiceover(
             "Becker spent the next thirty years applying the model of choice under constraint to things economists "
             "had left to others, <bookmark mark='n'/> and won the Nobel prize for it in 1992. This part's question: "
@@ -120,13 +97,14 @@ class Hook(VoiceoverScene):
             "children and who decides. <bookmark mark='c'/> To schools and health. <bookmark mark='d'/> And to "
             "addiction, where the model is most strained, and where its critics say it breaks."
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            vo.wait_until("n")
-            self.play(FadeIn(nobel, shift=UP * 0.1))
-            self.play(nobel.animate.scale(0.8).to_edge(DOWN, buff=0.6), run_time=1.0)
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "nabcd", [
+                B.Panel(B.row(D.person(2.4), B.arrow(), D.scales(2.6), buff=1.0), r"Becker took the model of choice where few had", E.ACCENT),
+                B.Panel(B.row(D.trophy(2.4), label(r"1992", font_size=150, color=E.ACCENT), buff=0.9), r"and won the Nobel prize. how far can it go?", E.ACCENT),
+                B.Panel(B.row(D.gavel(2.2), B.pic("lock", 1.9), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"crime: do penalties deter?", CRIME),
+                B.Panel(B.row(D.house(2.6), B.people(2, WOMEN, 1.8), B.people(3, CHILD, 0.9), buff=0.6, edge=DOWN), r"the family: time, marriage, children, and who decides", WOMEN),
+                B.Panel(B.row(D.schoolhouse(2.4), D.stethoscope(2.2), buff=1.4), r"schools, and health", SCHOOL),
+                B.Panel(B.row(B.pic("repeat", 2.2), D.bottle(2.4, DRUG), B.pic("chain_break", 1.8), buff=1.0), r"and addiction, where critics say it breaks", DRUG),
+            ])
         self.clear_scene()
 
     def title(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ49.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,49 +63,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        O, Pl, Po, P, M, F, A, B, S, C, D, Ci = (load(x) for x in (
-            "offenders", "planner", "police", "participation", "marriage", "fertility", "angrist", "bargain", "star",
-            "caschools", "doctors", "cigarettes"))
-        rn, ra, pm = O["play"]["risk-neutral"], O["play"]["risk-averse"], O["play"]["present-minded"]
-        Ed = tables.EARLY_49.data
-
-        def sg(x, k=2):
-            return f"{x:+.{k}f}".replace("-", "{-}")
-
+        O, Pl, P, M, F, A, B_, S, C, D_, Ci = (load(x) for x in ("offenders", "planner", "participation", "marriage", "fertility", "angrist", "bargain", "star", "caschools", "doctors", "cigarettes"))
         Cr = tables.CRITICS_49.data
         items = [
-            (rf"crime: \ offend if the gain beats $p \times S$; \ {100 * rn['start']:.0f}\% do on the Island", CRIME),
-            (rf"Becker's planner: \ the largest fine, \ the smallest chance: \ {Pl['f_star']:.0f} and "
-             rf"{100 * Pl['p_star']:.0f}\%, \ {100 * Pl['offences_star']:.1f}\% offend", FINE),
-            (rf"chance or sentence: \ the same, \ the sentence ({100 * ra['double_s']:.0f}\%), \ the chance "
-             rf"({100 * pm['double_p']:.0f}\%); \ the data: \ the chance", CHANCE),
-            (rf"police: \ naive {sg(Po['naive'])}, \ noisy {sg(Po['fd_noisy'])}, \ random "
-             rf"{sg(Po['experiment'])}; \ London {{-}}0.3 to {{-}}0.4", POLICE),
-            (rf"the household: \ comparative advantage; \ women at work {P['w_first']:.0f}\% $\to$ "
-             rf"{P['w_last']:.0f}\%", WOMEN),
-            (rf"marriage: \ like marries like, \ {M['sorting']:.2f} times chance; \ the gains read from counts", CHILD),
-            (rf"children: \ China {F['china_1970']:.1f} $\to$ {F['china_1979']:.1f} before 1980; \ a third child, \ "
-             rf"about {abs(A['wald']['wald']):.0f} weeks less work", WOMEN),
-            (rf"whose purse: \ a tenth to her, \ child spending {100 * B['rise']:+.0f}\%; \ the UK's child benefit",
-             GAIN),
-            (rf"schools: \ STAR {S['small']:+.1f} percentile points; \ California {sg(C['naive'])} $\to$ "
-             rf"{sg(C['controls'])}; \ teachers 0.10--0.14", SCHOOL),
-            (rf"early childhood: \ Perry {Ed['perry_lo']}--{Ed['perry_hi']}\%; \ scaled up, \ less; \ cover and "
-             rf"visits: \ $\times${D['rr']['private']:.2f}, \ unsure", HEALTH),
-            (rf"addiction: \ cigarettes {sg(Ci['cross'][0])}, \ ten years {sg(Ci['diff_both'][0])}; \ "
-             r"forward-looking", DRUG),
-            (rf"the critics: \ a fine raised lateness; \ pay cut women's blood giving {Cr['blood_before']}\% $\to$ "
-             rf"{Cr['blood_paid']}\%", HOLD),
+            (D.scales(1.7), r"crime: the gain, against $p \times S$", CRIME),
+            (B.row(D.certificate(1.6, title="FINE"), B.people(1, POLICE, 0.6), buff=0.4), r"cheapest: huge fines, few police", FINE),
+            (B.pic("dice", 1.5), r"the chance deters most", CHANCE),
+            (B.people(3, POLICE, 1.0), r"police work, if you test it well", POLICE),
+            (B.row(label(rf"{P['w_first']:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{P['w_last']:.0f}\%", font_size=60, color=WOMEN), buff=0.2), r"of women in work, then and now", WOMEN),
+            (B.say_(rf"$\times{M['sorting']:.2f}$", CHILD, 72), r"like marries like, against chance", CHILD),
+            (B.row(D.person(1.3, color=WOMEN), B.people(3, CHILD, 0.6), buff=0.2, edge=DOWN), rf"a third child: about {abs(A['wald']['wald']):.0f} weeks' work", WOMEN),
+            (B.row(D.person(1.3, color=WOMEN), D.note_bill(1.3), buff=0.2), r"who's paid matters", GAIN),
+            (D.schoolhouse(1.4), r"small classes, good teachers", SCHOOL),
+            (D.stethoscope(1.5), r"health, chosen only in part", HEALTH),
+            (B.row(D.price_tag("$ up", 1.2), B.crossed(D.bottle(1.2, DRUG)), buff=0.3), r"smokers respond, and look ahead", DRUG),
+            (B.row(label(rf"{Cr['blood_before']}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{Cr['blood_paid']}\%", font_size=60, color=LOSS), buff=0.2), r"women giving blood, once paid", HOLD),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 49, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 49, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-nine in twelve lines. <bookmark mark='r1'/> Crime is a choice: offend when the gain beats "
             "the expected punishment. <bookmark mark='r2'/> If fines cost nothing to impose, the cheapest deterrent "
@@ -120,10 +97,7 @@ class Outro(VoiceoverScene):
             "act, and break the model."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

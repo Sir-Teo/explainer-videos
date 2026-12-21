@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ48.common import *  # noqa: F403
 
 
@@ -51,25 +54,6 @@ class Climate(VoiceoverScene):
         self.clear_scene()
 
     def equations(self):
-        eqs = VGroup(
-            MathTex(r"R_{i,t} = R_{i,t-1}\, e^{-1/\tau_i} + a_i E_t", font_size=34, color=WHITE),
-            MathTex(r"C_t = 278 + \tfrac{1}{2.124} \textstyle\sum_i R_{i,t}", font_size=34, color=WHITE),
-            MathTex(r"F_t = k \cdot 5.35 \ln\!\frac{C_t}{278} \;-\; b\,\mathrm{SO}_{2,t}", font_size=34,
-                    color=WHITE),
-            MathTex(r"c\,\Delta T = F - \lambda T - \gamma\,(T - T_{\mathrm{deep}}), \quad "
-                    r"c_{\mathrm{deep}}\,\Delta T_{\mathrm{deep}} = \gamma\,(T - T_{\mathrm{deep}})",
-                    font_size=30, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(LEFT * 1.4 + UP * 0.35)
-        notes = VGroup(
-            label(r"carbon: \ four reservoirs, \ some \\ emptying in years, \ one never", font_size=17, color=CO2),
-            label(r"concentration, \ parts per million", font_size=17, color=CO2),
-            label(r"forcing: \ CO$_2$ and other gases warm; \\ sulphur from coal cools", font_size=17, color=HEAT),
-            label(r"temperature: \ the surface and \\ the deep ocean", font_size=17, color=HEAT),
-        )
-        for n_, e_ in zip(notes, eqs):
-            n_.next_to(e_, RIGHT, buff=0.5).align_to(np.array([3.2, 0, 0]), LEFT)
-        foot = label(r"$\lambda = 5.35 \ln 2 / \mathrm{ECS}$, \ with ECS $= 3$\textdegree C, \ the IPCC's best "
-                     r"estimate", font_size=19, color=GREY_A).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"IPCC AR5 impulse response (Joos et al. 2013); \ AR6 (2021)", corner=DR, font_size=11)
         with self.voiceover(
             "<bookmark mark='a'/> First, carbon. Each year's emissions are shared among four reservoirs in the "
@@ -83,11 +67,12 @@ class Climate(VoiceoverScene):
             "deep ocean slowly soaks up heat. How much warming a doubling of carbon dioxide finally brings, the "
             "equilibrium climate sensitivity, is set at three degrees, the IPCC's best estimate."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, e_, n_ in zip("abcd", eqs, notes):
-                vo.wait_until(mk)
-                self.play(Write(e_), FadeIn(n_), run_time=1.5)
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.coal_plant(2.6), B.arrow(), *[Rectangle(width=0.75, height=h, stroke_width=0, fill_color=OBS, fill_opacity=o) for h, o in ((2.2, 0.95), (1.8, 0.75), (1.5, 0.6), (1.2, 0.45))], buff=0.35, edge=DOWN), r"1. carbon: about a fifth stays for millennia (schematic)", OBS),
+                B.Panel(B.row(B.pic("cloud", 2.2), B.named(label(r"278", font_size=130, color=GREY_B), r"parts per million, once", GREY_A, 44), B.named(label(r"$+1$", font_size=130, color=OBS), r"per 2.1bn tonnes left up there", OBS, 44), buff=0.9), r"2. concentration", OBS),
+                B.Panel(B.row(D.sun(0.8), B.arrow(1.6), B.pic("cloud", 1.9), B.named(B.plot((lambda x: 0.32 * np.log(1 + 12 * x), HEAT), w=3.2, h=2.0), r"heat trapped", HEAT, 44), buff=0.7), r"3. forcing: more gas traps more, but ever less extra (schematic)", HEAT),
+                B.Panel(B.row(B.pic("thermometer", 2.5), B.named(label(r"$+3^\circ$C", font_size=160, color=HEAT), r"for twice the carbon dioxide", HEAT, 46), D.ship(2.4), buff=0.8), r"4. temperature: the air warms, the deep sea slowly follows", HEAT),
+            ], tag=tag)
         self.clear_scene()
 
     def fit_air(self):

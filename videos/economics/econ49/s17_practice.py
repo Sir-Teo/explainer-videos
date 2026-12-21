@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ49.common import *  # noqa: F403
 
 
@@ -12,19 +15,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"police chiefs and city budgets: \ how many officers, \ and where to put them", font_size=21,
-                  color=POLICE),
-            label(r"sentencing commissions and parole boards: \ certainty against severity, \ the cost of prison",
-                  font_size=21, color=FINE),
-            label(r"school districts: \ class sizes, \ teacher hiring and pay, \ lotteries for places", font_size=21,
-                  color=SCHOOL),
-            label(r"health systems and insurers: \ co-payments, \ hospital mergers, \ drug prices and patents",
-                  font_size=21, color=HEALTH),
-            label(r"welfare offices and statisticians: \ who receives a benefit, \ and what families need",
-                  font_size=21, color=WOMEN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        head = label(r"the people who use this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who uses the economic approach to everyday life? <bookmark mark='a'/> Police chiefs and city "
             "budgets, deciding how many officers to hire and where to send them, with estimates like those of "
@@ -35,12 +25,14 @@ class Practice(VoiceoverScene):
             "reviewing hospital mergers and negotiating drug prices. <bookmark mark='e'/> And welfare offices and "
             "statisticians, deciding whom a benefit should be paid to, the lesson of chapter seven."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.scales(2.4), buff=1.0), r"who uses this?", E.ACCENT),
+                B.Panel(B.row(B.people(5, POLICE, 1.4), B.city(3.2), label("?", font_size=150, color=E.ACCENT), buff=0.8), r"how many police, and where?", POLICE),
+                B.Panel(B.row(D.gavel(1.9), B.named(B.pic("dice", 1.6), r"certain?", CHANCE, 46), label(r"or", font_size=60), B.named(B.pic("hourglass", 1.6), r"long?", CRIME, 46), buff=0.8), r"what sort of sentence?", CRIME),
+                B.Panel(B.row(D.schoolhouse(2.2), D.chalkboard(2.2), B.pic("dice", 1.6), buff=0.9), r"class sizes, teachers' pay, lotteries for places", SCHOOL),
+                B.Panel(B.row(D.hospital(2.4), D.price_tag("$", 1.7), D.vial(1.8), buff=0.9), r"co-payments, mergers, the price of drugs", HEALTH),
+                B.Panel(B.row(D.note_bill(2.2), B.arrow(), D.person(2.0, color=MEN), label(r"or", font_size=60), D.person(2.0, color=WOMEN), buff=0.7), r"and whom should a benefit be paid to?", WOMEN),
+            ])
         self.clear_scene()
 
     def called(self):

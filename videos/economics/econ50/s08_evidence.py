@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ50.common import *  # noqa: F403
 
 YES = r"$\checkmark$"
@@ -140,20 +143,13 @@ class Evidence(VoiceoverScene):
         self.clear_scene()
 
     def transfer(self):
-        cols = [r"permanent", r"in America", r"today", r"measured, \\ not assumed"]
-        rows = [(r"2021 payments", (0, 1, 1, 1), SPM), (r"Canada, \ 2016", (1, 0, 1, 1), EVIDENCE),
-                (r"Mothers' Pensions", (1, 1, 0, 1), CHILD), (r"the simulation", (1, 1, 1, 0), BUDGET)]
-        xs = [-2.0, 0.4, 2.6, 4.9]
-        hdr = VGroup(*[label(c, font_size=20, color=GREY_A).move_to([x, 2.1, 0]) for c, x in zip(cols, xs)])
-        grid = VGroup()
-        for i, (name, ticks, col) in enumerate(rows):
-            y = 1.0 - 0.95 * i
-            nm = label(name, font_size=22, color=col).move_to([-4.6, y, 0])
-            cells = VGroup(*[label(YES if t else NO, font_size=30, color=GAIN if t else LOSS).move_to([x, y, 0])
-                             for t, x in zip(ticks, xs)])
-            grid.add(VGroup(nm, cells))
-        foot = label(r"no study ticks every box: \ the memo must combine them, \ and say how", font_size=22,
-                     color=E.ACCENT).to_edge(DOWN, buff=0.6)
+        def ticks(on):
+            # the four questions, each a tick or a cross
+            def one(k, t):
+                if on is None:
+                    return B.named(label("?", font_size=130, color=E.ACCENT), t, GREY_A, 44)
+                return B.named(B.pic("shield_check", 1.5) if on[k] else label(r"$\times$", font_size=170, color=LOSS), t, GAIN if on[k] else LOSS, 44)
+            return B.row(*[one(k, t) for k, t in enumerate((r"permanent", r"American", r"recent", r"measured"))], buff=0.9)
         with self.voiceover(
             "Do these transfer to the Island's permanent allowance? Ask four questions of each. <bookmark "
             "mark='a'/> The 2021 payments were American, recent and measured, but they lasted six months, and "
@@ -164,11 +160,12 @@ class Evidence(VoiceoverScene):
             "permanent, American and current, but its key numbers are assumed. <bookmark mark='e'/> No study ticks "
             "every box. The memo has to combine them, and say how."
         ) as vo:
-            self.play(FadeIn(hdr))
-            for mk, g in zip("abcd", grid):
-                vo.wait_until(mk)
-                self.play(FadeIn(g[0]), LaggedStart(*[FadeIn(c, scale=1.3) for c in g[1]], lag_ratio=0.2),
-                          run_time=1.2)
-            vo.wait_until("e")
-            self.play(FadeIn(foot, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(ticks(None), r"will it transfer? ask four things of each", E.ACCENT),
+                B.Panel(ticks((0, 1, 1, 1)), r"America in 2021: six months, and people knew it", SPM),
+                B.Panel(ticks((1, 0, 1, 1)), r"Canada since 2016: another country", EVIDENCE),
+                B.Panel(ticks((1, 1, 0, 1)), r"Mothers' Pensions: a century ago", CHILD),
+                B.Panel(ticks((1, 1, 1, 0)), r"the simulation: its key numbers are assumed", BUDGET),
+                B.Panel(B.row(B.many(lambda j: D.folder(1.2), 4, 2, 0.25), B.arrow(), D.newspaper(2.2), buff=0.9), r"none ticks every box. combine them, and say how", E.ACCENT),
+            ])
         self.clear_scene()

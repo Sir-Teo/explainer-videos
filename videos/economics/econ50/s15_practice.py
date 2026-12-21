@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ50.common import *  # noqa: F403
 
 
@@ -15,18 +18,7 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"budget offices: \ the cost of a bill, \ year by year, \ over a ten-year window", font_size=22,
-                  color=BUDGET),
-            label(r"tax analysts: \ revenue, \ and who pays, \ by income group", font_size=22, color=NEW),
-            label(r"regulators: \ costs and benefits, \ under written guidance such as Circular A-4 or the Green "
-                  r"Book", font_size=22, color=WORK),
-            label(r"ministries and think tanks: \ memos for and against, \ often on the same numbers", font_size=22,
-                  color=CHILD),
-            label(r"evaluators: \ the trial or the staggered start that tests the policy afterwards", font_size=22,
-                  color=EVIDENCE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        head = label(r"the people who write and read memos", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
+        POLICY_ = NEW
         with self.voiceover(
             "Who writes memos like this, and for whom? <bookmark mark='a'/> Budget offices, such as America's "
             "Congressional Budget Office, created in 1974, which estimate what a bill costs, year by year, over a "
@@ -36,12 +28,14 @@ class Practice(VoiceoverScene):
             "write memos for and against a policy, often from the same numbers. <bookmark mark='e'/> And "
             "evaluators, who test a policy after it starts, when it is designed so that it can be tested."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.newspaper(2.2), D.briefcase(2.2), buff=1.0), r"who writes memos like this?", E.ACCENT),
+                B.Panel(B.row(D.capitol(2.4), D.calculator(1.8), B.named(label(r"10", font_size=130, color=BUDGET), r"years", BUDGET, 46), buff=0.9), r"budget offices: what will this bill cost?", BUDGET),
+                B.Panel(B.row(D.invoice(1.9), D.person(1.0), D.person(1.6), D.person(2.3), buff=0.6, edge=DOWN), r"tax analysts: who pays, by income", OLD),
+                B.Panel(B.row(D.scales(2.6), D.book(2.0), buff=1.1), r"regulators, by a written guide", POLICY_),
+                B.Panel(B.row(B.bubble(r"for", GAIN, 64), B.table_(2.6, 1.8), B.bubble(r"against", LOSS, 64), buff=0.6), r"ministries and think tanks, often from the same numbers", HOLD),
+                B.Panel(B.row(D.magnifier(1.2), B.pic("clipboard", 1.9), D.folder(1.9), buff=0.9), r"and evaluators, once it has begun", EVIDENCE),
+            ])
         self.clear_scene()
 
     def misuse(self):

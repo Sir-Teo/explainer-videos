@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ50.common import *  # noqa: F403
 
 PAPER = "#161B24"
@@ -158,19 +161,6 @@ class Memo(VoiceoverScene):
         self.clear_scene()
 
     def oral(self):
-        lines = VGroup(
-            label(r"It would cut child poverty by about a fifth, \ for about 1,500 dollars a child a year."
-                  .replace("1,500", "1{,}500"), font_size=24, color=WHITE),
-            label(r"Few parents would stop working, \ unless they respond far more than in 2021 or in Canada.",
-                  font_size=24, color=WHITE),
-            label(r"Whether it is worth it depends on two things: \ what the children repay later, \ and how much",
-                  font_size=24, color=WHITE),
-            label(r"you value a dollar to a poor child.", font_size=24, color=WHITE),
-            label(r"If that is your priority, \ do it, \ automatically, \ and measure as you go.", font_size=24,
-                  color=NEW),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(DOWN * 0.2)
-        head = label(r"the two-minute version, \ in the minister's corridor", font_size=28, color=E.ACCENT).to_edge(
-            UP, buff=0.6)
         with self.voiceover(
             "And the oral version, for the two minutes in a corridor when the minister has not read the memo. "
             "<bookmark mark='a'/> Minister: it would cut child poverty by about a fifth, for about fifteen hundred "
@@ -180,39 +170,18 @@ class Memo(VoiceoverScene):
             "poor child, which only you can decide. <bookmark mark='d'/> If that is your priority, do it, pay it "
             "automatically, and measure as you go."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(lines[0], shift=UP * 0.1))
-            vo.wait_until("b")
-            self.play(FadeIn(lines[1], shift=UP * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(lines[2], shift=UP * 0.1), FadeIn(lines[3], shift=UP * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(lines[4], shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.3), D.person(2.3, color=NEW), B.pic("clock", 1.7), B.door(2.6), buff=0.8), r"two minutes, in a corridor", E.ACCENT),
+                B.Panel(B.row(B.people(5, CHILD, 1.4, 5, lit=(0, 1, 2, 3), other=GAIN), B.named(label(r"about \$1{,}500", font_size=100, color=BUDGET), r"a child, a year", BUDGET, 46), buff=1.0), r"child poverty falls by about a fifth", CHILD),
+                B.Panel(B.row(B.people(8, WORK, 1.0, 4), D.briefcase(1.9), buff=1.0), r"few parents would stop working, as in 2021 and Canada", WORK),
+                B.Panel(B.row(B.named(B.row(B.pic("hourglass", 1.4), D.coin(0.5), buff=0.3), r"do children repay?", HOLD, 46), B.named(D.scales(2.2), r"what's their dollar worth?", NEW, 46), buff=1.3), r"nobody knows the first; only you decide the second", NEW),
+                B.Panel(B.row(B.pic("shield_check", 1.8), D.note_bill(1.9), D.magnifier(1.0), buff=0.9), r"then do it, pay it automatically, and measure", GAIN),
+            ])
         self.clear_scene()
 
     def revisited(self):
         O = load("options")
         a, h = O["allowance"], O["hybrid"]
-        rows = [
-            (r"yes, \ as designed", rf"poverty {100 * a[0]['poverty']:.1f}\% \ ({100 * a[1]['poverty']:.1f}\% at "
-                                    rf"0.5); \ \${a[0]['per_child']:,.0f} a child".replace(",", "{,}"), NEW),
-            (r"yes, \ keep a work requirement", rf"poverty {100 * h[0]['poverty']:.1f}\% \ "
-                                                rf"({100 * h[1]['poverty']:.1f}\% at 0.5); \ "
-                                                rf"\${h[0]['per_child']:,.0f} a child".replace(",", "{,}"), WORK),
-            (r"yes, \ but smaller", r"cost and gains shrink together; \ the value per dollar barely moves", CHILD),
-            (r"no", r"right if a poor child's dollar counts for little more than a taxpayer's, \ or if the money "
-                    r"has a better use", LOSS),
-        ]
-        g = VGroup()
-        for n, t, c in rows:
-            g.add(VGroup(label(n, font_size=22, color=c), label(t, font_size=19, color=WHITE)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.1))
-        g.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(DOWN * 0.3)
-        head = label(r"your advice from chapter four, \ revisited", font_size=28, color=E.ACCENT).to_edge(UP,
-                                                                                                         buff=0.5)
-        foot = label(r"the analysis does not choose for you: \ it prices each choice", font_size=22,
-                     color=E.ACCENT).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "Now your advice from chapter four. <bookmark mark='a'/> Yes, as designed: child poverty falls to "
             f"{100 * a[0]['poverty']:.1f} percent at the central elasticity, but only to {100 * a[1]['poverty']:.1f} "
@@ -224,10 +193,12 @@ class Memo(VoiceoverScene):
             "money has a use with a higher value per dollar. <bookmark mark='e'/> The analysis does not choose for "
             "you. It tells you what each choice buys."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcd", g):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(foot, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("two_paths", 2.4), D.note_bill(1.9), label("?", font_size=160, color=E.ACCENT), buff=0.9), r"now, your advice from chapter four", E.ACCENT),
+                B.Panel(B.bars([(100 * a[0]["poverty"], rf"{100 * a[0]['poverty']:.1f}\%", r"central", NEW), (100 * a[1]["poverty"], rf"{100 * a[1]['poverty']:.1f}\%", r"twice the response", LOSS)], width=1.8, buff=2.8), r"yes, as designed: children in poverty", NEW),
+                B.Panel(B.row(B.named(label(rf"{100 * h[0]['poverty']:.1f}\%", font_size=170, color=WORK), r"in poverty", WORK, 46), B.named(B.stack([(r"spent", 0.75, BUDGET), (r"saved", 0.25, GREY_B)], 2.5, 1.9, 40), r"a quarter cheaper", BUDGET, 46), buff=1.6), r"yes, with a work requirement: safer, but not for the poorest", WORK),
+                B.Panel(B.row(B.named(B.coins(2, 0.8), r"less cost", BUDGET, 46), B.named(B.people(2, CHILD, 1.0), r"less gain", CHILD, 46), buff=1.8), r"yes, but smaller: the same value per dollar", BUDGET),
+                B.Panel(B.row(B.crossed(D.note_bill(2.2)), B.arrow(), D.bridge(3.0), label("?", font_size=150, color=E.ACCENT), buff=0.7), r"no: if the money does more elsewhere", LOSS),
+                B.Panel(B.row(D.newspaper(2.2), B.arrow(), D.person(2.3, color=NEW), D.scales(2.4), buff=0.8), r"analysis tells you what each choice buys. it doesn't choose", E.ACCENT),
+            ])
         self.clear_scene()

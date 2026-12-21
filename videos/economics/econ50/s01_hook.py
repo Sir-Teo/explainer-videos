@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ50.common import *  # noqa: F403
 
 
@@ -134,23 +137,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what exactly is proposed, \ and who is affected?", font_size=26, color=CHILD),
-            label(r"how will families respond, \ and how do we know?", font_size=26, color=WORK),
-            label(r"what does it cost, \ and what is it worth?", font_size=26, color=BUDGET),
-            label(r"how sure are we, \ and what would change the advice?", font_size=26, color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: a minister asks whether to pay a child allowance. What do you write? <bookmark "
             "mark='a'/> First, what exactly is proposed, and who it touches. <bookmark mark='b'/> Then how families "
             "will respond, and how we know. <bookmark mark='c'/> Then what it costs and what it is worth. <bookmark "
             "mark='d'/> And how sure we are, and what would change the advice."
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.capitol(2.4), B.bubble(r"should we pay it?", NEW, 60), D.note_bill(1.9), buff=0.6), r"a minister asks. what do you write?", E.ACCENT),
+                B.Panel(B.row(D.folder(2.0), B.people(6, CHILD, 1.0, 3), label("?", font_size=160, color=E.ACCENT), buff=0.9), r"what is proposed, and who does it touch?", CHILD),
+                B.Panel(B.row(D.person(2.0, color=WORK), D.briefcase(1.7), B.pic("two_paths", 2.0), D.magnifier(0.9), buff=0.7), r"how will families respond, and how do we know?", WORK),
+                B.Panel(B.row(B.named(D.invoice(1.9), r"the cost", BUDGET, 46), D.scales(2.6), B.named(B.people(3, CHILD, 1.0), r"the worth", GAIN, 46), buff=0.8), r"what does it cost, and what's it worth?", BUDGET),
+                B.Panel(B.row(B.pic("gauge_face", 2.4), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"how sure are we, and what would change our mind?", HOLD),
+            ])
         self.clear_scene()
 
     def title(self):

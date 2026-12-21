@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ48.common import *  # noqa: F403
 
 
@@ -12,19 +15,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"energy traders: \ power, \ gas and carbon permits, \ priced hour by hour", font_size=21,
-                  color=POWER),
-            label(r"regulators and market monitors: \ watching for withholding, \ setting caps and tariffs",
-                  font_size=21, color=POLICY),
-            label(r"agencies weighing rules: \ the social cost of carbon in every cost-benefit analysis",
-                  font_size=21, color=OPT),
-            label(r"banks, \ insurers and central banks: \ climate risk to assets and to loans", font_size=21,
-                  color=HEAT),
-            label(r"fisheries managers and resource firms: \ quotas, \ royalties, \ when to extract", font_size=21,
-                  color=FISH),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        head = label(r"the people who use this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who uses environmental and energy economics? <bookmark mark='a'/> Traders of power, gas and carbon "
             "permits, in markets that price every hour, as in chapter thirteen. <bookmark mark='b'/> Regulators and "
@@ -35,12 +25,14 @@ class Practice(VoiceoverScene):
             "of assets and the loans against them. <bookmark mark='e'/> And fisheries managers and resource firms, "
             "setting quotas and royalties and deciding when to extract, Hotelling's question in practice."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.wind_turbine(2.8), buff=1.2), r"who uses this?", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=POWER), D.laptop(2.4), B.pic("clock", 1.7), buff=0.8), r"traders of power, gas and permits", POWER),
+                B.Panel(B.row(D.magnifier(1.2), D.coal_plant(2.8), D.certificate(2.0, title="PERMIT"), buff=0.8), r"regulators, watching for power held back", POLICY),
+                B.Panel(B.row(D.capitol(2.2), D.scales(2.4), D.car(2.6, color=COOL), buff=0.8), r"agencies: a cost of carbon inside every rule", STERN),
+                B.Panel(B.row(D.bank_building(2.4), D.umbrella(2.0), D.storm(2.0), buff=0.9), r"banks and insurers: what could climate do to these loans?", HEAT),
+                B.Panel(B.row(B.pic("fish", 1.8), D.sailboat(2.0), D.barrel(1.8), B.pic("clock", 1.6), buff=0.8), r"and managers of fish and oil: how much, and when", FISH),
+            ])
         self.clear_scene()
 
     def called(self):

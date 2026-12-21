@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ49.common import *  # noqa: F403
 
 
@@ -14,14 +17,6 @@ class Addiction(VoiceoverScene):
         self.test()
 
     def model(self):
-        rows = VGroup(
-            label(r"past use builds a stock: \ tolerance and habit", font_size=24, color=DRUG),
-            label(r"the stock makes more use pleasurable now \ (reinforcement)", font_size=24, color=WHITE),
-            label(r"and does harm later \ (to health, \ work, \ family)", font_size=24, color=LOSS),
-            label(r"a rational addict weighs both, \ looking ahead", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.5)
-        eq = MathTex(r"u(c_t, S_t), \qquad S_{t+1} = (1-\delta)\,S_t + c_t", font_size=36,
-                     color=THEORY).to_edge(DOWN, buff=1.0)
         tag = published_tag(r"Becker and Murphy, \ JPE (1988)", corner=DR, font_size=11)
         with self.voiceover(
             "Addiction looks like the opposite of choice. In 1988 Becker and Kevin Murphy argued that it could be "
@@ -32,13 +27,14 @@ class Addiction(VoiceoverScene):
             "the cost later to them. <bookmark mark='e'/> The model's sharpest prediction is about the future: if "
             "the price of a drug will rise next year, a rational addict cuts back now."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]), run_time=1.0)
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
-            self.play(Write(eq), run_time=1.5)
-            vo.wait_until("e")
-            self.play(Indicate(eq, color=WHITE), Indicate(rows[3], color=WHITE, scale_factor=1.03))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("chain_break", 2.2), label("?", font_size=170, color=E.ACCENT), D.scales(2.4), buff=0.9), r"could addiction be chosen?", E.ACCENT),
+                B.Panel(B.row(*[D.bottle(1.0 + 0.4 * k, DRUG) for k in range(4)], buff=0.5, edge=DOWN), r"past use builds a stock, of habit and tolerance (schematic)", DRUG),
+                B.Panel(B.row(B.named(D.bottle(2.0, DRUG), r"the stock", DRUG, 46), B.arrow(), B.named(B.pic("brain", 1.9), r"wants more, now", GAIN, 46), buff=1.0), r"and makes the next dose more rewarding", GAIN),
+                B.Panel(B.row(*[B.named(B.crossed(m), t, LOSS, 46) for m, t in ((D.stethoscope(1.7), r"health"), (D.briefcase(1.7), r"work"), (D.house(1.6), r"family"))], buff=1.2), r"and it does harm later", LOSS),
+                B.Panel(B.row(B.named(B.coins(5, 1.7, color=GAIN), r"pleasure now", GAIN, 46), D.scales(2.6), B.named(B.coins(4, 1.4, color=LOSS), r"the cost later", LOSS, 46), buff=0.9), r"a rational addict sees it all, and still uses", THEORY),
+                B.Panel(B.row(B.named(D.price_tag("$ up", 1.9), r"next year", GREY_A, 46), B.arrow().flip(), B.named(B.crossed(D.bottle(1.9, DRUG)), r"cuts back now", DRUG, 46), buff=1.1), r"the sharpest prediction is about the future", CHANCE),
+            ], tag=tag)
         self.clear_scene()
 
     def paths(self):

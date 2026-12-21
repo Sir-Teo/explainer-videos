@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ50.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -65,45 +68,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        I, S, Fn, B, O, Ec = (load(x) for x in ("island", "schedules", "fan", "budget", "options", "economy"))
+        I, S, B_, O, Ec, De = (load(x) for x in ("island", "schedules", "budget", "options", "economy", "deciles"))
         T = tables.CTC_2021.data
-        A = tables.ALLOWANCE_50.data
-        F50 = tables.FRONTIER50.data
         items = [
-            (rf"2021: \ monthly payments for six months; \ child poverty (SPM) {T['spm_2020']} $\to$ "
-             rf"{T['spm_2021']} $\to$ {T['spm_2022']}\%", SPM),
-            (r"the question: \ the policy, \ the people, \ the outcomes, \ the comparison, \ the horizon", GREY_A),
-            (rf"one family: \ +\${S['at0_new']:,.0f} at no earnings; \ the reward for work "
-             rf"{100 * (S['gain_work_new_20k'] / S['gain_work_old_20k'] - 1):.0f}\% at 20k".replace(",", "{,}")
-             .replace("-", "{-}"), CHILD),
-            (r"the dials: \ participation 0.25 \ (0--0.5); \ the elasticity of taxable income; \ the MVPF", WORK),
-            (r"the margins: \ take-up misses the poorest; \ monthly timing; \ labels and conditions", HOLD),
-            (rf"the budget: \ \${I['per_child']:,.0f} a child, \ about {100 * Ec['share_gdp']:.2f}\% of GDP "
-             rf"scaled; \ a surtax costs {Ec['mcpf'][0]:.2f}--{Ec['mcpf'][2]:.2f} a dollar".replace(",", "{,}"),
-             BUDGET),
-            (rf"the evidence: \ no fall in work in 2021 or Canada; \ a model says {A['exit_share']}\%; \ the long "
-             r"run is old", EVIDENCE),
-            (rf"the Island: \ {100 * I['old']['child_poverty']:.1f}\% $\to$ {100 * I['new']['child_poverty']:.1f}\% "
-             rf"\ (static {100 * I['static_child_poverty']:.1f}\%); \ deep poverty rises above "
-             rf"{Fn['deep_cross']:.2f}", NEW),
-            (rf"the value: \ {B['rows'][0]['mvpf']:.2f} per dollar, \ {B['rows'][6]['mvpf']:.2f} if half is "
-             r"repaid; \ below one with a surtax and nothing repaid", BUDGET),
-            (rf"who gains: \ the poorest tenth +\${load('deciles')['mean_gain'][0]:,.0f}; \ the judgment is the "
-             r"minister's".replace(",", "{,}"), CHILD),
-            (rf"the second design: \ {100 * O['hybrid'][0]['poverty']:.1f}\% poor, \ a quarter cheaper, \ safe if "
-             r"parents respond more", WORK),
-            (rf"the frontier: \ no gains by age four in a trial of {F50['mothers']:,} mothers; \ the long run "
-             r"unknown".replace(",", "{,}"), HOLD),
+            (B.row(*[label(rf"{T[k]}\%", font_size=44, color=c) for k, c in (("spm_2020", GREY_B), ("spm_2021", GAIN), ("spm_2022", LOSS))], buff=0.25), r"child poverty, 2020, 2021, 2022", SPM),
+            (B.row(D.magnifier(0.5), label("?", font_size=90, color=E.ACCENT), buff=0.3), r"a question you can answer", GREY_A),
+            (B.say_(rf"$+$\${S['at0_new']:,.0f}".replace(",", "{,}"), CHILD, 66), r"a family with no earnings", CHILD),
+            (B.row(*[B.pic("gauge_face", 0.8) for _ in range(3)], buff=0.15), r"three dials decide", WORK),
+            (B.people(5, HOLD, 0.8, 5, lit=(0, 1, 2, 3), other=GREY_D), r"not everyone claims", HOLD),
+            (B.say_(rf"\${I['per_child']:,.0f}".replace(",", "{,}"), BUDGET, 72), r"a child, a year", BUDGET),
+            (D.briefcase(1.4), r"no fall in work found, so far", EVIDENCE),
+            (B.row(label(rf"{100 * I['old']['child_poverty']:.1f}\%", font_size=48, color=GREY_B), B.arrow(0.7), label(rf"{100 * I['new']['child_poverty']:.1f}\%", font_size=54, color=NEW), buff=0.15), r"child poverty on the Island", NEW),
+            (B.say_(rf"\${B_['rows'][0]['mvpf']:.2f}", BUDGET, 76), r"of value for a dollar", BUDGET),
+            (D.scales(1.7), r"the poorest gain most; you weigh it", CHILD),
+            (B.pic("two_paths", 1.4), r"a second design: safer, cheaper", WORK),
+            (B.pic("hourglass", 1.4), r"the long run is unknown", HOLD),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 50, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 50, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty in twelve lines. <bookmark mark='r1'/> In 2021 America paid most families a monthly sum "
             "for each child, and child poverty on the measure that counts credits fell to a record low, then rose "
@@ -122,10 +103,7 @@ class Outro(VoiceoverScene):
             "And the long run is still unknown."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

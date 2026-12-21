@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ48.common import *  # noqa: F403
 
 
@@ -13,21 +16,6 @@ class Hotelling(VoiceoverScene):
         self.record()
 
     def rule(self):
-        left = VGroup(label(r"sell a barrel today", font_size=24, color=METAL),
-                      MathTex(r"(p_0 - c)\,(1 + r)", font_size=36, color=WHITE),
-                      label(r"and invest the proceeds", font_size=18, color=GREY_A)).arrange(DOWN, buff=0.2)
-        right = VGroup(label(r"leave it in the ground", font_size=24, color=METAL),
-                       MathTex(r"p_1 - c", font_size=36, color=WHITE),
-                       label(r"and sell it next year", font_size=18, color=GREY_A)).arrange(DOWN, buff=0.2)
-        VGroup(left, right).arrange(RIGHT, buff=2.4).move_to(UP * 1.6)
-        eq = MathTex(r"p_1 - c = (1 + r)(p_0 - c) \quad\Longrightarrow\quad \frac{p_{t+1} - c}{p_t - c} = 1 + r",
-                     font_size=38, color=THEORY).move_to(DOWN * 0.4)
-        notes = VGroup(
-            label(r"the scarcity rent, \ price less extraction cost, \ rises at the rate of interest", font_size=22,
-                  color=E.ACCENT),
-            label(r"and the stock runs out just as the price reaches the level where nobody buys", font_size=20,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.25).next_to(eq, DOWN, buff=0.55)
         tag = published_tag(tables.HOTELLING_1931.tag, corner=DR, font_size=11)
         with self.voiceover(
             "In 1931 Harold Hotelling asked what the price of a resource that runs out should do. Think of the owner "
@@ -40,17 +28,14 @@ class Hotelling(VoiceoverScene):
             "competitive market the rent starts at just the level that makes the last barrel come out as the price "
             "reaches the point where nobody wants it any more."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(left[0]), FadeIn(right[0]))
-            vo.wait_until("a")
-            self.play(Write(left[1]), FadeIn(left[2]))
-            vo.wait_until("b")
-            self.play(Write(right[1]), FadeIn(right[2]))
-            vo.wait_until("c")
-            self.play(Write(eq), run_time=2.0)
-            vo.wait_until("d")
-            self.play(FadeIn(notes[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(notes[1]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.barrel(2.4), D.price_tag("$ ?", 2.0), D.person(2.2, color=OIL), buff=0.9), r"you own oil that will run out. sell now, or wait?", E.ACCENT),
+                B.Panel(B.row(D.barrel(1.9), B.arrow(), B.coins(4, 1.4), B.arrow(), B.named(D.fund_jar(1.9), r"earns interest", GAIN, 46), buff=0.7), r"sell today, and invest the money", GAIN),
+                B.Panel(B.row(D.barrel(1.9), B.pic("lock", 1.4), B.pic("hourglass", 1.9), buff=0.9), r"or leave it down there until next year", OIL),
+                B.Panel(B.row(B.named(D.barrel(1.7), r"price less cost", OIL, 46), B.arrow(), B.plot((lambda x: 0.2 * 2.72 ** (1.4 * x), GAIN), w=4.0, h=2.4), buff=0.9), r"for both to be done, this must grow with interest (schematic)", GAIN),
+                B.Panel(B.row(D.barrel(2.0), label("=", font_size=130), D.fund_jar(2.0), buff=1.0), r"Hotelling's rule: oil is an asset, and must pay like one", OIL),
+                B.Panel(B.row(B.plot((lambda x: 0.3 * 2.72 ** (1.0 * x), OIL), (lambda x: 0.8155, GREY_B), w=4.8, h=2.7, names=((r"nobody wants it now", 0.35, 0.93, GREY_A),)), B.crossed(D.barrel(1.9)), buff=0.8), r"the last barrel leaves as buyers do (schematic)", OIL),
+            ], tag=tag)
         self.clear_scene()
 
     def mine(self):

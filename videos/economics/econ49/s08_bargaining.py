@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ49.common import *  # noqa: F403
 
 
@@ -13,21 +16,6 @@ class Bargaining(VoiceoverScene):
         self.benefit()
 
     def models(self):
-        left = VGroup(
-            label(r"the unitary household", font_size=26, color=GREY_A),
-            label(r"one budget, \ one set of tastes", font_size=20, color=WHITE),
-            label(r"income is pooled: \\ who brings it home \\ cannot matter", font_size=20, color=WHITE),
-        ).arrange(DOWN, buff=0.3)
-        right = VGroup(
-            label(r"the collective household", font_size=26, color=E.ACCENT),
-            label(r"two people, \ two sets of tastes", font_size=20, color=WHITE),
-            label(r"they bargain; \ each one's say \\ grows with what they \\ would have alone", font_size=20,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.3)
-        VGroup(left, right).arrange(RIGHT, buff=2.0).move_to(UP * 0.6)
-        eq = MathTex(r"\max\; \lambda\, u_{\text{mother}} + (1-\lambda)\, u_{\text{father}}, \quad "
-                     r"\lambda = \lambda(\text{her share of income})", font_size=34, color=THEORY).to_edge(DOWN,
-                                                                                                buff=1.0)
         tag = published_tag(r"Becker (1981); \ Chiappori (1988); \ Lundberg and Pollak (1993)", corner=DR,
                             font_size=11)
         with self.voiceover(
@@ -39,15 +27,13 @@ class Bargaining(VoiceoverScene):
             "they would have on their own, and so with the share of the income they control. <bookmark mark='d'/> "
             "Then who receives the money matters. That is testable."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(left[0]), run_time=1.0)
-            vo.wait_until("a")
-            self.play(FadeIn(left[1:]))
-            vo.wait_until("b")
-            self.play(FadeIn(right[0]), FadeIn(right[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(right[2]))
-            vo.wait_until("d")
-            self.play(Write(eq), run_time=1.5)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.house(2.8), label("=", font_size=130), D.person(2.4), buff=0.9), r"Becker's household decides as one person", E.ACCENT),
+                B.Panel(B.row(D.person(1.9, color=MEN), D.person(1.9, color=WOMEN), B.arrow(), B.coins(5, 1.7), B.arrow(), D.cart(1.8), buff=0.6), r"one purse: whoever earned it, it buys the same", HOME),
+                B.Panel(B.row(D.person(2.3, color=MEN), VGroup(B.arrow(1.7), B.arrow(1.7).flip()).arrange(DOWN, buff=0.4), D.person(2.3, color=WOMEN), buff=0.8), r"or: two people, two tastes, who bargain", THEORY),
+                B.Panel(B.row(B.named(B.coins(2, 0.7, color=MEN), r"his own", MEN, 46), D.scales(2.8), B.named(B.coins(5, 1.7, color=WOMEN), r"her own", WOMEN, 46), buff=0.9), r"your weight rises with what you'd have alone", WOMEN),
+                B.Panel(B.row(D.note_bill(2.0), B.pic("two_paths", 2.0), D.magnifier(1.0), buff=0.9), r"then who receives the money matters. that's testable", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def island(self):
