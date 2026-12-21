@@ -41,7 +41,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def plant(self):
         L = load("lysine")
@@ -207,32 +206,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act III \ $\cdot$ \ Markets", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"play a price war; \ Cournot's quantities, \ Bertrand's prices, \ and the paradox between them",
-            r"capacity, \ difference and location: \ Hotelling's line, \ Salop's circle, \ Dixit and Stiglitz",
-            r"commitment: \ Stackelberg's leader, \ and the capacity that keeps a rival out",
-            r"collusion: \ when a cartel holds, \ price wars nobody started, \ lysine, \ and leniency",
-            r"concentration, \ mergers, \ contestable markets; \ the overcharge dial; \ common owners and algorithms",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part closes Act Three, on markets. <bookmark mark='a'/> You'll fight a price war, and we'll use it "
-            "to meet Cournot's competition in quantities, Bertrand's in prices, and the paradox between them. "
-            "<bookmark mark='b'/> How capacity, product differences and location resolve it: Hotelling's line, "
-            "Salop's circle, and the model of monopolistic competition that trade and macroeconomics borrow. "
-            "<bookmark mark='c'/> Commitment: the leader who moves first, and the capacity that keeps a rival out. "
-            "<bookmark mark='d'/> Collusion: when a cartel can hold, price wars that nobody started, the lysine "
-            "cartel's prices, and the leniency programmes that break cartels. <bookmark mark='e'/> Then "
-            "concentration, mergers and contestable markets; a dial for how much cartels overcharge; and the new "
-            "worries, common owners and pricing algorithms."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

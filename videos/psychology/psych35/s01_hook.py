@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
         self.result()
         self.prophecy()
         self.question()
-        self.objectives()
+        self.part()
 
     def pegs(self):
         head = heading(r"An hour of turning pegs")
@@ -143,29 +143,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 35", font_size=34, color=GREY_B), label(r"Social Cognition", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"attribution: \ Kelley's cube as an analysis of variance, \ and the correspondence bias",
-            r"dissonance against self-perception, \ and a 39-lab replication",
-            r"attitudes and behaviour, \ and the self's flattering illusions, \ Dunning-Kruger included",
-            r"first impressions in a tenth of a second, \ and what thin slices predict",
-            r"two collapses: \ behavioural priming and power posing",
-            r"mind reading as inverse planning, \ and the limits of introspection",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 35 of Psychology, Built: social cognition, the second part of Act Nine. "
-            "<bookmark mark='a'/> We'll treat attribution as Kelley did, as an analysis of variance, and meet the "
-            "correspondence bias. We'll set dissonance against self-perception, and read a replication run in "
-            "thirty-nine laboratories. We'll weigh attitudes against behaviour, and the self's flattering "
-            "illusions, the Dunning-Kruger effect included. We'll see first impressions formed in a tenth of a "
-            "second, and what thin slices predict. We'll follow two collapses, behavioural priming and power "
-            "posing. And we'll write mind reading as inverse planning, and test the limits of introspection."
-        ) as vo:
+            "This is Part 35 of Psychology, Built: social cognition, the second part of Act Nine."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=22.0)
         self.clear_scene()

@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.island()
         self.question()
         self.title()
-        self.objectives()
 
     def roads(self):
         T = tables.OLKEN_2007.data
@@ -136,30 +135,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IX \ $\cdot$ \ The Fields", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"collective action; \ a game of building or lobbying; \ rent seeking",
-            r"voters and close elections, \ with real data; \ lobbies and capture; \ politicians as agents",
-            r"audits; \ corruption measured four ways; \ why bad institutions last",
-            r"state capacity and democracy; \ conflict; \ media; \ cycles timed to elections",
-            r"two dials; \ the people who use this; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Why small groups organize and large ones do not, a game for you "
-            "to play, and the waste of chasing rents. <bookmark mark='b'/> Voters, with the real record of close "
-            "Senate elections; lobbies and the regulators they capture; and politicians as agents of voters. "
-            "<bookmark mark='c'/> Audits, four ways of measuring corruption, and why bad institutions last. "
-            "<bookmark mark='d'/> The capacity of states, democracy and growth, conflict, the media, and economic "
-            "cycles timed to elections. <bookmark mark='e'/> Two dials, the people who use these ideas, and the "
-            "frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

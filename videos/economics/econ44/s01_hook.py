@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.question_of_rust()
         self.question()
         self.title()
-        self.objectives()
 
     def ledger(self):
         L = load("ledger")
@@ -113,30 +112,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IX \ $\cdot$ \ The Fields", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"a game; \ Rust's model estimated on Zurcher's buses; \ conditional choice probabilities",
-            r"dynamic oligopoly; \ vertical relations; \ two-sided platforms; \ networks and lock-in",
-            r"competition and innovation; \ killer acquisitions; \ algorithms that learn to collude",
-            r"antitrust's standards; \ regulating a firm that knows more",
-            r"two dials; \ platform strategy and the agencies; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> A game about rebuilding engines, then Rust's model estimated on "
-            "Zurcher's own buses, and a faster way to estimate it. <bookmark mark='b'/> Firms that compete over "
-            "time, firms that sell to one another, platforms with two sides, and networks that lock in. "
-            "<bookmark mark='c'/> Whether competition helps innovation, acquisitions that kill rivals' projects, and "
-            "pricing algorithms that learn to collude. <bookmark mark='d'/> What antitrust law aims at, and how to "
-            "regulate a firm that knows more than its regulator. <bookmark mark='e'/> Two dials, the people who do "
-            "this work, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

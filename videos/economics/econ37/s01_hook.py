@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.lumpy()
         self.question()
         self.title()
-        self.objectives()
 
     def checkerboard(self):
         S = load("schelling")
@@ -129,30 +128,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VII \ $\cdot$ \ The World Economy", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"Schelling's board, \ played; \ von Th\"unen's rings; \ the monocentric city",
-            r"why cities exist: \ sharing, \ matching, \ learning; \ Zipf's law; \ core and periphery",
-            r"spatial equilibrium: \ wages, \ rents and amenities; \ housing supply; \ rent control",
-            r"neighbourhoods and children; \ the Berlin Wall; \ railways and highways",
-            r"place-based policy; \ two dials; \ remote work and the climate",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Schelling's board, played; the rings of land use around a "
-            "market town; and the model of a city with one centre. <bookmark mark='b'/> Why cities exist at all, "
-            "the strange regularity of their sizes, and how a country splits into a core and a periphery. "
-            "<bookmark mark='c'/> Spatial equilibrium, where wages, rents and the pleasures of a place move "
-            "together; the supply of housing; and rent control. <bookmark mark='d'/> What neighbourhoods do to "
-            "children; the Berlin Wall as an experiment; railways and highways. <bookmark mark='e'/> And policies "
-            "aimed at places, two dials, and the frontier: working from home, and the climate."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

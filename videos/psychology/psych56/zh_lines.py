@@ -27,8 +27,8 @@ ZH = {
         "一位证人从列队中指认了一个男人，而且她很确定。<bookmark mark='a'/>陪审团相信了她，他进了监狱。<bookmark mark='b'/>多年以后，DNA检测表明罪行是另一个人犯下的。<bookmark mark='c'/>布兰登·加勒特研究美国最早的两百五十起DNA平反案件时发现，约四分之三涉及目击证人的错误辨认。<bookmark mark='d'/>法庭心理学就是第12部分的信号检测和第21部分的记忆，再系上一个人的自由。<bookmark mark='e'/>这一次，研究改变了实践。然后，它又改变了自己对其中一项改革的看法。",
     'So this part asks: how much should a court trust a memory, a confession or an expert? <boo':
         "所以这一部分要问：法庭应该在多大程度上信任一段记忆、一份供述或一位专家？<bookmark mark='a'/>列队辨认：检测、程序与信心。<bookmark mark='b'/>供述与谎言识别。<bookmark mark='c'/>专家、儿童与陪审团。<bookmark mark='d'/>还有风险工具与法庭上的数字。",
-    "This is Part 56 of Psychology, Built: psychology and law. <bookmark mark='a'/> We'll treat":
-        "这是《心理学，从零搭建》第56部分：心理学与法律。<bookmark mark='a'/>我们会把列队辨认当作信号检测，用ROC曲线来分析。我们会看到顺序列队为什么被采用，又为什么被放弃。我们会追问证人的信心什么时候可以信任。我们会看看虚假供述和谎言识别的局限。我们会看到法庭科学专家的情境偏差，以及暗示能够制造的记忆。我们还会认识风险工具、关于公平的不可能性结果，以及一个IQ分数周围的误差如何成了宪法。",
+    "This is Part 56 of Psychology, Built: psychology and law.":
+        "这是《心理学，从零搭建》第56部分：心理学与法律。",
     'Chapter one. On you: a line-up, and four numbers.':
         '第1章。在你身上：一次列队辨认，以及四个数字。',
     "First, a line-up. <bookmark mark='a'/> On the course site there's a short staged event, th":

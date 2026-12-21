@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.experiment()
         self.nine()
         self.dilemma()
-        self.objectives()
+        self.part()
 
     def experiment(self):
         head = heading(r"2011: \ a memory experiment, with one step moved")
@@ -139,32 +139,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(q, shift=UP * 0.2))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 4", font_size=34, color=GREY_B), label(r"The Evidence", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"how big an effect is, \ what a p-value says, \ and what it does not",
-            r"power: \ why small studies miss real effects and overstate the ones they find",
-            r"forking paths, on you: \ make nothing significant, honestly",
-            r"the file drawer, \ and what a filtered literature looks like",
-            r"one hundred studies run again, \ and what it showed",
-            r"the repairs, \ and how to tell which findings to trust",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part four: the evidence. <bookmark mark='a'/> We start with the vocabulary: how big an effect is, "
-            "what a p-value actually says, and the things it's often taken to say and doesn't. "
-            "<bookmark mark='b'/> Then power, which explains why small studies miss real effects, and exaggerate "
-            "the ones they find. <bookmark mark='c'/> Then you'll take a dataset with nothing in it and, "
-            "without cheating, make it significant. <bookmark mark='d'/> We'll put a thousand laboratories to "
-            "work on one question, and see what the published record looks like when only the successes are "
-            "printed. <bookmark mark='e'/> Then the moment the field tested itself, by running a hundred of its "
-            "own studies again. <bookmark mark='f'/> And last, what was done about it, and how you can tell which "
-            "findings deserve your trust. That's also what the Ledger is for."
-        ) as vo:
+            "Part four: the evidence."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

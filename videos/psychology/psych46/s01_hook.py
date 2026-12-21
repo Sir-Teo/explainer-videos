@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.crimes()
         self.idea()
         self.question()
-        self.objectives()
+        self.part()
 
     def crimes(self):
         head = heading(r"Which is worse?")
@@ -90,27 +90,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 46", font_size=34, color=GREY_B), label(r"Scaling, \ Surveys and Choice", font_size=52))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"Thurstone's Case V, \ derived and fitted",
-            r"Luce's axiom and Bradley-Terry, \ by the MM algorithm",
-            r"random utility: \ Gumbel noise gives the logit",
-            r"the decoy and compromise effects, \ and a model of both",
-            r"conjoint analysis: \ part-worths and willingness to pay",
-            r"the survey response process, \ response styles and the NPS",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 46 of Psychology, Built: scaling, surveys and choice. <bookmark mark='a'/> We'll derive "
-            "Thurstone's law and fit it to real preferences. We'll fit Luce's model by a simple algorithm that always "
-            "climbs. We'll show that random utility with the right noise gives the logit. We'll build the decoy and "
-            "compromise effects from one model. We'll run a conjoint study and price its attributes. And we'll follow "
-            "a survey question to its answer, through response styles and the net promoter score."
-        ) as vo:
+            "This is Part 46 of Psychology, Built: scaling, surveys and choice."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

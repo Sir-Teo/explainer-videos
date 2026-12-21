@@ -16,7 +16,7 @@ class Hook(VoiceoverScene):
         self.answer()
         self.drinking()
         self.question()
-        self.objectives()
+        self.part()
 
     def abstract(self):
         stage = demo_stage(12.4, 5.6, center=[0, 0.1, 0])
@@ -136,29 +136,13 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 24", font_size=34, color=GREY_B), label(r"Reasoning and Problem Solving",
                                                                             font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"syllogisms: \ validity by brute force, \ and four accounts scored on open data",
-            r"the selection task, \ content effects, \ and optimal data selection derived",
-            r"the Tower of Hanoi's state space, \ a production system, \ and the nine dots",
-            r"chess memory, \ deliberate practice, \ and structure mapping",
-            r"mental rotation fitted to 54 people, \ and causal power",
-            r"Bayesian everyday predictions, \ and bounded rationality",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 24 of Psychology, Built, the seventh part of Act Five, on thinking: reasoning and problem "
-            "solving. <bookmark mark='a'/> We'll find every valid syllogism by brute force and test four accounts of "
-            "what people answer instead. We'll derive the information each card carries. We'll draw the whole space "
-            "of a puzzle and watch a production system climb through it. We'll prove that the nine-dot puzzle can't "
-            "be solved inside the box. We'll fit mental rotation to the open data of fifty-four people, and finish "
-            "with causes, everyday predictions and the limits of a mind that has to decide in time."
-        ) as vo:
+            "This is Part 24 of Psychology, Built, the seventh part of Act Five, on thinking: reasoning and "
+            "problem solving."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=24.0)
         self.clear_scene()

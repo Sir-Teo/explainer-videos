@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.where()
         self.question()
         self.title()
-        self.objectives()
 
     def napkin(self):
         N = load("napkin")
@@ -132,29 +131,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VIII \ $\cdot$ \ Work and the State", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"incidence in general equilibrium; \ the cost of a tax; \ a game",
-            r"Ramsey's rule; \ Mirrlees's problem; \ the top rate derived; \ the whole schedule",
-            r"measuring the elasticity; \ bunching; \ salience",
-            r"capital, \ corporations and havens; \ evasion",
-            r"three dials; \ scoring a tax change; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Who bears the corporate tax, why a tax's cost grows with its "
-            "square, and a game. <bookmark mark='b'/> Then the theory of optimal taxes: Ramsey's rule for goods, "
-            "Mirrlees's problem for incomes, the top rate derived, and the shape of the whole schedule. "
-            "<bookmark mark='c'/> How the key elasticity is measured, by panels, by bunching at kinks, and why "
-            "visibility matters. <bookmark mark='d'/> Capital, corporations, tax havens and evasion. "
-            "<bookmark mark='e'/> Three dials, how a tax change is scored, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

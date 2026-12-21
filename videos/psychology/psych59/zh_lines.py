@@ -29,8 +29,8 @@ ZH = {
         "这是计算精神病学的计划。<bookmark mark='a'/>给患者一个来自第四幕和第五幕的任务，拟合模型，读出出了问题的那个参数，然后选择治疗。<bookmark mark='b'/>但这里有第一个障碍。Psyche的四百人做了两次类似斯特鲁普的任务。群体效应巨大，t统计量接近五十。<bookmark mark='c'/>但每个人的效应几乎无法重复：重测相关约为零点三。<bookmark mark='d'/>克雷格·赫奇、加文·鲍威尔和佩特罗克·萨姆纳在2018年把它称为信度悖论。这些任务之所以被信任，是因为每个人都表现出这个效应，而这恰恰是它们无法区分不同个人的原因。<bookmark mark='e'/>这一部分讲的是一个年轻领域的承诺，以及它不得不重新学习的第3部分的测量规范。",
     "So this part asks: can a model of the mind tell a clinician something a conversation can't":
         "所以这一部分要问：一个心智模型能告诉临床医生一些谈话无法告诉的东西吗？<bookmark mark='a'/>研究纲领，以及两个实例。<bookmark mark='b'/>测量：信度、生物型，以及能够迁移的预测。<bookmark mark='c'/>选择治疗，以及新的干预。<bookmark mark='d'/>还有手机，以及什么才算一个靶点。",
-    "This is Part 59 of Psychology, Built: computational psychiatry. <bookmark mark='a'/> We'll":
-        "这是《心理学，从零搭建》第59部分：计算精神病学。<bookmark mark='a'/>我们会认识信度悖论，并计算它要付出多少试次。我们会区分理论驱动和数据驱动的研究纲领。我们会把强迫性、波动性和心境看作计算。我们会在没有类型的数据中找到生物型，并学会如何分辨。我们会看着预测在一项新试验中失败，并为选择治疗的试验确定样本量。我们还会用第2部分的标准来评判刺激疗法、迷幻剂和手机。",
+    "This is Part 59 of Psychology, Built: computational psychiatry.":
+        "这是《心理学，从零搭建》第59部分：计算精神病学。",
     'Chapter one. On you: design a task, and four numbers.':
         '第1章。在你身上：设计一个任务，以及四个数字。',
     "First, a slider. <bookmark mark='a'/> On the course site, you move a task's effect between":

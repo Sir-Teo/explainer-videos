@@ -27,8 +27,8 @@ ZH = {
         "1958年，一台名叫感知机的学习机器发表在《心理学评论》上，作者是一位心理学家，弗兰克·罗森布拉特。<bookmark mark='a'/>这一部分就从那里开始。<bookmark mark='b'/>强化学习来自巴甫洛夫和桑代克，也就是第16和第17部分。几十年来，人工智能一直在向心理学借东西。<bookmark mark='c'/>1966年，约瑟夫·魏岑鲍姆的ELIZA用一个简单的脚本把人说的话变成问题，而魏岑鲍姆沮丧地发现，它的用户那么轻易就向它倾诉。<bookmark mark='d'/>如今这笔债是双向的。语言模型参加心理学的测验，被提出作为心智的模型，还被用作顾问、助手和替身参与者。<bookmark mark='e'/>这些用途每一个都是一个心理学主张，而这一部分用前五十九部分的工具逐一检验它们。",
     'So this part asks: what can psychology and artificial intelligence now tell each other? <b':
         "所以这一部分问：心理学和人工智能如今能告诉彼此什么？<bookmark mark='a'/>机器作为心智的模型，也作为心理学测验的对象。<bookmark mark='b'/>陷阱：污染、提示语，以及一个模型不是一个样本这一事实。<bookmark mark='c'/>人与机器：信任、说服、照护，以及替身参与者。<bookmark mark='d'/>还有屏幕与幸福感，以及机器缺少什么。",
-    "This is Part 60 of Psychology, Built: minds and machines. <bookmark mark='a'/> We'll judge":
-        "这是《心理学，从零搭建》的第60部分：心智与机器。<bookmark mark='a'/>我们将把一个网络当作心智的模型来评判，并看到为什么行为相符不等于机制相同。我们将在没有污染、没有伪重复的情况下测试一台机器。我们将把基准测试当作一项测验，讲效度、项目反应理论和样本量。我们将预测人如何依赖、信任机器，又如何被机器说服。我们将说明硅基样本在哪里失效，并权衡关于屏幕的争论。我们还将说明一门机器行为的科学需要从心理学得到什么。",
+    "This is Part 60 of Psychology, Built: minds and machines.":
+        "这是《心理学，从零搭建》的第60部分：心智与机器。",
     'Chapter one. On you: human or machine, and four numbers.':
         '第一章。在你身上：人还是机器，以及四个数字。',
     'First, an experiment on you. Here are six sentences about the mind. Three are William Jame':

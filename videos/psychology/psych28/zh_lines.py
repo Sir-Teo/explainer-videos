@@ -32,8 +32,8 @@ ZH = {
         "普赛克可以说明，这一切无需任何快乐也会发生。<bookmark mark='a'/>拿出第17部分的学习者，它从奖赏中学习行动的价值，给它两根杠杆。食物的价值等于它有多饿，进食会降低饥饿。<bookmark mark='b'/>电流的价值无论身体状态如何都一样，也不改变身体的任何东西。<bookmark mark='c'/>只要电流的价值低于食物所能达到的最大值，学习者就在饱的时候按电流，饿的时候进食，能量储备保持稳定。<bookmark mark='d'/>让电流的价值比最饿时的食物稍高一点，在这个刻度上超过大约{d['starve_at']:.1f}，学习者就有百分之{100 * d['hi_share_end']:.0f}的时间在按电流。储备耗尽了。<bookmark mark='e'/>学习者并没有犯错。它在最大化它得到的那个奖赏。出问题的是，有东西绕过了身体的需要，直接触及了奖赏信号。",
     'So: why does anything do anything at all?':
         "那么：任何东西究竟为什么会去做任何事？<bookmark mark='a'/>我们从身体开始的地方开始，把驱力看作控制回路：一个恒温器、饥饿，以及为什么节食减掉的体重会回来。<bookmark mark='b'/>然后是驱力解释不了的动机：好奇、玩耍，以及一条关于唤醒、却从来算不上定律的著名定律。<bookmark mark='c'/>然后是一个发现：想要和喜欢是两个不同的系统，还有一个线索，它的价值无需重新学习就会改变。<bookmark mark='d'/>然后是会削弱被奖赏之事的奖赏、有效的目标，以及对你自己耐心的一次测量。<bookmark mark='e'/>最后是自我控制，心理学一些最著名的发现在这里没能幸存：自我损耗、棉花糖测验、坚毅，以及努力的代价。",
-    'This is Part 28 of Psychology, Built, the first part of Act Six, on feeling and wanting: motivation.':
-        "这是《心理学，从零搭建》的第28部分，第六幕“感受与欲求”的第一部分：动机。<bookmark mark='a'/>我们会把稳态推导为负反馈，并计算一个会自我保卫的体重。我们会看看耶基斯和多德森的小鼠究竟显示了什么。我们会把想要和喜欢分开，并计算诱因显著性。我们会看到适得其反的奖赏、有效的目标，并测量你自己的折扣曲线。我们会追踪自我损耗，从数百项研究的文献，到二十三个实验室用自己的数据共同检验它。最后，我们讨论延迟满足、坚毅，以及这样一个想法：努力是大脑选择支付的一种代价。",
+    "This is Part 28 of Psychology, Built, the first part of Act Six, on feeling and wanting: motivation.":
+        "这是《心理学，从零搭建》的第28部分，第六幕“感受与欲求”的第一部分：动机。",
     # ---------------------------------------------------------------- Homeostasis
     'Chapter one. Drives and homeostasis.': '第1章。驱力与稳态。',
     'The oldest answer to why animals act is that they are keeping something constant.':

@@ -20,7 +20,7 @@ class Hook(VoiceoverScene):
         self.dogs()
         self.revision()
         self.question()
-        self.objectives()
+        self.part()
 
     def care(self):
         card = care_card().move_to([0, 0, 0])
@@ -133,28 +133,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 40", font_size=34, color=GREY_B), label(r"Fear and Sadness", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"anxiety as learning: \ avoidance, \ exposure and the return of fear",
-            r"the anxiety disorders in one frame, \ and attention to threat",
-            r"depression: \ cognition, \ helplessness and control",
-            r"reward, \ anhedonia and a model of momentary mood",
-            r"serotonin, \ and what antidepressant trials show",
-            r"stress and genes, \ lithium, \ and the limits of predicting suicide",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 40 of Psychology, Built: fear and sadness. <bookmark mark='a'/> We'll treat anxiety as "
-            "learning: avoidance, exposure, and the return of fear. We'll put the anxiety disorders in one frame, "
-            "and look at attention to threat. We'll take depression through cognition, helplessness and control, "
-            "then through reward, with a model of momentary mood. We'll weigh the serotonin story and what "
-            "antidepressant trials show. And we'll end with stress and genes, lithium, and the limits of predicting "
-            "suicide."
-        ) as vo:
+            "This is Part 40 of Psychology, Built: fear and sadness."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

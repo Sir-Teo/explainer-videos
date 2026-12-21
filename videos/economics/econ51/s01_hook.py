@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def name(self):
         hc = history_card(1950, r"Richard Bellman, \ at RAND", r"needs a name for his mathematics of decisions made "
@@ -124,29 +123,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act X \ $\cdot$ \ The Graduate Core", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the Bellman operator, \ its contraction, \ value and policy iteration",
-            r"grids, \ interpolation, \ the endogenous grid method",
-            r"projection and perturbation; \ when certainty equivalence misleads",
-            r"accuracy: \ Euler-equation errors; \ expectations; \ continuous time",
-            r"constraints that bind, \ the curse of dimensionality, \ reproducibility",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part opens Act ten, the graduate core: the tools that turn the models of the course into research. "
-            "<bookmark mark='a'/> The Bellman operator, why it converges, and value and policy iteration. <bookmark "
-            "mark='b'/> Grids, interpolation, and a method with no root finding at all. <bookmark mark='c'/> "
-            "Projection and perturbation, and when certainty equivalence misleads. <bookmark mark='d'/> Accuracy, "
-            "measured; expectations; and continuous time. <bookmark mark='e'/> Then constraints that bind, the curse "
-            "of dimensionality, and how to make a computation that someone else can repeat."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

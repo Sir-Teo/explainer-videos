@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.lottery()
         self.results()
         self.question()
-        self.objectives()
+        self.part()
 
     def lottery(self):
         head = heading(r"Bucharest, \ 2000")
@@ -109,29 +109,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 31", font_size=34, color=GREY_B), label(r"The Lifespan", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the age-period-cohort identity, \ and the assumption every answer needs",
-            r"cross-sectional, \ longitudinal and cohort-sequential designs, \ with their biases simulated",
-            r"growth curves as a mixed model, \ fitted by EM, \ with shrunken lines for each child",
-            r"sensitive periods, \ adolescence, \ and what parenting and early programmes change",
-            r"ageing: \ speed, \ knowledge, \ emotion, \ reserve, \ and attributable fractions",
-            r"the replication record of nine lifespan findings",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 31 of Psychology, Built: the lifespan. <bookmark mark='a'/> We'll derive the "
-            "age-period-cohort identity and the assumption that every answer to it needs. We'll simulate "
-            "cross-sectional, longitudinal and cohort-sequential designs and watch each one's bias. We'll fit growth "
-            "curves as a mixed model, by EM, with a shrunken line for each child. We'll look at sensitive periods, "
-            "adolescence, and what parenting and early programmes change. We'll follow ageing through speed, "
-            "knowledge, emotion and reserve, and compute what an attributable fraction means. And we'll enter the "
-            "replication record of nine lifespan findings."
-        ) as vo:
+            "This is Part 31 of Psychology, Built: the lifespan."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

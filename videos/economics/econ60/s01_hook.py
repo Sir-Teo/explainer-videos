@@ -20,7 +20,6 @@ class Hook(VoiceoverScene):
         self.seats()
         self.question()
         self.title()
-        self.objectives()
 
     def story(self):
         cards = VGroup(
@@ -129,30 +128,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XI \ $\cdot$ \ Economics at Work", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"what firms say about pricing, \ and why a fixed markup survives",
-            r"measuring willingness to pay: \ surveys, \ conjoint analysis, \ experiments and their traps",
-            r"revenue management: \ Littlewood's rule, \ protection levels, \ overbooking, \ dynamic programming",
-            r"versions, \ bundles, \ promotions and reference prices, \ uniform prices across a chain",
-            r"cost pass-through in 2021--22, \ algorithms, \ business-to-business prices, \ pricing that learns",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part fifty-nine judged prices in court. This part sets them. By the end you will know <bookmark "
-            "mark='a'/> what firms say about pricing, and why a fixed markup survives; <bookmark mark='b'/> how "
-            "willingness to pay is measured, and the traps in surveys and experiments; <bookmark mark='c'/> how "
-            "revenue management works, from Littlewood's rule to dynamic programming; <bookmark mark='d'/> why "
-            "firms sell versions and bundles, run promotions, and charge one price across a chain; <bookmark "
-            "mark='e'/> and how much of the cost jump of 2021 and 2022 reached the shelf, what algorithms change, "
-            "how business prices are made, and how prices can be learned while they are set."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

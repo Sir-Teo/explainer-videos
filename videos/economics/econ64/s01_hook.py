@@ -38,7 +38,6 @@ class Hook(VoiceoverScene):
         self.court()
         self.question()
         self.title()
-        self.objectives()
 
     def story(self):
         cards = VGroup(
@@ -132,31 +131,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XII \ $\cdot$ \ The Frontier", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"prediction policy problems, \ selective labels, \ and why a forecast is not a policy",
-            r"double machine learning, \ causal forests and policy learning",
-            r"text and images as data, \ and inference with predicted labels",
-            r"neural networks that solve models, \ and agents that learn to price",
-            r"language models as subjects and assistants, \ and fairness",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part sixty-three followed shocks along networks. This part turns to the machines that learn from data. "
-            "By the end you will know <bookmark mark='a'/> which decisions are prediction problems, why the labels a "
-            "decision hides make evaluation hard, and why a good forecast can be a bad policy; <bookmark mark='b'/> "
-            "how double machine learning and causal forests estimate effects without letting the learner's errors "
-            "leak in; <bookmark mark='c'/> how text and images become data, and how to do inference when the labels "
-            "are predicted; <bookmark mark='d'/> how a neural network can solve an economic model, and what happens "
-            "when learning agents set prices; <bookmark mark='e'/> and what language models can and cannot do for "
-            "economists, and why no score can be fair in every sense at once."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

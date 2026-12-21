@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.island()
         self.question()
         self.title()
-        self.objectives()
 
     def gym(self):
         T = tables.GYM_2006.data
@@ -130,30 +129,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IX \ $\cdot$ \ The Fields", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"three departures; \ a mug to sell; \ reference points in the lab and in the field",
-            r"present bias, \ naifs and sophisticates; \ commitment; \ defaults",
-            r"inattention; \ fairness; \ what markets do with biases",
-            r"behavioural welfare; \ nudges at scale; \ models of limited minds",
-            r"three dials; \ the people who use this; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Three ways people depart from the textbook, a mug for you to "
-            "sell, and reference points, in the laboratory and in marathons, golf and housing. "
-            "<bookmark mark='b'/> Present bias, the difference between knowing it and not, what people do to bind "
-            "themselves, and the power of defaults. <bookmark mark='c'/> Inattention, fairness, and whether markets "
-            "cure biases or feed on them. <bookmark mark='d'/> What welfare means when choices conflict, what nudges "
-            "do at scale, and models of minds with limits. <bookmark mark='e'/> Three dials, the people who use "
-            "these ideas, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

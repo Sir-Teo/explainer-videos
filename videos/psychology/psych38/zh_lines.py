@@ -28,8 +28,8 @@ ZH = {
         "两年后，一篇论文给这个问题起了名字。<bookmark mark='a'/>约瑟夫·亨里奇、史蒂文·海涅和阿拉·诺伦扎扬问：心理学的被试，是不是世界上最“怪异”的人，也就是西方的、受过教育的、工业化的、富裕的和民主的人？英文首字母合起来正是WEIRD，“怪异”。<bookmark mark='b'/>他们梳理了关于视错觉、公平、合作、推理和自我的证据，发现这些样本常常处在人类范围的一端。<bookmark mark='c'/>而美国本科生又常常处在这一端的最末端。<bookmark mark='d'/>这个说法并不是说WEIRD的人错了，而是说，建立在他们身上的关于人类的科学，可能描述的只是一个特例。",
     'So this part asks whose mind psychology has been describing.':
         "所以这一部分要问：心理学一直在描述的是谁的心灵。<bookmark mark='a'/>它考察哪些东西在不同社会之间变化，从一个视错觉到自我，以及是什么造成了这些变化。<bookmark mark='b'/>它追问怎样跨文化地测量，而不自欺欺人。<bookmark mark='c'/>它把文化看作第二种遗传，有它自己的数学。<bookmark mark='d'/>它还把道德当作检验的案例：一辆电车，数以百万计的人，以及一场给婴儿看的木偶戏。",
-    'This is Part 38 of Psychology, Built':
-        "这是《心理学，从零搭建》的第38部分：文化与道德，第九幕的最后一部分。<bookmark mark='a'/>我们会看到心理学的样本是谁，以及一个会变化的错觉。我们会认识独立自我与互依自我，以及关于文化差异从何而来的几种理论。我们会看到一个简单的评分量表怎样掩盖真实的差异。我们会写下从众、声望和人口规模的数学。我们会转向道德心理学，以及四十二个国家里的同一辆电车。最后是婴儿，以及哪些发现确实能跨越地域。",
+    "This is Part 38 of Psychology, Built: culture and morals, the last part of Act Nine.":
+        "这是《心理学，从零搭建》的第38部分：文化与道德，第九幕的最后一部分。",
     'Chapter one. On you: three tracks, and four numbers.':
         '第一章。关于你：三条轨道，和四个数字。',
     'First, three judgments.':

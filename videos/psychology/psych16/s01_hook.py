@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
         self.drops()
         self.puzzle()
         self.question()
-        self.objectives()
+        self.part()
 
     def lab(self):
         head = heading(r"St Petersburg, \ around 1900")
@@ -149,30 +149,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 16", font_size=34, color=GREY_B), label(r"Conditioning", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"Pavlov's method, \ Thorndike's law of effect, \ and Skinner's schedules of reinforcement",
-            r"contingency, \ not pairing: \ Rescorla's random control, \ and a game you play",
-            r"blocking, \ and the idea that learning is driven by surprise",
-            r"the Rescorla-Wagner rule, \ derived as gradient descent, \ and everything it predicts",
-            r"what it gets wrong: \ extinction as new learning, \ attention, \ timing",
-            r"choice and the matching law; \ the limits set by biology; \ therapy, \ training and loot boxes",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 16 of Psychology, Built: conditioning. <bookmark mark='a'/> We'll start with the three "
-            "founders: Pavlov's method, Thorndike's law of effect, and Skinner's schedules of reinforcement. Then "
-            "the discovery that learning follows contingency rather than pairing, with a game for you to play. Then "
-            "blocking, and the idea that animals learn only when they're surprised. Then one line of algebra, the "
-            "Rescorla-Wagner rule, which we'll derive as gradient descent and run on every classic design. Then what "
-            "it gets wrong: extinction that is new learning, attention, and time. And at the end, how animals divide "
-            "their choices, the limits that biology sets, and where all this is used: in therapy, animal training, "
-            "treatment for addiction, and the design of games that are hard to put down."
-        ) as vo:
+            "This is Part 16 of Psychology, Built: conditioning."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=26.0)
         self.clear_scene()

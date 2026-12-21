@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.cloud()
         self.question()
         self.title()
-        self.objectives()
 
     # ------------------------------------------------------------------
     def moore(self):
@@ -173,32 +172,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(0.8)
-        self.clear_scene()
-
-    def objectives(self):
-        head = VGroup(label(r"Part 4", font_size=34, color=GREY_B), label(r"The Evidence", font_size=64))
-        head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"find the demand curve in a cloud of prices yourself, \ and see why the obvious line fails",
-            r"the instrument: \ weather that moves supply alone, \ from Philip Wright in 1928",
-            r"omitted variables and selection, \ and LaLonde's test of the methods against an experiment",
-            r"the credibility revolution: \ lotteries, birthdays, borders, \ and experiments in the field",
-            r"the Lucas critique, \ structure against design, \ and the return to a year of school",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Part four: the evidence. <bookmark mark='a'/> You'll try to find the demand curve in the Island's cloud, "
-            "and see why the obvious line fails. <bookmark mark='b'/> Then the fix that Philip Wright found in 1928: "
-            "an instrument, something like the weather that moves one curve and not the other. "
-            "<bookmark mark='c'/> We'll meet omitted variables and self-selection, and a famous test in which the "
-            "methods of the day were checked against an experiment. <bookmark mark='d'/> Then the credibility "
-            "revolution: draft lotteries, birthdays, state borders and experiments in the field. "
-            "<bookmark mark='e'/> And we'll finish with the Lucas critique, the argument between structure and "
-            "design, and what a year of school is worth."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

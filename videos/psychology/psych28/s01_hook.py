@@ -23,7 +23,7 @@ class Hook(VoiceoverScene):
         self.lever()
         self.psyche()
         self.question()
-        self.objectives()
+        self.part()
 
     def corner(self):
         box = Square(side_length=4.6, color=GREY_B, stroke_width=3).move_to([-3.2, -0.2, 0])
@@ -175,29 +175,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 28", font_size=34, color=GREY_B), label(r"Motivation", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"homeostasis as negative feedback, \ derived; \ a defended body weight, \ computed",
-            r"curiosity, \ and what Yerkes and Dodson's mice actually showed",
-            r"wanting against liking, \ and incentive salience computed",
-            r"overjustification, \ goal-setting, \ and your discount curve measured",
-            r"ego depletion: \ a literature of hundreds, \ and twenty-three laboratories' answer",
-            r"delay of gratification, \ grit, \ and effort as a cost to be paid",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 28 of Psychology, Built, the first part of Act Six, on feeling and wanting: motivation. "
-            "<bookmark mark='a'/> We'll derive homeostasis as negative feedback and compute a body weight that "
-            "defends itself. We'll see what Yerkes and Dodson's mice actually showed. We'll separate wanting from "
-            "liking, and compute incentive salience. We'll look at rewards that backfire, goals that work, and "
-            "measure your own discount curve. We'll follow ego depletion from a literature of hundreds of studies to "
-            "the twenty-three laboratories that tested it together, with their data. And we'll finish with delay of "
-            "gratification, grit, and the idea that effort is a cost the brain chooses to pay."
-        ) as vo:
+            "This is Part 28 of Psychology, Built, the first part of Act Six, on feeling and wanting: "
+            "motivation."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

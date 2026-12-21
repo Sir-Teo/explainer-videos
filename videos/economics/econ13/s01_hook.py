@@ -25,7 +25,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def rejections(self):
         ak = load("lemons")["ak"]
@@ -147,31 +146,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IV \ $\cdot$ \ Failure and Design", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"buy a boat you cannot inspect; \ Akerlof's market, \ and how it unravels",
-            r"guarantees, \ reputations, \ inspectors; \ Spence's signals, \ and whether school is one",
-            r"Rothschild and Stiglitz's screening; \ Harvard's death spiral; \ selection drawn as two curves",
-            r"testing for private information; \ credit rationing; \ mandates, \ subsidies, \ feedback",
-            r"a dial for the cost of adverse selection; \ selection on moral hazard, \ and the end of pooling",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part opens Act Four, on failure and design. <bookmark mark='a'/> You'll buy a boat you cannot "
-            "inspect, and we'll use it to build Akerlof's market and watch it unravel. <bookmark mark='b'/> Then the "
-            "fixes: guarantees, reputations and inspectors; Spence's signals, and whether school is one. "
-            "<bookmark mark='c'/> Rothschild and Stiglitz's screening; the death of Harvard's most generous health "
-            "plan; and selection drawn as two curves, measured. <bookmark mark='d'/> How economists test for private "
-            "information; why banks ration credit; and what mandates, subsidies and online feedback can do. "
-            "<bookmark mark='e'/> And a dial for what adverse selection costs, with a frontier on selection on moral "
-            "hazard and the end of pooling."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

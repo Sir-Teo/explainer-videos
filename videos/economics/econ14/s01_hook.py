@@ -20,7 +20,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def commune(self):
         hc = history_card(1978, r"Xiaogang, \ Anhui province", r"a poor village in a commune: \ the land worked together, "
@@ -136,31 +135,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IV \ $\cdot$ \ Failure and Design", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"write a contract for Friday; \ teams and free riders; \ the principal--agent model",
-            r"insurance against incentives: \ the optimal share in one formula; \ pay on what's informative",
-            r"piece rates at Safelite; \ multitasking and teaching to the test; \ tournaments and careers",
-            r"efficiency wages and Ford's five dollars; \ sharecropping and China's reform",
-            r"when incentives backfire; \ a dial for piece rates; \ relational contracts, \ and incentives for "
-            r"machines",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Four. <bookmark mark='a'/> You'll write a contract for Friday, and we'll use it "
-            "to meet teams and free riders, and the principal-agent model. <bookmark mark='b'/> The trade-off between "
-            "insurance and incentives, solved in one formula, and why pay should depend on everything informative, "
-            "and nothing else. <bookmark mark='c'/> Piece rates at a windscreen company; multitasking and teaching to "
-            "the test; tournaments and careers. <bookmark mark='d'/> Efficiency wages and Henry Ford's five dollars a "
-            "day; sharecropping, and China's reform measured. <bookmark mark='e'/> And when incentives backfire, a "
-            "dial for piece rates, and a frontier on relational contracts and incentives for machines."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

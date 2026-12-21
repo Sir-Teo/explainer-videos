@@ -8,7 +8,6 @@ class Hook(VoiceoverScene):
         self.puzzle()
         self.question()
         self.title()
-        self.objectives()
 
     def puzzle(self):
         P = load("puzzle")
@@ -95,30 +94,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act X \ $\cdot$ \ The Graduate Core", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"what a vector autoregression identifies, \ and what it cannot",
-            r"five ways to identify a shock, \ tested where the truth is known",
-            r"local projections, \ narrative and high-frequency instruments",
-            r"a DSGE model estimated by the Kalman filter and Metropolis--Hastings",
-            r"regions, \ matched impulse responses, \ and what macroeconomics knows",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "By the end of this part you will be able to say <bookmark mark='a'/> what a vector autoregression "
-            "identifies on its own, and what it cannot; <bookmark mark='b'/> five ways of identifying a shock, "
-            "each tested on the Island's history, where the true effect of policy is known; <bookmark mark='c'/> "
-            "how local projections and narrative and high-frequency instruments work; <bookmark mark='d'/> how a "
-            "whole model of the economy is estimated, with the Kalman filter and the Metropolis-Hastings "
-            "algorithm, and what it cannot learn; <bookmark mark='e'/> and what regions, matched impulse "
-            "responses and a few decades of argument have taught macroeconomics."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

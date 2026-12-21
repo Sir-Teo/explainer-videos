@@ -12,7 +12,6 @@ class Hook(VoiceoverScene):
         self.question()
         self.title()
         self.pipes()
-        self.objectives()
 
     # ------------------------------------------------------------------
     def report(self):
@@ -269,31 +268,4 @@ class Hook(VoiceoverScene):
                       run_time=1.5)
         for f in flows:
             f.clear_updaters()
-        self.clear_scene()
-
-    def objectives(self):
-        head = VGroup(label(r"Part 3", font_size=34, color=GREY_B), label(r"The Measure", font_size=64))
-        head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"GDP three ways on the Island: \ output, spending and income, \ and why they must agree",
-            r"what the number leaves out: \ housework, the informal economy, free goods",
-            r"real and nominal: \ whose basket? \ Play it, \ and the consumer price index's bias",
-            r"across countries, \ in a survey of jobs, \ and across people",
-            r"Leontief's table, \ the revisions nobody saw, \ and measures beyond GDP",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Part three: the measure. <bookmark mark='a'/> We'll keep the Island's accounts three ways, by what it "
-            "produces, by what it spends and by what it earns, and see why the three must agree. <bookmark mark='b'/> "
-            "We'll ask what the number leaves out. <bookmark mark='c'/> We'll compare one year with the next, which "
-            "turns out to depend on whose basket of goods you price, and you'll play with two baskets yourself. "
-            "<bookmark mark='d'/> We'll compare countries, measure unemployment with a survey, and ask who gets "
-            "the income. <bookmark mark='e'/> And we'll finish with Leontief's table of who buys from whom, the "
-            "revisions that rewrite history, and the attempts to measure what GDP does not."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

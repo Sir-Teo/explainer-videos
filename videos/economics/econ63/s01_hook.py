@@ -41,7 +41,6 @@ class Hook(VoiceoverScene):
         self.chains()
         self.question()
         self.title()
-        self.objectives()
 
     def story(self):
         cards = VGroup(
@@ -159,31 +158,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XII \ $\cdot$ \ The Frontier", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"input-output networks: \ Leontief's paths and Hulten's theorem",
-            r"why idiosyncratic shocks need not wash out: \ big firms, \ lopsided networks, \ large shocks",
-            r"supply chains measured, \ and the O-ring",
-            r"financial networks: \ clearing, \ contagion, \ robust yet fragile",
-            r"social networks: \ weak ties, \ diffusion, \ key players, \ and how networks form",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Act eleven was economics at work. Act twelve, the last, is the frontier: where the field is still "
-            "finding out. By the end of this part you will know <bookmark mark='a'/> how an input-output table "
-            "turns into a network, and why, to a first approximation, a sector matters by its sales and nothing "
-            "else; <bookmark mark='b'/> why that approximation fails, so that small shocks need not cancel out; "
-            "<bookmark mark='c'/> what the evidence from earthquakes and floods says about supply chains, and why "
-            "one weak link can sink a team; <bookmark mark='d'/> how banks' debts to each other can absorb a "
-            "shock or spread it; <bookmark mark='e'/> and how jobs and news travel between people, who to tell "
-            "first, whom to remove, and why the networks people build are not always the ones we would choose."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

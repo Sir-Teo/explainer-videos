@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.radar()
         self.clock()
         self.objection()
-        self.objectives()
+        self.part()
 
     def _scope(self, radius: float = 2.2):
         disc = Circle(radius=radius, color=GREY_C, stroke_width=3, fill_color="#0d1a14", fill_opacity=1.0)
@@ -126,30 +126,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(q, shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 12", font_size=34, color=GREY_B), label(r"Signal and Noise", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"four outcomes, \ and why a hit rate alone means nothing",
-            r"two distributions and a line: \ sensitivity $d'$ and criterion $c$",
-            r"the ROC, \ and your own from a memory test",
-            r"the ideal observer: \ where to draw the line, \ given base rates and payoffs",
-            r"rival models, \ and how the shape of an ROC tells them apart",
-            r"rare targets, \ base rates and the screens that run on this theory",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part twelve: signal and noise. <bookmark mark='a'/> We'll start with the four outcomes of a "
-            "detection, and why a hit rate on its own means nothing. <bookmark mark='b'/> Then the theory: two "
-            "distributions and a line, giving two numbers, one for seeing and one for saying. "
-            "<bookmark mark='c'/> The ROC, and your own, from a memory test. <bookmark mark='d'/> The ideal "
-            "observer, and where the line should go. <bookmark mark='e'/> Rival models, and how the shape of a "
-            "curve decides between them. <bookmark mark='f'/> And rare targets, base rates, and the screens "
-            "and alarms that run on this theory every day."
-        ) as vo:
+            "Part twelve: signal and noise."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

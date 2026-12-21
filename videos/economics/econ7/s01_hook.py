@@ -18,7 +18,6 @@ class Hook(VoiceoverScene):
         self.bernoulli()
         self.question()
         self.title()
-        self.objectives()
         self.advice()
 
     def game(self):
@@ -238,32 +237,6 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act II \ $\cdot$ \ Choosing", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"Fisher's two periods: \ the interest rate as a price, \ and the Euler equation",
-            r"discounting, \ lotteries, \ and expected utility drawn in a triangle",
-            r"risk aversion in numbers: \ certainty equivalents, \ insurance, \ a risky asset",
-            r"where expected utility breaks: \ Allais, \ Ellsberg, \ Rabin, \ present bias",
-            r"how risk and time preferences are measured, \ and what the estimates say",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Two, on choosing. <bookmark mark='a'/> We'll start with Irving Fisher's two "
-            "periods, where the interest rate is a price and one equation governs saving. <bookmark mark='b'/> Then "
-            "discounting, lotteries, and the theory of expected utility, which we'll draw in a triangle. "
-            "<bookmark mark='c'/> We'll put numbers on risk aversion: what a gamble is worth for sure, how much "
-            "insurance to buy, how much to put in a risky asset. <bookmark mark='d'/> We'll see where the theory "
-            "breaks, in four famous places. <bookmark mark='e'/> And how economists measure these preferences, and "
-            "what their measurements say."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()
 
     def advice(self):

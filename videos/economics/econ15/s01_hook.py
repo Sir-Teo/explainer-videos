@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def fable(self):
         hc = history_card(1952, r"James Meade, \ the Economic Journal", r"an orchard and a beekeeper: \ the textbook "
@@ -130,30 +129,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IV \ $\cdot$ \ Failure and Design", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"play the shared pot; \ the wedge between private and social cost; \ Pigou's tax",
-            r"Coase's bargain, \ and the beekeepers who proved it; \ public goods and the lighthouse",
-            r"free riding in the laboratory; \ the commons from Gordon and Hardin to Ostrom",
-            r"permits and the acid-rain market; \ prices or quantities; \ congestion and the toll",
-            r"networks and ideas; \ a dial for roads; \ measuring the damage",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Four. <bookmark mark='a'/> You'll play a game of the shared pot, then meet the "
-            "wedge between private and social cost, and Pigou's tax. <bookmark mark='b'/> Coase's bargain, and the "
-            "beekeepers who proved it; public goods, and the lighthouse. <bookmark mark='c'/> Free riding measured "
-            "in the laboratory, and the commons, from Gordon and Hardin to Elinor Ostrom. "
-            "<bookmark mark='d'/> Permits and the acid-rain market; whether to set a price or a quantity; congestion "
-            "and the toll. <bookmark mark='e'/> And networks and ideas, a dial for roads, and a frontier on "
-            "measuring the damage."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

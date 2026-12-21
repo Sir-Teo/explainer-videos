@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.both()
         self.question()
         self.title()
-        self.objectives()
 
     def taboo(self):
         trees = VGroup(*[palm(height=1.8) for _ in range(5)]).arrange(RIGHT, buff=1.0).move_to(UP * 0.6)
@@ -139,31 +138,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act V \ $\cdot$ \ The Long Run", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"stocks and flows: \ millions of hires and separations every month",
-            r"search: \ your stopping rule against the reservation wage",
-            r"the Beveridge curve; \ the matching function; \ the DMP model derived",
-            r"bargaining, \ efficiency and the Hosios condition; \ the volatility puzzle",
-            r"ins and outs; \ job ladders; \ the natural rate; \ dials; \ online vacancies",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part closes Act Five. <bookmark mark='a'/> You'll see how many jobs begin and end in a quiet "
-            "month. <bookmark mark='b'/> You'll play a search game and compare your stopping rule with the best "
-            "one. <bookmark mark='c'/> You'll draw the Beveridge curve from American data, estimate the matching "
-            "function, and derive the model that central banks use for the labour market. "
-            "<bookmark mark='d'/> Then how wages are bargained, when the market creates the right number of jobs, "
-            "and why the model's unemployment barely moves. <bookmark mark='e'/> And what drives unemployment over "
-            "the cycle, how workers climb job ladders, the natural rate, two dials, and the new data from job "
-            "boards."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

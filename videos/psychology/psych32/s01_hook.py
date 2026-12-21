@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.two_men()
         self.third_fact()
         self.question()
-        self.objectives()
+        self.part()
 
     def two_men(self):
         head = heading(r"1904: \ two men, \ one number")
@@ -93,30 +93,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 32", font_size=34, color=GREY_B), label(r"Intelligence", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the positive manifold, \ from Spearman's 1904 table and Holzinger and Swineford's 301 children",
-            r"the factor model derived: \ loadings, \ tetrads, \ one factor against three, \ the hierarchy",
-            r"common cause, \ sampling and mutualism: \ the same correlations from different worlds",
-            r"the IQ scale, \ its error, \ its validity, \ and range restriction",
-            r"heritability, \ schooling and the Flynn effect; \ group differences and measurement invariance",
-            r"the history of harm, \ and the replication record of eight claims",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 32 of Psychology, Built: intelligence, and the first part of Act Eight, on how people "
-            "differ. <bookmark mark='a'/> We'll recompute the positive manifold from Spearman's 1904 table and from "
-            "Holzinger and Swineford's three hundred and one children. We'll derive the factor model, with loadings "
-            "and tetrads, and test one factor against three. We'll build a common cause, a sampling world and a "
-            "mutualism world that all make the same correlations. We'll take apart the IQ scale, its error, its "
-            "validity, and the statistics of range restriction. We'll weigh heritability, schooling and the Flynn "
-            "effect, and treat group differences through measurement invariance. And we'll face the history of "
-            "harm, and enter the replication record of eight claims."
-        ) as vo:
+            "This is Part 32 of Psychology, Built: intelligence, and the first part of Act Eight, on how "
+            "people differ."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=22.0)
         self.clear_scene()

@@ -29,8 +29,8 @@ ZH = {
         "这就是A非B错误。<bookmark mark='a'/>让·皮亚杰在自己的三个孩子身上看到了它，并在1937年作了描述。<bookmark mark='b'/>大约八到十二个月大的婴儿，会到先前找到玩具的地方去找，而不是到他们看着玩具被藏起来的地方。<bookmark mark='c'/>皮亚杰的解读是：对婴儿来说，玩具还不是一个独立存在的物体，而是找到它的那个动作的一部分。<bookmark mark='d'/>下面还有一个更深的问题。婴儿没法告诉你她在想什么。那么，怎样才能知道她知道些什么？",
     'So this part asks what a baby knows, and how you can find out.':
         "所以本部分要问的是：婴儿知道什么，以及怎样才能知道。<bookmark mark='a'/>我们从皮亚杰的理论开始，它建立在观察之上。<bookmark mark='b'/>然后是取代它的工具：婴儿注视的时长。<bookmark mark='c'/>然后是这个工具在六十五个实验室同时接受检验，并在这里用公开数据重新计算。<bookmark mark='d'/>然后是第一年里的物体、数和统计，以及被解释为动力学的A非B错误。<bookmark mark='e'/>再然后是他人之心、依恋、气质，以及儿童如何向他人学习。",
-    'This is Part 30 of Psychology, Built: the infant mind, and the first part of Act Seven.':
-        "这是《心理学，从零搭建》的第30部分：婴儿的心灵，也是第七幕的第一部分。<bookmark mark='a'/>我们会阐述皮亚杰的阶段，以及他的方法能说明什么、不能说明什么。我们会把注视时间当作一种工具，讲习惯化、惊讶和金发姑娘效应。我们会重新计算“众多婴儿”项目，一个在六十五个实验室中测量的效应，以及它的调节变量。我们会就物体、数和统计，权衡核心知识论与建构论。我们会把A非B错误模拟成一个动态场。最后我们讲他人之心、依恋和向他人学习，每一项都附上它的重复记录。",
+    "This is Part 30 of Psychology, Built: the infant mind, and the first part of Act Seven.":
+        "这是《心理学，从零搭建》的第30部分：婴儿的心灵，也是第七幕的第一部分。",
     # ---------------------------------------------------------------- Piaget
     "Chapter one. Piaget's infant.": '第1章。皮亚杰的婴儿。',
     'Jean Piaget began as a biologist':

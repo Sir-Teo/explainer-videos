@@ -18,7 +18,6 @@ class Hook(VoiceoverScene):
         self.three()
         self.question()
         self.title()
-        self.objectives()
 
     def court(self):
         Pr = load("prosecutor")
@@ -135,29 +134,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act X \ $\cdot$ \ The Graduate Core", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"Bayesian games, \ and equilibria with beliefs on and off the path",
-            r"cheap talk; \ Bayesian persuasion; \ information design for many",
-            r"Blackwell's order; \ common knowledge; \ global games",
-            r"herds, \ reputation, \ bargaining with private values",
-            r"relational contracts: \ promises kept because the future matters",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part is about information as a strategic object. <bookmark mark='a'/> Games in which players "
-            "know different things, and equilibria with beliefs. <bookmark mark='b'/> Talk that costs nothing, "
-            "persuasion by design, and information designed for many people at once. <bookmark mark='c'/> When "
-            "one source of information is better than another for everyone; common knowledge; and global games. "
-            "<bookmark mark='d'/> Herds, reputation, and bargaining when values are private. <bookmark mark='e'/> "
-            "And promises that are kept only because the future matters."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

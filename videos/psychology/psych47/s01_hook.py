@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.clark()
         self.deeper()
         self.question()
-        self.objectives()
+        self.part()
 
     def clark(self):
         d = load("fpr")
@@ -93,27 +93,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 47", font_size=34, color=GREY_B), label(r"People over Time", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the language-as-fixed-effect fallacy, \ simulated",
-            r"multilevel models, \ shrinkage and crossed random effects",
-            r"how many stimuli a claim needs",
-            r"within against between, \ and person-mean centring",
-            r"ergodicity, \ and a population that describes no one",
-            r"experience sampling, \ inertia and critical slowing down",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 47 of Psychology, Built: people over time. <bookmark mark='a'/> We'll simulate the "
-            "language-as-fixed-effect fallacy. We'll build multilevel models, watch them shrink, and cross "
-            "participants with items. We'll ask how many stimuli a claim needs. We'll separate within-person from "
-            "between-person relations. We'll build a population whose averages describe no one. And we'll follow "
-            "lives in time: diaries, emotional inertia, and the warning signs before a tipping point."
-        ) as vo:
+            "This is Part 47 of Psychology, Built: people over time."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

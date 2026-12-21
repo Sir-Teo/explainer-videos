@@ -32,8 +32,8 @@ ZH = {
         "现在是六个词。对每一个，判断：它在刚才的词表里吗？<bookmark mark='a'/>对每个你回答“在”的词，再判断一件事：你是记得它，能回想起它出现在屏幕上的那一刻吗？还是你只是知道它在那里？<bookmark mark='b'/>暂停视频，写下你的答案。我们会在第八章回到这里。",
     'Last time, memory was a search, and a remarkably good one.':
         "上一次，记忆是一场搜索，而且是一场相当出色的搜索。这一部分讲它的两种失败，而这两种失败并不相同。<bookmark mark='a'/>记忆会失去它曾有的：我们会拟合遗忘的定律，并追问遗忘究竟为何发生。<bookmark mark='b'/>我们会看到记忆如何随时间在大脑中安顿下来，以及大脑为什么可能需要两种学习方式。<bookmark mark='c'/>然后是两种最有根据的多记住一些的方法：间隔和测验，各配一个可以拟合的模型。<bookmark mark='d'/>记忆也会得到它从未有过的：图式、从未出现在词表上的词、变成记忆的暗示。<bookmark mark='e'/>于是留下一个实际的问题：在法庭、诊所或课堂上，什么时候可以相信一段记忆？",
-    'This is Part 21 of Psychology, Built, the fourth part of Act Five':
-        "这是《心理学，从零搭建》第21部分，第五幕“思维”的第四部分：记忆，遗忘与虚构。<bookmark mark='a'/>我们会把四条遗忘定律拟合到艾宾浩斯的曲线，以及三位重复他实验的人身上，其中一位是在2015年。我们会看到干扰在网络中发生，巩固在两个存储中进行，还有一个学会了企鹅、却忘了知更鸟的网络。我们会拟合间隔效应和测验效应的模型。然后是重建：巴特利特的图式，一个让记忆偏向典型的模型，以及你刚刚参与的那个错觉，用一个方程来解释。然后是暗示、被植入的记忆，以及同一个实验的五十三次重复的开放数据。最后是信心：它什么时候能预测准确，什么时候不能，以及一个语言学习应用用来判断你何时会忘掉一个词的模型。",
+    "This is Part 21 of Psychology, Built, the fourth part of Act Five, on thinking: memory, forgetting and inventing.":
+        "这是《心理学，从零搭建》第21部分，第五幕“思维”的第四部分：记忆，遗忘与虚构。",
     'Chapter one. The shape of forgetting.':
         '第一章。遗忘的形状。',
     "In the last part we met Ebbinghaus's curve.":

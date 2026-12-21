@@ -11,7 +11,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def early(self):
         r = load("roth")["interns"]
@@ -171,30 +170,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IV \ $\cdot$ \ Failure and Design", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"rank three workshops under the Boston rule; \ mechanisms and the revelation principle",
-            r"Vickrey, \ Clarke and Groves; \ Myerson and Satterthwaite's impossible bargain",
-            r"stable matching, \ run on a board; \ who should propose; \ the residents' match",
-            r"school choice; \ huts and kidneys; \ why markets fail to form; \ the assignment game",
-            r"what a lottery reveals; \ a dial for schools; \ refugees and large markets",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Four. <bookmark mark='a'/> You'll rank three workshops under the rule Boston's "
-            "schools once used, then meet mechanisms and the revelation principle. <bookmark mark='b'/> Vickrey, "
-            "Clarke and Groves's way to make truth pay, and Myerson and Satterthwaite's proof that no bargain is "
-            "perfect. <bookmark mark='c'/> Stable matching, run on a board; who should propose; and the redesign of "
-            "the doctors' match. <bookmark mark='d'/> School choice; huts and kidneys; why markets fail to form; and "
-            "matching with money. <bookmark mark='e'/> Then what a school lottery reveals, a dial for schools, and a "
-            "frontier of refugees and very large markets."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, rr in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(rr, shift=RIGHT * 0.2))
         self.clear_scene()

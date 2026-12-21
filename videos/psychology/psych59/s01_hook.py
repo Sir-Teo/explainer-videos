@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.care()
         self.paradox()
         self.question()
-        self.objectives()
+        self.part()
 
     def care(self):
         card = care_card().move_to([0, 0, 0])
@@ -81,27 +81,11 @@ class Hook(VoiceoverScene):
            "biotypes, and prediction that travels. <bookmark mark='c'/> Choosing treatments, and new interventions. "
            "<bookmark mark='d'/> And phones, and what would count as a target.", font_size=27, buff=0.48)
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 59", font_size=34, color=GREY_B), label(r"Computational Psychiatry", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the reliability paradox, \ and the trials it costs",
-            r"theory-driven and data-driven computational psychiatry",
-            r"compulsivity, \ volatility and mood as computations",
-            r"biotypes that are not there, \ and how to tell",
-            r"prediction that fails in a new trial, \ and treatment selection's sample",
-            r"stimulation, \ psychedelics and phones, \ judged by Part 2's standards",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 59 of Psychology, Built: computational psychiatry. <bookmark mark='a'/> We'll meet the "
-            "reliability paradox, and count the trials it costs. We'll separate theory-driven and data-driven "
-            "programmes. We'll look at compulsivity, volatility and mood as computations. We'll find biotypes in data "
-            "that has none, and learn how to tell. We'll watch prediction fail in a new trial, and size a trial for "
-            "choosing treatments. And we'll judge stimulation, psychedelics and phones by Part 2's standards."
-        ) as vo:
+            "This is Part 59 of Psychology, Built: computational psychiatry."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

@@ -19,7 +19,6 @@ class Hook(VoiceoverScene):
         self.basement()
         self.question()
         self.title()
-        self.objectives()
 
     def yap(self):
         stones = VGroup(rai(0.9), rai(0.6), rai(1.2), rai(0.5)).arrange(RIGHT, buff=0.6, aligned_edge=DOWN)
@@ -151,30 +150,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VI \ $\cdot$ \ Money and the Cycle", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"barter and its double coincidence; \ money as memory",
-            r"which good becomes money: \ you choose, \ then Kiyotaki and Wright",
-            r"the quantity theory on a century of data; \ hyperinflations and their ends",
-            r"money demand; \ how banks create money; \ the Fisher equation",
-            r"the optimum quantity of money; \ a dial; \ payments; \ stablecoins",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part opens Act Six, money and the business cycle. <bookmark mark='a'/> You'll see why barter "
-            "fails, and why money is a kind of memory. <bookmark mark='b'/> You'll choose which good becomes money "
-            "on the Island, and then watch a model of search decide it. <bookmark mark='c'/> You'll test the "
-            "quantity theory on the world's data, and see how hyperinflations start and how they end. "
-            "<bookmark mark='d'/> Then why people hold money at all, how a bank creates it by lending, and how "
-            "interest rates carry inflation. <bookmark mark='e'/> And how much money there should be, one dial, the "
-            "payment systems, and the new private moneys."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -44,7 +44,7 @@ class Hook(VoiceoverScene):
         self.paintings()
         self.matrix()
         self.question()
-        self.objectives()
+        self.part()
 
     def paintings(self):
         head = heading(r"Klee or Kandinsky?")
@@ -146,29 +146,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 36", font_size=34, color=GREY_B), label(r"Us and Them", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"minimal groups, \ social identity, \ and a summer camp as run and as staged",
-            r"stereotypes as categories, \ and a correlation that is not there",
-            r"measuring prejudice by asking, \ including a question nobody has to answer",
-            r"the Implicit Association Test: \ what reliability does to prediction",
-            r"audit studies, \ stereotype threat, \ and contact",
-            r"what reduces prejudice, \ a faked study and its real successor, \ and small biases that compound",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 36 of Psychology, Built: us and them, the third part of Act Nine. "
-            "<bookmark mark='a'/> We'll start with minimal groups and social identity, and a summer camp as it was "
-            "run and as it was staged. We'll treat stereotypes as categories, and find a correlation that isn't "
-            "there. We'll measure prejudice by asking, including a question nobody has to answer. We'll take apart "
-            "the Implicit Association Test, and see what reliability does to prediction. We'll read audit "
-            "studies, stereotype threat and contact. And we'll ask what reduces prejudice, follow a faked study "
-            "to its real successor, and watch small biases compound."
-        ) as vo:
+            "This is Part 36 of Psychology, Built: us and them, the third part of Act Nine."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=22.0)
         self.clear_scene()

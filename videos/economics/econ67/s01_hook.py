@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.first_tries()
         self.question()
         self.title()
-        self.objectives()
 
     def camel_axes(self):
         C = load("camel")
@@ -150,30 +149,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XII \ $\cdot$ \ The Frontier", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"replication and reproduction: \ what the large projects found, \ and why effects shrink",
-            r"specification search and publication bias: \ how to see them, \ and how to correct for them",
-            r"remedies: \ pre-analysis plans, \ registered reports, \ multiple testing",
-            r"the empirical turn, \ many analysts, \ and the models' blind spots",
-            r"the profession and the machines: \ who publishes, \ and what AI changes",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part sixty-six asked what states do with trade. This part turns the series' tools on economics itself. "
-            "By the end you will know <bookmark mark='a'/> what the large replication projects found, and why "
-            "replicated effects are smaller; <bookmark mark='b'/> how to see specification search and publication "
-            "bias in a literature, and how to correct for them; <bookmark mark='c'/> what pre-analysis plans, "
-            "registered reports and multiple-testing rules can and cannot do; <bookmark mark='d'/> how the field "
-            "turned empirical, why many analysts on one dataset disagree, and what equilibrium models leave out; "
-            "<bookmark mark='e'/> and how the profession, and now machines, shape what economists find."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

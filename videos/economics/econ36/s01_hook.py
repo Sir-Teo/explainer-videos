@@ -14,7 +14,6 @@ class Hook(VoiceoverScene):
         self.web()
         self.question()
         self.title()
-        self.objectives()
 
     def box(self):
         I_ = tables.IDEAL_X.data
@@ -113,29 +112,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VII \ $\cdot$ \ The World Economy", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"cars for cars; \ variety and scale; \ the home-market effect",
-            r"a game of guessing trade; \ gravity, \ distance and borders",
-            r"firms: \ exporters are rare; \ Melitz's selection; \ Eaton and Kortum",
-            r"one formula for the gains; \ a counterfactual on real data",
-            r"the China shock; \ the tariffs of 2018 and 2025; \ value chains; \ three dials",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Trade in cars for cars, and the theory of variety and scale "
-            "that explains it. <bookmark mark='b'/> A game of guessing trade flows, and the most successful equation "
-            "in economics, gravity. <bookmark mark='c'/> Firms: why exporters are rare, and what trade does to the "
-            "rest, with two models that put firms and countries together. <bookmark mark='d'/> One formula for the "
-            "gains from trade, and a counterfactual computed on real trade data. <bookmark mark='e'/> And the "
-            "evidence: the China shock, the tariffs of 2018 and 2025, value chains, and three dials."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

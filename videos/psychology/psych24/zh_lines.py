@@ -31,8 +31,8 @@ ZH = {
         "现在是第二道题。<bookmark mark='a'/>你在检查一家酒吧。每张卡片代表一个人：一面是他在喝什么，另一面是他的年龄。规则是：如果一个人在喝啤酒，他必须超过十八岁。你必须翻开哪几张？<bookmark mark='b'/>几乎每个人都一眼看出来：翻喝啤酒的人，看他的年龄；翻十六岁的人，看他在喝什么。<bookmark mark='c'/>1982年，理查德·格里格斯和詹姆斯·考克斯发现，这个版本大约四个人中有三个答对。<bookmark mark='d'/>可它的逻辑形式和第一道题完全相同：如果 P 则 Q，要翻的是 P 和非 Q。",
     'The difference between those two puzzles is the subject of this part.':
         "这两道题之间的差别，就是本部分的主题。<bookmark mark='a'/>我们从演绎开始，这是最古老的推理，用一百三十九个人对每一个三段论的回答。<bookmark mark='b'/>然后是内容为何如此有帮助，以及一个论证：那些错误的卡片也许并没有那么错。<bookmark mark='c'/>然后是问题解决即搜索，从纽厄尔和西蒙一直到顿悟的瞬间。<bookmark mark='d'/>然后是专长、类比，以及心灵之眼。<bookmark mark='e'/>最后是关于原因和日常生活的推理，以及进行这些推理的有限心智。",
-    'This is Part 24 of Psychology, Built,':
-        "这是《心理学，从零搭建》第24部分，第五幕“思维”的第七部分：推理与问题解决。<bookmark mark='a'/>我们会用穷举找出每一个有效的三段论，并检验关于人们实际回答的四种解释。我们会推导每张卡片携带的信息量。我们会画出一道谜题的全部空间，看一个产生式系统在其中攀爬。我们会证明九点问题在方框内无解。我们会把心理旋转拟合到五十四个人的开放数据上，最后讲原因、日常预测，以及一个必须及时作出决定的心智的局限。",
+    "This is Part 24 of Psychology, Built, the seventh part of Act Five, on thinking: reasoning and problem solving.":
+        "这是《心理学，从零搭建》第24部分，第五幕“思维”的第七部分：推理与问题解决。",
     # ---------------------------------------------------------------- Deduction
     'Chapter one. Deduction.':
         '第一章。演绎。',

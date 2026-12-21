@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
         self.listen()
         self.missing()
         self.question()
-        self.objectives()
+        self.part()
 
     def panels(self, d, key, harmonics, color):
         W = axes([0, 15], [-1, 1], x_length=5.6, y_length=2.4, xticks=[0, 5, 10, 15], yticks=[-1, 0, 1],
@@ -113,30 +113,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 15", font_size=34, color=GREY_B), label(r"The Other Senses", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"sound in physics' units, \ and the decibel as Fechner's law in engineering",
-            r"the cochlea as a bank of filters, \ masking, \ and pitch computed by autocorrelation",
-            r"where a sound is: \ time differences between the ears, \ and a circuit that reads them",
-            r"scenes, \ speech and music: \ grouping, \ categories, \ the McGurk effect, \ consonance",
-            r"touch, \ the body's position, \ pain and its gate, \ smell, \ taste and balance",
-            r"hearing aids, \ codecs, \ haptics, \ and hidden losses at the frontier",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 15 of Psychology, Built: the other senses. <bookmark mark='a'/> We'll put sound in the units "
-            "of physics, and meet the decibel, which is Fechner's law put to work by engineers. Then the cochlea, a "
-            "bank of filters, masking, and the computation that finds a missing fundamental. Then where a sound is, "
-            "from tiny time differences between the ears, and a circuit that reads them. Then scenes, speech and "
-            "music: how sounds are grouped, why speech sounds fall into categories, a voice changed by a face, and why "
-            "some chords sound rough. Then the body: touch, the sense of position, pain and its gate, smell, taste and "
-            "balance. And at the end, hearing aids and implants, the codecs that compress your music, haptics, and "
-            "hearing losses that a standard test can't see."
-        ) as vo:
+            "This is Part 15 of Psychology, Built: the other senses."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=26.0)
         self.clear_scene()

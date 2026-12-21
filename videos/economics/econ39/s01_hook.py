@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.callbacks()
         self.question()
         self.title()
-        self.objectives()
 
     def resumes(self):
         R = load("resume")
@@ -132,28 +131,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VIII \ $\cdot$ \ Work and the State", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the wage distribution since 1979; \ the race between education and technology",
-            r"a game; \ tasks, \ polarization and robots",
-            r"firms, \ superstars and unions; \ the price of a job's risks",
-            r"discrimination in theory and measured; \ the gender gap and the child penalty",
-            r"three dials; \ pay audits; \ transparency and algorithms",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> How the wage distribution has moved since 1979, and the race "
-            "between education and technology. <bookmark mark='b'/> A game, and then tasks, polarization and "
-            "robots. <bookmark mark='c'/> Firms, superstars and unions, and the price of a job's risks. "
-            "<bookmark mark='d'/> Discrimination, in theory and measured, and the gender gap. <bookmark mark='e'/> "
-            "Three dials, pay audits, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

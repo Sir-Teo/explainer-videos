@@ -29,8 +29,8 @@ ZH = {
         "数据实际上显示了什么？<bookmark mark='a'/>照明研究从未被正式发表，其数据一度被认为已经遗失。<bookmark mark='b'/>2011年，经济学家史蒂文·莱维特和约翰·李斯特找到了原始的产量记录并加以分析。<bookmark mark='c'/>在实验期间产量确实上升了，但它也随季节上升，而且照明的变化总是落在周末之后的星期一。<bookmark mark='d'/>数据中霍桑效应的证据很微弱。那个著名的“上升了又上升”大多来自后来的复述。<bookmark mark='e'/>工作心理学真正的历史没那么浪漫，却更有用。它关乎能做出预测的数字。",
     "So this part asks: how well can anyone predict who will be good at a job? <bookmark mark='":
         "所以这一部分要问：谁能在多大程度上预测一个人会把一份工作做好？<bookmark mark='a'/>效度：一种方法与后来表现之间的相关，以及它们为什么会误导人。<bookmark mark='b'/>一个世纪的证据，以及它在2022年的修订。<bookmark mark='c'/>金钱、公平与算法。<bookmark mark='d'/>还有目标、薪酬、团队，以及人们在哪里工作。",
-    "This is Part 53 of Psychology, Built: people at work. <bookmark mark='a'/> We'll define va":
-        "这是《心理学，从零搭建》的第53部分：工作中的人。<bookmark mark='a'/>我们将定义效度，并直面“工作表现究竟如何测量”这个问题。我们将看到不可靠性和全距限制如何掩盖效度，以及校正如何可能过头。我们将追问，在2022年的修订之后，哪些招聘方法具有预测力。我们将把一个相关系数变成金钱。我们将计算不利影响，以及效度与多样性之间的边界。我们还将审视目标、激励、金钱挤出了什么、团队，以及居家办公。",
+    "This is Part 53 of Psychology, Built: people at work.":
+        "这是《心理学，从零搭建》的第53部分：工作中的人。",
     'Chapter one. On you: two candidates, and four numbers.':
         '第1章。在你身上：两位候选人，以及四个数字。',
     "First, a choice. <bookmark mark='a'/> Two candidates. A has the much better test score and":

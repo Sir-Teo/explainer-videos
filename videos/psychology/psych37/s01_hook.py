@@ -13,7 +13,7 @@ class Hook(VoiceoverScene):
         self.offer()
         self.result()
         self.question()
-        self.objectives()
+        self.part()
 
     def offer(self):
         head = heading(r"Take it, \ or leave it")
@@ -107,29 +107,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 37", font_size=34, color=GREY_B), label(r"Bonds and Bargains", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"five games as experiments, \ and the gap between rational and real",
-            r"kin, \ reciprocity, \ reputation and punishment; \ a tournament of strategies",
-            r"inequity aversion as a utility function, \ and the same games in fifteen societies",
-            r"attraction: \ proximity, \ exposure, \ similarity, \ and what people say they want",
-            r"predicting relationships, \ and why in-sample accuracy misleads",
-            r"mate preferences across cultures, \ and loneliness and health",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 37 of Psychology, Built: bonds and bargains, the fourth part of Act Nine. "
-            "<bookmark mark='a'/> We'll set out five games as experiments, and the gap between rational and real "
-            "play. We'll meet kin, reciprocity, reputation and punishment, and run a tournament of strategies. "
-            "We'll write inequity aversion as a utility function, and take the games to fifteen societies. We'll "
-            "look at attraction, and at what people say they want. We'll try to predict relationships, and see why "
-            "in-sample accuracy misleads. And we'll end with mate preferences across cultures, and loneliness and "
-            "health."
-        ) as vo:
+            "This is Part 37 of Psychology, Built: bonds and bargains, the fourth part of Act Nine."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=22.0)
         self.clear_scene()

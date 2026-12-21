@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.island()
         self.question()
         self.title()
-        self.objectives()
 
     def coop(self):
         rows = VGroup(
@@ -114,30 +113,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VI \ $\cdot$ \ Money and the Cycle", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the Depression in data; \ hoard or spend? \ you choose; \ the co-op as a model",
-            r"Keynes: \ effective demand, \ the multiplier, \ the paradox of thrift",
-            r"IS--LM derived; \ the liquidity trap; \ Phillips's water machine",
-            r"why wages do not fall; \ aggregate demand and supply",
-            r"what ended the Depression; \ the critics; \ two dials; \ forecasting; \ supply shocks that cut demand",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> The Great Depression in the data, a choice for you, hoard or "
-            "spend, and the co-op as a model of a whole economy. <bookmark mark='b'/> Then Keynes's answer: "
-            "effective demand, the multiplier, and the paradox of thrift. <bookmark mark='c'/> The diagram that "
-            "turned the book into a tool, the trap at zero interest, and a machine that ran the economy in "
-            "coloured water. <bookmark mark='d'/> Why wages do not fall, and how demand and supply fit together. "
-            "<bookmark mark='e'/> And what actually ended the Depression, Keynes's critics, two dials, the "
-            "forecasting desk, and the newest twist: supply shocks that cut demand by more than themselves."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.cave()
         self.result()
         self.question()
-        self.objectives()
+        self.part()
 
     def cave(self):
         k = archive.KLEITMAN_1938.data
@@ -174,31 +174,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(end, shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 10", font_size=34, color=GREY_B), label(r"Chemistry and Clocks", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the clock inside: \ its period, \ where it is, \ and why a 28-hour day defeats it",
-            r"how light sets the clock, \ and what a flight across time zones does to it",
-            r"sleep in the laboratory: \ stages, cycles and dreams",
-            r"two processes that decide when you sleep; \ what losing sleep does, \ and why you do not notice",
-            r"hormones: \ a loop that switches itself off",
-            r"drugs: \ where they act, \ how much is enough, \ and why the body fights back",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part ten: chemistry and clocks. <bookmark mark='a'/> We'll build the clock inside: its "
-            "period, where it sits, and why a twenty-eight-hour day defeats it. <bookmark mark='b'/> We'll "
-            "see how light sets the clock, and what a flight across time zones does to it. "
-            "<bookmark mark='c'/> We'll go into the sleep laboratory, for the stages, the cycles and the "
-            "dreams. <bookmark mark='d'/> We'll put two processes together to decide when you sleep, and "
-            "see what losing sleep does, and why you don't notice. <bookmark mark='e'/> We'll meet the "
-            "hormones, through one loop that switches itself off. <bookmark mark='f'/> And we'll take the "
-            "drugs: where they act, how much is enough, and why the body fights back."
-        ) as vo:
+            "Part ten: chemistry and clocks."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -7,7 +7,7 @@ class Hook(VoiceoverScene):
     def construct(self):
         self.kant()
         self.question()
-        self.objectives()
+        self.part()
 
     def kant(self):
         k = archive.KANT_1786.data
@@ -54,27 +54,11 @@ class Hook(VoiceoverScene):
            "Battery, the Ledger is read from top to bottom, and the Homunculus is drawn one last time. "
            "<bookmark mark='d'/> And Kant's three objections are answered, one at a time.", font_size=27, buff=0.48)
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 62", font_size=34, color=GREY_B), label(r"The Dissertation", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"find a question worth asking, \ and practise research ethics",
-            r"write a registered report: \ theory, \ hypotheses, \ design check, \ decision rule",
-            r"answer reviewers, \ run Stage 2, \ and report a deviation honestly",
-            r"read Psyche's scorecard and the complete Ledger",
-            r"give the verdict on Kant's objections, \ and name a fourth",
-            r"choose where to go next, \ among sixty-two parts' open problems",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 62 of Psychology, Built: the dissertation. <bookmark mark='a'/> We'll find a question worth "
-            "asking, and practise research ethics. We'll write a registered report: theory, hypotheses, a design "
-            "check and a decision rule. We'll answer reviewers, run Stage 2, and report a deviation honestly. We'll "
-            "read Psyche's scorecard and the complete Ledger. We'll give the verdict on Kant's objections, and name a "
-            "fourth. And we'll choose where to go next, among sixty-two parts' open problems."
-        ) as vo:
+            "This is Part 62 of Psychology, Built: the dissertation."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

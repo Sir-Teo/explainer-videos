@@ -20,7 +20,7 @@ class Hook(VoiceoverScene):
         self.teams()
         self.multiverse()
         self.question()
-        self.objectives()
+        self.part()
 
     def teams(self):
         head = heading(r"Seventy teams, \ one dataset")
@@ -103,28 +103,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 49", font_size=34, color=GREY_B), label(r"Modelling the Brain's Data", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the analysis chain, \ and its forks",
-            r"first and second levels: \ subjects as a sample",
-            r"clusters, \ permutations and false discoveries",
-            r"decoding, \ representational geometry and encoding",
-            r"connectivity, \ EEG windows and neural populations",
-            r"brain-computer interfaces, \ and samples of thousands",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 49 of Psychology, Built: modelling the brain's data. <bookmark mark='a'/> We'll walk the "
-            "analysis chain and count its forks. We'll fit the model at two levels and see why subjects must be a "
-            "sample. We'll test clusters by permutation and control false discoveries. We'll decode patterns, compare "
-            "geometries, and fit encoding models against a noise ceiling. We'll see what motion does to "
-            "connectivity, what choosing a time window does to an ERP, and how a population of neurons codes a "
-            "movement. And we'll read the brain out, and ask how many people a brain-behaviour claim needs."
-        ) as vo:
+            "This is Part 49 of Psychology, Built: modelling the brain's data."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

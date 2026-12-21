@@ -30,7 +30,7 @@ ZH = {
     'So this part asks what must be true for a brain map to be evidence.':
         "所以这一部分要问：一张脑图要成为证据，必须满足什么条件。<bookmark mark='a'/>流程：预处理、两个层次上的模型，以及阈值。<bookmark mark='b'/>模式：解码、几何和编码模型。<bookmark mark='c'/>连接、脑波和神经元群体。<bookmark mark='d'/>还有从大脑中读出信息，以及一个主张需要多少人。",
     "This is Part 49 of Psychology, Built: modelling the brain's data.":
-        "这是《心理学，从零搭建》第49部分：为大脑数据建模。<bookmark mark='a'/>我们将走完分析链条，数一数它的岔路。我们将在两个层次上拟合模型，看看为什么被试必须是一个样本。我们将用置换检验团块，并控制错误发现。我们将解码模式、比较几何结构，并对照噪声上限拟合编码模型。我们将看到头动对连接性做了什么，选择时间窗口对ERP做了什么，以及一群神经元如何编码一个动作。我们还将从大脑中读出信息，并问一个大脑与行为的主张需要多少人。",
+        "这是《心理学，从零搭建》第49部分：为大脑数据建模。",
     'Chapter one. On you: count the forks, and four numbers.': "第1章。在你身上：数一数岔路，四个数字。",
     'First, count the forks yourself.':
         "首先，自己数一数岔路。<bookmark mark='a'/>这里是分析一次脑扫描时十个普通的选择，每个都有两到四个说得过去的选项：层间时间校正、头动校正、头动回归量、剔除坏帧、模板、平滑、反应模型、滤波、阈值和软件。<bookmark mark='b'/>把它们乘起来。<bookmark mark='c'/>六千九百一十二条流程。2012年，约书亚·卡普在一个数据集上运行了数千条这样的流程，得到的图在效应出现的位置、甚至是否出现上都各不相同。在课程网站上，你可以自己做每一个选择，看着图如何变化。",

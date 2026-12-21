@@ -20,7 +20,7 @@ class Hook(VoiceoverScene):
         self.your_list()
         self.your_test()
         self.question()
-        self.objectives()
+        self.part()
 
     def crash(self):
         lp = archive.LOFTUS_PALMER_1974.data
@@ -179,33 +179,13 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 21", font_size=34, color=GREY_B), label(r"Memory II: \ Forgetting and Inventing",
                                                                            font_size=60))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"four laws of forgetting fitted to Ebbinghaus and three replications; \ Jost's law and the averaging "
-            r"artefact",
-            r"interference in an associator; \ consolidation in two stores; \ a network that learns a penguin",
-            r"spacing by Pavlik and Anderson's model; \ testing by the bifurcation model, \ fitted",
-            r"reconstruction: \ Bartlett, \ the category adjustment model, \ the DRM illusion by global matching",
-            r"suggestion: \ misinformation, \ implanted memories, \ and 53 replications of verbal overshadowing",
-            r"confidence and accuracy by signal detection; \ half-life regression, \ as language apps use it",
-        ], color=P.ACCENT, font_size=30, width=13.2)
         with self.voiceover(
-            "This is Part 21 of Psychology, Built, the fourth part of Act Five, on thinking: memory, forgetting and "
-            "inventing. <bookmark mark='a'/> We'll fit four laws of forgetting to Ebbinghaus's curve and to three "
-            "people who repeated his experiment, one of them in 2015. We'll watch interference happen in a network, "
-            "consolidation in two stores, and a network that learns about penguins and forgets about robins. We'll "
-            "fit models of the spacing and the testing effects. Then reconstruction: Bartlett's schemas, a model in "
-            "which memory leans toward the typical, and the illusion you just took part in, explained by one "
-            "equation. Then suggestion, implanted memories, and the open data from fifty-three replications of one "
-            "experiment. And finally confidence: when it predicts accuracy and when it doesn't, and the model a "
-            "language app uses to decide when you'll forget a word."
-        ) as vo:
+            "This is Part 21 of Psychology, Built, the fourth part of Act Five, on thinking: memory, "
+            "forgetting and inventing."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=26.0)
         self.clear_scene()

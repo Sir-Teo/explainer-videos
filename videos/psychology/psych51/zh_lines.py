@@ -29,8 +29,8 @@ ZH = {
         "解决办法简单得几乎令人尴尬。<bookmark mark='a'/>阿方斯·查帕尼斯把每根操纵杆的手柄做成它所控制之物的形状：控制机轮的是一个小轮子，控制襟翼的是一片襟翼。<bookmark mark='b'/>摸到轮子的手不用看就知道自己要动的是机轮。<bookmark mark='c'/>形状编码至今仍是驾驶舱的规则，与位置、颜色和运动方向的编码并用。",
     'So this part asks: when a person makes a fatal error with a machine, whose error is it? <b':
         "所以这一部分要问：当一个人用机器犯下致命的差错时，那是谁的差错？<bookmark mark='a'/>设计进去的差错，以及差错的种类。<bookmark mark='b'/>工作中的注意：负荷、警觉、罕见目标和态势感知。<bookmark mark='c'/>自动化、信任与警报。<bookmark mark='d'/>以及系统、检查单、机组和疲劳。",
-    'This is Part 51 of Psychology, Built: human factors, and the first part of Act Twelve, psy':
-        "这是《心理学，从零搭建》的第51部分：人因学，也是第十二幕“工作中的心理学”的第一部分。<bookmark mark='a'/>我们将看到兼容性和编码如何防止差错，并拟合菲茨定律和希克定律。我们将把差错分为失误、遗漏和错误。我们将测量工作负荷，看着警觉下降，并漏掉罕见的目标。我们将追问态势感知是什么，以及为什么可靠的自动化反而让接管更难。我们将把警报看作工程师选定的一个判断标准，把信任看作应当与可靠性相符的东西。我们还将认识瑞士奶酪模型、检查单、机组，以及作为一种可测量风险的疲劳。",
+    "This is Part 51 of Psychology, Built: human factors, and the first part of Act Twelve, psychology at work.":
+        "这是《心理学，从零搭建》的第51部分：人因学，也是第十二幕“工作中的心理学”的第一部分。",
     'Chapter one. On you: watch the clock, and four numbers.':
         '第1章。在你身上：盯着时钟，以及四个数字。',
     "First, a watch of your own. <bookmark mark='a'/> In 1948 Norman Mackworth built a clock wh":

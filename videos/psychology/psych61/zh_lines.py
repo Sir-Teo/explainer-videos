@@ -27,8 +27,8 @@ ZH = {
         "2020年，马修·萨尔加尼克及其同事举办了一场竞赛。<bookmark mark='a'/>一百六十支团队拿到了关于大约四千个家庭的数千个变量，可以用任何他们喜欢的方法，预测孩子生活中的六项结果，比如他们十五岁时的成绩。<bookmark mark='b'/>最好的模型只比一个用四个变量的回归好一点点，而且解释的变异很少。<bookmark mark='c'/>这是在普赛克模拟的一个队列上进行的同一场竞赛。一百六十支团队中最好的得分是零点一三，四变量回归也是，而上限是零点二，没有任何模型能超过。<bookmark mark='d'/>一个解释得多、预测得少的领域，必须决定自己是为了什么。",
     'So this part asks: what would psychology look like if it were designed today? <bookmark ma':
         "所以这一部分问：如果心理学在今天被设计出来，它会是什么样子？<bookmark mark='a'/>预测、解释，以及如何两者兼得。<bookmark mark='b'/>更大的团队，更大、更广的样本。<bookmark mark='c'/>被设计成空间而不是点的实验，写成代码的理论，以及帮助寻找理论的机器。<bookmark mark='d'/>一个关于研究共同体本身的模型，以及按“是否有效”的证据排序的改革提议。",
-    "This is Part 61 of Psychology, Built: the next psychology. <bookmark mark='a'/> We'll sepa":
-        "这是《心理学，从零搭建》的第61部分：下一代心理学。<bookmark mark='a'/>我们将把解释和预测区分开，并说明各自能换来什么。我们将解读多实验室研究中的异质性，以及大样本能修正什么、不能修正什么。我们将把一个实验设计成一个空间，配上一个代理模型。我们将把一个理论写成代码，让它做出冒险的预测。我们将在两套激励下运行一个研究共同体的模型。我们还将按“是否有效”的证据给改革提议排序。",
+    "This is Part 61 of Psychology, Built: the next psychology.":
+        "这是《心理学，从零搭建》的第61部分：下一代心理学。",
     'Chapter one. On you: a space of experiments, and four numbers.':
         '第一章。在你身上：一个实验空间，以及四个数字。',
     "First, an experiment on you. You're testing whether a reminder raises attendance at appoin":

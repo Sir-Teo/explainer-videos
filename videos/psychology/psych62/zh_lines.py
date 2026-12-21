@@ -27,8 +27,8 @@ ZH = {
         "在第1部分，伊曼努尔·康德在1786年解释了为什么永远不可能有一门关于心智的科学。<bookmark mark='a'/>第一：数学无法应用于心智中发生的事情。<bookmark mark='b'/>第二：你无法对它做实验，因为它的内容只能在思想中区分开，却不能随意分开再重新组合。<bookmark mark='c'/>第三：观察你自己的心智，会改变和扭曲被观察的东西。<bookmark mark='d'/>六十一个部分之后，是时候回答他了。康德说对了吗？",
     "The series ends as a doctorate does. <bookmark mark='a'/> One question, left open by two e":
         "这个系列像一个博士学位那样结束。<bookmark mark='a'/>一个问题，由前面两个部分留下，走完一份注册报告。<bookmark mark='b'/>它在数据被分析之前接受评审，然后执行，并且无论结果如何都如实报告。<bookmark mark='c'/>然后结清账目。普赛克参加整套测验，账本从头读到尾，小人最后一次被画出来。<bookmark mark='d'/>康德的三条反对意见，被逐一回答。",
-    "This is Part 62 of Psychology, Built: the dissertation. <bookmark mark='a'/> We'll find a ":
-        "这是《心理学，从零搭建》的第62部分：学位论文。<bookmark mark='a'/>我们将找到一个值得问的问题，并实践研究伦理。我们将写一份注册报告：理论、假设、设计检查和一条决策规则。我们将回应审稿人，执行第二阶段，并如实报告一次偏离。我们将解读普赛克的成绩单和完整的账本。我们将对康德的反对意见作出裁决，并说出第四条。我们还将在六十二个部分的开放问题中，选择下一步去哪里。",
+    "This is Part 62 of Psychology, Built: the dissertation.":
+        "这是《心理学，从零搭建》的第62部分：学位论文。",
     'Chapter one. On you: the last experiment, and four numbers.':
         '第一章。在你身上：最后一个实验，以及四个数字。',
     "First, the last experiment on you, the one that opens this part's question. <bookmark mark":

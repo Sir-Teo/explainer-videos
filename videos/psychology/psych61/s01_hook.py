@@ -7,7 +7,7 @@ class Hook(VoiceoverScene):
     def construct(self):
         self.challenge()
         self.question()
-        self.objectives()
+        self.part()
 
     def challenge(self):
         d = load("challenge")
@@ -67,27 +67,11 @@ class Hook(VoiceoverScene):
            "and machines that help find theories. <bookmark mark='d'/> A model of the research community itself, and "
            "the proposals ranked by the evidence that they work.", font_size=27, buff=0.48)
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 61", font_size=34, color=GREY_B), label(r"The Next Psychology", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"separate explanation from prediction, \ and say what each buys",
-            r"read many-labs heterogeneity, \ and what big samples can and cannot fix",
-            r"design an experiment as a space, \ with a surrogate model",
-            r"write a theory as code that makes a risky prediction",
-            r"run a model of a research community under two sets of incentives",
-            r"rank the reform proposals by the evidence that they work",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 61 of Psychology, Built: the next psychology. <bookmark mark='a'/> We'll separate "
-            "explanation from prediction, and say what each buys. We'll read many-labs heterogeneity, and what big "
-            "samples can and can't fix. We'll design an experiment as a space, with a surrogate model. We'll write a "
-            "theory as code that makes a risky prediction. We'll run a model of a research community under two sets "
-            "of incentives. And we'll rank the reform proposals by the evidence that they work."
-        ) as vo:
+            "This is Part 61 of Psychology, Built: the next psychology."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

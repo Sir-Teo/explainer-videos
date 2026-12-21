@@ -30,8 +30,8 @@ ZH = {
         "它改变了这个领域。<bookmark mark='a'/>1980年，诊断手册第三版，DSM-III，用明确的标准取代了宽泛的描述，并检验临床医生之间是否一致。<bookmark mark='b'/>几十年后，记者苏珊娜·卡哈兰去寻找那八个人。除了罗森汉本人，她只能确认另外两个。<bookmark mark='c'/>其中一个在医院里有过不错的经历，却被排除在论文之外。罗森汉笔记中的细节，也与他发表的内容对不上。<bookmark mark='d'/>这项研究的数据如今受到严重怀疑。但它指出的问题，诊断不可靠，是真实存在的，而这一部分就要测量它。",
     'So this part asks what a disorder is.':
         "所以这一部分要问：什么是障碍。<bookmark mark='a'/>痛苦与疾病之间的界线是怎样划出来的，又是由谁来划的。<bookmark mark='b'/>两位临床医生的意见有多一致，以及为什么一致还不够。<bookmark mark='c'/>障碍是类别还是维度，是一个因素还是多个因素，以及症状怎样把彼此锁定在原地。<bookmark mark='d'/>还有障碍有多常见，一次阳性筛查意味着什么，以及为什么简单的公式能胜过专家。",
-    'This is Part 39 of Psychology, Built':
-        "这是《心理学，从零搭建》的第39部分：什么是障碍？这是第十幕“当心灵受苦”的第一部分。<bookmark mark='a'/>我们会简要回顾疯狂及其手册的历史。我们会追问什么使一种状态成为障碍。我们会推导科恩的卡帕系数，并看到为什么一个可靠的诊断仍然可能无效。我们会比较类别与维度，认识p因子，并搭建一个症状网络。我们会统计障碍有多常见，并算出一次阳性筛查意味着什么。最后是临床预测与统计预测的较量，以及文化。",
+    "This is Part 39 of Psychology, Built: what is a disorder?, the first part of Act Ten, when minds suffer.":
+        "这是《心理学，从零搭建》的第39部分：什么是障碍？这是第十幕“当心灵受苦”的第一部分。",
     'Chapter one. On you: a positive screen, and four numbers.':
         '第一章。关于你：一次阳性筛查，和四个数字。',
     "First, a puzzle you've met before, in Part 12.":

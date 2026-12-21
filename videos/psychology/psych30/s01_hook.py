@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.game()
         self.puzzle()
         self.question()
-        self.objectives()
+        self.part()
 
     def _cups(self):
         a = cup(A_COL).move_to([-2.0, -1.2, 0])
@@ -92,29 +92,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 30", font_size=34, color=GREY_B), label(r"The Infant Mind", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"Piaget's stages, \ and what his method could and could not show",
-            r"looking time as an instrument: \ habituation, \ surprise, \ and the Goldilocks effect",
-            r"ManyBabies: \ one effect in 65 laboratories, \ with its moderators recomputed",
-            r"objects, \ number and statistics: \ core knowledge against construction",
-            r"A-not-B as a dynamic field, \ simulated",
-            r"other minds, \ attachment and learning from others, \ with their replication records",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 30 of Psychology, Built: the infant mind, and the first part of Act Seven. "
-            "<bookmark mark='a'/> We'll set out Piaget's stages and what his method could and could not show. "
-            "We'll treat looking time as an instrument, with habituation, surprise and the Goldilocks effect. We'll "
-            "recompute ManyBabies, one effect measured in sixty-five laboratories, with its moderators. We'll weigh "
-            "core knowledge against construction for objects, number and statistics. We'll simulate the A-not-B "
-            "error as a dynamic field. And we'll end with other minds, attachment and learning from others, each "
-            "with its replication record."
-        ) as vo:
+            "This is Part 30 of Psychology, Built: the infant mind, and the first part of Act Seven."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

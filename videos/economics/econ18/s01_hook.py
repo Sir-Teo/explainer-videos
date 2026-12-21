@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def condorcet(self):
         m = load("cycle")
@@ -126,30 +125,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IV \ $\cdot$ \ Failure and Design", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"one island, \ five rules, \ five winners; \ Borda, \ Condorcet and the agenda",
-            r"Arrow's theorem, \ proved by the pivotal voter; \ single peaks, \ May and strategic voting",
-            r"comparing people; \ Bentham, \ Rawls and Atkinson; \ two veils",
-            r"Pareto and its limits; \ cost-benefit analysis; \ the value of a statistical life",
-            r"capabilities; \ a dial for lives; \ quadratic voting and choosing for machines",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part closes Act Four. <bookmark mark='a'/> You'll see one island choose five different winners "
-            "with five rules, then Borda against Condorcet, and the power of whoever sets the agenda. "
-            "<bookmark mark='b'/> Arrow's theorem, proved step by step; the escape through single-peaked "
-            "preferences; and strategic voting. <bookmark mark='c'/> Then welfare: comparing people, the sums of "
-            "Bentham, Rawls and Atkinson, and two veils of ignorance. <bookmark mark='d'/> Pareto and its limits, "
-            "cost-benefit analysis, and the value of a statistical life. <bookmark mark='e'/> And capabilities, a "
-            "dial for lives, and a frontier of new voting rules and choosing for machines."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

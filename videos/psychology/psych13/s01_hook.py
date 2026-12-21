@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.dark_room()
         self.funnel()
         self.not_pictures()
-        self.objectives()
+        self.part()
 
     def dark_room(self):
         src = archive.HECHT_1942
@@ -124,30 +124,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(cap, shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 13", font_size=34, color=GREY_B), label(r"The Eye and the Code", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"counting quanta: \ how a curve's slope reveals a number no one can see",
-            r"optics, \ the cone mosaic, \ and a range of light of ten billion to one",
-            r"receptive fields as filters: \ the retina's centre and surround, \ the cortex's edges",
-            r"your own contrast sensitivity, \ and what it hides from you",
-            r"colour as linear algebra: \ three numbers, \ metamers, \ colour blindness",
-            r"the dress, \ two visual streams, \ and the screens built on all of it",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 13 of Psychology, Built: the eye and the code. <bookmark mark='a'/> We'll count quanta, and "
-            "see how the slope of a curve reveals a number nobody can observe directly. We'll follow light through "
-            "the eye's optics, its mosaic of receptors, and a range of brightness of about ten billion to one. We'll "
-            "write the retina and the first stage of the cortex as filters. You'll find your own contrast "
-            "sensitivity, and see what it hides from you. Colour will turn out to be linear algebra: three numbers, "
-            "lights that differ yet look identical, and colour blindness as a lost dimension. Then the dress that "
-            "split the internet, the two streams of vision, and the screens in your pocket, which are built on all "
-            "of it."
-        ) as vo:
+            "This is Part 13 of Psychology, Built: the eye and the code."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=24.0)
         self.clear_scene()

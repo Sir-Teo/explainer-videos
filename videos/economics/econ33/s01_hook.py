@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.letter()
         self.question()
         self.title()
-        self.objectives()
 
     def visit(self):
         G = load("gfc")
@@ -116,30 +115,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VI \ $\cdot$ \ Money and the Cycle", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"eight credit booms to judge; \ Kindleberger's anatomy and Minsky's borrowers",
-            r"debt deflation; \ the financial accelerator; \ collateral cycles; \ the leverage cycle",
-            r"2008 in order; \ households' balance sheets",
-            r"150 years in 18 countries: \ credit booms and crises; \ your guesses scored",
-            r"fighting crises; \ macroprudential policy; \ sudden stops; \ two dials",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> First you judge eight credit booms from history, and meet the "
-            "old descriptions of how manias end. <bookmark mark='b'/> Then four mechanisms that turn small losses "
-            "into large ones: falling prices that raise the weight of debt, net worth and the cost of borrowing, "
-            "collateral, and leverage. <bookmark mark='c'/> The crisis of 2008 in order, and what debt did to "
-            "households. <bookmark mark='d'/> A hundred and fifty years of data from eighteen countries, to ask "
-            "whether credit booms predict crises, and your guesses scored. <bookmark mark='e'/> What governments "
-            "and central banks do in a crisis and before one, crises in emerging markets, and two dials."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.levers()
         self.knobs()
         self.question()
-        self.objectives()
+        self.part()
 
     def levers(self):
         rows_section(self, r"Two levers that felt the same", [
@@ -56,29 +56,12 @@ class Hook(VoiceoverScene):
            "load, vigilance, rare targets, and awareness. <bookmark mark='c'/> Automation, trust, and alarms. "
            "<bookmark mark='d'/> And systems, checklists, crews, and fatigue.", font_size=27, buff=0.48)
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 51", font_size=34, color=GREY_B), label(r"Human Factors", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"compatibility, \ coding, \ Fitts's and Hick's laws",
-            r"slips, \ lapses and mistakes; \ skills, \ rules and knowledge",
-            r"workload, \ the vigilance decrement and rare targets",
-            r"situation awareness, \ and the ironies of automation",
-            r"alarms as criteria, \ and trust that fits reliability",
-            r"Swiss cheese, \ checklists, \ crews and fatigue",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 51 of Psychology, Built: human factors, and the first part of Act Twelve, psychology at "
-            "work. <bookmark mark='a'/> We'll see how compatibility and coding prevent errors, and fit Fitts's and "
-            "Hick's laws. We'll sort errors into slips, lapses and mistakes. We'll measure workload, watch vigilance "
-            "decline, and miss rare targets. We'll ask what situation awareness is, and why reliable automation makes "
-            "takeover harder. We'll treat an alarm as a criterion an engineer chose, and trust as something that "
-            "should fit reliability. And we'll meet the Swiss cheese model, checklists, crews, and fatigue as a "
-            "measured risk."
-        ) as vo:
+            "This is Part 51 of Psychology, Built: human factors, and the first part of Act Twelve, "
+            "psychology at work."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

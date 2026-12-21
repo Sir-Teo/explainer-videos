@@ -31,8 +31,8 @@ ZH = {
         "五十年后，它的作者们自己把它翻了过来。<bookmark mark='a'/>1967年的想法是：动物学到自己没有控制，于是变得被动。<bookmark mark='b'/>2016年，在大鼠身上追踪了几十年的脑回路之后，迈尔和塞利格曼得出了相反的结论。被动是对长时间威胁的默认反应。学到的是控制，而控制会关掉被动。<bookmark mark='c'/>脑回路的方向与理论相反。<bookmark mark='d'/>作者们推翻了自己的解释。而那个发现，控制具有保护作用，依然成立。",
     'So this part asks what anxiety and depression are made of':
         "所以这一部分要问：焦虑和抑郁是由什么构成的，治疗又作用于什么。<bookmark mark='a'/>它用第16部分的条件作用来搭建焦虑：被回避维持着的恐惧，以及消除它的暴露。<bookmark mark='b'/>它用奖赏和控制来搭建抑郁：无助、快感缺失，以及一个心境模型。<bookmark mark='c'/>它要问药物作用于什么，以及试验表明它们做到了什么。<bookmark mark='d'/>最后它转向压力、基因和生活事件，转向双相障碍，以及为什么自杀如此难以预测。",
-    'This is Part 40 of Psychology, Built: fear and sadness.':
-        "这是《心理学，从零搭建》的第40部分：恐惧与悲伤。<bookmark mark='a'/>我们会把焦虑当作学习来看：回避、暴露，以及恐惧的回归。我们会用一个框架看各种焦虑障碍，并考察对威胁的注意。我们会从认知、无助和控制的角度看抑郁，再从奖赏的角度，用一个瞬时心境的模型来看它。我们会掂量血清素的故事，以及抗抑郁药试验显示了什么。最后我们以压力与基因、锂盐，以及预测自杀的局限作结。",
+    "This is Part 40 of Psychology, Built: fear and sadness.":
+        "这是《心理学，从零搭建》的第40部分：恐惧与悲伤。",
     'Chapter one. On you: a dot, and four numbers.':
         "第1章。关于你：一个点，和四个数字。",
     'First, a trial from a classic task.':

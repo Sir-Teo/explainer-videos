@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.question()
         self.solow()
         self.title()
-        self.objectives()
 
     def peninsula(self):
         h = load("hook")
@@ -163,31 +162,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act V \ $\cdot$ \ The Long Run", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"Kaldor's facts on the data; \ Harrod and Domar's knife edge",
-            r"the Solow model derived; \ Play it with a saving rate; \ the golden rule",
-            r"convergence: \ its speed in theory, \ and whether it happens",
-            r"growth and development accounting; \ East Asia; \ Lucas's puzzle",
-            r"Ramsey's choice of saving; \ China; \ dials, \ practice, \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Five, the long run. <bookmark mark='a'/> You'll check Kaldor's facts of growth "
-            "against the data, and see the knife edge that the first growth models stood on. "
-            "<bookmark mark='b'/> Then you'll derive Solow's model, give the island a saving rate, and find the "
-            "golden rule. <bookmark mark='c'/> You'll work out how fast an economy should converge, and ask whether "
-            "poor countries do. <bookmark mark='d'/> You'll take growth apart into capital, labour and the residual, "
-            "across time and across countries, and settle the argument over East Asia. <bookmark mark='e'/> And you'll "
-            "let the island choose how much to save, put China in the model, and end with two dials, how forecasters "
-            "use all this, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

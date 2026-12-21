@@ -29,8 +29,8 @@ ZH = {
         "然后清算来了。<bookmark mark='a'/>登记册上的同意并不等于捐出的器官。决定捐献的是家属、医院和后勤，而选择退出制的国家并不都捐得更多。<bookmark mark='b'/>尽管如此，助推还是成了政策：理查德·塞勒和卡斯·桑斯坦2008年的书，以及世界各国政府中的助推小组。<bookmark mark='c'/>在已发表的论文中，平均每个助推让行为改变了将近九个百分点。<bookmark mark='d'/>而在两个政府小组实际开展的全部试验中，平均只有约一点五个百分点，这是斯特凡诺·德拉维尼亚和伊丽莎白·利诺斯在2022年发现的。<bookmark mark='e'/>这一部分讲的就是这个差距：什么能在大规模上改变行为，改变多少，以及我们怎么知道。",
     'So this part asks: how much can the way a choice is presented change what millions of peop':
         "所以这一部分要问：一个选择的呈现方式，能在多大程度上改变数百万人的行为？<bookmark mark='a'/>默认选项、工具箱，以及一项超大型研究。<bookmark mark='b'/>清算：已发表的与实际的对比，以及对谁有效。<bookmark mark='c'/>激励、适得其反、说服与错误信息。<bookmark mark='d'/>还有一次撤稿，以及引导他人的伦理。",
-    "This is Part 55 of Psychology, Built: behaviour change at scale. <bookmark mark='a'/> We'l":
-        "这是《心理学，从零搭建》第55部分：大规模行为改变。<bookmark mark='a'/>我们会看到默认选项为什么有效，并解出它的代数。我们会打开框架、提醒、承诺和规范的工具箱。我们会做一项超大型研究，并校正它的赢家。我们会把已发表的助推与助推小组的发现相对照，并追问对谁有效。我们会看看激励、适得其反、说服和错误信息。我们还会权衡淤泥、自主性，以及改变系统而不是改变个人。",
+    "This is Part 55 of Psychology, Built: behaviour change at scale.":
+        "这是《心理学，从零搭建》第55部分：大规模行为改变。",
     'Chapter one. On you: five ways to the gym, and four numbers.':
         '第1章。在你身上：去健身房的五种办法，以及四个数字。',
     "First, a bet. <bookmark mark='a'/> On the course site you'll rank five interventions to ge":

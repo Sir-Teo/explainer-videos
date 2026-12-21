@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.two_forms()
         self.rasch()
         self.question()
-        self.objectives()
+        self.part()
 
     def two_forms(self):
         d = load("classical")
@@ -98,28 +98,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 45", font_size=34, color=GREY_B), label(r"Item Response Theory", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the Rasch model, \ and why the sum score is sufficient",
-            r"two and three parameters, \ and item information",
-            r"marginal maximum likelihood, \ and ability estimates",
-            r"an adaptive test, \ built and compared with fixed forms",
-            r"rating scales, \ unfair items and linked forms",
-            r"plausible values, \ and tracking what a learner knows",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 45 of Psychology, Built: item response theory. <bookmark mark='a'/> We'll build the Rasch "
-            "model and derive why the sum score is all you need. We'll add discrimination and guessing, and measure "
-            "how much each item tells you. We'll estimate items by marginal maximum likelihood, on real test data. "
-            "We'll build an adaptive test and compare it with fixed forms. We'll fit rating scales, find unfair items "
-            "and link two forms. And we'll see how national surveys report a population, and how software tracks "
-            "what a learner knows."
-        ) as vo:
+            "This is Part 45 of Psychology, Built: item response theory."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

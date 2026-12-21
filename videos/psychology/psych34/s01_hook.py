@@ -26,7 +26,7 @@ class Hook(VoiceoverScene):
         self.board()
         self.result()
         self.question()
-        self.objectives()
+        self.part()
 
     def basement(self):
         head = heading(r"1961: \ a basement at Yale")
@@ -177,29 +177,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 34", font_size=34, color=GREY_B), label(r"Social Influence", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"norms and conformity: \ Sherif's light, \ Asch's lines, \ and what later samples found",
-            r"obedience: \ Milgram's variations as a dose-response curve, \ and what the archives show",
-            r"the prison study and the 38 witnesses: \ two stories and their records",
-            r"bystanders, \ audiences, \ loafers and groups that decide",
-            r"persuasion: \ two routes, \ and norms in the field",
-            r"thresholds, \ opinions on networks, \ contagion and the wisdom of crowds, \ computed",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 34 of Psychology, Built: social influence, the first part of Act Nine, on other people. "
-            "<bookmark mark='a'/> We'll start with norms and conformity: Sherif's moving light, Asch's lines, and "
-            "what later samples found. We'll redraw obedience as a dose-response curve across Milgram's variations, "
-            "and read what his archives show. We'll take two famous stories, the prison study and the thirty-eight "
-            "witnesses, and set them against their records. We'll meet bystanders, audiences, loafers and groups "
-            "that decide. We'll look at persuasion's two routes and at norms tested in the field. And we'll compute "
-            "thresholds, opinions on networks, contagion and the wisdom of crowds."
-        ) as vo:
+            "This is Part 34 of Psychology, Built: social influence, the first part of Act Nine, on other "
+            "people."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=22.0)
         self.clear_scene()

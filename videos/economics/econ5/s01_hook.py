@@ -29,7 +29,6 @@ class Hook(VoiceoverScene):
         self.samuelson()
         self.question()
         self.title()
-        self.objectives()
 
     def receipt(self):
         rows = [(r"week 1", r"fish \ 3 @ \$4", r"coconuts \ 8 @ \$3"),
@@ -165,30 +164,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act II \ $\cdot$ \ Choosing", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"choose a bundle on eleven budgets yourself, \ and keep your choices for later",
-            r"preferences, \ utility as a label, \ and the shapes of wanting",
-            r"the budget, \ the tangency, \ corners, \ kinks, \ and the tax credit people bunch at",
-            r"revealed preference: \ Samuelson, \ Houthakker, \ Afriat, \ and your own consistency score",
-            r"what rationality does not assume, \ how consistent people are, \ and machines that choose",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part opens Act Two, on choosing. <bookmark mark='a'/> You'll choose a bundle on eleven budgets "
-            "yourself, and keep your answers. <bookmark mark='b'/> We'll build preferences, utility and the shapes "
-            "they take. <bookmark mark='c'/> We'll find the best bundle on a budget, including the corners and "
-            "kinks real budgets have, and the tax credit thousands of Americans bunch at. <bookmark mark='d'/> Then "
-            "revealed preference, from Samuelson to Afriat, and your own consistency score. "
-            "<bookmark mark='e'/> And finally what rationality does and doesn't assume, how consistent children, "
-            "students, Dutch households and even a language model are, and what the frontier is doing with it."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

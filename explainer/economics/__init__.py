@@ -31,6 +31,7 @@ import numpy as np
 
 from explainer.ai import *  # noqa: F401,F403
 from explainer.ai import zh  # noqa: F401
+from explainer.director import DirectedScene as VoiceoverScene  # noqa: F401  (every scene is filmed by the director)
 from explainer.analysis import label, note, wrapped_label  # noqa: F401
 from explainer.economics.style import DESIGN_COLOR, DIAL_STATUS, E  # noqa: F401
 

@@ -29,8 +29,8 @@ ZH = {
         "人格心理学的故事有三个转折。<bookmark mark='a'/>五十年的因素分析，把词典里的词归结为五个宽泛的维度。<bookmark mark='b'/>在这期间，1968年，沃尔特·米歇尔几乎终结了这个领域，他表明一种特质对任何单一行为的预测都很弱。<bookmark mark='c'/>答案最终是一堂测量课：一次行为是一个充满噪声的样本，而许多次行为不是。<bookmark mark='d'/>如今，一串点击就能估计出这五种特质，这又提出了新的问题：它们是用来做什么的。",
     "So this part asks whether there's a you that stays the same.":
         "所以这一部分要问：是否存在一个保持不变的你。<bookmark mark='a'/>跨越情境：在聚会上和在葬礼上，在工作中和在家里。<bookmark mark='b'/>跨越岁月：在二十岁和在六十岁。<bookmark mark='c'/>如果存在，它由什么构成，它能预测什么，又由谁来测量它。",
-    'This is Part 33 of Psychology, Built: personality':
-        "这是《心理学，从零搭建》第33部分：人格，第八幕的第二部分，这一幕讲人与人如何不同。<bookmark mark='a'/>我们会跟随那些词语走到五个因素，并在两千八百人的回答中重新计算它们。我们会看到把人分成类型丢掉了什么。我们会把人和情境拆开，看清为什么一次行为说明很少，而许多次行为说明很多。我们会测量一生中的稳定与变化，并追问一个人能否有意地改变。我们会权衡特质从何而来、能预测什么，并用第3部分的标准审视弗洛伊德的传统。最后，我们会在一个维度和许多维度上比较女性与男性，并从一串点赞中读出人格。",
+    "This is Part 33 of Psychology, Built: personality, the second part of Act Eight, on how people differ.":
+        "这是《心理学，从零搭建》第33部分：人格，第八幕的第二部分，这一幕讲人与人如何不同。",
     'Chapter one. From words to five.':
         '第1章。从词语到五个因素。',
     'The reduction took fifty years.':

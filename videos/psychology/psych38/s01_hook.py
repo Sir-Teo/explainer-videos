@@ -24,7 +24,7 @@ class Hook(VoiceoverScene):
         self.count()
         self.weird()
         self.question()
-        self.objectives()
+        self.part()
 
     def count(self):
         head = heading(r"Who is in the experiments?")
@@ -118,28 +118,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 38", font_size=34, color=GREY_B), label(r"Culture and Morals", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"who psychology's samples are, \ and an illusion that varies",
-            r"independent and interdependent selves, \ and where cultural differences come from",
-            r"measuring across cultures: \ the reference-group effect",
-            r"cultural evolution: \ conformity, \ prestige, \ and population size",
-            r"moral psychology: \ intuition, \ reasoning, \ and one trolley in 42 countries",
-            r"infants and morality, \ and what does travel",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 38 of Psychology, Built: culture and morals, the last part of Act Nine. "
-            "<bookmark mark='a'/> We'll see who psychology's samples are, and an illusion that varies. We'll meet "
-            "independent and interdependent selves, and theories of where cultural differences come from. We'll "
-            "see how a simple rating scale can hide a real difference. We'll write down the mathematics of "
-            "conformity, prestige and population size. We'll turn to moral psychology, and to one trolley in forty-"
-            "two countries. And we'll end with infants, and with what does travel."
-        ) as vo:
+            "This is Part 38 of Psychology, Built: culture and morals, the last part of Act Nine."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

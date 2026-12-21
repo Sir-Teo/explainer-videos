@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.how()
         self.question()
         self.title()
-        self.objectives()
 
     def railway(self):
         B = load("bart")
@@ -123,30 +122,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act X \ $\cdot$ \ The Graduate Core", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"what makes a model structural, \ and why new policies need one",
-            r"maximum likelihood, \ the generalized method of moments, \ simulation",
-            r"identification: \ which facts in the data pin down which parameters",
-            r"calibration, \ sufficient statistics, \ validation, \ and bounds",
-            r"the Island's commuters and households, \ estimated with the truth known",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "By the end of this part you will be able to say <bookmark mark='a'/> what makes a model structural, "
-            "and why a forecast of a new policy needs one; <bookmark mark='b'/> how maximum likelihood, the "
-            "generalized method of moments and simulation estimate its parameters, with standard errors; "
-            "<bookmark mark='c'/> which facts in the data pin down which parameters, and how to check; <bookmark "
-            "mark='d'/> where calibration, sufficient statistics, validation against experiments and bounds fit "
-            "in; <bookmark mark='e'/> and you will have watched all of it done on the Island, where the truth is "
-            "known, so every estimate can be graded."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

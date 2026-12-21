@@ -29,8 +29,8 @@ ZH = {
         "Psyche可以搭建同样的两摞。<bookmark mark='a'/>七十四项试验，药物有真实而适度的效应。每一项阳性试验都发表了，其余的发表了大约三分之一。<bookmark mark='b'/>左边是全部七十四项，大约一半是阳性的。右边是发表的五十一项，四分之三是阳性的。<bookmark mark='c'/>合并全部试验，效应约为零点三一。只合并发表的，约为零点三七。没有任何造假。光是过滤就造成了这一切。",
     'So this part asks what a whole literature says, and whether it can be trusted to say it. <':
         "所以这一部分要问：整个文献在说什么，它说的能信吗？<bookmark mark='a'/>合并研究，以及研究中隐藏的调节变量。<bookmark mark='b'/>看见过滤，并对它进行校正。<bookmark mark='c'/>去除过滤的研究设计，以及抓出不可能数字的法证方法。<bookmark mark='d'/>许多分析者、薄弱的理论，以及用这个系列自己的工具审计这个系列自己的账本。",
-    "This is Part 50 of Psychology, Built: the weight of evidence. <bookmark mark='a'/> We'll c":
-        "这是《心理学，从零搭建》的第50部分：证据的分量。<bookmark mark='a'/>我们将用固定效应和随机效应合并研究，并画出预测区间。我们将看到调节变量为什么会隐藏起来。我们将阅读漏斗图，并在已知真相的文献上运行每一种校正方法。我们将看到注册报告去除了什么。我们将用GRIM、SPRITE和statcheck检验报告的数字，看看伪造的数据是如何被发现的。我们还将画出一条设定曲线，认识米尔的悖论，并用账本自己的工具审计账本。",
+    "This is Part 50 of Psychology, Built: the weight of evidence.":
+        "这是《心理学，从零搭建》的第50部分：证据的分量。",
     'Chapter one. On you: a mean that cannot be, and four numbers.':
         '第1章。在你身上：一个不可能的均值，以及四个数字。',
     "First, a test you can do in your head. <bookmark mark='a'/> Twenty-eight people each give ":

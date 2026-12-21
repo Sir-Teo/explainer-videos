@@ -17,7 +17,7 @@ class Hook(VoiceoverScene):
         self.mask()
         self.patients()
         self.question()
-        self.objectives()
+        self.part()
 
     def care(self):
         card = care_card().move_to([0, 0, 0])
@@ -126,29 +126,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 41", font_size=34, color=GREY_B),
                       label(r"Psychosis, \ Addiction and Development", font_size=50))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"schizophrenia: \ symptoms, \ course and the dopamine story",
-            r"aberrant salience, \ and hallucination as inference",
-            r"causes: \ many genes, \ some environments, \ and a theory that did harm",
-            r"addiction as reward learning captured by a drug, \ computed",
-            r"environment, \ recovery, \ and a treatment built on conditioning",
-            r"autism and ADHD: \ histories, \ myths, \ models and evidence",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 41 of Psychology, Built: psychosis, addiction and development. <bookmark mark='a'/> We'll "
-            "meet schizophrenia, its course, and the dopamine story. We'll model aberrant salience, and hallucination "
-            "as inference. We'll weigh the causes: many genes, some environments, and a theory that did harm. We'll "
-            "compute addiction as reward learning captured by a drug, and look at environment, recovery and a "
-            "treatment built on conditioning. And we'll take autism and ADHD through their histories, myths, models "
-            "and evidence."
-        ) as vo:
+            "This is Part 41 of Psychology, Built: psychosis, addiction and development."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

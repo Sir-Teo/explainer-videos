@@ -29,8 +29,8 @@ ZH = {
         "答案来自丹麦。<bookmark mark='a'/>二十世纪五十年代，数学家格奥尔格·拉施受托比较儿童在没有共同题目的不同测验上的阅读水平。<bookmark mark='b'/>在1960年的书中，他为一个人与一道题的单次相遇建模：成功的几率只取决于能力减去难度。<bookmark mark='c'/>于是人和题目分离开来。比较能力可以不依赖题目，比较题目也可以不依赖人。<bookmark mark='d'/>从这个想法中产生了自适应测验、关于不公平题目的统计定义、全国性的学生知识调查，以及追踪学习者掌握了什么的方法。",
     'So this part asks how to measure with questions that differ from person to person.':
         "所以这一部分要问：当每个人回答的题目都不同，如何测量。<bookmark mark='a'/>经典分数做不到的事，以及能做到的拉施模型。<bookmark mark='b'/>区分度、猜测，以及一道题能告诉你多少。<bookmark mark='c'/>估计、自适应测验和评定量表。<bookmark mark='d'/>还有公平的题目、相互链接的试卷、全国性调查，以及学习。",
-    'This is Part 45 of Psychology, Built: item response theory.':
-        "这是《心理学，从零搭建》第45部分：项目反应理论。<bookmark mark='a'/>我们将构建拉施模型，并推导为什么总分就是你需要的全部。我们将加入区分度和猜测，并衡量每道题告诉你多少。我们将在真实测验数据上，用边际最大似然估计题目参数。我们将构建一个自适应测验，并与固定试卷比较。我们将拟合评定量表，找出不公平的题目，并链接两份试卷。我们还将看到全国性调查如何报告一个总体，以及软件如何追踪学习者掌握了什么。",
+    "This is Part 45 of Psychology, Built: item response theory.":
+        "这是《心理学，从零搭建》第45部分：项目反应理论。",
     'Chapter one. On you: an adaptive test, and four numbers.': "第1章。在你身上：一次自适应测验，四个数字。",
     'First, watch an adaptive test at work.':
         "首先，看一次自适应测验是如何工作的。Psyche来做这次测验，真实能力是一点三。<bookmark mark='a'/>每道题的选择，都是在当前估计值上信息量最大的那一道：这个人大约有一半机会答对的题。<bookmark mark='b'/>答对就给更难的题，答错就给更容易的。每个标记都位于那道题的难度上。<bookmark mark='c'/>估计值周围的带子随着每次作答而收窄，当标准误降到零点三以下时测验停止。<bookmark mark='d'/>在课程网站上，你可以自己做一次简短的自适应测验。它不计分，也不保存任何东西。",

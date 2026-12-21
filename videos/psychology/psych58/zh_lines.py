@@ -27,8 +27,8 @@ ZH = {
         "1959年，休伯尔和维泽尔在猫的视觉皮层中发现了一些细胞，它们只对某一位置、某一朝向的边缘作出反应。第13部分讲过这个故事。<bookmark mark='a'/>这里有另一条通向同样细胞的路。Psyche的世界是一幅枯叶图像：大小和明暗随机的圆盘层层堆叠，这是自然场景统计特性的一个标准替身。<bookmark mark='b'/>六十四个单元必须描述它的小块图像，并且要让尽可能少的单元处于活跃状态。<bookmark mark='c'/>没有人告诉它们该变成什么。它们一开始是随机的图块。<bookmark mark='d'/>十步之后，没什么变化。五十步之后，出现了结构。<bookmark mark='e'/>四百步之后，它们变成了小的、有朝向的边缘检测器：第13部分的简单细胞，从一个原理中长了出来。",
     "So this part asks: is there one principle from which the mind's mechanisms follow? <bookma":
         "所以这一部分要问：是否存在一个原理，心智的各种机制都由它推出？<bookmark mark='a'/>1961年，霍勒斯·巴洛提出，感觉神经元的存在是为了去除其输入中的冗余。<bookmark mark='b'/>1996年，布鲁诺·奥尔斯豪森和大卫·菲尔德在自然照片上运行了你刚刚看到的那种优化，得到了同样的结果。一个优化原理产生了生物学。<bookmark mark='c'/>我们会追踪它的后代：高效编码、预测编码，以及自由能原理，一个声称能解释大脑所做的一切的理论。<bookmark mark='d'/>我们还会提出每个宏大理论都必须回答的问题：它必须冒什么风险？",
-    "This is Part 58 of Psychology, Built: the efficient, predictive brain. <bookmark mark='a'/":
-        "这是《心理学，从零搭建》第58部分：高效、预测的大脑。<bookmark mark='a'/>我们会从效率推导出中心-周边细胞和边缘检测器。我们会从高效编码预测后效和偏差。我们会从率失真理论推导出泛化，并认识归一化的那一个方程。我们会一步一步构建预测编码和自由能。我们会权衡贝叶斯脑、资源理性和学习规则。我们还会追问一个统一理论必须冒什么风险。",
+    "This is Part 58 of Psychology, Built: the efficient, predictive brain.":
+        "这是《心理学，从零搭建》第58部分：高效、预测的大脑。",
     'Chapter one. On you: an after-effect, and four numbers.':
         '第1章。在你身上：一种后效，以及四个数字。',
     "First, an experiment on you. <bookmark mark='a'/> Look at the small yellow bar between the":

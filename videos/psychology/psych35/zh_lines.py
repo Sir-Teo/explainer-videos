@@ -30,8 +30,8 @@ ZH = {
         "费斯廷格此前已经在现实中观察过失调。<bookmark mark='a'/>1954年，芝加哥的一个小团体相信，一场洪水将在12月21日毁灭世界，而团体成员会获救。<bookmark mark='b'/>费斯廷格、亨利·里肯和斯坦利·沙赫特加入了这个团体，观察预言落空时会发生什么。<bookmark mark='c'/>那一天过去后，最投入的成员变得更加投入，他们写的书还报告说，这些成员开始寻找皈依者。<bookmark mark='d'/>后来对落空预言的研究没有发现这种转向招募的现象，这项研究的方法也受到批评。这个故事最好有所保留地看待。",
     'So this part asks how you read a mind, including your own.':
         "所以这一部分要问：你怎样读一个心智，包括你自己的。<bookmark mark='a'/>人们用关于隐藏原因的理论来解释行为：特质、情境、信念和愿望。<bookmark mark='b'/>他们对自己也用同样的理论，而他们对自己的报告可能是错的。<bookmark mark='c'/>这一部分的中段，是心理学中受重复危机打击最重的领域。<bookmark mark='d'/>到了最后，读心被写成推断，用的是贝叶斯法则。",
-    'This is Part 35 of Psychology, Built: social cognition':
-        "这是《心理学，从零搭建》的第35部分：社会认知，第九幕的第二部分。<bookmark mark='a'/>我们会像凯利那样，把归因当作方差分析，并认识对应偏差。我们会把失调与自我知觉放在一起比较，并读一读在三十九个实验室进行的重复实验。我们会权衡态度与行为，以及自我那些讨好自己的错觉，包括邓宁-克鲁格效应。我们会看到十分之一秒内形成的第一印象，以及薄片能预测什么。我们会追踪两次崩塌，行为启动和力量姿势。最后，我们会把读心写成逆向规划，并检验内省的极限。",
+    "This is Part 35 of Psychology, Built: social cognition, the second part of Act Nine.":
+        "这是《心理学，从零搭建》的第35部分：社会认知，第九幕的第二部分。",
     'Chapter one. On you: shapes and numbers.':
         '第一章。关于你：图形与数字。',
     'Before anything else, watch three shapes':

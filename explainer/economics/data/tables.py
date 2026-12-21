@@ -2049,7 +2049,8 @@ SVB_2023 = Table(
     key="svb_2023",
     cite="M. S. Barr, testimony before the Senate Committee on Banking, Housing, and Urban Affairs, 28 March 2023; "
          "Board of Governors of the Federal Reserve System, Review of the Federal Reserve's Supervision and Regulation "
-         "of Silicon Valley Bank (April 2023), \"Evolution of Silicon Valley Bank\"",
+         "of Silicon Valley Bank (April 2023), \"Evolution of Silicon Valley Bank\"; SVB Financial Group, Form 10-K for "
+         "2022 (total deposits)",
     tag="Barr (2023); the Federal Reserve's review (April 2023)",
     where="the testimony (the withdrawals of 9 March and the requests for 10 March); the review (uninsured share, "
           "capital ratio); the held-to-maturity portfolio and its fair value from the bank's year-end 2022 accounts as "
@@ -2058,7 +2059,7 @@ SVB_2023 = Table(
     checked="2026-11-20",
     data={
         "withdrawn_mar9": 42e9, "requested_mar10": 100e9, "uninsured_share": 0.94, "cet1": 0.12,
-        "htm_book": 91e9, "htm_gap": 15e9,
+        "htm_book": 91e9, "htm_gap": 15e9, "deposits_2022": 173.1e9,
     },
 )
 STRESS_2022 = Table(

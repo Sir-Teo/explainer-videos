@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.two()
         self.question()
         self.title()
-        self.objectives()
 
     def collectors(self):
         rows = VGroup(
@@ -116,30 +115,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VI \ $\cdot$ \ Money and the Cycle", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"how long prices last: \ a guess, \ then the evidence; \ why prices stick",
-            r"Calvo's pricing and the New Keynesian Phillips curve, \ derived",
-            r"a dynamic IS curve, \ the Taylor rule, \ and the three equations solved",
-            r"the divine coincidence; \ optimal policy; \ menu costs and the selection effect",
-            r"the zero lower bound and forward guidance; \ medium-scale models; \ a dial",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> A guess about how long prices last, then the evidence, and why "
-            "prices stick at all. <bookmark mark='b'/> Calvo's model of price setting, and the Phillips curve it "
-            "implies, derived. <bookmark mark='c'/> The household's side as a dynamic IS curve, the central bank as "
-            "a Taylor rule, and the three equations solved together. <bookmark mark='d'/> When stabilizing "
-            "inflation also stabilizes output, what the best policy looks like, and why menu costs can make money "
-            "matter less than Calvo says. <bookmark mark='e'/> And the zero lower bound, the puzzle of forward "
-            "guidance, the bigger models central banks actually use, and a dial."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

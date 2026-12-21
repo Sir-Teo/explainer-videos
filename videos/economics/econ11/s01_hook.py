@@ -18,7 +18,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def rand(self):
         f = tables.FLOOD_1952.data
@@ -154,31 +153,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act III \ $\cdot$ \ Markets", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"play the guessing game; \ dominance, \ iterated elimination, \ Nash equilibrium",
-            r"four games that describe social life; \ mixed strategies, \ tested on penalty kicks",
-            r"games in time: \ subgame perfection, \ the centipede, \ the ultimatum game",
-            r"repetition: \ the folk theorem, \ Axelrod's tournaments, \ correlated equilibrium, \ evolution",
-            r"levels of thinking fitted to data, \ incomplete information, \ bargaining, \ and learning at scale",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Three, on markets, with the tool for markets of a few. "
-            "<bookmark mark='a'/> You'll play a guessing game, and we'll use it to meet dominance, the iterated "
-            "elimination of bad choices, and Nash equilibrium. <bookmark mark='b'/> Four simple games that describe "
-            "much of social life, and mixed strategies, tested on professional footballers. "
-            "<bookmark mark='c'/> Games that unfold in time: credible threats, the centipede and the ultimatum game. "
-            "<bookmark mark='d'/> Repetition: the folk theorem, Axelrod's tournaments, the traffic light, and "
-            "evolution. <bookmark mark='e'/> And levels of thinking fitted to data, games with private information, "
-            "bargaining, and how machines now learn to play."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

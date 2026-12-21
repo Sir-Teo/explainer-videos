@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.jims()
         self.strangers()
         self.design()
-        self.objectives()
+        self.part()
 
     def jims(self):
         b = archive.BOUCHARD_1990.data
@@ -142,32 +142,11 @@ class Hook(VoiceoverScene):
             self.play(Indicate(res, color=WHITE, scale_factor=1.03))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 9", font_size=34, color=GREY_B), label(r"Genes and Evolution", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"why families cannot separate genes from homes, \ and the designs that can",
-            r"many small genes make a bell curve; \ the twin formula and its diagram",
-            r"the twin design on the Pool: \ where it finds the truth, \ and four ways it fails",
-            r"what heritability is not",
-            r"the search for the genes: \ a failed decade, \ then a million tests",
-            r"what a polygenic score can say about one person, \ and what evolution can say about us all",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part nine: genes and evolution. <bookmark mark='a'/> We'll see why families can't separate "
-            "genes from homes, and meet the designs that can. <bookmark mark='b'/> We'll watch many small "
-            "genes add up to a bell curve, derive the formula that twin studies use, and draw the first "
-            "path diagram of the series. <bookmark mark='c'/> We'll run the twin design on the Pool, where "
-            "we know the truth, and then break its assumptions one at a time. <bookmark mark='d'/> We'll "
-            "list what heritability is not, which is longer than what it is. <bookmark mark='e'/> We'll "
-            "follow the search for the genes themselves, through a decade of findings that weren't there, "
-            "to a million tests at once. <bookmark mark='f'/> And we'll ask what a genetic score can say "
-            "about one person, and what evolution can say about all of us."
-        ) as vo:
+            "Part nine: genes and evolution."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

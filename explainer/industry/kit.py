@@ -253,10 +253,12 @@ def estimate_tag(text: str = "estimate: this film's model, with its range", corn
 
 
 # --------------------------------------------------------------------------------------------------------- the scene
+from manim import MovingCameraScene as _MovingCameraScene  # noqa: E402
+
 from explainer.voiceover import VoiceoverScene as _VoiceoverScene  # noqa: E402
 
 
-class IndustryScene(_VoiceoverScene):
+class IndustryScene(_VoiceoverScene, _MovingCameraScene):
     """Every *Industry, Built* scene.  It films through a moving camera so that narration is never spoken over a frozen
     frame: a wait of more than a moment becomes a slow push-in (the camera closes in by a few per cent, the
     documentary's slow zoom, and on a long beat eases back out and in again), which leaves every object where the scene put it, so hand-placed arrows and labels stay
@@ -266,8 +268,8 @@ class IndustryScene(_VoiceoverScene):
     DRIFT_MAX = 0.025        # at most this much per beat, so nothing near the edge leaves the frame
 
     def __init__(self, **kw):
-        from manim import MovingCamera
-        kw.setdefault("camera_class", MovingCamera)
+        # A MovingCameraScene, not only a scene with a MovingCamera: manim redraws the still objects while the frame
+        # moves only for the former, and without it the push-in renders as a frozen picture.
         super().__init__(**kw)
         self._drift = 0.0
         self._dir = 1

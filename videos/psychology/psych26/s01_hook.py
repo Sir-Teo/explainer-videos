@@ -20,7 +20,7 @@ class Hook(VoiceoverScene):
         self.reveal()
         self.story()
         self.question()
-        self.objectives()
+        self.part()
 
     def _programme(self, title, a, b, color):
         head = label(title, font_size=26, color=GREY_A)
@@ -171,29 +171,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 26", font_size=34, color=GREY_B), label(r"Judgment and Choice", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"expected value and utility, \ the axioms, \ and Allais's violation in the probability triangle",
-            r"prospect theory's value and weighting functions, \ and the fourfold pattern computed",
-            r"prospect theory fitted to 1{,}928 open choice problems \ and cross-validated",
-            r"heuristics and biases, \ natural frequencies, \ and take-the-best against regression",
-            r"the hot-hand bias computed exactly, \ and hyperbolic discounting's reversals",
-            r"decisions from experience, \ two systems, \ and decision by sampling",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 26 of Psychology, Built, the ninth part of Act Five, on thinking: judgment and choice. "
-            "<bookmark mark='a'/> We'll set out expected value and utility and watch Allais break them. We'll build "
-            "prospect theory's two curves and compute the fourfold pattern of risk. We'll fit the theory to almost "
-            "two thousand open choice problems and cross-validate it. We'll meet the heuristics, the frequencies that "
-            "tame them, and a simple rule that beats regression. We'll compute the bias hidden in the hot-hand "
-            "studies, and the reversals of a mind that discounts the future hyperbolically. And we'll finish with "
-            "choices learned from experience, the idea of two systems, and where values come from."
-        ) as vo:
+            "This is Part 26 of Psychology, Built, the ninth part of Act Five, on thinking: judgment and "
+            "choice."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

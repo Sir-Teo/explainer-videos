@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.turn()
         self.question()
         self.title()
-        self.objectives()
 
     def malthus(self):
         t = tables.MALTHUS_1798.data
@@ -111,30 +110,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act V \ $\cdot$ \ The Long Run", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"when the climb began; \ the Malthusian model, \ derived and run",
-            r"Malthus tested on seven centuries of English wages; \ the Black Death as an experiment",
-            r"why Britain, \ why 1760, \ why not China; \ the great divergence",
-            r"the Industrial Revolution in numbers; \ the demographic transition; \ one model for it all",
-            r"was it good? \ a dial on growth before the escape; \ forecasts; \ deep roots",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part opens Act Five, the long run. <bookmark mark='a'/> You'll find when the climb began, then "
-            "derive the Malthusian model and run it. <bookmark mark='b'/> You'll test it on seven centuries of "
-            "English wages, and watch the Black Death run Malthus's mechanism backwards. <bookmark mark='c'/> Then "
-            "the arguments over why Britain, why the 1760s, and why not China, and a data film of the great "
-            "divergence. <bookmark mark='d'/> The Industrial Revolution in numbers, the demographic transition, and "
-            "one model for the whole story. <bookmark mark='e'/> And whether it was good, a dial on growth before "
-            "the escape, a famous failed forecast, and the frontier of deep roots."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

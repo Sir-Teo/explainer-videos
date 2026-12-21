@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.ebbinghaus()
         self.your_list()
         self.question()
-        self.objectives()
+        self.part()
 
     def ebbinghaus(self):
         e = archive.EBBINGHAUS_1885.data
@@ -114,31 +114,13 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 20", font_size=34, color=GREY_B), label(r"Memory I: \ Storing and Finding",
                                                                            font_size=60))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"savings and the forgetting curve: \ three laws fitted, \ and ACT-R's activation",
-            r"the serial-position curve and the order of recall, \ measured on open data",
-            r"encoding and cues: \ levels of processing; \ divers on land and under water",
-            r"SAM, \ and a context that drifts: \ derived, \ simulated, \ fitted by maximum likelihood",
-            r"a Hopfield network: \ storage by Hebb's rule, \ recall by settling, \ capacity near $0.14N$",
-            r"memory systems, \ recognition's two processes, \ and the hippocampus as an index",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 20 of Psychology, Built, the third part of Act Five, on thinking: memory, storing and "
-            "finding. <bookmark mark='a'/> We'll start with Ebbinghaus's curve and fit three laws to it, and meet "
-            "an equation that turns forgetting into a statement about the world. Then the shape and the order of "
-            "free recall, measured on an open dataset from more than a hundred people. Then what happens at learning "
-            "and at retrieval, including a famous experiment with divers and its replication. Then the two great "
-            "models of the search, ending with one in which a slowly drifting context does almost all the work, "
-            "derived and fitted. Then memories as the valleys of a network, the systems of memory in the brain, the "
-            "two ways of recognising a face, and the hippocampus as an index to the rest."
-        ) as vo:
+            "This is Part 20 of Psychology, Built, the third part of Act Five, on thinking: memory, storing "
+            "and finding."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=26.0)
         self.clear_scene()

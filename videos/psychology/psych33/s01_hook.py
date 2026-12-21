@@ -13,7 +13,7 @@ class Hook(VoiceoverScene):
         self.dictionary()
         self.three_turns()
         self.question()
-        self.objectives()
+        self.part()
 
     def dictionary(self):
         head = heading(r"1936: \ a dictionary, \ read for people")
@@ -97,29 +97,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 33", font_size=34, color=GREY_B), label(r"Personality", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"from 17{,}953 words to five factors, \ recomputed in 2{,}800 people's answers",
-            r"types against traits: \ what a median split throws away",
-            r"the person and the situation: \ why one act says little and many acts say a lot",
-            r"stability and change across life, \ and whether you can change on purpose",
-            r"where traits come from, \ what they predict, \ and Freud's tradition under Part 3's standards",
-            r"women and men in one dimension and in many, \ and personality read from a trail of likes",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 33 of Psychology, Built: personality, the second part of Act Eight, on how people differ. "
-            "<bookmark mark='a'/> We'll follow the words to five factors, and recompute them in two thousand eight "
-            "hundred people's answers. We'll see what sorting people into types throws away. We'll take the person "
-            "and the situation apart, and see why one act says little and many acts say a lot. We'll measure "
-            "stability and change across life, and ask whether you can change on purpose. We'll weigh where traits "
-            "come from and what they predict, and hold Freud's tradition to Part 3's standards. And we'll compare "
-            "women and men in one dimension and in many, and read personality from a trail of likes."
-        ) as vo:
+            "This is Part 33 of Psychology, Built: personality, the second part of Act Eight, on how people "
+            "differ."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=22.0)
         self.clear_scene()

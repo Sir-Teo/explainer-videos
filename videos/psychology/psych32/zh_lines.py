@@ -29,8 +29,8 @@ ZH = {
         "这一部分有三个事实必须放在一起。<bookmark mark='a'/>数学是优美的：整整一个相关矩阵，可以用一列数字来解释。<bookmark mark='b'/>测验能够预测：学业成绩、工作和健康，比心理学拥有的大多数测量都预测得更好。<bookmark mark='c'/>而在不到二十年里，在美国，测验分数被用来为给人绝育辩护。1927年，最高法院以八比一的票数认可了这种做法。<bookmark mark='d'/>这三个事实都是真的，而且都在这一部分里。",
     'So this part asks whether there is one thing that the word intelligence measures.':
         "所以这一部分要问：“智力”这个词测量的，是不是一样东西？<bookmark mark='a'/>我们从正向流形开始，看斯皮尔曼自己的表格，再看一套真实的测验组合，全部重新计算。<bookmark mark='b'/>然后我们推导因素分析，问到底是一个因素还是多个，并搭建三个不同的世界，它们产生相同的相关。<bookmark mark='c'/>接着是智商量表本身：它预测什么，它建立在什么之上，分数又如何变化。<bookmark mark='d'/>再之后是群体差异，我们会谨慎对待；还有伤害的历史，以及人们提出的其他种种“智力”。",
-    'This is Part 32 of Psychology, Built: intelligence, and the first part of Act Eight':
-        "这是《心理学，从零搭建》第32部分：智力，也是第八幕的第一部分，这一幕讲人与人如何不同。<bookmark mark='a'/>我们会用斯皮尔曼1904年的表格，以及霍尔津格和斯温福德的三百零一个孩子，重新计算正向流形。我们会推导因素模型，包括载荷和四分差。我们会检验一个因素对三个因素。我们会搭建一个共同原因的世界、一个抽样的世界和一个互利共生的世界，它们都产生同样的相关。我们会拆解智商量表、它的误差、它的效度，以及全距限制的统计学。我们会权衡遗传率、学校教育和弗林效应，并通过测量不变性来处理群体差异。最后，我们会直面伤害的历史，并把八项主张的重复记录记入账本。",
+    "This is Part 32 of Psychology, Built: intelligence, and the first part of Act Eight, on how people differ.":
+        "这是《心理学，从零搭建》第32部分：智力，也是第八幕的第一部分，这一幕讲人与人如何不同。",
     'Chapter one. The positive manifold.':
         '第1章。正向流形。',
     "Here is Spearman's table.":

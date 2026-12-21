@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.morning()
         self.objection()
         self.patches()
-        self.objectives()
+        self.part()
 
     def morning(self):
         f = archive.FECHNER_1860.data
@@ -116,31 +116,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(rows[1], shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 11", font_size=34, color=GREY_B), label(r"The Threshold", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"Weber's fraction, \ and Fechner's step from a fraction to a scale",
-            r"the classical methods, \ and why a threshold is a curve and not a point",
-            r"a threshold of your own, \ fitted by maximum likelihood, \ with an interval",
-            r"staircases and a Bayesian rule: \ how to measure a threshold fast",
-            r"Stevens's numbers, \ and the quarrel between a logarithm and a power",
-            r"where Weber's law comes from, \ and where else it holds",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part eleven: the threshold, and the first act of the series on the senses. "
-            "<bookmark mark='a'/> We'll start with Weber's fraction, and Fechner's step from a fraction to "
-            "a scale. <bookmark mark='b'/> We'll run the classical methods, and see why a threshold is a "
-            "curve and not a point. <bookmark mark='c'/> You'll measure a threshold of your own, and we'll "
-            "fit it by maximum likelihood, with an interval. <bookmark mark='d'/> We'll see how a staircase "
-            "and a Bayesian rule measure a threshold fast. <bookmark mark='e'/> Then Stevens asks people for "
-            "numbers, and a logarithm quarrels with a power. <bookmark mark='f'/> And we'll ask where "
-            "Weber's law comes from, and where else it holds."
-        ) as vo:
+            "Part eleven: the threshold, and the first act of the series on the senses."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.trade()
         self.question()
         self.title()
-        self.objectives()
 
     def challenge(self):
         who = point_cards([
@@ -130,30 +129,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VII \ $\cdot$ \ The World Economy", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"a game with four numbers; \ Ricardo; \ many goods; \ Japan opens",
-            r"factor proportions; \ Stolper and Samuelson; \ Leontief's paradox; \ the missing trade",
-            r"specific factors; \ tariffs and quotas; \ the optimal tariff",
-            r"protection for sale; \ trade agreements as a way out of a dilemma; \ compensation",
-            r"a new dial: \ the gains from trade; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> A game with four numbers, then Ricardo's own, then many goods, "
-            "and a test: Japan, opened to trade under American naval pressure in the 1850s. "
-            "<bookmark mark='b'/> A second theory, "
-            "in which what a country has decides what it sells, its theorems about who loses, and the paradox and "
-            "the puzzle that its tests turned up. <bookmark mark='c'/> Who loses first, and what a tariff does. "
-            "<bookmark mark='d'/> Why protection is for sale, why countries sign trade agreements, and whether the "
-            "winners can pay the losers. <bookmark mark='e'/> And a new dial: how much a country gains from trade."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

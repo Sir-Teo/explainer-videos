@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def london(self):
         uk = load("spectrum")["uk"]
@@ -150,30 +149,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IV \ $\cdot$ \ Failure and Design", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"bid twice for a canoe; \ the four formats, \ and why they are two games",
-            r"Vickrey's proof; \ shading, \ derived; \ revenue equivalence, \ and when it fails",
-            r"Myerson's reserve price; \ the winner's curse, \ in oil and in a jar of coins",
-            r"selling the airwaves, \ and what went wrong; \ the auction behind every search",
-            r"bonds and electricity; \ a dial for reserves; \ credible auctions and auto-bidders",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Four. <bookmark mark='a'/> You'll bid twice for Crusoe's old canoe, then meet "
-            "the four standard formats, and find that they are really two games. <bookmark mark='b'/> Vickrey's proof "
-            "that you should bid your value; how much to shade a bid, derived; and the theorem that the formats raise "
-            "the same money, with the ways it fails. <bookmark mark='c'/> Myerson's reserve price; and the winner's "
-            "curse, in oil fields and in a jar of coins. <bookmark mark='d'/> Selling the airwaves, and what went "
-            "wrong; and the auction behind every search. <bookmark mark='e'/> Then bonds and electricity, a dial for "
-            "reserve prices, and a frontier of credible auctions and machines that bid."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

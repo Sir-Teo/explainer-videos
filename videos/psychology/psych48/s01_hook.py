@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.estes()
         self.craft()
         self.question()
-        self.objectives()
+        self.part()
 
     def estes(self):
         d = load("jump")
@@ -88,28 +88,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 48", font_size=34, color=GREY_B), label(r"Modelling Behaviour", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"a cognitive model as a generative program",
-            r"maximum likelihood with restarts, \ and its traps",
-            r"parameter recovery, \ and parameters that trade off",
-            r"model comparison and model recovery",
-            r"posterior predictive checks, \ and hierarchical fits",
-            r"averages that describe no one, \ networks and language models",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 48 of Psychology, Built: modelling behaviour. <bookmark mark='a'/> We'll treat a cognitive "
-            "model as a program that generates behaviour. We'll fit it by maximum likelihood, with restarts, and meet "
-            "the traps. We'll check whether parameters can be recovered, and see two that trade off. We'll compare "
-            "models, and check that comparison can tell them apart. We'll ask whether a winning model reproduces the "
-            "data, and fit people as a population. And we'll see averages that describe no one, then neural networks "
-            "and language models offered as models of minds."
-        ) as vo:
+            "This is Part 48 of Psychology, Built: modelling behaviour."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

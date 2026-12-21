@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.care()
         self.colds()
         self.question()
-        self.objectives()
+        self.part()
 
     def care(self):
         card = care_card().move_to([0, 0, 0])
@@ -77,27 +77,11 @@ class Hook(VoiceoverScene):
            "mindfulness. <bookmark mark='c'/> The treatment gap, stepped care and feedback. <bookmark mark='d'/> And "
            "help at scale, and what failed.", font_size=27, buff=0.48)
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 57", font_size=34, color=GREY_B), label(r"Health and Care", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"stress and illness, \ and the limits of correlation",
-            r"placebo: \ what survives the critique, \ and why",
-            r"expectation as a prior on bodily signals; \ nocebo",
-            r"behaviour as treatment: \ adherence, \ diabetes prevention, \ sleep",
-            r"the treatment gap and stepped care, \ simulated",
-            r"lay counsellors, \ digital therapeutics, \ and personality and the heart",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 57 of Psychology, Built: health and care, the last part of Act Twelve. <bookmark mark='a'/> "
-            "We'll weigh stress and illness, and the limits of correlation. We'll see what survives of the placebo, "
-            "and why. We'll treat expectation as a prior on the body's signals. We'll make behaviour the treatment, "
-            "for diabetes and for sleep. We'll simulate the treatment gap and stepped care. And we'll meet lay "
-            "counsellors, digital therapeutics, and the personality that was said to cause heart attacks."
-        ) as vo:
+            "This is Part 57 of Psychology, Built: health and care, the last part of Act Twelve."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

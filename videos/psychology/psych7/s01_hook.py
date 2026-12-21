@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.accident()
         self.afterwards()
         self.question()
-        self.objectives()
+        self.part()
 
     def accident(self):
         g = archive.HARLOW_1868.data
@@ -142,32 +142,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(end, shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 7", font_size=34, color=GREY_B), label(r"The Brain", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the parts of a brain, \ and one line on what each is for",
-            r"speech lost two ways, \ and a diagram that predicted a third",
-            r"the logic of dissociation, \ and how one damaged system can fake two",
-            r"maps: \ the body and the visual field laid out on the cortex, \ and your own blind spot",
-            r"the man who could not make new memories, \ and the brain cut in two",
-            r"a brain that rewires, \ and today's answer to ``one place or everywhere?''",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part seven: the brain. <bookmark mark='a'/> We'll tour its parts, with one line on what each is "
-            "for. <bookmark mark='b'/> We'll meet two patients who lost speech in two different ways, and a "
-            "diagram that predicted a third way before anyone had seen it. <bookmark mark='c'/> We'll work "
-            "out the logic that lets damage test a theory, the double dissociation, and we'll show how a "
-            "single damaged system can fake one. <bookmark mark='d'/> We'll look at the maps on the cortex, "
-            "compute how much of yours is spent on the centre of your gaze, and find the hole in your own "
-            "field of view. <bookmark mark='e'/> We'll meet the man who could no longer make new memories, "
-            "and the patients whose brains were cut in two. <bookmark mark='f'/> And we'll end with a brain "
-            "that rewires itself, and with today's answer to the old question."
-        ) as vo:
+            "Part seven: the brain."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

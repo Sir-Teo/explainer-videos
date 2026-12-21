@@ -12,7 +12,6 @@ class Hook(VoiceoverScene):
         self.giants()
         self.question()
         self.title()
-        self.objectives()
 
     def _bars(self, P):
         h = np.array(P["height"])
@@ -174,29 +173,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VIII \ $\cdot$ \ Work and the State", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"a game; \ measures and their ethics; \ a century of top incomes",
-            r"Pareto tails from random growth, \ and why they moved so fast",
-            r"wealth and $r - g$; \ Kuznets's curve",
-            r"mobility: \ the elasticity, \ forty million tax records, \ places",
-            r"the world; \ does it matter; \ two dials; \ distributional tables; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> A game, then the measures and the ethics inside them, and a "
-            "century of top incomes. <bookmark mark='b'/> Where Pareto's long tails come from, and why they moved so "
-            "fast. <bookmark mark='c'/> Wealth, and Piketty's r against g; Kuznets's curve. <bookmark mark='d'/> "
-            "Then mobility: the elasticity between generations, forty million tax records, and the places where "
-            "children rise. <bookmark mark='e'/> Finally the world, whether inequality matters, two dials, the "
-            "distributional tables that analysts build, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

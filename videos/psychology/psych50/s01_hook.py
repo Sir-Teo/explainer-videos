@@ -19,7 +19,7 @@ class Hook(VoiceoverScene):
         self.turner()
         self.simulated()
         self.question()
-        self.objectives()
+        self.part()
 
     def turner(self):
         head = heading(r"Two piles of trials")
@@ -107,28 +107,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 50", font_size=34, color=GREY_B), label(r"The Weight of Evidence", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"fixed and random effects, \ heterogeneity and prediction intervals",
-            r"meta-regression, \ and why moderators hide",
-            r"funnels, \ Egger, \ PET-PEESE, \ trim-and-fill, \ selection models, \ p-curve",
-            r"registered reports, \ and what they remove",
-            r"GRIM, \ SPRITE and statcheck; \ fabrication detected",
-            r"specification curves, \ Meehl's paradox, \ and the Ledger audited",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 50 of Psychology, Built: the weight of evidence. <bookmark mark='a'/> We'll combine studies "
-            "by fixed and random effects, and draw prediction intervals. We'll see why moderators hide. We'll read "
-            "funnel plots, and run every correction method on literatures where the truth is known. We'll see what "
-            "registered reports remove. We'll test reported numbers with GRIM, SPRITE and statcheck, and see how "
-            "fabricated data were caught. And we'll draw a specification curve, meet Meehl's paradox, and audit the "
-            "Ledger with its own tools."
-        ) as vo:
+            "This is Part 50 of Psychology, Built: the weight of evidence."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.galvani()
         self.too_slow()
         self.four_equations()
-        self.objectives()
+        self.part()
 
     def galvani(self):
         head = heading(r"Bologna, the 1780s: \ a dead frog's leg kicks")
@@ -155,31 +155,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(side[3], shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 5", font_size=34, color=GREY_B), label(r"The Neuron", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"what a neuron is, \ and why its membrane holds a voltage",
-            r"the voltage clamp, \ and the four equations fitted to it",
-            r"the action potential computed: \ threshold, all-or-none, refractory period",
-            r"how it travels, \ and why its speed could be predicted",
-            r"what can be thrown away: \ two variables, then one",
-            r"what a spike train says, \ and what one cell can compute",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part five: the neuron. This opens the second act, in which we build the machine. "
-            "<bookmark mark='a'/> We start with what a neuron is, and why its membrane sits at a voltage in "
-            "the first place. <bookmark mark='b'/> Then the experiment that cracked it, the voltage clamp, and "
-            "the four equations. <bookmark mark='c'/> We'll compute the nerve signal from those equations and "
-            "find that its strangest properties, a threshold, a fixed size, a dead time afterwards, all fall "
-            "out. <bookmark mark='d'/> We'll send it down a fibre and recover its speed. <bookmark mark='e'/> "
-            "Then we'll throw most of the model away, twice, to see what's essential. <bookmark mark='f'/> And "
-            "we'll ask what a train of these signals can say, and how much one cell can compute by itself."
-        ) as vo:
+            "Part five: the neuron. This opens the second act, in which we build the machine."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

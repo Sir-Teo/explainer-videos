@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.twins()
         self.question()
         self.title()
-        self.objectives()
 
     def paper(self):
         rows = VGroup(
@@ -118,29 +117,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VI \ $\cdot$ \ Money and the Cycle", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"what a business cycle is, \ and how filters define it; \ which series leads",
-            r"dynamic programming: \ the cake, \ Bellman's equation, \ value function iteration",
-            r"the stochastic growth model; \ shocks as Markov chains; \ labour supply",
-            r"calibration; \ log-linearization; \ the saddle path as a count of roots",
-            r"the model beside the data; \ the critics; \ what survived; \ the Frisch dial",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> What a business cycle is, how a filter defines it, and a game: "
-            "which series turns first? <bookmark mark='b'/> Dynamic programming from scratch, with a cake. "
-            "<bookmark mark='c'/> The stochastic growth model, shocks as Markov chains, and why people work more in "
-            "a boom. <bookmark mark='d'/> Calibration, and how to solve the whole model by counting the roots of a "
-            "matrix. <bookmark mark='e'/> Then the model beside the data, its critics, what survived them, and a "
-            "new dial: how much people change their hours when wages change."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.yields()
         self.question()
         self.title()
-        self.objectives()
 
     def sentence(self):
         S = load("spreads")
@@ -135,30 +134,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VI \ $\cdot$ \ Money and the Cycle", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the balance sheet: \ reserves, \ a corridor and a floor; \ a seat in the chair in 1979",
-            r"how a rate reaches the economy; \ why its effects are hard to measure",
-            r"four ways to identify a policy shock, \ scored on the Island against the truth",
-            r"rules with the data of the day; \ the zero bound, \ QE, \ guidance, \ negative rates",
-            r"the neutral rate; \ the euro and the lender of last resort; \ communication; \ dials",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> The central bank's balance sheet, the market for reserves, and "
-            "how a rate is set there; then you take the chair in 1979. <bookmark mark='b'/> How the rate reaches "
-            "spending and prices, and why its effects are so hard to measure. <bookmark mark='c'/> Four answers to "
-            "that problem, each run on the Island, where the true effect is known. <bookmark mark='d'/> Policy rules "
-            "with the data of the day, and the tools for when the rate is at zero: asset purchases, promises, "
-            "negative rates. <bookmark mark='e'/> The neutral rate of interest, the euro crisis, the central bank's "
-            "words as a tool, and three dials."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

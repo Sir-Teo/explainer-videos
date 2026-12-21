@@ -29,8 +29,8 @@ ZH = {
         "从这些比较中，生长出一整门关于选择的科学。<bookmark mark='a'/>瑟斯顿：每个选项唤起一个波动的印象，选择跟随较大的那个。<bookmark mark='b'/>1959年，邓肯·卢斯用一条关于选择的公理取代了这些印象。<bookmark mark='c'/>1974年，丹尼尔·麦克法登用同一个模型预测人们会如何出行，这项工作后来获得了诺贝尔经济学奖。<bookmark mark='d'/>1982年，研究表明，一个没有人会选的诱饵会改变人们选什么。公理失效了，偏好随菜单而弯曲。",
     'So this part asks how to turn I prefer this one into a number':
         "所以这一部分要问：如何把“我更喜欢这个”变成一个数字，以及在问题和回答之间发生了什么。<bookmark mark='a'/>成对比较、瑟斯顿定律和卢斯公理。<bookmark mark='b'/>随机效用、逻辑模型，以及它失效的地方。<bookmark mark='c'/>诱饵、折中，以及为产品定价的联合分析研究。<bookmark mark='d'/>还有在一个调查问题和它的回答之间发生了什么。",
-    'This is Part 46 of Psychology, Built: scaling, surveys and choice.':
-        "这是《心理学，从零搭建》第46部分：标度、调查与选择。<bookmark mark='a'/>我们将推导瑟斯顿定律，并把它拟合到真实的偏好上。我们将用一个总是向上爬的简单算法拟合卢斯的模型。我们将说明，带有恰当噪声的随机效用会给出逻辑模型。我们将用一个模型构建出诱饵效应和折中效应。我们将做一项联合分析研究，为它的属性定价。我们还将跟随一个调查问题直到它的回答，经过反应风格和净推荐值。",
+    "This is Part 46 of Psychology, Built: scaling, surveys and choice.":
+        "这是《心理学，从零搭建》第46部分：标度、调查与选择。",
     'Chapter one. On you: twelve comparisons, and four numbers.': "第1章。在你身上：十二次比较，四个数字。",
     "First, a small version of Thurstone's task.":
         "首先，做一个小型的瑟斯顿任务。<bookmark mark='a'/>每一对，快速选一个。<bookmark mark='b'/>四个选项组成六对。数一数每个选项赢了几次。<bookmark mark='c'/>再检查一下自己。如果你选了海边而不是城市，选了城市而不是家，那你是不是也选了海边而不是家？<bookmark mark='d'/>在课程网站上，你可以自己做十二次比较，看它们变成一把尺子，还会遇到一个诱饵。",

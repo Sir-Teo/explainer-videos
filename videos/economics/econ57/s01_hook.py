@@ -8,7 +8,6 @@ class Hook(VoiceoverScene):
         self.two_scorecards()
         self.question()
         self.title()
-        self.objectives()
 
     def two_scorecards(self):
         sam = history_card(1966, r"Paul Samuelson, \ in \emph{Newsweek}", r"`Wall Street indexes predicted nine out "
@@ -90,30 +89,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XI \ $\cdot$ \ Economics at Work", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"how GDP and payrolls are made, \ revised and seasonally adjusted",
-            r"nowcasting: \ bridge equations and a factor model with the Kalman filter",
-            r"recession signals: \ the yield curve, \ the Sahm rule, \ and their false alarms",
-            r"scoring forecasts: \ bias, \ errors by horizon, \ Diebold and Mariano, \ combinations",
-            r"new data, \ text as data, \ and how to tell people about uncertainty",
-        ], color=E.ACCENT, font_size=29, width=13.0)
-        with self.voiceover(
-            "The last act of the series is economics at work, and it starts where most economists' days start: "
-            "with the data. By the end of this part you will know <bookmark mark='a'/> how GDP and payroll numbers "
-            "are made, revised and seasonally adjusted; <bookmark mark='b'/> how nowcasts are built, from bridge "
-            "equations to a factor model run through the Kalman filter; <bookmark mark='c'/> which signals warn of "
-            "recessions, and how often they cry wolf; <bookmark mark='d'/> how to score a forecast, and when one "
-            "forecaster really beats another; <bookmark mark='e'/> and what new data, text, and honest talk about "
-            "uncertainty add."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -33,8 +33,8 @@ ZH = {
         "这个问题之所以变成了实验，是因为一个人。<bookmark mark='a'/>D.B.在1973年做了手术，切除大脑后部的一处畸形，手术切掉了他右侧视觉皮层的一部分。此后，他视野的左半边失明了。在那里给他看东西，他说什么也没看到。<bookmark mark='b'/>劳伦斯·韦斯克兰茨、伊丽莎白·沃灵顿和同事们让他无论如何猜一猜：光在哪里，线是竖的还是横的？他猜对的比例远高于随机水平，而当他们给他看结果时，他大吃一惊。<bookmark mark='c'/>韦斯克兰茨称之为盲视，并在1986年写了一本关于D.B.的书：大脑使用了信息，却没有看见的体验。",
     'So what is the difference between information the brain uses and information you experience?':
         "那么，大脑使用的信息和你体验到的信息，区别在哪里？<bookmark mark='a'/>我们先从让这个问题变得科学的方法讲起：保持刺激不变，改变觉知，看看什么随之改变。<bookmark mark='b'/>然后是掩蔽、它引出的测量问题，以及盲视。<bookmark mark='c'/>接着是双眼竞争，以及全局工作空间的点燃，都会计算出来。<bookmark mark='d'/>然后是整合信息，为小网络计算出来，以及各理论事先就可能令它们难堪的实验达成一致的那一天。<bookmark mark='e'/>最后是钟面上的自由意志，以及意识丧失时会发生什么。",
-    'This is Part 27 of Psychology, Built,':
-        "这是《心理学，从零搭建》第27部分，第五幕“思维”的最后一部分：意识。<bookmark mark='a'/>我们会计算困扰每一个无意识知觉主张的标准问题，并追问盲视是否真的是盲的。我们会用适应和抑制构建双眼竞争，看看实验如何学会摆脱报告。我们会计算工作空间的点燃，以及一个整合信息的度量。我们会看两大主流理论的对抗性检验，并把利贝特的时钟解读为累积的噪声。最后，我们会讲意识的失去与寻回：睡眠、麻醉、无法回应的病人，以及一个复杂性指数。",
+    "This is Part 27 of Psychology, Built, the last part of Act Five, on thinking: consciousness.":
+        "这是《心理学，从零搭建》第27部分，第五幕“思维”的最后一部分：意识。",
     'Chapter one. The contrastive method.':
         '第一章。对比法。',
     'For most of the twentieth century, consciousness was thought too private to study.':

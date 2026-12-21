@@ -21,7 +21,7 @@ class Hook(VoiceoverScene):
     def construct(self):
         self.grow()
         self.question()
-        self.objectives()
+        self.part()
 
     def grow(self):
         d = load("sparse")
@@ -81,28 +81,12 @@ class Hook(VoiceoverScene):
            "we'll ask the question every grand theory must answer: what would it have to risk?", font_size=26,
            buff=0.48)
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 58", font_size=34, color=GREY_B),
                       label(r"The Efficient, \ Predictive Brain", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"derive centre-surround and edge detectors from efficiency",
-            r"predict after-effects and biases from an efficient code",
-            r"derive generalization from rate-distortion, \ and normalization's one equation",
-            r"build predictive coding, \ and the free energy, \ step by step",
-            r"weigh the Bayesian brain, \ resource rationality and learning rules",
-            r"ask what a unified theory would have to risk",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 58 of Psychology, Built: the efficient, predictive brain. <bookmark mark='a'/> We'll derive "
-            "centre-surround cells and edge detectors from efficiency. We'll predict after-effects and biases from an "
-            "efficient code. We'll derive generalization from rate-distortion theory, and meet normalization's one "
-            "equation. We'll build predictive coding and the free energy, step by step. We'll weigh the Bayesian "
-            "brain, resource rationality and learning rules. And we'll ask what a unified theory would have to risk."
-        ) as vo:
+            "This is Part 58 of Psychology, Built: the efficient, predictive brain."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

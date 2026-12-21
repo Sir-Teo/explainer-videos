@@ -24,7 +24,7 @@ class Hook(VoiceoverScene):
         self.squares()
         self.reveal()
         self.question()
-        self.objectives()
+        self.part()
 
     def squares(self):
         d = load("shadow")
@@ -110,30 +110,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 14", font_size=34, color=GREY_B), label(r"Seeing as Inference", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the inverse problem: \ why every image is ambiguous",
-            r"grouping, \ depth from two eyes, \ and the constancies, \ with the illusions they produce",
-            r"Bayes for perception: \ prior, \ likelihood, \ posterior, \ derived with Gaussians",
-            r"cue combination, \ and priors you can see: \ light from above, \ slow motion",
-            r"recognizing objects and faces, \ and deep networks as models of the ventral stream",
-            r"headsets, \ camouflage, \ machine vision, \ and where priors come from",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 14 of Psychology, Built: seeing as inference. <bookmark mark='a'/> We'll start with the "
-            "inverse problem, the reason every image is ambiguous. Then three things the visual system does about it: "
-            "grouping, depth from two eyes, and the constancies, with the illusions they produce when they're applied "
-            "in the wrong place. Then the mathematics of the bet, Bayes's rule for perception, derived with Gaussians; "
-            "how two cues should be combined, and how people do combine them; and two priors you can see for yourself. "
-            "Then recognizing objects and faces, and deep networks as models of the brain's object pathway. And at the "
-            "end, virtual-reality headsets, camouflage, machine vision, and the open question of where priors come "
-            "from."
-        ) as vo:
+            "This is Part 14 of Psychology, Built: seeing as inference."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=24.0)
         self.clear_scene()

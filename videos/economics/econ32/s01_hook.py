@@ -14,7 +14,6 @@ class Hook(VoiceoverScene):
         self.sheet()
         self.question()
         self.title()
-        self.objectives()
 
     def claim(self):
         H = load("hap")
@@ -147,31 +146,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VI \ $\cdot$ \ Money and the Cycle", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the budget constraint and debt dynamics; \ r minus g; \ the minister's budget",
-            r"the multiplier in theory, \ and in four kinds of evidence; \ tax changes",
-            r"automatic stabilizers; \ austerity; \ the 90\% threshold recomputed",
-            r"is debt a burden? \ tax smoothing; \ the fiscal theory of the price level",
-            r"sovereign default solved; \ modern monetary theory; \ two dials",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> The government's budget constraint and how debt evolves, which "
-            "turns on the gap between the interest rate and growth; then you balance a budget. "
-            "<bookmark mark='b'/> The multiplier in theory, and in four kinds of evidence, and what tax changes "
-            "do. <bookmark mark='c'/> Automatic stabilizers, the fight over austerity, and the ninety percent "
-            "threshold recomputed from the original data. <bookmark mark='d'/> Whether debt is a burden at all, "
-            "why debt should absorb wars, and a theory in which the budget sets the price level. "
-            "<bookmark mark='e'/> Sovereign default as a model solved on screen, modern monetary theory, and two "
-            "dials."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

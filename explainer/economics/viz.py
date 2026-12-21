@@ -3,6 +3,7 @@
 
 * Glyphs: :func:`person`, :func:`islander` (the Island's cast, one colour each), :func:`palm`, :func:`fish_glyph`,
   :func:`coconut`, :func:`island_shape`, :func:`cart`, :func:`loaf`, :func:`pin_glyph`, :func:`coin`.
+* :func:`money_squares`: an amount drawn to scale, one square a unit, so it can be paid out in front of the viewer.
 * :func:`game_stage`: the "Play it" frame, for the game the viewer plays.
 * :func:`trader_card`: a buyer's or a seller's card, with its private limit price (Chamberlin 1948; Smith 1962).
 * :func:`step_curve`, :func:`market_steps`: demand and supply as the staircases the cards make.
@@ -31,7 +32,7 @@ __all__ = ["area_sweep", "person", "islander", "palm", "fish_glyph", "coconut", 
            "scissors_logo", "game_stage", "countdown", "trader_card", "step_curve", "market_steps", "SECTORS", "PIPES", "tableau_map", "flowing",
            "SECTOR_SIZE", "study_card", "dial_face", "dial_board", "fact_card", "call_card", "is_ought_card", "quote_card",
            "source_card", "point_cards", "flow_chain", "quadrant", "heading", "panel", "hist", "CARD_FILL",
-           "PANEL_FILL", "accent_card", "dial_card"]
+           "PANEL_FILL", "accent_card", "dial_card", "money_squares"]
 
 
 def accent_card(w: float, h: float, color, fill_opacity: float = 0.96, center=ORIGIN) -> VGroup:
@@ -173,6 +174,21 @@ def coin(r: float = 0.22, color=None) -> VGroup:
     return VGroup(outer, inner)
 
 
+def money_squares(n: int, cols: int = 16, side: float = 0.24, gap: float = 0.05, color=GREY_A) -> VGroup:
+    """An amount drawn to scale: ``n`` squares of one unit each, filled from the bottom row up, each over an outline that
+    stays when the square leaves.  ``.units`` are the squares (the last is the top one), ``.ghosts`` the outlines; say on
+    screen what one square is."""
+    step = side + gap
+    at = [np.array([(k % cols) * step, (k // cols) * step, 0.0]) for k in range(n)]
+    ghosts = VGroup(*[Square(side_length=side, stroke_width=1.2, stroke_color=color, stroke_opacity=0.35).move_to(p)
+                      for p in at])
+    units = VGroup(*[Square(side_length=side, stroke_width=0, fill_color=color, fill_opacity=0.95).move_to(p)
+                     for p in at])
+    g = VGroup(ghosts, units)
+    g.ghosts, g.units = ghosts, units
+    return g.move_to(ORIGIN)
+
+
 def scissors_logo(size: float = 1.6, stroke_width: float = 7) -> VGroup:
     """The series' mark: Marshall's scissors.  A falling blue blade (demand) and a rising amber one (supply) that
     cross at a point, the price."""
@@ -202,6 +218,7 @@ def game_stage(width: float = 9.0, height: float = 5.0, tag: str = r"Play it", c
     tg.move_to(plate)
     g = VGroup(box, plate, tg).move_to(center)
     g.box, g.tag = box, VGroup(plate, tg)
+    g.wide_shot = True      # the viewer is playing: the camera keeps still
     return g
 
 

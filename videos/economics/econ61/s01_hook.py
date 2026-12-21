@@ -15,7 +15,6 @@ class Hook(VoiceoverScene):
         self.night()
         self.question()
         self.title()
-        self.objectives()
 
     def story(self):
         cards = VGroup(
@@ -145,30 +144,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XI \ $\cdot$ \ Economics at Work", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"a platform as a designed market: \ commissions, \ surge pricing, \ ranking and reputation",
-            r"ad auctions with quality scores and reserves, \ and why advertising is so hard to measure",
-            r"experiments at scale: \ peeking, \ variance reduction, \ and markets where units interfere",
-            r"causal machine learning in production: \ uplift, \ and long-term effects from surrogates",
-            r"gig work, \ the value of flexibility, \ and what free goods are worth",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part sixty set one firm's prices. This part runs a marketplace. By the end you will know <bookmark "
-            "mark='a'/> how a platform is designed, from its commission and surge pricing to its ranking and "
-            "ratings; <bookmark mark='b'/> how ad auctions work in practice, and why the return on advertising is "
-            "so hard to measure; <bookmark mark='c'/> how experiments are run at scale, and what goes wrong when "
-            "units interfere; <bookmark mark='d'/> how machine learning is used to target and to forecast long-term "
-            "effects; <bookmark mark='e'/> and what flexible work and free services are worth to the people who "
-            "use them."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

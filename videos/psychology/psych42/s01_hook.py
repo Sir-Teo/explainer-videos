@@ -9,7 +9,7 @@ class Hook(VoiceoverScene):
         self.eysenck()
         self.answer()
         self.question()
-        self.objectives()
+        self.part()
 
     def care(self):
         card = care_card().move_to([0, 0, 0])
@@ -108,27 +108,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 42", font_size=34, color=GREY_B), label(r"Does Therapy Work?", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"why everyone improves: \ regression to the mean and natural recovery",
-            r"controls, \ and how the control sets the effect",
-            r"meta-analysis by hand, \ the dodo bird and the alliance",
-            r"the therapies, \ and therapy against medication",
-            r"publication bias, \ and clinical significance derived",
-            r"treatments that harm, \ the body treatments, \ and the dose of therapy",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 42 of Psychology, Built: does therapy work? <bookmark mark='a'/> We'll see why everyone "
-            "improves, through regression to the mean and natural recovery. We'll see how the control condition "
-            "sets the effect. We'll do a meta-analysis by hand, and meet the dodo bird and the alliance. We'll weigh "
-            "the therapies, and therapy against medication. We'll measure publication bias, and derive clinical "
-            "significance. And we'll end with treatments that harm, the body treatments, and the dose of therapy."
-        ) as vo:
+            "This is Part 42 of Psychology, Built: does therapy work?"
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

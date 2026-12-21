@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.experiment()
         self.question()
         self.title()
-        self.objectives()
 
     def draw(self):
         O = tables.OREGON_2008.data
@@ -121,30 +120,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VIII \ $\cdot$ \ Work and the State", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"why markets underinsure; \ a game; \ the optimal benefit derived",
-            r"measuring both sides; \ moral hazard or liquidity; \ health insurance and Oregon",
-            r"pensions; \ defaults; \ disability insurance",
-            r"help for the working poor; \ a basic income; \ one yardstick",
-            r"three dials; \ actuaries and evaluators; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Why markets underinsure, a game, and the formula for the best "
-            "unemployment benefit, derived. <bookmark mark='b'/> How economists measure both sides of that formula, "
-            "whether benefits work through moral hazard or through cash in hand, then health insurance and "
-            "Oregon's answers. <bookmark mark='c'/> Pensions, defaults and disability insurance. "
-            "<bookmark mark='d'/> Help for the working poor, the case for and against a basic income, and one "
-            "yardstick for every programme. <bookmark mark='e'/> Three dials, the people who do this work, and the "
-            "frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

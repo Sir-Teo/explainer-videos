@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.island()
         self.question()
         self.title()
-        self.objectives()
 
     def nets(self):
         T = tables.COHEN_DUPAS_2010.data
@@ -143,29 +142,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IX \ $\cdot$ \ The Fields", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"counting the poor; \ an aid budget to spend; \ poverty traps",
-            r"farm and town; \ credit, \ cash, \ and a programme for the poorest",
-            r"schools, \ health, \ risk, \ farms and phones; \ history that persists",
-            r"the debate over experiments, \ with real data from four of them",
-            r"three dials; \ the people who use this; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> How the world counts its poor, an aid budget for you to spend, "
-            "and whether poverty is a trap. <bookmark mark='b'/> The farm and the town; what credit and cash do, "
-            "and a programme built for the very poorest. <bookmark mark='c'/> Schools, health, risk, fertilizer "
-            "and mobile money, and history that is still visible in today's incomes. <bookmark mark='d'/> The "
-            "debate over what experiments can teach, with real data from four of them. <bookmark mark='e'/> Three "
-            "dials, the people who use these ideas, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

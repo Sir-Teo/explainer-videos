@@ -194,6 +194,7 @@ def demo_stage(width: float = 9.0, height: float = 5.0, tag: str = r"On you", ce
     tg.move_to(plate)
     g = VGroup(box, plate, tg).move_to(center)
     g.box, g.tag = box, VGroup(plate, tg)
+    g.wide_shot = True      # the viewer's own demonstration: the camera keeps still
     return g
 
 

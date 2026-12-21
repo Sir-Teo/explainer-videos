@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.prices()
         self.question()
         self.title()
-        self.objectives()
 
     def wager(self):
         T = tables.BET_1980.data
@@ -144,30 +143,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IX \ $\cdot$ \ The Fields", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"exhaustible resources and Hotelling's rule; \ the bet, \ rerun; \ the fishery",
-            r"the climate in four equations, \ fitted to the record; \ a climate-economy model, \ built",
-            r"the social cost of carbon, \ your discount rate, \ and fat tails",
-            r"taxes, \ permits, \ clubs, \ learning curves; \ damages measured; \ electricity",
-            r"three dials; \ the people who use this; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Resources that run out and the rule for their prices; the bet, "
-            "rerun for every decade; and the fishery, a resource that renews itself but is overused anyway. "
-            "<bookmark mark='b'/> The climate in four equations, fitted to the record of the air and the "
-            "thermometers, and a climate-economy model built on it. <bookmark mark='c'/> The social cost of carbon, "
-            "with the discount rate chosen by you, and the problem of fat tails. <bookmark mark='d'/> Taxes, permits, "
-            "clubs of countries and learning curves; damages measured from the data; and the markets for "
-            "electricity. <bookmark mark='e'/> Three dials, the people who use these ideas, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

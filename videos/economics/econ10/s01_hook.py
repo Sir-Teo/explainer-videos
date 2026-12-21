@@ -41,7 +41,6 @@ class Hook(VoiceoverScene):
         self.today()
         self.question()
         self.title()
-        self.objectives()
 
     def bridge(self):
         hc = history_card(1844, r"Jules Dupuit, \ an engineer of the Ponts et Chauss\'ees", r"``On the measurement of "
@@ -167,30 +166,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act III \ $\cdot$ \ Markets", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"set a fare yourself; \ marginal revenue, \ the monopoly price, \ the Lerner index",
-            r"what monopoly costs: \ Harberger's triangles, \ Posner's rectangles",
-            r"price discrimination of three kinds; \ two-part tariffs; \ bundling",
-            r"durable goods and the Coase conjecture; \ natural monopoly, \ Ramsey prices, \ regulation",
-            r"monopsony, \ pass-through from bean to shelf, \ markups, \ and prices set by machine learning",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Three, on markets, with the simplest market power: one seller. "
-            "<bookmark mark='a'/> You'll set a fare yourself, and then we'll derive marginal revenue, the monopoly "
-            "price and the Lerner index. <bookmark mark='b'/> We'll ask what monopoly costs, with two famous and "
-            "very different answers. <bookmark mark='c'/> Then price discrimination, in three kinds, two-part "
-            "tariffs and bundling. <bookmark mark='d'/> Durable goods and a conjecture of Coase's; natural "
-            "monopolies and the prices a regulator should set. <bookmark mark='e'/> And an employer with no "
-            "rivals, how cost changes reach shelf prices, how large markups are, and prices set by machine learning."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

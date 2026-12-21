@@ -33,8 +33,8 @@ ZH = {
         "这种反转背后的问题由来已久。<bookmark mark='a'/>1738年，丹尼尔·伯努利描述了一个抛硬币的游戏，它的期望奖金是无穷大，却没有人愿意为它付出超过几枚硬币。他的回答是：重要的不是钱，而是钱对你的价值，而这种价值增长得越来越慢。<bookmark mark='b'/>1953年，莫里斯·阿莱向当时最顶尖的经济学家们提出了一对选择，任何一个最大化期望效用的人都不可能那样选，而他们中许多人恰恰那样选了。<bookmark mark='c'/>1979年，两位心理学家丹尼尔·卡尼曼和阿莫斯·特沃斯基在《计量经济学》上发表了前景理论：价值从一个参照点量起，在零点处有一个拐折，概率则被扭曲变形。<bookmark mark='d'/>2002年，卡尼曼分享了诺贝尔经济学奖；特沃斯基已于1996年去世。而自始至终，以格尔德·吉仁泽为首的批评者都在追问：所谓的偏差，究竟是不是错误？",
     'So why do the same people buy insurance and lottery tickets?':
         "那么，为什么同样的人既买保险又买彩票？<bookmark mark='a'/>我们先从衡量选择的标准讲起，以及它第一个著名的违背。<bookmark mark='b'/>然后是前景理论、它的两条曲线，以及由它们算出的风险态度模式，这回答了今天的问题。<bookmark mark='c'/>接着，我们把这个理论拟合到一万三千个赌局的公开数据上，并在它没见过的问题上检验它。<bookmark mark='d'/>然后是产生偏差的启发式，以及认为它们往往很聪明的回应。<bookmark mark='e'/>再往后是热手、跨期选择和来自经验的选择，以及价值最初从何而来。",
-    'This is Part 26 of Psychology, Built,':
-        "这是《心理学，从零搭建》第26部分，第五幕“思维”的第九部分：判断与选择。<bookmark mark='a'/>我们会阐明期望值和期望效用，看阿莱如何打破它们。我们会构建前景理论的两条曲线，算出风险的四重模式。我们会把这个理论拟合到近两千个公开的选择问题上，并做交叉验证。我们会认识启发式、驯服它们的频率格式，以及一条胜过回归的简单规则。我们会算出热手研究中隐藏的偏差，以及一个以双曲方式贴现未来的心智如何反转偏好。最后，我们会讲到从经验中学来的选择、两个系统的观点，以及价值从何而来。",
+    "This is Part 26 of Psychology, Built, the ninth part of Act Five, on thinking: judgment and choice.":
+        "这是《心理学，从零搭建》第26部分，第五幕“思维”的第九部分：判断与选择。",
     'Chapter one. The standard: expected value and utility.':
         '第一章。标准：期望值与效用。',
     'The first standard for a choice under risk is about as old as probability itself.':

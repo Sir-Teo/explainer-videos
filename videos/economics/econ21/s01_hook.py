@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.question()
         self.romer()
         self.title()
-        self.objectives()
 
     def lamps(self):
         l_ = load("light")
@@ -133,31 +132,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act V \ $\cdot$ \ The Long Run", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the price of light; \ rival and non-rival goods; \ why ideas bring increasing returns",
-            r"AK and learning by doing; \ Romer's economy derived; \ creative destruction",
-            r"are ideas getting harder to find? \ diffusion; \ misallocation",
-            r"institutions, \ borders as experiments, \ geography, \ disease and culture",
-            r"directed technical change; \ patents; \ a dial on research; \ fewer people",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Five. <bookmark mark='a'/> You'll see what happened to the price of light, "
-            "and why ideas, unlike lamps, bring increasing returns. <bookmark mark='b'/> You'll meet growth that "
-            "never ends, derive Romer's economy, and watch creative destruction on a quality ladder. "
-            "<bookmark mark='c'/> You'll ask whether ideas are getting harder to find, why they cross borders "
-            "slowly, and how much output is lost when capital and workers sit in the wrong firms. "
-            "<bookmark mark='d'/> Then institutions, borders that act as experiments, and the rival claims of "
-            "geography, disease and culture. <bookmark mark='e'/> And the direction of technical change, patents "
-            "and prizes, a dial on the return to research, and what happens to growth when populations shrink."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.span()
         self.miller()
         self.question()
-        self.objectives()
+        self.part()
 
     def _flash(self, stage, digits: str):
         """Show a list one digit a second, then a cue to recall, then the answer."""
@@ -127,30 +127,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 19", font_size=34, color=GREY_B), label(r"Working Memory", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"span and chunks: \ Miller's seven, \ and recoding performed",
-            r"a brief visual store: \ Sperling's partial report",
-            r"forgetting in seconds: \ decay or interference, \ and a model that settles it",
-            r"working memory as a system: \ the loop, \ the sketchpad, \ the executive; \ memory scanning",
-            r"four, \ not seven: \ change detection and the K formula, \ derived",
-            r"slots or resources: \ four models fitted to open data; \ a ring attractor; \ training",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 19 of Psychology, Built, the second part of Act Five, on thinking: working memory. "
-            "<bookmark mark='a'/> We'll start with Miller's seven, and perform the trick that let one man repeat forty "
-            "binary digits. Then a visual store that holds more than you can report, for a fraction of a second. Then "
-            "forgetting in eighteen seconds, and a small model that explains why the first trial shows none. Then "
-            "working memory as a system with parts, and how you search it. Then the evidence that the number is four, "
-            "not seven, with the formula for counting it. Then the deepest argument in the field, slots against "
-            "resources, settled as far as it can be by fitting four models to an open dataset of seven thousand "
-            "trials. Then a network that holds a thought, and an industry that promised to make it bigger."
-        ) as vo:
+            "This is Part 19 of Psychology, Built, the second part of Act Five, on thinking: working memory."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=26.0)
         self.clear_scene()

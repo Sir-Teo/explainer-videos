@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.city()
         self.question()
         self.title()
-        self.objectives()
 
     def paris(self):
         B = tables.BASTIAT_1845.data
@@ -108,30 +107,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XII \ $\cdot$ \ The Frontier", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"how to choose a question, \ find the data and describe it first",
-            r"how to design a study and list its threats before the results",
-            r"what New York's charge did to traffic, \ buses and the clock, \ and what the design cannot say",
-            r"how to build the smallest model and carry uncertainty into a counterfactual",
-            r"what the series' Facts, \ Dials and Tableau finally show",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part sixty-seven asked how much of economics is true. This part makes a piece of it. By the end you "
-            "will know <bookmark mark='a'/> how to choose a question, find its data and describe them first; "
-            "<bookmark mark='b'/> how to choose a design and list its threats before you see a result; <bookmark "
-            "mark='c'/> what New York's charge did to traffic, to buses and to the clock, and what the design cannot "
-            "say; <bookmark mark='d'/> how to build the smallest model that speaks to the estimates, and carry its "
-            "uncertainty into a policy that was not tried; <bookmark mark='e'/> and what the series' Facts, Dials and "
-            "Tableau finally show."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

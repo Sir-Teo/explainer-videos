@@ -14,7 +14,7 @@ class Hook(VoiceoverScene):
         self.hans()
         self.commission()
         self.wager()
-        self.objectives()
+        self.part()
 
     def tap(self, hans, counter, n, run_time=0.42, start=0):
         """Tap ``n`` times, counting on screen."""
@@ -140,32 +140,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(q, shift=UP * 0.2))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 2", font_size=34, color=GREY_B), label(r"The Experiment", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"how one student found what thirteen experts missed, \ and the blind he invented",
-            r"compared with what? \ the control group, and six designs that fool their authors",
-            r"why assignment is left to a shuffled deck, \ and what the shuffle buys",
-            r"each person as their own control: \ what pairing buys, and what it costs",
-            r"the experimenter and the subject as sources of the result; \ interactions; \ validity",
-            r"the subject is a person: \ the rules that came from getting it wrong",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part two: the experiment. <bookmark mark='a'/> We'll see how one student found what thirteen experts "
-            "had missed, and the remedy he invented on the spot. <bookmark mark='b'/> Then the first question to "
-            "ask of any study, compared with what, and six tempting designs that fool the people who run them. "
-            "<bookmark mark='c'/> Why deciding who gets what is left to a shuffled deck of cards, a trick "
-            "psychologists were the first to use. <bookmark mark='d'/> How using each person as their own "
-            "control buys a great deal, and what it costs. <bookmark mark='e'/> How the experimenter and the "
-            "subject each bend the result, what an interaction is, and four different ways a study can be wrong. "
-            "<bookmark mark='f'/> And last, the rules for treating the subject as a person, each of which was "
-            "written after somebody failed to."
-        ) as vo:
+            "Part two: the experiment."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

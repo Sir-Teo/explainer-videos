@@ -9,7 +9,7 @@ class Hook(VoiceoverScene):
         self.diagrams()
         self.wright()
         self.question()
-        self.objectives()
+        self.part()
 
     def diagrams(self):
         d = load("equivalent")
@@ -99,28 +99,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 44", font_size=34, color=GREY_B), label(r"Latent Variables", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"Wright's tracing rules, \ derived",
-            r"the factor model, \ identification, \ and maximum likelihood",
-            r"fit: \ the chi-square test, \ RMSEA, \ CFI and dynamic cut-offs",
-            r"latent regression, \ and measurement invariance across groups",
-            r"mediation, \ and why it stays correlational",
-            r"equivalent models, \ growth over time, \ and factors against networks",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 44 of Psychology, Built: latent variables, and the start of the graduate toolkit. "
-            "<bookmark mark='a'/> We'll derive Wright's tracing rules. We'll build the factor model, identify it, and "
-            "estimate it by maximum likelihood. We'll judge fit: the chi-square test, RMSEA, CFI, and cut-offs that "
-            "depend on the model. We'll correct a regression for unreliability, and test whether a measure means the "
-            "same thing in two groups. We'll see why mediation stays correlational. And we'll meet equivalent models, "
-            "growth over time, and factors against networks."
-        ) as vo:
+            "This is Part 44 of Psychology, Built: latent variables, and the start of the graduate toolkit."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

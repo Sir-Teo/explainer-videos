@@ -27,7 +27,6 @@ class Hook(VoiceoverScene):
         self.coase()
         self.question()
         self.title()
-        self.objectives()
 
     def chart(self):
         d = load("douglas")
@@ -205,30 +204,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act II \ $\cdot$ \ Choosing", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"technology: \ isoquants, \ marginal products, \ substitution, \ returns to scale",
-            r"Cobb and Douglas's regression, \ refitted, \ and how fragile it is",
-            r"costs from the technology: \ the cost function, \ short and long run",
-            r"run a boatyard yourself; \ supply, \ entry, \ and whether firms maximize at all",
-            r"Coase, \ Williamson, \ and Grossman--Hart--Moore: \ where the firm ends",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part ends Act Two, on choosing, with the firm's choices. <bookmark mark='a'/> We'll describe "
-            "technology: isoquants, marginal products, substitution and returns to scale. <bookmark mark='b'/> "
-            "We'll refit Cobb and Douglas's regression on their own data, and see how fragile it is. "
-            "<bookmark mark='c'/> We'll derive costs from the technology, in the short run and the long. "
-            "<bookmark mark='d'/> You'll run a boatyard yourself; then supply, entry, and the old question of whether "
-            "firms maximize anything. <bookmark mark='e'/> And then Coase, Williamson, and Grossman, Hart and Moore, "
-            "on where the firm ends and the market begins."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

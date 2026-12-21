@@ -11,7 +11,7 @@ class Hook(VoiceoverScene):
         self.on_you()
         self.typicality()
         self.question()
-        self.objectives()
+        self.part()
 
     def on_you(self):
         stage = demo_stage(8.8, 4.0, center=[0, 0.7, 0])
@@ -109,29 +109,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 22", font_size=34, color=GREY_B), label(r"Concepts and Categories", font_size=60))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"why concepts are not definitions: \ typicality, \ family resemblance, \ fuzzy boundaries",
-            r"the prototype model and the generalized context model, \ derived; \ the 5-4 test between them",
-            r"the six problems of Shepard, \ Hovland and Jenkins, \ and ALCOVE fitted to open data",
-            r"multidimensional scaling of colours and Morse code, \ and Shepard's universal law, \ tested",
-            r"Tversky's features, \ semantic networks and priming, \ concepts as theories",
-            r"the number game by Bayes' rule; \ word vectors from Jane Austen",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 22 of Psychology, Built, the fifth part of Act Five, on thinking: concepts and categories. "
-            "<bookmark mark='a'/> We'll see why concepts are not definitions. We'll derive the prototype model and "
-            "the generalized context model, and the structure built to tell them apart. We'll fit a learning model "
-            "to the six problems of Shepard, Hovland and Jenkins, from data that are open. We'll scale colours and "
-            "Morse code into maps, and test Shepard's universal law on them. Then Tversky's features, semantic "
-            "networks and priming, and concepts as theories. And we'll learn concepts from a few examples by Bayes' "
-            "rule, and learn the meanings of words from their company."
-        ) as vo:
+            "This is Part 22 of Psychology, Built, the fifth part of Act Five, on thinking: concepts and "
+            "categories."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=24.0)
         self.clear_scene()

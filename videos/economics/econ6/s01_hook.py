@@ -31,7 +31,6 @@ class Hook(VoiceoverScene):
         self.slutsky()
         self.question()
         self.title()
-        self.objectives()
 
     def vouchers(self):
         t = tables.JENSEN_MILLER_2008.data["design"]
@@ -191,30 +190,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act II \ $\cdot$ \ Choosing", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"feed a household for a week on \$21 yourself, \ and watch what a dearer staple does",
-            r"the demand function, \ and Slutsky's two effects, \ drawn as two moves",
-            r"Giffen behaviour: \ the theory, \ the rumour, \ and the experiment that found it",
-            r"duality and integrability: \ four functions, \ and a loop that pumps money",
-            r"Engel curves, \ welfare in dollars, \ the cost of living, \ and demand systems you can estimate",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Two, on choosing. <bookmark mark='a'/> You'll feed a household for a week on "
-            "twenty-one dollars, and see for yourself what a dearer staple does. <bookmark mark='b'/> We'll draw the "
-            "demand function, and Slutsky's two effects as two moves on a picture. <bookmark mark='c'/> We'll find "
-            "out when demand slopes up, and how Jensen and Miller found it. <bookmark mark='d'/> We'll meet the four "
-            "functions that describe one consumer, and a loop of prices that pumps money out of a consumer whose "
-            "demand comes from no preference at all. <bookmark mark='e'/> And then Engel's law, the dollar value "
-            "of a price change, the cost of living, and the demand systems economists actually estimate."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

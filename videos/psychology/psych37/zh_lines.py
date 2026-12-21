@@ -28,8 +28,8 @@ ZH = {
         "实际情况并非如此。<bookmark mark='a'/>1982年，维尔纳·居特和同事做了最早的最后通牒实验。提议者平均给出总额的大约百分之三十七。<bookmark mark='b'/>2004年，一项对三十七篇论文的元分析发现，平均出价是百分之四十。<bookmark mark='c'/>低的出价常常被拒绝。人们自掏腰包，去拒绝一个他们认为不公平的分法。<bookmark mark='d'/>提议者似乎知道这一点，出价远高于教科书上的最低值。",
     'So this part asks why people cooperate with strangers.':
         "所以这一部分要问：人们为什么会与陌生人合作。<bookmark mark='a'/>它列出经济学家用作实验的博弈，以及理性博弈在每一种中的预测。<bookmark mark='b'/>它追问合作为什么会演化，为什么会衰退，惩罚又起什么作用。<bookmark mark='c'/>它把同样的博弈带到十五个小型社会。<bookmark mark='d'/>它还转向最亲密的交易：吸引、关系，以及关于一对特定的伴侣，我们能预测的有多么少。",
-    'This is Part 37 of Psychology, Built: bonds and bargains':
-        "这是《心理学，从零搭建》的第37部分：纽带与交易，第九幕的第四部分。<bookmark mark='a'/>我们会列出作为实验的五种博弈，以及理性与现实之间的差距。我们会认识亲缘、互惠、声誉和惩罚，并举办一场策略锦标赛。我们会把不公平厌恶写成效用函数，并把博弈带到十五个社会。我们会看吸引，以及人们说自己想要什么。我们会尝试预测关系，并看看为什么样本内的准确率会误导人。最后是跨文化的择偶偏好，以及孤独与健康。",
+    "This is Part 37 of Psychology, Built: bonds and bargains, the fourth part of Act Nine.":
+        "这是《心理学，从零搭建》的第37部分：纽带与交易，第九幕的第四部分。",
     'Chapter one. On you: an offer, and four numbers.':
         '第一章。关于你：一个出价，和四个数字。',
     'First, play the responder.':

@@ -29,8 +29,8 @@ ZH = {
         "本系列一直在拟合模型。<bookmark mark='a'/>第17部分拟合了学习率。第25部分拟合了扩散模型，第40部分拟合了一个情绪模型。<bookmark mark='b'/>每一次，都是一个把参数变成行为的程序，加上一次寻找使数据最可能出现的参数的搜索。<bookmark mark='c'/>这一部分打开这套工具。参数能被恢复吗？模型能被区分吗？获胜的模型能重现数据的特征吗？<bookmark mark='d'/>一个模型本可能失败却没有失败时，它才不只是曲线拟合。",
     'So this part asks when a computational model of the mind is more than a curve fit.':
         "所以这一部分要问：什么时候，一个心灵的计算模型不只是曲线拟合。<bookmark mark='a'/>生成模型、似然与拟合。<bookmark mark='b'/>恢复、此消彼长与模型比较。<bookmark mark='c'/>后验预测、层级结构，以及平均值的危险。<bookmark mark='d'/>还有理性分析、神经网络，以及被当作心灵模型的语言模型。",
-    'This is Part 48 of Psychology, Built: modelling behaviour.':
-        "这是《心理学，从零搭建》第48部分：为行为建模。<bookmark mark='a'/>我们将把认知模型看作一个生成行为的程序。我们将用最大似然拟合它，使用多个起点，并遇到其中的陷阱。我们将检验参数能否被恢复，并看到两个此消彼长的参数。我们将比较模型，并检验这种比较能否把它们区分开。我们将问获胜的模型能否重现数据，并把人看作一个总体来拟合。我们还将看到描述不了任何人的平均值，然后是被当作心灵模型的神经网络和语言模型。",
+    "This is Part 48 of Psychology, Built: modelling behaviour.":
+        "这是《心理学，从零搭建》第48部分：为行为建模。",
     'Chapter one. On you: your learning rate, and four numbers.': "第1章。在你身上：你的学习率，四个数字。",
     "First, Part 17's bandit again.":
         "首先，再看第17部分的老虎机。<bookmark mark='a'/>Psyche玩两台机器；一台有百分之七十的时候付钱，到一半时它们互换。每个点是一次选择，付钱时为绿色。<bookmark mark='b'/>拟合Q学习者，学习率大约是零点四，逆温度接近五。真实值是零点三和五。<bookmark mark='c'/>在课程网站上，你可以自己来玩，看到你自己的学习率被拟合出来，旁边还会显示像你这样的学习率能从两百次选择中被恢复得多好。",

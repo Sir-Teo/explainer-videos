@@ -9,7 +9,7 @@ class Hook(VoiceoverScene):
         self.colorless()
         self.on_you()
         self.question()
-        self.objectives()
+        self.part()
 
     def review(self):
         head = heading(r"1959: \ a review")
@@ -146,28 +146,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 23", font_size=34, color=GREY_B), label(r"Language", font_size=60))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the levels of language, \ the wug test, \ Zipf's law and a typing monkey",
-            r"the mental lexicon, \ and the interactive activation model computed",
-            r"garden paths, \ and surprisal fitted to the Natural Stories reading times",
-            r"statistical segmentation, \ and a past-tense network's U-shaped curve",
-            r"critical periods, \ the brain's language network, \ the N400 and P600",
-            r"linguistic relativity: \ Russian blues and numbers without words",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 23 of Psychology, Built, the sixth part of Act Five, on thinking: language. "
-            "<bookmark mark='a'/> We'll compute Zipf's law for thirty novels and for a monkey at a typewriter. "
-            "We'll build the interactive activation model and watch it read. We'll measure the surprise of every "
-            "word in ten stories and fit it to how long people looked at each one. We'll find words in a stream by "
-            "statistics alone, and watch a network learn the past tense, and unlearn it. Then critical periods, the "
-            "brain's language network, and the old question of whether language shapes thought."
-        ) as vo:
+            "This is Part 23 of Psychology, Built, the sixth part of Act Five, on thinking: language."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=24.0)
         self.clear_scene()

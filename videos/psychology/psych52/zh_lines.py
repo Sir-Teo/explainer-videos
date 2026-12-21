@@ -29,8 +29,8 @@ ZH = {
         "为什么更少的击键反而可能更慢？<bookmark mark='a'/>因为一通电话是一个日程表。有些步骤并行发生，只有最长的那条链决定时间。这是那项分析的一个玩具版本。<bookmark mark='b'/>新设计节省下来的击键，是在顾客还在说话时完成的，不在关键路径上。<bookmark mark='c'/>它新增的步骤却落在路径上，在那里每十分之一秒都算数。<bookmark mark='d'/>实地试用与模型一致。新工作站更慢，公司没有买它。",
     'So this part asks: can you predict how long a person will take to use something, before it':
         "所以这一部分要问：在一样东西造出来之前，你能预测一个人使用它要花多长时间吗？<bookmark mark='a'/>用户的工程模型：处理器、操作符、指点和菜单。<bookmark mark='b'/>人们如何在界面中搜索、行动和理解。<bookmark mark='c'/>用用户测试，以及阅读图表。<bookmark mark='d'/>还有无障碍、习惯，以及会回话的机器。",
-    "This is Part 52 of Psychology, Built: designing for minds. <bookmark mark='a'/> We'll buil":
-        "这是《心理学，从零搭建》的第52部分：为心智而设计。<bookmark mark='a'/>我们将搭建模型人类处理器和击键层次模型，通过把操作符相加来预测时间。我们将把指点测量为吞吐量，并在通道中引导移动。我们将设计菜单，跟随觅食者，并跨越诺曼的两道鸿沟。我们将追问一次测试需要多少用户，以及为什么那个著名的答案太小了。我们将把读图和看清对比度当作心理物理学。我们还将审视习惯、黑暗模式，以及会回话的机器。",
+    "This is Part 52 of Psychology, Built: designing for minds.":
+        "这是《心理学，从零搭建》的第52部分：为心智而设计。",
     'Chapter one. On you: point and click, and four numbers.':
         '第1章。在你身上：指点与点击，以及四个数字。',
     "First, your own hand. <bookmark mark='a'/> On the course site, targets of four sizes appea":

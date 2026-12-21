@@ -25,7 +25,6 @@ class Hook(VoiceoverScene):
         self.arrow_debreu()
         self.question()
         self.title()
-        self.objectives()
 
     def parcel(self):
         camp = VGroup(*[bungalow() for _ in range(6)]).arrange(RIGHT, buff=0.45).to_edge(UP, buff=0.8)
@@ -246,29 +245,3 @@ class Hook(VoiceoverScene):
         self.wait(1.0)
         self.clear_scene()
         del g
-
-    def objectives(self):
-        head = label(r"Act III \ $\cdot$ \ Markets", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"trade in a box: \ gains from trade, \ efficiency, \ the contract curve",
-            r"prices that clear every market, \ and the core of a large economy",
-            r"the two welfare theorems, \ proved, \ and what they assume",
-            r"existence by a colouring game; \ stability, \ and a market that circles for ever",
-            r"production, \ uncertainty, \ planning, \ and what the theorems cannot promise",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part opens Act Three, on markets: not one market, as in Act One, but all of them at once. "
-            "<bookmark mark='a'/> We'll start with two traders in a box, and see what trade can achieve. "
-            "<bookmark mark='b'/> Then prices that clear every market, and why a large economy leaves almost no room "
-            "for bargaining. <bookmark mark='c'/> We'll prove the two welfare theorems, and list what they assume. "
-            "<bookmark mark='d'/> We'll prove that equilibrium exists with a colouring game, and watch a market that "
-            "circles for ever without finding it. <bookmark mark='e'/> And then production, uncertainty, the old "
-            "argument over central planning, and what the theory cannot promise."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
-        self.clear_scene()

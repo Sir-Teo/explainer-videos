@@ -32,6 +32,7 @@ from manim import *  # noqa: F403
 
 from explainer.style import C
 from explainer.voiceover import VoiceoverScene
+from explainer.director import Directed
 
 FRAME_W = 14.222222222222221
 CARD_BG = "#0E131D"
@@ -185,7 +186,7 @@ def lively(anim, top=True):
     return anim
 
 
-class WatchScene(VoiceoverScene, MovingCameraScene):
+class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
     """A narrated scene with a camera, and the watch standard's set pieces."""
 
     def play(self, *anims, **kw):

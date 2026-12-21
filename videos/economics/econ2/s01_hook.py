@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.question()
         self.title()
         self.pipes()
-        self.objectives()
 
     # ------------------------------------------------------------------
     def purdue(self):
@@ -131,31 +130,4 @@ class Hook(VoiceoverScene):
             self.wait(1.0)
         for f in flows:
             f.clear_updaters()
-        self.clear_scene()
-
-    def objectives(self):
-        head = VGroup(label(r"Part 2", font_size=34, color=GREY_B), label(r"The Scissors", font_size=64))
-        head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"why water is cheap and diamonds dear: \ value at the margin",
-            r"demand built from buyers' cards, \ supply from sellers' costs, \ and the price where they cross",
-            r"play a lopsided market, \ and test whether traders with no intelligence find its price",
-            r"elasticity, \ and a frost in Brazil that moved the price of coffee fivefold",
-            r"who really pays a tax, \ and what a price control costs, \ in the pit and in the data",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Part two: the scissors. <bookmark mark='a'/> We'll start with the puzzle of water and diamonds, and "
-            "the idea that solved it: value at the margin. <bookmark mark='b'/> Then we'll build demand from "
-            "buyers' cards and supply from sellers' costs, and find where they cross. <bookmark mark='c'/> You'll "
-            "play a lopsided market, and we'll test whether traders with no intelligence at all can find its "
-            "price. <bookmark mark='d'/> We'll measure how much people respond to a price, and follow a frost in "
-            "Brazil that moved the price of coffee fivefold. <bookmark mark='e'/> And we'll work out who really "
-            "pays a tax, and what a price control costs, in the pit and in the data."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

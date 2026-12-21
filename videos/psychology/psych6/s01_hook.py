@@ -32,7 +32,7 @@ class Hook(VoiceoverScene):
         self.question()
         self.two_hearts()
         self.adjustable()
-        self.objectives()
+        self.part()
 
     def question(self):
         head = heading(r"The signal reaches the end of the axon. \ Then what?")
@@ -213,33 +213,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(lines[2], shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 6", font_size=34, color=GREY_B), label(r"Synapses and Circuits", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the chemical synapse, step by step, \ and the packets it releases",
-            r"the transmitters, \ and the places a drug can act",
-            r"how a neuron adds up its inputs, \ and how inhibition divides",
-            r"Hebb's rule for learning: \ its flaw, the repair, \ and the synapse that obeys it",
-            r"three small circuits: \ one sharpens edges, one holds a choice, one keeps time",
-            r"populations and their rhythms, \ and the brain's volume knobs",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part six: synapses and circuits. <bookmark mark='a'/> We'll take the chemical synapse apart, step "
-            "by step, and find that it releases its transmitter in packets. <bookmark mark='b'/> We'll meet "
-            "the transmitters, and the handful of places where a drug can interfere. <bookmark mark='c'/> "
-            "We'll compute how a neuron adds up its inputs, and find a kind of inhibition that divides instead "
-            "of subtracting. <bookmark mark='d'/> Then learning. Hebb's rule, why it can't work as stated, "
-            "what repairs it, and the synapse that was found doing it. <bookmark mark='e'/> Then we wire "
-            "neurons together, into three small circuits. One sharpens edges, and we'll test it on your own "
-            "eyes. One holds a decision. One keeps time. <bookmark mark='f'/> And we'll finish with whole "
-            "populations of neurons, the rhythms they fall into, and the chemicals that turn the whole thing "
-            "up and down."
-        ) as vo:
+            "Part six: synapses and circuits."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

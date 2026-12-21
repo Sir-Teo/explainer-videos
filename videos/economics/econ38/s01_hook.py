@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.timeline()
         self.question()
         self.title()
-        self.objectives()
 
     def calls(self):
         rng = np.random.default_rng(1992)
@@ -125,29 +124,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VIII \ $\cdot$ \ Work and the State", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"a game; \ labour supply and its three elasticities; \ cab drivers and Uber",
-            r"labour demand and a wage floor; \ Card and Krueger's border; \ the bunching estimator",
-            r"monopsony, \ and the same design run on the Island under both theories",
-            r"human capital; \ Mincer's equation; \ the return to schooling by several designs",
-            r"selection and Roy's model; \ the Mariel boatlift; \ three dials",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> A game; how much people choose to work, with three different "
-            "elasticities; and cab drivers. <bookmark mark='b'/> Labour demand and a wage floor; Card and Krueger's "
-            "border; and a newer way to count missing jobs. <bookmark mark='c'/> Monopsony, and the same design run on "
-            "the Island under both theories. <bookmark mark='d'/> Human capital and Mincer's equation, and the return "
-            "to a year of school by several designs. <bookmark mark='e'/> Selection and Roy's model, the Mariel "
-            "boatlift, and three dials."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

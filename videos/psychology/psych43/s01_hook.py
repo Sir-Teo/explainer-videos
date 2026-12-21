@@ -9,7 +9,7 @@ class Hook(VoiceoverScene):
         self.untested()
         self.choose()
         self.question()
-        self.objectives()
+        self.part()
 
     def project(self):
         head = heading(r"The degree ends with a project")
@@ -115,28 +115,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 43", font_size=34, color=GREY_B), label(r"The Replication", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"choosing a target, \ and what makes a replication direct",
-            r"the smallest effect of interest, \ power, \ and small telescopes",
-            r"preregistration as code, \ run on simulated data first",
-            r"the experiment, \ consent, \ and open multi-lab data",
-            r"the confirmatory analysis, \ three criteria and a Bayes factor",
-            r"exploration, \ labelled, \ and the report; \ then the degree, \ looked back on",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 43 of Psychology, Built: the replication. <bookmark mark='a'/> We'll choose a target, and "
-            "say what makes a replication direct. We'll set the smallest effect of interest, compute power, and meet "
-            "the small telescopes. We'll write the preregistration as code, and run it on simulated data first. "
-            "We'll build the experiment, ask for consent, and read open multi-lab data. We'll run the confirmatory "
-            "analysis, with three criteria and a Bayes factor. And we'll explore, labelled as such, write the report, "
-            "and look back on the degree."
-        ) as vo:
+            "This is Part 43 of Psychology, Built: the replication."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

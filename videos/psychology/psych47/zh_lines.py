@@ -29,8 +29,8 @@ ZH = {
         "克拉克的观点关乎跨刺激的推广。<bookmark mark='a'/>还有一个更深的版本，是整个系列中最难的。<bookmark mark='b'/>一个在人与人之间成立的关系，不一定在其中任何一个人身上成立。<bookmark mark='c'/>大多数心理学理论关乎后者：当某样东西变化时，一个心灵内部发生了什么。<bookmark mark='d'/>而大多数研究测量的是前者：许多人，每人测一次。<bookmark mark='e'/>这一部分讲的就是如何把它们区分开。",
     'So this part asks when a finding about people is a finding about a person.':
         "所以这一部分要问：什么时候，关于人们的发现，才是关于一个人的发现。<bookmark mark='a'/>重复测量与多层模型。<bookmark mark='b'/>参与者和刺激，都作为样本。<bookmark mark='c'/>个体内与个体间，以及遍历性。<bookmark mark='d'/>还有时间中的生活：日记、惰性和临界点。",
-    'This is Part 47 of Psychology, Built: people over time.':
-        "这是《心理学，从零搭建》第47部分：随时间变化的人。<bookmark mark='a'/>我们将模拟“把语言当作固定效应”的谬误。我们将构建多层模型，看它们如何收缩，并让参与者与题目交叉。我们将问一个主张需要多少刺激。我们将把个体内的关系与个体间的关系分开。我们将构建一个其平均值描述不了任何人的总体。我们还将跟随时间中的生活：日记、情绪惰性，以及临界点之前的预警信号。",
+    "This is Part 47 of Psychology, Built: people over time.":
+        "这是《心理学，从零搭建》第47部分：随时间变化的人。",
     'Chapter one. On you: one cloud, and four numbers.': "第1章。在你身上：一团点云，四个数字。",
     'First, a cloud of points.':
         "首先，一团点云。<bookmark mark='a'/>每个点是一个人的一次测量：十二个人，每人十五次。<bookmark mark='b'/>在所有人之中，x上升时y下降。<bookmark mark='c'/>现在猜一猜。对一个人来说，在他的x比平时高的那天，他的y是更高还是更低？<bookmark mark='d'/>在课程网站上，你可以看到同一团点云，按人着色。",

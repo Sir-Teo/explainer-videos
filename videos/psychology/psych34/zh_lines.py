@@ -30,8 +30,8 @@ ZH = {
         "米尔格拉姆请精神科医生预测人们会怎么做。<bookmark mark='a'/>他们预计几乎没有人会坚持到最后，大约千分之一。<bookmark mark='b'/>在他1963年发表的第一个版本里，四十个男人中有二十六个，百分之六十五，一路按到了四百五十伏。<bookmark mark='c'/>很多人冒汗、发抖、争辩，却继续按下去。另外十四个人停了下来，没有一个是在三百伏之前停的。<bookmark mark='d'/>它成了心理学中最著名的发现。这一部分讲述它当初是怎样做的，后来是怎样被转述的，以及档案如今怎样呈现它。",
     'So this part asks how much of what you do is decided by who is in the room.':
         "所以这一部分要问：你所做的事，有多少是由房间里有谁决定的。<bookmark mark='a'/>它拿起那些著名研究：阿希的线段、米尔格拉姆的电击器、津巴多的监狱和三十八名目击者。<bookmark mark='b'/>每一项，都看它当初怎样做、后来怎样被转述、记录如今又怎样呈现。<bookmark mark='c'/>然后，它搭建起这些研究从未有过的数学：阈值、网络和人群。",
-    'This is Part 34 of Psychology, Built: social influence':
-        "这是《心理学，从零搭建》的第34部分：社会影响，第九幕“他人”的第一部分。<bookmark mark='a'/>我们从规范与从众开始：谢里夫的移动光点、阿希的线段，以及后来的样本发现了什么。我们会把服从重新画成米尔格拉姆各种变式上的剂量反应曲线，并读一读他的档案显示了什么。我们会拿两个著名的故事，监狱研究和三十八名目击者，与它们的记录对照。我们会见到旁观者、观众、偷懒者和做决定的群体。我们会看说服的两条路径，以及在现场检验过的规范。最后我们会计算阈值、网络上的观点、传染和群体智慧。",
+    "This is Part 34 of Psychology, Built: social influence, the first part of Act Nine, on other people.":
+        "这是《心理学，从零搭建》的第34部分：社会影响，第九幕“他人”的第一部分。",
     'Chapter one. Norms and lines.':
         '第一章。规范与线段。',
     'The first experiments on norms used an illusion.':

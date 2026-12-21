@@ -28,8 +28,8 @@ ZH = {
         "然后，每个男孩填写一本本这样的矩阵。<bookmark mark='a'/>每一列是一个选择：给自己组里一个匿名男孩的分数在上面，给另一组一个男孩的分数在下面，分数可以换钱。<bookmark mark='b'/>最右端给出的总分最多，给自己组的也最多。中间是平分。最左端让自己组领先最多，但每个人的分数都更少。<bookmark mark='c'/>男孩们偏向左边。他们常常让自己组少拿分数，只为了胜过另一组。<bookmark mark='d'/>一个毫无意义的标签，素不相识的人，什么好处也没有，却依然有偏袒。",
     'So this part asks how little it takes to make a group.':
         "所以这一部分要问：要多少条件才能造出一个群体。<bookmark mark='a'/>它追踪群体怎样变成“我们”和“他们”：认同、竞争与分类。<bookmark mark='b'/>它追问偏见怎样被测量：通过询问，通过计时，以及通过寄出名字不同、其余完全相同的求职申请。<bookmark mark='c'/>它追问一个偏差分数对一个人、对一群人意味着什么。<bookmark mark='d'/>它还追问：什么能改变行为，而不只是改变分数。",
-    'This is Part 36 of Psychology, Built: us and them':
-        "这是《心理学，从零搭建》的第36部分：我们与他们，第九幕的第三部分。<bookmark mark='a'/>我们从最简群体和社会认同开始，看一个夏令营当初怎样进行、又怎样被安排。我们会把刻板印象当作类别，并找到一个并不存在的相关。我们会通过询问来测量偏见，包括一个没有人必须回答的问题。我们会拆解内隐联想测验，看看信度对预测意味着什么。我们会读审计研究、刻板印象威胁和接触。最后我们会追问什么能减少偏见，追踪一项造假研究直到它真正的继任者，并看着小小的偏差层层累积。",
+    "This is Part 36 of Psychology, Built: us and them, the third part of Act Nine.":
+        "这是《心理学，从零搭建》的第36部分：我们与他们，第九幕的第三部分。",
     'Chapter one. On you: a group, and four numbers.':
         '第一章。关于你：一个群体，和四个数字。',
     "First, take the boys' place.":

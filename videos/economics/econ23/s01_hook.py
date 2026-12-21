@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.question()
         self.advice()
         self.title()
-        self.objectives()
 
     def numbers(self):
         mp = load("moments")["published"]
@@ -117,30 +116,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act V \ $\cdot$ \ The Long Run", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"present value and the Gordon formula; \ the user cost, \ Tobin's q and adjustment costs",
-            r"the option to wait; \ Modigliani and Miller's pie",
-            r"the Lucas tree and the stochastic discount factor; \ risk premia as covariance",
-            r"the equity premium puzzle computed; \ habits, \ long-run risk and rare disasters",
-            r"excess volatility, \ predictability, \ bubbles, \ housing; \ the return on everything",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Five. <bookmark mark='a'/> You'll value a stream of dividends, "
-            "and see how a firm decides how much to invest when building takes time and costs more in a hurry. "
-            "<bookmark mark='b'/> You'll see why waiting can be worth more than building, and why, in a perfect "
-            "market, how a firm is financed does not matter. <bookmark mark='c'/> You'll price a tree that bears "
-            "fruit, and find that risk is priced by when it hurts. <bookmark mark='d'/> Then the puzzle, computed "
-            "three ways, and three ways economists have tried to repair it. <bookmark mark='e'/> And whether prices "
-            "move too much, bubbles in the laboratory, houses as assets, and the long-run return on everything."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

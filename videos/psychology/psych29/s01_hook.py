@@ -21,7 +21,7 @@ class Hook(VoiceoverScene):
         self.woods()
         self.order()
         self.question()
-        self.objectives()
+        self.part()
 
     def woods(self):
         b = bear(1.0).move_to([-3.6, 0.3, 0])
@@ -109,29 +109,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 29", font_size=34, color=GREY_B), label(r"Emotion", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"James--Lange, \ Cannon's objections, \ and two factors as inference",
-            r"basic emotions and their critics, \ and the circumplex recovered by scaling",
-            r"facial feedback: \ the original, \ the null, \ and the meta-analysis recomputed",
-            r"appraisal computed, \ and the two roads to the amygdala",
-            r"regulation, \ forecasting, \ and money and happiness reconciled",
-            r"a famous ratio and how it was taken apart",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 29 of Psychology, Built: emotion. <bookmark mark='a'/> We'll weigh James and Lange against "
-            "Cannon's objections, and write the two-factor theory as inference. We'll test the basic emotions "
-            "against their critics, and recover the circumplex by multidimensional scaling. We'll follow facial "
-            "feedback from the original study to its null replication and recompute its meta-analysis from the "
-            "open data. We'll compute an appraisal model and LeDoux's two roads to the amygdala. We'll cover "
-            "regulation, forecasting, and money and happiness, reconciled. And we'll end with a famous ratio, and "
-            "how a graduate student and a physicist took it apart."
-        ) as vo:
+            "This is Part 29 of Psychology, Built: emotion."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

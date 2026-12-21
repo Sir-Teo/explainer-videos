@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.band()
         self.question()
         self.title()
-        self.objectives()
 
     def day(self):
         acts = point_cards([
@@ -122,30 +121,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act VII \ $\cdot$ \ The World Economy", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the balance of payments; \ you are the governor",
-            r"purchasing power parity; \ interest parity; \ the carry trade; \ the random walk",
-            r"Mundell-Fleming and the trilemma; \ overshooting",
-            r"currency crises in three generations; \ the IMF; \ the euro",
-            r"global imbalances; \ the dollar; \ two dials",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Act seven opens the economy to the world, and here is this part's plan. <bookmark mark='a'/> The "
-            "balance of payments, and a game: you are the governor of a central bank under attack. "
-            "<bookmark mark='b'/> What should pin exchange rates down, prices and interest rates, and how badly "
-            "both fail in the data, down to the uncomfortable fact that no model beats a coin-toss forecast. "
-            "<bookmark mark='c'/> The model every policymaker carries, Mundell and Fleming's, with its trilemma, "
-            "and Dornbusch's overshooting. <bookmark mark='d'/> Currency crises in three generations, the IMF, and "
-            "the euro. <bookmark mark='e'/> Global imbalances, the dollar's peculiar role, and two dials."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

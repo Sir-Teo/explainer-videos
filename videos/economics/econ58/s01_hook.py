@@ -8,7 +8,6 @@ class Hook(VoiceoverScene):
         self.sentence()
         self.question()
         self.title()
-        self.objectives()
 
     def sentence(self):
         F = tables.FLOOD_1936
@@ -96,30 +95,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XI \ $\cdot$ \ Economics at Work", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the steps of a cost-benefit analysis: \ standing, \ the counterfactual, \ surplus, \ shadow prices",
-            r"valuing time, \ noise, \ a beach and a statistical life, \ and what can bias each",
-            r"discounting: \ the Treasury's rate, \ OMB's rates, \ and why long horizons need lower ones",
-            r"scoring a bill: \ static, \ behavioural and dynamic scores, \ microsimulation, \ general equilibrium",
-            r"optimism bias, \ reference classes, \ regulatory analysis, \ and what targets do to numbers",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part fifty-seven read the economy as it is. This part prices a change to it. By the end you will know "
-            "<bookmark mark='a'/> the steps of a cost-benefit analysis, from whose gains count to the shadow price of "
-            "a worker's time; <bookmark mark='b'/> how time, noise, a beach and a statistical life are valued, and "
-            "what can bias each number; <bookmark mark='c'/> how the future is discounted, and why the rate is "
-            "argued over; <bookmark mark='d'/> how a bill is scored, statically, with behaviour and dynamically, "
-            "with microsimulation and general equilibrium; <bookmark mark='e'/> and why forecasts of cost run "
-            "optimistic, how rules are appraised, and what targets do to the numbers they target."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

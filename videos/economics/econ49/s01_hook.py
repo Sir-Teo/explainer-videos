@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.sum()
         self.question()
         self.title()
-        self.objectives()
 
     def parking(self):
         T = tables.BECKER_1968.data
@@ -144,29 +143,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IX \ $\cdot$ \ The Fields", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"crime as a choice; \ you choose a deterrent; \ police and crime, \ measured",
-            r"the household as a factory; \ marriage as a market; \ children; \ bargaining",
-            r"schools on real data: \ Tennessee's experiment, \ teachers; \ early childhood",
-            r"health, \ drugs, \ addiction: \ models and data; \ the critics",
-            r"three dials; \ the people who use this; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "Here is the plan. <bookmark mark='a'/> Crime as a choice, a deterrent chosen by you, and what happens "
-            "when economists try to measure whether police reduce crime. <bookmark mark='b'/> The household as a "
-            "small factory, marriage as a market, the number of children, and bargaining between husband and wife. "
-            "<bookmark mark='c'/> Schools, on the data from Tennessee's class-size experiment, teachers, and early "
-            "childhood. <bookmark mark='d'/> Health, drugs and addiction, and the critics of the whole enterprise. "
-            "<bookmark mark='e'/> Three dials, the people who use these ideas, and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

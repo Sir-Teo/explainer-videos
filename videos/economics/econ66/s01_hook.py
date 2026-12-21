@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.best_case()
         self.question()
         self.title()
-        self.objectives()
 
     def board(self):
         hc = history_card(r"2 April 2025", r"a tariff on almost every country", r"the United States announces a "
@@ -140,30 +139,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XII \ $\cdot$ \ The Frontier", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"what the tariffs of 2018 and 2025 did to prices, \ trade and welfare",
-            r"tariff wars as games: \ optimal tariffs, \ Nash tariffs, \ and why trade agreements exist",
-            r"tariffs in the quantitative trade model, \ and what bilateral deficits do and do not mean",
-            r"weaponized interdependence, \ geoeconomic power, \ and resilience against efficiency",
-            r"industrial policy: \ infant industries, \ the new evidence, \ and subsidy races",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part sixty-five asked what machines will do to the economy. This part asks what states do with it. "
-            "By the end you will know <bookmark mark='a'/> what the tariffs of 2018 and 2025 did to prices, trade "
-            "and welfare; <bookmark mark='b'/> why countries are tempted into tariff wars, and why trade agreements "
-            "exist; <bookmark mark='c'/> how to run tariffs through the quantitative trade model of Part thirty-six, "
-            "and what a bilateral deficit does and does not mean; <bookmark mark='d'/> how interdependence becomes "
-            "a weapon, and what resilience is worth; <bookmark mark='e'/> and when industrial policy has worked, "
-            "from Napoleon's blockade to South Korea's heavy industry, and when subsidies become a race."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

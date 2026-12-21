@@ -10,7 +10,6 @@ class Hook(VoiceoverScene):
         self.reversal()
         self.question()
         self.title()
-        self.objectives()
 
     def kirman(self):
         people = crowd(28, 11, 11.0, 4.0, colors=(MANY, POOR, RICH)).move_to(DOWN * 0.9)
@@ -148,29 +147,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act X \ $\cdot$ \ The Graduate Core", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"aggregation: \ when one household is exact, \ and why it rarely is",
-            r"Bewley, \ Huggett and Aiyagari: \ risk, \ a borrowing limit, \ the interest rate",
-            r"the wealth distribution, \ and what the simple model misses at the top",
-            r"Krusell and Smith; \ continuous time; \ HANK and sequence-space Jacobians",
-            r"what changes for policy; \ firms that enter, \ grow and exit",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part puts the methods of Part fifty-one to work on whole populations. <bookmark mark='a'/> When "
-            "one household is exact, and why it rarely is. <bookmark mark='b'/> Economies of households who face "
-            "risk they cannot insure, from Bewley, Huggett and Aiyagari. <bookmark mark='c'/> The wealth "
-            "distribution, and what the simple model misses at the top. <bookmark mark='d'/> Aggregate shocks, "
-            "continuous time, and the models called HANK, solved by sequence-space Jacobians. <bookmark "
-            "mark='e'/> Then what changes for policy, and a population of firms."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

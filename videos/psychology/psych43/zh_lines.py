@@ -31,8 +31,8 @@ ZH = {
         "于是选定了两个目标。<bookmark mark='a'/>一个预期站得住：第21部分的言语遮蔽效应。描述一张刚看到的脸，会让你更难在列队辨认中把它挑出来。<bookmark mark='b'/>一个存疑：第28部分的自我损耗。一项费力的任务，会让下一项任务可用的自我控制变少。<bookmark mark='c'/>两者都有来自预注册多实验室重复研究的、逐个实验室的开放数据，所以这部影片里的数字是真实而固定的。<bookmark mark='d'/>你还可以在课程网站上参加第三项：斯特鲁普任务，它的效应无人怀疑。",
     'So this part asks whether you can run a study that deserves to be believed.':
         "所以这一部分要问：你能否做一项值得被相信的研究。<bookmark mark='a'/>什么算作同一项研究，以及它需要多少人。<bookmark mark='b'/>计划，写成代码，并在模拟数据上检验。<bookmark mark='c'/>实验、伦理和数据。<bookmark mark='d'/>然后是验证性检验、判决、探索，以及报告。",
-    'This is Part 43 of Psychology, Built: the replication.':
-        "这是《心理学，从零搭建》的第43部分：重复。<bookmark mark='a'/>我们会选择一个目标，并说明什么使一次重复成为直接重复。我们会设定最小关注效应，计算统计功效，认识小望远镜。我们会把预注册写成代码，先在模拟数据上运行。我们会搭建实验，征求知情同意，读取开放的多实验室数据。我们会进行验证性分析，用三条标准和一个贝叶斯因子来判断。最后，我们会加以标注地探索，撰写报告，并回顾整个学位。",
+    "This is Part 43 of Psychology, Built: the replication.":
+        "这是《心理学，从零搭建》的第43部分：重复。",
     'Chapter one. On you: colour words, and four predictions.':
         "第1章。关于你：颜色词，和四个预测。",
     'First, try this.':

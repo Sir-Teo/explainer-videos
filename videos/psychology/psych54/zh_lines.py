@@ -29,8 +29,8 @@ ZH = {
         "四十年过去，二西格玛缩水了。<bookmark mark='a'/>最初的研究规模小、时间短，用的测验是专门为所教内容编制的。<bookmark mark='b'/>库尔特·范莱恩2011年对人类辅导的综述发现，效应约为零点八个标准差，而不是二，最好的计算机辅导系统也接近这个水平。<bookmark mark='c'/>大型的学校辅导试验发现的收益是零点几个标准差，在校内每天进行的高强度辅导中更大一些。<bookmark mark='d'/>而证据最强的学习方法，恰恰是学生认为不如重读有效的那些。<bookmark mark='e'/>第20和第21部分的记忆研究变成了一个工程问题：下一次复习应该在什么时候？",
     "So this part asks: what's the best way to learn something, and why do learners choose the ":
         "所以这一部分要问：学东西最好的方法是什么，为什么学习者偏偏选了相反的做法？<bookmark mark='a'/>提取、间隔与交错，以及它们为什么感觉更糟。<bookmark mark='b'/>十种技巧的排名、认知负荷，以及那些迷思。<bookmark mark='c'/>为学习者建模的辅导系统和复习调度器。<bookmark mark='d'/>还有阅读、信念与反馈。",
-    "This is Part 54 of Psychology, Built: the science of learning. <bookmark mark='a'/> We'll ":
-        "这是《心理学，从零搭建》第54部分：学习的科学。<bookmark mark='a'/>我们会把提取练习、间隔和交错带进课堂。我们会区分学习与表现，并认识流畅性错觉。我们会给十种学习技巧排名，并为认知负荷做设计。我们会检验学习风格和其他迷思。我们会诚实地衡量辅导的效果，并在Psyche身上让几种复习调度器比赛。我们还会看看阅读、思维模式，以及大规模的反馈。",
+    "This is Part 54 of Psychology, Built: the science of learning.":
+        "这是《心理学，从零搭建》第54部分：学习的科学。",
     'Chapter one. On you: two lists, and four numbers.':
         '第1章。在你身上：两份单词表，以及四个数字。',
     "First, an experiment on you. <bookmark mark='a'/> On the course site there are two lists o":

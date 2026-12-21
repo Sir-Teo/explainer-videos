@@ -45,12 +45,8 @@ ZH = {
         "方程还说出了信号沿那根纤维应该走多快：每秒{c['published']}米。实测的速度是每秒{c['observed']}米。"
         "<bookmark mark='d'/>方程里没有任何一处被告知过速度。模型就是用来干这个的：测量，写方程，计算，"
         "再同一样你没有放进去的东西比较。",
-    "Part five: the neuron. This opens the second act":
-        "第5部分：神经元。第二幕由此开始，在这一幕里我们要把机器造出来。<bookmark mark='a'/>"
-        "我们先讲神经元是什么，以及它的膜为什么一开始就带着一个电压。<bookmark mark='b'/>然后是破解它的那个实验，电压钳，以及那四个方程。"
-        "<bookmark mark='c'/>我们会从这些方程算出神经信号，并且发现它最奇怪的几个性质，一个阈值、固定的大小、过后的一段不应期，全都自己掉了出来。"
-        "<bookmark mark='d'/>我们会把它送进一根纤维，找回它的速度。<bookmark mark='e'/>然后我们会把模型的大部分扔掉，扔两次，看什么才是要紧的。"
-        "<bookmark mark='f'/>最后我们要问：一串这样的信号能说些什么，一个细胞单凭自己又能计算多少。",
+    "Part five: the neuron. This opens the second act, in which we build the machine.":
+        "第5部分：神经元。第二幕由此开始，在这一幕里我们要把机器造出来。",
     # ------------------------------------------------------------------ Doctrine
     "Chapter one. One net, or many cells.": "第1章。一张网，还是许多细胞。",
     "Before asking what travels, we need to know what it travels in.":

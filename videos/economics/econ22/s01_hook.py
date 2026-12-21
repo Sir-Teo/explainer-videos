@@ -11,7 +11,6 @@ class Hook(VoiceoverScene):
         self.question()
         self.advice()
         self.title()
-        self.objectives()
 
     def mailing(self):
         r = load("rebate")
@@ -172,31 +171,4 @@ class Hook(VoiceoverScene):
             self.play(Write(t), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act V \ $\cdot$ \ The Long Run", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"Keynes's consumption function and Kuznets's puzzle; \ Friedman's answer",
-            r"permanent income and the life cycle; \ Hall's random walk and its tests",
-            r"precautionary saving solved on a grid; \ the rebate experiments; \ the wealthy hand-to-mouth",
-            r"Ricardian equivalence; \ overlapping generations and pensions; \ China's saving",
-            r"a dial on the propensity to spend; \ stimulus design; \ spending through unemployment",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This part continues Act Five. <bookmark mark='a'/> You'll meet Keynes's consumption function, the "
-            "puzzle Simon Kuznets found in it, and Friedman's answer. <bookmark mark='b'/> You'll derive permanent "
-            "income and the life cycle, and test Robert Hall's claim that consumption is a random walk on sixty "
-            "years of American data. <bookmark mark='c'/> You'll solve a household's precautionary saving on a "
-            "grid, read the rebate experiments, and meet households that are rich and still live hand to mouth. "
-            "<bookmark mark='d'/> Then whether government debt is wealth, how generations trade with one another "
-            "through pensions, and why China saves so much. <bookmark mark='e'/> And a dial on how much of a "
-            "windfall people spend, the design of stimulus, and spending through unemployment."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

@@ -31,7 +31,7 @@ class Hook(VoiceoverScene):
         self.recordings()
         self.equation()
         self.question()
-        self.objectives()
+        self.part()
 
     def recordings(self):
         d = load("schultz")
@@ -120,30 +120,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 17", font_size=34, color=GREY_B), label(r"Reward and Prediction", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"credit over time, \ and temporal-difference learning derived from the Bellman equation",
-            r"the TD error on Pavlov's task, \ and Schultz's dopamine neurons",
-            r"from prediction to action: \ actor-critic, \ Q-learning, \ the basal ganglia's Go and NoGo",
-            r"a bandit you can play, \ your learning rate fitted, \ and how to explore",
-            r"Tolman's maps, \ place and grid cells, \ habits against plans, \ the successor representation",
-            r"what dopamine is beyond the error; \ addiction; \ recommenders and medication at the frontier",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 17 of Psychology, Built: reward and prediction. <bookmark mark='a'/> We'll start with "
-            "the problem of credit over time, and derive temporal-difference learning from the Bellman equation. "
-            "We'll run it on Pavlov's task and watch Schultz's recordings appear. Then from prediction to action: "
-            "actor and critic, Q-learning, and the Go and NoGo pathways of the basal ganglia. Then a bandit game, "
-            "with your learning rate fitted, and the mathematics of exploring. Then Tolman's rats and their maps, place "
-            "and grid cells, habits against plans, and a representation that sits between them. And at the end, "
-            "what dopamine does besides the error, how a drug can hijack it, and where this mathematics runs your "
-            "life: in the recommendations you're shown, and in the side effects of a medicine."
-        ) as vo:
+            "This is Part 17 of Psychology, Built: reward and prediction."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=26.0)
         self.clear_scene()

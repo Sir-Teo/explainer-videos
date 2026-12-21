@@ -20,7 +20,7 @@ class Hook(VoiceoverScene):
         self.on_you()
         self.story()
         self.question()
-        self.objectives()
+        self.part()
 
     def flash(self, digit: str, frames: int):
         c = np.array([0, 0.35, 0])
@@ -133,29 +133,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 27", font_size=34, color=GREY_B), label(r"Consciousness", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the contrastive method, \ and masking's criterion problem computed",
-            r"blindsight, \ and whether it is degraded conscious vision",
-            r"binocular rivalry from adaptation and inhibition, \ and the no-report paradigm",
-            r"the global workspace's ignition, \ and integrated information computed",
-            r"the theories' adversarial test, \ and Libet's clock read as accumulated noise",
-            r"losing consciousness: \ sleep, \ anaesthesia, \ covert awareness, \ and the complexity index",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 27 of Psychology, Built, the last part of Act Five, on thinking: consciousness. "
-            "<bookmark mark='a'/> We'll compute the criterion problem that haunts every claim of unconscious "
-            "perception, and ask whether blindsight is really blind. We'll build binocular rivalry from adaptation "
-            "and inhibition, and see how experiments learned to do without reports. We'll compute the workspace's "
-            "ignition and a measure of integrated information. We'll look at the adversarial test of the two "
-            "leading theories, and read Libet's clock as accumulated noise. And we'll finish with consciousness "
-            "lost and found: sleep, anaesthesia, patients who cannot respond, and an index of complexity."
-        ) as vo:
+            "This is Part 27 of Psychology, Built, the last part of Act Five, on thinking: consciousness."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

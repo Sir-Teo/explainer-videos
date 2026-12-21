@@ -9,7 +9,7 @@ class Hook(VoiceoverScene):
         self.pseudopatients()
         self.doubts()
         self.question()
-        self.objectives()
+        self.part()
 
     def care(self):
         card = care_card().move_to([0, 0, 0])
@@ -112,28 +112,12 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 39", font_size=34, color=GREY_B), label(r"What Is a Disorder?", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"a short history of madness and its manuals",
-            r"what makes something a disorder: \ distress, \ dysfunction, \ harm",
-            r"reliability: \ Cohen's kappa, \ and why reliable is not valid",
-            r"categories, \ dimensions, \ the p factor and symptom networks",
-            r"prevalence, \ the treatment gap and a positive screen",
-            r"clinical against statistical prediction, \ and culture",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 39 of Psychology, Built: what is a disorder?, the first part of Act Ten, when minds suffer. "
-            "<bookmark mark='a'/> We'll take a short history of madness and its manuals. We'll ask what makes "
-            "something a disorder. We'll derive Cohen's kappa, and see why a reliable diagnosis can still be invalid. "
-            "We'll compare categories and dimensions, meet the p factor, and build a network of symptoms. We'll count "
-            "how common disorders are, and work out what a positive screen means. And we'll end with clinical "
-            "against statistical prediction, and with culture."
-        ) as vo:
+            "This is Part 39 of Psychology, Built: what is a disorder?, the first part of Act Ten, when minds "
+            "suffer."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

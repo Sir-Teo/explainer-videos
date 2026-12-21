@@ -30,8 +30,8 @@ ZH = {
         "答案在1977年到来。<bookmark mark='a'/>玛丽·李·史密斯和吉恩·格拉斯用一种新方法，元分析，汇总了三百七十五项有对照的研究，发现接受治疗的一般来访者，比大约四分之三未接受治疗的人状况更好。<bookmark mark='b'/>接着出现了更难的问题。比什么更好？通过哪种成分？已发表的效应有多少是真的？<bookmark mark='c'/>艾森克更深层的观点依然成立。人们反正会好转，只有对照组才能说明，好转中有多少是治疗带来的。",
     'So this part asks how you would know that talking to someone helped.':
         "所以这一部分要问：你怎么才能知道和某人谈话起了作用。<bookmark mark='a'/>它从试验开始：随机化，以及对照的选择。<bookmark mark='b'/>然后是元分析、渡渡鸟，以及来访者与治疗师之间的联盟。<bookmark mark='c'/>然后是各种疗法、药物，以及已发表的效应与真实效应的对比。<bookmark mark='d'/>最后是临床意义、有害的治疗，以及多少治疗才够。",
-    'This is Part 42 of Psychology, Built: does therapy work?':
-        "这是《心理学，从零搭建》的第42部分：治疗有效吗？<bookmark mark='a'/>我们会看到为什么每个人都会好转，原因是向均值回归和自然恢复。我们会看到对照条件如何决定效应的大小。我们会亲手做一次元分析，认识渡渡鸟和治疗联盟。我们会掂量各种疗法，以及治疗与药物的对比。我们会测量发表偏倚，并推导临床意义。最后我们以有害的治疗、躯体治疗，以及治疗的剂量作结。",
+    "This is Part 42 of Psychology, Built: does therapy work?":
+        "这是《心理学，从零搭建》的第42部分：治疗有效吗？",
     'Chapter one. On you: two graphs, and four numbers.':
         "第1章。关于你：两张图，和四个数字。",
     'First, two graphs.':

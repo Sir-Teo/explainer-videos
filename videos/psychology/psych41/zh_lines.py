@@ -31,8 +31,8 @@ ZH = {
         "但并不是每个人都会上当。<bookmark mark='a'/>自1989年以来的一些小型研究中，精神分裂症患者比其他人更常把凹面具看成凹的。<bookmark mark='b'/>在这一点上，他们比其他所有人都更准确。<bookmark mark='c'/>一种解读是，塑造知觉的先验被赋予了不同的权重。<bookmark mark='d'/>然而幻觉，听到别人听不到的声音，似乎需要的是太强的先验。这个谜题贯穿整个这一部分。",
     "So this part uses the series' own models":
         "所以这一部分把本系列自己的模型当作一种语言，用来描述三类状况。<bookmark mark='a'/>精神病性障碍：多巴胺、显著性，以及先验权重出错的知觉和信念。<bookmark mark='b'/>成瘾：一个被药物劫持的学习系统。<bookmark mark='c'/>还有孤独症和注意缺陷多动障碍：沿着一条不同道路发育的大脑。<bookmark mark='d'/>最后，同样的几个参数会在不同的诊断中反复出现。",
-    'This is Part 41 of Psychology, Built':
-        "这是《心理学，从零搭建》的第41部分：精神病性障碍、成瘾与发育。<bookmark mark='a'/>我们会认识精神分裂症、它的病程，以及多巴胺的故事。我们会为异常显著性建模，并把幻觉看作推断。我们会掂量病因：许多基因、一些环境，以及一个造成了伤害的理论。我们会把成瘾计算为被药物劫持的奖赏学习，再看看环境、康复，以及一种建立在条件作用之上的治疗。最后，我们会从历史、迷思、模型和证据的角度来看孤独症和注意缺陷多动障碍。",
+    "This is Part 41 of Psychology, Built: psychosis, addiction and development.":
+        "这是《心理学，从零搭建》的第41部分：精神病性障碍、成瘾与发育。",
     'Chapter one. On you: bumps, dents, and four numbers.':
         "第1章。关于你：凸起、凹陷，和四个数字。",
     'First, try this.':

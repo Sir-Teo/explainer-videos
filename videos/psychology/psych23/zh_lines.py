@@ -31,8 +31,8 @@ ZH = {
         "继续之前，先在你身上做个实验。<bookmark mark='a'/>这是一串来自一门你不懂的语言的音节。没有空格，也没有停顿。只要在心里跟着把音节读出来就行。<bookmark mark='b'/>继续读。<bookmark mark='c'/>现在问一个问题：下面这两个，哪一个是这门语言里的词？golabu，还是 labubi？选一个，记在心里。第六章会告诉你选得对不对，以及一个八个月大的婴儿是怎么做到的。",
     'This part asks how a finite experience gives an infinite language.':
         "本部分要问的是：有限的经验，如何产生无限的语言。<bookmark mark='a'/>我们从语言的层级开始，从声音到意义，以及每一层上的能产性。<bookmark mark='b'/>然后是阅读：一个识别词的网络，以及一个意外之词的代价，用成千上万个阅读时间来测量。<bookmark mark='c'/>然后是学习：在语流中找出词，心理学里争论最多的一个网络，以及是否存在关键期。<bookmark mark='d'/>然后是大脑中的语言，以及你的语言是否塑造你的思维方式。<bookmark mark='e'/>最后，只从文本中学习语言的机器，对这一切告诉了我们什么。",
-    'This is Part 23 of Psychology, Built,':
-        "这是《心理学，从零搭建》第23部分，第五幕“思维”的第六部分：语言。<bookmark mark='a'/>我们会为三十部小说和一只敲打字机的猴子计算齐普夫定律。我们会搭建交互激活模型，看它阅读。我们会测量十个故事里每一个词的意外度，并把它拟合到人们在每个词上停留的时间。我们会只凭统计在语流中找出词，还会看一个网络学会过去时，又把它忘掉。然后是关键期、大脑的语言网络，以及那个老问题：语言是否塑造思维。",
+    "This is Part 23 of Psychology, Built, the sixth part of Act Five, on thinking: language.":
+        "这是《心理学，从零搭建》第23部分，第五幕“思维”的第六部分：语言。",
     # ---------------------------------------------------------------- Levels
     'Chapter one. Levels and productivity.':
         '第一章。层级与能产性。',

@@ -34,7 +34,6 @@ class Hook(VoiceoverScene):
         self.reading()
         self.question()
         self.title()
-        self.objectives()
 
     def night(self):
         env = envelope().move_to(UP * 0.4)
@@ -167,32 +166,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act X \ $\cdot$ \ The Graduate Core", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"micro: \ a kinked budget, \ an externality, \ an auction with a reserve, \ a screening menu",
-            r"macro: \ a Ramsey transition, \ benefits that run out, \ discretion, \ why $r < \rho$",
-            r"econometrics: \ a demand curve, \ GMM, \ staggered timing, \ a long-run restriction",
-            r"how answers are marked, \ and what to do when stuck",
-            r"where each problem's idea is still open",
-        ], color=E.ACCENT, font_size=29, width=13.0)
-        with self.voiceover(
-            "By the end of this part you will have worked <bookmark mark='a'/> four micro questions: a consumer "
-            "with a kinked budget, an economy with an externality, an auction with a reserve price, and a "
-            "screening contract; <bookmark mark='b'/> four macro questions: a tax on capital in the Ramsey model, a "
-            "job seeker whose benefits run out, a central bank that cannot commit, and why a precautionary "
-            "economy's interest rate lies below the rate of time preference; <bookmark mark='c'/> and four "
-            "econometrics questions: identifying a demand curve, estimating an Euler equation by GMM, reading "
-            "two-way fixed effects when adoption is staggered, and identifying a VAR from the long run. <bookmark "
-            "mark='d'/> You will see how such answers are marked and what to do when stuck, <bookmark mark='e'/> "
-            "and where each problem's idea is still being argued about."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

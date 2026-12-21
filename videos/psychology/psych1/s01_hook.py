@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.kant()
         self.wager()
         self.three_questions()
-        self.objectives()
+        self.part()
 
     # ------------------------------------------------------------------
     # the three objections, drawn
@@ -201,31 +201,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 1", font_size=34, color=GREY_B), label(r"Kant's Wager", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"your own reaction time, \ and the question of where the time goes",
-            r"Helmholtz measures the speed of a nerve; \ Donders subtracts one task from another to time a thought",
-            r"what subtraction assumes, \ and how distributions can test it; \ additive factors",
-            r"the first laboratories, \ the ban on the mind, \ the revolution that brought it back",
-            r"Marr's three levels of explanation, \ and the homunculus this series is built to remove",
-            r"the four devices of the series: \ Psyche, \ the Pool, \ the Battery, \ the Ledger",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part one: Kant's wager. <bookmark mark='a'/> In this part we time your reactions, and ask where the "
-            "time goes. <bookmark mark='b'/> We follow Helmholtz as he measures the speed of a nerve, and Donders "
-            "as he subtracts one task from another to time a thought. <bookmark mark='c'/> We find out what his "
-            "subtraction assumed, and how to test it. <bookmark mark='d'/> Then the history in three steps: the "
-            "first laboratories, the behaviourists who banned the mind, and the revolution that brought it back. "
-            "<bookmark mark='e'/> We meet David Marr's three levels of explanation, and the homunculus, the bad "
-            "explanation this series is built to get rid of. <bookmark mark='f'/> And we set up the four devices "
-            "that run through all sixty-two parts."
-        ) as vo:
+            "Part one: Kant's wager."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

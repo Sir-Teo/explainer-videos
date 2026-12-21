@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.puzzle()
         self.question()
         self.title()
-        self.objectives()
 
     def shelves(self, shares, colors, rng):
         """Three shelves of 30 boxes, coloured in proportion to the shares, in a shuffled order."""
@@ -137,33 +136,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act IX \ $\cdot$ \ The Fields", font_size=40, color=E.ACCENT)
-        sub = label(r"each part: \ one field of economics, \ its tools, \ and its open questions", font_size=24,
-                    color=GREY_A).next_to(head, DOWN, buff=0.4)
-        obj = objectives_card([
-            r"structure, \ conduct, \ performance; \ a merger game; \ conduct identified",
-            r"demand for differentiated products: \ logit, \ nests, \ random coefficients derived",
-            r"BLP on the Island and on real cars; \ markups; \ Nevo's cereals; \ mergers and new goods",
-            r"production functions; \ markups from production data; \ entry thresholds",
-            r"two dials; \ merger review in practice; \ the frontier",
-        ], color=E.ACCENT, font_size=31, width=13.0)
-        with self.voiceover(
-            "This is the first part of Act Nine, the fields: each part takes one field of economics, its tools and "
-            "its open questions, beginning with industrial organization. Here is the plan. <bookmark mark='a'/> "
-            "The old way of reading market power from concentration, a game about two mergers, and how conduct can "
-            "be identified. <bookmark mark='b'/> Demand for differentiated products, from the logit to random "
-            "coefficients, derived. <bookmark mark='c'/> The estimator run on the Island's cars and on the real ones, "
-            "then markups, Nevo's cereals, mergers and new goods. <bookmark mark='d'/> Production functions, "
-            "markups from production data, and entry. <bookmark mark='e'/> Two dials, merger review in practice, "
-            "and the frontier."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2), FadeIn(sub))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeOut(sub), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

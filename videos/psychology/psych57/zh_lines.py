@@ -29,8 +29,8 @@ ZH = {
         "1991年，谢尔登·科恩、戴维·蒂勒尔和安德鲁·史密斯做了一个不寻常的实验。<bookmark mark='a'/>约四百名健康志愿者先评估自己的压力，然后滴入含有感冒病毒的滴鼻液，并被隔离起来。<bookmark mark='b'/>报告的压力越大，患上感冒的人就越多，呈现一条剂量-反应线，而健康习惯和免疫力都已加以控制。<bookmark mark='c'/>柱子显示了这一模式，从约四分之一到约一半，是近似值。<bookmark mark='d'/>这一部分的前一半讲心理状态如何改变身体，后一半讲帮助如何送达需要它的人。",
     'So this part asks: how does the mind get into the body, and how does help get to the peopl':
         "所以这一部分要问：心智如何进入身体，帮助又如何送达需要它的人？<bookmark mark='a'/>压力、安慰剂与期待。<bookmark mark='b'/>疼痛、行为、睡眠与正念。<bookmark mark='c'/>治疗缺口、阶梯式照护与反馈。<bookmark mark='d'/>还有大规模的帮助，以及失败了的东西。",
-    'This is Part 57 of Psychology, Built: health and care, the last part of Act Twelve. <bookm':
-        "这是《心理学，从零搭建》第57部分：健康与照护，第十二幕的最后一部分。<bookmark mark='a'/>我们会权衡压力与疾病，以及相关的局限。我们会看看安慰剂还剩下什么，以及为什么。我们会把期待当作身体信号的先验。我们会把行为当作治疗，用于糖尿病，也用于睡眠。我们会模拟治疗缺口和阶梯式照护。我们还会认识非专业咨询员、数字疗法，以及那个据说会导致心脏病发作的人格。",
+    "This is Part 57 of Psychology, Built: health and care, the last part of Act Twelve.":
+        "这是《心理学，从零搭建》第57部分：健康与照护，第十二幕的最后一部分。",
     'Chapter one. On you: a pill with nothing in it, and four numbers.':
         '第1章。在你身上：一粒什么都没有的药，以及四个数字。',
     "First, a prediction. <bookmark mark='a'/> In an open-label placebo trial, patients are tol":

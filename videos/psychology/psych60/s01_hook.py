@@ -7,7 +7,7 @@ class Hook(VoiceoverScene):
     def construct(self):
         self.story()
         self.question()
-        self.objectives()
+        self.part()
 
     def story(self):
         rows_section(self, r"A psychologist's machine", [
@@ -43,28 +43,11 @@ class Hook(VoiceoverScene):
            "<bookmark mark='c'/> People with machines: trust, persuasion, care, and stand-in participants. "
            "<bookmark mark='d'/> And screens and well-being, and what machines lack.", font_size=27, buff=0.48)
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 60", font_size=34, color=GREY_B), label(r"Minds and Machines", font_size=56))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"judge a network as a model of the mind: \ behaviour matched is not mechanism shared",
-            r"test a machine without contamination or pseudo-replication",
-            r"treat a benchmark as a test: \ validity, \ item response theory, \ sample size",
-            r"predict how people rely on, \ trust and are persuaded by machines",
-            r"say where silicon samples fail, \ and weigh the screens dispute",
-            r"state what a science of machine behaviour needs from psychology",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 60 of Psychology, Built: minds and machines. <bookmark mark='a'/> We'll judge a network as "
-            "a model of the mind, and see why behaviour matched is not mechanism shared. We'll test a machine "
-            "without contamination or pseudo-replication. We'll treat a benchmark as a test, with validity, item "
-            "response theory and sample size. We'll predict how people rely on, trust and are persuaded by machines. "
-            "We'll say where silicon samples fail, and weigh the dispute about screens. And we'll state what a "
-            "science of machine behaviour needs from psychology."
-        ) as vo:
+            "This is Part 60 of Psychology, Built: minds and machines."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=20.0)
         self.clear_scene()

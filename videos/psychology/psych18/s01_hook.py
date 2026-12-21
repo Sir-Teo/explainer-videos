@@ -25,7 +25,7 @@ class Hook(VoiceoverScene):
         self.gorilla()
         self.flicker()
         self.question()
-        self.objectives()
+        self.part()
 
     def gorilla(self):
         p = archive.SIMONS_CHABRIS_1999.data
@@ -152,30 +152,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(r, shift=RIGHT * 0.15))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 18", font_size=34, color=GREY_B), label(r"Attention", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"the cocktail party and the first box in the head: \ filters, \ attenuation, \ load",
-            r"a spotlight that moves without the eyes: \ Posner's cueing, \ inhibition of return",
-            r"search: \ pop-out, \ feature integration, \ guided search, \ a saliency map",
-            r"seeing without attention: \ change blindness and inattentional blindness",
-            r"attention in time, \ conflict and control: \ the blink, \ the bottleneck, \ Stroop",
-            r"what attention does to neurons: \ the normalization model, \ derived; \ capacity and vigilance",
-        ], color=P.ACCENT, font_size=31, width=13.2)
         with self.voiceover(
-            "This is Part 18 of Psychology, Built, and the first part of Act Five, on thinking: attention. "
-            "<bookmark mark='a'/> We'll start at a cocktail party, with the first diagram of information flowing "
-            "through a mind, and the argument about where it filters. Then a spotlight that moves without the eyes. "
-            "Then search: why a red item pops out and a red vertical one doesn't, and the models that explain both, "
-            "down to a saliency map you can compute. Then what we fail to see without attention. Then attention in "
-            "time, and the conflict between what you read and what you're asked to name. Then what attention does to "
-            "a single neuron, derived from one equation, and how much a glance can take in, and for how long we can "
-            "keep watching. And at the end, alarms, radiology, roads and screens."
-        ) as vo:
+            "This is Part 18 of Psychology, Built, and the first part of Act Five, on thinking: attention."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(head.animate.scale(0.6).to_edge(UP, buff=0.3))
-            obj.next_to(head, DOWN, buff=0.45)
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in obj], lag_ratio=0.9), run_time=26.0)
         self.clear_scene()

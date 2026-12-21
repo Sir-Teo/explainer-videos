@@ -39,6 +39,7 @@ import os
 import numpy as np
 from manim import *  # noqa: F403
 
+from explainer.director import Directed
 from explainer.stats.style import S
 from explainer.voiceover import VoiceoverScene
 
@@ -214,7 +215,7 @@ def degree_strip(part: int, width=12.4, font_size=20) -> VGroup:
 
 
 # ---------------------------------------------------------------------------- the scene
-class StatsScene(VoiceoverScene, MovingCameraScene):
+class StatsScene(Directed, VoiceoverScene, MovingCameraScene):
     """A narrated scene with a camera, livelier entrances, and the watch kit's set pieces."""
 
     def play(self, *anims, **kw):

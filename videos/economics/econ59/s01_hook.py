@@ -9,7 +9,6 @@ class Hook(VoiceoverScene):
         self.price_map()
         self.question()
         self.title()
-        self.objectives()
 
     def story(self):
         deal = history_card(1996, r"Staples agrees to buy Office Depot", r"about \$4 billion: \ the two biggest of "
@@ -134,30 +133,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XI \ $\cdot$ \ Economics at Work", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the law of mergers: \ the standard, \ the process, \ who must prove what",
-            r"market definition: \ the hypothetical monopolist, \ critical loss, \ the cellophane trap",
-            r"predicting effects: \ concentration, \ diversion, \ pricing pressure, \ simulation, \ pass-through",
-            r"vertical mergers, \ cartels and their damages, \ labour markets, \ regulated prices",
-            r"evidence in court: \ regressions under cross-examination, \ and the retrospectives that score them",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part fifty-eight priced a bridge and a bill. This part prices a merger, in front of a judge. By the "
-            "end you will know <bookmark mark='a'/> what merger law asks and how a case proceeds; <bookmark "
-            "mark='b'/> how a market is drawn, with the hypothetical monopolist and its traps; <bookmark mark='c'/> "
-            "how economists predict a merger's effects, from concentration to diversion, pricing pressure, "
-            "simulation and pass-through; <bookmark mark='d'/> how vertical mergers, cartels, labour markets and "
-            "regulated prices are analysed; <bookmark mark='e'/> and what a regression looks like under "
-            "cross-examination, and how retrospectives score the predictions afterwards."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

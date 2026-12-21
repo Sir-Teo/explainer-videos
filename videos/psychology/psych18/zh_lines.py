@@ -42,12 +42,8 @@ ZH = {
         "<bookmark mark='b'/>在加工的流程中，选择发生在哪里：早，在提取意义之前，还是晚，在那之后？<bookmark mark='c'/>"
         "注意某样东西，对一个神经元、对一个正在进行的决策做了什么？<bookmark mark='d'/>这一切对那些以搜索和监视为工作的人意味着什么："
         "放射科医生、司机、机场安检员，以及每一个拿着手机的人？",
-    "This is Part 18 of Psychology, Built, and the first part of Act Five":
-        "这是《心理学，从零搭建》的第18部分，也是第五幕“思维”的第一部分：注意。<bookmark mark='a'/>我们从一场鸡尾酒会开始，"
-        "看第一幅信息在心智中流动的图，以及关于过滤发生在哪里的争论。然后是一盏不动眼睛也能移动的聚光灯。然后是搜索：为什么红色的东西会跳出来，"
-        "红色的竖条却不会，以及解释两者的模型，一直到一张你可以计算的显著性图。然后是没有注意时我们看不到的东西。然后是时间中的注意，"
-        "以及你读到的和让你说出的之间的冲突。然后是注意对单个神经元做了什么，由一个方程推导出来；一瞥能吸收多少，我们又能盯多久。"
-        "最后是警报、放射科、道路和屏幕。",
+    "This is Part 18 of Psychology, Built, and the first part of Act Five, on thinking: attention.":
+        "这是《心理学，从零搭建》的第18部分，也是第五幕“思维”的第一部分：注意。",
     # ------------------------------------------------------------------ Filters
     "Chapter one. The cocktail party and the filter.": "第一章。鸡尾酒会与过滤器。",
     "At a party, a dozen conversations reach your ears at once":

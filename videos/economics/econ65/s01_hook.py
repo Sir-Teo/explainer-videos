@@ -12,7 +12,6 @@ class Hook(VoiceoverScene):
         self.scorecard()
         self.question()
         self.title()
-        self.objectives()
 
     def story(self):
         cards = VGroup(
@@ -137,32 +136,4 @@ class Hook(VoiceoverScene):
             self.play(Write(tt), run_time=1.2)
             self.play(FadeIn(sub, shift=UP * 0.15))
         self.wait(1.0)
-        self.clear_scene()
-
-    def objectives(self):
-        head = label(r"Act XII \ $\cdot$ \ The Frontier", font_size=40, color=E.ACCENT)
-        obj = objectives_card([
-            r"the task model: \ displacement, \ productivity and new tasks, \ with its wages and labour share",
-            r"general-purpose technologies and the productivity J-curve",
-            r"what the experiments find, \ and how task gains become aggregate ones",
-            r"growth with automated research, \ Baumol's bottleneck, \ and Nordhaus's tests",
-            r"market structure, \ agents that trade, \ and policy",
-        ], color=E.ACCENT, font_size=28, width=13.0)
-        with self.voiceover(
-            "Part sixty-four was about machines that help economists. This part is about machines that change the "
-            "economy. By the end you will know <bookmark mark='a'/> the task model, in which automation displaces "
-            "workers, raises productivity, and is offset by new tasks, and what that does to wages and labour's "
-            "share; <bookmark mark='b'/> why general-purpose technologies take decades to pay, and why measured "
-            "productivity first falls; <bookmark mark='c'/> what the experiments with AI assistants find, and the "
-            "arithmetic that turns task-level gains into an economy-wide number; <bookmark mark='d'/> what happens "
-            "to growth when research itself is automated, why the tasks left to people set the pace, and how to "
-            "test for an explosion in the data; <bookmark mark='e'/> and who captures the gains, what happens when "
-            "software trades with software, and what policy can do."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcde", obj.rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
         self.clear_scene()

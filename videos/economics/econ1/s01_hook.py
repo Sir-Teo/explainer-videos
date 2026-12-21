@@ -59,7 +59,6 @@ class Hook(VoiceoverScene):
         self.queen()
         self.two_things()
         self.three_questions()
-        self.objectives()
 
     # ------------------------------------------------------------------
     def night(self):
@@ -237,37 +236,6 @@ class Hook(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             for mark, r in zip("abc", rows):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
-        self.clear_scene()
-
-    def objectives(self):
-        head = VGroup(label(r"Part 1", font_size=34, color=GREY_B), label(r"Who Feeds Paris?", font_size=64))
-        head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"trade in a market where you know only your own card, \ and see where the price goes",
-            r"what anything costs when you are alone; \ why two people gain from trade even when one is better at "
-            r"everything; \ why a pin factory beats a pin maker",
-            r"prices as messages that carry what nobody knows in full; \ incentives that work, and one that "
-            r"backfired",
-            r"two thousand years of income in one picture; \ what a model is for; \ two times the whole system "
-            r"failed",
-            r"the economy as plumbing, \ and the devices that run through all sixty-eight parts",
-        ], color=E.ACCENT, font_size=32, width=13.0)
-        with self.voiceover(
-            "Part one: who feeds Paris? <bookmark mark='a'/> You'll trade in a market where you know only your own "
-            "card, and watch where the price goes. <bookmark mark='b'/> Then we build an economy from one person "
-            "upward: what anything costs when you're alone, why two people gain from trading even when one of them "
-            "is better at everything, and why a pin factory makes so many more pins than a pin maker. "
-            "<bookmark mark='c'/> We'll see prices carry information that nobody has in full, and incentives that "
-            "work, and one that backfired. <bookmark mark='d'/> We'll look at two thousand years of income in a "
-            "single picture, at what a model is for, and at two times the whole system failed. "
-            "<bookmark mark='e'/> And we'll set up the devices that run through all sixty-eight parts."
-        ) as vo:
-            self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark, r in zip("bcde", obj.rows[1:]):
                 vo.wait_until(mark)
                 self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

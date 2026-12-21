@@ -10,7 +10,7 @@ class Hook(VoiceoverScene):
         self.salmon()
         self.explained()
         self.the_chain()
-        self.objectives()
+        self.part()
 
     def salmon(self):
         head = heading(r"2009: \ a salmon in a brain scanner")
@@ -131,32 +131,11 @@ class Hook(VoiceoverScene):
             self.play(FadeIn(notes[2], shift=UP * 0.1))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 8", font_size=34, color=GREY_B), label(r"Reading the Brain", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"one neuron's tuning curve; \ why the scalp shows only cells that act together",
-            r"averaging: \ a signal pulled out of noise at a rate of $\sqrt{n}$",
-            r"MRI in five minutes, \ and the slow echo in the blood that fMRI measures",
-            r"the linear model of an experiment, \ and a hundred thousand tests",
-            r"three ways a map misleads: \ thresholds, circular selection, reading it backwards",
-            r"what scans have settled, \ what is sold, \ and how many people a study needs",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part eight: reading the brain. <bookmark mark='a'/> We'll listen to one neuron, and see why an "
-            "electrode on the scalp can hear only cells that act together. <bookmark mark='b'/> We'll pull "
-            "a signal out of noise by averaging, and compute how fast that works. <bookmark mark='c'/> "
-            "We'll do magnetic resonance imaging in five minutes, and meet the slow echo in the blood that "
-            "a functional scan really measures. <bookmark mark='d'/> We'll build the linear model that "
-            "turns an experiment into a map, and face the hundred thousand tests inside it. "
-            "<bookmark mark='e'/> We'll see three ways a map misleads: the threshold, choosing voxels by "
-            "the answer, and reading the map backwards. <bookmark mark='f'/> And we'll end with what scans "
-            "have settled, what's being sold, and how many people a brain study needs."
-        ) as vo:
+            "Part eight: reading the brain."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()

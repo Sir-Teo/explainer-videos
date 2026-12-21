@@ -8,7 +8,7 @@ class Hook(VoiceoverScene):
         self.committee()
         self.addition()
         self.numbers()
-        self.objectives()
+        self.part()
 
     def committee(self):
         d = archive.STEVENS_1946.data
@@ -147,33 +147,11 @@ class Hook(VoiceoverScene):
                 self.play(FadeIn(q, shift=RIGHT * 0.2))
         self.clear_scene()
 
-    def objectives(self):
+    def part(self):
         head = VGroup(label(r"Part 3", font_size=34, color=GREY_B), label(r"The Measure", font_size=64))
         head.arrange(DOWN, buff=0.25)
-        obj = objectives_card([
-            r"what a number survives: \ four kinds of scale, and the quarrel over averaging ratings",
-            r"a reading of your character, on you; \ and why feeling accurate proves nothing",
-            r"true score and error: \ reliability, Spearman's correction, and why longer tests are better",
-            r"validity: \ does a test measure what its name says?",
-            r"two names for one thing, \ and what a construct is",
-            r"what people can report about themselves; \ and the reliability paradox",
-        ], color=P.ACCENT, font_size=32, width=13.2)
         with self.voiceover(
-            "Part three: the measure. <bookmark mark='a'/> We start with the reply that a Harvard psychologist "
-            "made to the committee: ask what you may do to a number without destroying what it records. That "
-            "gives four kinds of scale, and settles an old quarrel about averaging ratings. <bookmark mark='b'/> "
-            "Then a reading of your character, which you'll rate for accuracy, and what your rating is worth. "
-            "<bookmark mark='c'/> The second question, error: a score is a true score plus noise, and from that "
-            "one line come reliability, Spearman's correction, and the reason longer tests are better tests. "
-            "<bookmark mark='d'/> The third and hardest: validity. <bookmark mark='e'/> Then what happens when "
-            "one thing gets two names, and what kind of thing a psychological attribute is supposed to be. "
-            "<bookmark mark='f'/> And last, two warnings: what people can and can't tell you about themselves, "
-            "and why the best experiments make the worst tests."
-        ) as vo:
+            "Part three: the measure."
+        ):
             self.play(FadeIn(head, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeOut(head), FadeIn(obj.head), FadeIn(obj.rows[0], shift=RIGHT * 0.2))
-            for mark_, r in zip("bcdef", obj.rows[1:]):
-                vo.wait_until(mark_)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
         self.clear_scene()
