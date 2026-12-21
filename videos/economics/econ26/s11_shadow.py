@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.s12_banks import tacct
 from videos.economics.econ26.common import *  # noqa: F403
 
@@ -131,14 +134,6 @@ class Shadow(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = VGroup(
-            label(r"shadow banking: \ maturity transformation outside the banks", font_size=27, color=E.ACCENT),
-            label(r"short, \ runnable funding: \ repo, \ commercial paper, \ money-fund shares", font_size=23,
-                  color=RUN),
-            label(r"long or illiquid assets: \ mortgage bonds, \ loans to companies", font_size=23, color=LOAN),
-            label(r"no insurance, \ and in 2007 no lender of last resort", font_size=23, color=HOLD),
-            label(r"in 2008 the Fed lent to dealers and funds, \ and in effect became one", font_size=23, color=CB),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "The lesson. <bookmark mark='a'/> Shadow banking is maturity transformation outside the banks. "
             "<bookmark mark='b'/> It is funded short, by repo, commercial paper and money-fund shares, all of which "
@@ -147,10 +142,12 @@ class Shadow(VoiceoverScene):
             "<bookmark mark='e'/> In 2008, the Federal Reserve lent to dealers and money funds directly, and in "
             "effect became one. Diamond and Dybvig's model fits wherever there is short funding and long assets."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
-            vo.wait_until("e")
-            self.play(Indicate(rows[4], color=WHITE))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.bank_building(3.6, color="#3A4454", sign="?"), r"the lesson", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.6), D.bank_building(2.6, color="#3A4454", sign="?"), buff=2.0), r"a bank in all but name", E.ACCENT),
+                B.Panel(B.row(*[B.named(B.coins(4, 1.9, color=RUN), t, RUN, 38) for t in (r"repo", r"commercial paper", r"money funds")], buff=1.3), r"money that can leave tomorrow", RUN),
+                B.Panel(B.row(B.many(lambda k: D.house(1.0, color=LOAN), 6, 3, 0.25), D.factory(3.0, color=LOAN), buff=1.6), r"lent out for years", LOAN),
+                B.Panel(B.row(B.crossed(D.umbrella(2.6, color=GREY_B)), B.crossed(D.bank_building(2.6, color=GREY_B, sign="FED")), buff=2.6), r"no insurance, no lender of last resort", HOLD),
+                B.Panel(B.then(D.bank_building(2.8, color=CB, sign="FED"), B.coins(6, 2.4), D.bank_building(2.6, color="#3A4454", sign="?")), r"2008: the Fed lends to them anyway", CB),
+            ])
         self.clear_scene()

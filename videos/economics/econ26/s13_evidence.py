@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 PANICS = ((r"Dec 1930: \\ Bank of United States", 1930.5, 400),
@@ -54,18 +57,7 @@ class Evidence(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = VGroup(
-            label(r"Calomiris and Mason, \ 2003: \ a model of each Fed member bank's failure risk", font_size=24,
-                  color=E.ACCENT),
-            label(r"its fundamentals: \ the bank's balance sheet, \ and its county's economy", font_size=22,
-                  color=GREY_A),
-            label(r"1930 and spring 1931: \ no unexplained rise in failures", font_size=23, color=LOAN),
-            label(r"autumn 1931: \ ambiguous, \ and small in total", font_size=23, color=GREY_A),
-            label(r"early 1933: \ a large unexplained rise: \ a panic", font_size=23, color=RUN),
-            label(r"mostly bad banks found out, \ with local contagion, \ until the end", font_size=23,
-                  color=STAY),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Calomiris and Mason, \ AER 93(5) (2003): \ 1615--1647", corner=DR, font_size=12)
+        tag = published_tag(r"Calomiris and Mason, \ AER 93(5) (2003): \ 1615--1647", corner=DR, font_size=16)
         with self.voiceover(
             "Charles Calomiris and Joseph Mason tested the question bank by bank. <bookmark mark='a'/> They built a "
             "model of each Federal Reserve member bank's risk of failing, <bookmark mark='b'/> from its own balance "
@@ -77,28 +69,21 @@ class Evidence(VoiceoverScene):
             "with some contagion between neighbouring banks, until the very end. Fundamentals and runs work "
             "together, as the global game says they should."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[D.bank_building(1.5) for _ in range(6)], buff=0.35), r"the question, one bank at a time", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.8), D.magnifier(1.3), buff=0.8), r"how likely was this bank to fail?", E.ACCENT),
+                B.Panel(B.row(B.named(D.scales(2.8), r"its balance sheet", GREY_A, 38), B.named(D.tractor(2.6), r"its county's economy", GREY_A, 38), buff=2.2), r"judged on its own fundamentals", GREY_A),
+                B.Panel(B.row(B.named(label(r"1930", font_size=80, color=LOAN), r"explained", STAY, 40), B.named(label(r"spring 1931", font_size=80, color=LOAN), r"explained", STAY, 40), buff=1.8), r"bad banks, found out", LOAN),
+                B.Panel(B.row(B.named(label(r"autumn 1931", font_size=96, color=GREY_A), r"unclear, and small", GREY_A, 44)), r"the evidence is ambiguous", GREY_A),
+                B.Panel(B.row(label(r"early 1933", font_size=80, color=RUN), B.many(lambda k: person(1.0, color=RUN), 10, 5, 0.2), buff=1.0), r"failures nothing explains: a panic", RUN),
+                B.Panel(B.row(*[D.bank_building(1.9, color=RUN if k == 1 else HOLD if k in (0, 2) else GREY_C) for k in range(5)], buff=0.45), r"mostly weak banks, some contagion", STAY),
+            ], tag=tag)
         self.clear_scene()
 
     def uninsured(self):
         s = load("svb")
-        rows = VGroup(
-            label(r"2023: \ Jiang, \ Matvos, \ Piskorski and Seru mark every American bank's assets to market",
-                  font_size=22, color=E.ACCENT),
-            label(r"after the rate rises of 2022: \ assets about \$2 trillion below book value, \ about 10\% on "
-                  r"average", font_size=22, color=BOND),
-            label(r"insured depositors have no reason to run: \ the loss threatens only if uninsured depositors "
-                  r"leave", font_size=22, color=DEPOSIT),
-            label(r"if half the uninsured withdrew: \ about 190 banks, \ with about \$300 billion of assets, \ could "
-                  r"be impaired", font_size=22, color=RUN),
-            label(rf"Silicon Valley Bank: \ large losses, \ and {100 * s['uninsured_share']:.0f}\% of deposits "
-                  r"uninsured", font_size=23, color=RUN),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Jiang, \ Matvos, \ Piskorski and Seru, \ J.\ Financial Economics 159 (2024)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "In 2023 the same question came back. <bookmark mark='a'/> Erica Jiang, Gregor Matvos, Tomasz Piskorski "
             "and Amit Seru valued the assets of every American bank at market prices. <bookmark mark='b'/> After "
@@ -112,8 +97,12 @@ class Evidence(VoiceoverScene):
             "percent of its deposits uninsured. Weak fundamentals made the run possible; the uninsured made it "
             "happen."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.say_(r"2023", E.ACCENT, 200), r"the same question comes back", E.ACCENT),
+                B.Panel(B.row(B.many(lambda k: D.bank_building(1.1), 15, 5, 0.3), D.price_tag("$?", 2.4), buff=1.2), r"every American bank, at market prices", E.ACCENT),
+                B.Panel(B.bars([(100, r"100", r"in the books", BOND), (90, r"about 90", r"at market prices", RUN)], width=1.8, buff=2.4), r"about \$2 trillion missing", BOND),
+                B.Panel(B.row(B.named(D.umbrella(2.4, color=STAY), r"insured: stays", STAY, 38), B.named(person(2.4, color=RUN), r"uninsured: leaves", RUN, 38), buff=2.6), r"it matters who can leave", DEPOSIT),
+                B.Panel(B.many(lambda k: Dot(radius=0.075, color=RUN), 190, 19, 0.12), r"half the uninsured leave: 190 banks in trouble", RUN),
+                B.Panel(B.row(D.bank_building(2.8, sign="SVB", color=RUN), B.donut(s["uninsured_share"], RUN), buff=1.8), r"of its deposits, not insured", RUN),
+            ], tag=tag)
         self.clear_scene()

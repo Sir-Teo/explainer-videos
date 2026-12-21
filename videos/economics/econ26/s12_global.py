@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -14,19 +17,7 @@ class Global(VoiceoverScene):
         self.tradeoff()
 
     def problem(self):
-        rows = VGroup(
-            label(r"two equilibria: \ the model says a run \emph{can} happen, \ not when", font_size=25,
-                  color=GREY_A),
-            label(r"Morris and Shin, \ 1998: \ give each player a slightly different view of the fundamentals",
-                  font_size=23, color=E.ACCENT),
-            label(r"the bank's strength $\theta$: \ it fails if the share withdrawing reaches $\theta$", font_size=23,
-                  color=STAY),
-            label(r"each depositor sees $x = \theta + \sigma\varepsilon$: \ the truth, \ plus a little private noise",
-                  font_size=23, color=DEPOSIT),
-            label(r"then there is only one equilibrium: \ withdraw if and only if your signal is below $x^*$",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Morris and Shin, \ AER 88(3) (1998): \ 587--597", corner=DR, font_size=12)
+        tag = published_tag(r"Morris and Shin, \ AER 88(3) (1998): \ 587--597", corner=DR, font_size=16)
         with self.voiceover(
             "Diamond and Dybvig leave a hole. <bookmark mark='a'/> With two equilibria, the model says a run can "
             "happen, but not when, or how likely it is. <bookmark mark='b'/> In 1998, Stephen Morris and Hyun Song "
@@ -36,10 +27,14 @@ class Global(VoiceoverScene):
             "private noise. Nobody knows exactly what the others see. <bookmark mark='e'/> Then, however small the "
             "noise, there is only one equilibrium: withdraw if and only if your signal is below a cutoff."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bank_building(2.8, color=STAY), label(r"?", font_size=130, color=E.ACCENT), D.bank_building(2.8, color=RUN), buff=0.9), r"the model leaves a hole", E.ACCENT),
+                B.Panel(B.pic("dice"), r"a run can happen, but when?", GREY_A),
+                B.Panel(B.row(*[VGroup(D.magnifier(0.62), person(1.7, color=DEPOSIT)).arrange(DOWN, buff=0.2) for _ in range(5)], buff=0.7), r"give everyone a slightly different view", E.ACCENT),
+                B.Panel(B.row(D.bank_building(3.0, color=STAY), B.say_(r"$\theta$", STAY, 170), buff=1.2), r"the bank's strength: how big a run it survives", STAY),
+                B.Panel(B.row(*[VGroup(label(rf"${x}$", font_size=46, color=DEPOSIT), person(1.7, color=DEPOSIT)).arrange(DOWN, buff=0.25) for x in ("0.47", "0.52", "0.49", "0.55", "0.50")], buff=0.8), r"each sees the truth plus a little noise", DEPOSIT),
+                B.Panel(VGroup(Line(LEFT * 5, ORIGIN, stroke_width=16, color=RUN), Line(ORIGIN, RIGHT * 5, stroke_width=16, color=STAY), Line(DOWN * 0.7, UP * 0.7, stroke_width=8), label(r"run", font_size=64, color=RUN).move_to(LEFT * 2.6 + UP * 0.8), label(r"stay", font_size=64, color=STAY).move_to(RIGHT * 2.6 + UP * 0.8), label(r"$x^*$", font_size=64).move_to(UP * 1.2)), r"now only one thing can happen", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def picture(self):
@@ -88,15 +83,6 @@ class Global(VoiceoverScene):
 
     def marginal(self):
         g = load("gg")
-        rows = VGroup(
-            label(r"why $\theta^* = c/R$: \ think like the depositor at the cutoff", font_size=26, color=E.ACCENT),
-            MathTex(r"R \cdot \Pr(\text{survive} \mid x^*) = c", font_size=40, color=WHITE),
-            label(r"at the cutoff, \ you have no idea whether you are high or low in the crowd: \ every share of "
-                  r"others below you is equally likely", font_size=21, color=GREY_A),
-            MathTex(r"\Pr(\text{survive} \mid x^*) = \theta^* \;\Rightarrow\; \theta^* = \frac{c}{R} = "
-                    rf"\frac{{{g['c']:.0f}}}{{{g['R']:.0f}}}", font_size=40, color=STAY),
-            label(r"the noise only has to exist: \ its size $\sigma$ drops out", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "Why that ratio? <bookmark mark='a'/> Put yourself at the cutoff. You are indifferent: staying pays R "
             "times the chance the bank survives, and that must equal c. <bookmark mark='b'/> At the cutoff you "
@@ -106,10 +92,13 @@ class Global(VoiceoverScene):
             "of survival is theta star itself, and theta star is c over R. <bookmark mark='d'/> The noise only "
             "has to be there; how large it is drops out of the answer."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            for mk, r_ in zip("bcd", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(person(2.8, color=E.ACCENT), label(r"$x = x^*$", font_size=90), buff=1.0), r"why that ratio? stand at the cutoff", E.ACCENT),
+                B.Panel(MathTex(r"R \cdot \Pr(\text{survive}) = c", font_size=100), r"staying and leaving pay the same", WHITE),
+                B.Panel(B.row(*[VGroup(person(1.6, color=E.ACCENT if k == 3 else GREY_C), *([label("?", font_size=60, color=E.ACCENT)] if k == 3 else [])).arrange(UP, buff=0.15) for k in range(7)], buff=0.45, edge=DOWN), r"am I high or low in the crowd? no idea", GREY_A),
+                B.Panel(MathTex(rf"\theta^* = \frac{{c}}{{R}} = \frac{{{g['c']:.0f}}}{{{g['R']:.0f}}}", font_size=130, color=STAY), r"so the chance of survival is $\theta^*$", STAY),
+                B.Panel(B.row(*[B.curve(lambda x, w=w: 2.6 * np.exp(-(x / w) ** 2), -1.5, 1.5, DEPOSIT) for w in (0.25, 0.5, 0.9)], buff=0.8, edge=DOWN), r"how much noise? it does not matter", HOLD),
+            ])
         self.clear_scene()
 
     def tradeoff(self):

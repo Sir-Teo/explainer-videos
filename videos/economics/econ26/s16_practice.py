@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -115,18 +118,6 @@ class Practice(VoiceoverScene):
 
     def desk(self):
         S = load("sheet")
-        rows = VGroup(
-            label(r"the treasury desk: \ asset and liability management", font_size=27, color=E.ACCENT),
-            label(rf"duration: \ a ten-year bond at 1.5\% has a duration of {S['duration']:.1f} years: \ "
-                  rf"each point on yields costs about {S['duration']:.0f}\% of its price", font_size=21, color=BOND),
-            label(r"the gap: \ long assets against deposits that may stay for years, \ or leave in a day",
-                  font_size=21, color=DEPOSIT),
-            label(r"liquidity: \ hold enough liquid assets for thirty days of stressed outflows \ (Basel III's "
-                  r"coverage ratio)", font_size=21, color=CB),
-            label(r"funding plans: \ know in advance what can be pledged at the discount window", font_size=21,
-                  color=CB),
-            label(r"in 2023, \ thirty days of outflows came in one", font_size=23, color=RUN),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "And the treasury desk, which manages the whole balance sheet. <bookmark mark='a'/> Its first number "
             f"is duration. A ten-year bond yielding one and a half percent has a duration of {S['duration']:.1f} "
@@ -137,8 +128,12 @@ class Practice(VoiceoverScene):
             "the central bank's discount window, and has tested it. <bookmark mark='e'/> In March 2023, Silicon "
             "Valley Bank faced thirty days of stressed outflows in a single day."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.spreadsheet(w=4.6, h=3.0), person(2.4, color=E.ACCENT), buff=0.8), r"the treasury desk", E.ACCENT),
+                B.Panel(B.bars([(100, r"100", r"price now", BOND), (100 - S["duration"], f"{100 - S['duration']:.0f}", r"yields up one point", RUN)], width=1.7, buff=2.4), rf"duration {S['duration']:.1f}: a point costs {S['duration']:.0f}\%", BOND),
+                B.Panel(B.row(B.named(D.house(2.2, color=LOAN), r"assets: years", LOAN, 38), B.named(D.phone(2.4), r"deposits: a day, or years", DEPOSIT, 38), buff=2.2), r"the gap it has to manage", DEPOSIT),
+                B.Panel(B.many(lambda k: Square(0.62, stroke_width=0, fill_color=CB, fill_opacity=0.9), 30, 10, 0.12), r"cash for thirty days of stress", CB),
+                B.Panel(B.then(D.certificate(2.8, title="BOND"), D.bank_building(2.6, color=CB, sign="FED"), B.coins(5, 2.4)), r"know what you can pledge, and test it", CB),
+                B.Panel(VGroup(B.many(lambda k: Square(0.62, stroke_width=3, stroke_color=GREY_C), 30, 10, 0.12), Square(0.62, stroke_width=0, fill_color=RUN, fill_opacity=1)), r"2023: thirty days in one", RUN, act=lambda sc, m: [m[1].animate.move_to(m[0][0]).scale(1.35)]),
+            ])
         self.clear_scene()

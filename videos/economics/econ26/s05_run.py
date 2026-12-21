@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -83,16 +86,6 @@ class Run(VoiceoverScene):
         self.clear_scene()
 
     def sunspots(self):
-        rows = VGroup(
-            label(r"what decides which equilibrium happens?", font_size=27, color=E.ACCENT),
-            label(r"in the model, \ anything people treat as a signal: \ a \emph{sunspot}", font_size=23,
-                  color=GREY_A),
-            label(r"a rumour, \ a queue outside a branch, \ a falling share price, \ a post that goes viral",
-                  font_size=23, color=RUN),
-            label(r"so runs can hit sound banks; \ and weak banks are more exposed, \ because less news can tip them",
-                  font_size=22, color=GREY_A),
-            label(r"chapter 10 shows how a refinement picks one equilibrium after all", font_size=21, color=GREY_B),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "What decides which one happens? <bookmark mark='a'/> In the model, nothing about the bank: any event "
             "people treat as a signal will do. Economists call it a sunspot. <bookmark mark='b'/> In life: a rumour, "
@@ -100,8 +93,11 @@ class Run(VoiceoverScene):
             "hit sound banks. But weak banks are more exposed, because less bad news is needed to tip them over. "
             "<bookmark mark='d'/> Chapter ten shows how a refinement of the model picks one equilibrium after all."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bank_building(2.8, color=STAY), label(r"or", font_size=60), D.bank_building(2.8, color=RUN), buff=0.9), r"which one happens?", E.ACCENT),
+                B.Panel(D.sun(1.5), r"a sunspot will do", "#F6C453"),
+                B.Panel(B.row(B.bubble(r"have you heard?", RUN, 40), B.many(lambda k: person(1.1, color=RUN), 5, 5, 0.2), D.phone(2.0, screen=RUN), buff=0.7), r"a rumour, a queue, a post", RUN),
+                B.Panel(B.row(B.named(D.bank_building(2.8, color=STAY), r"sound: can be hit", STAY, 38), B.named(D.bank_building(2.8, color=RUN).rotate(-0.12), r"weak: easily tipped", RUN, 38), buff=1.8), r"weak banks need less of a push", GREY_A),
+                B.Panel(B.pic("two_paths"), r"chapter 10: how one path wins", GREY_B),
+            ])
         self.clear_scene()

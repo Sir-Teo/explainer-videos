@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -57,18 +60,8 @@ class Hazard(VoiceoverScene):
         self.clear_scene()
 
     def history(self):
-        rows = VGroup(
-            label(r"the savings and loans, \ 1980s", font_size=27, color=E.ACCENT),
-            label(r"thrifts held long fixed-rate mortgages, \ funded by insured deposits", font_size=22,
-                  color=GREY_A),
-            label(r"when rates jumped, \ many were insolvent; \ allowed to keep going, \ some gambled for "
-                  r"resurrection", font_size=22, color=RUN),
-            label(r"the clean-up: \ up to about \$124 billion to taxpayers", font_size=24, color=RUN),
-            label(r"too big to fail: \ when creditors expect a rescue, \ the biggest banks borrow more cheaply \ "
-                  r"(Part 33)", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Federal Reserve History, \ ``Savings and Loan Crisis''; \ Curry and Shibut, FDIC "
-                            r"Banking Review 13(2) (2000)", corner=DR, font_size=12)
+                            r"Banking Review 13(2) (2000)", corner=DR, font_size=16)
         with self.voiceover(
             "America learned this the expensive way. <bookmark mark='a'/> In the 1980s, the savings and loan "
             "associations held long, fixed-rate mortgages, funded by insured deposits. <bookmark mark='b'/> When "
@@ -78,8 +71,11 @@ class Hazard(VoiceoverScene):
             "<bookmark mark='d'/> The same logic applies to banks so large that creditors expect a rescue: they can "
             "borrow more cheaply, and grow larger. Part thirty-three returns to too big to fail."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bank_building(3.2, sign="S&L"), D.price_tag("$", 1.8)), r"learned the expensive way", E.ACCENT),
+                B.Panel(B.then(B.coins(5, 2.2, color=DEPOSIT), D.bank_building(2.8, sign="THRIFT"), B.many(lambda k: D.house(1.1, color=LOAN), 6, 3, 0.25)), r"insured deposits into long, fixed-rate loans", LOAN),
+                B.Panel(B.row(B.pic("dice", 2.4), B.named(B.coins(5, 2.4, color=EQUITY), r"win: owners", EQUITY, 38), B.named(D.capitol(2.0, color=RUN), r"lose: insurer", RUN, 38), buff=1.2), r"insolvent, and gambling to recover", RUN),
+                B.Panel(B.say_(r"\$124 billion", RUN, 170), r"the bill, at the top of the range", RUN),
+                B.Panel(B.row(D.bank_building(1.4), D.bank_building(2.2), D.bank_building(4.4, color=HOLD), buff=0.7, edge=DOWN), r"too big to fail, so cheaper to fund", HOLD),
+            ], tag=tag)
         self.clear_scene()

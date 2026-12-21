@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ25.s12_banks import tacct
 from videos.economics.econ26.common import *  # noqa: F403
 
@@ -39,15 +42,6 @@ class Bank(VoiceoverScene):
         self.clear_scene()
 
     def transform(self):
-        rows = VGroup(
-            label(r"maturity transformation: \ borrow short, \ lend long", font_size=27, color=E.ACCENT),
-            label(r"depositors get money they can spend at once; \ borrowers get loans they need not repay at once",
-                  font_size=22, color=GREY_A),
-            label(r"the bank earns the gap between long and short rates", font_size=22, color=RATE),
-            label(r"and holds only a fraction of deposits in cash, \ because not everyone withdraws on the same day",
-                  font_size=22, color=CB),
-            label(r"which is why it cannot pay everyone on the same day", font_size=25, color=RUN),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "That is what a bank does. <bookmark mark='a'/> It borrows short and lends long. "
             "<bookmark mark='b'/> Depositors get money they can spend at once, and borrowers get loans they need not "
@@ -56,8 +50,11 @@ class Bank(VoiceoverScene):
             "only a fraction of deposits in cash, because on any normal day only a few depositors want their money. "
             "<bookmark mark='e'/> Which is exactly why it cannot pay everyone on the same day."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.then(B.coins(5, 2.4), D.bank_building(3.2), D.house(2.2)), r"borrow short, lend long", E.ACCENT),
+                B.Panel(B.row(B.named(D.pay_card(2.6), r"spend it today", DEPOSIT), B.named(D.house(2.2, color=LOAN), r"repay over years", LOAN), buff=2.4), r"both sides get what they want", WHITE),
+                B.Panel(B.bars([(1.2, r"pays", r"depositors", DEPOSIT), (3.4, r"charges", r"borrowers", LOAN)], buff=1.6), r"the bank earns the gap", RATE),
+                B.Panel(B.row(D.bank_building(3.0), B.many(lambda k: B.coins(3, 1.1, color="#F6C453" if k < 1 else "#3A4454"), 10, 5, 0.3)), r"it keeps only a little in cash", CB),
+                B.Panel(B.row(D.bank_building(2.4), B.many(lambda k: person(1.0, color=RUN), 14, 7, 0.22), buff=0.8), r"it cannot pay everyone at once", RUN),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -14,17 +17,8 @@ class Monitors(VoiceoverScene):
 
     def delegate(self):
         M = load("monitor")
-        rows = VGroup(
-            label(r"why not lend to firms directly?", font_size=28, color=E.ACCENT),
-            label(rf"a firm needs money from {M['depositors']:,} savers; \ checking on it costs {M['cost']} each",
-                  font_size=23, color=GREY_A),
-            label(rf"if every saver checks: \ {M['depositors']:,} $\times$ {M['cost']} $=$ {M['direct_cost']:.0f}; "
-                  r"\ if none does, \ nobody is watching", font_size=23, color=RUN),
-            label(rf"delegate it to a bank: \ {M['bank_cost']} \ once", font_size=24, color=LOAN),
-            label(r"but then who watches the bank?", font_size=25, color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Diamond, \ Review of Economic Studies 51(3) (1984): \ 393--414", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Douglas Diamond asked a more basic question in 1984. <bookmark mark='a'/> Why lend through a bank at "
             "all? <bookmark mark='b'/> Suppose a firm needs money from a thousand savers, and checking on what the "
@@ -33,10 +27,14 @@ class Monitors(VoiceoverScene):
             "pay little. <bookmark mark='d'/> Delegate the checking to a bank, and it is done once. "
             "<bookmark mark='e'/> But then the savers have a new problem: who watches the bank?"
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(person(2.8, color=E.ACCENT), B.bubble(r"why banks at all?", E.ACCENT, 48), buff=0.4), r"a more basic question, 1984", E.ACCENT),
+                B.Panel(B.row(person(2.4, color=DEPOSIT), Arrow(LEFT * 1.2, RIGHT * 1.2, stroke_width=9, color=WHITE), D.factory(3.2)), r"why not lend to the firm directly?", E.ACCENT),
+                B.Panel(B.row(B.many(lambda k: Dot(radius=0.05, color=DEPOSIT), M["depositors"], 50, 0.035), D.factory(2.6), buff=0.9), r"a thousand savers, one firm", DEPOSIT),
+                B.Panel(B.bars([(M["direct_cost"], f"{M['direct_cost']:.0f}", r"everyone checks", RUN), (0.001, r"0", r"nobody checks", GREY_B)], width=1.8, buff=2.6), r"waste, or nobody watching", RUN),
+                B.Panel(B.then(B.many(lambda k: Dot(radius=0.05, color=DEPOSIT), 300, 20, 0.06), D.bank_building(2.8), D.factory(2.6)), rf"the bank checks once: {M['bank_cost']}", LOAN),
+                B.Panel(B.row(D.magnifier(1.4), D.bank_building(3.2), buff=0.6), r"but who watches the bank?", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def diversify(self):
@@ -78,18 +76,7 @@ class Monitors(VoiceoverScene):
         self.clear_scene()
 
     def lost(self):
-        rows = VGroup(
-            label(r"Bernanke, \ 1983: \ what is lost when banks fail", font_size=27, color=E.ACCENT),
-            label(r"a bank's knowledge of its borrowers is capital, \ built over years, \ and it dies with the bank",
-                  font_size=22, color=LOAN),
-            label(r"1930--33: \ farmers, \ households and small firms lost credit that no one else would give",
-                  font_size=22, color=RUN),
-            label(r"the failures help explain the fall in output, \ beyond the fall in the money supply",
-                  font_size=22, color=GREY_A),
-            label(r"2022: \ the Nobel prize, \ to Bernanke, \ Diamond and Dybvig, \ for research on banks and "
-                  r"financial crises", font_size=22, color=STAY),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Bernanke, \ AER 73(3) (1983): \ 257--276", corner=DR, font_size=12)
+        tag = published_tag(r"Bernanke, \ AER 73(3) (1983): \ 257--276", corner=DR, font_size=16)
         with self.voiceover(
             "If banks exist to know their borrowers, a bank failure destroys something. <bookmark mark='a'/> That "
             "was Ben Bernanke's argument in 1983. <bookmark mark='b'/> What a bank knows about its borrowers is a "
@@ -100,8 +87,12 @@ class Monitors(VoiceoverScene):
             "supply explains. <bookmark mark='e'/> In 2022, Bernanke, Diamond and Dybvig shared the Nobel prize "
             "for their research on banks and financial crises."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bank_building(3.2, color=RUN).rotate(-0.1), D.rating_stamp("FAILED", 3.0, RUN), buff=0.7), r"what is lost when a bank fails?", E.ACCENT),
+                B.Panel(B.row(person(2.8, color=E.ACCENT), label(r"1983", font_size=120, color=E.ACCENT), buff=1.0), r"Ben Bernanke's answer", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.8), D.bookshelf(3.6), buff=1.0), r"knowledge of its borrowers", LOAN),
+                B.Panel(B.row(*[B.named(m, t, RUN, 38) for m, t in ((D.tractor(2.2), r"farmers"), (D.house(1.9), r"households"), (D.shop(2.0), r"small firms"))], buff=1.5), r"nobody else knew them well enough to lend", RUN),
+                B.Panel(VGroup(B.frame_(6.4, 3.4), B.curve(lambda x: 3.0 - 2.1 / (1 + np.exp(-2 * (x - 3))), 0.2, 6.2, RUN, 10)), r"failures deepened the slump (schematic)", GREY_A),
+                B.Panel(B.row(*[VGroup(D.trophy(1.5), label(t, font_size=40, color=STAY)).arrange(DOWN, buff=0.25) for t in (r"Bernanke", r"Diamond", r"Dybvig")], buff=1.4), r"the Nobel prize, 2022", STAY),
+            ], tag=tag)
         self.clear_scene()

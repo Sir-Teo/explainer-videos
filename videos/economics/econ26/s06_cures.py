@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -14,17 +17,7 @@ class Cures(VoiceoverScene):
 
     def suspend(self):
         r = load("run")
-        rows = VGroup(
-            label(r"cure 1: \ suspend convertibility", font_size=28, color=E.ACCENT),
-            label(r"announce: \ once a quarter of depositors have withdrawn, \ the bank pays no more until date 2",
-                  font_size=22, color=GREY_A),
-            label(rf"then a patient depositor who waits is sure of {r['c2_guaranteed']:.2f}, \ more than the "
-                  rf"{r['run_pays']:.2f} from running", font_size=23, color=STAY),
-            label(r"nobody runs, \ so the suspension is never used", font_size=24, color=STAY),
-            label(r"but only if the bank knows how many truly need their money: \ if it does not, \ suspending hurts "
-                  r"them", font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Diamond and Dybvig also showed how to remove the bad equilibrium. <bookmark mark='a'/> The first cure "
             "is to suspend convertibility: announce that once a quarter of the depositors have withdrawn, the share "
@@ -36,23 +29,16 @@ class Cures(VoiceoverScene):
             "If that number is uncertain, suspending can lock out people who need cash, which is what happened in "
             "the American panics of the nineteenth century."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.bank_building(3.6), r"cure 1: suspend payments", E.ACCENT),
+                B.Panel(B.row(*[person(2.0, color=RUN) for _ in range(1)], D.rating_stamp("STOP", 3.0, HOLD), *[person(2.0, color=STAY) for _ in range(3)], buff=0.45), r"pay the first quarter, then stop", HOLD),
+                B.Panel(B.bars([(r["run_pays"], f"{r['run_pays']:.2f}", r"run", RUN), (r["c2_guaranteed"], f"{r['c2_guaranteed']:.2f}", r"wait", STAY)], width=1.6, buff=2.0), r"waiting is now the better deal", STAY),
+                B.Panel(B.row(D.bank_building(2.6, color=STAY), B.many(lambda k: person(1.2, color=STAY), 8, 4, 0.3), buff=1.2), r"so nobody runs, and it is never used", STAY),
+                B.Panel(B.row(person(2.4, color=RUN), D.rating_stamp("CLOSED", 3.4, RUN), D.hospital(2.6), buff=0.8), r"unless someone truly needs the money", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def insure(self):
-        rows = VGroup(
-            label(r"cure 2: \ deposit insurance", font_size=28, color=E.ACCENT),
-            label(r"the government promises every insured depositor full payment, \ whatever happens", font_size=23,
-                  color=CB),
-            label(r"then nobody has a reason to run, \ so the bank is never run", font_size=23, color=STAY),
-            label(r"an insurance policy that is never paid out costs nothing: \ the promise does the work",
-                  font_size=23, color=STAY),
-            label(r"as long as it is believed, \ which needs a government that can raise the money if it must",
-                  font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "The second cure is deposit insurance. <bookmark mark='a'/> The government promises every insured "
             "depositor full payment, whatever happens to the bank. <bookmark mark='b'/> Then no depositor has any "
@@ -61,10 +47,13 @@ class Cures(VoiceoverScene):
             "equilibrium. <bookmark mark='d'/> As long as people believe it, which requires a government that could "
             "raise the money if it ever had to."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.umbrella(3.6, color=CB), r"cure 2: deposit insurance", E.ACCENT),
+                B.Panel(B.then(D.capitol(3.0), B.coins(5, 2.2), person(2.2, color=DEPOSIT)), r"you are paid whatever happens", CB),
+                B.Panel(B.row(D.bank_building(2.8, color=STAY), B.many(lambda k: person(1.2, color=STAY), 8, 4, 0.3), buff=1.2), r"no reason to run, so no run", STAY),
+                B.Panel(B.say_(r"\$0", STAY, 210), r"in the model, the promise costs nothing", STAY),
+                B.Panel(B.row(D.capitol(3.2), B.many(lambda k: B.coins(4, 1.3), 6, 3, 0.25)), r"as long as people believe it", HOLD),
+            ])
         self.clear_scene()
 
     def history(self):

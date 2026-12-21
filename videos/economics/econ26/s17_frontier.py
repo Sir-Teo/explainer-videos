@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -15,18 +18,8 @@ class Frontier(VoiceoverScene):
 
     def speed(self):
         s = load("svb")
-        rows = VGroup(
-            label(rf"Silicon Valley Bank: \ \${s['withdrawn_mar9'] / 1e9:.0f} billion in a day, \ "
-                  rf"\${s['requested_mar10'] / 1e9:.0f} billion more queued overnight", font_size=23, color=RUN),
-            label(r"a run used to need a queue on the pavement; \ now it needs a phone", font_size=23, color=GREY_A),
-            label(r"and a crowd that talks: \ start-up founders, \ their investors, \ on social media", font_size=23,
-                  color=DEPOSIT),
-            label(r"Cookson and coauthors, \ 2023: \ banks most discussed on Twitter before the run lost more of "
-                  r"their stock-market value", font_size=21, color=E.ACCENT),
-            label(r"beyond what their losses and uninsured deposits predict", font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Cookson, \ Fox, \ Gil-Bazo, \ Imbet and Schiller, \ ``Social media as a bank run "
-                            r"catalyst'' (2023)", corner=DR, font_size=12)
+                            r"catalyst'' (2023)", corner=DR, font_size=16)
         with self.voiceover(
             "The frontier begins with speed. <bookmark mark='a'/> Silicon Valley Bank lost "
             f"{s['withdrawn_mar9'] / 1e9:.0f} billion dollars in one day, and was asked for "
@@ -38,26 +31,19 @@ class Frontier(VoiceoverScene):
             "what their unrealized losses and uninsured deposits would predict. Diamond and Dybvig's depositors "
             "coordinate on a sunspot; these ones could watch each other do it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bank_building(2.8), D.rocket(3.2), buff=1.6), r"the frontier begins with speed", E.ACCENT),
+                B.Panel(B.bars([(s["withdrawn_mar9"], rf"\${s['withdrawn_mar9'] / 1e9:.0f}bn", r"Thursday", RUN), (s["requested_mar10"], rf"\${s['requested_mar10'] / 1e9:.0f}bn", r"asked for overnight", RUN)], width=1.8, buff=2.6), r"Silicon Valley Bank, in a day and a night", RUN),
+                B.Panel(B.row(B.many(lambda k: person(1.5, color=GREY_B), 6, 6, 0.2), Arrow(LEFT * 0.7, RIGHT * 0.7, stroke_width=9), D.phone(3.0), buff=0.6), r"from a queue to a phone", GREY_A),
+                B.Panel(B.row(B.bubble(r"get out now", RUN, 40), *[person(1.7, color=DEPOSIT) for _ in range(3)], B.bubble(r"already did", RUN, 40), buff=0.45), r"and a crowd that talks", DEPOSIT),
+                B.Panel(B.bars([(1.2, r"", r"little discussed", GREY_B), (3.0, r"", r"most discussed", RUN)], width=1.8, buff=2.6), r"more tweets, bigger loss (schematic)", E.ACCENT),
+                B.Panel(B.row(*[VGroup(D.phone(1.5, screen=RUN), person(1.7, color=RUN)).arrange(DOWN, buff=0.15) for _ in range(6)], buff=0.6), r"they could watch each other run", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def weekend(self):
-        rows = VGroup(
-            label(r"Sunday 12 March 2023", font_size=28, color=E.ACCENT),
-            label(r"every depositor of Silicon Valley Bank and Signature Bank, \ insured or not, \ is protected",
-                  font_size=22, color=CB),
-            label(r"the Fed's new lending programme: \ loans for up to a year against Treasuries and agency bonds, \ "
-                  r"valued at par", font_size=22, color=CB),
-            label(r"beyond Bagehot: \ his collateral was good in ordinary times; \ these bonds had lost value "
-                  r"because rates rose", font_size=21, color=HOLD),
-            label(r"the run stopped; \ the question of what it promised for next time did not", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Treasury, \ Federal Reserve and FDIC, \ joint statement, \ 12 March 2023; \ the Bank "
-                            r"Term Funding Program", corner=DR, font_size=12)
+                            r"Term Funding Program", corner=DR, font_size=16)
         with self.voiceover(
             "The response came on Sunday the twelfth of March. <bookmark mark='a'/> The Treasury, the Federal "
             "Reserve and the FDIC announced that every depositor of Silicon Valley Bank and of Signature Bank, "
@@ -68,26 +54,18 @@ class Frontier(VoiceoverScene):
             "because interest rates had risen, not because of the panic. <bookmark mark='d'/> The run "
             "stopped. What the weekend promised for the next run, every uninsured depositor could work out."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(label(r"Sunday", font_size=90, color=E.ACCENT), label(r"12 March 2023", font_size=70, color=GREY_A), buff=0.7), r"the response", E.ACCENT),
+                B.Panel(B.row(D.umbrella(3.4, color=CB), B.row(D.bank_building(2.2, sign="SVB"), D.bank_building(2.2, sign="SBNY"), buff=0.4), buff=1.0), r"every depositor paid, insured or not", CB),
+                B.Panel(B.bars([(100, r"par", r"what the Fed lent on", CB), (80, r"market", r"what bonds would fetch", RUN)], width=1.8, buff=3.0), r"bonds taken at full value (schematic)", CB),
+                B.Panel(B.row(D.book(2.2, color="#8A5A44"), B.crossed(D.certificate(2.8, title="BOND")), buff=1.6), r"further than Bagehot would go", HOLD),
+                B.Panel(B.row(D.bank_building(2.8, color=STAY), label(r"next time?", font_size=80, color=HOLD), buff=1.2), r"the run stopped; the question did not", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def narrow(self):
-        rows = VGroup(
-            label(r"narrow banking: \ make money unrunnable", font_size=28, color=E.ACCENT),
-            label(r"the Chicago Plan, \ 1933, \ and Irving Fisher's \emph{100\% Money}, \ 1935: \ deposits backed "
-                  r"one for one by reserves", font_size=21, color=CB),
-            label(r"lending would be financed by equity and long-term debt, \ which cannot run", font_size=21,
-                  color=LOAN),
-            label(r"the objection: \ the maturity transformation would move to the shadows \ (chapter 9)",
-                  font_size=21, color=HOLD),
-            label(r"a stablecoin is a narrow bank outside the law of banks: \ March 2023, \ USDC held \$3.3 billion "
-                  r"at Silicon Valley Bank, \ and fell to about 88 cents", font_size=20, color=RUN),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Fisher, \emph{100\% Money} (1935); \ Circle's statements, \ 10--13 March 2023",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Could money be made unrunnable? <bookmark mark='a'/> That is the idea of narrow banking. "
             "<bookmark mark='b'/> In 1933 a group of Chicago economists proposed it, and in 1935 Irving Fisher made "
@@ -101,23 +79,17 @@ class Frontier(VoiceoverScene):
             "the coin fell to about eighty-eight cents, and recovered its dollar only when the depositors were "
             "protected."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.coins(6, 2.4), label(r"unrunnable?", font_size=80, color=E.ACCENT), buff=1.0), r"can money be made safe?", E.ACCENT),
+                B.Panel(D.bank_building(1.7, color=CB).stretch(1.7, 1), r"narrow banking", E.ACCENT),
+                B.Panel(B.sheet([(r"reserves", 100, CB)], [(r"deposits", 100, DEPOSIT)]), r"100\% money: one for one", CB),
+                B.Panel(B.sheet([(r"loans", 100, LOAN)], [(r"shares", 40, EQUITY), (r"long-term debt", 60, STAY)]), r"loans funded by money that cannot run (an example)", LOAN),
+                B.Panel(B.then(D.bank_building(2.6, color=CB), D.bank_building(2.8, color="#3A4454", sign="?")), r"but the risk may just move to the shadows", HOLD),
+                B.Panel(B.bars([(100, r"\$1.00", r"the promise", STAY), (88, r"\$0.88", r"that weekend", RUN)], width=1.8, buff=2.6), r"a coin that promised a dollar", RUN),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):
-        rows = VGroup(
-            label(r"open questions", font_size=30, color=E.ACCENT),
-            label(r"should deposit insurance cover business accounts in full?", font_size=24, color=DEPOSIT),
-            label(r"if runs take hours, \ must the lender of last resort be open all night?", font_size=24,
-                  color=CB),
-            label(r"how much capital, \ and should bonds be valued at market prices in it?", font_size=24,
-                  color=EQUITY),
-            label(r"can stablecoins and tokenized deposits be made safe without becoming banks?", font_size=24,
-                  color=BOND),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.1)
         with self.voiceover(
             "The questions still open. <bookmark mark='a'/> Should deposit insurance cover companies' payroll "
             "accounts in full, since in practice it did? <bookmark mark='b'/> If a run can take hours, must the "
@@ -126,8 +98,11 @@ class Frontier(VoiceoverScene):
             "counted at market prices? <bookmark mark='d'/> And can stablecoins and tokenized deposits be made safe "
             "without becoming banks, with everything that comes with that?"
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bank_building(2.6), label(r"?", font_size=200, color=E.ACCENT), buff=1.0), r"still open", E.ACCENT),
+                B.Panel(B.row(D.umbrella(3.2, color=DEPOSIT), D.office_tower(1.7), buff=1.2), r"insure a company's payroll in full?", DEPOSIT),
+                B.Panel(B.row(D.bank_building(3.0, color=CB, sign="FED"), B.pic("clock", 2.8), buff=1.4), r"a lender of last resort, open all night?", CB),
+                B.Panel(B.row(*[B.sheet([], [(r"", e, EQUITY), (r"", 100 - e, DEPOSIT)], width=1.7)[1] for e in (5, 15, 30)], buff=1.6), r"how much capital, and at what prices?", EQUITY),
+                B.Panel(B.row(D.coin(1.1, color=BOND), D.phone(2.8, screen=BOND), buff=1.4), r"stablecoins, safe without being banks?", BOND),
+            ])
         self.clear_scene()

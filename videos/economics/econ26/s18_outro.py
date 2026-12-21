@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -61,37 +64,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        r, L, s, S, g, M, b, c = (load(x) for x in ("run", "llr", "suspensions", "sheet", "gg", "monitor", "betas",
-                                                     "crisis"))
-        d = load("dd")
+        r, L, S, g, b, d = (load(x) for x in ("run", "llr", "sheet", "gg", "betas", "dd"))
         items = [
-            (r"Silicon Valley Bank: \ \$42 billion in a day", RUN),
-            (r"a bank: \ liquid deposits, \ illiquid loans", DEPOSIT),
-            (rf"Diamond--Dybvig: \ {d['c1']:.2f} early, \ {d['c2']:.2f} late, \ better than going it alone", STAY),
-            (rf"two equilibria: \ waiting stops paying once {100 * d['threshold']:.0f}\% withdraw; \ "
-             rf"{100 * r['share_served']:.0f}\% are served", RUN),
-            (rf"suspension and insurance: \ {commas(s['y1933'])} suspensions in 1933, \ {s['y1934']} in 1934", CB),
-            (rf"Bagehot: \ a fire sale leaves equity {L['equity_fire']:.1f}; \ a lender, \ {L['equity_llr']:.0f}",
-             CB),
-            (r"moral hazard: \ insurance is a put; \ the savings and loans", EQUITY),
-            (rf"capital and rate risk: \ a {100 * S['risk_based']:.0f}\% ratio, \ and bonds that lose "
-             rf"{-100 * S['change']:.0f}\%", BOND),
-            (r"runs without depositors: \ repo haircuts and money funds", BOND),
-            (rf"global games: \ one equilibrium, \ failure below $\theta^* = {g['base']['theta_star']:.1f}$", STAY),
-            (r"the data: \ mostly fundamentals, \ until 1933; \ uninsured deposits in 2023", RUN),
-            (rf"monitors; \ two dials (betas {b['beta_savings']:.2f} to {b['beta_cd']:.2f}; \ crises cost "
-             r"6--10\%); \ stress tests; \ digital runs", LOAN),
+            (D.phone(2, screen=RUN), r"\$42 billion in a day", RUN),
+            (B.then(B.coins(5, 1.6, color=DEPOSIT), D.house(1.8, color=LOAN)), r"liquid deposits, illiquid loans", DEPOSIT),
+            (B.bars([(d["c1"], f"{d['c1']:.2f}", "", RUN), (d["c2"], f"{d['c2']:.2f}", "", STAY)], height=1.7, buff=0.5), r"early or late, better together", STAY),
+            (B.many(lambda k: person(0.8, color=RUN if k > 6 else STAY), 8, 4, 0.2), rf"in a run, {100 * r['share_served']:.0f}\% are paid", RUN),
+            (D.umbrella(2, color=CB), r"insurance ends the runs", CB),
+            (B.bars([(0.8, f"{L['equity_fire']:.1f}".replace("-", "$-$"), "", RUN), (3, f"{L['equity_llr']:.0f}", "", CB)], height=1.7, buff=0.7), r"equity: fire sale, or lender", CB),
+            (B.pic("dice", 2), r"insurance rewards risk", EQUITY),
+            (D.certificate(2.4, title="BOND"), rf"safe bonds can lose {-100 * S['change']:.0f}\%", BOND),
+            (D.bank_building(2.4, color="#5C6B82", sign="?"), r"runs without depositors", BOND),
+            (label(rf"$\theta^* = {g['base']['theta_star']:.1f}$", font_size=70, color=STAY), r"one equilibrium, not two", STAY),
+            (D.magnifier(0.9), r"fundamentals, then the uninsured", RUN),
+            (B.bars([(b["beta_savings"], f"{b['beta_savings']:.2f}", "", GREY_B), (b["beta_cd"], f"{b['beta_cd']:.2f}", "", LOAN)], height=1.7, buff=0.5), r"betas, stress tests, digital runs", LOAN),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 26, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del M, c
+        head = label(r"Part 26, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-six in twelve lines. <bookmark mark='a'/> Silicon Valley Bank lost forty-two billion "
             "dollars in a day. A bank turns illiquid loans into liquid deposits, and Diamond and Dybvig showed that "
@@ -107,7 +95,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

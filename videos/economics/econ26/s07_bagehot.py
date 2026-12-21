@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -14,17 +17,8 @@ class Bagehot(VoiceoverScene):
         self.numbers()
 
     def overend(self):
-        rows = VGroup(
-            label(r"London, \ May 1866: \ Overend, Gurney and Company, \ the great discount house, \ fails",
-                  font_size=23, color=RUN),
-            label(r"the next day, \ ``Black Friday'', \ depositors run on banks across the City", font_size=23,
-                  color=RUN),
-            label(r"the Bank of England lends, \ heavily, \ to anyone with sound security", font_size=23, color=CB),
-            label(r"Walter Bagehot, \ editor of \emph{The Economist}, \ draws the lesson in \emph{Lombard Street}, \ "
-                  r"1873", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.2)
         tag = published_tag(r"Bagehot, \emph{Lombard Street: A Description of the Money Market} (1873)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "The third cure is older. <bookmark mark='a'/> In May 1866, Overend, Gurney and Company, the biggest "
             "discount house in London, failed. <bookmark mark='b'/> The next day, remembered as Black Friday, "
@@ -32,23 +26,16 @@ class Bagehot(VoiceoverScene):
             "anyone who could offer good security, and the panic subsided. <bookmark mark='d'/> Walter Bagehot, "
             "the editor of The Economist, turned that into a rule in his book Lombard Street, in 1873."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.book(2.4, color=CB), r"the third cure is older", E.ACCENT),
+                B.Panel(B.row(D.bank_building(3.4, sign="1866", color=RUN).rotate(-0.1), D.rating_stamp("FAILED", 3.4, RUN)), r"May 1866: Overend, Gurney fails", RUN),
+                B.Panel(B.row(*[VGroup(D.bank_building(2.2), B.many(lambda k: person(0.7, color=RUN), 5, 5, 0.12)).arrange(DOWN, buff=0.25) for _ in range(3)], buff=0.8), r"Black Friday: a run on the whole City", RUN),
+                B.Panel(B.then(D.bank_building(2.8, color=CB, sign="B OF E"), B.coins(6, 2.4), B.row(D.bank_building(1.9), D.bank_building(1.9), buff=0.4)), r"the Bank of England lends, heavily", CB),
+                B.Panel(B.row(person(3.0, color=E.ACCENT), D.book(2.0, color="#8A5A44"), buff=0.6), r"Bagehot makes it a rule, 1873", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def rule(self):
-        rows = VGroup(
-            label(r"Bagehot's rule, \ in a panic:", font_size=28, color=E.ACCENT),
-            label(r"lend freely: \ without limit, \ so that nobody need run for fear of being last", font_size=24,
-                  color=CB),
-            label(r"at a penalty rate: \ so only banks that need it borrow, \ and they repay quickly", font_size=24,
-                  color=RATE),
-            label(r"against good collateral: \ to banks that are illiquid, \ not to banks that are insolvent",
-                  font_size=24, color=EQUITY),
-            label(r"the hard part is telling the two apart in a hurry", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Bagehot's rule has three parts, as it is usually summarized. <bookmark mark='a'/> In a panic, the "
             "central bank should lend freely, without limit, so that nobody needs to run for fear of being last. "
@@ -57,27 +44,18 @@ class Bagehot(VoiceoverScene):
             "cash but sound, not to banks that are insolvent. <bookmark mark='d'/> The hard part, every time, is "
             "telling the two apart in the middle of a panic."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.book(2.4, color="#8A5A44"), r"Bagehot's rule, in three parts", E.ACCENT),
+                B.Panel(B.row(D.tap(2.6), B.many(lambda k: B.coins(4, 1.3), 8, 4, 0.25)), r"1. lend freely", CB),
+                B.Panel(B.bars([(1.4, r"usual rate", r"in calm", GREY_B), (3.0, r"penalty rate", r"in a panic", RATE)], buff=2.4, width=1.6), r"2. at a penalty rate", RATE),
+                B.Panel(B.row(B.named(D.house(2.4, color=EQUITY), r"good collateral", EQUITY, 38), B.named(B.crossed(D.house(2.4, color=GREY_D)), r"bad collateral", RUN, 38), buff=2.4), r"3. against good collateral", EQUITY),
+                B.Panel(B.row(D.bank_building(2.8), D.magnifier(1.2), D.bank_building(2.8), buff=0.7), r"which is sound? decide by morning", HOLD),
+            ])
         self.clear_scene()
 
     def numbers(self):
         L = load("llr")
-        rows = VGroup(
-            label(rf"a sound bank: \ reserves {L['liquid']:.0f}, \ loans {L['loans']:.0f}, \ deposits "
-                  rf"{L['deposits']:.0f}, \ equity {L['equity']:.0f}", font_size=23, color=GREY_A),
-            label(rf"a panic: \ depositors withdraw {L['withdraw']:.0f}; \ it needs {L['need']:.0f} beyond its "
-                  r"reserves", font_size=23, color=RUN),
-            label(rf"no lender: \ sell loans in a hurry at {100 * L['fire_price']:.0f}\% of their value: \ "
-                  rf"{L['sold']:.0f} of loans sold, \ equity {L['equity_fire']:.1f}: \ insolvent", font_size=23,
-                  color=RUN),
-            label(rf"Bagehot's lender: \ borrow {L['need']:.0f} against loans at {100 * L['penalty']:.0f}\% \ \ "
-                  rf"equity {L['equity_llr']:.1f}: \ it survives", font_size=23, color=CB),
-            label(r"the fire sale turns a liquidity problem into a solvency problem", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Agora makes the point with numbers. <bookmark mark='a'/> A sound bank holds ten in reserves and ninety "
             f"in loans, against ninety of deposits and ten of equity. <bookmark mark='b'/> In a panic, depositors "
@@ -88,8 +66,12 @@ class Bagehot(VoiceoverScene):
             f"{L['equity_llr']:.0f}. <bookmark mark='e'/> The fire sale is what kills it: it turns a shortage of "
             "cash into a hole in the balance sheet."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.scales(3.8), r"a bank in numbers", E.ACCENT),
+                B.Panel(B.sheet([(r"cash", L["liquid"], CB), (r"loans", L["loans"], LOAN)], [(r"equity", L["equity"], EQUITY), (r"deposits", L["deposits"], DEPOSIT)]), r"sound: it owns more than it owes", EQUITY),
+                B.Panel(B.row(B.many(lambda k: person(1.0, color=RUN), 6, 3, 0.25), B.bars([(L["withdraw"], f"{L['withdraw']:.0f}", r"withdrawn", RUN), (L["liquid"], f"{L['liquid']:.0f}", r"cash", CB)], width=1.4, buff=1.2), buff=1.6), rf"it is short by {L['need']:.0f}", RUN),
+                B.Panel(B.sheet([(r"loans left", round(L["loans"] - L["sold"], 1), LOAN)], [(r"equity", round(L["equity_fire"], 1), RUN), (r"deposits", L["deposits"] - L["withdraw"], DEPOSIT)], unit=0.05), r"loans dumped at 60 cents: insolvent", RUN),
+                B.Panel(B.sheet([(r"loans", L["loans"], LOAN)], [(r"equity", L["equity_llr"], EQUITY), (r"owed to the lender", round(L["need"] * (1 + L["penalty"]), 1), CB), (r"deposits", L["deposits"] - L["withdraw"], DEPOSIT)]), r"with a lender: it survives", CB),
+                B.Panel(B.row(D.house(2.4, color=LOAN), D.flame(2.8), D.price_tag("-40%", 2.6, color=RUN), buff=0.8), r"the fire sale is what kills it", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -13,17 +16,7 @@ class DD(VoiceoverScene):
 
     def setup_(self):
         d = load("dd")
-        rows = VGroup(
-            label(r"three dates; \ each depositor has one unit at date 0", font_size=23, color=GREY_A),
-            label(rf"a share $t = {d['t']:g}$ turn out impatient: \ they must consume at date 1; \ the rest can wait",
-                  font_size=23, color=RUN),
-            label(r"nobody knows their own type at date 0, \ and types are private", font_size=22, color=GREY_A),
-            label(rf"an investment pays $R = {d['R']:g}$ at date 2, \ or 1 if cut short at date 1", font_size=23,
-                  color=LOAN),
-            label(r"alone, \ each gets 1 if impatient, \ $R$ if patient: \ a gamble on one's own type",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Diamond and Dybvig, JPE 91(3) (1983): \ 401--419", corner=DR, font_size=12)
+        tag = published_tag(r"Diamond and Dybvig, JPE 91(3) (1983): \ 401--419", corner=DR, font_size=16)
         with self.voiceover(
             "Douglas Diamond and Philip Dybvig wrote the model in 1983; it won them a share of the Nobel prize in "
             "2022. <bookmark mark='a'/> There are three dates, and each person starts with one unit. "
@@ -34,28 +27,18 @@ class DD(VoiceoverScene):
             "turn out impatient, and one and a half if patient. That is a gamble on their own type, and people "
             "who dislike risk would pay to insure it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "bcde", [
+                B.Panel(B.then(*[B.named(person(1.7, color=c), t, c, 38) for c, t in ((GREY_A, r"date 0"), (RUN, r"date 1"), (STAY, r"date 2"))], buff=0.8), r"three dates, one unit each", E.ACCENT),
+                B.Panel(B.row(*[person(2.2, color=RUN if k == 0 else STAY) for k in range(4)], buff=0.6), r"one in four will need it early", RUN),
+                B.Panel(B.row(*[VGroup(person(1.8, color=GREY_B), label("?", font_size=80, color=E.ACCENT)).arrange(UP, buff=0.25) for _ in range(4)], buff=0.8), r"nobody knows which one they are", GREY_A),
+                B.Panel(B.bars([(1, r"1", r"cut short at date 1", RUN), (d["R"], f"{d['R']:g}", r"held to date 2", STAY)], buff=2.6, width=1.6), r"the investment takes patience", LOAN),
+                B.Panel(B.row(B.pic("dice", 2.4), B.named(B.coins(2, 1.1, color=RUN), r"1 if impatient", RUN, 38), B.named(B.coins(3, 1.7, color=STAY), rf"{d['R']:g} if patient", STAY, 38), buff=1.1), r"alone, it is a gamble on yourself", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def contract(self):
         d = load("dd")
-        rows = VGroup(
-            MathTex(r"\max_{c_1, c_2}\; t\,u(c_1) + (1-t)\,u(c_2) \quad \text{s.t.} \quad "
-                    r"t\,c_1 + (1-t)\,\frac{c_2}{R} "
-                    r"= 1", font_size=40, color=WHITE),
-            MathTex(r"u'(c_1) = R\,u'(c_2) \;\Rightarrow\; c_2 = R^{1/\gamma} c_1, \qquad c_1 = \frac{1}{t + (1-t)"
-                    r"R^{1/\gamma - 1}}", font_size=38, color=DEPOSIT),
-            label(rf"with $\gamma = {d['gamma']:g}$: \ $c_1 = {d['c1']:.3f}$, \ $c_2 = {d['c2']:.3f}$ \ against "
-                  rf"autarky's 1 and {d['R']:g}", font_size=25, color=E.ACCENT),
-            label(r"a demand deposit: \ withdraw $c_1$ whenever you like, \ or wait for $c_2$", font_size=23,
-                  color=STAY),
-            label(r"the bank insures depositors against their own impatience, \ and it works if only the impatient "
-                  r"withdraw", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "A bank can provide that insurance. <bookmark mark='a'/> Choose what to pay at each date to maximize "
             "expected utility, given that whatever is paid early must come from investments cut short. "
@@ -66,8 +49,12 @@ class DD(VoiceoverScene):
             "for the patient. <bookmark mark='d'/> That is a demand deposit. <bookmark mark='e'/> It makes everyone "
             "better off, provided only the impatient withdraw early. And that proviso is the whole problem."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.bank_building(3.6), r"a bank can insure you against yourself", DEPOSIT),
+                B.Panel(MathTex(r"\max\; t\,u(c_1) + (1-t)\,u(c_2)\\[0.25em] t\,c_1 + (1-t)\,\frac{c_2}{R} = 1", font_size=76), r"what to pay early, what to pay late", WHITE),
+                B.Panel(MathTex(r"u'(c_1) = R\,u'(c_2)\\[0.25em] c_1 = \frac{1}{t + (1-t)R^{1/\gamma - 1}}", font_size=76, color=DEPOSIT), r"balance the two at the margin", DEPOSIT),
+                B.Panel(B.row(B.bars([(1, r"1", r"alone, early", GREY_B), (d["c1"], f"{d['c1']:.2f}", r"bank, early", RUN)], height=2.7, width=1.3), B.bars([(d["R"], f"{d['R']:g}", r"alone, late", GREY_B), (d["c2"], f"{d['c2']:.2f}", r"bank, late", STAY)], height=2.7 * d["R"] / d["c1"], width=1.3), buff=1.8, edge=DOWN), r"more for the unlucky, a little less for the rest", E.ACCENT),
+                B.Panel(B.row(D.phone(2.8), B.coins(5, 2.4)), r"that is a bank account: take it whenever", STAY),
+                B.Panel(B.row(*[person(2.2, color=RUN if k == 0 else GREY_D) for k in range(4)], buff=0.6), r"if only the impatient come early", RUN),
+            ], tag=tag)
         self.clear_scene()

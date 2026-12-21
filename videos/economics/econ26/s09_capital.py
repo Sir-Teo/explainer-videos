@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ26.common import *  # noqa: F403
 
 
@@ -42,21 +45,8 @@ class Capital(VoiceoverScene):
     def rates_shock(self):
         S = load("sheet")
         s = load("svb")
-        rows = VGroup(
-            label(r"risk weights: \ capital is measured against \emph{risk-weighted} assets", font_size=23,
-                  color=GREY_A),
-            label(rf"the Island's bank: \ loans weighted 1, \ government bonds 0: \ equity "
-                  rf"{100 * S['risk_based']:.1f}\% of risk-weighted assets", font_size=23, color=EQUITY),
-            label(rf"rates rise {100 * (S['y1'] - S['y0']):.0f} points: \ its ten-year bonds lose "
-                  rf"{-100 * S['change']:.1f}\% \ (duration {S['duration']:.1f} years)", font_size=23, color=BOND),
-            label(rf"a loss of {S['loss']:.1f} on 30 of bonds: \ equity falls to {S['equity'] - S['loss']:.1f}, \ "
-                  rf"{100 * S['after_loss']:.1f}\% of assets", font_size=23, color=RUN),
-            label(rf"Silicon Valley Bank, \ end of 2022: \ held-to-maturity bonds of \${s['htm_book'] / 1e9:.0f} "
-                  rf"billion, \ worth \${s['htm_gap'] / 1e9:.0f} billion less than their book value", font_size=21,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"the Island; \ Silicon Valley Bank's year-end 2022 accounts, \ as reported", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Capital rules count risk. <bookmark mark='a'/> Each asset gets a weight, and capital is measured "
             "against the weighted total. <bookmark mark='b'/> Government bonds have no credit risk, so they get a "
@@ -69,24 +59,18 @@ class Capital(VoiceoverScene):
             f"{s['htm_gap'] / 1e9:.0f} billion less than their book value, while its reported capital ratio was "
             f"{100 * s['cet1']:.0f} percent. The loss was real only if it had to sell. A run makes you sell."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.scales(3.8), r"capital rules count risk", E.ACCENT),
+                B.Panel(B.row(B.named(D.house(2.2, color=LOAN), r"loans: count in full", LOAN, 38), B.named(D.certificate(2.6, title="BOND"), r"government bonds: count zero", BOND, 38), buff=2.2), r"each asset gets a weight", GREY_A),
+                B.Panel(B.donut(S["risk_based"], EQUITY), r"on paper, a well capitalized bank", EQUITY),
+                B.Panel(B.bars([(100, r"100", rf"yield {100 * S['y0']:.1f}\%", BOND), (100 * (1 + S["change"]), f"{100 * (1 + S['change']):.0f}", rf"yield {100 * S['y1']:.1f}\%", RUN)], width=1.7, buff=2.4), rf"rates rise, and safe bonds lose {-100 * S['change']:.0f}\%", BOND),
+                B.Panel(B.sheet([(r"cash", S["reserves"], CB), (r"loans", S["loans"], LOAN), (r"bonds", round(S["bonds"] - S["loss"], 1), BOND)], [(r"equity", round(S["equity"] - S["loss"], 1), RUN), (r"deposits", S["deposits"], DEPOSIT)]), rf"the cushion shrinks to {100 * S['after_loss']:.0f}\%", RUN),
+                B.Panel(B.row(D.bank_building(2.8, sign="SVB"), B.bars([(s["htm_book"], rf"\${s['htm_book'] / 1e9:.0f}bn", r"in the books", BOND), (s["htm_book"] - s["htm_gap"], rf"\${(s['htm_book'] - s['htm_gap']) / 1e9:.0f}bn", r"if sold", RUN)], width=1.5, buff=1.4), buff=1.6), r"real only if you have to sell", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def debate(self):
-        rows = VGroup(
-            label(r"how much capital?", font_size=28, color=E.ACCENT),
-            label(r"banks: \ equity is expensive; \ more of it means less lending", font_size=23, color=LOAN),
-            label(r"Admati and Hellwig, \ 2013: \ equity is expensive mainly because debt is subsidized; \ ask for "
-                  r"20 to 30\% of assets", font_size=22, color=EQUITY),
-            label(r"Modigliani and Miller \ (Part 23): \ more equity makes each share safer, \ so its required return "
-                  r"falls", font_size=22, color=GREY_A),
-            label(r"the rules today are well below their number; \ the argument continues", font_size=22,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Admati and Hellwig, \emph{The Bankers' New Clothes} (2013)", corner=DR, font_size=12)
+        tag = published_tag(r"Admati and Hellwig, \emph{The Bankers' New Clothes} (2013)", corner=DR, font_size=16)
         with self.voiceover(
             "How much capital, then? <bookmark mark='a'/> Banks argue that equity is expensive, so requiring more "
             "of it means less lending. <bookmark mark='b'/> Anat Admati and Martin Hellwig argued in 2013 that equity "
@@ -96,8 +80,11 @@ class Capital(VoiceoverScene):
             "shareholders require falls. <bookmark mark='d'/> Today's rules require much less than their number, "
             "and the argument continues."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.sheet([], [(r"", e, EQUITY), (r"", 100 - e, DEPOSIT)], unit=0.036, width=1.7)[1] for e in (4, 10, 25)], buff=1.6), r"how thick should the cushion be?", E.ACCENT),
+                B.Panel(B.row(D.bank_building(3.0), B.bubble(r"equity is expensive!", LOAN, 44), buff=0.6), r"the banks: more equity, less lending", LOAN),
+                B.Panel(B.row(D.book(2.0, color=EQUITY), B.bars([(25, r"20--30\%", r"their proposal", EQUITY)], width=1.6), buff=2.0), r"Admati and Hellwig: debt is subsidized", EQUITY),
+                B.Panel(B.then(B.named(B.coins(6, 2.4, color=EQUITY), r"more equity", EQUITY, 38), B.named(D.umbrella(2.0, color=STAY), r"safer shares", STAY, 38), B.named(B.coins(2, 1.0, color=RATE), r"lower return asked", RATE, 38), buff=0.7), r"Modigliani and Miller's logic", GREY_A),
+                B.Panel(B.bars([(9, r"today's rules", r"", GREY_B), (25, r"their number", r"", EQUITY)], width=1.7, buff=2.6), r"far apart, still argued (not to scale)", HOLD),
+            ], tag=tag)
         self.clear_scene()

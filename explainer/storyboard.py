@@ -1,0 +1,238 @@
+"""A beat told in pictures: one large picture and one short phrase for each thing the narrator says.
+
+A beat that lists its points as five lines of text asks the viewer to read and listen at once. A storyboard shows each point
+as a drawing filling the frame, with a few words under it at a size a phone can show; the narration, unchanged, says the rest.
+A picture that has been talked about shrinks into a strip along the top, so the argument so far stays in sight.
+
+    with self.voiceover("Banks borrow short. <bookmark mark='a'/> The loans take years. ...") as vo:
+        B.storyboard(self, vo, "a", [                         # from explainer import storyboard as B
+            B.Panel(coin_stack(5), r"borrow short", DEPOSIT),                              # up when the beat starts
+            B.Panel(B.row(house(2), clock(2)), r"the loan takes years", LOAN, act=lambda s, m: [Indicate(m[1])]),
+        ], tag=tag)
+    self.clear_scene()
+
+The panels come up on the bookmarks named; the first is up from the start unless there is a bookmark for every panel. ``act``
+returns the animations to play once the picture is in. ``keep=True`` leaves the picture before it on screen and only changes
+the words (for something that happens to the same picture; do it in ``act``)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Callable
+
+import numpy as np
+from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, UP, WHITE, Arc, Arrow, Create, Dot, FadeIn, FadeOut, Line, Rectangle,
+                   ManimColor, RoundedRectangle, VGroup, VMobject, interpolate_color)
+
+from explainer.analysis import label
+
+WORDS = 44                      # the phrase under a picture
+ROOM = (12.2, 4.1)              # the picture's room, and its centre
+CENTRE = UP * 0.2
+STRIP_Y, STRIP_H = 3.35, 0.7
+
+
+@dataclass
+class Panel:
+    picture: VMobject | None
+    words: str
+    color: str = WHITE
+    act: Callable | None = None
+    keep: bool = False
+
+
+def phrase_of(words: str, color=WHITE, size: float = WORDS, width: float = 12.8):
+    """The words under a picture: one line, or two balanced ones."""
+    one = label(words, font_size=size, color=color)
+    if one.width <= width:
+        return one
+    parts = words.split(" ")
+    cuts = [k for k in range(1, len(parts)) if " ".join(parts[:k]).count("$") % 2 == 0
+            and " ".join(parts[:k]).count("{") == " ".join(parts[:k]).count("}")]
+    k = min(cuts, key=lambda k: abs(len(" ".join(parts[:k])) - len(" ".join(parts[k:]))))
+    two = VGroup(*[label(" ".join(p), font_size=size, color=color) for p in (parts[:k], parts[k:])]).arrange(DOWN, buff=0.16)
+    if two.width > width:
+        two.scale(width / two.width)
+    return two
+
+
+def fit(m, room=ROOM, at=CENTRE, grow=1.35):
+    m.scale(min(room[0] / max(m.width, 1e-6), room[1] / max(m.height, 1e-6), grow))
+    return m.move_to(at)
+
+
+def storyboard(scene, vo, marks: str, panels: list[Panel], tag=None, strip: bool = True):
+    if len(marks) not in (len(panels), len(panels) - 1):
+        raise ValueError(f"{len(panels)} panels, bookmarks {marks!r}: one for each panel, or for each but the first")
+    marks = [*([None] * (len(panels) - len(marks))), *marks]
+    shown = sum(1 for p in panels if not p.keep)
+    pitch = min(1.9, 12.4 / max(shown - 1, 1))
+    slot = [np.array([(k - (shown - 2) / 2) * pitch, STRIP_Y, 0]) for k in range(shown)]
+    now, words, filed = None, None, 0
+    with scene.wide():
+        if tag is not None:
+            if tag.width > 12.8:
+                tag.scale(12.8 / tag.width).to_edge(DOWN, buff=0.12)
+            scene.play(FadeIn(tag), run_time=0.4)
+        for p, mk in zip(panels, marks):
+            if mk:
+                vo.wait_until(mk)
+            text = phrase_of(p.words, p.color).move_to(DOWN * 2.72)
+            out = [FadeOut(words, shift=DOWN * 0.15)] if words is not None else []
+            if p.keep:
+                scene.play(*out, FadeIn(text, shift=UP * 0.15), run_time=0.7)
+            else:
+                pic = fit(p.picture)
+                if now is not None and strip:
+                    k = min(STRIP_H / max(now.height, 1e-6), (pitch - 0.3) / max(now.width, 1e-6))
+                    out.append(now.animate.scale(k).move_to(slot[filed]).fade(0.35))
+                    filed += 1
+                elif now is not None:
+                    out.append(FadeOut(now))
+                scene.play(*out, FadeIn(pic, shift=UP * 0.2), FadeIn(text, shift=UP * 0.15), run_time=1.0)
+                now = pic
+            words = text
+            for a in (p.act(scene, now) if p.act else ()):
+                scene.play(a)
+
+
+# ------------------------------------------------------------------------------------------------- small compositions
+def row(*parts, buff=0.7, edge=ORIGIN):
+    return VGroup(*parts).arrange(RIGHT, buff=buff, aligned_edge=edge)
+
+
+def coins(n=5, h=2.2, color="#F6C453"):
+    """A stack of coins you can count."""
+    g, each = VGroup(), h / (n + 0.6)
+    for k in range(n):
+        g.add(RoundedRectangle(corner_radius=min(0.45 * each, 0.2), width=1.5, height=0.86 * each, stroke_width=0,
+                               fill_color=interpolate_color(ManimColor(color), ManimColor("#000000"), 0.0 if k % 2 else 0.14), fill_opacity=1)
+              .move_to([0.05 * (-1) ** k, k * each, 0]))
+    return g
+
+
+def then(*parts, color=WHITE, buff=0.35):
+    """Pictures joined by arrows: this, then that."""
+    g = VGroup(parts[0])
+    for p in parts[1:]:
+        g.add(Arrow(LEFT * 0.6, RIGHT * 0.6, buff=0, stroke_width=8, color=color, max_tip_length_to_length_ratio=0.35), p)
+    return g.arrange(RIGHT, buff=buff)
+
+
+def named(m, words, color=WHITE, size=34, buff=0.25, where=DOWN):
+    return VGroup(m, label(words, font_size=size, color=color).next_to(m, where, buff=buff))
+
+
+def say_(words, color=WHITE, size=90):
+    """A number, a word or a formula big enough to be the picture."""
+    return label(words, font_size=size, color=color)
+
+
+def crossed(m, color="#F25F5C", width=12):
+    r = 0.5 * max(min(m.width, m.height), 0.8)
+    c = m.get_center()
+    return VGroup(m, Line(c + r * (LEFT + UP), c + r * (RIGHT + DOWN), stroke_width=width, color=color),
+                  Line(c + r * (LEFT + DOWN), c + r * (RIGHT + UP), stroke_width=width, color=color))
+
+
+def many(make, n, cols, buff=0.2):
+    g = VGroup(*[make(k) for k in range(n)])
+    return g.arrange_in_grid(rows=-(-n // cols), cols=cols, buff=buff)
+
+
+def bars(items, height=3.0, width=1.1, buff=0.9, top=None, size=34):
+    """Labelled bars to one scale: items are (value, what it says above, what it is, colour)."""
+    top = top or max(abs(v) for v, *_ in items)
+    g = VGroup()
+    for v, says, name, col in items:
+        b = Rectangle(width=width, height=max(height * abs(v) / top, 0.04), stroke_width=0, fill_color=col, fill_opacity=0.95)
+        g.add(b)
+    g.arrange(RIGHT, buff=buff, aligned_edge=DOWN)
+    out = VGroup()
+    for b, (v, says, name, col) in zip(g, items):
+        one = VGroup(b)
+        if says:
+            one.add(label(says, font_size=size + 4, color=col).next_to(b, UP, buff=0.15))
+        if name:
+            one.add(label(name, font_size=size - 4, color="#C9D3E0").next_to(b, DOWN, buff=0.2))
+        out.add(one)
+    return out
+
+
+def donut(p, color, r=1.35, says=None, width=34):
+    g = VGroup(Arc(radius=r, start_angle=PI / 2, angle=-2 * PI * 0.9999, stroke_width=width, color="#2E3645"),
+               Arc(radius=r, start_angle=PI / 2, angle=-2 * PI * min(p, 0.9999), stroke_width=width, color=color))
+    return VGroup(g, label(says or rf"{100 * p:.0f}\%", font_size=52, color=color))
+
+
+def sheet(assets, liabilities, unit=0.036, width=2.5, size=30):
+    """A balance sheet to scale: what is owned on the left, what is owed on the right; each part is (name, amount, colour);
+    an empty name draws the block alone.
+    A negative last amount (equity) is drawn as the hole it is, below the line."""
+    def column(parts, x):
+        g, y = VGroup(), 0.0
+        for name, v, col in parts:
+            h = max(abs(v) * unit, 0.05)
+            b = Rectangle(width=width, height=h, stroke_width=0 if v >= 0 else 3, stroke_color=col, fill_color=col,
+                          fill_opacity=0.9 if v >= 0 else 0.15)
+            b.move_to([x, (y + h / 2) if v >= 0 else -h / 2, 0])
+            one = VGroup(b)
+            if name:
+                t = label(rf"{name} {abs(v):g}" if v >= 0 else rf"{name} $-${abs(v):g}", font_size=size, color=col)
+                one.add(t.next_to(b, LEFT if x < 0 else RIGHT, buff=0.25))
+            g.add(one)
+            if v >= 0:
+                y += h + 0.03
+        return g
+    base = Line([-width - 0.25, -0.03, 0], [width + 0.25, -0.03, 0], stroke_width=4, color="#C9D3E0")
+    return VGroup(column(assets, -width / 2 - 0.08), column(liabilities, width / 2 + 0.08), base)
+
+
+def curve(f, x0, x1, color=WHITE, width=8, n=80):
+    m = VMobject(stroke_color=color, stroke_width=width)
+    return m.set_points_smoothly([np.array([x, f(x), 0]) for x in np.linspace(x0, x1, n)])
+
+
+def frame_(w, h, color="#4A5568"):
+    """A bare pair of axes for a schematic curve, its corner at the origin."""
+    return VGroup(Line([0, 0, 0], [w, 0, 0], stroke_width=5, color=color), Line([0, 0, 0], [0, h, 0], stroke_width=5, color=color))
+
+
+def bubble(words, color=WHITE, size=36):
+    t = label(words, font_size=size, color=color)
+    b = RoundedRectangle(corner_radius=0.25, width=t.width + 0.7, height=t.height + 0.55, stroke_color=color, stroke_width=4)
+    return VGroup(b, t.move_to(b), Dot(b.get_corner(DOWN + LEFT) + RIGHT * 0.35 + DOWN * 0.18, radius=0.09, color=color))
+
+
+def draw_in(*ms, run_time=1.2):
+    """An ``act``: draw these after the picture is up."""
+    return lambda scene, pic: [Create(m, run_time=run_time) for m in ms]
+
+
+def pic(name, h=3.4):
+    """One of the bold flat pictures the thumbnails use (``explainer/thumbs.py``)."""
+    from . import thumbs
+
+    m = thumbs.PICTURES[name]()
+    return m.scale(h / max(m.height, 1e-6))
+
+
+def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.65, size: int = 28):
+    """The recap as a wall of pictures, one arriving for each thing the narrator lists: items are (picture, words, colour)."""
+    rows = -(-len(items) // cols)
+    w, h = 13.4 / cols, (top + 3.75) / rows
+    tiles = VGroup()
+    for k, (m, words, col) in enumerate(items):
+        at = np.array([(k % cols - (cols - 1) / 2) * w, top - h * (k // cols + 0.5), 0])
+        t = phrase_of(words, col, size, w - 0.3)
+        t.move_to(at + DOWN * (h / 2 - 0.12 - t.height / 2))
+        fit(m, (w - 0.7, h - t.height - 0.5), at + UP * (t.height / 2 + 0.05))
+        tiles.add(VGroup(m, t))
+    each = run_time / len(items)
+    with scene.wide():
+        for k, tile in enumerate(tiles):
+            dim = [tiles[k - 1][0].animate.fade(0.45)] if k else []
+            scene.play(FadeIn(tile, scale=1.25), *dim, run_time=min(0.8, each))
+            if each > 0.85:
+                scene.wait(each - 0.8)
+        scene.play(*[t[0].animate.fade(-0.8) for t in tiles[:-1]], run_time=0.6)
