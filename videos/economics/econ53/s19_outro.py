@@ -44,8 +44,8 @@ class Outro(VoiceoverScene):
         v = (v - v.min()) / (v.max() - v.min())
         logo = path(mini, F["t"], v, BELIEF, 2.4, smooth=False).next_to(a, DOWN, buff=0.4)
         with self.voiceover(
-            "So: how does someone who controls only what others learn get them to do what she wants? <bookmark "
-            "mark='a'/> By choosing what they will learn, and committing to it. An investigation splits the "
+            "So: how does someone who controls only what others learn get them to do what she wants? "
+            "<bookmark mark='a'/> By choosing what they will learn, and committing to it. An investigation splits the "
             "audience's beliefs so that, on average, they remain right, but they land where the audience acts as "
             "the designer wants: just past the threshold, never wasted beyond it. Without commitment, talk "
             "carries only as much information as interests are aligned. With many receivers, the designer can "

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 from videos.economics.econ9.s03_box import ana_curve, bo_curve, u_cd
 
@@ -117,15 +120,6 @@ class SecondTheorem(VoiceoverScene):
         self.clear_scene()
 
     def rare(self):
-        head = label(r"so why not redistribute this way?", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"the transfer must be \emph{lump-sum}: \ nothing anyone does can change it", font_size=26),
-            label(r"real taxes fall on income, \ spending, \ wealth: \ things people choose", font_size=26),
-            label(r"so they change what people do, \ and the change wastes something", font_size=26, color=HOLD),
-            label(r"to tax ability itself, \ you would have to observe it", font_size=26, color=HOLD),
-            label(r"the theorem separates efficiency from fairness in principle; \\ in practice they trade off: "
-                  r"\ Part 41", font_size=25, color=GREY_A),
-        ).arrange(DOWN, buff=0.38).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "So the second theorem seems to say that fairness and efficiency can be had separately: redistribute "
             "once, then let the market work. <bookmark mark='a'/> The catch is in the word transfer. It has to be "
@@ -136,8 +130,12 @@ class SecondTheorem(VoiceoverScene):
             "So in principle the theorem separates efficiency from fairness; in practice they trade off, and how "
             "steeply is the subject of Part forty-one."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.scales(2.0), r"fair", CORE, 48), B.arrow(), B.named(D.shop(2.2), r"efficient", CC, 48), buff=1.2), r"redistribute once, then let the market work?", E.ACCENT),
+                B.Panel(B.row(D.person(2.3, color=ANA), B.coins(3, 1.2), B.pic("lock", 1.8), buff=0.8), r"the catch: a sum that nothing you do can change", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, HOLD, 44) for m, t in ((D.note_bill(1.9), r"income"), (D.cart(1.6), r"spending"), (D.house(1.6), r"wealth"))], buff=1.5), r"real taxes fall on what people choose", HOLD),
+                B.Panel(B.row(B.named(D.wrench(1.7), r"work less", HOLD, 44), B.arrow(), Triangle(stroke_width=0, fill_color=HOLD, fill_opacity=0.9).scale_to_fit_height(1.6), buff=1.0), r"so people change, and something is wasted", HOLD),
+                B.Panel(B.row(D.person(2.4), B.pic("eye_crossed", 2.0), buff=1.0), r"tax ability itself? nobody can see it", GREY_A),
+                B.Panel(B.row(B.named(D.scales(2.2), r"fairness", CORE, 46), B.pic("two_paths", 2.0), B.named(D.gear(0.85, color=CC), r"efficiency", CC, 46), buff=0.9), r"so in practice they trade off: Part 41", E.ACCENT),
+            ])
         self.clear_scene()

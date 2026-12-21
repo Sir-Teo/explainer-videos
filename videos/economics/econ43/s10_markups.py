@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -14,23 +17,6 @@ class Markups(VoiceoverScene):
         self.caveats()
 
     def lerner(self):
-        lines = VGroup(
-            MathTex(r"\frac{p - c}{p} \;=\; \frac{1}{|\varepsilon|}", font_size=46),
-            MathTex(r"s_j(p) \;+\; \sum_{k \,\in\, F_f} (p_k - c_k)\,\frac{\partial s_k}{\partial p_j} \;=\; 0",
-                    font_size=40),
-            MathTex(r"p - c \;=\; -\big(\Omega \circ \tfrac{\partial s}{\partial p}'\big)^{-1} s", font_size=44,
-                    color=E.ACCENT),
-        ).arrange(DOWN, buff=0.85).move_to(UP * 0.7)
-        notes = VGroup(
-            label(r"one product: \ Lerner's rule \ (Part 10)", font_size=19, color=GREY_A),
-            label(r"a firm $f$ owning several products prices each with an eye on the others", font_size=19,
-                  color=GREY_A),
-            label(r"$\Omega$: \ who owns what. \ Demand and ownership give markups, \ with no costs in sight",
-                  font_size=20, color=E.ACCENT),
-        )
-        notes[0].next_to(lines[0], RIGHT, buff=0.5)
-        notes[1].next_to(lines[1], DOWN, buff=0.15)
-        notes[2].next_to(lines[2], DOWN, buff=0.2)
         tag = published_tag(tables.NEVO_2001.tag, corner=DR, font_size=11)
         with self.voiceover(
             "With demand in hand, markups follow. <bookmark mark='a'/> A firm selling one product sets its margin, "
@@ -41,13 +27,12 @@ class Markups(VoiceoverScene):
             "that records who owns what, and solve. The markups come out of demand and ownership alone. Costs are "
             "never observed; they are what is left: price minus markup."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(tag), run_time=1.5)
-            vo.wait_until("a")
-            self.play(FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(Write(lines[1]), FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(Write(lines[2]), FadeIn(notes[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.plot((lambda x: 0.9 - 0.75 * x, DEMAND), w=3.4, h=2.2), B.arrow(), D.price_tag("$", 2.4), buff=0.8), r"from demand to markups", E.ACCENT),
+                B.Panel(MathTex(r"\frac{p - c}{p} = \frac{1}{\varepsilon}", font_size=180), r"one product: Lerner's rule", PRICE),
+                B.Panel(B.row(D.cereal_box(2.0), B.people(3, DEMAND, 1.1), B.arrow(), D.cereal_box(2.0), B.coins(3, 1.2), buff=0.5), r"several brands: some leavers are not lost", GAIN),
+                B.Panel(B.row(B.named(D.price_tag("$", 2.0), r"price", PRICE, 46), label("$-$", font_size=120), B.named(B.coins(3, 1.3), r"markup", GAIN, 46), label("=", font_size=110), B.named(D.factory(2.0), r"cost, never seen", COST, 46), buff=0.6), r"demand and ownership give markups; cost is what's left", COST),
+            ], tag=tag)
         self.clear_scene()
 
     def aisle(self):

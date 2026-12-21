@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -100,13 +103,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 36, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"does concentration mean market power, \ or efficiency?", font_size=26, color=LOSS),
-            label(r"how do you estimate demand for hundreds of products?", font_size=26, color=DEMAND),
-            label(r"from demand to markups, \ mergers and new goods", font_size=26, color=PRICE),
-            label(r"from production data, \ and from counting firms in towns", font_size=26, color=THEORY),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "So this part asks how you can tell whether a market is competitive when you cannot see anyone's "
             "costs. <bookmark mark='a'/> Does a concentrated industry mean market power, or just efficient firms "
@@ -116,10 +112,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> And what can production data, or a simple count of firms in towns of different "
             "sizes, reveal?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2), FadeIn(rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.folder(2.4), B.pic("lock", 1.8), D.magnifier(1.1), buff=0.8), r"is a market competitive, if its costs are hidden?", E.ACCENT),
+                B.Panel(B.row(D.shop(3.4), D.shop(1.3), D.shop(1.3), label("?", font_size=160, color=E.ACCENT), buff=0.6, edge=DOWN), r"big because powerful, or because efficient?", LOSS),
+                B.Panel(B.row(D.shelf(4.2), B.pic("eye_crossed", 1.8), buff=0.8), r"demand for hundreds of products, quality unseen", DEMAND),
+                B.Panel(B.row(*[B.note_(t, c, 50, 3.0) for t, c in ((r"markups", PRICE), (r"mergers", LOSS), (r"new products", GAIN))], buff=0.5), r"from demand to\dots", DEMAND),
+                B.Panel(B.row(B.named(D.factory(2.4), r"what plants make", COST, 44), B.named(B.row(D.house(1.0), D.house(1.4), D.house(1.9), buff=0.2, edge=DOWN), r"how many firms a town has", TRUTH_C, 44), buff=1.6), r"and what else gives power away?", TRUTH_C),
+            ])
         self.clear_scene()
 
     def title(self):

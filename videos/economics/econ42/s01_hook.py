@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 
@@ -79,17 +82,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why do private markets underinsure, \ and what can the state pool?", font_size=26, color=RISK),
-            label(r"how generous should unemployment benefits be, \ and how do we measure both sides?",
-                  font_size=26, color=UNEMP),
-            label(r"what does health insurance do, \ to spending and to health?", font_size=26, color=HEALTH),
-            label(r"pensions, \ defaults, \ disability, \ the working poor: \ how do we compare them?",
-                  font_size=26, color=PENSION),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
-        note_ = label(r"education, \ not advice: \ this part describes how economists study insurance, \ not "
-                      r"what anyone should buy", font_size=18, color=GREY_B).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "This part asks what the state should insure, and how generously. <bookmark mark='a'/> Why do private "
             "markets leave some risks uninsured, and what can a government pool that a company cannot? "
@@ -99,11 +91,13 @@ class Hook(VoiceoverScene):
             "help for the working poor be compared on one scale? A note before we start: this part is about how "
             "economists study insurance, not advice about anyone's own coverage."
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2), FadeIn(rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
-            self.play(FadeIn(note_))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.capitol(2.6), D.umbrella(2.6), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"what should the state insure, and how generously?", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.umbrella(2.0)), B.people(6, RISK, 1.2, 3), B.arrow(), D.capitol(2.4), buff=0.7), r"what can it pool that a company can't?", RISK),
+                B.Panel(B.row(B.named(B.coins(4, 1.6), r"what they give", GAIN, 46), D.scales(2.4), B.named(B.pic("clock", 1.8), r"what they cost", COST, 46), buff=1.0), r"how generous should unemployment pay be?", UNEMP),
+                B.Panel(B.row(D.stethoscope(2.4), B.arrow(), B.named(D.hospital(2.0), r"spending", COST, 44), B.named(D.person(1.8, color=HEALTH), r"health", HEALTH, 44), buff=0.8), r"what does health insurance do?", HEALTH),
+                B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((B.pic("hourglass", 1.6), r"pensions", PENSION), (D.bed(1.8), r"disability", HEALTH), (D.wrench(1.5), r"low pay", WORK))], D.scales(2.4), buff=0.9), r"how can they be put on one scale?", E.ACCENT),
+            ])
         self.clear_scene()
 
     def title(self):

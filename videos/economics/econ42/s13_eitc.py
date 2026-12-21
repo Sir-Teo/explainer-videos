@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 
@@ -93,20 +96,7 @@ class EITC(VoiceoverScene):
 
     def response(self):
         E_ = load("eitc")
-        T = E_["table"]
         M = E_["mvpf"]
-        rows = VGroup(
-            label(rf"Eissa and Liebman: \ after the 1986 expansion, \ single mothers' participation rose \ (by "
-                  rf"{T['el_pp']} points from {T['el_base']}\%, \ working paper)", font_size=20, color=GAIN),
-            label(r"and those already working did not cut their hours", font_size=20, color=GREY_A),
-            label(rf"the Island: \ a 10\% larger credit draws in {100 * (M['work1'] - M['work0']):.1f}\% more "
-                  rf"parents \ ({100 * M['work0']:.1f}\% $\to$ {100 * M['work1']:.1f}\%)", font_size=20,
-                  color=UNEMP),
-            label(rf"they pay tax and stop drawing welfare: \ {abs(100 * M['per_dollar_fe']):.0f} cents of each "
-                  r"dollar come back", font_size=20, color=GAIN),
-            label(rf"value per net dollar: \ {M['mvpf']:.2f} \ (chapter 13)", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(UP * 0.1)
-        head = label(r"what the credit does to work", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.EITC_2025.tag + r"; \ the Island", corner=DR, font_size=11)
         with self.voiceover(
             "Does it work? <bookmark mark='a'/> In 1996 Nada Eissa and Jeffrey Liebman compared single women with "
@@ -119,10 +109,14 @@ class EITC(VoiceoverScene):
             f"dollar comes back. <bookmark mark='e'/> Each net dollar spent delivers {M['mvpf']:.2f} dollars of "
             "value: a number that chapter thirteen puts on a common scale."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.note_bill(2.6), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"does it work?", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=WORK), D.person(1.1, color=GREY_B), B.arrow(), D.briefcase(2.2), buff=0.6, edge=DOWN), r"1986: more single mothers took jobs", WORK),
+                B.Panel(B.row(B.pic("clock", 2.2), label("=", font_size=120), B.pic("clock", 2.2), buff=0.8), r"and those at work kept their hours", GAIN),
+                B.Panel(B.row(B.named(B.say_(r"$+10\%$", GAIN, 120), r"the credit", GAIN, 46), B.arrow(), B.named(B.say_(rf"$+{100 * (M['work1'] - M['work0']):.1f}\%$", WORK, 120), r"of parents at work", WORK, 46), buff=0.9), r"on the Island", WORK),
+                B.Panel(B.row(label(r"\$1", font_size=150, color=COST), B.arrow().flip(), label(rf"{abs(100 * M['per_dollar_fe']):.0f} cents", font_size=130, color=GAIN), buff=0.8), r"comes back, in tax and welfare saved", GAIN),
+                B.Panel(B.say_(rf"\${M['mvpf']:.2f}", GAIN, 220), r"of value, for each net dollar spent", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def tagging(self):

@@ -59,8 +59,8 @@ class Operator(VoiceoverScene):
             label(r"Banach's theorem \ (1922)", font_size=18, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).to_edge(RIGHT, buff=0.6)
         with self.voiceover(
-            "Why should repeating the machine settle anywhere? Draw a machine on a line, a cartoon of T. <bookmark "
-            "mark='a'/> The dashed diagonal is where the answer equals the guess. The purple line is the machine: "
+            "Why should repeating the machine settle anywhere? Draw a machine on a line, a cartoon of T. "
+            "<bookmark mark='a'/> The dashed diagonal is where the answer equals the guess. The purple line is the machine: "
             "it maps each guess to an answer, and it is flatter than the diagonal, so it brings any two guesses "
             "closer together. That is a contraction. <bookmark mark='b'/> Start anywhere, apply it, apply it again: "
             "the steps walk in to the one point where the line meets the diagonal. <bookmark mark='c'/> Stefan "

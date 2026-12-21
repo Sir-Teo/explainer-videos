@@ -63,8 +63,8 @@ class Sufficient(VoiceoverScene):
         with self.voiceover(
             "Check it on Part forty-two's model, where we know everything. <bookmark mark='a'/> On top, welfare "
             "computed from the whole model, for every benefit level. <bookmark mark='b'/> Below, the formula, "
-            "computed at each benefit from just the two numbers an economist could measure there. <bookmark "
-            f"mark='c'/> They agree: the formula crosses zero exactly where welfare peaks, at {100 * S['bstar']:.0f} "
+            "computed at each benefit from just the two numbers an economist could measure there. "
+            f"<bookmark mark='c'/> They agree: the formula crosses zero exactly where welfare peaks, at {100 * S['bstar']:.0f} "
             "percent of the wage. Nothing else about the model was needed."
         ) as vo:
             self.play(FadeIn(axw), FadeIn(axf), Create(z), FadeIn(tag))
@@ -101,8 +101,8 @@ class Sufficient(VoiceoverScene):
         tag = island_tag(r"simulated: \ Part 42's model", corner=DR, font_size=13)
         with self.voiceover(
             "What it cannot do. <bookmark mark='a'/> Suppose the one experiment we have was run at a benefit of "
-            f"{100 * S['b0']:.0f} percent of the wage, and measured an elasticity of {S['eps0']:.2f}. <bookmark "
-            "mark='b'/> To find the best benefit, the formula needs the elasticity at other benefits too. Assume "
+            f"{100 * S['b0']:.0f} percent of the wage, and measured an elasticity of {S['eps0']:.2f}. "
+            "<bookmark mark='b'/> To find the best benefit, the formula needs the elasticity at other benefits too. Assume "
             "it is the same everywhere, <bookmark mark='c'/> and the formula puts the best benefit at "
             f"{100 * S['b_const']:.0f} percent, against {100 * S['bstar']:.0f} in truth. <bookmark mark='d'/> In "
             "the model, the elasticity rises steeply as benefits rise: the closer the benefit comes to the wage, "

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -15,21 +18,6 @@ class DLW(VoiceoverScene):
         self.critics()
 
     def formula(self):
-        lines = VGroup(
-            MathTex(r"\min\; P_V V + \ldots \quad \text{s.t.}\quad Q(V, K) \ge \bar Q", font_size=36,
-                    color=GREY_A),
-            MathTex(r"P_V \;=\; \lambda\,\frac{\partial Q}{\partial V}", r"\quad\Rightarrow\quad",
-                    r"\frac{\partial Q}{\partial V}\frac{V}{Q} \;=\; \frac{P_V V}{\lambda\, Q}", font_size=40),
-            MathTex(r"\mu \;=\; \frac{P}{\lambda} \;=\; \theta_V \cdot \frac{P\,Q}{P_V V}", font_size=48,
-                    color=E.ACCENT),
-        ).arrange(DOWN, buff=0.55).move_to(UP * 0.8)
-        notes = VGroup(
-            label(r"$\theta_V$: \ the flexible input's output elasticity \ (from a production function)",
-                  font_size=20, color=BLP_C),
-            label(r"$P_V V / P Q$: \ its share of revenue \ (from the accounts)", font_size=20, color=PRICE),
-            label(r"no demand system, \ no conduct assumption: \ any firm, \ any industry", font_size=21,
-                  color=GAIN),
-        ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.55)
         tag = published_tag(tables.DLW_2012.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Demand systems need years of work for one industry. In 2012 Jan De Loecker and Frederic Warzynski "
@@ -42,14 +30,14 @@ class DLW(VoiceoverScene):
             "chapter. <bookmark mark='d'/> The share comes from the accounts. <bookmark mark='e'/> No demand system "
             "and no assumption about how firms compete: any firm, in any industry."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(tag), run_time=1.5)
-            vo.wait_until("a")
-            self.play(Write(lines[1]), run_time=1.5)
-            vo.wait_until("b")
-            self.play(Write(lines[2]))
-            for mk, n_ in zip("cde", notes):
-                vo.wait_until(mk)
-                self.play(FadeIn(n_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.folder(2.4), B.arrow(), B.say_(r"markup?", PRICE, 100), buff=0.8), r"2012: read a firm's markup off its accounts", E.ACCENT),
+                B.Panel(MathTex(r"\theta = \frac{\text{what the input costs}}{\lambda \times \text{output}}", font_size=120), r"a careful firm buys inputs just so far", COST),
+                B.Panel(MathTex(r"\mu = \frac{p}{\lambda} = \frac{\theta}{\text{input's share of sales}}", font_size=120), r"so the markup is a ratio", PRICE),
+                B.Panel(B.row(MathTex(r"\theta", font_size=190, color=BLP_C), B.arrow().flip(), D.factory(2.8), buff=0.8), r"$\theta$: from a production function", BLP_C),
+                B.Panel(B.row(B.say_(r"the share", DATA, 90), B.arrow().flip(), B.table_(2.8, 1.9), buff=0.7), r"straight from the accounts", DATA),
+                B.Panel(B.row(D.shop(2.0), D.factory(2.0), D.cow(1.8), D.plane(2.2), buff=0.7), r"no demand system: any firm, any industry", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def island(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 Z = "#C9A0FF"
@@ -107,19 +110,8 @@ class AnythingGoes(VoiceoverScene):
         self.clear_scene()
 
     def cost(self):
-        head = label(r"what it cost the programme", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"no general theorem of uniqueness: \ several equilibria are possible", font_size=25),
-            label(r"no general theorem of stability: \ the auctioneer may never arrive", font_size=25),
-            label(r"no general comparative statics: \ a shock's effect can go either way", font_size=25),
-            label(r"so a model of one ``representative'' household is an assumption, \\ not a summary of many "
-                  r"(Kirman, 1992)", font_size=23, color=HOLD),
-            label(r"the way back: \ special structure (gross substitutes), \ or data: \\ economies observed at many "
-                  r"endowments do have testable restrictions (Brown and Matzkin, 1996)", font_size=22,
-                  color=CC),
-        ).arrange(DOWN, buff=0.36).next_to(head, DOWN, buff=0.55)
         tag = published_tag(r"Kirman, J.\ Econ.\ Perspectives 6(2) (1992); Brown and Matzkin, Econometrica 64(6) "
-                            r"(1996)", corner=DR, font_size=13)
+                            r"(1996)", corner=DR, font_size=16)
         with self.voiceover(
             "That result cost general equilibrium theory a great deal. <bookmark mark='a'/> There is no general "
             "theorem that the equilibrium is unique. <bookmark mark='b'/> No general theorem that the auctioneer "
@@ -131,8 +123,12 @@ class AnythingGoes(VoiceoverScene):
             "observe an economy at several different endowments, the theory does rule things out, and can be "
             "tested."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(tag))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.chalkboard(3.4), B.arrow(1.8, HOLD).rotate(-PI / 2), buff=0.9), r"what it cost the theory", HOLD),
+                B.Panel(B.row(*[D.scales(1.8) for _ in range(3)], label("?", font_size=150, color=HOLD), buff=0.6), r"the equilibrium may not be the only one", HOLD),
+                B.Panel(B.row(D.gavel(2.2), B.pic("maze", 2.4), buff=1.0), r"the auctioneer may not find it", HOLD),
+                B.Panel(B.row(VGroup(B.arrow(1.8).rotate(PI / 2), B.arrow(1.8).rotate(-PI / 2)).arrange(RIGHT, buff=0.7), D.price_tag("$ ?", 2.4), buff=1.0), r"and a shock could move prices either way", HOLD),
+                B.Panel(B.row(D.person(2.4, color=GREY_B), label(r"$\neq$", font_size=130, color=HOLD), B.people(8, CORE, 1.1, 4), buff=0.9), r"one household for all is an assumption: Kirman, 1992", GREY_A),
+                B.Panel(B.row(B.named(D.wrench(1.7), r"more structure", CC, 46), label(r"or", font_size=60), B.named(B.pic("scatter", 1.9), r"data: Brown and Matzkin", CORE, 46), buff=1.2), r"two ways back", CC),
+            ], tag=tag)
         self.clear_scene()

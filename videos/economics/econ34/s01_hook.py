@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -88,14 +91,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what pins an exchange rate down: \ prices, \ interest rates, \ or nothing at all?", font_size=26,
-                  color=GBP),
-            label(r"why can a country not fix its currency, \ move capital freely and set its own interest rate?",
-                  font_size=24, color=DEM),
-            label(r"why do currencies crash, \ and who runs the world's money?", font_size=26, color=USD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: what sets the price of one money in terms of another, and what can a country "
             "not have at once? <bookmark mark='a'/> What pins an exchange rate down: the prices of goods, interest "
@@ -103,10 +98,12 @@ class Hook(VoiceoverScene):
             "move freely and set its own interest rate, all three? <bookmark mark='c'/> And why do currencies "
             "crash, and who runs the world's money?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r"\pounds", GBP, 200), B.arrow(), B.say_(r"\$ ?", USD, 200), buff=0.9), r"what sets one money's price in another?", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((D.cart(2.0), r"goods?", PRICE), (B.say_(r"\%", RATE, 130), r"interest?", RATE), (B.pic("dice", 1.6), r"nothing?", GREY_A))], buff=1.6), r"what pins it down?", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, c, 40) for m, t, c in ((B.pic("lock", 1.7), r"a fixed currency", DEM), (B.pic("repeat", 1.7), r"free capital", RES), (D.bank_building(2.0), r"its own interest rate", RATE))], buff=1.0), r"why not all three?", CRISIS),
+                B.Panel(B.row(B.plot((lambda x: 0.75 if x < 0.55 else 0.75 - 1.3 * (x - 0.55), CRISIS), w=3.6, h=2.2), D.world_map(4.4, color=GREY_D), buff=0.8), r"why do they crash, and who runs the world's money?", USD),
+            ])
         self.clear_scene()
 
     def title(self):

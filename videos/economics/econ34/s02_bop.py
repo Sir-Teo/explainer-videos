@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -12,19 +15,7 @@ class BOP(VoiceoverScene):
         self.america()
 
     def identity(self):
-        eqs = VGroup(
-            label(r"every purchase from abroad is paid for, \ so the accounts must balance", font_size=25,
-                  color=E.ACCENT),
-            MathTex(r"\underbrace{\text{current account}}_{\text{exports} - \text{imports} + \text{net income}}"
-                    r"\;+\;\underbrace{\text{financial account}}_{\text{net sales of assets abroad}} \;=\; 0",
-                    font_size=36, color=WHITE),
-            label(r"and from the national accounts:", font_size=22, color=GREY_A),
-            MathTex(r"Y = C + I + G + (X - M) \quad\Longrightarrow\quad CA = (Y - C - G) - I = S - I",
-                    font_size=38, color=USD),
-            label(r"a deficit is not a loss: \ it is a country investing more than it saves, \ and borrowing the "
-                  r"difference", font_size=22, color=CALM),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"IMF, \ \emph{Balance of Payments Manual}, \ 6th ed. (2009)", corner=DR, font_size=12)
+        tag = published_tag(r"IMF, \ \emph{Balance of Payments Manual}, \ 6th ed. (2009)", corner=DR, font_size=16)
         with self.voiceover(
             "Start with accounting, because in international economics it settles more arguments than theory does. "
             "<bookmark mark='a'/> Every purchase from abroad has to be paid for, so a country's dealings with the "
@@ -36,10 +27,14 @@ class BOP(VoiceoverScene):
             "so the current account is national saving minus investment. <bookmark mark='e'/> A deficit is not a "
             "loss or a scorecard. It is a country investing more than it saves, and borrowing the difference."
         ) as vo:
-            self.play(FadeIn(eqs[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", eqs[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.calculator(2.0), D.scales(2.8), buff=1.0), r"accounting first: it settles arguments", E.ACCENT),
+                B.Panel(B.row(D.parcel(2.0), B.arrow().flip(), D.world_map(3.8, color=GREY_D), D.note_bill(2.0), buff=0.7), r"what comes in must be paid for", PRICE),
+                B.Panel(MathTex(r"\text{current account} + \text{financial account} = 0", font_size=110), r"import more, and you sell assets or borrow", USD),
+                B.Panel(MathTex(r"Y = C + I + G + NX", font_size=170), r"Part 3's accounts say it another way", OUTPUT),
+                B.Panel(MathTex(r"CA = S - I", font_size=200), r"saving, less investment", OUTPUT),
+                B.Panel(B.row(B.named(B.coins(3, 1.2, color=OUTPUT), r"saved", OUTPUT, 46), label(r"$<$", font_size=120), B.named(D.tower_crane(2.8), r"invested", PRICE, 46), buff=1.0), r"a deficit isn't a loss: it's borrowing to build", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def america(self):

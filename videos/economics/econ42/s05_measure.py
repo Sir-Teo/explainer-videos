@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 
@@ -62,20 +65,6 @@ class Measure(VoiceoverScene):
 
     def studies(self):
         U = tables.UI_EVIDENCE.data
-        rows = [(r"Meyer (1990), \ United States", rf"a 10\% higher benefit: \ spells {U['meyer_lo'] * 10:.0f}--"
-                                                  rf"{U['meyer_hi'] * 10:.0f}\% longer", COST),
-                (r"Card, \ Chetty and Weber (2007), \ Austria", rf"30 weeks instead of 20: \ job finding "
-                                                               rf"{U['ccw_ext_lo']}--{U['ccw_ext_hi']}\% lower",
-                 COST),
-                (r"the same study", rf"severance of two months' pay: \ job finding {U['ccw_severance_lo']}--"
-                                    rf"{U['ccw_severance_hi']}\% lower", LIQ),
-                (r"Schmieder, \ von Wachter and Bender (2012), \ Germany", r"age thresholds for longer benefits: "
-                                                                          r"\ effects at most \\ somewhat smaller "
-                                                                          r"in recessions", COST)]
-        tbl = VGroup(*[VGroup(label(a, font_size=20, color=WHITE), label(b, font_size=20, color=c)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1) for a, b, c in rows]).arrange(DOWN, aligned_edge=LEFT, buff=0.38)
-        tbl.move_to(DOWN * 0.1)
-        head = label(r"the cost side, \ measured", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.UI_EVIDENCE.tag, corner=DR, font_size=10)
         with self.voiceover(
             "In real economies the same numbers have been measured many ways. <bookmark mark='a'/> In America, "
@@ -90,10 +79,13 @@ class Measure(VoiceoverScene):
             "Till von Wachter and Stefan Bender used the ages at which longer benefits begin, year after year, and "
             "found the effects at most somewhat smaller in recessions, when extensions also reach more people."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(tbl[0]))
-            for mk, r_ in zip("bcd", tbl[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.world_map(4.8, color=GREY_D), D.magnifier(1.1), buff=0.8), r"the same numbers, measured many ways", E.ACCENT),
+                B.Panel(B.row(B.named(B.say_(r"$+10\%$", GAIN, 110), r"the benefit", GAIN, 46), B.arrow(), B.named(B.say_(rf"$+{U['meyer_lo'] * 10:.0f}$--${U['meyer_hi'] * 10:.0f}\%$", COST, 110), r"time out of work", COST, 46), buff=0.9), r"America, state by state", COST),
+                B.Panel(B.row(B.bars([(20, r"20 weeks", r"just under", GREY_B), (30, r"30 weeks", r"just over", UNEMP)], height=2.0, width=1.1, buff=1.3), B.arrow(), B.named(B.say_(rf"$-{U['ccw_ext_lo']}$ to $-{U['ccw_ext_hi']}\%$", COST, 100), r"finding a job", COST, 44), buff=0.8), r"Austria: either side of a rule", UNEMP),
+                B.Panel(B.row(D.note_bill(2.4), B.arrow(), B.named(B.say_(rf"$-{U['ccw_severance_lo']}$ to $-{U['ccw_severance_hi']}\%$", LIQ, 100), r"finding a job", LIQ, 44), buff=0.9), r"a lump sum does it too, with nothing to lose by working", LIQ),
+                B.Panel(B.row(B.named(B.bars([(1, "", "", COST)], height=2.0, width=1.3), r"in a boom", GREY_A, 44), label(r"$\geq$", font_size=100), B.named(B.bars([(0.9, "", "", COST)], height=1.8, width=1.3), r"in a slump", GREY_A, 44), buff=1.0, edge=DOWN), r"Germany: at most a little smaller in recessions (schematic)", HAZARD),
+            ], tag=tag)
         self.clear_scene()
 
     def consumption(self):
@@ -135,17 +127,6 @@ class Measure(VoiceoverScene):
     def verdict(self):
         F = load("formula")
         g, ex = F["need"]["gruber"], F["need"]["exhaust"]
-        rows = VGroup(
-            MathTex(r"\gamma \;=\; \frac{\varepsilon}{\Delta c / c}", font_size=44),
-            label(rf"with Gruber's 7\% drop and $\varepsilon$ from 0.4 to 0.8: \ risk aversion of "
-                  rf"{g[0]:.1f} to {g[1]:.1f}", font_size=22, color=SMOOTH),
-            label(r"most estimates of risk aversion are far lower \ (Part 7): \ by this measure, \ benefit levels "
-                  r"look high enough", font_size=21, color=GREY_A),
-            label(rf"with the 12\% drop at exhaustion: \ {ex[0]:.1f} to {ex[1]:.1f}: \ the case for "
-                  r"longer benefits is stronger", font_size=22, color=LOSS),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.2)
-        head = label(r"what risk aversion would justify the benefits?", font_size=28, color=E.ACCENT).to_edge(
-            UP, buff=0.5)
         tag = published_tag(tables.UI_EVIDENCE.tag, corner=DR, font_size=10)
         with self.voiceover(
             "Put the numbers in the formula, rearranged to ask what risk aversion would make today's benefits "
@@ -157,8 +138,10 @@ class Measure(VoiceoverScene):
             "paying benefits for longer are several times the gains from paying more each week. And there is a "
             "deeper objection to the whole calculation, the subject of the next chapter."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), Write(rows[0]))
-            for mk, r_ in zip("abc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r"$\gamma = \ ?$", RISK, 170), B.pic("gauge_face", 2.6), buff=1.0), r"how cautious must people be for this to be right?", E.ACCENT),
+                B.Panel(B.row(B.named(B.say_(r"7\%", SMOOTH, 130), r"spending falls", SMOOTH, 44), B.arrow(), B.named(B.say_(f"{g[0]:.1f}--{g[1]:.1f}", RISK, 130), r"risk aversion needed", RISK, 44), buff=0.9), r"on losing a job", RISK),
+                B.Panel(B.bars([(g[1], f"{g[0]:.1f}--{g[1]:.1f}", r"needed", RISK), (2, r"lower", r"most estimates", GREY_B)], width=1.8, buff=2.8), r"that's a lot of caution: Gruber said so too (schematic)", LOSS),
+                B.Panel(B.row(B.named(B.say_(r"12\%", SMOOTH, 130), r"when pay runs out", SMOOTH, 44), B.arrow(), B.named(B.say_(f"{ex[0]:.1f}--{ex[1]:.1f}", GAIN, 130), r"needed", GAIN, 44), buff=0.9), r"so pay for longer, rather than more", GAIN),
+            ], tag=tag)
         self.clear_scene()

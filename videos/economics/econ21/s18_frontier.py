@@ -53,7 +53,7 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> Part sixty-five takes up the economics of artificial intelligence."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.pic("door", 3.2), r"there is an escape", E.ACCENT),
+                B.Panel(B.door(3.2), r"there is an escape", E.ACCENT),
                 B.Panel(B.row(D.flask(2.6), B.crossed(D.person(2.4, color=GREY_B)), buff=1.2), r"the model needs researchers, not people", RESEARCH),
                 B.Panel(B.row(B.pic("robot_head", 2.4), D.flask(2.2), B.arrow(), B.pic("light_bulb", 2.4), buff=0.8), r"machines could do part of the work", OUTPUT),
                 B.Panel(B.plot((lambda x: 0.08 + 0.05 * 2.72 ** (2.9 * x), IDEA)), r"growth could rise, even without limit (schematic)", IDEA),

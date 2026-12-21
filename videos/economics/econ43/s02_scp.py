@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -128,19 +131,6 @@ class SCP(VoiceoverScene):
         self.clear_scene()
 
     def formula(self):
-        lines = VGroup(
-            MathTex(r"\frac{p - c_i}{p} \;=\; \frac{s_i}{\varepsilon}", font_size=46),
-            MathTex(r"\sum_i s_i\,\frac{p - c_i}{p} \;=\; \frac{\sum_i s_i^2}{\varepsilon} \;=\; "
-                    r"\frac{\mathrm{HHI}}{10{,}000\;\varepsilon}", font_size=42, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.6).move_to(UP * 0.9)
-        notes = VGroup(
-            label(r"a Cournot firm's margin is its share over the elasticity of market demand", font_size=21,
-                  color=GREY_A),
-            label(r"so the industry's margin is the Herfindahl index over the elasticity", font_size=21,
-                  color=GREY_A),
-            label(r"structure and performance are both outcomes: \ the cause is in costs and conduct",
-                  font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.28).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Cowling and Waterson (1976); \ Part 12", corner=DR, font_size=11)
         with self.voiceover(
             "The Island's pattern is not an accident; it is algebra. <bookmark mark='a'/> In the Cournot game of "
@@ -151,11 +141,10 @@ class SCP(VoiceoverScene):
             "in conduct at all. Structure and performance are both outcomes; the causes are in costs and conduct. "
             "To measure market power, economists had to measure conduct directly."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(tag), run_time=1.5)
-            vo.wait_until("a")
-            self.play(FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(Write(lines[1]), FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(notes[2], shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("scatter", 2.6), label("=", font_size=120), B.say_(r"algebra", THEORY, 96), buff=0.8), r"the pattern is no accident", E.ACCENT),
+                B.Panel(MathTex(r"\frac{p - c_i}{p} = \frac{s_i}{\varepsilon}", font_size=180), r"a firm's margin: its share, over the elasticity", PRICE),
+                B.Panel(MathTex(r"\text{average margin} = \frac{\sum_i s_i^2}{\varepsilon} = \frac{\text{HHI}}{\varepsilon}", font_size=120), r"and the industry's: the Herfindahl index", PRICE),
+                B.Panel(B.row(B.named(D.factory(2.2), r"costs differ", COST, 46), B.arrow(), VGroup(B.note_(r"concentration", LOSS, 48, 4.0), B.note_(r"margins", PRICE, 48, 4.0)).arrange(DOWN, buff=0.4), buff=0.8), r"both are outcomes: so measure conduct itself", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

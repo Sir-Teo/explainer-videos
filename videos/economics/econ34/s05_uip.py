@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -13,19 +16,8 @@ class UIP(VoiceoverScene):
         self.carry()
 
     def parity(self):
-        rows = VGroup(
-            label(r"two ways to hold money for a year", font_size=26, color=E.ACCENT),
-            MathTex(r"\underbrace{1 + i}_{\text{dollars}} \quad\text{vs}\quad \underbrace{(1 + i^{*})\,"
-                    r"\frac{S_{t+1}}{S_t}}_{\text{pounds, then back to dollars}}", font_size=36, color=WHITE),
-            label(r"covered parity: \ lock in $S_{t+1}$ with a forward contract: \ it holds, \ by arbitrage \ "
-                  r"(nearly)", font_size=22, color=CALM),
-            MathTex(r"\text{uncovered parity:}\quad E_t\!\left[\frac{S_{t+1} - S_t}{S_t}\right] \approx i - i^{*}",
-                    font_size=34, color=USD),
-            label(r"a currency with higher interest rates should be expected to fall by the gap", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Krugman, \ Obstfeld and Melitz, \ \emph{International Economics}, \ ch.\ 14", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Exchange rates are asset prices, so the next idea comes from finance. <bookmark mark='a'/> An investor "
             "with dollars for a year can hold dollars and earn the dollar interest rate, <bookmark mark='b'/> or "
@@ -37,10 +29,14 @@ class UIP(VoiceoverScene):
             "interest rate should be expected to fall, by just the gap, so that no one gains by chasing high "
             "rates."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.say_(r"\pounds", GBP, 170), label("=", font_size=110), D.certificate(3.0, title="ASSET"), buff=0.8), r"an exchange rate is an asset price", E.ACCENT),
+                B.Panel(B.row(D.note_bill(2.4), B.arrow(), B.named(D.note_bill(2.8), r"plus dollar interest", USD, 44), buff=0.9), r"keep dollars for a year", USD),
+                B.Panel(B.row(D.note_bill(2.0), B.arrow(1.2), B.say_(r"\pounds", GBP, 150), B.arrow(1.2), B.say_(r"\pounds\,+", GBP, 150), B.arrow(1.2), B.say_(r"\$ ?", USD, 130), buff=0.45), r"or go through pounds, and back", GBP),
+                B.Panel(B.row(B.pic("lock", 2.2), label("=", font_size=120), D.scales(2.6), buff=0.8), r"rate back fixed today? then both must pay the same", CALM),
+                B.Panel(B.row(B.pic("dice", 2.2), B.say_(r"expected", RATE, 90), D.scales(2.4), buff=0.8), r"not fixed? equal on average: uncovered parity", RATE),
+                B.Panel(B.row(B.named(B.say_(r"$+3\%$", RATE, 120), r"interest", RATE, 46), label(r"and", font_size=60), B.named(B.say_(r"$-3\%$", CRISIS, 120), r"the currency", CRISIS, 46), buff=1.0), r"the higher rate should fall by the gap (an example)", CRISIS),
+            ], tag=tag)
         self.clear_scene()
 
     def fama(self):

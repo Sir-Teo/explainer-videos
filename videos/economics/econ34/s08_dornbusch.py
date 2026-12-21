@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -12,21 +15,9 @@ class Dornbusch(VoiceoverScene):
         self.paths()
 
     def derive(self):
-        D = load("dornbusch")
-        eqs = VGroup(
-            label(r"goods prices are sticky; \ asset prices are not", font_size=26, color=E.ACCENT),
-            MathTex(r"m - p = -\lambda\,(i - i^{*}) \qquad \text{(money market)}", font_size=34, color=WHITE),
-            MathTex(r"i - i^{*} = E[\dot s] = \theta\,(\bar s - s) \qquad \text{(interest parity)}", font_size=34,
-                    color=USD),
-            label(r"money up by $\Delta m$: \ in the long run $\bar s$ and $p$ rise by $\Delta m$; \ today $p$ cannot",
-                  font_size=21, color=GREY_A),
-            MathTex(r"\Rightarrow\; i \text{ falls by } \frac{\Delta m}{\lambda} \;\Rightarrow\; "
-                    r"s_0 - \bar s = \frac{\Delta m}{\lambda\,\theta}", font_size=36, color=GBP),
-            label(rf"the Island: \ $\lambda = {D['lam']:.0f}$, \ $\theta = {D['theta']:.1f}$: \ the currency jumps "
-                  rf"{D['factor']:.1f} times as far as it ends up", font_size=21, color=PRICE),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
+        D_ = load("dornbusch")
         tag = published_tag(r"Dornbusch, \ ``Expectations and Exchange Rate Dynamics'', \ \emph{JPE} 84(6) (1976)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Exchange rates swing far more than the fundamentals behind them. Rudiger Dornbusch showed in 1976 that "
             "this needs no irrationality. <bookmark mark='a'/> Goods prices move slowly; asset prices move at once. "
@@ -37,12 +28,17 @@ class Dornbusch(VoiceoverScene):
             "prices cannot move, <bookmark mark='e'/> so the interest rate falls, and for investors to hold the "
             "currency at that lower rate it must be expected to appreciate from here on. The only way both can be "
             "true is for the currency to fall today by more than it will in the end. <bookmark mark='f'/> On the "
-            f"Island's numbers, the currency jumps {D['factor']:.1f} times as far as its final resting place."
+            f"Island's numbers, the currency jumps {D_['factor']:.1f} times as far as its final resting place."
         ) as vo:
-            self.play(FadeIn(eqs[0]), FadeIn(tag))
-            for mk, r_ in zip("bcdef", eqs[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.plot((lambda x: 0.5 + 0.28 * np.sin(11 * x) + 0.12 * np.sin(27 * x), GBP), (lambda x: 0.42 + 0.12 * x, GREY_B)), r"why do exchange rates swing so far? 1976 (schematic)", GBP),
+                B.Panel(B.row(B.named(D.shop(2.2), r"goods: slow", PRICE, 46), B.named(D.rocket(2.0), r"assets: at once", GBP, 46), buff=2.0), r"two speeds", E.ACCENT),
+                B.Panel(B.row(B.many(lambda j: D.note_bill(1.1), 6, 2, 0.12), B.arrow(), B.say_(r"\%\,$\downarrow$", RATE, 150), buff=0.8), r"more money, a lower interest rate", RATE),
+                B.Panel(B.row(B.say_(r"\%\,$\downarrow$", RATE, 130), B.arrow(), B.say_(r"\pounds\,$\uparrow$ expected", GBP, 110), buff=0.8), r"a lower rate needs a rise to come", GBP),
+                B.Panel(B.row(B.named(B.arrow(1.7, PRICE).rotate(PI / 2), r"money, prices, rate", PRICE, 44), B.pic("hourglass", 1.9), buff=1.4), r"in the long run, all rise in step. not today", PRICE),
+                B.Panel(B.plot((lambda x: 0.85 if x < 0.2 else 0.42 - 0.27 * 2.72 ** (-5 * (x - 0.2)), GBP), (lambda x: 0.42, GREY_B), names=((r"where it ends", 1.0, 0.42, GREY_A),)), r"so it falls too far, then climbs back (schematic)", GBP),
+                B.Panel(B.say_(rf"$\times\,{D_['factor']:.1f}$", GBP, 240), r"the Island's jump, against its resting place", GBP),
+            ], tag=tag)
         self.clear_scene()
 
     def paths(self):

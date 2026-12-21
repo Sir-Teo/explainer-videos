@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -12,22 +15,8 @@ class IMF(VoiceoverScene):
         self.lender()
 
     def lender(self):
-        rows = VGroup(
-            label(r"the IMF: \ a lender to countries that run short of foreign currency", font_size=25,
-                  color=E.ACCENT),
-            label(r"its loans come with conditions: \ budgets, \ interest rates, \ banks, \ reforms", font_size=23,
-                  color=WHITE),
-            label(r"1997--98, \ Thailand, \ Indonesia, \ Korea: \ high interest rates, \ tighter budgets, \ bank "
-                  r"closures", font_size=22, color=CRISIS),
-            label(r"the critics: \ austerity in a collapse, \ and rules written for the wrong kind of crisis",
-                  font_size=22, color=GREY_A),
-            label(r"its own evaluators, \ 2003: \ Korea's fiscal tightening was unnecessary in hindsight; \ the "
-                  r"balance-sheet effects were underestimated", font_size=21, color=DEM),
-            label(r"since 2012: \ controls on capital flows accepted as a tool, \ in some circumstances", font_size=22,
-                  color=CALM),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"IMF Independent Evaluation Office, \ \emph{The IMF and Recent Capital Account Crises} "
-                            r"(2003); \ Stiglitz (2002)", corner=DR, font_size=12)
+                            r"(2003); \ Stiglitz (2002)", corner=DR, font_size=16)
         with self.voiceover(
             "When a country runs out of foreign currency, the lender of last resort is the International Monetary "
             "Fund, set up at Bretton Woods in 1944. <bookmark mark='a'/> Its loans come with conditions: on budgets, "
@@ -42,8 +31,12 @@ class IMF(VoiceoverScene):
             "the Fund has accepted that controls on capital flows can be a legitimate tool in some circumstances, a "
             "change that would have surprised it in 1997."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.world_map(4.4, color=GREY_D), B.coins(6, 2.2, color=RES), buff=0.8), r"Bretton Woods, 1944: a lender to countries", RES),
+                B.Panel(B.row(B.coins(5, 1.8, color=RES), B.arrow().flip(), D.certificate(2.8, title="CONDITIONS"), buff=0.8), r"loans, with conditions", DEM),
+                B.Panel(B.row(*[B.named(m, t, c, 40) for m, t, c in ((B.say_(r"\%\,$\uparrow$", RATE, 110), r"high rates", RATE), (B.crossed(D.capitol(1.9)), r"tight budgets", OUTPUT), (B.crossed(D.bank_building(1.9)), r"weak banks shut", CRISIS))], buff=1.2), r"Asia, 1997--98", CRISIS),
+                B.Panel(B.row(B.plot((lambda x: 0.8 - 0.6 * x, CRISIS), w=3.2, h=2.1), D.scales(2.4), D.person(2.2, color=GREY_B), buff=0.8), r"Stiglitz: austerity in the middle of a collapse (schematic)", CRISIS),
+                B.Panel(B.row(D.folder(2.4), D.magnifier(1.1), label(r"2003", font_size=120), buff=0.8), r"its own evaluators: Korea's cuts weren't needed", CALM),
+                B.Panel(B.row(B.pic("lock", 2.0), B.coins(4, 1.5), label(r"2012", font_size=120, color=CALM), buff=0.8), r"now capital controls can be legitimate", CALM),
+            ], tag=tag)
         self.clear_scene()

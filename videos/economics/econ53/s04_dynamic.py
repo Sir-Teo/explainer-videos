@@ -22,8 +22,8 @@ class Dynamic(VoiceoverScene):
         with self.voiceover(
             "When moves happen in turn and some players know more, a later player learns from what an earlier one "
             "did. The equilibrium has to say what everyone believes. <bookmark mark='a'/> A perfect Bayesian "
-            "equilibrium specifies a strategy for every player at every point where they move, <bookmark "
-            "mark='b'/> a belief at every point about what has happened before, <bookmark mark='c'/> strategies "
+            "equilibrium specifies a strategy for every player at every point where they move, "
+            "<bookmark mark='b'/> a belief at every point about what has happened before, <bookmark mark='c'/> strategies "
             "that are best given those beliefs, <bookmark mark='d'/> and beliefs that follow Bayes's rule wherever "
             "it can be applied. <bookmark mark='e'/> The trouble is the points that are never reached in "
             "equilibrium. Bayes's rule says nothing there, and an odd belief about something that should never "

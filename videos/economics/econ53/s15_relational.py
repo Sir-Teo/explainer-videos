@@ -17,8 +17,8 @@ class Relational(VoiceoverScene):
     def setup_(self):
         tag = published_tag(r"Bull, \ QJE (1987); \ Levin, \ AER 93(3) (2003)", corner=DR, font_size=16)
         with self.voiceover(
-            "The last idea is the oldest kind of incentive: a promise kept because the future matters. <bookmark "
-            "mark='a'/> A firm promises a bonus for good work, but the quality of the work cannot be written into "
+            "The last idea is the oldest kind of incentive: a promise kept because the future matters. "
+            "<bookmark mark='a'/> A firm promises a bonus for good work, but the quality of the work cannot be written into "
             "a contract a court would enforce. <bookmark mark='b'/> Once the work is done, the firm could simply "
             "keep the bonus. <bookmark mark='c'/> But then the worker leaves, or works badly from then on, and the "
             "firm loses the surplus of the relationship for ever. <bookmark mark='d'/> So the promise is credible "

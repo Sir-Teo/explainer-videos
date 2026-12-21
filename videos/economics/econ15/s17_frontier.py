@@ -37,7 +37,7 @@ class Frontier(VoiceoverScene):
                 B.Panel(B.row(B.pic("dice", 2.4), B.arrow(), D.coal_plant(2.6), buff=0.9), r"find something that moves only the smoke", GREY_A),
                 B.Panel(B.row(B.crossed(D.factory(2.8)), label(r"1981--82", font_size=110, color=PRIVATE), buff=1.0), r"a recession that cleared some skies", PRIVATE),
                 B.Panel(B.row(B.named(Arrow(UP, DOWN, buff=0, stroke_width=16, color=SMOKE), r"smoke", SMOKE, 42), B.named(Arrow(UP, DOWN, buff=0, stroke_width=16, color=SOCIAL), r"infant deaths", SOCIAL, 42), buff=2.6), r"where pollution fell more, fewer babies died", SOCIAL),
-                B.Panel(B.row(D.skyline(3.2), VGroup(*[B.arrow(1.8, GREY_A) for _ in range(3)]).arrange(DOWN, buff=0.4), D.hospital(2.6), buff=0.6), r"2019: use the wind", GOOD),
+                B.Panel(B.row(B.city(3.2), VGroup(*[B.arrow(1.8, GREY_A) for _ in range(3)]).arrange(DOWN, buff=0.4), D.hospital(2.6), buff=0.6), r"2019: use the wind", GOOD),
             ], tag=tag)
         self.clear_scene()
 

@@ -82,13 +82,13 @@ class Outro(VoiceoverScene):
         head = label(r"Part 54, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-four in twelve lines. <bookmark mark='r1'/> A structural model knows why people choose, so "
-            "it can be asked about a world nobody has seen; a pattern fitted to history cannot. <bookmark "
-            "mark='r2'/> Random utility with extreme-value errors gives the logit, and maximum likelihood reads "
+            "it can be asked about a world nobody has seen; a pattern fitted to history cannot. "
+            "<bookmark mark='r2'/> Random utility with extreme-value errors gives the logit, and maximum likelihood reads "
             "the value of time off people's choices. <bookmark mark='r3'/> The logit's independence makes a new "
             "option draw too evenly from the old ones; nests fix it. <bookmark mark='r4'/> Two parameters that move "
             "every fact alike cannot be told apart by those facts. <bookmark mark='r5'/> The generalized method of "
-            "moments estimates from conditions alone, and its J-test catches a condition that fails. <bookmark "
-            "mark='r6'/> Simulation estimates what has no formula, with fixed draws and a small price in precision. "
+            "moments estimates from conditions alone, and its J-test catches a condition that fails. "
+            "<bookmark mark='r6'/> Simulation estimates what has no formula, with fixed draws and a small price in precision. "
             "<bookmark mark='r7'/> The Island's households were estimated, and the truth recovered, along a "
             "very narrow ridge. <bookmark mark='r8'/> Ignore who people are, and a habit appears from nowhere. "
             "<bookmark mark='r9'/> A one-percent error in the data can move an estimate by dozens of standard "

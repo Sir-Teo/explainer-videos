@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 
@@ -13,17 +16,6 @@ class MVPF(VoiceoverScene):
         self.findings()
 
     def definition(self):
-        lines = VGroup(
-            MathTex(r"\text{MVPF} \;=\; \frac{\text{what recipients would pay for it}}{\text{net cost to the "
-                    r"government}}", font_size=40),
-            MathTex(r"\text{net cost} \;=\; \text{cost} \;-\; \text{taxes it brings back} \;+\; "
-                    r"\text{other spending it causes}", font_size=32),
-        ).arrange(DOWN, buff=0.55).move_to(UP * 1.2)
-        notes = VGroup(
-            label(r"above 1: \ each net dollar delivers more than a dollar of value", font_size=21, color=GAIN),
-            label(r"below 1: \ some of each dollar leaks away in changed behaviour", font_size=21, color=LOSS),
-            label(r"infinite: \ the policy pays for itself", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(DOWN, buff=0.8)
         tag = published_tag(tables.MVPF_2020.tag, corner=DR, font_size=10)
         with self.voiceover(
             "This part has met pensions, unemployment benefits, health insurance, disability insurance and tax "
@@ -37,12 +29,14 @@ class MVPF(VoiceoverScene):
             "<bookmark mark='e'/> And if the policy raises more in later taxes than it costs, the value is infinite: "
             "it pays for itself."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(tag), run_time=2.0)
-            vo.wait_until("b")
-            self.play(Write(lines[1]))
-            for mk, n_ in zip("cde", notes):
-                vo.wait_until(mk)
-                self.play(FadeIn(n_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, c, 44, 2.6) for t, c in ((r"pensions", PENSION), (r"benefits", UNEMP), (r"health", HEALTH), (r"credits", WORK))], buff=0.3), r"one yardstick for all of them? 2020", E.ACCENT),
+                B.Panel(MathTex(r"\text{MVPF} = \frac{\text{what it's worth to them}}{\text{what it costs, net}}", font_size=110), r"the marginal value of public funds", GAIN),
+                B.Panel(B.row(B.named(B.coins(5, 1.9, color=COST), r"spent", COST, 46), label("$-$", font_size=120), B.named(B.coins(2, 0.9, color=GAIN), r"comes back in tax", GAIN, 46), buff=1.0, edge=DOWN), r"net: with its effects on the rest of the budget", COST),
+                B.Panel(B.row(B.say_(r"$>1$", GAIN, 170), B.coins(2, 0.9, color=COST), B.arrow(), B.coins(4, 1.7, color=GAIN), buff=0.7), r"a dollar delivers more than a dollar", GAIN),
+                B.Panel(B.row(B.say_(r"$<1$", LOSS, 170), B.coins(4, 1.7, color=COST), B.arrow(), B.coins(2, 0.9, color=GAIN), buff=0.7), r"some leaks away in changed behaviour", LOSS),
+                B.Panel(B.say_(r"$\infty$", GAIN, 260), r"it pays for itself", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def island(self):

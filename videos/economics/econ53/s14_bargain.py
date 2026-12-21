@@ -59,10 +59,10 @@ class Bargaining(VoiceoverScene):
         tag = published_tag(r"Rubinstein, \ Econometrica 50(1) (1982)", corner=DR, font_size=16)
         with self.voiceover(
             "Ariel Rubinstein modelled the haggling itself, in 1982. <bookmark mark='a'/> Ann makes an offer; Bob "
-            "accepts or makes a counter-offer next round; every round of delay shrinks what is left. <bookmark "
-            "mark='b'/> The game has exactly one subgame-perfect equilibrium, and in it the first offer is "
-            "accepted at once. The first proposer's share depends only on the two players' patience. <bookmark "
-            "mark='c'/> With equal patience it is one over one plus delta: two thirds when the discount is a half, "
+            "accepts or makes a counter-offer next round; every round of delay shrinks what is left. "
+            "<bookmark mark='b'/> The game has exactly one subgame-perfect equilibrium, and in it the first offer is "
+            "accepted at once. The first proposer's share depends only on the two players' patience. "
+            "<bookmark mark='c'/> With equal patience it is one over one plus delta: two thirds when the discount is a half, "
             "and approaching one half as the delay between offers shrinks, which is where Nash's rule would put "
             "it. With complete information, there is no delay at all."
         ) as vo:
@@ -82,8 +82,8 @@ class Bargaining(VoiceoverScene):
                             font_size=16)
         with self.voiceover(
             "Add private information, and delay appears. <bookmark mark='a'/> A seller faces a buyer who values "
-            f"the good at {Bg['v_high']:.0f} or {Bg['v_low']:.1f}, equally likely, over two periods. <bookmark "
-            f"mark='b'/> If the seller could commit, he would charge {Bg['v_high']:.0f} and never cut the price. "
+            f"the good at {Bg['v_high']:.0f} or {Bg['v_low']:.1f}, equally likely, over two periods. "
+            f"<bookmark mark='b'/> If the seller could commit, he would charge {Bg['v_high']:.0f} and never cut the price. "
             "<bookmark mark='c'/> But he cannot: once the high-value buyer has bought, the only buyer left values "
             "the good at less, and the seller will cut the price. <bookmark mark='d'/> The high-value buyer "
             f"foresees the cut and will pay only {p1:.2f} today. <bookmark mark='e'/> The seller's best plan is to "

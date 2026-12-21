@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 CC = {"USA": (USD, r"the United States"), "CHN": (CNY, r"China"), "DEU": (DEM, r"Germany"), "JPN": (CALM, r"Japan")}
@@ -50,21 +53,9 @@ class Imbalances(VoiceoverScene):
         self.clear_scene()
 
     def privilege(self):
-        B = load("bop")
-        rows = VGroup(
-            label(r"the `exorbitant privilege': \ Val\'ery Giscard d'Estaing, \ in the 1960s", font_size=25,
-                  color=E.ACCENT),
-            label(r"America borrows in its own currency, \ cheaply, \ in safe assets the world wants", font_size=23,
-                  color=USD),
-            label(r"and earns more on its foreign assets \ (shares, \ firms) \ than it pays on its debts \ "
-                  r"(Treasury bills)", font_size=22, color=WHITE),
-            label(rf"its net position: \ {B['niip_last']:.0f}\% of GDP; \ the world's banker, \ and its insurer: \ "
-                  r"in a crisis it pays out", font_size=22, color=CRISIS),
-            label(r"the safe-asset shortage: \ when the world wants safety, \ it buys dollars", font_size=22,
-                  color=CALM),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
+        B_ = load("bop")
         tag = published_tag(r"Gourinchas and Rey, \ in Clarida (ed.), \ \emph{G7 Current Account Imbalances} (2007); "
-                            r"\ Caballero, \ Farhi and Gourinchas (2017)", corner=DR, font_size=12)
+                            r"\ Caballero, \ Farhi and Gourinchas (2017)", corner=DR, font_size=16)
         with self.voiceover(
             "America's position has a peculiar feature. <bookmark mark='a'/> In the 1960s the French finance "
             "minister, Valery Giscard d'Estaing, called it an exorbitant privilege. <bookmark mark='b'/> The United "
@@ -72,14 +63,18 @@ class Imbalances(VoiceoverScene):
             "hold. <bookmark mark='c'/> Pierre-Olivier Gourinchas and Helene Rey showed that it earns more on what "
             "it owns abroad, shares and firms, than it pays on what it owes, mostly safe bonds: it is the world's "
             "banker, borrowing short and safe and lending long and risky. <bookmark mark='d'/> So a net position of "
-            f"minus {abs(B['niip_last']):.0f} percent of GDP costs less than it looks, and in global crises, when "
+            f"minus {abs(B_['niip_last']):.0f} percent of GDP costs less than it looks, and in global crises, when "
             "its risky assets fall and its safe debts rise in value, America pays out, like an insurer. "
             "<bookmark mark='e'/> Ricardo Caballero, Emmanuel Farhi and Gourinchas argue that the world is short of "
             "safe assets, and that this shortage explains low interest rates and the dollar's strength in every "
             "panic, including one that started in America."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(2.8), D.world_map(4.4, color=GREY_D), buff=0.8), r"America's position is peculiar", E.ACCENT),
+                B.Panel(B.row(D.person(2.6, color=DEM), B.bubble(r"an exorbitant privilege", DEM, 58), buff=0.4), r"France's finance minister, 1960s", DEM),
+                B.Panel(B.row(D.certificate(3.0, title="TREASURY"), B.arrow(), D.world_map(3.8, color=GREY_D), buff=0.7), r"it borrows in its own money, cheaply", USD),
+                B.Panel(B.row(B.named(D.bank_building(2.4), r"the world's banker", USD, 44), VGroup(B.say_(r"owes: safe bonds, low pay", CALM, 52), B.say_(r"owns: shares and firms, more", OUTPUT, 52)).arrange(DOWN, buff=0.5, aligned_edge=LEFT), buff=0.9), r"it earns more than it pays", OUTPUT),
+                B.Panel(B.row(B.say_(rf"$-{abs(B_['niip_last']):.0f}\%$ of GDP", USD, 110), D.umbrella(2.4), buff=0.9), r"cheaper than it looks; and in a crisis it pays out", USD),
+                B.Panel(B.row(B.people(6, GREY_B, 1.1, 3), B.arrow(), D.certificate(2.2, title="SAFE"), buff=0.8), r"too few safe assets, so everyone wants these", CALM),
+            ], tag=tag)
         self.clear_scene()

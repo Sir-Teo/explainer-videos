@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -111,18 +113,16 @@ class PlayIt(VoiceoverScene):
         P = TRUTH["playit"]
         n = P["names"]
         D = np.array(G["diversion"])
-        rows = VGroup(
-            label(rf"raise {n[3]}'s price: \ {100 * D[3][4]:.0f}\% of the shoppers it loses \\ buy {n[4]} instead",
-                  font_size=21, color=NEST[2]),
-            label(rf"raise {n[0]}'s price: \ only {100 * D[0][2]:.0f}\% of its lost shoppers \\ buy {n[2]}",
-                  font_size=21, color=NEST[0]),
-            label(r"a merger raises prices when the merging products are close substitutes: \\ the diversion "
-                  r"ratio, \ not the market share, \ does the work", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(UP * 0.4)
-        head = label(r"why: \ diversion", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
-        foot = label(r"to know the diversion ratios you must know demand: \ the next chapters estimate it",
-                     font_size=20, color=GREY_A).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Farrell and Shapiro (2010); \ the Island", corner=DR, font_size=11)
+        from explainer.industry import draw as Dr
+        
+        def cereal(color):
+            return Dr.cereal_box(2.2)
+        
+        def went(share, color, m=10):
+            # ten lost shoppers: how many of them switch to the partner
+            k = round(m * share)
+            return B.named(B.people(m, color, 0.62, 5, lit=tuple(range(k)), other=GREY_D, buff=0.1), rf"{100 * share:.0f} in 100", color, 38)
         with self.voiceover(
             "Why? Think about what stops a firm from raising its price: shoppers leave. <bookmark mark='a'/> When "
             f"Bran Buds raises its price, about {say_pct(D[3][4], 0)} of the shoppers it loses buy Bran Twigs "
@@ -133,10 +133,11 @@ class PlayIt(VoiceoverScene):
             "share, decides how much a merger raises prices. <bookmark mark='d'/> But diversion ratios are facts "
             "about demand, and nobody publishes them. The next chapters are about estimating them."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(Dr.cereal_box(2.4), B.people(5, DEMAND, 1.3), B.arrow(), buff=0.7), r"what stops a price rise? shoppers leave", DEMAND),
+                B.Panel(B.row(B.named(cereal(NEST[2]), n[3], NEST[2], 42), went(D[3][4], NEST[2]), B.named(cereal(NEST[2]), n[4], NEST[2], 42), buff=0.7), rf"about {100 * D[3][4]:.0f}\% go to its twin", NEST[2]),
+                B.Panel(B.row(B.named(cereal(NEST[0]), n[0], NEST[0], 42), went(D[0][2], NEST[0]), B.named(cereal(NEST[1]), n[2], NEST[1], 42), buff=0.7), rf"only {100 * D[0][2]:.0f}\% go to the merger partner", NEST[0]),
+                B.Panel(B.row(B.crossed(B.say_(r"market share", GREY_B, 72)), B.arrow(), B.say_(r"diversion ratio", GAIN, 84), buff=0.7), r"where lost shoppers go decides the price", GAIN),
+                B.Panel(B.row(Dr.newspaper(2.2), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"but nobody publishes them", DATA),
+            ], tag=tag)
         self.clear_scene()

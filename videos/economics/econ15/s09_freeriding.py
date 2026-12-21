@@ -106,7 +106,7 @@ class FreeRiding(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(D.gavel(2.8), label("?", font_size=160, color=HOLD), buff=1.0), r"there is a twist", E.ACCENT),
-                B.Panel(B.many(lambda j: D.skyline(1.7, seed=j + 1), 16, 8, 0.25), r"the game with punishment, in sixteen cities", GREY_A),
+                B.Panel(B.many(lambda j: B.city(1.7, seed=j + 1), 16, 8, 0.25), r"the game with punishment, in sixteen cities", GREY_A),
                 B.Panel(B.row(D.gavel(2.2), B.arrow(), D.person(2.0, color=SOCIAL), B.coins(5, 2.2, color=GOOD), buff=0.7), r"in some, free riders paid, and giving rose", GOOD),
                 B.Panel(B.row(D.person(2.2, color=SOCIAL), B.arrow(1.8, SOCIAL), B.crossed(D.person(2.2, color=GOOD)), buff=0.6), r"in others, the givers were punished", SOCIAL),
                 B.Panel(B.row(D.gavel(2.4), B.crossed(B.coins(5, 2.2)), buff=1.4), r"there, punishment did little good", GREY_A),

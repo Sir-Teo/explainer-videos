@@ -63,7 +63,7 @@ class Practice(VoiceoverScene):
                 B.Panel(MathTex(r"v = b + \frac{G(b)}{(n-1)\,g(b)}", font_size=110, color=FIRST), r"turned around: the value behind the bid", FIRST),
                 B.Panel(B.row(*[Line(ORIGIN, UP * h, stroke_width=14, color=FIRST) for h in (0.6, 1.1, 1.9, 2.7, 3.0, 2.5, 1.6, 0.9, 0.4)], buff=0.4, edge=DOWN), r"the markup is read off the spread of bids", GREY_A),
                 B.Panel(B.then(B.pic("envelope", 2.2), D.magnifier(0.9), D.price_tag("value", 2.4, color=VALUE)), r"every bid gives up its value", VALUE),
-                B.Panel(B.row(D.spreadsheet(w=4.0, h=2.6), B.named(D.price_tag("?", 2.0, color=RESERVE), r"best reserve", RESERVE, 38), buff=1.4), r"Guerre, Perrigne and Vuong, 2000", E.ACCENT),
+                B.Panel(B.row(B.table_(w=4.0, h=2.6), B.named(D.price_tag("?", 2.0, color=RESERVE), r"best reserve", RESERVE, 38), buff=1.4), r"Guerre, Perrigne and Vuong, 2000", E.ACCENT),
             ], tag=tag)
         self.clear_scene()
 

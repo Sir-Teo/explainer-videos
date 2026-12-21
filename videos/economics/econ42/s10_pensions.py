@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 
@@ -62,20 +65,7 @@ class Pensions(VoiceoverScene):
     def returns(self):
         P = load("pensions")
         b = P["base"]
-        rows = VGroup(
-            label(rf"pay-as-you-go returns the growth of the wage bill: \ about {100 * b['annual_paygo']:.1f}\% a "
-                  rf"year \ (Island)", font_size=21, color=PENSION),
-            label(rf"a funded account earns $r$: \ {100 * b['annual_funded']:.0f}\% a year", font_size=21,
-                  color=GAIN),
-            label(rf"over a 30-year career, \ \$1 contributed becomes \${b['paygo_return']:.2f} against "
-                  rf"\${b['funded_return']:.2f}: \ {100 * b['loss_share']:.0f}\% less", font_size=21, color=WHITE),
-            label(r"why not switch? \ the first retirees were paid without contributing; \ that promise is a debt",
-                  font_size=21, color=LOSS),
-            label(rf"the interest on that debt is exactly the gap: \ {100 * b['interest_on_debt']:.0f}\% of each "
-                  r"contribution", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(UP * 0.1)
-        head = label(r"the return on a pay-as-you-go pension", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "What return does a pay-as-you-go pension pay? <bookmark mark='a'/> The growth of the total wage bill: "
             f"on the Island, with workers growing by half a percent a year and wages by one, about "
@@ -88,10 +78,14 @@ class Pensions(VoiceoverScene):
             "<bookmark mark='e'/> Paying it off, or paying interest on it, costs exactly the gap in returns. A switch "
             "to funding moves the cost between generations; it does not make it disappear."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(3, WORK, 1.5), B.arrow(), B.coins(4, 1.5), B.arrow(), D.person(1.9, color=PENSION), label("?", font_size=140, color=E.ACCENT), buff=0.6), r"what return does pay-as-you-go pay?", PENSION),
+                B.Panel(B.row(B.say_(rf"{100 * b['annual_paygo']:.1f}\%", PENSION, 190), buff=1), r"a year: the growth of all wages", PENSION),
+                B.Panel(B.row(D.fund_jar(2.8), B.say_(rf"{100 * b['annual_funded']:.0f}\%", GAIN, 190), buff=1.0), r"an invested account: the return on capital", GAIN),
+                B.Panel(B.bars([(b["paygo_return"], rf"\${b['paygo_return']:.2f}", r"pay-as-you-go", PENSION), (b["funded_return"], rf"\${b['funded_return']:.2f}", r"in a fund", GAIN)], width=1.8, buff=2.8), rf"what a dollar becomes: {100 * b['loss_share']:.0f}\% less", LOSS),
+                B.Panel(B.row(D.person(2.0, color=PENSION), D.invoice(1.9), B.arrow(), B.people(4, WORK, 1.4), buff=0.7), r"the first retirees were paid; the promise is a debt", COST),
+                B.Panel(B.row(D.person(2.0, color=PENSION), VGroup(B.arrow(1.6), B.arrow(1.6).flip()).arrange(DOWN, buff=0.4), D.person(2.0, color=WORK), D.scales(2.2), buff=0.8), r"switching moves the cost. it doesn't remove it", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def reforms(self):

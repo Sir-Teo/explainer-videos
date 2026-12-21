@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -14,22 +17,6 @@ class Logit(VoiceoverScene):
         self.nested()
 
     def formula(self):
-        lines = VGroup(
-            MathTex(r"s_j \;=\; \frac{e^{\delta_j}}{1 + \sum_k e^{\delta_k}}, \qquad \delta_j = x_j\beta - \alpha p_j "
-                    r"+ \xi_j", font_size=40),
-            MathTex(r"\ln s_j - \ln s_0 \;=\; x_j\beta - \alpha p_j + \xi_j", font_size=42, color=E.ACCENT),
-            MathTex(r"\frac{\partial s_j}{\partial p_j}\frac{p_j}{s_j} = -\alpha p_j (1 - s_j), \qquad "
-                    r"\frac{\partial s_j}{\partial p_k}\frac{p_k}{s_j} = \alpha p_k s_k", font_size=36,
-                    color=PRICE),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.7)
-        notes = VGroup(
-            label(r"if each buyer's taste $\varepsilon$ is independent across products \ (McFadden)", font_size=19,
-                  color=GREY_A).next_to(lines[0], UP, buff=0.3),
-            label(r"Berry's inversion: \ a linear equation, \ so price can be instrumented", font_size=20,
-                  color=E.ACCENT).next_to(lines[1], DOWN, buff=0.2),
-        )
-        foot = label(r"the cross-elasticity depends on $k$'s price and share, \ not on how similar $j$ and $k$ are",
-                     font_size=21, color=LOSS).to_edge(DOWN, buff=0.6)
         tag = published_tag(tables.LANCASTER_1966.tag, corner=DR, font_size=11)
         with self.voiceover(
             "The simplest version makes each buyer's idiosyncratic taste, epsilon, independent across products, "
@@ -42,13 +29,12 @@ class Logit(VoiceoverScene):
             "<bookmark mark='c'/> The cross-elasticity of product j's sales with respect to product k's price "
             "depends only on k's price and share. It does not depend on how similar j and k are."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(notes[0]), FadeIn(tag), run_time=2.0)
-            vo.wait_until("a")
-            self.play(Write(lines[1]), FadeIn(notes[1]))
-            vo.wait_until("b")
-            self.play(Write(lines[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(foot, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(MathTex(r"s_j = \frac{e^{\delta_j}}{1 + \sum_k e^{\delta_k}}", font_size=160), r"McFadden's logit: each product's share", DEMAND),
+                B.Panel(MathTex(r"\ln s_j - \ln s_0 = x_j\beta - \alpha\,p_j + \xi_j", font_size=120), r"Berry, 1994: take logs, and it's a straight line", IV_C),
+                B.Panel(B.row(D.magnifier(1.2), MathTex(r"\frac{\partial \ln s_j}{\partial \ln p_k}", font_size=150), buff=1.0), r"but look at what it says of substitution", LOSS),
+                B.Panel(B.row(D.race_car(2.2), B.arrow(), D.person(1.8, color=DEMAND), B.arrow(), D.van(2.2), label("?", font_size=140, color=LOSS), buff=0.5), r"it never asks how alike two products are", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def bars(self, vals, names, colors, x0, title, title_color):

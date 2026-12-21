@@ -35,8 +35,8 @@ class Bayesian(VoiceoverScene):
             "moves first and draws each player's type: a firm's cost, a buyer's value, a defendant's guilt. "
             "<bookmark mark='b'/> Each player sees only their own type. <bookmark mark='c'/> A strategy says what "
             "every type would do. <bookmark mark='d'/> And in equilibrium, each type's action is a best response, "
-            "on average over the types the others might be, using probabilities everyone shares. <bookmark "
-            "mark='e'/> Incomplete information about payoffs becomes imperfect information about a move of nature, "
+            "on average over the types the others might be, using probabilities everyone shares. "
+            "<bookmark mark='e'/> Incomplete information about payoffs becomes imperfect information about a move of nature, "
             "and ordinary game theory applies. This is a Bayes-Nash equilibrium."
         ) as vo:
             self.play(FadeIn(tag), FadeIn(hc, shift=UP * 0.1))
@@ -81,8 +81,8 @@ class Bayesian(VoiceoverScene):
         tag = island_tag(rf"demand $P = {a:.0f} - Q$ \ (illustrative)", corner=DL, font_size=12)
         with self.voiceover(
             "An example: two firms competing in quantities, as in Part twelve, except that firm 1 does not know "
-            f"firm 2's cost. It is {ch:.0f} or {cl:.0f}, equally likely; firm 1's own cost is {c1:.0f}. <bookmark "
-            "mark='a'/> Firm 2 knows its cost, so it has two best-response lines: the orange one if its cost is "
+            f"firm 2's cost. It is {ch:.0f} or {cl:.0f}, equally likely; firm 1's own cost is {c1:.0f}. "
+            "<bookmark mark='a'/> Firm 2 knows its cost, so it has two best-response lines: the orange one if its cost is "
             "high, the blue one if it is low. <bookmark mark='b'/> Firm 1 must choose one quantity that is best "
             "against the average of what the two types of firm 2 will do: the gold line. <bookmark mark='c'/> In "
             f"equilibrium firm 1 makes {B['q1']:.2f}, and firm 2 makes {B['q2']['high']:.2f} if its cost is high "

@@ -20,13 +20,13 @@ class Practice(VoiceoverScene):
                             r"Metcalfe, \ NBER WP 22627 (2016)", corner=DR, font_size=16)
         with self.voiceover(
             "Where is this done for a living? <bookmark mark='a'/> In transport ministries, where the value of "
-            "time from logit models like McFadden's decides which roads and railways get built. <bookmark "
-            "mark='b'/> At competition authorities, which estimate demand and then simulate what a merger would do "
+            "time from logit models like McFadden's decides which roads and railways get built. "
+            "<bookmark mark='b'/> At competition authorities, which estimate demand and then simulate what a merger would do "
             "to prices, as in Part forty-three. <bookmark mark='c'/> At central banks, whose models of the whole "
             "economy are estimated, since Frank Smets and Rafael Wouters, with Bayesian methods: the outside "
             "evidence enters as priors, the compromise from Chapter nine. <bookmark mark='d'/> At firms, whose "
-            "pricing teams estimate demand from prices that vary, or that they vary on purpose. <bookmark "
-            "mark='e'/> And sometimes all of these at once: Peter Cohen and coauthors used the jumps in Uber's "
+            "pricing teams estimate demand from prices that vary, or that they vary on purpose. "
+            "<bookmark mark='e'/> And sometimes all of these at once: Peter Cohen and coauthors used the jumps in Uber's "
             "surge prices to trace out demand for rides, and estimated that in 2015 UberX gave its riders about "
             "two point nine billion dollars of consumer surplus in four American cities."
         ) as vo:
@@ -60,8 +60,8 @@ class Practice(VoiceoverScene):
             "no account of why people search. <bookmark mark='b'/> It worked, for a while. Its first version "
             "missed the 2009 pandemic, which arrived out of season. And in the 2012 to 2013 season it estimated "
             "about twice the doctor visits the Centers for Disease Control recorded; three-week-old official "
-            "data forecast the present better. <bookmark mark='c'/> The verdict: partly right. <bookmark "
-            "mark='d'/> David Lazer and colleagues traced much of the failure to changes in the search engine "
+            "data forecast the present better. <bookmark mark='c'/> The verdict: partly right. "
+            "<bookmark mark='d'/> David Lazer and colleagues traced much of the failure to changes in the search engine "
             "itself: the pattern was a product of conditions that changed. <bookmark mark='e'/> It is Chapter "
             "one's straight line, with a billion data points: the "
             "Lucas critique does not care how big the data are."

@@ -115,8 +115,8 @@ class Logit(VoiceoverScene):
         with self.voiceover(
             "Here is the log likelihood as a landscape over the two weights, with the constant held at its "
             "estimate. <bookmark mark='a'/> Bright is high. The top is a narrow ridge: people's choices say "
-            "clearly how minutes trade against dollars, and a little less clearly how much both matter. <bookmark "
-            "mark='b'/> Newton's method climbs it from zero by fitting a bowl to the surface where it stands and "
+            "clearly how minutes trade against dollars, and a little less clearly how much both matter. "
+            "<bookmark mark='b'/> Newton's method climbs it from zero by fitting a bowl to the surface where it stands and "
             f"jumping to the bowl's top. It arrives in {C['iters'] - 1} steps. <bookmark mark='c'/> The white cross "
             "is the truth we planted; the gold dot is the estimate. <bookmark mark='d'/> And the curvature at the "
             "top gives the uncertainty: a sharp peak means the data pin the parameters down, a flat one means "

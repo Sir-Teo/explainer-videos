@@ -105,7 +105,7 @@ class Networks(VoiceoverScene):
                 B.Panel(B.row(*[VGroup(MathTex(r"a^2 + b^2 = c^2", font_size=52, color=GOOD), D.person(1.6, color=c)).arrange(DOWN, buff=0.35) for c in (ANA, BO, DARA)], buff=0.9), r"my using it leaves it whole for you", GOOD),
                 B.Panel(B.row(B.pic("light_bulb", 2.4), B.crossed(B.pic("lock", 2.2)), buff=1.4), r"and it is hard to keep in", GREY_A),
                 B.Panel(B.bars([(1.4, "", r"to the inventor", PRIVATE), (3, "", r"to society", GOOD)], width=1.8, buff=2.6), r"so the market does too little (schematic)", SOCIAL),
-                B.Panel(B.row(D.certificate(2.6, title="PATENT"), B.arrow(), D.certificate(2.6, title="PATENT"), D.skyline(3.2), buff=0.5), r"1993: patents cite their neighbours", DEMAND),
+                B.Panel(B.row(D.certificate(2.6, title="PATENT"), B.arrow(), D.certificate(2.6, title="PATENT"), B.city(3.2), buff=0.5), r"1993: patents cite their neighbours", DEMAND),
                 B.Panel(B.row(B.named(D.certificate(2.4, title="PATENT"), r"a right, for a while", DEMAND, 40), B.named(D.flask(2.0), r"a subsidy", GOOD, 40), buff=2.0), r"Coase's remedy, and Pigou's", E.ACCENT),
                 B.Panel(B.row(B.pic("light_bulb", 2.4), D.engine(2.6), buff=1.0), r"Part 21: the engine of growth", GREY_B),
             ], tag=tag)

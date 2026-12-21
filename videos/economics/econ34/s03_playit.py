@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 CHIP = ("#E8A0B4", "#F2C14E", "#7FD1B9")
@@ -25,16 +28,7 @@ class PlayIt(VoiceoverScene):
         return chips
 
     def desk(self):
-        board = VGroup(
-            label(r"you govern the Island's central bank", font_size=28, color=E.ACCENT),
-            label(r"the Island's currency is pegged to the Archipelago's", font_size=24, color=DEM),
-            label(r"the Archipelago has raised its interest rate; \ the Island is in a recession", font_size=24,
-                  color=RATE),
-            label(r"traders are selling the Island's currency; \ your reserves are draining", font_size=24,
-                  color=RES),
-            label(r"to defend the peg you must match their rate, \ or raise it further", font_size=24, color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.3)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Your turn. You govern the Island's central bank. <bookmark mark='a'/> The Island's currency is pegged "
             "to that of its larger neighbour, the Archipelago. <bookmark mark='b'/> The Archipelago has raised its "
@@ -43,10 +37,13 @@ class PlayIt(VoiceoverScene):
             "<bookmark mark='d'/> To stop them you would have to match the Archipelago's rate, or go higher, in a "
             "recession."
         ) as vo:
-            self.play(FadeIn(board[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", board[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.8, color=YOU), D.bank_building(3.0), buff=0.9), r"you govern the Island's central bank", YOU),
+                B.Panel(B.row(B.named(B.coins(3, 1.2, color=RES), r"the Island", RES, 44), B.pic("lock", 2.0), B.named(B.coins(6, 2.2, color=DEM), r"the Archipelago", DEM, 44), buff=1.0), r"the currency is tied to a larger neighbour's", DEM),
+                B.Panel(B.row(B.named(B.row(B.say_(r"\%", RATE, 130), B.arrow(1.6, RATE).rotate(PI / 2), buff=0.3), r"the Archipelago", RATE, 44), B.named(B.plot((lambda x: 0.8 - 0.55 * x, CRISIS), w=3.0, h=1.9), r"the Island", CRISIS, 44), buff=1.8), r"its rate goes up; your economy is in recession", CRISIS),
+                B.Panel(B.row(B.people(4, CRISIS, 1.4), B.arrow(), D.bank_building(2.2), B.arrow(), B.coins(3, 1.2, color=RES), buff=0.6), r"traders sell, and you buy with your reserves", RES),
+                B.Panel(B.row(B.pic("two_paths", 2.6), B.say_(r"\%\,$\uparrow$ in a recession?", RATE, 80), buff=0.8), r"to stop them: match that rate, or go higher", RATE),
+            ], tag=tag)
         self.clear_scene()
 
     def choose(self):

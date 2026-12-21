@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 
@@ -13,18 +16,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def who(self):
-        rows = VGroup(
-            label(r"actuaries: \ project a programme's income and costs for 75 years \ (Social Security's Office "
-                  r"of the Chief Actuary)", font_size=20, color=PENSION),
-            label(r"budget offices: \ score proposals \ (the Congressional Budget Office)", font_size=20,
-                  color=UNEMP),
-            label(r"state agencies: \ run unemployment insurance, \ set employers' tax rates by their record of "
-                  r"layoffs", font_size=20, color=WORK),
-            label(r"evaluators: \ test programmes before they spread, \ as Oregon and RAND did", font_size=20,
-                  color=HEALTH),
-            label(r"insurers' actuaries: \ price private cover alongside the state's", font_size=20, color=RISK),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to(DOWN * 0.1)
-        head = label(r"the people who do this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Who does this for a living? <bookmark mark='a'/> Actuaries project a programme's income and costs far "
             "ahead; Social Security's Office of the Chief Actuary looks seventy-five years out, every year. "
@@ -34,10 +25,14 @@ class Practice(VoiceoverScene):
             "in government and universities, test programmes before they spread, as RAND and Oregon did. "
             "<bookmark mark='e'/> And insurers' actuaries price the private cover that sits alongside the state's."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.umbrella(2.4), buff=1.0), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(D.calculator(1.8), B.arrow(2.4), B.named(label(r"75", font_size=160, color=PENSION), r"years ahead", PENSION, 46), buff=0.9), r"actuaries, every year", PENSION),
+                B.Panel(B.row(D.capitol(2.6), D.folder(2.2), D.price_tag("$ ?", 2.0), buff=0.8), r"budget offices: what would the change cost?", COST),
+                B.Panel(B.row(B.named(VGroup(D.factory(2.2), B.coins(1, 0.6)).arrange(RIGHT, buff=0.3), r"few layoffs", GAIN, 44), B.named(VGroup(D.factory(2.2), B.coins(5, 1.8)).arrange(RIGHT, buff=0.3), r"many", LOSS, 44), buff=1.8), r"states: lay off more, pay more tax", UNEMP),
+                B.Panel(B.row(B.pic("dice", 2.0), B.pic("clipboard", 2.2), D.magnifier(1.0), buff=0.9), r"evaluators: test it before it spreads", LOTTO),
+                B.Panel(B.row(D.umbrella(2.4), D.price_tag("$ ?", 2.2), buff=1.0), r"and insurers price the cover alongside", RISK),
+            ])
         self.clear_scene()
 
     def arithmetic(self):
@@ -45,16 +40,6 @@ class Practice(VoiceoverScene):
         rep = P["rows"][str(P["r2024"])]["replacement"]
         need = 100 * rep / P["r2035"]
         cut = P["rows"][str(P["r2035"])]["replacement"]
-        opts = [(r"today: \ 2.7 workers per beneficiary", rf"{P['payroll']}\% tax pays {100 * rep:.0f}\% of the "
-                                                          r"average wage", GREY_B),
-                (r"2035, \ keep the benefit", rf"the tax must rise to {need:.1f}\%", LOSS),
-                (r"2035, \ keep the tax", rf"the benefit falls to {100 * cut:.0f}\% of the wage", UNEMP),
-                (r"or both, \ or more workers", r"a later retirement age, \ more immigrants, \ higher employment",
-                 GAIN)]
-        tbl = VGroup(*[VGroup(label(a, font_size=21, color=WHITE), label(b, font_size=21, color=c)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1) for a, b, c in opts]).arrange(DOWN, aligned_edge=LEFT, buff=0.38)
-        tbl.move_to(DOWN * 0.1)
-        head = label(r"an actuary's arithmetic", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.PENSIONS.tag + r"; \ computed", corner=DR, font_size=11)
         with self.voiceover(
             "Here is the kind of arithmetic an actuary does, with chapter eight's identity. "
@@ -66,10 +51,13 @@ class Practice(VoiceoverScene):
             "retirement age, more immigrants, higher employment. The arithmetic does not choose; it only says that "
             "something must give."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(tbl[0]))
-            for mk, r_ in zip("bcd", tbl[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.calculator(2.2), D.person(2.4, color=PENSION), buff=1.0), r"the kind of sum an actuary does", E.ACCENT),
+                B.Panel(B.row(B.people(3, WORK, 1.4), B.arrow(), D.person(1.7, color=PENSION), B.named(label(rf"{100 * rep:.0f}\%", font_size=130, color=PENSION), r"of the average wage", GREY_A, 42), buff=0.7), rf"today: {P['r2024']:g} workers each, taxed {P['payroll']}\%", WORK),
+                B.Panel(B.bars([(P["payroll"], rf"{P['payroll']}\%", r"the tax now", GREY_B), (need, rf"{need:.1f}\%", r"in 2035", LOSS)], width=1.8, buff=2.8), rf"with {P['r2035']:g} workers: keep the benefit, raise the tax", LOSS),
+                B.Panel(B.bars([(100 * rep, rf"{100 * rep:.0f}\%", r"the benefit now", GREY_B), (100 * cut, rf"{100 * cut:.0f}\%", r"in 2035", COST)], width=1.8, buff=2.8), r"or keep the tax, and cut the benefit", COST),
+                B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((B.pic("hourglass", 1.6), r"retire later", PENSION), (D.passport(1.7), r"more immigrants", WORK), (D.briefcase(1.7), r"more in work", GAIN))], buff=1.4), r"or more workers. something must give", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

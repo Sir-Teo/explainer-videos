@@ -100,7 +100,7 @@ class Frontier(VoiceoverScene):
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.bank_building(2.6), label(r"?", font_size=200, color=E.ACCENT), buff=1.0), r"still open", E.ACCENT),
-                B.Panel(B.row(D.umbrella(3.2, color=DEPOSIT), D.office_tower(1.7), buff=1.2), r"insure a company's payroll in full?", DEPOSIT),
+                B.Panel(B.row(D.umbrella(3.2, color=DEPOSIT), B.tower(1.7), buff=1.2), r"insure a company's payroll in full?", DEPOSIT),
                 B.Panel(B.row(D.bank_building(3.0, color=CB, sign="FED"), B.pic("clock", 2.8), buff=1.4), r"a lender of last resort, open all night?", CB),
                 B.Panel(B.row(*[B.sheet([], [(r"", e, EQUITY), (r"", 100 - e, DEPOSIT)], width=1.7)[1] for e in (5, 15, 30)], buff=1.6), r"how much capital, and at what prices?", EQUITY),
                 B.Panel(B.row(D.coin(1.1, color=BOND), D.phone(2.8, screen=BOND), buff=1.4), r"stablecoins, safe without being banks?", BOND),

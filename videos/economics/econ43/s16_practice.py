@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -17,20 +20,6 @@ class Practice(VoiceoverScene):
         Mg = tables.MERGER_2023.data
         G = load("playit")
         M = load("merger")
-        rows = VGroup(
-            label(rf"presumed harmful \ (2023): \ Herfindahl above {Mg['hhi']:,} and a rise above {Mg['delta']}; \ "
-                  rf"or a firm above {Mg['share']}\% with a rise above {Mg['delta']}", font_size=20, color=LOSS),
-            label(rf"before \ (2010--2023): \ above {Mg['hhi2010']:,} with a rise above {Mg['delta2010']}",
-                  font_size=19, color=GREY_A),
-            label(rf"the game's X: \ {G['x']['hhi1']:,.0f}, \ +{G['x']['dhhi']:,.0f}; \ \ Y: \ "
-                  rf"{G['y']['hhi1']:,.0f}, \ +{G['y']['dhhi']:,.0f}: \ both presumed harmful", font_size=20,
-                  color=NEST[2]),
-            label(rf"the aisle's merger: \ {M['hhi1']:,.0f}, \ +{M['dhhi']:,.0f}: \ presumed harmful; \ simulated "
-                  rf"prices +{100 * M['dp_merged']:.1f}\%", font_size=20, color=PRICE),
-            label(r"the index starts the conversation; \ diversion, \ margins and simulation finish it", font_size=21,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        head = label(r"the first screen: \ concentration", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.MERGER_2023.tag, corner=DR, font_size=11)
         with self.voiceover(
             "In America, mergers above a certain size must be notified to the Federal Trade Commission and the "
@@ -44,40 +33,25 @@ class Practice(VoiceoverScene):
             f"prices {say_pct(M['dp_merged'], 1)} higher. <bookmark mark='e'/> The presumption can be rebutted, and "
             "the argument then turns to the tools of this part: diversion ratios, margins and simulation."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.shop(2.2), label("+", font_size=110), D.shop(2.2), B.arrow(), D.capitol(2.4), buff=0.6), r"large mergers must be notified", E.ACCENT),
+                B.Panel(B.row(B.named(label(rf"{Mg['hhi']:,}".replace(",", "{,}"), font_size=130, color=LOSS), rf"and up {Mg['delta']}", LOSS, 48), label(r"or", font_size=60), B.named(label(rf"{Mg['share']}\%", font_size=130, color=PRICE), rf"and up {Mg['delta']}", PRICE, 48), buff=1.2), r"presumed harmful above: the index, or one firm's share", LOSS),
+                B.Panel(B.row(*[B.named(label(v, font_size=100, color=c), y, c, 46) for v, y, c in ((rf"{Mg['hhi']:,}".replace(",", "{,}"), r"1982", LOSS), (rf"{Mg['hhi2010']:,}".replace(",", "{,}"), r"2010", GREY_B), (rf"{Mg['hhi']:,}".replace(",", "{,}"), r"2023", LOSS))], buff=1.2), r"raised, then restored", GREY_A),
+                B.Panel(B.bars([(100 * G["x"]["merged"], rf"+{100 * G['x']['merged']:.0f}\%", r"merger X", NEST[2]), (100 * G["y"]["merged"], rf"+{100 * G['y']['merged']:.0f}\%", r"merger Y", NEST[0])], width=1.8, buff=2.8), r"both trip the screen. one was ten times worse", NEST[2]),
+                B.Panel(B.row(D.cereal_box(2.4), B.say_(rf"$+{100 * M['dp_merged']:.1f}\%$", LOSS, 170), buff=1.0), r"the Island's aisle trips it too", LOSS),
+                B.Panel(B.row(D.gavel(2.4), *[B.note_(t, c, 46, 3.0) for t, c in ((r"diversion", GAIN), (r"margins", PRICE), (r"simulation", BLP_C))], buff=0.5), r"it can be rebutted, with this part's tools", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def upp(self):
         G = load("playit")
-        P = TRUTH["playit"]
         D = np.array(G["diversion"])
         p, mc = np.array(G["p0"]), np.array(G["mc"])
         e = 0.10
         ux = D[3][4] * (p[4] - mc[4]) - e * mc[3]
         uy = D[0][2] * (p[2] - mc[2]) - e * mc[0]
-        eq = MathTex(r"\mathrm{UPP}_1 \;=\;", r"D_{12}\,(p_2 - c_2)", r"\;-\;", r"E_1\, c_1", font_size=46)
-        eq[1].set_color(LOSS)
-        eq[3].set_color(GAIN)
-        eq.to_edge(UP, buff=0.8)
-        notes = VGroup(
-            label(r"the profit a price rise now keeps: \\ diversion to the partner \\ times the partner's margin",
-                  font_size=18, color=LOSS).next_to(eq[1], DOWN, buff=0.5),
-            label(r"the credit for \\ cost savings, \\ a share $E_1$ of cost", font_size=18,
-                  color=GAIN).next_to(eq[3], DOWN, buff=0.5),
-        )
-        rows = VGroup(
-            label(rf"X, \ {P['names'][3]}: \ {D[3][4]:.2f} $\times$ {p[4] - mc[4]:.2f} $-$ 0.10 $\times$ "
-                  rf"{mc[3]:.2f} = {ux:+.3f}: \ upward pressure", font_size=20, color=NEST[2]),
-            label(rf"Y, \ {P['names'][0]}: \ {D[0][2]:.2f} $\times$ {p[2] - mc[2]:.2f} $-$ 0.10 $\times$ "
-                  rf"{mc[0]:.2f} = {uy:+.3f}: \ {'upward pressure' if uy > 0 else 'none'}", font_size=20,
-                  color=NEST[0]),
-            label(r"no market to define, \ no full demand system: \ a diversion ratio and a margin", font_size=21,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Farrell and Shapiro (2010); \ the Island", corner=DR, font_size=11)
+        from explainer.industry import draw as Dr
         with self.voiceover(
             "Between the index and a full simulation sits a test from Joseph Farrell and Carl Shapiro, upward "
             "pricing pressure. <bookmark mark='a'/> When product one's owner buys product two, raising one's price "
@@ -89,14 +63,14 @@ class Practice(VoiceoverScene):
             "definition and no full demand system, only diversion ratios and margins, which is why agencies use it "
             "as a screen."
         ) as vo:
-            self.play(Write(eq), FadeIn(tag), run_time=1.5)
-            vo.wait_until("a")
-            self.play(FadeIn(notes[0]), Indicate(eq[1], color=WHITE, scale_factor=1.05))
-            vo.wait_until("b")
-            self.play(FadeIn(notes[1]), Indicate(eq[3], color=WHITE, scale_factor=1.05))
-            for mk, r_ in zip("cde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.say_(r"HHI", GREY_B, 80), r"an index", GREY_A, 44), B.arrow(1.2), B.named(B.say_(r"UPP", GAIN, 130), r"Farrell and Shapiro", GAIN, 44), B.arrow(1.2).flip(), B.named(Dr.laptop(2.2), r"a full simulation", GREY_A, 44), buff=0.6), r"a test in between", E.ACCENT),
+                B.Panel(MathTex(r"\underbrace{D_{12}}_{\text{diversion}} \times \underbrace{(p_2 - c_2)}_{\text{its margin}}", font_size=130), r"profit no longer lost: pushes prices up", LOSS),
+                B.Panel(MathTex(r"D_{12}\,(p_2 - c_2) - 0.10\, c_1", font_size=150), r"less a saving in cost, say ten percent", GAIN),
+                B.Panel(VGroup(label(rf"${D[3][4]:.2f} \times {p[4] - mc[4]:.2f} - 0.10 \times {mc[3]:.2f}$", font_size=88), label(rf"$= {ux:+.3f}$", font_size=140, color=LOSS)).arrange(DOWN, buff=0.4), r"merger X: prices pushed up", LOSS),
+                B.Panel(VGroup(label(rf"${D[0][2]:.2f} \times {p[2] - mc[2]:.2f} - 0.10 \times {mc[0]:.2f}$", font_size=88), label(rf"$= {uy:+.3f}$", font_size=140, color=GAIN)).arrange(DOWN, buff=0.4), r"merger Y", GAIN),
+                B.Panel(B.row(B.crossed(B.say_(r"market definition", GREY_B, 60)), B.crossed(B.say_(r"demand system", GREY_B, 60)), B.pic("shield_check", 1.8), buff=0.8), r"two facts are enough, so agencies screen with it", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):
@@ -127,17 +101,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def who(self):
-        rows = VGroup(
-            label(r"agency economists: \ the FTC's Bureau of Economics, \ the Justice Department's Economic Analysis "
-                  r"Group, \ Europe's competition directorate, \ Britain's CMA", font_size=19, color=DEMAND),
-            label(r"consultancies and expert witnesses: \ estimate diversion, \ simulate mergers, \ testify",
-                  font_size=19, color=PRICE),
-            label(r"in industry: \ pricing and strategy teams estimate the same demand systems \ (Part 59)",
-                  font_size=19, color=GAIN),
-            label(r"retrospectives: \ studies of mergers after the fact keep the simulations honest",
-                  font_size=19, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(DOWN * 0.1)
-        head = label(r"the people who do this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Who does this work? <bookmark mark='a'/> Economists at the agencies: the Federal Trade Commission's "
             "Bureau of Economics, the Justice Department's Economic Analysis Group, the European Commission's "
@@ -148,8 +111,11 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And academics who study mergers after the fact, like the beer studies, which keep "
             "the simulations honest."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), B.pic("scatter", 2.4), buff=1.0), r"who does this work?", E.ACCENT),
+                B.Panel(B.row(*[B.named(D.capitol(1.8), t, GREY_A, 38) for t in (r"FTC", r"Justice", r"Europe", r"Britain")], buff=0.8), r"economists at the agencies", THEORY),
+                B.Panel(B.row(D.person(2.2, color=LOSS), D.gavel(2.2), D.person(2.2, color=GAIN), buff=0.9), r"experts on both sides of a case", LOSS),
+                B.Panel(B.row(D.price_tag("$ ?", 2.2), D.cereal_box(2.2), B.plot((lambda x: 0.9 - 0.75 * x, DEMAND), w=3.0, h=2.0), buff=0.9), r"pricing teams, with the same demand systems", PRICE),
+                B.Panel(B.row(D.mortarboard(2.2), B.pic("hourglass", 1.9), D.magnifier(1.0), buff=0.9), r"and those who check, years later", TRUTH_C),
+            ])
         self.clear_scene()

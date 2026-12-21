@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 H = tables.HAYEK_1945.data
@@ -152,16 +155,6 @@ class Planning(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        head = label(r"so who won the argument?", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"the mathematics: \ a planner who could solve the problem would find prices too", font_size=25),
-            label(r"the information: \ the rates of every machine, \ the tastes of every household, \\ are known "
-                  r"only to the people who have them", font_size=24, color=CC),
-            label(r"the incentives: \ would they report them truthfully? \ (mechanism design, \ Part 17)",
-                  font_size=24, color=HOLD),
-            label(r"a market is a way of solving the problem \\ without anyone needing to know all of it",
-                  font_size=26, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "So who won? <bookmark mark='a'/> On the mathematics, Lange and Kantorovich: a planner who could solve "
             "the problem would find prices too. <bookmark mark='b'/> On information, Hayek: the rates of every "
@@ -171,8 +164,11 @@ class Planning(VoiceoverScene):
             "<bookmark mark='d'/> A market is a way of solving the equations of this part without anyone ever "
             "having to know all of them."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, color=PLAN), label(r"vs", font_size=70), D.person(2.4, color=CC), buff=1.0), r"so who won?", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=PLAN), D.calculator(1.7), B.arrow(), D.price_tag("$", 2.2), buff=0.7), r"the mathematics: planners find prices too", PLAN),
+                B.Panel(B.row(D.person(2.0, color=CC), B.many(lambda j: B.pic("light_bulb", 0.7), 15, 5, 0.22), buff=1.0), r"the information: Hayek. it's scattered, and it changes", CC),
+                B.Panel(B.row(D.person(2.0, color=PLAN), B.arrow().flip(), D.person(2.0), B.pic("mask", 1.5), buff=0.7), r"and would people tell the planner the truth? Part 17", HOLD),
+                B.Panel(B.row(D.shop(2.6), label("=", font_size=120), D.calculator(1.9), B.pic("eye_crossed", 1.8), buff=0.7), r"a market solves it, with nobody knowing it all", E.ACCENT),
+            ])
         self.clear_scene()

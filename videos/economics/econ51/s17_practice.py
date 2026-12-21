@@ -20,8 +20,8 @@ class Practice(VoiceoverScene):
         with self.voiceover(
             "Who uses these methods? <bookmark mark='a'/> Central banks keep model teams; the Federal Reserve's "
             "large model, FRB/US, has been in use since 1996. <bookmark mark='b'/> Many of their smaller models are "
-            "solved by perturbation, often with Dynare, free software developed since the 1990s. <bookmark "
-            "mark='c'/> Academic economists estimate models structurally, which means solving the model again "
+            "solved by perturbation, often with Dynare, free software developed since the 1990s. "
+            "<bookmark mark='c'/> Academic economists estimate models structurally, which means solving the model again "
             "inside every evaluation of the likelihood. <bookmark mark='d'/> Models with many different "
             "households, the subject of the next part, solve a household like chapter five's for every candidate "
             "interest rate. <bookmark mark='e'/> And firms use the same dynamic programming to price seats and "
@@ -53,8 +53,8 @@ class Practice(VoiceoverScene):
                   color=ERR),
         ).arrange(DOWN, buff=0.3).next_to(chain, DOWN, buff=0.8)
         with self.voiceover(
-            "Why speed matters so much there. <bookmark mark='a'/> An estimation guesses the parameters, <bookmark "
-            "mark='b'/> solves the model, <bookmark mark='c'/> computes what the model says about the data, "
+            "Why speed matters so much there. <bookmark mark='a'/> An estimation guesses the parameters, "
+            "<bookmark mark='b'/> solves the model, <bookmark mark='c'/> computes what the model says about the data, "
             "<bookmark mark='d'/> compares, <bookmark mark='e'/> and guesses again, thousands of times over. "
             "<bookmark mark='f'/> John Rust's nested fixed point of Part forty-four works exactly so, solving the "
             "bus engine problem inside each step. A solver a thousand times too slow makes the estimation a "

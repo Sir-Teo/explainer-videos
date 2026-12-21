@@ -24,8 +24,8 @@ class Perturbation(VoiceoverScene):
             "capital as a Taylor series around the steady state. <bookmark mark='b'/> The first coefficient comes "
             "from differentiating the Euler equation once at the steady state, which gives a quadratic; the stable "
             f"root is {P['g1']:.3f}, <bookmark mark='c'/> so the gap to the steady state closes by about "
-            f"{100 * (1 - P['g1']):.1f} percent a year, the speed of convergence of Part twenty. <bookmark "
-            "mark='d'/> The second coefficient comes from differentiating twice, and the equation for it is linear. "
+            f"{100 * (1 - P['g1']):.1f} percent a year, the speed of convergence of Part twenty. "
+            "<bookmark mark='d'/> The second coefficient comes from differentiating twice, and the equation for it is linear. "
             "<bookmark mark='e'/> This is perturbation, the workhorse of central banks' models: fast, and exact at "
             "the point it starts from."
         ) as vo:

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -56,45 +59,25 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        S, B, P, Q, U, M, MF_, D, C, EU, I, Dl = (load(x) for x in ("story", "bop", "playit", "ppp", "uip", "meese",
-                                                                   "mf", "dornbusch", "crises", "euro",
-                                                                   "imbalances", "dollar"))
-        neg = sum(1 for v in U["fama"].values() if v["beta"] < 0)
-        ratios = [M[h]["ratio"]["interest parity"] for h in ("h1", "h3", "h12")]
+        S, B_, P, Q, U, M, MF_, Dn, C, EU, I, Dl = (load(x) for x in ("story", "bop", "playit", "ppp", "uip", "meese", "mf", "dornbusch", "crises", "euro", "imbalances", "dollar"))
         gr = max(EU["GR"]["v"])
         K = C["krugman"]
         sw, ind = Q["pick"]["Switzerland"], Q["pick"]["India"]
         items = [
-            (rf"1992: \ the pound $-{S['fall']:.0f}\%$ against the mark; \ Britain's rate {S['i_uk_aug92']:.1f}\% "
-             rf"$\to$ {S['i_uk_feb93']:.1f}\%", GBP),
-            (rf"accounts: \ US current account {B['ca_min']:.1f}\% (2006); \ net position "
-             rf"{B['niip_first']:.0f}\% $\to$ {B['niip_last']:.0f}\% of GDP", USD),
-            (rf"Play it: \ between {P['safe_below']:.1f} and {P['doomed_above']:.1f}, \ the peg falls if traders "
-             r"expect it to", CRISIS),
-            (rf"PPP: \ a Big Mac \${sw['price']:.2f} in Switzerland, \ \${ind['price']:.2f} in India; \ half-life "
-             rf"{Q['full']['halflife']:.1f} years", PRICE),
-            (rf"parity: \ Fama's slope negative for {neg} of {len(U['fama'])} currencies; \ carry "
-             rf"{100 * U['carry']['mean']:.1f}\% a year", RATE),
-            (rf"the random walk: \ RMSE ratios {min(ratios):.2f} to {max(ratios):.2f} at 1, \ 3 and 12 months", GREY_A),
-            (rf"the trilemma: \ fiscal policy moves output {MF_['fixed']['fiscal']['y']:.0f} under a peg, \ "
-             rf"{MF_['floating']['fiscal']['y']:.0f} under a float", DEM),
-            (rf"overshooting: \ money $+10\%$, \ the currency $-{100 * D['jump']:.0f}\%$ at once", GBP),
-            (rf"crises: \ the attack in year {K['T_attack']:.0f}, \ {K['T_exhaust'] - K['T_attack']:.0f} years before "
-             r"reserves would have run out", CRISIS),
-            (rf"the euro: \ one interest rate, \ then Greek ten-year yields {gr:.0f}\%", DEM),
-            (rf"imbalances: \ China {I['chn2007']:+.1f}\% (2007), \ America {I['usa2006']:+.1f}\% (2006)", CNY),
-            (rf"the dollar: \ pass-through {abs(Dl['pt']['impact']):.2f} at once, \ "
-             rf"{abs(Dl['pt']['long_run']):.2f} after a year", USD),
+            (B.row(label(rf"{S['i_uk_aug92']:.1f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{S['i_uk_feb93']:.1f}\%", font_size=60, color=GBP), buff=0.2), r"Britain's rate, after the peg broke", GBP),
+            (B.bars([(-B_["niip_first"], rf"${B_['niip_first']:.0f}\%$", "", GREY_B), (-B_["niip_last"], rf"${B_['niip_last']:.0f}\%$", "", USD)], height=1.4, buff=0.8), r"what America owes, net, over GDP", USD),
+            (B.people(5, CRISIS, 0.9), r"a peg falls if they think it will", CRISIS),
+            (B.row(label(rf"\${sw['price']:.2f}", font_size=54, color=PRICE), label(r"vs", font_size=36), label(rf"\${ind['price']:.2f}", font_size=54, color=PRICE), buff=0.2), r"a Big Mac: Switzerland, India", PRICE),
+            (B.say_(rf"$+{100 * U['carry']['mean']:.1f}\%$", RATE, 72), r"a year from the carry, until it crashes", RATE),
+            (B.pic("dice", 1.5), r"nothing beats the random walk", GREY_A),
+            (B.pic("lock", 1.5), r"pegged: budgets work, money doesn't", DEM),
+            (B.say_(rf"$-{100 * Dn['jump']:.0f}\%$", GBP, 76), r"at once, for 10\% more money", GBP),
+            (B.pic("hourglass", 1.5), rf"the attack comes {K['T_exhaust'] - K['T_attack']:.0f} years early", CRISIS),
+            (B.say_(rf"{gr:.0f}\%", DEM, 84), r"Greek yields, inside the euro", DEM),
+            (D.fund_jar(1.6), r"imbalances: a story of saving", CNY),
+            (D.note_bill(1.9), r"the world prices its trade in it", USD),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 34, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 34, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-four in twelve lines. <bookmark mark='a'/> In 1992 Britain chose its own recovery over the "
             "mark, and rates fell by four points within months. The balance of payments says a deficit is investment "
@@ -109,7 +92,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0)
         self.clear_scene()
 
     def problems(self):

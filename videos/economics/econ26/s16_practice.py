@@ -129,7 +129,7 @@ class Practice(VoiceoverScene):
             "Valley Bank faced thirty days of stressed outflows in a single day."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(D.spreadsheet(w=4.6, h=3.0), person(2.4, color=E.ACCENT), buff=0.8), r"the treasury desk", E.ACCENT),
+                B.Panel(B.row(B.table_(w=4.6, h=3.0), person(2.4, color=E.ACCENT), buff=0.8), r"the treasury desk", E.ACCENT),
                 B.Panel(B.bars([(100, r"100", r"price now", BOND), (100 - S["duration"], f"{100 - S['duration']:.0f}", r"yields up one point", RUN)], width=1.7, buff=2.4), rf"duration {S['duration']:.1f}: a point costs {S['duration']:.0f}\%", BOND),
                 B.Panel(B.row(B.named(D.house(2.2, color=LOAN), r"assets: years", LOAN, 38), B.named(D.phone(2.4), r"deposits: a day, or years", DEPOSIT, 38), buff=2.2), r"the gap it has to manage", DEPOSIT),
                 B.Panel(B.many(lambda k: Square(0.62, stroke_width=0, fill_color=CB, fill_opacity=0.9), 30, 10, 0.12), r"cash for thirty days of stress", CB),

@@ -93,8 +93,8 @@ class Hook(VoiceoverScene):
 
     def question(self):
         with self.voiceover(
-            "The question: how is a model's hidden machinery measured from the choices it predicts? <bookmark "
-            "mark='a'/> What makes a model's parameters worth measuring at all? <bookmark mark='b'/> How are they "
+            "The question: how is a model's hidden machinery measured from the choices it predicts? "
+            "<bookmark mark='a'/> What makes a model's parameters worth measuring at all? <bookmark mark='b'/> How are they "
             "measured: by likelihood, by moments, by simulation? <bookmark mark='c'/> What in the data pins down "
             "which parameter? <bookmark mark='d'/> And how would we know if the answer were wrong?"
         ) as vo:

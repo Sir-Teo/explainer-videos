@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -12,18 +15,8 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"the people who do this", font_size=27, color=E.ACCENT),
-            label(r"reserve managers: \ central banks' foreign currency, \ trillions of dollars, \ safe and liquid",
-                  font_size=21, color=RES),
-            label(r"currency strategists: \ at banks and funds, \ forecasts that mostly know they cannot beat the "
-                  r"random walk", font_size=21, color=GBP),
-            label(r"corporate treasurers: \ hedging what a firm will earn and owe abroad", font_size=21, color=DEM),
-            label(r"the IMF's country desks: \ balance-of-payments needs, \ reserve adequacy, \ programmes",
-                  font_size=21, color=USD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"IMF, \ \emph{Guidelines for Foreign Exchange Reserve Management}", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Who does this for a living? <bookmark mark='a'/> Central banks' reserve managers invest trillions of "
             "dollars of foreign currency, chosen to be safe and easy to sell in a crisis, the lesson of 1992 and "
@@ -32,10 +25,13 @@ class Practice(VoiceoverScene):
             "earn and owe abroad, which needs covered parity, not forecasts. <bookmark mark='d'/> And economists on "
             "the IMF's country desks judge what reserves a country needs and design programmes when it runs out."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), D.world_map(4.2, color=GREY_D), buff=0.9), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.4), B.many(lambda j: D.gold_bar(1.0), 6, 3, 0.15), B.pic("shield_check", 1.8), buff=0.8), r"reserve managers: safe, and easy to sell", RES),
+                B.Panel(B.row(D.person(2.4, color=GBP), B.pic("dice", 2.0), buff=0.9), r"strategists forecast; the honest ones know chapter 5", GBP),
+                B.Panel(B.row(D.factory(2.4), B.pic("lock", 1.9), B.say_(r"\pounds\,\$", USD, 130), buff=0.9), r"treasurers hedge, not guess", CALM),
+                B.Panel(B.row(D.folder(2.2), D.magnifier(1.0), B.coins(5, 1.8, color=RES), buff=0.8), r"IMF desks: how much does a country need?", RES),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -49,16 +52,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"how long the dollar's dominance lasts, \ and what could replace it", font_size=22, color=USD),
-            label(r"whether floating insulates anyone from the global financial cycle", font_size=22, color=CRISIS),
-            label(r"when capital controls and reserves are the right tools", font_size=22, color=RES),
-            label(r"what makes a currency union last: \ the euro's unfinished design", font_size=22, color=DEM),
-            label(r"why parity returns so slowly", font_size=22, color=GBP),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.2)
         tag = published_tag(r"Rey (2013); \ Gopinath et al.\ (2020); \ Itskhoki and Mukhin (2021)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "The open questions. <bookmark mark='a'/> How long the dollar's dominance lasts, and what could replace "
             "it. <bookmark mark='b'/> Whether a floating exchange rate insulates anyone from the global financial "
@@ -66,8 +61,12 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='d'/> What makes a currency union last, with the euro's design still unfinished. "
             "<bookmark mark='e'/> And why parity returns so slowly."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
+                B.Panel(B.row(D.note_bill(3.0), B.pic("hourglass", 2.2), buff=1.0), r"how long will the dollar rule?", USD),
+                B.Panel(B.row(D.sailboat(2.2), B.pic("repeat", 2.0), D.world_map(3.4, color=GREY_D), buff=0.8), r"does floating shield anyone from the global cycle?", RES),
+                B.Panel(B.row(B.pic("lock", 2.2), B.many(lambda j: D.gold_bar(1.0), 6, 3, 0.15), buff=1.0), r"when are controls and reserves right?", CALM),
+                B.Panel(B.row(B.pic("ring", 2.4), B.pic("chain_break", 2.2), buff=1.0), r"what makes a currency union last?", DEM),
+                B.Panel(B.plot((lambda x: 0.85 * 2.72 ** (-1.3 * x), PRICE), (lambda x: 0.08, GREY_B)), r"and why is parity so slow? (schematic)", PRICE),
+            ], tag=tag)
         self.clear_scene()

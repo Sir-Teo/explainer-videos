@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,36 +56,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        b, c, f, s, i, k, r, d = (load(x) for x in ("box", "core", "fact", "simplex", "island", "plan", "risk",
-                                                    "dial"))
+        b, c, f, s, i, k, r, d = (load(x) for x in ("box", "core", "fact", "simplex", "island", "plan", "risk", "dial"))
         items = [
-            (r"Radford's camp: \ one price where traders could read the boards", E.ACCENT),
-            (r"the box: \ the lens of gains, \ and the contract curve where trade stops", CC),
-            (rf"prices: \ offer curves cross at {b['p']:.3f} baskets a fish; \ Walras's law", PRICE),
-            (rf"the core shrinks to the price outcome: \ Ana's fish {c['intervals']['20'][0]:.2f} to "
-             rf"{c['intervals']['20'][1]:.2f} with 20 copies", CORE),
-            (r"the first welfare theorem in five lines; \ its assumptions are Act IV", E.ACCENT),
-            (r"the second: \ any efficient point, \ by a lump-sum transfer", ANA),
-            (rf"existence: \ Brouwer, \ Sperner's colouring, \ Scarf's walk ({s['grids']['48']['walk']['rooms']} "
-             rf"rooms)", CC),
-            (r"stability: \ gross substitutes yes; \ Scarf's economy circles for ever", HOLD),
-            (rf"the island cleared: \ Newton in {i['newton_iterations']} steps, \ the auctioneer in "
-             rf"{i['auctioneer_steps']}", "#7BD88F"),
-            (r"anything goes: \ three equilibria, \ and the Sonnenschein--Mantel--Debreu theorem", "#C9A0FF"),
-            (rf"Arrow securities share risk; \ a bond alone does not; \ Kantorovich's {k['sets']:.0f} sets and "
-             r"their prices", PLAN),
-            (r"misallocation, \ contested; \ the NAFTA forecasts, \ wrong; \ equilibria on purpose", HOLD),
+            (D.price_tag("$", 1.7), r"one price, where all could read it", E.ACCENT),
+            (B.row(D.person(1.1, color=ANA), D.scales(1.2), D.person(1.1, color=BO), buff=0.2), r"trade until nobody gains", CC),
+            (D.scales(1.7), r"prices that clear both markets", CORE),
+            (B.people(10, CORE, 0.65, 5), r"many traders: the core shrinks", CORE),
+            (B.pic("shield_check", 1.4), r"efficient, in five lines", CC),
+            (B.row(D.person(1.1, color=ANA), B.arrow(0.8), D.person(1.1, color=BO), buff=0.2), r"any efficient point, by a transfer", BO),
+            (B.pic("maze", 1.5), r"existence: Scarf's walk", LENS),
+            (B.pic("repeat", 1.5), r"stability can fail", HOLD),
+            (label("6", font_size=110, color=E.ACCENT), r"steps, for Newton to clear the island", E.ACCENT),
+            (D.umbrella(1.6), r"securities share risk; a bond can't", CHIDI),
+            (D.calculator(1.4), r"Kantorovich: prices inside a plan", PLAN),
+            (B.pic("gauge_face", 1.5), r"misallocation: contested", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 9, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del f, r, d
+        head = label(r"Part 9, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part nine in twelve lines. <bookmark mark='a'/> Radford's camp found one price wherever traders could "
             "read the boards. In the box, the lens shows the gains from trade, and the contract curve where trade "
@@ -98,7 +87,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

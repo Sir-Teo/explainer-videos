@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ34.common import *  # noqa: F403
 
 
@@ -13,16 +16,8 @@ class MF(VoiceoverScene):
         self.triangle()
 
     def model(self):
-        eqs = VGroup(
-            label(r"Part 27's IS-LM, \ opened to the world", font_size=26, color=E.ACCENT),
-            MathTex(r"\text{IS:}\quad Y = C(Y) + I(r) + G + NX(e)", font_size=36, color=WHITE),
-            MathTex(r"\text{LM:}\quad M/P = L(Y, r)", font_size=36, color=WHITE),
-            MathTex(r"\text{capital moves freely:}\quad r = r^{*}", font_size=36, color=USD),
-            label(r"$e$: \ the price of foreign currency; \ a higher $e$ makes home goods cheaper abroad", font_size=21,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Mundell, \ \emph{Canadian Journal of Economics and Political Science} 29(4) (1963); "
-                            r"\ Fleming, \ \emph{IMF Staff Papers} 9(3) (1962)", corner=DR, font_size=12)
+                            r"\ Fleming, \ \emph{IMF Staff Papers} 9(3) (1962)", corner=DR, font_size=16)
         with self.voiceover(
             "Robert Mundell and Marcus Fleming, in the early 1960s, opened Part twenty-seven's IS-LM model to the "
             "world. <bookmark mark='a'/> Spending now includes net exports, which rise when the currency is cheap. "
@@ -30,10 +25,13 @@ class MF(VoiceoverScene):
             "small country's interest rate cannot differ from the world's: any gap would bring a flood of money in "
             "or out. <bookmark mark='d'/> What adjusts depends on the exchange-rate regime."
         ) as vo:
-            self.play(FadeIn(eqs[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", eqs[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.world_map(4.6, color=GREY_D), B.plot((lambda x: 0.9 - 0.75 * x, OUTPUT), (lambda x: 0.12 + 0.75 * x, RATE), w=3.6, h=2.4), buff=0.8), r"Mundell and Fleming: IS-LM, opened to the world", E.ACCENT),
+                B.Panel(B.row(D.price_tag("CHEAP", 2.2), B.arrow(), D.sailboat(2.0), D.parcel(1.8), buff=0.7), r"a cheap currency sells more abroad", OUTPUT),
+                B.Panel(B.row(D.note_bill(2.6), label("=", font_size=110), D.note_bill(2.6), buff=0.8), r"money demand: as before", GREY_A),
+                B.Panel(B.row(MathTex(r"i = i^*", font_size=200, color=RATE), B.coins(5, 1.9), buff=1.2), r"any gap would bring a flood of money", RATE),
+                B.Panel(B.row(B.named(B.pic("lock", 1.8), r"fixed", DEM, 48), label(r"or", font_size=60), B.named(D.sailboat(2.0), r"floating", RES, 48), buff=1.4), r"what adjusts depends on the regime", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def table(self):

@@ -74,8 +74,8 @@ class Continuous(VoiceoverScene):
             "neighbouring points. <bookmark mark='a'/> The trick is to take the difference in the direction the "
             "household is moving: forward where it saves, backward where it runs its wealth down. This upwind "
             "rule is what keeps the method stable. <bookmark mark='b'/> Then each step solves one linear system "
-            "for the whole value function at once, an implicit step that can be as large as you like. <bookmark "
-            f"mark='c'/> The system has {C['size']:,} unknowns, but each grid point talks only to its two "
+            "for the whole value function at once, an implicit step that can be as large as you like. "
+            f"<bookmark mark='c'/> The system has {C['size']:,} unknowns, but each grid point talks only to its two "
             "neighbours and to the same wealth in the other income state, so of a million entries only about "
             f"three thousand are not zero. <bookmark mark='d'/> {C['iters']} steps, a few hundredths of a second."
         ) as vo:

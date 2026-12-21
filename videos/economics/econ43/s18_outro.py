@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -56,38 +59,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        S, G, C, B, R, M, Pl, D, E_ = (load(x) for x in ("scp", "playit", "cars", "blpdata", "cereal", "merger",
-                                                         "plants", "dlw", "entry"))
+        S, G, C, B_, R, M, Pl, D_, E_ = (load(x) for x in ("scp", "playit", "cars", "blpdata", "cereal", "merger", "plants", "dlw", "entry"))
         items = [
-            (r"the aisle: \ four firms, \ high margins, \ a `shared monopoly' case dismissed in 1981", PRICE),
-            (rf"structure: \ concentration and margins correlate ({S['corr']:.2f}) with no collusion", LOSS),
-            (rf"the game: \ the bran twins +{100 * G['x']['merged']:.0f}\%, \ the two largest "
-             rf"+{100 * G['y']['merged']:.0f}\%: \ diversion, \ not shares", NEST[2]),
-            (r"conduct: \ parallel shifts cannot reveal it; \ a rotation of demand can", THEORY),
-            (r"logit: \ substitution in proportion to share; \ the red bus; \ nests", IV_C),
-            (rf"BLP: \ shares as integrals, \ Berry's contraction, \ moments; \ $\alpha$ = "
-             rf"{C['mean']['blp_alpha']:.2f} against {C['alpha']}", BLP_C),
-            (rf"real cars: \ plain logit leaves {B['iv']['inelastic']} impossible answers, \ even by IV", OLS_C),
-            (rf"Nevo's test: \ portfolios, \ not a cartel: \ {100 * R['avg']['actual']:.0f}\% against "
-             rf"{100 * R['avg']['joint']:.0f}\%", PRICE),
-            (rf"mergers: \ +{100 * M['dp_merged']:.1f}\% without savings; \ "
-             rf"{100 * M['cmcr_merged']:.0f}\% savings to offset; \ new goods", LOSS),
-            (rf"production: \ OLS {Pl['ols']['bl']:.2f}, \ ACF {Pl['acf']['bl']:.2f}, \ truth "
-             rf"{TRUTH['plants']['bl']}", BLP_C),
-            (rf"markups from accounts: \ 1.21 $\to$ 1.61, \ contested; \ a wrong elasticity gives "
-             rf"{D['median']['ols']:.2f}", HOLD),
-            (rf"entry: \ the 2nd and 3rd firm bring competition \ ({E_['est']['ratio'][0]:.2f}, \ "
-             rf"{E_['est']['ratio'][1]:.2f}, \ then about 1)", DEMAND),
+            (D.cereal_box(1.7), r"four firms, no proof of collusion", PRICE),
+            (B.pic("scatter", 1.6), r"concentration goes with margins, even in rivalry", LOSS),
+            (B.bars([(100 * G["x"]["merged"], rf"+{100 * G['x']['merged']:.0f}\%", "", NEST[2]), (100 * G["y"]["merged"], rf"+{100 * G['y']['merged']:.0f}\%", "", NEST[0])], height=1.4, buff=0.8), r"diversion, not shares", NEST[2]),
+            (B.plot((lambda x: 0.85 - 0.7 * x, DEMAND), (lambda x: 0.62 - 0.25 * x, THEORY), w=2.6, h=1.4), r"a rotation reveals conduct", THEORY),
+            (D.van(2.0, "#E8554E"), r"the red bus, and nests", IV_C),
+            (B.say_(rf"$\alpha = {C['mean']['blp_alpha']:.2f}$", BLP_C, 72), rf"BLP, against a true {C['alpha']}", BLP_C),
+            (B.say_(f"{B_['iv']['inelastic']}", OLS_C, 96), r"impossible answers from plain logit", OLS_C),
+            (B.row(D.cereal_box(1.2), D.cereal_box(1.2), D.cereal_box(1.2), buff=0.15), r"Nevo: brands, not a cartel", PRICE),
+            (B.say_(rf"$+{100 * M['dp_merged']:.1f}\%$", LOSS, 76), r"a merger's price, simulated", LOSS),
+            (D.factory(1.9), r"unseen productivity needs a proxy", BLP_C),
+            (B.row(label(r"1.21", font_size=58), B.arrow(0.8), label(r"1.61", font_size=58, color=HOLD), buff=0.2), r"markups, contested", HOLD),
+            (B.row(D.house(0.8), D.house(1.1), D.house(1.5), buff=0.15, edge=DOWN), r"competition comes with firms 2 and 3", DEMAND),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 43, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 43, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-three in twelve lines. <bookmark mark='a'/> A few firms make most of America's cereal at "
             "high margins, and a decade-long case could not prove collusion. Concentration and margins move "
@@ -105,7 +92,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

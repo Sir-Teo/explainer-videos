@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ9.common import *  # noqa: F403
 
@@ -15,21 +18,7 @@ class Dials(VoiceoverScene):
     def idea(self):
         d = load("dial")
         sims = d["sims"]
-        rows = VGroup(
-            label(r"the first welfare theorem, \ for firms: \ in a competitive equilibrium \\ every plant's "
-                  r"marginal product of capital and labour is the same", font_size=25),
-            label(r"subsidized credit, \ licences, \ connections, \ taxes that depend on size: \\ some plants "
-                  r"get too much, \ others too little", font_size=24, color=HOLD),
-            label(r"measure the spread of revenue productivity across plants, \\ and ask how much more the same "
-                  r"capital and labour could make", font_size=24),
-            label(r"with lognormal spread $s$ and elasticity $\sigma$: \ "
-                  r"$\log(Y_{\text{efficient}}/Y) = \tfrac{\sigma}{2}\,s^2$", font_size=26, color=E.ACCENT),
-            label(rf"Agora, \ 100{{,}}000 simulated plants, \ $\sigma = 3$: \ "
-                  rf"spread as in the US (1997), \ {100 * sims['US 1997']['gain']:.0f}\% more; \ "
-                  rf"as in China (2005), \ {100 * sims['China 2005']['gain']:.0f}\% more", font_size=22,
-                  color=E.AGORA),
-        ).arrange(DOWN, buff=0.35)
-        tag = agora_tag(corner=DR, font_size=15)
+        tag = agora_tag(corner=DR, font_size=16)
         with self.voiceover(
             "This part's dial asks how far real economies are from the first welfare theorem. "
             "<bookmark mark='a'/> In a competitive equilibrium with production, every plant pays the same for "
@@ -43,10 +32,14 @@ class Dials(VoiceoverScene):
             "America's spread of 1997, output could be forty-three percent higher; with China's of 2005, eighty-three "
             "percent."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("gauge_face", 3.0), buff=1), r"how far are real economies from the first theorem?", E.ACCENT),
+                B.Panel(B.row(*[B.bars([(1, "", "", CC)], height=1.9, width=1.0) for _ in range(5)], buff=0.5, edge=DOWN), r"in theory: worth the same in every plant", CC),
+                B.Panel(B.row(*[B.bars([(v, "", "", HOLD)], height=1.9 * v, width=1.0) for v in (0.5, 1.3, 0.8, 1.6, 0.35)], buff=0.5, edge=DOWN), r"in life: favours for some, red tape for others (schematic)", HOLD),
+                B.Panel(B.row(D.factory(1.5), B.arrow(), D.factory(2.9), label(r"$+$\,?", font_size=130, color=CC), buff=0.7, edge=DOWN), r"Hsieh and Klenow: move it to where it earns most", CC),
+                B.Panel(MathTex(r"\ln(\text{gain}) = \tfrac{\sigma}{2}\,\text{variance}", font_size=140), r"if the spread is lognormal", E.ACCENT),
+                B.Panel(B.bars([(100 * sims["US 1997"]["gain"], rf"+{100 * sims['US 1997']['gain']:.0f}\%", r"America, 1997", CC), (100 * sims["China 2005"]["gain"], rf"+{100 * sims['China 2005']['gain']:.0f}\%", r"China, 2005", HOLD)], width=1.8, buff=2.8), r"the output being missed", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def dial(self):

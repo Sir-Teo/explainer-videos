@@ -100,11 +100,11 @@ class Frontier(VoiceoverScene):
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(D.laptop(3.0), D.house(2.6), buff=1.0), r"then the pandemic moved the desk", E.ACCENT),
                 B.Panel(B.row(B.many(lambda k: B.note_(r"ad", GREY_B, 34, 1.0), 16, 4, 0.18), D.magnifier(1.2), buff=0.8), r"a language model read the ads", GREY_A),
-                B.Panel(B.row(*[D.house(1.3, color=TIGHT) if k == 2 else D.office_tower(0.8) for k in range(5)], buff=0.8, edge=DOWN), r"can you work from home, a day a week?", WHITE),
+                B.Panel(B.row(*[D.house(1.3, color=TIGHT) if k == 2 else B.tower(0.8) for k in range(5)], buff=0.8, edge=DOWN), r"can you work from home, a day a week?", WHITE),
                 B.Panel(B.bars([(1, r"$1\times$", r"2019", GREY_B), (3, r"$3\times$ and more", r"2023", TIGHT)], width=1.8, buff=2.4, top=5), r"the United States", TIGHT),
                 B.Panel(B.bars([(1, r"$1\times$", r"2019", GREY_B), (5, r"$5\times$ and more", r"2023", TIGHT)], width=1.8, buff=2.4, top=5), r"Australia, Canada, New Zealand, Britain", TIGHT),
-                B.Panel(D.skyline(8.0), r"very unevenly", GREY_A),
-                B.Panel(B.row(B.crossed(D.skyline(3.4)), B.arrow(), D.world_map(5.0), buff=0.7), r"the market is no longer a city", E.ACCENT),
+                B.Panel(B.city(8.0), r"very unevenly", GREY_A),
+                B.Panel(B.row(B.crossed(B.city(3.4)), B.arrow(), D.world_map(5.0), buff=0.7), r"the market is no longer a city", E.ACCENT),
             ], tag=tag)
         self.clear_scene()
 

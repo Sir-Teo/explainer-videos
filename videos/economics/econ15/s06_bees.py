@@ -104,6 +104,6 @@ class Bees(VoiceoverScene):
                 B.Panel(B.row(B.people(3, GOOD, 1.7), beehive(1.8), D.truck(3.0), buff=0.9), r"a few hundred farmers, hives you can count", GREY_A),
                 B.Panel(B.row(B.people(2, DEMAND, 2.2), D.certificate(2.8, title="CONTRACT"), buff=1.0), r"cheap contracts: Coase is right", DEMAND),
                 B.Panel(B.row(*[beehive(1.3) for _ in range(5)], buff=0.6), r"today it runs in California's almond groves", FISH),
-                B.Panel(B.row(D.coal_plant(2.6), D.skyline(4.0), buff=0.8), r"but smoke over a city has no contracts", SOCIAL),
+                B.Panel(B.row(D.coal_plant(2.6), B.city(4.0), buff=0.8), r"but smoke over a city has no contracts", SOCIAL),
             ], tag=tag)
         self.clear_scene()

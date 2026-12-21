@@ -108,7 +108,7 @@ class Barter(VoiceoverScene):
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(D.note_bill(2.8), B.arrow(), D.book(2.2), buff=0.8), r"a deeper way to see it", E.ACCENT),
                 B.Panel(B.row(B.pic("brain", 2.8), label("=", font_size=120), D.note_bill(3.0), buff=0.8), r"Kocherlakota, 1998: money is memory", E.ACCENT),
-                B.Panel(B.row(B.people(5, GREY_B, 1.4), D.spreadsheet(w=3.6, h=2.6), buff=1.0), r"suppose everyone could see every past favour", GREY_A),
+                B.Panel(B.row(B.people(5, GREY_B, 1.4), B.table_(w=3.6, h=2.6), buff=1.0), r"suppose everyone could see every past favour", GREY_A),
                 B.Panel(B.row(D.person(2.2, color=BANK), B.bubble(r"you helped Ana; take one", BANK, 44), buff=0.4), r"then no money would be needed", BANK),
                 B.Panel(B.then(D.person(2.2, color=COCO), D.cart(2.0), D.note_bill(2.6)), r"a note says: this person once gave", MONEY),
                 B.Panel(B.row(B.named(stone(1.9), r"Yap", CB, 40), B.named(D.server_rack(2.0), r"a bank", CB, 40), B.named(B.row(*[D.container(0.9) for _ in range(3)], buff=0.1), r"a blockchain", CB, 40), buff=1.6), r"three public ledgers", CB),

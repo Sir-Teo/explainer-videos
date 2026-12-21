@@ -19,8 +19,8 @@ class Frontier(VoiceoverScene):
     def derivative(self):
         F = load("frontier")
         with self.voiceover(
-            "The frontier first. Estimation needs to know how the solution moves when a parameter moves. <bookmark "
-            "mark='a'/> The collocation equations hold at the solution for every value of beta, so they can be "
+            "The frontier first. Estimation needs to know how the solution moves when a parameter moves. "
+            "<bookmark mark='a'/> The collocation equations hold at the solution for every value of beta, so they can be "
             "differentiated: the derivative of the coefficients is one linear solve with the matrix Newton's method "
             "already built. <bookmark mark='b'/> Here, how consumption at the steady-state capital responds to "
             f"the discount factor: {say_num(F['dc_ift'], 4)}, <bookmark mark='c'/> the same, to six digits, as "

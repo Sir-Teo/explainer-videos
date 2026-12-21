@@ -100,6 +100,6 @@ class Pigou(VoiceoverScene):
                 B.Panel(B.row(D.person(2.4, color=GOOD), B.arrow(), B.people(5, SOCIAL, 1.4), label(r"$= \$\,?$", font_size=100, color=GOOD), buff=0.6), r"pay what one more is worth to everyone else", GREY_A),
                 B.Panel(B.row(*[B.named(m, t, GOOD, 38) for m, t in ((D.vial(1.9), r"vaccination"), (D.flask(1.9), r"research"), (VGroup(D.wheat(1.9)), r"trees and land"))], buff=1.6), r"Pigou's idea at work", GOOD),
                 B.Panel(B.row(D.magnifier(1.3), label(r"\$ ?", font_size=170, color=HOLD), buff=1.0), r"the hard part is the number", HOLD),
-                B.Panel(B.row(D.calculator(2.0), D.spreadsheet(w=3.6, h=2.6), buff=1.0), r"chapter fifteen: how they do it", GREY_B),
+                B.Panel(B.row(D.calculator(2.0), B.table_(w=3.6, h=2.6), buff=1.0), r"chapter fifteen: how they do it", GREY_B),
             ])
         self.clear_scene()

@@ -72,8 +72,8 @@ class Design(VoiceoverScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             "Three policies. <bookmark mark='a'/> Tell them nothing, and each sees a project worth "
-            f"{say_num(D['pool_payoff'], 1)} on average even if the other invests: nobody invests. <bookmark "
-            f"mark='b'/> Tell them everything, and both invest when the project is good: {D['full']:.1f} "
+            f"{say_num(D['pool_payoff'], 1)} on average even if the other invests: nobody invests. "
+            f"<bookmark mark='b'/> Tell them everything, and both invest when the project is good: {D['full']:.1f} "
             "investors on average. <bookmark mark='c'/> The best design does twice as well. It sends both "
             "investors the same recommendation: invest whenever the project is good, and also "
             f"{100 * D['recommend_bad']:.0f} percent of the time when it is bad. An investor told to invest knows "

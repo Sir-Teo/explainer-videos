@@ -21,8 +21,8 @@ class Identify(VoiceoverScene):
         with self.voiceover(
             "Behind every estimate is a question that has nothing to do with sample size. <bookmark mark='a'/> A "
             "parameter is identified if, with unlimited data, only one value of it would fit. Tjalling Koopmans "
-            "and the Cowles Commission put the question at the centre of econometrics from 1949. <bookmark "
-            "mark='b'/> The Play it showed a weak case: four facts that leave a whole line of values almost "
+            "and the Cowles Commission put the question at the centre of econometrics from 1949. "
+            "<bookmark mark='b'/> The Play it showed a weak case: four facts that leave a whole line of values almost "
             "equally good. <bookmark mark='c'/> Rust's buses showed another: the discount factor barely moves the "
             "likelihood. <bookmark mark='d'/> What identifies a parameter is variation in the data that moves its "
             "footprint and not the others'. <bookmark mark='e'/> And in practice the useful question is: which "
@@ -74,8 +74,8 @@ class Identify(VoiceoverScene):
         with self.voiceover(
             "Here it is for caution, in the Island's life-cycle estimate. <bookmark mark='a'/> Each bar is one of "
             "the sixteen facts: consumption at ten ages in blue, wealth at six in pink. Its height is how far the "
-            "estimate of caution would move if that one fact in the data were one percent higher. <bookmark "
-            f"mark='b'/> The standard error of the estimate is {L['se'][1]:.2f}. <bookmark mark='c'/> The bars are "
+            "estimate of caution would move if that one fact in the data were one percent higher. "
+            f"<bookmark mark='b'/> The standard error of the estimate is {L['se'][1]:.2f}. <bookmark mark='c'/> The bars are "
             f"enormous by comparison, and they alternate in sign. One percent more wealth at sixty-five moves it by "
             f"{say_num(eff[-1], 1)}; one percent more wealth at sixty, by {say_num(eff[-2], 1)}. The efficient "
             "estimate is reading tiny differences between facts that move almost together, the line from the "
@@ -100,8 +100,8 @@ class Identify(VoiceoverScene):
         with self.voiceover(
             "So test it. <bookmark mark='a'/> Suppose the survey overstated every household's wealth by one "
             "percent, a tiny error by the standards of any real survey. <bookmark mark='b'/> Adding up the pink "
-            f"bars, the matrix predicts that caution's estimate moves by {say_num(e['pred'][1], 2)}. <bookmark "
-            f"mark='c'/> Estimating the whole model again, it moves by {say_num(e['actual'][1], 2)}: the matrix "
+            f"bars, the matrix predicts that caution's estimate moves by {say_num(e['pred'][1], 2)}. "
+            f"<bookmark mark='c'/> Estimating the whole model again, it moves by {say_num(e['actual'][1], 2)}: the matrix "
             "was right, and it took no new estimation to know. <bookmark mark='d'/> That shift is "
             f"{abs(e['actual'][1]) / L['se'][1]:.0f} standard errors. <bookmark mark='e'/> A standard error "
             "measures how much the estimate would vary with a new sample from the same world. It says nothing "

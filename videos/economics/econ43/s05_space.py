@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ43.common import *  # noqa: F403
 
 
@@ -86,22 +89,6 @@ class Space(VoiceoverScene):
         self.clear_scene()
 
     def utility(self):
-        eq = MathTex(r"u_{ij} \;=\;", r"x_j\,\beta", r"\;-\;", r"\alpha\, p_j", r"\;+\;", r"\xi_j", r"\;+\;",
-                     r"\varepsilon_{ij}", font_size=52).move_to(UP * 1.6)
-        parts = [(1, r"what the product \\ offers, \ valued", DEMAND), (3, r"its price", PRICE),
-                 (5, r"quality buyers see \\ and we do not", LOSS), (7, r"buyer $i$'s own \\ taste for it", GREY_A)]
-        notes = VGroup()
-        for k, txt, col in parts:
-            eq[k].set_color(col)
-            notes.add(label(txt, font_size=17, color=col).next_to(eq[k], DOWN, buff=0.45))
-        foot = VGroup(
-            label(r"each buyer picks the product with the highest utility, \ or buys nothing", font_size=21,
-                  color=WHITE),
-            label(r"the trouble: \ firms price their best products high, \ so price is correlated with $\xi$",
-                  font_size=21, color=LOSS),
-            label(r"the fix, \ as in Part 4: \ instruments, \ things that move price but not quality", font_size=21,
-                  color=GAIN),
-        ).arrange(DOWN, buff=0.3).to_edge(DOWN, buff=0.6)
         tag = published_tag(tables.LANCASTER_1966.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Write it down. Buyer i's utility from product j is the value of what j offers, minus alpha times its "
@@ -115,11 +102,14 @@ class Space(VoiceoverScene):
             "also the good ones. <bookmark mark='g'/> The fix, as in Part four, is instruments: things that move a "
             "product's price but not its unseen quality."
         ) as vo:
-            self.play(Write(eq), FadeIn(tag), run_time=2.0)
-            for mk, nt in zip("abcd", notes):
-                vo.wait_until(mk)
-                self.play(FadeIn(nt, shift=UP * 0.1))
-            for mk, f in zip("efg", foot):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(MathTex(r"u_{ij} = x_j\beta - \alpha\,p_j + \xi_j + \varepsilon_{ij}", font_size=140), r"what buyer $i$ gets from product $j$", E.ACCENT),
+                B.Panel(B.row(MathTex(r"x_j\beta", font_size=170, color=DEMAND), D.car(3.0, DEMAND), D.engine(1.8), buff=0.9), r"what it offers, valued", DEMAND),
+                B.Panel(B.row(MathTex(r"-\alpha\,p_j", font_size=170, color=PRICE), D.price_tag("$", 2.6), buff=1.0), r"its price", PRICE),
+                B.Panel(B.row(MathTex(r"\xi_j", font_size=200, color=LOSS), B.named(B.pic("eye", 1.6), r"buyers", GAIN, 46), B.named(B.pic("eye_crossed", 1.6), r"economists", LOSS, 46), buff=1.0), r"style, reputation, how the seats feel", LOSS),
+                B.Panel(B.row(MathTex(r"\varepsilon_{ij}", font_size=200, color=GREY_A), D.person(2.6), buff=1.0), r"and one buyer's own taste", GREY_A),
+                B.Panel(B.row(D.person(2.2, color=DEMAND), B.arrow(), D.car(2.2, GAIN), label(r"or", font_size=60), B.crossed(D.car(2.2, GREY_C)), buff=0.6), r"each buys the best, or nothing", DEMAND),
+                B.Panel(B.row(B.named(D.car(1.8, GREY_C), r"plain: cheap", GREY_A, 44), B.named(D.race_car(2.6), r"unseen quality: dear", LOSS, 44), buff=1.6), r"so dear cars sell well, and price looks harmless", LOSS),
+                B.Panel(B.row(D.factory(2.2), B.arrow(), D.price_tag("$", 2.2), B.crossed(B.arrow()), MathTex(r"\xi_j", font_size=140, color=LOSS), buff=0.6), r"the fix: something that moves price, not quality", IV_C),
+            ], tag=tag)
         self.clear_scene()

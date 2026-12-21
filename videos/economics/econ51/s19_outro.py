@@ -47,8 +47,8 @@ class Outro(VoiceoverScene):
         v = (v - v.min()) / (v.max() - v.min())
         logo = path(mini, F["t"], v, VALUE, 2.4, smooth=False).next_to(a, DOWN, buff=0.35)
         with self.voiceover(
-            "So: how is an economy that has no formula solved, and how do you know the answer is right? <bookmark "
-            "mark='a'/> By turning it into a fixed point and iterating towards it, which Blackwell's conditions "
+            "So: how is an economy that has no formula solved, and how do you know the answer is right? "
+            "<bookmark mark='a'/> By turning it into a fixed point and iterating towards it, which Blackwell's conditions "
             "guarantee will work; or into equations that must hold at well-chosen points; or into a series around "
             "the steady state. Each is fast when it fits the problem: grids and endogenous grids where there are "
             "kinks, polynomials where the rule is smooth, perturbation near home. And you know the answer is right "

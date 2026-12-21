@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 PRED = "#C9A0FF"
@@ -15,21 +18,6 @@ class Practice(VoiceoverScene):
         self.scatter()
 
     def models(self):
-        head = label(r"computable general equilibrium models", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"the whole economy at once: \ households, \ industries, \ a government, \ the rest of the world",
-                  font_size=25),
-            label(r"built on an input--output table (Part 3), \ with tastes and technologies of the kinds in "
-                  r"Parts 5--8", font_size=24),
-            label(r"parameters set so that the model reproduces one year's table exactly: \ \emph{calibration}",
-                  font_size=24, color=GREY_A),
-            label(r"then change a tax or a tariff, \ solve for the new prices, \ and compare", font_size=25,
-                  color=CC),
-            label(r"used for trade agreements, \ tax reforms, \ carbon prices, \ by governments and the World Bank",
-                  font_size=24),
-            label(r"key ingredient for trade: \ how easily buyers switch between home and foreign goods \\ "
-                  r"(the Armington elasticity)", font_size=23, color=HOLD),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Everything in this part is the theory behind a tool that governments use every week. "
             "<bookmark mark='a'/> A computable general equilibrium model describes a whole economy at once: "
@@ -43,10 +31,15 @@ class Practice(VoiceoverScene):
             "foreign versions of a good. In 1992, models like this were used to forecast what the North American "
             "Free Trade Agreement would do."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.capitol(2.6), D.laptop(2.8), buff=1.0), r"a tool governments use every week", E.ACCENT),
+                B.Panel(B.row(D.house(1.7), D.factory(2.2), D.capitol(1.9), D.world_map(2.8, color=GREY_D), buff=0.6), r"a whole economy at once", PLAN),
+                B.Panel(B.row(B.table_(3.8, 2.6), buff=1), r"built on an input-output table", CC),
+                B.Panel(B.row(B.table_(2.6, 1.8), label("=", font_size=120), D.laptop(2.8), buff=0.8), r"calibration: match one year exactly", CC),
+                B.Panel(B.row(D.invoice(1.8), B.arrow(), D.scales(2.2), B.arrow(), B.named(D.price_tag("$ ?", 2.0), r"new prices", E.ACCENT, 44), buff=0.6), r"then change a tax, and solve again", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((D.sailboat(1.8), r"trade deals", CORE), (D.invoice(1.6), r"tax reforms", HOLD), (D.coal_plant(2.2), r"carbon prices", GREY_A))], buff=1.3), r"what they are used for", E.ACCENT),
+                B.Panel(B.row(D.parcel(1.9), VGroup(B.arrow(1.5), B.arrow(1.5).flip()).arrange(DOWN, buff=0.35), D.parcel(1.9), label(r"1992", font_size=120), buff=0.8), r"home or foreign: one number drove the NAFTA forecasts", HOLD),
+            ])
         self.clear_scene()
 
     def called(self):

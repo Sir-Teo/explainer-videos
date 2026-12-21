@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 CALM = "#7EC8F5"
@@ -110,18 +113,6 @@ class Uncertainty(VoiceoverScene):
 
     def bond(self):
         r = load("risk")
-        bo = r["bond"]
-        rows = VGroup(
-            label(r"now suppose the only asset is a bond: \ it pays the same whatever the weather", font_size=25),
-            label(r"it can move food from today to next year, \ but not from calm years to stormy ones", font_size=25),
-            label(rf"Ana and Chidi stand the same way today, \ so neither lends: \ each keeps "
-                  rf"{bo['ce'][0]:.2f} for sure", font_size=25, color=HOLD),
-            label(r"incomplete markets: \ the equilibrium is not efficient, \ and the welfare theorems fail",
-                  font_size=25, color=HOLD),
-            label(r"real economies have insurance, \ futures, \ options \\ and almost no market for the biggest "
-                  r"risk most people face: \ their own earnings", font_size=24, color=GREY_A),
-            label(r"Parts 23 and 33: \ asset prices, \ and crises", font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36)
         with self.voiceover(
             "Now take one market away. <bookmark mark='a'/> Suppose the only thing they can trade is a bond, "
             "which pays the same next year whatever the weather. <bookmark mark='b'/> A bond can move food "
@@ -134,8 +125,13 @@ class Uncertainty(VoiceoverScene):
             "earnings. <bookmark mark='f'/> Prices of risk come back in Part twenty-three, and what happens when "
             "the markets for it break, in Part thirty-three."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.crossed(D.shop(2.6)), D.sun(0.9), D.storm(2.0), buff=0.9), r"now take one market away", E.ACCENT),
+                B.Panel(B.row(D.certificate(2.8, title="BOND"), B.arrow(), B.named(D.sun(0.75), r"same", GREY_A, 46), B.named(D.storm(2.0), r"same", GREY_A, 46), buff=0.8), r"a bond pays the same, whatever the weather", GREY_A),
+                B.Panel(B.row(D.sun(0.9), B.crossed(B.arrow(2.6)), D.storm(2.0), buff=0.9), r"so it can't move food from calm years to stormy", HOLD),
+                B.Panel(B.row(D.person(2.2, color=ANA), B.crossed(D.certificate(2.2, title="BOND")), D.person(2.2, color=CHIDI), buff=0.9), r"neither wants to lend: each bears their own weather", CHIDI),
+                B.Panel(B.row(B.crossed(B.pic("shield_check", 2.2)), D.scales(2.4), buff=1.1), r"with markets missing, the theorems no longer apply", HOLD),
+                B.Panel(B.row(B.named(D.umbrella(2.0), r"insurance, futures", CC, 44), B.named(B.crossed(D.note_bill(2.2)), r"your future pay", HOLD, 44), buff=1.8), r"no market for the largest risk most people face", HOLD),
+                B.Panel(B.row(*[B.note_(t, GREY_B, 60, 3.0) for t in (r"Part 23", r"Part 33")], buff=0.8), r"risk's price, and what happens when it breaks", GREY_B),
+            ])
         self.clear_scene()

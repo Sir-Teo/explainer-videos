@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 
@@ -47,23 +50,6 @@ class FirstTheorem(VoiceoverScene):
         self.clear_scene()
 
     def proof(self):
-        steps = VGroup(
-            label(r"suppose prices $p$ and allocation $x$ are an equilibrium, \ and some feasible $x'$ is better "
-                  r"for someone \\ and worse for nobody", font_size=24),
-            MathTex(r"\text{1. whoever prefers } x'_i:\quad p \cdot x'_i > p \cdot \omega_i", font_size=32),
-            MathTex(r"\text{2. whoever is indifferent:}\quad p \cdot x'_i \ge p \cdot \omega_i", font_size=32),
-            MathTex(r"\text{3. add them up:}\quad p \cdot \textstyle\sum_i x'_i > p \cdot \sum_i \omega_i",
-                    font_size=32),
-            MathTex(r"\text{4. but } x' \text{ is feasible:}\quad \textstyle\sum_i x'_i = \sum_i \omega_i", font_size=32),
-            label(r"5. a contradiction: \ no such $x'$, \ so $x$ is Pareto efficient", font_size=26, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(LEFT * 0.4 + DOWN * 0.3)
-        head = label(r"the proof, \ in five lines", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
-        why = VGroup(
-            label(r"1: \ she could have afforded it \\ and didn't choose it", font_size=19, color=GREY_A),
-            label(r"2: \ otherwise something a little \\ better was affordable", font_size=19, color=GREY_A),
-        )
-        why[0].next_to(steps[1], RIGHT, buff=0.4)
-        why[1].next_to(steps[2], RIGHT, buff=0.4)
         with self.voiceover(
             "The proof takes five lines. <bookmark mark='a'/> Suppose the prices p and the allocation x are an "
             "equilibrium, and some other feasible allocation, x prime, is better for someone and worse for nobody. "
@@ -76,19 +62,15 @@ class FirstTheorem(VoiceoverScene):
             "exactly what the economy owns, so it costs exactly that much. <bookmark mark='f'/> That's a "
             "contradiction, so there is no such allocation, and the equilibrium is efficient."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            vo.wait_until("a")
-            self.play(FadeIn(steps[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(steps[1]), FadeIn(why[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(steps[2]), FadeIn(why[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(steps[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(steps[4]))
-            vo.wait_until("f")
-            self.play(FadeIn(steps[5]))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[B.note_(str(k), CC, 80, 1.6) for k in range(1, 6)], buff=0.5), r"the proof takes five lines", E.ACCENT),
+                B.Panel(B.row(B.named(label(r"$x$", font_size=170, color=GREY_B), r"the equilibrium", GREY_A, 46), label(r"vs", font_size=60), B.named(label(r"$x'$", font_size=170, color=CC), r"better for someone, worse for none", CC, 46), buff=1.2), r"1. suppose there were something better", CC),
+                B.Panel(B.row(D.person(2.3, color=ANA), B.arrow(), B.named(label(r"$x'$", font_size=130, color=CC), r"wanted", CC, 44), B.crossed(B.coins(3, 1.2)), buff=0.7), r"2. want it more? then you couldn't afford it", ANA),
+                B.Panel(B.row(D.person(2.3, color=BO), B.named(label(r"$x'$", font_size=130, color=CC), r"just as good", CC, 44), label(r"$\geq$", font_size=110), D.fund_jar(1.9), buff=0.7), r"3. like it as much? then it's no cheaper", BO),
+                B.Panel(MathTex(r"p \cdot x' > p \cdot \text{all there is}", font_size=140), r"4. add everyone up: it costs too much", HOLD),
+                B.Panel(MathTex(r"p \cdot x' = p \cdot \text{all there is}", font_size=140), r"5. but it only shares out what there is", CC),
+                B.Panel(B.row(B.crossed(label(r"$x'$", font_size=190, color=CC)), B.pic("shield_check", 2.2), buff=1.2), r"a contradiction: the equilibrium is efficient", CORE),
+            ])
         self.clear_scene()
 
     def assumptions(self):

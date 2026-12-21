@@ -106,12 +106,12 @@ class Dimension(VoiceoverScene):
                      font_size=19, color=GREY_A).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Does the sparse grid give up accuracy? Test it on a smooth function of four variables, whose value is "
-            "known everywhere. <bookmark mark='a'/> The full grid's error falls as points are added. <bookmark "
-            "mark='b'/> Smolyak's falls too, and for a given accuracy it uses fewer points: in four dimensions, "
+            "known everywhere. <bookmark mark='a'/> The full grid's error falls as points are added. "
+            "<bookmark mark='b'/> Smolyak's falls too, and for a given accuracy it uses fewer points: in four dimensions, "
             "roughly a half or a third as many. <bookmark mark='c'/> In ten or twenty dimensions, where the full "
             "grid cannot even be stored, the saving is what makes the problem possible at all. The price is "
-            "smoothness: a kink or a strong interaction between the variables erodes the advantage. <bookmark "
-            "mark='d'/> Beyond a few dozen dimensions, even sparse grids give out, and the frontier uses neural "
+            "smoothness: a kink or a strong interaction between the variables erodes the advantage. "
+            "<bookmark mark='d'/> Beyond a few dozen dimensions, even sparse grids give out, and the frontier uses neural "
             "networks as the approximation, the subject of Part sixty-four."
         ) as vo:
             self.play(FadeIn(ax), FadeIn(side[0]))

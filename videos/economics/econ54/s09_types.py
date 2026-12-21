@@ -36,8 +36,8 @@ class Types(VoiceoverScene):
             "When today's choice changes tomorrow's options, the model has to look ahead, and so does the "
             "estimator. <bookmark mark='a'/> For each guess at the parameters, <bookmark mark='b'/> solve the "
             "dynamic problem for the value of each choice in each state, <bookmark mark='c'/> turn the values into "
-            "choice probabilities, <bookmark mark='d'/> and evaluate the likelihood of what people did. <bookmark "
-            "mark='e'/> That is John Rust's nested fixed point, which estimated the bus engines of Part forty-four. "
+            "choice probabilities, <bookmark mark='d'/> and evaluate the likelihood of what people did. "
+            "<bookmark mark='e'/> That is John Rust's nested fixed point, which estimated the bus engines of Part forty-four. "
             "<bookmark mark='f'/> Joseph Hotz and Robert Miller found a shortcut: read the values off the "
             "observed frequency of each choice, and skip most of the solving. <bookmark mark='g'/> And Michael "
             "Keane and Kenneth Wolpin estimated young men's careers this way, with one more ingredient that "
@@ -83,8 +83,8 @@ class Types(VoiceoverScene):
         tag = island_tag(r"simulated: \ the Island's commuters", corner=DR, font_size=13)
         with self.voiceover(
             f"Here is why. The Island follows {T['people']} commuters for {T['T']} weeks. <bookmark mark='a'/> Each "
-            "week each of them takes the bus or not, depending on how the trip looks that week. <bookmark "
-            "mark='b'/> The bars count people by how many weeks they took the bus. <bookmark mark='c'/> We "
+            "week each of them takes the bus or not, depending on how the trip looks that week. "
+            "<bookmark mark='b'/> The bars count people by how many weeks they took the bus. <bookmark mark='c'/> We "
             f"planted two kinds of people: {100 * T['truth']['share_low']:.0f} percent who dislike the bus, in "
             "pink, and the rest, who like it, in green. The data do not say who is which. <bookmark mark='d'/> "
             "And we planted no habit at all: last week's choice has no effect on this week's."

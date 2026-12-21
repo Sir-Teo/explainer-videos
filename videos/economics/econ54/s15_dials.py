@@ -24,8 +24,8 @@ class Dials(VoiceoverScene):
                                 step=0.41, log=True, fmt="{:.1f}")
         tag = published_tag(r"the dial's record: \ explainer/economics/dials.py", corner=DR, font_size=12)
         with self.voiceover(
-            "Chapter nine borrowed a number from the Dial of relative risk aversion. Here is the Dial. <bookmark "
-            "mark='a'/> Laboratory gambles over a few dollars give a fraction of one. Consumption and labour supply "
+            "Chapter nine borrowed a number from the Dial of relative risk aversion. Here is the Dial. "
+            "<bookmark mark='a'/> Laboratory gambles over a few dollars give a fraction of one. Consumption and labour supply "
             "give about one. Finance's Euler equations give two to seven. Surveys of gambles over lifetime income "
             "give four. The calibrations that fit asset prices need ten or more. <bookmark mark='b'/> The status is "
             "contested, and after this part we can say why."
@@ -46,8 +46,8 @@ class Dials(VoiceoverScene):
             "supply and consumption use how hours and spending respond to wages and windfalls. <bookmark mark='c'/> "
             "Finance uses how returns move with consumption. <bookmark mark='d'/> Surveys use gambles over a "
             "lifetime's income that nobody is actually offered. <bookmark mark='e'/> Put one parameter, gamma, "
-            "into a model that is not quite right, and each set of facts asks for its own value. <bookmark "
-            "mark='f'/> It is the J-test's rejection from Chapter four, at the scale of a whole field: the "
+            "into a model that is not quite right, and each set of facts asks for its own value. "
+            "<bookmark mark='f'/> It is the J-test's rejection from Chapter four, at the scale of a whole field: the "
             "conditions cannot all hold with a single number."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [

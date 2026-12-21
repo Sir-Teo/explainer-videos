@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 R = tables.RADFORD_1945.data
@@ -215,22 +218,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.7)
-        rows = VGroup(
-            label(r"when can trade go no further, \ and who gets what?", font_size=30, color=CC),
-            label(r"are there prices that clear every market at once?", font_size=30, color=PRICE),
-            label(r"is the result good, \ and will a market find it?", font_size=30, color=CORE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "So this part asks: can a whole economy of selfish traders reach a state that nobody could improve on, "
             "and will it? <bookmark mark='a'/> When can trade go no further, and who ends up with what? "
             "<bookmark mark='b'/> Are there prices that clear every market at the same time? "
             "<bookmark mark='c'/> And is the result any good, and will a market find it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(8, ANA, 1.2, 4), B.arrow(), D.scales(2.6), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"can selfish traders reach a state no one can improve?", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=ANA), B.pic("fish", 1.3), VGroup(B.arrow(1.4), B.arrow(1.4).flip()).arrange(DOWN, buff=0.3), coconut(0.6), D.person(2.2, color=BO), buff=0.5), r"when does trade stop, and who gets what?", CC),
+                B.Panel(B.row(*[D.price_tag("$ ?", 1.7) for _ in range(4)], buff=0.4), r"can prices clear every market at once?", E.ACCENT),
+                B.Panel(B.row(B.pic("maze", 2.4), D.trophy(1.8), buff=1.0), r"is it any good, and will a market find it?", CORE),
+            ])
         self.clear_scene()
 
     def title(self):

@@ -35,7 +35,7 @@ class Frontier(VoiceoverScene):
                 B.Panel(B.row(D.laptop(3.2), B.pic("matching", 2.6), buff=1.2), r"matching markets that learn", E.ACCENT),
                 B.Panel(B.row(family(HELD), B.arrow(), D.house(1.8), D.house(1.8), D.house(1.8), buff=0.6), r"families placed wherever there is room", GREY_A),
                 B.Panel(B.row(B.named(D.briefcase(2.2), r"here, a job", STABLE, 40), B.named(B.crossed(D.briefcase(2.2)), r"there, none", REJECT, 40), buff=2.4), r"where you land can decide it", HELD),
-                B.Panel(B.then(D.spreadsheet(w=3.4, h=2.4), D.gear(1.0, color=MECH), D.briefcase(2.0)), r"learn who found work where", MECH),
+                B.Panel(B.then(B.table_(w=3.4, h=2.4), D.gear(1.0, color=MECH), D.briefcase(2.0)), r"learn who found work where", MECH),
                 B.Panel(B.row(*[VGroup(family(STABLE, 1.3), D.house(1.7, color=c)).arrange(DOWN, buff=0.3) for c in ("#C9D3E0", SCHOOL, HELD)], buff=1.5), r"match each family to its best place", STABLE),
                 B.Panel(B.bars([(100, r"100", r"as placed", GREY_B), (155, r"+40 to 70\%", r"as matched", E.ACCENT)], width=1.8, buff=2.6), r"more predicted to find work", E.ACCENT),
                 B.Panel(B.row(family(HELD), B.bubble(r"and what do we want?", HELD, 48), buff=0.5), r"a prediction, not yet an experiment", GREY_A),

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ9.common import *  # noqa: F403
 
 CRUSOE = island.CAST["crusoe"].color
@@ -110,16 +113,6 @@ class Production(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = label(r"what production adds", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"firms maximize profit at the prices; \ households own the firms", font_size=26),
-            label(r"both theorems still hold, \ if technology is convex", font_size=26, color=CC),
-            label(r"convex means no increasing returns: \ Part 8's pipeline breaks it", font_size=26, color=HOLD),
-            label(r"with increasing returns a price line can't support the best plan: \\ big firms, \ market "
-                  r"power, \ Part 10", font_size=24, color=HOLD),
-            label(r"and Arrow and Debreu's proof covers all of this: \ firms, \ households, \ many goods",
-                  font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "So production adds firms that maximize profit at the going prices, and households that own them. "
             "<bookmark mark='a'/> Both welfare theorems still hold, with one more condition: the technology must be "
@@ -130,8 +123,11 @@ class Production(VoiceoverScene):
             "<bookmark mark='d'/> Arrow and Debreu's existence theorem covers all of this, firms, households and "
             "any number of goods, as long as the convexity holds."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.factory(2.8), B.arrow(), D.house(1.9), VGroup(D.person(1.4, color=ANA), D.person(1.4, color=BO)).arrange(RIGHT, buff=0.2), buff=0.8), r"add firms, and households that own them", PLAN),
+                B.Panel(B.row(B.pic("shield_check", 2.0), VGroup(B.frame_(3.6, 2.6), B.curve(lambda x: 2.4 * np.sqrt(max(0.0, 1 - (x / 3.3) ** 2)), 0.02, 3.28, CC, 9)), buff=1.0), r"both theorems hold, if the frontier bows outward", CC),
+                B.Panel(B.row(B.named(Circle(radius=0.6, stroke_width=16, color="#9AA3B2"), r"twice the steel", GREY_A, 44), B.arrow(), B.named(Circle(radius=1.25, stroke_width=16, color=PLAN, fill_color=PLAN, fill_opacity=0.35), r"four times the oil", PLAN, 44), buff=0.9), r"not with increasing returns: Part 8's pipeline (schematic)", PLAN),
+                B.Panel(B.row(D.factory(1.2), B.arrow(), D.factory(2.0), B.arrow(), D.factory(3.2), buff=0.5, edge=DOWN), r"such a firm grows without limit: Part 10", HOLD),
+                B.Panel(B.row(D.certificate(3.0, title="IT EXISTS"), label(r"any number of goods", font_size=64, color=CORE), buff=0.8), r"Arrow and Debreu cover it all, while it's convex", CORE),
+            ])
         self.clear_scene()

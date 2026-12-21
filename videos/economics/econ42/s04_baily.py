@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 
@@ -13,23 +16,6 @@ class Baily(VoiceoverScene):
         self.measurable()
 
     def derive(self):
-        lines = VGroup(
-            MathTex(r"W = e\,u(c_e) + (1 - e)\,u(c_u) - \psi(e), \qquad (1 - e)\,b = e\,\tau", font_size=36),
-            MathTex(r"dW = (1 - e)\,u'(c_u)\,db \;-\; e\,u'(c_e)\,d\tau", font_size=36),
-            MathTex(r"d\tau = \frac{1 - e}{e}\,db \;+\; \frac{b}{e^{2}}\,(-de)", font_size=36),
-            MathTex(r"\frac{u'(c_u) - u'(c_e)}{u'(c_e)} \;=\; \frac{\varepsilon_{1-e,\,b}}{e}", font_size=46,
-                    color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.5)
-        notes = VGroup(
-            label(r"welfare: \ found work, \ or not, \ less the cost of searching; \ the budget balances",
-                  font_size=18, color=GREY_A),
-            label(r"raise $b$: \ the unemployed gain; \ the employed pay more tax \ (the worker's own search "
-                  r"change nets out)", font_size=18, color=GREY_A),
-            label(r"the tax rises for two reasons: \ the benefit itself, \ and fewer finding work", font_size=18,
-                  color=GREY_A),
-            label(r"left: \ the value of moving a dollar to the unemployed; \ right: \ the cost through longer "
-                  r"unemployment", font_size=18, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.14).to_edge(DOWN, buff=0.35)
         tag = published_tag(tables.UI_THEORY.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Martin Baily in 1978, and Raj Chetty in 2006, reduced the question to a formula. Take one worker who "
@@ -45,10 +31,13 @@ class Baily(VoiceoverScene):
             "employed. On the right, the elasticity of the chance of staying unemployed with respect to the "
             "benefit, divided by the chance of finding work: the cost of the extra unemployment benefits cause."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(notes[0]), FadeIn(tag), run_time=2.0)
-            for mk, k in zip("bcd", range(1, 4)):
-                vo.wait_until(mk)
-                self.play(Write(lines[k]), FadeIn(notes[k]), run_time=1.5)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.6, color=UNEMP), B.pic("two_paths", 2.6), buff=1.0), r"Baily, 1978; Chetty, 2006: one worker, out of a job", E.ACCENT),
+                B.Panel(MathTex(r"W = e\,u(c_e) + (1 - e)\,u(c_u) - \psi(e)", font_size=130), r"found work, or not, less the effort of searching", SMOOTH),
+                B.Panel(B.row(B.named(VGroup(D.person(2.0, color=UNEMP), B.coins(3, 1.2, color=GAIN)).arrange(RIGHT, buff=0.3), r"gains the dollar", GAIN, 44), B.arrow().flip(), B.named(VGroup(B.coins(3, 1.2, color=LOSS), D.person(2.0, color=WORK)).arrange(RIGHT, buff=0.3), r"pays the tax", LOSS, 44), buff=0.9), r"raise the benefit a little", GAIN),
+                B.Panel(B.row(B.named(B.coins(5, 1.8, color=COST), r"1. a higher benefit", COST, 44), label("+", font_size=110), B.named(B.people(4, WORK, 1.3, 4, lit=(0, 1, 2), other=GREY_D), r"2. fewer at work to pay", WORK, 44), buff=1.0), r"so the tax must rise, twice over", COST),
+                B.Panel(MathTex(r"\frac{u'(c_u) - u'(c_e)}{u'(c_e)} = \frac{\varepsilon}{e}", font_size=170), r"smoothing's worth, against the extra unemployment", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def sides(self):

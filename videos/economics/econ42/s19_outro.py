@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ42.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,38 +60,25 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        P, B, W, H, L, Pe, D, M = (load(x) for x in ("pooling", "baily", "weekly", "health", "lottery",
-                                                      "pensions", "defaults", "mvpf"))
+        P, B_, W, H, L, Pe, D_, M = (load(x) for x in ("pooling", "baily", "weekly", "health", "lottery", "pensions", "defaults", "mvpf"))
         ms = tables.MADRIAN_SHEA_2001.data["participation"]
         before = ms["hired the year before, same tenure"]
         after = ms["auto-enrolled (3-15 months' tenure)"]
         items = [
-            (r"the lottery: \ 90,000 names, \ 30,000 drawn, \ 10,000 places: \ an experiment by chance", LOTTO),
-            (rf"pooling: \ recessions keep the spread above {100 * P['floor']:.0f}\%; \ the state can borrow", RISK),
-            (rf"the game: \ the Island's best benefit, \ {100 * B['bstar']:.0f}\% of the wage", GAIN),
-            (rf"the formula: \ gain = cost = {B['at']['gain']:.2f} at the optimum", THEORY),
-            (rf"durations: \ elasticity {W['level']:.2f} on the Island, \ 0.4--0.8 measured", COST),
-            (r"consumption: \ $-$7\% on losing a job, \ $-$12\% when benefits run out", SMOOTH),
-            (rf"liquidity: \ {100 * B['split']['share']:.0f}\% on the Island, \ 60\% measured: \ benefits may be "
-             r"too low", LIQ),
-            (rf"health: \ RAND's 95\% plan spent 30\% less; \ the best plan pays {100 * H['cstar']:.0f}\%", HEALTH),
-            (rf"Oregon: \ more care, \ less strain and depression; \ blood pressure: \ power "
-             rf"{100 * L['summary']['systolic']['power']:.0f}\%", LOTTO),
-            (rf"pensions and defaults: \ 5.1 $\to$ 2.3 workers; \ "
-             rf"{100 * before:.0f}\% $\to$ {100 * after:.0f}\% by changing a form", PENSION),
-            (r"disability, \ the EITC, \ basic income: \ examiners, \ tags and trials", UNEMP),
-            (rf"one yardstick: \ MVPF; \ the best benefit scores 1, \ the EITC {M['points']['eitc']['mvpf']:.2f}",
-             E.ACCENT),
+            (B.pic("dice", 1.6), r"a lottery became an experiment", LOTTO),
+            (B.people(6, RISK, 0.8, 3), r"recessions hit everyone at once", RISK),
+            (D.scales(1.8), r"Baily and Chetty: two numbers", SMOOTH),
+            (B.say_(r"4--8\%", COST, 84), r"longer, for a tenth more benefit", COST),
+            (B.say_(r"$-7\%$", SMOOTH, 84), r"spending, on losing a job", SMOOTH),
+            (D.note_bill(1.9), r"if it's liquidity, pay more", LIQ),
+            (B.say_(rf"$+{100 * H['less95']:.0f}\%$", COST, 84), r"health spending when it's free", COST),
+            (D.stethoscope(1.6), r"Oregon: more care, less strain", HEALTH),
+            (B.row(B.people(3, WORK, 0.8), D.person(1.0, color=PENSION), buff=0.3), r"fewer workers per retiree", PENSION),
+            (B.row(label(rf"{100 * before:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{100 * after:.0f}\%", font_size=64, color=GAIN), buff=0.2), r"saving, once it's the default", GAIN),
+            (D.magnifier(0.7), r"examiners, tags and trials", THEORY),
+            (B.say_(r"MVPF", E.ACCENT, 80), r"one yardstick for them all", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 42, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 42, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-two in twelve lines. <bookmark mark='a'/> Oregon's lottery made an experiment out of a "
             "shortage. Recessions put a floor under the risk any pool can remove, which is why the state, which can "
@@ -105,7 +95,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

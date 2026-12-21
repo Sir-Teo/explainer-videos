@@ -58,7 +58,7 @@ class Practice(VoiceoverScene):
                 B.Panel(B.row(D.magnifier(1.3), B.people(5, GREY_B, 1.5), buff=0.9), r"learn who wants what, and who decides", GREY_A),
                 B.Panel(B.row(D.scales(3.0), B.pic("matching", 2.6), buff=1.4), r"choose the algorithm, and who asks", STABLE),
                 B.Panel(B.many(lambda j: B.note_((r"couples", r"siblings", r"ties", r"quotas")[j], HELD, 46, 3.6), 4, 2, 0.4), r"the details theory leaves out", HELD),
-                B.Panel(B.row(D.laptop(3.4), D.spreadsheet(w=3.6, h=2.6), buff=1.0), r"run it on last year's lists", PROPOSE),
+                B.Panel(B.row(D.laptop(3.4), B.table_(w=3.6, h=2.6), buff=1.0), r"run it on last year's lists", PROPOSE),
                 B.Panel(B.row(D.person(2.4, color=E.ACCENT), B.bubble(r"trust me", E.ACCENT, 46), B.people(5, GREY_B, 1.3), buff=0.5), r"explain it, the hardest part", E.ACCENT),
                 B.Panel(B.row(B.pic("dice", 2.4), B.arrow(), D.flask(2.6), buff=0.9), r"then learn from its lotteries", GREY_A),
             ], tag=tag)

@@ -43,8 +43,8 @@ class Reproduce(VoiceoverScene):
             "A computed answer that nobody can check is an anecdote. The habit this part has been building is "
             "simple: every solution comes with its report. <bookmark mark='a'/> What model, with which "
             "parameters. <bookmark mark='b'/> Which method, on which grid or with which basis. <bookmark mark='c'/> "
-            "Which solver and tolerance, and where it started. <bookmark mark='d'/> How long it took. <bookmark "
-            "mark='e'/> And how accurate it is, measured. Agora's solvers return such a report with every answer, "
+            "Which solver and tolerance, and where it started. <bookmark mark='d'/> How long it took. "
+            "<bookmark mark='e'/> And how accurate it is, measured. Agora's solvers return such a report with every answer, "
             "and the films quote them."
         ) as vo:
             self.play(FadeIn(head), Create(frame))
@@ -119,9 +119,9 @@ class Reproduce(VoiceoverScene):
             "American Economic Association's data editor has checked that a paper's package runs before the paper "
             "is published. <bookmark mark='a'/> The raw data, with where each file came from, its licence and the "
             "date it was taken. <bookmark mark='b'/> The code, ideally one command from raw data to every table "
-            "and figure. <bookmark mark='c'/> The environment: the versions of everything it ran on. <bookmark "
-            "mark='d'/> The numbers that steer it: seeds, tolerances, grids, and their reports. <bookmark "
-            "mark='e'/> Tests with known answers. <bookmark mark='f'/> And a README that says what to run and how "
+            "and figure. <bookmark mark='c'/> The environment: the versions of everything it ran on. "
+            "<bookmark mark='d'/> The numbers that steer it: seeds, tolerances, grids, and their reports. "
+            "<bookmark mark='e'/> Tests with known answers. <bookmark mark='f'/> And a README that says what to run and how "
             "long it takes. This series is built the same way: every number in these films comes from a compute "
             "script that anyone can rerun."
         ) as vo:
