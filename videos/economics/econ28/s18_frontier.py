@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -51,19 +54,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def firms(self):
-        rows = VGroup(
-            label(r"and firms?", font_size=28, color=E.ACCENT),
-            label(r"Coibion, \ Gorodnichenko and Kumar, \ 2018: \ New Zealand's firm managers, \ in a country with "
-                  r"an inflation target since 1990", font_size=21, color=CB),
-            label(r"most could not say what the target was; \ their forecasts were far apart", font_size=22,
-                  color=HOLD),
-            label(r"in calm times, \ paying attention to inflation is not worth the trouble: \ rational "
-                  r"inattention", font_size=22, color=EXPECT),
-            label(r"so central bank announcements reach people slowly, \ unless inflation is high enough to notice",
-                  font_size=22, color=INFL),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Coibion, \ Gorodnichenko and Kumar, \ AER 108(9) (2018); \ Weber, \ D'Acunto, \ "
-                            r"Gorodnichenko and Coibion, \ JEP 36(3) (2022)", corner=DR, font_size=12)
+                            r"Gorodnichenko and Coibion, \ JEP 36(3) (2022)", corner=DR, font_size=16)
         with self.voiceover(
             "And firms? <bookmark mark='a'/> Olivier Coibion, Yuriy Gorodnichenko and Saten Kumar surveyed firm "
             "managers in New Zealand, the first country to adopt an inflation target. <bookmark mark='b'/> Most "
@@ -72,23 +64,16 @@ class Frontier(VoiceoverScene):
             "call it rational inattention. <bookmark mark='d'/> So what central banks announce reaches people "
             "slowly, unless inflation is high enough to notice, which is when it matters most."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.factory(3.0), label("?", font_size=170, color=EXPECT), buff=0.8), r"and firms?", E.ACCENT),
+                B.Panel(B.row(B.pic("clipboard", 2.6), B.people(6, GREY_A, 1.2, 3), buff=1.0), r"ask managers in the first country with a target", GREY_A),
+                B.Panel(B.row(*[VGroup(B.bubble(t, EXPECT, 46), D.person(1.6, color=GREY_B)).arrange(DOWN, buff=0.35) for t in (r"4\%?", r"no idea", r"8\%?")], buff=0.9), r"most didn't know it (an example)", EXPECT),
+                B.Panel(B.row(D.newspaper(2.2), B.pic("eye_crossed", 2.2), D.person(2.2, color=GREY_B), buff=0.8), r"in calm times, why look? rational inattention", GREY_A),
+                B.Panel(B.row(D.bank_building(2.4), B.pic("speech", 1.9), B.pic("hourglass", 2.0), B.people(4, GREY_B, 1.3), buff=0.6), r"so announcements reach people slowly", CB),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):
-        rows = VGroup(
-            label(r"open questions", font_size=30, color=E.ACCENT),
-            label(r"if expectations are not rational, \ which model of them should policy use?", font_size=23,
-                  color=EXPECT),
-            label(r"could a central bank steer expectations by speaking to households directly?", font_size=23,
-                  color=CB),
-            label(r"is the Phillips curve flat, \ hidden, \ or bent? \ and is the 2\% anchor safe after 2021?",
-                  font_size=23, color=INFL),
-            label(r"what is the natural rate now, \ and how would we know?", font_size=23, color=OUTPUT),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.1)
         with self.voiceover(
             "The questions still open. <bookmark mark='a'/> If expectations are not rational, which model of them "
             "should policy use? <bookmark mark='b'/> Could a central bank steer expectations by speaking to "
@@ -96,8 +81,11 @@ class Frontier(VoiceoverScene):
             "two percent anchor as safe after 2021 as it was before? <bookmark mark='d'/> And what is the natural "
             "rate of unemployment now, and how would anyone know?"
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"still open", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=EXPECT), B.pic("maze", 2.4), buff=0.9), r"if not rational, then what?", EXPECT),
+                B.Panel(B.row(D.bank_building(2.4), B.bubble(r"prices will calm", CB, 46), D.house(2.2), buff=0.5), r"could plain words steer households?", CB),
+                B.Panel(B.row(B.named(B.plot((lambda x: 0.4, INFL), w=2.7, h=1.8), r"flat", INFL, 44), B.named(B.pic("eye_crossed", 1.7), r"hidden", INFL, 44), B.named(B.plot((lambda x: 0.12 + 0.75 * max(0, 0.35 - x) / 0.35, INFL), w=2.7, h=1.8), r"bent", INFL, 44), buff=1.0), r"which is the curve?", INFL),
+                B.Panel(B.row(B.say_(r"$u^* =\ ?$", UNEMP, 150), D.magnifier(1.1), buff=0.8), r"and how would anyone know?", UNEMP),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -11,15 +14,6 @@ class Adaptive(VoiceoverScene):
         self.fit()
 
     def rule(self):
-        rows = VGroup(
-            label(r"adaptive expectations: \ correct last year's forecast by part of last year's error",
-                  font_size=24, color=E.ACCENT),
-            MathTex(r"\pi^e_{t+1} = \pi^e_t + \lambda\,(\pi_t - \pi^e_t)", font_size=44, color=EXPECT),
-            label(r"$\lambda = 1$: \ expect whatever happened last year", font_size=23, color=INFL),
-            label(r"$\lambda$ small: \ a long, \ slow average of the past", font_size=23, color=SURPRISE),
-            label(r"Cagan used it for hyperinflations \ (Part 25); \ your forecast of 1973 was probably a version "
-                  r"of it", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "The simplest model of how people forecast is the one you probably used. <bookmark mark='a'/> Adaptive "
             "expectations: each year, correct last year's forecast by a fraction lambda of last year's error. "
@@ -28,10 +22,13 @@ class Adaptive(VoiceoverScene):
             "<bookmark mark='d'/> Phillip Cagan used it in his study of hyperinflations, in Part twenty-five, and "
             "your forecast for 1973 was probably some version of it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            for mk, r_ in zip("bcd", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.6, color=EXPECT), B.pic("thermometer", 2.6), buff=0.9), r"the rule you probably used", EXPECT),
+                B.Panel(MathTex(r"\pi^e_t = \pi^e_{t-1} + \lambda\,(\pi_{t-1} - \pi^e_{t-1})", font_size=120, color=EXPECT), r"correct last year's error, by a fraction", EXPECT),
+                B.Panel(B.row(B.say_(r"$\lambda = 1$", EXPECT, 110), B.plot((lambda x: 0.2 + 0.15 * np.floor(5 * x), INFL), (lambda x: 0.2 + 0.15 * max(np.floor(5 * x) - 1, 0), EXPECT), w=4.8, h=2.8), buff=0.8), r"expect whatever just happened", EXPECT),
+                B.Panel(B.row(B.say_(r"$\lambda = 0.1$", EXPECT, 110), B.plot((lambda x: 0.15 + 0.7 * min(1, 1.6 * x), INFL), (lambda x: 0.15 + 0.7 * max(0, x - 0.35), EXPECT), w=4.8, h=2.8), buff=0.8), r"a long, slow average of the past (schematic)", GREY_A),
+                B.Panel(B.row(B.named(D.note_bill(2.2), r"Cagan, Part 25", GREY_B, 42), B.named(D.person(1.8, color=YOU), r"you, for 1973", YOU, 42), buff=2.0), r"two users of it", E.ACCENT),
+            ])
         self.clear_scene()
 
     def fit(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -54,20 +57,8 @@ class Fixes(VoiceoverScene):
         self.clear_scene()
 
     def independence(self):
-        rows = VGroup(
-            label(r"independence: \ put the banker out of the government's reach", font_size=25, color=E.ACCENT),
-            label(r"Alesina and Summers, \ 1993: \ rich countries with more independent central banks \\ had lower "
-                  r"inflation, \ and no worse growth or unemployment", font_size=21, color=CB),
-            label(r"a correlation: \ countries that wanted low inflation also chose independence", font_size=21,
-                  color=HOLD),
-            label(r"inflation targets: \ New Zealand, \ 1990: \ a number, \ a deadline, \ a governor accountable "
-                  r"for both", font_size=21, color=OUTPUT),
-            label(r"then Canada, \ Britain, \ Sweden, \ ...; \ the Federal Reserve named 2\% in 2012", font_size=21,
-                  color=GREY_A),
-            label(r"a target turns a vague promise into one the public can check", font_size=23, color=EXPECT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Rogoff, \ QJE 100(4) (1985); \ Alesina and Summers, \ JMCB 25(2) (1993); \ the Reserve "
-                            r"Bank of New Zealand Act 1989", corner=DR, font_size=12)
+                            r"Bank of New Zealand Act 1989", corner=DR, font_size=16)
         with self.voiceover(
             "The other fix is independence. Put the central bank out of the government's reach, "
             "so that nobody facing an election can order a surprise. <bookmark mark='b'/> Alberto Alesina and "
@@ -79,8 +70,12 @@ class Fixes(VoiceoverScene):
             "followed, and the Federal Reserve named two percent in 2012. <bookmark mark='f'/> A target turns a "
             "vague promise into one the public can check, year by year."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "bcdef", [
+                B.Panel(B.row(D.capitol(2.4), Line(UP * 1.5, DOWN * 1.5, stroke_width=14, color=GREY_B), D.bank_building(2.6), buff=0.9), r"put the bank out of the government's reach", CB),
+                B.Panel(B.plot((lambda x: 0.85 - 0.6 * x, INFL), names=((r"more independent", 0.72, -0.13, GREY_A), (r"inflation", 0.2, 0.92, INFL))), r"1993: more independence, less inflation (schematic)", INFL),
+                B.Panel(B.row(B.pic("scatter", 2.6), label("?", font_size=170, color=HOLD), buff=0.9), r"a correlation: which came first?", HOLD),
+                B.Panel(B.row(*[B.named(m, t, CB, 42) for m, t in ((B.say_(r"2\%", CB, 90), r"a number"), (B.pic("clock", 1.7), r"a deadline"), (D.person(1.7, color=CB), r"a name"))], buff=1.6), r"New Zealand, 1990 (schematic)", CB),
+                B.Panel(B.row(D.world_map(6.4, color=GREY_D), label(r"2\%", font_size=130, color=CB), buff=0.6), r"dozens followed; the Fed in 2012", CB),
+                B.Panel(B.row(D.certificate(2.8, title="PROMISE"), B.arrow(), B.pic("clipboard", 2.4), buff=0.9), r"a promise the public can check", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

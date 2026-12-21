@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -101,17 +104,11 @@ class Cake(VoiceoverScene):
     def solve(self):
         K = load("cake")
         b = K["beta"]
-        steps = VGroup(
-            MathTex(r"\text{guess: } V(w) = a + b \log w", font_size=34),
-            MathTex(r"\text{first-order condition: } \frac{1}{c} = \frac{\beta b}{w - c}"
-                    r"\quad\Rightarrow\quad c = \frac{w}{1 + \beta b}", font_size=34),
-            MathTex(r"\text{match the }\log w\text{ terms: } b = 1 + \beta b \quad\Rightarrow\quad "
-                    r"b = \frac{1}{1-\beta}", font_size=34),
-            MathTex(r"c = (1-\beta)\, w", font_size=44, color=POLICY),
-            label(rf"with $\beta = {b}$: \ eat {100 * (1 - b):.0f}\% of whatever is left, \ every day", font_size=25,
-                  color=POLICY),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
+        def cake(share, r=1.25):
+            plate = Circle(r + 0.12, stroke_color=GREY_C, stroke_width=5)
+            left = Sector(radius=r, angle=min(share, 0.9999) * TAU, start_angle=PI / 2, stroke_width=0, fill_color=CONS, fill_opacity=1)
+            return VGroup(plate, left)
         with self.voiceover(
             "For this problem the unknown function can be found by hand. <bookmark mark='a'/> Guess that V is a "
             "constant plus some number b times the log of the cake. <bookmark mark='b'/> Then today's choice must "
@@ -123,10 +120,14 @@ class Cake(VoiceoverScene):
             "ever. The rule is a policy function: it tells you what to do in every state you could find yourself in, "
             "not just along one path."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(cake(1.0), D.person(2.4, color=CONS), B.pic("light_bulb", 1.9), buff=0.9), r"this one can be solved by hand", E.ACCENT),
+                B.Panel(MathTex(r"V(w) = a + b \ln w", font_size=160, color=VALUE), r"guess the answer's shape", VALUE),
+                B.Panel(VGroup(MathTex(r"\frac{1}{c} = \frac{\beta b}{w - c}", font_size=130), MathTex(r"\Rightarrow\; c = \frac{w}{1 + \beta b}", font_size=130)).arrange(RIGHT, buff=0.8), r"a bite today, against a bite saved", CONS),
+                B.Panel(MathTex(r"b = 1 + \beta b \;\Rightarrow\; b = \frac{1}{1 - \beta}", font_size=130), r"both sides must match", VALUE),
+                B.Panel(MathTex(r"c = (1 - \beta)\, w", font_size=180, color=POLICY), r"eat this share of whatever is left", POLICY),
+                B.Panel(B.row(*[cake((0.72) ** k) for k in range(6)], buff=0.35), rf"{100 * (1 - b):.0f}\% a day, for ever: a rule for every state (schematic)", POLICY),
+            ], tag=tag)
         self.clear_scene()
 
     def path_(self):

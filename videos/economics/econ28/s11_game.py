@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -13,19 +16,9 @@ class Game(VoiceoverScene):
         self.rules()
 
     def setup_(self):
-        B = load("bg")
-        rows = VGroup(
-            label(r"Kydland and Prescott, \ 1977; \ Barro and Gordon, \ 1983", font_size=26, color=E.ACCENT),
-            label(r"the central bank dislikes inflation, \ and wants output a little above its natural level",
-                  font_size=23, color=CB),
-            MathTex(r"L = \tfrac12\,\pi^2 + \tfrac{\lambda}{2}\,(y - y^* - k)^2, \qquad y - y^* = b\,(\pi - \pi^e)",
-                    font_size=38, color=WHITE),
-            label(rf"on the Island: \ $\lambda = {B['lam']:.0f}$, \ $k = {B['k']:.0f}$, \ $b = {B['b']:.0f}$",
-                  font_size=22, color=GREY_A),
-            label(r"the public sets $\pi^e$ first; \ then the bank chooses $\pi$", font_size=23, color=EXPECT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Kydland and Prescott, \ JPE 85(3) (1977): \ 473--491; \ Barro and Gordon, \ JPE 91(4) "
-                            r"(1983): \ 589--610", corner=DR, font_size=12)
+                            r"(1983): \ 589--610", corner=DR, font_size=16)
+        B_ = load("bg")
         with self.voiceover(
             "Why did central banks let it happen? Finn Kydland and Edward Prescott in 1977, and Robert Barro and "
             "David Gordon in 1983, turned the question into a game. <bookmark mark='a'/> The central bank dislikes "
@@ -37,10 +30,13 @@ class Game(VoiceoverScene):
             "<bookmark mark='d'/> The timing matters. The public forms its expectations, in wage contracts, first. "
             "Then the bank chooses inflation."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bank_building(2.6), label(r"vs", font_size=70), B.people(5, EXPECT, 1.5), buff=0.8), r"why did banks let it happen? a game", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.4), B.named(B.crossed(D.price_tag("$ UP", 2.2)), r"less inflation", INFL, 42), B.named(D.factory(2.2), r"a bit more output", OUTPUT, 42), buff=1.0), r"what the bank wants", CB),
+                B.Panel(MathTex(r"\text{loss} = \tfrac12 \pi^2 + \tfrac{\lambda}{2}(y - k)^2", font_size=130, color=CB), r"and only surprises raise $y$", SURPRISE),
+                B.Panel(B.row(B.say_(rf"$k = {B_['k']:.0f}$", OUTPUT, 120), B.say_(rf"$\lambda = {B_['lam']:.0f}$", CB, 120), buff=1.6), r"the Island's bank: two above natural, equal weight", CB),
+                B.Panel(B.row(B.named(D.certificate(2.6, title="WAGES"), r"1. the public expects", EXPECT, 42), B.arrow(), B.named(D.bank_building(2.4), r"2. the bank chooses", CB, 42), buff=0.9), r"the timing matters", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def bias(self):
@@ -73,17 +69,6 @@ class Game(VoiceoverScene):
         self.clear_scene()
 
     def rules(self):
-        rows = VGroup(
-            label(r"rules versus discretion", font_size=28, color=E.ACCENT),
-            label(r"a rule the bank cannot break \ (like zero inflation) \ beats freedom to choose each year",
-                  font_size=23, color=OUTPUT),
-            label(r"time inconsistency: \ the best plan today is not the best choice tomorrow", font_size=23,
-                  color=EXPECT),
-            label(r"also: \ patents, \ tax amnesties, \ bailouts, \ hostage negotiations", font_size=22,
-                  color=GREY_A),
-            label(r"the cure must make the promise credible: \ chapter 11", font_size=23, color=CB),
-            label(r"Kydland and Prescott: \ the Nobel prize, \ 2004", font_size=21, color=GREY_B),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "The lesson is about rules versus discretion. <bookmark mark='a'/> A rule the bank cannot break beats "
             "freedom to choose afresh each year, even for a bank with good intentions. <bookmark mark='b'/> Kydland "
@@ -93,8 +78,12 @@ class Game(VoiceoverScene):
             "has to make the promise believable, and chapter eleven shows how central banks tried. "
             "<bookmark mark='e'/> Kydland and Prescott shared the Nobel prize in 2004."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.pic("lock", 2.0), r"a rule", CB, 46), label(r"vs", font_size=60), B.named(B.pic("two_paths", 2.0), r"free to choose", SURPRISE, 46), buff=1.2), r"rules against discretion", E.ACCENT),
+                B.Panel(B.row(B.pic("lock", 2.6), D.trophy(2.4), buff=1.0), r"the unbreakable rule wins, even for the well-meaning", CB),
+                B.Panel(B.row(B.named(D.certificate(2.4, title="THE PLAN"), r"today", GREY_A, 44), B.arrow(), B.named(B.crossed(D.certificate(2.4, title="THE PLAN")), r"tomorrow", HOLD, 44), buff=1.0), r"time inconsistency", HOLD),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 40) for m, t in ((D.bank_building(2.0), r"no bailouts"), (D.invoice(1.6), r"no tax amnesty"), (B.coins(4, 1.6), r"no ransoms"))], buff=1.5), r"it is everywhere", GREY_A),
+                B.Panel(B.row(D.certificate(2.8, title="PROMISE"), B.pic("shield_check", 2.2), buff=0.9), r"the cure: make the promise believable", CB),
+                B.Panel(B.row(D.trophy(2.4), label(r"2004", font_size=130, color=E.ACCENT), buff=1.0), r"a Nobel prize, shared", E.ACCENT),
+            ])
         self.clear_scene()

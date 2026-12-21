@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -52,18 +55,8 @@ class Great(VoiceoverScene):
         self.clear_scene()
 
     def causes(self):
-        rows = VGroup(
-            label(r"why did it happen?", font_size=28, color=E.ACCENT),
-            label(r"policy chased an unemployment target that was too low: \ the natural rate had risen", font_size=22,
-                  color=CB),
-            label(r"economists blamed oil, \ unions and monopolies, \ and tried price controls (1971--74)",
-                  font_size=22, color=WAGE),
-            label(r"the Federal Reserve let money grow fast, \ and tightened only briefly", font_size=22, color=INFL),
-            label(r"the deeper cause: \ a model without expectations, \ and a central bank under pressure",
-                  font_size=22, color=EXPECT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Romer and Romer, \ ``The evolution of economic understanding and postwar "
-                            r"stabilization policy'' (2002)", corner=DR, font_size=12)
+                            r"stabilization policy'' (2002)", corner=DR, font_size=16)
         with self.voiceover(
             "Why did it happen? <bookmark mark='a'/> Policymakers chased an unemployment target that was too low. "
             "They believed full employment meant four percent or less, while the natural rate had risen, as the "
@@ -74,8 +67,11 @@ class Great(VoiceoverScene):
             "have argued that the deeper cause was the model policymakers used: one that left out expectations, "
             "and promised a trade-off that was not there."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.plot((lambda x: 0.15 + 0.6 * x + 0.17 * np.sin(12 * x), INFL)), r"why did it happen? (schematic)", INFL),
+                B.Panel(B.bars([(4, r"4\%", r"what they aimed for", CB), (5.8, r"higher", r"the natural rate", UNEMP)], width=1.8, buff=2.8), r"a target set too low (schematic)", UNEMP),
+                B.Panel(B.row(D.price_tag("$", 2.4), B.pic("lock", 2.0), label(r"1971--74", font_size=90, color=GREY_A), buff=0.8), r"controls held prices, then let them go", GREY_A),
+                B.Panel(B.row(D.bank_building(2.6), B.arrow(), B.many(lambda j: D.note_bill(1.2), 12, 4, 0.15), buff=0.8), r"the Fed let money grow quickly", CB),
+                B.Panel(B.row(D.book(2.0), B.crossed(B.note_(r"expectations", EXPECT, 56)), buff=0.9), r"the deeper cause: a model with a hole in it", EXPECT),
+            ], tag=tag)
         self.clear_scene()

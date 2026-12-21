@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -61,20 +64,7 @@ class Fit(VoiceoverScene):
     def split(self):
         F = load("facts")
         a, b = F["split"]["1948-1984"], F["split"]["1985-2019"]
-        rows = VGroup(
-            label(r"and the relationship changed", font_size=27, color=E.ACCENT),
-            label(rf"1948--1984: \ output per hour moved with output \ (correlation {a['corr_wy']:.2f}); \ "
-                  rf"with hours, \ {a['corr_nw']:.2f}", font_size=22, color=OUTPUT),
-            label(rf"1985--2019: \ with output, \ {b['corr_wy']:.2f}; \ with hours, \ {b['corr_nw']:.2f}",
-                  font_size=22, color=TECH),
-            label(rf"and the cycle calmed: \ output's s.d.\ fell from {a['sd_y']:.1f}\% to {b['sd_y']:.1f}\% \ "
-                  r"(the Great Moderation)", font_size=22, color=GREY_A),
-            label(r"since the mid-1980s, \ firms cut hours in slumps and keep the most productive work", font_size=22,
-                  color=HOURS),
-            label(r"a model whose cycles are productivity cycles fits the earlier era better", font_size=22,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = data_tag(r"BEA and BLS, \ via FRED; \ this film's filtering", corner=DR, font_size=12)
+        tag = data_tag(r"BEA and BLS, \ via FRED; \ this film's filtering", corner=DR, font_size=16)
         with self.voiceover(
             "The picture also changed over time. <bookmark mark='a'/> Split the sample in the mid-1980s. "
             "<bookmark mark='b'/> Before, output per hour rose and fell with output, with a correlation of "
@@ -86,10 +76,15 @@ class Fit(VoiceoverScene):
             "productive work, so productivity held up as hours fell. <bookmark mark='f'/> A theory in which "
             "productivity drives the cycle fitted the data it was built on better than the data that came after."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("clock", 2.6), B.pic("scatter", 2.8), buff=1.0), r"the picture changed over time", E.ACCENT),
+                B.Panel(B.row(B.named(label(r"1948--84", font_size=100, color=PROD), r"then", GREY_A, 44), Line(UP * 1.4, DOWN * 1.4, stroke_width=8, color=GREY_A), B.named(label(r"1985--2019", font_size=100, color=HOURS), r"since", GREY_A, 44), buff=0.9), r"split the sample", E.ACCENT),
+                B.Panel(B.say_(rf"${a['corr_wy']:.2f}$", PROD, 190), r"then: productivity moved with output", PROD),
+                B.Panel(B.row(B.named(B.say_(rf"${b['corr_wy']:.2f}$", GREY_A, 130), r"with output", GREY_A, 46), B.named(B.say_(rf"${b['corr_nw']:.2f}$", HOLD, 130), r"with hours", HOLD, 46), buff=2.2), r"since: nothing, and against", HOLD),
+                B.Panel(B.bars([(a["sd_y"], rf"{a['sd_y']:.1f}\%", r"before", GREY_B), (b["sd_y"], rf"{b['sd_y']:.1f}\%", r"after", OUTPUT)], width=1.8, buff=2.6), r"and the cycle calmed: the Great Moderation", OUTPUT),
+                B.Panel(B.row(D.factory(2.6), B.people(5, HOURS, 1.5, 5, lit=(0, 1, 2), other=GREY_D), buff=1.0), r"now firms cut hours hard, and keep the best work", HOURS),
+                B.Panel(B.row(D.certificate(3.0, title="THEORY"), B.pic("chain_break", 2.2), buff=0.9), r"it fits the data it was built on best", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def solow(self):
@@ -150,21 +145,8 @@ class Fit(VoiceoverScene):
 
     def hoarding(self):
         S = load("solow")
-        rows = VGroup(
-            label(r"what else the residual measures", font_size=27, color=E.ACCENT),
-            label(r"labour hoarding: \ in a slump, \ firms keep workers they do not fully use", font_size=22,
-                  color=HOURS),
-            label(r"utilization: \ machines run fewer shifts; \ measured capital does not fall", font_size=22,
-                  color=INVEST),
-            label(r"so measured productivity falls with demand, \ whatever happens to technology", font_size=22,
-                  color=TECH),
-            label(rf"2009: \ output fell, \ but the residual rose {S['y2009']:.1f}\%: \ firms shed workers fast",
-                  font_size=22, color=PROD),
-            label(r"Basu, \ Fernald and Kimball, \ 2006: \ corrected for utilization, \ an improvement in "
-                  r"technology cuts hours at first", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Basu, \ Fernald and Kimball, \ \emph{AER} 96(5) (2006); \ Penn World Table 11.0",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The residual measures more than technology. <bookmark mark='a'/> In a slump, firms hold on to workers "
             "they do not fully use, because hiring and training are costly: labour hoarding. "
@@ -178,8 +160,12 @@ class Fit(VoiceoverScene):
             "opposite of the model's prediction. The shocks the theory needed were partly an artefact of "
             "measurement."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.gear(1.1, color=TECH), label("?", font_size=170, color=HOLD), buff=0.8), r"is the residual only technology?", TECH),
+                B.Panel(B.row(D.factory(2.6), B.people(6, HOURS, 1.2, 3, lit=(0, 1, 2), other=GREY_D), buff=1.0), r"in a slump, firms keep workers half idle", HOURS),
+                B.Panel(B.row(D.robot_arm(2.4), B.pic("clock", 2.0), label(r"$K$ unchanged", font_size=70, color=INVEST), buff=0.8), r"machines rest too, but still count", INVEST),
+                B.Panel(B.then(B.note_(r"demand falls", HOLD, 46), B.note_(r"measured technology falls", TECH, 46)), r"whatever technology did", HOLD),
+                B.Panel(B.row(B.named(B.arrow(2.0, HOLD).rotate(-PI / 2), r"output", HOLD, 44), B.named(label(rf"$+{S['y2009']:.1f}\%$", font_size=130, color=TECH), r"the residual", TECH, 44), buff=2.0), r"2009: it can even reverse", TECH),
+                B.Panel(B.row(D.gear(1.0, color=TECH), B.arrow(), B.named(B.arrow(1.8, HOURS).rotate(-PI / 2), r"hours, at first", HOURS, 44), buff=1.0), r"2006, corrected: the opposite of the model", HOLD),
+            ], tag=tag)
         self.clear_scene()

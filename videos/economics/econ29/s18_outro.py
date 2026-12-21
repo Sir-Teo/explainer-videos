@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,40 +60,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        C, P, K, Ch, B, F, R, Fa, S, G, W = (load(x) for x in ("cycle", "play", "cake", "chains", "bm", "frisch",
-                                                               "rbc", "facts", "solow", "gali", "wedges"))
-        lead = -P["series"]["A011RA3Q086SBEA"]["peak_q"]
+        C, K, B_, F, Fa, W = (load(x) for x in ("cycle", "cake", "bm", "frisch", "facts", "wedges"))
         items = [
-            (r"Kydland and Prescott, \ 1982: \ the growth model plus random technology", E.ACCENT),
-            (rf"the cycle: \ HP gives {C['sd_hp']:.1f}\%, \ Hamilton {C['sd_ham']:.1f}\%; \ the end point is a "
-             r"guess", OUTPUT),
-            (rf"Play it: \ housing turns first, \ about {lead} quarters before the peak", HOUSING),
-            (rf"the cake: \ eat $1 - \beta$ of what is left; \ iteration converges at rate $\beta$ \ "
-             rf"({K['iterations']} steps)", POLICY),
-            (rf"Brock and Mirman: \ save $\alpha\beta = {B['saving_rate']:.2f}$; \ Rouwenhorst exact, \ Tauchen "
-             r"stuck", TECH),
-            (rf"labour: \ at $\varphi = 0.5$ hours barely move; \ Hansen's shifts give {F['hansen']['n_rel']:.2f}",
-             HOURS),
-            (r"calibration against estimation", VALUE),
-            (rf"the saddle: \ roots {R['moduli'][0]:.2f}, \ {R['moduli'][1]:.2f}, \ {R['moduli'][2]:.2f}; \ one "
-             r"path in", INVEST),
-            (rf"the scorecard: \ size and order right; \ hours with productivity {Fa['model']['corr_nw']:.2f} "
-             rf"against {Fa['data']['corr_nw']:.2f}", OUTPUT),
-            (rf"the residual fell {abs(S['y1982']):.1f}\% in 1982; \ Gal\'i's hours fall, \ in levels they rise",
-             TECH),
-            (rf"what survived: \ DSGE, \ wedges \ (labour wedge {W['corr']:.2f}), \ news, \ uncertainty", E.ACCENT),
-            (r"the Frisch dial: \ 0.5 in people, \ near 3 in models; \ Prescott partly right", HOLD),
+            (B.row(D.gear(0.65, color=TECH), B.pic("dice", 1.3), buff=0.3), r"growth, plus random technology", E.ACCENT),
+            (B.bars([(C["sd_hp"], rf"{C['sd_hp']:.1f}\%", "", OUTPUT), (C["sd_ham"], rf"{C['sd_ham']:.1f}\%", "", GREY_B)], height=1.6, buff=0.8), r"one cycle, two filters", OUTPUT),
+            (D.house(1.7, color=HOUSING), r"housing turns first", HOUSING),
+            (MathTex(r"c = (1 - \beta) w", font_size=60, color=POLICY), r"an endless plan, in one rule", POLICY),
+            (B.say_(rf"$\alpha\beta = {B_['saving_rate']:.2f}$", TECH, 64), r"Brock and Mirman's fixed share", TECH),
+            (B.say_(rf"{F['hansen']['n_rel']:.2f}", HOURS, 80), r"hours against output, with shifts", HOURS),
+            (B.pic("gauge_face", 1.6), r"calibrate, or estimate?", VALUE),
+            (B.plot((lambda x: 0.85 - 0.7 * x, INVEST), (lambda x: 0.15 + 0.7 * x, GREY_B), w=3.0, h=1.5), r"one path into the saddle", INVEST),
+            (B.bars([(Fa["model"]["corr_nw"], f"{Fa['model']['corr_nw']:.2f}", r"model", GREY_B)], height=1.2, width=0.9), r"hours with productivity: data say otherwise", OUTPUT),
+            (B.crossed(D.gear(0.75, color=TECH)), r"the shocks were partly not technology", TECH),
+            (D.bank_building(1.8), r"the method survived", E.ACCENT),
+            (B.row(B.say_(r"0.5", HOURS, 64), B.say_(r"or 3?", TECH, 64), buff=0.3), r"the Frisch dial", HOLD),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 29, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del Ch, G
+        head = label(r"Part 29, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-nine in twelve lines. <bookmark mark='a'/> Kydland and Prescott added random technology "
             "to the growth model. A cycle is a gap from a trend, and the filter decides its size and, near the end, "
@@ -105,7 +90,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -66,22 +69,7 @@ class Calibrate(VoiceoverScene):
     def steady(self):
         R = load("rbc")["ss"]
         C = load("calibrate")
-        eqs = VGroup(
-            MathTex(r"\text{Euler: }\ 1 = \beta\Big(\alpha \frac{\bar y}{\bar k} + 1 - \delta\Big)"
-                    r"\ \Rightarrow\ \frac{\bar k}{\bar y} = \frac{\alpha}{1/\beta - 1 + \delta}", font_size=32),
-            MathTex(r"\text{investment: }\ \frac{\bar\imath}{\bar y} = \delta\, \frac{\bar k}{\bar y}", font_size=32),
-            MathTex(r"\text{hours: }\ A\, \bar c = (1-\alpha)\frac{\bar y}{\bar n}\ \Rightarrow\ A", font_size=32),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 1.4)
-        nums = VGroup(
-            label(rf"capital: \ {R['ky']:.1f} quarters of output \ ({R['ky'] / 4:.1f} years; \ the table: "
-                  rf"{C['ky']:.1f})", font_size=22, color=INVEST),
-            label(rf"investment: \ {100 * R['iy']:.1f}\% of output \ (the table: {100 * C['iy']:.0f}\%)",
-                  font_size=22, color=INVEST),
-            label(rf"consumption: \ {100 * R['cy']:.1f}\%; \ $A = {R['A']:.2f}$ \ gives hours of one third",
-                  font_size=22, color=CONS),
-        ).arrange(DOWN, buff=0.35).next_to(eqs, DOWN, buff=0.5)
-        tag = data_tag(r"the Island's truths; \ Penn World Table 11.0", corner=DR, font_size=12)
-        head = label(r"the Island's long run", font_size=26, color=E.ACCENT).to_edge(UP, buff=0.35)
+        tag = data_tag(r"the Island's truths; \ Penn World Table 11.0", corner=DR, font_size=16)
         with self.voiceover(
             "With the numbers chosen, the model's long-run state follows from three equations. "
             "<bookmark mark='a'/> In the steady state the Euler equation says the return on capital must just repay "
@@ -93,12 +81,13 @@ class Calibrate(VoiceoverScene):
             f"{100 * C['iy']:.0f}, and consumes the rest. The long-run facts are matched by construction. The test "
             "is whether the short-run facts, which were never targeted, come out right."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(head))
-            for mk, e in zip("abc", eqs):
-                vo.wait_until(mk)
-                self.play(Write(e), run_time=1.2)
-            vo.wait_until("d")
-            self.play(LaggedStart(*[FadeIn(n_) for n_ in nums], lag_ratio=0.5), run_time=2)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(t, VALUE, 90, 1.8) for t in "123"], buff=1.2), r"three equations give the long run", E.ACCENT),
+                B.Panel(B.row(B.named(D.factory(2.6), r"what capital returns", INVEST, 42), label("=", font_size=130), B.named(B.pic("hourglass", 2.2), r"impatience and wear", GREY_A, 42), buff=1.0), r"this fixes capital against output", INVEST),
+                B.Panel(B.row(B.crossed(D.gear(0.9)), B.arrow(), D.gear(0.9, color=INVEST), buff=0.9), r"investment replaces what wears out", INVEST),
+                B.Panel(B.donut(1 / 3, HOURS, says=r"$\frac{1}{3}$"), r"and people work a third of their time", HOURS),
+                B.Panel(B.bars([(100 * R["iy"], rf"{100 * R['iy']:.0f}\%", r"the Island", INVEST), (100 * C["iy"], rf"{100 * C['iy']:.0f}\%", r"the data", GREY_B)], width=1.8, buff=2.6), r"invested: matched on purpose. the test comes next", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def argument(self):

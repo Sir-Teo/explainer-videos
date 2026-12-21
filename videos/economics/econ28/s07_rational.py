@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -12,19 +15,7 @@ class Rational(VoiceoverScene):
         self.claims()
 
     def idea(self):
-        rows = VGroup(
-            label(r"Muth, \ 1961: \ expectations are informed predictions of future events", font_size=24,
-                  color=E.ACCENT),
-            label(r"assume people's forecasts are the model's own forecasts, \ given what they know", font_size=23,
-                  color=EXPECT),
-            MathTex(r"\pi^e_t = \mathbb{E}\left[\pi_t \mid \text{information at } t-1\right]", font_size=40,
-                    color=EXPECT),
-            label(r"then forecast errors are unpredictable: \ no pattern a forecaster could exploit", font_size=23,
-                  color=OUTPUT),
-            label(r"the opposite of the 1970s' errors, \ which ran the same way for fifteen years", font_size=22,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Muth, \ Econometrica 29(3) (1961): \ 315--335", corner=DR, font_size=12)
+        tag = published_tag(r"Muth, \ Econometrica 29(3) (1961): \ 315--335", corner=DR, font_size=16)
         with self.voiceover(
             "In 1961 John Muth proposed a different idea, which waited a decade to catch on. "
             "<bookmark mark='a'/> Suppose people's forecasts are the same as the model's own forecasts, given "
@@ -34,10 +25,13 @@ class Rational(VoiceoverScene):
             "<bookmark mark='d'/> That is exactly the opposite of the errors of the last chapter, which ran the same "
             "way for fifteen years."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.6, color=EXPECT), label(r"1961", font_size=130, color=E.ACCENT), buff=1.0), r"John Muth's idea waited a decade", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=EXPECT), label("=", font_size=130), D.calculator(1.7), buff=0.9), r"suppose people forecast as well as the model", EXPECT),
+                B.Panel(MathTex(r"\pi^e_t = \mathbb{E}\,[\pi_t \mid \text{what you know}]", font_size=130, color=EXPECT), r"the best guess, given what you know", EXPECT),
+                B.Panel(B.row(B.pic("dice", 2.4), B.crossed(B.plot((lambda x: 0.2 + 0.6 * x, SURPRISE), w=4.0, h=2.4)), buff=1.0), r"so errors have no pattern left in them", SURPRISE),
+                B.Panel(B.row(B.bars([(v, "", "", HOLD) for v in (1.2, 2, 1.5, 2.6, 1.8, 2.2)], width=0.6, buff=0.2), B.say_(r"15 years", HOLD, 90), buff=0.9), r"the last chapter's errors all ran one way (schematic)", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def claims(self):

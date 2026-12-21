@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -58,39 +61,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        u, A, ad, I, C, B, V, F, S = (load(x) for x in ("us", "accelerate", "adaptive", "islands", "critique", "bg",
-                                                        "volcker", "flat", "surge"))
+        u, A, I, C, B_, V, F = (load(x) for x in ("us", "accelerate", "islands", "critique", "bg", "volcker", "flat"))
         items = [
-            (rf"Friedman, \ 1967; \ by 1975, \ {u['u1975']:.1f}\% unemployed with {u['pi1975']:.0f}\% inflation",
-             INFL),
-            (r"Phillips's curve, \ and Samuelson and Solow's menu", WAGE),
-            (r"Play it: \ 1973 brought 6\%, \ 1974 brought 11\%", EXPECT),
-            (rf"the natural rate: \ inflation climbs {A['fast']['step']} a point a year", OUTPUT),
-            (r"the Great Inflation: \ loops that start higher, \ and two oil shocks", INFL),
-            (rf"adaptive expectations: \ errors that run one way for years \ (RMSE {ad['fits']['1.0']['rmse']:.1f})",
-             EXPECT),
-            (r"rational expectations: \ no predictable errors", SURPRISE),
-            (rf"Lucas's islands: \ output's response {I['calm']['slope']:.2f} with calm money, \ "
-             rf"{I['wild']['slope']:.2f} with wild", WAGE),
-            (rf"the critique: \ a slope of {C['slope']:.1f} that vanishes; \ the inflation bias "
-             rf"{B['game']['pi_discretion']:.0f}\%", CB),
-            (rf"Volcker: \ a sacrifice ratio of {V['sac_ratio']:.1f}; \ conservative bankers, \ independence, \ "
-             r"targets", CB),
-            (rf"the flat curve: \ {F['early']['slope']:.2f} to {F['late']['slope']:.2f}; \ 2021--23 and a bent "
-             rf"curve", INFL),
-            (r"two dials; \ persistence; \ Friedman right, \ team transitory wrong; \ how people really forecast",
-             OUTPUT),
+            (B.row(B.say_(rf"{u['u1975']:.1f}\%", UNEMP, 60), B.say_(rf"{u['pi1975']:.0f}\%", INFL, 60), buff=0.3), r"unemployment and inflation, 1975", INFL),
+            (B.plot((lambda x: 0.1 + 0.8 * (1 - x) ** 2.2, WAGE), w=3.0, h=1.5), r"the menu", WAGE),
+            (B.bars([(6, r"6\%", r"1973", EXPECT), (11, r"11\%", r"1974", EXPECT)], height=1.4, buff=0.7), r"outran everyone", EXPECT),
+            (B.say_(rf"$+{A['fast']['step']}$ a year", OUTPUT, 62), r"held below the natural rate", OUTPUT),
+            (B.pic("repeat", 1.7), r"loops that start higher", INFL),
+            (B.bars([(v, "", "", EXPECT) for v in (1, 1.6, 1.3, 2)], height=1.4, width=0.4, buff=0.15), r"looking back: wrong one way", EXPECT),
+            (B.pic("dice", 1.6), r"rational: no pattern in the errors", SURPRISE),
+            (B.bars([(I["calm"]["slope"], f"{I['calm']['slope']:.2f}", r"calm", WAGE), (I["wild"]["slope"], f"{I['wild']['slope']:.2f}", r"wild", GREY_B)], height=1.3, buff=0.7), r"output's response to money", WAGE),
+            (B.say_(rf"{B_['game']['pi_discretion']:.0f}\%", CB, 84), r"inflation, and nothing for it", CB),
+            (B.say_(rf"{V['sac_ratio']:.1f}", CB, 84), r"Volcker: point-years of output per point", CB),
+            (B.plot((lambda x: 0.15 + 0.7 * max(0, 0.35 - x) / 0.35, INFL), w=3.0, h=1.5), r"flat, then bent in 2021", INFL),
+            (B.pic("gauge_face", 1.6), r"two dials, two forecasts scored", OUTPUT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 28, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del S
+        head = label(r"Part 28, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-eight in twelve lines. <bookmark mark='a'/> Friedman said the trade-off would vanish, and "
             "within a decade it had. Phillips's curve became Samuelson and Solow's menu. You forecast 1973, and the "
@@ -105,7 +91,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from explainer.industry import draw as D
 from videos.economics.econ29.common import *  # noqa: F403
 
@@ -109,14 +111,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how do you solve a problem that never ends? \ \ (dynamic programming)", font_size=25,
-                  color=VALUE),
-            label(r"how do you build, \ calibrate and solve a whole economy with shocks?", font_size=25,
-                  color=TECH),
-            label(r"how close does it come to the data, \ and where does it fail?", font_size=25, color=OUTPUT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: could booms and slumps be an economy's best response to shocks it cannot avoid? "
             "<bookmark mark='a'/> To answer it you need a tool for problems that never end: dynamic programming. "
@@ -124,10 +118,12 @@ class Hook(VoiceoverScene):
             "it. <bookmark mark='c'/> And then the test: how close does it come to the data, and where exactly does "
             "it fail?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.plot((lambda x: 0.5 + 0.3 * np.sin(12 * x), OUTPUT), w=5.4, h=3.0), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"could a slump be the best we can do?", E.ACCENT),
+                B.Panel(B.row(B.pic("repeat", 2.8), B.say_(r"$t = 0, 1, 2, \dots$", VALUE, 90), buff=0.9), r"a tool for problems that never end", VALUE),
+                B.Panel(B.row(B.pic("dice", 2.2), B.arrow(), D.factory(2.8), B.arrow(), D.calculator(1.8), buff=0.7), r"build an economy with shocks, and solve it", TECH),
+                B.Panel(B.row(B.plot((lambda x: 0.5 + 0.3 * np.sin(12 * x), GREY_B), (lambda x: 0.5 + 0.24 * np.sin(12 * x + 0.5), OUTPUT), w=5.4, h=3.0, names=((r"data", 0.25, 0.97, GREY_B), (r"model", 0.8, 0.97, OUTPUT))), D.magnifier(1.1), buff=0.7), r"then: how close, and where does it fail? (schematic)", TRUTH_C),
+            ])
         self.clear_scene()
 
     def title(self):

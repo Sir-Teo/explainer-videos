@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 LETTERS = "ABCDEF"
@@ -102,19 +105,8 @@ class PlayIt(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = VGroup(
-            label(r"Leamer, \ 2007: \ ``Housing \emph{is} the business cycle''", font_size=27, color=HOUSING),
-            label(r"housing is the spending most sensitive to interest rates, \ and to credit", font_size=23,
-                  color=GREY_A),
-            label(r"it turns first because monetary policy and credit conditions turn first", font_size=23,
-                  color=GREY_A),
-            label(r"a model driven only by technology has no reason for houses to lead", font_size=23,
-                  color=TECH),
-            label(r"keep this clue: \ it comes back in chapter eleven, \ and in Parts 30 and 31", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Leamer, \ ``Housing IS the Business Cycle'', \ Jackson Hole Symposium (2007); \ NBER "
-                            r"WP 13428", corner=DR, font_size=12)
+                            r"WP 13428", corner=DR, font_size=16)
         with self.voiceover(
             "In 2007, at the Federal Reserve's Jackson Hole symposium, Edward Leamer gave a paper with the title "
             "Housing Is the Business Cycle. <bookmark mark='a'/> Housing is the kind of spending most sensitive to "
@@ -123,8 +115,11 @@ class PlayIt(VoiceoverScene):
             "driven by technology alone, and in a world driven only by technology there is no reason for houses to "
             "lead. <bookmark mark='d'/> It is a clue, and it comes back in chapter eleven, and in the next two parts."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.house(3.0, color=HOUSING), label("=", font_size=150), B.plot((lambda x: 0.5 + 0.3 * np.sin(12 * x), OUTPUT), w=4.2, h=2.6), buff=0.7), r"Leamer, 2007: housing is the business cycle", HOUSING),
+                B.Panel(B.row(D.house(2.6, color=HOUSING), B.say_(r"\%", HOLD, 190), D.pay_card(2.6), buff=1.0), r"nothing feels interest rates and credit more", HOUSING),
+                B.Panel(B.then(D.bank_building(2.4), D.house(2.2, color=HOUSING), D.factory(2.6)), r"money turns first, so houses do", HOLD),
+                B.Panel(B.row(D.gear(1.0, color=TECH), B.crossed(B.arrow(1.8)), D.house(2.6, color=HOUSING), buff=0.7), r"but this part's model has only technology", TECH),
+                B.Panel(B.row(D.magnifier(1.4), B.say_(r"chapter 11", E.ACCENT, 84), buff=0.8), r"a clue: it comes back", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

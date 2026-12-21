@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -61,22 +64,8 @@ class Flat(VoiceoverScene):
         self.clear_scene()
 
     def anchors(self):
-        rows = VGroup(
-            label(r"why flat?", font_size=28, color=E.ACCENT),
-            label(r"1. \ \ anchored expectations: \ if everyone expects 2\%, \ prices are set as if inflation will "
-                  r"be 2\%, \ whatever the slack", font_size=21, color=EXPECT),
-            label(r"2. \ \ good policy hides the curve: \ a bank that offsets every demand shock leaves no trade-off "
-                  r"to see", font_size=21, color=CB),
-            label(r"3. \ \ the curve itself is flatter: \ global competition, \ fewer price changes \ (Part 30)",
-                  font_size=21, color=WAGE),
-            label(r"Hazell, \ Herre\~no, \ Nakamura and Steinsson, \ 2022: \ across states, \ which share one "
-                  r"central bank, \\ the slope is small, \ and was small even in the early 1980s", font_size=20,
-                  color=OUTPUT),
-            label(r"so the disinflation of the 1980s came mostly from expectations, \ not from slack", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Hazell, \ Herre\~no, \ Nakamura and Steinsson, \ QJE 137(3) (2022): \ 1299--1344",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Why so flat? Three answers, all partly true. <bookmark mark='a'/> First, anchored expectations: once "
             "everyone expects two percent, prices and wages are set as if inflation will be two percent, whatever "
@@ -89,8 +78,12 @@ class Flat(VoiceoverScene):
             "<bookmark mark='e'/> If so, the great disinflation came mostly from Volcker changing what people "
             "expected, not from the slack he created."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.plot((lambda x: 0.45 - 0.1 * x, INFL)), r"why so flat?", INFL),
+                B.Panel(B.row(B.named(B.say_(r"2\%", EXPECT, 130), r"what everyone expects", EXPECT, 42), B.pic("lock", 2.2), buff=1.4), r"1. expectations are anchored", EXPECT),
+                B.Panel(B.row(D.bank_building(2.6), B.pic("eye_crossed", 2.4), buff=1.0), r"2. good policy hides the curve", CB),
+                B.Panel(B.row(D.world_map(4.8, color=GREY_D), D.price_tag("$", 2.0), B.pic("lock", 1.5), buff=0.6), r"3. or it is flatter: world competition, fewer changes", GREY_A),
+                B.Panel(B.row(B.many(lambda j: Square(0.5, stroke_width=0, fill_color=UNEMP, fill_opacity=0.35 + 0.6 * ((j * 7) % 10) / 10), 24, 8, 0.12), D.bank_building(2.2), buff=0.9), r"compare states: one bank, many job markets", UNEMP),
+                B.Panel(B.stack([(r"changed expectations", 4, EXPECT), (r"slack", 1, UNEMP)]), r"what beat the great inflation, then? (schematic)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

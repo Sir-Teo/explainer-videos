@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -12,19 +15,8 @@ class Natural(VoiceoverScene):
         self.lesson()
 
     def idea(self):
-        rows = VGroup(
-            label(r"Friedman (1968) and Phelps (1967): \ workers and firms care about \emph{real} wages", font_size=24,
-                  color=E.ACCENT),
-            label(r"a wage deal builds in the inflation both sides expect", font_size=23, color=WAGE),
-            MathTex(r"\pi = \pi^e - \beta\,(u - u^*)", font_size=46, color=WHITE),
-            label(r"$u^*$: \ the natural rate, \ set by the labour market's frictions \ (Part 24)", font_size=22,
-                  color=OUTPUT),
-            label(r"unemployment is below $u^*$ only while inflation runs above what people expect", font_size=23,
-                  color=INFL),
-            label(r"so there is a curve for every level of expected inflation", font_size=23, color=EXPECT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Friedman, \ AER 58(1) (1968); \ Phelps, \ Economica 34(135) (1967): \ 254--281",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Friedman's argument, which Edmund Phelps had made a year earlier in a different form, starts with what "
             "people bargain over. <bookmark mark='a'/> Workers care about what their wages buy, and so do firms. So "
@@ -36,10 +28,14 @@ class Natural(VoiceoverScene):
             "<bookmark mark='e'/> So there is not one curve but a whole family, one for every level of expected "
             "inflation."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=WAGE), B.pic("speech", 2.0), D.factory(2.4), buff=0.8), r"start with what people bargain over", E.ACCENT),
+                B.Panel(B.row(D.note_bill(2.6), B.arrow(), D.cart(2.6), buff=0.9), r"what a wage buys: so inflation is built in", WAGE),
+                B.Panel(MathTex(r"\pi = \pi^e - a\,(u - u^*)", font_size=170), r"expected inflation, less a term in slack", INFL),
+                B.Panel(B.row(D.person(2.4, color=UNEMP), B.pic("matching", 2.4), D.factory(2.4), buff=0.8), r"$u^*$: what search alone leaves unemployed", UNEMP),
+                B.Panel(B.row(B.people(5, WAGE, 1.4), label("!", font_size=200, color=SURPRISE), buff=0.9), r"below it only while people are surprised", SURPRISE),
+                B.Panel(B.plot(*[((lambda x, k=k: 0.08 + 0.18 * k + 0.4 * (1 - x) ** 2, INFL)) for k in range(3)], names=((r"expect more", 1.0, 0.46, INFL), (r"expect less", 1.0, 0.08, GREY_A))), r"one curve for every expectation", INFL),
+            ], tag=tag)
         self.clear_scene()
 
     def accelerate(self):
@@ -85,17 +81,6 @@ class Natural(VoiceoverScene):
         self.clear_scene()
 
     def lesson(self):
-        rows = VGroup(
-            label(r"the accelerationist lesson", font_size=28, color=E.ACCENT),
-            label(r"in the long run the curve is vertical at $u^*$: \ no permanent trade-off", font_size=24,
-                  color=OUTPUT),
-            label(r"in the short run, \ surprises move unemployment; \ surprises cannot last", font_size=24,
-                  color=INFL),
-            label(r"so steady inflation buys nothing; \ rising inflation buys a little, \ for a while", font_size=24,
-                  color=EXPECT),
-            label(r"the NAIRU: \ the non-accelerating-inflation rate of unemployment", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "The lesson. <bookmark mark='a'/> In the long run the curve is vertical, at the natural rate: there is "
             "no permanent trade-off. <bookmark mark='b'/> In the short run, surprises move unemployment, but "
@@ -104,8 +89,11 @@ class Natural(VoiceoverScene):
             "the NAIRU, the unemployment rate at which inflation does not accelerate. It is the number every "
             "central bank tries to estimate, and nobody can see directly."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.chalkboard(3.8)), r"the lesson", E.ACCENT),
+                B.Panel(VGroup(B.plot((lambda x: 0.5, "#0B1016"), w=5.8, h=3.2), Line([0, -1.6, 0], [0, 1.6, 0], stroke_width=10, color=INFL)), r"in the long run: vertical, no trade", INFL),
+                B.Panel(B.row(label("!", font_size=200, color=SURPRISE), B.arrow(), B.crossed(B.pic("repeat", 2.2)), buff=0.9), r"surprises work, but can't be kept up", SURPRISE),
+                B.Panel(B.row(B.named(label(r"\$0", font_size=120, color=GREY_A), r"steady inflation buys", GREY_A, 42), B.named(B.coins(2, 0.9), r"rising inflation buys, for a while", INFL, 42), buff=1.6), r"what does it get you?", INFL),
+                B.Panel(B.row(B.say_(r"NAIRU", UNEMP, 130), B.pic("eye_crossed", 2.2), buff=0.9), r"all banks estimate it; nobody can see it", UNEMP),
+            ])
         self.clear_scene()

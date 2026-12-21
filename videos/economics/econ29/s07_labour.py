@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -13,20 +16,7 @@ class Labour(VoiceoverScene):
         self.lottery()
 
     def substitution(self):
-        rows = VGroup(
-            label(r"hours worked swing almost as much as output: \ a model of the cycle must explain why",
-                  font_size=23, color=HOURS),
-            MathTex(r"u(c, n) = \log c - A\, \frac{n^{1 + 1/\varphi}}{1 + 1/\varphi}", font_size=38),
-            label(r"a \emph{temporary} rise in the wage: \ work now, \ rest later, \ when work pays less",
-                  font_size=23, color=E.ACCENT),
-            label(r"intertemporal substitution: \ like a fisherman who fishes hardest when the fish are running",
-                  font_size=22, color=GREY_A),
-            label(r"$\varphi$, \ the Frisch elasticity: \ the \% change in hours per 1\% change in a temporary wage",
-                  font_size=23, color=HOURS),
-            label(r"a permanent rise does much less: \ richer people also want more leisure", font_size=22,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Lucas and Rapping, \ \emph{JPE} 77(5) (1969); \ Frisch (1932)", corner=DR, font_size=12)
+        tag = published_tag(r"Lucas and Rapping, \ \emph{JPE} 77(5) (1969); \ Frisch (1932)", corner=DR, font_size=16)
         with self.voiceover(
             "The model so far has no labour. But in the data, hours worked swing almost as much as output, so a "
             "model of the cycle must say why people work more in booms. <bookmark mark='a'/> Give the household a "
@@ -39,10 +29,14 @@ class Labour(VoiceoverScene):
             "<bookmark mark='e'/> A permanent rise does much less, because people who are richer for good also "
             "want more leisure, and the two pulls roughly cancel."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.bars([(4, "", r"output", OUTPUT), (3.7, "", r"hours", HOURS)], width=1.8, buff=2.6), r"over the cycle, hours swing almost as much (schematic)", HOURS),
+                B.Panel(B.row(D.person(2.4, color=HOURS), B.pic("clock", 2.2), B.say_(r"$\varphi$", HOURS, 170), buff=0.9), r"give the household a dislike of working", HOURS),
+                B.Panel(B.row(B.named(D.wrench(2.0), r"pay is high: work now", PROD, 44), B.arrow(), B.named(D.bed(2.6), r"pay is low: rest later", GREY_A, 44), buff=0.9), r"the smart response to a boom", PROD),
+                B.Panel(B.row(D.person(2.4, color=HOURS), B.pic("fish", 1.4), B.pic("fish", 1.4), B.pic("fish", 1.4), buff=0.5), r"fish hardest when the fish are running", CONS),
+                B.Panel(MathTex(r"\varphi = \frac{\%\ \text{change in hours}}{\%\ \text{change in a passing wage}}", font_size=96), r"the Frisch elasticity", HOURS),
+                B.Panel(B.row(B.named(B.arrow(2.2, HOURS), r"it pays more: work", HOURS, 42), D.person(2.2, color=HOURS), B.named(B.arrow(2.2, HOLD).flip(), r"I'm richer: rest", HOLD, 42), buff=0.7), r"a raise for good: the two pulls cancel", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def frisch(self):

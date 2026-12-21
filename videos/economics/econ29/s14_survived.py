@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -15,19 +18,8 @@ class Survived(VoiceoverScene):
         self.others()
 
     def method(self):
-        rows = VGroup(
-            label(r"what the real business cycle left behind", font_size=27, color=E.ACCENT),
-            label(r"households and firms that optimize, \ looking ahead", font_size=22, color=VALUE),
-            label(r"the whole economy in equilibrium at once, \ shocks and all", font_size=22, color=OUTPUT),
-            label(r"solve it on a computer; \ simulate it; \ compare its moments and responses with the data",
-                  font_size=22, color=TECH),
-            label(r"add frictions where the data demand them: \ sticky prices, \ money, \ credit, \ search",
-                  font_size=22, color=INVEST),
-            label(r"the result has a name: \ dynamic stochastic general equilibrium, \ DSGE", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Kydland and Prescott, \ Nobel Prize in Economic Sciences, \ 2004", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "So why did the method win? <bookmark mark='a'/> Because of what it left behind. "
             "<bookmark mark='b'/> Households and firms that optimize and look ahead, so that their behaviour does "
@@ -39,28 +31,22 @@ class Survived(VoiceoverScene):
             "model, and every central bank runs one. Kydland and Prescott shared the Nobel Prize in 2004, for "
             "this and for their work on time consistency."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.trophy(2.4), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"so why did the method win?", E.ACCENT),
+                B.Panel(B.row(D.parcel(2.4), buff=1), r"because of what it left behind", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=CONS), B.pic("two_paths", 2.4), buff=0.8), r"people who look ahead, and react to policy", CONS),
+                B.Panel(B.row(D.house(1.8), B.arrow(1.2), D.factory(2.0), B.arrow(1.2), D.shop(1.9), B.pic("dice", 1.4), buff=0.4), r"the whole economy at once, shocks inside", OUTPUT),
+                B.Panel(B.row(D.laptop(2.8), B.plot((lambda x: 0.1 + 0.75 * np.sin(3 * x) ** 2, OUTPUT), (lambda x: 0.1 + 0.62 * np.sin(3 * x + 0.1) ** 2, GREY_B), w=4.4, h=2.6), buff=0.9), r"a computer, and the habit of comparing", TECH),
+                B.Panel(B.row(*[B.note_(t, HOLD, 42, 2.7) for t in (r"sticky prices", r"money", r"credit", r"search")], buff=0.3), r"a place to put frictions", HOLD),
+                B.Panel(B.row(D.bank_building(2.6), B.say_(r"DSGE", E.ACCENT, 100), D.trophy(1.8), buff=0.8), r"every central bank runs one; a Nobel in 2004", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def wedges(self):
-        items = VGroup(
-            label(r"Chari, \ Kehoe and McGrattan, \ 2007: \ business cycle accounting", font_size=25,
-                  color=E.ACCENT),
-            label(r"keep the growth model; \ let four `wedges' absorb everything it gets wrong", font_size=22,
-                  color=GREY_A),
-            label(r"efficiency: \ output from inputs \ (the Solow residual)", font_size=22, color=TECH),
-            label(r"labour: \ a gap between what an hour is worth to workers and to firms", font_size=22,
-                  color=HOURS),
-            label(r"investment: \ a gap between saving and the return on capital", font_size=22, color=INVEST),
-            label(r"government: \ spending and net exports", font_size=22, color=GREY_B),
-            label(r"then ask which wedge made each recession; \ each points to the friction a model needs",
-                  font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Chari, \ Kehoe and McGrattan, \ \emph{Econometrica} 75(3) (2007)", corner=DR,
-                            font_size=12)
+                            font_size=16)
+        def wedge(color, h=1.7):
+            return Polygon([-0.65, 0, 0], [0.65, 0, 0], [0, -h, 0], stroke_width=0, fill_color=color, fill_opacity=0.9)
         with self.voiceover(
             "The model also became a measuring instrument. <bookmark mark='a'/> In 2007, V. V. Chari, Patrick "
             "Kehoe and Ellen McGrattan proposed business cycle accounting. <bookmark mark='b'/> Keep the growth "
@@ -71,10 +57,16 @@ class Survived(VoiceoverScene):
             "spending. <bookmark mark='g'/> Measure the wedges from the data, feed them back one at a time, and see "
             "which one made each recession. Each wedge points to the kind of friction a better model needs."
         ) as vo:
-            self.play(FadeIn(items[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdefg", items[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(D.wrench(2.2), B.pic("gauge_face", 2.6), buff=1.0), r"the model became a measuring instrument", E.ACCENT),
+                B.Panel(B.row(label(r"2007", font_size=120, color=GREY_A), D.book(2.0), buff=0.9), r"business cycle accounting", GREY_A),
+                B.Panel(B.row(*[wedge(c) for c in (TECH, HOURS, INVEST, GREY_B)], buff=0.7), r"four wedges take up all it gets wrong", E.ACCENT),
+                B.Panel(B.row(wedge(TECH), D.factory(2.8), buff=1.0), r"efficiency: output from given inputs", TECH),
+                B.Panel(B.row(D.person(2.4, color=HOURS), wedge(HOURS), D.factory(2.4), buff=0.8), r"labour: like a tax on work", HOURS),
+                B.Panel(B.row(B.coins(4, 1.7), wedge(INVEST), D.tower_crane(2.4), buff=0.9), r"investment: like a tax on saving", INVEST),
+                B.Panel(B.row(wedge(GREY_B), D.capitol(2.8), buff=1.0), r"and government spending", GREY_A),
+                B.Panel(B.row(*[wedge(c) if k != 1 else VGroup(wedge(c)).scale(1.5) for k, c in enumerate((TECH, HOURS, INVEST, GREY_B))], buff=0.7), r"which wedge made each recession? (schematic)", HOURS),
+            ], tag=tag)
         self.clear_scene()
 
     def labour_wedge(self):

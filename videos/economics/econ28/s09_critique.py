@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -59,19 +62,8 @@ class Critique(VoiceoverScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = VGroup(
-            label(r"Lucas, \ 1976: \ ``Econometric policy evaluation: \ a critique''", font_size=25,
-                  color=E.ACCENT),
-            label(r"a model's coefficients summarize how people behaved under the old policy", font_size=23,
-                  color=CB),
-            label(r"people's decisions depend on what they expect policy to do", font_size=23, color=EXPECT),
-            label(r"so to evaluate a new policy, \ model what people want and know, \ not past correlations",
-                  font_size=23, color=OUTPUT),
-            label(r"the reason macroeconomics rebuilt itself on tastes, \ technology and expectations \ (Part 29)",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Lucas, \ Carnegie-Rochester Conference Series 1 (1976): \ 19--46", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Lucas's paper was called Econometric policy evaluation: a critique. <bookmark mark='a'/> A model's "
             "coefficients summarize how people behaved under the old policy. <bookmark mark='b'/> But their "
@@ -80,8 +72,11 @@ class Critique(VoiceoverScene):
             "<bookmark mark='d'/> That argument is the reason macroeconomics rebuilt itself, from the late 1970s, on "
             "people's tastes, firms' technology and everyone's expectations. Part twenty-nine is the first result."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(2.4), B.say_(r"a critique", E.ACCENT, 90), buff=0.9), r"Lucas on judging policies", E.ACCENT),
+                B.Panel(B.row(B.table_(w=3.4, h=2.4), label("=", font_size=110), B.note_(r"the old policy", GREY_B, 54), buff=0.7), r"coefficients describe life under old rules", GREY_A),
+                B.Panel(B.row(D.capitol(2.4), B.arrow(), D.person(2.2, color=EXPECT), B.arrow(), D.cart(2.2), buff=0.6), r"but people act on what they expect of policy", EXPECT),
+                B.Panel(B.row(B.crossed(B.table_(w=2.8, h=2.0)), D.person(2.4, color=OUTPUT), D.magnifier(1.0), buff=1.0), r"so model wants and knowledge, not correlations", OUTPUT),
+                B.Panel(B.row(*[B.named(m, t, OUTPUT, 42) for m, t in ((D.person(1.8, color=OUTPUT), r"tastes"), (D.gear(0.85), r"technology"), (B.pic("light_bulb", 1.8), r"expectations"))], buff=1.6), r"macroeconomics, rebuilt. Part 29 is next", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

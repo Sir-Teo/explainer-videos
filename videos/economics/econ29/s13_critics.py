@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -15,21 +18,8 @@ class Critics(VoiceoverScene):
         self.called()
 
     def summers(self):
-        rows = VGroup(
-            label(r"Lawrence Summers, \ ``Some Skeptical Observations on Real Business Cycle Theory'', \ 1986",
-                  font_size=23, color=E.ACCENT),
-            label(r"the parameters: \ the labour-supply response the theory needs is not what workers show",
-                  font_size=21, color=HOURS),
-            label(r"the shocks: \ what are they? \ Where is the evidence of technical regress in recessions?",
-                  font_size=21, color=TECH),
-            label(r"prices: \ the theory predicts how wages and interest rates move; \ those predictions go "
-                  r"unchecked", font_size=21, color=PROD),
-            label(r"exchange: \ in the Depression, \ markets and banks broke down; \ the theory has no room for "
-                  r"that", font_size=21, color=HOLD),
-            label(r"Prescott, \ in the same issue: \ theory ahead of measurement", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Summers; \ Prescott, \ ``Response to a Skeptic'', \ Federal Reserve Bank of Minneapolis "
-                            r"\emph{Quarterly Review} 10(4) (1986)", corner=DR, font_size=12)
+                            r"\emph{Quarterly Review} 10(4) (1986)", corner=DR, font_size=16)
         with self.voiceover(
             "The first sharp critique came in 1986, in the same issue of the Minneapolis Fed's Quarterly Review "
             "that carried Prescott's case. Lawrence Summers called it some skeptical observations. "
@@ -41,27 +31,19 @@ class Critics(VoiceoverScene):
             "without money, credit or failures has nothing to say about that. <bookmark mark='e'/> Prescott's "
             "reply, in the same issue, was that theory was ahead of measurement: better data would come round."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=HOLD), B.bubble(r"some skeptical observations", HOLD, 48), buff=0.4), r"Lawrence Summers, 1986", HOLD),
+                B.Panel(B.bars([(0.5, "", r"what workers show", HOURS), (3, "", r"what it needs", HOLD)], width=1.8, buff=2.8), r"1. the parameters (schematic)", HOURS),
+                B.Panel(B.row(D.gear(1.0, color=TECH), B.arrow(1.8, HOLD).flip(), label("?", font_size=170, color=HOLD), buff=0.7), r"2. the shocks: does technology go backwards?", TECH),
+                B.Panel(B.row(D.price_tag("?", 2.2), B.say_(r"\% ?", GREY_A, 130), buff=1.2), r"3. wages and interest rates: unchecked", GREY_A),
+                B.Panel(B.row(B.crossed(D.bank_building(2.8)), B.crossed(D.shop(2.6)), buff=1.4), r"4. the Depression: banks and markets broke", HOLD),
+                B.Panel(B.row(D.person(2.4, color=TECH), B.bubble(r"theory is ahead of measurement", TECH, 48), buff=0.4), r"Prescott's reply", TECH),
+            ], tag=tag)
         self.clear_scene()
 
     def var(self):
-        rows = VGroup(
-            label(r"Jordi Gal\'i, \ 1999: \ let the data say what a technology shock is", font_size=25,
-                  color=E.ACCENT),
-            label(r"a vector autoregression in two series: \ productivity's growth, \ and hours", font_size=22,
-                  color=GREY_A),
-            label(r"identify technology as the only shock that moves productivity \emph{for ever}", font_size=22,
-                  color=TECH),
-            label(r"(Blanchard and Quah's long-run restriction, \ 1989)", font_size=20, color=GREY_B),
-            label(r"demand shocks can move productivity for a while, \ through hoarding; \ only technology moves "
-                  r"it in the long run", font_size=21, color=HOURS),
-            label(r"then ask: \ what does that shock do to hours?", font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Gal\'i, \ \emph{AER} 89(1) (1999); \ Blanchard and Quah, \ \emph{AER} 79(4) (1989)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The decisive test came from Jordi Galí in 1999. <bookmark mark='a'/> Instead of measuring technology "
             "with the Solow residual, let the data say what a technology shock is. <bookmark mark='b'/> Fit a "
@@ -72,10 +54,15 @@ class Critics(VoiceoverScene):
             "firms hoard labour, but only technology can change it permanently. <bookmark mark='f'/> Having found "
             "the technology shock that way, ask what it does to hours."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.6, color=E.ACCENT), label(r"1999", font_size=130, color=E.ACCENT), buff=1.0), r"Jordi Gal\'i's test", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.calculator(1.8)), D.magnifier(1.3), buff=1.2), r"don't assume the shock: let the data name it", GREY_A),
+                B.Panel(B.plot((lambda x: 0.68 + 0.13 * np.sin(17 * x), PROD), (lambda x: 0.28 + 0.13 * np.sin(17 * x + 2), HOURS), names=((r"output an hour", 1.0, 0.7, PROD), (r"hours", 1.0, 0.3, HOURS))), r"two series, fitted together (schematic)", PROD),
+                B.Panel(B.plot((lambda x: 0.25 if x < 0.3 else 0.75, TECH)), r"technology: whatever lifts productivity for ever", TECH),
+                B.Panel(B.row(D.book(2.0), label(r"1989", font_size=120, color=GREY_A), buff=0.9), r"Blanchard and Quah's idea", GREY_A),
+                B.Panel(B.plot((lambda x: 0.4 if x < 0.2 else 0.75, TECH), (lambda x: 0.4 if x < 0.2 else 0.4 - 0.3 * np.exp(-7 * (x - 0.2)), HOLD), names=((r"technology", 1.0, 0.75, TECH), (r"demand", 1.0, 0.38, HOLD))), r"demand's mark fades; technology's stays", HOLD),
+                B.Panel(B.row(D.gear(1.0, color=TECH), B.arrow(), B.pic("clock", 2.0), label("?", font_size=160, color=HOURS), buff=0.7), r"then ask: what happens to hours?", HOURS),
+            ], tag=tag)
         self.clear_scene()
 
     def _panel(self, G, center, title, col):
@@ -140,21 +127,8 @@ class Critics(VoiceoverScene):
         self.clear_scene()
 
     def money(self):
-        rows = VGroup(
-            label(r"and money", font_size=28, color=E.ACCENT),
-            label(r"in the model, \ money does not exist; \ the central bank cannot matter", font_size=22,
-                  color=GREY_A),
-            label(r"Friedman and Schwartz, \ 1963: \ the money supply fell by a third, \ 1929--33", font_size=22,
-                  color=INVEST),
-            label(r"Romer and Romer, \ 1989: \ after each deliberate tightening, \ output fell", font_size=22,
-                  color=TECH),
-            label(r"1981--82: \ the Volcker recession, \ chosen to end inflation \ (Part 28)", font_size=22,
-                  color=HOURS),
-            label(r"and housing, \ the most interest-sensitive spending, \ turns first \ (chapter two)",
-                  font_size=22, color=HOUSING),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Friedman and Schwartz (1963); \ Romer and Romer, \ \emph{NBER Macroeconomics Annual} "
-                            r"(1989)", corner=DR, font_size=12)
+                            r"(1989)", corner=DR, font_size=16)
         with self.voiceover(
             "The third front was money. <bookmark mark='a'/> The model has no money, so in it the central bank "
             "cannot matter at all. <bookmark mark='b'/> But Milton Friedman and Anna Schwartz had shown that "
@@ -166,10 +140,14 @@ class Critics(VoiceoverScene):
             "first. All of this says money and interest rates move output, and the next two parts build models in "
             "which they do."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.note_bill(3.6), label("?", font_size=170, color=HOLD), buff=0.8), r"the third front: money", HOLD),
+                B.Panel(B.row(B.crossed(D.note_bill(2.8)), D.bank_building(2.8), buff=1.2), r"none in the model, so the bank can't matter", GREY_A),
+                B.Panel(B.bars([(100, "", r"1929", GREY_B), (67, r"a third gone", r"1933", HOLD)], width=1.8, buff=2.8), r"America's money", HOLD),
+                B.Panel(B.then(D.folder(2.2), B.note_(r"the Fed tightens", HOLD, 44), B.note_(r"output falls", OUTPUT, 44)), r"the Romers read the records: each time", HOLD),
+                B.Panel(B.row(label(r"1981--82", font_size=120, color=HOLD), D.bank_building(2.6), buff=1.0), r"chosen, to end inflation", HOLD),
+                B.Panel(B.then(B.say_(r"\%", HOLD, 150), D.house(2.4, color=HOUSING), D.factory(2.4)), r"and houses turn first: so money moves output", HOUSING),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

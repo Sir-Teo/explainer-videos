@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -65,15 +68,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def desk(self):
-        rows = VGroup(
-            label(r"the forecaster's toolkit", font_size=27, color=E.ACCENT),
-            label(r"core inflation as the trend; \ energy and food as shocks that pass", font_size=22, color=WAGE),
-            label(r"expectations from surveys and from bond markets", font_size=22, color=EXPECT),
-            label(r"slack from unemployment, \ or openings per unemployed person", font_size=22, color=UNEMP),
-            label(r"at the bargaining table: \ wage deals that build in expected inflation, \ and cost-of-living "
-                  r"clauses that index to past inflation", font_size=21, color=CB),
-            label(r"indexation spreads in high inflation, \ and makes it harder to stop", font_size=22, color=INFL),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "The working forecaster's toolkit follows from this part. <bookmark mark='a'/> Core inflation as the "
             "trend, with energy and food treated as shocks that usually pass. <bookmark mark='b'/> Expectations, "
@@ -84,8 +78,12 @@ class Practice(VoiceoverScene):
             "<bookmark mark='e'/> Those clauses spread when inflation is high, as they did in the 1970s, and make it "
             "harder to bring down."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.laptop(3.0), B.pic("clipboard", 2.4), buff=1.0), r"the working forecaster's toolkit", E.ACCENT),
+                B.Panel(B.row(B.named(D.cart(2.0), r"core: the trend", INFL, 42), B.named(VGroup(B.crossed(D.drop(1.2)), B.crossed(D.loaf(1.4))).arrange(RIGHT, buff=0.5), r"energy, food: passing shocks", GREY_B, 42), buff=1.6), r"1. core inflation", INFL),
+                B.Panel(B.row(*[B.named(m, t, EXPECT, 42) for m, t in ((D.house(1.8), r"households"), (D.factory(2.0), r"firms"), (D.certificate(2.0, title="BOND"), r"markets"))], buff=1.5), r"2. what people expect", EXPECT),
+                B.Panel(B.row(B.people(8, UNEMP, 1.3, 8, lit=(0, 1), other=GREY_D), buff=1), r"3. slack: who is out of work, how many jobs open", UNEMP),
+                B.Panel(B.row(D.person(2.2, color=WAGE), D.certificate(3.0, title="COST OF LIVING"), D.factory(2.4), buff=0.8), r"4. what wage deals build in", WAGE),
+                B.Panel(B.row(D.price_tag("$ UP", 2.2), VGroup(B.arrow(1.6), B.arrow(1.6).flip()).arrange(DOWN, buff=0.4), D.note_bill(2.6), buff=0.8), r"clauses that chase prices keep them moving", HOLD),
+            ])
         self.clear_scene()

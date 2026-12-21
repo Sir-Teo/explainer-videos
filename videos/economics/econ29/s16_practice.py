@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -104,17 +107,7 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def workflow(self):
-        steps = [
-            (r"1. \ write the conditions", r"optimality, \ markets, \ shocks", VALUE),
-            (r"2. \ the steady state", r"match the long-run facts", INVEST),
-            (r"3. \ calibrate or estimate", r"the parameters", E.ACCENT),
-            (r"4. \ solve", r"linearize; \ count the roots", TECH),
-            (r"5. \ test", r"moments and responses \ against the data", OUTPUT),
-            (r"6. \ use", r"a forecast, \ a scenario, \ a policy", HOURS),
-        ]
-        rows = VGroup(*[VGroup(label(a, font_size=23, color=c), label(b, font_size=20, color=GREY_A)).arrange(
-            RIGHT, buff=0.4) for a, b, c in steps]).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "The modeller's job follows this part step by step. <bookmark mark='a'/> Write down the conditions: "
             "optimality, market clearing, and the shocks. <bookmark mark='b'/> Find the steady state, and make it "
@@ -123,8 +116,13 @@ class Practice(VoiceoverScene):
             "model's moments and responses against the data's, honestly, misses included. "
             "<bookmark mark='f'/> And only then use it: for a forecast, a scenario, or a policy question."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.laptop(3.0), B.pic("clipboard", 2.4), buff=1.0), r"the modeller's job, step by step", E.ACCENT),
+                B.Panel(B.row(B.say_(r"1", VALUE, 150), MathTex(r"u'(c) = \beta\,\mathbb{E}[u'(c')R]", font_size=96), buff=0.9), r"write down the conditions", VALUE),
+                B.Panel(B.row(B.say_(r"2", INVEST, 150), D.scales(2.8), buff=1.0), r"find the steady state, and match the long run", INVEST),
+                B.Panel(B.row(B.say_(r"3", E.ACCENT, 150), B.pic("gauge_face", 2.8), buff=1.0), r"set the parameters", E.ACCENT),
+                B.Panel(B.row(B.say_(r"4", TECH, 150), B.plot((lambda x: 0.8 - 0.65 * x, TECH), (lambda x: 0.25 + 0.4 * x, GREY_B), w=4.4, h=2.6), buff=0.9), r"solve: linearize, and count the roots", TECH),
+                B.Panel(B.row(B.say_(r"5", OUTPUT, 150), D.magnifier(1.3), buff=1.0), r"test against the data, misses included", OUTPUT),
+                B.Panel(B.row(B.say_(r"6", CONS, 150), B.plot((lambda x: 0.3 + 0.45 * x, CONS), w=4.4, h=2.6), D.capitol(2.0), buff=0.8), r"and only then use it", CONS),
+            ], tag=tag)
         self.clear_scene()

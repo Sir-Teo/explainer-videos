@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from explainer.industry import draw as D
 from videos.economics.econ28.common import *  # noqa: F403
 
@@ -107,23 +109,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why did the menu of the 1960s vanish?", font_size=26, color=INFL),
-            label(r"how do people form their expectations, \ and why do they matter so much?", font_size=26,
-                  color=EXPECT),
-            label(r"and how do you bring inflation down once everyone expects it?", font_size=26, color=CB),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: can a country buy lower unemployment with higher inflation? "
             "<bookmark mark='a'/> Why did the menu of the 1960s vanish? <bookmark mark='b'/> How do people form "
             "their expectations of inflation, and why do those expectations matter so much? "
             "<bookmark mark='c'/> And how do you bring inflation down once everyone expects it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(B.people(5, UNEMP, 1.4), r"fewer out of work", UNEMP, 42), B.arrow(), B.named(D.price_tag("$ UP", 2.6), r"faster prices", INFL, 42), label("?", font_size=140, color=E.ACCENT), buff=0.6), r"can a country buy one with the other?", E.ACCENT),
+                B.Panel(B.row(B.crossed(B.plot((lambda x: 0.1 + 0.8 * (1 - x) ** 2.2, INFL), w=4.6, h=2.8)), label(r"1960s", font_size=110, color=GREY_A), buff=0.9), r"why did the menu vanish?", INFL),
+                B.Panel(B.row(D.person(2.4, color=EXPECT), B.bubble(r"prices will rise 5\%", EXPECT, 50), buff=0.4), r"how do people form expectations?", EXPECT),
+                B.Panel(B.row(D.bank_building(2.8), B.arrow(), B.plot((lambda x: 0.85 - 0.6 * x, INFL), w=4.0, h=2.6), buff=0.9), r"and how do you bring it down?", CB),
+            ])
         self.clear_scene()
 
     def title(self):
