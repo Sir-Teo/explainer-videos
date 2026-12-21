@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -61,22 +64,8 @@ class Buffer(VoiceoverScene):
     def problem(self):
         b = load("buffer")
         P = b["params"]
-        rows = VGroup(
-            label(r"the buffer-stock household \ (Angus Deaton, \ 1991; \ Christopher Carroll, \ 1997)", font_size=25,
-                  color=E.ACCENT),
-            MathTex(r"y_t = P_t\,\theta_t, \qquad P_{t+1} = G\,P_t\,\psi_{t+1}", font_size=38, color=INCOME),
-            label(rf"permanent shocks $\psi$ and transitory shocks $\theta$, \ each with a spread of "
-                  rf"{100 * P['perm_sd']:.0f}\%; \ a {100 * P['p_zero']:.1f}\% chance a year of no income at all",
-                  font_size=21, color=RISK),
-            label(r"no borrowing; \ impatient: \ it would like to borrow against its rising income", font_size=21,
-                  color=GREY_A),
-            MathTex(r"m = \frac{\text{cash on hand}}{P}, \qquad c(m)^{-\gamma} = \beta R\; \mathbb{E}\big[(G\psi'\, "
-                    r"c(m'))^{-\gamma}\big], \qquad m' = \frac{R\,(m - c)}{G\psi'} + \theta'", font_size=34),
-            label(rf"$\beta = {P['beta']}$, \ $R = {P['R']}$, \ $\gamma = {P['gamma']:g}$, \ income growth "
-                  rf"$G = {P['G']}$: \ a year a period", font_size=20, color=GREY_B),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Zeldes, QJE 104(2) (1989); \ Deaton, Econometrica 59(5) (1991); \ Carroll, QJE "
-                            r"112(1) (1997)", corner=DR, font_size=12)
+                            r"112(1) (1997)", corner=DR, font_size=16)
         with self.voiceover(
             "Stephen Zeldes showed in 1989 that prudence bends the consumption function. Angus Deaton and "
             "Christopher Carroll built the household that bears its name. <bookmark mark='a'/> Income is a "
@@ -89,27 +78,19 @@ class Buffer(VoiceoverScene):
             "next year's cash depends on what it saves. <bookmark mark='e'/> These are the Island's planted "
             "parameters."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=SAVE), B.coins(4, 1.8), D.umbrella(2.4, color=RISK), buff=0.8), r"the household that keeps a buffer", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.2 + 0.5 * x, INCOME), (lambda x: 0.2 + 0.5 * x + 0.09 * np.sin(31 * x) + 0.05 * np.sin(53 * x), GREY_B)), r"income: a trend, plus bumps", INCOME),
+                B.Panel(B.many(lambda k: Square(0.26, stroke_width=0, fill_color=RISK if k == 87 else GREY_D, fill_opacity=1), 200, 25, 0.08), r"one year in 200: no income at all", RISK),
+                B.Panel(B.row(B.crossed(D.pay_card(2.8)), D.person(2.4, color=SPEND), B.bubble(r"now!", SPEND, 50), buff=0.6), r"it can't borrow, and it is impatient", GREY_A),
+                B.Panel(MathTex(r"c(m)^{-\gamma} = \beta R\; \mathbb{E}\big[(G\psi'\, c(m'))^{-\gamma}\big]", font_size=92), r"cash on hand $m$ decides everything", WHITE),
+                B.Panel(MathTex(rf"\beta = {P['beta']},\;\; R = {P['R']},\;\; \gamma = {P['gamma']:g},\;\; G = {P['G']}", font_size=84, color=GREY_A), r"the Island's planted numbers", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def egm(self):
         b = load("buffer")
-        steps = VGroup(
-            label(r"the endogenous grid method \ (Carroll, \ 2006)", font_size=27, color=E.ACCENT),
-            label(r"1. \ fix a grid of what is carried forward, \ $a = m - c$", font_size=24, color=SAVE),
-            label(r"2. \ for each $a$, \ average the right side over next year's shocks, \ using the last guess of "
-                  r"$c(\cdot)$", font_size=24, color=RISK),
-            label(r"3. \ invert: \ $c = \big(\beta R\, \mathbb{E}[\ldots]\big)^{-1/\gamma}$, \ \ and set $m = a + c$",
-                  font_size=24, color=SPEND),
-            label(r"4. \ the pairs $(m, c)$ are the new consumption function; \ repeat until it stops changing",
-                  font_size=24, color=WHITE),
-            label(rf"no equation solved numerically: \ {b['iterations']} rounds, \ a fraction of a second", font_size=22,
-                  color=GREY_B),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Carroll, Economics Letters 91(3) (2006): \ 312--320", corner=DR, font_size=12)
+        tag = published_tag(r"Carroll, Economics Letters 91(3) (2006): \ 312--320", corner=DR, font_size=16)
         with self.voiceover(
             "How do you solve it? The obvious way, for each level of cash, searches for the consumption that "
             "satisfies the Euler equation, a root found again and again. <bookmark mark='a'/> In 2006 Carroll "
@@ -122,10 +103,14 @@ class Buffer(VoiceoverScene):
             f"No equation solved numerically. Here it takes {b['iterations']} rounds and a fraction of a second. "
             "Part fifty-two solves economies of a hundred thousand such households this way."
         ) as vo:
-            self.play(FadeIn(steps[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", steps[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.magnifier(1.2), B.pic("repeat", 2.6), buff=1.2), r"the slow way: search, again and again", GREY_A),
+                B.Panel(B.row(B.note_(r"what is left over", SAVE, 50), B.many(lambda k: Dot(radius=0.13, color=SAVE), 9, 9, 0.4), buff=0.9), r"1. start from what you carry forward", SAVE),
+                B.Panel(B.row(Dot(radius=0.2, color=SAVE), VGroup(*[Line(ORIGIN, RIGHT * 3 + UP * y, stroke_width=7, color=RISK) for y in (1.4, 0.7, 0, -0.7, -1.4)]), VGroup(*[Dot(UP * y, radius=0.17, color=RISK) for y in (1.4, 0.7, 0, -0.7, -1.4)]), buff=0.05), r"2. average over next year's luck", RISK),
+                B.Panel(MathTex(r"c = \big(\beta R\, \mathbb{E}[\ldots]\big)^{-1/\gamma}, \quad m = a + c", font_size=92, color=SPEND), r"3. turn it around: how much cash was that?", SPEND),
+                B.Panel(B.plot((lambda x: min(0.95 * x * 2.2, 0.42 + 0.33 * (x - 0.2) ** 0.8 if x > 0.2 else 0.95 * x * 2.2), SPEND)), r"4. a new spending rule; repeat (schematic)", WHITE),
+                B.Panel(B.row(B.pic("clock", 2.6), label(rf"{b['iterations']} rounds", font_size=110, color=E.ACCENT), buff=1.0), r"a fraction of a second", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def function(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -14,21 +17,8 @@ class Practice(VoiceoverScene):
         self.who()
 
     def stimulus(self):
-        rows = VGroup(
-            label(r"designing a stimulus payment", font_size=28, color=E.ACCENT),
-            label(r"1. \ aim at households short of cash: \ they spend it; \ others mostly save it", font_size=23,
-                  color=CASH),
-            label(r"2. \ speed: \ in 2020 the payments went straight to bank accounts the tax authority already "
-                  r"held", font_size=23, color=SPEND),
-            label(r"3. \ the form matters: \ a cheque in the mail, \ or a little more in each paycheque?", font_size=23,
-                  color=SAVE),
-            label(r"\quad Sahm, \ Shapiro and Slemrod: \ 25\% said they would mostly spend 2008's one-time payment; "
-                  r"\ 13\% said so of 2009's lower withholding", font_size=20, color=GREY_A),
-            label(r"4. \ the evidence in this part is the toolkit: \ randomized timing, \ account data, \ surveys",
-                  font_size=23, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Sahm, Shapiro and Slemrod, AEJ: Economic Policy 4(3) (2012): \ 216--250", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "What do governments do with all this? Start with stimulus. <bookmark mark='a'/> First, aim the money at "
             "households short of cash. They spend it; households with a cushion mostly save it. "
@@ -41,10 +31,14 @@ class Practice(VoiceoverScene):
             "differently, about half the response. <bookmark mark='e'/> And the tools for knowing all this are the "
             "ones in this part: random timing, account data, careful surveys."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(3.0), B.arrow(), D.note_bill(2.8), buff=0.8), r"designing a stimulus payment", E.ACCENT),
+                B.Panel(B.row(B.named(VGroup(D.person(1.9, color=CASH), D.cart(1.8)).arrange(RIGHT, buff=0.3), r"short of cash: spends", CASH, 38), B.named(VGroup(D.person(1.9, color=SAVE), B.coins(5, 1.7)).arrange(RIGHT, buff=0.3), r"has a cushion: saves", SAVE, 38), buff=1.8), r"1. aim it", CASH),
+                B.Panel(B.row(D.capitol(2.6), B.arrow(2.2, SPEND), D.phone(2.8), buff=0.7), r"2. be fast: straight into the account", SPEND),
+                B.Panel(B.row(B.named(D.note_bill(2.6), r"one cheque", SAVE, 40), label(r"or", font_size=64), B.named(B.many(lambda k: B.coins(1, 0.4), 12, 6, 0.2), r"a little each payday", SAVE, 40), buff=1.0), r"3. choose the form", SAVE),
+                B.Panel(B.bars([(25, r"25\%", r"one payment", SAVE), (13, r"13\%", r"in the paycheque", GREY_B)], width=1.8, buff=2.6), r"said they would mostly spend it", GREY_A),
+                B.Panel(B.row(B.named(B.pic("dice", 1.9), r"random timing", WHITE, 36), B.named(D.phone(2.0), r"account data", WHITE, 36), B.named(B.pic("clipboard", 2.0), r"surveys", WHITE, 36), buff=1.6), r"and this is how we know", WHITE),
+            ], tag=tag)
         self.clear_scene()
 
     def pensions(self):

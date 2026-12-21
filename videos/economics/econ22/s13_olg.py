@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -181,20 +184,8 @@ class OLG(VoiceoverScene):
         self.clear_scene()
 
     def evidence(self):
-        rows = VGroup(
-            label(r"which economy do we live in?", font_size=28, color=E.ACCENT),
-            label(r"comparing the safe interest rate with growth is misleading when returns are risky", font_size=22,
-                  color=GREY_A),
-            label(r"Abel, \ Mankiw, \ Summers and Zeckhauser, \ 1989: \ compare capital's cash flows with "
-                  r"investment", font_size=22, color=WHITE),
-            label(r"if capital pays out more than it takes in, \ year after year, \ the economy is efficient",
-                  font_size=22, color=GREY_A),
-            label(r"the United States and the other large OECD economies: \ efficient", font_size=23, color=SPEND),
-            label(r"so a pay-as-you-go pension is a transfer between generations, \ not a free lunch; \ moving to a "
-                  r"funded one leaves a generation paying twice \ (Part 42)", font_size=21, color=PENSION),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Abel, Mankiw, Summers and Zeckhauser, REStud 56(1) (1989): \ 1--19", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Which economy do we live in? <bookmark mark='a'/> The safe interest rate has often been below the "
             "growth rate, which looks like inefficiency. But with risk, comparing the safe rate with growth is "
@@ -206,8 +197,12 @@ class OLG(VoiceoverScene):
             "generations, not a free lunch. And switching to a funded system has a catch: the generation in "
             "between must pay for its parents' pensions and save for its own. Part forty-two takes that up."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("two_paths", 3.0), r"which economy do we live in?", E.ACCENT),
+                B.Panel(B.row(B.bars([(1.4, r"", r"safe rate", RATE), (2.2, "", r"growth", INCOME)], width=1.4, buff=1.2), B.pic("dice", 2.0), buff=1.6), r"with risk, this comparison misleads (schematic)", GREY_A),
+                B.Panel(B.row(B.named(B.coins(6, 2.4, color=SPEND), r"capital pays out", SPEND, 40), D.scales(2.6), B.named(D.factory(2.8), r"it takes in", GREY_A, 40), buff=1.0), r"1989: a test that works with risk", WHITE),
+                B.Panel(B.row(B.coins(7, 2.8, color=SPEND), label(r"$>$", font_size=130), B.coins(4, 1.6, color=GREY_B), buff=1.0, edge=DOWN), r"more out than in, every year: efficient", GREY_A),
+                B.Panel(B.row(D.factory(3.2), B.pic("shield_check", 2.4), buff=1.2), r"and that is where the rich countries are", SPEND),
+                B.Panel(B.row(D.person(2.0, color=YOUNG), B.arrow(1.2, PENSION), B.coins(4, 1.7, color=PENSION), B.arrow(1.2, PENSION), D.person(2.0, color=OLD), buff=0.4), r"a pension is a transfer, not a free lunch", PENSION),
+            ], tag=tag)
         self.clear_scene()

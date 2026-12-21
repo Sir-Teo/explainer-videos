@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ22.common import *  # noqa: F403
 
@@ -42,16 +45,6 @@ class Dials(VoiceoverScene):
         self.clear_scene()
 
     def gap(self):
-        rows = VGroup(
-            label(r"theory against the dial", font_size=30, color=E.ACCENT),
-            label(r"permanent income: \ about 1\% a quarter", font_size=24, color=INCOME),
-            label(r"one-asset buffer stock: \ about 23\% in a year, \ less in a quarter", font_size=24, color=SPEND),
-            label(r"the data: \ 10 to 40\% in a quarter on nondurables alone", font_size=24, color=SAVE),
-            label(r"the two-asset model of chapter 8 closes most of the gap: \ many households with wealth, \ little "
-                  r"of it liquid", font_size=23, color=HOUSE),
-            label(r"Part 52 builds economies of such households, \ and asks what they do to monetary and fiscal policy",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Put the dial next to the theory. <bookmark mark='a'/> Permanent income says about one percent a "
             "quarter. <bookmark mark='b'/> The one-asset buffer stock says about a quarter of a windfall within a "
@@ -62,8 +55,12 @@ class Dials(VoiceoverScene):
             "fifty-two builds whole economies of such households, and asks what they change about monetary and "
             "fiscal policy."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("gauge_face", 3.0)), r"theory against the dial", E.ACCENT),
+                B.Panel(B.bars([(1, r"1\%", r"permanent income", INCOME)], width=1.8, top=40), r"a quarter, says the smoothest theory", INCOME),
+                B.Panel(B.bars([(1, r"1\%", r"permanent income", INCOME), (23, r"23\% a year", r"buffer stock", SPEND)], width=1.8, buff=2.2, top=40), r"with a buffer: more, but over a year", SPEND),
+                B.Panel(B.bars([(1, r"1\%", r"permanent income", INCOME), (23, r"23\% a year", r"buffer stock", SPEND), (25, r"10--40\%", r"the data", SAVE)], width=1.6, buff=2.0, top=40), r"the data: that much in a single quarter", SAVE),
+                B.Panel(B.row(D.house(2.8, color=HOUSE), B.coins(1, 0.5, color=CASH), buff=1.4), r"a house, and little cash, closes the gap", HOUSE),
+                B.Panel(B.people(45, GREY_B, 0.75, 15, buff=0.12), r"Part 52: a whole economy of them", GREY_A),
+            ])
         self.clear_scene()

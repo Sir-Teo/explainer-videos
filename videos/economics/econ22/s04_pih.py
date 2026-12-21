@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -15,14 +18,6 @@ class PIH(VoiceoverScene):
         self.growth()
 
     def euler(self):
-        rows = VGroup(
-            label(r"from Part 7: \ a household choosing consumption over time", font_size=24, color=GREY_A),
-            MathTex(r"u'(c_t) \;=\; \beta (1+r)\, \mathbb{E}_t\, u'(c_{t+1})", font_size=48, color=WHITE),
-            label(r"give up a dollar today, \ get $1+r$ tomorrow, \ valued at $\beta$: \ at the best plan, \ no gain "
-                  r"either way", font_size=22, color=GREY_A),
-            MathTex(r"\beta(1+r) = 1 \;\Rightarrow\; c_t = \mathbb{E}_t\, c_{t+1}", font_size=44, color=SPEND),
-            label(r"plan a flat path of consumption: \ smooth", font_size=24, color=SPEND),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "Both answers start from Part seven's Euler equation. <bookmark mark='a'/> A household choosing how much "
             "to consume today and tomorrow sets the marginal utility of a dollar spent today equal to the discounted "
@@ -32,32 +27,17 @@ class PIH(VoiceoverScene):
             "with marginal utility falling in consumption, the plan is flat: expected consumption tomorrow equals "
             "consumption today. <bookmark mark='d'/> The household smooths."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            for mk, r_ in zip("bcd", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.cart(2.4), r"today", SPEND, 42), D.scales(2.8), B.named(D.cart(2.4), r"tomorrow", SAVE, 42), buff=1.0), r"weigh today against tomorrow", E.ACCENT),
+                B.Panel(MathTex(r"u'(c_t) = \beta (1+r)\, \mathbb{E}_t\, u'(c_{t+1})", font_size=96), r"a dollar's pleasure now, or its pleasure later", WHITE),
+                B.Panel(D.scales(3.8), r"at the best plan, moving a dollar gains nothing", GREY_A),
+                B.Panel(MathTex(r"c_t = \mathbb{E}_t\, c_{t+1}", font_size=130, color=SPEND), r"if patience offsets interest, plan a flat path", SPEND),
+                B.Panel(B.plot((lambda x: 0.5 + 0.34 * np.sin(13 * x), INCOME), (lambda x: 0.5, SPEND)), r"income bumps along; spending is smooth", SPEND),
+            ])
         self.clear_scene()
 
     def annuity(self):
         p = load("pih")
-        rows = VGroup(
-            MathTex(r"\sum_{t \ge 0} \frac{c_t}{(1+r)^t} \;=\; A_0 + \underbrace{\sum_{t \ge 0} "
-                    r"\frac{\mathbb{E}\,y_t}{(1+r)^t}}_{\text{human wealth } H}", font_size=40),
-            MathTex(r"c \;=\; \frac{r}{1+r}\,\big(A_0 + H\big) \;\equiv\; y^P \quad \text{(permanent income)}",
-                    font_size=42, color=INCOME),
-            VGroup(
-                label(r"a windfall of \$1, \ once:", font_size=24, color=SAVE),
-                MathTex(r"\Delta c = \frac{r}{1+r} = " + f"{p['share_year']:.3f}", font_size=36, color=SAVE),
-                label(rf"{100 * p['share_year']:.1f} cents a year, \ for ever", font_size=22, color=SAVE),
-            ).arrange(RIGHT, buff=0.3),
-            VGroup(
-                label(r"a raise of \$1 a year, \ for good:", font_size=24, color=SPEND),
-                MathTex(r"\Delta c = \frac{r}{1+r}\cdot\frac{1+r}{r} = 1", font_size=36, color=SPEND),
-                label(r"spent in full", font_size=22, color=SPEND),
-            ).arrange(RIGHT, buff=0.3),
-            label(r"only news moves consumption: \ an income change foreseen is already in the plan", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Now add the budget. <bookmark mark='a'/> The present value of everything the household will consume "
             "equals what it owns today plus the present value of everything it expects to earn, its human wealth. "
@@ -70,10 +50,14 @@ class PIH(VoiceoverScene):
             "<bookmark mark='e'/> And a change that was foreseen, like a cheque whose date was announced, is already "
             "in the plan. Only news moves consumption."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.coins(6, 2.8), D.calculator(2.0), buff=1.4), r"now add the budget", E.ACCENT),
+                B.Panel(B.row(B.named(D.cart(2.6), r"all you'll ever spend", SPEND, 36), label("=", font_size=110), B.named(B.coins(3, 1.6), r"what you own", SAVE, 36), label("+", font_size=110), B.named(D.briefcase(2.2), r"all you'll earn", INCOME, 36), buff=0.6), r"a lifetime, in today's money", WHITE),
+                B.Panel(MathTex(r"c = \frac{r}{1+r}\,(A_0 + H)", font_size=120, color=INCOME), r"permanent income: the interest on it all", INCOME),
+                B.Panel(B.row(B.coins(1, 0.7), B.arrow(), label(rf"{100 * p['share_year']:.1f} cents a year", font_size=96, color=SAVE), buff=0.7), r"a one-time dollar: a trickle, for ever", SAVE),
+                B.Panel(B.row(B.many(lambda k: B.coins(1, 0.45, color=INCOME), 8, 8, 0.15), buff=1).add(B.many(lambda k: B.coins(1, 0.45, color=SPEND), 8, 8, 0.15).shift(DOWN * 1.2)), r"a raise for good: spend all of it", SPEND),
+                B.Panel(B.row(B.named(D.newspaper(2.6), r"news", E.ACCENT, 44), B.arrow(), D.cart(2.6), buff=0.8), r"only news moves spending", E.ACCENT),
+            ])
         self.clear_scene()
 
     def lifecycle(self):

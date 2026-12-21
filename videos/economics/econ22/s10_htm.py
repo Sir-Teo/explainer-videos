@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -13,21 +16,8 @@ class HandToMouth(VoiceoverScene):
         self.island()
 
     def kvw(self):
-        rows = VGroup(
-            label(r"two kinds of wealth", font_size=28, color=E.ACCENT),
-            VGroup(label(r"liquid: \ cash, \ checking and savings accounts", font_size=23, color=CASH),
-                   label(r"illiquid: \ a house, \ a retirement account", font_size=23, color=HOUSE)).arrange(
-                RIGHT, buff=0.8),
-            label(r"illiquid wealth pays more \ (rent saved, \ tax breaks, \ an employer's match), \ but is costly to "
-                  r"reach", font_size=22, color=GREY_A),
-            label(r"hand-to-mouth: \ little or no liquid wealth at payday", font_size=24, color=WHITE),
-            label(r"Greg Kaplan, \ Giovanni Violante and Justin Weidner, \ 2014: \ about a third of US households",
-                  font_size=23, color=SAVE),
-            label(r"and over two-thirds of them are \emph{wealthy} hand-to-mouth: \ they own a house or a pension",
-                  font_size=23, color=HOUSE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Kaplan, Violante and Weidner, BPEA Spring 2014: \ 77--138; \ Kaplan and Violante, "
-                            r"Econometrica 82(4) (2014)", corner=DR, font_size=12)
+                            r"Econometrica 82(4) (2014)", corner=DR, font_size=16)
         with self.voiceover(
             "The rebates hit hardest where liquid wealth was low. But which households are those? "
             "<bookmark mark='a'/> Wealth comes in two kinds. Liquid wealth is cash and bank accounts, ready to "
@@ -39,27 +29,19 @@ class HandToMouth(VoiceoverScene):
             "two-thirds of those were not poor. They owned a house or a pension. They are the wealthy hand-to-mouth, "
             "and they spend a windfall as fast as the poor do."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=CASH), B.crossed(B.coins(4, 2.0)), buff=1.0), r"who has no cash to spare?", E.ACCENT),
+                B.Panel(B.row(B.named(B.coins(5, 2.2, color=CASH), r"liquid: cash", CASH, 42), B.named(D.house(2.6, color=HOUSE), r"illiquid: a house", HOUSE, 42), buff=2.4), r"two kinds of wealth", E.ACCENT),
+                B.Panel(B.row(D.house(3.0, color=HOUSE), B.pic("lock", 2.2), buff=1.0), r"it pays more, but you can't spend a bedroom", HOUSE),
+                B.Panel(B.row(D.person(2.6, color=WHITE), B.coins(1, 0.5, color=CASH), buff=1.0), r"hand-to-mouth: next to nothing on payday", WHITE),
+                B.Panel(B.people(3, SAVE, 2.4, lit=(0,)), r"about a third of American households", SAVE),
+                B.Panel(B.row(*[VGroup(D.person(1.7, color=HOUSE if k < 2 else CASH), *([D.house(1.5, color=HOUSE)] if k < 2 else [])).arrange(RIGHT, buff=0.15, aligned_edge=DOWN) for k in range(3)], buff=1.0, edge=DOWN), r"two in three of them own a home or a pension", HOUSE),
+            ], tag=tag)
         self.clear_scene()
 
     def shortcut(self):
         h = load("htm")
-        rows = VGroup(
-            label(r"the Island's version \ (a shortcut to Kaplan and Violante's two-asset model)", font_size=25,
-                  color=E.ACCENT),
-            label(r"60\% of households own illiquid wealth, \ about three years of income at the median, \ earning "
-                  r"7\% against cash's 3\%", font_size=22, color=HOUSE),
-            label(r"every dollar an owner keeps in cash gives up the higher return", font_size=22, color=GREY_A),
-            MathTex(r"\beta_{\text{cash}} = \beta\,\frac{R}{R_h} = 0.96 \times \frac{1.03}{1.07} = "
-                    + f"{h['beta_owner']:.3f}", font_size=40, color=CASH),
-            label(r"so on its cash, \ an owner behaves like a less patient household, \ and keeps less of it",
-                  font_size=22, color=WHITE),
-            label(r"renters solve chapter 6's problem unchanged", font_size=22, color=GREY_B),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "The Island can show the mechanism with a shortcut. <bookmark mark='a'/> Sixty percent of its households "
             "own illiquid wealth, about three years of income at the median, earning seven percent a year against "
@@ -70,10 +52,14 @@ class HandToMouth(VoiceoverScene):
             "unchanged. Kaplan and Violante's own model has two assets and a cost of moving between them; this is "
             "the part of it that matters here."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.house(2.6, color=HOUSE), B.coins(3, 1.6, color=CASH), buff=1.4), r"the Island's version: a shortcut", E.ACCENT),
+                B.Panel(B.row(B.donut(0.6, HOUSE), B.bars([(7, r"7\%", r"a house", HOUSE), (3, r"3\%", r"cash", CASH)], width=1.3, buff=1.0), buff=1.8), r"60\% own a home, and it pays more", HOUSE),
+                B.Panel(B.row(B.coins(4, 2.0, color=CASH), B.arrow(), label(r"$-4\%$ a year", font_size=96, color=HOLD), buff=0.8), r"so cash in hand costs an owner", GREY_A),
+                B.Panel(MathTex(r"0.96 \times \frac{1.03}{1.07} = " + f"{h['beta_owner']:.3f}", font_size=120, color=CASH), r"with its cash, an owner acts less patient", CASH),
+                B.Panel(B.row(D.house(2.8, color=HOUSE), B.coins(1, 0.5, color=CASH), D.cart(2.6), buff=1.2), r"rich on paper, quick to spend", WHITE),
+                B.Panel(B.row(D.person(2.4, color=GREY_B), D.house_key(2.0), buff=1.0), r"renters: chapter six, unchanged", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def island(self):

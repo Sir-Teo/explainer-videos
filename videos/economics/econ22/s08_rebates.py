@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -46,23 +49,9 @@ class Rebates(VoiceoverScene):
 
     def results(self):
         j = tables.MPC_STUDIES.data
-        rows = VGroup(
-            label(r"what they found", font_size=28, color=E.ACCENT),
-            label(r"2001: \ 20 to 40\% on nondurables in the three months of arrival; \ about two-thirds by the end "
-                  r"of the next three", font_size=22, color=SAVE),
-            label(r"the response was largest for households with little liquid wealth or low income", font_size=22,
-                  color=CASH),
-            label(r"2008: \ 12 to 30\% on nondurables; \ 50 to 90\% counting durables, \ mostly vehicles", font_size=22,
-                  color=SPEND),
-            label(rf"2020: \ about {100 * j['parker2022']['value']:.0f}\% on nondurables and services \ (s.e. "
-                  rf"{100 * j['parker2022']['se']:.1f}); \ {100 * j['parker2022']['low_liquid']:.0f}\% for households "
-                  r"with little liquid wealth", font_size=22, color=HOUSE),
-            label(r"households with cash in hand, \ or few places open to spend it, \ spent less", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Johnson, Parker and Souleles (2006); \ Parker, Souleles, Johnson and McClelland, AER "
                             r"103(6) (2013); \ Parker, Schild, Erhard and Johnson, NBER WP 29648 (2022)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "What they found. <bookmark mark='a'/> In 2001, households spent twenty to forty percent of the rebate "
             "on nondurables in the three months it arrived, and about two-thirds of it by the end of the following "
@@ -76,27 +65,19 @@ class Rebates(VoiceoverScene):
             "there were fewer places open to spend it. The propensity to spend is not a constant of nature. It "
             "depends on who gets the money, and when."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.note_bill(3.0), D.magnifier(1.2), buff=1.0), r"what they found", E.ACCENT),
+                B.Panel(B.bars([(30, r"20--40\%", r"in 3 months", SAVE), (66.7, r"about $\frac{2}{3}$", r"in 6 months", SAVE)], width=1.8, buff=2.4, top=100), r"2001: the share of the rebate spent", SAVE),
+                B.Panel(B.row(B.named(B.coins(1, 0.5), r"little cash: spent most", CASH, 40), B.named(B.coins(6, 2.6), r"plenty: spent less", GREY_A, 40), buff=2.2, edge=DOWN), r"it depends who gets it", CASH),
+                B.Panel(B.bars([(21, r"12--30\%", r"nondurables", SPEND), (70, r"50--90\%", r"with durables", SPEND)], width=1.8, buff=2.4, top=100), r"2008: many bought a car", SPEND),
+                B.Panel(B.bars([(100 * j["parker2022"]["value"], rf"{100 * j['parker2022']['value']:.0f}\%", r"everyone", HOUSE), (100 * j["parker2022"]["low_liquid"], rf"{100 * j['parker2022']['low_liquid']:.0f}\%", r"short of cash", CASH)], width=1.8, buff=2.4, top=35), r"2020: bigger cheques, smaller response", HOUSE),
+                B.Panel(B.row(B.crossed(D.shop(2.8)), B.coins(6, 2.6), buff=1.6), r"few places open, and cash in hand", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def alaska(self):
-        rows = VGroup(
-            label(r"a cheque that comes every year: \ Alaska's Permanent Fund dividend", font_size=27, color=E.ACCENT),
-            label(r"paid to every resident each autumn from the state's oil fund; \ large, \ regular, \ announced "
-                  r"months ahead", font_size=22, color=GREY_A),
-            label(r"Chang-Tai Hsieh, \ 2003, \ survey data: \ no response to the dividend; \ the same households "
-                  r"did respond to tax refunds", font_size=22, color=SPEND),
-            label(r"Lorenz Kueng, \ 2018, \ account data: \ about 25\% spent on nondurables and services within a "
-                  r"quarter", font_size=22, color=SAVE),
-            label(r"and above 50\% for high-income households with plenty of liquid assets", font_size=22, color=SAVE),
-            label(r"for a payment small next to a large income, \ not smoothing it costs almost nothing", font_size=22,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Hsieh, AER 93(1) (2003): \ 397--405; \ Kueng, QJE 133(4) (2018): \ 1693--1751",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Is the rebate special? <bookmark mark='a'/> Alaska pays every resident a dividend each autumn from the "
             "state's oil fund. It is large, it comes every year, and its size is announced months ahead: the "
@@ -111,10 +92,14 @@ class Rebates(VoiceoverScene):
             "not bothering to smooth it costs almost nothing. Behaviour that breaks the theory can be nearly "
             "rational."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.note_bill(2.8), label("?", font_size=170, color=E.ACCENT), buff=1.0), r"is the rebate special?", E.ACCENT),
+                B.Panel(B.then(D.pumpjack(3.0), B.many(lambda k: D.note_bill(1.2), 6, 3, 0.2), B.people(3, SAVE, 1.4)), r"Alaska pays everyone, every autumn", GREY_A),
+                B.Panel(B.bars([(0.02, r"none", r"the dividend", SPEND), (2, r"yes", r"a tax refund", HOLD)], width=1.8, buff=2.6), r"2003, in surveys: it was smoothed (schematic)", SPEND),
+                B.Panel(B.row(D.phone(3.0), B.donut(0.25, SAVE), buff=1.6), r"2018, in bank data: a quarter spent at once", SAVE),
+                B.Panel(B.row(B.coins(7, 3.0), B.donut(0.5, SAVE, says=r"$> \frac{1}{2}$"), buff=1.6), r"and the rich spent more than half", SAVE),
+                B.Panel(B.row(B.coins(9, 3.4), B.coins(1, 0.38, color=SAVE), buff=1.4, edge=DOWN), r"next to a big income, why bother to smooth?", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def call(self):

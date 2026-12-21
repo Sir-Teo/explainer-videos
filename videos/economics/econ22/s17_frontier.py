@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -68,18 +71,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = VGroup(
-            label(r"what it means", font_size=28, color=E.ACCENT),
-            label(r"a foreseeable drop in income moves spending: \ Hall's test, \ failed in account data", font_size=23,
-                  color=HOLD),
-            label(r"for insurance: \ the authors find extending benefits smooths spending four times as much as "
-                  r"raising them", font_size=22, color=PENSION),
-            label(r"for macroeconomics: \ heterogeneous-agent models, \ where who holds the cash matters "
-                  r"\ (Kaplan, \ Moll and Violante's HANK, \ 2018)", font_size=22, color=INCOME),
-            label(r"Part 52 builds them, \ by the endogenous grid method of chapter 6", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Ganong and Noel (2019), \ abstract; \ Kaplan, Moll and Violante, AER 108(3) (2018)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "What it means. <bookmark mark='a'/> A drop in income that could be foreseen moved spending when it "
             "came: Hall's test, failed again, in data far better than any survey. <bookmark mark='b'/> For social "
@@ -90,10 +83,13 @@ class Frontier(VoiceoverScene):
             "on saving and more through jobs and incomes. <bookmark mark='d'/> Part fifty-two builds such economies, "
             "using the endogenous grid method of chapter six."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("light_bulb", 3.2), r"what it means", E.ACCENT),
+                B.Panel(B.row(B.note_(r"a drop everyone saw coming", HOLD, 44), B.arrow(), B.crossed(B.pic("trolley", 2.4)), buff=0.7), r"spending still fell on the day", HOLD),
+                B.Panel(B.bars([(1, r"$1\times$", r"larger benefits", GREY_B), (4, r"$4\times$", r"longer benefits", PENSION)], width=1.8, buff=2.6), r"smoother spending, by their estimate", PENSION),
+                B.Panel(B.row(B.people(8, INCOME, 1.3, 4, lit=(0, 3, 5)), B.coins(5, 2.2, color=CASH), buff=1.4), r"for the whole economy: who holds the cash?", INCOME),
+                B.Panel(B.people(60, GREY_B, 0.62, 20, buff=0.1), r"Part 52 builds that economy", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def open(self):

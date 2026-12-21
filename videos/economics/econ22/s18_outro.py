@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,36 +63,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        k, h, m, ht, o, c = (load(x) for x in ("kuznets", "hall", "mpc", "htm", "olg", "china"))
+        k, h, c = load("kuznets"), load("hall"), load("china")
         items = [
-            (r"the 2001 rebates: \ timing set by a Social Security digit, \ an experiment no one designed", SAVE),
-            (r"Play it: \ 20 to 40 cents of each dollar on nondurables within the quarter", SAVE),
-            (rf"Keynes and Kuznets: \ the rich save more, \ nations do not; \ Friedman: \ slope "
-             rf"{k['island']['elasticity']:.2f} from luck", SPEND),
-            (r"permanent income: \ spend the interest on a windfall; \ the life cycle's hump of wealth", INCOME),
-            (rf"Hall's random walk: \ rejected, \ $F = {h['F']:.1f}$ on sixty years of US quarters", HOLD),
-            (rf"rule-of-thumb households: \ $\hat\lambda = {h['iv']:.2f}$, \ weakly identified; \ consumption too "
-             r"smooth", GREY_A),
-            (rf"the buffer stock: \ prudence bends $c(m)$; \ {m['mean_mpc']:.2f} of a month's windfall in a year",
-             CASH),
-            (r"the rebates, \ Alaska's dividend, \ and Hall: \ partly right", SAVE),
-            (rf"the wealthy hand-to-mouth: \ spending follows liquid wealth \ (correlation "
-             rf"{ht['corr_liquid']:+.2f})", HOUSE),
-            (r"Ricardian equivalence: \ a benchmark that fails where cash is short", GREY_A),
-            (rf"overlapping generations: \ a pension is a free lunch only if $R < 1 + n$", PENSION),
-            (rf"China: \ household consumption {c['chn_2010']:.2f} of GDP in 2010; \ a dial on the propensity to spend",
-             RISK),
+            (D.note_bill(2.2), r"2001: a digit set the date", SAVE),
+            (B.donut(0.3, SAVE, says=r"20--40\%"), r"of each dollar, in one quarter", SAVE),
+            (B.row(D.person(1.6, color=SPEND), B.coins(4, 1.4), buff=0.3), r"the rich save more; nations do not", SPEND),
+            (B.plot((lambda x: 0.12 + 3.1 * x * (1 - x), INCOME)), r"a hump of wealth for retirement", INCOME),
+            (B.crossed(B.pic("random_walk", 1.8)), r"Hall's random walk, rejected", HOLD),
+            (B.donut(h["iv"], GREY_A), r"goes to people who spend what they get", GREY_A),
+            (D.umbrella(1.7, color=CASH), r"prudence builds a buffer", CASH),
+            (D.pumpjack(2.0), r"Alaska: Hall was partly right", SAVE),
+            (B.row(D.house(1.6, color=HOUSE), B.coins(1, 0.4, color=CASH), buff=0.3), r"spending follows cash, not net worth", HOUSE),
+            (D.capitol(1.9), r"deficits matter where cash is short", GREY_A),
+            (B.row(D.person(1.6, color=YOUNG), D.person(1.6, color=OLD), buff=0.5), r"a pension: rarely a free lunch", PENSION),
+            (B.donut(c["chn_2010"], RISK), r"of China's GDP: household spending, 2010", RISK),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 22, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del o
+        head = label(r"Part 22, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-two in twelve lines. <bookmark mark='a'/> The 2001 rebates went out in an order set by a "
             "digit, an experiment no one designed, and households spent twenty to forty cents of each dollar on "
@@ -105,7 +94,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

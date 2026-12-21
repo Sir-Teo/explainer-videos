@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -63,19 +66,6 @@ class Ricardo(VoiceoverScene):
         self.clear_scene()
 
     def fails(self):
-        rows = VGroup(
-            label(r"why it fails, \ and when", font_size=28, color=E.ACCENT),
-            label(r"1. \ liquidity: \ a household short of cash spends the cut, \ whatever it owes later", font_size=23,
-                  color=CASH),
-            label(r"2. \ finite lives: \ if the tax falls on the next generation, \ this one is richer", font_size=23,
-                  color=OLD),
-            label(r"\quad Barro's reply: \ parents who care about their children save for them, \ through bequests",
-                  font_size=21, color=GREY_A),
-            label(r"3. \ distorting taxes, \ uncertainty about who will pay, \ and inattention", font_size=23,
-                  color=GREY_A),
-            label(r"the test is the rebate itself: \ a debt-financed cut, \ 20--40\% spent in a quarter", font_size=23,
-                  color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "It is a benchmark, and its value is in showing exactly what has to fail for deficits to matter. "
             "<bookmark mark='a'/> First, liquidity. A household short of cash spends the cut now, whatever it will "
@@ -87,12 +77,14 @@ class Ricardo(VoiceoverScene):
             "not be paying attention. <bookmark mark='e'/> And the cleanest test is the 2001 rebate itself, a cut "
             "financed by borrowing. Households spent twenty to forty percent of it in a single quarter."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[1], color=WHITE, scale_factor=1.02))
-            for mk, r_ in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(3.0), B.crossed(label("=", font_size=170)), D.person(2.6, color=SAVE), buff=0.9), r"what has to fail, for deficits to matter?", E.ACCENT),
+                B.Panel(B.then(D.note_bill(2.2), B.named(D.person(2.0, color=CASH), r"short of cash", CASH, 38), D.cart(2.4)), r"1. some spend it whatever they owe later", CASH),
+                B.Panel(B.row(B.named(D.person(2.2, color=OLD), r"gets the cut", OLD, 40), B.arrow(2.0), B.named(D.person(1.6, color=YOUNG), r"gets the bill", YOUNG, 40), buff=0.8, edge=DOWN), r"2. lives end, and the bill moves on", OLD),
+                B.Panel(B.row(D.person(2.2, color=OLD), B.coins(4, 1.7, color=SAVE), D.person(1.5, color=YOUNG), buff=0.7, edge=DOWN), r"Barro: parents save it for their children", GREY_A),
+                B.Panel(B.row(D.calculator(2.0), B.pic("dice", 2.2), B.pic("eye_crossed", 2.2), buff=1.3), r"3. distortion, doubt, inattention", GREY_A),
+                B.Panel(B.row(D.note_bill(2.8), B.donut(0.3, HOLD, says=r"20--40\%"), buff=1.6), r"the 2001 rebate: borrowed, and spent", HOLD),
+            ])
         self.clear_scene()
 
     def island(self):

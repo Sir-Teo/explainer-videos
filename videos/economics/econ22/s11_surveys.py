@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -60,19 +63,8 @@ class Surveys(VoiceoverScene):
         self.clear_scene()
 
     def fkz(self):
-        f = tables.MPC_STUDIES.data["fkz"]["findings"]
-        rows = VGroup(
-            label(r"Andreas Fuster, \ Greg Kaplan and Basit Zafar, \ 2021: \ \emph{What Would You Do with \$500?}",
-                  font_size=24, color=E.ACCENT),
-            label(rf"gains: \ {f[0]}", font_size=22, color=SPEND),
-            label(rf"losses: \ {f[1]}", font_size=22, color=HOLD),
-            label(rf"news: \ {f[2]}", font_size=22, color=INCOME),
-            label(rf"loans: \ {f[3]}", font_size=22, color=CASH),
-            label(r"so not borrowing limits alone: \ also the bother of changing plans, \ and a few short of cash",
-                  font_size=22, color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Fuster, Kaplan and Zafar, REStud 88(4) (2021): \ 1760--1795, \ abstract", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Surveys can also ask what no experiment could. In a survey of Americans, Andreas Fuster, Greg Kaplan "
             "and Basit Zafar asked what people would do with gains, losses, news and loans. <bookmark mark='a'/> "
@@ -84,10 +76,14 @@ class Surveys(VoiceoverScene):
             "people cannot borrow. The authors' model needs two things: a cost of changing one's spending plans, "
             "and a sizeable group of households with very little wealth."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("clipboard", 3.0), B.say_(r"\$500", E.ACCENT, 150), buff=1.2), r"what would you do with it?", E.ACCENT),
+                B.Panel(B.row(B.named(D.person(2.0, color=GREY_B), r"nothing", GREY_B, 42), B.named(D.cart(2.6, ) , r"a large share", SPEND, 42), buff=2.4), r"a gain: many spend none, some a lot", SPEND),
+                B.Panel(B.bars([(1.3, "", r"after a gain", SPEND), (2.8, "", r"after a loss", HOLD)], width=1.8, buff=2.4), r"a loss bites harder (schematic)", HOLD),
+                B.Panel(B.row(D.newspaper(2.6), B.crossed(D.cart(2.6)), buff=1.4), r"a gain promised for later: almost no one spends", INCOME),
+                B.Panel(B.row(B.note_(r"loan, 0\%", CASH, 60), B.crossed(D.cart(2.6)), buff=1.4), r"a free loan: almost no one spends it", CASH),
+                B.Panel(B.row(B.pic("maze", 2.4), B.coins(1, 0.5, color=CASH), buff=1.8), r"plans are a bother to change; a few lack cash", WHITE),
+            ], tag=tag)
         self.clear_scene()
 
     def lottery(self):

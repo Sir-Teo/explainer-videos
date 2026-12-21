@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -121,25 +124,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how should a household that looks ahead spread its income over its life?", font_size=26,
-                  color=INCOME),
-            label(r"why do real households spend windfalls faster than that theory says?", font_size=26,
-                  color=SPEND),
-            label(r"and what does it mean for stimulus cheques, \ pensions and national saving?", font_size=26,
-                  color=SAVE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: how do households decide how much to spend today? <bookmark mark='a'/> How "
             "should a household that looks ahead spread its income over its life? <bookmark mark='b'/> Why do real "
             "households spend windfalls faster than that theory says? <bookmark mark='c'/> And what does it mean "
             "for stimulus cheques, for pensions, and for how much a nation saves?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.coins(6, 3.0), label("?", font_size=180, color=E.ACCENT), buff=1.0), r"how much should you spend today?", E.ACCENT),
+                B.Panel(VGroup(B.plot((lambda x: 0.12 + 3.1 * x * (1 - x), INCOME)), Line([0.2, 1.9, 0], [6.6, 1.9, 0], stroke_width=9, color=SPEND)), r"earn in a hump, spend in a line?", INCOME),
+                B.Panel(B.then(B.coins(3, 1.6), D.person(2.2, color=SPEND), D.cart(2.6)), r"why does a windfall go so fast?", SPEND),
+                B.Panel(B.row(D.note_bill(2.4), D.umbrella(2.2, color=PENSION), D.capitol(2.4), buff=1.2), r"cheques, pensions, a nation's saving", SAVE),
+            ])
         self.clear_scene()
 
     def advice(self):

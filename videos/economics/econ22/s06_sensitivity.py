@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -16,20 +19,8 @@ class Sensitivity(VoiceoverScene):
         self.fact()
 
     def rule(self):
-        rows = VGroup(
-            label(r"Marjorie Flavin, \ 1981: \ consumption responds to income changes that were predictable", font_size=23,
-                  color=GREY_A),
-            label(r"excess sensitivity", font_size=30, color=HOLD),
-            label(r"John Campbell and Gregory Mankiw, \ 1989: \ two kinds of household", font_size=23, color=GREY_A),
-            MathTex(r"\Delta c_t \;=\; \lambda\,\Delta y_t \;+\; (1-\lambda)\,\varepsilon_t", font_size=46,
-                    color=SPEND),
-            label(r"a share $\lambda$ of income goes to rule-of-thumb households who spend what they get; \ the rest "
-                  r"to Hall's", font_size=22, color=GREY_A),
-            label(r"OLS is biased: \ news $\varepsilon_t$ moves income too; \ instrument $\Delta y_t$ with what was "
-                  r"known two quarters before", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Flavin, JPE 89(5) (1981); \ Campbell and Mankiw, NBER Macroeconomics Annual 4 (1989)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Hall's test failed in the direction Marjorie Flavin had already found in 1981: consumption responds to "
             "changes in income that could have been predicted. <bookmark mark='a'/> Economists call it excess "
@@ -41,10 +32,14 @@ class Sensitivity(VoiceoverScene):
             "households also moves income. Use instead the part of income growth that was predictable two quarters "
             "earlier: an instrument, in the sense of Part four."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.then(D.newspaper(2.2), B.note_(r"a foreseen raise", INCOME, 44), D.cart(2.4)), r"Flavin, 1981: spending moves anyway", GREY_A),
+                B.Panel(B.row(D.cart(3.2), B.pic("bell_ring", 2.2), buff=1.2), r"excess sensitivity", HOLD),
+                B.Panel(B.row(B.named(D.person(2.4, color=SPEND), r"spends it now", SPEND, 40), B.named(D.person(2.4, color=SAVE), r"plans ahead", SAVE, 40), buff=2.4), r"suppose there are two kinds of household", GREY_A),
+                B.Panel(MathTex(r"\Delta c_t = \lambda\,\Delta y_t + \cdots", font_size=120, color=SPEND), r"a share $\lambda$ spends what it gets", SPEND),
+                B.Panel(MathTex(r"\Delta c_t = \lambda\,\Delta y_t + (1-\lambda)\,\varepsilon_t", font_size=100, color=SAVE), r"the rest moves only with news", SAVE),
+                B.Panel(B.then(B.note_(r"known two quarters ago", E.ACCENT, 42), B.note_(r"income", INCOME, 42), B.note_(r"spending", SPEND, 42)), r"use only the predictable part of income", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def island(self):
@@ -103,19 +98,7 @@ class Sensitivity(VoiceoverScene):
 
     def us(self):
         h = load("hall")
-        rows = VGroup(
-            label(r"the same estimate on American data, \ 1960--2019", font_size=27, color=E.ACCENT),
-            label(rf"OLS: \ {h['ols']:.2f}", font_size=25, color=GREY_B),
-            label(rf"IV, \ instruments at lags two to four: \ $\hat\lambda = {h['iv']:.2f}$ \ (s.e. {h['iv_se']:.2f})",
-                  font_size=25, color=SPEND),
-            label(rf"but the first-stage $F$ is only {h['first_F']:.1f}: \ weak instruments, \ so read it loosely",
-                  font_size=23, color=HOLD),
-            label(r"Campbell and Mankiw's own estimates, \ on data to 1985: \ about one half", font_size=23,
-                  color=GREY_A),
-            label(r"a large share of income, \ not a rounding error, \ goes to households who spend it", font_size=24,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = data_tag(r"BEA via FRED; \ Campbell and Mankiw (1989)", corner=DR, font_size=12)
+        tag = data_tag(r"BEA via FRED; \ Campbell and Mankiw (1989)", corner=DR, font_size=16)
         with self.voiceover(
             "Now on the real thing. <bookmark mark='a'/> On American quarters from 1960 to 2019, least squares gives "
             f"{h['ols']:.2f}. <bookmark mark='b'/> Instrumenting with income and consumption growth two to four "
@@ -127,10 +110,14 @@ class Sensitivity(VoiceoverScene):
             "one half. <bookmark mark='e'/> Whatever the exact number, a large share of income, not a rounding "
             "error, goes to households who spend it when it comes."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(3.0), label(r"1960--2019", font_size=100, color=E.ACCENT), buff=1.0), r"now on American data", E.ACCENT),
+                B.Panel(B.bars([(h["ols"], f"{h['ols']:.2f}", r"least squares", GREY_B)], width=1.8, top=0.8), r"the naive answer", GREY_B),
+                B.Panel(B.bars([(h["ols"], f"{h['ols']:.2f}", r"least squares", GREY_B), (h["iv"], rf"{h['iv']:.2f} $\pm$ {h['iv_se']:.2f}", r"instrumented", SPEND)], width=1.8, buff=2.4, top=0.8), r"the share who spend what they get", SPEND),
+                B.Panel(B.bars([(h["first_F"], f"{h['first_F']:.1f}", r"our instruments", HOLD), (10, r"10", r"the rule of thumb", GREY_B)], width=1.8, buff=2.4), r"weak instruments, so read it loosely", HOLD),
+                B.Panel(B.donut(0.5, SPEND, says=r"$\approx \frac{1}{2}$"), r"Campbell and Mankiw's own estimate", GREY_A),
+                B.Panel(B.people(10, SPEND, 1.4, lit=(0, 1, 2, 3)), r"not a rounding error (schematic)", WHITE),
+            ], tag=tag)
         self.clear_scene()
 
     def smooth(self):

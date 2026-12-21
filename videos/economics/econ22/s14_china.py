@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 NAMES = {"CHN": (r"China", "#F25F5C"), "USA": (r"United States", "#9FB8F2"), "JPN": (r"Japan", "#C9A0FF"),
@@ -17,20 +20,8 @@ class China(VoiceoverScene):
         self.why()
 
     def rich(self):
-        rows = VGroup(
-            label(r"do the rich save more? \ Friedman said only of transitory income", font_size=26, color=E.ACCENT),
-            label(r"Karen Dynan, \ Jonathan Skinner and Stephen Zeldes, \ 2004: \ saving rates rise with "
-                  r"\emph{lifetime} income too", font_size=22, color=SAVE),
-            label(r"so Friedman explained part of Keynes's cross-section, \ not all of it", font_size=22,
-                  color=GREY_A),
-            label(r"why: \ bequests, \ wealth valued for itself \ (Christopher Carroll's capitalist spirit), \ "
-                  r"and protection against old-age costs", font_size=22, color=GREY_A),
-            label(r"how much wealth is inherited? \ Kotlikoff and Summers, \ 1981: \ about four-fifths; \ "
-                  r"Modigliani, \ 1988: \ about a fifth", font_size=22, color=HOUSE),
-            label(r"a debate about definitions as much as data, \ and still open", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Dynan, Skinner and Zeldes, JPE 112(2) (2004); \ Kotlikoff and Summers, JPE 89(4) "
-                            r"(1981); \ Modigliani, JEP 2(2) (1988)", corner=DR, font_size=12)
+                            r"(1981); \ Modigliani, JEP 2(2) (1988)", corner=DR, font_size=16)
         with self.voiceover(
             "Two pieces are still missing from the life cycle: the rich, and what people leave behind. "
             "<bookmark mark='a'/> Friedman's answer to Keynes said the rich only seem to save more, because a good "
@@ -44,10 +35,15 @@ class China(VoiceoverScene):
             "put it at about four-fifths in 1981; Modigliani, in 1988, at about a fifth. <bookmark mark='f'/> Much "
             "of the gap is about definitions, what counts as a transfer and how it grows, and it is still open."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(3.0, color=SAVE), B.coins(7, 3.0), buff=0.9), r"the rich, and what people leave behind", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=SAVE), B.bubble(r"it was just a good year", SAVE, 46), buff=0.4), r"Friedman: the rich only seem to save more", GREY_A),
+                B.Panel(B.bars([(1, "", r"low", SAVE), (1.6, "", r"middle", SAVE), (2.8, "", r"high", SAVE)], width=1.5, buff=1.0), r"but saving rises with lifetime income (schematic)", SAVE),
+                B.Panel(B.donut(0.5, GREY_B, says=r"part"), r"Friedman explained part of it", GREY_A),
+                B.Panel(B.row(B.named(D.person(1.3, color=YOUNG), r"heirs", YOUNG, 40), B.named(D.trophy(1.9), r"status", SAVE, 40), B.named(D.person(1.9, color=OLD), r"old age", OLD, 40), buff=2.0, edge=DOWN), r"why the rich keep saving", GREY_A),
+                B.Panel(B.bars([(80, r"about $\frac{4}{5}$", r"Kotlikoff--Summers", HOUSE), (20, r"about $\frac{1}{5}$", r"Modigliani", GREY_B)], width=1.8, buff=2.6), r"how much of wealth is inherited?", HOUSE),
+                B.Panel(B.row(B.pic("speech", 2.8) , D.scales(2.8), buff=1.2), r"much of the gap is definitions", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def china(self):
@@ -91,20 +87,8 @@ class China(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        rows = VGroup(
-            label(r"three explanations, \ each from this part", font_size=28, color=E.ACCENT),
-            label(r"the life cycle: \ fast growth and the one-child policy \ (Modigliani and Cao, \ 2004)",
-                  font_size=23, color=SAVE),
-            label(r"precaution: \ reform ended the iron rice bowl, \ so housing, \ schooling, \ health and old age "
-                  r"became private costs \ (Chamon and Prasad, \ 2010)", font_size=22, color=CASH),
-            label(r"competition: \ parents of sons save to improve their marriage prospects as sex ratios rise",
-                  font_size=22, color=HOUSE),
-            label(r"\quad Wei and Zhang, \ 2011: \ by the authors' estimate, \ about half of the rise in household "
-                  r"saving, \ 1990--2007", font_size=21, color=GREY_A),
-            label(r"each has evidence; \ their shares are argued", font_size=23, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Modigliani and Cao, JEL 42(1) (2004); \ Chamon and Prasad, AEJ: Macro 2(1) (2010); \ "
-                            r"Wei and Zhang, JPE 119(3) (2011)", corner=DR, font_size=12)
+                            r"Wei and Zhang, JPE 119(3) (2011)", corner=DR, font_size=16)
         with self.voiceover(
             "Why? Each explanation comes from this part. <bookmark mark='a'/> The life cycle: when income grows "
             "fast, the young who save are much richer than the old who dissave, and the one-child policy left fewer "
@@ -118,8 +102,12 @@ class China(VoiceoverScene):
             "about half of the rise in household saving from 1990 to 2007, an estimate from their own work. "
             "<bookmark mark='e'/> Each has evidence. How the shares divide is argued."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, SAVE, 90, 1.8) for t in "123"], buff=1.0), r"three explanations, all from this part", E.ACCENT),
+                B.Panel(B.row(B.people(2, YOUNG, 2.2, buff=0.2), D.person(1.2, color=SAVE), B.coins(5, 2.2), buff=0.8, edge=DOWN), r"the life cycle: rich young, few children", SAVE),
+                B.Panel(B.row(B.crossed(D.umbrella(2.2, color=CASH)), B.named(D.house(1.7), r"housing", CASH, 36), B.named(D.schoolhouse(1.9), r"school", CASH, 36), B.named(D.hospital(2.0), r"health", CASH, 36), buff=0.9), r"precaution: the iron rice bowl is gone", CASH),
+                B.Panel(B.row(B.people(6, HOUSE, 1.4), B.pic("ring", 2.2), B.people(5, OLD, 1.4), buff=0.8), r"competition: more sons than daughters", HOUSE),
+                B.Panel(B.donut(0.5, HOUSE, says=r"about $\frac{1}{2}$"), r"of the rise, by the authors' own estimate", GREY_A),
+                B.Panel(D.scales(3.8), r"each has evidence; the shares are argued", HOLD),
+            ], tag=tag)
         self.clear_scene()

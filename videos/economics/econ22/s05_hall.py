@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ22.common import *  # noqa: F403
 
 
@@ -98,17 +101,6 @@ class Hall(VoiceoverScene):
 
     def averaging(self):
         h = load("hall")
-        rows = VGroup(
-            label(r"why leave out last quarter's income?", font_size=27, color=E.ACCENT),
-            label(r"the data are averages over each quarter, \ and averaging a random walk makes its changes "
-                  r"predictable", font_size=23, color=GREY_A),
-            MathTex(r"\text{three months averaged:}\quad \operatorname{corr}(\Delta \bar c_t, \Delta \bar c_{t-1}) "
-                    r"= \frac{m^2 - 1}{2(2m^2+1)} = " + f"{h['working']:.2f}", font_size=36),
-            label(r"Holbrook Working, \ 1960: \ a statistical artefact, \ not a failure of the theory", font_size=22,
-                  color=GREY_B),
-            label(rf"in the data the correlation is {h['own_lag']:.2f}, \ more than averaging explains; \ "
-                  r"so the lags start at two", font_size=23, color=HOLD),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "One detail matters here, and it is the kind that trips up careful people. <bookmark mark='a'/> Why "
             "leave out last quarter's income? Because the data are averages. The national accounts report spending "
@@ -120,8 +112,11 @@ class Hall(VoiceoverScene):
             f"data the correlation is {h['own_lag']:.2f}, more than averaging can explain: spending itself moves "
             "more slowly than a random walk."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.magnifier(1.3), B.bars([(k, "", "", GREY_C) for k in (2, 2.4, 2.1, 2.9)], width=0.8, buff=0.25), buff=1.0), r"a detail that trips up careful people", E.ACCENT),
+                B.Panel(B.row(B.pic("random_walk", 2.8), B.arrow(), B.bars([(2, "", "", SPEND), (2.5, "", "", SPEND), (3, "", "", SPEND)], width=1.0, buff=0.15), buff=0.7), r"the data are averages over each quarter", GREY_A),
+                B.Panel(B.say_(rf"${h['working']:.2f}$", E.ACCENT, 220), r"correlation, from averaging alone", E.ACCENT),
+                B.Panel(B.row(B.named(B.crossed(B.note_(r"last quarter", GREY_B, 48)), r"tainted", HOLD, 38), B.named(B.note_(r"two quarters ago", SAVE, 48), r"clean", SAVE, 38), buff=1.2), r"Holbrook Working, 1960: start at two lags", GREY_A),
+                B.Panel(B.bars([(h["working"], f"{h['working']:.2f}", r"averaging", GREY_B), (h["own_lag"], f"{h['own_lag']:.2f}", r"the data", HOLD)], width=1.8, buff=2.4), r"more than averaging can explain", HOLD),
+            ])
         self.clear_scene()
