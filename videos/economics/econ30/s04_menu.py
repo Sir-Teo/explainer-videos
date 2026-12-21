@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -100,19 +103,8 @@ class Menu(VoiceoverScene):
         self.clear_scene()
 
     def mankiw(self):
-        rows = VGroup(
-            label(r"Mankiw, \ 1985: \ small menu costs and large business cycles", font_size=26, color=E.ACCENT),
-            label(r"for the firm, \ not repricing costs almost nothing: \ a second-order loss", font_size=22,
-                  color=PRICE),
-            label(r"for society, \ the lost output is first-order", font_size=22, color=OUTPUT),
-            label(r"so a tiny cost of changing prices can be enough to leave them alone, \ and to let a fall in "
-                  r"money cut output", font_size=22, color=GREY_A),
-            label(r"Akerlof and Yellen, \ 1985: \ firms that are only nearly rational lose little, \ the economy a "
-                  r"lot", font_size=22, color=CB),
-            label(r"the reason money is not neutral, \ in one picture", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Mankiw, \ \emph{QJE} 100(2) (1985); \ Akerlof and Yellen, \ \emph{QJE} 100 (1985), "
-                            r"supplement", corner=DR, font_size=12)
+                            r"supplement", corner=DR, font_size=16)
         with self.voiceover(
             "In 1985 Gregory Mankiw turned this into an argument about the whole economy. "
             "<bookmark mark='a'/> For a firm, leaving its price alone after a small change in demand costs almost "
@@ -123,8 +115,12 @@ class Menu(VoiceoverScene):
             "are only nearly rational lose little, while the economy loses a lot. <bookmark mark='e'/> It is the "
             "reason money is not neutral, in one picture."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=PRICE), label(r"1985", font_size=140), buff=1.0), r"Mankiw: one firm's habit, a whole economy's slump", E.ACCENT),
+                B.Panel(B.row(D.shop(2.2), B.arrow(), B.coins(1, 0.45, color=COST), buff=0.9), r"leave your price alone, and you lose almost nothing", COST),
+                B.Panel(B.row(D.factory(2.4), B.arrow(), B.coins(8, 2.6, color=HOLD), buff=0.9), r"but society loses a lot of output (schematic)", HOLD),
+                B.Panel(B.row(B.crossed(D.note_bill(2.0)), B.arrow(), B.named(D.price_tag("$", 1.9), r"stays", STICKY, 46), B.named(B.arrow(1.8, HOLD).rotate(-PI / 2), r"output", HOLD, 46), buff=0.8), r"so less money cuts output, not prices", HOLD),
+                B.Panel(B.row(B.pic("brain", 2.0), label(r"$\approx$ rational", font_size=100, color=FLEX), buff=0.8), r"Akerlof and Yellen: nearly rational is enough", FLEX),
+                B.Panel(B.row(D.note_bill(2.6), label(r"$\neq$", font_size=130), B.named(B.pic("eye_crossed", 1.6), r"neutral", GREY_A, 50), buff=0.9), r"why money isn't neutral, in one picture", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

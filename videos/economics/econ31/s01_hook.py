@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 
@@ -101,14 +104,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what does a central bank do, \ day to day, \ to set an interest rate?", font_size=26, color=CB),
-            label(r"how can anyone measure what its decisions do, \ when it acts on what it sees?", font_size=26,
-                  color=OUTPUT),
-            label(r"what can it do when its rate is at zero, \ or a country's debt is under attack?", font_size=26,
-                  color=BOND),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: what does a central bank actually do, and how do we know what it achieves? "
             "<bookmark mark='a'/> What it does, day to day, to set an interest rate. <bookmark mark='b'/> How anyone "
@@ -116,10 +111,12 @@ class Hook(VoiceoverScene):
             "<bookmark mark='c'/> And what it can do when its rate is already at zero, or when a country's debt is "
             "under attack."
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.bank_building(3.0), D.magnifier(1.2), buff=1.0), r"what does a central bank do, and how do we know?", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.4), B.arrow(), B.say_(r"\%", RATE, 190), buff=1.0), r"how does it set a rate, day to day?", CB),
+                B.Panel(B.row(D.bank_building(2.0), VGroup(B.arrow(2.2), B.arrow(2.2).flip()).arrange(DOWN, buff=0.4), D.factory(2.2), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"how to measure it, when it acts on what it sees coming?", OUTPUT),
+                B.Panel(B.row(B.say_(r"0\%", RATE, 170), D.capitol(2.2), D.flame(1.7), buff=1.0), r"and what if it's at zero, or a country is under attack?", HOLD),
+            ])
         self.clear_scene()
 
     def title(self):

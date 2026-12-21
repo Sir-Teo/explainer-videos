@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -49,19 +52,6 @@ class Antitrust(VoiceoverScene):
         self.clear_scene()
 
     def views(self):
-        cols = VGroup()
-        cw = [r"harm means higher prices, \\ lower output or quality", r"measurable, \ predictable, \\ grounded in "
-              r"economics", r"risk: \ misses harm that \\ does not show in prices"]
-        nb = [r"harm includes \\ concentrated power itself", r"structure, \ dependence, \\ gatekeeping",
-              r"risk: \ vague standards, \\ protecting rivals, \ not rivalry"]
-        for title, rows, col in ((r"the consumer-welfare standard", cw, PATIENT), (r"the neo-Brandeisian view", nb,
-                                                                                  LOSS)):
-            t = label(title, font_size=23, color=col)
-            body = VGroup(*[label(r_, font_size=19, color=WHITE if k < 2 else HOLD) for k, r_ in enumerate(rows)])
-            body.arrange(DOWN, aligned_edge=LEFT, buff=0.35)
-            cols.add(VGroup(t, body).arrange(DOWN, aligned_edge=LEFT, buff=0.4))
-        cols.arrange(RIGHT, buff=1.4, aligned_edge=UP).move_to(DOWN * 0.1)
-        head = label(r"each side's best case", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.ANTITRUST.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Each side has a strong case. <bookmark mark='a0'/> The consumer-welfare standard asks one question: "
@@ -74,14 +64,15 @@ class Antitrust(VoiceoverScene):
             "<bookmark mark='b2'/> Its weakness is that vague standards can end up protecting rivals rather than "
             "rivalry."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(cols[0][0]))
-            for k, c in zip("ab", cols):
-                if k == "b":
-                    vo.wait_until("b0")
-                    self.play(FadeIn(c[0]))
-                for j, r_ in enumerate(c[1]):
-                    vo.wait_until(f"{k}{j}")
-                    self.play(FadeIn(r_, shift=UP * 0.08))
+            B.storyboard(self, vo, ["a0", "a1", "a2", "b0", "b1", "b2"], [
+                B.Panel(B.row(B.named(D.cart(2.0), r"consumer welfare", FIRM2, 48), label(r"vs", font_size=70), B.named(D.scales(2.2), r"neo-Brandeis", FIRM1, 48), buff=1.2), r"each side has a strong case", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=FIRM2), *[B.note_(t, FIRM2, 50, 3.3) for t in (r"dearer?", r"less?", r"worse?")], buff=0.35), r"one question: are consumers worse off?", FIRM2),
+                B.Panel(B.row(D.calculator(1.8), D.gavel(1.9), B.pic("shield_check", 1.8), buff=0.9), r"its strength: it can be measured, and predicted", GAIN),
+                B.Panel(B.row(D.price_tag("$", 1.8), B.pic("eye_crossed", 1.9), B.pic("light_bulb", 1.8), buff=0.9), r"its weakness: some harm never shows in the price", LOSS),
+                B.Panel(B.row(D.shop(3.0), D.person(1.6, color=FIRM1), D.person(1.6, color=GREY_B), D.person(1.6, color=GREY_B), buff=0.5, edge=DOWN), r"power itself is the harm, when one runs the market and plays in it", FIRM1),
+                B.Panel(B.row(B.pic("ring", 2.0), D.magnifier(1.1), buff=1.0), r"its strength: it looks at who depends on whom", GAIN),
+                B.Panel(B.row(B.named(D.shop(2.0), r"rivals?", LOSS, 48), label(r"or", font_size=60), B.named(D.trophy(1.7), r"rivalry?", GAIN, 48), buff=1.3), r"its weakness: which one is it protecting?", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def cases(self):

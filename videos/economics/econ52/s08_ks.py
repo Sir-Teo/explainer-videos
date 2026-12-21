@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -15,16 +18,9 @@ class KrusellSmith(VoiceoverScene):
         self.why()
 
     def problem(self):
-        eq = MathTex(r"V(a, e;\ z, \lambda)", r"\qquad \lambda' = \Gamma(z, \lambda, z')", font_size=46,
-                     color=THEORY).move_to(UP * 2.0)
-        rows = VGroup(
-            label(r"to choose, \ a household must forecast prices", font_size=23, color=WHITE),
-            label(r"prices depend on capital, \ capital on the whole distribution $\lambda$", font_size=23,
-                  color=WHITE),
-            label(r"so the state includes a distribution: \ infinitely many numbers", font_size=23, color=ERR),
-            label(r"Krusell and Smith's bet: \ forecast with the mean alone, \ and check", font_size=24,
-                  color=RULE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(eq, DOWN, buff=0.7)
+        def hist(hs=(0.7, 1.7, 2.2, 1.7, 1.15, 0.75, 0.5, 0.32, 0.2), c=None):
+            # a distribution of households, few of them rich
+            return VGroup(*[Rectangle(width=0.32, height=h, stroke_width=0, fill_color=c or DIST, fill_opacity=0.95) for h in hs]).arrange(RIGHT, buff=0.05, aligned_edge=DOWN)
         with self.voiceover(
             "So far the economy has been in a steady state. Now let it have booms and recessions: aggregate "
             "productivity switches between good and bad times, and unemployment rises in the bad ones. <bookmark "
@@ -35,10 +31,13 @@ class KrusellSmith(VoiceoverScene):
             "principle, infinitely many numbers. <bookmark mark='d'/> Krusell and Smith made a bet: let households "
             "forecast using only the average, and then check whether anything better was available."
         ) as vo:
-            self.play(Write(eq), run_time=1.8)
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.sun(0.9), B.pic("repeat", 1.7), D.storm(2.1), buff=1.0), r"now let there be booms and recessions", E.ACCENT),
+                B.Panel(B.row(D.person(2.3, color=MANY), B.named(D.note_bill(2.0), r"next year's wage?", GAIN, 44), B.named(B.say_(r"\%", SUPPLY, 120), r"next year's rate?", SUPPLY, 44), buff=1.0), r"to save well, you must forecast both", MANY),
+                B.Panel(B.row(B.named(D.factory(1.8), r"next year's capital", DEMAND, 42), B.arrow().flip(), B.named(B.people(8, MANY, 0.8, 4), r"what everyone saves", MANY, 42), B.arrow().flip(), B.named(hist(), r"who has what today", DIST, 42), buff=0.6), r"and each depends on the next", DIST),
+                B.Panel(B.row(hist(), label("=", font_size=120), label(r"$\infty$ numbers", font_size=130, color=LOSS), buff=0.9), r"so the state of the economy is a whole distribution", LOSS),
+                B.Panel(B.row(B.crossed(hist()), B.arrow(), B.named(label(r"$\bar K$", font_size=180, color=RULE), r"the average", RULE, 48), buff=1.0), r"Krusell and Smith bet: forecast with this, then check", RULE),
+            ])
         self.clear_scene()
 
     def algorithm(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -76,14 +79,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 36, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how do you estimate decisions that look ahead?", font_size=26, color=BUS),
-            label(r"how do firms compete when today's investment shapes tomorrow's market?", font_size=26,
-                  color=PATIENT),
-            label(r"what changes when the product is a platform or a network?", font_size=26, color=FIRM2),
-            label(r"innovation, \ algorithms and the law: \ what should antitrust do?", font_size=26, color=LOSS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "So this part asks how firms compete over time, and what is different when the product is a network. "
             "<bookmark mark='a'/> How do you estimate decisions that look ahead? <bookmark mark='b'/> How do firms "
@@ -92,10 +87,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> And what should antitrust do about innovation, acquisitions and pricing "
             "algorithms?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2), FadeIn(rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.factory(2.2), VGroup(B.arrow(1.8), B.arrow(1.8).flip()).arrange(DOWN, buff=0.35), D.factory(2.2), B.pic("clock", 2.0), buff=0.8), r"how do firms compete over time, and on networks?", E.ACCENT),
+                B.Panel(B.row(D.person(2.3, color=BUS), B.pic("two_paths", 2.4), B.pic("hourglass", 1.9), buff=0.9), r"how to measure a choice that looks ahead?", BUS),
+                B.Panel(B.row(B.coins(4, 1.5), B.arrow(), D.factory(2.4), B.arrow(), B.pic("clock", 1.9), buff=0.7), r"what today's investment does to tomorrow", PATIENT),
+                B.Panel(B.row(B.people(4, FIRM1, 1.2, 2), B.arrow(1.2), D.phone(2.4), B.arrow(1.2).flip(), B.people(4, FIRM2, 1.2, 2), buff=0.6), r"what if the product joins two groups?", FIRM2),
+                B.Panel(B.row(D.gavel(1.9), *[B.named(m, t, LOSS, 40) for m, t in ((B.pic("light_bulb", 1.5), r"innovation"), (D.briefcase(1.7), r"buyouts"), (D.laptop(1.9), r"algorithms"))], buff=0.9), r"and what should antitrust do?", LOSS),
+            ])
         self.clear_scene()
 
     def title(self):

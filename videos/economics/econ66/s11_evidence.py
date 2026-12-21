@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ66.common import *  # noqa: F403
 
 
@@ -13,15 +16,8 @@ class Evidence(VoiceoverScene):
         self.ships()
 
     def old(self):
-        rows = VGroup(
-            label(r"the old evidence: \ regress industries' growth on their protection", font_size=24, color=GREY_A),
-            label(r"protected industries grew no faster \ (Krueger and Tuncer, \ Turkey, \ 1982)", font_size=21,
-                  color=TARIFF),
-            label(r"the problem: \ governments protect industries that are failing", font_size=21, color=GREY_A),
-            label(r"the new evidence: \ find protection that fell by accident", font_size=24, color=FREE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(UP * 0.2)
         tag = published_tag(r"Krueger and Tuncer, \ AER 72(5) (1982); \ Juh\'asz, \ Lane and Rodrik, \ Annual "
-                            r"Review of Economics (2024)", corner=DL, font_size=12)
+                            r"Review of Economics (2024)", corner=DL, font_size=16)
         with self.voiceover(
             "For decades the evidence on industrial policy was discouraging. <bookmark mark='a'/> Economists "
             "regressed industries' growth on how much protection they had. <bookmark mark='b'/> Anne Krueger and "
@@ -31,10 +27,13 @@ class Evidence(VoiceoverScene):
             "Réka Juhász, Nathan Lane and Dani Rodrik survey a new generation of studies that look instead for "
             "protection that fell by accident, or by a rule the industries could not influence."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.folder(2.2), B.crossed(D.factory(2.2)), buff=1.0), r"for decades, the evidence was discouraging", E.ACCENT),
+                B.Panel(B.row(B.named(D.umbrella(2.0), r"protection", TARIFF, 46), B.arrow(), B.named(B.pic("scatter", 2.0), r"growth", GAIN, 46), buff=1.0), r"one regressed on the other, by industry", GREY_A),
+                B.Panel(B.row(B.named(B.row(D.umbrella(1.3), D.factory(1.8), buff=0.2), r"protected", TARIFF, 46), label(r"$\approx$", font_size=120), B.named(D.factory(1.8), r"the rest", GREY_A, 46), buff=1.1), r"Turkey: no faster", GREY_A),
+                B.Panel(B.row(B.named(B.crossed(D.factory(2.0)), r"struggling", COST, 46), B.arrow(), B.named(D.umbrella(2.0), r"so protected", TARIFF, 46), buff=1.1), r"but the weak are protected because they're weak", COST),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), D.umbrella(2.0), B.arrow(), D.magnifier(1.0), buff=0.7), r"so look where protection fell by accident", FREE),
+            ], tag=tag)
         self.clear_scene()
 
     def new(self):

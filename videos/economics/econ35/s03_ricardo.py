@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -14,27 +17,8 @@ class Ricardo(VoiceoverScene):
 
     def numbers(self):
         R = load("ricardo")
-        cells = [["", r"cloth", r"wine", r"a unit of wine costs"],
-                 [r"England", f"{R['aE'][0]}", f"{R['aE'][1]}", rf"{R['pE']:.2f} cloth"],
-                 [r"Portugal", f"{R['aP'][0]}", f"{R['aP'][1]}", rf"{R['pP']:.2f} cloth"]]
-        xs = (-4.6, -1.6, 0.6, 3.8)
-        g = VGroup()
-        for i, row in enumerate(cells):
-            for j, txt in enumerate(row):
-                if not txt:
-                    continue
-                col = (CLOTH if j == 1 else WINE if j == 2 else GREY_A) if i == 0 else \
-                    ((GBR, ARCH)[i - 1] if j == 0 else WHITE)
-                g.add(label(txt, font_size=26 if i else 22, color=col).move_to(np.array([xs[j], 1.2 - 0.9 * i, 0])))
-        head = label(r"the labour of men for a year, \ to make a quantity of each", font_size=24,
-                     color=E.ACCENT).to_edge(UP, buff=0.6)
-        price_col = VGroup(*[m for m in g if abs(m.get_center()[0] - xs[3]) < 0.01])
-        foot = VGroup(
-            label(r"Portugal needs fewer men for both", font_size=22, color=ARCH),
-            label(r"but wine is relatively cheap in Portugal, \ cloth in England", font_size=22, color=WHITE),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Ricardo, \ \emph{On the Principles of Political Economy and Taxation} (1817), \ ch.\ 7",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "In 1817 David Ricardo, a stockbroker who had made a fortune and turned to economics, put the idea in "
             "four numbers. <bookmark mark='a'/> England needs the labour of a hundred men for a year to make a "
@@ -44,13 +28,12 @@ class Ricardo(VoiceoverScene):
             "Wine is relatively cheap in Portugal and cloth in England, and that, Ricardo argued, decides the "
             "trade."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(VGroup(*[m for m in g if m not in price_col])))
-            vo.wait_until("a")
-            self.play(Indicate(g[1], color=WHITE), Indicate(g[2], color=WHITE))
-            vo.wait_until("b")
-            self.play(FadeIn(foot[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(price_col), FadeIn(foot[1]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.6, color=WINE), label(r"1817", font_size=140, color=WINE), buff=0.9), r"David Ricardo puts it in four numbers", E.ACCENT),
+                B.Panel(B.row(*[B.named(B.bars([(a[0], f"{a[0]}", r"cloth", CLOTH), (a[1], f"{a[1]}", r"wine", WINE)], height=2.0 * max(a) / 120, width=1.0, buff=0.6), who, GREY_A, 48) for who, a in ((r"England", R["aE"]), (r"Portugal", R["aP"]))], buff=2.0, edge=DOWN), r"workers needed, for a year", GREY_A),
+                B.Panel(B.row(D.trophy(2.0), B.say_(r"Portugal", WINE, 120), buff=0.8), r"better at both", WINE),
+                B.Panel(B.row(*[B.named(label(f"{v:.2f}", font_size=140, color=c), who, c, 48) for v, who, c in ((R["pE"], r"England", CLOTH), (R["pP"], r"Portugal", WINE))], buff=2.2), r"what wine costs in cloth: cheaper in Portugal. that decides it", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def market(self):

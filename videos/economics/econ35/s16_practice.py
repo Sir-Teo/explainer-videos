@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -12,18 +15,7 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"the people who do this", font_size=27, color=E.ACCENT),
-            label(r"trade ministries: \ negotiators and their economists, \ who model what each concession is worth",
-                  font_size=21, color=GAIN),
-            label(r"customs: \ classifying goods by tariff line, \ valuing them, \ rules of origin", font_size=21,
-                  color=TARIFF),
-            label(r"trade-remedy agencies: \ anti-dumping and safeguard cases, \ injury to an industry measured",
-                  font_size=21, color=CAPITAL),
-            label(r"at the WTO and in law firms: \ disputes, \ and the counterfactuals they need", font_size=21,
-                  color=FISH),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"WTO, \ \emph{World Tariff Profiles}; \ USITC", corner=DR, font_size=12)
+        tag = published_tag(r"WTO, \ \emph{World Tariff Profiles}; \ USITC", corner=DR, font_size=16)
         with self.voiceover(
             "Who does this for a living? <bookmark mark='a'/> Trade ministries employ negotiators and the "
             "economists who model what each concession is worth, sector by sector, with the computable models of "
@@ -34,10 +26,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And at the World Trade Organization and in the law firms around it, economists "
             "estimate what trade would have been without a disputed measure."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), D.sailboat(2.4), buff=1.0), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=ISLAND), B.pic("speech", 1.7), D.person(2.0, color=ARCH), D.laptop(2.2), buff=0.6), r"negotiators, and those who price each concession", GAIN),
+                B.Panel(B.row(D.parcel(2.2), D.magnifier(1.0), B.table_(2.6, 1.8), buff=0.8), r"customs: what is it, what's it worth, where was it made?", PRICE),
+                B.Panel(B.row(D.gavel(2.2), D.factory(2.4), buff=1.0), r"agencies: has an industry been injured?", CRISIS),
+                B.Panel(B.row(D.world_map(3.8, color=GREY_D), D.scales(2.4), B.plot((lambda x: 0.2 + 0.6 * x, GAIN), (lambda x: 0.2 + 0.35 * x, GREY_B), w=2.8, h=1.9), buff=0.7), r"the WTO: what would trade have been without it?", TARIFF),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

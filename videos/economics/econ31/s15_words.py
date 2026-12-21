@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 
@@ -13,22 +16,8 @@ class Words(VoiceoverScene):
         self.tantrum()
 
     def timeline(self):
-        items = [
-            (1994, r"February 1994: \ the first statement after a meeting", CB),
-            (2011, r"April 2011: \ the chair's first press conference after a meeting", RATE),
-            (2012.0, r"January 2012: \ a numerical goal, \ 2\% inflation; \ the first ``dots''", PRICE),
-            (2012.95, r"December 2012: \ guidance tied to unemployment", OUTPUT),
-        ]
-        head = label(r"from secrecy to guidance", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
-        before = label(r"until 1994 the Federal Reserve did not say what it had decided: \ markets inferred it from "
-                       r"its trading", font_size=21, color=GREY_A).next_to(head, DOWN, buff=0.4)
-        rows = VGroup(*[label(t, font_size=23, color=c) for _, t, c in items]).arrange(DOWN, aligned_edge=LEFT,
-                                                                                       buff=0.35)
-        rows.next_to(before, DOWN, buff=0.5)
-        why = label(r"if expectations do the work, \ shaping them is the policy", font_size=24, color=WHITE).to_edge(
-            DOWN, buff=0.7)
         tag = published_tag(r"Federal Reserve: \ FOMC statements and press conferences; \ Statement on Longer-Run "
-                            r"Goals, \ 25 January 2012", corner=DR, font_size=12)
+                            r"Goals, \ 25 January 2012", corner=DR, font_size=16)
         with self.voiceover(
             "For most of its history the Federal Reserve said as little as possible. <bookmark mark='a'/> Until "
             "1994 it did not even announce its decisions: markets inferred them from its trading. "
@@ -40,14 +29,15 @@ class Words(VoiceoverScene):
             "two parts: if expectations do much of the work, then shaping them is the policy, and a central bank "
             "that is understood needs to move its rate less."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(before))
-            for mk, r_ in zip("bcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
-            vo.wait_until("f")
-            self.play(FadeIn(why))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.bank_building(2.8), B.crossed(B.pic("speech", 2.0)), buff=1.0), r"the Fed used to say as little as possible", E.ACCENT),
+                B.Panel(B.row(B.people(3, BOND, 1.5), D.magnifier(1.0), D.bank_building(2.2), buff=0.8), r"until 1994, markets had to guess", GREY_A),
+                B.Panel(B.row(label(r"1994", font_size=150, color=CB), D.newspaper(2.1), buff=1.0), r"the first statement", CB),
+                B.Panel(B.row(label(r"2011", font_size=150, color=RATE), D.microphone(1.0), D.person(2.0), buff=0.9), r"the first regular press conference", RATE),
+                B.Panel(B.row(label(r"2012", font_size=130, color=INFL), label(r"2\%", font_size=190, color=INFL), VGroup(*[Dot([0.62 * k, 0.32 * j, 0], radius=0.11, color=RATE) for k, col in enumerate(((0, 1, 2), (1, 2, 3, 4), (2, 3, 5, 6))) for j in col]), buff=1.0), r"a goal in numbers, and the dots (schematic)", INFL),
+                B.Panel(B.row(D.bank_building(2.2), B.arrow().flip(), D.briefcase(2.2), buff=0.8), r"December: a promise tied to unemployment", OUTPUT),
+                B.Panel(B.row(B.named(B.pic("speech", 1.9), r"well understood", CB, 48), B.arrow(), B.named(B.say_(r"\%", RATE, 100), r"moves less", RATE, 48), buff=1.1), r"if expectations do the work, shaping them is the policy", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def tantrum(self):

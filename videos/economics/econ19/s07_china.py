@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ19.common import *  # noqa: F403
 
 SHOW = ("GBR", "NLD", "ITA", "CHN", "JPN", "IND")
@@ -16,15 +19,8 @@ class China(VoiceoverScene):
         self.debate()
 
     def needham(self):
-        rows = VGroup(
-            label(r"printing, \ paper money, \ gunpowder, \ the compass, \ cast iron, \ a civil service by exam",
-                  font_size=23, color=CN),
-            label(r"Joseph Needham, \ from 1954: \ why did modern science and industry arise in Europe, \ not China?",
-                  font_size=23),
-            label(r"the Needham question, \ and its economic twin: \ why did the great divergence happen?",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.2)
-        tag = published_tag(r"Needham, \emph{Science and Civilisation in China} (from 1954)", corner=DR, font_size=13)
+        tag = published_tag(r"Needham, \emph{Science and Civilisation in China} (from 1954)", corner=DR, font_size=16)
+        compass = VGroup(Circle(radius=0.8, stroke_width=8, color="#C9A05A", fill_color="#F3EFE2", fill_opacity=1), Polygon([0, 0.62, 0], [0.15, 0, 0], [-0.15, 0, 0], stroke_width=0, fill_color="#E5534B", fill_opacity=1), Polygon([0, -0.62, 0], [0.15, 0, 0], [-0.15, 0, 0], stroke_width=0, fill_color="#4A5160", fill_opacity=1)).rotate(-0.5)
         with self.voiceover(
             "For much of history the obvious place for an escape was China. <bookmark mark='a'/> Printing, paper "
             "money, gunpowder, the compass, cast iron and a civil service chosen by examination were all Chinese long "
@@ -33,10 +29,12 @@ class China(VoiceoverScene):
             "<bookmark mark='c'/> Economists ask the same question about incomes: why did the great divergence "
             "between Europe and Asia happen?"
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.world_map(5.2, color=GREY_D), label(r"China", font_size=120, color=CN), buff=0.8), r"the obvious place for an escape", CN),
+                B.Panel(B.row(*[B.named(m, t, CN, 42) for m, t in ((D.book(1.7), r"printing"), (D.note_bill(1.9), r"paper money"), (compass, r"the compass"), (D.flame(1.6), r"cast iron"), (B.pic("exam", 1.6), r"exams"))], buff=0.7), r"all of these were Chinese first", CN),
+                B.Panel(B.row(D.person(2.4), D.flask(1.9), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"Joseph Needham: so why did science take off in Europe?", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.15 + 0.05 * x if x < 0.5 else 0.175 + 0.75 * (2 * x - 1) ** 1.8, UK), (lambda x: 0.15 + 0.05 * x, CN), names=((r"Europe", 1.0, 0.9, UK), (r"Asia", 1.0, 0.2, CN))), r"economists: why the great divergence? (schematic)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def data(self):
@@ -92,19 +90,8 @@ class China(VoiceoverScene):
         self.clear_scene()
 
     def debate(self):
-        rows = VGroup(
-            label(r"Kenneth Pomeranz, \ \emph{The Great Divergence}, \ 2000:", font_size=24, color=CN),
-            label(r"as late as 1750, \ the Yangzi delta lived about as well as England", font_size=22),
-            label(r"England's luck: \ coal near its people, \ and the New World's land \ (cotton, \ sugar, \ timber)",
-                  font_size=22, color=WAGE),
-            label(r"Broadberry, \ Guan and Li, \ 2018: \ China's national accounts rebuilt back to 980",
-                  font_size=23, color=GDP),
-            label(r"the Yangzi delta fell decisively behind Europe's richest region around 1700", font_size=22,
-                  color=GREY_A),
-            label(r"the debate is over the date, \ and with it the cause: \ a late accident, \ or a long lead?",
-                  font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Pomeranz (2000); \ Broadberry, Guan and Li, JEH 78(4) (2018)", corner=DR, font_size=13)
+        tag = published_tag(r"Pomeranz (2000); \ Broadberry, Guan and Li, JEH 78(4) (2018)", corner=DR, font_size=16)
+        coal = VGroup(*[RegularPolygon(n, stroke_width=3, color="#6B7280", fill_color="#2A303B", fill_opacity=1).scale(0.55).move_to(p) for n, p in ((6, [-0.6, 0, 0]), (7, [0.55, 0, 0]), (5, [0, 0.75, 0]))])
         with self.voiceover(
             "How late the divergence came is the heart of the debate. <bookmark mark='a'/> In 2000 Kenneth "
             "Pomeranz argued <bookmark mark='b'/> that as late as 1750 the richest part of China, the Yangzi delta, "
@@ -117,10 +104,13 @@ class China(VoiceoverScene):
             "<bookmark mark='f'/> The debate is over the "
             "date, and with it the cause: a late accident of geography, or a long European lead."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcdef", [rows[0], *rows[1:]]):
-                if mk == "a":
-                    continue
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("clock", 2.2), label("?", font_size=170, color=E.ACCENT), buff=1.0), r"how late did they part?", E.ACCENT),
+                B.Panel(B.row(D.person(2.3), D.book(1.9), label(r"2000", font_size=130), buff=0.9), r"Kenneth Pomeranz: very late", CN),
+                B.Panel(B.row(B.named(D.person(2.2, color=CN), r"the Yangzi delta", CN, 46), label(r"$\approx$", font_size=130), B.named(D.person(2.2, color=UK), r"England", UK, 46), buff=1.2), r"in 1750: much alike", CN),
+                B.Panel(B.row(B.named(coal, r"coal, close by", GREY_A, 46), label("+", font_size=110), B.named(D.field(3.0, 3, 5), r"the New World's land", GDP, 46), buff=1.0), r"England was lucky", UK),
+                B.Panel(B.row(B.table_(3.0, 2.1), D.magnifier(1.0), label(r"980 $\to$", font_size=120), buff=0.8), r"Broadberry, Guan and Li: a thousand years of accounts", CN),
+                B.Panel(B.row(B.named(label(r"1700", font_size=150, color=CN), r"their estimate", GREY_A, 46), label(r"$<$", font_size=110), B.named(label(r"1750", font_size=150, color=GREY_B), r"Pomeranz", GREY_A, 46), buff=1.2), r"earlier than Pomeranz, and still argued over", CN),
+                B.Panel(B.row(B.named(B.pic("dice", 1.8), r"a late accident?", GREY_A, 48), label(r"or", font_size=60), B.named(B.pic("hourglass", 1.8), r"a long lead?", UK, 48), buff=1.2), r"the date decides the cause", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

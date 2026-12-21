@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ67.common import *  # noqa: F403
 
 
@@ -15,20 +18,10 @@ class Analysts(VoiceoverScene):
         self.forecasts()
 
     def published(self):
-        D = tables.REPLICATION_67.data
-        rows = VGroup(
-            label(r"two published causal results, \ each given to seven replicators with the original data sources",
-                  font_size=21, color=GREY_A),
-            label(r"no two replicators ended with the same sample size", font_size=22, color=PUB),
-            label(rf"the estimates spread {D['hk_ratio'][0]} to {D['hk_ratio'][1]} times as widely as the standard "
-                  r"errors each reported", font_size=22, color=FAIL),
-            label(r"for one study, \ the sign of the effect differed across replicators", font_size=22,
-                  color=FAIL),
-            label(r"most of the choices behind the differences would never appear in a paper", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(UP * 0.2)
+        D_ = tables.REPLICATION_67.data
         tag = published_tag(r"Huntington-Klein et al., \ \emph{Economic Inquiry} 59(3) (2021)", corner=DL,
-                            font_size=12)
+                            font_size=16)
+        D_ = tables.REPLICATION_67.data
         with self.voiceover(
             "In 2021 Nick Huntington-Klein and coauthors ran an experiment on economists. <bookmark mark='a'/> They "
             "took two published causal studies and gave each to seven experienced researchers, with the original "
@@ -40,10 +33,14 @@ class Analysts(VoiceoverScene):
             "differences, how to clean a variable, whom to drop, are the kind no paper reports. A standard error "
             "measures sampling noise; it says nothing about the analyst."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(7, PUB, 1.4), D.magnifier(1.0), buff=0.9), r"an experiment on economists, 2021", E.ACCENT),
+                B.Panel(B.row(D.folder(2.2), B.arrow(), B.people(7, PUB, 1.0), B.arrow(), label(r"7 answers", font_size=80, color=ROW), buff=0.6), r"the same question and data, to seven researchers", PUB),
+                B.Panel(B.row(*[B.bars([(h, "", "", c)], height=2.2 * h, width=0.75) for h, c in ((0.9, PUB), (0.7, ROW), (1.0, TRUE), (0.55, FIRST), (0.8, STATE), (0.62, US), (0.95, GREY_B))], buff=0.4, edge=DOWN), r"no two kept the same number of observations (schematic)", ROW),
+                B.Panel(B.row(B.named(B.arrow(1.2, GREY_B), r"the error they reported", GREY_A, 44), label(r"vs", font_size=60), B.named(B.arrow(4.2, FAIL), rf"{D_['hk_ratio'][0]:g} to {D_['hk_ratio'][1]:g} times as wide", FAIL, 44), buff=0.8), r"how far their estimates spread", FAIL),
+                B.Panel(B.row(label("$+$", font_size=220, color=TRUE), label(r"or", font_size=60), label("$-$", font_size=220, color=FAIL), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"for one study, even the sign", FAIL),
+                B.Panel(B.row(B.named(B.table_(2.6, 1.8), r"clean it how?", ROW, 46), B.named(B.people(4, ROW, 1.1), r"drop whom?", ROW, 46), B.pic("eye_crossed", 1.7), buff=1.1), r"choices no paper reports, and no error bar shows", ROW),
+            ], tag=tag)
         self.clear_scene()
 
     def teams(self):

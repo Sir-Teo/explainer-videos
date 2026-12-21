@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 
@@ -13,16 +16,13 @@ class Households(VoiceoverScene):
         self.counties()
 
     def levered(self):
-        rows = VGroup(
-            label(r"a house worth 100, \ bought with a mortgage of 80: \ equity 20", font_size=25, color=HOUSE),
-            label(r"prices fall 20\%: \ the house is worth 80, \ the mortgage is still 80, \ equity 0", font_size=25,
-                  color=CRISIS),
-            label(r"the lender loses nothing yet; \ the borrower has lost everything", font_size=25, color=WHITE),
-            label(r"debt puts the first losses on the borrowers, \ who spend more of each dollar they lose",
-                  font_size=24, color=CREDIT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.2)
-        tag = published_tag(r"Mian and Sufi, \ \emph{House of Debt} (2014)", corner=DR, font_size=12)
-        head = label(r"who bears the fall in house prices?", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
+        tag = published_tag(r"Mian and Sufi, \ \emph{House of Debt} (2014)", corner=DR, font_size=16)
+        def owe(price, debt=80, h=3.0):
+            # the price of a house and the mortgage on it, side by side on one scale
+            eq = max(price - debt, 0)
+            a = VGroup(*[Rectangle(width=1.6, height=h * v / 100, stroke_width=0, fill_color=c, fill_opacity=0.95) for v, c in ((eq, OUTPUT), (debt, CREDIT)) if v > 0]).arrange(DOWN, buff=0.04)
+            t = VGroup(label(rf"debt {debt}", font_size=50, color=CREDIT), label(rf"equity {eq}", font_size=50, color=OUTPUT if eq else CRISIS)).arrange(UP, buff=0.5, aligned_edge=LEFT)
+            return B.row(D.house(1.6 + 0.6 * price / 100), a, t, buff=0.7, edge=DOWN)
         with self.voiceover(
             "Atif Mian and Amir Sufi asked who bore the fall in house prices, and why that mattered. "
             "<bookmark mark='a'/> Take a house worth a hundred, bought with a mortgage of eighty. The owner's equity "
@@ -32,10 +32,13 @@ class Households(VoiceoverScene):
             "who are poorer and spend more of each dollar they gain or lose, so the same fall in house prices cuts "
             "spending more when it lands on them."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(head))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.house(2.4), B.arrow(1.8, CRISIS).rotate(-PI / 2), D.person(2.2), label("?", font_size=150, color=E.ACCENT), buff=0.8), r"Mian and Sufi: who bears a fall in house prices?", E.ACCENT),
+                B.Panel(owe(100), r"a house worth a hundred, a mortgage of eighty", HOUSE),
+                B.Panel(owe(80), r"prices fall by a fifth: the equity is gone", CRISIS),
+                B.Panel(B.row(B.named(D.bank_building(2.2), r"lost nothing yet", GREY_A, 46), B.named(D.person(2.2, color=CRISIS), r"lost everything", CRISIS, 46), buff=2.0), r"the lender, and the borrower", CRISIS),
+                B.Panel(B.row(D.person(2.2, color=CRISIS), B.arrow(), B.crossed(D.cart(2.2)), B.arrow(), B.crossed(D.shop(2.2)), buff=0.6), r"those who would have spent the most", OUTPUT),
+            ], tag=tag)
         self.clear_scene()
 
     def counties(self):

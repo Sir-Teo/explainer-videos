@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 
@@ -125,17 +128,7 @@ class Rabin(VoiceoverScene):
         self.clear_scene()
 
     def moral(self):
-        rows = VGroup(
-            label(r"expected utility of \emph{wealth} cannot be risk averse over small stakes \\ without being "
-                  r"absurdly risk averse over large ones", font_size=29, color=E.ACCENT),
-            label(r"the small-stakes aversion is real: \ deductibles, \ the lab, \ refused bets", font_size=26),
-            label(r"so it comes from something else: \ losses felt more than gains, \\ each bet judged on its own "
-                  r"(``narrow framing''), \ not as a ripple in wealth", font_size=26, color=FAN),
-            label(r"Rabin and Thaler (2001): \ ``beating at a dead parrot''; \ expected utility is ``an "
-                  r"ex-hypothesis''", font_size=24, color=GREY_A),
-            label(r"the same arithmetic warns any measurement: \\ a $\gamma$ read from small stakes says nothing about "
-                  r"large ones", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.4)
+        parrot = VGroup(Ellipse(width=2.6, height=1.0, stroke_width=0, fill_color="#5B8DEF", fill_opacity=1), Circle(radius=0.48, stroke_width=0, fill_color="#5B8DEF", fill_opacity=1).shift(LEFT * 1.35 + UP * 0.1), Polygon([-1.75, 0.3, 0], [-1.75, -0.12, 0], [-2.2, -0.02, 0], stroke_width=0, fill_color="#FFB454", fill_opacity=1), Polygon([1.1, 0.22, 0], [1.1, -0.22, 0], [2.4, 0, 0], stroke_width=0, fill_color="#3E63B0", fill_opacity=1), Ellipse(width=1.4, height=0.5, stroke_width=0, fill_color="#FFD166", fill_opacity=1).shift(RIGHT * 0.15 + UP * 0.08), Cross(scale_factor=0.13, stroke_width=5, stroke_color=WHITE).shift(LEFT * 1.4 + UP * 0.18), Line([0.1, 0.45, 0], [0.1, 0.95, 0], stroke_width=6, color="#FFB454"), Line([0.45, 0.45, 0], [0.45, 0.95, 0], stroke_width=6, color="#FFB454"))
         with self.voiceover(
             "What follows? <bookmark mark='a'/> Expected utility over total wealth cannot explain risk aversion over "
             "small stakes without implying absurd aversion over large ones. <bookmark mark='b'/> And the small-stakes "
@@ -148,10 +141,12 @@ class Rabin(VoiceoverScene):
             "<bookmark mark='e'/> And there's a warning for measurement: a gamma read from choices over a few dollars "
             "says nothing about how someone will treat their pension."
         ) as vo:
-            self.play(FadeIn(rows[0], shift=UP * 0.15))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=E.ACCENT, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.coins(1, 0.45), B.arrow(), B.coins(10, 3.0, color=BIAS), buff=1.0), r"what follows?", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.book(2.6)), B.say_(r"$u(\text{wealth})$", UTIL, 110), buff=0.9), r"it can't explain caution over small stakes", BIAS),
+                B.Panel(B.row(D.invoice(1.9), D.magnifier(1.0), D.test_tubes(4, 1.6), buff=0.9), r"but that caution is real", SAFE),
+                B.Panel(B.row(B.named(B.bars([(1, r"a gain", "", PASS), (2.2, r"a loss", "", BIAS)], width=1.3, buff=0.9), r"losses loom", BIAS, 46), B.named(B.pic("dice", 1.7), r"one bet at a time", GREY_A, 46), buff=1.6), r"a better story: loss aversion, narrow framing (schematic)", BIAS),
+                B.Panel(B.row(parrot, B.bubble(r"an ex-hypothesis", GREY_A, 62), buff=0.6), r"Rabin and Thaler, on expected utility", GREY_A),
+                B.Panel(B.row(B.named(B.coins(2, 0.8), r"a few dollars", SAFE, 46), label(r"$\neq$", font_size=130), B.named(D.fund_jar(2.0), r"a pension", LATER, 46), buff=1.2), r"and one can't be read off the other", RISKY),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ35.common import *  # noqa: F403
 
@@ -15,36 +18,27 @@ class Dials(VoiceoverScene):
         self.fact()
 
     def formula(self):
-        D = load("dials")
-        eq = MathTex(r"\text{loss from autarky} = 1 - \lambda^{1/\varepsilon}", font_size=46, color=WHITE).move_to(
-            UP * 1.6)
-        rows = VGroup(
-            label(r"$\lambda$: \ the share of spending on goods made at home", font_size=24, color=ISLAND),
-            label(r"$\varepsilon$: \ the trade elasticity, \ how strongly trade responds to costs \ (5 to 10)",
-                  font_size=22, color=ARCH),
-            label(rf"America, \ {D['year']}: \ imports {100 * D['import_share']:.0f}\% of GDP, \ so $\lambda$ about "
-                  rf"{D['lambda']:.2f}", font_size=23, color=USA),
-            label(rf"loss from autarky: \ {100 * D['gain10']:.1f}\% \ ($\varepsilon$ = 10) \ to "
-                  rf"{100 * D['gain5']:.1f}\% "
-                  r"\ ($\varepsilon$ = 5)", font_size=24, color=GAIN),
-        ).arrange(DOWN, buff=0.35).next_to(eq, DOWN, buff=0.6)
+        D_ = load("dials")
         tag = published_tag(r"Arkolakis, \ Costinot and Rodr\'iguez-Clare, \ \emph{AER} 102(1) (2012); \ BEA, \ "
-                            r"via FRED", corner=DR, font_size=12)
+                            r"via FRED", corner=DR, font_size=16)
         with self.voiceover(
             "How large are the gains from trade for a country today? In 2012 Costas Arkolakis, Arnaud Costinot and "
             "Andres Rodriguez-Clare showed that in a whole family of models, the answer needs only two numbers. "
             "<bookmark mark='a'/> The share of spending that goes on goods made at home, <bookmark mark='b'/> and "
             "the trade elasticity, how strongly trade responds to its costs, which gravity studies put between five "
-            f"and ten. <bookmark mark='c'/> For America in {D['year']}, imports were {100 * D['import_share']:.0f} "
-            f"percent of GDP, so roughly {D['lambda']:.2f} of spending stayed at home. <bookmark mark='d'/> Moving to "
-            f"autarky would cost between {100 * D['gain10']:.1f} and {100 * D['gain5']:.1f} percent of real income. "
+            f"and ten. <bookmark mark='c'/> For America in {D_['year']}, imports were {100 * D_['import_share']:.0f} "
+            f"percent of GDP, so roughly {D_['lambda']:.2f} of spending stayed at home. <bookmark mark='d'/> Moving to "
+            f"autarky would cost between {100 * D_['gain10']:.1f} and {100 * D_['gain5']:.1f} percent of real income. "
             "This is rough, since GDP is not total spending; the authors' own figure, from a domestic share of "
-            f"{D['acr_lambda']:.2f}, was {100 * D['acr10']:.1f} to {100 * D['acr5']:.1f} percent."
+            f"{D_['acr_lambda']:.2f}, was {100 * D_['acr10']:.1f} to {100 * D_['acr5']:.1f} percent."
         ) as vo:
-            self.play(FadeIn(eq), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("gauge_face", 2.6), *[B.note_(t, GAIN, 80, 1.6) for t in "12"], buff=0.6), r"how large are the gains? two numbers will do", E.ACCENT),
+                B.Panel(B.row(D.house(2.0), D.cart(2.2), B.donut(D_["lambda"], GAIN, r=1.1, says=r"$\lambda$"), buff=0.9), r"1. the share spent on goods made at home", GAIN),
+                B.Panel(B.row(B.say_(r"$\theta = 5$ to $10$", PRICE, 130)), r"2. how strongly trade responds to its costs", PRICE),
+                B.Panel(B.row(B.donut(D_["lambda"], GAIN, r=1.35, says=f"{D_['lambda']:.2f}"), buff=1), rf"America, {D_['year']}: imports are {100 * D_['import_share']:.0f}\% of GDP", USA),
+                B.Panel(B.say_(rf"{100 * D_['gain10']:.1f}--{100 * D_['gain5']:.1f}\%", GAIN, 210), r"of income: the price of cutting trade off, roughly", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def gains(self):

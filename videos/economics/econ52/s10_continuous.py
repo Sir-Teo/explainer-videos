@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -13,21 +16,8 @@ class Continuous(VoiceoverScene):
         self.solved()
 
     def equations(self):
-        hjb = MathTex(r"\rho\, v_j(a) = \max_c\ u(c) + v_j'(a)\,(z_j + r a - c) + \lambda_j\,(v_{-j}(a) - v_j(a))",
-                      font_size=36, color=THEORY)
-        kfe = MathTex(r"0 = -\frac{d}{da}\big[s_j(a)\, g_j(a)\big] - \lambda_j\, g_j(a) + \lambda_{-j}\, g_{-j}(a)",
-                      font_size=36, color=DIST)
-        l1 = label(r"Hamilton--Jacobi--Bellman: \ each household's choice, \ looking forward", font_size=20,
-                   color=THEORY)
-        l2 = label(r"Kolmogorov forward: \ where the households are, \ looking at how they move", font_size=20,
-                   color=DIST)
-        g = VGroup(l1, hjb, l2, kfe).arrange(DOWN, buff=0.3).move_to(UP * 0.6)
-        g[2].shift(DOWN * 0.3)
-        g[3].shift(DOWN * 0.3)
-        foot = label(r"$s_j(a) = z_j + ra - c_j(a)$: \ the drift of wealth, \ the same in both", font_size=21,
-                     color=WHITE).to_edge(DOWN, buff=0.9)
         tag = published_tag(r"Achdou, \ Han, \ Lasry, \ Lions and Moll, \ REStud 89(1) (2022)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "In continuous time, the same economy becomes two equations, as Part fifty-one began to show. "
             "<bookmark mark='a'/> The first is the Hamilton-Jacobi-Bellman equation: the value of holding wealth a "
@@ -39,13 +29,12 @@ class Continuous(VoiceoverScene):
             "Yves Achdou, Jiequn Han, Jean-Michel Lasry, Pierre-Louis Lions and Benjamin Moll showed how much that "
             "shared piece buys."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(l1))
-            vo.wait_until("a")
-            self.play(Write(hjb), run_time=2.0)
-            vo.wait_until("b")
-            self.play(FadeIn(l2), Write(kfe), run_time=2.0)
-            vo.wait_until("c")
-            self.play(FadeIn(foot, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("clock", 2.0), B.note_(r"value", THEORY, 70, 3.0), B.note_(r"density", DIST, 70, 3.0), buff=0.8), r"in continuous time: two equations", E.ACCENT),
+                B.Panel(VGroup(MathTex(r"\rho V_j = \max_c\, u(c)", r"+ V_j'\,\dot a", r"+ \lambda_j (V_{-j} - V_j)", font_size=110), B.row(*[label(t, font_size=56, color=c) for t, c in ((r"utility now", GAIN), (r"wealth drifts", SUPPLY), (r"income switches", MANY))], buff=1.0)).arrange(DOWN, buff=0.6), r"Hamilton, Jacobi, Bellman: what a state is worth", THEORY),
+                B.Panel(VGroup(MathTex(r"0 = -\frac{d}{da}\big[\dot a\, g_j\big] - \lambda_j g_j + \lambda_{-j} g_{-j}", font_size=110), B.row(label(r"flow out", font_size=60, color=LOSS), label("=", font_size=60), label(r"flow in", font_size=60, color=GAIN), buff=0.6)).arrange(DOWN, buff=0.6), r"Kolmogorov: how many are in each state", DIST),
+                B.Panel(B.row(B.note_(r"value", THEORY, 70, 3.0), B.arrow().flip(), MathTex(r"\dot a = z_j + ra - c", font_size=110, color=E.ACCENT), B.arrow(), B.note_(r"density", DIST, 70, 3.0), buff=0.5), r"both share one drift, and that buys a lot", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def matrix(self):

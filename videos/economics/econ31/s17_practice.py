@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 
@@ -12,21 +15,7 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"inside the central bank", font_size=27, color=E.ACCENT),
-            label(r"the forecast round: \ every number in the Greenbook (now the Tealbook), \ before each meeting",
-                  font_size=21, color=CB),
-            label(r"alternative scenarios; \ rules' prescriptions with the data of the day; \ the model of Part 30",
-                  font_size=21, color=CB),
-            label(r"on the trading floors", font_size=27, color=E.ACCENT),
-            label(r"rates strategists: \ the path the market prices, \ against the path the bank signals", font_size=21,
-                  color=BOND),
-            label(r"every word of a statement read for change: \ the tantrum is the job's nightmare", font_size=21,
-                  color=BOND),
-            label(r"both sides use the tools of this part: \ shocks, \ responses, \ real-time data, \ r$^*$",
-                  font_size=22, color=WHITE),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Federal Reserve Bank of Philadelphia, \ the Tealbook data set", corner=DR, font_size=12)
+        tag = published_tag(r"Federal Reserve Bank of Philadelphia, \ the Tealbook data set", corner=DR, font_size=16)
         with self.voiceover(
             "Who does this work? <bookmark mark='a'/> Inside a central bank, staff economists run the forecast "
             "round. <bookmark mark='b'/> Before every meeting of the Federal Open Market Committee they produce a "
@@ -38,10 +27,16 @@ class Practice(VoiceoverScene):
             "statement for each changed word. <bookmark mark='g'/> Both sides use the tools of this part: shocks "
             "and their effects, real-time data, and an estimate of the neutral rate that nobody trusts very far."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdefg", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(D.briefcase(2.4), D.bank_building(2.6), buff=1.0), r"who does this work?", E.ACCENT),
+                B.Panel(B.row(B.people(4, CB, 1.4), D.laptop(2.6), buff=0.9), r"inside: staff economists run the forecast", CB),
+                B.Panel(B.row(D.book(2.6), label(r"Tealbook", font_size=110, color=CB), buff=0.8), r"a complete forecast, before every meeting", CB),
+                B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((B.pic("two_paths", 1.7), r"scenarios", OUTPUT), (D.calculator(1.4), r"rules", RATE), (D.laptop(2.0), r"models", CB))], buff=1.5), r"with more on the side", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=BOND), D.laptop(2.4), D.desk_phone(1.6), buff=0.8), r"outside: the trading floors", BOND),
+                B.Panel(B.plot((lambda x: 0.75 - 0.55 * x, BOND), (lambda x: 0.75 - 0.2 * x, CB), names=((r"what markets price", 1.0, 0.2, BOND), (r"what the bank signals", 1.0, 0.55, CB))), r"strategists compare two paths (schematic)", BOND),
+                B.Panel(B.row(D.newspaper(2.4), D.magnifier(1.2), buff=0.8), r"and read each statement for every changed word", BOND),
+                B.Panel(B.row(B.say_(r"$r^*$ ?", RATE, 180), D.wrench(1.9), buff=1.0), r"both use this part's tools, and trust $r^*$ little", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

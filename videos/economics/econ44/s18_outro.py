@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -55,36 +58,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        R, C, Dq, V, Pl, L, I, K, Q, G, P = (load(x) for x in ("rust", "ccp", "duopoly", "vertical", "platform",
-                                                               "lockin", "innovation", "killer", "qlearn",
-                                                               "regulation", "playit"))
+        R, C, Dq, V, Pl, L, I, K, Q, G, P = (load(x) for x in ("rust", "ccp", "duopoly", "vertical", "platform", "lockin", "innovation", "killer", "qlearn", "regulation", "playit"))
         items = [
-            (rf"the game: \ rebuild at {P['best'] // 1000}k miles; \ \${P['best_cost']:,.0f} a month", BUS),
-            (rf"Rust: \ $RC$ = {R['nfxp']['RC']:.2f}, \ $\theta$ = {R['nfxp']['theta1']:.2f}; \ myopia rejected "
-             rf"(LR {R['lr']:.1f})", BUS),
-            (rf"CCP: \ no fixed point; \ fine with 1,000 buses, \ fragile with {R['n_repl']} rebuilds", CCP_C),
-            (rf"dynamic duopoly: \ a race, \ {Dq['lead_changes']} changes of leader", PATIENT),
-            (rf"vertical: \ two markups, \ price {V['p_sep']:.0f} instead of {V['p_int']:.0f}", LOSS),
-            (r"platforms: \ the side worth most to the other pays least, \ even below cost", FIRM2),
-            (rf"lock-in: \ a worse first mover wins {100 * L['at02']:.0f}\% of runs; \ QWERTY disputed", MYOPIC),
-            (rf"innovation: \ Arrow's replacement effect; \ an inverted U, \ peak at $\Delta$ = {I['peak']:.1f}",
-             GAIN),
-            (rf"killer acquisitions: \ a project worth {K['entrant_gain']:.0f} to its maker is shelved", LOSS),
-            (rf"algorithms: \ profit gain {Q['mean_gain']:.2f}; \ punishments in every session", FIRM1),
-            (r"antitrust: \ consumer welfare against power; \ Microsoft, \ Google", E.ACCENT),
-            (rf"regulation: \ cut high-cost output {G['q_hi_full']:.0f} $\to$ {G['q_hi']:.1f} to shrink the rent",
-             PATIENT),
+            (D.engine(1.9), rf"rebuild at {P['best'] // 1000} thousand miles", BUS),
+            (D.magnifier(0.65), r"what Zurcher thought it cost", BUS),
+            (B.pic("two_paths", 1.5), r"skip the fixed point, lose precision", CCP_C),
+            (B.row(D.person(1.3, color=FIRM1), D.person(1.3, color=FIRM2), buff=0.1), r"a race, hardest when close", PATIENT),
+            (B.row(label(f"{V['p_int']:.0f}", font_size=60, color=GAIN), B.arrow(0.8), label(f"{V['p_sep']:.0f}", font_size=70, color=LOSS), buff=0.25), r"two markups: a price worse for all", LOSS),
+            (D.phone(1.7), r"one side pays less than nothing", FIRM2),
+            (B.say_(rf"{100 * L['at02']:.0f}\%", MYOPIC, 80), r"of runs lock in the worse one", MYOPIC),
+            (B.plot((lambda x: 0.15 + 3.0 * x * (1 - x), GAIN), w=2.4, h=1.4), r"rivalry and invention: an inverted U", GAIN),
+            (B.crossed(D.vial(1.3)), r"bought, and shelved", LOSS),
+            (D.laptop(1.8), r"algorithms learned to collude", FIRM1),
+            (D.scales(1.7), r"welfare, or power?", E.ACCENT),
+            (D.pylon(1.7), r"the truth costs a rent", PATIENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 44, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del C, Pl
+        head = label(r"Part 44, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-four in twelve lines. <bookmark mark='a'/> Rebuilding an engine trades rebuild bills "
             "against upkeep, and the best rule balances them. Rust recovered from Zurcher's choices what a rebuild "
@@ -100,7 +89,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

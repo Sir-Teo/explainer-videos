@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ65.common import *  # noqa: F403
 
 NAMES = {"GBR": "Britain", "USA": "United States", "FRA": "France", "NLD": "Netherlands", "SWE": "Sweden",
@@ -102,14 +105,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"which tasks do machines take, \ and which new ones appear?", font_size=26, color=MACH),
-            label(r"why do general-purpose technologies take decades to pay?", font_size=26, color=GDP),
-            label(r"what do the experiments with AI assistants find, \ and for whom?", font_size=26, color=TEXT),
-            label(r"how do task-level gains add up, \ and what happens to wages?", font_size=26, color=WORK),
-            label(r"can automating research make growth explode?", font_size=26, color=IDEA),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "Now the machines are learning to do more than the economising Keynes imagined. The question of this "
             "part: what happens to work, growth and incomes if machines can do most tasks? <bookmark mark='a'/> "
@@ -118,10 +113,14 @@ class Hook(VoiceoverScene):
             "with AI assistants find, and for whom? <bookmark mark='d'/> How do task-level gains add up, and what "
             "happens to wages? <bookmark mark='e'/> And could automating research itself make growth explode?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("robot_head", 2.6), B.arrow(), D.briefcase(2.4), label("?", font_size=180, color=E.ACCENT), buff=0.8), r"what if machines can do most tasks?", E.ACCENT),
+                B.Panel(B.row(B.named(B.crossed(D.calculator(1.7)), r"taken", MACH, 48), B.named(B.pic("light_bulb", 1.8), r"new", WORK, 48), buff=2.2), r"which tasks go, and which appear?", WORK),
+                B.Panel(B.row(D.engine(2.2), B.pic("hourglass", 2.0), B.plot((lambda x: 0.12 if x < 0.6 else 0.12 + 1.8 * (x - 0.6), PROD), w=3.4, h=2.1), buff=0.8), r"why does productivity take decades to show it? (schematic)", PROD),
+                B.Panel(B.row(D.laptop(2.6), D.headset(1.8), D.magnifier(1.0), buff=0.9), r"what do the experiments find, and for whom?", TEXT),
+                B.Panel(B.row(B.many(lambda j: Square(0.36, stroke_width=0, fill_color=MACH if j % 4 == 0 else GREY_D, fill_opacity=0.95), 20, 5, 0.08), B.arrow(), D.note_bill(2.2), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"how do small gains add up, and what of wages?", GDP),
+                B.Panel(B.row(B.pic("robot_head", 1.9), VGroup(B.arrow(2.0), B.arrow(2.0).flip()).arrange(DOWN, buff=0.4), B.pic("light_bulb", 1.9), D.rocket(2.4), buff=0.8), r"and could machines that invent make growth explode?", IDEA),
+            ])
         self.clear_scene()
 
     def title(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 RED, BLACK, YELLOW = "#E5534B", "#9AA5B8", "#F2D15C"
@@ -142,25 +145,12 @@ class Paradoxes(VoiceoverScene):
     def maxmin(self):
         p = load("paradoxes")
         e = p["ellsberg"]
-        rows = VGroup(
-            label(r"no single probability of black can do it:", font_size=28),
-            MathTex(r"\text{I} \succ \text{II} \;\Rightarrow\; p_{\text{red}} > p_{\text{black}}", font_size=36),
-            MathTex(r"\text{IV} \succ \text{III} \;\Rightarrow\; p_{\text{black}} + p_{\text{yellow}} > "
-                    r"p_{\text{red}} + p_{\text{yellow}} \;\Rightarrow\; p_{\text{black}} > p_{\text{red}}",
-                    font_size=36),
-            label(r"a contradiction: \ the choices are not expected utility for \emph{any} beliefs", font_size=26,
-                  color=AMBIG),
-        ).arrange(DOWN, buff=0.35).to_edge(UP, buff=0.6)
-        mm = VGroup(
-            label(r"maxmin expected utility \ (Gilboa and Schmeidler, 1989): \\ judge each bet by its worst chance, "
-                  r"\ over every share of black from 0 to $\tfrac23$", font_size=24, color=AMBIG),
-            label(rf"I: \ {e['I']:.2f} \qquad II: \ {e['II']:.2f} \qquad III: \ {e['III']:.2f} \qquad IV: \ "
-                  rf"{e['IV']:.2f}", font_size=30),
-            label(r"I $\succ$ II \ and \ IV $\succ$ III: \ Ellsberg's pattern, \ from aversion to \emph{ambiguity}",
-                  font_size=26, color=E.ACCENT),
-            label(r"risk: \ the chances are known; \ ambiguity: \ they are not \ (Knight, 1921: ``uncertainty'')",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(rows, DOWN, buff=0.55)
+        def one(c):
+            # a ball from the urn
+            return Circle(radius=0.62, stroke_width=4, color=WHITE, fill_color=c, fill_opacity=1)
+        def balls(spec, cols=3):
+            # a handful of the urn's balls, by colour
+            return VGroup(*[one(c).scale(0.62) for n, c in spec for _ in range(n)]).arrange_in_grid(cols=cols, buff=0.15)
         with self.voiceover(
             "Why is this a paradox? <bookmark mark='a'/> If you prefer bet one to bet two, you must think red more "
             "likely than black. <bookmark mark='b'/> If you prefer four to three, you must think black or yellow more "
@@ -175,21 +165,16 @@ class Paradoxes(VoiceoverScene):
             "in 1921: risk is when the chances are known, uncertainty when they aren't. Most of the economy's "
             "important gambles are the second kind."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(mm[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(mm[1]))
-            vo.wait_until("f")
-            self.play(FadeIn(mm[2]))
-            vo.wait_until("g")
-            self.play(FadeIn(mm[3]))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(balls([(1, RED), (2, GREY_D)]), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"why is this a paradox?", E.ACCENT),
+                B.Panel(B.row(B.note_(r"bet 1 $>$ bet 2", SAFE, 54, 4.6), B.arrow(), one(RED), label(r"$>$", font_size=120), one(BLACK), buff=0.6), r"so red is likelier than black", RED),
+                B.Panel(B.row(B.note_(r"bet 4 $>$ bet 3", AMBIG, 54, 4.6), B.arrow(), one(BLACK), label(r"$>$", font_size=120), one(RED), buff=0.6), r"so black is likelier than red", AMBIG),
+                B.Panel(B.row(B.crossed(D.scales(2.6)), B.say_(r"both?", BIAS, 130), buff=1.0), r"you can't believe both: no beliefs fit", BIAS),
+                B.Panel(B.row(*[balls([(k, BLACK), (6 - k, YELLOW)], 2) for k in (0, 2, 4, 6)], buff=0.6), r"maxmin: many possible chances, judged by the worst", AMBIG),
+                B.Panel(B.bars([(100 * e["I"] , r"a third", r"bet 1", SAFE), (0.01, r"none", r"bet 2", AMBIG), (100 * e["III"], r"a third", r"bet 3", AMBIG), (100 * e["IV"], r"two thirds", r"bet 4", SAFE)], width=1.3, buff=1.2), r"each bet's worst case", AMBIG),
+                B.Panel(B.row(B.named(B.pic("eye_crossed", 1.9), r"unknown chances", AMBIG, 46), label(r"$\neq$", font_size=130), B.named(B.pic("dice", 1.9), r"known chances", RISKY, 46), buff=1.1), r"that's Ellsberg's pattern: aversion to ambiguity", AMBIG),
+                B.Panel(B.row(D.person(2.2), label(r"1921", font_size=110), B.named(B.pic("dice", 1.5), r"risk", RISKY, 46), B.named(D.storm(1.9), r"uncertainty", AMBIG, 46), buff=0.9), r"Frank Knight: most big gambles are the second kind", AMBIG),
+            ])
         self.clear_scene()
 
     def prospect(self):

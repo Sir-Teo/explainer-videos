@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -14,21 +17,9 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"measurement: \ the Federal Reserve's Distributional Financial Accounts, \ quarterly since 1989, "
-                  r"\ published since 2019", font_size=21, color=DATA),
-            label(r"models: \ central bank researchers now build HANK models beside the older ones", font_size=21,
-                  color=MANY),
-            label(r"software: \ the sequence-space Jacobian toolkit, \ open source, \ in Python", font_size=21,
-                  color=THEORY),
-            label(r"questions: \ who gains from a rate cut, \ a stimulus cheque, \ an inflation", font_size=21,
-                  color=INDIRECT),
-            label(r"firms: \ the Census Bureau's Business Dynamics Statistics, \ entry and exit by age and size",
-                  font_size=21, color=FIRM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        head = label(r"distributions in practice", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
+        def hist(hs=(0.7, 1.7, 2.2, 1.7, 1.15, 0.75, 0.5, 0.32, 0.2), c=None):
+            # a distribution of households, few of them rich
+            return VGroup(*[Rectangle(width=0.32, height=h, stroke_width=0, fill_color=c or DIST, fill_opacity=0.95) for h in hs]).arrange(RIGHT, buff=0.05, aligned_edge=DOWN)
         with self.voiceover(
             "Where is this used? <bookmark mark='a'/> First in measurement. Since 2019 the Federal Reserve has "
             "published distributional financial accounts, which split the nation's balance sheet by wealth, income, "
@@ -40,12 +31,14 @@ class Practice(VoiceoverScene):
             "Census Bureau's Business Dynamics Statistics count entry and exit by firm age and size, the facts "
             "Hopenhayn's industry is fitted to."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), hist(), buff=1.1), r"where is this used?", E.ACCENT),
+                B.Panel(B.row(B.table_(3.2, 2.2), hist((0.2, 0.3, 0.45, 0.8, 2.3)), buff=1.0), r"the Fed splits the nation's balance sheet, back to 1989 (schematic)", DATA),
+                B.Panel(B.row(D.bank_building(2.4), B.people(8, MANY, 0.9, 4), D.person(2.0, color=REP), buff=0.8), r"central banks build HANK beside the older models", CONTROL),
+                B.Panel(B.row(D.laptop(2.8), B.pic("repeat", 1.7), buff=1.0), r"often with an open toolkit", THEORY),
+                B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((B.say_(r"\%\,$\downarrow$", GAIN, 110), r"who gains?", GAIN), (D.note_bill(1.9), r"who spends?", MANY), (D.price_tag("$", 1.7), r"who pays?", LOSS))], buff=1.6), r"rate cuts, cheques, inflation", E.ACCENT),
+                B.Panel(B.row(D.factory(1.2), D.factory(1.7), D.factory(2.4), B.crossed(D.factory(1.5)), buff=0.6, edge=DOWN), r"and the Census counts firms that enter, grow and die", FIRM),
+            ])
         self.clear_scene()
 
     def incidence(self):

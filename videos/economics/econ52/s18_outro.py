@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -56,39 +59,24 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        A, W, K, Hk, P, J, F, C = (load(x) for x in ("aiyagari", "wealth", "ks", "hank", "playit", "jacobian",
-                                                     "firms", "continuous"))
+        A, W, K, Hk, P, J, F, C = (load(x) for x in ("aiyagari", "wealth", "ks", "hank", "playit", "jacobian", "firms", "continuous"))
         isl = next(r for r in Hk["rows"] if r["liquid"] == Hk["island"])
         one = next(r for r in Hk["rows"] if r["liquid"] == 1.0)
-        win = max(P["rows"], key=lambda r: r["total"])
-        fifth = (r"poorest", r"second", r"middle", r"fourth", r"richest")[win["group"]]
         items = [
-            (r"Gorman: \ one household is exact only with straight, \ parallel Engel curves", REP),
-            (r"incomplete markets: \ uninsured risk pushes the rate below time preference", MANY),
-            (rf"Aiyagari: \ {100 * A['r']:.2f}\% against {100 * A['rho_time']:.2f}\%; \ "
-             rf"{100 * (A['K'] / A['K_rep'] - 1):.0f}\% more capital", SUPPLY),
-            (r"the Island: \ 100{,}000 households and the histogram agree", DIST),
-            (rf"rates fall: \ the {fifth} fifth's spending rises most; \ the poorest's, \ through incomes",
-             INDIRECT),
-            (rf"the top: \ {W['data']['top1']:.0f}\% in the data, \ {W['models'][0]['top1']:.0f}\% in the model, "
-             rf"\ more with lucky returns", DIST),
-            (rf"Krusell and Smith: \ the mean is nearly enough, \ $R^2$ {K['r2'][1]:.5f}", RULE),
-            (r"continuous time: \ one sparse matrix, \ and its transpose", THEORY),
-            (rf"HANK: \ {100 * (1 - isl['share_impact']):.0f}\% of the first quarter through incomes", INDIRECT),
-            (rf"fake news: \ {J['fake_seconds']:.2f} s against about {J['brute_seconds_all']:.0f} s", THEORY),
-            (rf"policy: \ a deficit multiplier of {one['mult_deficit']:.2f} with little liquid wealth", POOR),
-            (r"firms: \ entry barriers protect the unproductive; \ lumps vanish in the sum", FIRM),
+            (B.row(D.person(1.4, color=REP), label("=", font_size=60), B.people(4, MANY, 0.7, 2), buff=0.2), r"only if all spend alike", REP),
+            (B.pic("dice", 1.5), r"uninsured risk lowers the rate", MANY),
+            (B.say_(rf"$+{100 * (A['K'] / A['K_rep'] - 1):.0f}\%$", SUPPLY, 76), r"capital, built by precaution", SUPPLY),
+            (B.people(18, DIST, 0.45, 6), r"100{,}000 people, and the histogram, agree", DIST),
+            (D.note_bill(1.8), r"the poorest gain through incomes", INDIRECT),
+            (B.row(label(rf"{W['data']['top1']:.0f}\%", font_size=60, color=DIST), label(r"vs", font_size=34), label(rf"{W['models'][0]['top1']:.0f}\%", font_size=54, color=GREY_B), buff=0.2), r"the top 1\%: data, and the simple model", DIST),
+            (label(r"$\bar K$", font_size=100, color=RULE), r"the mean is nearly enough", RULE),
+            (B.table_(1.8, 1.3), r"one matrix, and its transpose", THEORY),
+            (B.donut(1 - isl["share_impact"], INDIRECT, r=0.75), r"of a cut's effect, through incomes", INDIRECT),
+            (B.say_(rf"{J['fake_seconds']:.2f} s", THEORY, 72), rf"instead of about {J['brute_seconds_all']:.0f}", THEORY),
+            (B.say_(rf"$\times{one['mult_deficit']:.2f}$", POOR, 76), r"a deficit, when few can borrow", POOR),
+            (B.row(D.factory(0.8), D.factory(1.2), D.factory(1.6), buff=0.15, edge=DOWN), r"firms enter, grow and exit", FIRM),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 52, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del C, F
+        head = label(r"Part 52, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-two in twelve lines. <bookmark mark='r1'/> One household stands for many only if everyone "
             "spends an extra dollar alike. <bookmark mark='r2'/> Risk that cannot be insured pushes the interest "
@@ -104,10 +92,7 @@ class Outro(VoiceoverScene):
             "populations of firms enter, grow and exit, and their lumps mostly vanish in the sum."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 KICK = "#F2A65A"
@@ -16,17 +19,14 @@ class Mixed(VoiceoverScene):
         self.test()
 
     def idea(self):
-        head = label(r"a game with no equilibrium in pure strategies", font_size=32, color=E.ACCENT).to_edge(UP,
-                                                                                                         buff=0.5)
-        rows = VGroup(
-            label(r"a penalty: \ the kicker aims left or right; \ the goalkeeper dives left or right", font_size=25),
-            label(r"if the keeper always dives left, \ kick right; \ if the kicker always kicks right, \ dive right",
-                  font_size=24, color=GREY_A),
-            label(r"any predictable choice can be exploited", font_size=26, color=DEFECT),
-            label(r"so randomize, \ in proportions that leave the other side indifferent", font_size=26, color=EQ),
-            label(r"the indifference principle: \ each player's mix is chosen to make \emph{the other} indifferent",
-                  font_size=24, color=LEVEL),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
+        def goal(ball=None, keeper=None):
+            # a goal, with the ball and the keeper on the sides they chose
+            g = VGroup(*[Line([-1.9, y, 0], [1.9, y, 0], stroke_width=1.5, color=GREY_D) for y in (0.35, 0.7, 1.05)], *[Line([x, 0, 0], [x, 1.45, 0], stroke_width=1.5, color=GREY_D) for x in (-1.2, -0.6, 0, 0.6, 1.2)], VMobject(stroke_width=9, color=WHITE).set_points_as_corners([[-1.9, 0, 0], [-1.9, 1.45, 0], [1.9, 1.45, 0], [1.9, 0, 0]]))
+            k = D.person(1.05, color=BO).move_to([1.15 * (keeper or 0), 0.55, 0])
+            if keeper:
+                k.rotate(-0.7 * keeper)
+            g.add(k, Circle(radius=0.2, stroke_width=3, color=GREY_D, fill_color=WHITE, fill_opacity=1).move_to([1.5 * ball, 0.95, 0] if ball else [0, -0.75, 0]))
+            return g
         with self.voiceover(
             "Some games have no equilibrium at all in which players simply choose. <bookmark mark='a'/> Take a "
             "penalty kick. The kicker aims left or right; the goalkeeper must dive before seeing the ball. "
@@ -37,10 +37,14 @@ class Mixed(VoiceoverScene):
             "and its twist: each player's mixture is set to make the other player indifferent between their options, "
             "not to suit the player's own payoffs."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.crossed(B.pic("lock", 2.2)), label("?", font_size=170, color=E.ACCENT), buff=1.0), r"some games have no stable plain choice", E.ACCENT),
+                B.Panel(goal(), r"a penalty: left or right, before seeing the ball", BO),
+                B.Panel(B.row(goal(1, -1).scale(0.75), B.arrow(1.2), goal(1, 1).scale(0.75), B.arrow(1.2), B.pic("repeat", 1.7), buff=0.4), r"always dive left, and they'll aim right; and round again", BO),
+                B.Panel(B.row(B.pic("eye", 2.0), B.arrow(), goal(1, -1), buff=0.8), r"anything predictable can be exploited", DEFECT),
+                B.Panel(B.row(B.pic("dice", 2.0), goal(), buff=1.0), r"so mix, leaving the other side nothing to exploit", COOP),
+                B.Panel(B.row(B.named(D.person(2.0, color=ANA), r"my mixture", ANA, 46), B.arrow(), B.named(B.row(D.person(2.0, color=BO), D.scales(2.0), buff=0.3), r"keeps you indifferent", BO, 46), buff=1.0), r"the twist: it isn't set to suit me", E.ACCENT),
+            ])
         self.clear_scene()
 
     def kick(self):

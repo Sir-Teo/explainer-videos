@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ19.common import *  # noqa: F403
 
 REGIME = {"Malthusian": WAGE, "post-Malthusian": GREY_B, "modern": GDP}
@@ -16,17 +19,7 @@ class Unified(VoiceoverScene):
         self.run()
 
     def scale_effect(self):
-        rows = VGroup(
-            label(r"Michael Kremer, \ 1993: \ more people, \ more inventors, \ faster technology", font_size=24),
-            label(r"in the Malthusian world, \ faster technology means more people: \ a loop", font_size=23,
-                  color=TECH),
-            label(r"so population growth itself should speed up, \ for thousands of years", font_size=23, color=POP),
-            label(r"it did, \ until the 1960s: \ and regions cut off from others \ (Tasmania) \ fell behind",
-                  font_size=22, color=GREY_A),
-            label(r"Galor and Weil, \ 2000: \ add the parents' choice between quantity and quality", font_size=23,
-                  color=EDU),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Kremer, QJE 108(3) (1993); \ Galor and Weil, AER 90(4) (2000)", corner=DR, font_size=13)
+        tag = published_tag(r"Kremer, QJE 108(3) (1993); \ Galor and Weil, AER 90(4) (2000)", corner=DR, font_size=16)
         with self.voiceover(
             "Can one model produce the trap, the escape and the transition? Two ideas make it possible. "
             "<bookmark mark='a'/> Michael Kremer argued in 1993 that more people means more potential inventors, so "
@@ -36,10 +29,14 @@ class Unified(VoiceoverScene):
             "rest, like Tasmania, fell behind. <bookmark mark='e'/> Oded Galor and David Weil added the parents' "
             "choice from chapter eight."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, c, 54, 3.6) for t, c in ((r"the trap", WAGE), (r"the escape", GDP), (r"the transition", BIRTH))], buff=0.4), r"can one model make all three?", E.ACCENT),
+                B.Panel(B.row(B.people(14, POP, 0.9, 7), B.arrow(), B.many(lambda j: B.pic("light_bulb", 0.9), 3, 3, 0.3), buff=0.8), r"Kremer, 1993: more people, more ideas", TECH),
+                B.Panel(B.row(B.pic("light_bulb", 1.8), VGroup(B.arrow(2.2), B.arrow(2.2).flip()).arrange(DOWN, buff=0.4), B.people(8, POP, 1.0, 4), buff=0.8), r"and ideas make more people: a loop", POP),
+                B.Panel(B.plot((lambda x: 0.04 + 0.85 * x ** 5, POP)), r"so growth itself should speed up (schematic)", POP),
+                B.Panel(B.row(B.named(B.pic("shield_check", 1.7), r"it did, until the 1960s", POP, 44), B.named(B.row(D.sailboat(1.2), B.people(2, GREY_B, 1.0), buff=0.4), r"cut off, like Tasmania: fell behind", GREY_A, 44), buff=1.4), r"and the isolated had fewer ideas", TECH),
+                B.Panel(B.row(D.person(2.2), B.pic("two_paths", 2.2), B.named(B.people(4, BIRTH, 0.8), r"more", BIRTH, 44), B.named(D.mortarboard(1.8), r"or taught", EDU, 44), buff=0.7), r"Galor and Weil add the parents' choice", EDU),
+            ], tag=tag)
         self.clear_scene()
 
     def threshold(self):

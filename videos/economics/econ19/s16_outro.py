@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ19.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,31 +63,20 @@ class Outro(VoiceoverScene):
     def recap(self):
         p, e, b, ind = load("playit"), load("elasticity"), load("plague"), load("industrial")
         items = [
-            (r"Malthus, \ 1798: \ population geometric, \ food arithmetic", POP),
-            (rf"Play it: \ England's income per head leaves the floor around 1800; \ $\times${p['ratio_1800_2016']:.0f} "
-             r"since", GDP),
-            (r"the model: \ diminishing returns plus a population that follows income; \ a stable trap", WAGE),
-            (rf"England's curve: \ 1\% more people, \ {-e['before']['slope']:.1f}\% lower wages, \ until about 1640",
-             WAGE),
-            (rf"the Black Death: \ {100 * b['drop']:.0f}\% die, \ wages $\times${b['wage_x_1450']:.1f} by 1450, \ then "
-             r"back", DEATH),
-            (r"why Britain: \ dear labour and cheap coal, \ useful knowledge, \ Parliament and credit", TECH),
-            (r"why not China: \ a late accident, \ or a long lead? \ around 1700, \ say the new accounts", CN),
-            (rf"the revolution in numbers: \ slow until 1830; \ Engels's pause in wages", GDP),
-            (r"the demographic transition: \ deaths fall first, \ then births", POP),
-            (r"one model: \ a scale effect and the quantity-quality choice give three eras", EDU),
-            (r"was it good? \ heights fell for two generations; \ then the escape", HEIGHT),
-            (r"a dial on pre-industrial growth; \ Ehrlich's bomb; \ deep roots and spatial noise", E.ACCENT),
+            (B.plot((lambda x: 0.05 + 0.9 * x ** 3, POP), (lambda x: 0.15 + 0.3 * x, WAGE), w=2.4, h=1.4), r"people outrun food", POP),
+            (B.say_(rf"$\times{p['ratio_1800_2016']:.0f}$", GDP, 84), r"income since 1800", GDP),
+            (B.pic("lock", 1.5), r"the model: a stable trap", WAGE),
+            (B.say_(rf"${e['before']['slope']:.1f}\%$", WAGE, 76), r"wages, for 1\% more people", WAGE),
+            (B.say_(rf"{100 * b['drop']:.0f}\%", DEATH, 84), r"died; and wages rose", DEATH),
+            (D.factory(1.7), r"Britain first: why is argued over", TECH),
+            (label(r"1700", font_size=76, color=CN), r"China falls behind, say new accounts", CN),
+            (label(r"1830", font_size=76, color=GDP), r"growth was slow until then", GDP),
+            (B.plot((lambda x: 0.85 - 0.65 * min(1, max(0, (x - 0.15) / 0.4)), DEATH), (lambda x: 0.85 - 0.65 * min(1, max(0, (x - 0.5) / 0.4)), BIRTH), w=2.4, h=1.4), r"deaths fell first, then births", BIRTH),
+            (D.mortarboard(1.7), r"ideas, and fewer, taught children", EDU),
+            (B.row(D.person(1.4), D.person(1.15), B.arrow(0.8), D.person(1.6, color=HEIGHT), buff=0.15), r"heights fell first, then rose", HEIGHT),
+            (B.coins(4, 1.2), r"Simon won the bet; the roots go deep", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 19, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 19, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part nineteen in twelve lines. <bookmark mark='a'/> Malthus argued that population grows "
             "geometrically and food only arithmetically. In Play it, England's income per head left the floor around "
@@ -100,7 +92,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 RPS = ("#F2A65A", "#7BD88F", "#C9A0FF")
@@ -106,20 +109,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def people(self):
-        head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"do people learn like this? \ reinforcement (Erev and Roth, 1998) \ and experience-weighted "
-                  r"attraction \\ (Camerer and Ho, 1999) \ fit laboratory play better than equilibrium does",
-                  font_size=22),
-            label(r"when algorithms play each other in real markets, \ which equilibrium do they find? \ (Parts 10, "
-                  r"12, 44)", font_size=23, color=HOLD),
-            label(r"computing equilibria is hard in general (Part 9's PPAD); \ learning finds coarser ones quickly",
-                  font_size=23, color=GREY_A),
-            label(r"designing games for learning players: \ markets and auctions that work \\ even when nobody "
-                  r"computes an equilibrium (Parts 16 and 17)", font_size=23, color=EQ),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         tag = published_tag(r"Erev and Roth, AER 88(4) (1998); \ Camerer and Ho, Econometrica 67(4) (1999)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "Open questions follow. <bookmark mark='a'/> Do people learn like this? Models of reinforcement, by Ido "
             "Erev and Alvin Roth, and Camerer and Ho's experience-weighted attraction, fit how laboratory subjects "
@@ -130,8 +121,11 @@ class Frontier(VoiceoverScene):
             "designers can build markets and auctions that work even when nobody computes an equilibrium at all, the "
             "subject of Parts sixteen and seventeen."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(tag))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"open questions", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=ANA), B.pic("repeat", 1.9), B.pic("brain", 1.9), buff=0.9), r"do people learn by what has paid?", LEVEL),
+                B.Panel(B.row(D.laptop(2.4), D.price_tag("$ ?", 2.0), D.laptop(2.4), buff=0.9), r"pricing algorithms: which equilibrium will they find?", DEFECT),
+                B.Panel(B.row(B.named(B.pic("maze", 2.0), r"Nash: hard", GREY_A, 48), B.named(B.pic("two_paths", 2.0), r"coarser: quick", COOP, 48), buff=2.0), r"what learning can reach", EQ),
+                B.Panel(B.row(D.gavel(2.0), D.shop(2.4), B.pic("shield_check", 1.8), buff=0.9), r"or design markets that work without one: Parts 16, 17", EQ),
+            ], tag=tag)
         self.clear_scene()

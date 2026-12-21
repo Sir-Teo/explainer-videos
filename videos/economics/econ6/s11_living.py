@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ6.common import *  # noqa: F403
 
 LASC, COLIC, PAAC = E.ACCENT, HICKS, SUB
@@ -78,22 +81,7 @@ class Living(VoiceoverScene):
 
     def sigma(self):
         lv = load("living")
-        rows = [(r"$\sigma = 0.3$: \ fish and coconuts \\ hard to swap", lv["ces_low"]),
-                (r"$\sigma = 1$: \ Bo", lv["bo"]),
-                (r"$\sigma = 3$: \ easy to swap", lv["ces_high"])]
-        grp = VGroup()
-        for name, r in rows:
-            gap = r["laspeyres"] / r["coli0"] - 1
-            grp.add(VGroup(label(name, font_size=24), label(rf"Laspeyres {r['laspeyres']:.3f}", font_size=24,
-                                                            color=LASC),
-                           label(rf"true {r['coli0']:.3f}", font_size=24, color=COLIC),
-                           label(rf"overstates by {100 * gap:.1f}\%", font_size=24, color=E.ACCENT)).arrange(
-                RIGHT, buff=0.55))
-        grp.arrange(DOWN, buff=0.55, aligned_edge=LEFT).move_to(DOWN * 0.1)
-        head = label(r"fish \$10 $\to$ \$6: \ the bias grows with the ease of substitution", font_size=30).to_edge(
-            UP, buff=0.7)
-        foot = label(r"$\sigma$: \ the elasticity of substitution (Part 5's CES)", font_size=22,
-                     color=GREY_B).to_edge(DOWN, buff=0.6)
+        gaps = [100 * (r["laspeyres"] / r["coli0"] - 1) for r in (lv["ces_low"], lv["bo"], lv["ces_high"])]
         with self.voiceover(
             "How big is the bias? It depends on how easily people substitute. <bookmark mark='a'/> With tastes "
             "where fish and coconuts are hard to swap, a CES elasticity of nought point three, the fixed basket "
@@ -101,10 +89,12 @@ class Living(VoiceoverScene):
             "tastes, by three percent. <bookmark mark='c'/> And where the goods are easy to swap, by almost ten. The "
             "more freely people respond to prices, the worse a fixed basket measures what they need."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(foot))
-            for mk, r_ in zip("abc", grp):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.cart(2.6), D.magnifier(1.1), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"how big is the bias? it depends on swapping", E.ACCENT),
+                B.Panel(B.row(B.pic("fish", 1.5), B.crossed(B.arrow(1.8)), coconut(0.65), B.bars([(gaps[0], rf"{gaps[0]:.1f}\%", "", COCO)], height=2.0, width=1.0, buff=0.5, top=9.7), buff=0.7, edge=DOWN), r"hard to swap: the basket is about one per cent out", COCO),
+                B.Panel(B.row(B.pic("fish", 1.5), B.arrow(1.8), coconut(0.65), B.bars([(gaps[0], rf"{gaps[0]:.1f}\%", "", GREY_B), (gaps[1], rf"{gaps[1]:.1f}\%", "", CAL)], height=2.0, width=1.0, buff=0.5, top=9.7), buff=0.7, edge=DOWN), r"Bo's tastes: three per cent", CAL),
+                B.Panel(B.row(B.pic("fish", 1.5), VGroup(B.arrow(1.8), B.arrow(1.8).flip()).arrange(DOWN, buff=0.3), coconut(0.65), B.bars([(gaps[0], rf"{gaps[0]:.1f}\%", "", GREY_B), (gaps[1], rf"{gaps[1]:.1f}\%", "", GREY_B), (gaps[2], rf"{gaps[2]:.1f}\%", "", GIFF)], height=2.0, width=1.0, buff=0.5, top=9.7), buff=0.7, edge=DOWN), r"easy to swap: almost ten", GIFF),
+            ])
         self.clear_scene()
 
     def new_goods(self):

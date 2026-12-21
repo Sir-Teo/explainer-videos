@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,38 +60,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        S, R, P, M, U, Z, Q, RS, D, C = (load(x) for x in ("spreads", "reserves", "playit", "mc", "usvar", "zlb",
-                                                           "qe", "rstar", "debt", "called"))
+        S, R, P, M, U, Z, Q, RS, D_, C = (load(x) for x in ("spreads", "reserves", "playit", "mc", "usvar", "zlb", "qe", "rstar", "debt", "called"))
         items = [
-            (rf"Draghi's sentence: \ Spain {S['jul12']['ES']:.1f}\% in July 2012, \ {S['jul14']['ES']:.1f}\% two "
-             r"years later", E.ACCENT),
-            (rf"reserves: \ \${R['reserves_pre']:.0f} billion in 2008, \ a corridor; \ trillions since, \ a floor",
-             RES),
-            (rf"Play it: \ the gap of 1978, \ {P['gap_rt']:+.1f}\% then, \ {P['gap_today']:+.1f}\% now", OUTPUT),
-            (r"transmission: \ five channels, \ long and variable lags; \ markets move first", RATE),
-            (r"the problem: \ the bank acts on what it sees; \ the price puzzle", HOLD),
-            (rf"four answers on {M['reps']} Islands: \ narrative and clean surprises find the truth", PRICE),
-            (rf"the consensus: \ output {U['commod']['ip_trough']['value']:+.1f}\% after "
-             rf"{U['commod']['ip_trough']['h']} months; \ prices later", INFL),
-            (r"real time: \ the trend of the 1960s saw slack that was not there", OUTPUT),
-            (rf"zero: \ Japan from 1999, \ the Fed for {Z['us_zero_months']} months, \ the ECB below zero", RATE),
-            (rf"QE: \ {Q['total_bp']:+.0f} basis points on eight days; \ guidance, \ negative rates, \ yield caps",
-             BOND),
-            (rf"r$^*$: \ {RS['us_2000']:.1f}\% in 2000, \ {RS['last']['rstar_us']:.1f}\% now; \ uncertain by a "
-             r"point", CB),
-            (rf"the euro: \ equilibria at {100 * D['free']['equilibria'][0]:.1f}\% and "
-             rf"{100 * D['free']['equilibria'][1]:.0f}\%; \ a backstop leaves one", E.ACCENT),
+            (B.row(label(rf"{S['jul12']['ES']:.1f}\%", font_size=54, color=HOLD), B.arrow(0.8), label(rf"{S['jul14']['ES']:.1f}\%", font_size=60, color=CB), buff=0.2), r"Spain's rate, after a sentence", CB),
+            (D.bank_building(1.9), r"a corridor, and then a floor", RES),
+            (B.row(label(rf"${P['gap_rt']:+.1f}\%$", font_size=50, color=GREY_B), B.arrow(0.7), label(rf"${P['gap_today']:+.1f}\%$", font_size=54, color=OUTPUT), buff=0.15), r"the gap of 1978: then, and now", OUTPUT),
+            (B.row(*[B.note_(str(k), RATE, 40, 0.55) for k in range(1, 6)], buff=0.1), r"five channels, all slow", RATE),
+            (B.pic("eye", 1.4), r"it acts on what it sees: a puzzle", HOLD),
+            (B.pic("shield_check", 1.4), r"clean surprises find the truth", PRICE),
+            (B.say_(rf"${U['commod']['ip_trough']['value']:+.1f}\%$", INFL, 72), rf"output, after {U['commod']['ip_trough']['h']} months", INFL),
+            (D.newspaper(1.6), r"real time saw slack that wasn't", OUTPUT),
+            (B.say_(rf"{Z['us_zero_months']}", RATE, 90), r"months at zero, for the Fed", RATE),
+            (D.certificate(2.0, title="BONDS"), r"buying bonds: real, but limited", BOND),
+            (B.row(label(rf"{RS['us_2000']:.1f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{RS['last']['rstar_us']:.1f}\%", font_size=60, color=RATE), buff=0.2), r"the neutral rate, 2000 to now", CB),
+            (D.umbrella(1.7), r"a believed backstop ended the crisis", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 31, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del C
+        head = label(r"Part 31, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-one in twelve lines. <bookmark mark='a'/> A sentence in London brought Spain's borrowing "
             "costs down by more than half. A central bank sets an overnight rate in the market for reserves: by "
@@ -103,7 +90,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 from videos.economics.econ7.compute import _eu_lines
 
@@ -79,28 +82,6 @@ class PlayIt(VoiceoverScene):
         self.clear_scene()
 
     def algebra(self):
-        rows = VGroup(
-            MathTex(r"EU(1A) - EU(1B)", r"\;=\;", r"0.11\,u(1\text{M})", r"-", r"0.10\,u(5\text{M})", r"-",
-                    r"0.01\,u(0)", font_size=38),
-            MathTex(r"EU(2A) - EU(2B)", r"\;=\;", r"0.11\,u(1\text{M})", r"-", r"0.10\,u(5\text{M})", r"-",
-                    r"0.01\,u(0)", font_size=38),
-        ).arrange(DOWN, buff=0.5, aligned_edge=LEFT).move_to(UP * 1.4)
-        for r_ in rows:
-            r_[2].set_color(SAFE)
-            r_[4].set_color(RISKY)
-        same = label(r"the same number: \ if 1A beats 1B, \ 2A must beat 2B", font_size=30,
-                     color=E.ACCENT).next_to(rows, DOWN, buff=0.55)
-        why = VGroup(
-            label(r"why: \ each pair shares an 89\% chance of one prize", font_size=26),
-            label(r"pair 1: \ 89\% of \$1 million in both; \ pair 2: \ 89\% of nothing in both", font_size=24,
-                  color=GREY_A),
-            label(r"independence says a shared part shouldn't matter, \ whatever it is", font_size=26, color=EUL),
-        ).arrange(DOWN, buff=0.22).next_to(same, DOWN, buff=0.5)
-        head = label(r"why the common answers break expected utility", font_size=32,
-                     color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows.next_to(head, DOWN, buff=0.5)
-        same.next_to(rows, DOWN, buff=0.5)
-        why.next_to(same, DOWN, buff=0.45)
         with self.voiceover(
             "Here's why. Write out the difference in expected utility between 1A and 1B. <bookmark mark='a'/> It's "
             "eleven hundredths of the utility of a million, minus ten hundredths of the utility of five million, "
@@ -111,15 +92,13 @@ class PlayIt(VoiceoverScene):
             "chance of a million; in the second, that shared chance is of nothing instead. The independence axiom "
             "says a part both options share shouldn't affect which you prefer."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            vo.wait_until("a")
-            self.play(Write(rows[0]), run_time=2)
-            vo.wait_until("b")
-            self.play(Write(rows[1]), run_time=2)
-            vo.wait_until("c")
-            self.play(FadeIn(same))
-            vo.wait_until("d")
-            self.play(LaggedStart(*[FadeIn(w_) for w_ in why], lag_ratio=0.6), run_time=3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.ticket(2.6), r"1A", SAFE, 56), label(r"or", font_size=60), B.named(D.ticket(2.6), r"1B", RISKY, 56), buff=1.2), r"the difference in expected utility", E.ACCENT),
+                B.Panel(MathTex(r"0.11\,u(1\text{m}) - 0.10\,u(5\text{m}) - 0.01\,u(0)", font_size=110), r"1A less 1B", SAFE),
+                B.Panel(MathTex(r"0.11\,u(1\text{m}) - 0.10\,u(5\text{m}) - 0.01\,u(0)", font_size=110), r"2A less 2B: exactly the same", RISKY),
+                B.Panel(B.row(B.named(label(r"1A", font_size=130, color=SAFE), r"beats 1B", GREY_A, 50), B.arrow(2.0), B.named(label(r"2A", font_size=130, color=SAFE), r"must beat 2B", GREY_A, 50), buff=1.0), r"whatever your utility function", E.ACCENT),
+                B.Panel(B.row(B.named(B.stack([(r"89\%: a million", 0.8, GREY_B), (r"11\%", 0.2, SAFE)], height=2.4, width=1.3, size=44), r"first pair", GREY_A, 46), B.arrow(1.4), B.named(B.stack([(r"89\%: nothing", 0.8, "#6B7280"), (r"11\%", 0.2, SAFE)], height=2.4, width=1.3, size=44), r"second pair", GREY_A, 46), buff=0.8), r"only the shared part changed: it shouldn't matter (schematic)", E.ACCENT),
+            ])
         self.clear_scene()
 
     def in_triangle(self):

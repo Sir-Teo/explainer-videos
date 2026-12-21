@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ65.common import *  # noqa: F403
 
 
@@ -14,18 +17,8 @@ class Research(VoiceoverScene):
         self.debate()
 
     def ideas(self):
-        eq = MathTex(r"\dot A_t", r"=", r"\theta\, S_t^{\lambda} A_t^{\phi}", font_size=48).to_edge(UP, buff=0.6)
-        g = MathTex(r"g_A = \frac{\lambda\, n}{1-\phi}", font_size=44).next_to(eq, DOWN, buff=0.4)
-        rows = VGroup(
-            label(r"ideas come from researchers $S$, \ helped by the stock of ideas $A$", font_size=21, color=IDEA),
-            label(r"but ideas are getting harder to find: \ $\phi < 1$", font_size=21, color=NAIVE),
-            label(r"Moore's law now takes more than 18 times the researchers of the early 1970s", font_size=21,
-                  color=GREY_A),
-            label(r"so growth is tied to the growth of researchers, \ $n$: \ semi-endogenous growth \ (Part 21)",
-                  font_size=21, color=WORK),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, DOWN, buff=0.5)
         tag = published_tag(r"Jones, \ JPE 103(4) (1995); \ Bloom, \ Jones, \ Van Reenen and Webb, \ AER 110(4) "
-                            r"(2020)", corner=DL, font_size=12)
+                            r"(2020)", corner=DL, font_size=16)
         with self.voiceover(
             "Chapter six's arithmetic treats AI as a cheaper way to do today's tasks. The bigger question is "
             "whether it changes how fast we invent. Recall the model of ideas from Part twenty-one. <bookmark "
@@ -36,15 +29,13 @@ class Research(VoiceoverScene):
             "So in the long run, growth is tied to the growth of the number of researchers, which is tied to the "
             "growth of the population. Now suppose machines can be researchers."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(Write(g), FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("robot_head", 2.2), B.pic("light_bulb", 2.2), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"the bigger question: how fast do we invent?", E.ACCENT),
+                B.Panel(B.row(B.named(B.people(4, IDEA, 1.2, 2), r"researchers, $S$", IDEA, 46), label("+", font_size=110), B.named(B.many(lambda j: D.book(0.9), 6, 3, 0.15), r"ideas so far, $A$", IDEA, 46), B.arrow(), B.pic("light_bulb", 1.8), buff=0.7), r"new ideas stand on old ones", IDEA),
+                B.Panel(B.row(*[B.pic("light_bulb", 1.9 - 0.35 * k) for k in range(5)], buff=0.7), r"but they get harder to find: $\phi < 1$ (schematic)", IDEA),
+                B.Panel(B.row(B.named(D.person(1.8, color=IDEA), r"1970s", GREY_A, 46), B.arrow(), B.people(18, IDEA, 0.8, 6), label(r"$\times 18$", font_size=130, color=IDEA), buff=0.7), r"to keep Moore's law going", IDEA),
+                B.Panel(B.row(B.people(6, IDEA, 1.0, 3), B.arrow(), B.many(lambda j: B.pic("robot_head", 0.8), 12, 6, 0.2), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"growth waits on people. what if machines do research?", MACH),
+            ], tag=tag)
         self.clear_scene()
 
     def bottleneck(self):

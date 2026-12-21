@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 DARA = island.CAST["dara"].color
@@ -123,18 +126,6 @@ class Extensive(VoiceoverScene):
         self.clear_scene()
 
     def lessons(self):
-        head = label(r"making a threat credible", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"change your own payoffs before the other moves", font_size=26),
-            label(r"build capacity you would use anyway in a price war; \ sign contracts that punish backing down",
-                  font_size=24, color=GREY_A),
-            label(r"a reputation, \ when the same incumbent meets many entrants: \ Selten's chain store (1978)",
-                  font_size=24, color=GREY_A),
-            label(r"commitment by tying your hands: \ the durable-goods monopolist of Part 10 again", font_size=24,
-                  color=GREY_A),
-            label(r"the strategic value of having fewer options: \ Part 12 uses it for firms", font_size=25,
-                  color=EQ),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "So how does an incumbent make a threat believable? <bookmark mark='a'/> By changing its own payoffs "
             "before the entrant moves, so that fighting really would be its best reply. <bookmark mark='b'/> It can "
@@ -145,8 +136,12 @@ class Extensive(VoiceoverScene):
             "commitment. <bookmark mark='e'/> Having fewer options can be worth something, and Part twelve uses that "
             "idea to explain how firms compete."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.factory(2.6), B.bubble(r"I'll fight!", DEFECT, 66), label("?", font_size=160, color=E.ACCENT), buff=0.5), r"how do you make a threat believable?", E.ACCENT),
+                B.Panel(B.row(D.factory(2.2), B.pic("lock", 1.7), B.arrow(), B.pic("clock", 1.8), D.factory(1.4), buff=0.6), r"change your own payoffs first, before they move", EQ),
+                B.Panel(B.row(B.named(B.row(D.factory(1.8), D.factory(1.8), buff=0.15), r"more capacity", EQ, 46), B.named(D.certificate(2.5, title="CONTRACT"), r"costly to back down", EQ, 46), buff=1.6), r"build it, or sign it", EQ),
+                B.Panel(B.row(D.shop(2.6), B.arrow(), *[D.shop(1.4) for _ in range(4)], buff=0.5, edge=DOWN), r"many rivals to come: fight early, for the name", DEFECT),
+                B.Panel(B.row(D.trophy(1.8), label("=", font_size=120), B.pic("lock", 1.9), buff=1.0), r"Part 10's lesson: power needs commitment", LEVEL),
+                B.Panel(B.row(B.crossed(B.pic("two_paths", 2.2)), B.arrow(), B.coins(5, 1.8), buff=1.0), r"fewer options can be worth something", E.ACCENT),
+            ])
         self.clear_scene()

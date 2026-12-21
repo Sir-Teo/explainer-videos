@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -85,17 +88,7 @@ class Compensation(VoiceoverScene):
 
     def record(self):
         C = load("compensation")
-        rows = VGroup(
-            label(r"trade adjustment assistance, \ America", font_size=28, color=E.ACCENT),
-            label(rf"created by the Trade Expansion Act, \ {C['taa_enacted']}: \ retraining, \ allowances, \ "
-                  r"longer benefits", font_size=21, color=WHITE),
-            label(r"small and uneven: \ many displaced workers never apply", font_size=22, color=GREY_A),
-            label(rf"Hyman (2018): \ approved workers earned about \${C['taa_hyman_gain']:,.0f} more \ over "
-                  rf"{C['taa_hyman_years']} years", font_size=22, color=GAIN),
-            label(r"the large losses from the China shock \ (Part 36) \ were mostly not compensated", font_size=22,
-                  color=TARIFF),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Public Law 87-794 (1962); \ CRS R41922; \ Hyman (2018)", corner=DR, font_size=12)
+        tag = published_tag(r"Public Law 87-794 (1962); \ CRS R41922; \ Hyman (2018)", corner=DR, font_size=16)
         with self.voiceover(
             "America has tried. <bookmark mark='a'/> In 1962, in the same law that launched a round of tariff "
             "cuts, Congress created trade adjustment assistance: retraining, relocation allowances and longer "
@@ -107,8 +100,11 @@ class Compensation(VoiceoverScene):
             "of recent times, the surge of imports from China after 2000, fell on particular towns, and most of "
             "its losers were never compensated. That is where Part thirty-six begins."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.capitol(2.8), D.person(2.2, color=CRISIS), buff=1.0), r"America has tried to pay the losers", E.ACCENT),
+                B.Panel(B.row(label(r"1962", font_size=120), *[B.named(m, t, GAIN, 42) for m, t in ((D.schoolhouse(1.7), r"retraining"), (D.van(1.9), r"moving"), (D.note_bill(1.9), r"longer benefits"))], buff=0.8), r"trade adjustment assistance", GAIN),
+                B.Panel(B.row(B.people(10, GREY_D, 1.1, 5), D.folder(1.8), buff=1.0), r"always small; many never apply", GREY_A),
+                B.Panel(B.row(D.briefcase(1.8), B.arrow(), B.say_(rf"$+$\${C['taa_hyman_gain']:,.0f}".replace(",", "{,}"), GAIN, 130), buff=0.7), rf"over {C['taa_hyman_years']} years, where it reached people", GAIN),
+                B.Panel(B.row(D.factory(1.8), D.factory(1.8), B.crossed(D.factory(1.8)), B.arrow().flip(), label(r"2000", font_size=110), buff=0.5), r"but the China shock fell on towns, mostly unpaid", CRISIS),
+            ], tag=tag)
         self.clear_scene()

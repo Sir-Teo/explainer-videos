@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -14,26 +17,7 @@ class Aiyagari(VoiceoverScene):
 
     def model(self):
         T = TRUTH["aiyagari"]
-        blocks = VGroup(
-            VGroup(label(r"households", font_size=26, color=MANY),
-                   MathTex(r"\max\ \mathbb{E}\sum_t \beta^t \frac{c_t^{1-\gamma}}{1-\gamma}", font_size=34),
-                   MathTex(r"c_t + a_{t+1} = (1 + r)\,a_t + w\,e_t,\quad a_{t+1} \ge 0", font_size=32),
-                   label(r"$e_t$: \ a persistent, \ uninsurable wage draw", font_size=19, color=GREY_A)).arrange(
-                DOWN, buff=0.22),
-            VGroup(label(r"firms", font_size=26, color=DEMAND),
-                   MathTex(r"r = \alpha K^{\alpha - 1} - \delta,\qquad w = (1 - \alpha) K^{\alpha}", font_size=32),
-                   label(r"capital earns its marginal product", font_size=19, color=GREY_A)).arrange(DOWN, buff=0.22),
-            VGroup(label(r"the market", font_size=26, color=E.ACCENT),
-                   MathTex(r"K = \int a \; d\lambda(a, e)", font_size=34),
-                   label(r"$\lambda$: \ the stationary distribution of households", font_size=19,
-                         color=GREY_A)).arrange(DOWN, buff=0.22),
-        ).arrange(RIGHT, buff=0.8, aligned_edge=UP).move_to(UP * 0.7)
-        if blocks.width > 13.2:
-            blocks.width = 13.2
-        cal = label(rf"a year per period: \ $\beta = {T['beta']}$, \ $\gamma = {T['gamma']:.0f}$, \ wages with "
-                    rf"persistence {T['rho']} and spread {T['sd']}, \ $\alpha = {T['alpha']}$, \ "
-                    rf"$\delta = {T['delta']}$", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.8)
-        tag = published_tag(r"Aiyagari, \ QJE 109(3) (1994)", corner=DR, font_size=12)
+        tag = published_tag(r"Aiyagari, \ QJE 109(3) (1994)", corner=DR, font_size=16)
         with self.voiceover(
             "In 1994 Rao Aiyagari put such households into the growth model. <bookmark mark='a'/> Households "
             "maximize expected lifetime utility. Each year they earn a wage times a personal draw that is "
@@ -44,12 +28,13 @@ class Aiyagari(VoiceoverScene):
             "here: a discount factor of 0.96 a year, risk aversion of three, wage draws with persistence 0.9, "
             "capital's share 0.36, depreciation eight percent."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, b in zip("abc", blocks):
-                vo.wait_until(mk)
-                self.play(FadeIn(b, shift=UP * 0.1), run_time=1.2)
-            vo.wait_until("d")
-            self.play(FadeIn(cal))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.people(10, MANY, 1.1, 5), B.arrow(), B.named(B.plot((lambda x: 0.9 * x ** 0.36, GAIN), w=3.2, h=2.1), r"the growth model", GAIN, 44), buff=0.9), r"Aiyagari, 1994: many households in one economy", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=MANY), B.named(B.row(D.note_bill(1.6), B.pic("dice", 1.2), buff=0.25), r"pay, with luck", MANY, 44), B.named(D.fund_jar(1.6), r"savings", SUPPLY, 44), B.named(B.crossed(D.certificate(1.8, title="LOAN")), r"no borrowing", LOSS, 44), buff=0.8), r"households: uninsured, and careful", MANY),
+                B.Panel(B.row(D.factory(2.6), B.named(B.row(B.people(2, MANY, 1.1), D.gear(0.6), buff=0.4), r"each paid what it adds", DEMAND, 46), buff=1.2), r"firms rent labour and capital", DEMAND),
+                B.Panel(B.row(B.named(B.many(lambda j: D.fund_jar(0.8), 8, 4, 0.15), r"all their savings", SUPPLY, 46), label("=", font_size=130), B.named(D.factory(2.2), r"all firms' capital", DEMAND, 46), buff=1.0), r"and the market must clear", E.ACCENT),
+                B.Panel(VGroup(*[B.named(label(v, font_size=90, color=c), t, GREY_A, 38) for v, t, c in ((rf"{T['beta']}", r"patience", SUPPLY), (rf"{T['gamma']:.0f}", r"risk aversion", MANY), (rf"{T['rho']}", r"persistence", MANY), (rf"{T['alpha']}", r"capital's share", DEMAND), (rf"{100 * T['delta']:.0f}\%", r"depreciation", DEMAND))]).arrange_in_grid(cols=5, buff=0.6), r"the numbers here, a year", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def rules(self):

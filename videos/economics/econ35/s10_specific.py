@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -67,15 +70,7 @@ class Specific(VoiceoverScene):
         self.clear_scene()
 
     def politics(self):
-        rows = VGroup(
-            label(r"losers are few and concentrated; \ winners many and diffuse", font_size=26, color=E.ACCENT),
-            label(r"a tariff on cloth: \ each weaver and mill owner gains a lot", font_size=23, color=CAPITAL),
-            label(r"each shopper loses a little, \ and may never notice", font_size=23, color=GREY_A),
-            label(r"Olson (1965): \ small groups with large stakes organize; \ large groups with small stakes do not",
-                  font_size=22, color=WHITE),
-            label(r"so trade policy is made by the specific factors", font_size=24, color=TARIFF),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Olson, \ \emph{The Logic of Collective Action} (1965)", corner=DR, font_size=12)
+        tag = published_tag(r"Olson, \ \emph{The Logic of Collective Action} (1965)", corner=DR, font_size=16)
         with self.voiceover(
             "This is why trade politics looks the way it does. <bookmark mark='a'/> The losers from imports are "
             "few and concentrated: the owners and workers of one industry, often in one region. "
@@ -86,8 +81,12 @@ class Specific(VoiceoverScene):
             "<bookmark mark='e'/> So trade policy tends to be made by and for the specific factors, which is the "
             "starting point of chapter ten."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(2.8), D.sailboat(2.2), buff=1.0), r"why trade politics looks as it does", E.ACCENT),
+                B.Panel(B.row(B.people(3, CRISIS, 1.8), D.factory(2.2), buff=0.8), r"the losers: few, and in one place", CRISIS),
+                B.Panel(B.row(D.person(2.2, color=CLOTH), D.tshirt(1.7, CLOTH), B.coins(8, 2.6), buff=0.8), r"a tariff on cloth is worth a lot to each weaver", CLOTH),
+                B.Panel(B.row(B.people(12, GREY_B, 0.9, 6), B.coins(1, 0.45), buff=0.9), r"and costs each shopper too little to notice", GREY_A),
+                B.Panel(B.row(B.named(B.row(B.people(3, CRISIS, 1.3), D.capitol(1.9), buff=0.4), r"organize, lobby, vote", CRISIS, 44), B.named(B.people(8, GREY_D, 0.8, 4), r"stay home", GREY_A, 44), buff=1.6), r"Mancur Olson, 1965", E.ACCENT),
+                B.Panel(B.row(D.certificate(3.0, title="TARIFF"), B.arrow().flip(), D.factory(2.4), buff=0.8), r"so policy is made by those with most at stake", TARIFF),
+            ], tag=tag)
         self.clear_scene()

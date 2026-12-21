@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ66.common import *  # noqa: F403
 
 CASES = {"0.15": TARIFF, "0.20": PRICE, "0.30": FREE}
@@ -82,33 +85,7 @@ class Infant(VoiceoverScene):
         self.clear_scene()
 
     def tests(self):
-        I = load("infant")
-        C = I["cases"]
-        head = VGroup(label(r"learning", font_size=20, color=GREY_A), label(r"Mill's test", font_size=20,
-                                                                           color=GREY_A),
-                      label(r"Bastable's test", font_size=20, color=GREY_A)).arrange(RIGHT, buff=1.2)
-        rows = VGroup()
-        for k, col in CASES.items():
-            c = C[k]
-            m = r"passes" if c["mill"] else r"fails"
-            b = r"passes" if c["bastable"] else r"fails"
-            r = VGroup(label(rf"{100 * (1 - 2 ** -float(k)):.0f}\% per doubling", font_size=20, color=col),
-                       label(m, font_size=20, color=FREE if c["mill"] else TARIFF),
-                       label(rf"{b}: \ {c['pv_gain']:.2f} against {c['pv_cost']:.2f}", font_size=20,
-                             color=FREE if c["bastable"] else TARIFF))
-            rows.add(r)
-        table = VGroup(head, *rows)
-        for i, r in enumerate(table):
-            for j, item in enumerate(r):
-                item.move_to([(-5.2, -1.4, 1.6)[j], 2.0 - 0.65 * i, 0], aligned_edge=LEFT)
-        notes = VGroup(
-            label(r"Mill: \ the industry must survive without protection", font_size=19, color=GREY_A),
-            label(r"Bastable: \ the discounted gains must exceed the discounted costs \ (here at 10\%)",
-                  font_size=19, color=GREY_A),
-            label(r"and a third test: \ if the learning stays in the firm, \ a bank should lend for it; \ policy "
-                  r"is needed only if it spills over", font_size=19, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(table, DOWN, buff=0.6)
-        tag = published_tag(r"Mill (1848); \ Bastable (1891); \ Baldwin, \ JPE 77(3) (1969)", corner=DL, font_size=12)
+        tag = published_tag(r"Mill (1848); \ Bastable (1891); \ Baldwin, \ JPE 77(3) (1969)", corner=DL, font_size=16)
         with self.voiceover(
             "Economists have two old tests. <bookmark mark='a'/> John Stuart Mill's: the protected industry must "
             "eventually survive without protection. The slow learner fails it. <bookmark mark='b'/> Charles "
@@ -120,11 +97,10 @@ class Infant(VoiceoverScene):
             "spills over, to other firms, workers or suppliers, which no lender can be repaid for. Which raises "
             "the empirical question: has it ever worked?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1][:2]), FadeIn(rows[2][:2]), FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(*[FadeIn(r[2]) for r in rows], FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(notes[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.factory(1.6), B.arrow(), D.factory(3.0), label("?", font_size=160, color=E.ACCENT), buff=0.9, edge=DOWN), r"when should an infant be protected?", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.umbrella(2.2)), D.factory(2.4), buff=1.0), r"Mill: it must live, one day, without protection", FREE),
+                B.Panel(B.row(B.named(B.coins(6, 2.0, color=GAIN), r"later gains", GAIN, 46), label(r"$>$", font_size=130), B.named(B.coins(4, 1.4, color=COST), r"the cost of learning", COST, 46), buff=1.0), r"Bastable: and pay back what it cost. only the fast learner does", FREE),
+                B.Panel(B.row(B.named(B.row(D.factory(1.6), B.pic("lock", 1.0), buff=0.2), r"stays inside: borrow", GREY_A, 44), B.named(B.row(D.factory(1.6), B.arrow(1.2), D.factory(1.0), D.factory(1.0), buff=0.2), r"spills over: protect", FREE, 44), buff=1.6), r"Baldwin: only if the learning spills over", FREE),
+            ], tag=tag)
         self.clear_scene()

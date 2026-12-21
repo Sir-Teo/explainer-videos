@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 
@@ -14,16 +17,7 @@ class Frontier(VoiceoverScene):
         self.questions()
 
     def paradox(self):
-        rows = VGroup(
-            label(r"linearized models: \ crises are just big shocks", font_size=25, color=GREY_A),
-            label(r"Brunnermeier and Sannikov (2014): \ solve the model whole, \ and it has two regimes", font_size=25,
-                  color=E.ACCENT),
-            label(r"near normal times: \ stable; \ after losses: \ prices, \ leverage and volatility feed on each "
-                  r"other", font_size=22, color=CRISIS),
-            label(r"the volatility paradox: \ quieter times invite more leverage, \ so risk builds when it looks "
-                  r"lowest", font_size=22, color=HOUSE),
-        ).arrange(DOWN, buff=0.48).move_to(UP * 0.2)
-        tag = published_tag(r"Brunnermeier and Sannikov, \ \emph{AER} 104(2) (2014)", corner=DR, font_size=12)
+        tag = published_tag(r"Brunnermeier and Sannikov, \ \emph{AER} 104(2) (2014)", corner=DR, font_size=16)
         with self.voiceover(
             "Where is the research now? <bookmark mark='a'/> The models of Parts twenty-nine and thirty are usually "
             "solved near their steady state, where a crisis can only be a large shock. <bookmark mark='b'/> Markus "
@@ -34,10 +28,13 @@ class Frontier(VoiceoverScene):
             "paradox: when measured risk is low, the experts borrow more, so the system is most fragile when it "
             "looks safest. Minsky's idea, as an equation."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.4), D.laptop(2.8), buff=1.0), r"where is the research now?", E.ACCENT),
+                B.Panel(VGroup(B.plot((lambda x: 0.12 + 2.4 * (x - 0.5) ** 2, GREY_B)), Dot([3.3, 0.2 * 3.5, 0], radius=0.22, color=OUTPUT)), r"the usual models live near calm", GREY_A),
+                B.Panel(VGroup(B.plot((lambda x: 0.2 + 5.0 * (x - 0.25) ** 2 if x < 0.5 else 0.12 + 5.2 * (x - 0.78) ** 2 * (1 if x > 0.78 else 0.98), CALM)), Dot([0.25 * 6.6, 0.29 * 3.5, 0], radius=0.2, color=OUTPUT), Dot([0.78 * 6.6, 0.21 * 3.5, 0], radius=0.2, color=CRISIS)), r"solved in full, there are two regimes (schematic)", CALM),
+                B.Panel(B.row(B.pic("repeat", 2.4), *[B.note_(t, CRISIS, 46, 2.6) for t in (r"prices", r"leverage", r"volatility")], buff=0.45), r"after losses, each feeds the others, for years", CRISIS),
+                B.Panel(B.row(B.named(D.sun(0.9), r"looks safest", CALM, 46), B.arrow(), B.named(B.coins(8, 2.4, color=CREDIT), r"borrows most", CREDIT, 46), B.arrow(), B.named(D.storm(1.9), r"most fragile", CRISIS, 46), buff=0.7), r"the volatility paradox: Minsky, as an equation", CRISIS),
+            ], tag=tag)
         self.clear_scene()
 
     def nonbanks(self):
@@ -79,19 +76,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"when to lean against a boom, \ and with which tool", font_size=22, color=BANK),
-            label(r"how much of a crisis's cost is the crisis, \ and how much the boom before it", font_size=22,
-                  color=CRISIS),
-            label(r"whether known rescues make the next boom bigger", font_size=22, color=HOLD),
-            label(r"where the leverage has gone: \ out of banks, \ into funds and private credit", font_size=22,
-                  color=CREDIT),
-            label(r"why nobody notices, \ again: \ the Queen's question has not gone away", font_size=22,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.2)
         tag = published_tag(r"Brunnermeier and Sannikov (2014); \ Jord\`a, \ Schularick and Taylor (2013); \ "
-                            r"Greenwood et al. (2022)", corner=DR, font_size=12)
+                            r"Greenwood et al. (2022)", corner=DR, font_size=16)
         with self.voiceover(
             "The open questions. <bookmark mark='a'/> When to lean against a boom, and with which tool, given how "
             "often booms end quietly. <bookmark mark='b'/> How much of a crisis's cost is the crisis itself, and "
@@ -101,8 +87,12 @@ class Frontier(VoiceoverScene):
             "not gone away: why the many bright people inside a system find it so hard to see the risk of the "
             "whole."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
+                B.Panel(B.row(D.wrench(2.0), B.plot((lambda x: 0.1 + 0.75 * x ** 1.5, CREDIT), w=3.6, h=2.3), buff=0.9), r"when to lean on a boom, if many end quietly?", CREDIT),
+                B.Panel(B.row(B.named(B.plot((lambda x: 0.8 - 0.6 * x, CRISIS), w=2.6, h=1.8), r"the crisis?", CRISIS, 46), label(r"or", font_size=60), B.named(B.plot((lambda x: 0.2 + 0.6 * x, CREDIT), w=2.6, h=1.8), r"the boom?", CREDIT, 46), buff=1.2), r"which one does the damage?", CRISIS),
+                B.Panel(B.row(D.umbrella(2.4), B.arrow(), B.coins(8, 2.6, color=CREDIT), buff=1.0), r"do expected rescues grow the next boom?", CB),
+                B.Panel(B.row(B.crossed(D.bank_building(2.2)), B.arrow(), D.magnifier(1.1), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"where has the leverage gone?", CREDIT),
+                B.Panel(B.row(B.people(8, GREY_B, 1.2, 4), B.pic("eye_crossed", 2.2), buff=1.0), r"why do bright people inside not see the whole?", HOLD),
+            ], tag=tag)
         self.clear_scene()

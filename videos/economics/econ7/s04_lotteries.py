@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 from videos.economics.econ7.compute import _eu_lines
 
@@ -53,21 +56,6 @@ class Lotteries(VoiceoverScene):
         self.clear_scene()
 
     def axioms(self):
-        rows = VGroup(
-            label(r"\textbf{complete:} \ any two lotteries can be ranked", font_size=27),
-            label(r"\textbf{transitive:} \ $L \succ M$ and $M \succ N$ \ $\Rightarrow$ \ $L \succ N$", font_size=27),
-            label(r"\textbf{continuous:} \ no prize is infinitely good or bad", font_size=27),
-            label(r"\textbf{independent:} \ $L \succ M$ \ $\Rightarrow$ \ $pL + (1-p)N \;\succ\; pM + (1-p)N$",
-                  font_size=27, color=EUL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(UP * 0.8)
-        thm = VGroup(
-            label(r"then there is a $u$ with \ $L \succ M \iff \sum p_i u(x_i) > \sum q_i u(x_i)$", font_size=29,
-                  color=UTIL),
-            label(r"unique up to $a + b\,u$ with $b > 0$: \ only its shape matters", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.2).next_to(rows, DOWN, buff=0.6)
-        head = VGroup(label(r"von Neumann and Morgenstern", font_size=38, color=E.ACCENT),
-                      label(r"\emph{Theory of Games and Economic Behavior} (1944); \ the axioms in the 2nd edition "
-                            r"(1947)", font_size=23, color=GREY_B)).arrange(DOWN, buff=0.15).to_edge(UP, buff=0.4)
         with self.voiceover(
             "Why weight utilities by chances? Two centuries after Bernoulli, John von Neumann and Oskar Morgenstern "
             "gave the answer, in the second edition of their book on games. <bookmark mark='a'/> Suppose a person's "
@@ -79,14 +67,12 @@ class Lotteries(VoiceoverScene):
             "utility. The function is unique up to its zero and its units: only its shape carries information. "
             "Independence is the axiom that does the work, and it's the one that will break."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows[:3]], lag_ratio=0.4), run_time=2)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[3], shift=RIGHT * 0.15))
-            vo.wait_until("c")
-            self.play(FadeIn(thm))
-            self.play(Indicate(rows[3], color=EUL, scale_factor=1.03))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.pic("dice", 2.0), B.say_(r"$\times$ chance", UTIL, 100), buff=0.7), r"why weigh by chances? von Neumann and Morgenstern", UTIL),
+                B.Panel(B.row(*[B.note_(t, SAFE, 50, 3.3) for t in (r"complete", r"transitive", r"continuous")], buff=0.4), r"suppose choices are orderly, as in Part 5", SAFE),
+                B.Panel(B.row(B.named(B.row(label(r"$L$", font_size=110, color=SAFE), label("+", font_size=80), label(r"$N$", font_size=110, color=GREY_B), buff=0.3), r"a coin flip", GREY_A, 44), label(r"$\succ$", font_size=130), B.named(B.row(label(r"$M$", font_size=110, color=RISKY), label("+", font_size=80), label(r"$N$", font_size=110, color=GREY_B), buff=0.3), r"the same flip", GREY_A, 44), buff=1.0), r"independence: what both share shouldn't matter", E.ACCENT),
+                B.Panel(MathTex(r"\max\ \sum_i p_i\, u(x_i)", font_size=170), r"then you choose as if by expected utility", UTIL),
+            ])
         self.clear_scene()
 
     def triangle_lines(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,44 +60,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        O, P, R, M, J, H, S, L, Sp, T, W, D, F = (load(x) for x in (
-            "openness", "playit", "ricardo", "many", "japan", "ho", "stolper", "leontief", "specific", "tariff", "war",
-            "dials", "film"))
+        O, P, R, M, J, H, S, L, Sp, T, W, D_, F = (load(x) for x in ("openness", "playit", "ricardo", "many", "japan", "ho", "stolper", "leontief", "specific", "tariff", "war", "dials", "film"))
         items = [
-            (rf"trade in rich economies: \ {O['m1870']:.0f}\% of GDP (1870), \ {O['m1932']:.0f}\% (1932), \ "
-             rf"{O['m2019']:.0f}\% (2019)", WHITE),
-            (rf"Play it: \ the weaker island gains {100 * P['island']['gain']:.0f}\%, \ the stronger "
-             rf"{100 * P['arch']['gain']:.0f}\%", ISLAND),
-            (rf"Ricardo: \ wine for cloth at {R['p']:.0f}; \ Portugal's wage {1 / R['wage_ratio']:.2f} times England's",
-             WINE),
-            (rf"the continuum: \ the Archipelago grows; \ the Island's wage {M['free']['omega']:.2f} $\to$ "
-             rf"{M['grow']['omega']:.2f}", ARCH),
-            (rf"Japan: \ the test passes in {J['negative']} of 8 years; \ gains at most {J['gain_lo']:.0f}--"
-             rf"{J['gain_hi']:.0f}\%", CLOTH),
-            (rf"factor proportions: \ the Island sells {H['island']['X'][0]:.0f} bolts for {-H['island']['X'][1]:.0f} "
-             r"machines; \ factor prices equalize", CAPITAL),
-            (rf"Stolper-Samuelson: \ cloth +10\%, \ wage {100 * S['dw']:+.0f}\%, \ rent {100 * S['dr']:+.0f}\%",
-             LABOUR),
-            (rf"Leontief: \ \${L['k_exports']:,.0f} against \${L['k_imports']:,.0f}; \ Trefler: \ right sign "
-             rf"{100 * L['sign_test']:.0f}\%", TARIFF),
-            (rf"specific factors: \ food +10\%, \ land {100 * Sp['drT']:+.0f}\%, \ wage {100 * Sp['dw']:+.0f}\%, \ "
-             rf"capital {100 * Sp['drK']:+.0f}\%", LAND),
-            (rf"a tariff: \ shoppers $-{T['small']['cs_loss']:.0f}$, \ weavers $+{T['small']['ps_gain']:.0f}$, \ "
-             rf"treasury $+{T['small']['revenue']:.0f}$; \ best large tariff {100 * T['opt_av']:.0f}\%", FISH),
-            (rf"a trade war: \ each side {100 * W['pay']['tariff|tariff'][0]:+.0f} \ (in hundredths) \ against free "
-             r"trade", TARIFF),
-            (rf"the gains from trade, \ America: \ {100 * D['gain10']:.1f}--{100 * D['gain5']:.1f}\%; \ its tariff "
-             rf"{F['v2024']:.1f}\% $\to$ {F['v2025']:.1f}\%", GAIN),
+            (B.bars([(O["m1932"], rf"{O['m1932']:.0f}\%", r"1932", GREY_B), (O["m2019"], rf"{O['m2019']:.0f}\%", r"2019", GAIN)], height=1.3, buff=0.8), r"trade in rich economies, over GDP", GAIN),
+            (B.row(label(rf"$+{100 * P['island']['gain']:.0f}\%$", font_size=54, color=ISLAND), label(rf"$+{100 * P['arch']['gain']:.0f}\%$", font_size=54, color=ARCH), buff=0.4), r"weaker and stronger both gain", ISLAND),
+            (B.row(D.bottle(1.4, WINE), D.tshirt(1.2, CLOTH), buff=0.4), r"relative costs decide", WINE),
+            (B.row(label(f"{M['free']['omega']:.2f}", font_size=54, color=GREY_B), B.arrow(0.8), label(f"{M['grow']['omega']:.2f}", font_size=60, color=ARCH), buff=0.2), r"the Island's wage, as its neighbour grows", ARCH),
+            (B.say_(rf"{J['negative']} of 8", CLOTH, 80), r"years: Japan passes the test", CLOTH),
+            (B.row(B.people(3, LABOUR, 0.9), D.factory(1.4), buff=0.3), r"endowments decide, too", CAPITAL),
+            (B.row(label(rf"${100 * S['dw']:+.0f}\%$", font_size=54, color=LABOUR), label(rf"${100 * S['dr']:+.0f}\%$", font_size=54, color=CAPITAL), buff=0.4), r"cloth up 10\%: wage, and rent", LABOUR),
+            (B.crossed(D.book(1.6)), r"Leontief found the opposite", TARIFF),
+            (D.wheat(1.6), r"the stuck factor moves most", LAND),
+            (D.price_tag("TARIFF", 1.8), r"a small country's makes it poorer", FISH),
+            (B.row(D.person(1.2, color=ISLAND), B.pic("chain_break", 1.0), D.person(1.2, color=ARCH), buff=0.2), r"trade wars, and ways out", TARIFF),
+            (B.say_(rf"{100 * D_['gain10']:.1f}--{100 * D_['gain5']:.1f}\%", GAIN, 72), r"of income: America's gains", GAIN),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 35, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 35, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-five in twelve lines. <bookmark mark='a'/> Trade in rich economies is twice the share of "
             "output it was in the 1930s. A country worse at everything still gains from trade, and so does its "
@@ -109,7 +90,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0)
         self.clear_scene()
 
     def problems(self):

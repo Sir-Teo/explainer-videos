@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -13,19 +16,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def who(self):
-        rows = VGroup(
-            label(r"agency economists: \ dynamic and platform cases, \ retrospectives of past mergers", font_size=20,
-                  color=PATIENT),
-            label(r"platform firms: \ pricing each side, \ subsidizing the side others follow", font_size=20,
-                  color=FIRM2),
-            label(r"utilities' regulators: \ price caps, \ cost sharing, \ the information problem", font_size=20,
-                  color=FIRM1),
-            label(r"operations teams: \ replacement and maintenance, \ Zurcher's problem at scale", font_size=20,
-                  color=BUS),
-            label(r"pricing teams: \ learning algorithms, \ and what they may and may not do", font_size=20,
-                  color=LOSS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        head = label(r"the people who do this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Who uses these tools? <bookmark mark='a'/> Economists at the agencies, who analyse dynamic and platform "
             "cases and study past mergers to learn from them. <bookmark mark='b'/> Platform firms themselves, which "
@@ -35,10 +25,14 @@ class Practice(VoiceoverScene):
             "problem every day, at scale. <bookmark mark='e'/> And pricing teams, who deploy learning algorithms "
             "and must now ask what those algorithms are allowed to learn."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.engine(2.2), buff=1.0), r"who uses these tools?", E.ACCENT),
+                B.Panel(B.row(D.gavel(2.0), D.folder(2.0), D.magnifier(1.0), buff=0.8), r"the agencies, and what past mergers did", LOSS),
+                B.Panel(B.row(D.price_tag("$", 1.8), D.phone(2.5), D.price_tag("0", 1.8), buff=0.9), r"platforms: which side to subsidize?", FIRM2),
+                B.Panel(B.row(D.pylon(2.4), D.certificate(2.6, title="PRICE CAP"), buff=1.0), r"utility regulators, who can't see the costs", PATIENT),
+                B.Panel(B.row(D.plane(2.6), D.locomotive(2.4), D.van(2.2), D.wrench(1.5), buff=0.6), r"fleets solve Zurcher's problem every day", BUS),
+                B.Panel(B.row(D.laptop(2.6), D.price_tag("$ ?", 2.0), B.pic("eye", 1.7), buff=0.9), r"pricing teams: what may the algorithm learn?", THEORY),
+            ])
         self.clear_scene()
 
     def strategy(self):

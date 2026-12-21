@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 DESIGN_SHORT = {"IV": "IV", "survey": "survey", "meta-analysis": "meta", "calibration": "calib.", "structural": "str.",
@@ -17,16 +20,6 @@ class EIS(VoiceoverScene):
         self.puzzles()
 
     def one_number(self):
-        rows = VGroup(
-            MathTex(r"u(c) = \frac{c^{1-\gamma}}{1-\gamma}", font_size=44, color=UTIL),
-            label(r"across \emph{states}: \ relative risk aversion \ $=\gamma$", font_size=29, color=RISKY),
-            label(r"across \emph{time}: \ the elasticity of intertemporal substitution \ $= 1/\gamma$", font_size=29,
-                  color=LATER),
-            label(r"one number for two different attitudes: \\ to gambles, \ and to a bumpy path of consumption",
-                  font_size=27, color=E.ACCENT),
-            label(r"a person who hates risk must hate saving for growth, \ and the reverse", font_size=24,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.4)
         with self.voiceover(
             "The power function has been doing two jobs at once. <bookmark mark='a'/> Across states of the world, the "
             "outcomes of a gamble, its gamma is relative risk aversion. <bookmark mark='b'/> Across time, in Fisher's "
@@ -36,10 +29,13 @@ class EIS(VoiceoverScene):
             "postpone consumption for a higher return, and someone happy to postpone must enjoy risk. There's no "
             "reason people should be built that way."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.say_(r"$\gamma$", UTIL, 260), B.pic("two_paths", 2.4), buff=1.2), r"one number, doing two jobs", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 2.2), B.say_(r"$\gamma$", RISKY, 180), buff=1.2), r"across gambles: how much you dislike risk", RISKY),
+                B.Panel(B.row(B.pic("hourglass", 2.2), B.say_(r"$1/\gamma$", LATER, 180), buff=1.2), r"across time: how willing you are to wait", LATER),
+                B.Panel(B.row(B.named(B.plot((lambda x: 0.5 + 0.35 * np.sin(14 * x), LATER), w=3.6, h=2.0), r"a bumpy path", LATER, 46), label("=", font_size=120), B.named(B.pic("dice", 1.8), r"a gamble", RISKY, 46), buff=0.9), r"so you must dislike both, by the same number", E.ACCENT),
+                B.Panel(B.row(D.person(2.3, color=SAFE), B.crossed(B.pic("dice", 1.6)), B.crossed(B.pic("hourglass", 1.8)), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"hate risk, so can't wait? there's no reason why", GREY_A),
+            ])
         self.clear_scene()
 
     def plane_of_estimates(self):
@@ -101,28 +97,7 @@ class EIS(VoiceoverScene):
         self.clear_scene()
 
     def epstein_zin(self):
-        e = load("eis")
-        eq = MathTex(r"V_t \;=\; \Bigl[(1-\beta)\,c_t^{\,1-1/\psi} \;+\; \beta\,\bigl(\mathrm{CE}_\gamma"
-                     r"[V_{t+1}]\bigr)^{1-1/\psi}\Bigr]^{\frac{1}{1-1/\psi}}", font_size=40).to_edge(UP, buff=0.6)
-        names = VGroup(label(r"$\psi$: \ the EIS, \ for time", font_size=26, color=LATER),
-                       label(r"$\gamma$: \ risk aversion, \ inside the certainty equivalent", font_size=26,
-                             color=RISKY)).arrange(RIGHT, buff=1.0).next_to(eq, DOWN, buff=0.35)
-        head = label(r"Kreps and Porteus (1978); \ Epstein and Zin (1989)", font_size=23, color=GREY_B).next_to(
-            names, DOWN, buff=0.3)
-        lot = label(r"consumption 1 now, 1 next season, then 0.8 or 1.2 (50--50): \ learn which next season, or only "
-                    r"when it comes?", font_size=23).next_to(head, DOWN, buff=0.45)
-        rows = VGroup()
-        for c in e["calibrations"]:
-            col = E.ACCENT if c["prefers_early"] else (GREY_A if abs(c["gamma"] * c["psi"] - 1) < 1e-9 else LATER)
-            verdict = (rf"pays {100 * c['premium']:.1f}\% of today's consumption to learn early" if c["prefers_early"]
-                       else (r"indifferent: \ expected utility" if abs(c["gamma"] * c["psi"] - 1) < 1e-9 else
-                             r"prefers to learn late"))
-            rows.add(VGroup(label(rf"$\gamma = {c['gamma']:g}$, \ $\psi = {c['psi']:g}$", font_size=25),
-                            label(verdict, font_size=25, color=col)).arrange(RIGHT, buff=0.6))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(lot, DOWN, buff=0.35)
-        rule = label(r"early resolution is preferred exactly when $\gamma > 1/\psi$", font_size=26,
-                     color=E.ACCENT).to_edge(DOWN, buff=0.4)
-        tag = agora_tag(corner=DR, font_size=15)
+        tag = agora_tag(corner=DR, font_size=16)
         with self.voiceover(
             "The way out was found in 1978 by David Kreps and Evan Porteus, and turned into a workhorse by Larry "
             "Epstein and Stanley Zin in 1989. <bookmark mark='a'/> Value today is a blend of consumption today and the "
@@ -136,15 +111,13 @@ class EIS(VoiceoverScene):
             "against an elasticity of a half, would rather not know. <bookmark mark='d'/> The rule: early resolution is preferred exactly when "
             "gamma is larger than one over psi."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(head), Write(eq), run_time=2.0)
-            vo.wait_until("a")
-            self.play(FadeIn(names))
-            vo.wait_until("b")
-            self.play(FadeIn(lot))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.5), run_time=3)
-            vo.wait_until("d")
-            self.play(FadeIn(rule))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(t, c, 50, 4.4) for t, c in ((r"Kreps, Porteus 1978", UTIL), (r"Epstein, Zin 1989", E.ACCENT))], buff=0.8), r"the way out", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(B.pic("hourglass", 1.6), label(r"$\psi$", font_size=130, color=LATER), buff=0.4), r"across time", LATER, 48), B.named(B.row(B.pic("dice", 1.6), label(r"$\gamma$", font_size=130, color=RISKY), buff=0.4), r"across chances", RISKY, 48), buff=2.0), r"two attitudes, two numbers", E.ACCENT),
+                B.Panel(B.row(B.named(label(r"1", font_size=110), r"now", GREY_A, 44), B.arrow(1.2), B.named(label(r"1", font_size=110), r"next", GREY_A, 44), B.pic("two_paths", 1.8), VGroup(label(r"1.2", font_size=90, color=PASS), label(r"0.8", font_size=90, color=BIAS)).arrange(DOWN, buff=0.6), buff=0.6), r"would you rather know early, or late?", RISKY),
+                B.Panel(B.row(B.named(label(r"6\%", font_size=170, color=RISKY), r"of today, to know early", RISKY, 46), label(r"or", font_size=60), B.named(B.pic("eye_crossed", 1.7), r"would rather not know", LATER, 46), buff=1.1), r"Bansal and Yaron's chooser, and a less cautious one", E.ACCENT),
+                B.Panel(MathTex(r"\gamma > \frac{1}{\psi}", font_size=230), r"the rule: then you want to know early", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def puzzles(self):

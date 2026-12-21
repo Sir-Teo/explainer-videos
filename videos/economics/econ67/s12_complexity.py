@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ67.common import *  # noqa: F403
 
 PATH_COL = {"1.0": TRUE, "4.0": PUB, "9.0": FAIL}
@@ -48,24 +51,7 @@ class Complexity(VoiceoverScene):
         self.clear_scene()
 
     def market(self):
-        B = load("abm")
-        eqs = VGroup(
-            MathTex(r"-B\,x_t", r"=", r"b\,\big[n_t\,x_t + (1 - n_t)\,x_{t-1}\big]", font_size=36),
-            MathTex(r"n_t = \frac{1}{1 + e^{-\beta\,\left[\frac{b}{2}(x_{t-1} - x_{t-2})^2 - C\right]}}",
-                    font_size=36),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 1.2)
-        eqs[0][2].set_color(PUB)
-        rows = VGroup(
-            label(r"$x$: \ the price's distance from its steady state; \ demand $-Bx$, \ supply from forecasts",
-                  font_size=19, color=GREY_A),
-            label(r"a share $n$ pays $C$ for the correct forecast; \ the rest expect last period's price, \ free",
-                  font_size=19, color=PUB),
-            label(r"each period, \ traders switch towards whichever rule did better, \ net of its cost; \ $\beta$: "
-                  r"how fast", font_size=19, color=FIRST),
-            label(rf"here $b/B = {B['b_over_B']:.2f}$: \ naive traders alone would make the market explode",
-                  font_size=19, color=FAIL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(eqs, DOWN, buff=0.55)
-        tag = published_tag(r"Brock and Hommes, \ \emph{Econometrica} 65(5) (1997)", corner=DL, font_size=12)
+        tag = published_tag(r"Brock and Hommes, \ \emph{Econometrica} 65(5) (1997)", corner=DL, font_size=16)
         with self.voiceover(
             "William Brock and Cars Hommes built it in 1997, on the oldest model of a farm market, the cobweb. "
             "<bookmark mark='a'/> "
@@ -76,15 +62,13 @@ class Complexity(VoiceoverScene):
             "curve is steeper than demand, so a market of naive farmers alone would swing ever wider. Near the "
             "steady state the naive rule is good enough and costs nothing; far from it, the correct forecast pays."
         ) as vo:
-            self.play(FadeIn(tag), Write(eqs[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(Write(eqs[1]), FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.wheat(2.0), D.tractor(2.2), label(r"1997", font_size=130), buff=0.9), r"Brock and Hommes, on the oldest farm market", E.ACCENT),
+                B.Panel(B.row(D.tractor(2.2), B.pic("hourglass", 1.9), D.price_tag("$ ?", 2.0), buff=0.9), r"plant now, before you know the price", US),
+                B.Panel(B.row(B.named(B.row(D.magnifier(0.75), B.coins(3, 1.0), buff=0.3), r"pay, and be right", TRUE, 46), label(r"or", font_size=60), B.named(B.row(B.pic("clock", 1.5), D.price_tag("$", 1.2), buff=0.3), r"last price, for free", FIRST, 46), buff=1.2), r"two ways to forecast", E.ACCENT),
+                B.Panel(B.row(B.people(5, TRUE, 0.9), VGroup(B.arrow(1.8), B.arrow(1.8).flip()).arrange(DOWN, buff=0.35), B.people(5, FIRST, 0.9), MathTex(r"\beta", font_size=150, color=PUB), buff=0.7), r"farmers switch to what paid; $\beta$ is how fast", PUB),
+                B.Panel(B.plot((lambda x: 0.5 + 0.06 * 2.72 ** (2.0 * x) * np.sin(26 * x), FIRST)), r"naive farmers alone would swing ever wider (schematic)", FAIL),
+            ], tag=tag)
         self.clear_scene()
 
     def bifurcation(self):
@@ -144,16 +128,6 @@ class Complexity(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = VGroup(
-            label(r"the same price data fit many values of $\beta$ \ and many other models", font_size=22,
-                  color=STATE),
-            label(r"Brock and Hommes's model can be estimated; \ many agent-based models cannot", font_size=22,
-                  color=PUB),
-            label(r"in laboratories, \ people do switch between simple forecasting rules", font_size=22,
-                  color=TRUE),
-            label(r"the series' view: \ a tool for mechanisms, \ disciplined by data like any other", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.2)
         with self.voiceover(
             "And the other side. <bookmark mark='a'/> Chaotic prices can look like random shocks, so the same data "
             "fit many values of beta and many other models. <bookmark mark='b'/> This model is small enough to "
@@ -164,7 +138,11 @@ class Complexity(VoiceoverScene):
             "and the many agents of Part fifty-two. They earn trust the same way as everything else, by meeting "
             "data."
         ) as vo:
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.scales(2.8), buff=1), r"and the other side", E.ACCENT),
+                B.Panel(B.row(B.named(B.plot((lambda x: 0.5 + 0.2 * np.sin(31 * x) + 0.17 * np.sin(53 * x + 1), PUB), w=3.6, h=2.0), r"chaos", PUB, 46), label(r"$\approx$", font_size=120), B.named(B.pic("dice", 1.8), r"chance", GREY_A, 46), buff=0.9), r"the same data fit many models (schematic)", PUB),
+                B.Panel(B.row(B.named(D.gear(0.7), r"this one: can be fitted", TRUE, 46), B.named(B.many(lambda j: D.gear(0.26), 24, 8, 0.1), r"hundreds of rules: can't", FAIL, 46), buff=1.6), r"small enough to estimate; many aren't", FAIL),
+                B.Panel(B.row(D.flask(2.0), B.people(6, FIRST, 1.0, 3), B.pic("shield_check", 1.7), buff=0.9), r"in the laboratory, people do switch like this", TRUE),
+                B.Panel(B.row(D.laptop(2.4), B.arrow(), B.pic("scatter", 2.1), buff=1.0), r"good for exploring; trusted once they meet data", E.ACCENT),
+            ])
         self.clear_scene()

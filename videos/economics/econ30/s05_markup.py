@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -14,17 +17,7 @@ class Markup(VoiceoverScene):
     def markup(self):
         M = load("menu")
         eps = M["eps"]
-        rows = VGroup(
-            label(r"from Part 12: \ many firms, \ each with its own variety", font_size=25, color=E.ACCENT),
-            MathTex(r"y_i = \Big(\frac{P_i}{P}\Big)^{-\varepsilon} Y", font_size=38),
-            label(r"each firm sets its price; \ the best price is a fixed markup on marginal cost", font_size=23,
-                  color=PRICE),
-            MathTex(rf"P_i^* = \frac{{\varepsilon}}{{\varepsilon - 1}}\, MC = {eps / (eps - 1):.1f}\, MC "
-                    rf"\quad (\varepsilon = {eps:.0f})", font_size=36, color=PRICE),
-            label(r"price above marginal cost: \ selling one more unit at the going price is always welcome",
-                  font_size=23, color=OUTPUT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Dixit and Stiglitz, \ \emph{AER} 67(3) (1977); \ Part 12", corner=DR, font_size=12)
+        tag = published_tag(r"Dixit and Stiglitz, \ \emph{AER} 67(3) (1977); \ Part 12", corner=DR, font_size=16)
         with self.voiceover(
             "Sticky prices need firms that set prices, so the model starts from Part twelve's monopolistic "
             "competition. <bookmark mark='a'/> Each firm sells its own variety, and its sales fall with its price "
@@ -34,10 +27,13 @@ class Markup(VoiceoverScene):
             "above marginal cost, a firm is always glad to sell one more unit at its going price, so when demand "
             "rises and its price is stuck, it simply produces more."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.shop(2.4), D.price_tag("$ ?", 2.4), buff=0.9), r"sticky prices need firms that set prices", E.ACCENT),
+                B.Panel(B.row(*[B.named(D.cereal_box(h, c), t, c, 42) for h, c, t in ((2.2, FLEX, r"cheaper"), (2.2, GREY_B, r"average"), (2.2, STICKY, r"dearer"))], VGroup(B.people(4, FLEX, 0.8), B.people(1, STICKY, 0.8)).arrange(DOWN, buff=0.4), buff=0.9), r"each sells its own variety; price above, sell less", PRICE),
+                B.Panel(MathTex(r"p = \frac{\varepsilon}{\varepsilon - 1} \times \text{marginal cost}", font_size=130), r"the best price: a fixed markup", COST),
+                B.Panel(B.stack([(r"cost", 1, GREY_B), (r"+20\%", eps / (eps - 1) - 1, COST)]), rf"with $\varepsilon = {eps:.0f}$", COST),
+                B.Panel(B.row(B.people(5, OUTPUT, 1.1), B.arrow(), D.price_tag("$", 1.8), B.pic("lock", 1.3), B.arrow(), D.factory(2.2), buff=0.5), r"demand up, price stuck: it simply makes more", OUTPUT),
+            ], tag=tag)
         self.clear_scene()
 
     def erosion(self):

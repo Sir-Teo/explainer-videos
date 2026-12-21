@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ66.common import *  # noqa: F403
 
 
@@ -51,18 +54,8 @@ class Hook(VoiceoverScene):
 
     def vietnam(self):
         F = load("formula")
-        rows = VGroup(
-            label(rf"Vietnam, \ 2024: \ imports \${F['imports']:.1f} billion, \ exports \${F['exports']:.1f} billion",
-                  font_size=24, color=WHITE),
-            MathTex(rf"\frac{{{F['imports']:.1f} - {F['exports']:.1f}}}{{{F['imports']:.1f}}} = "
-                    rf"{100 * F['raw']:.0f}\%", font_size=44, color=GREY_A),
-            label(rf"halved: \ {100 * F['rate']:.0f}\% \quad published: \ {100 * F['published']:.0f}\%",
-                  font_size=26, color=TARIFF),
-            label(rf"with $\varphi = 0.945$, \ near the evidence: \ {100 * F['rate_945']:.0f}\%", font_size=26,
-                  color=PRICE),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.2)
         tag = published_tag(r"USTR (2024 trade); \ Corinth and Veuger, \ American Enterprise Institute (April 2025)",
-                            corner=DL, font_size=12)
+                            corner=DL, font_size=16)
         with self.voiceover(
             "Take Vietnam. <bookmark mark='a'/> In 2024 the United States imported about a hundred and thirty-seven "
             "billion dollars of goods from Vietnam and sold it about thirteen. <bookmark mark='b'/> The deficit "
@@ -74,10 +67,13 @@ class Hook(VoiceoverScene):
             "One parameter, a factor of four. And a deeper question: does a bilateral deficit measure anything a "
             "tariff should fix?"
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.parcel(2.2), label(r"Vietnam", font_size=140, color=TARIFF), buff=1.0), r"take one country", E.ACCENT),
+                B.Panel(B.bars([(F["imports"], rf"\${F['imports']:.0f}bn", r"America bought", US), (F["exports"], rf"\${F['exports']:.0f}bn", r"and sold", GREY_B)], width=1.8, buff=2.8), r"goods, in 2024", US),
+                B.Panel(B.row(B.donut(F["raw"], TARIFF, r=1.35)), r"the deficit, over imports", TARIFF),
+                B.Panel(B.row(B.named(label(rf"{100 * F['raw']:.0f}\%", font_size=140, color=GREY_B), r"halve it", GREY_A, 48), B.arrow(), B.named(label(rf"{100 * F['published']:.0f}\%", font_size=190, color=TARIFF), r"as published", TARIFF, 48), buff=1.0), r"and that was the tariff", TARIFF),
+                B.Panel(B.bars([(100 * F["published"], rf"{100 * F['published']:.0f}\%", r"as assumed", TARIFF), (100 * F["rate_945"], rf"{100 * F['rate_945']:.0f}\%", r"$\varphi$ near 0.95", FREE)], width=1.8, buff=2.8), r"one parameter, a factor of four", FREE),
+            ], tag=tag)
         self.clear_scene()
 
     def best_case(self):
@@ -105,15 +101,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"who paid for the tariffs of 2018 and 2025?", font_size=26, color=PRICE),
-            label(r"when do tariff wars start, \ and why does anyone sign a trade agreement?", font_size=26,
-                  color=TARIFF),
-            label(r"what does a bilateral deficit measure?", font_size=26, color=US),
-            label(r"how does dependence become power, \ and what is resilience worth?", font_size=26, color=STATE),
-            label(r"when does industrial policy work?", font_size=26, color=FREE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: what happens to the gains from trade when trade becomes a weapon? <bookmark mark='a'/> "
             "Who paid for the tariffs of 2018 and 2025? <bookmark mark='b'/> When do tariff wars start, and why "
@@ -121,10 +108,14 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> How does dependence on a supplier become power over you, and what is resilience "
             "worth? <bookmark mark='e'/> And when does industrial policy work?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.parcel(2.2), B.arrow(), B.pic("chain_break", 2.2), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"what if trade becomes a weapon?", E.ACCENT),
+                B.Panel(B.row(D.price_tag("TARIFF", 2.4), B.arrow(), D.person(2.2, color=US), D.person(2.2, color=ROW), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"who paid, in 2018 and 2025?", PRICE),
+                B.Panel(B.row(D.person(2.0, color=US), D.certificate(2.8, title="AGREEMENT"), D.person(2.0, color=ROW), buff=0.7), r"when do trade wars start, and why sign anything?", STATE),
+                B.Panel(B.row(D.scales(2.6), D.parcel(1.8), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"what does a deficit with one country measure?", US),
+                B.Panel(B.row(D.factory(2.2), B.pic("chain_break", 2.0), D.factory(2.2), B.pic("lock", 1.5), buff=0.6), r"when does dependence become power?", TARIFF),
+                B.Panel(B.row(D.capitol(2.2), B.arrow(), D.factory(2.4), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"and when does industrial policy work?", FREE),
+            ])
         self.clear_scene()
 
     def title(self):

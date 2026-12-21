@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -16,17 +19,6 @@ class Regulation(VoiceoverScene):
     def problem(self):
         G = load("regulation")
         R = TRUTH["regulation"]
-        rows = VGroup(
-            label(rf"a utility's unit cost is {R['c_lo']:.0f} or {R['c_hi']:.0f}, \ equally likely; \ only the firm "
-                  r"knows which", font_size=21, color=WHITE),
-            label(rf"demand $P$ = {R['a']:.0f} $-$ $q$; \ the regulator sets output and pays the firm", font_size=21,
-                  color=GREY_A),
-            label(r"the trouble: \ a low-cost firm can claim high costs \ and pocket the difference", font_size=21,
-                  color=LOSS),
-            label(rf"to make it tell the truth, \ the regulator must leave it a rent: \ (cost gap) $\times$ "
-                  rf"(high-cost output) = {G['rent_full']:.0f} at full output", font_size=21, color=FIRM1),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(DOWN * 0.1)
-        head = label(r"the regulator's problem", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.REGULATION.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Some markets are natural monopolies, and are regulated rather than broken up. But the regulator "
@@ -37,12 +29,13 @@ class Regulation(VoiceoverScene):
             "low-cost firm a rent: the cost gap times whatever it would be paid to produce if it claimed high "
             f"costs, {G['rent_full']:.0f} if the high-cost output were set efficiently."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.pylon(2.6), D.capitol(2.2), B.pic("eye_crossed", 1.8), buff=0.9), r"natural monopolies: the firm knows more than its regulator", E.ACCENT),
+                B.Panel(B.row(B.named(B.coins(2, 0.8, color=GAIN), rf"{R['c_lo']:.0f}", GAIN, 60), label(r"or", font_size=60), B.named(B.coins(5, 1.8, color=LOSS), rf"{R['c_hi']:.0f}", LOSS, 60), label("?", font_size=160, color=E.ACCENT), buff=1.0), r"what a unit costs: only the firm knows", GREY_A),
+                B.Panel(B.row(D.capitol(2.4), VGroup(B.named(B.arrow(2.4), r"how much", GREY_A, 40), B.named(B.arrow(2.4), r"the payment", GREY_A, 40)).arrange(DOWN, buff=0.4), D.pylon(2.4), buff=0.8), r"the regulator sets both", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=GAIN), B.pic("mask", 1.5), B.bubble(r"my costs are high", LOSS, 60), B.coins(3, 1.1), buff=0.45), r"a cheap firm can lie, and keep the difference", LOSS),
+                B.Panel(B.row(B.named(label(rf"{G['rent_full']:.0f}", font_size=190, color=PATIENT), r"the rent", PATIENT, 48), B.pic("shield_check", 1.9), buff=1.2), r"so the truth must be paid for", PATIENT),
+            ], tag=tag)
         self.clear_scene()
 
     def solution(self):

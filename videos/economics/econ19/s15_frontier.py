@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ19.common import *  # noqa: F403
 
 
@@ -14,16 +17,6 @@ class Frontier(VoiceoverScene):
         self.open_q()
 
     def roots(self):
-        rows = VGroup(
-            label(r"if the escape spread from north-western Europe, \ who caught it first, \ and why?", font_size=24),
-            label(r"Comin, \ Easterly and Gong, \ 2010: \ technology in 1500, \ and even 1000 BC, \ predicts income "
-                  r"today", font_size=21, color=TECH),
-            label(r"Spolaore and Wacziarg, \ 2009: \ populations more distant in ancestry from the leaders \\ "
-                  r"adopted new ideas later: \ barriers of language and custom", font_size=21, color=EDU),
-            label(r"Ashraf and Galor, \ 2013: \ genetic diversity and income, \ a hump", font_size=21, color=POP),
-            label(r"sharply criticized, \ by anthropologists and geneticists, \ for what such data can mean",
-                  font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Comin, Easterly and Gong, AEJ Macro 2(3) (2010); \ Spolaore and Wacziarg, QJE 124(2) "
                             r"(2009); \ Ashraf and Galor, AER 103(1) (2013)", corner=DR, font_size=11)
         with self.voiceover(
@@ -37,10 +30,14 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> That paper was sharply criticized by anthropologists and geneticists for what such "
             "data can and cannot mean."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("hourglass", 2.4), D.magnifier(1.2), buff=0.9), r"how deep do the roots go?", E.ACCENT),
+                B.Panel(B.row(D.world_map(5.4, color=GREY_D), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"who caught it first, and why?", UK),
+                B.Panel(B.row(B.named(D.wrench(1.7), r"tools, 1000 BC and 1500", TECH, 44), B.arrow(), B.named(B.coins(6, 1.9), r"income today", GDP, 44), buff=1.1), r"Comin, Easterly and Gong: one predicts the other", TECH),
+                B.Panel(B.row(B.pic("light_bulb", 1.6), B.arrow(), B.pic("speech", 1.7), B.arrow(), B.pic("hourglass", 1.7), buff=0.7), r"distance slows ideas: language and custom, not genes", EDU),
+                B.Panel(B.row(B.pic("scatter", 2.4), B.say_(r"diversity, income", GREY_A, 90), buff=0.9), r"Ashraf and Galor went further", GREY_A),
+                B.Panel(B.row(B.people(4, DEATH, 1.3), B.bubble(r"the data can't say that", DEATH, 58), buff=0.5), r"sharply criticized, by anthropologists and geneticists", DEATH),
+            ], tag=tag)
         self.clear_scene()
 
     def noise(self):
@@ -94,14 +91,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_q(self):
-        head = label(r"open questions", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        qs = VGroup(
-            label(r"was the escape inevitable once ideas could spread, \ or an accident of one island?", font_size=23),
-            label(r"how much did empire, \ slavery and colonial trade contribute to it?", font_size=23),
-            label(r"can poor countries today repeat it faster, \ and with what? \ (part 46)", font_size=23),
-            label(r"will growth continue if populations shrink, \ as Kremer's logic suggests it may not?",
-                  font_size=23),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Some questions remain open. <bookmark mark='a'/> Was the escape inevitable once ideas could spread, or "
             "an accident of one island? <bookmark mark='b'/> How much did empire, slavery and colonial trade "
@@ -109,8 +98,11 @@ class Frontier(VoiceoverScene):
             "forty-six takes that up. <bookmark mark='d'/> And if more people meant more ideas, what happens to "
             "growth when populations begin to shrink?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(qs[0]))
-            for mk, q in zip("bcd", qs[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(q, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"still open", E.ACCENT),
+                B.Panel(B.row(B.named(B.arrow(2.6, GDP), r"inevitable?", GDP, 50), label(r"or", font_size=60), B.named(B.pic("dice", 1.8), r"an accident?", GREY_A, 50), buff=1.4), r"was the escape bound to come?", E.ACCENT),
+                B.Panel(B.row(D.world_map(4.6, color=GREY_D), B.pic("chain_break", 2.2), buff=0.9), r"how much came from empire, slavery and colonial trade?", DEATH),
+                B.Panel(B.row(D.factory(2.2), B.arrow(), D.laptop(2.4), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"can poor countries do it faster now? Part 46", IN),
+                B.Panel(B.row(B.named(B.people(8, POP, 0.9, 4), r"now", GREY_A, 44), B.arrow(), B.named(B.people(3, POP, 0.9, 3), r"later", GREY_A, 44), B.pic("light_bulb", 1.5), label("?", font_size=130, color=E.ACCENT), buff=0.6), r"fewer people: fewer ideas?", POP),
+            ])
         self.clear_scene()

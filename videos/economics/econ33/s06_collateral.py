@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 
@@ -12,23 +15,8 @@ class Collateral(VoiceoverScene):
         self.paths()
 
     def model(self):
-        K = load("km")
-        eqs = VGroup(
-            label(r"farmers: \ productive, \ but can borrow only against their land", font_size=24, color=HOUSE),
-            MathTex(r"b_t \le \frac{q_{t+1}\, k_t}{R}", font_size=40, color=CREDIT),
-            label(r"so they invest all their net worth in the down payment:", font_size=22, color=GREY_A),
-            MathTex(r"k_t \,\underbrace{\left(q_t - \tfrac{q_{t+1}}{R}\right)}_{\text{user cost } u_t} \;=\; "
-                    r"(a + q_t)\,k_{t-1} - R\, b_{t-1}", font_size=38, color=WHITE),
-            label(r"gatherers: \ hold the rest of the land, \ where its marginal product is lower", font_size=22,
-                  color=CALM),
-            MathTex(r"u_t = a\,(k_t / k^*)^{1/\eta}, \qquad q_t = \sum_{s \ge 0} R^{-s}\, u_{t+s}", font_size=36,
-                    color=CALM),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
-        foot = label(rf"the Island: \ $R = {K['R']:.1f}$, \ $\eta = {K['eta']:.0f}$; \ land is worth "
-                     rf"{K['leverage']:.0f} years of its rent, \ so farmers are leveraged {K['leverage']:.0f} to 1",
-                     font_size=21, color=GREY_B).to_edge(DOWN, buff=0.75)
         tag = published_tag(r"Kiyotaki and Moore, \ ``Credit Cycles'', \ \emph{JPE} 105(2) (1997)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "In 1997 Nobuhiro Kiyotaki and John Moore found a mechanism that needs no information problem at all, "
             "only the fact that lenders want security. <bookmark mark='a'/> Farmers are the productive users of "
@@ -40,15 +28,13 @@ class Collateral(VoiceoverScene):
             "<bookmark mark='d'/> Land is a factor of production and the collateral for the loans that pay for it. "
             "That double role is the whole story."
         ) as vo:
-            self.play(FadeIn(eqs[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(eqs[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[2]), FadeIn(eqs[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(eqs[4]), FadeIn(eqs[5]))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bank_building(2.2), B.arrow(), D.field(4.0), buff=0.8), r"Kiyotaki and Moore, 1997: lenders only want security", E.ACCENT),
+                B.Panel(B.row(D.tractor(2.4), label(r"debt $\leq$ next year's land", font_size=80, color=CREDIT), buff=0.9), r"farmers can borrow only against their land", CREDIT),
+                B.Panel(MathTex(r"\text{land} = \frac{\text{net worth}}{\text{the part they pay themselves}}", font_size=104), r"so all they own goes into the down payment", HOUSE),
+                B.Panel(B.row(B.named(D.tractor(2.2), r"farmers: use it well", OUTPUT, 44), B.named(D.person(1.9, color=GREY_B), r"gatherers: less well", GREY_A, 44), buff=1.8), r"the rest goes to gatherers, and they set the price", HOUSE),
+                B.Panel(B.row(B.named(D.field(3.0, 3, 5), r"grows food", OUTPUT, 46), label("=", font_size=110), B.named(B.pic("lock", 1.8), r"backs the loan", CREDIT, 46), buff=1.0), r"land does two jobs: that's the whole story", HOUSE),
+            ], tag=tag)
         self.clear_scene()
 
     def paths(self):

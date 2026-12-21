@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 
@@ -209,22 +212,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.7)
-        rows = VGroup(
-            label(r"how does a pay-off next year compare with one today?", font_size=30, color=TODAY),
-            label(r"how does a gamble compare with a sure thing?", font_size=30, color=RISKY),
-            label(r"and do people choose the way the theory says?", font_size=30, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Every real choice has two things the last two parts left out: time and risk. So this part asks: how do "
             "people choose when the pay-off comes later, or may not come at all? <bookmark mark='a'/> How does a "
             "pay-off next year compare with one today? <bookmark mark='b'/> How does a gamble compare with a sure "
             "thing? <bookmark mark='c'/> And when we watch people choose, do they do what the theory says?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.note_bill(2.4), B.pic("hourglass", 2.0), B.pic("dice", 1.9), buff=1.0), r"what if the pay-off comes later, or may not come?", E.ACCENT),
+                
+                B.Panel(B.row(B.named(D.note_bill(2.4), r"today", TODAY, 50), label(r"or", font_size=60), B.named(B.row(B.pic("hourglass", 1.6), D.note_bill(2.8), buff=0.3), r"next year", LATER, 50), buff=1.0), r"now, or later?", LATER),
+                B.Panel(B.row(B.named(B.pic("lock", 1.8), r"a sure thing", SAFE, 50), label(r"or", font_size=60), B.named(B.pic("dice", 1.8), r"a gamble", RISKY, 50), buff=1.2), r"safe, or risky?", RISKY),
+                B.Panel(B.row(B.people(3, UTIL, 1.5), B.pic("eye", 1.8), D.book(1.9), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"do people do what the theory says?", E.ACCENT),
+            ])
         self.clear_scene()
 
     def title(self):

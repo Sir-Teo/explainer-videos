@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ67.common import *  # noqa: F403
 
 
@@ -111,16 +114,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 32, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how often do published results replicate, \ and which ones?", font_size=26, color=TRUE),
-            label(r"how do search and selection bend a literature, \ and can we correct for them?", font_size=26,
-                  color=PUB),
-            label(r"what changed when economics turned empirical?", font_size=26, color=STATE),
-            label(r"what do the models leave out, \ and who decides what is published?", font_size=26,
-                  color=FIRST),
-            label(r"and what will machines change?", font_size=26, color=FAIL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "Sixty-six parts have told you what economics says. This one asks how much of it is true. <bookmark "
             "mark='a'/> How often do published results replicate, and can you tell in advance which ones will? "
@@ -129,10 +122,14 @@ class Hook(VoiceoverScene):
             "do its models leave out, and who decides what gets published? <bookmark mark='e'/> And what will "
             "machines change about how economists find things out?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.book(2.8), D.magnifier(1.2), label("?", font_size=190, color=E.ACCENT), buff=0.9), r"how much of it is true?", E.ACCENT),
+                B.Panel(B.row(D.folder(2.0), B.pic("repeat", 1.8), D.folder(2.0), label("?", font_size=160, color=TRUE), buff=0.7), r"do results replicate, and can you tell which will?", TRUE),
+                B.Panel(B.row(B.many(lambda j: D.folder(0.9), 9, 3, 0.2), D.magnifier(1.0), B.arrow(), D.newspaper(1.9), buff=0.7), r"how does choosing bend what gets printed?", PUB),
+                B.Panel(B.row(B.named(D.chalkboard(2.8), r"theory", GREY_A, 46), B.arrow(), B.named(B.pic("scatter", 1.9), r"data", STATE, 46), buff=1.0), r"what changed when economics turned to data?", STATE),
+                B.Panel(B.row(B.pic("eye_crossed", 2.0), B.people(3, ROW, 1.4), D.newspaper(1.9), buff=0.9), r"what do models leave out, and who decides what's printed?", ROW),
+                B.Panel(B.row(D.laptop(2.6), D.magnifier(1.1), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"and what will machines change?", FIRST),
+            ])
         self.clear_scene()
 
     def title(self):

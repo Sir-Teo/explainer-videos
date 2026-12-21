@@ -35,13 +35,13 @@ def calls():
         text = f.read_text()
         if "import storyboard as B" in text:
             for w in (x for x in ast.walk(ast.parse(text)) if isinstance(x, ast.With)):
-                said = ast.get_source_segment(text, w.items[0].context_expr)
+                said = "".join(str(x.value) for x in ast.walk(w.items[0].context_expr) if isinstance(x, ast.Constant))
                 for c in (x for x in ast.walk(w) if isinstance(x, ast.Call) and getattr(x.func, "attr", "") == "storyboard"):
                     yield f"{f.parent.name}/{f.name}:{c.lineno}", said, c
 
 
 def test_every_storyboard_has_a_picture_for_each_bookmark_it_names():
     for where, said, c in calls():
-        marks, panels = c.args[2].value, c.args[3].elts
+        marks, panels = ast.literal_eval(c.args[2]), c.args[3].elts
         assert len(marks) in (len(panels), len(panels) - 1), where
         assert all(f"<bookmark mark='{m}'/>" in said for m in marks), where

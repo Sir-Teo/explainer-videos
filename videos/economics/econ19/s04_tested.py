@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ19.common import *  # noqa: F403
 
 ERA = ((1270, 1639, WAGE, r"1270--1639"), (1640, 1799, GREY_B, r"1640--1799"), (1800, 1859, GDP, r"1800--1859"))
@@ -127,20 +130,8 @@ class Tested(VoiceoverScene):
         self.clear_scene()
 
     def across(self):
-        rows = VGroup(
-            label(r"the second prediction: \ better technology buys people, \ not income", font_size=25),
-            label(r"Quamrul Ashraf and Oded Galor, \ 2011: \ countries in the years 1 to 1500", font_size=23,
-                  color=TECH),
-            label(r"an earlier start to farming, \ or better land: \ far denser populations", font_size=23,
-                  color=POP),
-            label(r"but no measurable gain in income per head", font_size=23, color=WAGE),
-            label(r"Gregory Clark: \ the average person in 1800 lived no better than the average hunter-gatherer",
-                  font_size=21, color=GREY_A),
-            label(r"a bold claim, \ much disputed in its detail, \ but the broad pattern is not", font_size=21,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Ashraf and Galor, AER 101(5) (2011); \ Clark, \emph{A Farewell to Alms} (2007)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The second prediction is bolder. <bookmark mark='a'/> Better technology should buy people, not income. "
             "<bookmark mark='b'/> Quamrul Ashraf and Oded Galor tested it across countries in the years 1 to 1500. "
@@ -150,8 +141,13 @@ class Tested(VoiceoverScene):
             "than the average hunter-gatherer. <bookmark mark='f'/> That claim is much disputed in its detail. The "
             "broad pattern, technology turning into people, is not."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.magnifier(1.3), D.world_map(4.4, color=GREY_D), buff=0.9), r"the second prediction is bolder", E.ACCENT),
+                B.Panel(B.row(D.wrench(1.9), B.arrow(), B.people(12, POP, 0.9, 6), B.crossed(B.coins(3, 1.1)), buff=0.7), r"better technology buys people, not income", POP),
+                B.Panel(B.row(D.world_map(4.6, color=GREY_D), label(r"years 1--1500", font_size=100), buff=0.8), r"Ashraf and Galor test it", TECH),
+                B.Panel(B.row(B.named(B.row(D.wheat(2.0), B.people(12, POP, 0.8, 4), buff=0.4), r"farmed early", POP, 46), B.named(B.row(D.wheat(1.1), B.people(3, GREY_B, 0.8, 3), buff=0.4), r"farmed late", GREY_A, 46), buff=1.8), r"far more people on the land (schematic)", POP),
+                B.Panel(B.row(B.named(B.coins(2, 0.8), r"farmed early", GREY_A, 46), label(r"$\approx$", font_size=130), B.named(B.coins(2, 0.8), r"farmed late", GREY_A, 46), buff=1.4), r"but no richer, each of them", GDP),
+                B.Panel(B.row(B.named(D.person(2.2), r"1800", GREY_A, 48), label(r"$\approx$ ?", font_size=130), B.named(D.person(2.2, color=WAGE), r"hunter-gatherer", WAGE, 48), buff=1.2), r"Gregory Clark went further", WAGE),
+                B.Panel(B.row(D.wrench(1.7), B.arrow(), B.people(12, POP, 0.9, 6), B.pic("shield_check", 1.7), buff=0.7), r"disputed in detail; the broad pattern isn't", POP),
+            ], tag=tag)
         self.clear_scene()

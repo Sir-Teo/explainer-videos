@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -84,20 +87,8 @@ class Calvo(VoiceoverScene):
         self.clear_scene()
 
     def nkpc(self):
-        rows = VGroup(
-            label(r"combine the two, \ and write marginal cost through the output gap $x$", font_size=23,
-                  color=GREY_A),
-            MathTex(r"\pi_t = \beta\, \mathbb{E}_t\, \pi_{t+1} + \kappa\, x_t", font_size=48, color=INFL),
-            MathTex(r"\kappa = \frac{(1-\theta)(1-\beta\theta)}{\theta}\,\Theta\,\Big(\sigma + "
-                    r"\frac{\varphi + \alpha}{1-\alpha}\Big)", font_size=32),
-            label(r"solve it forward:", font_size=23, color=GREY_A),
-            MathTex(r"\pi_t = \kappa \sum_{k=0}^{\infty} \beta^k\, \mathbb{E}_t\, x_{t+k}", font_size=40,
-                    color=INFL),
-            label(r"inflation today is the discounted sum of all the output gaps people expect", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.05)
         tag = published_tag(r"Gal\'i (2015), \ ch.\ 3; \ Woodford, \ \emph{Interest and Prices} (2003)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Put the two equations together, use the fact that marginal cost rises with the output gap, the "
             "percentage gap between output and what it would be with flexible prices, <bookmark mark='a'/> and "
@@ -109,17 +100,14 @@ class Calvo(VoiceoverScene):
             "curve, which looked backward at last year's inflation. This one looks forward: firms raise prices "
             "today because they expect costs to be high later."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(rows[1]), run_time=1.3)
-            vo.wait_until("b")
-            self.play(Write(rows[2]), run_time=1.3)
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(Write(rows[4]), run_time=1.3)
-            vo.wait_until("e")
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.factory(2.2), r"output above normal", OUTPUT, 46), B.arrow(), B.named(B.coins(5, 1.8, color=COST), r"costs rise", COST, 46), buff=1.0), r"put the two equations together", E.ACCENT),
+                B.Panel(MathTex(r"\pi_t", r"=", r"\beta\,\mathbb{E}_t \pi_{t+1}", r"+", r"\kappa\, x_t", font_size=170), r"the New Keynesian Phillips curve", INFL),
+                B.Panel(B.row(B.named(D.price_tag("$", 2.0), r"stickier", STICKY, 48), B.arrow(), B.named(label(r"$\kappa$", font_size=110, color=INFL), r"smaller", INFL, 48), buff=1.2), r"the slope: how far output moves prices", INFL),
+                B.Panel(B.row(B.pic("clock", 1.9), B.arrow(), B.many(lambda j: label(r"$x$", font_size=90, color=OUTPUT), 5, 5, 0.6), label(r"$\ldots$", font_size=100), buff=0.6), r"now follow it into the future", OUTPUT),
+                B.Panel(MathTex(r"\pi_t = \kappa \sum_{k=0}^{\infty} \beta^k\, \mathbb{E}_t x_{t+k}", font_size=150), r"every output gap people expect", INFL),
+                B.Panel(B.row(B.named(B.arrow(2.4, GREY_B).flip(), r"Part 28: last year", GREY_A, 46), D.person(2.0), B.named(B.arrow(2.4, INFL), r"this one: next year", INFL, 46), buff=0.8), r"firms raise prices now, for costs to come", INFL),
+            ], tag=tag)
         self.clear_scene()
 
     def slope(self):

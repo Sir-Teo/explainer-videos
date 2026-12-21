@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+
 from explainer.industry import draw as D
 from videos.economics.econ30.common import *  # noqa: F403
 
@@ -104,13 +106,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how sticky are prices, \ and why?", font_size=26, color=PRICE),
-            label(r"what do sticky prices do to the economy, \ in three equations?", font_size=26, color=INFL),
-            label(r"what should a central bank do, \ and what happens when rates hit zero?", font_size=26,
-                  color=CB),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: why does money move the real economy, and what is the best a central bank can "
             "do? <bookmark mark='a'/> How sticky are prices, and why? <bookmark mark='b'/> What do sticky prices do "
@@ -118,10 +113,12 @@ class Hook(VoiceoverScene):
             "<bookmark mark='c'/> And what should a central bank do with them, including when interest rates "
             "cannot fall any further?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.note_bill(2.6), B.arrow(), D.factory(2.6), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"why does money move the real economy?", E.ACCENT),
+                B.Panel(B.row(D.price_tag("$", 2.6), B.pic("lock", 1.8), B.pic("clock", 1.9), buff=0.9), r"how sticky are prices, and why?", STICKY),
+                B.Panel(B.row(*[B.note_(t, c, 60, 3.0) for t, c in ((r"prices", INFL), (r"spending", OUTPUT), (r"the rate", CB))], B.arrow(), D.bank_building(1.9), buff=0.4), r"three equations, inside every central bank", CB),
+                B.Panel(B.row(D.bank_building(2.6), B.say_(r"0\% ?", RATE, 170), buff=1.0), r"what should it do, even at zero?", RATE),
+            ])
         self.clear_scene()
 
     def title(self):

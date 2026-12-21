@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ67.common import *  # noqa: F403
 
 
@@ -39,33 +42,26 @@ class Practice(VoiceoverScene):
 
     def prior(self):
         P = load("playit")
-        B = P["by_z"]
-        rows = VGroup(
-            label(r"a new result: \ an instrumental-variables estimate, \ $p = 0.04$", font_size=24, color=WHITE),
-            label(rf"in the simulated field, \ results like it replicate {100 * B[0]['rate']:.0f}\% of the time",
-                  font_size=22, color=PUB),
-            label(rf"and their true effect is about {100 * B[0]['true_over_orig']:.0f}\% of the published one",
-                  font_size=22, color=FIRST),
-            label(r"a reader's best guess: \ shrink the estimate, \ and wait for the replication", font_size=22,
-                  color=E.ACCENT),
-            label(r"a pre-registered trial with $p < 0.001$ deserves a very different reading", font_size=22,
-                  color=TRUE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(UP * 0.2)
-        tag = island_tag(r"the simulated field's own odds \ (chapter one)", corner=DL, font_size=12)
+        B_ = P["by_z"]
+        tag = island_tag(r"the simulated field's own odds \ (chapter one)", corner=DL, font_size=16)
         with self.voiceover(
             "Put numbers on it. <bookmark mark='a'/> A new paper reports an instrumental-variables estimate with a "
             "p-value of four in a hundred. <bookmark mark='b'/> In the simulated field, results like it replicate "
-            f"about {100 * B[0]['rate']:.0f} percent of the time. <bookmark mark='c'/> And their true effects are, "
-            f"on average, about {100 * B[0]['true_over_orig']:.0f} percent of what was published. <bookmark "
+            f"about {100 * B_[0]['rate']:.0f} percent of the time. <bookmark mark='c'/> And their true effects are, "
+            f"on average, about {100 * B_[0]['true_over_orig']:.0f} percent of what was published. <bookmark "
             "mark='d'/> So a reader's best guess is a smaller effect than the paper's, held with less confidence, "
             "until someone replicates it. <bookmark mark='e'/> A pre-registered trial with a p-value below one in a "
             "thousand deserves a very different reading. The p-value is the same kind of number; what it means "
             "depends on the process that produced it."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.newspaper(2.4), D.calculator(1.8), buff=1.0), r"put numbers on it", E.ACCENT),
+                B.Panel(B.row(D.newspaper(2.2), B.say_(r"$p = 0.04$", PUB, 170), buff=0.9), r"a new paper, an instrumental variable", PUB),
+                B.Panel(B.row(B.donut(B_[0]["rate"], TRUE, r=1.35)), r"how often results like it replicate, in the simulated field", TRUE),
+                B.Panel(B.bars([(100, r"", r"as published", GREY_B), (100 * B_[0]["true_over_orig"], rf"{100 * B_[0]['true_over_orig']:.0f}\%", r"the true effect", TRUE)], width=1.8, buff=2.8), r"on average", TRUE),
+                B.Panel(B.row(B.named(B.coins(6, 2.0, color=PUB), r"it says", PUB, 46), B.arrow(), B.named(B.coins(2, 0.8, color=TRUE), r"guess smaller", TRUE, 46), label("?", font_size=140, color=E.ACCENT), buff=0.9), r"and hold it loosely, until someone replicates it", E.ACCENT),
+                B.Panel(B.row(B.named(label(r"$p < 0.001$", font_size=120, color=TRUE), r"a plan first: another matter", TRUE, 46), B.pic("clipboard", 1.9), buff=1.2), r"what $p$ means depends on what produced it", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def forecast_oped(self):

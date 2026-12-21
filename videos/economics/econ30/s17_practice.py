@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -43,19 +46,7 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def staff(self):
-        rows = VGroup(
-            label(r"what the staff do with the model", font_size=27, color=E.ACCENT),
-            label(r"scenarios: \ what if oil prices jump? \ what if the natural rate is lower than we think?",
-                  font_size=22, color=COST),
-            label(r"alternative paths for the policy rate: \ faster, \ slower, \ a rule, \ the optimum",
-                  font_size=22, color=CB),
-            label(r"story-telling: \ which shocks explain this year's forecast errors?", font_size=22, color=OUTPUT),
-            label(r"alongside, \ never instead of, \ judgement and simpler forecasting models", font_size=22,
-                  color=GREY_A),
-            label(r"the model's job: \ make the story add up, \ and make the assumptions explicit", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Inside a central bank, the staff use these models in a few standard ways. <bookmark mark='a'/> "
             "Scenarios: what happens if oil prices jump, or if the natural rate is lower than we think? "
@@ -65,10 +56,14 @@ class Practice(VoiceoverScene):
             "never instead of them. <bookmark mark='e'/> The model's real job is to make the story add up, and to "
             "make every assumption visible."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bank_building(2.6), D.laptop(2.8), buff=1.0), r"how the staff use these models", E.ACCENT),
+                B.Panel(B.row(D.barrel(2.0), B.arrow(1.8, INFL).rotate(PI / 2), B.pic("two_paths", 2.4), buff=0.8), r"scenarios: what if oil jumps?", INFL),
+                B.Panel(B.plot((lambda x: 0.3 + 0.55 * x, RATE), (lambda x: 0.3 + 0.3 * x, CB), (lambda x: 0.3 + 0.1 * x, FLEX), names=((r"faster", 1.0, 0.85, RATE), (r"by a rule", 1.0, 0.6, CB), (r"slower", 1.0, 0.4, FLEX))), r"other paths for the rate (schematic)", RATE),
+                B.Panel(B.row(B.pic("scatter", 2.2), D.magnifier(1.1), buff=0.9), r"stories: which shocks explain this year's misses?", PRICE),
+                B.Panel(B.row(D.laptop(2.4), label("+", font_size=120), B.pic("brain", 2.0), buff=0.8), r"always beside judgement, never instead of it", E.ACCENT),
+                B.Panel(B.row(B.pic("clipboard", 2.4), B.pic("eye", 2.0), buff=0.9), r"its real job: every assumption in view", CB),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

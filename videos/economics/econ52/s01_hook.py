@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -113,13 +116,9 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"when does one household stand for many, \ exactly?", font_size=26, color=REP),
-            label(r"what does uninsurable risk do to saving and to interest rates?", font_size=26, color=MANY),
-            label(r"can a model with a distribution be solved, \ and fast?", font_size=26, color=DIST),
-            label(r"and when does the distribution change the answer?", font_size=26, color=INDIRECT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
+        def hist(hs=(0.7, 1.7, 2.2, 1.7, 1.15, 0.75, 0.5, 0.32, 0.2), c=None):
+            # a distribution of households, few of them rich
+            return VGroup(*[Rectangle(width=0.32, height=h, stroke_width=0, fill_color=c or DIST, fill_opacity=0.95) for h in hs]).arrange(RIGHT, buff=0.05, aligned_edge=DOWN)
         with self.voiceover(
             "The question: what does macroeconomics get wrong by treating a country as one household? <bookmark "
             "mark='a'/> When does one household stand for many, exactly? <bookmark mark='b'/> What does risk that "
@@ -127,10 +126,13 @@ class Hook(VoiceoverScene):
             "whole distribution in it be solved, and quickly? <bookmark mark='d'/> And when does the distribution "
             "change the answer?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.people(12, MANY, 1.0, 6), B.arrow(), D.person(2.6, color=REP), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"what's lost by treating a country as one household?", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=REP), label("=", font_size=130), B.people(8, MANY, 1.1, 4), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"when does one stand for many, exactly?", REP),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), D.fund_jar(1.9), B.arrow(), B.say_(r"\%", SUPPLY, 150), buff=0.7), r"what does uninsured risk do to saving, and to rates?", SUPPLY),
+                B.Panel(B.row(hist(), D.laptop(2.4), B.pic("clock", 1.7), buff=0.8), r"can a whole distribution be solved, and quickly?", THEORY),
+                B.Panel(B.row(B.named(D.person(2.2, color=REP), r"one answer", REP, 46), label(r"$\neq$ ?", font_size=130), B.named(hist(), r"another", DIST, 46), buff=1.0), r"and when does it change the answer?", DIST),
+            ])
         self.clear_scene()
 
     def title(self):

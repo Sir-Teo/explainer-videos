@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ19.common import *  # noqa: F403
 
 
@@ -58,19 +61,7 @@ class Plague(VoiceoverScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = VGroup(
-            label(r"landlords and employers fought it: \ the Statute of Labourers, \ 1351, \ capped wages", font_size=23),
-            label(r"the cap failed; \ in 1381 the Peasants' Revolt", font_size=23, color=DEATH),
-            label(r"a fifteenth-century golden age of labour: \ meat, \ ale, \ better clothes", font_size=23,
-                  color=WAGE),
-            label(r"in north-western Europe the gain partly stuck: \ more towns, \ later marriage, \ higher wages",
-                  font_size=22, color=GDP),
-            label(r"Voigtländer and Voth, \ 2013: \ plague, \ war and towns kept Europe richer than its technology",
-                  font_size=21, color=TECH),
-            label(r"but not out of the trap: \ by 1650 English wages were back to about their level of 1300", font_size=22,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Voigtländer and Voth, RES 80(2) (2013)", corner=DR, font_size=13)
+        tag = published_tag(r"Voigtländer and Voth, RES 80(2) (2013)", corner=DR, font_size=16)
         with self.voiceover(
             "The plague also showed who gained and who resisted. <bookmark mark='a'/> Landlords and employers tried "
             "to hold wages down by law: the Statute of Labourers of 1351 capped them at their old levels. "
@@ -82,8 +73,13 @@ class Plague(VoiceoverScene):
             "than its technology alone would allow. <bookmark mark='f'/> But not out of the trap. By 1650, English "
             "wages were back to about their level of 1300."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.named(D.person(2.4, color=GDP), r"landlord", GDP, 46), label(r"vs", font_size=70), B.named(D.person(2.4, color=WAGE), r"labourer", WAGE, 46), buff=1.4), r"who gained, and who resisted?", E.ACCENT),
+                B.Panel(B.row(D.gavel(2.2), label(r"1351", font_size=130), B.coins(4, 1.5), B.pic("lock", 1.5), buff=0.7), r"a law to cap wages at their old level", DEATH),
+                B.Panel(B.row(B.crossed(D.certificate(2.6, title="LABOURERS")), B.people(8, WAGE, 1.1, 4), label(r"1381", font_size=120, color=DEATH), buff=0.8), r"it failed, and helped set off a revolt", DEATH),
+                B.Panel(B.row(D.cow(2.2), D.barrel(1.7), D.tshirt(1.7, WAGE), buff=1.1), r"for survivors, a golden age: meat, ale, clothes", WAGE),
+                B.Panel(B.row(*[B.named(m, t, UK, 44) for m, t in ((B.city(2.6), r"towns"), (B.pic("ring", 1.7), r"later marriage"), (B.coins(5, 1.7), r"higher wages"))], buff=1.2), r"in the north-west, part of it stuck", UK),
+                B.Panel(B.row(*[B.note_(t, DEATH, 60, 3.0) for t in (r"plague", r"war", r"towns")], B.pic("horse", 1.9), buff=0.4), r"the three horsemen of riches", DEATH),
+                B.Panel(B.plot((lambda x: 0.3 + 2.2 * x if x < 0.25 else 0.85 if x < 0.4 else 0.85 - 0.55 * min(1, (x - 0.4) / 0.5), WAGE), (lambda x: 0.3, GREY_D), names=((r"1300", 0.0, -0.13, GREY_A), (r"1650", 0.93, -0.13, GREY_A))), r"but not out of the trap (schematic)", WAGE),
+            ], tag=tag)
         self.clear_scene()

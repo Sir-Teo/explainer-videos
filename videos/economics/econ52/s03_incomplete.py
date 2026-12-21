@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -50,22 +53,8 @@ class Incomplete(VoiceoverScene):
         self.clear_scene()
 
     def buffer(self):
-        eq = MathTex(r"u'(c_t) \;\ge\; \beta (1 + r)\, \mathbb{E}_t\, u'(c_{t+1}),", r"\quad",
-                     r"\text{with equality unless } a_{t+1} = \underline{a}", font_size=38, color=THEORY).move_to(
-            UP * 2.2)
-        rows = VGroup(
-            label(r"if $\beta(1 + r) = 1$, \ as for a representative household:", font_size=23, color=WHITE),
-            label(r"$\mathbb{E}\, u'(c_{t+1}) \le u'(c_t)$: \ marginal utility is a supermartingale", font_size=23,
-                  color=WHITE),
-            label(r"risk keeps pushing consumption around; \ the only way to stop is to be rich enough",
-                  font_size=23, color=WHITE),
-            label(r"so wealth drifts up without bound: \ households want to save at that rate", font_size=23,
-                  color=ERR),
-            label(r"in equilibrium the interest rate must fall below the rate of time preference", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(eq, DOWN, buff=0.6)
         tag = published_tag(r"Chamberlain and Wilson (2000); \ Huggett (1993); \ Aiyagari (1994)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Why does this matter for interest rates? Start from the household's Euler equation. Today's marginal "
             "utility is at least the discounted, interest-weighted marginal utility expected tomorrow, with "
@@ -78,10 +67,14 @@ class Incomplete(VoiceoverScene):
             "mark='e'/> So the market can only clear at a lower rate. Uninsurable risk pushes the interest rate "
             "below the rate of time preference."
         ) as vo:
-            self.play(Write(eq), FadeIn(tag), run_time=2.0)
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(MathTex(r"u'(c_t) \;\geq\; \beta(1+r)\,\mathbb{E}\,u'(c_{t+1})", font_size=130), r"the household's Euler equation", E.ACCENT),
+                B.Panel(B.row(B.named(D.person(2.0, color=REP), r"patience", REP, 46), D.scales(2.6), B.named(B.say_(r"\%", SUPPLY, 130), r"interest", SUPPLY, 46), buff=0.9), r"give it a rate that exactly offsets impatience", REP),
+                B.Panel(B.plot((lambda x: 0.85 - 0.55 * x, THEORY), names=((r"expected marginal utility", 0.55, 0.85, THEORY),)), r"this can then only fall (schematic)", THEORY),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), B.plot((lambda x: 0.45 + 0.22 * np.sin(17 * x) + 0.12 * np.sin(31 * x), MANY), w=3.6, h=2.1), buff=0.8), r"but luck keeps knocking spending about (schematic)", MANY),
+                B.Panel(B.row(B.plot((lambda x: 0.05 + 0.85 * x ** 1.3, SUPPLY), w=4.4, h=2.6), B.people(5, SUPPLY, 1.0, 5), buff=0.8), r"so wealth drifts up without end: all save, none borrow (schematic)", SUPPLY),
+                B.Panel(B.row(B.pic("dice", 1.7), B.arrow(), B.say_(r"\%\,$\downarrow$", SUPPLY, 170), buff=0.9), r"the market clears only at a lower rate", SUPPLY),
+            ], tag=tag)
         self.clear_scene()
 
     def market(self):

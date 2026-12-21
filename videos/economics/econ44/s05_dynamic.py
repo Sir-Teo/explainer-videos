@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -14,34 +17,33 @@ class Dynamic(VoiceoverScene):
         self.estimation()
 
     def rules(self):
-        D = TRUTH["duopoly"]
-        rows = VGroup(
-            label(rf"two firms, \ each with a quality from 0 to {D['K'] - 1}", font_size=22, color=WHITE),
-            label(rf"each period: \ profit from its share of {D['M']:g} buyers, \ given both qualities",
-                  font_size=22, color=FIRM1),
-            label(rf"invest $x$: \ the chance of climbing a step is $ax/(1+ax)$, \ $a$ = {D['a']}", font_size=22,
-                  color=PATIENT),
-            label(rf"with chance {D['delta']}, \ a step is lost: \ rivals and outside goods improve", font_size=22,
-                  color=LOSS),
-            label(r"Markov-perfect equilibrium: \ each firm's investment depends only on today's two qualities, \ "
-                  r"and is the best reply to the other's", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to(DOWN * 0.1)
-        head = label(r"Ericson and Pakes, \ in miniature", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
+        D_ = TRUTH["duopoly"]
         tag = published_tag(tables.DYNAMIC_IO.tag, corner=DR, font_size=11)
+        def ladders(a, b, n=8):
+            # two quality ladders, each firm on its own step
+            out = VGroup()
+            for k, c, x in ((a, FIRM1, -2.0), (b, FIRM2, 2.0)):
+                steps = VGroup(*[Line([x - 0.9, 0.62 * i, 0], [x + 0.9, 0.62 * i, 0], stroke_width=8, color=GREY_D if i != k else c) for i in range(n)])
+                out.add(steps, Dot([x, 0.62 * k + 0.27, 0], radius=0.24, color=c))
+            return out
         with self.voiceover(
             "Zurcher made decisions alone. Firms make them against rivals who also look ahead. In 1995 Richard "
             "Ericson and Ariel Pakes built the framework economists use for this. Here it is in miniature. "
-            f"<bookmark mark='a'/> Two firms, each with a quality level from zero to {D['K'] - 1}. "
+            f"<bookmark mark='a'/> Two firms, each with a quality level from zero to {D_['K'] - 1}. "
             "<bookmark mark='b'/> Each period, each earns a profit from its share of buyers, which depends on both "
             "qualities. <bookmark mark='c'/> Each can invest to climb a step; more investment, a better chance. "
             "<bookmark mark='d'/> And each can lose a step, as rivals elsewhere and outside goods improve. "
             "<bookmark mark='e'/> In a Markov-perfect equilibrium each firm's investment depends only on today's two "
             "quality levels, and is its best reply to the other's, now and in every future state."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.0, color=FIRM1), VGroup(B.arrow(1.8), B.arrow(1.8).flip()).arrange(DOWN, buff=0.35), D.person(2.0, color=FIRM2), label(r"1995", font_size=120), buff=0.8), r"Ericson and Pakes: rivals who also look ahead", E.ACCENT),
+                B.Panel(ladders(2, 2), rf"two firms, on steps from zero to {D_['K'] - 1}", GREY_A),
+                B.Panel(B.row(B.people(5, FIRM1, 1.0), B.people(3, FIRM2, 1.0), buff=0.8), r"quality wins buyers, and buyers bring profit (schematic)", FIRM1),
+                B.Panel(B.row(B.coins(4, 1.5), B.pic("dice", 1.8), B.arrow(2.0, GAIN).rotate(PI / 2), buff=1.0), r"pay to climb: more money, a better chance", GAIN),
+                B.Panel(B.row(B.pic("dice", 1.8), B.arrow(2.0, LOSS).rotate(-PI / 2), buff=1.2), r"and each can slip, as others improve", LOSS),
+                B.Panel(B.row(ladders(3, 1).scale(0.7), B.arrow(), B.pic("two_paths", 2.2), B.pic("matching", 1.7), buff=0.7), r"only today's two steps matter, and each replies best", PATIENT),
+            ], tag=tag)
         self.clear_scene()
 
     def policy(self):

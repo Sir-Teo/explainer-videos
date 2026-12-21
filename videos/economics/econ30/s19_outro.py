@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -59,35 +62,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        M, C, T, D, O, S, Z, H = (load(x) for x in ("menu", "calvo", "taylor", "determinacy", "optimal", "setters",
-                                                     "zlb", "hybrid"))
+        M, C, T, D_, O, S, Z, H = (load(x) for x in ("menu", "calvo", "taylor", "determinacy", "optimal", "setters", "zlb", "hybrid"))
         items = [
-            (r"100{,}000 prices a month; \ Bils and Klenow count how often they change", E.ACCENT),
-            (r"Play it: \ 4.3 months with sales, \ 8--11 without", PRICE),
-            (r"evidence: \ magazines, \ surveys, \ the records; \ sticky and flexible inflation", STICKY),
-            (rf"menu costs: \ a 1\% error costs {100 * M['rows'][0]['profit_loss']:.2f}\% of profit, \ "
-             rf"{100 * M['rows'][0]['output_loss']:.1f}\% of output", FLEX),
-            (r"the markup: \ output set by demand at a stuck price", COST),
-            (rf"Calvo: \ $\pi = \beta \mathbb{{E}}\pi' + \kappa x$, \ $\kappa = {C['base']['kappa']:.2f}$", INFL),
-            (r"the dynamic IS curve; \ three equations, \ three shocks", OUTPUT),
-            (rf"Taylor: \ {T['fit']['pi']:.2f} on inflation; \ the Taylor principle", CB),
-            (r"the divine coincidence, \ and cost-push shocks that break it", OUTPUT),
-            (rf"commitment: \ loss {O['loss_c']:.3f} against {O['loss_d']:.3f}; \ the price level comes back", CB),
-            (rf"selection: \ menu costs pass money through in {S['half_menu']} month, \ Calvo in "
-             rf"{S['half_calvo']}", PRICE),
-            (rf"the zero bound, \ forward guidance and its puzzle; \ the hump at quarter {H['rich']['peak_x']}",
-             HOLD),
+            (B.many(lambda j: D.price_tag("$", 0.6), 8, 4, 0.12), r"100{,}000 prices a month, counted", E.ACCENT),
+            (B.row(label(r"4.3", font_size=60, color=FLEX), label(r"or 8--11", font_size=60, color=STICKY), buff=0.3), r"months, with sales or without", PRICE),
+            (D.newspaper(1.6), r"every source: many prices stick", STICKY),
+            (B.row(label(rf"{100 * M['rows'][0]['profit_loss']:.2f}\%", font_size=48, color=FLEX), label(r"vs", font_size=34), label(rf"{100 * M['rows'][0]['output_loss']:.1f}\%", font_size=60, color=HOLD), buff=0.2), r"a 1\% error: of profit, of output", FLEX),
+            (D.factory(1.7), r"stuck price: make what's asked", COST),
+            (MathTex(r"\pi = \beta\, \mathbb{E}\pi' + \kappa x", font_size=52, color=INFL), r"Calvo's curve", INFL),
+            (B.row(*[B.note_(t, OUTPUT, 40, 0.7) for t in "123"], buff=0.15), r"three equations, three shocks", OUTPUT),
+            (D.bank_building(1.8), r"Taylor: more than one for one", CB),
+            (B.pic("two_paths", 1.4), r"demand can be offset, costs can't", OUTPUT),
+            (B.row(label(f"{O['loss_d']:.3f}", font_size=48, color=GREY_B), B.arrow(0.8), label(f"{O['loss_c']:.3f}", font_size=54, color=CB), buff=0.2), r"the loss, once you keep your word", CB),
+            (B.row(label(f"{S['half_menu']}", font_size=64, color=PRICE), label(r"vs", font_size=34), label(f"{S['half_calvo']}", font_size=64, color=STICKY), buff=0.25), r"months to halve: menu costs, Calvo", PRICE),
+            (B.say_(r"0\%", RATE, 80), r"at zero, promises work too well", HOLD),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 30, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del D, Z
+        head = label(r"Part 30, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty in twelve lines. <bookmark mark='a'/> The price collectors record a hundred thousand "
             "prices a month, and Bils and Klenow counted how often they change. You guessed the median life of a "
@@ -102,7 +92,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 MACH = "#7EC8F5"   # machines
@@ -16,21 +19,7 @@ class HO(VoiceoverScene):
         self.theorems()
 
     def idea(self):
-        H = load("ho")
-        rows = VGroup(
-            label(r"same technology everywhere; \ different endowments", font_size=28, color=E.ACCENT),
-            label(rf"the Island: \ {H['island']['L']:.0f} workers, \ {H['island']['K']:.0f} units of capital",
-                  font_size=24, color=ISLAND),
-            label(rf"the Archipelago: \ {H['arch']['L']:.0f} workers, \ {H['arch']['K']:.0f} units of capital",
-                  font_size=24, color=ARCH),
-            label(rf"cloth uses labour intensively \ (labour's share {H['alphas'][0]:.1f}); \ machines use capital "
-                  rf"\ ({1 - H['alphas'][1]:.1f})", font_size=23, color=CLOTH),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.2)
-        tag = island_tag(corner=DR, font_size=14)
-        two = VGroup(label(r"Ricardo: \ technologies differ", font_size=24, color=WINE),
-                     label(r"Heckscher and Ohlin: \ endowments differ", font_size=24, color=CAPITAL)).arrange(
-            RIGHT, buff=1.2).to_edge(UP, buff=0.5)
-        rows.next_to(two, DOWN, buff=0.7)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Ricardo explains trade by differences in technology. In 1919 the Swedish economist Eli Heckscher, and "
             "in 1933 his student Bertil Ohlin, offered a second reason, which needs no difference in technology at "
@@ -40,12 +29,13 @@ class HO(VoiceoverScene):
             "And the two goods use them in different proportions: weaving cloth takes mostly labour, building "
             "machines mostly capital."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(two[0]))
-            self.wait(2.0)
-            self.play(FadeIn(two[1]))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.crossed(D.gear(1.0)), B.arrow(), B.people(4, LABOUR, 1.2), D.factory(2.2), buff=0.7), r"Heckscher and Ohlin: no need for better technology", E.ACCENT),
+                B.Panel(B.row(B.named(D.book(1.9), r"the same ways", GREY_A, 44), label("+", font_size=110), B.named(D.scales(2.2), r"different means", E.ACCENT, 44), buff=0.9), r"countries differ only in what they have", E.ACCENT),
+                B.Panel(B.row(B.people(10, LABOUR, 1.0, 5), D.factory(1.6), buff=1.0), r"the Island: many workers, little capital (schematic)", ISLAND),
+                B.Panel(B.row(B.people(5, LABOUR, 1.0, 5), B.many(lambda j: D.factory(1.5), 4, 2, 0.2), buff=1.0), r"the Archipelago: fewer workers, much more capital (schematic)", ARCH),
+                B.Panel(B.row(B.named(B.row(D.tshirt(1.6, CLOTH), B.people(3, LABOUR, 1.1), buff=0.4), r"cloth: mostly labour", CLOTH, 44), B.named(B.row(D.gear(0.75, color=CAPITAL), D.factory(1.9), buff=0.4), r"machines: mostly capital", CAPITAL, 44), buff=1.4), r"and the two goods use them differently", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def lerner(self):

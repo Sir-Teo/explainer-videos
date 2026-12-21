@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 
@@ -15,23 +18,8 @@ class Present(VoiceoverScene):
     def thaler(self):
         p = load("present")
         th = p["thaler"]
-        head = label(r"Thaler (1981): \ how much later would make up for \$15 now?", font_size=32,
-                     color=E.ACCENT).to_edge(UP, buff=0.5)
-        cols = VGroup()
-        for m, eq, rate in zip(th["months"], th["median_equivalent"], p["rates"]):
-            when = {1: r"in a month", 12: r"in a year", 120: r"in ten years"}[m]
-            cols.add(VGroup(label(when, font_size=27, color=GREY_A), label(rf"\${eq}", font_size=44, color=TODAY),
-                            label(rf"{100 * rate:.0f}\% a year", font_size=30, color=BIAS)).arrange(DOWN, buff=0.3))
-        cols.arrange(RIGHT, buff=1.6).next_to(head, DOWN, buff=0.8)
-        lab = VGroup(label(r"median answer", font_size=21, color=GREY_B).next_to(cols[0][1], LEFT, buff=0.6),
-                     label(r"implied rate", font_size=21, color=GREY_B).next_to(cols[0][2], LEFT, buff=0.6))
-        foot = VGroup(
-            label(r"exponential discounting would give one rate for all three", font_size=27),
-            label(r"instead the rate falls with the delay: \ impatience is concentrated in the near future",
-                  font_size=27, color=BIAS),
-        ).arrange(DOWN, buff=0.25).next_to(cols, DOWN, buff=0.7)
         tag = published_tag(r"Thaler, Economics Letters (1981), via Frederick, Loewenstein and O'Donoghue, JEL (2002), "
-                            r"p.\ 360", corner=DR, font_size=13)
+                            r"p.\ 360", corner=DR, font_size=16)
         with self.voiceover(
             "In 1981 Richard Thaler asked people a simple question: if you've won fifteen dollars, how much would you "
             "need to get instead, later, to be just as happy? <bookmark mark='a'/> The median answers: twenty dollars "
@@ -41,15 +29,12 @@ class Present(VoiceoverScene):
             "three. Instead, the rate falls as the delay grows. People are hugely impatient about the near future, "
             "and much more patient about the far future."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[AnimationGroup(FadeIn(c[0]), FadeIn(c[1])) for c in cols], lag_ratio=0.5),
-                      FadeIn(lab[0]), run_time=3)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c[2]) for c in cols], lag_ratio=0.5), FadeIn(lab[1]), run_time=2.5)
-            vo.wait_until("c")
-            self.play(FadeIn(foot[0]))
-            self.play(FadeIn(foot[1]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, color=TODAY), B.say_(r"\$15", TODAY, 170), B.bubble(r"how much, later?", LATER, 58), buff=0.6), r"Richard Thaler asks, 1981", E.ACCENT),
+                B.Panel(B.bars([(a, rf"\${a}", t, LATER) for a, t in zip(th["median_equivalent"], (r"in a month", r"in a year", r"in ten years"))], width=1.7, buff=1.9), r"the median answers", LATER),
+                B.Panel(B.bars([(100 * r_, rf"{100 * r_:.0f}\%", t, BIAS) for r_, t in zip(th["annual_rate"], (r"a month", r"a year", r"ten years"))], width=1.7, buff=1.9), r"as interest, a year", BIAS),
+                B.Panel(B.row(B.named(D.person(2.2, color=BIAS), r"now: impatient", BIAS, 48), B.arrow(2.0), B.named(D.person(2.2, color=PASS), r"later: patient", PASS, 48), buff=1.0), r"the same person: the rate falls as the wait grows", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def reversal(self):

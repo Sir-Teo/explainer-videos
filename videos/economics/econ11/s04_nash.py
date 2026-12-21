@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 
@@ -12,18 +15,9 @@ class Nash(VoiceoverScene):
         self.existence()
 
     def definition(self):
-        head = label(r"a Nash equilibrium", font_size=34, color=EQ).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"a choice for each player such that \\ nobody can do better by changing their own choice alone",
-                  font_size=27),
-            MathTex(r"u_i(s_i^*, s_{-i}^*) \;\ge\; u_i(s_i, s_{-i}^*) \quad \text{for every player } i "
-                    r"\text{ and every } s_i", font_size=36, color=EQ),
-            label(r"the prisoner's dilemma: \ defect, defect"
-                  r"\qquad the game of chapter two: \ up, middle", font_size=23, color=GREY_A),
-            label(r"each player's choice is a best response to the others' \\ \emph{and} each player's beliefs about "
-                  r"the others are correct", font_size=24, color=LEVEL),
-            label(r"a theory of what is stable, \ not of how anyone gets there", font_size=24, color=HOLD),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.5)
+        def grid(at, rows, cols, s=0.95):
+            # a game's table with one cell lit
+            return VGroup(*[Square(s, stroke_width=4, color=GREY_B, fill_color=EQ, fill_opacity=0.9 if (r, c) == at else 0.0) for r in range(rows) for c in range(cols)]).arrange_in_grid(rows, cols, buff=0.08)
         with self.voiceover(
             "John Nash's idea is simple to state. <bookmark mark='a'/> A Nash equilibrium is a choice for each player "
             "such that nobody can do better by changing their own choice, given what the others are doing. "
@@ -34,10 +28,14 @@ class Nash(VoiceoverScene):
             "is right about what the others will do. <bookmark mark='e'/> It is a theory of which outcomes are "
             "stable, not of how players find them. The guessing game showed how much that second part matters."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.5, color=EQ), D.chalkboard(3.4), buff=0.9), r"John Nash's idea is simple to state", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=ANA), B.pic("lock", 1.7), D.person(2.2, color=BO), buff=0.9), r"nobody does better by changing only their own choice", EQ),
+                B.Panel(MathTex(r"u_i(s_i^*, s_{-i}^*) \;\geq\; u_i(s_i, s_{-i}^*)", font_size=140), r"your payoff is at least what any switch would give", EQ),
+                B.Panel(B.row(B.named(grid((1, 1), 2, 2), r"both defect", DEFECT, 46), B.named(grid((0, 1), 2, 3), r"up and middle", EQ, 46), buff=2.0), r"the dilemma, and the last chapter's game", EQ),
+                B.Panel(B.row(B.named(D.trophy(1.7), r"a best response", EQ, 48), label("+", font_size=110), B.named(B.pic("shield_check", 1.7), r"the right guess", LEVEL, 48), buff=1.1), r"two things are packed into it", E.ACCENT),
+                B.Panel(B.row(B.named(B.pic("lock", 1.7), r"which are stable", EQ, 48), label(r"not", font_size=64), B.named(B.pic("maze", 1.9), r"how you get there", GREY_A, 48), buff=1.1), r"what the theory is, and isn't", E.ACCENT),
+            ])
         self.clear_scene()
 
     def curves(self):

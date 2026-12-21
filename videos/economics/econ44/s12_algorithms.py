@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -15,20 +18,16 @@ class Algorithms(VoiceoverScene):
 
     def rules(self):
         Q = load("qlearn")
-        eq = MathTex(r"Q(s, p) \;\leftarrow\; Q(s, p) + \alpha\,\big[\pi + \delta \max_{p'} Q(s', p') - Q(s, p)\big]",
-                     font_size=36, color=E.ACCENT).to_edge(UP, buff=0.7)
-        rows = VGroup(
-            label(r"two sellers, \ the same product range, \ logit demand \ (Calvano et al.'s game)", font_size=21,
-                  color=WHITE),
-            label(rf"15 prices, \ from below the competitive {Q['nash']:.2f} to above the monopoly {Q['monopoly']:.2f}",
-                  font_size=21, color=GREY_A),
-            label(r"each algorithm sees only last period's two prices, \ and its own profit", font_size=21,
-                  color=FIRM1),
-            label(r"it tries prices, \ at first at random, \ and keeps score of what paid: \ $Q$", font_size=21,
-                  color=PATIENT),
-            label(r"no communication, \ no instruction to collude", font_size=22, color=LOSS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.34).next_to(eq, DOWN, buff=0.55)
         tag = published_tag(tables.ALGORITHMS.tag, corner=DR, font_size=11)
+        def prices():
+            # fifteen prices on a line, from below the competitive one to above the monopolist's
+            lo, hi = Q["nash"], Q["monopoly"]
+            xs = np.linspace(-5, 5, 15)
+            a, b = xs[1] + (xs[2] - xs[1]) * 0.4, xs[12] + (xs[13] - xs[12]) * 0.6
+            g = VGroup(*[Dot([x, 0, 0], radius=0.15, color=GREY_B) for x in xs])
+            for x, c, t in ((a, NASH, rf"compete: {lo:.2f}"), (b, MONO, rf"monopoly: {hi:.2f}")):
+                g.add(Line([x, -0.55, 0], [x, 0.55, 0], stroke_width=8, color=c), label(t, font_size=58, color=c).move_to([x * 0.8, 1.05, 0]))
+            return g
         with self.voiceover(
             "More and more prices are set by software that learns. Could such software learn to collude? "
             "Emilio Calvano and his coauthors set up a test, which the Island runs here. <bookmark mark='a'/> Two "
@@ -40,10 +39,14 @@ class Algorithms(VoiceoverScene):
             "updated by the formula at the top. <bookmark mark='e'/> The two never communicate, and nobody tells "
             "them to collude."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq), run_time=1.5)
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.laptop(2.6), D.price_tag("$ ?", 2.2), D.laptop(2.6), buff=0.8), r"could pricing software learn to collude?", E.ACCENT),
+                B.Panel(B.row(B.named(D.cereal_box(2.2, FIRM1), r"seller 1", FIRM1, 46), B.named(D.cereal_box(2.2, FIRM2), r"seller 2", FIRM2, 46), buff=2.0), r"two sellers, much alike", GREY_A),
+                B.Panel(prices(), r"fifteen prices to choose from", THEORY),
+                B.Panel(B.row(D.laptop(2.6), B.arrow().flip(), VGroup(D.price_tag("$", 1.5), D.price_tag("$", 1.5)).arrange(DOWN, buff=0.25), B.coins(3, 1.1), buff=0.7), r"it sees only last period's prices, and its own profit", FIRM1),
+                B.Panel(B.row(B.pic("dice", 1.9), B.arrow(), B.pic("clipboard", 2.1), B.arrow(), D.price_tag("$", 1.9), buff=0.6), r"try, keep score, and lean to what worked", THEORY),
+                B.Panel(B.row(D.laptop(2.4), B.crossed(B.pic("speech", 1.9)), D.laptop(2.4), buff=0.9), r"they never talk, and no one tells them to collude", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def learned(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,32 +56,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         g, p, c, lk = (load(x) for x in ("guess", "penalty", "correlated", "levelk"))
+        traffic = VGroup(RoundedRectangle(width=0.62, height=1.5, corner_radius=0.12, stroke_width=0, fill_color="#3A4252", fill_opacity=1), *[Dot([0, y, 0], radius=0.18, color=k) for y, k in ((0.46, "#FF6B6B"), (0, "#FFD166"), (-0.46, "#7BD88F"))])
         items = [
-            (r"Flood and Dresher's hundred rounds: \ 60 cooperative, \ 14 as Nash predicted", COOP),
-            (rf"the guessing game: \ 0 in theory; \ {g['nagel']['mean']:.1f} and {g['ft']['mean']:.1f} on average in "
-             r"practice", ANA),
-            (r"dominance, \ and its iteration: \ one more layer of knowledge each round", LEVEL),
-            (r"Nash equilibrium: \ best responses that cross; \ it always exists", EQ),
-            (r"coordination, \ battle, \ chicken, \ stag hunt: \ several equilibria, \ and trust", COOP),
-            (rf"mixing: \ the penalty kick scores {100 * p['value']:.1f}\% whichever way; \ professionals mix", BO),
-            (r"backward induction, \ subgame perfection, \ empty threats", DEFECT),
-            (r"the centipede and the ultimatum game: \ people pass, \ and offer near half", "#F2A65A"),
-            (r"repetition: \ $\delta \ge \tfrac12$ sustains cooperation; \ the folk theorem allows almost anything",
-             COOP),
-            (r"Axelrod: \ nice, \ retaliatory, \ forgiving; \ with mistakes, \ win-stay, lose-shift wins", EQ),
-            (rf"focal points, \ the traffic light's {c['ce']:.2f}, \ evolution, \ learning", "#F2C14E"),
-            (rf"levels of thinking: \ $\tau \approx$ {lk['tau_nagel']:.1f} to {lk['tau_ft']:.1f}; \ machines "
-             r"that solve poker", LEVEL),
+            (B.say_(r"60 of 100", COOP, 72), r"rounds, against the theory", COOP),
+            (B.row(label(r"0", font_size=70, color=GREY_B), label(r"or", font_size=36), label(rf"{g['ft']['mean']:.0f}--{g['nagel']['mean']:.0f}", font_size=70, color=ANA), buff=0.25), r"the guess: theory, and people", ANA),
+            (B.pic("brain", 1.5), r"dominance, a layer at a time", LEVEL),
+            (B.plot((lambda x: 0.85 - 0.7 * x, ANA), (lambda x: 0.12 + 0.7 * x, BO), w=2.4, h=1.4), r"Nash: where replies cross", EQ),
+            (B.pic("two_paths", 1.5), r"many equilibria; the best needs trust", COOP),
+            (B.pic("dice", 1.5), r"mix, so there's nothing to exploit", BO),
+            (B.crossed(B.bubble(r"I'll fight", DEFECT, 44)), r"empty threats fail", DEFECT),
+            (B.donut(0.5, "#F2A65A", r=0.75, says=r"half"), r"nearly what people offer", "#F2A65A"),
+            (B.pic("repeat", 1.5), r"repetition keeps the peace", COOP),
+            (D.trophy(1.4), r"nice, retaliatory, forgiving", EQ),
+            (traffic, r"focal points, signals, learning", "#F2C14E"),
+            (B.row(*[B.note_(str(k), LEVEL, 44, 0.7) for k in range(3)], buff=0.12), r"people think a few steps ahead", LEVEL),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 11, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 11, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eleven in twelve lines. <bookmark mark='a'/> Flood and Dresher's players cooperated in sixty of a "
             "hundred rounds, against the theory. The guessing game's equilibrium is nought, but people average "
@@ -94,7 +87,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

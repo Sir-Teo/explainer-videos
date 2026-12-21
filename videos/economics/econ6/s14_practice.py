@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ6.common import *  # noqa: F403
 
 
@@ -123,24 +126,8 @@ class Practice(VoiceoverScene):
 
     def ramsey(self):
         r = load("ramsey")
-        rows = VGroup(
-            label(r"raise \$10 from two goods, \ \$100 spent on each", font_size=27),
-            label(rf"a staple, \ elasticity ${r['elasticity'][0]:.1f}$; \ a treat, \ elasticity "
-                  rf"${r['elasticity'][1]:.1f}$", font_size=25, color=GREY_A),
-            label(rf"the same tax on both, \ {100 * r['t_uniform'][0]:.0f}\%: \ deadweight loss "
-                  rf"\${r['loss_uniform']:.2f}", font_size=26),
-            label(rf"Ramsey: \ {100 * r['t'][0]:.0f}\% on the staple, \ {100 * r['t'][1]:.0f}\% on the treat: \ "
-                  rf"\${r['loss']:.2f}", font_size=26, color=HICKS),
-            label(r"tax each good in inverse proportion to its elasticity", font_size=26, color=HICKS),
-            label(r"but staples are what the poor buy (Engel's law): \\ efficiency says tax them, \ equity says "
-                  r"don't", font_size=26, color=GIFF),
-            label(r"the trade-off of Part 41: \ optimal taxes, \ Diamond and Mirrlees, \ Atkinson and Stiglitz",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).move_to(DOWN * 0.1)
-        head = label(r"Frank Ramsey, 1927: \ the cheapest way to raise a tax", font_size=32,
-                     color=E.ACCENT).to_edge(UP, buff=0.45)
         tag = agora_tag(r"computed: small-tax approximation, loss $\approx \tfrac12|\varepsilon| t^2\,px$",
-                        corner=DR, font_size=13)
+                        corner=DR, font_size=16)
         with self.voiceover(
             "Third, taxes. <bookmark mark='a'/> In 1927 Frank Ramsey, a twenty-four-year-old Cambridge "
             "mathematician, asked how to raise a given revenue with the least deadweight loss. "
@@ -153,15 +140,12 @@ class Practice(VoiceoverScene):
             "can't avoid staples: the poor, who spend the largest share on them. Efficiency says tax the staple, "
             "equity says don't, and Part forty-one is about that trade-off."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(head))
-            vo.wait_until("a")
-            self.play(Indicate(head, color=WHITE))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]), FadeIn(rows[4]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[5]), FadeIn(rows[6]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(2.6), D.invoice(1.9), buff=1.0), r"third, taxes", E.ACCENT),
+                B.Panel(B.row(D.person(2.4), label(r"1927", font_size=130), B.coins(5, 1.8), buff=0.9), r"Frank Ramsey, 24: how to tax with the least waste?", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(D.wheat(1.6), label(rf"${r['elasticity'][0]:.1f}$", font_size=110, color=COCO), buff=0.4), r"a staple", COCO, 48), B.named(B.row(D.cookie(1.4), label(rf"${r['elasticity'][1]:.1f}$", font_size=110, color=INC), buff=0.4), r"a treat", INC, 48), buff=1.8), r"ten dollars to raise, from two goods", GREY_A),
+                B.Panel(B.row(B.named(label(rf"{100 * r['t_uniform'][0]:.0f}\% \ {100 * r['t_uniform'][0]:.0f}\%", font_size=130), r"the same tax", GREY_A, 48), B.arrow(), B.named(label(rf"{100 * r['loss_uniform']:.0f} cents", font_size=130, color=GIFF), r"wasted", GIFF, 48), buff=0.8), r"tax them alike", GIFF),
+                B.Panel(B.row(B.named(label(rf"{100 * r['t'][0]:.0f}\% \ {100 * r['t'][1]:.0f}\%", font_size=130), r"more on the staple", COCO, 48), B.arrow(), B.named(label(rf"{100 * r['loss']:.0f} cents", font_size=130, color=PASS), r"wasted", PASS, 48), buff=0.8), r"Ramsey's rule: tax what people can't avoid", PASS),
+                B.Panel(B.row(D.person(2.0, color=GIFF), D.wheat(1.7), D.scales(2.4), buff=0.9), r"but who can't avoid staples? the poor. Part 41", GIFF),
+            ], tag=tag)
         self.clear_scene()

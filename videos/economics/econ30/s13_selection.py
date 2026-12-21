@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -12,18 +15,8 @@ class Selection(VoiceoverScene):
         self.race()
 
     def idea(self):
-        rows = VGroup(
-            label(r"Calvo: \ the fairy picks firms at random", font_size=25, color=CB),
-            label(r"menu costs: \ a firm reprices when its price is far enough from where it should be",
-                  font_size=23, color=PRICE),
-            label(r"after a rise in money, \ the firms that reprice are the ones furthest below", font_size=23,
-                  color=FLEX),
-            label(r"so the few price changes are large, \ and do most of the adjusting", font_size=23,
-                  color=E.ACCENT),
-            label(r"Golosov and Lucas, \ 2007: \ the selection effect", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Golosov and Lucas, \ \emph{JPE} 115(2) (2007); \ Caplin and Spulber, \ \emph{QJE} "
-                            r"102(4) (1987)", corner=DR, font_size=12)
+                            r"102(4) (1987)", corner=DR, font_size=16)
         with self.voiceover(
             "Calvo's fairy has a hidden cost. <bookmark mark='a'/> It picks firms at random. "
             "<bookmark mark='b'/> With a real menu cost, a firm reprices when its price has drifted far enough "
@@ -33,10 +26,14 @@ class Selection(VoiceoverScene):
             "Robert Lucas called this the selection effect, in 2007. It can make money far less powerful than "
             "Calvo's model says, even with the same number of price changes."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("dice", 2.2), *[D.price_tag("$", 1.5) for _ in range(3)], buff=0.6), r"Calvo's fairy has a hidden cost", E.ACCENT),
+                B.Panel(B.row(B.people(10, GREY_B, 1.1, 5, lit=(1, 5, 8), other=GREY_D), buff=1), r"it picks firms at random", STICKY),
+                B.Panel(VGroup(B.plot((lambda x: 0.8, GREY_D), (lambda x: 0.2, GREY_D), (lambda x: 0.5 - 0.3 * x if x < 0.98 else 0.5, PRICE)), ), r"a real menu cost: change once you've drifted too far (schematic)", PRICE),
+                B.Panel(B.row(D.note_bill(2.0), B.arrow(), B.bars([(1, "", "", GREY_D), (1.6, "", "", GREY_D), (2.6, "", "", GREY_D), (3.8, "", r"furthest behind", PRICE)], width=0.9, buff=0.7), buff=0.8), r"more money: the furthest behind move first", PRICE),
+                B.Panel(B.row(B.named(D.price_tag("$", 1.4), r"was", GREY_A, 46), B.arrow(), B.named(D.price_tag("$", 3.0), r"is", PRICE, 46), buff=1.0), r"so the changes are large, and do most of the work", PRICE),
+                B.Panel(B.row(B.named(D.note_bill(2.8), r"Calvo", STICKY, 48), label(r"$>$", font_size=120), B.named(D.note_bill(1.4), r"menu costs", PRICE, 48), buff=1.2), r"the selection effect: money may be far weaker (schematic)", PRICE),
+            ], tag=tag)
         self.clear_scene()
 
     def race(self):

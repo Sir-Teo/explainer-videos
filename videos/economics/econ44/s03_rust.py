@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -14,20 +17,6 @@ class RustModel(VoiceoverScene):
         self.myopia()
 
     def model(self):
-        lines = VGroup(
-            MathTex(r"v_{\text{keep}}(x) \;=\; -\,\theta\,x \;+\; \beta\,EV(x)", font_size=38, color=KEEP),
-            MathTex(r"v_{\text{rebuild}} \;=\; -\,RC \;+\; \beta\,EV(0)", font_size=38, color=REBUILD),
-            MathTex(r"P(\text{rebuild}\mid x) \;=\; \frac{e^{v_{\text{rebuild}}}}{e^{v_{\text{keep}}(x)} + "
-                    r"e^{v_{\text{rebuild}}}}", font_size=38, color=WHITE),
-            MathTex(r"EV(x) \;=\; \sum_j p_j \,\ln\!\big(e^{v_{\text{keep}}(x+j)} + e^{v_{\text{rebuild}}}\big)",
-                    font_size=38, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.5)
-        notes = VGroup(
-            label(r"$x$: \ miles since the last rebuild, \ in steps of 5,000; \ $\theta$: \ upkeep per step",
-                  font_size=19, color=GREY_A),
-            label(r"surprises each month, \ unseen by us, \ make the choice a probability \ (a logit)",
-                  font_size=19, color=GREY_A),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.5)
         tag = published_tag(tables.RUST_1987.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Rust wrote Zurcher's problem down. <bookmark mark='a'/> Keeping an engine at mileage x costs upkeep, "
@@ -39,15 +28,13 @@ class RustModel(VoiceoverScene):
             "probability p j, and the bus is then worth the best of keeping and rebuilding, with the surprises "
             "averaged out. That equation is a fixed point: EV appears on both sides."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(notes[0]))
-            vo.wait_until("a")
-            self.play(Write(lines[0]))
-            vo.wait_until("b")
-            self.play(Write(lines[1]))
-            vo.wait_until("c")
-            self.play(Write(lines[2]), FadeIn(notes[1]))
-            vo.wait_until("d")
-            self.play(Write(lines[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.3, color=BUS), D.engine(2.4), D.wrench(1.9), buff=0.9), r"Rust writes Zurcher's problem down", E.ACCENT),
+                B.Panel(B.row(B.named(D.engine(2.2), r"keep it", KEEP, 48), B.named(MathTex(r"-\theta x + \beta\,EV(x)", font_size=130, color=KEEP), r"upkeep, then what follows", KEEP, 46), buff=1.0), r"keep: pay for wear at mileage $x$", KEEP),
+                B.Panel(B.row(B.named(D.engine(2.2), r"rebuild it", REBUILD, 48), B.named(MathTex(r"-RC + \beta\,EV(0)", font_size=130, color=REBUILD), r"a big bill, then zero miles", REBUILD, 46), buff=1.0), r"rebuild: pay $RC$, and start again", REBUILD),
+                B.Panel(B.row(B.pic("dice", 2.0), B.plot((lambda x: 1 / (1 + 2.72 ** (-10 * (x - 0.6))), REBUILD), w=4.2, h=2.5, names=((r"mileage", 0.5, -0.16, GREY_A),)), buff=1.0), r"add surprises, and the chance of a rebuild is a logit (schematic)", REBUILD),
+                B.Panel(B.row(B.named(label(r"$EV$", font_size=150, color=THEORY), r"today", GREY_A, 46), VGroup(B.arrow(2.0), B.arrow(2.0).flip()).arrange(DOWN, buff=0.4), B.named(label(r"$EV$", font_size=150, color=THEORY), r"next month", GREY_A, 46), buff=0.9), r"the future's value depends on itself: a fixed point", THEORY),
+            ], tag=tag)
         self.clear_scene()
 
     def loop(self):

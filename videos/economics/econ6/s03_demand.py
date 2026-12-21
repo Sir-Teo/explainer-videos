@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ6.common import *  # noqa: F403
 
 
@@ -171,35 +174,6 @@ class Demand(VoiceoverScene):
 
     def elasticities(self):
         b = load("bo")
-        defs = VGroup(
-            MathTex(r"\varepsilon_{xx} = \frac{\partial x}{\partial p_x}\frac{p_x}{x}", font_size=38),
-            MathTex(r"\varepsilon_{xy} = \frac{\partial x}{\partial p_y}\frac{p_y}{x}", font_size=38),
-            MathTex(r"\eta_{x} = \frac{\partial x}{\partial m}\frac{m}{x}", font_size=38),
-        ).arrange(RIGHT, buff=0.9).to_edge(UP, buff=0.7)
-        names = VGroup(label(r"own price", font_size=22, color=E.ACCENT), label(r"cross price", font_size=22,
-                                                                                color=GREY_A),
-                       label(r"income", font_size=22, color=HICKS))
-        for n_, d_ in zip(names, defs):
-            n_.next_to(d_, DOWN, buff=0.2)
-        bo = label(rf"Bo: \ own ${b['own']:+.0f}$, \ cross ${abs(b['cross']):.0f}$, \ income ${b['income_el']:+.0f}$:"
-                   r" \ 1\% dearer fish, \ 1\% fewer fish", font_size=27, color=WHO["bo"]).next_to(names, DOWN,
-                                                                                               buff=0.55)
-        rules = VGroup(
-            VGroup(MathTex(r"\textstyle\sum_j \varepsilon_{ij} + \eta_i = 0", font_size=40),
-                   label(r"homogeneity: \ raise every price and income 1\%, \ nothing moves", font_size=24,
-                         color=GREY_A)).arrange(RIGHT, buff=0.4),
-            VGroup(MathTex(r"\textstyle\sum_i w_i\,\eta_i = 1", font_size=40),
-                   label(r"Engel aggregation: \ not everything can be a luxury", font_size=24,
-                         color=GREY_A)).arrange(RIGHT, buff=0.4),
-            VGroup(MathTex(r"\textstyle\sum_i w_i\,\varepsilon_{ij} = -w_j", font_size=40),
-                   label(r"Cournot aggregation: \ the budget still adds up after a price change", font_size=24,
-                         color=GREY_A)).arrange(RIGHT, buff=0.4),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(bo, DOWN, buff=0.55)
-        note_ = label(r"$w_i$: \ the share of the budget spent on good $i$", font_size=22, color=GREY_B).to_edge(
-            DOWN, buff=0.4)
-        head = VGroup(label(r"elasticities", font_size=44, color=E.ACCENT),
-                      label(r"percent change per percent change: \ the units drop out", font_size=28,
-                            color=GREY_A)).arrange(DOWN, buff=0.3)
         with self.voiceover(
             "Economists summarize demand with elasticities: percent changes per percent change, so the units drop "
             "out. <bookmark mark='a'/> The own-price elasticity: how much the quantity moves when the good's own "
@@ -212,16 +186,12 @@ class Demand(VoiceoverScene):
             "extra dollar, so not everything can be a luxury. <bookmark mark='e'/> And when one price changes, the "
             "budget still has to add up, which ties the price elasticities together too."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeOut(head), LaggedStart(*[FadeIn(VGroup(d_, n_)) for d_, n_ in zip(defs, names)],
-                                                 lag_ratio=0.5), run_time=2.5)
-            vo.wait_until("b")
-            self.play(FadeIn(bo))
-            vo.wait_until("c")
-            self.play(FadeIn(rules[0]), FadeIn(note_))
-            vo.wait_until("d")
-            self.play(FadeIn(rules[1]))
-            vo.wait_until("e")
-            self.play(FadeIn(rules[2]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.say_(r"\%", BUDGET, 190), label(r"per", font_size=80), B.say_(r"\%", FISHC, 190), buff=0.8), r"elasticity: per cent for per cent, so no units", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, c, 46) for m, t, c in ((B.row(D.price_tag("$", 1.3), B.pic("fish", 1.0), buff=0.2), r"its own price", FISHC), (B.row(D.price_tag("$", 1.3), coconut(0.5), buff=0.2), r"another's price", COCO), (D.note_bill(2.0), r"income", INC))], buff=1.4), r"three things can move what you buy", E.ACCENT),
+                B.Panel(B.row(*[B.named(label(v, font_size=170, color=c), t, c, 48) for v, t, c in ((r"$-1$", r"own price", FISHC), (r"$0$", r"coconuts' price", COCO), (r"$+1$", r"income", INC))], buff=1.8), r"Bo's three, for fish", FISHC),
+                B.Panel(MathTex(r"-1", r"+", r"0", r"+", r"1", r"=", r"0", font_size=200), r"for everyone: all of them add up to zero", E.ACCENT),
+                B.Panel(B.row(D.note_bill(2.4), B.arrow(), D.cart(2.2), label(r"$= 1$", font_size=130, color=INC), buff=0.8), r"weighted by share, incomes average one: not all can be luxuries", INC),
+                B.Panel(B.row(D.scales(2.6), D.fund_jar(2.0), buff=1.0), r"and the budget must add up, whatever the price", BUDGET),
+            ])
         self.clear_scene()

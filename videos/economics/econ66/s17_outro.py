@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ66.common import *  # noqa: F403
 from videos.economics.econ66.s08_power import hub_network
 
@@ -53,38 +56,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        F, E_, P, B, S, Pw, R, Bs = (load(x) for x in ("formula", "effective", "prices", "bloc", "scenarios",
-                                                      "power", "resilience", "subsidies"))
+        F, E_, P, B_, S, Pw, R, Bs = (load(x) for x in ("formula", "effective", "prices", "bloc", "scenarios", "power", "resilience", "subsidies"))
         n4 = [x for x in S["rows"] if x["theta"] == 4.0]
         items = [
-            (rf"the formula: \ Vietnam {100 * F['rate']:.0f}\%, \ or {100 * F['rate_945']:.0f}\% with realistic "
-             r"pass-through", TARIFF),
-            (r"2018--19: \ complete pass-through; \ \$51 billion paid, \ \$7.2 billion lost", PRICE),
-            (rf"2025: \ the effective rate peaked at {100 * E_['peak']:.1f}\%; \ goods prices "
-             rf"{100 * P['goods_2025']:+.1f}\%", PRICE),
-            (r"Play it: \ free trade wins unless the partner never answers", US),
-            (rf"the war: \ optimal tariff {100 * B['optimal']:.0f}\%, \ both lose at the Nash tariffs", STATE),
-            (rf"15\% for all: \ US {100 * n4[0]['us']:+.2f}\% alone, \ {100 * n4[1]['us']:+.2f}\% with "
-             r"retaliation".replace("-", "{-}"), ROW),
-            (r"deficits: \ saving minus investment; \ bilateral balances are not scorecards", US),
-            (r"power: \ the hub sees and can cut off; \ \$300 billion frozen in 2022", TARIFF),
-            (rf"dependence: \ a 20\% supplier's cutoff costs {100 * Pw['examples']['0.20']:.1f}\% at "
-             r"$\theta = 4$", STATE),
-            (rf"resilience: \ the firm buys {100 * R['x_private']:.0f}\% abroad, \ society would choose "
-             rf"{100 * R['x_social']:.0f}\%", FREE),
-            (r"infant industries: \ Mill, \ Bastable, \ Baldwin; \ Napoleon's blockade and Korea's drive", FREE),
-            (rf"subsidy races: \ one gains {Bs['one']['w1'] - Bs['none']['w1']:.2f}, \ both lose "
-             rf"{Bs['none']['w1'] - Bs['both']['w1']:.2f}", TARIFF),
+            (B.row(label(rf"{100 * F['rate']:.0f}\%", font_size=54, color=TARIFF), label(r"or", font_size=36), label(rf"{100 * F['rate_945']:.0f}\%", font_size=54, color=FREE), buff=0.2), r"one parameter, for Vietnam", TARIFF),
+            (D.person(1.5, color=US), r"2018: Americans paid", PRICE),
+            (B.say_(rf"{100 * E_['peak']:.1f}\%", PRICE, 72), r"2025's peak: they paid again", PRICE),
+            (D.trophy(1.4), r"free trade wins, if they answer back", US),
+            (B.row(D.person(1.2, color=COST), B.pic("chain_break", 1.0), D.person(1.2, color=COST), buff=0.15), r"war leaves everyone poorer", STATE),
+            (B.row(label(rf"${100 * n4[0]['us']:+.2f}\%$", font_size=46, color=GAIN), B.arrow(0.7), label(rf"${100 * n4[1]['us']:+.2f}\%$", font_size=50, color=COST), buff=0.15), r"America, once they retaliate", ROW),
+            (D.fund_jar(1.6), r"deficits are about saving", US),
+            (B.pic("ring", 1.5), r"hubs are weapons", TARIFF),
+            (B.say_(rf"${{-}}{abs(100 * Pw['examples']['0.20']):.1f}\%$", STATE, 72), r"when a 20\% supplier cuts you off", STATE),
+            (B.row(label(rf"{100 * R['x_private']:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{100 * R['x_social']:.0f}\%", font_size=60, color=FREE), buff=0.2), r"bought abroad: firm, society", FREE),
+            (B.row(D.factory(0.8), B.arrow(0.7), D.factory(1.5), buff=0.2, edge=DOWN), r"infants must grow up, and repay", FREE),
+            (B.row(D.capitol(1.0), B.coins(3, 0.9), D.capitol(1.0), buff=0.2), r"subsidy races pay buyers abroad", TARIFF),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 66, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 66, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-six in twelve lines. <bookmark mark='r1'/> One parameter changed the tariffs fourfold. "
             "<bookmark mark='r2'/> In 2018 Americans paid the tariffs. <bookmark mark='r3'/> In 2025 they paid "
@@ -96,10 +84,7 @@ class Outro(VoiceoverScene):
             "mark='r12'/> And subsidy races mostly pay buyers abroad."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 
@@ -99,17 +102,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_questions(self):
-        head = label(r"Open questions", font_size=40, color=E.ACCENT).to_edge(UP, buff=0.6)
-        rows = VGroup(
-            label(r"is a person's risk aversion one trait, \ or different for money, health and careers?",
-                  font_size=27),
-            label(r"how much of present bias is in preferences, \ and how much in what people know and expect?",
-                  font_size=27),
-            label(r"when the odds themselves are unknown, \ what is a rational choice, \ and whose model of "
-                  r"the odds counts?", font_size=27),
-            label(r"which of these should enter policy, \ where one rate or one $\gamma$ must stand for everyone?",
-                  font_size=27, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "So the frontier is full of open questions. <bookmark mark='a'/> Is risk aversion one trait of a "
             "person, or different for money, for health, for a career? <bookmark mark='b'/> How much of present "
@@ -118,8 +110,11 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='d'/> And when a policy must use a single discount rate, or a single gamma, for "
             "everyone, which of all these numbers should it be?"
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, RISKY, 46) for m, t in ((D.note_bill(2.0), r"money"), (D.stethoscope(1.6), r"health"), (D.briefcase(1.8), r"a career"))], buff=1.5), r"is caution one trait, or several?", RISKY),
+                B.Panel(B.row(B.named(B.pic("gauge_face", 1.7), r"what they want", BIAS, 46), label(r"or", font_size=60), B.named(B.pic("light_bulb", 1.7), r"what they expect", LATER, 46), buff=1.2), r"what is present bias made of?", BIAS),
+                B.Panel(B.row(B.pic("eye_crossed", 2.0), B.pic("dice", 2.0), B.many(lambda j: D.laptop(1.3), 4, 2, 0.25), buff=0.9), r"odds unknown: whose model should count?", AMBIG),
+                B.Panel(B.row(D.capitol(2.4), B.say_(r"\% ?", LATER, 150), B.say_(r"$\gamma$ ?", RISKY, 150), buff=0.9), r"and which single number, for everyone?", LATER),
+            ])
         self.clear_scene()

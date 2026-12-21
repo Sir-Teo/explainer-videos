@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 CHIP = ("#E8A0B4", "#F2C14E", "#7FD1B9")
@@ -153,16 +156,7 @@ class PlayIt(VoiceoverScene):
     def wages(self):
         P = load("playit")
         Ic, Ac = P["island"], P["arch"]
-        rows = VGroup(
-            label(r"wages, \ in fish per hour", font_size=28, color=E.ACCENT),
-            label(rf"the Island: \ {Ic['w1']:.1f}; \ the Archipelago: \ {Ac['w1']:.1f}", font_size=26,
-                  color=WHITE),
-            label(r"the Archipelago fears the Island's cheap labour", font_size=24, color=ARCH),
-            label(r"the Island fears the Archipelago's better boats and looms", font_size=24, color=ISLAND),
-            label(r"both gain: \ wages follow productivity, \ trade follows comparative cost", font_size=24,
-                  color=GAIN),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "One more number. <bookmark mark='a'/> After trade an Islander earns half a fish an hour, and an "
             f"Archipelagan {Ac['w1']:.0f} fish: the Island's wage is half the Archipelago's, because its workers "
@@ -171,8 +165,11 @@ class PlayIt(VoiceoverScene):
             "cannot compete with the Archipelago's better boats and looms. <bookmark mark='d'/> Both are wrong. "
             "Wages follow productivity, trade follows comparative cost, and the gains go to both."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("clock", 2.2), label("=", font_size=110), B.pic("fish", 1.6), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"one more number: the wage", E.ACCENT),
+                B.Panel(B.bars([(Ic["w1"], r"half a fish", r"an Islander", ISLAND), (Ac["w1"], rf"{Ac['w1']:.0f} fish", r"an Archipelagan", ARCH)], width=1.8, buff=2.8), r"an hour's wage, after trade", FISH),
+                B.Panel(B.row(D.person(2.4, color=ARCH), B.bubble(r"their labour is too cheap!", ARCH, 54), buff=0.4), r"the Archipelago's fear", ARCH),
+                B.Panel(B.row(D.person(2.4, color=ISLAND), B.bubble(r"their boats and looms are better!", ISLAND, 54), buff=0.4), r"the Island's fear", ISLAND),
+                B.Panel(B.row(B.named(B.coins(3, 1.2), r"wages: productivity", GREY_A, 42), B.named(D.scales(2.2), r"trade: relative cost", GREY_A, 42), B.named(B.pic("matching", 1.7), r"gains: both", GAIN, 42), buff=1.1), r"both fears are wrong", GAIN),
+            ], tag=tag)
         self.clear_scene()

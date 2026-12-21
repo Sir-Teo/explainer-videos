@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -13,21 +16,8 @@ class Evidence(VoiceoverScene):
         self.facts()
 
     def surveys(self):
-        rows = VGroup(
-            label(r"three ways to look", font_size=28, color=E.ACCENT),
-            label(r"Cecchetti, \ 1986: \ magazine cover prices change rarely, \ and more often when inflation is "
-                  r"high", font_size=22, color=PRICE),
-            label(r"Blinder and coauthors, \ 1998: \ ask 200 firms; \ the median firm reprices about once a year",
-                  font_size=22, color=CB),
-            label(r"their top-rated reason: \ coordination, \ nobody wants to move first; \ contracts with "
-                  r"customers also rank high", font_size=22, color=GREY_A),
-            label(r"the price collectors' records: \ millions of prices, \ each followed through time", font_size=22,
-                  color=STICKY),
-            label(r"all three agree: \ many prices stay fixed for months, \ though some move every week", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Cecchetti, \ \emph{J.\ Econometrics} 31(3) (1986); \ Blinder, \ Canetti, \ Lebow and "
-                            r"Rudd, \ \emph{Asking About Prices} (1998)", corner=DR, font_size=12)
+                            r"Rudd, \ \emph{Asking About Prices} (1998)", corner=DR, font_size=16)
         with self.voiceover(
             "There are three ways to find out how prices are set. <bookmark mark='a'/> Follow one product for "
             "decades. Stephen Cecchetti followed the newsstand prices of American magazines, and found they "
@@ -40,10 +30,14 @@ class Evidence(VoiceoverScene):
             "<bookmark mark='e'/> All three agree. Many prices stay fixed for months, even though some change every "
             "week."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.magnifier(1.3), D.price_tag("$ ?", 2.6), buff=0.9), r"three ways to find out how prices are set", E.ACCENT),
+                B.Panel(B.row(D.newspaper(2.4), D.price_tag("$", 1.9), B.pic("hourglass", 2.0), buff=0.8), r"1. follow one thing: magazines rarely changed price", STICKY),
+                B.Panel(B.row(B.pic("speech", 2.0), D.factory(2.2), B.say_(r"once a year", STICKY, 100), buff=0.7), r"2. ask: 200 firms, and the median answer", STICKY),
+                B.Panel(B.row(*[D.shop(1.7) for _ in range(3)], B.bubble(r"you first", PRICE, 62), buff=0.5), r"why? nobody wants to raise prices first", PRICE),
+                B.Panel(B.row(B.pic("clipboard", 2.4), D.cart(2.2), buff=1.0), r"3. read the records", FLEX),
+                B.Panel(B.row(B.named(B.many(lambda j: D.price_tag("$", 1.0), 6, 3, 0.2), r"fixed for months", STICKY, 46), B.named(B.pic("repeat", 1.7), r"changed every week", FLEX, 46), buff=1.8), r"all three agree: many stick, some don't (schematic)", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def spread(self):

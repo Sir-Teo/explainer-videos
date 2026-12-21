@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 
@@ -62,22 +65,9 @@ class Consensus(VoiceoverScene):
 
     def sizes(self):
         U = load("usvar")
-        rows = VGroup(
-            label(r"how big? \ a one-point tightening, \ industrial production at its lowest", font_size=25,
-                  color=E.ACCENT),
-            label(r"a standard recursive VAR, \ 1969--96: \ about $-0.7\%$", font_size=23, color=METHOD["var"]),
-            label(r"Romer and Romer's narrative shocks, \ 1969--96: \ about $-4.3\%$; \ prices about $-6\%$ after four "
-                  r"years", font_size=23, color=METHOD["narrative"]),
-            label(r"Coibion, \ 2012: \ most of the gap comes from 1979--82 and from lag lengths; \ about $-2$ to "
-                  r"$-3\%$", font_size=23, color=PRICE),
-            label(rf"this film's VAR with commodity prices: \ {U['commod']['ip_trough']['value']:+.1f}\%", font_size=23,
-                  color=OUTPUT),
-            label(r"the direction is settled; \ the size still differs by a factor of six", font_size=24,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Romer and Romer, \ \emph{AER} 94(4) (2004); \ Coibion, \ \emph{AEJ: Macro} 4(2) "
                             r"(2012); \ "
-                            r"Ramey, \ \emph{Handbook of Macroeconomics} 2A (2016)", corner=DR, font_size=12)
+                            r"Ramey, \ \emph{Handbook of Macroeconomics} 2A (2016)", corner=DR, font_size=16)
         with self.voiceover(
             "How big is the effect? <bookmark mark='a'/> A standard recursive VAR on 1969 to 1996 finds that a "
             "one-point tightening lowers industrial production by about seven tenths of a percent at the worst. "
@@ -89,8 +79,12 @@ class Consensus(VoiceoverScene):
             "<bookmark mark='e'/> The direction and the delays are settled. The size still varies by a factor of "
             "six across careful studies, as Valerie Ramey's survey for the Handbook of Macroeconomics documents."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.say_(r"$+1$ point", RATE, 120), B.arrow(), D.factory(2.4), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"how big is the effect?", E.ACCENT),
+                B.Panel(B.bars([(0.7, r"$-0.7\%$", r"a standard VAR", GREY_B)], width=1.7, buff=1.5, top=4.3), r"industrial production, at its worst", GREY_A),
+                B.Panel(B.bars([(0.7, r"$-0.7\%$", r"a standard VAR", GREY_B), (4.3, r"$-4.3\%$", r"the Romers", OUTPUT)], width=1.7, buff=2.2, top=4.3), r"the same years, told by the minutes", OUTPUT),
+                B.Panel(B.bars([(0.7, r"$-0.7\%$", r"a standard VAR", GREY_B), (2.5, r"$-2$ to $-3\%$", r"Coibion", RES), (4.3, r"$-4.3\%$", r"the Romers", OUTPUT)], width=1.7, buff=2.0, top=4.3), r"reconciled: 1979 to 1982 made the gap", RES),
+                B.Panel(B.row(D.film_roll(1.6), label(rf"${-abs(U['commod']['ip_trough']['value']):.1f}\%$", font_size=170, color=CB), buff=1.0), r"this film's own", CB),
+                B.Panel(B.row(B.named(B.pic("shield_check", 1.9), r"direction, delay", CB, 48), B.named(label(r"$\times 6$", font_size=150, color=HOLD), r"the size", HOLD, 48), buff=2.0), r"two things are settled, one isn't", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

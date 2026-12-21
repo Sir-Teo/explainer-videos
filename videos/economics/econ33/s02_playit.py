@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 
@@ -50,21 +53,8 @@ class PlayIt(VoiceoverScene):
         self.choose()
 
     def rules(self):
-        B = load("booms")
         P = load("panel")
-        board = VGroup(
-            label(r"eight credit booms since 1955, \ from eighteen rich countries", font_size=28, color=E.ACCENT),
-            label(r"the rule: \ the biggest rises in bank loans to GDP over five years, \ one per country",
-                  font_size=23,
-                  color=CREDIT),
-            label(r"no crisis during the boom, \ and the economy still growing at its end", font_size=23,
-                  color=GREY_A),
-            label(r"your task: \ which ended in a systemic banking crisis within three years?", font_size=24,
-                  color=WHITE),
-            label(rf"for scale: \ a crisis starts in {100 * P['base_rate']:.0f}\% of peacetime years; \ within "
-                  rf"any three, \ {100 * P['odds']['base']:.0f}\%", font_size=22, color=GREY_B),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
-        tag = data_tag(r"Jord\`a, \ Schularick and Taylor, \ Macrohistory Database R6", corner=DR, font_size=13)
+        tag = data_tag(r"Jord\`a, \ Schularick and Taylor, \ Macrohistory Database R6", corner=DR, font_size=16)
         with self.voiceover(
             "Your turn. Here are eight credit booms, chosen by a rule, not by me. <bookmark mark='a'/> From "
             "eighteen rich countries since 1955, the eight biggest rises in bank lending relative to GDP over five "
@@ -74,11 +64,13 @@ class PlayIt(VoiceoverScene):
             f"countries a crisis starts in about {100 * P['base_rate']:.0f} percent of peacetime years, so in about "
             f"{100 * P['odds']['base']:.0f} percent of all three-year stretches."
         ) as vo:
-            self.play(FadeIn(board[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", board[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
-        del B
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(str(k), CREDIT, 80, 1.3) for k in range(1, 9)], buff=0.25), r"eight credit booms, chosen by a rule", YOU),
+                B.Panel(B.row(D.world_map(4.4, color=GREY_D), B.plot((lambda x: 0.15 + 0.7 * x ** 1.4, CREDIT), w=3.4, h=2.2), buff=0.8), r"18 rich countries: the biggest rise in lending in each (schematic)", CREDIT),
+                B.Panel(B.row(B.pic("shield_check", 2.0), B.plot((lambda x: 0.2 + 0.6 * x, OUTPUT), w=3.6, h=2.2), buff=1.0), r"no crisis yet, and still growing", OUTPUT),
+                B.Panel(B.row(D.person(2.4, color=YOU), B.pic("two_paths", 2.4), D.bank_building(2.2), buff=0.8), r"which ended in a banking crisis within three years?", YOU),
+                B.Panel(B.bars([(100 * P["base_rate"], rf"{100 * P['base_rate']:.0f}\%", r"in a year", GREY_B), (100 * P["odds"]["base"], rf"{100 * P['odds']['base']:.0f}\%", r"in three", CRISIS)], width=1.8, buff=2.8), r"the usual chance of a crisis", CRISIS),
+            ], tag=tag)
         self.clear_scene()
 
     def choose(self):

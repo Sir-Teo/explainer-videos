@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -12,19 +15,8 @@ class Coincidence(VoiceoverScene):
         self.divine()
 
     def wicksell(self):
-        rows = VGroup(
-            label(r"Knut Wicksell, \ 1898: \ the natural rate of interest", font_size=26, color=E.ACCENT),
-            label(r"the real rate at which output equals what flexible prices would give", font_size=22,
-                  color=CB),
-            label(r"a demand shock moves the natural rate: \ optimism raises it, \ fear lowers it", font_size=22,
-                  color=OUTPUT),
-            label(r"the central bank's job: \ move its rate with the natural rate", font_size=22, color=RATE),
-            label(r"set the real rate below it, \ and demand runs ahead; \ above it, \ demand falls short",
-                  font_size=22, color=GREY_A),
-            label(r"the natural rate cannot be seen: \ only estimated \ (Part 31)", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Wicksell, \ \emph{Interest and Prices} (1898); \ Woodford, \ \emph{Interest and Prices} "
-                            r"(2003)", corner=DR, font_size=12)
+                            r"(2003)", corner=DR, font_size=16)
         with self.voiceover(
             "The IS curve's benchmark has an old name. <bookmark mark='a'/> In 1898 the Swedish economist Knut "
             "Wicksell called it the natural rate of interest: <bookmark mark='b'/> the real rate at which output "
@@ -34,10 +26,15 @@ class Coincidence(VoiceoverScene):
             "demand runs ahead of supply; above it, demand falls short. <bookmark mark='f'/> The trouble is that "
             "nobody can see the natural rate. It can only be estimated, as Part thirty-one does."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.say_(r"\%", RATE, 200), B.pic("hourglass", 2.2), buff=1.0), r"the benchmark has an old name", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=RATE), label(r"1898", font_size=140), buff=1.0), r"Knut Wicksell: the natural rate of interest", RATE),
+                B.Panel(B.row(B.named(D.factory(2.2), r"output now", OUTPUT, 46), label("=", font_size=120), B.named(D.factory(2.2), r"with flexible prices", FLEX, 46), buff=1.0), r"the real rate that makes these equal", FLEX),
+                B.Panel(B.row(B.named(B.row(D.sun(0.75), B.arrow(1.6, FLEX).rotate(PI / 2), buff=0.4), r"optimism raises it", FLEX, 46), B.named(B.row(D.storm(1.7), B.arrow(1.6, HOLD).rotate(-PI / 2), buff=0.4), r"fear lowers it", HOLD, 46), buff=1.6), r"demand moves it", RATE),
+                B.Panel(B.plot((lambda x: 0.5 + 0.25 * np.sin(7 * x), RATE), (lambda x: 0.47 + 0.25 * np.sin(7 * x), CB), names=((r"natural", 0.12, 0.88, RATE), (r"the bank's", 0.62, 0.1, CB))), r"so the bank's job: follow it (schematic)", CB),
+                B.Panel(B.row(B.named(D.flame(1.7), r"too low: overheats", INFL, 46), B.named(B.crossed(D.factory(1.9)), r"too high: a slump", HOLD, 46), buff=1.8), r"miss it, either way", INFL),
+                B.Panel(B.row(B.say_(r"\% ?", RATE, 180), B.pic("eye_crossed", 2.2), buff=1.0), r"and nobody can see it: Part 31", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def _panel(self, R, center, title, col, lo, hi):

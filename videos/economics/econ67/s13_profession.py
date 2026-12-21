@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ67.common import *  # noqa: F403
 
 
@@ -83,18 +86,8 @@ class Profession(VoiceoverScene):
         self.clear_scene()
 
     def omissions(self):
-        rows = VGroup(
-            label(r"Akerlof (2020): \ the profession prefers precise answers to the questions it can answer neatly",
-                  font_size=21, color=PUB),
-            label(r"`hard' over `soft': \ important questions without clean data are left aside", font_size=21,
-                  color=FAIL),
-            label(r"advice is not scored: \ forecasts and policy claims rarely face their outcomes", font_size=21,
-                  color=STATE),
-            label(r"this series' answer: \ Called it?, \ the Dials and the Facts, \ in every part", font_size=21,
-                  color=TRUE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.2)
         tag = published_tag(r"Akerlof, \ `Sins of Omission and the Practice of Economics', \ \emph{JEL} 58(2) "
-                            r"(2020)", corner=DL, font_size=12)
+                            r"(2020)", corner=DL, font_size=16)
         with self.voiceover(
             "George Akerlof named a subtler bias. <bookmark mark='a'/> In Sins of Omission and the Practice of "
             "Economics, he argued that the profession prizes precise answers, and so prefers the questions that can "
@@ -105,8 +98,11 @@ class Profession(VoiceoverScene):
             "prediction beside its outcome, the Dials keep the evidence with its spread, and the Facts test the "
             "series' own model against the world."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4), B.pic("eye_crossed", 2.0), buff=1.0), r"George Akerlof names a subtler bias", E.ACCENT),
+                B.Panel(B.row(B.named(D.calculator(1.8), r"precise answers", TRUE, 48), B.arrow(), B.named(D.trophy(1.7), r"prized", E.ACCENT, 48), buff=1.2), r"Sins of Omission", E.ACCENT),
+                B.Panel(B.row(B.named(label("?", font_size=130, color=TRUE), r"small and tidy: answered", TRUE, 46), B.named(label("?", font_size=300, color=GREY_B), r"large and messy: left out", GREY_A, 46), buff=1.6), r"hard over soft", FAIL),
+                B.Panel(B.row(D.tv(3.0), B.bubble(r"I predict\ldots", ROW, 60), B.crossed(B.pic("clipboard", 1.8)), buff=0.5), r"and advice is rarely scored", ROW),
+                B.Panel(B.row(*[B.note_(t, c, 50, 3.4) for t, c in ((r"Called it?", TRUE), (r"the Dials", STATE), (r"the Facts", US))], buff=0.4), r"this series has tried to, in every part", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

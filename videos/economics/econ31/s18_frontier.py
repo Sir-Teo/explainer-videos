@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 
@@ -92,19 +95,9 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"how to separate a central bank's choices from what its choices reveal \ (the information effect)",
-                  font_size=21, color=METHOD["hf_info"]),
-            label(r"why the neutral rate fell, \ and whether it is rising again", font_size=21, color=CB),
-            label(r"how large a balance sheet a floor system needs", font_size=21, color=RES),
-            label(r"how much of 2021--23 was policy, \ and how much the supply shocks undoing themselves",
-                  font_size=21, color=INFL),
-            label(r"how monetary policy reaches households that differ \ (Part 52)", font_size=21, color=OUTPUT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Nakamura and Steinsson (2018); \ Holston, \ Laubach and Williams (2023); \ "
                             r"Kaplan, \ Moll "
-                            r"and Violante, \ \emph{AER} 108(3) (2018)", corner=DR, font_size=12)
+                            r"and Violante, \ \emph{AER} 108(3) (2018)", corner=DR, font_size=16)
         with self.voiceover(
             "The open questions. <bookmark mark='a'/> How to separate what a central bank chooses from what its "
             "choices reveal. <bookmark mark='b'/> Why the neutral rate fell, and whether it is rising again. "
@@ -113,8 +106,12 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> And how monetary policy reaches households that differ in wealth and debts, "
             "which Part 52 takes up."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
+                B.Panel(B.row(B.named(D.wrench(1.7), r"what it chooses", CB, 48), label(r"or", font_size=60), B.named(B.pic("eye", 1.6), r"what it reveals", PRICE, 48), buff=1.2), r"which one moved the markets?", CB),
+                B.Panel(B.row(B.plot((lambda x: 0.8 - 0.55 * x, RATE), w=4.6, h=2.6), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"why did the neutral rate fall, and is it rising again? (schematic)", RATE),
+                B.Panel(B.row(D.bank_building(2.2), D.scales(2.4), B.coins(9, 2.7, color=RES), buff=0.9), r"how large a balance sheet does it need?", RES),
+                B.Panel(B.row(B.named(D.bank_building(2.0), r"policy?", CB, 48), label(r"or", font_size=60), B.named(D.sailboat(1.9), r"supply, recovering?", INFL, 48), buff=1.2), r"what brought inflation down after 2022?", INFL),
+                B.Panel(B.row(D.person(2.0, color=BOND), B.coins(6, 2.0), D.person(2.0, color=HOLD), D.invoice(1.6), buff=0.7), r"and how does it reach the rich, and the indebted? Part 52", OUTPUT),
+            ], tag=tag)
         self.clear_scene()

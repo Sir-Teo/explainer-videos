@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 GAMES = (
@@ -56,16 +59,8 @@ class Grammar(VoiceoverScene):
         self.clear_scene()
 
     def lessons(self):
-        head = label(r"what the four games teach", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"many games have several equilibria: \ the theory says what is stable, \ not which", font_size=25),
-            label(r"the stag hunt: \ the better equilibrium is riskier, \ and needs trust", font_size=25, color=EQ),
-            label(r"chicken: \ commitment wins, \ if you can make it visible \\ (throw the steering wheel out of the "
-                  r"window)", font_size=24, color=DEFECT),
-            label(r"coordination: \ conventions, \ standards, \ money itself, \ are equilibria someone chose",
-                  font_size=25, color=COOP),
-            label(r"which equilibrium people find: \ chapters 10 and 11", font_size=25, color=LEVEL),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
+        wheel = VGroup(Circle(radius=0.7, stroke_width=16, color=GREY_B), *[Line([0, 0, 0], [0.62 * np.cos(a), 0.62 * np.sin(a), 0], stroke_width=12, color=GREY_B) for a in (0.0, 2.1, 4.2)], Dot(radius=0.18, color=GREY_B))
+        stag = VGroup(Ellipse(width=1.9, height=0.8, stroke_width=0, fill_color="#C48A4A", fill_opacity=1), Polygon([0.65, 0.1, 0], [1.05, 0.85, 0], [1.3, 0.8, 0], [0.98, -0.05, 0], stroke_width=0, fill_color="#C48A4A", fill_opacity=1), Ellipse(width=0.62, height=0.32, stroke_width=0, fill_color="#C48A4A", fill_opacity=1).move_to([1.35, 0.88, 0]), *[Line([x, -0.25, 0], [x, -1.05, 0], stroke_width=11, color="#A8733A") for x in (-0.7, -0.45, 0.45, 0.7)], *[Line(a, b, stroke_width=6, color="#F3EFE2") for a, b in (([1.2, 1.0, 0], [0.85, 1.7, 0]), ([1.02, 1.35, 0], [0.65, 1.4, 0]), ([1.3, 1.0, 0], [1.5, 1.75, 0]), ([1.4, 1.38, 0], [1.8, 1.5, 0]))])
         with self.voiceover(
             "Each teaches something. <bookmark mark='a'/> Most games worth studying have more than one equilibrium, "
             "and the theory says which outcomes are stable, not which one people will reach. "
@@ -76,8 +71,12 @@ class Grammar(VoiceoverScene):
             "equilibria of coordination games that someone, or history, chose. <bookmark mark='e'/> How people find "
             "one equilibrium among many is the subject of chapters ten and eleven."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(str(k), EQ, 90, 1.7) for k in range(1, 5)], buff=0.6), r"each game teaches something", E.ACCENT),
+                B.Panel(B.row(B.pic("two_paths", 2.4), B.pic("lock", 1.6), B.pic("lock", 1.6), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"most games have several stable outcomes. which one?", EQ),
+                B.Panel(B.row(D.person(2.0, color=ANA), stag, D.person(2.0, color=BO), label("?", font_size=160, color=DEFECT), buff=0.7), r"stag hunt: the better outcome needs trust", COOP),
+                B.Panel(B.row(D.car(2.8), wheel, B.arrow(1.4), D.car(2.8, "#E5534B").flip(), buff=0.6), r"chicken: throw the wheel out, where they can see it", DEFECT),
+                B.Panel(B.row(D.note_bill(2.4), B.pic("matching", 1.9), B.pic("speech", 1.8), buff=0.9), r"conventions, standards, even money: all coordination", EQ),
+                B.Panel(B.row(B.pic("maze", 2.4), B.people(6, LEVEL, 1.0, 3), buff=0.9), r"how do people find one? chapters 10 and 11", LEVEL),
+            ])
         self.clear_scene()

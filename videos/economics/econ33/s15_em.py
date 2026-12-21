@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 CUR = {"baht": ("#F2C14E", r"Thailand's baht"), "won": ("#7EC8F5", r"Korea's won"),
@@ -57,19 +60,8 @@ class EM(VoiceoverScene):
         E_ = load("em")
         b = E_["baht"]
         before, after = b["before"], b["peak"]
-        rows = VGroup(
-            label(r"original sin: \ an emerging economy cannot borrow abroad in its own currency", font_size=25,
-                  color=E.ACCENT),
-            label(rf"a Thai firm owes \$1 million: \ {before:.1f} million baht in June 1997", font_size=23,
-                  color=WHITE),
-            label(rf"in January 1998, \ the same debt is {after:.1f} million baht: \ {after / before:.1f} times as "
-                  r"heavy", font_size=23, color=CRISIS),
-            label(r"Fisher's debt deflation, \ through the exchange rate: \ the fall that should help exporters "
-                  r"bankrupts borrowers", font_size=22, color=CREDIT),
-            label(r"and the IMF lends, \ on conditions: \ its record is Part 34's", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.2)
         tag = published_tag(r"Calvo, \ \emph{Journal of Applied Economics} 1(1) (1998); \ Eichengreen and Hausmann "
-                            r"(1999)", corner=DR, font_size=12)
+                            r"(1999)", corner=DR, font_size=16)
         with self.voiceover(
             "Why so violent? <bookmark mark='a'/> Barry Eichengreen and Ricardo Hausmann named the reason original "
             "sin: most emerging economies cannot borrow abroad in their own currency, so their debts are in "
@@ -81,8 +73,12 @@ class EM(VoiceoverScene):
             "<bookmark mark='e'/> Then the International Monetary Fund lends, with conditions attached. Whether its "
             "conditions helped is a long argument, which Part thirty-four takes up with the open economy."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.plot((lambda x: 0.8 if x < 0.45 else max(0.1, 0.8 - 1.9 * (x - 0.45)), CRISIS), w=4.2, h=2.6), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"why so violent? (schematic)", CRISIS),
+                B.Panel(B.row(D.factory(2.2), B.arrow().flip(), D.note_bill(2.6), D.world_map(3.0, color=GREY_D), buff=0.6), r"original sin: they can borrow only in dollars", RATE),
+                B.Panel(B.row(label(r"\$1 million", font_size=100, color=RATE), label("=", font_size=90), label(rf"{before:.1f} million baht", font_size=100, color=GREY_B), buff=0.5), r"June 1997", GREY_A),
+                B.Panel(B.bars([(before, f"{before:.1f}", r"June 1997", GREY_B), (after, f"{after:.1f}", r"January 1998", CRISIS)], width=1.8, buff=2.8), rf"the same debt, in millions of baht: {after / before:.1f} times as much", CRISIS),
+                B.Panel(B.row(B.named(D.sailboat(2.0), r"helps exporters", OUTPUT, 44), B.named(B.crossed(D.factory(2.0)), r"ruins borrowers", CRISIS, 44), B.named(B.crossed(D.bank_building(2.0)), r"and their banks", CRISIS, 44), buff=1.0), r"Fisher's debt deflation, through the exchange rate", CRISIS),
+                B.Panel(B.row(B.coins(5, 1.9), D.certificate(2.6, title="CONDITIONS"), label(r"Part 34", font_size=80, color=GREY_B), buff=0.8), r"then the IMF lends, with conditions", CB),
+            ], tag=tag)
         self.clear_scene()

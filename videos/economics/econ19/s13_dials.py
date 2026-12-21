@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ19.common import *  # noqa: F403
 
@@ -89,15 +92,6 @@ class Dials(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        rows = VGroup(
-            label(r"why the reconstructions disagree", font_size=28, color=E.ACCENT),
-            label(r"a day's wage is not a year's income: \ people worked more days as time went on", font_size=22),
-            label(r"output per head counts everyone, \ landlords and merchants too, \ not only labourers",
-                  font_size=22, color=GDP),
-            label(r"price indexes for the 1300s rest on a handful of goods", font_size=22, color=GREY_A),
-            label(r"and the endpoints matter: \ 1300 was a Malthusian low, \ 1700 a high", font_size=22,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "Why such a spread? <bookmark mark='a'/> A day's wage is not a year's income: people worked more days a "
             "year as time went on, so day wages understate the gain. <bookmark mark='b'/> Output per head counts "
@@ -106,8 +100,11 @@ class Dials(VoiceoverScene):
             "<bookmark mark='d'/> And the dates matter: 1300 was a crowded, poor moment, so growth measured from it "
             "looks faster."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("gauge_face", 2.8), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"why such a spread?", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(D.sun(0.75), B.coins(1, 0.4), buff=0.3), r"a day's pay", WAGE, 46), label(r"$\neq$", font_size=130), B.named(B.row(B.many(lambda j: D.sun(0.26), 12, 4, 0.12), B.coins(5, 1.6), buff=0.3), r"a year's income", GDP, 46), buff=1.0), r"people worked more days as time went on", WAGE),
+                B.Panel(B.row(*[D.person(1.9, color=c) for c in (GDP, GDP, WAGE, WAGE, WAGE)], buff=0.35), r"output counts landlords and merchants too", GDP),
+                B.Panel(B.row(D.wheat(1.7), D.barrel(1.6), D.cow(1.9), label("?", font_size=150, color=E.ACCENT), buff=0.8), r"old price indexes rest on a handful of goods", GREY_A),
+                B.Panel(B.plot((lambda x: 0.35 - 1.0 * x if x < 0.2 else 0.15 + 0.8 * (x - 0.2), GDP), (lambda x: 0.15 + 0.8 * (x - 0.2) if x > 0.2 else 0.15, GREY_D), names=((r"1300", 0.2, -0.13, WAGE),)), r"start at a low point, and growth looks faster (schematic)", GDP),
+            ])
         self.clear_scene()

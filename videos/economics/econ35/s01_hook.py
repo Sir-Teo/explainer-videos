@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -96,14 +99,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why does a country that is worse at everything still have something to sell?", font_size=25,
-                  color=ISLAND),
-            label(r"what do endowments of labour, \ capital and land decide?", font_size=25, color=CAPITAL),
-            label(r"who loses, \ why do they win in politics, \ and could the winners pay them?", font_size=25,
-                  color=TARIFF),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: why do countries trade, and who wins and loses when they do? "
             "<bookmark mark='a'/> Why does a country that is worse at making everything still have something to "
@@ -111,10 +106,12 @@ class Hook(VoiceoverScene):
             "what it trades? <bookmark mark='c'/> And who loses, why do the losers so often win in politics, and "
             "could the winners pay them?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.sailboat(2.0), VGroup(B.arrow(2.0), B.arrow(2.0).flip()).arrange(DOWN, buff=0.4), D.sailboat(2.0), buff=0.9), r"why do countries trade, and who wins and loses?", E.ACCENT),
+                B.Panel(B.row(B.named(B.crossed(D.trophy(1.6)), r"worse at everything", ISLAND, 44), B.arrow(), B.named(D.parcel(1.8), r"still sells something", GAIN, 44), buff=1.0), r"how can that be?", ISLAND),
+                B.Panel(B.row(*[B.named(m, t, c, 46) for m, t, c in ((B.people(3, LABOUR, 1.2), r"labour", LABOUR), (D.factory(2.0), r"capital", CAPITAL), (D.wheat(1.8), r"land", LAND))], buff=1.3), r"what do a country's endowments decide?", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=CRISIS), D.capitol(2.6), B.coins(4, 1.6), buff=0.9), r"who loses, why do they win votes, could they be paid?", CRISIS),
+            ])
         self.clear_scene()
 
     def title(self):

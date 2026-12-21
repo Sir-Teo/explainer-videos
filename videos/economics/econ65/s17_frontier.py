@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ65.common import *  # noqa: F403
 
 
@@ -41,22 +44,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def usage(self):
-        rows = VGroup(
-            VGroup(label(r"39\%", font_size=50, color=TEXT),
-                   label(r"of Americans aged 18--64 had used generative AI by August 2024, \\ under two years after "
-                         r"ChatGPT: \ faster than the PC or the internet", font_size=19, color=GREY_A)).arrange(
-                RIGHT, buff=0.4),
-            VGroup(label(r"28\%", font_size=50, color=WORK),
-                   label(r"of employed respondents used it at work; \ more among the young, \\ men, \ and college "
-                         r"graduates", font_size=19, color=GREY_A)).arrange(RIGHT, buff=0.4),
-            VGroup(label(r"logs", font_size=50, color=MACH),
-                   label(r"model makers now publish privacy-preserving statistics of the tasks \\ people bring to "
-                         r"their models: \ usage, \ not exposure", font_size=19, color=GREY_A)).arrange(
-                RIGHT, buff=0.4),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(DOWN * 0.1)
-        head = label(r"seeing adoption as it happens", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(r"Bick, \ Blandin and Deming, \ NBER WP 32966 (2024); \ Handa et al., \ Anthropic "
-                            r"Economic Index (2025); \ Tomlinson et al., \ Microsoft (2025)", corner=DL, font_size=12)
+                            r"Economic Index (2025); \ Tomlinson et al., \ Microsoft (2025)", corner=DL, font_size=16)
         with self.voiceover(
             "The other frontier is measurement. The number the experiments could not give us is adoption. "
             "<bookmark mark='a'/> Alexander Bick, Adam Blandin and David Deming added questions to a national "
@@ -69,10 +58,12 @@ class Frontier(VoiceoverScene):
             "where Eloundou and coauthors could only measure exposure. Putting those measures into Hulten's "
             "arithmetic, year by year, is how the Dials of chapter thirteen will be settled."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.phone(2.6), B.pic("gauge_face", 2.2), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"the missing number: who really uses it?", E.ACCENT),
+                B.Panel(B.row(B.people(10, TEXT, 1.1, 5, lit=(0, 1, 2, 3), other=GREY_D), label(r"39\%", font_size=170, color=TEXT), buff=0.9), r"of Americans aged 18 to 64, by August 2024", TEXT),
+                B.Panel(B.row(D.briefcase(2.2), label(r"28\%", font_size=170, color=WORK), buff=0.9), r"of those employed had used it at work", WORK),
+                B.Panel(B.row(B.named(D.magnifier(0.9), r"what it could touch", GREY_A, 44), B.arrow(), B.named(B.table_(2.6, 1.8), r"what people ask it", TEXT, 44), B.arrow(), B.pic("gauge_face", 1.8), buff=0.7), r"and its makers now publish usage, task by task", TEXT),
+            ], tag=tag)
         self.clear_scene()
 
     def keynes(self):

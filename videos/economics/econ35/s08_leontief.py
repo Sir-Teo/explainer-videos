@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -15,29 +18,8 @@ class Leontief(VoiceoverScene):
 
     def table(self):
         L = load("leontief")
-        cells = [["", r"capital", r"labour \ (worker-years)", r"capital per worker-year"],
-                 [r"exports", rf"\${L['exports']['capital']:,.0f}", f"{L['exports']['labour']:.1f}",
-                  rf"\${L['k_exports']:,.0f}"],
-                 [r"import replacements", rf"\${L['imports']['capital']:,.0f}", f"{L['imports']['labour']:.1f}",
-                  rf"\${L['k_imports']:,.0f}"]]
-        xs = (-4.6, -1.5, 1.3, 4.4)
-        g = VGroup()
-        for i, row in enumerate(cells):
-            for j, txt in enumerate(row):
-                if not txt:
-                    continue
-                col = GREY_A if i == 0 else ((GAIN, TARIFF)[i - 1] if j == 0 else WHITE)
-                g.add(label(txt, font_size=21 if i == 0 else 24, color=col).move_to(np.array([xs[j], 1.0 - 0.9 * i,
-                                                                                             0])))
-        head = label(r"per million dollars of US trade, \ 1947", font_size=26, color=E.ACCENT).to_edge(UP, buff=0.6)
-        last = VGroup(*[m for m in g if abs(m.get_center()[0] - xs[3]) < 0.01])
-        foot = VGroup(
-            label(rf"imports would need {L['ratio']:.2f} times the capital per worker", font_size=24, color=TARIFF),
-            label(r"the most capital-rich country in the world \ exported labour-intensive goods", font_size=22,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.8)
         tag = published_tag(r"Leontief, \ \emph{Proc.\ American Philosophical Society} 97(4) (1953)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "The first serious test of Heckscher and Ohlin came in 1953, from Wassily Leontief, who had built the "
             "input-output table of Part three. <bookmark mark='a'/> He asked how much capital and labour it would "
@@ -48,13 +30,12 @@ class Leontief(VoiceoverScene):
             "in the world, in 1947, was exporting labour-intensive goods and importing capital-intensive ones. The "
             "opposite of the theory."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(VGroup(*[m for m in g if m not in last])))
-            vo.wait_until("a")
-            self.play(Indicate(VGroup(*g[4:7]), color=WHITE, scale_factor=1.03))
-            vo.wait_until("b")
-            self.play(FadeIn(last))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.table_(3.2, 2.2), label(r"1953", font_size=140), buff=0.9), r"Wassily Leontief puts it to the test", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(D.parcel(1.8), B.arrow(1.4), buff=0.3), r"\$1 million of exports", USA, 42), B.named(B.row(B.arrow(1.4).flip(), D.parcel(1.8), buff=0.3), r"\$1 million of imports, made at home", TARIFF, 42), buff=1.2), r"what capital and labour goes into each?", E.ACCENT),
+                B.Panel(B.bars([(L["k_exports"], rf"\${L['k_exports']:,.0f}".replace(",", "{,}"), r"exports", USA), (L["k_imports"], rf"\${L['k_imports']:,.0f}".replace(",", "{,}"), r"what it imported", TARIFF)], width=1.8, buff=2.8), r"capital for each worker-year", CAPITAL),
+                B.Panel(B.row(B.crossed(D.book(2.6)), B.say_(r"the opposite", CRISIS, 100), buff=0.9), r"rich in capital, and exporting labour", CRISIS),
+            ], tag=tag)
         self.clear_scene()
 
     def answers(self):

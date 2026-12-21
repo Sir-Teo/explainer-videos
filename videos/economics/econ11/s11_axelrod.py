@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 NAMES = {"ALLC": r"always cooperate", "ALLD": r"always defect", "TFT": r"tit for tat", "GRIM": r"grim trigger",
@@ -115,24 +118,13 @@ class Axelrod(VoiceoverScene):
         n = 30
         a, b = t["tft_moves"]
         c, d = t["wsls_moves"]
-        s1, s2 = strip(a[:n], 2.0), strip(b[:n], 1.65)
-        s3, s4 = strip(c[:n], 0.2), strip(d[:n], -0.15)
-        l1 = label(r"tit for tat against itself, \ one mistake in round 5", font_size=20, color=GREY_A).next_to(
-            s1, UP, buff=0.2)
-        l2 = label(r"win-stay, lose-shift against itself, \ the same mistake", font_size=20, color=GREY_A).next_to(
-            s3, UP, buff=0.2)
         noisy = t["noisy"]["ranking"]
-        rows = VGroup(
-            label(r"one slip, \ and tit for tat echoes it: \ punish, \ be punished, \ round after round", font_size=22,
-                  color=DEFECT),
-            label(r"win-stay, lose-shift: \ repeat what worked, \ change what didn't; \ it repairs a slip in two "
-                  r"rounds", font_size=22, color=COOP),
-            label(rf"with 5\% of moves mistaken, \ Agora's round robin is won by {NAMES[noisy[0]]}; \ tit for tat is "
-                  rf"{noisy.index('TFT') + 1}th", font_size=22, color=EQ),
-            label(r"Nowak and Sigmund (1993): \ in noisy worlds, \ forgiveness and repair beat strict reciprocity",
-                  font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)
-        tag = published_tag(r"Nowak and Sigmund, Nature 364 (1993)", corner=DR, font_size=13)
+        tag = published_tag(r"Nowak and Sigmund, Nature 364 (1993)", corner=DR, font_size=16)
+        def moves(p, q, name, n=14):
+            # the first rounds of a match, one row a player: a filled square cooperates, a red one defects
+            rows = VGroup(*[VGroup(*[Square(0.62, stroke_width=0, fill_color=COOP if m else DEFECT, fill_opacity=0.95) for m in side[:n]]).arrange(RIGHT, buff=0.12) for side in (p, q)]).arrange(DOWN, buff=0.18)
+            key = VGroup(*[VGroup(Square(0.4, stroke_width=0, fill_color=k, fill_opacity=0.95), label(t, font_size=46, color=k)).arrange(RIGHT, buff=0.2) for k, t in ((COOP, r"cooperate"), (DEFECT, r"defect"))]).arrange(RIGHT, buff=0.9)
+            return VGroup(rows, key).arrange(DOWN, buff=0.4)
         with self.voiceover(
             "Real relationships have accidents: a misunderstanding, a missed delivery. <bookmark mark='a'/> Here is "
             "tit for tat against itself, with one move in round five coming out wrong. One slip, and tit for tat "
@@ -144,13 +136,11 @@ class Axelrod(VoiceoverScene):
             "mistaken, and win-stay, lose-shift comes first, with tit for tat fifth. <bookmark mark='d'/> Martin Nowak and Karl Sigmund showed "
             "in 1993 that in a noisy world, strategies that forgive and repair beat strict reciprocity."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(l1), FadeIn(s1), FadeIn(s2))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(l2), FadeIn(s3), FadeIn(s4), FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.parcel(2.0), label("?", font_size=160, color=DEFECT), D.person(1.9, color=ANA), D.person(1.9, color=BO), buff=0.8), r"real life has accidents: a missed delivery", DEFECT),
+                B.Panel(moves(a, b, r"tit for tat"), r"one slip in round five, and it echoes for ever", DEFECT),
+                B.Panel(moves(c, d, r"win-stay"), r"win-stay, lose-shift repairs it in two rounds", COOP),
+                B.Panel(B.row(B.named(label(r"1st", font_size=150, color=COOP), r"win-stay, lose-shift", COOP, 46), B.named(label(r"5th", font_size=120, color=GREY_B), r"tit for tat", GREY_A, 46), buff=2.0), r"the whole tournament, with 5\% of moves mistaken", COOP),
+                B.Panel(B.row(B.pic("matching", 2.0), label(r"1993", font_size=130), buff=1.0), r"Nowak and Sigmund: with noise, forgive and repair", EQ),
+            ], tag=tag)
         self.clear_scene()

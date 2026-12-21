@@ -307,8 +307,11 @@ def pic(name, h=3.4):
     return m.scale(h / max(m.height, 1e-6))
 
 
-def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.65, size: int = 28):
-    """The recap as a wall of pictures, one arriving for each thing the narrator lists: items are (picture, words, colour)."""
+def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.65, size: int = 28,
+           vo=None, marks=()):
+    """The recap as a wall of pictures, one arriving for each thing the narrator lists: items are (picture, words, colour).
+
+    With `vo` and `marks` (a bookmark for each item) a picture waits for its own words; else they share `run_time`."""
     rows = -(-len(items) // cols)
     w, h = 13.4 / cols, (top + 3.75) / rows
     tiles = VGroup()
@@ -318,11 +321,13 @@ def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.6
         t.move_to(at + DOWN * (h / 2 - 0.12 - t.height / 2))
         fit(m, (w - 0.7, h - t.height - 0.5), at + UP * (t.height / 2 + 0.05))
         tiles.add(VGroup(m, t))
-    each = run_time / len(items)
+    each = 0.8 if marks else run_time / len(items)
     with scene.wide():
         for k, tile in enumerate(tiles):
             dim = [tiles[k - 1][0].animate.fade(0.45)] if k else []
+            if marks:
+                vo.wait_until(marks[k])
             scene.play(FadeIn(tile, scale=1.25), *dim, run_time=min(0.8, each))
-            if each > 0.85:
+            if each > 0.85 and not marks:
                 scene.wait(each - 0.8)
         scene.play(*[t[0].animate.fade(-0.8) for t in tiles[:-1]], run_time=0.6)

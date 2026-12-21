@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ65.common import *  # noqa: F403
 
 
@@ -20,28 +23,8 @@ class Aggregates(VoiceoverScene):
         self.grid()
 
     def exposure(self):
-        rows = VGroup(
-            VGroup(label(r"80\%", font_size=54, color=MACH),
-                   label(r"of American workers could have at least a tenth of their tasks affected by language "
-                         r"models", font_size=20, color=GREY_A)).arrange(RIGHT, buff=0.4),
-            VGroup(label(r"19\%", font_size=54, color=WORK),
-                   label(r"at least half of their tasks", font_size=20, color=GREY_A)).arrange(RIGHT, buff=0.4),
-            VGroup(label(r"$\uparrow$", font_size=54, color=GDP),
-                   label(r"exposure rises with pay: \ the reverse of the robots", font_size=20,
-                         color=GREY_A)).arrange(RIGHT, buff=0.4),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(UP * 0.2)
-        for r in rows:
-            if r.width > 12.4:
-                r.scale_to_fit_width(12.4)
-        caveat = label(r"exposure is a possibility, \ judged task by task: \ not adoption, \ not a forecast",
-                       font_size=20, color=HOLD).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"Eloundou, \ Manning, \ Mishkin and Rock, \ Science 384 (2024); \ O*NET task "
-                            r"lists", corner=DL, font_size=12)
-        head = label(r"how many tasks could a language model touch?", font_size=28, color=E.ACCENT).to_edge(
-            UP, buff=0.5)
-        how = label(r"every task in the American occupational database \ (O*NET), \ rated by people and by a "
-                    r"model: \ could it be done in half the time?", font_size=19, color=GREY_A).next_to(head, DOWN,
-                                                                                                     buff=0.3)
+                            r"lists", corner=DL, font_size=16)
         with self.voiceover(
             "To go from a task to the economy, first ask how many tasks AI could touch. Tyna Eloundou, Sam "
             "Manning, Pamela Mishkin and Daniel Rock rated every task in the American occupational database, "
@@ -52,42 +35,19 @@ class Aggregates(VoiceoverScene):
             "first. <bookmark mark='d'/> But exposure is a judgement that a task could be sped up. It is not "
             "adoption, and it is not a forecast of jobs lost."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(head), FadeIn(how))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(caveat))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.many(lambda j: Square(0.42, stroke_width=0, fill_color=GREY_B, fill_opacity=0.9), 24, 8, 0.1), D.magnifier(1.1), D.laptop(2.2), buff=0.8), r"every task in the American database: could a model halve its time?", E.ACCENT),
+                B.Panel(B.row(B.people(10, MACH, 1.1, 5, lit=tuple(range(8)), other=GREY_D), label(r"80\%", font_size=150, color=MACH), buff=0.9), r"of workers: at least a tenth of their tasks touched", MACH),
+                B.Panel(B.row(B.people(10, MACH, 1.1, 5, lit=(0, 1), other=GREY_D), label(r"19\%", font_size=150, color=MACH), buff=0.9), r"at least half of their tasks", MACH),
+                B.Panel(B.row(B.named(B.plot((lambda x: 0.1 + 0.75 * x, MACH), w=3.2, h=2.0, names=((r"pay", 0.5, -0.17, GREY_A),)), r"AI", MACH, 48), B.named(B.plot((lambda x: 0.85 - 0.75 * x, GREY_B), w=3.2, h=2.0, names=((r"pay", 0.5, -0.17, GREY_A),)), r"robots", GREY_A, 48), buff=1.6), r"who's exposed: this time, the better paid (schematic)", MACH),
+                B.Panel(B.row(B.named(D.magnifier(0.9), r"could be sped up", TEXT, 46), label(r"$\neq$", font_size=130), B.named(B.crossed(D.briefcase(1.8)), r"jobs lost", COST, 46), buff=1.2), r"a judgement, not a forecast", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def hulten(self):
         H = load("hulten")["rows"][0]
-        eq = MathTex(r"\Delta\ln\text{TFP}", r"\;=\;", r"\text{share of GDP in tasks made cheaper}", r"\times",
-                     r"\text{average cost saving}", font_size=34).to_edge(UP, buff=0.5)
-        eq[2].set_color(MACH)
-        eq[4].set_color(GDP)
-        steps = [
-            (rf"{100 * H['exposed']:.0f}\%", r"of tasks exposed", r"Eloundou et al.", MACH),
-            (rf"$\times$ \ {100 * H['adopted']:.0f}\%", r"of those worth doing with AI within ten years",
-             r"Svanberg, \ Thompson et al.", MACH),
-            (rf"$=$ \ {100 * H['share']:.1f}\%", r"of GDP in tasks made cheaper", r"", MACH),
-            (rf"$\times$ \ {100 * H['cost_saving']:.1f}\%", rf"cost saving: \ {100 * H['saving']:.0f}\% of the "
-             rf"labour cost, \ labour {100 * 0.535:.1f}\% of those tasks' costs", r"the experiments", GDP),
-            (rf"$=$ \ {100 * H['tfp']:.2f}\%", r"higher TFP after ten years: \ about 0.07 points a year",
-             r"", E.ACCENT),
-        ]
-        rows = VGroup()
-        for big, txt, src, c in steps:
-            r = VGroup(label(big, font_size=34, color=c), label(txt, font_size=19, color=GREY_A))
-            r.arrange(RIGHT, buff=0.35)
-            if src:
-                r.add(label(rf"({src})", font_size=14, color=GREY_B).next_to(r, RIGHT, buff=0.25))
-            rows.add(r)
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(eq, DOWN, buff=0.55)
-        if rows.width > 12.8:
-            rows.scale_to_fit_width(12.8)
         tag = published_tag(r"Acemoglu, \ \emph{The Simple Macroeconomics of AI}, \ NBER WP 32487 (2024); "
-                            r"\ Economic Policy 40 (2025)", corner=DL, font_size=12)
+                            r"\ Economic Policy 40 (2025)", corner=DL, font_size=16)
         with self.voiceover(
             "Then use the theorem of Part sixty-three. Hulten's theorem says that, to a first approximation, a "
             "saving in some part of the economy raises total factor productivity by the share of GDP it touches "
@@ -101,12 +61,15 @@ class Aggregates(VoiceoverScene):
             "Less than a tenth of a percentage point a year. Allowing for harder tasks, his estimate falls to about "
             "half a percent."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq))
-            vo.wait_until("a")
-            self.play(Indicate(eq[2], color=MACH, scale_factor=1.03), Indicate(eq[4], color=GDP, scale_factor=1.03))
-            for mk, r_ in zip("bcdef", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(MathTex(r"\text{gain} = \text{share of GDP} \times \text{saving}", font_size=120), r"Hulten's theorem, to a first approximation", E.ACCENT),
+                B.Panel(B.row(D.person(2.3), D.calculator(1.9), label(r"2024", font_size=130), buff=0.9), r"Daron Acemoglu does the arithmetic", TEXT),
+                B.Panel(B.row(B.donut(H["exposed"], MACH, r=1.35)), r"of tasks are exposed", MACH),
+                B.Panel(B.row(B.donut(H["adopted"], MACH, r=1.35)), r"of those, worth doing with AI within ten years", MACH),
+                B.Panel(B.row(B.donut(H["exposed"] * H["adopted"], GDP, r=1.35, says=rf"{100 * H['exposed'] * H['adopted']:.1f}\%")), r"that's a sliver of GDP", GDP),
+                B.Panel(B.row(B.named(label(r"27\%", font_size=130, color=GAIN), r"off labour costs", GAIN, 46), label(r"$\times$", font_size=90), B.named(label(r"about half", font_size=90, color=GREY_A), r"labour's share", GREY_A, 46), label("=", font_size=90), B.named(label(r"14\%", font_size=130, color=GAIN), r"off all costs", GAIN, 46), buff=0.6), r"what the experiments save", GAIN),
+                B.Panel(B.row(B.say_(rf"$+{100 * H['tfp']:.2f}\%$", GDP, 210), B.pic("hourglass", 1.8), buff=1.0), r"higher productivity. after ten years", GDP),
+            ], tag=tag)
         self.clear_scene()
 
     def readings(self):

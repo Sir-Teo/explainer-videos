@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,40 +60,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        B, M, F, G, K, L, GF, C, P, R, FI, E_ = (load(x) for x in ("booms", "minsky", "fisher", "bgg", "km",
-                                                                    "leverage", "gfc", "counties", "panel",
-                                                                    "recessions", "fight", "ccyb"))
+        B_, M, F, G, K, L, GF, C, P, R, FI, E_ = (load(x) for x in ("booms", "minsky", "fisher", "bgg", "km", "leverage", "gfc", "counties", "panel", "recessions", "fight", "ccyb"))
         items = [
-            (rf"Play it: \ {B['crises']} of the 8 biggest postwar credit booms ended in crises", CRISIS),
-            (rf"Minsky: \ the same debts, \ a doubled rate: \ {100 * M['ponzi'][-1]:.0f}\% Ponzi borrowers", HOUSE),
-            (rf"Fisher: \ US loans $-{F['loans_fall']:.0f}\%$, \ yet loans to GDP {F['ratio29']:.0f}\% $\to$ "
-             rf"{F['ratio32']:.0f}\%", CREDIT),
-            (rf"the accelerator: \ net worth $-10\%$, \ investment {G['K_fall']:.1f}\%", RATE),
-            (rf"collateral: \ a 1\% shock, \ farmers' land $-{K['dynamic']:.1f}\%$", HOUSE),
-            (rf"leverage: \ price {L['cycle']['p0']:.2f} $\to$ {L['cycle']['pD']:.2f}, \ margins "
-             rf"{100 * L['cycle']['margin0']:.0f}\% $\to$ {100 * L['cycle']['marginD']:.0f}\%", CRISIS),
-            (rf"2008: \ house prices $-{GF['cs_fall']:.0f}\%$; \ the Fed's assets \${GF['wal_before']:.1f} $\to$ "
-             rf"\${GF['wal_after']:.1f} trillion", BANK),
-            (rf"households: \ {100 * C['by_quintile'][0]['mpc']:.0f} to {100 * C['by_quintile'][-1]['mpc']:.0f} "
-             r"cents per dollar, \ rising with leverage", OUTPUT),
-            (rf"history: \ crises within three years after the fastest credit growth "
-             rf"{100 * P['odds']['by_quintile'][-1]:.0f}\%, \ with house prices too {100 * P['odds']['both']:.0f}\%",
-             CREDIT),
-            (rf"prediction: \ AUC {P['real_loans']['auc_in']:.2f} in sample, \ {P['real_loans']['auc_oos']:.2f} out "
-             r"of sample", HOLD),
-            (rf"financial recessions: \ {R['gap5_post']:.1f} points deeper after five years", CRISIS),
-            (rf"fighting: \ swap lines \${FI['peak08']:.0f}bn (2008), \ \${FI['peak20']:.0f}bn (2020); \ Spain's "
-             rf"buffer full from {E_['ESP']['first_full']}", CB),
+            (B.say_(f"{B_['crises']} of 8", CRISIS, 84), r"big booms ended in a crisis", CRISIS),
+            (B.donut(M["ponzi"][-1], HOUSE, r=0.75), r"Ponzi, once the rate doubled", HOUSE),
+            (B.row(label(rf"{F['ratio29']:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{F['ratio32']:.0f}\%", font_size=60, color=CREDIT), buff=0.2), r"loans over GDP, though they fell", CREDIT),
+            (B.say_(rf"${G['K_fall']:.1f}\%$", RATE, 76), r"investment, for 10\% less net worth", RATE),
+            (B.say_(rf"$\times{K['dynamic']:.1f}$", HOUSE, 84), r"land as collateral multiplies a shock", HOUSE),
+            (B.row(label(f"{L['cycle']['p0']:.2f}", font_size=54, color=GREY_B), B.arrow(0.8), label(f"{L['cycle']['pD']:.2f}", font_size=60, color=CRISIS), buff=0.2), r"a price, on bad news", CRISIS),
+            (D.bank_building(1.9), r"2008: a run on uninsured banks", BANK),
+            (B.crossed(D.cart(1.5)), r"the indebted cut spending most", OUTPUT),
+            (B.say_(rf"{100 * P['odds']['both']:.0f}\%", CREDIT, 84), r"crisis within 3 years, after a double boom", CREDIT),
+            (B.pic("eye_crossed", 1.4), r"but the date is hard to call", HOLD),
+            (B.plot((lambda x: 0.8 - 2.2 * x if x < 0.3 else 0.14 + 0.25 * (x - 0.3), CRISIS), w=2.6, h=1.4), r"deeper, and longer", CRISIS),
+            (B.pic("clipboard", 1.6), r"2008's playbook, run again in 2020", CB),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 33, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 33, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-three in twelve lines. <bookmark mark='a'/> Most of the biggest credit booms ended in "
             "crises. Minsky's borrowers turned speculative and then Ponzi as the boom went on and the rate rose. "
@@ -104,7 +89,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0)
         self.clear_scene()
 
     def problems(self):

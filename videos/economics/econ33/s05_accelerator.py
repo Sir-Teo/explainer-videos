@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 
@@ -14,23 +17,9 @@ class Accelerator(VoiceoverScene):
         self.loop()
 
     def contract(self):
-        B = load("bgg")
-        rows = VGroup(
-            label(r"a firm with net worth $N$ wants capital $K$; \ it borrows $K - N$", font_size=25, color=WHITE),
-            label(r"its return is $\omega R^k K$, \ and only the firm sees $\omega$ for free", font_size=25,
-                  color=HOUSE),
-            label(r"a lender who wants to check \ (when the firm says it cannot pay) \ loses a share $\mu$ of what "
-                  r"is left", font_size=23, color=CRISIS),
-            label(r"the best contract: \ standard debt, \ with a premium over the safe rate", font_size=25,
-                  color=RATE),
-            label(rf"the Island's lenders: \ $\sigma = {B['sigma']:.2f}$, \ $\mu = {B['mu']:.2f}$: \ at leverage 2, \ "
-                  rf"a premium of {100 * (B['at2']['premium'] - 1):.1f}\% \ and {100 * B['at2']['default']:.1f}\% "
-                  r"of firms default", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
+        B_ = load("bgg")
         tag = published_tag(r"Townsend, \ \emph{JET} 21(2) (1979); \ Bernanke, \ Gertler and Gilchrist, \ "
-                            r"\emph{Handbook of Macroeconomics} 1C (1999)", corner=DR, font_size=12)
-        head = label(r"borrowing when only the borrower sees the outcome", font_size=28, color=E.ACCENT).to_edge(
-            UP, buff=0.5)
+                            r"\emph{Handbook of Macroeconomics} 1C (1999)", corner=DR, font_size=16)
         with self.voiceover(
             "Markets in which borrowers know more than lenders were the subject of Part thirteen. Here is the "
             "version that macroeconomics built on. <bookmark mark='a'/> A firm with net worth N wants capital K, so "
@@ -41,14 +30,18 @@ class Accelerator(VoiceoverScene):
             "<bookmark mark='d'/> Because some firms do fail and checking them is costly, lenders charge a premium "
             "over the safe rate, and the premium is larger the more the firm borrows against its own stake. "
             "<bookmark mark='e'/> On the Island, with returns that vary as much as small firms' do and a "
-            f"bankruptcy cost of {100 * B['mu']:.0f} percent, a firm that borrows as much as it owns pays "
-            f"{100 * (B['at2']['premium'] - 1):.1f} percent over the safe rate, and "
-            f"{100 * B['at2']['default']:.1f} percent of such firms default each year."
+            f"bankruptcy cost of {100 * B_['mu']:.0f} percent, a firm that borrows as much as it owns pays "
+            f"{100 * (B_['at2']['premium'] - 1):.1f} percent over the safe rate, and "
+            f"{100 * B_['at2']['default']:.1f} percent of such firms default each year."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(head))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.3, color=OUTPUT), B.pic("eye", 1.5), B.pic("eye_crossed", 1.5), D.bank_building(2.2), buff=0.7), r"borrowers know more than lenders", E.ACCENT),
+                B.Panel(B.stack([(r"its own: $N$", 1, OUTPUT), (r"borrowed: $K - N$", 1, CREDIT)]), r"what a firm needs", CREDIT),
+                B.Panel(B.row(D.factory(2.6), B.pic("dice", 2.0), MathTex(r"\omega", font_size=170, color=RATE), buff=0.9), r"luck decides, and only the firm sees it", RATE),
+                B.Panel(B.row(D.certificate(2.6, title="DEBT"), D.magnifier(1.0), B.coins(3, 1.1, color=HOLD), buff=0.8), r"so: pay a fixed sum, and be checked only if you can't", CREDIT),
+                B.Panel(B.plot((lambda x: 0.1 + 0.8 * x ** 2.4, RATE), names=((r"borrowed, against its own stake", 0.55, -0.13, CREDIT), (r"the premium", 0.45, 0.45, RATE))), r"the more it borrows, the dearer it gets (schematic)", RATE),
+                B.Panel(B.row(B.named(B.say_(rf"$+{100 * (B_['at2']['premium'] - 1):.1f}\%$", RATE, 140), r"over the safe rate", RATE, 46), B.named(B.say_(rf"{100 * B_['at2']['default']:.1f}\%", CRISIS, 140), r"default in a year", CRISIS, 46), buff=1.6), r"the Island: a firm that borrows as much as it owns", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def premium(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ67.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -27,61 +30,40 @@ class Outro(VoiceoverScene):
         self.next_part()
 
     def answer(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).move_to(UP * 2.5)
-        a = wrapped_label(r"More than its critics say, \ less than its journals print. \ Published results are "
-                          r"selected, \ so they are exaggerated and replicate about three times in five; \ the "
-                          r"selection can be seen and partly corrected. \ The field is changing how it finds out: \ "
-                          r"plans before data, \ code checked before print, \ many analysts and whole specification "
-                          r"curves instead of one, \ and records that accumulate. \ Machines speed every step, \ the "
-                          r"errors included.", 11.6, 25, WHITE)
-        a.next_to(q, DOWN, buff=0.45)
         with self.voiceover(
             "So: how much of what economics says is true? <bookmark mark='a'/> More than its critics say, and less "
-            "than its journals print. Published results are selected, so they are exaggerated, and in the "
+            "than its journals print. <bookmark mark='b'/> Published results are selected, so they are exaggerated, and in the "
             "laboratories they replicate about three times in five; the selection can be seen, and partly "
-            "corrected. And the field is changing how it finds out: plans before data, code checked before "
+            "corrected. <bookmark mark='c'/> And the field is changing how it finds out: plans before data, code checked before "
             "publication, many analysts and whole specification curves instead of a single estimate, and records "
-            "that accumulate. Machines will speed every step, the errors included."
+            "that accumulate. <bookmark mark='d'/> Machines will speed every step, the errors included."
         ) as vo:
-            self.play(FadeIn(q, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeIn(a, shift=UP * 0.1), run_time=2)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(2.8), label("?", font_size=200, color=E.ACCENT), buff=1.0), r"how much of what economics says is true?", E.ACCENT),
+                B.Panel(B.row(B.named(D.person(2.0, color=FAIL), r"the critics", FAIL, 46), label(r"$<$", font_size=120), B.named(D.scales(2.2), r"the truth", TRUE, 46), label(r"$<$", font_size=120), B.named(D.newspaper(1.8), r"the journals", PUB, 46), buff=0.7), r"more than one says, less than the other prints", TRUE),
+                B.Panel(B.row(*[D.flask(1.9) for _ in range(3)], *[D.flask(1.9).set_opacity(0.22) for _ in range(2)], buff=0.5), r"in the laboratory, about three in five replicate", TRUE),
+                B.Panel(B.row(*[B.named(m, t, STATE, 42) for m, t in ((B.pic("clipboard", 1.6), r"plans first"), (D.laptop(2.0), r"code checked"), (B.people(5, STATE, 0.9, 5), r"many analysts"), (D.folder(1.7), r"records"))], buff=0.9), r"the field is changing how it finds out", STATE),
+                B.Panel(B.row(D.laptop(2.4), D.rocket(2.0), B.crossed(D.folder(1.7)), buff=0.9), r"machines will speed every step, the errors too", FAIL),
+            ])
         self.clear_scene()
 
     def recap(self):
-        C, R, Mv, Dd, Me, F, H, A, An, B, Mc = (load(x) for x in (
-            "camel", "replication", "multiverse", "designs", "meta", "forking", "turn", "audit", "analysts", "abm",
-            "machine"))
-        d = Dd["designs"]
+        C, R, Mv, Dd, Me, F, H, A, An, Mc = (load(x) for x in ("camel", "replication", "multiverse", "designs", "meta", "forking", "turn", "audit", "analysts", "machine"))
         items = [
-            (rf"the camel: \ published {C['caliper']['ratio']:.1f} to 1 at 1.96, \ first tries "
-             rf"{C['caliper_first']['ratio']:.1f}", PUB),
-            (r"Play it: \ results just past the line replicate about half the time", TRUE),
-            (rf"the laboratories: \ 11 of 18, \ effects 66\%; \ the simulated field {100 * R['rate']:.0f}\%", FIRST),
-            (rf"Reinhart and Rogoff, \ {Mv['n']} ways: \ the sign holds, \ the size does not, \ the cause is "
-             r"unknown", STATE),
-            (rf"designs: \ missing insignificant results {100 * (1 - d['RCT']['beta']):.0f}\% for trials, \ "
-             rf"{100 * (1 - d['IV']['beta']):.0f}\% for instruments", FAIL),
-            (rf"correction: \ {Me['ak']['theta']:.3f} recovered, \ truth {Me['theta']:.3f}, \ naive "
-             rf"{Me['naive']:.3f}".replace("-", "{-}"), ROW),
-            (rf"forking paths: \ five tries, \ {100 * F['curves']['0.6'][3]:.0f}\% false positives", FAIL),
-            (rf"the turn: \ theory {H['shares'][2][0]:.0f}\% of articles in 1983, \ {H['shares'][5][0]:.0f}\% in "
-             r"2011", STATE),
-            (rf"the audit: \ {A['n_dials']} Dials, \ {A['statuses']['contested']} contested, \ "
-             rf"{A['statuses']['settled within a range']} settled within a range", TEXT),
-            (rf"many analysts: \ spread {An['ratio']:.1f} times the standard error", PUB),
-            (r"Brock and Hommes: \ switching forecasters, \ chaos from inside", FIRST),
-            (rf"machines: \ a thousand specifications, \ {100 * Mc['fp'][3]:.0f}\% false positives", FAIL),
+            (VGroup(*[Rectangle(width=0.2, height=h, stroke_width=0, fill_color=PUB if k == 5 else GREY_B, fill_opacity=0.95) for k, h in enumerate((1.2, 0.95, 0.7, 0.55, 0.5, 1.25, 0.9, 0.6))]).arrange(RIGHT, buff=0.04, aligned_edge=DOWN), r"a camel in the record", PUB),
+            (B.coins(1, 0.4), r"just past the line: a coin toss", TRUE),
+            (B.say_(r"3 in 5", FIRST, 80), r"replicate, smaller", FIRST),
+            (B.pic("chain_break", 1.3), r"robust, and still no cause", STATE),
+            (B.pic("maze", 1.5), r"free choices invite search", FAIL),
+            (B.row(label(f"{Me['naive']:.3f}".replace("-", "{-}"), font_size=46, color=GREY_B), B.arrow(0.7), label(f"{Me['ak']['theta']:.3f}".replace("-", "{-}"), font_size=52, color=ROW), buff=0.15), r"selection, partly undone", ROW),
+            (B.pic("two_paths", 1.5), r"forking paths need no cheating", FAIL),
+            (B.row(label(rf"{H['shares'][2][0]:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{H['shares'][5][0]:.0f}\%", font_size=60, color=STATE), buff=0.2), r"theory's share, 1983 to 2011", STATE),
+            (B.pic("gauge_face", 1.5), rf"{A['statuses']['contested']} of {A['n_dials']} Dials still contested", TEXT),
+            (B.say_(rf"$\times{An['ratio']:.1f}$", PUB, 80), r"analysts, against the error bar", PUB),
+            (B.plot((lambda x: 0.5 + 0.35 * np.sin(20 * x), FIRST), w=2.4, h=1.4), r"swings from inside", FIRST),
+            (D.laptop(1.8), r"more search, and more checks", FAIL),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 67, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 67, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-seven in twelve lines. <bookmark mark='r1'/> Selection leaves a camel in the published "
             "record. <bookmark mark='r2'/> Results just past the line are coin tosses. <bookmark mark='r3'/> Three "
@@ -94,10 +76,7 @@ class Outro(VoiceoverScene):
             "the checks."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

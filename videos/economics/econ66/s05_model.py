@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ66.common import *  # noqa: F403
 
 
@@ -14,19 +17,8 @@ class Model(VoiceoverScene):
 
     def setup_world(self):
         W = load("world")
-        eq = MathTex(r"\pi'_{ni} = \frac{\pi_{ni}\,(\hat w_i\,(1+t_{ni}))^{-\theta}}"
-                     r"{\sum_k \pi_{nk}\,(\hat w_k\,(1+t_{nk}))^{-\theta}}", font_size=40).to_edge(UP, buff=0.6)
-        rows = VGroup(
-            label(r"thirteen economies: \ the twelve largest and the rest, \ CEPII's 2019 flows", font_size=21,
-                  color=GREY_A),
-            label(r"tariff revenue goes back to the country that collects it", font_size=21, color=PRICE),
-            label(rf"the United States: \ {100 * W['us_gdp_share']:.0f}\% of world spending, \ imports "
-                  rf"{100 * W['us_import_share']:.0f}\% of what it spends", font_size=21, color=US),
-            label(r"deficits set to zero first, \ so they do not drive the answer", font_size=21, color=GREY_A),
-            label(r"$\theta$, \ the trade elasticity: \ 2, \ 4 or 8", font_size=21, color=STATE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(eq, DOWN, buff=0.6)
         tag = published_tag(r"Dekle, \ Eaton and Kortum, \ IMF Staff Papers 55(3) (2008); \ Costinot and "
-                            r"Rodr\'iguez-Clare, \ Handbook (2014); \ CEPII Gravity (2019)", corner=DL, font_size=12)
+                            r"Rodr\'iguez-Clare, \ Handbook (2014); \ CEPII Gravity (2019)", corner=DL, font_size=16)
         with self.voiceover(
             "Now a tariff in the quantitative model of Part thirty-six, by exact hat algebra. <bookmark mark='a'/> "
             "Each country's spending share on each supplier changes with the supplier's wage and the tariff, raised "
@@ -38,10 +30,14 @@ class Model(VoiceoverScene):
             "not drive the answer; and we try three trade elasticities, because the evidence of chapter one says "
             "it is small in the short run and larger later."
         ) as vo:
-            self.play(Write(eq), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.world_map(5.2, color=GREY_D), D.price_tag("TARIFF", 2.2), buff=0.8), r"now, a tariff in Part 36's model", E.ACCENT),
+                B.Panel(MathTex(r"\text{share} \;\propto\; (\text{wage} \times \text{tariff})^{-\theta}", font_size=130), r"dearer suppliers lose share, at a rate theta", TARIFF),
+                B.Panel(B.row(B.many(lambda j: D.factory(1.0), 13, 7, 0.22), buff=1), r"the twelve largest economies, and the rest", ROW),
+                B.Panel(B.row(D.price_tag("TARIFF", 2.0), B.arrow(), D.capitol(2.2), B.arrow(), B.people(4, US, 1.1), buff=0.6), r"the revenue goes back to who collects it", US),
+                B.Panel(B.row(B.donut(W["us_gdp_share"], US, r=1.2), B.named(label(rf"{100 * W['us_import_share']:.0f}\%", font_size=130, color=TARIFF), r"of it, on imports", TARIFF, 46), buff=1.4), r"America: a quarter of the world's spending", US),
+                B.Panel(B.row(B.named(label(r"0", font_size=150, color=GREY_B), r"deficits, to begin", GREY_A, 46), B.named(label(r"$\theta_1\ \theta_2\ \theta_3$", font_size=130, color=PRICE), r"three elasticities", PRICE, 46), buff=1.8), r"so no assumption drives the answer", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def welfare(self):
@@ -109,23 +105,8 @@ class Model(VoiceoverScene):
     def incidence(self):
         S = load("scenarios")
         r4 = [x for x in S["rows"] if x["theta"] == 4.0 and not x["retaliation"]][0]
-        rows = VGroup(
-            VGroup(label(rf"{100 * r4['absorbed']:.0f}\%", font_size=54, color=ROW),
-                   label(r"of the tariff borne by foreigners in the model, \\ through lower wages and prices "
-                         r"abroad, \ in the long run", font_size=20, color=GREY_A)).arrange(RIGHT, buff=0.4),
-            VGroup(label(r"$\approx 0$", font_size=54, color=PRICE),
-                   label(r"borne by foreigners in the data, \ 2018--19 and 2025, \\ in the first year or two",
-                         font_size=20, color=GREY_A)).arrange(RIGHT, buff=0.4),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.6).move_to(UP * 0.6)
-        why = VGroup(
-            label(r"why: \ most imports are priced in dollars and sticky in the short run \ (Part 34);", font_size=19,
-                  color=GREY_A),
-            label(r"trade responds slowly: \ an elasticity of 0.76 in the first year, \ about 2 after a decade",
-                  font_size=19, color=GREY_A),
-            label(r"the terms-of-trade gain, \ if it comes, \ comes late", font_size=19, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(rows, DOWN, buff=0.6)
         tag = published_tag(r"Boehm, \ Levchenko and Pandalai-Nayar, \ AER 113(4) (2023); \ Gopinath, \ Itskhoki "
-                            r"and Rigobon, \ AER 100(1) (2010)", corner=DL, font_size=12)
+                            r"and Rigobon, \ AER 100(1) (2010)", corner=DL, font_size=16)
         with self.voiceover(
             "Who pays, in the model? <bookmark mark='a'/> In the long run, about "
             f"{100 * r4['absorbed']:.0f} percent of the tariff is borne abroad, through lower wages and prices in "
@@ -137,11 +118,10 @@ class Model(VoiceoverScene):
             "terms-of-trade gain the optimal-tariff argument relies on, if it comes, comes late, and only if "
             "nobody retaliates."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1], shift=RIGHT * 0.1))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(w_) for w_ in why], lag_ratio=0.5), run_time=2.0)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.price_tag("TARIFF", 2.4), B.pic("two_paths", 2.4), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"who pays, in the model?", E.ACCENT),
+                B.Panel(B.row(B.pic("hourglass", 2.0), B.donut(r4["absorbed"], ROW, r=1.3), buff=1.2), r"in the long run: this much is borne abroad", ROW),
+                B.Panel(B.row(B.pic("clock", 2.0), D.person(2.2, color=US), D.invoice(1.8), buff=0.9), r"in the data, in the first years: almost none", US),
+                B.Panel(B.bars([(0.75, r"about $\tfrac{3}{4}$", r"the first year", GREY_B), (2.0, r"about 2", r"after a decade", TARIFF)], width=1.8, buff=2.8), r"no contradiction: trade responds slowly", PRICE),
+            ], tag=tag)
         self.clear_scene()

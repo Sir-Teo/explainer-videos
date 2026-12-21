@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ6.common import *  # noqa: F403
 
 
@@ -118,24 +121,12 @@ class Slutsky(VoiceoverScene):
     def equation(self):
         b = load("bo")
         sc = b["slutsky_check"]
-        eq = MathTex(r"\frac{\partial x}{\partial p_x}", r"\qquad=\qquad", r"\frac{\partial h}{\partial p_x}",
-                     r"\qquad-\qquad", r"x\,\frac{\partial x}{\partial m}", font_size=60).move_to(UP * 1.9)
-        eq[2].set_color(SUB)
-        eq[4].set_color(INC)
-        names = VGroup(label(r"what you see", font_size=25).next_to(eq[0], DOWN, buff=0.35),
-                       label(r"substitution: \\ compensated \\ demand", font_size=25, color=SUB).next_to(
-                           eq[2], DOWN, buff=0.35),
-                       label(r"income: \ how demand \\ responds to money, \\ times how much \\ you buy",
-                             font_size=25, color=INC).next_to(eq[4], DOWN, buff=0.35))
-        nums = MathTex(rf"{sc['dx_dp']:.3f}", r"\;=\;", rf"{sc['dh_dp']:.3f}", r"\;-\;",
-                       rf"{sc['x0']:.1f} \times {sc['x_dx_dm'] / sc['x0']:.2f}", font_size=46).next_to(names, DOWN,
-                                                                                                 buff=0.45)
-        nums[2].set_color(SUB)
-        nums[4].set_color(INC)
-        unit = label(r"Bo at fish \$10: \ fish per dollar of price", font_size=22, color=GREY_B).next_to(nums, DOWN,
-                                                                                                       buff=0.3)
-        sign = label(r"the substitution term is never positive: \ compensated demand always slopes down",
-                     font_size=28, color=SUB).to_edge(DOWN, buff=0.4)
+        def slut(k=None):
+            # the equation with one term lit
+            m = MathTex(r"\frac{\partial x}{\partial p}", r"=", r"\frac{\partial h}{\partial p}", r"-", r"x\,\frac{\partial x}{\partial m}", font_size=150)
+            for n, c in ((0, FISHC), (2, SUB), (4, INC)):
+                m[n].set_color(c if k in (None, n) else GREY_D)
+            return m
         with self.voiceover(
             "In symbols, for a small price change, this is the Slutsky equation. <bookmark mark='a'/> On the left, "
             "how the quantity bought responds to the price: what you actually see. <bookmark mark='b'/> First on "
@@ -149,42 +140,19 @@ class Slutsky(VoiceoverScene):
             "holding satisfaction fixed, a dearer good is always bought less, or no more. We'll see why in chapter "
             "five."
         ) as vo:
-            self.play(Write(eq), run_time=1.6)
-            vo.wait_until("a")
-            self.play(FadeIn(names[0]), Indicate(eq[0], color=E.ACCENT))
-            vo.wait_until("b")
-            self.play(FadeIn(names[1]), Indicate(eq[2], color=SUB))
-            vo.wait_until("c")
-            self.play(FadeIn(names[2]), Indicate(eq[4], color=INC))
-            vo.wait_until("d")
-            self.play(FadeIn(nums), FadeIn(unit))
-            vo.wait_until("e")
-            self.play(FadeIn(sign, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(slut(), r"the Slutsky equation", E.ACCENT),
+                B.Panel(slut(0), r"what you see: the price moves what you buy", FISHC),
+                B.Panel(slut(2), r"substitution: Hicks's demand, with satisfaction held fixed", SUB),
+                B.Panel(slut(4), r"income: buy more of it, and it makes you poorer", INC),
+                B.Panel(MathTex(rf"{sc['dx_dp']:.3f}", r"=", rf"{sc['dh_dp']:.3f}", r"-", rf"{sc['x0']:.1f} \times {sc['x_dx_dm'] / sc['x0']:.2f}", font_size=130), r"Bo's fish, at ten dollars each", FISHC),
+                B.Panel(MathTex(r"\frac{\partial h}{\partial p}", r"\leq 0", font_size=230, color=SUB), r"always: hold satisfaction fixed, and dearer means less", SUB),
+            ])
         self.clear_scene()
 
     def elasticity_form(self):
         b = load("bo")
         d = load("diet")
-        eq = MathTex(r"\varepsilon", r"\;=\;", r"\varepsilon^{h}", r"\;-\;", r"w\,\eta", font_size=66).to_edge(
-            UP, buff=0.6)
-        eq[2].set_color(SUB)
-        eq[4].set_color(INC)
-        legend = label(r"$\varepsilon$: price elasticity; \ $\varepsilon^h$: compensated; \ $w$: budget share; "
-                       r"\ $\eta$: income elasticity", font_size=26, color=GREY_B).next_to(eq, DOWN, buff=0.3)
-        rows = VGroup(
-            VGroup(label(r"Bo, fish", font_size=30, color=WHO["bo"]),
-                   MathTex(rf"{b['own']:.1f} = {b['hicks_own']:.1f} - {b['share']:.1f}\times {b['income_el']:.0f}",
-                           font_size=42)).arrange(RIGHT, buff=0.5),
-            VGroup(label(r"Play it, coconuts", font_size=30, color=GIFF),
-                   MathTex(rf"+{d['eps']:.2f} = {abs(d['eps_hicks']):.2f} - {d['share']:.2f}\times"
-                           rf"({d['eta']:.2f})", font_size=42)).arrange(RIGHT, buff=0.5),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(legend, DOWN, buff=0.55)
-        recipe = VGroup(
-            label(r"demand slopes up only if:", font_size=31, color=GIFF),
-            label(r"the good is inferior \ ($\eta < 0$)", font_size=28),
-            label(r"it takes a large share of the budget \ ($w$ large)", font_size=28),
-            label(r"and there is little room to substitute \ ($\varepsilon^h$ near 0)", font_size=28),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(rows, DOWN, buff=0.5)
         with self.voiceover(
             "Divide through and you get the same equation in elasticities, which is how it's used. "
             "<bookmark mark='a'/> The price elasticity equals the compensated elasticity minus the budget share "
@@ -200,13 +168,11 @@ class Slutsky(VoiceoverScene):
             "must be little room to substitute away from it. Which kind of household fits that recipe is the next "
             "chapter."
         ) as vo:
-            self.play(Write(eq), FadeIn(legend), run_time=1.6)
-            vo.wait_until("a")
-            self.play(Indicate(eq, color=E.ACCENT))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1], shift=RIGHT * 0.2))
-            vo.wait_until("d")
-            self.play(LaggedStart(*[FadeIn(r_) for r_ in recipe], lag_ratio=0.5), run_time=3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.say_(r"\%", SUB, 190), label(r"per", font_size=80), B.say_(r"\%", INC, 190), buff=0.8), r"the same equation, as it's used", E.ACCENT),
+                B.Panel(MathTex(r"\varepsilon", r"=", r"\varepsilon_h", r"-", r"s\,\eta", font_size=230).set_color_by_tex(r"\varepsilon_h", SUB).set_color_by_tex(r"s\,\eta", INC), r"swapping, less budget share times income's pull", E.ACCENT),
+                B.Panel(MathTex(rf"{b['own']:.1f}", r"=", rf"{b['hicks_own']:.1f}", r"-", rf"{b['share']:.1f} \times {b['income_el']:.0f}", font_size=170), r"Bo: all of it checks", FISHC),
+                B.Panel(MathTex(rf"{d['eps']:+.2f}", r"=", r"0", r"-", rf"{d['share']:.2f} \times ({d['eta']:.2f})", font_size=160), r"the poor household, and its coconuts: demand slopes up", GIFF),
+                B.Panel(B.row(*[B.note_(t, GIFF, 50, 4.0) for t in (r"1. inferior", r"2. a large share", r"3. hard to swap")], buff=0.35), r"the recipe. which household fits it? next chapter", GIFF),
+            ])
         self.clear_scene()

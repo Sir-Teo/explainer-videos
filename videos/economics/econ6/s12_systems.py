@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ6.common import *  # noqa: F403
 
 
@@ -48,19 +51,6 @@ class Systems(VoiceoverScene):
         self.clear_scene()
 
     def aids(self):
-        eq = MathTex(r"w_i", r"=", r"\alpha_i", r"+", r"\sum_j \gamma_{ij}\log p_j", r"+",
-                     r"\beta_i \log\frac{m}{P(p)}", font_size=56).to_edge(UP, buff=0.9)
-        eq[4].set_color(SUB)
-        eq[6].set_color(HICKS)
-        notes = VGroup(
-            label(r"$w_i$: \ the share of the budget on good $i$", font_size=26),
-            label(r"$\gamma_{ij}$: \ how shares respond to prices", font_size=26, color=SUB),
-            label(r"$\beta_i$: \ to real income: \ $\beta_i < 0$ a necessity, \ $\beta_i > 0$ a luxury", font_size=26,
-                  color=HICKS),
-            label(r"homogeneity: \ $\sum_j \gamma_{ij} = 0$; \quad symmetry: \ $\gamma_{ij} = \gamma_{ji}$",
-                  font_size=26, color=E.ACCENT),
-            label(r"each a linear restriction, \ so each can be tested", font_size=24, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(eq, DOWN, buff=0.7)
         with self.voiceover(
             "Here is the almost ideal demand system for one good. <bookmark mark='a'/> The share of the budget "
             "spent on it is a constant, <bookmark mark='b'/> plus terms in the logs of every price, "
@@ -71,48 +61,22 @@ class Systems(VoiceoverScene):
             "fish equation. <bookmark mark='e'/> Each is a linear restriction on the coefficients, so each can be "
             "tested."
         ) as vo:
-            self.play(Write(eq), run_time=1.8)
-            vo.wait_until("a")
-            self.play(Indicate(eq[0:3], color=E.ACCENT), FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(Indicate(eq[4], color=SUB), FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(Indicate(eq[6], color=HICKS), FadeIn(notes[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(notes[4]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(MathTex(r"w_i = \alpha_i + \sum_j \gamma_{ij} \ln p_j + \beta_i \ln\frac{m}{P}", font_size=130), r"the almost ideal demand system, for one good", E.ACCENT),
+                B.Panel(B.row(MathTex(r"\alpha_i", font_size=190), B.donut(0.35, FISHC, r=1.15, says=r"$\alpha$"), buff=1.2), r"its share of the budget starts at a constant", FISHC),
+                B.Panel(B.row(MathTex(r"\sum_j \gamma_{ij} \ln p_j", font_size=150), *[D.price_tag("$", 1.3) for _ in range(3)], buff=0.5), r"plus every price", SUB),
+                B.Panel(B.row(B.named(MathTex(r"\beta < 0", font_size=140, color=COCO), r"a necessity", COCO, 48), B.named(MathTex(r"\beta > 0", font_size=140, color=INC), r"a luxury", INC, 48), buff=2.4), r"plus real income: its sign sorts the goods", INC),
+                B.Panel(B.row(B.named(MathTex(r"\textstyle\sum_j \gamma_{ij} = 0", font_size=120), r"homogeneity", GREY_A, 48), B.named(MathTex(r"\gamma_{ij} = \gamma_{ji}", font_size=120), r"symmetry", GREY_A, 48), buff=1.4), r"theory's two rules, on the coefficients", HICKS),
+                B.Panel(B.row(D.magnifier(1.2), B.pic("clipboard", 2.2), buff=1.0), r"so each one can be tested", E.ACCENT),
+            ])
         self.clear_scene()
 
     def island(self):
         sv = load("survey")
-        goods = sv["goods"]
         T, Est = np.array(sv["truth"]["marshall"]), np.array(sv["symmetry"]["marshall"])
         ti, ei = np.array(sv["truth"]["income"]), np.array(sv["symmetry"]["income"])
-        head_cells = [label(r"", font_size=20)] + [label(rf"price of {g}", font_size=22, color=GREY_A) for g in goods] + \
-                     [label(r"income", font_size=22, color=HICKS)]
-        cells = list(head_cells)
-        for i, g in enumerate(goods):
-            cells.append(label(g, font_size=24, color=[FISHC, COCO, GREY_A][i]))
-            for j in range(3):
-                col = E.ACCENT if i == j else WHITE
-                cells.append(VGroup(label(rf"{Est[i, j]:+.2f}", font_size=25, color=col),
-                                    label(rf"planted {T[i, j]:+.2f}", font_size=16, color=GREY_B)).arrange(
-                    DOWN, buff=0.04))
-            cells.append(VGroup(label(rf"{ei[i]:.2f}", font_size=25, color=HICKS),
-                                label(rf"planted {ti[i]:.2f}", font_size=16, color=GREY_B)).arrange(DOWN, buff=0.04))
-        tab = VGroup(*cells).arrange_in_grid(rows=4, cols=5, buff=(0.55, 0.35)).move_to(LEFT * 1.6 + DOWN * 0.2)
         tests = sv["none"]["tests"]
-        side = VGroup(
-            label(rf"{sv['n']:,} households".replace(",", "{,}"), font_size=26),
-            label(rf"20 villages $\times$ 12 months \\ of prices", font_size=22, color=GREY_A),
-            label(r"fitted with symmetry imposed", font_size=22, color=GREY_A),
-            label(rf"homogeneity: \ $p = {tests['homogeneity']['p']:.2f}$", font_size=25, color=E.ACCENT),
-            label(rf"symmetry: \ $p = {tests['symmetry']['p']:.2f}$", font_size=25, color=E.ACCENT),
-            label(r"the Island's households \\ pass both, \ as planted", font_size=22, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).to_edge(RIGHT, buff=0.4)
-        head = label(r"price and income elasticities from the Island's survey", font_size=30).to_edge(UP, buff=0.45)
-        tag = island_tag(r"simulated: a planted AIDS, estimated by iterated least squares", corner=DR, font_size=13)
+        tag = island_tag(r"simulated: a planted AIDS, estimated by iterated least squares", corner=DR, font_size=16)
         with self.voiceover(
             "On the Island we can watch the system work. <bookmark mark='a'/> Six thousand households in twenty "
             "villages, surveyed over twelve months, buy fish, coconuts and cloth at prices that differ from village "
@@ -126,15 +90,13 @@ class Systems(VoiceoverScene):
             "rejected. They suspected not irrational consumers but a model too simple for aggregate data that "
             "move slowly over time, and that's been the debate ever since."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(side[0]), FadeIn(side[1]), FadeIn(tab), run_time=2)
-            vo.wait_until("b")
-            self.play(FadeIn(side[2]), Indicate(tab[2 * 5 + 2], color=E.ACCENT), Indicate(tab[3 * 5 + 4], color=HICKS))
-            vo.wait_until("c")
-            self.play(FadeIn(side[3]), FadeIn(side[4]), FadeIn(side[5]))
-            vo.wait_until("d")
-            self.play(Indicate(side[3], color=GIFF))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("clipboard", 2.2), D.house(2.0), D.magnifier(1.1), buff=0.8), r"on the Island, we can watch it work", E.ACCENT),
+                B.Panel(B.row(B.named(label(f"{sv['n']:,}".replace(",", "{,}"), font_size=130), r"households", GREY_A, 46), B.pic("fish", 1.4), coconut(0.6), D.tshirt(1.4, INC), D.storm(1.7), buff=0.7), r"storms move the prices, not demand", FISHC),
+                B.Panel(B.row(B.named(label(rf"${Est[1, 1]:.2f}$", font_size=140, color=COCO), r"coconuts: price", COCO, 46), B.named(label(rf"${ei[2]:+.2f}$", font_size=140, color=INC), r"cloth: income", INC, 46), B.pic("shield_check", 1.8), buff=1.2), r"the estimates land on the truth we planted", E.ACCENT),
+                B.Panel(B.row(*[B.named(label(rf"$p = {tests[k]['p']:.2f}$", font_size=110, color=PASS), t, PASS, 48) for k, t in (("homogeneity", r"homogeneity"), ("symmetry", r"symmetry"))], buff=1.8), r"neither rule is rejected, as it shouldn't be", PASS),
+                B.Panel(B.row(B.crossed(B.pic("clipboard", 2.0)), label(r"1954--74", font_size=120), B.pic("scatter", 2.0), buff=0.8), r"real Britain rejected one: is the model too simple?", GIFF),
+            ], tag=tag)
         self.clear_scene()
 
     def gorman(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ11.common import *  # noqa: F403
 
 MIXED = "#F2C14E"
@@ -123,13 +126,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what will people do, \ when each is predicting the others?", font_size=29, color=ANA),
-            label(r"when does selfishness defeat everyone, \ and when does cooperation survive?", font_size=29,
-                  color=COOP),
-            label(r"and how well does the theory predict real people?", font_size=29, color=LEVEL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Until now, every decision in this series was made against prices or nature, never against another "
             "mind. This part asks: what happens when my best choice depends on yours, and yours on mine? "
@@ -137,10 +133,12 @@ class Hook(VoiceoverScene):
             "<bookmark mark='b'/> When does selfishness leave everyone worse off, and when does cooperation survive? "
             "<bookmark mark='c'/> And how well does the theory predict what real people do?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3, color=ANA), VGroup(B.arrow(2.2), B.arrow(2.2).flip()).arrange(DOWN, buff=0.4), D.person(2.3, color=BO), buff=0.9), r"what if my best choice depends on yours?", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=ANA), B.pic("brain", 1.8), B.pic("brain", 1.8), D.person(2.0, color=BO), label("?", font_size=150, color=E.ACCENT), buff=0.6), r"what do people do, when each predicts the rest?", LEVEL),
+                B.Panel(B.row(B.named(B.row(D.person(1.7, color=DEFECT), D.person(1.7, color=DEFECT), buff=0.3), r"both worse off?", DEFECT, 46), label(r"or", font_size=60), B.named(B.pic("matching", 1.8), r"cooperation?", COOP, 46), buff=1.2), r"what does selfishness lead to?", COOP),
+                B.Panel(B.row(D.book(2.2), B.arrow(), B.people(6, EQ, 1.1, 3), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"and does the theory predict real people?", EQ),
+            ])
         self.clear_scene()
 
     def title(self):

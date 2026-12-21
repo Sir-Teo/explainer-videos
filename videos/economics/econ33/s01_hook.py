@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ33.common import *  # noqa: F403
 
 
@@ -85,22 +88,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why does a little bad news become a crisis? \ amplification", font_size=26, color=CREDIT),
-            label(r"what did 2008 look like from the inside, \ in order?", font_size=26, color=HOUSE),
-            label(r"can crises be predicted, \ and what can be done about them?", font_size=26, color=CRISIS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: why do financial systems blow up, and why is it so hard to see it coming? "
             "<bookmark mark='a'/> Why does a little bad news, a fall in house prices or one bank's losses, become a "
             "collapse of the whole system? <bookmark mark='b'/> What did 2008 look like, in order, from the inside? "
             "<bookmark mark='c'/> And can crises be predicted, and what can be done before and after?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.bank_building(3.0), B.pic("eye_crossed", 2.2), buff=1.0), r"why do they blow up, and why does no one see it?", E.ACCENT),
+                B.Panel(B.row(D.house(1.2), B.arrow(), *[D.bank_building(1.4 + 0.5 * k).rotate(-0.12 * k) for k in range(3)], buff=0.5), r"how does a little bad news bring down everything?", CRISIS),
+                B.Panel(B.row(label(r"2008", font_size=170, color=CRISIS), D.newspaper(2.0), buff=1.0), r"what did it look like, from the inside?", CRISIS),
+                B.Panel(B.row(D.magnifier(1.2), B.pic("clock", 2.2), D.wrench(1.9), buff=0.9), r"can it be predicted, and what can be done?", CB),
+            ])
         self.clear_scene()
 
     def title(self):

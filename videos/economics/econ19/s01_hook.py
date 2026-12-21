@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ19.common import *  # noqa: F403
 
 
@@ -78,12 +81,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what kept almost everyone near subsistence for millennia?", font_size=29, color=WAGE),
-            label(r"why did the escape begin in north-western Europe, \ around 1800?", font_size=29, color=GDP),
-            label(r"and why did people, \ once richer, \ choose to have fewer children?", font_size=29, color=POP),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Act Five is about the long run, and it begins with the oldest question in economics. Why was almost "
             "everyone poor for almost all of history, and what changed? <bookmark mark='a'/> What kept nearly "
@@ -91,10 +88,12 @@ class Hook(VoiceoverScene):
             "north-western Europe, around 1800, and not somewhere else, or earlier? <bookmark mark='c'/> And why, "
             "once they were richer, did people choose to have fewer children, the opposite of what Malthus expected?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.plot((lambda x: 0.08 if x < 0.82 else 0.08 + 0.85 * ((x - 0.82) / 0.18) ** 1.6, GDP), w=5.4, h=3.0), label("?", font_size=190, color=E.ACCENT), buff=0.9), r"almost everyone was poor. what changed? (schematic)", E.ACCENT),
+                B.Panel(B.row(B.people(10, POP, 1.1, 5), D.wheat(2.0), B.pic("lock", 1.8), buff=0.8), r"what kept people near subsistence?", POP),
+                B.Panel(B.row(D.world_map(4.2, color=GREY_D), D.factory(2.4), label(r"1800", font_size=110, color=UK), buff=0.7), r"why there, and why then?", UK),
+                B.Panel(B.row(B.named(B.row(D.person(1.8), B.people(5, BIRTH, 0.8, 5), buff=0.3), r"poor", GREY_A, 46), B.arrow(), B.named(B.row(D.person(1.8, color=GDP), B.people(2, BIRTH, 0.8, 2), buff=0.3), r"richer", GDP, 46), buff=0.8), r"and why did the richer have fewer children? (schematic)", BIRTH),
+            ])
         self.clear_scene()
 
     def title(self):

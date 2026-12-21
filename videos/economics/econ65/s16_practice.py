@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ65.common import *  # noqa: F403
 
 
@@ -40,19 +43,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def cautions(self):
-        head = label(r"three cautions from this part", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            VGroup(label(r"1. \ Exposed is not automated", font_size=26, color=MACH),
-                   label(r"a task a model could speed up is a possibility: \ adoption, \ cost and new tasks decide",
-                         font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"2. \ A task is not a job, \ and a job is not the economy", font_size=26, color=GDP),
-                   label(r"time saved on a set task must pass through adoption, \ prices and Hulten's weights "
-                         r"before it is growth", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT,
-                                                                                    buff=0.1),
-            VGroup(label(r"3. \ Watch the tasks left to people", font_size=26, color=WORK),
-                   label(r"with complements, \ the work machines cannot do sets the pace, \ and its pay",
-                         font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.7)
         with self.voiceover(
             "Three cautions from this part. <bookmark mark='a'/> Exposed is not automated. A task a model could "
             "speed up is a possibility; adoption, cost and new tasks decide what happens. <bookmark mark='b'/> A "
@@ -61,8 +51,10 @@ class Practice(VoiceoverScene):
             "tasks left to people. When tasks are complements, the work machines cannot do sets the pace of "
             "growth, and what it pays."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.note_(str(k), MACH, 100, 1.8) for k in range(1, 4)], buff=0.7), r"three cautions", E.ACCENT),
+                B.Panel(B.row(B.named(D.magnifier(1.0), r"exposed", TEXT, 48), label(r"$\neq$", font_size=140), B.named(B.pic("robot_head", 1.9), r"automated", MACH, 48), buff=1.3), r"1. possible isn't done", MACH),
+                B.Panel(B.row(B.named(Square(0.7, stroke_width=0, fill_color=MACH, fill_opacity=0.95), r"a task", MACH, 46), label(r"$\neq$", font_size=110), B.named(D.briefcase(1.9), r"a job", WORK, 46), label(r"$\neq$", font_size=110), B.named(B.city(2.8), r"the economy", GDP, 46), buff=0.8), r"2. each step dilutes the time saved", GDP),
+                B.Panel(B.row(B.many(lambda j: B.pic("robot_head", 0.9), 4, 4, 0.25), D.person(2.0, color=WORK), B.pic("hourglass", 1.8), buff=0.8), r"3. what's left to people sets the pace, and the pay", WORK),
+            ])
         self.clear_scene()

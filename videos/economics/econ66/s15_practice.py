@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ66.common import *  # noqa: F403
 
 
@@ -72,18 +75,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def cautions(self):
-        head = label(r"three cautions from this part", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            VGroup(label(r"1. \ A tariff is a tax, \ paid mostly at home", font_size=26, color=PRICE),
-                   label(r"in the first years at least; \ any gain from the terms of trade comes late and invites "
-                         r"answers", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"2. \ A bilateral balance is not a scorecard", font_size=26, color=US),
-                   label(r"the overall balance is saving minus investment; \ the bilateral ones are mostly "
-                         r"specialization", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"3. \ Industrial policy needs a test", font_size=26, color=FREE),
-                   label(r"temporary, \ disciplined by exports, \ aimed at learning that spills over, \ and "
-                         r"evaluated", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.7)
         with self.voiceover(
             "Three cautions from this part. <bookmark mark='a'/> A tariff is a tax, paid mostly at home, at least "
             "in the first years; any gain from the terms of trade comes late and invites answers. <bookmark "
@@ -92,8 +83,10 @@ class Practice(VoiceoverScene):
             "a test: temporary, disciplined by having to sell abroad, aimed at learning that spills over, and "
             "evaluated by a design, not by the industry's own account."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.note_(str(k), TARIFF, 100, 1.8) for k in range(1, 4)], buff=0.7), r"three cautions", E.ACCENT),
+                B.Panel(B.row(D.price_tag("TARIFF", 2.4), label("=", font_size=120), D.invoice(2.0), D.house(1.9), buff=0.7), r"1. a tariff is a tax, paid mostly at home", TARIFF),
+                B.Panel(B.row(B.crossed(D.trophy(2.0)), D.fund_jar(1.8), label("$-$", font_size=130), D.tower_crane(2.4), buff=0.7), r"2. a balance isn't a scorecard: it's saving less investment", US),
+                B.Panel(B.row(*[B.named(m, t, FREE, 42) for m, t in ((B.pic("hourglass", 1.6), r"temporary"), (D.sailboat(1.8), r"must sell abroad"), (B.pic("light_bulb", 1.6), r"learning spills"), (D.magnifier(0.8), r"tested"))], buff=0.9), r"3. industrial policy needs a test", FREE),
+            ])
         self.clear_scene()

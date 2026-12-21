@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ6.common import *  # noqa: F403
 
 
@@ -69,20 +72,7 @@ class Hook(VoiceoverScene):
 
     def result(self):
         h = tables.JENSEN_MILLER_2008.data["hunan"]
-        q = label(r"cheaper rice: \ did they eat more rice?", font_size=36).to_edge(UP, buff=0.6)
-        expect = VGroup(label(r"what any textbook predicts", font_size=30, color=GREY_A),
-                        label(r"price $\downarrow$ \quad $\Rightarrow$ \quad rice $\uparrow$", font_size=48,
-                              color=IC)).arrange(DOWN, buff=0.3)
-        found = VGroup(label(r"what Hunan's poor-but-not-poorest households did", font_size=30, color=GREY_A),
-                       label(r"price $\downarrow$ \quad $\Rightarrow$ \quad rice $\downarrow$", font_size=48,
-                             color=GIFF)).arrange(DOWN, buff=0.3)
-        VGroup(expect, found).arrange(RIGHT, buff=1.0).move_to(UP * 0.6)
-        num = label(rf"rice 1\% dearer \ $\Rightarrow$ \ {h['share_le_080'][0]:.2f}\% \emph{{more}} rice "
-                    r"\\ (households getting under 80\% of their calories from rice)", font_size=28,
-                    color=GIFF).next_to(VGroup(expect, found), DOWN, buff=0.8)
-        foot = label(r"they bought more rice when the vouchers ended, \ and less while they had them", font_size=24,
-                     color=GREY_A).next_to(num, DOWN, buff=0.4)
-        tag = published_tag(r"Jensen and Miller, AER (2008), table 3", corner=DR, font_size=15)
+        tag = published_tag(r"Jensen and Miller, AER (2008), table 3", corner=DR, font_size=16)
         with self.voiceover(
             "So: when rice got cheaper, did they eat more rice? <bookmark mark='a'/> Every textbook says yes. "
             "That's the law of demand, the most basic prediction in economics. <bookmark mark='b'/> In Hunan, among "
@@ -91,14 +81,12 @@ class Hook(VoiceoverScene):
             "one percent rise in the price of rice raised those households' rice consumption by about 0.45 "
             "percent. Demand sloped up."
         ) as vo:
-            self.play(FadeIn(q), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(expect, shift=UP * 0.2))
-            vo.wait_until("b")
-            self.play(FadeIn(found, shift=UP * 0.2), FadeIn(foot))
-            vo.wait_until("c")
-            self.play(FadeIn(num, shift=UP * 0.1))
-            self.play(Indicate(found[1], color=GIFF))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.price_tag("RICE", 2.4), B.arrow(1.8, GIFF).rotate(-PI / 2), D.wheat(2.0), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"rice got cheaper: did they eat more?", E.ACCENT),
+                B.Panel(B.row(D.book(2.6), B.plot((lambda x: 0.85 - 0.7 * x, BUDGET), w=3.8, h=2.4), buff=1.0), r"every textbook: yes. the law of demand", BUDGET),
+                B.Panel(B.row(*[B.named(m, t, c, 46) for m, t, c in ((D.wheat(1.9), r"before", GREY_A), (B.row(D.certificate(1.9, title="VOUCHER"), D.wheat(1.3), buff=0.3), r"with vouchers: less", GIFF), (D.wheat(1.9), r"after: more again", GREY_A))], buff=1.0), r"Hunan, the poor but not the poorest: no (schematic)", GIFF),
+                B.Panel(B.row(B.named(B.say_(r"$+1\%$", GREY_A, 140), r"the price", GREY_A, 48), B.arrow(), B.named(B.say_(r"$+0.45\%$", GIFF, 140), r"rice eaten", GIFF, 48), buff=0.9), r"demand sloped up", GIFF),
+            ], tag=tag)
         self.clear_scene()
 
     def rumour(self):
@@ -161,23 +149,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.7)
-        rows = VGroup(
-            label(r"how does one price change split into two effects?", font_size=30, color=WHITE),
-            label(r"when can demand slope up, \ and who is it for?", font_size=30, color=GIFF),
-            label(r"what is a price change worth in dollars, \ and what does it do to the cost of living?",
-                  font_size=30, color=HICKS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "So this part asks: when a price changes, what happens to what people buy, and to how well off they "
             "are? <bookmark mark='a'/> How does a single price change split into two effects? "
             "<bookmark mark='b'/> When can demand slope up, and for whom? <bookmark mark='c'/> And what is a price "
             "change worth in dollars: to one household, and to the cost of living of a whole country?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.price_tag("$", 2.4), B.arrow(), D.cart(2.4), D.person(2.2), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"a price changes: what do people buy, and how do they feel?", E.ACCENT),
+                B.Panel(B.row(D.price_tag("$", 2.2), B.pic("two_paths", 2.6), VGroup(B.note_(r"swap", SUB, 60, 3.0), B.note_(r"poorer", INC, 60, 3.0)).arrange(DOWN, buff=0.4), buff=0.7), r"how does it split in two?", SUB),
+                B.Panel(B.row(B.plot((lambda x: 0.12 + 0.72 * x, GIFF), names=((r"quantity", 0.5, -0.13, GREY_A), (r"price", -0.12, 0.6, GREY_A))), buff=1), r"when can demand slope up, and for whom?", GIFF),
+                B.Panel(B.row(D.person(2.2), B.say_(r"\$ ?", E.ACCENT, 170), D.house(2.0), B.people(6, GREY_B, 0.9, 3), buff=0.8), r"what is it worth, to one home and to a country?", HICKS),
+            ])
         self.clear_scene()
 
     def title(self):

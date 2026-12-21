@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -44,19 +47,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"Eaton and Kortum (2002): \ Ricardo with many countries and random productivity, \ the engine of "
-                  r"Part 36", font_size=21, color=GAIN),
-            label(r"how large are the gains with many sectors and intermediate goods?", font_size=22,
-                  color=CAPITAL),
-            label(r"how fast does comparative advantage change, \ and can policy change it?", font_size=22,
-                  color=ISLAND),
-            label(r"who inside a country gains, \ and how long adjustment takes", font_size=22, color=TARIFF),
-            label(r"trade in services and in tasks, \ not just goods", font_size=22, color=FISH),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
         tag = published_tag(r"Eaton and Kortum, \ \emph{Econometrica} 70(5) (2002); \ Costinot and "
-                            r"Rodr\'iguez-Clare (2014)", corner=DR, font_size=12)
+                            r"Rodr\'iguez-Clare (2014)", corner=DR, font_size=16)
         with self.voiceover(
             "The open questions. <bookmark mark='a'/> In 2002 Jonathan Eaton and Samuel Kortum turned Ricardo into "
             "a model of many countries, each drawing its productivity in each good at random; it is the engine of "
@@ -66,8 +58,12 @@ class Frontier(VoiceoverScene):
             "country gains, and how long adjustment takes. <bookmark mark='e'/> And trade in services and in tasks, "
             "which the old theories were not built for."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 2.2), D.world_map(4.4, color=GREY_D), buff=0.9), r"Eaton and Kortum, 2002: productivity drawn at random", WINE),
+                B.Panel(B.row(D.gear(0.75), B.arrow(), D.engine(1.7), B.arrow(), D.car(2.4), buff=0.6), r"how large, when parts are traded too?", GAIN),
+                B.Panel(B.row(D.capitol(2.2), B.arrow(), D.factory(2.4), label("?", font_size=150, color=E.ACCENT), buff=0.7), r"can policy change what a country is good at?", TARIFF),
+                B.Panel(B.row(D.person(2.2, color=GAIN), D.person(2.2, color=CRISIS), B.pic("hourglass", 2.0), buff=0.9), r"who gains inside, and how long does it take?", CRISIS),
+                B.Panel(B.row(D.headset(1.7), D.laptop(2.4), D.calculator(1.4), buff=0.9), r"and what of services, and single tasks?", CALM),
+            ], tag=tag)
         self.clear_scene()

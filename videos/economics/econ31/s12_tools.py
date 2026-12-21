@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 
@@ -14,21 +17,8 @@ class Tools(VoiceoverScene):
         self.ycc()
 
     def guidance(self):
-        rows = VGroup(
-            label(r"forward guidance: \ promises about the path of the rate", font_size=27, color=E.ACCENT),
-            label(r"August 2011: \ ``exceptionally low levels for the federal funds rate at least through mid-2013''",
-                  font_size=21, color=CB),
-            label(r"December 2012: \ at least while unemployment is above 6$\tfrac{1}{2}$\%, \ and inflation "
-                  r"projected no more than \\ half a point above 2\%", font_size=21, color=CB),
-            label(r"what it did: \ moved expected short rates \ (the 2-year yield) \ much more than the 10-year",
-                  font_size=21, color=PRICE),
-            label(r"Swanson: \ guidance moved short and medium yields; \ purchases moved the longest", font_size=21,
-                  color=BOND),
-            label(r"Part 30's puzzle: \ in the model, \ promises are worth far more than in the data", font_size=21,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"FOMC statements of 9 August 2011 and 12 December 2012; \ Swanson, \ \emph{JME} 118 "
-                            r"(2021)", corner=DR, font_size=12)
+                            r"(2021)", corner=DR, font_size=16)
         with self.voiceover(
             "At zero, a central bank can still promise. <bookmark mark='a'/> In August 2011 the Federal Reserve "
             "said it expected to keep its rate exceptionally low at least through mid-2013: a date. "
@@ -41,10 +31,14 @@ class Tools(VoiceoverScene):
             "them came close to the enormous power that Part 30's model gives a promise: the forward guidance "
             "puzzle, seen from the data's side."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.say_(r"0\%", RATE, 150), D.bank_building(2.2), B.bubble(r"we promise\ldots", CB, 62), buff=0.6), r"at zero, a bank can still promise", E.ACCENT),
+                B.Panel(B.row(label(r"2011", font_size=110, color=GREY_B), B.bubble(r"low until mid-2013", CB, 68), buff=0.7), r"first, a date", CB),
+                B.Panel(B.row(B.named(label(r"$> 6.5\%$", font_size=130, color=OUTPUT), r"unemployment", OUTPUT, 48), label(r"and", font_size=60), B.named(label(r"$\leq 2.5\%$", font_size=130, color=INFL), r"projected inflation", INFL, 48), buff=1.0), r"then, 2012: conditions", CB),
+                B.Panel(B.row(B.bubble(r"low for longer", CB, 58), B.arrow(), B.named(D.certificate(2.6, title="2 YEARS"), r"yields fall", BOND, 48), buff=0.7), r"so it shows in two-year yields", BOND),
+                B.Panel(B.row(B.named(D.certificate(2.0, title="SHORT"), r"promises move these", CB, 44), B.named(D.certificate(3.0, title="LONG"), r"purchases move these", BOND, 44), buff=1.8), r"Eric Swanson tells the two tools apart", E.ACCENT),
+                B.Panel(B.row(B.named(D.rocket(2.4), r"in the model", GREY_A, 48), label(r"$\gg$", font_size=130), B.named(D.sailboat(1.4), r"in the data", CB, 48), buff=1.3), r"the forward guidance puzzle, from the data's side", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def negative(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ31.common import *  # noqa: F403
 
 CHIP = ("#7FD1B9", "#F2C14E", "#F25F5C")
@@ -16,19 +19,8 @@ class PlayIt(VoiceoverScene):
 
     def desk(self):
         P = load("playit")
-        board = VGroup(
-            label(r"early 1979: \ what is on your desk", font_size=28, color=E.ACCENT),
-            label(rf"consumer prices over 1978: \ up {P['pi']:.1f}\%", font_size=25, color=INFL),
-            label(rf"output growth since 1947: \ {P['trend_growth']:.1f}\% a year on average", font_size=25,
-                  color=GREY_A),
-            label(rf"output at the end of 1978: \ {abs(P['gap_rt']):.1f}\% below that trend", font_size=25,
-                  color=OUTPUT),
-            label(rf"the federal funds rate: \ {P['ff']:.1f}\%", font_size=25, color=RATE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.4)
-        note_ = label(r"the data as published in February 1979, \ from the Philadelphia Fed's real-time archive",
-                      font_size=19, color=GREY_B).to_edge(DOWN, buff=0.7)
         tag = data_tag(r"Philadelphia Fed, \ Real-Time Data Set (vintage 1979Q1); \ BLS CPI and the funds rate via "
-                       r"FRED", corner=DR, font_size=12)
+                       r"FRED", corner=DR, font_size=16)
         with self.voiceover(
             "Your turn in the chair. It is early 1979, and this is what is on your desk. <bookmark mark='a'/> "
             f"Consumer prices rose {P['pi']:.1f} percent over 1978. <bookmark mark='b'/> Since 1947, American output "
@@ -38,12 +30,14 @@ class PlayIt(VoiceoverScene):
             f"is {P['ff']:.0f} percent. <bookmark mark='e'/> These are the numbers as they were published at the "
             "time, from an archive the Federal Reserve Bank of Philadelphia keeps of every release."
         ) as vo:
-            self.play(FadeIn(board[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", board[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(note_))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=YOU), D.folder(2.2), label(r"1979", font_size=150), buff=0.9), r"your turn in the chair", YOU),
+                B.Panel(B.row(D.cart(2.4), label(rf"$+{P['pi']:.1f}\%$", font_size=190, color=INFL), buff=1.0), r"prices, over 1978", INFL),
+                B.Panel(B.row(D.factory(2.4), label(rf"$+{P['trend_growth']:.1f}\%$", font_size=170, color=OUTPUT), buff=1.0), r"output's growth a year, since 1947", OUTPUT),
+                B.Panel(VGroup(B.plot((lambda x: 0.2 + 0.65 * x, GREY_B), (lambda x: 0.2 + 0.65 * x - (0.12 * max(0, (x - 0.6) / 0.4)), OUTPUT), names=((r"the trend", 1.0, 0.88, GREY_A), (rf"${-abs(P['gap_rt']):.1f}\%$", 1.0, 0.68, OUTPUT)))), r"below trend, it says: room to grow? (schematic)", OUTPUT),
+                B.Panel(B.row(D.bank_building(2.4), label(rf"{P['ff']:.0f}\%", font_size=190, color=RATE), buff=1.0), r"the federal funds rate", RATE),
+                B.Panel(B.row(D.newspaper(2.4), D.folder(2.0), buff=1.0), r"the numbers as they were published then", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def _chips(self, P):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ66.common import *  # noqa: F403
 
 
@@ -13,22 +16,7 @@ class Deficits(VoiceoverScene):
         self.chains()
 
     def identity(self):
-        eqs = VGroup(
-            MathTex(r"Y = C + I + G + (X - M)", font_size=44),
-            MathTex(r"X - M", r"=", r"(Y - C - G)", r"-", r"I", font_size=44),
-            MathTex(r"\text{net exports}", r"=", r"\text{national saving}", r"-", r"\text{investment}",
-                    font_size=40),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.9)
-        eqs[1][2].set_color(FREE)
-        eqs[1][4].set_color(US)
-        eqs[2][2].set_color(FREE)
-        eqs[2][4].set_color(US)
-        rows = VGroup(
-            label(r"a tariff closes the overall deficit only if it raises saving or lowers investment", font_size=21,
-                  color=E.ACCENT),
-            label(r"if imports fall, \ the dollar tends to rise, \ and exports fall too", font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(eqs, DOWN, buff=0.55)
-        tag = published_tag(r"Part 34", corner=DL, font_size=12)
+        tag = published_tag(r"Part 34", corner=DL, font_size=16)
         with self.voiceover(
             "Start with the identity of Part thirty-four. <bookmark mark='a'/> Output is spent on consumption, "
             "investment, government purchases and net exports. <bookmark mark='b'/> Rearrange: net exports equal "
@@ -39,17 +27,14 @@ class Deficits(VoiceoverScene):
             "model of chapter four held each deficit fixed for exactly this reason: tariffs move the deficit only "
             "through saving and investment."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eqs[0]))
-            vo.wait_until("b")
-            self.play(Write(eqs[1]))
-            vo.wait_until("c")
-            self.play(Write(eqs[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[1]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.calculator(2.2), D.scales(2.6), buff=1.0), r"Part 34's identity", E.ACCENT),
+                B.Panel(MathTex(r"Y = C + I + G + NX", font_size=170), r"what's made is spent on these", GDP),
+                B.Panel(MathTex(r"NX = \underbrace{Y - C - G}_{\text{saving}} - I", font_size=150), r"rearranged: saving, less investment", GAIN),
+                B.Panel(B.row(B.named(D.fund_jar(1.9), r"saved", GAIN, 46), label(r"$<$", font_size=120), B.named(D.tower_crane(2.6), r"invested", COST, 46), buff=1.0), r"a deficit: investing more than it saves", US),
+                B.Panel(B.row(D.price_tag("TARIFF", 2.0), B.arrow(), B.named(D.fund_jar(1.6), r"saving?", GAIN, 46), label(r"or", font_size=60), B.named(D.tower_crane(2.2), r"investment?", COST, 46), buff=0.7), r"a tariff must move one of these to close it", TARIFF),
+                B.Panel(B.row(B.named(B.crossed(D.parcel(1.8)), r"fewer imports", GREY_A, 44), B.arrow(), B.named(B.say_(r"\$\,$\uparrow$", US, 120), r"a dearer dollar", US, 44), B.arrow(), B.named(B.crossed(D.sailboat(1.8)), r"fewer exports", GREY_A, 44), buff=0.6), r"else both sides shrink together", TARIFF),
+            ], tag=tag)
         self.clear_scene()
 
     def triangle(self):

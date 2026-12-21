@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -53,19 +56,6 @@ class Platforms(VoiceoverScene):
         self.clear_scene()
 
     def model(self):
-        P = TRUTH["platform"]
-        lines = VGroup(
-            MathTex(r"n_1 = a_1 + \alpha_1\, n_2 - p_1, \qquad n_2 = a_2 + \alpha_2\, n_1 - p_2", font_size=38),
-            MathTex(r"\max_{p_1, p_2}\; (p_1 - c_1)\, n_1 + (p_2 - c_2)\, n_2", font_size=38, color=GREY_A),
-            MathTex(r"p_1 \;=\; c_1 \;+\; \text{markup}_1 \;-\;", r"\alpha_2\, n_2", font_size=42, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.55).move_to(UP * 1.0)
-        lines[2][1].set_color(FIRM2)
-        notes = VGroup(
-            label(r"$\alpha_1$: \ what a member of side 1 gains from each member of side 2", font_size=19,
-                  color=FIRM1),
-            label(r"$\alpha_2 n_2$: \ what side 1's members are worth to side 2, \ given back to them in a lower "
-                  r"price", font_size=19, color=FIRM2),
-        ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.7)
         tag = published_tag(r"Armstrong (2006), \ linear version; \ the Island", corner=DR, font_size=11)
         with self.voiceover(
             "Mark Armstrong's version makes the logic plain. <bookmark mark='a'/> Each side's membership rises with "
@@ -75,12 +65,12 @@ class Platforms(VoiceoverScene):
             "side one brings value alpha two to every member of side two, and the platform hands that value back "
             "as a lower price, because attracting side one is how it sells to side two."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(tag), FadeIn(notes[0]), run_time=1.5)
-            vo.wait_until("b")
-            self.play(Write(lines[1]))
-            vo.wait_until("c")
-            self.play(Write(lines[2]), FadeIn(notes[1]))
-        del P
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(4, FIRM1, 1.2, 2), B.arrow(1.4), D.phone(2.6), B.arrow(1.4).flip(), B.people(4, FIRM2, 1.2, 2), buff=0.6), r"Mark Armstrong's version", E.ACCENT),
+                B.Panel(B.row(B.named(B.people(6, FIRM2, 0.9, 3), r"more on that side", FIRM2, 44), B.arrow(), B.named(B.people(6, FIRM1, 0.9, 3), r"brings more to this", FIRM1, 44), D.price_tag("$", 1.6), buff=0.8), r"the other side draws you in; your price puts you off", FIRM1),
+                B.Panel(B.row(D.price_tag("$ ?", 2.0), D.phone(2.6), D.price_tag("$ ?", 2.0), buff=0.9), r"one platform sets both prices", MONO),
+                B.Panel(MathTex(r"\text{price} = \text{cost} + \text{markup} - \text{what you're worth to the others}", font_size=80), r"so the side that sells the other side pays less", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def prices(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ65.common import *  # noqa: F403
 from videos.economics.econ65.s02_playit import lab_row
 
@@ -56,39 +59,24 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        K, T, J, D, H, G, B, R, N, S = (load(x) for x in ("keynes", "tasks", "jcurve", "desk", "hulten", "growth",
-                                                         "baumol", "race", "nordhaus", "shoppers"))
+        K, T, J, D_, H, G, B_, R, N, S = (load(x) for x in ("keynes", "tasks", "jcurve", "desk", "hulten", "growth", "baumol", "race", "nordhaus", "shoppers"))
         P = G["paths"]
         f20 = R["every task in 20 years"]
         items = [
-            (rf"Keynes: \ {K['ratio_min']:.1f} to {K['ratio_max']:.1f} times richer, \ hours still twice his",
-             GDP),
-            (rf"Play it: \ 90\% of research automated, \ a boom to {100 * P['0.90']['peak']:.0f}\%, \ then back",
-             IDEA),
-            (r"history: \ Engels's pause, \ the horse, \ the ATM and the teller", WORK),
-            (rf"the task model: \ displacement {100 * T['displacement']:.0f}, \ productivity "
-             rf"+{100 * T['productivity']:.0f} log points".replace("-", "{-}"), MACH),
-            (rf"the J-curve: \ measured productivity {100 * (J['low'] - 1):.0f}\% before it rises".replace("-", "{-}"),
-             NEWT),
-            (rf"the experiments: \ +{100 * D['est']:.0f}\% on the desk, \ +{100 * D['fifths'][0]['est']:.0f}\% for "
-             r"the least skilled", TEXT),
-            (rf"the aggregates: \ {100 * H['rows'][0]['tfp']:.2f}\% TFP in ten years, \ on Acemoglu's inputs", GDP),
-            (rf"wages: \ every task automatable, \ labour's share {100 * f20['labour_share'][0]:.0f}\% $\to$ "
-             rf"{100 * f20['labour_share'][-1]:.0f}\%", WORK),
-            (rf"Baumol: \ growth slides from {100 * B['growth'][0]:.1f}\% towards {100 * B['g_slow']:.1f}\%", IDEA),
-            (rf"Nordhaus: \ no acceleration yet; \ capital's share {100 * N['cap_last']:.0f}\%", MACH),
-            (r"market structure: \ fixed costs against fast followers", NAIVE),
-            (rf"agents: \ every buyer with one, \ the price near cost ({S['rows'][-1]['average_paid']:.2f})", GDP),
+            (B.row(B.coins(4, 1.2), B.crossed(D.sun(0.4)), buff=0.4), r"Keynes: right on riches, not leisure", GDP),
+            (B.plot((lambda x: 0.12 + 0.75 * 2.72 ** (-22 * (x - 0.42) ** 2), IDEA), w=2.5, h=1.4), r"automated research: a boom, not a bang", IDEA),
+            (B.pic("horse", 1.5), r"a generation hurt, and then helped", WORK),
+            (B.row(label(rf"${100 * T['displacement']:.0f}$", font_size=60, color=COST), label(rf"$+{100 * T['productivity']:.0f}$", font_size=60, color=GAIN), buff=0.4), r"displaced, and reinstated", MACH),
+            (B.plot((lambda x: 0.5 - 1.3 * x * (1 - x) if x < 0.6 else 0.188 + 1.7 * (x - 0.6), NEWT), w=2.5, h=1.4), r"worse, before it's better", NEWT),
+            (B.row(D.person(1.4, color=TEXT), label(rf"$+{100 * D_['fifths'][0]['est']:.0f}\%$", font_size=64, color=TEXT), buff=0.2), r"for the least skilled", TEXT),
+            (B.say_(rf"$+{100 * H['rows'][0]['tfp']:.2f}\%$", GDP, 72), r"for the economy, in ten years", GDP),
+            (B.row(label(rf"{100 * f20['labour_share'][0]:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{100 * f20['labour_share'][-1]:.0f}\%", font_size=60, color=WORK), buff=0.2), r"work's share, if machines do all", WORK),
+            (B.pic("hourglass", 1.5), r"the slow sector sets the pace", IDEA),
+            (D.magnifier(0.65), r"no explosion in the data yet", MACH),
+            (B.row(D.factory(1.8), D.factory(0.8), D.factory(0.8), buff=0.15, edge=DOWN), r"scale for a few, copying for many", NAIVE),
+            (D.price_tag("$", 1.7), r"software shops: prices near cost", GDP),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 65, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 65, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-five in twelve lines. <bookmark mark='r1'/> Keynes got the riches right and the leisure "
             "wrong. <bookmark mark='r2'/> Automating most of research gives a boom, not an explosion. <bookmark "
@@ -102,10 +90,7 @@ class Outro(VoiceoverScene):
             "software shops, prices fall towards cost."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

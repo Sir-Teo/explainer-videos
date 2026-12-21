@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ44.common import *  # noqa: F403
 
 
@@ -13,19 +16,6 @@ class Killer(VoiceoverScene):
 
     def numbers(self):
         K = load("killer")
-        rows = VGroup(
-            label(rf"a start-up's new drug would compete with an incumbent's; \ developing it costs {K['cost']:.0f}",
-                  font_size=21, color=WHITE),
-            label(rf"alone, \ the start-up would earn {K['pi_duo']:.0f}: \ {K['pi_duo']:.0f} $>$ {K['cost']:.0f}, \ "
-                  r"it develops the drug", font_size=21, color=PATIENT),
-            label(rf"the incumbent earns {K['pi_one']:.0f} now; \ with both drugs, \ {K['pi_two']:.0f}: \ the new "
-                  rf"one adds only {K['pi_two'] - K['pi_one']:.0f}", font_size=21, color=FIRM1),
-            label(rf"bought by the incumbent: \ {K['pi_two'] - K['pi_one']:.0f} $<$ {K['cost']:.0f}, \ the project "
-                  r"is shelved", font_size=21, color=LOSS),
-            label(rf"the incumbent would pay up to {K['pay_up_to']:.0f} to keep its monopoly; \ the start-up's "
-                  rf"own project is worth {K['entrant_gain']:.0f}", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        head = label(r"a killer acquisition, \ in numbers", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
         tag = published_tag(tables.INNOVATION.tag, corner=DR, font_size=11)
         with self.voiceover(
             f"Here is the logic in numbers. <bookmark mark='a'/> A start-up has a promising drug that would compete "
@@ -38,10 +28,14 @@ class Killer(VoiceoverScene):
             f"worth up to {K['pay_up_to']:.0f} to it, far more than the project is worth to the start-up. Patients "
             "lose a drug that would have been made."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.vial(1.8), D.factory(2.4), D.gavel(1.8), buff=0.9), r"a killer acquisition, in numbers", E.ACCENT),
+                B.Panel(B.row(B.named(D.vial(1.8), r"the start-up's drug", FIRM2, 46), label(rf"costs {K['cost']:.0f}", font_size=110, color=LOSS), buff=1.0), r"it would rival the best seller", FIRM2),
+                B.Panel(B.bars([(K["pi_duo"], f"{K['pi_duo']:.0f}", r"it would earn", GAIN), (K["cost"], f"{K['cost']:.0f}", r"it would cost", LOSS)], width=1.8, buff=2.8), r"on its own: worth making", GAIN),
+                B.Panel(B.bars([(K["pi_one"], f"{K['pi_one']:.0f}", r"one drug", GREY_B), (K["pi_two"], f"{K['pi_two']:.0f}", r"both drugs", MONO)], width=1.8, buff=2.8), rf"to the incumbent, the second adds only {K['pi_two'] - K['pi_one']:.0f}", MONO),
+                B.Panel(B.row(D.factory(2.2), B.arrow(), B.crossed(D.vial(1.8)), B.pic("lock", 1.5), buff=0.8), rf"bought, it's shelved: {K['pi_two'] - K['pi_one']:.0f} won't pay for {K['cost']:.0f}", LOSS),
+                B.Panel(B.row(B.bars([(K["pay_up_to"], rf"up to {K['pay_up_to']:.0f}", r"worth to the buyer", MONO), (K["entrant_gain"], f"{K['entrant_gain']:.0f}", r"worth to the maker", FIRM2)], width=1.5, buff=2.6), D.person(2.0, color=LOSS), buff=1.0, edge=DOWN), r"so it buys, and patients lose a drug", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def evidence(self):

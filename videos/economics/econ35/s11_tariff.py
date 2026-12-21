@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ35.common import *  # noqa: F403
 
 
@@ -83,17 +86,8 @@ class Tariff(VoiceoverScene):
     def quota(self):
         T = load("tariff")
         Q = T["quota"]
-        rows = VGroup(
-            label(rf"a quota of {T['small']['M1']:.0f} bolts: \ the same price, \ {Q['p']:.0f}", font_size=26,
-                  color=WHITE),
-            label(rf"the blue rectangle, \ {Q['rent']:.0f}, \ now goes to whoever holds the licences", font_size=24,
-                  color=FISH),
-            label(r"if foreigners hold them, \ the Island loses that too", font_size=24, color=TARIFF),
-            label(r"1981--94: \ Japan's `voluntary' limits on cars sold in America \ handed the rent to Japanese "
-                  r"makers", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"the Island; \ Berry, \ Levinsohn and Pakes, \ \emph{AER} 89(3) (1999)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "A quota does the same to prices with a different owner. <bookmark mark='a'/> Limit imports to "
             f"{T['small']['M1']:.0f} bolts and the price rises to {Q['p']:.0f}, as with the tariff. "
@@ -103,10 +97,13 @@ class Tariff(VoiceoverScene):
             "America's request. American buyers paid more for Japanese cars, and much of the difference went to "
             "the Japanese firms."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.certificate(2.4, title="TARIFF"), r"a tax", TARIFF, 46), label(r"or", font_size=60), B.named(D.certificate(2.4, title="QUOTA"), r"a limit", PRICE, 46), buff=1.2), r"the same price, a different owner", E.ACCENT),
+                B.Panel(B.row(B.many(lambda j: D.tshirt(0.6, CLOTH), 10, 5, 0.15), B.named(label(rf"{T['small']['M1']:.0f}", font_size=130, color=CLOTH), r"bolts, no more", CLOTH, 44), B.arrow(), D.price_tag(f"${Q['p']:.0f}", 2.2), buff=0.6), r"limit imports, and the price rises", PRICE),
+                B.Panel(B.row(B.crossed(D.capitol(2.0)), B.coins(5, 1.8), B.arrow(), D.certificate(2.4, title="PERMIT"), buff=0.7), r"the gap goes to whoever holds the permit", PRICE),
+                B.Panel(B.row(B.coins(5, 1.8), B.arrow(), D.sailboat(2.4), buff=0.9), r"foreigners? then the Island loses it too", CRISIS),
+                B.Panel(B.row(D.car(2.8), label(r"1981", font_size=120), B.coins(4, 1.5), buff=0.8), r"Japan limits its cars; Japan's firms keep the gain", USA),
+            ], tag=tag)
         self.clear_scene()
 
     def large(self):

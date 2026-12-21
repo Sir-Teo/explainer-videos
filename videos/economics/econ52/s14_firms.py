@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ52.common import *  # noqa: F403
 
 
@@ -108,21 +111,6 @@ class Firms(VoiceoverScene):
     def barrier(self):
         F = load("firms")
         lo, hi = F["rows"]
-        items = [
-            (r"price of the good", lo["p"], hi["p"], "{:.2f}"),
-            (r"firms entering each year", 100 * lo["entry_rate"], 100 * hi["entry_rate"], r"{:.1f}\%"),
-            (r"exit threshold \ (productivity)", lo["threshold"], hi["threshold"], "{:.2f}"),
-            (r"average productivity", lo["productivity"], hi["productivity"], "{:.2f}"),
-        ]
-        head = VGroup(label(r"", font_size=20), label(rf"entry cost {lo['c_e']:.0f}", font_size=20, color=FIRM),
-                      label(rf"entry cost {hi['c_e']:.0f}", font_size=20, color=ERR))
-        grid = VGroup(*head)
-        for nm, a, b, fmt in items:
-            grid.add(label(nm, font_size=21, color=WHITE), label(fmt.format(a), font_size=22, color=FIRM),
-                     label(fmt.format(b), font_size=22, color=ERR))
-        grid.arrange_in_grid(rows=len(items) + 1, cols=3, buff=(0.8, 0.35), col_alignments="lcc").move_to(UP * 0.4)
-        foot = label(r"a barrier to entry protects the unproductive: \ less churn, \ lower productivity, \ higher "
-                     r"prices", font_size=22, color=E.ACCENT).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Now double the cost of entering, as a licence, a permit or a bank that will not lend might. <bookmark "
             f"mark='a'/> The price of the good rises, from {lo['p']:.2f} to {hi['p']:.2f}. <bookmark mark='b'/> "
@@ -133,12 +121,14 @@ class Firms(VoiceoverScene):
             "percent less productive. <bookmark mark='e'/> A barrier to entry protects the unproductive. A "
             "representative firm, which neither enters nor exits, could not show any of this."
         ) as vo:
-            self.play(FadeIn(VGroup(*grid[:3])))
-            for k, mk in enumerate("abcd"):
-                vo.wait_until(mk)
-                self.play(FadeIn(VGroup(*grid[3 * (k + 1):3 * (k + 2)]), shift=UP * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(foot, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.door(3.0), B.coins(6, 2.0, color=LOSS), D.certificate(2.4, title="LICENCE"), buff=0.9), r"now double the cost of entering", E.ACCENT),
+                B.Panel(B.row(D.price_tag("$", 1.6), label(f"{lo['p']:.2f}", font_size=130, color=GREY_B), B.arrow(), label(f"{hi['p']:.2f}", font_size=160, color=LOSS), buff=0.6), r"the price rises", LOSS),
+                B.Panel(B.bars([(100 * lo["entry_rate"], rf"{100 * lo['entry_rate']:.1f}\%", r"before", GREY_B), (100 * hi["entry_rate"], rf"{100 * hi['entry_rate']:.1f}\%", r"after", FIRM)], width=1.8, buff=2.8), r"firms entering each year", FIRM),
+                B.Panel(B.row(B.named(label(f"{lo['threshold']:.2f}", font_size=130, color=GREY_B), r"once, below this: out", GREY_A, 44), B.arrow(), B.named(label(f"{hi['threshold']:.2f}", font_size=130, color=LOSS), r"now, only below this", LOSS, 44), buff=0.9), r"weaker incumbents can stay", LOSS),
+                B.Panel(B.row(D.factory(2.4), label(rf"$-{100 * (1 - hi['productivity'] / lo['productivity']):.0f}\%$", font_size=190, color=LOSS), buff=1.0), r"the average firm is less productive", LOSS),
+                B.Panel(B.row(D.umbrella(2.2), D.factory(1.8), B.pic("eye_crossed", 1.8), buff=0.9), r"a barrier shelters the weak; one average firm can't show it", E.ACCENT),
+            ])
         self.clear_scene()
 
     def lumps(self):

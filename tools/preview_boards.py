@@ -57,7 +57,7 @@ def _stills(job):
             if p.act:
                 p.act(scene, now)
 
-    def tiles(scene, items, cols=4, run_time=0, top=2.65, size=28):
+    def tiles(scene, items, cols=4, run_time=0, top=2.65, size=28, **_):
         scene.__class__ = type("Still", (Still,), {})
         real(scene, items, cols, 0.1, top, size)
         got.append((mn.VGroup(*scene.shown), mn.VGroup(), None))
