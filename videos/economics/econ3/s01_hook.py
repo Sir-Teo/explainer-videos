@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ3.common import *  # noqa: F403
 
 
@@ -205,13 +208,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = label(ASK, font_size=60, color=E.ACCENT).to_edge(UP, buff=0.9)
-        subs = VGroup(
-            label(r"add up what? \ \ sales, spending, or incomes?", font_size=30, color=E.FIRMS),
-            label(r"compare years, \ when prices change?", font_size=30, color=FISHER),
-            label(r"compare countries, \ when a dollar buys different things?", font_size=30, color=E.WORLD),
-            label(r"and what does the number leave out?", font_size=30, color=UNPAID),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part is about one question: how do you put a number on an economy? <bookmark mark='a'/> What "
             "exactly do you add up, when every sale is also somebody's purchase? <bookmark mark='b'/> How do you "
@@ -219,10 +215,13 @@ class Hook(VoiceoverScene):
             "two countries, when a dollar buys different things in each? <bookmark mark='d'/> And what does the "
             "number leave out?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for m, r in zip("abcd", subs):
-                vo.wait_until(m)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.city(3.2), D.factory(1.9), D.wheat(1.7), B.arrow(), label("?", font_size=230, color=E.ACCENT), buff=0.7), r"how do you put a number on an economy?", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=BO), VGroup(B.named(B.arrow(2.2), r"a sale", WAGES, 46), B.named(B.arrow(2.2).flip(), r"a purchase", PROFITS, 46)).arrange(DOWN, buff=0.4), D.person(2.0, color=DARA), buff=0.8), r"what do you add up, if each sale is a purchase?", WAGES),
+                B.Panel(B.row(D.cart(1.9), D.price_tag("$", 1.5), B.arrow(), D.cart(1.9), D.price_tag("$ up", 1.9), buff=0.6), r"how do you compare years, when prices move?", LASP),
+                B.Panel(B.row(D.note_bill(1.9), D.burger(1.5), label(r"$\neq$", font_size=130), D.note_bill(1.9), D.burger(1.5), D.burger(1.5), buff=0.5), r"or countries, when a dollar buys different things?", FISHER),
+                B.Panel(B.row(D.person(2.1, color=UNPAID), D.house(1.9), B.pic("eye_crossed", 1.9), buff=0.9), r"and what does it leave out?", UNPAID),
+            ])
         self.clear_scene()
 
     def title(self):

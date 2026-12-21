@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,55 +56,36 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        s, f, d, av, ins, fl, r, pr, m = (load(x) for x in ("stpete", "fisher", "discount", "aversion", "insurance",
-                                                           "film", "rabin", "present", "measuring"))
+        s, f, d, av, fl, r, pr, m = (load(x) for x in ("stpete", "fisher", "discount", "aversion", "film", "rabin", "present", "measuring"))
         items = [
-            (rf"St Petersburg: \ an infinite expectation; \ Bernoulli's price \${s['named']['1000']['log']:.2f} "
-             r"at \$1{,}000", COINC),
-            (rf"Fisher: \ the interest rate is a price; \ Chidi saves \${f['f0']['saving']:.2f}; \ the EIS "
-             r"decides the response", TODAY),
-            (rf"discounting: \ \$100 in 30 years is \${d['pv']['0.03'][-1]:.2f} at 3\%, \ "
-             rf"\${d['pv']['0.1'][-1]:.2f} at 10\%; \ only exponential is consistent", LATER),
-            (r"expected utility: \ independence makes its lines straight and parallel", EUL),
-            (r"Allais: \ 1A with 2B; \ the lines fan out", FAN),
-            (rf"risk aversion: \ the sea's certainty equivalent \${av['rows'][2]['ce']:.0f} against \$120; \ "
-             r"$\tfrac12 A\sigma^2$", UTIL),
-            (rf"insurance: \ full cover at fair odds; \ a \$100 deductible premium needs $\gamma \approx "
-             rf"{ins['deductible']['rows'][2][1]:.0f}$", RISKY),
-            (rf"Hall's century: \ consumption growth on the real rate, \ instrumented slope "
-             rf"{signed(fl['full']['iv'], 2)}", E.ACCENT),
-            (r"dominance: \ first order for everyone who likes more, \ second for every risk averter", SAFE),
-            (rf"Ellsberg: \ ambiguity aversion; \ Rabin: \ refuse \$100/\$110 at \$100{{,}}000 $\Rightarrow$ "
-             rf"$\gamma$ = {r['gamma']:.0f}", AMBIG),
-            (rf"present bias: \ Chidi's last week {pr['naive'][-1]:.0f} coconuts, \ not {pr['plan'][-1]:.0f}; \ "
-             r"commitment has value", BIAS),
-            (rf"measuring: \ Holt and Laury, \ the Island's menu {m['mean_scored']:.2f} vs {m['mean_true']:.2f}; "
-             r"\ both dials contested", WHITE),
+            (B.row(D.coin(0.4), label(rf"\${s['named']['1000']['log']:.2f}", font_size=58, color=COINC), buff=0.25), r"for a game worth infinity", COINC),
+            (B.row(B.pic("clock", 1.1), D.price_tag("$", 1.1), buff=0.2), r"the interest rate is a price", TODAY),
+            (B.row(label(rf"\${d['pv']['0.03'][-1]:.0f}", font_size=48, color=LATER), label(r"or", font_size=32), label(rf"\${d['pv']['0.1'][-1]:.0f}", font_size=48, color=LATER), buff=0.2), r"\$100 in 30 years, at 3\%, at 10\%", LATER),
+            (VGroup(*[Line([-0.9, y, 0], [0.9, y + 0.6, 0], color=EUL, stroke_width=5) for y in (-0.6, -0.25, 0.1)]), r"independence: straight, parallel lines", EUL),
+            (VGroup(*[Line([-0.9, -0.6, 0], [0.9 - 0.25 * k, -0.5 + 0.5 * k, 0], color=FAN, stroke_width=5) for k in range(3)]), r"Allais: the lines fan out", FAN),
+            (B.plot((lambda x: 0.95 * x ** 0.4, UTIL), w=2.2, h=1.4), rf"the sea: \${av['rows'][2]['ce']:.0f}, not \$120", UTIL),
+            (D.umbrella(1.4), r"insurance, but not those deductibles", RISKY),
+            (B.say_(signed(fl["full"]["iv"], 2), E.ACCENT, 72), r"a century's answer: near zero", E.ACCENT),
+            (D.trophy(1.4), r"dominance: some win for everyone", SAFE),
+            (B.row(B.pic("dice", 0.9), label(rf"$\gamma = {r['gamma']:.0f}$", font_size=50, color=AMBIG), buff=0.2), r"small stakes can't be curvature", AMBIG),
+            (B.row(label(f"{pr['plan'][-1]:.0f}", font_size=54, color=GREY_B), B.arrow(0.6), label(f"{pr['naive'][-1]:.0f}", font_size=58, color=BIAS), buff=0.15), r"coconuts left: planned, then real", BIAS),
+            (B.row(label(f"{m['mean_scored']:.2f}", font_size=46, color=GREY_B), label(r"vs", font_size=32), label(f"{m['mean_true']:.2f}", font_size=46), buff=0.2), r"risk aversion: measured, and true", WHITE),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {txt}", font_size=28, color=col) for i, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 7, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 7, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part seven in twelve lines. <bookmark mark='a'/> The St Petersburg game has an infinite expected prize "
-            "and a small price, and Bernoulli's answer was the first utility function. Fisher made the interest rate "
+            "Part seven in twelve lines. <bookmark mark='r1'/> The St Petersburg game has an infinite expected prize "
+            "and a small price, and Bernoulli's answer was the first utility function. <bookmark mark='r2'/> Fisher made the interest rate "
             "a price, and the Euler equation says how saving responds, through the elasticity of substitution. "
-            "Discounting adds up the future, and only the exponential kind keeps a plan consistent. Expected utility "
-            "follows from independence, which makes indifference lines straight and parallel, and Allais's pairs bend "
-            "them into a fan. Risk aversion is curvature, measured by Arrow and Pratt, and it explains insurance, "
-            "though not the deductibles people buy. A century of American data finds the elasticity near zero. "
-            "Dominance ranks some gambles for everyone. Ellsberg found aversion to ambiguity, and Rabin showed that "
-            "small-stakes caution can't come from the curvature of utility over wealth. Present bias breaks plans "
-            "and gives commitment a value. And the measurements of both dials are contested."
+            "<bookmark mark='r3'/> Discounting adds up the future, and only the exponential kind keeps a plan consistent. <bookmark mark='r4'/> Expected utility "
+            "follows from independence, which makes indifference lines straight and parallel, <bookmark mark='r5'/> and Allais's pairs bend "
+            "them into a fan. <bookmark mark='r6'/> Risk aversion is curvature, measured by Arrow and Pratt, <bookmark mark='r7'/> and it explains insurance, "
+            "though not the deductibles people buy. <bookmark mark='r8'/> A century of American data finds the elasticity near zero. "
+            "<bookmark mark='r9'/> Dominance ranks some gambles for everyone. <bookmark mark='r10'/> Ellsberg found aversion to ambiguity, and Rabin showed that "
+            "small-stakes caution can't come from the curvature of utility over wealth. <bookmark mark='r11'/> Present bias breaks plans "
+            "and gives commitment a value. <bookmark mark='r12'/> And the measurements of both dials are contested."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

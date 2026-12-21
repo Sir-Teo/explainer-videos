@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ39.common import *  # noqa: F403
 
 
@@ -13,16 +16,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"the people who do this", font_size=27, color=E.ACCENT),
-            label(r"pay-equity analysts: \ regressions of pay on role, \ level and tenure, \ group by group",
-                  font_size=21, color=WOMEN),
-            label(r"workforce planners: \ which tasks will machines take, \ and whom to retrain", font_size=21,
-                  color=MIDS),
-            label(r"compensation teams: \ pay bands from market surveys", font_size=21, color=FIRM),
-            label(r"labour economists in government: \ discrimination cases, \ statistics, \ policy", font_size=21,
-                  color=WORKER),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
         with self.voiceover(
             "Who uses this? <bookmark mark='a'/> Pay-equity analysts, inside firms and for regulators, run the "
             "regressions of chapter eleven on a firm's own payroll, comparing like with like. "
@@ -31,10 +24,13 @@ class Practice(VoiceoverScene):
             "labour economists in government bring discrimination cases, run the earnings statistics this part "
             "used, and advise on policy."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), D.note_bill(2.2), buff=1.0), r"who uses this?", E.ACCENT),
+                B.Panel(B.row(D.person(2.1, color=WOMEN), D.scales(2.5), D.person(2.1, color=MEN), buff=0.8), r"pay-equity analysts, comparing like with like", WOMEN),
+                B.Panel(B.row(D.robot_arm(2.2), D.hardhat(1.6), B.arrow(), D.mortarboard(1.9), buff=0.8), r"planners: what will machines take, and who should retrain?", MACHINE),
+                B.Panel(B.row(*[D.note_bill(w) for w in (1.2, 1.8, 2.5)], B.table_(2.4, 1.7), buff=0.6), r"pay teams, setting the bands", WAGE),
+                B.Panel(B.row(D.gavel(1.9), B.pic("scatter", 1.9), D.capitol(2.1), buff=0.9), r"and government: bias cases, statistics, advice", FIRM),
+            ])
         self.clear_scene()
 
     def audit(self):

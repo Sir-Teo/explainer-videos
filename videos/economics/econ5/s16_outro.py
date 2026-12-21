@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ5.common import *  # noqa: F403
 from videos.economics.econ5.s01_hook import receipt_glyph
 
@@ -52,46 +55,34 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        r, t, bu, cr, ch, b, st, am, f = (load(x) for x in ("receipts", "tangency", "bulk", "credit", "choosers",
-                                                             "bronars", "studies", "america", "ferry"))
+        r, t, bu, b, st, f = (load(x) for x in ("receipts", "tangency", "bulk", "bronars", "studies", "ferry"))
         items = [
-            (rf"Bo's receipts: \ weeks 1 and 3 contradict each other; \ index {r['ccei']:.3f}", VIOL),
-            (r"tastes are a ranking: \ complete, transitive, continuous; \ cycles get pumped", IC),
-            (r"utility is a label: \ only the order counts, \ and the MRS survives relabelling", E.ACCENT),
-            (r"shapes: \ substitutes, complements, Cobb--Douglas, \ and CES between them", "#C9A0FF"),
-            (rf"the tangency: \ MRS = price ratio; \ $\lambda = {t['lam']:.3f}$, \ the value of a dollar", BUDGET),
-            (rf"a bulk price makes demand jump \ (at \${bu['tie']:.2f}); \ a tax credit's kink makes people bunch",
-             COCO),
-            (rf"random choosers fail GARP {100 * b['power']:.1f}\% of the time on our eleven lines", RANDOM),
-            (rf"children: \ 4.3 contradictions at 7, \ 2.1 at 11; \ Dutch adults: \ index "
-             rf"{st['ckms2014']['mean_ccei']:.2f}", IC),
-            (rf"America, 1929--2025: \ no GARP violations, \ but no power within decades", E.ACCENT),
-            (r"rationality assumes neither selfishness nor calculation; \ Becker's random demand slopes down", PASS),
-            (rf"from 2{{,}}000 ferry choices, \ the value of time: \ \${f['vot']:.2f} an hour", E.TRUTH),
+            (B.row(D.invoice(1.2), B.pic("chain_break", 0.9), D.invoice(1.2), buff=0.15), r"Bo's receipts disagree, by 6\%", VIOL),
+            (B.pic("ring", 1.4), r"go round in circles, get pumped", IC),
+            (D.price_tag("UTILITY", 1.9), r"a label: only its order counts", E.ACCENT),
+            (B.plot((lambda x: 0.13 / (x + 0.13), "#C9A0FF"), (lambda x: 0.85 - 0.8 * x, GREY_B), w=2.2, h=1.4), r"four shapes, and CES between", "#C9A0FF"),
+            (MathTex(rf"\lambda = {t['lam']:.3f}", font_size=72, color=BUDGET), r"the value of a dollar", BUDGET),
+            (D.parcel(1.3), r"bulk prices make demand jump", COCO),
+            (B.donut(b["power"], RANDOM, r=0.72), r"of random choosers fail", RANDOM),
+            (B.row(D.person(0.8, color=IC), D.person(1.4, color=IC), buff=0.2, edge=DOWN), r"children and adults mostly pass", IC),
+            (D.cart(1.4), r"America passes too; a weak test", E.ACCENT),
+            (B.plot((lambda x: 0.85 - 0.7 * x, PASS), w=2.2, h=1.4), r"budgets alone bend demand down", PASS),
+            (B.say_(rf"\${f['vot']:.2f}", E.TRUTH, 72), r"an hour, from ferry choices", E.TRUTH),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {txt}", font_size=30, color=col) for i, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 5, \ in eleven lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 5, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part five in eleven lines. <bookmark mark='a'/> Bo's receipts contradicted each other, by about six "
-            "percent of a week's money. Tastes are a ranking, and rankings that go round in circles get pumped. "
-            "Utility is a label: only its order counts, and the rate of trade survives any relabelling. Four shapes, "
-            "and the CES family between them, cover most tastes. The best bundle sets the rate of trade equal to the "
-            "price ratio, and the multiplier is the value of a dollar. Bulk prices make demand jump, and tax "
-            "credits make people bunch. On our eleven lines random choosers almost always fail; children and adults "
-            "mostly pass. America's spending passes too, but the test can't see inside a decade. Rationality "
-            "assumes neither selfishness nor calculation, and budgets alone make demand slope down. And a logit "
+            "Part five in eleven lines. <bookmark mark='r1'/> Bo's receipts contradicted each other, by about six "
+            "percent of a week's money. <bookmark mark='r2'/> Tastes are a ranking, and rankings that go round in circles get pumped. "
+            "<bookmark mark='r3'/> Utility is a label: only its order counts, and the rate of trade survives any relabelling. <bookmark mark='r4'/> Four shapes, "
+            "and the CES family between them, cover most tastes. <bookmark mark='r5'/> The best bundle sets the rate of trade equal to the "
+            "price ratio, and the multiplier is the value of a dollar. <bookmark mark='r6'/> Bulk prices make demand jump, and tax "
+            "credits make people bunch. <bookmark mark='r7'/> On our eleven lines random choosers almost always fail; <bookmark mark='r8'/> children and adults "
+            "mostly pass. <bookmark mark='r9'/> America's spending passes too, but the test can't see inside a decade. <bookmark mark='r10'/> Rationality "
+            "assumes neither selfishness nor calculation, and budgets alone make demand slope down. <bookmark mark='r11'/> And a logit "
             "read the value of time from two thousand ferry choices."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=34.0)
+            B.mosaic(self, items, run_time=34.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11"])
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ61.common import *  # noqa: F403
 
 
@@ -106,14 +109,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how does a platform set its prices, \ its fees and its rules?", font_size=26, color=PLAT),
-            label(r"what do ranking, \ ratings and ad auctions do to a market?", font_size=26, color=SELL),
-            label(r"does advertising pay, \ and how would anyone know?", font_size=26, color=AD),
-            label(r"how do you run an experiment when buyers share the same drivers?", font_size=26, color=TEST),
-            label(r"and what is a free service worth?", font_size=26, color=RIDER),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: what do the economists inside technology companies do? <bookmark mark='a'/> They help "
             "set a platform's prices, fees and rules. <bookmark mark='b'/> They study what ranking, ratings and ad "
@@ -122,10 +117,14 @@ class Hook(VoiceoverScene):
             "same drivers or rooms. <bookmark mark='e'/> And they ask what a free service is worth to the people "
             "who use it."
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.phone(2.6), D.briefcase(2.2), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"what do tech companies' economists do?", E.ACCENT),
+                B.Panel(B.row(D.phone(2.3), D.price_tag("FEE ?", 2.2), D.car(2.3, color=DRIVER), buff=0.8), r"help set prices, fees and rules", PLAT),
+                B.Panel(B.row(VGroup(*[Rectangle(width=w, height=0.38, stroke_width=0, fill_color=c, fill_opacity=0.95) for w, c in ((3.6, AD), (3.0, SELL), (2.4, SELL), (1.8, SELL))]).arrange(DOWN, buff=0.18, aligned_edge=LEFT), label(r"$\bigstar\bigstar\bigstar$", font_size=90, color=GAIN), D.gavel(1.7), buff=0.8), r"rankings, ratings, ad auctions: what do they do?", SELL),
+                B.Panel(B.row(D.newspaper(2.0), B.coins(6, 2.0), B.arrow(), D.cart(1.8), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"does advertising pay, and how could anyone know?", AD),
+                B.Panel(B.row(D.flask(2.0), D.car(2.6, color=DRIVER), B.people(4, RIDER, 1.1, 2), buff=0.9), r"experiments, when everyone shares the same drivers", TEST),
+                B.Panel(B.row(D.phone(2.3), D.price_tag("$ 0", 2.0), D.scales(2.4), buff=0.9), r"and what is a free service worth?", GAIN),
+            ])
         self.clear_scene()
 
     def title(self):

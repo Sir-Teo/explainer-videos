@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ6.common import *  # noqa: F403
 from videos.economics.econ6.s01_hook import voucher_glyph
 
@@ -58,54 +61,36 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         h = tables.JENSEN_MILLER_2008.data["hunan"]
-        p, b, v, lp, e, hm, w, lv, j = (load(x) for x in ("playit", "bo", "vouchers", "loop", "engel", "hamilton",
-                                                           "welfare", "living", "frontier"))
+        p, b, v, lp, e, w, lv, j = (load(x) for x in ("playit", "bo", "vouchers", "loop", "engel", "welfare", "living", "frontier"))
         items = [
-            (rf"Hunan's vouchers: \ cheaper rice, \ less rice: \ {h['share_le_080'][0]:+.2f} for the poor but not "
-             r"the poorest", GIFF),
-            (rf"Play it: \ dearer coconuts, \ {p['before'][1]:.1f} $\to$ {p['after'][1]:.1f} coconuts", COCO),
-            (r"demand is homogeneous of degree zero; \ elasticities add up", WHITE),
-            (rf"Slutsky: \ Bo's +{b['C'][0] - b['A'][0]:.1f} fish = +{b['sub_hicks']:.2f} substitution "
-             rf"+ {b['inc_hicks']:.2f} income", SUB),
-            (r"$\varepsilon = \varepsilon^h - w\,\eta$: \ inferior, \ a big share, \ no room to substitute", INC),
-            (rf"the Island's vouchers: \ all {signed(v['rows']['full'][0])}, \ 60--80\% {signed(v['rows']['share_060_080'][0])}"
-             rf" \ (planted {v['planted_giffen']:+.2f})", GIFF),
-            (r"duality: \ four functions; \ Roy, \ Shephard; \ $e$ concave in prices", HICKS),
-            (rf"integrability: \ a symmetric Slutsky matrix, \ or a "
-             rf"{abs(100 * (np.exp(lp['circular']['gap']) - 1)):.0f}\% money pump", E.ACCENT),
-            (rf"Engel: \ food at home {100 * e['food_share'][0]:.0f}\% $\to$ {100 * e['food_share'][-1]:.1f}\%; \ "
-             rf"Hamilton's drift: \ {100 * hm['per_year']:.2f}\% a year (planted 1\%)", IC),
-            (rf"Bo's welfare: \ CV \${w['cv']:.2f} $<$ CS \${w['cs']:.2f} $<$ EV \${w['ev']:.2f}; \ "
-             rf"deadweight loss {100 * w['taxes'][1]['dwl_error']:.0f}\% off", E.ACCENT),
-            (rf"Laspeyres $\ge$ true $\ge$ Paasche; \ Cheerios' virtual price \${lv['cheerios']['virtual']:.2f}",
-             HICKS),
-            (rf"inflation: \ the poorest fifth {j['jaravel']['retail_gap'][0]:.2f} points a year above the richest",
-             GIFF),
+            (B.row(D.price_tag("RICE", 1.2), B.arrow(0.6, GIFF).rotate(-PI / 2), buff=0.2), r"cheaper rice, and they ate less", GIFF),
+            (MathTex(r"x(\lambda p, \lambda m) = x(p, m)", font_size=48), r"only relative prices matter", WHITE),
+            (MathTex(rf"+{b['sub_hicks']:.2f}\; {b['inc_hicks']:+.2f}", font_size=60, color=SUB), r"substitution, and income", SUB),
+            (B.plot((lambda x: 0.15 + 0.7 * x, INC), w=2.2, h=1.4), r"the recipe for demand that slopes up", INC),
+            (B.row(B.pic("eye_crossed", 1.0), B.people(3, GIFF, 0.7, 3), buff=0.2), r"an average can hide them", GIFF),
+            (MathTex(r"v,\ x,\ e,\ h", font_size=72, color=HICKS), r"four functions, one consumer", HICKS),
+            (B.pic("ring", 1.4), rf"no one behind it: a {abs(100 * (np.exp(lp['circular']['gap']) - 1)):.0f}\% money pump", E.ACCENT),
+            (B.row(label(rf"{100 * e['food_share'][0]:.0f}\%", font_size=50, color=GREY_B), B.arrow(0.6), label(rf"{100 * e['food_share'][-1]:.1f}\%", font_size=54, color=IC), buff=0.15), r"of spending, on food at home", IC),
+            (B.row(label(rf"\${w['cv']:.2f}", font_size=40), label(rf"\${w['cs']:.2f}", font_size=40), label(rf"\${w['ev']:.2f}", font_size=40), buff=0.2), r"one loss, in dollars, three ways", E.ACCENT),
+            (D.cart(1.4), r"a fixed basket overstates the rise", HICKS),
+            (B.say_(rf"\${lv['cheerios']['virtual']:.2f}", HICKS, 66), r"a new cereal's virtual price", HICKS),
+            (B.say_(rf"$+{j['jaravel']['retail_gap'][0]:.2f}$", GIFF, 70), r"points a year more, for the poorest", GIFF),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {txt}", font_size=28, color=col) for i, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 6, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 6, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part six in twelve lines. <bookmark mark='a'/> Rice vouchers in Hunan made poor households eat less "
-            "rice, and in Play it you bought more coconuts when they got dearer. Demand depends only on prices "
-            "relative to income, and its elasticities add up. Slutsky split every price change into substitution "
-            "and income, and the elasticity form gave the recipe for demand that slopes up. On the Island, Jensen "
+            "Part six in twelve lines. <bookmark mark='r1'/> Rice vouchers in Hunan made poor households eat less "
+            "rice, and in Play it you bought more coconuts when they got dearer. <bookmark mark='r2'/> Demand depends only on prices "
+            "relative to income, and its elasticities add up. <bookmark mark='r3'/> Slutsky split every price change into substitution "
+            "and income, <bookmark mark='r4'/> and the elasticity form gave the recipe for demand that slopes up. <bookmark mark='r5'/> On the Island, Jensen "
             "and Miller's method found the planted Giffen households, and showed how an average can hide them. "
-            "Duality gave four functions for one consumer, and integrability asked whether any consumer lies "
-            "behind a demand system, or a money pump. Engel's law held across a century and across today's "
-            "households, and its drift read the error in a price index. Welfare came in dollars, three ways, with a "
-            "warning about deadweight losses. A fixed basket overstates the cost of living, and new goods are worth "
-            "their virtual prices. And inflation itself depends on who you are."
+            "<bookmark mark='r6'/> Duality gave four functions for one consumer, <bookmark mark='r7'/> and integrability asked whether any consumer lies "
+            "behind a demand system, or a money pump. <bookmark mark='r8'/> Engel's law held across a century and across today's "
+            "households, and its drift read the error in a price index. <bookmark mark='r9'/> Welfare came in dollars, three ways, with a "
+            "warning about deadweight losses. <bookmark mark='r10'/> A fixed basket overstates the cost of living, <bookmark mark='r11'/> and new goods are worth "
+            "their virtual prices. <bookmark mark='r12'/> And inflation itself depends on who you are."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

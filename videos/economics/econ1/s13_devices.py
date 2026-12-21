@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ1.common import *  # noqa: F403
 
 
@@ -141,22 +144,14 @@ class Devices(VoiceoverScene):
         self.clear_scene()
 
     def tags(self):
-        rows = VGroup(*[VGroup(t, label(d, font_size=24, color=GREY_A)).arrange(RIGHT, buff=0.5) for t, d in (
-            (note(r"data: \ the source, and the date it was retrieved", font_size=26, color=E.SOURCE),
-             r"from the Data Room"),
-            (note(r"published: \ the paper or the book", font_size=26, color=E.SOURCE), r"cited"),
-            (note(r"computed: \ Agora", font_size=26, color=E.AGORA), r"the model"),
-            (note(r"simulated: \ the Island", font_size=26, color=E.ISLAND), r"a world we made"),
-            (note(r"illustrative \ or \ schematic", font_size=26, color=GREY_B), r"made up, and said so"),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(DOWN * 0.2)
-        head = heading(r"Every number on screen says where it came from")
         with self.voiceover(
             "And every number on screen says where it came from. <bookmark mark='a'/> Data carry their source and "
             "the date they were retrieved. Published results are cited. Agora's numbers say computed, the Island's "
             "say simulated, and anything made up for an example says so. If a part freezes its data on a date, the "
             "date is on screen."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in rows], lag_ratio=0.4), run_time=3)
+            B.storyboard(self, vo, "a", [
+                B.Panel(B.row(B.say_(r"42\%", E.ACCENT, 170), D.price_tag("source?", 2.8), buff=1.0), r"every number says where it came from", E.ACCENT),
+                B.Panel(VGroup(*[B.note_(t, c, 52, 4.4) for t, c in ((r"data: retrieved 2025", E.WORLD), (r"published: cited", E.FIRMS), (r"Agora: computed", TIN), (r"the Island: simulated", CRUSOE), (r"made up: an example", FINE), (r"frozen: with its date", GREY_B))]).arrange_in_grid(cols=2, buff=(0.6, 0.35)), r"six labels to look for", E.ACCENT),
+            ])
         self.clear_scene()

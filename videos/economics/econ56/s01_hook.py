@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ56.common import *  # noqa: F403
 
 
@@ -134,24 +137,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.9)
-        rows = VGroup(
-            label(r"can you set up each problem without being told the method?", font_size=26, color=MICRO),
-            label(r"can you find the condition that pins the answer down?", font_size=26, color=MACRO),
-            label(r"can you check your answer before a grader does?", font_size=26, color=METRICS),
-            label(r"and do you know which ideas are settled, \ and which are still open?", font_size=26,
-                  color=GAIN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "So the question for tonight: can you do it with the book closed? <bookmark mark='a'/> Can you set up "
             "a problem without being told the method? <bookmark mark='b'/> Can you find the condition that pins "
             "the answer down? <bookmark mark='c'/> Can you check your answer before a grader does? <bookmark "
             "mark='d'/> And do you know which of these ideas are settled, and which are still open?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("exam", 2.4), B.pic("clock", 2.0), B.crossed(D.book(2.0)), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"can you do it with the book closed?", E.ACCENT),
+                B.Panel(B.row(D.person(2.2), D.chalkboard(2.8), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"set it up, without being told how?", MODEL),
+                B.Panel(B.row(B.plot((lambda x: 0.85 - 0.7 * x, SUPPLY), (lambda x: 0.15 + 0.7 * x, DEMAND), w=4.2, h=2.6), D.magnifier(1.1), buff=0.9), r"find the condition that pins it down?", THEORY),
+                B.Panel(B.row(B.pic("clipboard", 2.1), B.pic("shield_check", 1.9), D.gavel(1.7), buff=0.9), r"check it before the grader does?", GAIN),
+                B.Panel(B.row(B.named(B.pic("lock", 1.8), r"settled", GREY_A, 50), label(r"or", font_size=60), B.named(B.door(2.0), r"still open", E.ACCENT, 50), buff=1.0), r"and know which is which?", E.ACCENT),
+            ])
         self.clear_scene()
 
     def title(self):

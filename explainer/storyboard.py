@@ -48,7 +48,7 @@ def phrase_of(words: str, color=WHITE, size: float = WORDS, width: float = 12.8)
     if one.width <= width:
         return one
     parts = words.split(" ")
-    cuts = [k for k in range(1, len(parts)) if " ".join(parts[:k]).count("$") % 2 == 0
+    cuts = [k for k in range(1, len(parts)) if " ".join(parts[:k]).replace(r"\$", "").count("$") % 2 == 0
             and " ".join(parts[:k]).count("{") == " ".join(parts[:k]).count("}")]
     k = min(cuts, key=lambda k: abs(len(" ".join(parts[:k])) - len(" ".join(parts[k:]))))
     two = VGroup(*[label(" ".join(p), font_size=size, color=color) for p in (parts[:k], parts[k:])]).arrange(DOWN, buff=0.16)
@@ -171,10 +171,11 @@ def say_(words, color=WHITE, size=90):
 
 def crossed(m, color="#F25F5C", width=12):
     c = m.get_center()
-    if m.width > 3 * m.height:                                   # words: one line through them, not a cross on the middle letters
+    arrow = m.width > 3 * m.height and not any(hasattr(x, "tex_string") for x in m.get_family())
+    if m.width > 3 * m.height and not arrow:       # words: one line through them, not a cross on the middle letters
         d = 0.5 * m.width * RIGHT + 0.3 * m.height * UP
         return VGroup(m, Line(c - 1.06 * d, c + 1.06 * d, stroke_width=width, color=color))
-    r = 0.5 * max(min(m.width, m.height), 0.8)
+    r = 0.5 * max(min(m.width, m.height), 1.0 if arrow else 0.8)
     return VGroup(m, Line(c + r * (LEFT + UP), c + r * (RIGHT + DOWN), stroke_width=width, color=color),
                   Line(c + r * (LEFT + DOWN), c + r * (RIGHT + UP), stroke_width=width, color=color))
 

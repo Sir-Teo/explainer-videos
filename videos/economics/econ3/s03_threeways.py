@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ3.common import *  # noqa: F403
 
 IND = ("fishing", "coconut grove", "boatyard", "ferry")
@@ -334,15 +337,6 @@ class ThreeWays(VoiceoverScene):
     def saving(self):
         a = load("accounts")
         e = a["expenditure"]
-        lines = VGroup(
-            MathTex(r"S = Y - C - G", font_size=42),
-            MathTex(rf"= 740 - 610 - 30 = {a['saving']:.0f}", font_size=40, color=E.BANKS),
-            MathTex(r"Y = C + I + G + (X - M) \;\Rightarrow\; S = I + (X - M)", font_size=40),
-            MathTex(rf"{a['saving']:.0f} = {e['I']:.0f} + ({a['nx']:.0f})", font_size=44, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.5)
-        lines[1].align_to(lines[0], LEFT).shift(RIGHT * 1.2)
-        say = label(r"the Island saved 100, \ invested 120, \ and borrowed 20 from abroad", font_size=28,
-                    color=GREY_A).to_edge(DOWN, buff=0.7)
         tag = island_tag(r"simulated: the Island's accounts, year 3 (dollars)", corner=DR, font_size=16)
         with self.voiceover(
             "The identities have a famous consequence. <bookmark mark='a'/> Call what the Island earned but didn't "
@@ -353,15 +347,13 @@ class ThreeWays(VoiceoverScene):
             "must borrow the difference from the rest of the world, whatever its trade policy. We'll lean on that "
             "identity when we open the trade and capital pipes, in Parts 34 to 36."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(lines[1]))
-            vo.wait_until("b")
-            self.play(Write(lines[2]))
-            vo.wait_until("c")
-            self.play(Write(lines[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(say))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.calculator(2.2), label("=", font_size=170), D.scales(2.5), buff=0.9), r"the identities have a famous consequence", E.ACCENT),
+                B.Panel(B.row(B.say_(rf"$740 - 610 - 30 = {a['saving']:.0f}$", TRUE, 150)), r"earned, less what homes and the council spent: saving", TRUE),
+                B.Panel(MathTex(r"S \;=\; I \;+\; NX", font_size=220), r"and saving must equal investment, plus net exports", E.ACCENT),
+                B.Panel(B.bars([(a["saving"], rf"\${a['saving']:.0f}", r"saved", TRUE), (e["I"], rf"\${e['I']:.0f}", r"invested", PROFITS), (-a["nx"], rf"\${-a['nx']:.0f}", r"the trade deficit", E.MISS)], width=1.6, buff=2.4), r"the difference, exactly", E.MISS),
+                B.Panel(B.row(D.tower_crane(2.8), label(r"$>$", font_size=130), D.fund_jar(1.9), B.arrow(), D.ship(2.6), buff=0.6), r"invest more than you save, and you borrow the rest abroad", PROFITS),
+            ], tag=tag)
         self.clear_scene()
 
     def america(self):

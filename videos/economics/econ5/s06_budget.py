@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ5.common import *  # noqa: F403
 
 
@@ -107,20 +110,6 @@ class Budget(VoiceoverScene):
 
     def lagrange(self):
         t = load("tangency")
-        eqs = VGroup(
-            MathTex(r"\mathcal{L} = u(x, y) + \lambda\,(m - p_x x - p_y y)", font_size=42),
-            MathTex(r"\frac{\partial u}{\partial x} = \lambda p_x, \qquad \frac{\partial u}{\partial y} = \lambda p_y",
-                    font_size=40),
-            MathTex(r"\lambda = \frac{\partial u/\partial x}{p_x} = \frac{\partial u/\partial y}{p_y}", font_size=40,
-                    color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 1.2)
-        rows = VGroup(
-            label(r"each good's last dollar buys the same extra utility: \ $\lambda$", font_size=26),
-            label(rf"Bo's $\lambda$: \ {t['lam']:.3f}; \ one more dollar raises his utility by {t['du_one_dollar']:.3f}",
-                  font_size=26, color=E.ACCENT),
-            label(r"the multiplier is the value of relaxing the constraint: \ a shadow price, \ here of money",
-                  font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "The same answer comes out of algebra, by a method of Joseph-Louis Lagrange. <bookmark mark='a'/> Add "
             "the budget to the utility with a multiplier, lambda, and set the derivatives to zero. "
@@ -131,13 +120,11 @@ class Budget(VoiceoverScene):
             "Shadow prices will come back whenever something scarce has no market price: a firm's capacity, a "
             "country's pollution permits, your time."
         ) as vo:
-            self.play(Write(eqs[0]))
-            vo.wait_until("a")
-            self.play(Write(eqs[1]))
-            vo.wait_until("b")
-            self.play(Write(eqs[2]), FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.3), D.chalkboard(2.8), buff=1.0), r"the same answer, by Lagrange's method", E.ACCENT),
+                B.Panel(MathTex(r"\mathcal{L} = u(x, y) + \lambda\,(m - p_x x - p_y y)", font_size=120, color=BUDGET), r"put the budget inside, with a multiplier", BUDGET),
+                B.Panel(MathTex(r"\frac{u_x}{p_x} = \frac{u_y}{p_y} = \lambda", font_size=180, color=IC), r"the last dollar buys as much either way", IC),
+                B.Panel(B.row(B.named(D.coin(0.8), r"one more dollar", BUDGET, 48), B.arrow(), B.named(label(rf"$+{t['du_one_dollar']:.3f}$", font_size=170, color=PASS), r"utility, exactly $\lambda$", PASS, 48), buff=1.0), r"and lambda means something", PASS),
+                B.Panel(B.row(*[B.named(m, t_, c, 44) for m, t_, c in ((D.factory(1.8), r"capacity", COCO), (D.certificate(2.0, title="PERMIT"), r"pollution", PASS), (B.pic("clock", 1.7), r"your time", FISHC))], buff=1.2), r"a shadow price, for what has no market price", E.ACCENT),
+            ])
         self.clear_scene()

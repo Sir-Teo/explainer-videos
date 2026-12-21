@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ3.common import *  # noqa: F403
 
 NIGHT = "#F7D154"
@@ -100,21 +103,7 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def next_sna(self):
-        head = label(r"The System of National Accounts, \ 2025 edition", font_size=32, color=E.WORLD)
-        head.to_edge(UP, buff=0.5)
-        items = VGroup(
-            label(r"data counted as an asset, \ like software and research before it", font_size=26),
-            label(r"the depletion of natural resources charged as a cost of production", font_size=26),
-            label(r"guidance for digital trade, \ ordered and delivered online", font_size=26),
-            label(r"accounts of distribution and of unpaid household work, \ beside GDP", font_size=26,
-                  color=UNPAID),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(DOWN * 0.1)
-        for it in items:
-            it.scale(1.15)
-        items.arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(DOWN * 0.1)
-        back = label(r"Kuznets's three warnings, \ ninety years on: \ two are getting accounts of their own",
-                     font_size=24, color=KUZ).to_edge(DOWN, buff=0.55)
-        tag = published_tag(r"United Nations Statistical Commission, March 2025", corner=DR, font_size=15)
+        tag = published_tag(r"United Nations Statistical Commission, March 2025", corner=DR, font_size=16)
         with self.voiceover(
             "And the standard itself keeps moving. The new System of National Accounts, adopted in March 2025, "
             "<bookmark mark='a'/> counts data as an asset that firms invest in, as software and research were "
@@ -125,10 +114,12 @@ class Frontier(VoiceoverScene):
             "of the unpaid work done at home. <bookmark mark='e'/> Two of Kuznets's three "
             "warnings, ninety years later, are getting accounts of their own."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.15))
-            vo.wait_until("e")
-            self.play(FadeIn(back))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.book(2.8), label(r"March 2025", font_size=130), buff=0.9), r"the standard itself keeps moving", E.ACCENT),
+                B.Panel(B.row(B.table_(3.0, 2.1), label("=", font_size=140), D.tower_crane(2.6), buff=0.9), r"data becomes something firms invest in", E.FIRMS),
+                B.Panel(B.row(D.barrel(2.2), D.barrel(1.5), D.barrel(0.9), B.arrow(), label("$-$", font_size=200, color=E.MISS), buff=0.6, edge=ORIGIN), r"using up nature becomes a cost", E.MISS),
+                B.Panel(B.row(D.laptop(2.4), B.arrow(), D.parcel(1.8), D.world_map(2.8, color=GREY_C), buff=0.7), r"trade ordered and delivered online", E.WORLD),
+                B.Panel(B.row(D.person(0.9), D.person(1.5), D.person(2.2), B.named(B.row(D.person(1.6, color=UNPAID), D.house(1.6), buff=0.2), r"work at home", UNPAID, 46), buff=0.6, edge=DOWN), r"and, beside GDP, who gets it, and what's unpaid", UNPAID),
+                B.Panel(B.row(*[B.pic("shield_check", 1.7) for _ in range(2)], B.pic("shield_check", 1.7).set_opacity(0.25), buff=0.8), r"two of Kuznets's three warnings, ninety years on", KUZ),
+            ], tag=tag)
         self.clear_scene()

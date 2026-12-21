@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ5.common import *  # noqa: F403
 
 
@@ -135,22 +138,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = label(ASK, font_size=42, color=E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what does ``rational'' assume, \ and what does it not?", font_size=30, color=WHITE),
-            label(r"can a list of purchases be inconsistent, \ and how inconsistent?", font_size=30, color=VIOL),
-            label(r"how much of someone's tastes can you recover from it?", font_size=30, color=PASS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.8)
         with self.voiceover(
             "So this part asks: can you tell what someone wants from what they buy? <bookmark mark='a'/> What does "
             "it mean to call a choice rational, and what does that not assume? <bookmark mark='b'/> Can a list of "
             "purchases be inconsistent, and if so, by how much? <bookmark mark='c'/> And how much of a person's "
             "tastes can you recover from the list?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.cart(2.4), D.invoice(2.0), B.arrow(), B.pic("brain", 2.0), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"can you read what someone wants from what they buy?", E.ACCENT),
+                B.Panel(B.row(B.pic("brain", 2.0), D.calculator(1.7), label(r"$\neq$ ?", font_size=130), buff=0.9), r"what does ``rational'' mean, and what doesn't it?", IC),
+                B.Panel(B.row(D.invoice(2.2), B.pic("chain_break", 2.0), D.invoice(2.2), buff=0.7), r"can receipts contradict each other? by how much?", VIOL),
+                B.Panel(B.row(*[D.invoice(1.5) for _ in range(3)], B.arrow(), D.person(2.2, color=BUDGET), label("?", font_size=160, color=E.ACCENT), buff=0.6), r"and how much of a person can they give back?", BUDGET),
+            ])
         self.clear_scene()
 
     def title(self):

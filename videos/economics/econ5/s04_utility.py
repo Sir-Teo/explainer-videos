@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ5.common import *  # noqa: F403
 
 
@@ -108,18 +111,6 @@ class Utility(VoiceoverScene):
         self.clear_scene()
 
     def mrs(self):
-        eqs = VGroup(
-            MathTex(r"\text{MRS} = \frac{\partial u/\partial x}{\partial u/\partial y}", font_size=44),
-            MathTex(r"u = xy:\quad \frac{y}{x}", font_size=40, color=IC),
-            MathTex(r"w = (xy)^3:\quad \frac{3x^2y^3}{3x^3y^2} = \frac{y}{x}", font_size=40, color=IC),
-            MathTex(r"\text{at } (4, 2):\ \ \text{give up } \tfrac{1}{2}\ \text{coconut for one more fish}",
-                    font_size=36, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.5)
-        rows = VGroup(
-            label(r"marginal utilities change with the label; \ their ratio does not", font_size=26, color=WHITE),
-            label(r"the ratio is what choices reveal: \ the rate at which a person will trade", font_size=26,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.55)
         with self.voiceover(
             "What survives the relabelling? <bookmark mark='a'/> The marginal rate of substitution: how many "
             "coconuts a person would give up for one more fish, the ratio of the two marginal utilities. "
@@ -129,10 +120,12 @@ class Utility(VoiceoverScene):
             "one more fish. <bookmark mark='e'/> That rate of trade is something a choice can reveal. The size of a "
             "marginal utility, by itself, is not."
         ) as vo:
-            self.play(Write(eqs[0]))
-            for mk, e_ in zip("bcd", eqs[1:]):
-                vo.wait_until(mk)
-                self.play(Write(e_))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.price_tag("UTILITY", 2.8), B.pic("repeat", 1.9), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"relabel it. what survives?", E.ACCENT),
+                B.Panel(B.row(coconut(0.6), coconut(0.6), label("?", font_size=130, color=COCO), B.arrow(), B.pic("fish", 1.8), buff=0.5), r"how many coconuts would you give for one more fish?", IC),
+                B.Panel(MathTex(r"u = xy \quad\Rightarrow\quad \mathrm{MRS} = \frac{y}{x}", font_size=160), r"with the product as utility", IC),
+                B.Panel(MathTex(r"u = (xy)^3 \;\Rightarrow\; \frac{3x^2y^3}{3x^3y^2} = \frac{y}{x}", font_size=150, color=IC), r"cube it: the extra powers cancel", IC),
+                B.Panel(B.row(B.many(lambda j: B.pic("fish", 0.9), 4, 2, 0.2), B.many(lambda j: coconut(0.4), 2, 1, 0.2), B.arrow(), B.named(label(r"$\tfrac{2}{4} = \tfrac12$", font_size=130, color=COCO), r"coconut a fish", COCO, 48), buff=0.8), r"at four fish and two coconuts", COCO),
+                B.Panel(B.row(B.named(D.scales(2.3), r"the rate of trade", PASS, 48), B.named(B.crossed(label(r"$u_x$", font_size=140, color=GREY_B)), r"how much it pleases", GREY_A, 48), buff=1.6), r"a choice can show the first, never the second", PASS),
+            ])
         self.clear_scene()

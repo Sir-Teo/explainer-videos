@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ61.common import *  # noqa: F403
 
 
@@ -42,23 +45,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        head = label(r"three questions the economist asks of every number", font_size=30, color=E.ACCENT).to_edge(
-            UP, buff=0.5)
-        rows = VGroup(
-            VGroup(label(r"1. \ Is it caused, \ or only correlated?", font_size=26, color=TEST),
-                   label(r"the dashboard's return against the experiment's \ (chapter seven)", font_size=19,
-                         color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"2. \ What does the other side do?", font_size=26, color=DRIVER),
-                   label(r"the commission's effect through drivers' waits; \ the A/B test's stolen rides \ "
-                         r"(chapters two and nine)", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT,
-                                                                                          buff=0.1),
-            VGroup(label(r"3. \ Whose welfare is it?", font_size=26, color=GAIN),
-                   label(r"the platform's take against riders' and drivers' surplus; \ the value of free goods \ "
-                         r"(chapters two and twelve)", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT,
-                                                                                            buff=0.1),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.55).next_to(head, DOWN, buff=0.7)
-        foot = label(r"engineers optimize a metric; \ the economist asks whether it is the right one", font_size=22,
-                     color=E.ACCENT).next_to(rows, DOWN, buff=0.6)
         with self.voiceover(
             "What does an economist add to a room of engineers and data scientists, who can all run a regression? "
             "Three questions, asked of every number. <bookmark mark='a'/> Is it caused, or only correlated? The "
@@ -69,10 +55,11 @@ class Practice(VoiceoverScene):
             "value of a service nobody pays for. <bookmark mark='d'/> Engineers are superb at optimizing a "
             "metric. The economist's job is to ask whether it is the right one."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mk in enumerate("abc"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(str(k), E.ACCENT, 110, 2.0) for k in range(1, 4)], buff=0.8), r"three questions, asked of every number", E.ACCENT),
+                B.Panel(B.row(B.pic("scatter", 2.0), label(r"$\neq$", font_size=140), B.named(B.row(D.newspaper(1.4), B.arrow(0.9), D.cart(1.4), buff=0.2), r"caused?", AD, 50), buff=0.9), r"1. caused, or only correlated?", AD),
+                B.Panel(B.row(B.people(2, RIDER, 1.4), D.phone(1.9), D.car(2.5, color=DRIVER), B.pic("clock", 1.6), buff=0.7), r"2. what does the other side do?", DRIVER),
+                B.Panel(B.row(*[B.named(m, t, c, 46) for m, t, c in ((D.phone(1.9), r"the platform", PLAT), (D.person(1.8, color=RIDER), r"riders", RIDER), (D.car(2.2, color=DRIVER), r"drivers", DRIVER))], buff=1.2), r"3. and whose welfare is it?", GAIN),
+                B.Panel(B.row(B.pic("gauge_face", 2.2), D.magnifier(1.1), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"others optimize the metric. is it the right one?", E.ACCENT),
+            ])
         self.clear_scene()

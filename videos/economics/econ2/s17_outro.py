@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ2.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -51,46 +54,31 @@ class Outro(VoiceoverScene):
         pl, a, fr, t, c = (load(k) for k in ("playit", "asym", "frost", "tax", "controls"))
         el = dials.DIALS["elasticity_staples"].estimates
         items = [
-            (r"a price measures the margin, \ not the whole: \ water's last litre is worth little", WATER),
-            (r"demand is buyers' values added sideways; \ supply is sellers' costs", E.DEMAND),
-            (r"four cards fix the band: \ the last ones in, \ and the first ones out", E.ACCENT),
-            (rf"a lopsided market converged too, \ to {dollars(pl['zip']['price'])}: \ Smith's prediction, \ wrong",
-             E.PRED),
-            (rf"zero is not enough: \ random traders missed by up to "
-             rf"{100 * max(abs(a[n]['zi_miss']) for n in a):.0f} cents", GREY_A),
-            (rf"elasticity: \ petrol {el[0].value:.2f} within a year, \ {el[1].value:.2f} in the long run".replace(
-                "-", "$-$"), E.SUPPLY),
-            (rf"the frost: \ the world's crop {100 * fr['world_change']:.0f}\%, \ the price "
-             rf"{fr['ratio_peak_june75']:.1f} times".replace("-", "$-$"), COFFEE),
-            (r"surplus: \ the competitive quantity makes the most; \ the triangle is what is lost", E.CS),
-            (rf"a tax: \ buyers paid {dollars(t['on_sellers']['paid'])} or {dollars(t['on_buyers']['paid'])}, \ "
-             r"whoever remitted it", TAX),
-            (rf"a cap: \ {100 * c['cap']['zip']['efficiency']:.0f}\% of the gains, \ not "
-             rf"{100 * c['cap']['best_share']:.1f}\%: \ the goods went to the wrong people", CAP),
+            (D.bottle(1.4, WATER), r"water's last litre is worth little", WATER),
+            (B.plot((lambda x: 0.9 - 0.75 * x, E.DEMAND), (lambda x: 0.1 + 0.75 * x, E.SUPPLY), w=2.2, h=1.4), r"values and costs, added sideways", E.DEMAND),
+            (VGroup(*[RoundedRectangle(corner_radius=0.08, width=0.5, height=0.75, stroke_color=E.ACCENT, stroke_width=3) for _ in range(4)]).arrange(RIGHT, buff=0.12), r"four cards fix the band", E.ACCENT),
+            (B.say_(dollars(pl["zip"]["price"]), E.PRED, 66), r"lopsided, and it converged too", E.PRED),
+            (B.row(B.pic("dice", 1.0), label(rf"{100 * max(abs(a[n]['zi_miss']) for n in a):.0f}\textcent", font_size=60, color=GREY_A), buff=0.25), r"random traders missed by up to this", GREY_A),
+            (B.row(label(rf"${el[0].value:.2f}$", font_size=46, color=GREY_B), B.arrow(0.6), label(rf"${el[1].value:.2f}$", font_size=54, color=E.SUPPLY), buff=0.15), r"petrol: a year, then the long run", E.SUPPLY),
+            (B.say_(rf"$\times{fr['ratio_peak_june75']:.1f}$", COFFEE, 76), r"coffee's price, after the frost", COFFEE),
+            (Polygon([-0.5, 0.6, 0], [-0.5, -0.6, 0], [0.7, 0, 0], stroke_width=0, fill_color=E.MISS, fill_opacity=0.85), r"stop trade short: lose a triangle", E.CS),
+            (D.invoice(1.4), r"a tax: it doesn't matter who hands it over", TAX),
+            (B.row(B.pic("lock", 1.0), label(rf"{100 * c['cap']['zip']['efficiency']:.0f}\%", font_size=60, color=CAP), buff=0.2), r"of the gains: the wrong people got it", CAP),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {txt}", font_size=30, color=col) for i, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        head = label(r"Part 2, \ in ten lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 2, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part two in ten lines. <bookmark mark='a'/> A price measures the margin, not the whole, which is why "
-            "water is cheap. Demand is buyers' values added up sideways, and supply is sellers' costs. Four cards fix "
-            "the band: the last traders in and the first ones out. A lopsided market converged too, which made "
-            "Smith's prediction wrong. But traders with no intelligence missed its price; the rules give the "
-            "efficiency, and learning gives the price. Elasticity grows with time: for petrol, almost nothing "
-            "within a year, a third in the long run. A frost cut the world's coffee crop by a sixth and multiplied "
-            "the price more than fivefold. The competitive quantity makes the largest surplus, and whatever stops "
-            "trade short of it loses a triangle. A tax falls on buyers and sellers the same way whoever hands it "
-            "over. And a price cap loses more than the triangle, because the goods end up with the wrong people."
+            "Part two in ten lines. <bookmark mark='r1'/> A price measures the margin, not the whole, which is why "
+            "water is cheap. <bookmark mark='r2'/> Demand is buyers' values added up sideways, and supply is sellers' costs. <bookmark mark='r3'/> Four cards fix "
+            "the band: the last traders in and the first ones out. <bookmark mark='r4'/> A lopsided market converged too, which made "
+            "Smith's prediction wrong. <bookmark mark='r5'/> But traders with no intelligence missed its price; the rules give the "
+            "efficiency, and learning gives the price. <bookmark mark='r6'/> Elasticity grows with time: for petrol, almost nothing "
+            "within a year, a third in the long run. <bookmark mark='r7'/> A frost cut the world's coffee crop by a sixth and multiplied "
+            "the price more than fivefold. <bookmark mark='r8'/> The competitive quantity makes the largest surplus, and whatever stops "
+            "trade short of it loses a triangle. <bookmark mark='r9'/> A tax falls on buyers and sellers the same way whoever hands it "
+            "over. <bookmark mark='r10'/> And a price cap loses more than the triangle, because the goods end up with the wrong people."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=34.0)
+            B.mosaic(self, items, run_time=34.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10"])
         self.clear_scene()
 
     def problems(self):

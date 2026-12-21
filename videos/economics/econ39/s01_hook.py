@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ39.common import *  # noqa: F403
 
 
@@ -98,14 +101,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why did the college premium rise, \ and why has it stalled?", font_size=26, color=COLLEGE),
-            label(r"what did computers and robots do to the middle?", font_size=26, color=MIDS),
-            label(r"how much of your pay is your employer, \ your union, \ your job's risks?", font_size=26,
-                  color=FIRM),
-            label(r"what is discrimination, \ and how can it be measured?", font_size=26, color=BLACK_N),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "That is one gap, measured cleanly. This part asks the larger question: why are some people paid so much "
             "more than others, and how much of the gap is unfair? <bookmark mark='a'/> Why did the reward for a "
@@ -113,10 +108,13 @@ class Hook(VoiceoverScene):
             "the jobs in the middle? <bookmark mark='c'/> How much of a person's pay is their employer, their union, "
             "the risks of their job? <bookmark mark='d'/> And what is discrimination, and how can anyone measure it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.coins(2, 0.7), r"you", GREY_A, 50), B.named(B.coins(8, 2.7), r"them", WAGE, 50), label("?", font_size=190, color=E.ACCENT), buff=1.2, edge=DOWN), r"why are some paid so much more, and is it fair?", E.ACCENT),
+                B.Panel(B.row(D.mortarboard(2.2), B.plot((lambda x: 0.15 + 1.1 * x if x < 0.55 else 0.755 + 0.05 * (x - 0.55), COLLEGE), w=3.8, h=2.3), buff=0.9), r"why did a degree's reward rise, then stall? (schematic)", COLLEGE),
+                B.Panel(B.row(D.robot_arm(2.4), D.laptop(2.0), B.arrow(), B.crossed(D.hardhat(1.7)), buff=0.8), r"what did machines do to the jobs in the middle?", MACHINE),
+                B.Panel(B.row(*[B.named(m, t, c, 44) for m, t, c in ((D.factory(1.9), r"employer", FIRM), (B.people(4, UNION, 1.0, 4), r"union", UNION), (D.flame(1.6), r"risk", LOSS))], label("?", font_size=160, color=E.ACCENT), buff=1.0), r"how much of your pay is really these?", FIRM),
+                B.Panel(B.row(D.folder(1.9), D.folder(1.9), B.pic("eye", 1.5), D.magnifier(1.0), buff=0.8), r"and what is discrimination, and how can we measure it?", BLACK_N),
+            ])
         self.clear_scene()
 
     def title(self):

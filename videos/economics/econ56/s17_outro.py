@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ56.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -49,37 +52,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        L = {k: load(k) for k in ("micro1", "micro2", "micro3", "micro4", "macro1", "macro2", "macro3", "macro4",
-                                  "metrics1", "metrics2", "metrics3", "metrics4")}
+        L = {k: load(k) for k in ("micro1", "micro2", "micro3", "micro4", "macro1", "macro2", "macro3", "macro4", "metrics1", "metrics3")}
         items = [
-            (rf"a kink: \ check every segment; \ income effect on $x - \bar x$: \ "
-             rf"$dx/dp_2 = {L['micro1']['total']:.0f}$", MICRO),
-            (rf"an externality: \ tax the source at the marginal harm, \ {L['micro2']['tax']:.1f}", MICRO),
-            (rf"a reserve: \ $\beta(r) = r$; \ revenue {L['micro3']['rev']:.3f}, \ no sale a quarter of the time",
-             MICRO),
-            (rf"screening: \ no distortion at the top; \ $q_L = {L['micro4']['q_l']:.1f}$", MICRO),
-            (rf"a capital tax: \ $c$ jumps up, \ $k$ falls to {L['macro1']['k_new']:.2f}", MACRO),
-            (rf"expiring benefits: \ solve exhaustion first; \ $w^*$ falls to {L['macro2']['res'][0]:.3f}", MACRO),
-            (rf"discretion: \ a bias of {L['macro3']['pi_bar']:.1f} point that buys almost no output", MACRO),
-            (rf"precaution: \ $r^* = {100 * L['macro4']['r']:.2f}\% < \rho = {100 * L['macro4']['rho']:.2f}\%$",
-             MACRO),
-            (rf"demand: \ storms trace it out; \ Wald ${say_tex(L['metrics1']['wald'])}$, \ OLS "
-             rf"${say_tex(L['metrics1']['ols'])}$", METRICS),
-            (rf"GMM: \ {L['metrics2']['m']} moments, \ 2 parameters, \ $J$ on {L['metrics2']['df']} degrees of "
-             r"freedom", METRICS),
-            (rf"staggered timing: \ TWFE {L['metrics3']['twfe']:.1f} against an effect of "
-             rf"{L['metrics3']['att']:.2f}", METRICS),
-            (r"the long run: \ one zero in $C(1)B$, \ and a Cholesky factor", METRICS),
+            (VGroup(Line([-1, 0.6, 0], [0, 0.15, 0], color=MICRO, stroke_width=6), Line([0, 0.15, 0], [0.6, -0.65, 0], color=MICRO, stroke_width=6), Dot([0, 0.15, 0], radius=0.09, color=WHITE)), r"a kink: check every segment", MICRO),
+            (B.row(D.coal_plant(1.4), label(f"{L['micro2']['tax']:.1f}", font_size=60, color=MICRO), buff=0.25), r"tax it at the marginal harm", MICRO),
+            (MathTex(r"\beta(r) = r", font_size=68, color=MICRO), r"at the reserve, bid the reserve", MICRO),
+            (D.trophy(1.4), r"screening: the top is undistorted", MICRO),
+            (B.plot((lambda x: 0.85 - 0.45 * (1 - 2.718 ** (-4 * x)), MACRO), w=2.2, h=1.4), rf"capital falls, to {L['macro1']['k_new']:.2f}", MACRO),
+            (B.pic("hourglass", 1.4), r"benefits end: solve the end first", MACRO),
+            (B.say_(rf"$+{L['macro3']['pi_bar']:.1f}$", MACRO, 76), r"of inflation, buying almost nothing", MACRO),
+            (B.row(label(rf"{100 * L['macro4']['r']:.2f}\%", font_size=48, color=MACRO), label(r"$<$", font_size=44), label(rf"{100 * L['macro4']['rho']:.2f}\%", font_size=48, color=GREY_B), buff=0.2), r"precaution: $r$ below $\rho$", MACRO),
+            (D.storm(1.6), r"storms trace out demand", METRICS),
+            (D.scales(1.7), r"GMM: weight them, test the spares", METRICS),
+            (B.row(label(f"{L['metrics3']['twfe']:.1f}", font_size=54, color=GREY_B), label(r"vs", font_size=32), label(f"{L['metrics3']['att']:.2f}", font_size=54, color=METRICS), buff=0.25), r"staggered: TWFE against the effect", METRICS),
+            (MathTex(r"C(1)B = \begin{pmatrix} * & 0 \\ * & * \end{pmatrix}", font_size=48, color=METRICS), r"the long run: one zero", METRICS),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 56, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 56, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-six in twelve lines. <bookmark mark='r1'/> A kinked budget: check every segment, and put "
             "the income effect only on the units bought at the margin. <bookmark mark='r2'/> An externality: tax "
@@ -94,10 +82,7 @@ class Outro(VoiceoverScene):
             "factor."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

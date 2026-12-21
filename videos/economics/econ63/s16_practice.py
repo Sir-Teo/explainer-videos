@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ63.common import *  # noqa: F403
 
 
@@ -40,21 +43,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def cautions(self):
-        head = label(r"three cautions from this part", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            VGroup(label(r"1. \ Sales first", font_size=26, color=GDP),
-                   label(r"to a first approximation a sector matters by its sales, \ however central it looks: \ "
-                         r"Hulten before the picture", font_size=19, color=GREY_A)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"2. \ Then ask what cannot be replaced", font_size=26, color=SHOCK),
-                   label(r"large shocks to essential inputs cost more than their sales, \ and more the longer the "
-                         r"chain cannot adjust", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT,
-                                                                                    buff=0.1),
-            VGroup(label(r"3. \ Linked is not contagious", font_size=26, color=PEOPLE),
-                   label(r"friends and trading partners resemble each other for many reasons: \ contagion needs a "
-                         r"design, \ as in chapters six, \ nine and eleven", font_size=19, color=GREY_A)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.1),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.55).next_to(head, DOWN, buff=0.7)
         with self.voiceover(
             "And three cautions this part teaches. <bookmark mark='a'/> Sales first: to a first approximation, a "
             "sector matters by its sales, however central it looks in a picture of the network. <bookmark "
@@ -64,8 +52,10 @@ class Practice(VoiceoverScene):
             "something travels along the links takes a design: a disaster, a randomized suggestion, a natural "
             "experiment."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mk in enumerate("abc"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.note_(str(k), E.ACCENT, 110, 2.0) for k in range(1, 4)], buff=0.8), r"three cautions", E.ACCENT),
+                B.Panel(B.row(B.named(B.coins(8, 2.4), r"its sales", GDP, 48), label(r"not", font_size=64), B.named(Dot(radius=0.4, color=NODE), r"its place on the map", GREY_A, 48), buff=1.0), r"1. sales first", GDP),
+                B.Panel(B.row(D.gear(0.95), B.crossed(D.gear(0.95).set_opacity(0.45)), B.pic("hourglass", 1.8), B.coins(9, 2.6, color=COST), buff=0.8), r"2. then: what can't be replaced, and for how long?", COST),
+                B.Panel(B.row(B.people(3, PEOPLE, 1.4), label(r"$\neq$", font_size=130), B.pic("cell_virus", 1.7), B.pic("dice", 1.5), buff=0.8), r"3. linked isn't contagious. show it by design", PEOPLE),
+            ])
         self.clear_scene()

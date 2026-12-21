@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ59.common import *  # noqa: F403
 
 
@@ -99,15 +102,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what does the law ask, \ and who must prove what?", font_size=26, color=GOV),
-            label(r"where does a market end?", font_size=26, color=ALDER),
-            label(r"how do economists predict what a merger will do to prices, \ and to wages?", font_size=26,
-                  color=SIM),
-            label(r"what does a regression look like under cross-examination?", font_size=26, color=DEF),
-            label(r"and were the predictions right?", font_size=26, color=CARTEL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: how is economics used to decide a merger, and what survives cross-examination? "
             "<bookmark mark='a'/> What does the law ask, and who has to prove what? <bookmark mark='b'/> Where does "
@@ -115,10 +109,14 @@ class Hook(VoiceoverScene):
             "wages? <bookmark mark='d'/> What does a regression look like when the other side's lawyer has it? "
             "<bookmark mark='e'/> And, years later, were the predictions right?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.shop(2.0), label("+", font_size=120), D.shop(2.0), B.arrow(), D.gavel(1.9), label("?", font_size=160, color=E.ACCENT), buff=0.6), r"how does economics decide a merger?", E.ACCENT),
+                B.Panel(B.row(D.book(2.2), D.scales(2.6), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"what does the law ask, and who must prove it?", GOV),
+                B.Panel(B.row(D.shop(1.7), D.shop(1.7), DashedLine(UP * 1.4, DOWN * 1.4, color=E.ACCENT, stroke_width=6), D.warehouse(1.8), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"where does a market end?", CEDAR),
+                B.Panel(B.row(D.price_tag("$ ?", 2.0), D.note_bill(1.9), D.calculator(1.8), buff=0.9), r"what will it do to prices, and to wages?", SIM),
+                B.Panel(B.row(B.pic("scatter", 2.2), D.briefcase(1.9), D.magnifier(1.0), buff=0.9), r"and what's left of a regression, once their lawyer has it?", DEF),
+                B.Panel(B.row(B.pic("hourglass", 2.0), B.pic("shield_check", 1.8), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"years later: were they right?", WORK),
+            ])
         self.clear_scene()
 
     def title(self):

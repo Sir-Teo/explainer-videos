@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ62.common import *  # noqa: F403
 
 
@@ -98,15 +101,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why do some plants produce twice as much as others from the same inputs?", font_size=26,
-                  color=PLANT),
-            label(r"can management be measured, \ and does it cause productivity?", font_size=26, color=MGR),
-            label(r"how should a firm hire, \ pay and promote?", font_size=26, color=WORK),
-            label(r"why are chief executives paid so much, \ and who watches them?", font_size=26, color=CEO),
-            label(r"and what do debt, \ buyouts, \ hierarchies and mergers do to a firm?", font_size=26, color=FIN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: why are some firms so much better run than others, and can it be taught? <bookmark "
             "mark='a'/> Why do some plants produce twice as much as others from the same inputs? <bookmark "
@@ -114,10 +108,14 @@ class Hook(VoiceoverScene):
             "a firm hire, pay and promote? <bookmark mark='d'/> Why are chief executives paid so much, and who "
             "watches them? <bookmark mark='e'/> And what do debt, buyouts, hierarchies and mergers do to a firm?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.factory(2.7), label(r"$>$", font_size=140), D.factory(1.6), D.chalkboard(2.3), label("?", font_size=160, color=E.ACCENT), buff=0.6), r"why are some firms better run, and can it be taught?", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(D.factory(1.7), B.arrow(0.9), B.many(lambda j: D.parcel(0.6), 4, 2, 0.12), buff=0.2), r"one plant", PLANT, 46), B.named(B.row(D.factory(1.7), B.arrow(0.9), B.many(lambda j: D.parcel(0.6), 2, 1, 0.12), buff=0.2), r"another", GREY_A, 46), buff=1.2), r"the same inputs, and twice as much. why?", PLANT),
+                B.Panel(B.row(D.person(2.1, color=MGR), B.pic("clipboard", 2.0), B.arrow(), B.pic("gauge_face", 1.9), label("?", font_size=160, color=E.ACCENT), buff=0.6), r"can management be measured, and does it cause this?", MGR),
+                B.Panel(B.row(*[B.named(m, t, WORK, 46) for m, t in ((D.folder(1.7), r"hire"), (D.note_bill(1.9), r"pay"), (B.row(D.person(0.9, color=WORK), D.person(1.6, color=WORK), buff=0.2, edge=DOWN), r"promote"))], buff=1.3), r"how should a firm do each?", WORK),
+                B.Panel(B.row(D.person(2.3, color=CEO), B.coins(10, 2.6, color=CEO), B.pic("eye", 1.6), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"why so much for the chief, and who watches?", CEO),
+                B.Panel(B.row(D.certificate(1.9, title="DEBT"), D.gavel(1.5), D.factory(1.5), label("+", font_size=100), D.factory(1.5), buff=0.6), r"and debt, buyouts, layers, mergers?", FIN),
+            ])
         self.clear_scene()
 
     def title(self):

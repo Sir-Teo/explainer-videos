@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ59.common import *  # noqa: F403
 
 
@@ -60,18 +63,9 @@ class Efficiencies(VoiceoverScene):
         self.clear_scene()
 
     def staples(self):
-        rows = VGroup(
-            label(r"the companies: \ two-thirds of the savings would reach customers", font_size=24, color=DEF),
-            label(r"the FTC's economists: \ a cost change at one firm, \ not the industry", font_size=24, color=GOV),
-            MathTex(r"\ln p_{st} = \alpha_s + \theta_t + \beta\,\ln c^{\,\text{firm}}_{st} + \gamma\,\ln "
-                    r"c^{\,\text{industry}}_{t} + \varepsilon_{st}", font_size=32, color=WHITE),
-            label(r"Staples' own history: \ about 15--17\% of firm-specific cost changes passed on", font_size=24,
-                  color=GOV),
-            label(r"the court relied on it: \ the claimed savings could not offset the harm", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(DOWN * 0.1)
         tag = published_tag(r"FTC v. Staples (1997); \ Ashenfelter, Ashmore, Baker and McKernan, \ FTC working "
-                            r"paper 217 (1998)", corner=DL, font_size=12)
+                            r"paper 217 (1998)", corner=DL, font_size=16)
+        LOSS_ = CARTEL
         with self.voiceover(
             "This was a turning point in the Staples case. <bookmark mark='a'/> The companies projected large "
             "savings and said two-thirds of them would be passed on to customers. <bookmark mark='b'/> The FTC's "
@@ -85,10 +79,14 @@ class Efficiencies(VoiceoverScene):
             "in his opinion: two-thirds claimed, fifteen to seventeen percent in the record. The savings could not "
             "save the merger."
         ) as vo:
-            self.play(FadeIn(tag))
-            for k, mk in enumerate("abcde"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.shop(2.4), D.gavel(1.9), label(r"Staples", font_size=120, color=SAVE), buff=0.9), r"in the Staples case, this was the turn", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=DEF), B.bubble(r"we'll pass on two-thirds", SAVE, 66), buff=0.6), r"the companies' claim about their savings", DEF),
+                B.Panel(B.row(B.named(B.row(D.shop(1.5), B.arrow(0.8), buff=0.2), r"one firm's saving: little", LOSS_, 46), B.named(B.row(*[D.shop(1.1) for _ in range(3)], B.arrow(2.2), buff=0.2), r"everyone's: a lot", SAVE, 46), buff=1.2), r"how much is passed on depends on who has it (schematic)", GOV),
+                B.Panel(B.row(B.table_(2.8, 2.0), B.arrow(), B.named(D.shop(1.5), r"own costs", DEF, 46), B.named(B.row(*[D.shop(0.9) for _ in range(3)], buff=0.15), r"shared costs", GREY_A, 46), buff=0.8), r"so split the two, in Staples' own data", REG),
+                B.Panel(B.row(B.say_(r"15--17\%", REG, 200)), r"what it had passed on, when the saving was its own", REG),
+                B.Panel(B.bars([(66.7, r"two-thirds", r"claimed", DEF), (16, r"15--17\%", r"in the record", REG)], width=1.8, buff=2.8), r"the judge quoted it. the savings couldn't save the merger", GOV),
+            ], tag=tag)
         self.clear_scene()
 
     def entry(self):

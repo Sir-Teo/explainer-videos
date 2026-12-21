@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ3.common import *  # noqa: F403
 
 
@@ -75,26 +78,9 @@ class PlayIt(VoiceoverScene):
 
     def formulas(self):
         d = load("indices")
-        q0, q1 = d["q0"], d["q1"]
-        las = VGroup(
-            label(r"Laspeyres: \ the calm-year basket, \ 25 fish and 50 coconuts", font_size=25, color=LASP),
-            MathTex(r"\frac{25 \times 4 + 50 \times 1}{25 \times 2 + 50 \times 1} = \frac{150}{100}", r"= 1.50",
-                    font_size=40, color=LASP),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
-        pas = VGroup(
-            label(r"Paasche: \ the stormy-year basket, \ 12.5 fish and 50 coconuts", font_size=25, color=PAAS),
-            MathTex(r"\frac{12.5 \times 4 + 50 \times 1}{12.5 \times 2 + 50 \times 1} = \frac{100}{75}", r"= 1.33",
-                    font_size=40, color=PAAS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
-        fis = VGroup(
-            label(r"Irving Fisher, 1922: \ the geometric mean of the two, \ ``ideal''", font_size=25, color=FISHER),
-            MathTex(r"\sqrt{1.50 \times 1.33} = \sqrt{2}", r"= 1.414", font_size=40, color=FISHER),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
-        g = VGroup(las, pas, fis).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(LEFT * 0.6 + DOWN * 0.3)
-        top = label(r"Three answers with names", font_size=34).to_edge(UP, buff=0.4)
-        verdicts = VGroup(label(r"B \ \ $+50\%$", font_size=30, color=LASP).next_to(las[1], RIGHT, buff=0.8),
-                          label(r"D \ \ $+33\%$", font_size=30, color=PAAS).next_to(pas[1], RIGHT, buff=0.8),
-                          label(r"C \ \ $+41\%$", font_size=30, color=FISHER).next_to(fis[1], RIGHT, buff=0.8))
+        def basket(t, up, c):
+            # one basket, priced twice
+            return B.row(B.named(D.cart(1.9), t[0], c, 44), label(t[1], font_size=100, color=GREY_A), B.arrow(), label(t[2], font_size=100, color=GREY_A), label(up, font_size=140, color=c), buff=0.6)
         with self.voiceover(
             "Three answers have names. <bookmark mark='a'/> Laspeyres's index prices the calm-year basket, 25 fish "
             "and 50 coconuts. It cost a hundred dollars in the calm year and costs a hundred and fifty in the "
@@ -106,16 +92,12 @@ class PlayIt(VoiceoverScene):
             f"{100 * (d['fisher'] - 1):.1f} percent. Answer C. Three formulas, three answers, from the same "
             "prices. Which is right?"
         ) as vo:
-            self.play(FadeIn(top))
-            vo.wait_until("a")
-            self.play(FadeIn(las[0]), Write(las[1]))
-            self.play(FadeIn(verdicts[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(pas[0]), Write(pas[1]))
-            self.play(FadeIn(verdicts[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(fis[0]), Write(fis[1]))
-            self.play(FadeIn(verdicts[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.note_(t, c, 60, 3.3) for t, c in ((r"Laspeyres", LASP), (r"Paasche", PAAS), (r"Fisher", FISHER))], buff=0.6), r"three of the answers have names", E.ACCENT),
+                B.Panel(basket((r"25 fish, 50 coconuts", r"\$100", r"\$150"), rf"$+{100 * (d['laspeyres'] - 1):.0f}\%$", LASP), r"Laspeyres: price the calm year's basket. answer B", LASP),
+                B.Panel(basket((r"12\textonehalf{} fish, 50 coconuts", r"\$75", r"\$100"), r"$+\tfrac13$", PAAS), r"Paasche: price the stormy year's. answer D", PAAS),
+                B.Panel(B.row(MathTex(r"\sqrt{1.5 \times 1.\overline{3}} = \sqrt{2}", font_size=130, color=FISHER), B.say_(rf"$+{100 * (d['fisher'] - 1):.1f}\%$", FISHER, 150), buff=1.0), r"Fisher's ideal: between the two. answer C. which is right?", FISHER),
+            ])
         self.clear_scene()
 
     def truth(self):

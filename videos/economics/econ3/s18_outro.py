@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ3.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,50 +56,34 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        k, acc, ix, h, c, w, u, r = (load(x) for x in ("kuznets", "accounts", "indices", "hedonic", "cpi", "world",
-                                                       "unemployment", "revisions"))
+        k, acc, ix, h, w, u = (load(x) for x in ("kuznets", "accounts", "indices", "hedonic", "world", "unemployment"))
         items = [
-            (rf"1932: \ income produced fell {100 * k['fall_produced']:.0f}\%; \ interest held, \ wages fell", KUZ),
-            (r"output, spending and income: \ the Island's \$740 three ways, \ and they must agree", E.ACCENT),
-            (rf"the US, 2025: \ GDP {tn(acc['us']['GDP'])}; \ the discrepancy $-${abs(acc['us']['discrepancy']):.0f} "
-             r"billion",
-             E.FIRMS),
-            (r"outside the boundary: \ the Island's unpaid work, \ 31\% of its GDP", UNPAID),
-            (rf"Bo's basket: \ Laspeyres +50\%, \ Paasche +33\%, \ the truth +{100 * (ix['true'] - 1):.1f}\%", FISHER),
-            (rf"a longer boat is not inflation: \ +{100 * h['naive']:.0f}\% on average, \ "
-             rf"+{100 * h['pure']:.1f}\% for the same boat", E.FISH),
-            (rf"the CPI: \ about 1 point a year too high in 1996; \ the chained index "
-             rf"{100 * c['gap_chained']:.2f} lower a year since", PAAS),
-            (rf"at purchasing power, \ China's economy is {w['CHN']['gdp_ppp'] / 1e12:.0f} trillion, \ not "
-             rf"{w['CHN']['gdp_usd'] / 1e12:.0f}", E.WORLD),
-            (rf"unemployment is a survey: \ U-3 {u['us']['U-3']:.1f}\%, \ U-6 {u['us']['U-6']:.1f}\%, \ and one "
-             r"missing month", E.HOUSEHOLDS),
-            (rf"revisions: \ 2008's last quarter, \ $-3.8\%$ at first, \ $-8.5\%$ today", E.MISS),
+            (B.say_(rf"$-{100 * k['fall_produced']:.0f}\%$", KUZ, 76), r"income by 1932; interest still paid", KUZ),
+            (B.row(D.factory(0.9), D.cart(0.9), D.note_bill(1.0), buff=0.2), r"three ways, one number", E.ACCENT),
+            (B.say_(rf"{tn(acc['us']['GDP'])}", E.FIRMS, 52), r"America, 2025", E.FIRMS),
+            (B.row(D.person(1.3, color=UNPAID), D.house(1.2), buff=0.15), r"unpaid work, left outside", UNPAID),
+            (B.row(label(r"$+50$", font_size=46, color=LASP), label(rf"$+{100 * (ix['true'] - 1):.0f}$", font_size=62, color=TRUE), label(r"$+33$", font_size=46, color=PAAS), buff=0.25), r"\%: whose basket?", FISHER),
+            (D.sailboat(1.5), r"a longer boat isn't inflation", E.FISH),
+            (D.price_tag("$ up", 1.7), r"the CPI ran a point too high", PAAS),
+            (B.row(label(rf"\${w['CHN']['gdp_usd'] / 1e12:.0f}tn", font_size=48, color=GREY_B), B.arrow(0.7), label(rf"\${w['CHN']['gdp_ppp'] / 1e12:.0f}tn", font_size=56, color=E.WORLD), buff=0.15), r"China, at what a dollar buys", E.WORLD),
+            (B.row(label(rf"{u['us']['U-3']:.1f}\%", font_size=50, color=E.HOUSEHOLDS), label(r"or", font_size=32), label(rf"{u['us']['U-6']:.1f}\%", font_size=50, color=E.HOUSEHOLDS), buff=0.2), r"unemployed: it's a survey", E.HOUSEHOLDS),
+            (B.row(label(r"$-3.8$", font_size=50, color=GREY_B), B.arrow(0.7), label(r"$-8.5$", font_size=58, color=E.MISS), buff=0.2), r"\%: the same quarter, revised", E.MISS),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {txt}", font_size=30, color=col) for i, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        head = label(r"Part 3, \ in ten lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 3, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part three in ten lines. <bookmark mark='a'/> In the Depression, America's income fell by half, and "
-            "Kuznets's tables showed creditors still paid while wages collapsed. GDP can be added up three ways, "
-            "by output, spending and income, and the three must agree. America's came to nearly thirty-one "
-            "trillion dollars in 2025, with a discrepancy of forty-six billion between the ways. Outside the "
-            "boundary lies work nobody pays for, almost a third of the Island's output. Whose basket you price "
+            "Part three in ten lines. <bookmark mark='r1'/> In the Depression, America's income fell by half, and "
+            "Kuznets's tables showed creditors still paid while wages collapsed. <bookmark mark='r2'/> GDP can be added up three ways, "
+            "by output, spending and income, and the three must agree. <bookmark mark='r3'/> America's came to nearly thirty-one "
+            "trillion dollars in 2025, with a discrepancy of forty-six billion between the ways. <bookmark mark='r4'/> Outside the "
+            "boundary lies work nobody pays for, almost a third of the Island's output. <bookmark mark='r5'/> Whose basket you price "
             "decides how much prices rose: for Bo, Laspeyres said fifty percent and Paasche thirty-three, and the "
-            "truth was forty-one. A longer boat is not inflation. The consumer price index ran about a point a "
-            "year too high in 1996, and still runs high. At purchasing power, China's economy is twice as large as "
-            "at market rates. Unemployment is a survey, with six answers and one missing month. And the first "
+            "truth was forty-one. <bookmark mark='r6'/> A longer boat is not inflation. <bookmark mark='r7'/> The consumer price index ran about a point a "
+            "year too high in 1996, and still runs high. <bookmark mark='r8'/> At purchasing power, China's economy is twice as large as "
+            "at market rates. <bookmark mark='r9'/> Unemployment is a survey, with six answers and one missing month. <bookmark mark='r10'/> And the first "
             "numbers are revised: the worst quarter of 2008 turned out more than twice as bad as first reported."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=34.0)
+            B.mosaic(self, items, run_time=34.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10"])
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ39.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -55,55 +58,38 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        R, W, Rc, T, Ro, Fm, S, U, G = (load(x) for x in ("resume", "wages", "race", "tasks", "robots", "firms",
-                                                           "stars", "unions", "gender"))
+        R, W, T, Fm, S, U, G = (load(x) for x in ("resume", "wages", "tasks", "firms", "stars", "unions", "gender"))
         items = [
-            (rf"the r\'esum\'es: \ {100 * R['white'][0]:.1f}\% against {100 * R['black'][0]:.1f}\% call-backs",
-             WHITE_N),
-            (rf"the premium: \ {W['ratio'][0]:.2f} in 1979, \ {W['ratio'][-1]:.2f} in 2025; \ the 1980s did most",
-             COLLEGE),
-            (rf"the race: \ $\sigma$ about 1.4 to 2.5; \ demand growth {100 * Rc['d141_rates']['1992-2000']:.1f}\% "
-             rf"$\to$ {100 * Rc['d141_rates']['2010-2025']:.1f}\% a year", DEMAND),
-            (r"the game: \ operators, \ crafts and clerks shrank; \ both ends grew", EMP),
-            (rf"tasks: \ automating the middle, \ middle/low pay {T['before']['wM_wL']:.2f} $\to$ "
-             rf"{T['after']['wM_wL']:.2f}", MIDS),
-            (rf"robots: \ $-$0.2 points per robot; \ the Island's naive slope {Ro['naive']:.2f}", MACHINE),
-            (rf"firms: \ {100 * Fm['est']['share_psi']:.0f}\% of the variance on the Island; \ Germany 18\% $\to$ "
-             r"21\%", FIRM),
-            (rf"superstars: \ the labour share down {100 * (1 - S['ls2025'] / S['ls1980']):.0f}\% since 1980", WAGE),
-            (rf"unions: \ premium {U['pooled']:.2f}, \ or {U['fe']:.2f} within men; \ membership 20\% $\to$ 10\%",
-             UNION),
-            (r"differentials: \ risk and rigid hours are paid for", WORKER),
-            (r"discrimination: \ Becker's marginal employer, \ Phelps's noisy signals", BLACK_N),
-            (rf"the gender gap: \ {100 * G['r1979']:.0f}\% $\to$ {100 * G['r2025']:.0f}\%; \ the child penalty, "
-             r"about 20\%", WOMEN),
+            (B.row(label(rf"{100 * R['white'][0]:.1f}\%", font_size=48, color=WHITE_N), label(r"vs", font_size=32), label(rf"{100 * R['black'][0]:.1f}\%", font_size=48, color=BLACK_N), buff=0.2), r"called back: the name alone", WHITE_N),
+            (B.row(label(f"{W['ratio'][0]:.2f}", font_size=50, color=GREY_B), B.arrow(0.7), label(f"{W['ratio'][-1]:.2f}", font_size=56, color=COLLEGE), buff=0.2), r"college pay over school, since 1979", COLLEGE),
+            (B.row(D.mortarboard(1.2), label(r"vs", font_size=32), D.gear(0.45), buff=0.25), r"education races technology", DEMAND),
+            (B.row(*[Rectangle(width=0.4, height=h, stroke_width=0, fill_color=c, fill_opacity=0.95) for h, c in ((1.2, GAIN), (0.5, LOSS), (0.4, LOSS), (1.3, GAIN))], buff=0.12, edge=DOWN), r"the middle shrank", EMP),
+            (B.row(label(f"{T['before']['wM_wL']:.2f}", font_size=50, color=GREY_B), B.arrow(0.7), label(f"{T['after']['wM_wL']:.2f}", font_size=50, color=LOSS), buff=0.2), r"middle pay over low, automated", MIDS),
+            (D.robot_arm(1.5), r"robots cost jobs where they came", MACHINE),
+            (D.factory(1.5), rf"where you work: {100 * Fm['est']['share_psi']:.0f}\% of it, on the Island", FIRM),
+            (D.trophy(1.4), r"superstars pull away", WAGE),
+            (B.row(label(f"{U['pooled']:.2f}", font_size=50, color=GREY_B), B.arrow(0.7), label(f"{U['fe']:.2f}", font_size=50, color=UNION), buff=0.2), r"the union premium, same men", UNION),
+            (D.flame(1.3), r"risk and rigid hours are paid for", WORKER),
+            (B.pic("eye", 1.1), r"bias outlives competition", BLACK_N),
+            (B.row(D.person(1.4, color=WOMEN), D.person(0.6, color=WAGE), buff=0.15, edge=DOWN), r"the gap opens with the first child", WOMEN),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 39, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 39, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part thirty-nine in twelve lines. <bookmark mark='a'/> Résumés that differed only in the name were "
-            "called back half as often again when the name sounded White. The college premium rose steeply in the "
-            "1980s and has stalled since; the race between education and technology explains much of it, with an "
-            "elasticity of substitution between about one and a half and two and a half. Jobs shrank in the middle "
-            "and grew at both ends, and a model of tasks shows why: machines take routine tasks, and middle-skill "
-            "workers are pushed down into simpler work. Robots cost jobs in exposed towns, once other shocks are held "
+            "Part thirty-nine in twelve lines. <bookmark mark='r1'/> Résumés that differed only in the name were "
+            "called back half as often again when the name sounded White. <bookmark mark='r2'/> The college premium rose steeply in the "
+            "1980s and has stalled since; <bookmark mark='r3'/> the race between education and technology explains much of it, with an "
+            "elasticity of substitution between about one and a half and two and a half. <bookmark mark='r4'/> Jobs shrank in the middle "
+            "and grew at both ends, <bookmark mark='r5'/> and a model of tasks shows why: machines take routine tasks, and middle-skill "
+            "workers are pushed down into simpler work. <bookmark mark='r6'/> Robots cost jobs in exposed towns, once other shocks are held "
             "fixed. "
-            "Where you work matters, and better workers increasingly sort into better-paying firms. Superstar people "
-            "and firms pull away, and labour's share has fallen. Unions raise and compress pay, but much of their "
-            "measured premium is who joins them. Some pay gaps are prices for risk and rigid hours. Discrimination "
+            "<bookmark mark='r7'/> Where you work matters, and better workers increasingly sort into better-paying firms. <bookmark mark='r8'/> Superstar people "
+            "and firms pull away, and labour's share has fallen. <bookmark mark='r9'/> Unions raise and compress pay, but much of their "
+            "measured premium is who joins them. <bookmark mark='r10'/> Some pay gaps are prices for risk and rigid hours. <bookmark mark='r11'/> Discrimination "
             "can survive competition when it is statistical or comes from customers, and experiments show it has "
-            "not faded. And the gender gap opens with the first child."
+            "not faded. <bookmark mark='r12'/> And the gender gap opens with the first child."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

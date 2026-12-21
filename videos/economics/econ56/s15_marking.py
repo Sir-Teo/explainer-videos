@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ56.common import *  # noqa: F403
 
 SCHEME = [
@@ -129,14 +132,6 @@ class Marking(VoiceoverScene):
         self.clear_scene()
 
     def eye(self):
-        rows = VGroup(
-            label(r"the condition that pins the answer down, \ labelled", font_size=24, color=MICRO),
-            label(r"every step with its reason in the margin", font_size=24, color=MACRO),
-            label(r"the answer in a box", font_size=24, color=GAIN),
-            label(r"one sentence: \ what it means, \ and when it would fail", font_size=24, color=METRICS),
-            label(r"a figure with its axes labelled, \ where a figure helps", font_size=24, color=EST),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(DOWN * 0.1)
-        head = label(r"what a grader looks for", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "What does a grader look for, scanning a page in a minute? <bookmark mark='a'/> The condition that "
             "pins the answer down, labelled. <bookmark mark='b'/> Steps with reasons. <bookmark mark='c'/> The "
@@ -144,8 +139,12 @@ class Marking(VoiceoverScene):
             "mark='e'/> And a figure where one helps, with its axes labelled. Every solution in this part was "
             "written that way, on purpose."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.2), D.magnifier(1.1), B.pic("exam", 2.2), B.pic("clock", 1.7), buff=0.7), r"a page, in a minute. what do they look for?", E.ACCENT),
+                B.Panel(MathTex(r"\underbrace{u'(c_t) = \beta R\, u'(c_{t+1})}_{\text{Euler}}", font_size=150, color=THEORY), r"the condition that pins it down, labelled", THEORY),
+                B.Panel(B.row(*[B.note_(t, c, 54, 3.0) for t, c in ((r"so\dots", MODEL), (r"because\dots", MODEL), (r"hence\dots", MODEL))], buff=0.6), r"steps, with reasons", MODEL),
+                B.Panel(B.row(VGroup(SurroundingRectangle(q := MathTex(r"p^* = \tfrac{a + c}{2}", font_size=150, color=GAIN), color=GAIN, buff=0.45, stroke_width=6), q)), r"the answer, boxed", GAIN),
+                B.Panel(B.row(B.bubble(r"it means\dots", EST, 60), B.bubble(r"it fails if\dots", LOSS, 60), buff=0.8), r"one sentence: what it means, when it breaks", EST),
+                B.Panel(B.plot((lambda x: 0.85 - 0.7 * x, DEMAND), (lambda x: 0.15 + 0.7 * x, SUPPLY), names=((r"quantity", 0.88, -0.12, GREY_A), (r"price", 0.02, 1.1, GREY_A)), h=3.0), r"and a figure, with its axes labelled", DATA),
+            ])
         self.clear_scene()

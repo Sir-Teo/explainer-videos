@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ39.common import *  # noqa: F403
 
 
@@ -72,17 +75,6 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"artificial intelligence: \ will it substitute for experts, \ or raise the less skilled?",
-                  font_size=21, color=MIDS),
-            label(r"the stalled premium: \ is demand for skill slowing, \ or is college changing?", font_size=21,
-                  color=COLLEGE),
-            label(r"firms: \ how much of rising inequality is between employers?", font_size=21, color=FIRM),
-            label(r"discrimination: \ why has the call-back gap not narrowed since 1989?", font_size=21,
-                  color=BLACK_N),
-            label(r"the child penalty: \ what policies, \ if any, \ shrink it?", font_size=21, color=WOMEN),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
         with self.voiceover(
             "The open questions. <bookmark mark='a'/> Artificial intelligence can do some non-routine cognitive "
             "tasks: will it substitute for experts, or raise the productivity of the less skilled? "
@@ -93,8 +85,12 @@ class Frontier(VoiceoverScene):
             "Studies of "
             "parental leave and childcare have found smaller effects than many hoped."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.3), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"the open questions", E.ACCENT),
+                B.Panel(B.row(B.pic("robot_head", 2.1), B.named(B.crossed(D.mortarboard(1.7)), r"replace experts?", LOSS, 46), B.named(D.person(1.7, color=WORKER), r"or lift beginners?", GAIN, 46), buff=1.0), r"which way will AI cut?", MACHINE),
+                B.Panel(B.row(D.mortarboard(2.1), B.plot((lambda x: 0.15 + 1.1 * x if x < 0.55 else 0.755, COLLEGE), w=3.6, h=2.2), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"why has the college premium stalled? (schematic)", COLLEGE),
+                B.Panel(B.row(D.factory(1.2), D.factory(2.7), B.coins(1, 0.4), B.coins(7, 2.3), buff=0.7, edge=DOWN), r"how much of inequality is between employers?", FIRM),
+                B.Panel(B.row(D.folder(1.9), D.desk_phone(1.7), B.pic("hourglass", 1.9), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"why hasn't the call-back gap closed in 25 years?", BLACK_N),
+                B.Panel(B.row(D.person(2.2, color=WOMEN), D.person(1.0, color=WAGE), B.crossed(B.coins(3, 1.0)), label("?", font_size=160, color=E.ACCENT), buff=0.6, edge=DOWN), r"and what, if anything, shrinks the child penalty?", WOMEN),
+            ])
         self.clear_scene()

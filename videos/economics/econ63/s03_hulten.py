@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ63.common import *  # noqa: F403
 
 
@@ -13,16 +16,13 @@ class Hulten(VoiceoverScene):
         self.why()
 
     def theorem(self):
-        eq = label(r"$d \log Y \;=\; \sum_i \lambda_i \, d\log A_i, \qquad \lambda_i = "
-                   r"\dfrac{\text{sales}_i}{\text{GDP}}$", font_size=40).move_to(UP * 1.4)
-        rows = VGroup(
-            label(r"$A_i$: \ sector $i$'s productivity", font_size=24, color=GREY_A),
-            label(r"$\lambda_i$: \ its Domar weight, \ sales over GDP", font_size=24, color=GDP),
-            label(r"nothing else: \ not its links, \ not how far upstream, \ not its value added", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(eq, DOWN, buff=0.7)
         tag = published_tag(r"Hulten, \ Review of Economic Studies 45(3) (1978); \ Domar, \ Economic Journal 71 "
-                            r"(1961)", corner=DL, font_size=12)
+                            r"(1961)", corner=DL, font_size=16)
+        def web(n, c, r):
+            # a ring of nodes, with a few links across
+            at = [r * np.array([np.cos(TAU * k / n), np.sin(TAU * k / n), 0]) for k in range(n)]
+            links = [(k, (k + 1) % n) for k in range(n)] + [(k, (k + n // 2) % n) for k in range(0, n, 2)]
+            return VGroup(*[Line(at[a], at[b], color=GREY_B, stroke_width=3) for a, b in links], *[Dot(p, radius=0.17, color=c) for p in at])
         with self.voiceover(
             "In 1978 Charles Hulten proved a result that makes the network disappear. <bookmark mark='a'/> If the "
             "economy is efficient, the change in real GDP from a small change in one sector's productivity is that "
@@ -30,10 +30,12 @@ class Hulten(VoiceoverScene):
             "need. <bookmark mark='c'/> Not how many sectors it supplies, not how far upstream it sits, not even its "
             "share of value added. Its sales summarize everything the network does with its output."
         ) as vo:
-            self.play(FadeIn(eq), FadeIn(tag))
-            for k, mk in enumerate("abc"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(web(9, NODE, 1.4), B.arrow(), Dot(radius=0.45, color=HULT), buff=0.9), r"Hulten, 1978: the network disappears", HULT),
+                B.Panel(MathTex(r"d\log Y = \sum_i \lambda_i\, d\log A_i, \quad \lambda_i = \frac{\text{sales}_i}{\text{GDP}}", font_size=110), r"weigh each sector by its sales, over GDP", GDP),
+                B.Panel(B.row(B.say_(r"$\lambda_i$", GDP, 260)), r"that's all you need", GDP),
+                B.Panel(B.row(*[B.named(B.crossed(m), t, GREY_A, 46) for m, t in ((web(6, NODE, 0.9), r"its links"), (B.row(D.factory(0.8), B.arrow(0.6), D.factory(0.8), B.arrow(0.6), D.shop(0.8), buff=0.12), r"how far upstream"), (B.stack([(r"", 0.4, PROD), (r"", 0.6, GREY_B)], height=1.7, width=0.9), r"its value added"))], buff=1.2), r"not these. its sales already say it all", HULT),
+            ], tag=tag)
         self.clear_scene()
 
     def check(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ1.common import *  # noqa: F403
 
 
@@ -207,23 +210,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def three_questions(self):
-        rows = VGroup()
-        for n, q, a, c in (
-            (r"1", r"Who chooses, and facing what?",
-             r"what each person, firm and government wants, knows, and cannot do: \ played first by you", E.DEMAND),
-            (r"2", r"What happens when the choices meet?",
-             r"an equilibrium, derived and computed, \ and a verdict on it: \ who gains, who loses", E.AGORA),
-            (r"3", r"How would we know?",
-             r"how each number was measured, \ how far the estimates disagree, \ what the forecasts got right",
-             E.ACCENT),
-        ):
-            num = label(n, font_size=72, color=c)
-            body = VGroup(label(q, font_size=50, color=c), wrapped_label(a, 11.2, 31, GREY_A))
-            body.arrange(DOWN, aligned_edge=LEFT, buff=0.14)
-            rows.add(VGroup(num, body).arrange(RIGHT, buff=0.5))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.7)
-        head = heading(r"Three questions, for every topic", font_size=40)
-        rows.next_to(head, DOWN, buff=0.65)
         with self.voiceover(
             "It puts three questions to every topic. <bookmark mark='a'/> One: who chooses, and facing what? The "
             "people, firms and governments in the story: what each one wants, what each one knows, and what each "
@@ -234,8 +220,10 @@ class Hook(VoiceoverScene):
             "like to run. So every number the series relies on comes with how it was measured, how far the "
             "estimates disagree, and what happened when someone used it to make a forecast."
         ) as vo:
-            self.play(FadeIn(head))
-            for mark, r in zip("abc", rows):
-                vo.wait_until(mark)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.note_(str(k), E.ACCENT, 110, 2.0) for k in range(1, 4)], buff=0.8), r"three questions, for every topic", E.ACCENT),
+                B.Panel(B.row(D.person(2.0, color=CRUSOE), D.factory(2.0), D.capitol(2.0), B.pic("two_paths", 2.0), buff=0.7), r"1. who chooses, and facing what?", CRUSOE),
+                B.Panel(B.row(D.person(1.9, color=CRUSOE), B.plot((lambda x: 0.85 - 0.7 * x, CRUSOE), (lambda x: 0.15 + 0.7 * x, FRIDAY), w=3.6, h=2.4), D.person(1.9, color=FRIDAY), D.scales(2.1), buff=0.6), r"2. what happens when choices meet? who gains?", FRIDAY),
+                B.Panel(B.row(B.crossed(D.flask(1.9)), D.magnifier(1.1), B.pic("gauge_face", 1.9), buff=0.9), r"3. how would we know?", TIN),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ63.common import *  # noqa: F403
 from videos.economics.econ63.s01_hook import web
 
@@ -54,40 +57,27 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        T, P, Gr, R, Q, O, B, D, K, Dl = (load(x) for x in (
-            "table", "playit", "granular", "response", "quake", "oring", "banks", "diffusion", "keyplayer", "dials"))
+        T, P, Gr, Q, O, B_, D_, K = (load(x) for x in ("table", "playit", "granular", "quake", "oring", "banks", "diffusion", "keyplayer"))
         Rw = {r["sector"]: r for r in P["rows"]}
-        e_loss, e_h = 100 * (1 - np.exp(Rw["energy"]["loss"])), 100 * (1 - np.exp(Rw["energy"]["hulten"]))
-        thr = next(s for s, d in zip(B["contagion"]["shocks"], B["contagion"]["complete"]["defaults"]) if d == 10)
+        e_loss = 100 * (1 - np.exp(Rw["energy"]["loss"]))
+        e_h = 100 * (1 - np.exp(Rw["energy"]["hulten"]))
+        thr = next(s for s, d in zip(B_["contagion"]["shocks"], B_["contagion"]["complete"]["defaults"]) if d == 10)
         kd = np.array(K["drop"]) / K["total"]
         items = [
-            (rf"Leontief's paths: \ sales add to {T['sum_domar']:.2f} times GDP; \ metals 3.4 steps upstream", NODE),
-            (r"Hulten: \ a small shock matters by sales over GDP, \ and nothing else", GDP),
-            (rf"Play it: \ services cost most; \ energy {e_loss:.1f}\% against Hulten's {e_h:.1f}\%", LINK),
-            (rf"granular: \ 10,000 Zipf firms still swing {100 * Gr['rows'][-1]['zipf']:.1f}\%; \ a star never calms"
-             .replace(",", "{,}"), SHOCK),
-            (rf"beyond Hulten: \ energy's share climbs from 0.25 towards "
-             rf"{np.gradient(R['theta_0.15'], R['shocks'])[0]:.2f} as it fails", SHOCK),
-            (rf"supply chains: \ {100 * Q['direct_only']:.0f}\% lost at the hit firms, \ "
-             rf"{100 * Q['total_loss']:.1f}\% with the links; \ specific inputs carry it", SEED),
-            (rf"the O-ring: \ one weak link costs two fifths; \ sorting adds {100 * O['gain']:.0f}\%", PEOPLE),
-            (rf"banks: \ the complete network absorbs small losses, \ and fails whole past {thr:.0f}", BANK),
-            (r"weak ties: \ moderately weak ties find jobs; \ Called it? \ right", PEOPLE),
-            (rf"diffusion: \ central seeds reach {100 * D['most central'][-1]:.0f}\%, \ peripheral "
-             rf"{100 * D['least central'][-1]:.0f}\%", SEED),
-            (rf"key player: \ the bridge, \ {100 * kd[K['key']]:.0f}\% of effort, \ not the hub's "
-             rf"{100 * kd[K['most_links']]:.0f}\%", SEED),
-            (r"formation: \ the efficient star is unstable when links cost more than $\delta$", LINK),
+            (B.table_(1.9, 1.35), r"a table is a network", NODE),
+            (MathTex(r"\frac{\text{sales}}{\text{GDP}}", font_size=62, color=GDP), r"how much a sector matters", GDP),
+            (B.row(label(rf"{e_h:.1f}\%", font_size=46, color=GREY_B), B.arrow(0.6), label(rf"{e_loss:.1f}\%", font_size=54, color=LINK), buff=0.15), r"energy: Hulten's loss, and the real one", LINK),
+            (B.say_(rf"{100 * Gr['rows'][-1]['zipf']:.1f}\%", SHOCK, 72), r"swings, from 10{,}000 unequal firms", SHOCK),
+            (B.plot((lambda x: 0.1 + 0.8 * x ** 3, SHOCK), w=2.2, h=1.4), r"what can't be replaced costs more", SHOCK),
+            (B.row(label(rf"{100 * Q['direct_only']:.0f}\%", font_size=50, color=GREY_B), B.arrow(0.6), label(rf"{100 * Q['total_loss']:.1f}\%", font_size=54, color=SEED), buff=0.15), r"lost, once the links pass it on", SEED),
+            (B.pic("chain_break", 1.1), r"one weak link sinks a team", PEOPLE),
+            (D.bank_building(1.6), rf"dense: robust, then all fail, past {thr:.0f}", BANK),
+            (B.row(D.person(1.2, color=PEOPLE), DashedLine(LEFT * 0.4, RIGHT * 0.4, color=GREY_B, stroke_width=4), D.person(1.2, color=PEOPLE), buff=0.12), r"weak ties carry news of jobs", PEOPLE),
+            (B.row(label(rf"{100 * D_['least central'][-1]:.0f}\%", font_size=46, color=GREY_B), label(r"vs", font_size=32), label(rf"{100 * D_['most central'][-1]:.0f}\%", font_size=54, color=SEED), buff=0.2), r"reached: where the news starts", SEED),
+            (B.pic("key", 1.0), rf"the bridge: {100 * kd[K['key']]:.0f}\%, the hub: {100 * kd[K['most_links']]:.0f}\%", SEED),
+            (B.pic("two_paths", 1.3), r"chosen networks aren't the best ones", LINK),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 63, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 63, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-three in twelve lines. <bookmark mark='r1'/> An input-output table is a network, and "
             "Leontief's inverse sums its paths. <bookmark mark='r2'/> To first order, a sector matters by its "
@@ -102,10 +92,7 @@ class Outro(VoiceoverScene):
             "always the ones that would be best."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

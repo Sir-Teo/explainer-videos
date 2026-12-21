@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ59.common import *  # noqa: F403
 
 
@@ -69,20 +72,9 @@ class Unilateral(VoiceoverScene):
         self.clear_scene()
 
     def derive(self):
-        rows = VGroup(
-            label(r"before: \ Alder sets its price alone", font_size=22, color=ALDER),
-            MathTex(r"q_A + (p_A - c_A)\,\frac{\partial q_A}{\partial p_A} = 0", font_size=34, color=WHITE),
-            label(r"after: \ it also counts the sales that go to Birch", font_size=22, color=BIRCH),
-            MathTex(r"q_A + (p_A - c_A)\,\frac{\partial q_A}{\partial p_A} + (p_B - c_B)\,"
-                    r"\frac{\partial q_B}{\partial p_A} = 0", font_size=34, color=WHITE),
-            MathTex(r"\Longleftrightarrow\quad q_A + \big(p_A - [\,c_A + \underbrace{D_{AB}\,(p_B - c_B)}_{"
-                    r"\text{an opportunity cost}}\,]\big)\frac{\partial q_A}{\partial p_A} = 0", font_size=34,
-                    color=E.ACCENT),
-            MathTex(r"\text{UPP}_A = D_{AB}\,(p_B - c_B) - E_A\,c_A \qquad \text{GUPPI}_A = "
-                    r"\frac{D_{AB}\,(p_B - c_B)}{p_A}", font_size=32, color=GOV),
-        ).arrange(DOWN, buff=0.3).move_to(DOWN * 0.1)
         tag = published_tag(r"Farrell and Shapiro (2010); \ the Horizontal Merger Guidelines (2010), \S 6.1",
-                            corner=DL, font_size=12)
+                            corner=DL, font_size=16)
+        SHOPS_ = GREY_B
         with self.voiceover(
             "Why does the merged firm raise prices, with no agreement with anyone? Part forty-three gave the "
             "formula; here is where it comes from. <bookmark mark='a'/> Before the merger Alder sets its price "
@@ -96,15 +88,13 @@ class Unilateral(VoiceoverScene):
             "pressure index, entered the 2010 guidelines as the value of diverted sales. It needs no market "
             "definition at all: only a diversion ratio and a margin."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(Write(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]), Write(rows[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[4], shift=DOWN * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[5], shift=DOWN * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.shop(2.2), D.shop(2.2), D.price_tag("$ up", 1.9), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"why would prices rise, with no deal among rivals?", E.ACCENT),
+                B.Panel(B.row(B.named(B.coins(6, 1.9, color=ALDER), r"a dollar more a sale", ALDER, 46), D.scales(2.6), B.named(B.crossed(B.people(2, GREY_B, 1.4)), r"customers who leave", GREY_A, 46), buff=0.8), r"before: Alder balances the two", ALDER),
+                B.Panel(B.row(B.named(D.shop(1.9), r"Alder", ALDER, 50), B.arrow(), B.people(2, SHOPS_, 1.3), B.arrow(), B.named(D.shop(1.9), r"Birch: now yours too", BIRCH, 50), buff=0.6), r"after: some who leave come back to the same owner", BIRCH),
+                B.Panel(MathTex(r"\text{extra cost} = \underbrace{D_{AB}}_{\text{diversion}} \times \underbrace{(p_B - c_B)}_{\text{Birch's margin}}", font_size=115), r"each Alder sale now costs a Birch sale. so the price goes up", SIM),
+                B.Panel(MathTex(r"\text{GUPPI}_A = \frac{D_{AB}\,(p_B - c_B)}{p_A}", font_size=135, color=SIM), r"Farrell and Shapiro's pressure: no market to define", GOV),
+            ], tag=tag)
         self.clear_scene()
 
     def numbers(self):

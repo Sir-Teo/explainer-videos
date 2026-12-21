@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ63.common import *  # noqa: F403
 
 HIT = ((0, 3), (1, 9), (2, 5))
@@ -126,14 +129,11 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why do some firms' troubles matter more than others'?", font_size=26, color=NODE),
-            label(r"why don't millions of small shocks simply cancel out?", font_size=26, color=GDP),
-            label(r"how do losses travel along supply chains, \ and between banks?", font_size=26, color=SHOCK),
-            label(r"how do jobs, \ news and habits travel between people?", font_size=26, color=PEOPLE),
-            label(r"and who forms the links, \ and are they the right ones?", font_size=26, color=LINK),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
+        def web(n, c, r):
+            # a ring of nodes, with a few links across
+            at = [r * np.array([np.cos(TAU * k / n), np.sin(TAU * k / n), 0]) for k in range(n)]
+            links = [(k, (k + 1) % n) for k in range(n)] + [(k, (k + n // 2) % n) for k in range(0, n, 2)]
+            return VGroup(*[Line(at[a], at[b], color=GREY_B, stroke_width=3) for a, b in links], *[Dot(p, radius=0.17, color=c) for p in at])
         with self.voiceover(
             "The question: when does a shock to one firm become a shock to everyone? <bookmark mark='a'/> Why do "
             "some firms' troubles matter more than others'? <bookmark mark='b'/> Why don't millions of small "
@@ -141,10 +141,14 @@ class Hook(VoiceoverScene):
             "banks? <bookmark mark='d'/> How do jobs, news and habits travel between people? <bookmark mark='e'/> "
             "And who forms the links in the first place, and are they the right ones?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.factory(1.9), B.arrow(1.2, SHOCK), web(9, SHOCK, 1.5), label("?", font_size=180, color=E.ACCENT), buff=0.7), r"when does one firm's shock become everyone's?", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.factory(2.7)), B.crossed(D.shop(1.2)), label(r"$\neq$", font_size=130), buff=0.9), r"why do some troubles matter more?", NODE),
+                B.Panel(B.row(B.many(lambda j: B.arrow(0.7, (GAIN, SHOCK)[j % 2]).rotate((1, -1)[j % 2] * PI / 2), 14, 7, 0.25), label("= 0 ?", font_size=130), buff=0.9), r"why don't millions of small shocks cancel?", SHOCK),
+                B.Panel(B.row(D.factory(1.6), B.arrow(0.9), D.factory(1.6), B.arrow(0.9), D.bank_building(1.7), B.arrow(0.9), D.bank_building(1.7), buff=0.35), r"how do losses travel, firm to firm, bank to bank?", BANK),
+                B.Panel(B.row(D.person(1.9, color=PEOPLE), B.bubble(r"a job\dots", PEOPLE, 56), B.arrow(), D.person(1.9, color=PEOPLE), buff=0.6), r"and jobs, news, habits, person to person?", PEOPLE),
+                B.Panel(B.row(web(7, LINK, 1.5), B.pic("two_paths", 1.9), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"who forms the links, and are they the right ones?", LINK),
+            ])
         self.clear_scene()
 
     def title(self):

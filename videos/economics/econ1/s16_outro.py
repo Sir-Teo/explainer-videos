@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ1.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -31,61 +34,47 @@ class Outro(VoiceoverScene):
         self.next_part()
 
     def answer(self):
-        q = label(ASK, font_size=56, color=E.ACCENT).move_to(UP * 1.6)
-        a = wrapped_label(r"Nobody, \ and millions of people: \ each knowing one small thing, \ coordinated by "
-                          r"prices that carry what nobody knows in full. \ And the same order can fail, \ in ways "
-                          r"that very clever people did not see coming.", 11.5, 34, WHITE).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
-            "So: who feeds Paris? <bookmark mark='a'/> Nobody, and millions of people. Each of them knows one small "
-            "thing, and they are coordinated by prices that carry what nobody knows in full. And the same order "
+            "So: who feeds Paris? <bookmark mark='a'/> Nobody, and millions of people. <bookmark mark='b'/> Each of them knows one small "
+            "thing, <bookmark mark='c'/> and they are coordinated by prices that carry what nobody knows in full. <bookmark mark='d'/> And the same order "
             "can fail, in ways that very clever people did not see coming."
         ) as vo:
-            self.play(FadeIn(q, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeIn(a, shift=UP * 0.1), run_time=2)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.city(3.6), label("?", font_size=200, color=E.ACCENT), buff=1.0), r"who feeds Paris?", E.ACCENT),
+                B.Panel(B.row(B.people(40, CRUSOE, 0.7, 10), buff=1), r"nobody, and millions of people", CRUSOE),
+                B.Panel(B.row(*[B.named(m, t, c, 42) for m, t, c in ((B.row(D.person(1.4, color=CRUSOE), D.wheat(1.3), buff=0.1), r"a harvest", CRUSOE), (B.row(D.person(1.4, color=TIN), D.van(1.5), buff=0.1), r"a road", TIN), (B.row(D.person(1.4, color=FRIDAY), D.shop(1.3), buff=0.1), r"a street", FRIDAY))], buff=1.0), r"each knows one small thing", TIN),
+                B.Panel(B.row(D.wheat(1.7), D.van(1.9), D.price_tag("$", 2.0), D.shop(1.7), D.house(1.5), buff=0.6), r"prices carry what no one knows in full", E.ACCENT),
+                B.Panel(B.row(B.plot((lambda x: 0.35 + 0.8 * x if x < 0.6 else 0.83 - 1.7 * (x - 0.6), E.MISS), w=4.6, h=2.6), B.people(3, GREY_B, 1.3), buff=1.0), r"and it can fail, in ways clever people miss (schematic)", E.MISS),
+            ])
         self.clear_scene()
 
     def recap(self):
-        pit, ric, pins, tin, fine, lr, c = (load(k) for k in ("pit", "ricardo", "pins", "tin", "fine", "longrun",
-                                                              "collapses"))
+        pit, ric, pins, tin, fine, lr, c = (load(k) for k in ("pit", "ricardo", "pins", "tin", "fine", "longrun", "collapses"))
         items = [
-            (rf"the pit: \ strangers with private cards found the band {dollars(pit['p_lo'])} to "
-             rf"{dollars(pit['p_hi'])} \ in three periods", E.DEMAND),
-            (r"cost is what you give up: \ the slope of the frontier, \ rising with diminishing returns", CRUSOE),
-            (rf"comparative, not absolute, advantage: \ both gain at {ric['price']:.1f} coconut a fish", FRIDAY),
-            (rf"the pin factory: \ {pins['per_person']:,} pins a man, \ against at most {pins['alone_at_most']}; "
-             r"\ limited by the extent of the market".replace(",", "{,}", 1), E.FIRMS),
-            (rf"Hayek's tin: \ one price told sixty users what nobody knew; \ rationing wasted "
-             rf"{100 * tin['extra_share']:.1f}\% more", TIN),
-            (rf"a fine is a price: \ late pick-ups rose by about {fine['did']:.0f} a week, \ and stayed up", FINE),
-            (rf"the long view: \ {100 * lr['g_uk_pre']:.2f}\% a year, then {100 * lr['g_world']:.2f}\%: \ "
-             rf"{lr['world_ratio']:.0f} times richer since 1820", WHITE),
-            (r"a model is a map, \ wrong on purpose; \ is and ought are kept apart", E.OUGHT),
-            (rf"1929: \ output down {100 - c['gdp29_min']:.0f}\%; \ 2008: \ forecast up, \ and it fell", E.MISS),
-            (r"the Tableau, \ Agora, \ the Island, \ the Facts, \ the Dials", E.ACCENT),
+            (B.row(label(dollars(pit["p_lo"]), font_size=46, color=E.DEMAND), label(r"to", font_size=32), label(dollars(pit["p_hi"]), font_size=46, color=E.DEMAND), buff=0.2), r"strangers found the price", E.DEMAND),
+            (B.pic("two_paths", 1.4), r"cost is what you give up", CRUSOE),
+            (B.row(D.person(1.3, color=CRUSOE), D.person(1.3, color=FRIDAY), buff=0.3), r"both gain, whoever's better", FRIDAY),
+            (B.say_(rf"{pins['per_person']:,}".replace(",", "{,}"), E.FIRMS, 70), r"pins a man, by sharing the work", E.FIRMS),
+            (D.price_tag("TIN", 1.7), r"one price told sixty users", TIN),
+            (B.say_(rf"$+{fine['did']:.0f}$", FINE, 80), r"late pick-ups a week, once fined", FINE),
+            (B.say_(rf"$\times{lr['world_ratio']:.0f}$", WHITE, 80), r"richer, since 1820", WHITE),
+            (D.world_map(2.4, color=E.OUGHT), r"a model is a map, wrong on purpose", E.OUGHT),
+            (B.say_(rf"$-{100 - c['gdp29_min']:.0f}\%$", E.MISS, 76), r"1929: the order can fail", E.MISS),
+            (D.wrench(1.4), r"and the series has its tools", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=30, color=col) for i, (t, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        head = label(r"Part 1, \ in ten lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 1, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part one in ten lines. <bookmark mark='a'/> Strangers holding private cards found the competitive "
-            "price in three periods. Cost is what you give up, and it rises as you do more of one thing. Two "
-            "people gain from trade whenever their costs differ, even if one is better at everything. A pin factory "
-            "multiplies what each worker makes, if there's a market for the pins. One price told sixty users of tin "
-            "what none of them knew. A fine became a price, and late pick-ups rose. Income was nearly flat for "
-            "centuries, and has risen fifteenfold since 1820. A model is a map, wrong on purpose, and what is must "
-            "be kept apart from what ought to be. The order can fail: in 1929 badly, and in 2008 unforeseen. And "
+            "Part one in ten lines. <bookmark mark='r1'/> Strangers holding private cards found the competitive "
+            "price in three periods. <bookmark mark='r2'/> Cost is what you give up, and it rises as you do more of one thing. <bookmark mark='r3'/> Two "
+            "people gain from trade whenever their costs differ, even if one is better at everything. <bookmark mark='r4'/> A pin factory "
+            "multiplies what each worker makes, if there's a market for the pins. <bookmark mark='r5'/> One price told sixty users of tin "
+            "what none of them knew. <bookmark mark='r6'/> A fine became a price, and late pick-ups rose. <bookmark mark='r7'/> Income was nearly flat for "
+            "centuries, and has risen fifteenfold since 1820. <bookmark mark='r8'/> A model is a map, wrong on purpose, and what is must "
+            "be kept apart from what ought to be. <bookmark mark='r9'/> The order can fail: in 1929 badly, and in 2008 unforeseen. <bookmark mark='r10'/> And "
             "the series has its tools: the Tableau, Agora, the Island, the Facts and the Dials."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=36.0)
+            B.mosaic(self, items, run_time=36.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10"])
         self.clear_scene()
 
     def problems(self):

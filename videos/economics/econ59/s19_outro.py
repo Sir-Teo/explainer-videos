@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ59.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,39 +56,24 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        T, P, Mk, U, F, A, Ef, V, C, R, W, L = (load(x) for x in (
-            "towns", "playit", "market", "upp", "forms", "agency", "efficiency", "vertical", "cartel", "retro",
-            "witness", "labour"))
-        pairs = P["pairs"]
+        T, P_, U, F, Ef, C, R, A = (load(x) for x in ("towns", "playit", "upp", "forms", "efficiency", "cartel", "retro", "agency"))
+        pairs = P_["pairs"]
         G = load("regression")
         items = [
-            (r"`may be substantially to lessen competition': \ a prediction, \ argued in court", GOV),
-            (rf"the map: \ Alder alone charges {T['lone_premium']:.0f}\% more, \ but rents differ too", ALDER),
-            (rf"Play it: \ one market when diversion beats $X/(X + M)$: \ {100 * pairs[0]['D']:.0f}\% $>$ "
-             rf"{100 * pairs[0]['critical']:.0f}\%", BIRCH),
-            (r"the market: \ the smallest set a monopolist could raise prices in; \ beware cellophane", CEDAR),
-            (r"the HHI's lines moved in 2010 and back in 2023; \ the economics did not", GOV),
-            (rf"pricing pressure: \ Alder's GUPPI {100 * U['products']['Alder']['guppi']:.1f}\%, \ simulated "
-             rf"+{100 * U['simulation']['dp'][0]:.1f}\%", SIM),
-            (rf"the curve decides: \ one data set, \ +{F['rise'][0]:.1f}\% to +{F['rise'][3]:.1f}\%", CARTEL),
-            (rf"pass-through: \ {100 * Ef['pass_through']['merged'][0]:.0f}\% merged, \ Staples 15--17\%, \ not "
-             r"two-thirds", SAVE),
-            (rf"vertical: \ the fee rises \${V['fee_rise']:.2f}; \ the departure rate decides", BIRCH),
-            (rf"the cartel: \ {100 * C['estimate']:.1f}\% overcharge, \ damages trebled", CARTEL),
-            (rf"in court: \ every specification {G['mv_min']:.0f}--{G['mv_max']:.0f}\%; \ the harm sits where Cedar is "
-             r"absent", DEF),
-            (rf"retrospective: \ +{R['estimate']:.1f}\%; \ the plain logit said +{A['mean_predicted']:.1f}\%", WORK),
+            (D.gavel(1.4), r"a prediction, argued in court", GOV),
+            (B.say_(rf"$+{T['lone_premium']:.0f}\%$", ALDER, 76), r"where Alder's alone; rents differ too", ALDER),
+            (B.row(label(rf"{100 * pairs[0]['D']:.0f}\%", font_size=54, color=BIRCH), label(r"$>$", font_size=44), label(rf"{100 * pairs[0]['critical']:.0f}\%", font_size=54, color=GREY_B), buff=0.2), r"diversion beats critical: one market", BIRCH),
+            (D.magnifier(0.65), r"the smallest set worth cornering", CEDAR),
+            (B.pic("two_paths", 1.3), r"the lines moved; the economics didn't", GOV),
+            (B.say_(rf"{100 * U['products']['Alder']['guppi']:.1f}\%", SIM, 76), r"diversion, times margin", SIM),
+            (B.row(label(rf"$+{F['rise'][0]:.1f}\%$", font_size=46, color=GREY_B), label(r"to", font_size=32), label(rf"$+{F['rise'][3]:.1f}\%$", font_size=54, color=CARTEL), buff=0.2), r"one data set, four demand curves", CARTEL),
+            (B.donut(Ef["pass_through"]["merged"][0], SAVE, r=0.72), r"passed on, once merged", SAVE),
+            (D.tv(1.6), r"vertical: one input decides", BIRCH),
+            (B.say_(rf"{100 * C['estimate']:.1f}\%", CARTEL, 76), r"the cartel's overcharge", CARTEL),
+            (B.say_(rf"{G['mv_min']:.0f}--{G['mv_max']:.0f}\%", DEF, 72), r"in every version of the regression", DEF),
+            (B.row(label(rf"$+{A['mean_predicted']:.1f}\%$", font_size=46, color=GREY_B), B.arrow(0.7), label(rf"$+{R['estimate']:.1f}\%$", font_size=52, color=WORK), buff=0.15), r"predicted, and then what happened", WORK),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 59, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del Mk, W, L
+        head = label(r"Part 59, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-nine in twelve lines. <bookmark mark='r1'/> The law asks for a prediction. <bookmark "
             "mark='r2'/> Raw price maps mix competition with costs. <bookmark mark='r3'/> A pair is one market when "
@@ -100,10 +88,7 @@ class Outro(VoiceoverScene):
             "mark='r12'/> And retrospectives score the tools."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

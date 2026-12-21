@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ62.common import *  # noqa: F403
 from videos.economics.econ62.s01_hook import floor
 
@@ -53,38 +56,24 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        D, M, Pr, X, Pc, Pe, C, T, B, W, G = (load(x) for x in (
-            "dispersion", "management", "practices", "experiment", "piece", "peter", "ceo", "tradeoff", "buyouts",
-            "wfh", "conglomerates"))
-        r3 = [r for r in D["rows"] if r["sigma"] == 3.0][0]
+        D_, M, Pr, X, Pc, Pe, T, B_, W, G = (load(x) for x in ("dispersion", "management", "practices", "experiment", "piece", "peter", "tradeoff", "buyouts", "wfh", "conglomerates"))
+        r3 = [r for r in D_["rows"] if r["sigma"] == 3.0][0]
         team = 100 * (Pe["rules"]["the best manager"]["team_sales"] - Pe["rules"]["the best seller"]["team_sales"])
         items = [
-            (rf"dispersion: \ survivors' 90/10 ratio {r3['ratio_90_10']:.2f}, \ Syverson's 1.92", PLANT),
-            (rf"management scores: \ {M['slope']:.2f} log points of productivity per point", MGR),
-            (rf"Play it: \ recording defects returns {Pr['rows']['record and act on defects']['per_dollar']:.1f} per "
-             r"dollar; \ the loom loses", MGR),
-            (rf"the experiment: \ +{100 * X['mean_est']:.0f}\% on the Island, \ +17\% near Mumbai", TREAT),
-            (rf"piece rates: \ +{100 * Pc['gain_total']:.0f}\%, \ about half from sorting; \ Safelite +44\%", WORK),
-            (rf"the Peter principle: \ the best manager's team sells {team:.0f}\% more than the best seller's",
-             WORK),
-            (r"CEO pay: \ size to the power $\tfrac13$; \ six times the firms, \ six times the pay", CEO),
-            (rf"capital structure: \ the trade-off's best about {100 * T['best']:.0f}\% debt; \ the pecking order",
-             FIN),
-            (r"agency: \ perks rise as the manager's share falls; \ family successions cost four points", OWN),
-            (rf"buyouts: \ jobs at old establishments {100 * B['emp_original'][2]:+.1f}\% in two years; \ new ones "
-             r"opened".replace("-", "{-}"), COST),
-            (rf"working from home: \ +{100 * W['performance']:.0f}\% calls, \ quits more than halved", GAIN),
-            (rf"conglomerates: \ {100 * G['discount']:.1f}\%, \ about half there before".replace("-", "{-}"), COST),
+            (B.say_(rf"$\times{r3['ratio_90_10']:.2f}$", PLANT, 72), r"between good and poor plants", PLANT),
+            (B.pic("clipboard", 1.4), r"management can be scored", MGR),
+            (B.say_(rf"\${Pr['rows']['record and act on defects']['per_dollar']:.1f}", MGR, 72), r"a dollar, from recording defects", MGR),
+            (B.say_(rf"$+{100 * X['mean_est']:.0f}\%$", TREAT, 76), r"in the experiment, on the Island", TREAT),
+            (B.say_(rf"$+{100 * Pc['gain_total']:.0f}\%$", WORK, 76), r"piece rates; half is who joins", WORK),
+            (B.say_(rf"$+{team:.0f}\%$", WORK, 76), r"sales, led by a manager, not a star", WORK),
+            (D.person(1.4, color=CEO), r"pay follows the size of firms", CEO),
+            (B.donut(T["best"], FIN, r=0.72), r"debt: a tax shield, against distress", FIN),
+            (D.certificate(1.7, title="SHARE"), r"owners aren't managers. it costs", OWN),
+            (B.say_(rf"${100 * B_['emp_original'][2]:+.1f}\%$", COST, 66), r"jobs at old sites; new ones opened", COST),
+            (B.row(D.house(1.1), D.laptop(1.3), buff=0.2), rf"from home: +{100 * W['performance']:.0f}\% calls, fewer quits", GAIN),
+            (B.say_(rf"${100 * G['discount']:.1f}\%$", COST, 66), r"diversified; half there before", COST),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 62, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 62, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-two in twelve lines. <bookmark mark='r1'/> Plants in the same industry differ two to one. "
             "<bookmark mark='r2'/> Management can be scored, and the score tracks productivity. <bookmark "
@@ -97,10 +86,7 @@ class Outro(VoiceoverScene):
             "diversification's discount is partly who diversifies."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

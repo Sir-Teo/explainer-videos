@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ61.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -54,40 +57,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        N, C, S, Rk, R, G, A, P, X, U, L, F = (load(x) for x in (
-            "night", "commission", "surplus", "ranking", "reputation", "gsp", "ads", "peeking", "switchback",
-            "uplift", "longterm", "flex"))
+        C, S, Rk, R, G, A, P, X, L, F = (load(x) for x in ("commission", "surplus", "ranking", "reputation", "gsp", "ads", "peeking", "switchback", "longterm", "flex"))
         items = [
-            (rf"surge off: \ about {100 * N['off']['rate_peak']:.0f}\% of requests filled at the peak; \ on: \ all",
-             SURGE),
-            (rf"Play it: \ the platform's best commission, \ {100 * C['best_c']:.0f}\%; \ riders and drivers lose "
-             r"more than it gains", PLAT),
-            (rf"surge's surplus: \ \${S['cs_per_dollar']:.2f} per dollar on the Island, \ about \$1.60 for UberX",
-             RIDER),
-            (rf"ranking: \ position alone gives the top slot {Rk['top_vs_fifth']:.1f} times the fifth's attention",
-             SELL),
-            (rf"reputation: \ percent positive, \ median {100 * R['pp_median']:.0f}\%; \ count the silence", DRIVER),
-            (rf"quality scores: \ more clicks and more revenue, \ \${G['plain']['quality']['revenue']:.3f} against "
-             rf"\${G['plain']['bid only']['revenue']:.3f}", AD),
-            (rf"advertising: \ the dashboard +{100 * A['attributed_roi']:,.0f}\%, \ the truth "
-             rf"{100 * A['true_roi']:.0f}\%".replace(",", "{,}").replace("-", "{-}"), AD),
-            (rf"peeking: \ {100 * P['ever']:.0f}\% of A/A tests `win' at some daily look", TEST),
-            (rf"interference: \ the user test +{100 * X['user']:.1f}, \ the truth +{100 * X['truth']:.1f}", TEST),
-            (r"uplift: \ coupons to the likeliest buyers do worse than at random", RIDER),
-            (rf"surrogates: \ +{100 * L['short']:.0f}\% in a month, \ {100 * L['truth']:.1f}\% over a year"
-             .replace("-", "{-}"), GAIN),
-            (rf"flexibility: \ worth {F['ratio']:.1f} times a fixed shift's surplus", DRIVER),
+            (D.price_tag("$ up", 1.7), r"surge clears the busiest night", SURGE),
+            (B.say_(rf"{100 * C['best_c']:.0f}\%", PLAT, 76), r"best for the platform, not the market", PLAT),
+            (B.say_(rf"\${S['cs_per_dollar']:.2f}", RIDER, 72), r"of surplus a dollar, for riders", RIDER),
+            (B.say_(rf"$\times{Rk['top_vs_fifth']:.1f}$", SELL, 76), r"the top slot's attention, over the fifth's", SELL),
+            (B.say_(rf"{100 * R['pp_median']:.0f}\%", DRIVER, 76), r"positive. count the silence", DRIVER),
+            (D.gavel(1.4), r"quality scores: clicks and revenue", AD),
+            (B.row(label(rf"$+{100 * A['attributed_roi']:,.0f}\%$".replace(",", "{,}"), font_size=44, color=GREY_B), B.arrow(0.6), label(rf"${100 * A['true_roi']:.0f}\%$", font_size=52, color=AD), buff=0.15), r"an ad's return, claimed and true", AD),
+            (B.donut(P["ever"], TEST, r=0.72), r"of null tests `win', if you peek", TEST),
+            (B.row(label(rf"$+{100 * X['user']:.1f}$", font_size=46, color=GREY_B), B.arrow(0.6), label(rf"$+{100 * X['truth']:.1f}$", font_size=52, color=TEST), buff=0.15), r"points: by user, and in truth", TEST),
+            (D.ticket(1.6), r"target the effect, not the buyer", RIDER),
+            (B.row(label(rf"$+{100 * L['short']:.0f}\%$", font_size=46, color=GREY_B), B.arrow(0.6), label(rf"${100 * L['truth']:.1f}\%$", font_size=52, color=COST), buff=0.15), r"a month, and then a year", GAIN),
+            (B.row(B.pic("clock", 1.1), label(rf"$\times{F['ratio']:.1f}$", font_size=60, color=DRIVER), buff=0.2), r"flexible hours, against a fixed shift", DRIVER),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 61, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del U
+        head = label(r"Part 61, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-one in twelve lines. <bookmark mark='r1'/> A price that moves clears the market on the "
             "busiest night. <bookmark mark='r2'/> The platform's best commission is not the market's. <bookmark "
@@ -100,10 +85,7 @@ class Outro(VoiceoverScene):
             "And flexibility has a value that a job's protections must be weighed against."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):
