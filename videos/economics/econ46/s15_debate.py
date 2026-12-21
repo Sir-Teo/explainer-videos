@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ46.common import *  # noqa: F403
 
 
@@ -129,21 +132,7 @@ class Debate(VoiceoverScene):
         self.clear_scene()
 
     def growth(self):
-        P = load("poverty")
         T = tables.DEBATE_46.data
-        C = P["CHN"]
-        rows = VGroup(
-            label(rf"China: \ close to {T['china_m']} million people out of extreme poverty \ in four decades",
-                  font_size=23, color=LOSS),
-            label(rf"about {T['china_share']}\% of the world's fall, \ by the World Bank's count", font_size=23,
-                  color=GREY_A),
-            label(r"no randomized trial produced it: \ farm reform, \ factories, \ trade, \ migration to cities",
-                  font_size=23, color=TOWN),
-            label(r"the experiments say what works in a village; \ growth decides how many villages are poor",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(DOWN * 0.3)
-        head = label(rf"the largest fall in poverty in history: \ {C['first']:.0f}\% to under 1\%", font_size=28,
-                     color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.DEBATE_46.tag, corner=DR, font_size=11)
         with self.voiceover(
             "And there is the elephant in the room. <bookmark mark='a'/> In four decades China lifted close to "
@@ -155,10 +144,11 @@ class Debate(VoiceoverScene):
             "questions. Experiments say what works in a village, and how much; growth decides how many villages "
             "are poor in the first place. A serious development economist needs both."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.world_map(5.0, color=GREY_C), label("?", font_size=190, color=E.ACCENT), buff=0.9), r"and the elephant in the room", E.ACCENT),
+                B.Panel(B.row(B.people(24, ESCAPE, 1.0, 8), B.named(label(rf"{T['china_m']}m", font_size=150, color=ESCAPE), r"people", ESCAPE, 48), buff=0.8), r"China, in four decades, out of extreme poverty", ESCAPE),
+                B.Panel(B.row(B.donut(T["china_share"] / 100, ESCAPE, r=1.35)), r"of the fall in the whole world", ESCAPE),
+                B.Panel(B.row(B.crossed(B.pic("clipboard", 1.8)), D.wheat(1.9), D.factory(1.9), D.ship(2.2), B.city(2.2), buff=0.6), r"no trial did it: farms, exports, cities did", TOWN),
+                B.Panel(B.row(B.named(B.row(D.magnifier(0.7), D.house(1.3), buff=0.2), r"what works in a village", TRIAL, 46), label("+", font_size=110), B.named(D.world_map(3.4, color=GREY_C), r"how many villages are poor", ESCAPE, 46), buff=0.9), r"two questions, and a serious economist needs both", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

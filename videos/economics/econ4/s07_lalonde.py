@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ4.common import *  # noqa: F403
 
 
@@ -45,18 +48,7 @@ class LaLonde(VoiceoverScene):
     def experiment(self):
         la = load("lalonde")
         t5 = la["table5"]
-        rows = VGroup(
-            label(r"the National Supported Work Demonstration, \ the mid-1970s", font_size=28, color=EXP),
-            label(r"hard-to-employ workers guaranteed a job for 9 to 18 months, \ in ten cities", font_size=24,
-                  color=GREY_A),
-            label(r"applicants assigned \emph{by lottery}: \ some got the programme, \ some did not", font_size=25),
-            label(rf"men's 1978 earnings, \ programme minus lottery losers: \ \${t5['experiment'][0]:,}".replace(
-                ",", "{,}"), font_size=28, color=EXP),
-            label(r"Robert LaLonde, 1986: \ pretend there was no lottery", font_size=26, color=E.ACCENT),
-            label(r"compare the trainees with men from national surveys \\ (the PSID, the CPS), \ "
-                  r"and apply the methods of the day", font_size=24, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(UP * 0.2)
-        tag = published_tag(r"R.\ J.\ LaLonde, AER 76(4) (1986)", corner=DR, font_size=15)
+        tag = published_tag(r"R.\ J.\ LaLonde, AER 76(4) (1986)", corner=DR, font_size=16)
         with self.voiceover(
             "Three years later came the test. <bookmark mark='a'/> In the mid-1970s the United States ran a training "
             "programme called the National Supported Work Demonstration, which guaranteed hard-to-employ workers "
@@ -68,15 +60,13 @@ class LaLonde(VoiceoverScene):
             "compared the trainees with men from the big national surveys, as evaluators normally did, and "
             "applied the methods of the day. Would they have found the answer?"
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]), FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("exam", 2.2), D.magnifier(1.1), buff=1.0), r"three years later, the test", E.ACCENT),
+                B.Panel(B.row(B.people(5, EXP, 1.4), D.hardhat(1.6), D.briefcase(1.8), buff=0.8), r"a job guaranteed, nine to eighteen months, in small crews", EXP),
+                B.Panel(B.row(B.pic("dice", 1.9), B.pic("two_paths", 1.9), VGroup(B.people(4, EXP, 0.9, 4), B.people(4, GREY_B, 0.9, 4)).arrange(DOWN, buff=0.4), buff=0.8), r"by lottery: the two groups alike in every other way", EXP),
+                B.Panel(B.row(B.coins(6, 2.0), B.say_(rf"$+$\${t5['experiment'][0]:,}".replace(",", "{,}"), EXP, 190), buff=0.9), r"a year, for men, in 1978", EXP),
+                B.Panel(B.row(B.crossed(B.pic("dice", 1.8)), D.folder(2.0), B.arrow(), label("?", font_size=200, color=NONEXP), buff=0.8), r"LaLonde: without the lottery, would they have found it?", NONEXP),
+            ], tag=tag)
         self.clear_scene()
 
     def table(self):

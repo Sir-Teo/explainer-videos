@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ4.common import *  # noqa: F403
 
 
@@ -142,23 +145,22 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = label(ASK, font_size=58, color=E.ACCENT).to_edge(UP, buff=0.9)
-        subs = VGroup(
-            label(r"a cloud of prices and quantities: \ which curve is it?", font_size=30, color=E.DEMAND),
-            label(r"a training programme: \ did it work, \ or were its trainees different?", font_size=30,
-                  color=EXP),
-            label(r"a pattern in the past: \ will it hold once policy leans on it?", font_size=30, color=OLSC),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.7)
+        def cloud():
+            # forty dots with no line in them
+            r = np.random.default_rng(4)
+            return VGroup(*[Dot([x, y, 0], radius=0.08, color=OLSC) for x, y in zip(r.uniform(-1.7, 1.7, 40), r.normal(0, 0.6, 40))])
         with self.voiceover(
             "This part is about one question: when can data answer an economic question? <bookmark mark='a'/> "
             "When does a cloud of prices and quantities tell you about demand? <bookmark mark='b'/> When can you "
             "tell whether a programme worked, rather than that the people in it were different? <bookmark mark='c'/> "
             "And when will a pattern found in the past survive a government that tries to use it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", subs):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("scatter", 2.6), B.arrow(), label("?", font_size=230, color=E.ACCENT), buff=1.0), r"when can data answer an economic question?", E.ACCENT),
+                B.Panel(B.row(cloud(), D.price_tag("$", 1.8), B.pic("fish", 1.9), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"when does a cloud of prices show demand? (schematic)", OLSC),
+                B.Panel(B.row(B.people(4, EXP, 1.4, 2), label(r"vs", font_size=80), B.people(4, NONEXP, 1.4, 2), D.magnifier(1.0), buff=0.9), r"did the programme work, or were the people different?", EXP),
+                B.Panel(B.row(B.pic("repeat", 2.1), B.arrow(), D.capitol(2.3), B.pic("chain_break", 2.0), buff=0.7), r"and will a pattern survive a government that leans on it?", "#C9A0FF"),
+            ])
         self.clear_scene()
 
     def title(self):

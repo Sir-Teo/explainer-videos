@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ68.common import *  # noqa: F403
 
 
@@ -70,14 +73,6 @@ class Clock(VoiceoverScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = VGroup(
-            label(r"the cleanest result in the study: \ prices move people in time", font_size=22, color=DATA),
-            label(r"but a jump at the cutoff measures retiming: \ the car that waits until 9:05 still comes",
-                  font_size=22, color=TOLL),
-            label(r"it cannot tell how many trips were given up altogether", font_size=22, color=GREY_A),
-            label(r"Vickrey's point, \ measured: \ a price by time of day spreads the peak", font_size=22,
-                  color=BUS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.2)
         with self.voiceover(
             "What does the clock show? <bookmark mark='a'/> It is the cleanest result in the study: nothing else "
             "changes at nine o'clock, so the jump is the price. <bookmark mark='b'/> But read it carefully. A "
@@ -85,7 +80,11 @@ class Clock(VoiceoverScene):
             "<bookmark mark='c'/> It cannot tell how many trips were given up altogether. <bookmark mark='d'/> What "
             "it does measure is Vickrey's point: a price that varies by time of day spreads the peak."
         ) as vo:
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("clock", 2.4), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"what does the clock show?", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.3 if x < 0.5 else 0.7, DATA), names=((r"9 pm", 0.5, -0.1, GREY_A), (r"the price falls", 0.78, 0.86, TOLL))), r"nothing else changes at nine, so the jump is the price (schematic)", DATA),
+                B.Panel(B.row(D.car(2.4, color=BUS), B.pic("clock", 1.9), B.named(label(r"9:05", font_size=130, color=BUS), r"still comes", BUS, 48), buff=0.9), r"but it measures retiming", BUS),
+                B.Panel(B.row(B.crossed(D.car(2.8, color=CTRL)), label("?", font_size=180, color=FAIL), buff=1.0), r"not the trips given up", FAIL),
+                B.Panel(B.plot((lambda x: 0.15 + 0.75 * 2.72 ** (-30 * (x - 0.5) ** 2), GREY_B), (lambda x: 0.15 + 0.48 * 2.72 ** (-11 * (x - 0.5) ** 2), TRUE)), r"Vickrey's point: a timed price spreads the peak (schematic)", TRUE),
+            ])
         self.clear_scene()

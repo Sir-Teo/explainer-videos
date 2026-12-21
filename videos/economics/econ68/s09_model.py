@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ68.common import *  # noqa: F403
 
 
@@ -14,26 +17,8 @@ class Model(VoiceoverScene):
 
     def pieces(self):
         M = load("model")
-        eqs = VGroup(
-            MathTex(r"T(V) = T_0\,\big(1 + a\,v^{b}\big)", font_size=40),
-            MathTex(r"e \;=\; \frac{d\ln T}{d\ln V} \;=\; \frac{" + f"{-100 * M['dlnT']:.1f}" + r"\%}{"
-                    + f"{-100 * M['dlnV']:.1f}" + r"\%} \;=\; " + f"{M['e_tv']:.2f}", font_size=36, color=BUS),
-            MathTex(r"V = A\,P^{\eta}, \quad P = \text{toll} + \text{value of time}\times T + \text{other costs}",
-                    font_size=34, color=TOLL),
-            MathTex(r"\eta = " + f"{M['eta']:.2f}".replace("-", "{-}"), font_size=36, color=TOLL),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.7)
-        notes = VGroup(
-            label(r"time per trip rises with traffic: \ the Bureau of Public Roads' curve, \ $b = 4$", font_size=18,
-                  color=GREY_A),
-            label(rf"assumed: \ {ASSUME['miles']:.0f} miles in the zone at {ASSUME['mph']:.0f} mph, \ time worth "
-                  rf"\${ASSUME['vot']:.0f} an hour, \ other costs \${ASSUME['other']:.0f} a trip", font_size=18,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.75)
         tag = published_tag(r"Vickrey (1963); \ Part 15; \ the value of time: \ Part 58 (half the wage, \ DOT)",
-                            corner=DL, font_size=12)
-        head = label(r"the smallest model that speaks to the estimates", font_size=26, color=E.ACCENT).to_edge(
-            UP, buff=0.35)
-        eqs.next_to(head, DOWN, buff=0.45)
+                            corner=DL, font_size=16)
         with self.voiceover(
             "The designs say what happened. To ask what a different toll would do, we need a model, and the rule is "
             "to use the smallest one that speaks to the estimates. <bookmark mark='a'/> Two pieces. First, time per "
@@ -48,15 +33,13 @@ class Model(VoiceoverScene):
             f"rose by the toll and fell a little with the faster trip, gives the elasticity: {say_num(M['eta'], 2)}. "
             "Driving into Manhattan is very inelastic."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(eqs[0]), FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(Write(eqs[1]))
-            vo.wait_until("c")
-            self.play(Write(eqs[2]), FadeIn(notes[1]))
-            vo.wait_until("d")
-            self.play(Write(eqs[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.crossed(B.many(lambda j: D.gear(0.4), 6, 3, 0.15)), B.arrow(), D.gear(1.0), buff=1.0), r"to ask about another toll: the smallest model that will do", MODEL),
+                B.Panel(B.row(D.car(2.2, color=CTRL), D.car(2.2, color=CTRL), D.car(2.2, color=CTRL), B.pic("clock", 1.8), buff=0.4), r"first: more traffic, slower trips", CTRL),
+                B.Panel(B.row(B.named(label(r"$-1\%$", font_size=150, color=CTRL), r"traffic", CTRL, 48), B.arrow(), B.named(label(rf"$-{M['e_tv']:.2f}\%$", font_size=170, color=BUS), r"time per trip", BUS, 48), buff=1.0), r"read from the data", BUS),
+                B.Panel(B.row(*[B.named(m, t, c, 44) for m, t, c in ((D.price_tag("TOLL", 1.7), r"the toll", TOLL), (B.pic("clock", 1.6), rf"time, at \${ASSUME['vot']:.0f} an hour", BUS), (D.car(2.2, color=CTRL), rf"the rest, \${ASSUME['other']:.0f}", GREY_A))], buff=0.9), r"second: fewer trips, as the full price rises. some of it is assumed", TOLL),
+                B.Panel(B.row(B.say_(rf"$\eta = {M['eta']:.2f}$", MODEL, 200)), r"driving into Manhattan is very inelastic", MODEL),
+            ], tag=tag)
         self.clear_scene()
 
     def curve(self):
@@ -96,18 +79,6 @@ class Model(VoiceoverScene):
 
     def externality(self):
         M = load("model")
-        eq = MathTex(r"\text{marginal external cost} \;=\; e \times T \times \text{value of time}", font_size=36)
-        nums = MathTex(rf"= {M['e_tv']:.2f} \times {60 * M['T_old']:.0f}\ \text{{min}} \times \${M['vot']:.0f}/"
-                       rf"\text{{h}} \;\approx\; \${M['mec_old']:.2f}", font_size=36, color=BUS)
-        VGroup(eq, nums).arrange(DOWN, buff=0.35).move_to(UP * 1.6)
-        rows = VGroup(
-            label(r"the delay one more car imposes on every other car, \ priced: \ Pigou's tax \ (Part 15)",
-                  font_size=20, color=GREY_A),
-            label(r"what it leaves out: \ bus riders' time, \ pedestrians, \ safety, \ noise, \ emissions, \ the "
-                  r"peak hour", font_size=20, color=TOLL),
-            label(r"so the narrow model alone cannot justify \$9; \ the case rests on what it omits, \\ and on "
-                  r"the revenue for transit, \ which the law intended", font_size=20, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(nums, DOWN, buff=0.6)
         with self.voiceover(
             "The model also prices the thing a congestion charge is for. <bookmark mark='a'/> One more car adds a "
             "little delay to every other car. Added up, that is the marginal external cost of a trip: the "
@@ -119,14 +90,12 @@ class Model(VoiceoverScene):
             "dollars. The case rests on what it leaves out, and on the revenue for transit, which the law intended. "
             "Saying so is part of the paper."
         ) as vo:
-            vo.wait_until("a")
-            self.play(Write(eq))
-            vo.wait_until("b")
-            self.play(Write(nums))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.car(3.0, color=CTRL), D.price_tag("$ ?", 2.0), buff=1.0), r"what does one trip cost everybody else?", E.ACCENT),
+                B.Panel(B.row(D.car(2.0, color=TOLL), B.arrow(), B.many(lambda j: VGroup(D.car(1.0, color=CTRL), B.pic("clock", 0.35)).arrange(UP, buff=0.08), 8, 4, 0.25), buff=0.8), r"a little delay, for every other car", CTRL),
+                B.Panel(B.row(B.say_(rf"\${M['mec_old']:.2f}", MODEL, 230)), r"a trip, on the central assumptions", MODEL),
+                B.Panel(B.row(D.person(2.3), D.price_tag("TAX", 1.9), B.named(D.car(2.4, color=CTRL), r"drivers' time only", CTRL, 46), buff=0.9), r"Pigou's tax, from Part 15", MODEL),
+                B.Panel(B.row(*[B.named(m, t, BUS, 40) for m, t in ((B.people(4, BUS, 0.9, 4), r"bus riders"), (D.person(1.6, color=BUS), r"walkers"), (B.pic("shield_check", 1.4), r"safety"), (B.pic("cloud", 1.5), r"the air"), (B.pic("clock", 1.4), r"the peak"))], buff=0.7), r"and here's what it leaves out", BUS),
+                B.Panel(B.row(B.named(label(rf"\${M['mec_old']:.2f}", font_size=130, color=MODEL), r"this model", MODEL, 48), label(r"$<$", font_size=120), B.named(label(r"\$9", font_size=170, color=TOLL), r"the toll", TOLL, 48), buff=1.0), r"so the case rests on the rest, and on money for transit", TOLL),
+            ])
         self.clear_scene()

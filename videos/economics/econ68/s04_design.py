@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ68.common import *  # noqa: F403
 
 
@@ -77,19 +80,11 @@ class Design(VoiceoverScene):
         self.clear_scene()
 
     def threats(self):
-        rows = VGroup(
-            label(r"1. \ a trend: \ the tunnels were already losing traffic \ (chapter two)", font_size=21,
-                  color=TOLL),
-            label(r"2. \ diversion: \ drivers who avoid the tunnels may use other crossings, \ or the free East River "
-                  r"bridges", font_size=21, color=CTRL),
-            label(r"3. \ a smaller dose: \ tunnel users get a partial credit for the toll they already pay",
-                  font_size=21, color=DATA),
-            label(r"4. \ other news: \ the pandemic's recovery, \ office attendance, \ fares, \ weather", font_size=21,
-                  color=GREY_A),
-            label(r"5. \ the clock measures retiming, \ not how many trips were given up", font_size=21, color=MODEL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(UP * 0.1)
-        head = label(r"the threats, \ written before the results", font_size=28, color=E.ACCENT).to_edge(UP,
-                                                                                                    buff=0.45)
+        def tunnel():
+            # a road going into a hill
+            return VGroup(Sector(radius=1.3, angle=PI, stroke_width=0, fill_color=GREY_D, fill_opacity=1),
+                          Sector(radius=0.75, angle=PI, stroke_width=0, fill_color="#0B0F14", fill_opacity=1),
+                          Polygon([-0.55, 0, 0], [0.55, 0, 0], [0.12, 0.62, 0], [-0.12, 0.62, 0], stroke_width=0, fill_color=GREY_B, fill_opacity=0.9)).scale(0.95)
         with self.voiceover(
             "Then write the threats down, before seeing a single estimate. <bookmark mark='a'/> One, a trend: the "
             "tunnels were already losing traffic. <bookmark mark='b'/> Two, diversion: drivers who avoid the "
@@ -100,8 +95,12 @@ class Design(VoiceoverScene):
             "mark='e'/> Five, the clock design measures when people travel, not how many trips they gave up. A list "
             "like this, written first, is what separates a design from a story told afterwards."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("clipboard", 2.4), B.crossed(B.pic("scatter", 2.1)), buff=1.1), r"write the threats down, before any estimate", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.8 - 0.35 * x, CTRL)), r"1. a trend: tunnels were already losing traffic (schematic)", CTRL),
+                B.Panel(B.row(B.crossed(tunnel()), D.car(1.7, color=TOLL), B.arrow(), D.bridge(3.0), buff=0.7), r"2. diversion: drivers may just go round", TOLL),
+                B.Panel(B.row(tunnel(), B.named(B.stack([(r"the toll", 0.7, TOLL), (r"credit", 0.3, GREY_B)], 2.5, 2.2, 44), r"a smaller dose (schematic)", TOLL, 46), buff=1.2), r"3. tunnel drivers get some back", TOLL),
+                B.Panel(B.row(B.pic("cell_virus", 1.7), B.tower(1.2), D.note_bill(1.7), D.storm(1.8), buff=0.9), r"4. other news: recovery, offices, fares, weather", GREY_A),
+                B.Panel(B.row(B.named(B.pic("clock", 2.0), r"when they travel", DATA, 48), label(r"$\neq$", font_size=130), B.named(B.crossed(D.car(2.2, color=CTRL)), r"whether they do", CTRL, 48), buff=1.0), r"5. the clock design sees only the first", DATA),
+            ])
         self.clear_scene()

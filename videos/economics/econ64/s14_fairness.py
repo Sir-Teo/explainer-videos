@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ64.common import *  # noqa: F403
 
 
@@ -91,19 +94,8 @@ class Fairness(VoiceoverScene):
         self.clear_scene()
 
     def identity(self):
-        eq = label(r"$\text{FPR} = \dfrac{p}{1 - p}\cdot\dfrac{1 - \text{PPV}}{\text{PPV}}\cdot(1 - \text{FNR})$",
-                   font_size=36).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"$p$: \ the group's base rate; \ PPV: \ the share of the detained who would fail", font_size=22,
-                  color=GREY_A),
-            label(r"different base rates, \ the same PPV: \ the error rates must differ", font_size=22, color=WHITE),
-            label(r"calibration, \ equal false positives, \ equal false negatives: \ pick two at most", font_size=22,
-                  color=E.ACCENT),
-            label(r"which errors matter more is a value judgement; \ economics prices the trade-off, \ it does not "
-                  r"settle it", font_size=22, color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(eq, DOWN, buff=0.6)
         tag = published_tag(r"Chouldechova, \ Big Data 5(2) (2017); \ Kleinberg, \ Mullainathan and Raghavan, \ "
-                            r"ITCS (2017)", corner=DL, font_size=12)
+                            r"ITCS (2017)", corner=DL, font_size=16)
         with self.voiceover(
             "Alexandra Chouldechova wrote the reason in one line. <bookmark mark='a'/> The false positive rate "
             "equals the odds of the outcome in the group, times a term in the positive predictive value, times one "
@@ -115,10 +107,11 @@ class Fairness(VoiceoverScene):
             "is a value judgement. Economics can price the trade-off and show who bears it; it cannot settle it. "
             "And the base rates themselves may carry the history of how each group was policed."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(eq), FadeIn(rows[0]))
-            for k, mk in enumerate("bcd"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k + 1], shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.3), D.chalkboard(2.8), buff=1.0), r"Alexandra Chouldechova wrote why, in one line", E.ACCENT),
+                B.Panel(MathTex(r"\mathrm{FPR} = \frac{p}{1-p}\cdot\frac{1-\mathrm{PPV}}{\mathrm{PPV}}\cdot(1-\mathrm{FNR})", font_size=120), r"false alarms depend on the base rate, $p$", E.ACCENT),
+                B.Panel(B.row(B.named(B.people(5, GROUPA, 1.0, 5, lit=(0,), other=GREY_D), r"one base rate", GROUPA, 46), B.named(B.people(5, GROUPB, 1.0, 5, lit=(0, 1, 2), other=GREY_D), r"another", GROUPB, 46), buff=1.4), r"same meaning, different rates: the errors must differ (schematic)", GROUPB),
+                B.Panel(B.row(B.named(B.pic("gauge_face", 1.8), r"calibrated", ALGO, 48), B.named(label(r"or", font_size=70), r"\ ", GREY_A, 30), B.named(D.scales(2.0), r"equal errors", JUDGE, 48), buff=1.2), r"proved in general: you can't have both", COST),
+                B.Panel(B.row(B.named(B.pic("lock", 1.7), r"a wrongful detention", COST, 46), D.scales(2.4), B.named(B.pic("clock", 1.7), r"a missed date", JUDGE, 46), buff=0.8), r"which is worse is a judgement about values", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

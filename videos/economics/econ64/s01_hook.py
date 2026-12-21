@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ64.common import *  # noqa: F403
 
 
@@ -99,14 +102,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"when is a decision a prediction problem, \ and when a causal one?", font_size=26, color=ALGO),
-            label(r"how can an algorithm be judged on outcomes the decision hid?", font_size=26, color=JUDGE),
-            label(r"can machine learning estimate causal effects honestly?", font_size=26, color=CAUSE),
-            label(r"can it solve models, \ play markets, \ or stand in for people?", font_size=26, color=NET),
-            label(r"and what does it owe to fairness?", font_size=26, color=GROUPB),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: what does machine learning change in how economics is done? <bookmark mark='a'/> When "
             "is a decision a prediction problem, and when a causal one? <bookmark mark='b'/> How can an algorithm be "
@@ -114,10 +109,14 @@ class Hook(VoiceoverScene):
             "effects without fooling us? <bookmark mark='d'/> Can it solve our models, play in our markets, or "
             "stand in for the people we study? <bookmark mark='e'/> And what does it owe to fairness?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.neural_net(2.6), B.arrow(), D.scales(2.4), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"what does machine learning change in economics?", E.ACCENT),
+                B.Panel(B.row(B.named(D.umbrella(2.0), r"will it rain?", ALGO, 48), label(r"or", font_size=70), B.named(D.storm(2.0), r"can I stop it?", CAUSE, 48), buff=1.2), r"when is it prediction, and when is it cause?", CAUSE),
+                B.Panel(B.row(D.gavel(1.9), B.pic("eye_crossed", 2.0), D.person(2.0), buff=0.9), r"how to judge it on what the decision hid?", JUDGE),
+                B.Panel(B.row(D.neural_net(2.2), B.arrow(), B.named(B.pic("chain_break", 1.6), r"an effect?", CAUSE, 48), buff=1.0), r"can it estimate causes without fooling us?", CAUSE),
+                B.Panel(B.row(*[B.named(m, t, NET, 42) for m, t in ((MathTex(r"V(k)", font_size=100, color=NET), r"solve?"), (D.price_tag("$", 1.7), r"trade?"), (B.pic("robot_head", 1.7), r"stand in for us?"))], buff=1.6), r"can it solve, trade, or stand in for people?", NET),
+                B.Panel(B.row(B.people(3, GROUPA, 1.2), D.scales(2.6), B.people(3, GROUPB, 1.2), buff=0.8), r"and what does it owe to fairness?", GROUPB),
+            ])
         self.clear_scene()
 
     def title(self):

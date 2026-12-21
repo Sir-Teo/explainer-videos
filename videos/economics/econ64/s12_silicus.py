@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ64.common import *  # noqa: F403
 
 
@@ -55,21 +58,6 @@ class Silicus(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        head = label(r"what a simulated subject cannot replace", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            VGroup(label(r"1. \ It may have read the answer", font_size=26, color=NET),
-                   label(r"classic experiments are in its training text: \ reproducing them may be memory, \ not "
-                         r"behaviour", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"2. \ Nothing is at stake", font_size=26, color=ALGO),
-                   label(r"no money, \ no effort, \ no embarrassment: \ the things that make lab behaviour real",
-                         font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"3. \ Whose voice?", font_size=26, color=JUDGE),
-                   label(r"its average answer reflects the text it was trained on, \ not any population an "
-                         r"economist samples", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"4. \ Small changes, \ large swings", font_size=26, color=HOLD),
-                   label(r"wording and model versions move the answers: \ report them, \ and check against people",
-                         font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "And what it cannot replace. <bookmark mark='a'/> It may have read the answer: the classic experiments "
             "are in its training text, so reproducing them may be memory rather than behaviour. <bookmark "
@@ -79,8 +67,11 @@ class Silicus(VoiceoverScene):
             "or a new version of the model, can move the answers a lot. So: report the prompts and versions, and "
             "check against people before believing anything new."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mk in enumerate("abcd"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("robot_head", 2.2), label(r"$\neq$", font_size=140), D.person(2.3), buff=1.0), r"what it can't replace", E.ACCENT),
+                B.Panel(B.row(B.pic("robot_head", 2.0), D.book(2.2), B.pic("exam", 1.9), buff=0.9), r"it may have read the answers", COST),
+                B.Panel(B.row(B.pic("robot_head", 1.9), *[B.crossed(m) for m in (B.coins(4, 1.3), B.pic("clock", 1.4), B.pic("eye", 1.1))], buff=0.9), r"nothing at stake: no money, no effort, no blushing", NAIVE),
+                B.Panel(B.row(B.named(B.many(lambda j: D.book(0.8), 10, 5, 0.12), r"what it read", NET, 46), label(r"$\neq$", font_size=130), B.named(B.people(10, TEXT, 1.0, 5), r"who we'd ask", TEXT, 46), buff=1.0), r"its average is of text, not of people", NET),
+                B.Panel(B.row(B.bubble(r"would you\ldots", NET, 52), B.bubble(r"do you\ldots", NET, 52), B.arrow(), label(r"$\updownarrow$", font_size=170, color=COST), buff=0.6), r"small rewordings move it. report prompts, check with people", COST),
+            ])
         self.clear_scene()

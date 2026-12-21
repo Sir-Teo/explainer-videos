@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ4.common import *  # noqa: F403
 
 
@@ -121,20 +124,8 @@ class Simultaneity(VoiceoverScene):
 
     def formula(self):
         s = load("season")
-        eqs = VGroup(
-            MathTex(r"\text{demand: } q = a - b\,p + u \qquad \text{supply: } q = c + d\,p + v", font_size=38),
-            MathTex(r"\operatorname{plim}\ \hat\beta_{\text{least squares}} = "
-                    r"\frac{d\,\sigma_u^2 - b\,\sigma_v^2}{\sigma_u^2 + \sigma_v^2}", font_size=42),
-            MathTex(rf"= \frac{{{s['d']:.1f} \times {s['var_u']:.0f} - {s['b']:.1f} \times {s['var_v']:.0f}}}"
-                    rf"{{{s['var_u']:.0f} + {s['var_v']:.0f}}} = {s['plim']:+.1f}", font_size=38, color=OLSC),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.6)
-        notes = VGroup(
-            label(r"only demand moves ($\sigma_v = 0$): \ you find supply, \ $d$", font_size=25, color=E.SUPPLY),
-            label(r"only supply moves ($\sigma_u = 0$): \ you find demand, \ $-b$", font_size=25, color=E.DEMAND),
-            label(r"both move: \ a weighted mixture, \ neither", font_size=25, color=OLSC),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.55)
         tag = island_tag(r"simulated: the Island; this season's line came out at "
-                         rf"{s['ols_slope']:+.1f}", corner=DR, font_size=15)
+                         rf"{s['ols_slope']:+.1f}", corner=DR, font_size=16)
         with self.voiceover(
             "In symbols, which is what Working wrote in words. <bookmark mark='a'/> Demand and supply are two "
             "equations with shocks, u and v. <bookmark mark='b'/> The least-squares slope settles, in a long "
@@ -145,13 +136,11 @@ class Simultaneity(VoiceoverScene):
             "This is the identification problem, and it is not a problem of too little data. A million more days "
             "would give a more precise wrong answer."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eqs[0]))
-            vo.wait_until("b")
-            self.play(Write(eqs[1]))
-            vo.wait_until("c")
-            self.play(Write(eqs[2]))
-            vo.wait_until("d")
-            self.play(LaggedStart(*[FadeIn(n, shift=UP * 0.1) for n in notes], lag_ratio=0.4))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.3), D.chalkboard(2.6), buff=1.0), r"what Working wrote, in symbols", E.ACCENT),
+                B.Panel(VGroup(MathTex(r"q = a - b\,p + u", font_size=130, color=FEAST), MathTex(r"q = c + d\,p + v", font_size=130, color=STORM)).arrange(DOWN, buff=0.6), r"demand and supply, each with its own shocks", E.ACCENT),
+                B.Panel(MathTex(r"\frac{d\,\mathrm{var}(u) - b\,\mathrm{var}(v)}{\mathrm{var}(u) + \mathrm{var}(v)}", font_size=150, color=OLSC), r"the fitted slope: a mixture, weighted by how much each curve moves", OLSC),
+                B.Panel(B.bars([(s["plim"], rf"${s['plim']:+.1f}$", r"the formula", GREY_B), (s["ols_slope"], rf"${s['ols_slope']:+.1f}$", r"this season", OLSC)], width=1.8, buff=2.8), r"on the Island", OLSC),
+                B.Panel(B.row(B.many(lambda j: B.pic("fish", 0.8), 15, 5, 0.2), B.arrow(), B.named(B.crossed(label(r"demand", font_size=80, color=GREY_B)), r"more precisely wrong", E.MISS, 48), buff=0.8), r"a million more days wouldn't help", E.MISS),
+            ], tag=tag)
         self.clear_scene()

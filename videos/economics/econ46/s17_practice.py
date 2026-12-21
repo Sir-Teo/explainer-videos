@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ46.common import *  # noqa: F403
 
 
@@ -13,20 +16,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"evaluators: \ J-PAL, \ Innovations for Poverty Action, \ the World Bank's impact teams",
-                  font_size=22,
-                  color=TRIAL),
-            label(r"development banks: \ the World Bank and the regional banks, \ lending to governments",
-                  font_size=22, color=TOWN),
-            label(r"governments: \ ministries that run transfers, \ schools and clinics at national scale",
-                  font_size=22, color=CASH),
-            label(r"charities and their funders: \ deciding which programmes get the next dollar", font_size=22,
-                  color=HEALTH),
-            label(r"economists in all four: \ designing trials, \ and turning results into budgets", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        head = label(r"the people who use this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PRACTICE_46.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Who uses development economics? <bookmark mark='a'/> Evaluators: the Abdul Latif Jameel Poverty Action "
@@ -38,12 +27,14 @@ class Practice(VoiceoverScene):
             "mark='e'/> And economists in every one of these places, designing the trials, reading the evidence, "
             "and turning it into budgets."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.world_map(4.2, color=GREY_C), buff=0.9), r"who uses this?", E.ACCENT),
+                B.Panel(B.row(B.pic("clipboard", 2.0), B.people(4, TRIAL, 1.4), label(r"2003", font_size=120, color=GREY_A), buff=0.9), r"evaluators, like J-PAL at MIT", TRIAL),
+                B.Panel(B.row(D.bank_building(2.4), B.arrow(), D.bridge(3.0), D.schoolhouse(1.7), buff=0.7), r"development banks: what to fund?", CREDIT),
+                B.Panel(B.row(D.capitol(2.4), B.arrow(), B.people(18, TOWN, 1.0, 9), buff=0.8), r"governments, at a scale no charity can reach", TOWN),
+                B.Panel(B.row(D.fund_jar(2.0), B.arrow(), D.vial(1.7), D.house(1.7), buff=0.8), r"charities, and who funds them", HEALTH),
+                B.Panel(B.row(B.pic("scatter", 1.9), B.arrow(), D.newspaper(1.9), B.arrow(), D.calculator(1.7), buff=0.7), r"and economists: from trial, to evidence, to budget", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def givewell(self):

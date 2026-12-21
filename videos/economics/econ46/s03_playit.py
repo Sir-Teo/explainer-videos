@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ46.common import *  # noqa: F403
 
 NAMES = {"deworming": r"deworming", "cash": r"cash transfers", "nets": r"bed nets", "tutoring": r"remedial tutoring",
@@ -136,18 +139,7 @@ class PlayIt(VoiceoverScene):
 
     def rule(self):
         A = load("aid")
-        eq = MathTex(r"\frac{\partial B_{\text{nets}}}{\partial \$} = \frac{\partial B_{\text{cash}}}{\partial \$} = "
-                     r"\cdots = \lambda", font_size=44, color=THEORY).move_to(UP * 1.9)
-        rows = VGroup()
-        for i, k in enumerate(A["programmes"]):
-            m = A["marginal_at_best"][k]
-            txt = (rf"{NAMES[k]}: \ its first million buys {m:.2f}, \ so it gets nothing" if A["alloc"][k] == 0
-                   else rf"{NAMES[k]}: \ the last million buys {m:.2f}")
-            rows.add(label(txt, font_size=21, color=COLS[k]))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(eq, DOWN, buff=0.55)
-        foot = label(r"cost-effectiveness at the margin, \ not on average: \ GiveWell calls it \emph{room for more "
-                     r"funding}", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.55)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "The rule behind the best split is Part five's, applied to a budget. <bookmark mark='a'/> Keep moving "
             "money to whichever programme buys the most with its next dollar, until the next dollar buys the same "
@@ -159,12 +151,10 @@ class PlayIt(VoiceoverScene):
             "as well: its room for more funding. The rest of this part is about what goes into curves like these, "
             "and how anyone could measure them."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq), run_time=1.5)
-            vo.wait_until("a")
-            self.play(Indicate(eq, color=WHITE), LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.1) for r_ in rows],
-                                                             lag_ratio=0.3), run_time=2.5)
-            vo.wait_until("b")
-            self.play(*[Indicate(r_, color=WHITE, scale_factor=1.03) for r_ in rows])
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.fund_jar(2.2), B.pic("two_paths", 2.2), buff=1.0), r"Part 5's rule, for a budget", E.ACCENT),
+                B.Panel(B.row(B.coins(2, 0.7), B.arrow(), *[B.named(m, t, c, 42) for m, t, c in ((D.house(1.3), r"nets", HEALTH), (D.schoolhouse(1.4), r"schools", SCHOOL), (D.note_bill(1.6), r"cash", CASH))], buff=0.8), r"the next dollar goes where it does most, until all are equal", GAIN),
+                B.Panel(B.bars([(A["marginal_at_best"]["nets"], rf"{A['marginal_at_best']['nets']:.2f}", r"the last million, if funded", GAIN), (A["marginal_at_best"]["credit"], rf"{A['marginal_at_best']['credit']:.2f}", r"microcredit's first", CREDIT)], width=1.8, buff=3.4), r"thousand years of healthy life, for each million", GAIN),
+                B.Panel(B.row(B.named(B.crossed(D.scales(2.0)), r"the average", GREY_A, 48), B.arrow(), B.named(D.coin(0.7), r"the next dollar", GAIN, 48), buff=1.2), r"how good is it, and how much more could it use?", GAIN),
+            ], tag=tag)
         self.clear_scene()

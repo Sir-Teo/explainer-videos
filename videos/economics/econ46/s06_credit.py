@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ46.common import *  # noqa: F403
 
 
@@ -94,20 +97,7 @@ class Credit(VoiceoverScene):
     def trial(self):
         C = load("credit")
         Tr = TRUTH["credit"]
-        rows = VGroup(
-            label(rf"villages drawn at random to get a microlender, \ at {100 * Tr['interest']:.0f}\% a year",
-                  font_size=23, color=TRIAL),
-            label(rf"{100 * Tr['share_high']:.0f}\% of businesses: \ a return of {100 * Tr['r_high']:.0f}\% a year "
-                  r"on more capital", font_size=23, color=ESCAPE),
-            label(rf"the rest: \ {100 * Tr['r_low']:.0f}\% a year, \ below the interest rate", font_size=23,
-                  color=TRAP),
-            label(rf"take-up: \ {100 * C['take_up']:.0f}\% of those offered borrow", font_size=23, color=CREDIT),
-            label(rf"average effect on profits: \ +{C['itt']:.1f} \ (s.e. {C['itt_se']:.1f}) \ on a mean of "
-                  rf"{C['mean_control']:.0f}", font_size=23, color=WHITE),
-            label(rf"per borrower: \ +{C['tot']:.1f}", font_size=23, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.33).move_to(DOWN * 0.1)
-        head = label(r"a randomized microlender, \ on the Island", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Here is the test, run on the Island. <bookmark mark='a'/> A microlender opens in villages drawn at "
             f"random, charging {100 * Tr['interest']:.0f} percent a year. <bookmark mark='b'/> In the planted "
@@ -120,12 +110,15 @@ class Credit(VoiceoverScene):
             f"{100 * C['itt'] / C['mean_control']:.0f} percent. <bookmark mark='f'/> Per borrower, "
             f"{C['tot']:.1f}. Modest. And yet a few businesses are doing very well."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("clipboard", 2.0), D.certificate(2.6, title="LOAN"), buff=1.0), r"the test, run on the Island", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 1.7), D.house(1.6), D.house(1.6), B.named(label(rf"{100 * Tr['interest']:.0f}\%", font_size=140, color=CREDIT), r"a year", CREDIT, 46), buff=0.8), r"a lender opens in villages drawn at random", CREDIT),
+                B.Panel(B.row(B.people(20, GAIN, 0.9, 10, lit=tuple(range(round(20 * Tr["share_high"]))), other=GREY_D), B.named(label(rf"{100 * Tr['r_high']:.0f}\%", font_size=140, color=GAIN), r"a year", GAIN, 46), buff=0.8), rf"planted: {100 * Tr['share_high']:.0f}\% would earn this on more capital", GAIN),
+                B.Panel(B.row(label(rf"{100 * Tr['r_low']:.0f}\%", font_size=150, color=LOSS), label(r"$<$", font_size=110), label(rf"{100 * Tr['interest']:.0f}\%", font_size=150, color=CREDIT), buff=0.8), r"the rest would earn less than the loan costs", LOSS),
+                B.Panel(B.row(B.donut(C["take_up"], CREDIT, r=1.3), D.shop(1.8), D.house(1.6), buff=1.0), r"take one: good firms, and some fixing a roof", CREDIT),
+                B.Panel(B.bars([(C["mean_control"], rf"{C['mean_control']:.0f}", r"profits, without", GREY_B), (C["mean_control"] + C["itt"], rf"$+{C['itt']:.1f}$", r"with an offer", GAIN)], width=1.8, buff=2.8), rf"on average: about {100 * C['itt'] / C['mean_control']:.0f}\%", GAIN),
+                B.Panel(B.row(B.named(label(rf"$+{C['tot']:.1f}$", font_size=170, color=CREDIT), r"per borrower", CREDIT, 48), *[D.shop(h) for h in (0.6, 0.6, 0.6, 2.2)], buff=0.6, edge=DOWN), r"modest. yet a few are doing very well", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def quantiles(self):

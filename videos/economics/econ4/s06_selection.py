@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ4.common import *  # noqa: F403
 
 ABILITY_LO, ABILITY_HI = "#5DADEC", "#F2B84B"
@@ -77,19 +80,6 @@ class Selection(VoiceoverScene):
 
     def formula(self):
         sc = load("schooling")
-        eqs = VGroup(
-            MathTex(r"\log w = \alpha + \rho\,S + \gamma\,A + e", font_size=44),
-            MathTex(r"\operatorname{plim}\ \hat\rho_{\text{least squares}} = \rho + \gamma\,"
-                    r"\frac{\operatorname{cov}(S, A)}{\operatorname{var}(S)}", font_size=44),
-            MathTex(rf"= {sc['truth']:.3f} + {sc['gamma']:.2f}\times\frac{{{sc['cov_sa']:.2f}}}{{{sc['var_s']:.2f}}}"
-                    rf" = {sc['truth'] + sc['bias_formula']:.3f}", font_size=40, color=OLSC),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.8)
-        rows = VGroup(
-            label(rf"this sample's least squares: \ {sc['ols']:.3f}", font_size=25, color=OLSC),
-            label(rf"with ability held fixed (if only we could): \ {sc['with_ability']:.3f}", font_size=25,
-                  color=GREY_A),
-            label(rf"the planted return: \ {sc['truth']:.3f}", font_size=25, color=E.TRUTH),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.55)
         with self.voiceover(
             "The size of the mistake has a formula, the omitted-variable bias. <bookmark mark='a'/> Suppose earnings "
             "depend on schooling and on ability. <bookmark mark='b'/> Leave ability out, and the schooling "
@@ -99,39 +89,20 @@ class Selection(VoiceoverScene):
             f"{sc['truth']:.2f}. If we could measure ability and hold it fixed, the bias would go. But ability "
             "is exactly what we can't measure."
         ) as vo:
-            self.play(Write(eqs[0]))
-            vo.wait_until("a")
-            self.play(Indicate(eqs[0]))
-            vo.wait_until("b")
-            self.play(Write(eqs[1]))
-            vo.wait_until("c")
-            self.play(Write(eqs[2]))
-            vo.wait_until("d")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.4))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.schoolhouse(2.0), B.pic("brain", 1.8), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"how big is the mistake?", E.ACCENT),
+                B.Panel(B.row(D.schoolhouse(1.8), label("+", font_size=110), B.pic("brain", 1.7), B.arrow(), B.coins(5, 1.7), buff=0.7), r"suppose pay depends on schooling, and ability", IVC),
+                B.Panel(MathTex(r"\beta + \gamma\,\frac{\mathrm{cov}(s, a)}{\mathrm{var}(s)}", font_size=190, color=OLSC), r"leave ability out, and schooling takes its credit", OLSC),
+                B.Panel(B.row(label(rf"{sc['truth']:.3f}", font_size=140, color=E.TRUTH), B.arrow(), label(rf"{sc['truth'] + sc['bias_formula']:.3f}", font_size=170, color=OLSC), buff=0.9), r"the planted return, and what the line should say", OLSC),
+                B.Panel(B.bars([(sc["ols"], rf"{sc['ols']:.3f}", r"this sample", OLSC), (sc["with_ability"], rf"{sc['with_ability']:.3f}", r"ability held fixed", IVC), (sc["truth"], rf"{sc['truth']:.3f}", r"planted", E.TRUTH)], width=1.6, buff=2.2), r"and ability is just what we can't measure", E.MISS),
+            ])
         self.clear_scene()
 
     def school(self):
         sc = load("schooling")
         w = sc["wald"]
-        m = w["means"]
-        k = 2.4
-        rows = VGroup()
-        for i, (nm, xs, ys, col) in enumerate(((r"grew up near the new school", m["x1"], m["y1"], IVC),
-                                               (r"grew up across the Island", m["x0"], m["y0"], GREY_B))):
-            t = label(nm, font_size=25, color=col)
-            sch = label(rf"{xs:.2f} years of school", font_size=25)
-            lw = label(rf"log earnings {ys:.3f}", font_size=25)
-            rows.add(VGroup(t, sch, lw).arrange(RIGHT, buff=0.7))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 1.4)
-        eq = MathTex(r"\hat\rho_{\text{IV}} = \frac{\Delta \log w}{\Delta S} = "
-                     rf"\frac{{{w['dy']:.3f}}}{{{w['dx']:.2f}}} = {w['estimate']:.3f}", font_size=44, color=IVC)
-        eq.move_to(DOWN * 0.6)
-        res = label(rf"two-stage least squares: \ {sc['iv']:.3f} \ (s.e.\ {sc['iv_se']:.3f}); \ planted "
-                    rf"{sc['truth']:.2f}", font_size=25, color=E.TRUTH).next_to(eq, DOWN, buff=0.5)
-        why = label(r"the school changed where you could study, \ not how able you were", font_size=25,
-                    color=E.ACCENT).to_edge(DOWN, buff=0.5)
         tag = island_tag(r"simulated: the Island; the school was built on the east side in year 20", corner=DR,
-                         font_size=15)
+                         font_size=16)
         with self.voiceover(
             "An instrument can rescue us here too. <bookmark mark='a'/> Twenty years ago the Island built a second "
             "school, on its east side. Islanders who grew up near it stayed in school about two years longer than "
@@ -142,16 +113,13 @@ class Selection(VoiceoverScene):
             "able they were. That, again, is an argument, not a fact in the data. Real studies have used distance "
             "to a college, changes in the school-leaving age and new school buildings in exactly this way."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0][0]), FadeIn(rows[1][0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0][1]), FadeIn(rows[1][1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0][2]), FadeIn(rows[1][2]))
-            vo.wait_until("c")
-            self.play(Write(eq))
-            self.play(FadeIn(res))
-            vo.wait_until("d")
-            self.play(FadeIn(why))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.schoolhouse(2.4), D.wrench(1.8), buff=1.0), r"an instrument can rescue us here too", IVC),
+                B.Panel(B.row(D.schoolhouse(2.4), B.named(label(rf"$+{w['dx']:.1f}$", font_size=190, color=IVC), r"years of school", IVC, 50), buff=1.2), r"a second school, on the east side", IVC),
+                B.Panel(B.row(B.coins(5, 1.8), B.named(label(rf"$+{w['dy']:.3f}$", font_size=180, color=EXP), r"in log earnings", EXP, 50), buff=1.2), r"and those who grew up near it earn more", EXP),
+                B.Panel(MathTex(rf"\frac{{{w['dy']:.3f}}}{{{w['dx']:.1f}}} = {w['estimate']:.3f}", font_size=190, color=IVC), rf"almost exactly the planted {100 * sc['truth']:.0f}\%", E.TRUTH),
+                B.Panel(B.row(B.named(D.schoolhouse(1.9), r"changed schooling", IVC, 48), B.named(B.crossed(B.pic("brain", 1.8)), r"not ability", GREY_A, 48), buff=1.8), r"that's an argument, not a fact in the data", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def choosers(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ64.common import *  # noqa: F403
 
 EST = (("no controls", GREY_B), ("linear controls", JUDGE), ("plug-in ML", NAIVE), ("double ML", CAUSE))
@@ -16,19 +19,9 @@ class DML(VoiceoverScene):
         self.why()
 
     def model(self):
-        eq = VGroup(label(r"$y = \theta\, d + g(X) + \varepsilon$", font_size=38),
-                    label(r"$d = m(X) + v$", font_size=38)).arrange(DOWN, buff=0.3).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"$\theta$: \ the effect wanted \ (here 1)", font_size=23, color=CAUSE),
-            label(r"$g$ and $m$: \ how five background variables move the outcome and the treatment \ "
-                  r"(nonlinear, \ shared)", font_size=23, color=WHITE),
-            label(r"entered linearly, \ the controls miss the curves, \ and the bias stays", font_size=23,
-                  color=JUDGE),
-            label(r"plugged in naively, \ a learner's own errors leak into $\hat\theta$", font_size=23, color=NAIVE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(eq, DOWN, buff=0.6)
         tag = published_tag(r"Chernozhukov, \ Chetverikov, \ Demirer, \ Duflo, \ Hansen, \ Newey and Robins, \ "
                             r"Econometrics Journal 21(1) (2018); \ Robinson, \ Econometrica 56(4) (1988)", corner=DL,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Machine learning predicts; most of economics wants a causal effect. Can the two be combined? Take the "
             "partially linear model. <bookmark mark='a'/> The outcome is theta times a treatment, plus some function "
@@ -40,14 +33,13 @@ class DML(VoiceoverScene):
             "stays. <bookmark mark='d'/> Replacing g with a machine-learning fit, and regressing what is left of y "
             "on d, sounds like the fix. It is not, because the learner's own errors are correlated with d."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(eq))
-            for k, mk in enumerate("bcd"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.1))
-                if k == 0:
-                    self.play(FadeIn(rows[1], shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.neural_net(2.0), r"predicts", ALGO, 48), label("+ ?", font_size=130), B.named(D.scales(2.0), r"causes", CAUSE, 48), buff=1.0), r"can the two be combined?", E.ACCENT),
+                B.Panel(VGroup(MathTex(r"y = \theta\, d + g(x) + \varepsilon", font_size=130), MathTex(r"d = m(x) + v", font_size=130, color=NAIVE)).arrange(DOWN, buff=0.6), r"the outcome, and the treatment, both depend on background", E.ACCENT),
+                B.Panel(B.row(B.named(MathTex(r"\theta", font_size=200, color=CAUSE), r"wanted", CAUSE, 48), B.named(B.row(B.plot((lambda x: 0.5 + 0.3 * np.sin(9 * x), GREY_B), w=2.5, h=1.7), B.plot((lambda x: 0.25 if x < 0.45 else 0.75, GREY_B), w=2.5, h=1.7), buff=0.4), r"$g$ and $m$: nuisances, and curved (schematic)", GREY_A, 48), buff=1.3), r"we need theta. the rest must only be right enough", CAUSE),
+                B.Panel(B.plot((lambda x: 0.5 + 0.3 * np.sin(9 * x), CAUSE), (lambda x: 0.55 - 0.1 * x, NAIVE), names=((r"straight controls", 0.8, 0.1, NAIVE), (r"the truth", 0.2, 0.95, CAUSE))), r"straight lines miss the curves: bias stays (schematic)", NAIVE),
+                B.Panel(B.row(D.neural_net(2.2), B.arrow(), B.named(label(r"errors", font_size=80, color=COST), r"tied to the treatment", COST, 46), B.pic("chain_break", 1.6), buff=0.8), r"swap in a learner? its errors move with $d$", COST),
+            ], tag=tag)
         self.clear_scene()
 
     def strips(self):

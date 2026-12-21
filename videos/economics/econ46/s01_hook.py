@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ46.common import *  # noqa: F403
 
 
@@ -106,15 +109,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"who is poor, \ and how would we count them?", font_size=26, color=POOR),
-            label(r"is poverty a trap, \ or a slow start?", font_size=26, color=TRAP),
-            label(r"which markets fail the poor: \ credit, \ insurance, \ land, \ labour?", font_size=26,
-                  color=CREDIT),
-            label(r"what do cash, \ schools, \ medicine and loans actually do, \ and how do we know?", font_size=26,
-                  color=TRIAL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "This part asks why the poor stay poor, and what actually helps. <bookmark mark='a'/> Who is poor, and "
             "how would we count them across a world of different prices? <bookmark mark='b'/> Is poverty a trap, "
@@ -122,10 +116,13 @@ class Hook(VoiceoverScene):
             "markets fail the poor, and why: credit, insurance, land and labour? <bookmark mark='d'/> And what do "
             "cash, schools, medicine and loans actually do, and how could anyone know?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2), FadeIn(rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.2, color=POOR), B.pic("maze", 2.4), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"why do the poor stay poor, and what helps?", E.ACCENT),
+                B.Panel(B.row(D.world_map(4.8, color=GREY_C), D.price_tag("$ ?", 1.9), B.people(4, POOR, 0.9, 2), buff=0.7), r"who is poor, when every price differs?", POOR),
+                B.Panel(B.row(B.pic("lock", 2.0), label(r"or", font_size=70), B.pic("hourglass", 2.0), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"is it a trap, or a slow start?", TRAP),
+                B.Panel(B.row(*[B.named(B.crossed(m), t, c, 42) for m, t, c in ((B.coins(4, 1.3), r"credit", CREDIT), (D.umbrella(1.6), r"insurance", RISK), (D.wheat(1.7), r"land", FARM), (D.person(1.6), r"labour", TOWN))], buff=1.1), r"which markets fail them, and why?", CREDIT),
+                B.Panel(B.row(D.note_bill(1.9), D.schoolhouse(1.8), D.vial(1.6), D.certificate(1.9, title="LOAN"), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"what do these really do, and how could we know?", TRIAL),
+            ])
         self.clear_scene()
 
     def title(self):

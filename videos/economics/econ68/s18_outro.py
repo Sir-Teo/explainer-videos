@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ68.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -27,57 +30,39 @@ class Outro(VoiceoverScene):
         self.last_market()
 
     def answer(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).move_to(UP * 2.5)
-        a = wrapped_label(r"From a question that matters and can be answered, \ data described before they are "
-                          r"used, \ a design whose threats are written down first, \ the smallest model that speaks "
-                          r"to the estimates, \ a counterfactual with its uncertainty, \ and the honesty to say what "
-                          r"the design cannot show. \ Then others check it, \ and the record grows.", 11.6, 25, WHITE)
-        a.next_to(q, DOWN, buff=0.5)
         with self.voiceover(
             "So: how is a new piece of economics made? <bookmark mark='a'/> From a question that matters and can be "
-            "answered; data described before they are used; a design whose threats are written down first; the "
-            "smallest model that speaks to the estimates; a counterfactual that carries its uncertainty; and the "
-            "honesty to say what the design cannot show. Then others check it, and the record grows."
+            "answered; data described before they are used; <bookmark mark='b'/> a design whose threats are written down first; the "
+            "<bookmark mark='c'/> smallest model that speaks to the estimates; a counterfactual that carries its uncertainty; and the "
+            "<bookmark mark='d'/> honesty to say what the design cannot show. <bookmark mark='e'/> Then others check it, and the record grows."
         ) as vo:
-            self.play(FadeIn(q, shift=UP * 0.2))
-            vo.wait_until("a")
-            self.play(FadeIn(a, shift=UP * 0.1), run_time=2)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.newspaper(2.6), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"how is a new piece of economics made?", E.ACCENT),
+                B.Panel(B.row(B.named(label("?", font_size=200, color=TOLL), r"a question", TOLL, 48), B.arrow(), B.named(B.table_(2.8, 2.0), r"data, described", DATA, 48), buff=1.1), r"ask, then look", DATA),
+                B.Panel(B.row(B.pic("clipboard", 2.2), B.pic("eye_crossed", 1.9), buff=1.1), r"a design, its threats written first", TRUE),
+                B.Panel(B.row(D.gear(0.9), B.arrow(), B.pic("two_paths", 2.2), B.pic("gauge_face", 1.8), buff=0.8), r"a small model, and a what-if that says how sure it is", MODEL),
+                B.Panel(B.row(B.bubble(r"it can't show\ldots", ROW, 64), buff=1), r"honesty about the limits", ROW),
+                B.Panel(B.row(B.people(3, TRUE, 1.4), D.magnifier(1.0), B.arrow(), *[D.book(1.6) for _ in range(3)], buff=0.5), r"then others check it, and the record grows", TRUE),
+            ])
         self.clear_scene()
 
     def recap(self):
-        E_, D, Bu, V, C, M, R, I, S, Dl, Ca = (load(x) for x in (
-            "entries", "did", "buses", "vmt", "clock", "model", "cf", "island", "scorecard", "dials", "calls"))
+        E_, D_, Bu, V, C, M, R, I, S, Dl, Ca = (load(x) for x in ("entries", "did", "buses", "vmt", "clock", "model", "cf", "island", "scorecard", "dials", "calls"))
         items = [
-            (r"the question: \ what did New York's charge do?", TOLL),
-            (rf"the data: \ about {E_['weekday_all'] / 1000:.0f},000 entries a weekday; \ no before in that file",
-             DATA),
-            (r"the design: \ year-on-year comparisons with placebo years", TRUE),
-            (rf"tunnels: \ {100 * D['effect']:.1f}\%, \ net of their drift {100 * D['adjusted']:.1f}\%".replace(
-                "-", "{-}"), CTRL),
-            (rf"buses: \ {100 * Bu['effect']:+.1f}\% against outside; \ miles in the zone "
-             rf"{100 * V['crz_change']:+.1f}\%".replace("-", "{-}"), BUS),
-            (rf"the clock: \ +{100 * (np.exp(C['nine']['jump']) - 1):.0f}\% at 9 pm, \ "
-             rf"{100 * (np.exp(C['five']['jump']) - 1):.0f}\% at 5 am".replace("-", "{-}"), DATA),
-            (rf"the model: \ $\eta = {M['eta']:.2f}$, \ a car's delay to others \${M['mec_old']:.2f}".replace("-",
-                                                                                                         "{-}"),
-             MODEL),
-            (rf"\$15: \ traffic {100 * (np.exp(R['lnV'][1]) - 1):.1f}\% \ [{100 * (np.exp(R['lnV'][0]) - 1):.1f}, \ "
-             rf"{100 * (np.exp(R['lnV'][2]) - 1):.1f}]".replace("-", "{-}"), TOLL),
-            (rf"the Island: \ a 1.5\% drift turns {100 * I['trend']['truth']:.0f}\% into "
-             rf"{100 * I['trend']['mean']:.1f}\%; \ the placebo fixes it".replace("-", "{-}"), ROW),
-            (rf"the Facts: \ {S['filled']} of {S['n']} reproduced", TRUE),
-            (rf"the Dials: \ {Dl['statuses'].get('settled within a range', 0)} settled of {Dl['n']}", DATA),
-            (rf"Called it?: \ {Ca['verdicts'].get('right', 0)} right of {Ca['n']}", TOLL),
+            (D.price_tag("TOLL", 1.7), r"a question with a date and a law", TOLL),
+            (B.table_(1.8, 1.3), r"data first, and no before", DATA),
+            (B.row(D.calculator(1.0), D.calculator(1.0).set_opacity(0.45), D.calculator(1.0).set_opacity(0.25), buff=0.2), r"compared with placebo years", TRUE),
+            (B.say_(rf"${100 * D_['adjusted']:.1f}\%$", CTRL, 72), r"the tunnels, without their drift", CTRL),
+            (B.row(label(rf"${100 * Bu['effect']:+.1f}\%$", font_size=50, color=BUS), label(rf"${100 * V['crz_change']:+.1f}\%$", font_size=50, color=CTRL), buff=0.3), r"bus speeds, and miles driven", BUS),
+            (B.row(B.pic("clock", 1.1), label(rf"${100 * (np.exp(C['nine']['jump']) - 1):+.0f}\%$", font_size=60, color=DATA), buff=0.2), r"at the minute the price falls", DATA),
+            (B.say_(rf"$\eta = {M['eta']:.2f}$", MODEL, 62), r"few trips are given up", MODEL),
+            (B.say_(rf"${100 * (np.exp(R['lnV'][1]) - 1):.1f}\%$", TOLL, 72), r"traffic at \$15, give or take", TOLL),
+            (B.pic("shield_check", 1.4), r"tested where truth is known", ROW),
+            (B.say_(rf"{S['filled']} of {S['n']}", TRUE, 66), r"Facts reproduced", TRUE),
+            (B.pic("gauge_face", 1.4), r"the Dials, mostly open", DATA),
+            (B.say_(rf"{Ca['verdicts'].get('right', 0)} of {Ca['n']}", TOLL, 66), r"calls that came out right", TOLL),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 68, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 68, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-eight in twelve lines. <bookmark mark='r1'/> A question with a date and a law. <bookmark "
             "mark='r2'/> Data, described first, and a file with no before. <bookmark mark='r3'/> Comparisons with "
@@ -89,10 +74,7 @@ class Outro(VoiceoverScene):
             "The Dials, mostly open. <bookmark mark='r12'/> And the calls, honestly scored."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

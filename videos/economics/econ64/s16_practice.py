@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ64.common import *  # noqa: F403
 
 
@@ -42,18 +45,6 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def cautions(self):
-        head = label(r"three cautions from this part", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            VGroup(label(r"1. \ Ask what the decision hides", font_size=26, color=JUDGE),
-                   label(r"outcomes exist only where the decision allowed them: \ evaluate with a design, \ not by "
-                         r"filling in", font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"2. \ Ask what is being predicted", font_size=26, color=NAIVE),
-                   label(r"costs are not needs, \ risk is not benefit: \ the label is a policy choice",
-                         font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-            VGroup(label(r"3. \ A prediction is a measurement", font_size=26, color=CAUSE),
-                   label(r"it carries error into whatever is built on it: \ correct, \ validate, \ and report",
-                         font_size=19, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.55).next_to(head, DOWN, buff=0.7)
         with self.voiceover(
             "And three cautions this part teaches. <bookmark mark='a'/> Ask what the decision hides: outcomes exist "
             "only where the decision allowed them, so evaluate with a design, not by filling in. <bookmark "
@@ -61,8 +52,10 @@ class Practice(VoiceoverScene):
             "label is a policy choice. <bookmark mark='c'/> And a prediction is a measurement: it carries its error "
             "into whatever is built on it, so correct for it, validate it, and report how it was made."
         ) as vo:
-            self.play(FadeIn(head))
-            for k, mk in enumerate("abc"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.note_(str(k), ALGO, 100, 1.8) for k in range(1, 4)], buff=0.7), r"three cautions", E.ACCENT),
+                B.Panel(B.row(D.gavel(1.9), B.pic("eye_crossed", 2.2), B.crossed(D.calculator(1.7)), buff=0.9), r"1. what does the decision hide? don't fill it in", JUDGE),
+                B.Panel(B.row(B.named(D.invoice(1.6), r"costs", GREY_A, 48), label(r"$\neq$", font_size=110), B.named(D.stethoscope(1.7), r"needs", TEXT, 48), buff=1.2), r"2. what is being predicted? the label is a policy choice", NAIVE),
+                B.Panel(B.row(B.named(D.neural_net(1.9), r"a prediction", ALGO, 48), label("=", font_size=120), B.named(B.pic("gauge_face", 1.9), r"a measurement", TEXT, 48), buff=1.0), r"3. it carries its error along, so correct for it", TEXT),
+            ])
         self.clear_scene()

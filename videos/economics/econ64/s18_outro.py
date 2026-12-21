@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ64.common import *  # noqa: F403
 from videos.economics.econ64.s01_hook import courtroom
 
@@ -54,38 +57,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        Cc, K, T, D, X, E_, A, F = (load(x) for x in ("courts", "contraction", "targeting", "dml", "text", "euler",
-                                                      "agents", "fairness"))
+        Cc, K, T, D_, E_, A, F = (load(x) for x in ("courts", "contraction", "targeting", "dml", "euler", "agents", "fairness"))
         P = T["per100"]
         items = [
-            (r"prediction policy: \ the umbrella, \ not the rain dance; \ Meehl, \ right", ALGO),
-            (r"Play it: \ the algorithm detains the missed dates, \ the judge the violent charges", JUDGE),
-            (rf"the Island's courts: \ {100 * Cc['crime_cut']:.0f}\% fewer failures, \ or "
-             rf"{100 * Cc['detain_cut']:.0f}\% fewer detained", GAIN),
-            (rf"selective labels: \ filling in says {100 * K['naive']:.1f}, \ the truth {100 * K['truth']:.1f}; \ "
-             r"contraction", JUDGE),
-            (rf"not causation: \ by risk {P['highest risk']:.0f}, \ by estimated effect "
-             rf"{P['largest effect (estimated)']:.0f} per 100 places", NAIVE),
-            (rf"double ML: \ {D['double ML']['mean']:.2f} against 1; \ linear controls "
-             rf"{D['linear controls']['mean']:.2f}", CAUSE),
-            (r"causal forests and policy learning: \ close to the best allocation", ALGO),
-            (rf"predicted labels: \ a classifier's {100 * X['classifier']['mean']:.1f}\% against "
-             rf"{100 * X['share']:.0f}\%; \ PPI corrects", TEXT),
-            (rf"a network learns $s = \alpha\beta$ to within {E_['max_err']:.5f}", NET),
-            (rf"Q-learners price {A['mean_gain']:.0%} of the way to monopoly".replace("%", r"\%"), COST),
-            (r"language models: \ cheap pilots and assistants, \ validated against people", NET),
-            (rf"fairness: \ false positives {100 * F['A']['fpr']:.0f}\% and {100 * F['B']['fpr']:.0f}\% from a "
-             r"calibrated score", GROUPB),
+            (D.umbrella(1.5), r"some choices need only a forecast", ALGO),
+            (D.gavel(1.4), r"judges see the vivid", JUDGE),
+            (B.say_(rf"${{-}}{100 * Cc['crime_cut']:.0f}\%$", GAIN, 76), r"failures, with as many held", GAIN),
+            (B.pic("eye_crossed", 1.3), r"the hidden needs a design", JUDGE),
+            (B.row(label(rf"{P['highest risk']:.0f}", font_size=54, color=NAIVE), B.arrow(0.8), label(rf"{P['largest effect (estimated)']:.0f}", font_size=60, color=GAIN), buff=0.2), r"helped per 100: by risk, by effect", NAIVE),
+            (B.say_(rf"$\theta \approx {D_['double ML']['mean']:.2f}$", CAUSE, 62), r"double ML, when the truth is 1", CAUSE),
+            (B.many(lambda j: D.person(0.55, color=GAIN if j in (1, 4) else GREY_B), 6, 3, 0.15), r"find who gains, then choose", ALGO),
+            (B.pic("gauge_face", 1.3), r"labels are measurements", TEXT),
+            (D.neural_net(1.4), r"networks can solve models", NET),
+            (B.row(B.pic("robot_head", 1.0), D.price_tag("$", 1.1), B.pic("robot_head", 1.0), buff=0.15), r"learners can learn to collude", COST),
+            (B.pic("robot_head", 1.4), r"assistants, not people", NET),
+            (D.scales(1.7), r"no score is fair every way", GROUPB),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 64, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 64, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-four in twelve lines. <bookmark mark='r1'/> Some decisions need only a forecast. <bookmark "
             "mark='r2'/> Judges weigh vivid facts; algorithms weigh predictive ones. <bookmark mark='r3'/> Ranking "
@@ -99,10 +87,7 @@ class Outro(VoiceoverScene):
             "every sense at once."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

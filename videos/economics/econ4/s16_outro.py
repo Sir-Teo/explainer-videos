@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ4.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -55,54 +58,36 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        s, ins, sc, la, dr, ck, L, dl = (load(x) for x in ("season", "instrument", "schooling", "lalonde", "draft",
-                                                            "credibility", "lucas", "dial"))
+        s, ins, sc, la, dr, ck, L, dl = (load(x) for x in ("season", "instrument", "schooling", "lalonde", "draft", "credibility", "lucas", "dial"))
         ex, v = load("experiment"), load("villages")
         items = [
-            (rf"the fish market's cloud: \ least squares $+{s['ols_slope']:.1f}$, \ the planted demand "
-             rf"${-s['b']:.1f}$", OLSC),
-            (rf"the storm as instrument: \ ${ins['storm']['estimate']:.1f}$; \ the feast traces supply: "
-             rf"$+{ins['feast']['estimate']:.1f}$", IVC),
-            (r"Haavelmo: \ ask first what the data could reveal; \ exclusions are assumptions", E.ACCENT),
-            (rf"school and ability: \ least squares {sc['ols']:.3f}, \ the new school {sc['iv']:.3f}, \ planted "
-             rf"{sc['truth']:.2f}", "#F2B84B"),
-            (r"LaLonde: \ the experiment $+\$886$; \ the survey comparisons from $-\$15{,}578$ to $+\$1{,}714$",
-             NONEXP),
-            (rf"the lottery of 1969 was not fair: \ correlation ${dr['rho']:.2f}$; \ Angrist used it anyway", E.MISS),
-            (rf"New Jersey against Pennsylvania: \ $+{ck['did']:.2f}$ workers per restaurant", "#F26D6D"),
-            (rf"by choice the apprenticeship looked harmful (${100 * ex['chose']['diff']:+.0f}\%$); \ by lottery "
-             rf"${100 * ex['lottery']['diff']:+.0f}\%$", EXP),
-            (rf"the council's menu promised {L['predicted_y_at_push']:.1f}; \ output went back to "
-             rf"{L['y_push_last']:.1f}", "#C9A0FF"),
-            (rf"a year of school: \ about 6 to 15\%; \ in {dl['iv_above']} of {dl['n']} studies the instrument says "
-             r"more", IVC),
-            (rf"spillovers: \ within villages ${v['within']:+.3f}$, \ everyone against no one ${v['total']:+.3f}$",
-             E.TRUTH),
+            (B.pic("scatter", 1.5), rf"a best line that slopes ${s['ols_slope']:+.0f}$", OLSC),
+            (D.storm(1.5), r"a storm traced demand", IVC),
+            (B.pic("lock", 1.4), r"every exclusion is assumed", E.ACCENT),
+            (D.schoolhouse(1.4), r"a new school undid the bias", "#F2B84B"),
+            (B.row(label(r"$+\$886$", font_size=48, color=EXP), label(r"or", font_size=32), label(r"$-\$15{,}578$", font_size=48, color=NONEXP), buff=0.2), r"the lottery, or a survey", NONEXP),
+            (B.pic("dice", 1.4), r"1969: unfair, yet useful", E.MISS),
+            (D.burger(1.1), r"a higher wage, and more jobs", "#F26D6D"),
+            (B.row(label(rf"${100 * ex['chose']['diff']:+.0f}\%$", font_size=52, color=E.MISS), B.arrow(0.7), label(rf"${100 * ex['lottery']['diff']:+.0f}\%$", font_size=58, color=EXP), buff=0.2), r"by choice, then by lottery", EXP),
+            (B.pic("chain_break", 1.3), r"leaned on, it vanished", "#C9A0FF"),
+            (B.say_(r"6--15\%", IVC, 72), r"for a year of school", IVC),
+            (B.people(6, E.TRUTH, 0.75, 3), r"spillovers flatter a trial", E.TRUTH),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {txt}", font_size=30, color=col) for i, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 4, \ in eleven lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 4, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part four in eleven lines. <bookmark mark='a'/> A cloud of prices and quantities traces whichever curve "
-            "moved less; on the Island the best line even sloped up. A storm, which moves only supply, traced "
-            "demand, and a feast traced supply. Haavelmo taught us to ask first what the data could reveal, and to "
-            "see that every exclusion is an assumption. Ability that raises both schooling and pay inflates the "
-            "regression, and a new school undid the bias. LaLonde showed the methods of the day missing an "
-            "experiment's answer, sometimes in sign. The lottery of 1969 wasn't even fair, yet it still made a "
-            "usable instrument. A border found more fast-food jobs, not fewer, after a minimum wage rise. Chosen "
-            "freely, the apprenticeship looked harmful; by lottery, it paid. A pattern the council leaned on "
-            "vanished. A year of school is worth something like six to fifteen percent. And when treatments spill "
+            "Part four in eleven lines. <bookmark mark='r1'/> A cloud of prices and quantities traces whichever curve "
+            "moved less; on the Island the best line even sloped up. <bookmark mark='r2'/> A storm, which moves only supply, traced "
+            "demand, and a feast traced supply. <bookmark mark='r3'/> Haavelmo taught us to ask first what the data could reveal, and to "
+            "see that every exclusion is an assumption. <bookmark mark='r4'/> Ability that raises both schooling and pay inflates the "
+            "regression, and a new school undid the bias. <bookmark mark='r5'/> LaLonde showed the methods of the day missing an "
+            "experiment's answer, sometimes in sign. <bookmark mark='r6'/> The lottery of 1969 wasn't even fair, yet it still made a "
+            "usable instrument. <bookmark mark='r7'/> A border found more fast-food jobs, not fewer, after a minimum wage rise. <bookmark mark='r8'/> Chosen "
+            "freely, the apprenticeship looked harmful; by lottery, it paid. <bookmark mark='r9'/> A pattern the council leaned on "
+            "vanished. <bookmark mark='r10'/> A year of school is worth something like six to fifteen percent. <bookmark mark='r11'/> And when treatments spill "
             "over, a trial can overstate what a policy delivers."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.8), run_time=34.0)
+            B.mosaic(self, items, run_time=34.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11"])
         self.clear_scene()
 
     def problems(self):

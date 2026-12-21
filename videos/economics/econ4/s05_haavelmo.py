@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ4.common import *  # noqa: F403
 
 
@@ -46,19 +49,6 @@ class Haavelmo(VoiceoverScene):
         self.clear_scene()
 
     def counting(self):
-        eqs = VGroup(
-            MathTex(r"\text{demand:}\quad q = a - b\,p + F\cdot\text{feast} + u", font_size=40, color=E.DEMAND),
-            MathTex(r"\text{supply:}\quad q = c + d\,p - S\cdot\text{storm} + v", font_size=40, color=E.SUPPLY),
-        ).arrange(DOWN, buff=0.4).to_edge(UP, buff=0.6)
-        rules = VGroup(
-            label(r"the storm is \emph{excluded} from demand: \ so demand is identified", font_size=26, color=E.DEMAND),
-            label(r"the feast is \emph{excluded} from supply: \ so supply is identified", font_size=26,
-                  color=E.SUPPLY),
-            label(r"the order condition: \ an equation needs at least as many variables left out \\ as it has "
-                  r"variables determined inside the system, \ less one", font_size=24, color=GREY_A),
-            label(r"exclusions are assumptions about the world, \ not facts in the data", font_size=27,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(eqs, DOWN, buff=0.6)
         with self.voiceover(
             "On the Island the rules are easy to see. <bookmark mark='a'/> Write the two curves with everything "
             "that moves them. <bookmark mark='b'/> The storm appears in supply and is left out of demand, so "
@@ -69,10 +59,12 @@ class Haavelmo(VoiceoverScene):
             "that storms don't change appetite, that feasts don't change the catch. The data can't confirm them. "
             "The argument of the next forty years was about which assumptions to believe."
         ) as vo:
-            self.play(Write(eqs[0]))
-            vo.wait_until("a")
-            self.play(Write(eqs[1]))
-            for mk, r in zip("bcde", rules):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.2), B.pic("fish", 2.0), D.magnifier(1.1), buff=0.9), r"what lets data reveal a curve?", E.ACCENT),
+                B.Panel(B.row(B.named(D.price_tag("$", 1.6), r"demand: price, feasts", FEAST, 50), B.named(B.pic("fish", 1.6), r"supply: price, storms", STORM, 50), buff=1.8), r"write down everything that moves each", E.ACCENT),
+                B.Panel(B.row(D.storm(2.2), B.arrow(), B.plot((lambda x: 0.85 - 0.7 * x, FEAST), w=3.6, h=2.3, names=((r"demand", 0.75, 0.62, FEAST),)), buff=0.9), r"storms move only supply, so they trace demand", FEAST),
+                B.Panel(B.row(B.people(5, FEAST, 1.2, 3), B.arrow(), B.plot((lambda x: 0.15 + 0.7 * x, STORM), w=3.6, h=2.3, names=((r"supply", 0.3, 0.72, STORM),)), buff=0.9), r"feasts move only demand, so they trace supply", STORM),
+                B.Panel(B.row(B.named(B.many(lambda j: B.crossed(B.note_(r"\quad", GREY_B, 40, 0.9)), 3, 3, 0.25), r"left out of it", GREY_A, 46), label(r"$\geq$", font_size=130), B.named(B.row(B.many(lambda j: B.note_(r"\quad", IVC, 40, 0.9), 3, 3, 0.25), label(r"$-\,1$", font_size=90), buff=0.3), r"determined inside", IVC, 46), buff=0.8), r"in a bigger system, count, for each equation", IVC),
+                B.Panel(B.row(B.crossed(B.pic("scatter", 2.0)), B.pic("two_paths", 2.2), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"but what's left out is assumed. data can't confirm it", E.MISS),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ46.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,62 +60,39 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        N, P, A, T, L, G, Le, C, M, Pa, R, Th, W, Tw, I, F, Mi, S, Tg = (load(x) for x in (
-            "nets", "poverty", "aid", "trap", "lewis", "agrigap", "lender", "credit", "cash", "panes", "inpres",
-            "thornton", "worms", "townsend", "insure", "fert", "mita", "sites", "target"))
+        N, P, L, Le, C, M, R, Tw = (load(x) for x in ("nets", "poverty", "lewis", "lender", "credit", "cash", "inpres", "townsend"))
         Wd = P["WLD"]
         items = [
-            (rf"nets: \ demand down {100 * N['drop']:.0f}\% at 60 cents; \ use the same at every price", HEALTH),
-            (rf"the count: \ {Wd['first']:.0f}\% to {Wd['last']:.0f}\% of the world below \$3.00 a day, \ "
-             rf"{Wd['first_year']}--{Wd['last_year']}", POOR),
-            (rf"the budget: \ all on nets {A['all_first']:.1f}, \ equal shares {A['even']:.1f}, \ the best split "
-             rf"{A['best']:.1f}", GAIN),
-            (rf"the trap: \ a threshold at {T['threshold']:.1f}; \ a transfer of 10 lifts "
-             rf"{100 * T['runs']['10']['share_above_end']:.0f}\% for good", TRAP),
-            (rf"farm and town: \ the turning point in year {L['turn']}; \ a gap of {G['median_poorest']:.1f} in the "
-             r"poorest countries", FARM),
-            (rf"credit: \ the lender's {100 * Le['rate']:.0f}\% is mostly cost; \ microcredit +{C['itt']:.1f} on "
-             rf"{C['mean_control']:.0f}, \ gains at the top", CREDIT),
-            (rf"cash: \ a multiplier of {M['multiplier']:.1f}; \ PANES raised support by "
-             rf"{100 * Pa['support']['jump']:.0f} points", CASH),
-            (rf"schools: \ the Wald ratio {R['wald']:.3f}, \ planted {R['truth']:.2f}; \ learning is the harder "
-             r"problem", SCHOOL),
-            (rf"health: \ the within-school comparison misses the spillover; \ results collected "
-             rf"{100 * Th['none']:.0f}\% to {100 * Th['any']:.0f}\%", HEALTH),
-            (rf"risk: \ Townsend's slope {Tw['main']['within']:.2f}, \ not {Tw['main']['raw']:.2f}; \ a default to "
-             rf"buy +{100 * I['default']['diff']:.0f} points", RISK),
-            (rf"farms: \ an offer at harvest, \ {100 * F['base']:.0f}\% to {100 * F['harvest_offer']:.0f}\%; \ the "
-             r"same later, \ nothing", FARM),
-            (rf"history and limits: \ the boundary's jump {Mi['jump']:+.2f}; \ the next site "
-             rf"{S['next_lo']:+.2f} to {S['next_hi']:+.2f}".replace("-", "{-}"), HIST),
+            (B.say_(rf"${{-}}{100 * N['drop']:.0f}\%$", HEALTH, 72), r"demand for nets, at 60 cents", HEALTH),
+            (B.row(label(rf"{Wd['first']:.0f}\%", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{Wd['last']:.0f}\%", font_size=60, color=ESCAPE), buff=0.2), r"of the world, in extreme poverty", POOR),
+            (D.coin(0.55), r"follow the next dollar", GAIN),
+            (B.pic("lock", 1.4), r"only a big push frees them", TRAP),
+            (B.row(D.wheat(1.3), B.arrow(0.8), B.city(1.4), buff=0.2), r"farm to town, wages flat at first", FARM),
+            (B.say_(rf"{100 * Le['rate']:.0f}\%", CREDIT, 76), r"mostly the cost of knowing you", CREDIT),
+            (D.note_bill(1.8), r"cash spreads through a village", CASH),
+            (D.schoolhouse(1.4), r"schools pay; learning is harder", SCHOOL),
+            (D.vial(1.4), r"health spills over", HEALTH),
+            (D.umbrella(1.4), r"insured well, but not fully", RISK),
+            (B.row(D.wheat(1.3), B.pic("clock", 1.0), buff=0.3), r"a visit at harvest beats a subsidy", FARM),
+            (D.world_map(2.4, color=GREY_B), r"history leaves its borders", HIST),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 46, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del W, Tg
+        head = label(r"Part 46, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part forty-six in twelve lines. <bookmark mark='a'/> A price of sixty cents cut the demand for bed nets "
-            "by more than half, and paying picked out nobody who would use them more. The share of the world in "
-            "extreme poverty has fallen from almost half to a tenth. An aid budget should be spent where its next "
-            "dollar does most. Where technology has a fixed cost, a threshold can trap households, and only a large "
-            "enough push frees them. Farm workers produce far less than town workers in poor countries, and Lewis's "
-            "wages stay flat until the surplus is gone. The moneylender's high rate is mostly the cost of information,"
-            " and microcredit helps a few firms a lot and most not at all. Cash raises consumption and spreads through"
-            " the village, and governments that pay it gain support. Duflo's schools give the return to schooling; "
-            "whether children learn is the harder problem. Spillovers decide how a health trial must be designed, and "
-            "the first cents of a price or a prize matter most. Villages insure themselves well but not fully, and a "
-            "default sells insurance. A visit at harvest does for fertilizer what a large subsidy does later. And "
+            "Part forty-six in twelve lines. <bookmark mark='r1'/> A price of sixty cents cut the demand for bed nets "
+            "by more than half, and paying picked out nobody who would use them more. <bookmark mark='r2'/> The share of the world in "
+            "extreme poverty has fallen from almost half to a tenth. <bookmark mark='r3'/> An aid budget should be spent where its next "
+            "dollar does most. <bookmark mark='r4'/> Where technology has a fixed cost, a threshold can trap households, and only a large "
+            "enough push frees them. <bookmark mark='r5'/> Farm workers produce far less than town workers in poor countries, and Lewis's "
+            "wages stay flat until the surplus is gone. <bookmark mark='r6'/> The moneylender's high rate is mostly the cost of information,"
+            " and microcredit helps a few firms a lot and most not at all. <bookmark mark='r7'/> Cash raises consumption and spreads through"
+            " the village, and governments that pay it gain support. <bookmark mark='r8'/> Duflo's schools give the return to schooling; "
+            "whether children learn is the harder problem. <bookmark mark='r9'/> Spillovers decide how a health trial must be designed, and "
+            "the first cents of a price or a prize matter most. <bookmark mark='r10'/> Villages insure themselves well but not fully, and a "
+            "default sells insurance. <bookmark mark='r11'/> A visit at harvest does for fertilizer what a large subsidy does later. <bookmark mark='r12'/> And "
             "history leaves boundaries in incomes, while experiments leave honest uncertainty about the next place."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

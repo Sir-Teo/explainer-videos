@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ68.common import *  # noqa: F403
 
 
@@ -72,15 +75,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 36, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"a question: \ important, \ answerable, \ not yet answered", font_size=26, color=FIRST),
-            label(r"data, \ described before anything is estimated", font_size=26, color=DATA),
-            label(r"a design, \ with its threats listed in advance", font_size=26, color=TRUE),
-            label(r"a model, \ the smallest that speaks to the estimates, \ and a counterfactual", font_size=26,
-                  color=MODEL),
-            label(r"and the series' accounts, \ closed", font_size=26, color=TOLL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question of the part: how is a new piece of economics made? <bookmark mark='a'/> It starts with a "
             "question that matters, can be answered, and has not been. <bookmark mark='b'/> Then the data, "
@@ -89,10 +83,14 @@ class Hook(VoiceoverScene):
             "and a counterfactual: a policy that was not tried. <bookmark mark='e'/> And, because this is the last "
             "part, the series' accounts, closed."
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.2), B.arrow(), D.newspaper(2.4), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"how is a new piece of economics made?", E.ACCENT),
+                B.Panel(B.row(B.named(label("?", font_size=230, color=TOLL), r"it matters", TOLL, 48), B.pic("shield_check", 1.8), buff=1.4), r"a question: it matters, can be answered, and hasn't been", TOLL),
+                B.Panel(B.row(B.table_(3.4, 2.3), D.magnifier(1.2), buff=0.9), r"the data, described before anything's estimated", DATA),
+                B.Panel(B.row(B.pic("clipboard", 2.2), B.pic("eye_crossed", 1.9), buff=1.1), r"a design, its threats listed before the results", TRUE),
+                B.Panel(B.row(D.gear(1.0), B.arrow(), B.pic("two_paths", 2.4), buff=1.0), r"the smallest model, and a policy that wasn't tried", MODEL),
+                B.Panel(B.row(D.book(2.3), D.calculator(1.9), buff=1.0), r"and, as this is the last part, the accounts closed", E.ACCENT),
+            ])
         self.clear_scene()
 
     def title(self):
