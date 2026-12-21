@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -12,18 +15,7 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"the people who do this", font_size=27, color=E.ACCENT),
-            label(r"budget offices: \ the cost of every bill, \ and its effect on the economy \ (Part 58)",
-                  font_size=21, color=TAX),
-            label(r"debt managers: \ how much to borrow, \ at what maturities, \ in which instruments", font_size=21,
-                  color=DEBT),
-            label(r"finance-ministry and IMF economists: \ forecasts with the budget in them, \ debt sustainability",
-                  font_size=21, color=SPEND),
-            label(r"the tools: \ the budget constraint, \ r minus g, \ multipliers, \ and their uncertainty",
-                  font_size=22, color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Part 58: \ scoring the bill", corner=DR, font_size=12)
+        tag = published_tag(r"Part 58: \ scoring the bill", corner=DR, font_size=16)
         with self.voiceover(
             "Who does this for a living? <bookmark mark='a'/> Budget offices, such as America's Congressional "
             "Budget Office, estimate what every bill costs and how it moves the economy; Part 58 takes one apart. "
@@ -33,10 +25,13 @@ class Practice(VoiceoverScene):
             "debts are sustainable. <bookmark mark='d'/> Their tools are this part's: the budget constraint, r "
             "minus g, and multipliers, with honest bands around each."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), D.capitol(2.8), buff=1.0), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(D.folder(2.4), B.arrow(), D.price_tag("$ ?", 2.2), buff=0.9), r"budget offices: what will this bill cost?", TAX),
+                B.Panel(B.row(*[B.named(D.certificate(1.6 + 0.5 * k, title="BOND"), t, DEBT, 42) for k, t in enumerate((r"months", r"years", r"decades"))], buff=0.9, edge=DOWN), r"debt managers: how much, for how long", DEBT),
+                B.Panel(B.row(D.world_map(4.6, color=GREY_D), D.magnifier(1.1), buff=0.8), r"the IMF and ministries: is it sustainable?", RATE),
+                B.Panel(B.row(B.say_(r"$r - g$", RATE, 120), VGroup(Line(LEFT * 1.6, RIGHT * 1.6, stroke_width=70, color=GREY_D), Dot(radius=0.2, color=OUTPUT)), buff=1.2), r"their tools: this part's, with honest bands", OUTPUT),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

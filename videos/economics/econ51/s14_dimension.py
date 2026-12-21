@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 TENSOR = "#9AA3B2"
@@ -25,15 +28,6 @@ class Dimension(VoiceoverScene):
         self.accuracy()
 
     def curse(self):
-        rows = VGroup(
-            label(r"one state, \ 5 points: \ 5", font_size=26, color=WHITE),
-            label(r"capital and productivity: \ 25", font_size=26, color=WHITE),
-            label(r"+ two income states and a price: \ 625", font_size=26, color=WHITE),
-            label(r"ten states: \ 9,765,625".replace(",", "{,}"), font_size=26, color=ERR),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(LEFT * 1.0)
-        quote = label(r"Bellman (1957): \ ``the curse of dimensionality''", font_size=22, color=E.ACCENT).to_edge(
-            UP, buff=0.6)
-        side = label(r"5 points \\ in each \\ direction", font_size=22, color=GREY_A).to_edge(RIGHT, buff=0.8)
         with self.voiceover(
             "Every method so far had a state with one or two parts: capital, or assets and income. Real models "
             "have more. <bookmark mark='a'/> With five grid points in one direction, a grid has five points. "
@@ -42,10 +36,13 @@ class Dimension(VoiceoverScene):
             "million, and that with only five points in each direction, far too coarse to be accurate. Bellman "
             "named the problem himself in 1957: the curse of dimensionality."
         ) as vo:
-            self.play(FadeIn(quote), FadeIn(side))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(t, c, 50, 2.7) for t, c in ((r"capital", GRID), (r"assets", GRID), (r"income", GRID), (r"and more\dots", ERR))], buff=0.35), r"real models have more parts", E.ACCENT),
+                B.Panel(B.row(B.many(lambda j: Dot(radius=0.16, color=GRID), 5, 5, 0.6), label(r"5", font_size=160), buff=1.0), r"one part", GRID),
+                B.Panel(B.row(B.many(lambda j: Dot(radius=0.12, color=GRID), 25, 5, 0.35), label(r"25", font_size=160), buff=1.0), r"two", GRID),
+                B.Panel(B.row(B.many(lambda j: Dot(radius=0.04, color=GRID), 625, 25, 0.055), label(r"625", font_size=160), buff=1.0), r"four", GRID),
+                B.Panel(B.say_(r"9{,}765{,}625", ERR, 190), r"ten: the curse of dimensionality, 1957", ERR),
+            ])
         self.clear_scene()
 
     def counts(self):

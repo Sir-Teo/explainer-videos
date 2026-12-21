@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -16,18 +19,6 @@ class Perturbation(VoiceoverScene):
 
     def taylor(self):
         P = load("perturb")
-        eq = MathTex(r"k' \;\approx\; k^* + g_1\,(k - k^*) + \tfrac12\, g_2\,(k - k^*)^2", font_size=44,
-                     color=PERT).move_to(UP * 1.8)
-        rows = VGroup(
-            label(r"$g_1$: \ differentiate the Euler equation once at the steady state; \ a quadratic, \ take the "
-                  r"stable root", font_size=21, color=WHITE),
-            label(rf"$g_1 = {P['g1']:.3f}$: \ the gap to the steady state closes by {100 * (1 - P['g1']):.1f}\% a "
-                  r"year", font_size=22, color=PERT),
-            label(r"$g_2$: \ differentiate twice; \ now the equation is linear", font_size=21, color=WHITE),
-            label(rf"$g_2 = {P['g2']:.4f}$".replace("-", "{-}"), font_size=22, color=PERT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(eq, DOWN, buff=0.6)
-        foot = label(r"what central banks' models mostly use: \ fast, \ and exact at the steady state", font_size=20,
-                     color=GREY_A).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "The third family of methods works from a single point. <bookmark mark='a'/> Write next year's "
             "capital as a Taylor series around the steady state. <bookmark mark='b'/> The first coefficient comes "
@@ -38,16 +29,14 @@ class Perturbation(VoiceoverScene):
             "<bookmark mark='e'/> This is perturbation, the workhorse of central banks' models: fast, and exact at "
             "the point it starts from."
         ) as vo:
-            vo.wait_until("a")
-            self.play(Write(eq), run_time=1.8)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]), FadeIn(rows[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(Dot(radius=0.5, color=PERT), r"the third family: work from one point", PERT),
+                B.Panel(MathTex(r"k' = k^* + g_1 (k - k^*) + \tfrac12 g_2 (k - k^*)^2 + \cdots", font_size=104), r"a Taylor series around the steady state", PERT),
+                B.Panel(B.row(MathTex(r"g_1 =", font_size=150), label(f"{P['g1']:.3f}", font_size=170, color=PERT), buff=0.4), r"differentiate once: a quadratic, its stable root", PERT),
+                B.Panel(B.plot((lambda x: 0.9 * 2.72 ** (-2.6 * x), PERT), (lambda x: 0.02, GREY_B)), rf"the gap closes by {100 * (1 - P['g1']):.1f}\% a year (schematic)", GAIN),
+                B.Panel(B.row(MathTex(r"g_2 =", font_size=150), label(rf"${P['g2']:.4f}$", font_size=170, color=PERT), buff=0.4), r"differentiate twice: linear this time", PERT),
+                B.Panel(B.row(D.bank_building(2.8), D.rocket(2.4), buff=1.2), r"central banks' workhorse: fast, and exact at home", CONTROL),
+            ])
         self.clear_scene()
 
     def away(self):

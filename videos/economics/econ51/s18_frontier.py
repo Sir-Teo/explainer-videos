@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -15,19 +18,6 @@ class Frontier(VoiceoverScene):
 
     def derivative(self):
         F = load("frontier")
-        eq = MathTex(r"R(\theta;\beta) = 0 \;\Longrightarrow\; \frac{d\theta}{d\beta} = -\Big(\frac{\partial R}"
-                     r"{\partial\theta}\Big)^{-1}\frac{\partial R}{\partial\beta}", font_size=42,
-                     color=THEORY).move_to(UP * 1.7)
-        rows = VGroup(
-            label(r"the collocation equations hold at the solution for every $\beta$, \ so differentiate them",
-                  font_size=21, color=WHITE),
-            label(rf"implicit function theorem: \ $dc(k^*)/d\beta = {F['dc_ift']:.6f}$".replace("-", "{-}"),
-                  font_size=23, color=PROJ),
-            label(rf"solving twice and differencing: \ ${F['dc_fd']:.6f}$".replace("-", "{-}"), font_size=23,
-                  color=VFI),
-            label(r"one linear solve instead of two more solutions: \ what differentiable programming automates",
-                  font_size=20, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.35).next_to(eq, DOWN, buff=0.6)
         with self.voiceover(
             "The frontier first. Estimation needs to know how the solution moves when a parameter moves. <bookmark "
             "mark='a'/> The collocation equations hold at the solution for every value of beta, so they can be "
@@ -38,14 +28,13 @@ class Frontier(VoiceoverScene):
             "machinery of modern machine learning, does this automatically through any solver, so that "
             "estimation can follow gradients instead of guessing."
         ) as vo:
-            vo.wait_until("a")
-            self.play(Write(eq), FadeIn(rows[0]), run_time=2.0)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(MathTex(r"\beta", font_size=190, color=GRID), B.arrow(), B.plot((lambda x: 0.1 + 0.7 * x ** 0.5, POLICY), (lambda x: 0.03 + 0.62 * x ** 0.5, GREY_B), w=4.4, h=2.6), buff=0.8), r"nudge a parameter: how does the solution move?", E.ACCENT),
+                B.Panel(MathTex(r"\frac{d\theta}{d\beta} = -\,J^{-1}\,\frac{\partial R}{\partial \beta}", font_size=140), r"one linear solve, with a matrix already built", PROJ),
+                B.Panel(B.say_(rf"${F['dc_ift']:.4f}$", PROJ, 200), r"how much consumption answers the discount factor", POLICY),
+                B.Panel(B.row(B.named(label(r"one solve", font_size=80, color=PROJ), rf"${F['dc_ift']:.6f}$", PROJ, 70), label(r"$\approx$", font_size=90), B.named(label(r"solved twice", font_size=80, color=GREY_A), rf"${F['dc_fd']:.6f}$", GREY_A, 70), buff=0.8), r"the same, to six digits", TRUE),
+                B.Panel(B.row(D.neural_net(), B.arrow(), B.plot((lambda x: 0.15 + 2.6 * (x - 0.6) ** 2, DATA), w=3.2, h=2.2), buff=0.8), r"estimation can follow the slope, not guess", DATA),
+            ])
         self.clear_scene()
 
     def deep(self):

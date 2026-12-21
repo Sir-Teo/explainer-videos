@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -14,18 +17,8 @@ class Default(VoiceoverScene):
         self.greece()
 
     def why(self):
-        rows = VGroup(
-            label(r"no court can seize a country's assets at home", font_size=25, color=E.ACCENT),
-            label(r"Eaton and Gersovitz, \ 1981: \ a country that defaults is shut out of borrowing for a while",
-                  font_size=22, color=DEBT),
-            label(r"and defaults are costly at home: \ output falls, \ banks that hold the bonds suffer", font_size=22,
-                  color=INFL),
-            label(r"so a country repays while the cost of default exceeds what it would save", font_size=22,
-                  color=WHITE),
-            label(r"Arellano, \ 2008: \ solve it, \ and defaults come in bad times", font_size=23, color=TAX),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Eaton and Gersovitz, \ \emph{REStud} 48(2) (1981); \ Arellano, \ \emph{AER} 98(3) "
-                            r"(2008)", corner=DR, font_size=12)
+                            r"(2008)", corner=DR, font_size=16)
         with self.voiceover(
             "Why do countries repay at all? <bookmark mark='a'/> No court can seize a sovereign's assets at home. "
             "<bookmark mark='b'/> Jonathan Eaton and Mark Gersovitz's answer, in 1981, was reputation: a country "
@@ -36,12 +29,14 @@ class Default(VoiceoverScene):
             "be solved and simulated, calibrated to Argentina. Here it is, solved on this computer by iterating "
             "the value functions until they stop changing."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[4], shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(2.6), B.arrow(), B.coins(5, 1.9), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"why do countries repay at all?", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.gavel(2.4)), D.capitol(2.8), buff=1.2), r"no court can seize what's at home", GREY_A),
+                B.Panel(B.row(D.capitol(2.4), B.crossed(B.coins(5, 1.8)), B.pic("hourglass", 2.0), buff=0.9), r"reputation: shut out of borrowing for a while", RATE),
+                B.Panel(B.row(B.named(B.plot((lambda x: 0.8 if x < 0.4 else 0.45, OUTPUT), w=2.8, h=1.7), r"output falls", OUTPUT, 44), B.named(D.bank_building(2.2), r"banks are hit", HOLD, 44), buff=1.8, edge=DOWN), r"and it hurts at home (schematic)", HOLD),
+                B.Panel(B.row(B.named(B.coins(6, 2.2, color=HOLD), r"cost of default", HOLD, 44), label(r"$>$", font_size=120), B.named(B.coins(3, 1.2, color=TAX), r"what it saves", TAX, 44), buff=1.0, edge=DOWN), r"so it repays as long as\dots", E.ACCENT),
+                B.Panel(B.row(D.laptop(3.0), B.pic("repeat", 2.0), buff=0.9), r"Arellano's Argentina, solved on this computer", DEBT),
+            ], tag=tag)
         self.clear_scene()
 
     def prices(self):

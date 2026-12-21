@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -13,19 +16,7 @@ class Projection(VoiceoverScene):
         self.degrees()
 
     def idea(self):
-        eqs = VGroup(
-            MathTex(r"c(k) \;\approx\; \hat c(k;\theta) = \sum_{j=0}^{n-1} \theta_j\, T_j\!\big(x(k)\big)",
-                    font_size=40, color=PROJ),
-            MathTex(r"R(k;\theta) = u'\big(\hat c(k)\big) - \beta\, u'\big(\hat c(k')\big)\, f'(k')", font_size=38,
-                    color=THEORY),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 1.5)
-        rows = VGroup(
-            label(r"$T_j$: \ Chebyshev polynomials; \ $\theta$: \ the unknowns", font_size=21, color=GREY_A),
-            label(r"collocation: \ $R = 0$ at the $n$ Chebyshev nodes", font_size=22, color=PROJ),
-            label(r"Galerkin: \ $R$ orthogonal to each $T_j$ \ (zero on average, \ weighted)", font_size=22,
-                  color=VALUE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(eqs, DOWN, buff=0.6)
-        tag = published_tag(r"Judd, \ JET (1992)", corner=DR, font_size=12)
+        tag = published_tag(r"Judd, \ JET (1992)", corner=DR, font_size=16)
         with self.voiceover(
             "A different idea, from Kenneth Judd in 1992: stop storing the rule at grid points, and write it as a "
             "formula. <bookmark mark='a'/> Approximate consumption by a sum of Chebyshev polynomials with unknown "
@@ -36,15 +27,13 @@ class Projection(VoiceoverScene):
             "residual zero on average against each polynomial: that is Galerkin's method. Either way, the whole "
             "policy becomes a handful of numbers."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eqs[0]), FadeIn(rows[0]), run_time=1.6)
-            vo.wait_until("b")
-            self.play(Write(eqs[1]), run_time=1.6)
-            vo.wait_until("c")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.crossed(B.many(lambda j: Dot(radius=0.09, color=GRID), 40, 8, 0.18)), B.arrow(), D.certificate(2.8, title="A FORMULA"), buff=0.9), r"Judd, 1992: don't store points", E.ACCENT),
+                B.Panel(B.row(MathTex(r"c(k) = \sum_j \theta_j\, T_j(k)", font_size=110), B.plot((lambda x: 0.5 + 0.4 * (2 * (2 * x - 1) ** 2 - 1), PROJ), (lambda x: 0.5 + 0.4 * (4 * (2 * x - 1) ** 3 - 3 * (2 * x - 1)), POLICY), w=3.4, h=2.3), buff=0.8), r"build it from Chebyshev's curves", PROJ),
+                B.Panel(B.plot((lambda x: 0.5, GREY_B), (lambda x: 0.5 + 0.3 * np.sin(7 * x + 0.5) + 0.12, ERR), names=((r"the Euler equation's miss", 0.5, 1.02, ERR),)), r"any guess leaves a residual (schematic)", ERR),
+                B.Panel(VGroup(B.plot((lambda x: 0.5, GREY_B), (lambda x: 0.5 + 0.16 * np.sin(5 * PI * x), PROJ)), *[Dot([6.6 * k / 5, 1.75, 0], radius=0.15, color=TRUE) for k in range(1, 5)]), r"collocation: zero at chosen points (schematic)", PROJ),
+                B.Panel(B.row(B.named(D.scales(2.2), r"Galerkin: zero on average", PROJ, 42), B.arrow(), B.named(B.say_(r"$\theta_0, \theta_1, \theta_2, \dots$", PROJ, 90), r"a whole rule", GREY_A, 42), buff=0.7), r"either way, a handful of numbers", PROJ),
+            ], tag=tag)
         self.clear_scene()
 
     def residual(self):

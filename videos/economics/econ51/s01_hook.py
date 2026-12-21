@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -90,23 +93,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why does repeating Bellman's equation converge at all?", font_size=26, color=VALUE),
-            label(r"which methods are fast, \ and which are accurate?", font_size=26, color=EGM),
-            label(r"how do you know a computed answer is right?", font_size=26, color=ERR),
-            label(r"and what breaks when the model grows?", font_size=26, color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: how is an economy that has no formula solved, and how do you know the answer is right? "
             "<bookmark mark='a'/> Why does repeating Bellman's equation converge at all? <bookmark mark='b'/> Which "
             "methods are fast, and which are accurate? <bookmark mark='c'/> How do you know a computed answer is "
             "right? <bookmark mark='d'/> And what breaks when the model grows?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.crossed(B.say_(r"$V(k) = \dots$", VALUE, 130)), D.laptop(3.0), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"no formula: how is it solved, and is it right?", E.ACCENT),
+                B.Panel(B.row(*[Circle(radius=1.25 * 0.62 ** k, stroke_width=10, color=VALUE) for k in range(5)], buff=0.5), r"why does repeating an equation settle down?", VALUE),
+                B.Panel(B.row(B.named(D.rocket(2.2), r"fast", EGM, 48), label(r"or", font_size=60), B.named(D.scales(2.2), r"accurate", PROJ, 48), buff=1.5), r"which method is which?", PROJ),
+                B.Panel(B.row(D.magnifier(1.2), B.say_(r"0.4371", TRUE, 130), label("?", font_size=150, color=ERR), buff=0.7), r"is the computed answer right? (an example)", ERR),
+                B.Panel(B.row(B.many(lambda j: Dot(radius=0.1, color=GRID), 5, 5, 0.2), B.many(lambda j: Dot(radius=0.07, color=GRID), 25, 5, 0.18), B.many(lambda j: Dot(radius=0.035, color=GRID), 625, 25, 0.045), buff=0.9), r"and what breaks as the model grows?", GRID),
+            ])
         self.clear_scene()
 
     def title(self):

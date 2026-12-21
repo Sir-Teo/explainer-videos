@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 LOW = "#F25F5C"
@@ -16,19 +19,7 @@ class Continuous(VoiceoverScene):
         self.results()
 
     def equation(self):
-        H = TRUTH["hjb"]
-        eq = MathTex(r"\rho\, v_j(a) = \max_c\; u(c) + v_j'(a)\,\big(z_j + r a - c\big) + "
-                     r"\lambda_j\big(v_{-j}(a) - v_j(a)\big)", font_size=38, color=HJB).move_to(UP * 1.8)
-        rows = VGroup(
-            label(rf"two incomes, \ $z = {H['z'][0]}$ or ${H['z'][1]}$, \ switching at rate {H['lam'][0]} a year; \ "
-                  rf"$r = {H['r']}$, \ $\rho = {H['rho']}$; \ borrowing down to ${H['a_min']}$".replace("-", "{-}"),
-                  font_size=20, color=GREY_A),
-            label(r"the Hamilton--Jacobi--Bellman equation: \ Bellman's equation for an instant", font_size=22,
-                  color=WHITE),
-            label(r"the first-order condition is simply $u'(c) = v_j'(a)$: \ no maximization step at all",
-                  font_size=22, color=HJB),
-        ).arrange(DOWN, buff=0.35).next_to(eq, DOWN, buff=0.6)
-        tag = published_tag(r"Achdou, Han, Lasry, Lions and Moll, \ REStud (2022)", corner=DR, font_size=12)
+        tag = published_tag(r"Achdou, Han, Lasry, Lions and Moll, \ REStud (2022)", corner=DR, font_size=16)
         with self.voiceover(
             "Now let time run continuously. <bookmark mark='a'/> A household earns one of two incomes, switching "
             "between them at random, and saves or borrows at a fixed rate, down to a limit. <bookmark mark='b'/> "
@@ -39,13 +30,12 @@ class Continuous(VoiceoverScene):
             "with no search. Yves Achdou, Jiequn Han, Jean-Michel Lasry, Pierre-Louis Lions and Benjamin Moll "
             "showed in 2022 how fast this can be solved."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(eq), FadeIn(rows[1]), run_time=2.0)
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("clock", 2.6), B.arrow(), B.plot((lambda x: 0.5 + 0.3 * np.sin(6 * x), HJB), w=4.0, h=2.2), buff=0.8), r"let time run without steps", HJB),
+                B.Panel(B.row(B.named(B.coins(2, 0.9), r"low pay", LOSS, 42), VGroup(B.arrow(1.6), B.arrow(1.6).flip()).arrange(DOWN, buff=0.4), B.named(B.coins(5, 1.9), r"high pay", GAIN, 42), D.fund_jar(2.2), buff=0.9), r"pay switches at random; save, or borrow to a limit", EGM),
+                B.Panel(MathTex(r"\rho V = \underbrace{u(c)}_{\text{today}} + \underbrace{V_a\,\dot a}_{\text{wealth}} + \underbrace{\lambda\,(V' - V)}_{\text{a switch}}", font_size=120), r"the Hamilton--Jacobi--Bellman equation", HJB),
+                B.Panel(MathTex(r"u'(c) = V_a(a)", font_size=180), r"the best spending: read it off a slope, no search", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def upwind(self):

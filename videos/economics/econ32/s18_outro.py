@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -56,37 +59,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        H, D, P, N, R, G, T, S, RG, W, U, DF, L = (load(x) for x in ("hap", "debt", "playit", "nk", "rz", "regions",
-                                                                     "taxes", "stabilizers", "rg", "war", "unpleasant",
-                                                                     "default", "bl"))
+        H, D_, P, N, R, G, T, S, RG, W, U, DF, L = (load(x) for x in ("hap", "debt", "playit", "nk", "rz", "regions", "taxes", "stabilizers", "rg", "war", "unpleasant", "default", "bl"))
         items = [
-            (rf"the 90\% threshold: \ {H['steps'][0]['means'][3]:+.1f}\% published, \ "
-             rf"{H['steps'][-1]['means'][3]:+.1f}\% corrected", INFL),
-            (rf"debt dynamics: \ r minus g; \ US debt {D['peak']:.0f}\% of GDP in 1946, \ {D['last']:.0f}\% now", DEBT),
-            (rf"Play it: \ a surplus of {100 * P['stabilizing']:.2f}\% holds the Island's debt", TAX),
-            (rf"theory: \ {N['points']['0.5']['normal']:.2f} with Taylor's rule, \ "
-             rf"{N['points']['0.5']['zlb']:.2f} at the zero bound", SPEND),
-            (rf"evidence: \ military news {R['news8']:.2f}, \ timing {R['bp8']:.2f}; \ regions about 1.5", OUTPUT),
-            (rf"taxes: \ {T['trough']:+.1f}\% after a tax rise of 1\% of GDP", TAX),
-            (rf"stabilizers: \ the deficit moves {abs(S['slope']):.1f} points per point of unemployment", DEBT),
-            (r"austerity: \ contractionary, \ once you ask why the budget changed", HOLD),
-            (rf"r below g in {100 * RG['share1']:.0f}\% of American years since 1954", RATE),
-            (rf"tax smoothing: \ a war on debt costs {100 * (W['ratio'] - 1):.0f}\% less than pay-as-you-go", TAX),
-            (rf"unpleasant arithmetic: \ tight money now, \ {100 * U['mu_after_tight']:.1f}\% money growth "
-             r"later", INFL),
-            (rf"default: \ {100 * DF['sim']['default_rate_annual']:.1f}\% a year in Arellano's model, \ in bad times",
-             DEBT),
+            (B.table_(2.2, 1.4), r"missing rows: a cliff became a slope", INFL),
+            (B.say_(r"$r > g$", DEBT, 80), r"only then does debt grow by itself", DEBT),
+            (B.say_(rf"{100 * P['stabilizing']:.0f}\%", TAX, 84), r"the surplus that held the Island's debt", TAX),
+            (B.bars([(N["points"]["0.5"]["normal"], f"{N['points']['0.5']['normal']:.2f}", r"normal", GREY_B), (N["points"]["0.5"]["zlb"], f"{N['points']['0.5']['zlb']:.2f}", r"at zero", SPEND)], height=1.3, buff=0.8), r"the multiplier, in theory", SPEND),
+            (B.bars([(R["news8"], f"{R['news8']:.2f}", r"nation", GREY_B), (1.5, r"1.5", r"regions", OUTPUT)], height=1.3, buff=0.8), r"and in the evidence", OUTPUT),
+            (B.say_(rf"${T['trough']:+.1f}\%$", TAX, 76), r"output, after a tax rise of 1\%", TAX),
+            (D.umbrella(1.6), r"stabilizers work unasked", DEBT),
+            (D.scales(1.7), r"austerity contracts", HOLD),
+            (B.say_(rf"{100 * RG['share1']:.0f}\%", RATE, 84), r"of years since 1954: r below g", RATE),
+            (D.fighter(2.0), r"let debt absorb a war", TAX),
+            (D.price_tag("$ UP", 1.7), r"tight money now, inflation later", INFL),
+            (B.plot((lambda x: 0.75 - 0.5 * x, HOLD), w=2.6, h=1.4), r"countries default in bad times", DEBT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 32, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del G, L
+        head = label(r"Part 32, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-two in twelve lines. <bookmark mark='a'/> A spreadsheet's missing rows turned a cliff into "
             "a slope. Debt grows by itself only when the interest rate exceeds growth. Holding the Island's debt "
@@ -100,7 +88,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=42.0)
+            B.mosaic(self, items, run_time=42.0)
         self.clear_scene()
 
     def problems(self):

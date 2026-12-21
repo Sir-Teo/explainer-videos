@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -13,19 +16,8 @@ class Theory(VoiceoverScene):
         self.nk()
 
     def cross(self):
-        rows = VGroup(
-            label(r"three answers, \ from three models", font_size=27, color=E.ACCENT),
-            label(r"the Keynesian cross \ (Part 27): \ each dollar spent is someone's income, \ spent again",
-                  font_size=22, color=SPEND),
-            MathTex(r"\frac{\Delta Y}{\Delta G} = \frac{1}{1 - \text{MPC}} = 2.5 \quad (\text{MPC} = 0.6)",
-                    font_size=36, color=SPEND),
-            label(r"crowding out: \ spending raises interest rates, \ which cut investment", font_size=22, color=RATE),
-            label(r"Ricardian households \ (Barro): \ they expect the taxes that will pay for it, \ and spend less",
-                  font_size=22, color=TAX),
-            label(r"in the model of Part 30, \ it depends on what the central bank does", font_size=24, color=WHITE),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Kahn, \ \emph{Economic Journal} 41(162) (1931); \ Barro, \ \emph{JPE} 82(6) (1974)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Theory gives three answers. <bookmark mark='a'/> The Keynesian cross of Part 27: a dollar the "
             "government spends is someone's income, part of which is spent again, and again. <bookmark mark='b'/> "
@@ -35,10 +27,14 @@ class Theory(VoiceoverScene):
             "less themselves, as Robert Barro argued. <bookmark mark='e'/> In the New Keynesian model of Part 30, "
             "the answer depends above all on the central bank."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, OUTPUT, 90, 1.8) for t in "123"], buff=1.2), r"theory gives three answers", E.ACCENT),
+                B.Panel(B.row(*[Circle(radius=0.95 * 0.6 ** (0.5 * k), stroke_width=0, fill_color=SPEND, fill_opacity=0.95) for k in range(5)], buff=0.5), r"1. spent, then spent again (schematic)", SPEND),
+                B.Panel(B.row(MathTex(r"\frac{1}{1 - 0.6}", font_size=150), label("=", font_size=110), B.say_(r"2.5", OUTPUT, 190), buff=0.7), r"if sixty cents of each dollar is spent", OUTPUT),
+                B.Panel(B.row(B.say_(r"\%", RATE, 170), B.arrow(1.8, RATE).rotate(PI / 2), B.arrow(), B.crossed(D.tower_crane(2.8)), buff=0.6), r"2. but rates rise, and private building falls", RATE),
+                B.Panel(B.row(D.person(2.4, color=TAX), B.bubble(r"taxes are coming: I'll save", TAX, 52), buff=0.4), r"3. or people spend less themselves: Barro", TAX),
+                B.Panel(B.row(D.bank_building(3.0), B.pic("gauge_face", 2.4), buff=1.0), r"in Part 30's model, it turns on the central bank", CB),
+            ], tag=tag)
         self.clear_scene()
 
     def nk(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -14,16 +17,6 @@ class Operator(VoiceoverScene):
         self.blackwell()
 
     def equation(self):
-        eq = MathTex(r"(TV)(k) \;=\; \max_{k'}\ \Big\{\, u\big(f(k) - k'\big) \;+\; \beta\, V(k') \,\Big\}",
-                     font_size=44, color=THEORY).move_to(UP * 1.6)
-        parts = VGroup(
-            label(r"$V$: \ a guess of the value of each capital stock", font_size=22, color=VALUE),
-            label(r"$T$: \ the operator that turns one guess into a better one", font_size=22, color=WHITE),
-            label(r"the answer: \ the $V$ that $T$ leaves unchanged, \ $V = TV$", font_size=22, color=POLICY),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(eq, DOWN, buff=0.7)
-        model = label(r"the growth model: \ $u = c^{1-\gamma}/(1-\gamma)$, \ $\gamma = 2$; \ "
-                      r"$f(k) = k^{0.36} + 0.92\,k$; \ $\beta = 0.96$", font_size=19, color=GREY_A).to_edge(
-            DOWN, buff=0.5)
         with self.voiceover(
             "Write the growth model as Bellman did. <bookmark mark='a'/> The value of starting a year with "
             "capital k is the best, over next year's capital, of this year's utility plus the discounted value of "
@@ -34,16 +27,14 @@ class Operator(VoiceoverScene):
             "elasticity of substitution of a half, a capital share of 0.36, eight percent depreciation, and a "
             "discount factor of 0.96."
         ) as vo:
-            vo.wait_until("a")
-            self.play(Write(eq), run_time=2.0)
-            vo.wait_until("b")
-            self.play(FadeIn(parts[0], shift=RIGHT * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(parts[1], shift=RIGHT * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(parts[2], shift=RIGHT * 0.1))
-            vo.wait_until("e")
-            self.play(FadeIn(model))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=VALUE), B.pic("two_paths", 2.4), buff=1.0), r"the growth model, as Bellman wrote it", E.ACCENT),
+                B.Panel(MathTex(r"V(k) = \max_{k'}\ \big\{ u(c) + \beta V(k') \big\}", font_size=130), r"the best of today, plus tomorrow's worth", VALUE),
+                B.Panel(B.row(MathTex("V", font_size=170, color=GREY_B), B.arrow(), D.gear(1.2, color=VALUE), buff=0.8), r"put in a guess", GREY_A),
+                B.Panel(B.row(MathTex("V", font_size=170, color=GREY_B), B.arrow(), D.gear(1.2, color=VALUE), B.arrow(), MathTex("TV", font_size=170, color=VALUE), buff=0.7), r"the Bellman operator gives back a new one", VALUE),
+                B.Panel(B.row(MathTex("V = TV", font_size=200, color=TRUE), buff=1), r"the answer: the guess it leaves alone", TRUE),
+                B.Panel(B.row(*[B.named(label(v, font_size=90, color=c), n, c, 38) for v, n, c in ((r"0.5", r"substitution", GRID), (r"0.36", r"capital's share", GRID), (r"8\%", r"depreciation", GRID), (r"0.96", r"discount factor", GRID))], buff=1.0), r"Part 29's model", GREY_A),
+            ])
         self.clear_scene()
 
     def cobweb(self):
@@ -127,23 +118,6 @@ class Operator(VoiceoverScene):
         self.clear_scene()
 
     def blackwell(self):
-        G = load("growth")
-        rows = VGroup(
-            VGroup(label(r"monotonicity", font_size=26, color=VALUE),
-                   MathTex(r"V \le W \;\Rightarrow\; TV \le TW", font_size=36, color=WHITE),
-                   label(r"a better future never makes today worse", font_size=19, color=GREY_A),
-                   label(r"checked: \ " + (r"holds" if G["monotone"] else r"fails"), font_size=19,
-                         color=GAIN if G["monotone"] else LOSS)).arrange(DOWN, buff=0.18),
-            VGroup(label(r"discounting", font_size=26, color=POLICY),
-                   MathTex(r"T(V + a) \;=\; TV + \beta\,a", font_size=36, color=WHITE),
-                   label(r"adding $a$ to every future value adds $\beta a$ today", font_size=19, color=GREY_A),
-                   label(r"checked: \ error below $10^{-14}$" if G["discount_error"] < 1e-14 else
-                         rf"checked: \ error {G['discount_error']:.1e}", font_size=19, color=GAIN)).arrange(
-                DOWN, buff=0.18),
-        ).arrange(RIGHT, buff=1.2).move_to(UP * 0.2)
-        head = label(r"Blackwell's two conditions \ (1965)", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
-        foot = label(r"together they make $T$ a contraction with modulus $\beta$: \ the answer exists, \ is unique, \ "
-                     r"and iteration finds it", font_size=21, color=WHITE).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "How do we know the Bellman operator is a contraction without proving it from scratch each time? David "
             "Blackwell gave two conditions in 1965 that are easy to check. <bookmark mark='a'/> Monotonicity: if "
@@ -155,13 +129,11 @@ class Operator(VoiceoverScene):
             "so the value function exists, is unique, and iteration finds it. The rest of this part is about doing "
             "that fast, and accurately."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0][:3], shift=UP * 0.1))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1][:3], shift=UP * 0.1))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0][3]), FadeIn(rows[1][3]))
-            vo.wait_until("d")
-            self.play(FadeIn(foot, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, color=THEORY), label(r"1965", font_size=130, color=THEORY), buff=0.9), r"David Blackwell's two conditions", E.ACCENT),
+                B.Panel(B.row(B.plot((lambda x: 0.45 + 0.4 * x ** 0.5, GAIN), (lambda x: 0.12 + 0.5 * x ** 0.5, GREY_B), w=3.6, h=2.3), B.arrow(), B.plot((lambda x: 0.5 + 0.35 * x ** 0.5, GAIN), (lambda x: 0.28 + 0.42 * x ** 0.5, GREY_B), w=3.6, h=2.3), buff=0.6), r"1. a better future never makes today worse", GAIN),
+                B.Panel(B.row(B.named(B.bars([(1, "", "", VALUE)], height=2.3, width=1.2), r"added tomorrow", VALUE, 42), B.arrow(), B.named(B.bars([(0.96, "", "", POLICY)], height=2.3 * 0.96, width=1.2), r"$\beta$ of it today", POLICY, 42), buff=1.0, edge=DOWN), r"2. and the future is discounted", POLICY),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), D.laptop(2.8), B.pic("shield_check", 1.9), buff=0.7), r"both checked here, on random guesses", TRUE),
+                B.Panel(B.row(*[Circle(radius=1.3 * 0.62 ** k, stroke_width=10, color=VALUE) for k in range(4)], Dot(radius=0.14, color=TRUE), buff=0.5), r"so one answer exists, and repeating finds it", VALUE),
+            ])
         self.clear_scene()

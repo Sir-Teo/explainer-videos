@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 FAMILY = {"value iteration": VFI, "between points": POLICY, "collocation": PROJ, "perturbation": PERT}
@@ -23,17 +26,7 @@ class Accuracy(VoiceoverScene):
         self.tolerance()
 
     def definition(self):
-        eq = MathTex(r"\mathcal{E}(k) \;=\; \left|\, 1 - \frac{u'^{-1}\!\big(\beta\, \mathbb{E}\,[\,u'(c(k'))\, "
-                     r"R(k')\,]\big)}{c(k)} \,\right|", font_size=42, color=THEORY).move_to(UP * 1.7)
-        rows = VGroup(
-            label(r"the share of consumption the household would have to change \\ to satisfy its own first-order "
-                  r"condition", font_size=22, color=WHITE),
-            label(r"$\log_{10}\mathcal{E} = -3$: \ a mistake of one dollar in a thousand", font_size=22, color=ERR),
-            label(r"unit-free, \ checkable at any point, \ needs no `true' answer", font_size=22, color=GAIN),
-            label(r"for simulated series: \ Den Haan and Marcet's test of the errors' predictability", font_size=20,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(eq, DOWN, buff=0.55)
-        tag = published_tag(r"Judd (1992); \ Den Haan and Marcet, \ REStud (1994)", corner=DR, font_size=12)
+        tag = published_tag(r"Judd (1992); \ Den Haan and Marcet, \ REStud (1994)", corner=DR, font_size=16)
         with self.voiceover(
             "Every chapter so far has quoted an Euler-equation error. Here is what it is. <bookmark mark='a'/> At "
             "any capital stock, take the computed rule, and ask what consumption today the household's own Euler "
@@ -44,15 +37,13 @@ class Accuracy(VoiceoverScene):
             "For long simulated series, Wouter den Haan and Albert Marcet's test of 1994 asks whether the errors "
             "can be predicted from information the household had; if they can, the rule is wrong."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eq), FadeIn(rows[0]), run_time=2.0)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.magnifier(1.2), B.say_(r"$10^{-4}$?", ERR, 150), buff=1.0), r"what is an Euler-equation error?", E.ACCENT),
+                B.Panel(B.row(B.named(B.bars([(1, "", "", POLICY)], height=2.3, width=1.4), r"the rule eats", POLICY, 42), B.named(B.bars([(1.12, "", "", TRUE)], height=2.3 * 1.12, width=1.4), r"its equation asks", TRUE, 42), buff=1.6, edge=DOWN), r"the gap between them, as a share (schematic)", ERR),
+                B.Panel(B.row(B.say_(r"$-3$", ERR, 170), label("=", font_size=110), B.named(B.coins(1, 0.7), r"\$1 in \$1{,}000", GAIN, 56), buff=0.9), r"no units", ERR),
+                B.Panel(B.row(B.crossed(D.certificate(3.0, title="THE ANSWER")), B.pic("shield_check", 2.0), buff=1.0), r"and it needs no true answer to compare with", TRUE),
+                B.Panel(B.row(B.pic("scatter", 2.4), B.arrow(), B.bubble(r"can you predict the miss?", ERR, 52), buff=0.7), r"den Haan and Marcet, 1994: then the rule is wrong", ERR),
+            ], tag=tag)
         self.clear_scene()
 
     def table(self):

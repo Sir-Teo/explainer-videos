@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -15,19 +18,8 @@ class FTPL(VoiceoverScene):
     def ftpl(self):
         U = load("unpleasant")
         F = U["ftpl"]
-        rows = VGroup(
-            label(r"the government's debt is promised in money", font_size=25, color=E.ACCENT),
-            MathTex(r"\frac{B}{P} \;=\; \text{present value of future real surpluses}", font_size=40, color=DEBT),
-            label(rf"nominal debt {F['B']:.0f}; \ a surplus of {F['surplus']:.1f} a year at {100 * F['r']:.0f}\%: "
-                  rf"\ $P = {F['P']:.2f}$", font_size=23, color=TAX),
-            label(rf"people come to expect surpluses of only {F['surplus_low']:.1f}: \ $P = {F['P_low']:.2f}$ \ "
-                  rf"--- prices rise {100 * (F['P_low'] / F['P'] - 1):.0f}\%", font_size=23, color=INFL),
-            label(r"the fiscal theory: \ if surpluses do not adjust, \ the price level must", font_size=23,
-                  color=WHITE),
-            label(r"a central bank can control inflation only if the treasury backs it", font_size=22, color=CB),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Sims, \ \emph{Economic Theory} 4(3) (1994); \ Cochrane, \ \emph{The Fiscal Theory of "
-                            r"the Price Level} (2023); \ the Island", corner=DR, font_size=12)
+                            r"the Price Level} (2023); \ the Island", corner=DR, font_size=16)
         with self.voiceover(
             "Now a theory in which the budget sets the price level. <bookmark mark='a'/> Government bonds promise "
             "money, not goods. <bookmark mark='b'/> Their real value, nominal debt over the price level, must equal "
@@ -41,10 +33,15 @@ class FTPL(VoiceoverScene):
             "the debt, the price level does. <bookmark mark='f'/> A central bank controls inflation only as long "
             "as the treasury stands behind its debts."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.capitol(2.6), B.arrow(), D.price_tag("$ ?", 2.4), buff=0.9), r"can the budget set the price level?", E.ACCENT),
+                B.Panel(B.row(D.certificate(3.0, title="BOND"), B.arrow(), D.note_bill(2.4), B.crossed(D.cart(1.8)), buff=0.7), r"a bond promises money, not goods", DEBT),
+                B.Panel(MathTex(r"\frac{B}{P} = \text{all future surpluses, today}", font_size=120), r"its real worth is what taxes will bring in", TAX),
+                B.Panel(MathTex(rf"\frac{{{F['B']:.0f}}}{{P}} = \frac{{{F['surplus']:.0f}}}{{{F['r']:.2f}}} \;\Rightarrow\; P = {F['P']:.0f}", font_size=130), r"so prices must be", PRICE),
+                B.Panel(B.bars([(F["P"], rf"{F['P']:.2f}", rf"surplus of {F['surplus']:.0f}", GREY_B), (F["P_low"], rf"{F['P_low']:.2f}", rf"surplus of {F['surplus_low']:.1f}", INFL)], width=1.8, buff=2.8), rf"expect less: prices jump {100 * (F['P_low'] / F['P'] - 1):.0f}\%", INFL),
+                B.Panel(B.row(B.crossed(D.capitol(2.2)), B.arrow(), B.named(B.arrow(2.0, INFL).rotate(PI / 2), r"prices", INFL, 48), buff=0.9), r"if surpluses won't adjust, prices do", INFL),
+                B.Panel(B.row(D.bank_building(2.6), B.pic("ring", 1.8), D.capitol(2.6), buff=0.8), r"the bank needs the treasury behind it", CB),
+            ], tag=tag)
         self.clear_scene()
 
     def unpleasant(self):

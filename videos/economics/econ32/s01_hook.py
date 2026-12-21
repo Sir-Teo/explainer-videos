@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 COUNTRIES = ("Australia", "Austria", "Belgium", "Canada", "Denmark", "Finland", "France", "Germany", "Greece",
@@ -114,13 +117,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"when does debt grow, \ and what does it take to hold it steady?", font_size=26, color=DEBT),
-            label(r"how much output does a dollar of spending or taxes move, \ and how do we know?", font_size=26,
-                  color=SPEND),
-            label(r"when do debts become dangerous, \ and why do countries repay at all?", font_size=26, color=INFL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: what can a government's budget do for the economy, and how much debt is too "
             "much? <bookmark mark='a'/> When does debt grow, and what does it take to hold it steady? "
@@ -128,10 +124,12 @@ class Hook(VoiceoverScene):
             "anyone tell? <bookmark mark='c'/> And when do debts become dangerous, and why do countries repay them "
             "at all?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.capitol(2.8), B.coins(6, 2.2, color=SPEND), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"what can a budget do, and how much debt is too much?", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.15 + 0.12 * (2.72 ** (1.9 * x) - 1), DEBT), (lambda x: 0.15, GREY_B)), r"when does debt grow, and what holds it? (schematic)", DEBT),
+                B.Panel(B.row(label(r"\$1", font_size=150, color=SPEND), B.arrow(), label(r"\$ ?", font_size=190, color=OUTPUT), buff=0.9), r"what does a dollar of spending do?", OUTPUT),
+                B.Panel(B.row(D.capitol(2.4), B.crossed(D.certificate(2.8, title="BOND")), buff=1.0), r"when is debt dangerous, and why repay?", HOLD),
+            ])
         self.clear_scene()
 
     def title(self):

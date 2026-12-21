@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 SMOL_COL = "#C9A0FF"
@@ -60,39 +63,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        G, Gr, It, Hh, P, Pt, C, Z, D = (load(x) for x in (
-            "growth", "grids", "interp", "household", "projection", "perturb", "hjb", "zlb", "dimension"))
+        G, Gr, It, Hh, P, Pt, C, Z, D_ = (load(x) for x in ("growth", "grids", "interp", "household", "projection", "perturb", "hjb", "zlb", "dimension"))
         items = [
-            (rf"the Bellman operator: \ a contraction with modulus $\beta$; \ {G['vfi_iters']} rounds to $10^{{-6}}$",
-             VALUE),
-            (rf"policy iteration: \ {G['howard_iters']} rounds, \ the same answer; \ the policy settles first", HOWARD),
-            (rf"grids: \ 30 points put the steady state {100 * (1 - Gr['rows'][0]['steady']):.0f}\% too low; \ "
-             r"measure, \ do not guess", ERR),
-            (rf"interpolation: \ a spline or Chebyshev, \ errors near $10^{{{It['cubic']['ee']['max']:.0f}}}$; \ "
-             r"Runge's warning", POLICY),
-            (rf"endogenous grids: \ no root finding; \ {Hh['vfi'][-1]['seconds'] / Hh['egm_seconds']:.0f} times "
-             r"faster, \ and more accurate", EGM),
-            (rf"projection: \ about four times more accurate per degree; \ $10^{{{P['rows'][-1]['ee']:.0f}}}$ at "
-             r"degree 10", PROJ),
-            (rf"perturbation: \ exact at home; \ blind to risk at first order \ ({Pt['precaution']['gap_at_2']:.2f} "
-             r"of precaution)", PERT),
-            (r"accuracy: \ Euler errors, \ unit-free, \ needing no true answer", ERR),
-            (r"expectations: \ Rouwenhorst for persistence; \ seven quadrature nodes beat $10^5$ draws", GRID),
-            (rf"continuous time: \ {C['iters']} sparse steps; \ {100 * C['at_limit']:.1f}\% at the limit", HJB),
-            (rf"the zero bound: \ guess and verify; \ the recession twice as deep \ ({say_num(Z['x'][0], 1)}\%)"
-             .replace("minus ", "{-}"), ERR),
-            (rf"dimensions: \ Smolyak's {D['counts']['smolyak2'][-1]} points against $10^{{14}}$; \ reports and "
-             r"known answers", SMOL_COL),
+            (B.pic("repeat", 1.6), rf"{G['vfi_iters']} rounds, each closer", VALUE),
+            (B.say_(f"{G['howard_iters']}", HOWARD, 100), r"rounds, by policy iteration", HOWARD),
+            (B.many(lambda j: Dot(radius=0.12, color=ERR), 6, 6, 0.3), r"coarse grids bias: measure it", ERR),
+            (B.plot((lambda x: 0.05 + 0.85 * x ** 0.3, POLICY), w=2.6, h=1.4), r"points where it bends", POLICY),
+            (B.say_(rf"$\times{Hh['vfi'][-1]['seconds'] / Hh['egm_seconds']:.0f}$", EGM, 90), r"faster: no hunting for roots", EGM),
+            (B.say_(r"$\theta_0,\theta_1,\dots$", PROJ, 72), r"a policy in a few numbers", PROJ),
+            (Dot(radius=0.4, color=PERT), r"exact at home, blind to risk", PERT),
+            (D.magnifier(0.7), r"accuracy, with no answer key", ERR),
+            (B.pic("dice", 1.4), r"a few nodes beat many draws", GRID),
+            (B.pic("clock", 1.5), r"continuous time: a sparse system", HJB),
+            (B.plot((lambda x: max(0.12, 0.85 - 1.3 * x), ERR), w=2.6, h=1.4), r"limits that bind sometimes", ERR),
+            (B.say_(f"{D_['counts']['smolyak2'][-1]}", SMOL_COL, 84), r"points, where a grid needs $10^{14}$", SMOL_COL),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 51, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 51, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-one in twelve lines. <bookmark mark='r1'/> The Bellman operator is a contraction, so "
             "iterating it converges, at the rate beta. <bookmark mark='r2'/> Policy iteration gets the same answer "
@@ -108,10 +94,7 @@ class Outro(VoiceoverScene):
             "answer needs its report."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8)
         self.clear_scene()
 
     def problems(self):

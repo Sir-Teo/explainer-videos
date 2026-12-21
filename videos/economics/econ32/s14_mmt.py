@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -11,33 +14,8 @@ class MMT(VoiceoverScene):
         self.claims()
 
     def claims(self):
-        cols = VGroup(
-            VGroup(label(r"what it claims", font_size=24, color=E.ACCENT),
-                   label(r"a government that borrows in a currency \\ it issues cannot be forced to default",
-                         font_size=19,
-                         color=DEBT),
-                   label(r"its limit is inflation, \ not the deficit", font_size=19, color=INFL),
-                   label(r"taxes, \ not interest rates, \\ should be the brake on inflation", font_size=19, color=TAX),
-                   label(r"a public job guarantee \\ to hold employment full", font_size=19, color=OUTPUT)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.3),
-            VGroup(label(r"where the mainstream agrees", font_size=24, color=OUTPUT),
-                   label(r"no forced default in your own currency \\ (Part 31: Britain against Spain)", font_size=19,
-                         color=GREY_A),
-                   label(r"with r below g, \ some deficits \\ need never be repaid", font_size=19, color=GREY_A),
-                   label(r"at the zero bound, \\ the budget does the work", font_size=19, color=GREY_A)).arrange(
-                DOWN, aligned_edge=LEFT, buff=0.3),
-            VGroup(label(r"where it does not", font_size=24, color=INFL),
-                   label(r"money-financed deficits become \\ inflation when the economy is full \\ (Part 25)",
-                         font_size=19, color=GREY_A),
-                   label(r"taxes are a slow, \ political brake; \\ central banks exist because of that", font_size=19,
-                         color=GREY_A),
-                   label(r"the fiscal theory: \ if surpluses \\ never come, \ prices adjust", font_size=19,
-                         color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.3),
-        ).arrange(RIGHT, buff=0.55, aligned_edge=UP).move_to(DOWN * 0.1)
-        if cols.width > 13.4:
-            cols.width = 13.4
         tag = published_tag(r"Kelton, \ \emph{The Deficit Myth} (2020); \ Mankiw, \ \emph{AEA Papers and "
-                            r"Proceedings} 110 (2020)", corner=DR, font_size=12)
+                            r"Proceedings} 110 (2020)", corner=DR, font_size=16)
         with self.voiceover(
             "Modern monetary theory became famous after 2019. <bookmark mark='a'/> Its claims, in Stephanie "
             "Kelton's book The Deficit Myth: a government that borrows in a currency it issues cannot be forced to "
@@ -52,12 +30,10 @@ class MMT(VoiceoverScene):
             "countries gave the brake to independent central banks; and the fiscal theory says that if surpluses "
             "are never expected, the price level does the adjusting."
         ) as vo:
-            self.play(FadeIn(cols[0][0]), FadeIn(tag))
-            self.play(LaggedStart(*[FadeIn(r_) for r_ in cols[0][1:]], lag_ratio=0.5), run_time=3)
-            vo.wait_until("b")
-            self.play(FadeIn(cols[1][0]), LaggedStart(*[FadeIn(r_) for r_ in cols[1][1:]], lag_ratio=0.5),
-                      run_time=3)
-            vo.wait_until("c")
-            self.play(FadeIn(cols[2][0]), LaggedStart(*[FadeIn(r_) for r_ in cols[2][1:]], lag_ratio=0.5),
-                      run_time=3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), label(r"2019", font_size=130), buff=1.0), r"modern monetary theory", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, c, 38) for m, t, c in ((D.note_bill(1.9), r"no forced default", DEBT), (D.price_tag("$ UP", 1.7), r"the limit: inflation", INFL), (D.invoice(1.3), r"the brake: taxes", TAX), (D.hardhat(1.5), r"a job for all", OUTPUT))], buff=0.9), r"the claims", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, c, 38) for m, t, c in ((B.pic("shield_check", 1.6), r"Britain, not Spain", DEBT), (B.say_(r"$r < g$", OUTPUT, 74), r"some never repaid", OUTPUT), (B.say_(r"0\%", RATE, 90), r"budgets must work", RATE))], buff=1.4), r"what the mainstream accepts", OUTPUT),
+                B.Panel(B.row(*[B.named(m, t, c, 38) for m, t, c in ((B.many(lambda j: D.note_bill(0.8), 6, 2, 0.1), r"money, at full work: inflation", INFL), (B.pic("hourglass", 1.7), r"taxes rise too slowly", TAX), (D.price_tag("$ UP", 1.7), r"no surplus? prices adjust", PRICE))], buff=0.9), r"where they part company", HOLD),
+            ], tag=tag)
         self.clear_scene()

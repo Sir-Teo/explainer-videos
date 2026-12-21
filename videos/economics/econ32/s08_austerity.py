@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -14,19 +17,8 @@ class Austerity(VoiceoverScene):
         self.cloud()
 
     def expansionary(self):
-        rows = VGroup(
-            label(r"expansionary austerity?", font_size=27, color=E.ACCENT),
-            label(r"Alesina and Ardagna: \ big consolidations, \ especially spending cuts, \ sometimes came with "
-                  r"growth", font_size=22, color=SPEND),
-            label(r"the reply: \ a cut in the deficit measured from the data partly reflects good times already "
-                  r"coming", font_size=22, color=HOLD),
-            label(r"Guajardo, \ Leigh and Pescatori: \ consolidations found in policy documents \ (as the Romers did) "
-                  r"lowered output", font_size=22, color=TAX),
-            label(r"the same identification problem, \ the same cure: \ ask why the budget changed", font_size=23,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Alesina and Ardagna, \ \emph{Tax Policy and the Economy} 24 (2010); \ Guajardo, \ Leigh "
-                            r"and Pescatori, \ \emph{JEEA} 12(4) (2014)", corner=DR, font_size=12)
+                            r"and Pescatori, \ \emph{JEEA} 12(4) (2014)", corner=DR, font_size=16)
         with self.voiceover(
             "After 2010 governments in Europe argued that cutting deficits could raise growth by restoring "
             "confidence. <bookmark mark='a'/> Alberto Alesina and Silvia Ardagna had found that large "
@@ -38,10 +30,13 @@ class Austerity(VoiceoverScene):
             "to the economy, and those lowered output. <bookmark mark='d'/> Ask why the budget changed, and "
             "austerity looks contractionary, as the evidence on multipliers says it should."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.scales(2.3), r"cut the deficit", HOLD, 44), B.arrow(), B.named(D.sun(0.9), r"confidence", CB, 44), B.arrow(), B.named(B.plot((lambda x: 0.1 + 0.8 * x, OUTPUT), w=2.4, h=1.6), r"growth?", OUTPUT, 44), buff=0.6), r"Europe's argument, after 2010", E.ACCENT),
+                B.Panel(B.row(D.book(2.2), B.pic("scatter", 2.4), buff=1.0), r"big cuts sometimes came with growth: Alesina, Ardagna", OUTPUT),
+                B.Panel(B.row(B.named(D.sun(0.9), r"good times coming", OUTPUT, 42), B.arrow(), B.named(D.scales(2.2), r"a smaller deficit", HOLD, 42), buff=0.9), r"but which came first?", E.ACCENT),
+                B.Panel(B.row(D.folder(2.4), D.magnifier(1.1), B.arrow(), B.plot((lambda x: 0.75 - 0.5 * x, HOLD), w=3.0, h=2.0), buff=0.7), r"cuts not made for the economy's sake: output fell (schematic)", HOLD),
+                B.Panel(B.row(B.bubble(r"why did it change?", E.ACCENT, 56), D.tap(1.6), buff=0.9), r"ask, and austerity contracts", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def steps(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -13,16 +16,7 @@ class Budget(VoiceoverScene):
         self.history()
 
     def algebra(self):
-        rows = VGroup(
-            label(r"what the government owes next year:", font_size=24, color=E.ACCENT),
-            MathTex(r"B_{t+1} = (1 + r)\,B_t \;-\; \text{primary surplus}_t", font_size=40),
-            label(r"divide by output, \ which grows at rate $g$:", font_size=24, color=E.ACCENT),
-            MathTex(r"b_{t+1} = \frac{1 + r}{1 + g}\, b_t \;-\; s_t", font_size=42, color=DEBT),
-            label(r"debt to GDP grows by itself when $r > g$, \ and shrinks by itself when $r < g$", font_size=23,
-                  color=RATE),
-            MathTex(r"s^{*} = \frac{r - g}{1 + g}\, b \quad \text{holds it steady}", font_size=38, color=TAX),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Domar, \ \emph{AER} 34(4) (1944); \ any macroeconomics text", corner=DR, font_size=12)
+        tag = published_tag(r"Domar, \ \emph{AER} 34(4) (1944); \ any macroeconomics text", corner=DR, font_size=16)
         with self.voiceover(
             "Start with the budget constraint. <bookmark mark='a'/> Next year the government owes this year's "
             "debt plus interest, less whatever it collects beyond its spending on everything but interest: its "
@@ -33,10 +27,14 @@ class Budget(VoiceoverScene):
             "r is below g, it shrinks by itself, even with a small deficit. <bookmark mark='e'/> The surplus that "
             "holds debt steady is r minus g, over one plus g, times the debt. Evsey Domar made this point in 1944."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(2.6), D.calculator(1.8), buff=1.0), r"start with the budget constraint", E.ACCENT),
+                B.Panel(B.row(B.named(B.coins(6, 2.0, color=DEBT), r"this year's debt", DEBT, 42), label("+", font_size=100), B.named(B.coins(1, 0.6, color=RATE), r"interest", RATE, 42), label("$-$", font_size=100), B.named(B.coins(2, 0.9, color=TAX), r"primary surplus", TAX, 42), buff=0.7, edge=DOWN), r"what is owed next year", DEBT),
+                B.Panel(MathTex(r"\frac{\text{debt}}{\text{GDP}}", font_size=190), r"what matters: debt against the economy", OUTPUT),
+                B.Panel(MathTex(r"d' = \frac{1 + r}{1 + g}\, d - s", font_size=170), r"how the ratio moves each year", DEBT),
+                B.Panel(B.plot((lambda x: 0.45 + 0.42 * x ** 1.3, DEBT), (lambda x: 0.45 - 0.3 * x ** 0.9, OUTPUT), names=((r"$r > g$", 1.0, 0.87, DEBT), (r"$r < g$", 1.0, 0.16, OUTPUT))), r"debt grows, or shrinks, by itself (schematic)", DEBT),
+                B.Panel(MathTex(r"s^* = \frac{r - g}{1 + g}\, d", font_size=170), r"the surplus that holds it steady: Domar, 1944", TAX),
+            ], tag=tag)
         self.clear_scene()
 
     def paths(self):

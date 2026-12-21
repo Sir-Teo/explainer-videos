@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -12,19 +15,8 @@ class Burden(VoiceoverScene):
         self.rg()
 
     def views(self):
-        rows = VGroup(
-            label(r"three views", font_size=27, color=E.ACCENT),
-            label(r"Barro, \ 1974: \ debt is only delayed taxes; \ households who care about their heirs save to pay "
-                  r"them, \ and nothing changes", font_size=21, color=TAX),
-            label(r"Diamond, \ 1965 \ (Part 23): \ in an economy of generations, \ debt absorbs savings that would "
-                  r"have built capital: \ crowding out", font_size=21, color=DEBT),
-            label(r"the evidence of Part 22: \ many households spend cheques at once, \ so full Ricardian equivalence "
-                  r"fails", font_size=21, color=SPEND),
-            label(r"Blanchard, \ 2019: \ when the safe rate is below growth, \ debt may cost less than it seems",
-                  font_size=21, color=OUTPUT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Barro, \ \emph{JPE} 82(6) (1974); \ Diamond, \ \emph{AER} 55(5) (1965); \ Blanchard, \ "
-                            r"\emph{AER} 109(4) (2019)", corner=DR, font_size=12)
+                            r"\emph{AER} 109(4) (2019)", corner=DR, font_size=16)
         with self.voiceover(
             "Is government debt a burden on the future? Three views. <bookmark mark='a'/> Robert Barro argued in "
             "1974 that debt is only taxes delayed. Households who care about their heirs save to pay them, and "
@@ -37,10 +29,13 @@ class Burden(VoiceoverScene):
             "can be rolled over and shrink as a share of output by itself, so its cost may be smaller than it "
             "looks."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.coins(7, 2.4, color=DEBT), B.arrow(), D.person(1.6, color=YOU), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"is debt a burden on the future?", E.ACCENT),
+                B.Panel(B.row(B.pic("hourglass", 2.0), D.invoice(1.9), label("=", font_size=110), D.fund_jar(2.2), buff=0.7), r"1. Barro, 1974: only taxes delayed, so save, and no change", TAX),
+                B.Panel(B.row(D.fund_jar(2.0), B.arrow(), D.certificate(2.2, title="BOND"), B.crossed(D.factory(2.6)), buff=0.7), r"2. Diamond: it soaks up savings, so less capital", DEBT),
+                B.Panel(B.row(D.note_bill(2.4), B.arrow(), D.cart(2.4), buff=0.9), r"but people spend their cheques: not equivalent", SPEND),
+                B.Panel(B.row(B.say_(r"$r < g$", OUTPUT, 130), B.plot((lambda x: 0.85 * 2.72 ** (-0.9 * x), DEBT), w=4.0, h=2.4), buff=0.9), r"3. Blanchard, 2019: it can shrink by itself (schematic)", OUTPUT),
+            ], tag=tag)
         self.clear_scene()
 
     def rg(self):

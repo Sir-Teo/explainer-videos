@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -51,18 +54,8 @@ class Stabilizers(VoiceoverScene):
         self.clear_scene()
 
     def cheques(self):
-        rows = VGroup(
-            label(r"and the cheques \ (Part 22)", font_size=27, color=E.ACCENT),
-            label(r"2001 and 2008: \ households spent a sizeable share of their rebates within months", font_size=22,
-                  color=SPEND),
-            label(r"the timing of the payments was random, \ so the comparison is clean", font_size=22,
-                  color=GREY_A),
-            label(r"so a cheque in a slump stimulates, \ even though people know it will be taxed back", font_size=22,
-                  color=OUTPUT),
-            label(r"which is evidence against full Ricardian equivalence", font_size=22, color=TAX),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Johnson, \ Parker and Souleles, \ \emph{AER} 96(5) (2006); \ Parker, \ Souleles, \ "
-                            r"Johnson and McClelland, \ \emph{AER} 103(6) (2013); \ Part 22", corner=DR, font_size=12)
+                            r"Johnson and McClelland, \ \emph{AER} 103(6) (2013); \ Part 22", corner=DR, font_size=16)
         with self.voiceover(
             "And then there are the cheques, from Part 22. <bookmark mark='a'/> In 2001 and in 2008, households "
             "spent a sizeable share of their rebates within months of receiving them. <bookmark mark='b'/> The "
@@ -71,8 +64,11 @@ class Stabilizers(VoiceoverScene):
             "cheque in a slump stimulates spending, <bookmark mark='d'/> which is evidence against the full "
             "Ricardian equivalence the next chapters examine."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.capitol(2.4), B.arrow(), D.note_bill(3.0), buff=0.9), r"the cheques, from Part 22", E.ACCENT),
+                B.Panel(B.row(D.note_bill(2.6), B.arrow(), D.cart(2.6), buff=0.9), r"2001, 2008: a good share spent within months", SPEND),
+                B.Panel(B.row(B.pic("dice", 2.2), B.named(D.note_bill(2.0), r"paid early", OUTPUT, 44), label(r"vs", font_size=60), B.named(D.note_bill(2.0), r"paid later", GREY_A, 44), buff=0.8), r"dates by the last digits: as good as a lottery", OUTPUT),
+                B.Panel(B.row(D.note_bill(2.6), B.arrow(), D.shop(2.8), buff=0.9), r"a cheque in a slump does stimulate", OUTPUT),
+                B.Panel(B.row(D.person(2.3, color=TAX), B.crossed(B.bubble(r"I'll save it all for the tax", TAX, 50)), buff=0.4), r"so people don't save it all, as theory had it", HOLD),
+            ], tag=tag)
         self.clear_scene()

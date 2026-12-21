@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 
@@ -45,18 +48,7 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def open_(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"how far debt can rise before r rises with it", font_size=21, color=DEBT),
-            label(r"whether multipliers are larger in slumps, \ and at the zero bound in practice", font_size=21,
-                  color=SPEND),
-            label(r"how to pay for investment in the climate transition: \ borrow, \ tax, \ or price carbon (Part 48)",
-                  font_size=21, color=OUTPUT),
-            label(r"how fiscal and monetary policy share the job of controlling inflation", font_size=21,
-                  color=INFL),
-            label(r"why tax multipliers look so large", font_size=21, color=TAX),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Blanchard (2019); \ Ramey (2019); \ Cochrane (2023)", corner=DR, font_size=12)
+        tag = published_tag(r"Blanchard (2019); \ Ramey (2019); \ Cochrane (2023)", corner=DR, font_size=16)
         with self.voiceover(
             "The open questions. <bookmark mark='a'/> How far debt can rise before interest rates rise with it. "
             "<bookmark mark='b'/> Whether multipliers really are larger in slumps and at the zero bound. "
@@ -65,8 +57,12 @@ class Frontier(VoiceoverScene):
             "policy share the job of controlling inflation. <bookmark mark='e'/> And why tax multipliers look so "
             "much larger than spending ones."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=190, color=E.ACCENT), buff=0.8), r"the open questions", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.25 if x < 0.6 else 0.25 + 2.6 * (x - 0.6) ** 1.7, RATE), names=((r"debt", 0.93, -0.13, DEBT), (r"interest", 0.4, 0.42, RATE), (r"where?", 0.6, 0.1, E.ACCENT))), r"how far before rates rise too?", RATE),
+                B.Panel(B.row(B.named(B.bars([(1.5, "", "", OUTPUT)], height=2.0, width=1.3), r"slump", OUTPUT, 46), label(r"$>$\,?", font_size=100, color=E.ACCENT), B.named(B.bars([(1, "", "", GREY_B)], height=1.35, width=1.3), r"boom", GREY_A, 46), buff=1.2, edge=DOWN), r"are multipliers larger in slumps?", OUTPUT),
+                B.Panel(B.row(D.wind_turbine(3.0), *[B.note_(t, c, 48, 2.6) for t, c in ((r"borrow", DEBT), (r"tax", TAX), (r"price carbon", RATE))], buff=0.6), r"how to pay for the climate?", TAX),
+                B.Panel(B.row(D.capitol(2.4), D.price_tag("$ UP", 1.9), D.bank_building(2.4), buff=0.8), r"who controls inflation?", INFL),
+                B.Panel(B.row(B.named(B.bars([(2.5, "", "", TAX)], height=2.2, width=1.3), r"taxes", TAX, 46), label(r"vs", font_size=60), B.named(B.bars([(1, "", "", SPEND)], height=0.9, width=1.3), r"spending", SPEND, 46), buff=1.2, edge=DOWN), r"why do taxes look so much stronger? (schematic)", TAX),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -53,16 +56,6 @@ class Reproduce(VoiceoverScene):
     def seeds(self):
         R = load("reproduce")
         est = R["estimates"]
-        rows = VGroup(*[VGroup(label(k_, font_size=22, color=GREY_A), label(f"{v_:.6f}", font_size=24,
-                                                                             color=WHITE)).arrange(RIGHT, buff=0.6)
-                        for k_, v_ in est.items()])
-        rows.arrange(DOWN, aligned_edge=RIGHT, buff=0.35).move_to(UP * 0.4)
-        exact = label(rf"the exact answer: \ {R['exact']:.6f}", font_size=22, color=GAIN).next_to(rows, DOWN,
-                                                                                               buff=0.5)
-        head = label(r"10,000 random draws of $e^{\varepsilon/2}$, \ averaged".replace(",", "{,}"), font_size=24,
-                     color=WHITE).to_edge(UP, buff=0.8)
-        foot = label(r"fix the seed, \ record it, \ and report how much the answer moves when it changes",
-                     font_size=20, color=E.ACCENT).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             "Randomness needs the same care. Average ten thousand random draws. <bookmark mark='a'/> With the "
             "random number generator started from seed zero, one answer; <bookmark mark='b'/> started from seed "
@@ -71,12 +64,13 @@ class Reproduce(VoiceoverScene):
             "seed and record it, so that a result can be repeated exactly, and report how much the answer moves "
             "when the seed changes, so that nobody mistakes simulation noise for a finding."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(exact), FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("dice", 2.6), label(r"$\times\,$10{,}000", font_size=120), buff=0.9), r"average ten thousand random draws", E.ACCENT),
+                B.Panel(B.row(B.note_(r"seed 0", GRID, 60, 3.0), B.arrow(), label(f"{est['seed 0']:.6f}", font_size=130, color=POLICY), buff=0.8), r"one answer", POLICY),
+                B.Panel(B.row(B.note_(r"seed 0", GRID, 60, 3.0), B.arrow(), label(f"{est['seed 0, again']:.6f}", font_size=130, color=POLICY), buff=0.8), r"the same, to the last digit", TRUE),
+                B.Panel(B.row(B.note_(r"seed 1", LOSS, 60, 3.0), B.arrow(), label(f"{est['seed 1']:.6f}", font_size=130, color=LOSS), buff=0.8), r"another, from the third decimal", LOSS),
+                B.Panel(B.row(B.named(label(f"{R['exact']:.6f}", font_size=110, color=TRUE), r"the truth", TRUE, 46), B.pic("clipboard", 2.2), buff=1.4), r"record the seed, and how far it moves", E.ACCENT),
+            ])
         self.clear_scene()
 
     def known(self):

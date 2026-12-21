@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -14,19 +17,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"central banks: \ model teams; \ the Federal Reserve's FRB/US, \ in use since 1996", font_size=22,
-                  color=VFI),
-            label(r"perturbation by free software: \ Dynare, \ developed since the 1990s", font_size=22,
-                  color=PERT),
-            label(r"structural estimation: \ the model solved inside every evaluation of the likelihood",
-                  font_size=22, color=PROJ),
-            label(r"heterogeneous agents: \ a household like chapter five's, \ for every candidate price \ "
-                  r"(Part 52)", font_size=22, color=EGM),
-            label(r"industry: \ pricing, \ inventories, \ fleets, \ by the same dynamic programming", font_size=22,
-                  color=POLICY),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        head = label(r"who solves economies", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who uses these methods? <bookmark mark='a'/> Central banks keep model teams; the Federal Reserve's "
             "large model, FRB/US, has been in use since 1996. <bookmark mark='b'/> Many of their smaller models are "
@@ -37,12 +27,14 @@ class Practice(VoiceoverScene):
             "interest rate. <bookmark mark='e'/> And firms use the same dynamic programming to price seats and "
             "rooms, manage inventories and replace equipment."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.laptop(2.8), buff=1.0), r"who uses these methods?", E.ACCENT),
+                B.Panel(B.row(D.bank_building(3.0), B.named(label(r"FRB/US", font_size=110, color=CONTROL), r"since 1996", GREY_A, 46), buff=1.0), r"central banks keep model teams", CONTROL),
+                B.Panel(B.row(D.laptop(3.0), B.named(label(r"Dynare", font_size=120, color=PERT), r"free, since the 1990s", GREY_A, 44), buff=1.0), r"smaller models: perturbation", PERT),
+                B.Panel(B.row(D.mortarboard(2.2), B.pic("repeat", 2.2), B.plot((lambda x: 0.1 + 0.8 * 2.72 ** (-16 * (x - 0.5) ** 2), DATA), w=3.0, h=1.9), buff=0.8), r"estimation: solve again at every guess", DATA),
+                B.Panel(B.row(B.people(10, EGM, 1.1, 5), label(r"$r$ ?", font_size=130, color=POLICY), buff=1.1), r"many households, for every interest rate: Part 52", EGM),
+                B.Panel(B.row(D.plane(2.6), D.bed(2.2), D.parcel(1.8), D.wrench(1.8), buff=0.8), r"firms: seats, rooms, stock, replacing machines", GAIN),
+            ])
         self.clear_scene()
 
     def estimation(self):

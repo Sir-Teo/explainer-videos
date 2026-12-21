@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ32.common import *  # noqa: F403
 
 CHIP = ("#7FD1B9", "#F2C14E", "#F25F5C")
@@ -16,15 +19,7 @@ class PlayIt(VoiceoverScene):
 
     def desk(self):
         P = load("playit")
-        board = VGroup(
-            label(r"you are the Island's finance minister", font_size=28, color=E.ACCENT),
-            label(rf"debt: \ {100 * P['debt']:.0f}\% of GDP", font_size=25, color=DEBT),
-            label(rf"interest rate: \ {100 * P['r']:.0f}\%; \ growth: \ {100 * P['g']:.0f}\%", font_size=25,
-                  color=RATE),
-            label(rf"this year: \ a primary deficit of {100 * P['deficit']:.0f}\% of GDP", font_size=25, color=TAX),
-            label(r"your goal: \ stop the debt ratio rising", font_size=25, color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.3)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Your turn. You are the Island's finance minister. <bookmark mark='a'/> The government owes a full year "
             f"of the Island's output. <bookmark mark='b'/> It pays {100 * P['r']:.0f} percent interest, and the "
@@ -32,10 +27,13 @@ class PlayIt(VoiceoverScene):
             f"interest exceeds taxes by {100 * P['deficit']:.0f} percent of GDP. <bookmark mark='d'/> You want to "
             "stop the debt ratio from rising, and no more than that."
         ) as vo:
-            self.play(FadeIn(board[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", board[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.8, color=YOU), D.briefcase(2.4), buff=0.9), r"you are the Island's finance minister", YOU),
+                B.Panel(B.bars([(100, r"a year of output", r"GDP", OUTPUT), (100 * P["debt"], rf"{100 * P['debt']:.0f}\% of it", r"debt", DEBT)], width=1.8, buff=2.8), r"the government owes a full year's output", DEBT),
+                B.Panel(B.row(B.named(label(rf"{100 * P['r']:.0f}\%", font_size=170, color=RATE), r"interest", RATE, 48), B.named(label(rf"{100 * P['g']:.0f}\%", font_size=170, color=OUTPUT), r"growth", OUTPUT, 48), buff=2.4), r"what the debt costs, and how fast the economy grows", GREY_A),
+                B.Panel(B.row(D.capitol(2.4), B.say_(rf"$-{100 * P['deficit']:.0f}\%$ of GDP", SPEND, 120), buff=0.9), r"this year, before interest: a deficit", SPEND),
+                B.Panel(B.plot((lambda x: 0.55, DEBT)), r"stop the ratio from rising, and no more", YOU),
+            ], tag=tag)
         self.clear_scene()
 
     def _chips(self):

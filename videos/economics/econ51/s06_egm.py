@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ51.common import *  # noqa: F403
 
 
@@ -14,38 +17,22 @@ class Egm(VoiceoverScene):
         self.race()
 
     def problem(self):
-        eqs = VGroup(
-            MathTex(r"a' = R\,a + y - c \;\ge\; 0", font_size=40, color=WHITE),
-            MathTex(r"u'(c) \;=\; \beta R\, \mathbb{E}\big[\,u'(c')\,\big] \quad\text{unless the limit binds}",
-                    font_size=40, color=THEORY),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 1.6)
-        H = TRUTH["household"]
-        notes = VGroup(
-            label(rf"the household of Part 22: \ income follows a persistent chain \ ($\rho = {H['rho']}$), \ "
-                  rf"no borrowing, \ $\beta = {H['beta']}$, \ $R = {H['R']}$", font_size=20, color=GREY_A),
-            label(r"the usual way: \ at every asset level, \ every round, \ search for the $c$ that solves the "
-                  r"equation", font_size=21, color=VFI),
-            label(r"a root to find at each of 1,000 points, \ hundreds of rounds over".replace(",", "{,}"),
-                  font_size=21, color=ERR),
-        ).arrange(DOWN, buff=0.35).next_to(eqs, DOWN, buff=0.6)
         with self.voiceover(
             "The household of Part twenty-two: it earns an income that moves persistently up and down, saves at "
             "a fixed return, and cannot borrow. <bookmark mark='a'/> Its assets next year are this year's, with "
             "interest, plus income, minus consumption, and must not fall below zero. <bookmark mark='b'/> Its rule "
             "is the Euler equation: the marginal utility of consuming today equals beta times R times the expected "
             "marginal utility tomorrow, unless the borrowing limit binds. <bookmark mark='c'/> The usual way to "
-            "solve it: at every level of assets, search for the consumption that makes the equation hold, <bookmark "
-            "mark='d'/> a root to find at every grid point, in every one of hundreds of rounds."
+            "solve it: at every level of assets, search for the consumption that makes the equation hold, "
+            "<bookmark mark='d'/> a root to find at every grid point, in every one of hundreds of rounds."
         ) as vo:
-            self.play(FadeIn(notes[0]))
-            vo.wait_until("a")
-            self.play(Write(eqs[0]))
-            vo.wait_until("b")
-            self.play(Write(eqs[1]), run_time=1.6)
-            vo.wait_until("c")
-            self.play(FadeIn(notes[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.4, color=EGM), B.plot((lambda x: 0.35 if x < 0.3 else (0.75 if x < 0.65 else 0.25), GAIN), w=3.2, h=1.9), D.fund_jar(2.2), buff=0.8), r"Part 22's household: shaky pay, savings, no loans", EGM),
+                B.Panel(MathTex(r"a' = R\,a + y - c \;\geq\; 0", font_size=150), r"next year's savings", GAIN),
+                B.Panel(MathTex(r"u'(c) = \beta R\, \mathbb{E}\big[u'(c')\big]", font_size=150), r"its rule, unless the borrowing limit binds", POLICY),
+                B.Panel(B.row(B.plot((lambda x: 0.5 + 0.9 * (x - 0.55), ERR), (lambda x: 0.5, GREY_B), w=4.4, h=2.6), D.magnifier(1.1), buff=0.6), r"the usual way: hunt for where it holds", ERR),
+                B.Panel(B.row(B.many(lambda j: D.magnifier(0.24), 36, 9, 0.14), B.pic("repeat", 2.2), buff=0.9), r"at every point, in every round", GRID),
+            ])
         self.clear_scene()
 
     def trick(self):
@@ -107,8 +94,8 @@ class Egm(VoiceoverScene):
                   font_size=17, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(names, DOWN, buff=0.5).align_to(names, LEFT)
         with self.voiceover(
-            "Here are the rules it finds, for the lowest, middle and highest of five income levels. <bookmark "
-            "mark='a'/> With the lowest income and little wealth, the household consumes everything it has: the "
+            "Here are the rules it finds, for the lowest, middle and highest of five income levels. "
+            "<bookmark mark='a'/> With the lowest income and little wealth, the household consumes everything it has: the "
             "rule lies on the dashed line, because the borrowing limit binds. <bookmark mark='b'/> With more "
             "wealth it starts to save, and the rule bends away. <bookmark mark='c'/> Higher income lifts the whole "
             "rule, by less than the income, because some of a good year is saved for bad ones."
