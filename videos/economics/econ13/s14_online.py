@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 REP = "#7BD88F"
@@ -62,21 +65,7 @@ class Online(VoiceoverScene):
         self.clear_scene()
 
     def ebay(self):
-        papers = load("reputation")["papers"]
-        rows = VGroup(
-            label(r"Lu\'is Cabral and Ali Horta\c{c}su (2010), \ eBay's sellers:", font_size=24),
-            label(r"after a seller's first negative feedback, \ weekly sales growth turned sharply negative",
-                  font_size=23, color=LOSS),
-            label(r"and further negatives arrived faster: \ a damaged reputation is worth less to protect",
-                  font_size=23, color=GREY_A),
-            label(r"the catch: \ nearly all feedback is positive, \ and reviews can be bought or faked", font_size=23,
-                  color=HOLD),
-            label(r"platforms now screen too: \ verified purchases, \ guarantees, \ and holding the money until the "
-                  r"buyer is happy", font_size=23, color=SIGNAL),
-            label(r"how platforms design trust: \ Part 61", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.32).move_to(UP * 0.1)
-        tag = published_tag(r"Cabral and Horta\c{c}su, J.\ Industrial Economics 58(1) (2010)", corner=DR, font_size=13)
-        del papers
+        tag = published_tag(r"Cabral and Horta\c{c}su, J.\ Industrial Economics 58(1) (2010)", corner=DR, font_size=16)
         with self.voiceover(
             "Real platforms behave much like this. <bookmark mark='a'/> Luis Cabral and Ali Hortacsu followed sellers "
             "on eBay. <bookmark mark='b'/> After a seller's first negative feedback, the growth of their weekly sales "
@@ -87,8 +76,13 @@ class Online(VoiceoverScene):
             "own guarantees, and hold the buyer's money until the buyer is satisfied. <bookmark mark='f'/> How "
             "platforms design trust is part of Part sixty-one."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.laptop(2.8), D.price_tag("$", 2.2), buff=1.0), r"real platforms behave much like this", E.ACCENT),
+                B.Panel(B.row(D.magnifier(1.2), D.shop(2.6), buff=1.0), r"following sellers on eBay", USED),
+                B.Panel(B.plot((lambda x: 0.35 + 0.8 * x if x < 0.5 else 0.75 - 0.9 * (x - 0.5), USED), names=((r"first complaint", 0.5, 0.93, LOSS),)), r"then weekly sales turned down (schematic)", LOSS),
+                B.Panel(B.row(B.crossed(D.trophy(1.7)), B.many(lambda j: B.note_("!", LOSS, 60, 1.0), 6, 3, 0.2), buff=1.1), r"a damaged name is less worth protecting", LOSS),
+                B.Panel(B.many(lambda j: B.note_("+" if j != 13 else "-", GOOD if j != 13 else LOSS, 60, 1.0), 21, 7, 0.16), r"nearly all praise, some of it bought (schematic)", GREY_A),
+                B.Panel(B.row(*[B.named(m, t, SIGNAL, 40) for m, t in ((B.pic("clipboard", 1.8), r"verify"), (B.pic("shield_check", 1.8), r"guarantee"), (B.pic("lock", 1.7), r"hold the money"))], buff=1.5), r"so platforms screen too", SIGNAL),
+                B.Panel(B.row(D.phone(2.8), B.say_(r"Part 61", GREY_B, 90), buff=1.0), r"how platforms design trust", GREY_B),
+            ], tag=tag)
         self.clear_scene()

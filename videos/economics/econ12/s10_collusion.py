@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 BERT = "#F2C14E"
@@ -17,21 +20,8 @@ class Collusion(VoiceoverScene):
 
     def trigger(self):
         c = load("collusion")["duo"]
-        rows = VGroup(
-            label(r"the yards agree: \ 22.5 boats each, \ the monopoly's price, \ every season", font_size=24),
-            label(r"if either ever builds more, \ both return to Cournot for good \ (Part 11's grim trigger)",
-                  font_size=24, color=GREY_A),
-            label(rf"keep the deal: \ \${c['collude']:,.1f} a season, \ for ever".replace(",", "{,}"), font_size=25,
-                  color=CARTEL),
-            label(rf"cheat: \ \${c['deviate']:,.2f} once, \ then \${c['nash']:.0f} a season".replace(",", "{,}"),
-                  font_size=25, color=E.MISS),
-            MathTex(r"\delta \ \ge\ \frac{\pi_{\text{cheat}} - \pi_{\text{cartel}}}{\pi_{\text{cheat}} - "
-                    r"\pi_{\text{Cournot}}} = " + f"{c['delta']:.3f}", font_size=40, color=EQ),
-            label(r"$\delta$: \ what next season's dollar is worth today, \ patience times the chance the market "
-                  r"lasts", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.28).move_to(UP * 0.1)
         tag = published_tag(r"Friedman, Review of Economic Studies 38(1) (1971); \ the numbers: \ Agora", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "Part eleven showed that repetition can sustain cooperation. Here it is with boats. "
             "<bookmark mark='a'/> Suppose Crusoe and Dara agree to build twenty-two and a half boats each, every "
@@ -45,10 +35,15 @@ class Collusion(VoiceoverScene):
             "<bookmark mark='f'/> Delta combines patience with the chance that the market will still be there next "
             "season; firms that meet often, in a stable market, have a delta close to one."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.4, color=CRUSOE), B.pic("ring", 2.0), D.person(2.4, color=DARA), buff=0.8), r"repetition can hold a deal together", E.ACCENT),
+                B.Panel(B.row(B.named(D.sailboat(1.9, color=CRUSOE), r"22.5 a season", CRUSOE, 44), B.named(D.sailboat(1.9, color=DARA), r"22.5 a season", DARA, 44), buff=2.2), r"the deal: build half a monopoly each", CARTEL),
+                B.Panel(B.row(D.person(2.4, color=DARA), B.bubble(r"cheat once, and it's 30 for ever", DARA, 48), buff=0.4), r"the threat", HOLD),
+                B.Panel(B.bars([(c["collude"], "", "", CARTEL)] * 7, width=0.8, buff=0.35), rf"keep it: \$1{{,}}012.50, every season", CARTEL),
+                B.Panel(B.bars([(c["deviate"], "", "", HOLD)] + [(c["nash"], "", "", GREY_B)] * 6, width=0.8, buff=0.35), rf"cheat: \$1{{,}}139 once, then \${c['nash']:.0f}", HOLD),
+                B.Panel(B.say_(r"$\delta \geq 0.529$", E.ACCENT, 170), r"cheating doesn't pay if tomorrow counts this much", E.ACCENT),
+                B.Panel(B.row(B.named(B.pic("hourglass", 2.0), r"patience", E.ACCENT, 44), label("+", font_size=110), B.named(D.shop(2.2), r"still in business", E.ACCENT, 44), buff=1.0), r"what's in $\delta$", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def numbers(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 
@@ -13,18 +16,7 @@ class Practice(VoiceoverScene):
         self.kit()
 
     def underwriting(self):
-        rows = VGroup(
-            label(r"underwriting: \ price on everything you can observe, \ so that less is left hidden", font_size=24),
-            label(r"car insurance: \ age, \ address, \ the car, \ the driving record, \ and in many places a credit "
-                  r"score", font_size=23, color=SIGNAL),
-            label(r"telematics: \ a box or an app that records how you drive, \ chosen mostly by careful drivers",
-                  font_size=23, color=GOOD),
-            label(r"which is itself a signal: \ agreeing to be watched tells the insurer something", font_size=23,
-                  color=GREY_A),
-            label(r"annuities: \ the people who buy a pension for life \ tend to live longer than those who don't",
-                  font_size=23, color=LEMON),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Finkelstein and Poterba, JPE 112(1) (2004)", corner=DR, font_size=13)
+        tag = published_tag(r"Finkelstein and Poterba, JPE 112(1) (2004)", corner=DR, font_size=16)
         with self.voiceover(
             "In practice, insurers' first response to hidden information is to observe more. "
             "<bookmark mark='a'/> Underwriting prices on everything that can be seen, so that less is left hidden. "
@@ -36,10 +28,14 @@ class Practice(VoiceoverScene):
             "Poterba found that in Britain, people who buy annuities, pensions paid for life, tend to live longer than "
             "those who don't."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.umbrella(2.4), D.magnifier(1.4), buff=1.0), r"an insurer's first answer: look harder", E.ACCENT),
+                B.Panel(B.row(B.pic("eye", 2.4), B.arrow(), D.price_tag("$", 2.4), buff=0.9), r"underwriting: price all that can be seen", SIGNAL),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 38) for m, t in ((D.person(1.7), r"age"), (D.house(1.7), r"address"), (D.car(2.4), r"car"), (D.folder(1.9), r"record"), (D.pay_card(1.9), r"credit"))], buff=0.8), r"a car insurer's list", GREY_A),
+                B.Panel(B.row(D.phone(2.8), D.car(3.0, color=GOOD), buff=0.9), r"telematics: it watches how you drive", GOOD),
+                B.Panel(B.row(D.person(2.4, color=GOOD), B.bubble(r"watch me", GOOD, 58), buff=0.4), r"and agreeing is itself a signal", SIGNAL),
+                B.Panel(B.bars([(4, "", r"buy annuities", USED), (3.3, "", r"don't", GREY_B)], width=1.8, buff=2.6), r"in Britain, annuity buyers live longer (schematic)", USED),
+            ], tag=tag)
         self.clear_scene()
 
     def limits(self):

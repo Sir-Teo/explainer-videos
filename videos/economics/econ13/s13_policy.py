@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 
@@ -43,22 +46,8 @@ class Policy(VoiceoverScene):
 
     def evidence(self):
         h = tables.HKK_2015.data
-        rows = VGroup(
-            label(r"America's Affordable Care Act (2010): \ guaranteed issue, \ community rating, \ subsidies, \ and "
-                  r"a mandate", font_size=22),
-            label(r"its model was Massachusetts's reform of 2006", font_size=22, color=GREY_A),
-            label(rf"Hackmann, \ Kolstad and Kowalski (2015): \ there, \ the mandate's reduction in selection gained "
-                  rf"about {100 * h['hkk_gain']:.1f}\% per person, \\ some \${h['hkk_total_musd']:.1f} million a year",
-                  font_size=22, color=GOOD),
-            label(r"from 2019 the federal mandate's penalty was set to zero, \ and the marketplaces carried on, \ "
-                  r"cushioned by subsidies that rise with premiums", font_size=22, color=SIGNAL),
-            label(rf"Benjamin Handel (2013): \ helping employees choose better would have worsened selection, \\ "
-                  rf"doubling its welfare loss to {100 * h['handel_loss']:.1f}\% of premiums", font_size=22, color=LOSS),
-            label(r"in a selection market, \ even good choices by individuals can hurt the pool", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
         tag = published_tag(r"Hackmann, Kolstad and Kowalski, AER 105(3) (2015); \ Handel, AER 103(7) (2013)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The Affordable Care Act of 2010 used nearly all of these at once. <bookmark mark='a'/> Insurers in its "
             "marketplaces had to accept everyone, and could vary prices only by age, place, family size and smoking; "
@@ -74,8 +63,13 @@ class Policy(VoiceoverScene):
             "doubling its welfare loss to over eight percent of premiums. <bookmark mark='f'/> In a market with "
             "selection, even better choices by individuals can hurt the pool."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.capitol(2.8), label(r"2010", font_size=130, color=POOL), buff=1.0), r"the Affordable Care Act used nearly all of these", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, POOL, 40) for m, t in ((D.umbrella(1.7), r"accept everyone"), (B.coins(4, 1.6), r"subsidies"), (D.gavel(1.7), r"a penalty"))], buff=1.5), r"three legs", POOL),
+                B.Panel(B.row(D.capitol(2.4), label(r"2006", font_size=120, color=GREY_A), buff=1.0), r"its model: Massachusetts", GREY_A),
+                B.Panel(B.say_(rf"$+{100 * h['hkk_gain']:.1f}\%$", GOOD, 170), rf"a head there: \${h['hkk_total_musd']:.0f} million a year", GOOD),
+                B.Panel(B.row(B.crossed(D.gavel(2.2)), B.coins(6, 2.3), buff=1.3), r"2019: the penalty went, the subsidies stayed", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=USED), B.pic("clipboard", 2.0), B.arrow(), label(rf"loss: ${100 * h['handel_loss']:.1f}\%$", font_size=80, color=LOSS), buff=0.7), r"a twist: help people choose, and it doubles", LOSS),
+                B.Panel(B.row(D.person(2.4, color=GOOD), B.arrow(), B.people(8, LOSS, 1.0, 4), buff=0.9), r"better for each can be worse for the pool", LOSS),
+            ], tag=tag)
         self.clear_scene()

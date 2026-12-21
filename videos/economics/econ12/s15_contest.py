@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 AC = "#F2A65A"
@@ -67,17 +70,7 @@ class Contest(VoiceoverScene):
         self.clear_scene()
 
     def limit(self):
-        rows = VGroup(
-            label(r"limit pricing: \ a low price today, \ to keep a rival from entering tomorrow", font_size=25),
-            label(r"but a rational entrant cares about the price after it enters, \ not before", font_size=24,
-                  color=GREY_A),
-            label(r"Paul Milgrom and John Roberts (1982): \ a low price can signal low costs, \ which entrants fear",
-                  font_size=24, color=LEADER),
-            label(r"yet in their model, \ when signals work, \ entry happens no less often \ than if costs were known",
-                  font_size=24, color=EQ),
-            label(r"the incumbent's low price \ mostly benefits buyers", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Bain (1949); \ Milgrom and Roberts, Econometrica 50(2) (1982)", corner=DR, font_size=13)
+        tag = published_tag(r"Bain (1949); \ Milgrom and Roberts, Econometrica 50(2) (1982)", corner=DR, font_size=16)
         with self.voiceover(
             "A second old idea is limit pricing. <bookmark mark='a'/> An incumbent sets a low price today to keep a "
             "rival from entering tomorrow. <bookmark mark='b'/> The trouble is that a rational entrant cares about "
@@ -87,10 +80,14 @@ class Contest(VoiceoverScene):
             "<bookmark mark='d'/> Yet in their model, when the signal works, entry happens no less often than it "
             "would if costs were known. <bookmark mark='e'/> The incumbent's low price mostly benefits its buyers."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.4), D.price_tag("-$", 2.4), buff=0.9), r"a second old idea: limit pricing", E.ACCENT),
+                B.Panel(B.row(D.price_tag("$1", 2.2), D.shop(2.4), B.pic("shield_check", 1.8), D.person(2.0, color=ENTRANT), buff=0.6), r"price low today, keep a rival out tomorrow?", LEADER),
+                B.Panel(B.row(D.person(2.4, color=ENTRANT), B.bubble(r"what will it be once I'm in?", ENTRANT, 48), buff=0.4), r"but a rival looks ahead", ENTRANT),
+                B.Panel(B.row(D.price_tag("$1", 2.2), label("=", font_size=120), B.note_(r"my costs are low", LEADER, 54), buff=0.7), r"1982: a low price can be a signal", LEADER),
+                B.Panel(B.row(D.person(2.2, color=ENTRANT), B.arrow(), B.door(2.6), buff=0.9), r"yet entry happens no less often", GREY_A),
+                B.Panel(B.row(D.price_tag("$1", 2.2), B.arrow(), B.people(6, COMPETE, 1.2, 3), buff=0.9), r"the ones who gain are the buyers", COMPETE),
+            ], tag=tag)
         self.clear_scene()
 
     def predation(self):

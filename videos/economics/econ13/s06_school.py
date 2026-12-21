@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 STATE_A = "#7EC8F5"
@@ -104,19 +107,8 @@ class School(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = VGroup(
-            label(r"against pure signalling: \ when the law forced more schooling, \ earnings rose too \ (Part 4's "
-                  r"quarter of birth)", font_size=23, color=GOOD),
-            label(r"a forced extra year can't signal much: \ everyone had to take it", font_size=23, color=GREY_A),
-            label(r"for signalling: \ diplomas, \ the GED, \ and how much of what is taught is never used at work",
-                  font_size=23, color=SIGNAL),
-            label(r"most economists conclude that both are at work; \ some, \ like Bryan Caplan (2018), \ argue that "
-                  r"most of the return is signal", font_size=23),
-            label(r"the share matters: \ subsidizing a signal buys a costlier sort, \ not more skill", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Angrist and Krueger, QJE 106(4) (1991); \ Caplan, \emph{The Case against Education} "
-                            r"(2018)", corner=DR, font_size=13)
+                            r"(2018)", corner=DR, font_size=16)
         with self.voiceover(
             "So which is it? <bookmark mark='a'/> Against pure signalling: when compulsory schooling laws forced some "
             "students to stay longer, their earnings rose too, as Part four's quarter-of-birth estimates showed. "
@@ -127,8 +119,12 @@ class School(VoiceoverScene):
             "argue that most of the return is the signal. <bookmark mark='e'/> The share matters for policy: "
             "subsidizing a skill raises output, but subsidizing a signal only buys a more expensive sort."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.note_(r"skill", GOOD, 70), label(r"or", font_size=70), B.note_(r"signal", SIGNAL, 70), buff=0.9), r"so which is it?", E.ACCENT),
+                B.Panel(B.row(D.gavel(2.0), D.schoolhouse(2.4), B.arrow(), B.coins(5, 2.0), buff=0.8), r"made to stay longer, students earned more", GOOD),
+                B.Panel(B.row(B.people(8, GOOD, 1.2, 4), D.mortarboard(2.0), label("=", font_size=110), B.note_(r"skill", GOOD, 60), buff=0.7), r"if all must have it, it can't signal much", GOOD),
+                B.Panel(B.row(D.diploma(2.6), B.note_(r"GED", SIGNAL, 64), B.crossed(D.book(1.7)), buff=1.0), r"but certificates pay without any extra skill", SIGNAL),
+                B.Panel(B.stack([(r"skill", 1, GOOD), (r"signal", 1, SIGNAL)], height=3.2), r"both: the split is argued over (schematic)", E.ACCENT),
+                B.Panel(B.row(B.named(D.capitol(2.2), r"subsidize skill: more output", GOOD, 42), B.named(D.mortarboard(2.2), r"subsidize a signal: a dearer sort", LOSS, 42), buff=1.2), r"and the share matters", LOSS),
+            ], tag=tag)
         self.clear_scene()

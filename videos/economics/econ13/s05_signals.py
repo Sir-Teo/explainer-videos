@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 WEAK = "#F2A65A"
@@ -103,24 +106,8 @@ class Signals(VoiceoverScene):
         self.clear_scene()
 
     def pooling(self):
-        s = load("spence")
-        rows = VGroup(
-            label(rf"there is also a pooling equilibrium: \ nobody studies, \ and everyone earns the average, "
-                  rf"{s['pool_wage']:.1f}", font_size=23, color=POOL),
-            label(r"with many equilibria, \ which is it? \ beliefs about people who study must be pinned down",
-                  font_size=23),
-            label(r"Cho and Kreps's intuitive criterion (1987): \ a season of school is something only a strong "
-                  r"fisher could gain from", font_size=23, color=SIGNAL),
-            label(r"so the owners should believe it, \ and only the cheapest separating requirement survives: \ 1 "
-                  r"season", font_size=23, color=EQ),
-            label(rf"if 90\% were strong, \ pooling would pay the strong {s['pool_wage_many']:.1f}, \ more than "
-                  rf"separating's {s['sep_high_net']:.1f}: \\ yet the criterion still picks separation", font_size=22,
-                  color=LOSS),
-            label(r"a ban on the signal could make everyone better off: \ a theme of Part 45", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
         tag = published_tag(r"Cho and Kreps, QJE 102(2) (1987); \ Riley, Econometrica 47(2) (1979)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "There are other equilibria. <bookmark mark='a'/> If the owners pay everyone the same whatever their "
             "schooling, nobody studies, and everyone earns the average, one and a half baskets. This is a pooling "
@@ -135,8 +122,13 @@ class Signals(VoiceoverScene):
             "<bookmark mark='f'/> Everyone could be better off if the signal were banned, a theme Part forty-five "
             "returns to."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("two_paths", 2.8), D.mortarboard(2.4), buff=1.0), r"there are other equilibria", E.ACCENT),
+                B.Panel(B.row(B.people(6, POOL, 1.3, 6), B.crossed(D.schoolhouse(2.2)), label(r"1.5", font_size=130, color=POOL), buff=0.7), r"pooling: nobody studies, all earn the average", POOL),
+                B.Panel(B.row(D.person(2.4, color=GREY_A), B.bubble(r"why did they study?", GREY_A, 50), D.mortarboard(1.9), buff=0.5), r"which happens? it turns on beliefs", GREY_A),
+                B.Panel(B.row(D.mortarboard(2.2), B.arrow(), B.note_(r"must be strong", SIGNAL, 56), buff=0.8), r"1987: only the strong could gain by it", SIGNAL),
+                B.Panel(B.row(B.crossed(B.note_(r"pooling", POOL, 54)), B.note_(r"one season of school", SIGNAL, 54), buff=0.9), r"so only the cheapest sort survives", SIGNAL),
+                B.Panel(B.bars([(1.9, r"1.9", r"if all pooled", POOL), (1.5, r"1.5", r"after paying for school", SIGNAL)], width=1.8, buff=3.0), r"nine strong in ten: they'd rather pool", LOSS),
+                B.Panel(B.row(B.crossed(D.certificate(2.8, title="SIGNAL")), B.people(6, GOOD, 1.3, 3), buff=1.0), r"banning a signal could help everyone", GOOD),
+            ], tag=tag)
         self.clear_scene()

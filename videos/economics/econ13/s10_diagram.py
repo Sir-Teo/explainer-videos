@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 DEM = "#FFFFFF"
@@ -131,19 +134,7 @@ class Diagram(VoiceoverScene):
 
     def policy(self):
         e = load("efc")
-        p = e["paper"]
-        rows = VGroup(
-            label(r"could policy close the triangle?", font_size=27, color=E.ACCENT),
-            label(r"a subsidy that lowers the price from C to E would get the right people insured", font_size=23),
-            label(rf"but each dollar of tax costs more than a dollar: \ at the usual 30 cents extra, \ the subsidy "
-                  rf"costs about \${e['subsidy_cost']:.0f} a head", font_size=23, color=LOSS),
-            label(rf"to save \${e['loss']:.2f}: \ about five times the gain \ (the paper: \${p['subsidy_cost']} "
-                  rf"against \${p['loss']:.2f})", font_size=23, color=LOSS),
-            label(r"a mandate to buy the generous plan could cost more still: \ many value it below its cost",
-                  font_size=23, color=GREY_A),
-            label(r"the lesson: \ measure the triangle before reaching for a remedy", font_size=24, color=EQ),
-        ).arrange(DOWN, buff=0.32).move_to(UP * 0.1)
-        tag = published_tag(r"Einav, Finkelstein and Cullen (2008), section 4.3", corner=DR, font_size=13)
+        tag = published_tag(r"Einav, Finkelstein and Cullen (2008), section 4.3", corner=DR, font_size=16)
         with self.voiceover(
             "Could policy close the triangle? <bookmark mark='a'/> A subsidy that cut the price from C to E would get "
             "exactly the right people insured. <bookmark mark='b'/> But every dollar raised in tax costs society more "
@@ -153,8 +144,12 @@ class Diagram(VoiceoverScene):
             "employees value it below what it costs to cover them. <bookmark mark='e'/> The lesson of the diagram is "
             "to measure the triangle before reaching for a remedy."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.capitol(2.6), Triangle(stroke_width=0, fill_color=LOSS, fill_opacity=0.9).scale(1.1), buff=1.2), r"could policy close the triangle?", E.ACCENT),
+                B.Panel(B.row(D.price_tag("-$", 2.6), B.arrow(), B.people(6, GOOD, 1.2, 3), buff=0.9), r"a subsidy would insure exactly the right people", GOOD),
+                B.Panel(B.stack([(r"a dollar raised", 1, GREY_B), (r"$+30$ cents lost", 0.3, LOSS)], height=3.2), r"but taxes distort", LOSS),
+                B.Panel(B.bars([(e["subsidy_cost"], rf"\${e['subsidy_cost']:.0f}", r"what it would cost", LOSS), (e["loss"], rf"\${e['loss']:.2f}", r"what it would save", GOOD)], width=1.8, buff=2.8), r"a head: five times the gain", LOSS),
+                B.Panel(B.row(D.gavel(2.4), B.people(6, GREY_B, 1.2, 3, lit=(0, 1), other=LOSS), buff=1.0), r"a mandate: many value it below its cost", LOSS),
+                B.Panel(B.row(D.magnifier(1.2), Triangle(stroke_width=0, fill_color=LOSS, fill_opacity=0.9).scale(0.8), B.arrow(), D.wrench(1.8), buff=0.8), r"measure first, then reach for a remedy", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

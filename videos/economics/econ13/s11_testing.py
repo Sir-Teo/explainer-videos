@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 
@@ -13,19 +16,7 @@ class Testing(VoiceoverScene):
         self.advantageous()
 
     def test(self):
-        rows = VGroup(
-            label(r"the trace private information leaves: \ those who buy more cover \ should claim more often",
-                  font_size=24),
-            label(r"among people the insurer prices the same: \ same age, \ same car, \ same town", font_size=23,
-                  color=GREY_A),
-            label(r"Pierre-Andr\'e Chiappori and Bernard Salani\'e (2000): \ young French drivers, \ licensed less "
-                  r"than three years", font_size=23, color=SIGNAL),
-            label(r"no correlation between full cover and accidents: \ no sign of private information", font_size=24,
-                  color=GOOD),
-            label(r"but the test also catches moral hazard: \ insured drivers who take less care \ (Part 14)",
-                  font_size=23, color=HOLD),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Chiappori and Salani\'e, JPE 108(1) (2000)", corner=DR, font_size=13)
+        tag = published_tag(r"Chiappori and Salani\'e, JPE 108(1) (2000)", corner=DR, font_size=16)
         with self.voiceover(
             "How would we know whether buyers really do know more? Private information leaves a trace. "
             "<bookmark mark='a'/> If the riskier people buy more cover, then those with more cover should claim more "
@@ -37,10 +28,14 @@ class Testing(VoiceoverScene):
             "positive correlation could also come from insured drivers taking less care, which is moral hazard, the "
             "subject of Part fourteen."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=LEMON), D.magnifier(1.3), buff=0.9), r"private information leaves a trace", E.ACCENT),
+                B.Panel(B.row(D.umbrella(2.6), B.arrow(), B.many(lambda j: D.invoice(1.2), 3, 3, 0.25), buff=0.9), r"more cover should go with more claims", LEMON),
+                B.Panel(B.row(B.pic("clock", 1.9), D.car(2.8), D.house(2.0), buff=1.0), r"among people of one age, one car, one town", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=USED), D.car(3.0), label(r"$< 3$ years", font_size=80, color=USED), buff=0.8), r"2000: young drivers in France", USED),
+                B.Panel(B.bars([(3, "", r"basic cover", GREY_B), (3, "", r"full cover", USED)], width=1.8, buff=2.6), r"their accidents: no difference (schematic)", GOOD),
+                B.Panel(B.row(D.umbrella(2.0), B.arrow(), D.car(2.8, color=LOSS), B.pic("eye_crossed", 1.7), buff=0.7), r"or do the insured just take less care? Part 14", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def simulate(self):
@@ -92,17 +87,7 @@ class Testing(VoiceoverScene):
         self.clear_scene()
 
     def advantageous(self):
-        rows = VGroup(
-            label(r"Amy Finkelstein and Kathleen McGarry (2006): \ long-term care insurance in America", font_size=23),
-            label(r"people's own forecasts of entering a nursing home \ predicted both buying cover and using care: \ "
-                  r"private information", font_size=22, color=LOSS),
-            label(r"yet the insured were no more likely to use care: \ the cautious buy more insurance and need less "
-                  r"care", font_size=22, color=GOOD),
-            label(r"two kinds of private information, \ pulling opposite ways, \ cancel in the correlation",
-                  font_size=23, color=GREY_A),
-            label(r"so a zero correlation doesn't prove that buyers know nothing", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Finkelstein and McGarry, AER 96(4) (2006)", corner=DR, font_size=13)
+        tag = published_tag(r"Finkelstein and McGarry, AER 96(4) (2006)", corner=DR, font_size=16)
         with self.voiceover(
             "This is not just a simulation. <bookmark mark='a'/> In 2006 Amy Finkelstein and Kathleen McGarry studied "
             "long-term care insurance in America. <bookmark mark='b'/> People's own forecasts of how likely they were "
@@ -113,8 +98,12 @@ class Testing(VoiceoverScene):
             "the correlation. <bookmark mark='e'/> So a correlation of zero doesn't prove that buyers know nothing the "
             "insurer doesn't."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.laptop(2.6), B.arrow(), D.hospital(3.0), buff=0.9), r"not just a simulation", E.ACCENT),
+                B.Panel(B.row(label(r"2006", font_size=120, color=GREY_A), D.bed(3.0), buff=1.0), r"long-term care insurance in America", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=LEMON), B.bubble(r"I'll need it", LEMON, 52), D.umbrella(1.7), D.bed(1.9), buff=0.4), r"they knew, bought cover, and used it", LEMON),
+                B.Panel(B.row(D.person(2.4, color=GOOD), D.umbrella(2.0), B.crossed(D.bed(2.4)), buff=0.8), r"but the cautious buy more, and need less", GOOD),
+                B.Panel(B.row(B.arrow(2.4, LEMON), B.arrow(2.4, GOOD).flip(), label(r"$= 0$", font_size=130), buff=0.5), r"two secrets, pulling opposite ways", E.ACCENT),
+                B.Panel(B.row(B.say_(r"$0$", GREY_A, 160), label(r"$\neq$", font_size=120, color=HOLD), B.say_(r"nobody knows", GREY_A, 80), buff=0.8), r"no correlation doesn't mean no secrets", HOLD),
+            ], tag=tag)
         self.clear_scene()

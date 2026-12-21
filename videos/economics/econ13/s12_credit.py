@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 BANK = "#7EC8F5"
@@ -66,17 +69,7 @@ class Credit(VoiceoverScene):
         self.clear_scene()
 
     def ration(self):
-        rows = VGroup(
-            label(r"Joseph Stiglitz and Andrew Weiss (1981): \ the interest rate also sorts borrowers", font_size=24),
-            label(r"if more people want loans at that rate than the bank can fund, \ it won't raise the rate: \ it "
-                  r"refuses some", font_size=23, color=LOSS),
-            label(r"credit rationing: \ applicants turned away who would gladly pay more", font_size=24, color=EQ),
-            label(r"collateral, \ track records and relationships are how lenders screen instead", font_size=23,
-                  color=SIGNAL),
-            label(r"banks and runs: \ Part 26; \ group lending and microfinance: \ Part 46", font_size=23,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Stiglitz and Weiss, AER 71(3) (1981)", corner=DR, font_size=13)
+        tag = published_tag(r"Stiglitz and Weiss, AER 71(3) (1981)", corner=DR, font_size=16)
         with self.voiceover(
             "Joseph Stiglitz and Andrew Weiss drew the conclusion in 1981. <bookmark mark='a'/> The interest rate is "
             "not just a price; it also sorts borrowers, and raising it drives away the safe ones first. "
@@ -87,8 +80,12 @@ class Credit(VoiceoverScene):
             "relationships. <bookmark mark='e'/> Part twenty-six returns to banks, and Part forty-six to group "
             "lending among the poor."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bank_building(2.8), label(r"1981", font_size=120, color=E.ACCENT), buff=1.0), r"Stiglitz and Weiss drew the conclusion", E.ACCENT),
+                B.Panel(B.row(B.say_(r"\% $\uparrow$", LOSS, 140), B.arrow(), B.crossed(B.people(3, GOOD, 1.4)), B.people(3, LEMON, 1.4), buff=0.7), r"a higher rate drives the safe away first", LOSS),
+                B.Panel(B.row(B.people(8, GREY_B, 1.2, 8, lit=(0, 1, 2, 3, 4), other=LOSS), D.bank_building(2.2), buff=0.8), r"so some are refused, and the rate stays put", LOSS),
+                B.Panel(B.row(D.person(2.4, color=LOSS), B.bubble(r"I'd pay more!", LOSS, 54), B.crossed(B.coins(4, 1.6)), buff=0.5), r"credit rationing", LOSS),
+                B.Panel(B.row(*[B.named(m, t, SIGNAL, 42) for m, t in ((D.house(1.9), r"collateral"), (D.folder(2.2), r"records"), (B.people(2, SIGNAL, 1.4), r"long ties"))], buff=1.4), r"lenders screen in other ways", SIGNAL),
+                B.Panel(B.row(B.named(D.bank_building(2.2), r"Part 26", GREY_B, 46), B.named(B.people(5, GREY_B, 1.3), r"Part 46", GREY_B, 46), buff=2.0), r"banks, then lending to groups", GREY_B),
+            ], tag=tag)
         self.clear_scene()

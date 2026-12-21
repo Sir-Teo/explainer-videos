@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 
@@ -116,13 +119,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why can good goods be driven out by bad ones?", font_size=29, color=LEMON),
-            label(r"how do the informed prove what they know, \ and the uninformed find out?", font_size=29,
-                  color=SIGNAL),
-            label(r"how much does it cost, \ and what should policy do about it?", font_size=29, color=LOSS),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Act Four of this series is about markets that fail and markets that are designed. It opens with a "
             "question: what happens to a market when one side knows more than the other? <bookmark mark='a'/> Why "
@@ -130,10 +126,12 @@ class Hook(VoiceoverScene):
             "they know, and how do the uninformed find out? <bookmark mark='c'/> And how much does all this cost, "
             "and what, if anything, should policy do about it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.6, color=GOOD), B.pic("eye", 2.2), B.pic("eye_crossed", 2.2), D.person(2.6, color=GREY_B), buff=0.6), r"what if one side knows more?", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.car(3.2, color=GOOD)), D.car(3.2, color=LEMON), buff=1.2), r"why do bad goods drive out good?", LEMON),
+                B.Panel(B.row(B.named(D.certificate(2.6, title="PROOF"), r"prove it", SIGNAL, 46), B.named(D.magnifier(1.1), r"find out", SIGNAL, 46), buff=2.0), r"how does each side cope?", SIGNAL),
+                B.Panel(B.row(D.price_tag("$ ?", 2.6), D.capitol(2.6), buff=1.2), r"what does it cost, and what should policy do?", LOSS),
+            ])
         self.clear_scene()
 
     def title(self):

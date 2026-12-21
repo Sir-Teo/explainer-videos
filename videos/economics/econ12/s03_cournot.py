@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 
@@ -107,18 +110,6 @@ class Cournot(VoiceoverScene):
 
     def dilemma(self):
         b = load("boats")
-        rows = VGroup(
-            label(rf"together, \ as one monopoly: \ {b['mono_Q']:.0f} boats at \${b['mono_P']:.0f}, \ "
-                  rf"\${b['mono_profit']:,.0f} profit".replace(",", "{,}"), font_size=25, color=CARTEL),
-            label(rf"split evenly: \ {b['cartel_q_each']:.1f} boats each, \ \${b['cartel_profit_each']:,.1f} each"
-                  .replace(",", "{,}"), font_size=25, color=CARTEL),
-            label(rf"Cournot: \ {b['duo_q']:.0f} boats each, \ \${b['duo_profit']:.0f} each", font_size=25, color=EQ),
-            label(r"from the cartel's 22.5, \ each yard gains by building a few more: \ a prisoner's dilemma",
-                  font_size=24),
-            label(r"the price lands between monopoly's \$55 and the cost's \$10", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.35).move_to(UP * 0.3)
-        head = label(r"two yards, \ and the profit they leave on the table", font_size=32, color=E.ACCENT
-                     ).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Notice what the two yards leave on the table. <bookmark mark='a'/> Acting as one monopoly, they would "
             "build forty-five boats and sell them at fifty-five dollars, for two thousand and twenty-five dollars "
@@ -129,10 +120,14 @@ class Cournot(VoiceoverScene):
             "<bookmark mark='e'/> So the price lands between the monopoly's fifty-five dollars and the cost of "
             "ten."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.sailboat(1.9, color=CRUSOE), r"Crusoe's yard", CRUSOE, 42), B.named(D.sailboat(1.9, color=DARA), r"Dara's yard", DARA, 42), buff=2.2), r"what do the two yards leave on the table?", E.ACCENT),
+                B.Panel(B.row(B.named(label(rf"{b['mono_Q']:.0f}", font_size=130, color=CARTEL), r"boats", CARTEL, 44), B.named(label(rf"\${b['mono_P']:.0f}", font_size=130, color=CARTEL), r"each", CARTEL, 44), B.named(label(rf"\${b['mono_profit']:,.0f}".replace(",", "{,}"), font_size=130, color=EQ), r"profit", EQ, 44), buff=1.6), r"acting as one", CARTEL),
+                B.Panel(B.bars([(b["cartel_profit_each"], rf"\${b['cartel_profit_each']:,.1f}0".replace(",", "{,}"), r"Crusoe", CRUSOE), (b["cartel_profit_each"], rf"\${b['cartel_profit_each']:,.1f}0".replace(",", "{,}"), r"Dara", DARA)], width=1.8, buff=2.8), r"split evenly", CARTEL),
+                B.Panel(B.bars([(b["cartel_profit_each"], rf"\${b['cartel_profit_each']:,.1f}0".replace(",", "{,}"), r"each, together", CARTEL), (b["duo_profit"], rf"\${b['duo_profit']:.0f}", r"each, in rivalry", LEADER)], width=1.8, buff=2.8), r"Cournot's equilibrium gives less", LEADER),
+                B.Panel(B.row(D.person(2.4, color=CRUSOE), B.bubble(r"just a few more boats\dots", CRUSOE, 50), D.person(2.4, color=DARA), buff=0.4), r"the prisoner's dilemma, with boats", HOLD),
+                B.Panel(B.bars([(b["mono_P"], rf"\${b['mono_P']:.0f}", r"a monopoly", CARTEL), (b["duo_P"], rf"\${b['duo_P']:.0f}", r"two yards", LEADER), (b["c"], rf"\${b['c']:.0f}", r"cost", COMPETE)], width=1.6, buff=1.6), r"so the price lands in between", LEADER),
+            ])
         self.clear_scene()
 
     def many(self):

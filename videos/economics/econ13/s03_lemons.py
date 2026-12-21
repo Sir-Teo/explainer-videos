@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 
@@ -99,19 +102,7 @@ class Lemons(VoiceoverScene):
         self.clear_scene()
 
     def gresham(self):
-        rows = VGroup(
-            label(r"Gresham's law: \ bad money drives out good, \ because people spend the clipped coins and keep the "
-                  r"rest", font_size=23),
-            label(r"Akerlof's version: \ bad cars drive out good, \ because the good ones are worth more kept", font_size=23,
-                  color=LEMON),
-            label(r"a new car loses value the moment it leaves the showroom: \ partly because a car offered for sale "
-                  r"is suspect", font_size=23, color=GREY_A),
-            label(r"his other examples: \ insurance for the over-65s, \ hiring minorities, \ credit in India's "
-                  r"villages, \ dishonesty", font_size=23, color=SIGNAL),
-            label(r"the market's own remedies: \ guarantees, \ brand names, \ chains, \ licences: \ chapter 3",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.1)
-        tag = published_tag(r"Akerlof, QJE 84(3) (1970)", corner=DR, font_size=13)
+        tag = published_tag(r"Akerlof, QJE 84(3) (1970)", corner=DR, font_size=16)
         with self.voiceover(
             "Akerlof saw an old idea in a new form. <bookmark mark='a'/> Gresham's law says that bad money drives out "
             "good: people spend their clipped and worn coins and hoard the full-weight ones. "
@@ -123,10 +114,14 @@ class Lemons(VoiceoverScene):
             "the cost of dishonesty. <bookmark mark='e'/> And he described the market's own remedies: guarantees, "
             "brand names, chains and licences, the subject of the next chapter."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=LEMON), B.pic("light_bulb", 2.4), buff=0.8), r"an old idea in a new form", E.ACCENT),
+                B.Panel(B.row(B.named(Circle(0.9, stroke_width=0, fill_color=GOLD_C, fill_opacity=1), r"full weight: hoarded", GOOD, 44), B.named(Circle(0.72, stroke_width=0, fill_color=GREY_C, fill_opacity=1), r"clipped: spent", LEMON, 44), buff=2.2), r"Gresham: bad money drives out good", GREY_A),
+                B.Panel(B.row(B.named(D.car(3.0, color=GOOD), r"kept", GOOD, 44), B.named(VGroup(D.car(3.0, color=LEMON), D.price_tag("SALE", 1.6)).arrange(UP, buff=0.2), r"sold", LEMON, 44), buff=1.8, edge=DOWN), r"bad cars drive out good ones", LEMON),
+                B.Panel(B.bars([(10, "", r"in the showroom", NEW), (7, "", r"driven away", USED)], width=1.8, buff=2.8), r"why is a nearly new car suspect? (schematic)", USED),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 40) for m, t in ((D.hospital(2.4), r"health cover at 65"), (D.briefcase(2.0), r"hiring"), (B.coins(4, 1.6), r"village credit"))], buff=1.2), r"the same idea, elsewhere", GREY_A),
+                B.Panel(B.row(*[B.named(m, t, SIGNAL, 40) for m, t in ((B.pic("shield_check", 1.8), r"guarantees"), (D.price_tag("BRAND", 2.2), r"brands"), (D.restaurant(2.2), r"chains"), (D.certificate(2.0, title="LICENCE"), r"licences"))], buff=0.9), r"and the market's own remedies", SIGNAL),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 FUND = "#7EC8F5"
@@ -18,18 +21,8 @@ class Frontier(VoiceoverScene):
         self.open()
 
     def owners(self):
-        rows = VGroup(
-            label(r"index funds own a few percent of almost every listed firm: \ rivals included", font_size=24),
-            label(r"a fund that owns both airlines on a route \ gains little when one wins passengers from the other",
-                  font_size=24, color=FUND),
-            label(r"Azar, \ Schmalz and Tecu (2018): \ on American air routes, \ fares were higher where common "
-                  r"ownership was higher", font_size=23, color=CARTEL),
-            label(r"Dennis, \ Gerardi and Schenone (2022): \ the link comes from market shares in the measure, \\ "
-                  r"not from ownership", font_size=23, color=GREY_A),
-            label(r"the original authors dispute the reply: \ the question is open", font_size=24, color=HOLD),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.1)
         tag = published_tag(r"Azar, Schmalz and Tecu, JF 73(4) (2018); \ Dennis, Gerardi and Schenone, JF 77(5) "
-                            r"(2022)", corner=DR, font_size=13)
+                            r"(2022)", corner=DR, font_size=16)
         with self.voiceover(
             "Two new worries sit at the frontier. The first is about who owns firms. <bookmark mark='a'/> Index "
             "funds now own a few percent of almost every listed company, which means they own rivals too. "
@@ -41,10 +34,14 @@ class Frontier(VoiceoverScene):
             "into the measure, not from ownership. <bookmark mark='e'/> The original authors dispute that reply, "
             "and the question remains open."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, E.ACCENT, 90, 1.8) for t in "12"], buff=1.4), r"two new worries", E.ACCENT),
+                B.Panel(B.row(D.fund_jar(2.6), B.arrow(), B.many(lambda j: B.tower(1.6), 6, 6, 0.3), buff=0.8), r"index funds own a slice of nearly everyone", ENTRANT),
+                B.Panel(B.row(D.plane(2.8), D.fund_jar(2.0), D.plane(2.8), buff=0.7), r"own both, and why would you want them to fight?", ENTRANT),
+                B.Panel(B.row(label(r"2018", font_size=120, color=HOLD), D.plane(2.6), D.price_tag("$$$", 2.2), buff=0.8), r"fares higher where owners are shared", HOLD),
+                B.Panel(B.row(label(r"2022", font_size=120, color=COMPETE), D.magnifier(1.2), B.crossed(D.fund_jar(2.0)), buff=0.9), r"or is it the shares inside the measure?", COMPETE),
+                B.Panel(B.row(D.person(2.2, color=HOLD), B.pic("speech", 2.0), D.person(2.2, color=COMPETE), buff=0.8), r"disputed, and still open", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def mhhi(self):
@@ -101,20 +98,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def algorithms(self):
-        rows = VGroup(
-            label(r"Calvano, \ Calzolari, \ Denicol\`o and Pastorello (2020): \ two learning algorithms set prices "
-                  r"against each other", font_size=23),
-            label(r"with no instruction to collude, \ and no way to talk, \ they learned to price above "
-                  r"competition", font_size=23, color=ALGO),
-            label(r"and to answer a price cut with a short price war: \ chapter 8's punishment, \ discovered",
-                  font_size=23, color=CARTEL),
-            label(r"Assad, \ Clark, \ Ershov and Xu (2024): \ German petrol stations that adopted pricing software",
-                  font_size=23),
-            label(r"margins rose where a station had rivals, \ and in two- and three-station markets \ only when "
-                  r"all of them adopted", font_size=23, color=PUMP),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.2)
         tag = published_tag(r"Calvano et al., AER 110(10) (2020); \ Assad et al., JPE 132(3) (2024)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "The second worry is software. <bookmark mark='a'/> In 2020 Emilio Calvano, Giacomo Calzolari, Vincenzo "
             "Denicolo and Sergio Pastorello let two simple learning algorithms set prices against each other, over "
@@ -126,25 +111,19 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> Adoption raised margins only for stations that had rivals, and in markets of two "
             "or three stations, only when all of them adopted."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("robot_head", 2.6), D.price_tag("$", 2.4), buff=1.0), r"the second worry is software", E.ACCENT),
+                B.Panel(B.row(B.pic("robot_head", 2.4), B.pic("repeat", 1.9), B.pic("robot_head", 2.4), buff=0.8), r"2020: two simple learners set prices, over and over", ENTRANT),
+                B.Panel(B.row(B.crossed(B.pic("speech", 2.0)), B.arrow(), D.price_tag("$$$", 2.8), buff=0.9), r"no instruction, no messages, and high prices", CARTEL),
+                B.Panel(B.plot((lambda x: 0.75 if x < 0.3 else min(0.75, 0.25 + 1.1 * (x - 0.3)), CARTEL), names=((r"a cut", 0.3, 0.12, HOLD),)), r"a cut, a short war, then back up (schematic)", HOLD),
+                B.Panel(B.row(D.car(2.6), D.price_tag("PETROL", 2.6), B.pic("robot_head", 1.9), buff=0.8), r"2024: German stations bought pricing software", PUMP),
+                B.Panel(B.row(B.named(VGroup(B.pic("robot_head", 1.4), D.car(1.6)).arrange(RIGHT, buff=0.2), r"one adopts: no change", GREY_A, 42), B.named(VGroup(B.pic("robot_head", 1.4), B.pic("robot_head", 1.4)).arrange(RIGHT, buff=0.3), r"all adopt: margins rise", HOLD, 42), buff=1.8), r"in markets of two or three", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def open(self):
-        head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"is it an agreement when two firms use the same pricing software? \ (the RealPage case, \ "
-                  r"2024--25)", font_size=23),
-            label(r"should funds that own rivals be limited, \ or their votes?", font_size=23, color=FUND),
-            label(r"can regulators audit an algorithm's prices \ the way they read a cartel's tapes?", font_size=23,
-                  color=ALGO),
-            label(r"how do digital platforms compete: \ Part 44; \ how is market power measured: \ Part 43",
-                  font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         tag = published_tag(r"U.S. v.\ RealPage (M.D.N.C., filed 2024; proposed settlement, November 2025)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Open questions follow. <bookmark mark='a'/> Is it an agreement when rivals hand their prices to the "
             "same software? In 2024 the Justice Department sued RealPage, alleging that its software recommended "
@@ -154,8 +133,11 @@ class Frontier(VoiceoverScene):
             "the way the F B I once listened to a cartel's tapes? <bookmark mark='d'/> Platforms, and how to measure "
             "market power directly, are Parts forty-four and forty-three."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(tag))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"open questions", E.ACCENT),
+                B.Panel(B.row(B.many(lambda j: D.house(1.0), 4, 2, 0.25), B.arrow(), B.pic("robot_head", 2.2), B.arrow(), D.price_tag("RENT", 2.4), buff=0.6), r"sharing software: is that an agreement?", CARTEL),
+                B.Panel(B.row(D.fund_jar(2.4), B.crossed(D.certificate(2.6, title="VOTE")), buff=1.1), r"should funds that own rivals be limited?", ENTRANT),
+                B.Panel(B.row(D.magnifier(1.3), B.pic("robot_head", 2.4), D.headphones(1.8), buff=0.9), r"can an algorithm be listened in on?", LEADER),
+                B.Panel(B.row(B.named(D.phone(2.2), r"Part 44", GREY_B, 46), B.named(B.pic("gauge_face", 2.0), r"Part 43", GREY_B, 46), buff=2.0), r"platforms, and measuring market power", GREY_B),
+            ], tag=tag)
         self.clear_scene()

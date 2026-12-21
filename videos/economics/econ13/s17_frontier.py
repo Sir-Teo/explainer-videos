@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 
@@ -15,18 +18,7 @@ class Frontier(VoiceoverScene):
         self.open()
 
     def moral(self):
-        rows = VGroup(
-            label(r"Einav, \ Finkelstein, \ Ryan, \ Schrimpf and Cullen (2013): \ one firm, \ a change in the plans "
-                  r"offered to some employees", font_size=22),
-            label(r"people differ not only in how sick they are, \ but in how much more care they use when insured",
-                  font_size=23, color=SIGNAL),
-            label(r"and they choose cover partly on that: \ selection on moral hazard", font_size=24, color=LEMON),
-            label(r"it mattered about as much as selection on health risk, \ and far more than on risk aversion",
-                  font_size=23, color=GREY_A),
-            label(r"so a high deductible saves less than it seems: \ those who would cut back most \ avoid it",
-                  font_size=23, color=LOSS),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Einav, Finkelstein, Ryan, Schrimpf and Cullen, AER 103(1) (2013)", corner=DR, font_size=13)
+        tag = published_tag(r"Einav, Finkelstein, Ryan, Schrimpf and Cullen, AER 103(1) (2013)", corner=DR, font_size=16)
         with self.voiceover(
             "Two frontiers. The first joins this part to the next. <bookmark mark='a'/> In 2013 Liran Einav, Amy "
             "Finkelstein, Stephen Ryan, Paul Schrimpf and Mark Cullen studied one firm that changed the health plans it "
@@ -37,29 +29,19 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='e'/> The consequence: a high-deductible plan saves less than it seems, because the people "
             "who would cut back most when they pay more are exactly those who avoid it."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, E.ACCENT, 90, 1.8) for t in "12"], buff=1.4), r"two frontiers", E.ACCENT),
+                B.Panel(B.row(B.tower(2.8), B.pic("two_paths", 2.4), buff=1.0), r"one firm changed the plans for some", GREY_A),
+                B.Panel(B.bars([(3, "", r"one person", USED), (3.6, "", r"insured", USED), (3, "", r"another", LEMON), (6, "", r"insured", LEMON)], width=1.2, buff=0.7), r"people differ in how much more care they use (schematic)", USED),
+                B.Panel(B.row(D.person(2.4, color=LEMON), B.bubble(r"I'll use it, so I'll buy more", LEMON, 48), buff=0.4), r"and choose their cover partly on that", LEMON),
+                B.Panel(B.bars([(3, "", r"health risk", GREY_B), (3, "", r"extra use", LEMON), (0.9, "", r"caution", GREY_B)], width=1.6, buff=1.4), r"it mattered as much as risk itself (schematic)", LEMON),
+                B.Panel(B.row(D.price_tag("HIGH", 2.6), B.crossed(D.person(2.2, color=LEMON)), buff=1.1), r"those who'd cut back most avoid the deductible", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def pooling(self):
-        rows = VGroup(
-            label(r"insurance works by pooling: \ the lucky pay for the unlucky, \ because nobody knows which they are",
-                  font_size=23),
-            label(r"more data lets insurers price each person's risk: \ driving apps, \ health records, \ genes",
-                  font_size=23, color=SIGNAL),
-            label(r"the asymmetry can reverse: \ the insurer, \ or its algorithm, \ may know more than you do",
-                  font_size=23, color=LEMON),
-            label(r"perfect prediction would end insurance: \ the risk you were born with can't be pooled once "
-                  r"it's known", font_size=23, color=LOSS),
-            label(r"America's Genetic Information Nondiscrimination Act (2008) \ bars health insurers and employers "
-                  r"from using genetic tests", font_size=22, color=GOOD),
-            label(r"pricing by algorithm: \ Part 10's personalized prices, \ applied to risk", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
         tag = published_tag(r"Genetic Information Nondiscrimination Act, Pub.\ L.\ 110-233 (2008)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "The second frontier is the end of pooling. <bookmark mark='a'/> Insurance works by pooling: the lucky pay "
             "for the unlucky, because nobody knows in advance which they will be. <bookmark mark='b'/> More data lets "
@@ -71,24 +53,18 @@ class Frontier(VoiceoverScene):
             "Nondiscrimination Act of 2008 bars health insurers and employers from using genetic information. "
             "<bookmark mark='f'/> Pricing risk by algorithm is Part ten's personalized pricing, applied to risk."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.people(8, POOL, 1.2, 4), B.pic("chain_break", 2.2), buff=1.0), r"the end of pooling?", E.ACCENT),
+                B.Panel(B.row(B.people(6, GOOD, 1.2, 3), B.arrow(), D.person(2.4, color=LOSS), buff=0.9), r"the lucky pay for the unlucky, not knowing which", POOL),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 40) for m, t in ((D.phone(2.0), r"driving apps"), (D.folder(2.2), r"health records"), (D.test_tubes(4, 1.6), r"genetic tests"))], buff=1.4), r"more data, a price for each", GREY_A),
+                B.Panel(B.row(B.pic("robot_head", 2.4), B.pic("eye", 2.0), D.person(2.4, color=GREY_B), buff=0.8), r"it may know your risk better than you", LOSS),
+                B.Panel(B.row(D.person(2.2, color=GREY_B), B.crossed(D.umbrella(2.4)), buff=1.0), r"perfect prediction ends insurance", LOSS),
+                B.Panel(B.row(D.capitol(2.6), B.crossed(D.test_tubes(4, 1.7)), label(r"2008", font_size=110, color=POOL), buff=0.8), r"some drew a line: no genetic data", POOL),
+                B.Panel(B.row(B.pic("robot_head", 2.2), D.price_tag("$", 2.2), buff=1.0), r"Part 10's personal prices, applied to risk", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def open(self):
-        head = label(r"open questions", font_size=34, color=E.ACCENT).to_edge(UP, buff=0.5)
-        rows = VGroup(
-            label(r"when should a society forbid pricing on what can be observed, \ and who pays for the pool?",
-                  font_size=23),
-            label(r"do the remedies' costs \ (taxes, \ mandates, \ forgone choice) \ exceed the triangles they close?",
-                  font_size=23, color=LOSS),
-            label(r"can information design \ (what a platform reveals, \ and to whom) \ beat bans? \ Part 53",
-                  font_size=23, color=SIGNAL),
-            label(r"how should a firm write a contract when it can't see effort? \ Part 14, \ next", font_size=23,
-                  color=GOOD),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Open questions follow. When should a society forbid pricing on what can be seen, "
             "and who should pay for the pool that results? <bookmark mark='b'/> Do the remedies, with their taxes, "
@@ -97,8 +73,10 @@ class Frontier(VoiceoverScene):
             "fifty-three. <bookmark mark='d'/> And how should a contract be written when one side cannot see what the "
             "other does? That is the next part."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2), FadeIn(rows[0], shift=UP * 0.1))
-            for mk, r in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "bcd", [
+                B.Panel(B.row(B.pic("eye", 2.2), B.crossed(D.price_tag("$", 2.2)), B.people(5, POOL, 1.3), buff=0.8), r"when should pricing by sight be banned?", POOL),
+                B.Panel(B.row(D.gavel(2.2), D.scales(2.8), Triangle(stroke_width=0, fill_color=LOSS, fill_opacity=0.9).scale(0.8), buff=1.0), r"do remedies cost more than the triangle?", LOSS),
+                B.Panel(B.row(D.laptop(2.6), B.pic("mask", 1.9), buff=1.0), r"or choose what to reveal, and to whom? Part 53", SIGNAL),
+                B.Panel(B.row(D.person(2.4, color=GOOD), B.pic("eye_crossed", 2.2), D.certificate(2.8, title="CONTRACT"), buff=0.8), r"next: a contract when you can't watch", E.ACCENT),
+            ])
         self.clear_scene()

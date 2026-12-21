@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,35 +56,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        L, o, s, sc, e, t = (load(x) for x in ("lemons", "offers", "spence", "screen", "efc", "tests"))
+        L, o, s, e = (load(x) for x in ("lemons", "offers", "spence", "efc"))
         items = [
-            (r"Akerlof's paper: \ rejected three times as trivial or wrong; \ a Nobel prize", LEMON),
-            (rf"your blind offer: \ \${o['best']:.0f} at best, \ and 70\% of boats stay unsold", GOOD),
-            (rf"the market: \ \${L['add_p']:.0f}, \ {100 * L['add_share']:.0f}\% trade; \ with Akerlof's 1.5, \ "
-             r"nothing", LEMON),
-            (r"guarantees, \ brands, \ chains, \ inspectors, \ licences: \ cheap only for the honest", SIGNAL),
-            (rf"Spence: \ school from {s['e_min']:.0f} to {s['e_max']:.0f} seasons separates; \ the cheapest survives",
-             POOL),
-            (r"the GED: \ 10 to 19\% for the same skills; \ school is both skill and signal", USED),
-            (rf"Rothschild--Stiglitz: \ menus that sort; \ no equilibrium below {100 * sc['share_threshold']:.0f}\% "
-             r"careless", LOSS),
-            (r"Harvard's PPO: \ \$450, \ \$1{,}000, \ \$2{,}000, \ gone, \ in three years", SIGNAL),
-            (rf"Alcoa: \ \${e['p_eq']:.0f} against \${e['p_eff']:.0f}; \ a triangle of \${e['loss']:.2f} a head",
-             LOSS),
-            (rf"the test: \ positive, \ zero or negative ({t['results']['advantageous']['corr']:.3f}) \ with caution",
-             GOOD),
-            (r"credit rationing; \ mandates, \ subsidies, \ risk adjustment; \ reviews", POOL),
-            (r"the dial: \ a few percent; \ selection on moral hazard; \ the end of pooling", E.ACCENT),
+            (B.row(B.crossed(D.certificate(1.6, title="PAPER")), label(r"$\times 3$", font_size=56), buff=0.25), r"rejected three times; then a Nobel", LEMON),
+            (D.price_tag(f"${o['best']:.0f}", 2.0), r"your best blind offer", GOOD),
+            (B.donut(L["add_share"], LEMON, r=0.8), rf"trade, at \${L['add_p']:.0f}", LEMON),
+            (B.pic("shield_check", 1.6), r"cheap only for the honest", SIGNAL),
+            (D.mortarboard(1.9), r"sorts, while teaching nothing", POOL),
+            (D.diploma(1.7), r"school: skill and signal", USED),
+            (B.pic("clipboard", 1.7), r"menus that sort", LOSS),
+            (B.plot((lambda x: 0.85 - 0.75 * x, SIGNAL), w=3.0, h=1.5), r"Harvard's best plan, gone in three years", SIGNAL),
+            (B.bars([(e["p_eq"], rf"\${e['p_eq']:.0f}", "", LOSS), (e["p_eff"], rf"\${e['p_eff']:.0f}", "", GOOD)], height=1.5, buff=0.8), r"Alcoa's price, and the right one", LOSS),
+            (B.say_(r"$+\ \ 0\ \ -$", GOOD, 76), r"the test can say anything", GOOD),
+            (D.bank_building(1.8), r"banks refuse, rather than raise rates", POOL),
+            (B.pic("robot_head", 1.7), r"when insurers know more than we do", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 13, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 13, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirteen in twelve lines. <bookmark mark='a'/> Akerlof's paper was rejected three times, as trivial "
             "or as wrong, and won a Nobel prize. Your best blind offer for Bo's boat was thirty dollars, and most boats "
@@ -98,7 +88,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

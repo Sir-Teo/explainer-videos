@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 UP_C = "#F2788F"
@@ -17,22 +20,8 @@ class Tacit(VoiceoverScene):
         self.rockets()
 
     def law(self):
-        rows = VGroup(
-            label(r"chapter 8's high price needed no agreement: \ each firm simply expects the others to punish a cut",
-                  font_size=23),
-            label(r"the Sherman Act (1890) and the EU's Article 101 \ forbid agreements and concerted practices",
-                  font_size=23, color=LEADER),
-            label(r"parallel prices alone are not enough: \ rivals facing the same costs \ move together anyway",
-                  font_size=23, color=GREY_A),
-            label(r"Bell Atlantic v.\ Twombly (2007): \ a complaint needs facts suggesting an agreement, \ not "
-                  r"just parallel conduct", font_size=23),
-            label(r"Wood Pulp (1993): \ parallel pricing proves concertation \ only if nothing else explains it",
-                  font_size=23),
-            label(r"so the law reaches what firms say to each other, \ not what they expect of each other",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
         tag = published_tag(r"Sherman Act, 15 U.S.C. \S 1; \ TFEU art.\ 101; \ 550 U.S. 544 (2007); \ Ahlstr\"om v.\ "
-                            r"Commission (1993)", corner=DR, font_size=12)
+                            r"Commission (1993)", corner=DR, font_size=16)
         with self.voiceover(
             "The cartel of chapter eight held its price high without anyone agreeing to anything. "
             "<bookmark mark='a'/> Each firm simply expected the others to punish a cut. Economists call this tacit "
@@ -46,33 +35,22 @@ class Tacit(VoiceoverScene):
             "explain it. <bookmark mark='f'/> So the law reaches what firms say to each other, but not what they "
             "merely expect of each other."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.price_tag("$$$", 2.8), B.crossed(B.pic("speech", 2.2)), buff=1.1), r"a high price, and nobody agreed to it", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=CRUSOE), B.bubble(r"they'd punish me", CRUSOE, 44), D.person(2.2, color=DARA), buff=0.4), r"each just expects it: tacit collusion", CARTEL),
+                B.Panel(B.row(B.named(D.gavel(2.0), r"America, 1890", GREY_A, 42), B.named(D.gavel(2.0), r"Europe, Article 101", GREY_A, 42), buff=2.2), r"the law forbids agreements", HOLD),
+                B.Panel(B.plot((lambda x: 0.4 + 0.2 * np.sin(8 * x), CRUSOE), (lambda x: 0.48 + 0.2 * np.sin(8 * x), DARA)), r"moving together isn't enough: costs do too", GREY_A),
+                B.Panel(B.row(label(r"2007", font_size=120, color=GREY_A), D.gavel(2.2), D.folder(2.4), buff=0.9), r"America: show facts that suggest a deal", LEADER),
+                B.Panel(B.row(label(r"1993", font_size=120, color=GREY_A), D.gavel(2.2), B.crossed(B.say_(r"any other reason", GREY_B, 60)), buff=0.8), r"Europe: proof only if nothing else explains it", LEADER),
+                B.Panel(B.row(B.named(B.pic("speech", 2.0), r"what they say: yes", COMPETE, 46), B.named(B.pic("light_bulb", 2.0), r"what they expect: no", HOLD, 46), buff=1.8), r"what the law can reach", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def matching(self):
         b = load("boats")
         c = b["c"]
         pm = b["mono_P"]
-
-        def each(p):
-            return (p - c) * (100 - p) / 2
-
-        rows = VGroup(
-            label(r"some practices make tacit collusion easier, \ with nothing said", font_size=25),
-            label(r"``we match any lower price'': \ a promise to customers \ that is also a message to rivals",
-                  font_size=24, color=LEADER),
-            label(rf"both yards post \${pm:.0f} with a matching promise: \ \${each(pm):,.1f} each".replace(",", "{,}"),
-                  font_size=24, color=CARTEL),
-            label(rf"cut to \${pm - 1:.0f}? \ the rival matches at once: \ \${each(pm - 1):,.0f} each, \ less"
-                  .replace(",", "{,}"), font_size=24, color=GREY_A),
-            label(r"undercutting no longer wins anyone: \ Bertrand's war never starts", font_size=25, color=EQ),
-            label(r"so do advance announcements of price rises, \ and shared databases of rivals' prices",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.32).move_to(UP * 0.1)
-        tag = agora_tag(corner=DR, font_size=15)
+        tag = agora_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Some business practices make tacit collusion easier without a word being said. "
             "<bookmark mark='a'/> Take a promise to match any lower price. It sounds like a gift to customers, but "
@@ -83,10 +61,14 @@ class Tacit(VoiceoverScene):
             "single customer, so Bertrand's war never starts. <bookmark mark='e'/> Announcing price rises in advance, "
             "and sharing databases of each other's prices, can work the same way."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.crossed(B.pic("speech", 2.2)), D.price_tag("$", 2.4), buff=1.1), r"some habits help, without a word", E.ACCENT),
+                B.Panel(B.row(D.shop(2.8), D.certificate(3.2, title="WE MATCH ANY PRICE"), buff=0.9), r"a gift to customers, or a message to rivals?", LEADER),
+                B.Panel(B.bars([(b["cartel_profit_each"], r"\$1{,}012.50", r"Crusoe", CRUSOE), (b["cartel_profit_each"], r"\$1{,}012.50", r"Dara", DARA)], width=1.8, buff=2.8), rf"both post \${pm:.0f}, and promise to match", CARTEL),
+                B.Panel(B.row(D.price_tag(f"${pm - 1:.0f}", 2.4), label("=", font_size=120), D.price_tag(f"${pm - 1:.0f}", 2.4), B.arrow(1.5, HOLD).rotate(-PI / 2), buff=0.8), rf"cut to \${pm - 1:.0f}, matched at once: both earn less", HOLD),
+                B.Panel(B.row(D.price_tag("-$", 2.2), B.crossed(B.people(4, GREY_B, 1.4)), buff=1.0), r"undercutting wins nobody, so no war", CARTEL),
+                B.Panel(B.row(B.named(D.newspaper(1.8), r"rises announced early", GREY_A, 42), B.named(B.table_(w=2.4, h=1.6), r"prices shared", GREY_A, 42), buff=1.8), r"and these can work the same way", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def airlines(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 GAIN = "#7BD88F"
@@ -61,20 +64,8 @@ class Mergers(VoiceoverScene):
 
     def price(self):
         m = load("merger")
-        rows = VGroup(
-            label(r"real mergers happen: \ so firms must expect something the paradox leaves out", font_size=24),
-            label(r"savings: \ the merged firm may make boats more cheaply", font_size=24, color=SAVE),
-            label(rf"Farrell and Shapiro (1990): \ for the price not to rise, \ the merged yard's cost must fall by "
-                  rf"\${m['saving_needed']:.1f}", font_size=23, color=GREY_A),
-            label(rf"but its cost is only \${m['cost']:.0f}: \ even at zero, \ the price rises from "
-                  rf"\${m['before_P']:.2f} to \${m['price_if_free']:.2f}", font_size=24, color=LOSS),
-            label(r"with differentiated products and prices, \ mergers are profitable without savings, \ and raise "
-                  r"prices too", font_size=23, color=LEADER),
-            label(r"so a merger of close rivals must show savings large enough, \ and passed on to buyers",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
         tag = published_tag(r"Farrell and Shapiro, AER 80(1) (1990); \ Deneckere and Davidson, RAND J. 16(4) (1985)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Yet firms merge all the time, so they must expect something the paradox leaves out. "
             "<bookmark mark='a'/> One possibility is savings: the merged firm may make things more cheaply. "
@@ -87,10 +78,14 @@ class Mergers(VoiceoverScene):
             "without savings, and raise prices too. <bookmark mark='e'/> So a merger between close rivals has to "
             "show savings large enough, and passed on to buyers, to offset the loss of competition between them."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.shop(2.2), label("+", font_size=120), D.shop(2.2), label(r"$=$ ?", font_size=120, color=E.ACCENT), buff=0.6), r"firms merge all the time. why?", E.ACCENT),
+                B.Panel(B.row(D.factory(2.6), B.arrow(), D.price_tag("-COST", 2.8), buff=0.9), r"savings, perhaps", COMPETE),
+                B.Panel(B.say_(rf"$-\${m['saving_needed']:.2f}$", HOLD, 180), r"a boat: what it takes to hold the price still", HOLD),
+                B.Panel(B.bars([(m["before_P"], rf"\${m['before_P']:.2f}", r"before", GREY_B), (m["price_if_free"], rf"\${m['price_if_free']:.2f}", r"after, if boats were free", HOLD)], width=1.8, buff=3.0), rf"but a boat only costs \${m['cost']:.0f}", HOLD),
+                B.Panel(B.row(D.sailboat(1.9, color=CRUSOE), D.sailboat(1.9, color=DARA), B.arrow(), B.coins(6, 2.3), D.price_tag("$$$", 2.0), buff=0.7), r"when goods differ, merging pays, and prices rise", LEADER),
+                B.Panel(B.row(D.scales(3.0), D.gavel(2.0), buff=1.0), r"so close rivals must show savings large enough", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def williamson(self):

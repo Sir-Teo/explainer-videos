@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -52,35 +55,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        b, d, c, m, cm = (load(x) for x in ("boats", "deter", "collusion", "merger", "common"))
-        L = load("lysine")
+        b, d, c, m = (load(x) for x in ("boats", "deter", "collusion", "merger"))
         items = [
-            (rf"lysine: \ 64 cents in the price war, \ then a cartel; \ {L['overcharge_pct'][0]} to "
-             rf"{L['overcharge_pct'][1]}\% overcharged", CARTEL),
-            (rf"Cournot: \ \${b['duo_P']:.0f} with two yards, \ \${b['P20']:.2f} with twenty, \ cost as the limit",
-             LEADER),
-            (r"Bertrand: \ two firms price at cost; \ the efficient one earns its advantage", CRUSOE),
-            (r"the escapes: \ capacity (Kreps--Scheinkman), \ difference, \ repetition", COMPETE),
-            (r"Hotelling and Salop: \ together for customers, \ apart for prices; \ too many sellers", PUMP),
-            (r"Dixit and Stiglitz: \ a fixed markup, \ and variety that grows with the economy", ENTRANT),
-            (rf"commitment: \ Stackelberg's first mover; \ {d['deter_k']:.0f} slips that keep Dara out", LEADER),
-            (rf"collusion: \ $\delta \ge$ {c['cournot'][0]:.3f} for two; \ more firms need more patience", CARTEL),
-            (r"Green and Porter's wars, \ Stigler partly right, \ leniency's built-in dilemma", E.MISS),
-            (r"tacit collusion: \ the law reaches what firms say, \ not what they expect", GREY_A),
-            (rf"$L = H/\varepsilon$; \ mergers: \ the paradox, \ \${m['saving_needed']:.2f} of savings, \ Williamson",
-             "#F2C14E"),
-            (rf"overcharges: \ 16 to 23\% at the median; \ common owners (MHHI {cm['mhhi_one']:,.0f} or "
-             rf"{cm['mhhi_many']:,.0f}); \ algorithms".replace(",", "{,}"), ENTRANT),
+            (D.sack(1.7), r"lysine: a war, then a cartel", CARTEL),
+            (B.bars([(b["duo_P"], rf"\${b['duo_P']:.0f}", "", LEADER), (b["P20"], rf"\${b['P20']:.2f}", "", COMPETE)], height=1.5, buff=0.8), r"the price with two yards, with twenty", LEADER),
+            (B.row(D.price_tag("-$", 1.4), D.price_tag("-$", 1.4), buff=0.2), r"Bertrand: two are enough", CRUSOE),
+            (B.pic("repeat", 1.7), r"capacity, difference, repetition", COMPETE),
+            (B.row(D.shop(1.4), D.shop(1.4), buff=0.05), r"together for customers", PUMP),
+            (B.row(*[D.sailboat(0.9, color=k) for k in (CRUSOE, DARA, ENTRANT)], buff=0.2), r"variety that grows", ENTRANT),
+            (B.row(label(rf"{d['deter_k']:.0f}", font_size=84, color=LEADER), D.sailboat(1.2), buff=0.25), r"slips that keep Dara out", LEADER),
+            (B.say_(rf"$\delta \geq {c['cournot'][0]:.3f}$", CARTEL, 60), r"patience holds a cartel", CARTEL),
+            (B.plot((lambda x: 0.75 if (x * 3) % 1 < 0.6 else 0.25, E.MISS), w=3.0, h=1.4), r"price wars with no cheats", E.MISS),
+            (B.pic("speech", 1.7), r"the law hears words, not thoughts", GREY_A),
+            (B.say_(rf"$-\${m['saving_needed']:.2f}$", "#F2C14E", 66), r"savings a merger would need", "#F2C14E"),
+            (B.pic("robot_head", 1.7), r"shared owners, and algorithms", ENTRANT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 12, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 12, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twelve in twelve lines. <bookmark mark='a'/> The lysine market went from a price war below cost to "
             "a cartel that overcharged by twelve to twenty-eight percent. Cournot's quantity competition gives forty "
@@ -98,7 +88,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

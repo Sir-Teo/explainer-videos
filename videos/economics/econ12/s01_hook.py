@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 PRICE = "#F2C14E"
@@ -175,14 +178,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"do a few firms behave like a monopoly, \ like competitors, \ or in between?", font_size=29,
-                  color=CRUSOE),
-            label(r"how do firms keep rivals out, \ and when do they agree not to compete?", font_size=29,
-                  color=CARTEL),
-            label(r"and what can the law see, \ and what should it do?", font_size=29, color=LEADER),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Part ten had one seller; Part nine, so many that none mattered. This part asks the question in between: "
             "how do a handful of firms compete, and when do they stop? <bookmark mark='a'/> Do a few firms behave "
@@ -190,10 +185,12 @@ class Hook(VoiceoverScene):
             "rivals out, and when do they agree not to compete at all? <bookmark mark='c'/> And what can the law "
             "see, and what should it do?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(D.shop(1.7), r"one", GREY_A, 44), B.named(B.many(lambda j: D.shop(1.5), 3, 3, 0.2), r"a handful?", E.ACCENT, 44), B.named(B.many(lambda j: D.shop(0.6), 24, 8, 0.1), r"many", GREY_A, 44), buff=1.0), r"how do a few firms compete, and when do they stop?", E.ACCENT),
+                B.Panel(VGroup(Line(LEFT * 4.6, RIGHT * 4.6, stroke_width=9, color=GREY_C), label(r"monopoly", font_size=50, color=CARTEL).move_to([-4.2, -0.7, 0]), label(r"competition", font_size=50, color=COMPETE).move_to([4.0, -0.7, 0]), label("?", font_size=150, color=E.ACCENT).move_to([0, 1.1, 0])), r"where do they land?", LEADER),
+                B.Panel(B.row(B.crossed(D.shop(2.4)), B.pic("lock", 2.0), D.certificate(2.6, title="A DEAL"), buff=1.0), r"how do they keep rivals out, or agree not to fight?", CARTEL),
+                B.Panel(B.row(D.gavel(2.6), D.magnifier(1.3), buff=1.1), r"and what can the law see?", GREY_A),
+            ])
         self.clear_scene()
 
     def title(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ13.common import *  # noqa: F403
 
 PPO = "#7EC8F5"
@@ -131,18 +134,7 @@ class Spiral(VoiceoverScene):
         cz = load("spiral")["cz"]
         lo, hi = cz["welfare_loss_share"]
         plo, phi = cz["premium_cut"]
-        rows = VGroup(
-            label(r"was Harvard's reform a mistake?", font_size=27, color=E.ACCENT),
-            label(rf"David Cutler and Sarah Reber: \ the selection cost {100 * lo:.0f} to {100 * hi:.0f}\% of what "
-                  r"Harvard had been spending", font_size=23, color=LOSS),
-            label(rf"but paying the same for every plan made insurers compete: \ premiums fell {100 * plo:.0f} to "
-                  rf"{100 * phi:.0f}\%", font_size=23, color=GOOD),
-            label(r"and those savings came mostly out of insurers' profits, \ a transfer, \ not a gain", font_size=23,
-                  color=GREY_A),
-            label(r"the trade-off of every insurance market: \ price competition sorts people by risk", font_size=24,
-                  color=SIGNAL),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Cutler and Reber, QJE 113(2) (1998), abstract", corner=DR, font_size=13)
+        tag = published_tag(r"Cutler and Reber, QJE 113(2) (1998), abstract", corner=DR, font_size=16)
         with self.voiceover(
             "Was the reform a mistake? <bookmark mark='a'/> David Cutler and Sarah Reber estimated that the selection "
             "cost two to four percent of what Harvard had been spending on health insurance. <bookmark mark='b'/> But "
@@ -152,8 +144,11 @@ class Spiral(VoiceoverScene):
             "at the heart of every insurance market: price competition is good for prices, but it sorts people by "
             "their risk, and sorting can destroy the cover that the sick most need."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.hospital(3.0), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"was the reform a mistake?", E.ACCENT),
+                B.Panel(B.say_(rf"${100 * lo:.0f}$ to ${100 * hi:.0f}\%$", LOSS, 170), r"of health spending: what selection cost", LOSS),
+                B.Panel(B.say_(rf"$-{100 * plo:.0f}$ to $-{100 * phi:.0f}\%$", GOOD, 170), r"but insurers competed, and premiums fell", GOOD),
+                B.Panel(B.row(D.umbrella(2.2), B.coins(4, 1.7), B.arrow(), D.schoolhouse(2.4), buff=0.8), r"mostly a transfer: from insurers to Harvard", GREY_A),
+                B.Panel(B.row(B.named(D.price_tag("-", 2.2), r"good for prices", GOOD, 44), D.scales(2.6), B.named(B.people(4, LOSS, 1.2), r"sorts people by risk", LOSS, 44), buff=1.0), r"every insurance market's trade-off", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

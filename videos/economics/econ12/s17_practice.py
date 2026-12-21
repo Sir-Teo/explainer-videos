@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 
@@ -21,20 +24,8 @@ class Practice(VoiceoverScene):
         Q0 = 100 - P0
         Q1 = 100 - P0 * (1 + X)
         loss = (Q0 - Q1) / Q0
-        rows = VGroup(
-            label(r"first, \ what is the market? \ boats, \ or all ways of crossing the water?", font_size=24),
-            label(r"the hypothetical monopolist test: \ would one owner of all the boats \ gain by raising the price "
-                  r"5\%?", font_size=23, color=LEADER),
-            MathTex(r"\text{critical loss} = \frac{X}{X + M} = \frac{0.05}{0.05 + " + f"{M:.2f}" + r"} = "
-                    + f"{100 * crit:.2f}" + r"\%", font_size=36, color=EQ),
-            label(rf"at \${P0:.0f} a boat with margin {100 * M:.0f}\%, \ a 5\% rise loses {100 * loss:.1f}\% of sales: "
-                  rf"\ less than {100 * crit:.2f}\%", font_size=23, color=CRUSOE),
-            label(r"so the rise pays, \ and boats are a market of their own", font_size=24, color=E.ACCENT),
-            label(r"the trap: \ high margins shrink the critical loss, \ but also the actual loss \ (Katz and "
-                  r"Shapiro, \ 2003)", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
         tag = published_tag(r"DOJ and FTC, Merger Guidelines (2023); \ Katz and Shapiro, Antitrust 17(2) (2003); \ Agora", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "In practice, a merger case begins with a question that sounds legal and is really economic. "
             "<bookmark mark='a'/> What is the market? Boats, or every way of crossing the water? "
@@ -49,17 +40,15 @@ class Practice(VoiceoverScene):
             "firm with a high margin must face few customers ready to leave, so the actual loss is small too. Read "
             "carelessly, the test misleads, which is why economists argue over it in court."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("c")
-            self.play(Write(rows[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("f")
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.gavel(2.4), D.scales(2.6), buff=1.1), r"a question that sounds legal, and is economic", E.ACCENT),
+                B.Panel(B.row(B.named(D.sailboat(1.9), r"boats?", LEADER, 46), label(r"or", font_size=60), VGroup(D.sailboat(1.4), D.bridge(2.6), D.plane(2.2)).arrange(RIGHT, buff=0.5), buff=0.9), r"what is the market?", LEADER),
+                B.Panel(B.row(B.many(lambda j: D.sailboat(0.8), 6, 3, 0.25), D.person(2.4, color=CARTEL), B.say_(r"$+5\%$ ?", CARTEL, 110), buff=0.8), r"would one owner of all boats raise the price?", CARTEL),
+                B.Panel(MathTex(r"\text{critical loss} = \frac{\text{rise}}{\text{rise} + \text{margin}}", font_size=110), r"how many sales can it afford to lose?", GREY_A),
+                B.Panel(B.bars([(100 * crit, rf"{100 * crit:.2f}\%", r"it can lose", GREY_B), (100 * loss, rf"{100 * loss:.1f}\%", r"it would lose", COMPETE)], width=1.8, buff=2.8), r"on the Island", COMPETE),
+                B.Panel(B.row(D.sailboat(2.2), label(r"$=$ a market", font_size=100, color=LEADER), buff=0.7), r"the rise pays: boats stand alone", LEADER),
+                B.Panel(B.row(D.gavel(2.0), B.note_(r"high margin", HOLD, 52), label("=", font_size=110), B.note_(r"loyal customers", COMPETE, 52), buff=0.6), r"the trap: a high margin cuts both ways", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def staples(self):

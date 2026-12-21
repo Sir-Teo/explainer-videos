@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ12.common import *  # noqa: F403
 
 WAR = "#F2788F"
@@ -108,19 +111,7 @@ class Cartels(VoiceoverScene):
         lo, hi = L["overcharge_musd"]
         slo, shi = L["sales_musd"]
         plo, phi = L["overcharge_pct"]
-        rows = VGroup(
-            label(r"an overcharge: \ what buyers paid, \ minus what they would have paid without the cartel",
-                  font_size=24),
-            label(r"the price without the cartel is never seen: \ it must be estimated", font_size=24, color=GREY_A),
-            label(rf"lysine, \ 1992--95: \ sales of \${slo} to {shi} million in America; \ an overcharge of \${lo} to "
-                  rf"{hi} million", font_size=23, color=PRICE),
-            label(rf"so prices {plo} to {phi} percent above the competitive level \ (Connor's estimate)",
-                  font_size=24, color=CARTEL),
-            label(r"and the price war before the cartel? \ below cost: \ not a fair benchmark either", font_size=23,
-                  color=HOLD),
-            label(r"how big are overcharges in general? \ chapter 14's dial", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
-        tag = published_tag(r"Connor, Choices 13(3) (1998), p.\ 17", corner=DR, font_size=13)
+        tag = published_tag(r"Connor, Choices 13(3) (1998), p.\ 17", corner=DR, font_size=16)
         with self.voiceover(
             "What did the lysine cartel cost its buyers? <bookmark mark='a'/> The overcharge is what buyers paid "
             "minus what they would have paid without the cartel. <bookmark mark='b'/> The second price is never "
@@ -133,10 +124,15 @@ class Cartels(VoiceoverScene):
             "cartel. <bookmark mark='f'/> How large overcharges are across hundreds of cartels is chapter fourteen's "
             "dial."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.sack(2.4), label(r"\$ ?", font_size=140, color=CARTEL), buff=1.0), r"what did the lysine cartel cost its buyers?", CARTEL),
+                B.Panel(B.row(B.stack([(r"without the cartel", 4, GREY_B), (r"the overcharge", 1, CARTEL)], height=3.2)), r"what they paid, minus what they'd have paid", CARTEL),
+                B.Panel(B.row(B.pic("eye_crossed", 2.4), D.gavel(2.2), D.calculator(1.7), buff=1.0), r"never seen, so estimated, and fought over in court", GREY_A),
+                B.Panel(B.row(B.named(label(rf"\${slo:.0f}--{shi:.0f}m", font_size=88, color=GREY_A), r"American sales", GREY_A, 42), B.named(label(rf"\${lo:.0f}--{hi:.0f}m", font_size=88, color=CARTEL), r"overcharged", CARTEL, 42), buff=1.6), r"Connor's estimate", CARTEL),
+                B.Panel(B.say_(rf"$+{plo:.0f}$ to $+{phi:.0f}\%$", CARTEL, 160), r"above the competitive price", CARTEL),
+                B.Panel(VGroup(B.plot((lambda x: 0.45, GREY_B), (lambda x: 0.2 if 0.25 < x < 0.5 else (0.62 if x >= 0.5 else 0.45), CARTEL), names=((r"cost", 1.0, 0.45, GREY_B), (r"price war", 0.375, 0.06, HOLD), (r"cartel", 0.75, 0.74, CARTEL)))), r"the price war is no benchmark (schematic)", HOLD),
+                B.Panel(B.row(B.pic("gauge_face", 2.8), B.say_(r"chapter 14", E.ACCENT, 80), buff=0.9), r"how large, across hundreds of cartels?", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def leniency(self):
