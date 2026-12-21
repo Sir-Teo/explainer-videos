@@ -126,7 +126,10 @@ def main() -> int:
                 jobs += [(f"{pkg}.{m}", cls, f.name, a.w) for f in c.body if isinstance(f, ast.FunctionDef)
                          and any(isinstance(x, ast.Attribute) and x.attr in ("storyboard", "mosaic") for x in ast.walk(f))]
     with ProcessPoolExecutor(a.j) as ex:
-        got = [x for r in ex.map(stills, jobs) for x in r]
+        by_beat = list(ex.map(stills, jobs))
+    with ProcessPoolExecutor(1) as ex:          # what LaTeX collided on, again, alone
+        by_beat = [r if all(im is not None for _, im, _ in r) else ex.submit(stills, j).result() for j, r in zip(jobs, by_beat)]
+    got = [x for r in by_beat for x in r]
     broken = [g for g in got if g[1] is None]
     for name, _, why in broken:
         print(f"BROKEN {name}\n{why}")

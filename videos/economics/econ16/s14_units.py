@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -16,21 +19,7 @@ class Units(VoiceoverScene):
 
     def treasury(self):
         t = load("spectrum")["treasury"]
-        rows = VGroup(
-            label(r"the Treasury sells billions of identical bills at once: \ each bidder says how many, \ at what "
-                  r"yield", font_size=23),
-            label(rf"from {t['bills_first']}: \ pay your own bid \ (``multiple-price'', \ or pay-as-bid)",
-                  font_size=24, color=FIRST),
-            label(r"Milton Friedman, \ 1960: \ charge every winner the same price, \ the lowest accepted",
-                  font_size=24, color=SECOND),
-            label(r"then bidders need not guess the market, \ and bid what the bills are worth to them",
-                  font_size=23, color=SECOND),
-            label(r"1991: \ broken auction rules; \ 1992: \ an experiment on two- and five-year notes",
-                  font_size=23, color=GREY_A),
-            label(rf"{t['all_single_price']}: \ one price for every auction, \ on evidence the Treasury called "
-                  r"not unambiguous", font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Garbade and Ingber, NY Fed Current Issues 11(2) (2005)", corner=DR, font_size=13)
+        tag = published_tag(r"Garbade and Ingber, NY Fed Current Issues 11(2) (2005)", corner=DR, font_size=16)
         with self.voiceover(
             "Some auctions sell many identical units at once. <bookmark mark='a'/> The American Treasury sells "
             "billions of dollars of bills and notes at a time, and each bidder says how many it wants, at what "
@@ -43,10 +32,15 @@ class Units(VoiceoverScene):
             "<bookmark mark='f'/> In 1998 it moved every auction to a single price, though its own studies of the "
             "experiment could not say for certain that it had saved money."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.many(lambda k: D.certificate(1.8, title="BILL"), 8, 4, 0.3), r"many identical things, sold at once", E.ACCENT),
+                B.Panel(B.row(D.capitol(3.0), B.note_(r"how many? at what yield?", GREY_A, 44), buff=1.0), r"billions of dollars at a time", GREY_A),
+                B.Panel(B.bars([(3.0, "", "", FIRST), (2.6, "", "", FIRST), (2.3, "", "", FIRST), (1.9, "", "", FIRST)], width=1.3, buff=0.5), rf"from {t['bills_first']}: each pays its own bid", FIRST),
+                B.Panel(B.bars([(1.9, "", "", SECOND)] * 4, width=1.3, buff=0.5, top=3.0), r"Friedman, 1960: one price for every winner", SECOND),
+                B.Panel(B.row(D.person(2.8, color=SECOND), B.bubble(r"what is it worth to me?", SECOND, 46), buff=0.4), r"then nobody needs to guess the market", SECOND),
+                B.Panel(B.row(D.rating_stamp("BROKEN", 3.0, HOLD), D.flask(2.8), buff=1.4), r"a scandal in 1991, then an experiment", HOLD),
+                B.Panel(B.row(label(rf"{t['all_single_price']}", font_size=130, color=E.ACCENT), B.bars([(1.9, "", "", SECOND)] * 3, width=1.0, buff=0.4, top=2.4), buff=1.6), r"one price everywhere, on unclear evidence", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def reduction(self):
@@ -111,21 +105,8 @@ class Units(VoiceoverScene):
         self.clear_scene()
 
     def electricity(self):
-        rows = VGroup(
-            label(r"electricity markets: \ generators offer power at prices, \ cheapest first, \ until demand is met",
-                  font_size=23),
-            label(r"most pay every generator the same price: \ the offer of the last one needed", font_size=23,
-                  color=SECOND),
-            label(r"Britain, \ 2001: \ the Pool's single price gave way to trading \ with a market that pays each "
-                  r"its own offer", font_size=22, color=FIRST),
-            label(r"the hope: \ lower prices; \ the theory: \ generators would offer what they expect the price to be",
-                  font_size=22, color=GREY_A),
-            label(r"2022: \ when gas set the price paid to every generator, \ Europe asked again; \ its regulators "
-                  r"kept the single price", font_size=22, color=GREY_A),
-            label(r"pay-as-bid changes how bidders bid \ more than what they pay", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Krishna, \emph{Auction Theory}, chs.\ 12--13; \ Wolak, in \emph{Handbook of "
-                            r"Industrial Organization} (2021)", corner=DR, font_size=12)
+                            r"Industrial Organization} (2021)", corner=DR, font_size=16)
         with self.voiceover(
             "Electricity markets face the same choice every day. <bookmark mark='a'/> Generators offer power at "
             "prices, and the market takes the cheapest offers first until demand is met. "
@@ -138,8 +119,13 @@ class Units(VoiceoverScene):
             "review, kept the single price. <bookmark mark='f'/> Paying the bids changes how people bid, more than "
             "what they end up paying."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("light_bulb", 2.4), D.gavel(2.6), buff=1.4), r"electricity, auctioned every day", E.ACCENT),
+                B.Panel(B.bars([(0.4, "", r"wind", SECOND), (0.9, "", r"nuclear", SECOND), (1.7, "", r"gas", SECOND), (3.0, "", r"old gas", GREY_D)], width=1.8, buff=0.3), r"cheapest first, until demand is met (schematic)", GREY_A),
+                B.Panel(B.bars([(1.7, "", r"wind", SECOND), (1.7, "", r"nuclear", SECOND), (1.7, "", r"gas", PRICE)], width=1.8, buff=0.3, top=2.6), r"all are paid what the last one needed", SECOND),
+                B.Panel(B.bars([(0.4, "", r"wind", FIRST), (0.9, "", r"nuclear", FIRST), (1.7, "", r"gas", FIRST)], width=1.8, buff=0.3, top=2.6), r"Britain, 2001: pay each its own offer", FIRST),
+                B.Panel(B.bars([(1.6, "", r"wind", FIRST), (1.65, "", r"nuclear", FIRST), (1.7, "", r"gas", FIRST)], width=1.8, buff=0.3, top=2.6), r"but then everyone offers the going price", HOLD),
+                B.Panel(B.row(D.flame(3.0), label(r"2022", font_size=120, color=HOLD), buff=1.4), r"gas set the price; Europe kept the rule", GREY_A),
+                B.Panel(B.then(B.note_(r"pay the bids", FIRST, 46), B.note_(r"the bids change", E.ACCENT, 46)), r"more than what they end up paying", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

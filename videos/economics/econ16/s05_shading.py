@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -13,22 +16,6 @@ class Shading(VoiceoverScene):
         self.meaning()
 
     def derive(self):
-        head = label(r"values uniform on 0 to 1; \ n bidders; \ guess that rivals bid $\beta(w) = c\,w$",
-                     font_size=26, color=GREY_A).to_edge(UP, buff=0.45)
-        steps = VGroup(
-            MathTex(r"\Pr(\text{beat one rival}) = \Pr(c\,w < b) = \frac{b}{c}", font_size=36),
-            MathTex(r"\Pr(\text{win}) = \Big(\frac{b}{c}\Big)^{n-1}", font_size=36),
-            MathTex(r"\pi(b) = (v - b)\Big(\frac{b}{c}\Big)^{n-1}", font_size=40, color=FIRST),
-            MathTex(r"\pi'(b) = 0:\quad -\Big(\frac{b}{c}\Big)^{n-1} + (v-b)\,\frac{(n-1)\,b^{n-2}}{c^{n-1}} = 0",
-                    font_size=34),
-            MathTex(r"b = \frac{n-1}{n}\,v", font_size=46, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.45)
-        side = VGroup(
-            label(r"bid higher: \ win more often", font_size=21, color=YOU),
-            label(r"bid higher: \ keep less when you win", font_size=21, color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(steps[2], RIGHT, buff=0.5)
-        foot = label(r"$c$ cancels: \ whatever the rivals' slope, \ your best slope is $(n-1)/n$; \ so all bid that "
-                     r"way: \ an equilibrium", font_size=22, color=GREY_A).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "How much should you shade in sale A? Here is the derivation, for values spread evenly from nothing to "
             "one, in units of a hundred shells, and n bidders. Guess that each rival bids a fixed fraction c of their "
@@ -42,19 +29,15 @@ class Shading(VoiceoverScene):
             "the equilibrium, and with four bidders it is three quarters, which made your best bid in Play it fifty-"
             "two and a half."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(steps[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(steps[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(steps[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(side), FadeIn(steps[3]))
-            vo.wait_until("e")
-            self.play(FadeIn(steps[4], scale=1.1))
-            vo.wait_until("f")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.4, color=YOU), B.people(3, GREY_B, 1.8), buff=1.6), r"rivals bid a fraction $c$ of their value", GREY_A),
+                B.Panel(MathTex(r"\Pr(\text{beat one rival}) = \frac{b}{c}", font_size=96), r"one rival is below your bid", WHITE),
+                B.Panel(MathTex(r"\Pr(\text{win}) = \Big(\frac{b}{c}\Big)^{n-1}", font_size=100), r"you must beat them all", WHITE),
+                B.Panel(MathTex(r"\pi(b) = (v - b)\Big(\frac{b}{c}\Big)^{n-1}", font_size=100, color=FIRST), r"what you keep, times how often you win", FIRST),
+                B.Panel(B.plot((lambda x: 0.92 * x ** 3, YOU), (lambda x: 0.92 * (1 - x), HOLD), (lambda x: 0.85 * 9.48 * x ** 3 * (1 - x), E.ACCENT)), r"win more often, keep less: the best is between", E.ACCENT),
+                B.Panel(MathTex(r"b = \frac{n-1}{n}\,v", font_size=140, color=E.ACCENT), r"with four bidders, three quarters of your value", E.ACCENT),
+                B.Panel(B.bars([(70, r"70", r"your value", YOU), (52.5, r"52.5", r"your best bid", FIRST)], width=1.8, buff=2.4), r"$c$ cancelled: an equilibrium", FIRST),
+            ])
         self.clear_scene()
 
     def picture(self):
@@ -98,16 +81,7 @@ class Shading(VoiceoverScene):
         self.clear_scene()
 
     def meaning(self):
-        rows = VGroup(
-            MathTex(r"\beta(v) = \mathbb{E}\big[\,Y \;\big|\; Y < v\,\big]", font_size=46, color=E.ACCENT),
-            label(r"$Y$: \ the highest of the rivals' values", font_size=24, color=GREY_A),
-            label(r"bid what you would expect to pay in a second-price auction, \ if you won", font_size=26,
-                  color=FIRST),
-            label(r"Play it: \ the highest of three rivals' values, \ given it's below 70, \ averages 52.5",
-                  font_size=24, color=YOU),
-            label(r"true for any spread of private values, \ not just the even one", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
-        tag = published_tag(r"Vickrey (1961); \ Krishna, \emph{Auction Theory}, ch.\ 2", corner=DR, font_size=13)
+        tag = published_tag(r"Vickrey (1961); \ Krishna, \emph{Auction Theory}, ch.\ 2", corner=DR, font_size=16)
         with self.voiceover(
             "There is a neater way to say what the equilibrium bid is. <bookmark mark='a'/> Call Y the highest of "
             "the rivals' values. <bookmark mark='b'/> Your bid is what you would expect to pay in a second-price "
@@ -116,8 +90,11 @@ class Shading(VoiceoverScene):
             "<bookmark mark='d'/> And this holds for any spread of private values, not just the even one. Sale A "
             "and sale B are starting to look like the same thing in different clothes."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"\beta(v) = \mathbb{E}\big[\,Y \;\big|\; Y < v\,\big]", font_size=110, color=E.ACCENT), r"a neater way to say it", E.ACCENT),
+                B.Panel(B.row(*[B.bars([(v, "", "", c)], height=3 * v / 70, width=1.1) for v, c in ((52.5, SECOND), (34, GREY_C), (18, GREY_C))], buff=0.7, edge=DOWN), r"$Y$: the highest of the rivals", GREY_A),
+                B.Panel(B.row(B.pic("envelope", 2.4), label("=", font_size=110), B.named(B.pic("envelope", 2.4), r"second price", SECOND, 38), buff=1.0), r"bid what you'd expect to pay in sale B", FIRST),
+                B.Panel(B.bars([(70, r"70", r"your value", YOU), (52.5, r"52.5", r"the top rival, on average", SECOND), (52.5, r"52.5", r"your best bid in A", FIRST)], width=1.6, buff=2.4), r"exactly your bid in Play it", YOU),
+                B.Panel(B.row(*[B.curve(f, 0, 2.6, SECOND) for f in (lambda x: 1.4, lambda x: 2.4 * np.exp(-((x - 0.8) / 0.5) ** 2), lambda x: 0.4 + 0.75 * x)], buff=1.0, edge=DOWN), r"true for any spread of values", GREY_A),
+            ], tag=tag)
         self.clear_scene()

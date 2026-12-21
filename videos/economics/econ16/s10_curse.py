@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -184,20 +187,8 @@ class Curse(VoiceoverScene):
         self.clear_scene()
 
     def defence(self):
-        rows = VGroup(
-            label(r"the cure: \ bid as if your estimate were the highest, \ because when you win, \ it is",
-                  font_size=24, color=E.ACCENT),
-            label(r"the equilibrium shades further still: \ the price a winner pays must be worth it, \ given that it "
-                  r"won", font_size=23),
-            label(r"an English clock helps: \ rivals who quit reveal their estimates, \ and the winner learns",
-                  font_size=23, color=SECOND),
-            label(r"Milgrom and Weber's linkage principle: \ the more the price tracks others' information, \ the "
-                  r"less the curse", font_size=22, color=SECOND),
-            label(r"experienced bidders can learn it; \ in the laboratory, \ novices fall for it, \ and learn only "
-                  r"slowly", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Milgrom and Weber, Econometrica 50(5) (1982); \ Kagel and Levin, \emph{Common Value "
-                            r"Auctions and the Winner's Curse} (2002)", corner=DR, font_size=12)
+                            r"Auctions and the Winner's Curse} (2002)", corner=DR, font_size=16)
         with self.voiceover(
             "What should a bidder do? <bookmark mark='a'/> Bid as if your estimate were the highest, because when "
             "you win, it is. Ask what the thing is worth given that you won, not what it is worth. "
@@ -210,8 +201,12 @@ class Curse(VoiceoverScene):
             "it. In the laboratory, John Kagel and Dan Levin found that people new to such auctions fall for the "
             "curse, and learn to avoid it only slowly."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.8, color=YOU), D.trophy(2.4), label("?", font_size=140, color=CURSE), buff=0.8), r"so what should a bidder do?", E.ACCENT),
+                B.Panel(B.bars([(v, "", "", CURSE if k == 5 else GREY_C) for k, v in enumerate((1.1, 1.5, 1.8, 2.0, 2.3, 3.0))], width=1.0, buff=0.4), r"bid as if yours were the highest guess", E.ACCENT),
+                B.Panel(B.bars([(3.0, r"your guess", "", CURSE), (2.3, r"worth, if you won", "", VALUE), (1.9, r"your bid", "", YOU)], width=1.7, buff=2.0), r"then shade further still (schematic)", YOU),
+                B.Panel(B.row(B.people(5, SECOND, 1.7, lit=(0, 1), buff=0.35), B.bubble(r"I'm out", GREY_B, 44), buff=0.6), r"on an open clock, rivals tell you something", SECOND),
+                B.Panel(B.then(D.magnifier(0.9), B.named(D.person(1.8, color=YOU), r"less fear", YOU, 36), B.named(B.coins(5, 1.9), r"higher bids", PRICE, 36)), r"more information, less curse", SECOND),
+                B.Panel(B.row(D.flask(2.6), B.plot((lambda x: 0.85 - 0.45 * x, CURSE), w=5.0, h=2.8), buff=1.2), r"people learn it, slowly (schematic)", GREY_A),
+            ], tag=tag)
         self.clear_scene()

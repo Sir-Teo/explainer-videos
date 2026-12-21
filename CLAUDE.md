@@ -37,6 +37,10 @@ Manim videos with local neural narration. See README.md for layout and build com
   scene's: it goes in on them, says them large in the empty part of the frame, or dims the picture for a full sentence
   (`explainer/spotlight.py`); it works on text that knows what it says, so set text with `label` or `wrapped_label`. Charts
   take their axes from `readable_axes` (it is `axes` in Psychology and what Economics' `plane` draws).
+- A beat of words is retold as a storyboard (`explainer/storyboard.py`, imported as `B`): inside the unchanged
+  `self.voiceover(...)`, `B.storyboard(self, vo, "abc", [B.Panel(picture, r"a few words", COLOUR), ...], tag=tag)`, one
+  picture for each thing said, and an outro's recap as `B.mosaic`; a picture that is not to scale says `(schematic)`.
+  `python tools/preview_boards.py <film>` draws every panel as a still in seconds.
 - How the unreleased series are presented on YouTube is `videos/release/`: each film's title and its thumbnail's words and
   picture (`<series>.txt`), and the order they go up in (`PLAN.md`). `python tools/release_kit.py <film|series>` draws the
   thumbnail (pictures in `explainer/thumbs.py`) and writes the text to paste; `tests/test_release.py` checks the rows.

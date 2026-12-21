@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -115,25 +118,6 @@ class Equivalence(VoiceoverScene):
         self.clear_scene()
 
     def theorem(self):
-        head = label(r"why: \ the envelope argument", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.4)
-        eqs = VGroup(
-            MathTex(r"U(v) = v\,P(v) - T(v)", font_size=38),
-            MathTex(r"U'(v) = P(v)", font_size=38, color=YOU),
-            MathTex(r"U(v) = U(0) + \int_0^v P(s)\,ds", font_size=38, color=YOU),
-            MathTex(r"T(v) = v\,P(v) - \int_0^v P(s)\,ds - U(0)", font_size=40, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(LEFT * 2.3 + UP * 0.2)
-        keys = VGroup(
-            label(r"$P$: \ the chance a value $v$ wins; \ $T$: \ its expected payment", font_size=20, color=GREY_A),
-            label(r"a bidder who could pretend to have \\ value $v + dv$ gains just $P(v)\,dv$", font_size=20,
-                  color=YOU),
-            label(r"so payments are fixed by who wins, \\ and by what the lowest type gets", font_size=21,
-                  color=E.ACCENT),
-            label(r"highest value wins: \ $P(v) = v^{n-1}$; \\ lowest gets nothing: \ $U(0) = 0$", font_size=21,
-                  color=PRICE),
-            label(r"then $T(v) = \tfrac{n-1}{n}\,v^n$ in every format", font_size=22, color=PRICE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.4)
-        foot = label(r"Vickrey (1961); \ Myerson (1981); \ Riley and Samuelson (1981)", font_size=19,
-                     color=GREY_B).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             "Why must they match? The argument is short. <bookmark mark='a'/> Take a bidder with value v. Let P be "
             "its chance of winning, and T its expected payment, so its expected gain U is v times P minus T. "
@@ -147,33 +131,19 @@ class Equivalence(VoiceoverScene):
             "expects the same. Vickrey saw it in 1961; Roger Myerson, and John Riley with William Samuelson, proved "
             "it in general in 1981."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(foot))
-            vo.wait_until("a")
-            self.play(FadeIn(eqs[0]), FadeIn(keys[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]), FadeIn(keys[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(eqs[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(eqs[3]), FadeIn(keys[2]))
-            vo.wait_until("e")
-            self.play(FadeIn(keys[3]))
-            vo.wait_until("f")
-            self.play(FadeIn(keys[4]))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[B.bars([(1, "", "", c)], height=2.8, width=1.0) for c in (FIRST, SECOND, FIRST, SECOND, ALLPAY)], buff=0.5), r"why must all five match?", E.ACCENT),
+                B.Panel(MathTex(r"U(v) = v\,P(v) - T(v)", font_size=110), r"gain: value times chance, less payment", WHITE),
+                B.Panel(VGroup(B.plot((lambda x: 0.9 * x ** 3, YOU)), Line([4.2, 0.35, 0], [6.2, 2.75, 0], stroke_width=7, color=WHITE)), r"the slope of your gain is your chance: $U' = P$", YOU),
+                B.Panel(VGroup(Polygon(*[[6.6 * x, 3.5 * 0.9 * x ** 3, 0] for x in np.linspace(0, 0.9, 40)], [5.94, 0, 0], stroke_width=0, fill_color=YOU, fill_opacity=0.45), B.plot((lambda x: 0.9 * x ** 3, YOU)), label(r"$P$", font_size=60, color=YOU).move_to([6.2, 3.5, 0])), r"so your gain is the area under $P$", YOU),
+                B.Panel(MathTex(r"T(v) = v\,P(v) - \int_0^v P(s)\,ds - U(0)", font_size=84, color=E.ACCENT), r"who wins, and what the lowest gets: nothing else", E.ACCENT),
+                B.Panel(B.row(D.trophy(2.6), MathTex(r"P(v) = v^{\,n-1}", font_size=90, color=PRICE), buff=1.2), r"the highest value wins, in all five", PRICE),
+                B.Panel(B.row(*[B.coins(5, 2.4, color=c) for c in (FIRST, SECOND, FIRST, SECOND, ALLPAY)], buff=0.7), r"so the seller expects the same from each", E.ACCENT),
+            ])
         self.clear_scene()
 
     def six(self):
         p = load("playit")
-        rows = VGroup(
-            MathTex(r"U(v) = \int_0^v s^{\,n-1}\,ds = \frac{v^{\,n}}{n}", font_size=44, color=YOU),
-            label(rf"Play it: \ $v = 0.7$, \ $n = 4$: \ $0.7^4 / 4 = 0.060$, \ so {p['profit_first']:.1f} shells in "
-                  r"either sale", font_size=26, color=YOU),
-            label(r"the bidder's profit is equivalent too, \ and for the same reason", font_size=24, color=GREY_A),
-            label(r"so the choice of format turns on everything the theorem assumes away:", font_size=25,
-                  color=E.ACCENT),
-            label(r"risk, \ shared values, \ unequal bidders, \ collusion, \ who turns up", font_size=25,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "And now the six shells from Play it. <bookmark mark='a'/> Your expected gain is the area under P, which "
             "for four bidders with even values is v to the fourth over four. With a value of seven tenths, that is "
@@ -183,13 +153,11 @@ class Equivalence(VoiceoverScene):
             "away. <bookmark mark='d'/> Bidders who fear risk, values that are shared, bidders who are unequal, "
             "bidders who collude, and who turns up at all. That is the rest of this part."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.coins(6, 2.8), label(r"6 shells", font_size=90, color=YOU), buff=1.2), r"back to Play it", YOU),
+                B.Panel(MathTex(r"\frac{v^{\,n}}{n} = \frac{0.7^4}{4} = 0.06", font_size=110, color=YOU), r"six shells, in either sale", YOU),
+                B.Panel(B.bars([(p["profit_first"], f"{p['profit_first']:.1f}", r"sale A", FIRST), (p["profit_first"], f"{p['profit_first']:.1f}", r"sale B", SECOND)], width=1.8, buff=2.2), r"the bidder's profit matches too", GREY_A),
+                B.Panel(B.row(D.scales(3.2), D.gavel(2.6), buff=1.4), r"so what matters is what it assumed away", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 1.9), D.pumpjack(2.4), B.pic("heights", 1.9), B.people(3, HOLD, 1.3, buff=0.02), buff=0.9), r"risk, shared values, unequal bidders, collusion", HOLD),
+            ])
         self.clear_scene()

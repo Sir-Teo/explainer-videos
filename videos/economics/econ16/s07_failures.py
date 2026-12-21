@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -103,41 +106,8 @@ class Failures(VoiceoverScene):
         self.clear_scene()
 
     def table(self):
-        head = label(r"when the theorem's assumptions fail, \ which format raises more?", font_size=28,
-                     color=E.ACCENT).to_edge(UP, buff=0.4)
-        rows = [
-            (r"bidders fear risk", r"pay-your-bid", r"they shade less to avoid losing", VALUE),
-            (r"the seller fears risk", r"pay-your-bid", r"its price varies less", FIRST),
-            (r"values are linked \ (Milgrom and Weber)", r"the English clock", r"quitters reveal what they knew",
-             SECOND),
-            (r"a strong and a weak bidder \ (Maskin and Riley)", r"it depends", r"pay-your-bid helps the weak one, "
-             r"\ and can misallocate", GREY_A),
-            (r"bidders could collude", r"sealed bids", r"no way to signal or punish in the bidding", HOLD),
-            (r"too few would enter", r"sealed bids", r"a weaker bidder has a chance", HOLD),
-        ]
-        grid = VGroup()
-        for cond, fmt_, why, c in rows:
-            grid.add(VGroup(label(cond, font_size=21, color=c), label(fmt_, font_size=22, color=WHITE),
-                            label(why, font_size=19, color=GREY_A)))
-        widths = (4.9, 2.7, 5.2)
-        x0 = -6.4
-        for i, r in enumerate(grid):
-            y = 1.9 - 0.68 * i
-            x = x0
-            for j, cell in enumerate(r):
-                if cell.width > widths[j] - 0.15:
-                    cell.scale_to_fit_width(widths[j] - 0.15)
-                cell.move_to([x + cell.width / 2, y, 0])
-                x += widths[j]
-        hdr = VGroup(label(r"if", font_size=20, color=GREY_B).move_to([x0 + 0.1, 2.55, 0], aligned_edge=LEFT),
-                     label(r"favours", font_size=20, color=GREY_B).move_to([x0 + widths[0], 2.55, 0],
-                                                                           aligned_edge=LEFT),
-                     label(r"because", font_size=20, color=GREY_B).move_to([x0 + widths[0] + widths[1], 2.55, 0],
-                                                                           aligned_edge=LEFT))
-        foot = label(r"no format is best everywhere: \ design starts from who the bidders are", font_size=24,
-                     color=E.ACCENT).to_edge(DOWN, buff=0.55)
         tag = published_tag(r"Milgrom and Weber, Econometrica 50(5) (1982); \ Maskin and Riley, RES 67(3) (2000); \ "
-                            r"Klemperer, JEP 16(1) (2002)", corner=DR, font_size=12)
+                            r"Klemperer, JEP 16(1) (2002)", corner=DR, font_size=16)
         with self.voiceover(
             "Put the failures together, and each points somewhere. <bookmark mark='a'/> Bidders who fear risk favour "
             "paying the bids, as we saw, and so does a seller who fears it. <bookmark mark='b'/> When bidders' "
@@ -150,15 +120,12 @@ class Failures(VoiceoverScene):
             "when too few would bother to come. Both favour sealed bids, as chapter ten will show the hard way. "
             "<bookmark mark='e'/> No format is best everywhere. Design starts from who the bidders are."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(hdr), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(grid[0]), FadeIn(grid[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(grid[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(grid[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(grid[4]), FadeIn(grid[5]))
-            vo.wait_until("e")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(B.note_(r"pay your bid", FIRST, 44), r"sealed", GREY_A, 36), label(r"or", font_size=60), B.named(B.note_(r"rising clock", SECOND, 44), r"open", GREY_A, 36), buff=1.0), r"when the theorem fails, which is better?", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 2.4), B.arrow(), B.note_(r"pay your bid", FIRST, 50), buff=0.7), r"if anyone fears risk", FIRST),
+                B.Panel(B.row(D.pumpjack(3.2), B.arrow(), B.note_(r"rising clock", SECOND, 50), buff=0.7), r"if bidders hold clues to a shared value", SECOND),
+                B.Panel(B.row(B.row(D.person(3.2, color=FIRST), D.person(1.6, color=GREY_B), buff=0.4, edge=DOWN), B.arrow(), B.note_(r"it depends", GREY_B, 50), buff=0.7), r"if one is strong and one is weak", GREY_A),
+                B.Panel(B.row(B.people(3, HOLD, 1.8, buff=0.02), B.arrow(), B.pic("envelope", 2.4), buff=0.7), r"if they collude, or stay away: sealed bids", HOLD),
+                B.Panel(B.people(7, E.ACCENT, 1.6), r"start from who the bidders are", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

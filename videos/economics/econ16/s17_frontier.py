@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -64,19 +67,7 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def credible(self):
-        rows = VGroup(
-            label(r"Goethe's problem, \ formalized: \ a seller can cheat in ways bidders can't see", font_size=24),
-            label(r"in a sealed second-price auction, \ a fake second bid just below the winner's is undetectable",
-                  font_size=23, color=HOLD),
-            label(r"Akbarpour and Li (2020): \ among optimal auctions, \ the first-price is the only credible sealed "
-                  r"one", font_size=23, color=FIRST),
-            label(r"and the ascending clock the only credible one in which honesty is dominant", font_size=23,
-                  color=SECOND),
-            label(r"2019: \ the exchanges selling display ads moved from second price to first", font_size=24,
-                  color=E.ACCENT),
-            label(r"buyers could not check the second price they were charged", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Akbarpour and Li, Econometrica 88(2) (2020)", corner=DR, font_size=13)
+        tag = published_tag(r"Akbarpour and Li, Econometrica 88(2) (2020)", corner=DR, font_size=16)
         with self.voiceover(
             "Chapter three's poet comes back. <bookmark mark='a'/> In 2020 Mohammad Akbarpour and Shengwu Li asked "
             "which auctions a seller cannot cheat in without being caught. <bookmark mark='b'/> In a sealed "
@@ -89,26 +80,20 @@ class Frontier(VoiceoverScene):
             "to first. <bookmark mark='f'/> Among the reasons: advertisers, bidding through many layers of software, "
             "could not check the second price they were charged."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.8, color=GREY_A), D.book(2.0), buff=0.7), r"the poet's problem again", E.ACCENT),
+                B.Panel(B.row(D.gavel(2.8), B.pic("mask", 2.6), buff=1.4), r"which auctions can a seller not rig?", E.ACCENT),
+                B.Panel(B.bars([(100, r"100", r"your bid", YOU), (99, r"99", r"a fake", HOLD), (60, r"60", r"the real second", GREY_B)], width=1.6, buff=1.6), r"second price: a fake bid nobody can spot", HOLD),
+                B.Panel(B.row(B.pic("envelope", 2.6), B.bubble(r"I pay what I bid", FIRST, 46), buff=0.6), r"first price: nothing to fake", FIRST),
+                B.Panel(B.row(D.gavel(2.8), B.people(4, SECOND, 1.6), buff=1.2), r"an open clock: everyone sees the price rise", SECOND),
+                B.Panel(B.then(B.note_(r"second price", SECOND, 46), B.note_(r"first price", FIRST, 46)), r"2019: the ad exchanges switch", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=YOU), *[B.note_(r"software", GREY_B, 34) for _ in range(3)], label("?", font_size=120, color=HOLD), buff=0.35), r"the buyers could not check what they were charged", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def machines(self):
-        rows = VGroup(
-            label(r"most advertisers no longer bid: \ they set a budget and a target, \ and software bids for them",
-                  font_size=23),
-            label(r"the software maximizes value bought, \ subject to a return on each dollar: \ not profit",
-                  font_size=23, color=ALLPAY),
-            label(r"then even Vickrey's auction loses its dominant strategy", font_size=23, color=HOLD),
-            label(r"the guarantee: \ at least half the best possible value \ (Aggarwal, \ Badanidiyuru and Mehta, "
-                  r"\ 2019)", font_size=22, color=E.ACCENT),
-            label(r"and a seller who learns reserves from past bids \ teaches bidders to shade, \ to lower the next "
-                  r"reserve", font_size=22, color=RESERVE),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Aggarwal, Badanidiyuru and Mehta, WINE (2019); \ Amin, Rostamizadeh and Syed, NeurIPS "
-                            r"(2013)", corner=DR, font_size=12)
+                            r"(2013)", corner=DR, font_size=16)
         with self.voiceover(
             "The bidders are changing too. <bookmark mark='a'/> Most advertisers no longer choose bids. They set a "
             "budget and a target, so many dollars of sales per dollar spent, and the platform's software bids for "
@@ -121,22 +106,17 @@ class Frontier(VoiceoverScene):
             "who sets tomorrow's reserve from today's bids gives bidders a reason to bid low today, to lower "
             "tomorrow's reserve."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=GREY_B), B.arrow(), D.laptop(3.2), buff=0.7), r"the bidders are changing", E.ACCENT),
+                B.Panel(B.row(B.note_(r"budget", ALLPAY, 50), B.note_(r"target", ALLPAY, 50), B.arrow(), D.laptop(3.0), buff=0.5), r"you set a budget; software bids", ALLPAY),
+                B.Panel(B.row(B.named(B.coins(6, 2.4), r"the most value", ALLPAY, 38), B.named(B.crossed(B.coins(3, 1.6, color=GREY_C)), r"not profit", HOLD, 38), buff=2.4), r"it isn't after what the theorems assumed", HOLD),
+                B.Panel(B.crossed(B.note_(r"bid your value", SECOND, 70)), r"even Vickrey's advice fails", HOLD),
+                B.Panel(B.donut(0.5, E.ACCENT, says=r"$\geq \frac{1}{2}$"), r"what survives: half the best, at least", E.ACCENT),
+                B.Panel(B.then(B.named(B.coins(2, 1.2, color=YOU), r"low bid today", YOU, 36), B.named(D.price_tag("low", 2.0, color=RESERVE), r"low reserve tomorrow", RESERVE, 36), buff=0.8), r"and learning sellers get gamed", RESERVE),
+            ], tag=tag)
         self.clear_scene()
 
     def open_q(self):
-        head = label(r"open questions", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        qs = VGroup(
-            label(r"when machines bid against machines, \ what equilibrium, \ if any, \ do they reach?", font_size=24),
-            label(r"can a seller learn reserves without being gamed, \ and how fast?", font_size=24, color=RESERVE),
-            label(r"how should auctions sell things that come in packages, \ such as compute, \ spectrum and "
-                  r"electricity at once?", font_size=24, color=SECOND),
-            label(r"when an auction design is copied, \ how do we know it fits the new bidders?", font_size=24,
-                  color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "So the frontier has open questions. <bookmark mark='a'/> When software bids against software, what "
             "equilibrium do they reach, if any? <bookmark mark='b'/> Can a seller learn the right reserve without "
@@ -145,8 +125,11 @@ class Frontier(VoiceoverScene):
             "when a design is copied from one country or one market to another, how do we know it fits the new "
             "bidders? The Dutch learned that one the expensive way."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(qs[0], shift=RIGHT * 0.2))
-            for mk, r in zip("bcd", qs[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.gavel(2.8), label(r"?", font_size=200, color=E.ACCENT), buff=1.0), r"open questions", E.ACCENT),
+                B.Panel(B.row(D.laptop(3.2), label(r"vs", font_size=70), D.laptop(3.2), buff=0.8), r"machines against machines", GREY_A),
+                B.Panel(B.row(D.price_tag("?", 2.4, color=RESERVE), B.pic("mask", 2.6), buff=1.4), r"can a seller learn without being gamed?", RESERVE),
+                B.Panel(B.row(D.server_rack(2.8), D.cell_tower(2.8), B.pic("light_bulb", 2.0), buff=1.4), r"how to sell things that come in packages?", SECOND),
+                B.Panel(B.row(D.blueprint(2.8), B.arrow(), D.blueprint(2.8), label("?", font_size=130, color=HOLD), buff=0.6), r"a copied design may not fit", HOLD),
+            ])
         self.clear_scene()

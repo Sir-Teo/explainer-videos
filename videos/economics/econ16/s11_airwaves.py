@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 NAT = "#C9A0FF"
@@ -17,19 +20,8 @@ class Airwaves(VoiceoverScene):
         self.britain()
 
     def history(self):
-        rows = VGroup(
-            label(r"1927 to 1993: \ American licences given away by hearings, \ then by lottery", font_size=24),
-            label(r"1959: \ Ronald Coase proposes selling them to the highest bidder; \ the FCC is not persuaded",
-                  font_size=24, color=GREY_A),
-            label(r"1993: \ Congress allows auctions; \ the FCC asks economists to design them", font_size=24,
-                  color=SECOND),
-            label(r"the problem: \ hundreds of licences, \ each worth more next to its neighbours", font_size=24,
-                  color=HOLD),
-            label(r"one at a time, \ a bidder can't know what to pay for the first \ without the price of the rest",
-                  font_size=24, color=HOLD),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"Coase, JLE 2 (1959); \ McMillan, JEP 8(3) (1994); \ Milgrom, \emph{Putting Auction "
-                            r"Theory to Work} (2004)", corner=DR, font_size=12)
+                            r"Theory to Work} (2004)", corner=DR, font_size=16)
         with self.voiceover(
             "For most of the twentieth century, American governments gave radio licences away. "
             "<bookmark mark='a'/> The Federal Communications Commission held hearings to decide who deserved them, "
@@ -41,10 +33,14 @@ class Airwaves(VoiceoverScene):
             "more than the sum of its scraps. <bookmark mark='e'/> Sold one at a time, a bidder could not know what "
             "to pay for the first licence without knowing the price of the rest."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.cell_tower(3.4), D.microphone(2.2), buff=1.6), r"who gets the airwaves?", E.ACCENT),
+                B.Panel(B.row(B.named(D.scales(2.6), r"by hearing", GREY_A, 38), B.named(B.pic("dice", 2.1), r"by lottery", GREY_A, 38), buff=2.0), r"for decades, given away", GREY_A),
+                B.Panel(B.row(D.person(2.8, color=SECOND), B.bubble(r"sell them", SECOND, 48), B.bubble(r"are you joking?", HOLD, 48), buff=0.4), r"Ronald Coase, 1959", SECOND),
+                B.Panel(B.row(D.capitol(3.2), D.gavel(2.8), buff=1.2), r"1993: Congress allows auctions", SECOND),
+                B.Panel(B.many(lambda k: Square(0.62, stroke_width=0, fill_color=PRICE if k in (12, 13, 14, 23, 24, 25) else GREY_D, fill_opacity=0.95), 44, 11, 0.1), r"each is worth more next to its neighbours", PRICE),
+                B.Panel(B.row(Square(1.6, stroke_width=0, fill_color=PRICE, fill_opacity=0.95), D.price_tag("?", 2.2), *[Square(1.6, stroke_width=4, stroke_color=GREY_C) for _ in range(2)], buff=0.6), r"what is the first worth, without the rest?", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def saa(self):
@@ -145,19 +141,7 @@ class Airwaves(VoiceoverScene):
 
     def britain(self):
         uk = load("spectrum")["uk"]
-        rows = VGroup(
-            label(r"Britain, \ 2000: \ four incumbents, \ and the design's first question was entry", font_size=24),
-            label(r"with four licences, \ four incumbents might scare everyone else away", font_size=23,
-                  color=HOLD),
-            label(r"so five licences, \ and the largest reserved for a newcomer", font_size=24, color=SECOND),
-            label(rf"{uk['bidders']} bidders; \ {uk['rounds']} rounds; \ \pounds{uk['revenue_bn_gbp']} billion",
-                  font_size=26, color=PRICE),
-            label(rf"Vodafone paid about \pounds{uk['vodafone_bn_gbp']} billion for one licence; \ every licence "
-                  rf"went for over \pounds{uk['cheapest_over_bn_gbp']} billion", font_size=22, color=GREY_A),
-            label(r"the companies overpaid, \ said some, \ as the telecom bubble burst; \ the designers replied "
-                  r"that a sunk price doesn't raise a phone bill", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
-        tag = published_tag(r"Binmore and Klemperer, EJ 112(478) (2002)", corner=DR, font_size=13)
+        tag = published_tag(r"Binmore and Klemperer, EJ 112(478) (2002)", corner=DR, font_size=16)
         with self.voiceover(
             "Britain's sale of 2000 faced a different problem first. <bookmark mark='a'/> There were four "
             "established mobile companies, and an auction is only as good as its bidders. <bookmark mark='b'/> With "
@@ -170,8 +154,13 @@ class Airwaves(VoiceoverScene):
             "some said the companies had been fleeced. The designers replied that the price of a licence, once paid, "
             "is sunk: it does not raise anyone's phone bill, which is set by competition, as part ten showed."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.cell_tower(3.4), label(r"2000", font_size=130, color=E.ACCENT), buff=1.4), r"Britain had a different problem", E.ACCENT),
+                B.Panel(B.row(*[D.phone(2.6, screen=GREY_B) for _ in range(4)], buff=0.8), r"four companies already in the market", GREY_A),
+                B.Panel(B.many(lambda k: B.note_(r"licence", GREY_B, 34, 2.0) if k < 4 else D.person(1.3, color=SECOND if k == 99 else FIRST), 8, 4, 0.5), r"four licences, four companies: why come?", HOLD),
+                B.Panel(B.row(*[B.note_(r"licence", GREY_B, 34, 1.9) for _ in range(4)], B.note_(r"new only", SECOND, 44, 2.6), buff=0.3), r"so five, and the largest for a newcomer", SECOND),
+                B.Panel(B.say_(rf"\pounds{uk['revenue_bn_gbp']} billion", PRICE, 150), rf"{uk['bidders']} bidders, {uk['rounds']} rounds", PRICE),
+                B.Panel(B.bars([(uk["vodafone_bn_gbp"], rf"\pounds{uk['vodafone_bn_gbp']}bn", r"Vodafone's", PRICE), (uk["cheapest_over_bn_gbp"], rf"over \pounds{uk['cheapest_over_bn_gbp']}bn", r"the cheapest", GREY_B)], width=1.8, buff=2.6), r"for a single licence", PRICE),
+                B.Panel(B.row(B.crossed(B.coins(6, 2.8)), B.arrow(), D.phone(2.8), buff=0.8), r"a sunk price does not raise a phone bill", GREY_A),
+            ], tag=tag)
         self.clear_scene()

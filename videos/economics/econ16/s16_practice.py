@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -43,21 +46,7 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def values(self):
-        head = label(r"reading values from bids: \ the first-price auction, \ inverted", font_size=28,
-                     color=E.ACCENT).to_edge(UP, buff=0.45)
-        eqs = VGroup(
-            MathTex(r"\max_b\;(v - b)\,G(b)^{\,n-1}", font_size=40),
-            MathTex(r"\Rightarrow\quad v = b + \frac{G(b)}{(n-1)\,g(b)}", font_size=46, color=FIRST),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.5)
-        rows = VGroup(
-            label(r"$G$: \ the spread of rivals' bids, \ seen in the data; \ $g$: \ its density", font_size=23,
-                  color=GREY_A),
-            label(r"each bid, \ plus a markup read off the bids, \ is the value behind it", font_size=24,
-                  color=FIRST),
-            label(r"Guerre, \ Perrigne and Vuong (2000): \ values, \ and so reserves and designs, \ from bids alone",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).next_to(eqs, DOWN, buff=0.5)
-        tag = published_tag(r"Guerre, Perrigne and Vuong, Econometrica 68(3) (2000)", corner=DR, font_size=13)
+        tag = published_tag(r"Guerre, Perrigne and Vuong, Econometrica 68(3) (2000)", corner=DR, font_size=16)
         with self.voiceover(
             "The first thing an auction economist needs is the bidders' values, which nobody reveals. "
             "<bookmark mark='a'/> In a first-price auction, each bidder chooses its bid to maximize its value less "
@@ -68,34 +57,19 @@ class Practice(VoiceoverScene):
             "this into an estimator in 2000. With the values in hand, a seller can compute the best reserve, or "
             "simulate a different format, from bids alone."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(eqs[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(eqs[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[2]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.8, color=VALUE), label("?", font_size=150, color=VALUE), buff=0.8), r"what is it worth to each bidder?", E.ACCENT),
+                B.Panel(MathTex(r"\max_b\;(v - b)\,G(b)^{\,n-1}", font_size=110), r"what each bidder solves", WHITE),
+                B.Panel(MathTex(r"v = b + \frac{G(b)}{(n-1)\,g(b)}", font_size=110, color=FIRST), r"turned around: the value behind the bid", FIRST),
+                B.Panel(B.row(*[Line(ORIGIN, UP * h, stroke_width=14, color=FIRST) for h in (0.6, 1.1, 1.9, 2.7, 3.0, 2.5, 1.6, 0.9, 0.4)], buff=0.4, edge=DOWN), r"the markup is read off the spread of bids", GREY_A),
+                B.Panel(B.then(B.pic("envelope", 2.2), D.magnifier(0.9), D.price_tag("value", 2.4, color=VALUE)), r"every bid gives up its value", VALUE),
+                B.Panel(B.row(D.spreadsheet(w=4.0, h=2.6), B.named(D.price_tag("?", 2.0, color=RESERVE), r"best reserve", RESERVE, 38), buff=1.4), r"Guerre, Perrigne and Vuong, 2000", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def work(self):
-        rows = VGroup(
-            label(r"simulate the design on many draws of values, \ as Agora did: \ revenue, \ efficiency, \ the "
-                  r"risk of no sale", font_size=23),
-            label(r"test it on people first: \ laboratory ``wind tunnels'' before a billion-dollar sale",
-                  font_size=23, color=SECOND),
-            label(r"write the rules that theory leaves out: \ ties, \ increments, \ withdrawals, \ deposits",
-                  font_size=23, color=FIRST),
-            label(r"watch for collusion: \ bids that rotate, \ or move together \ (Porter and Zona's road "
-                  r"contracts, 1993)", font_size=23, color=HOLD),
-            label(r"part seventeen designs markets without prices; \ part sixty-one goes inside the platforms",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Porter and Zona, JPE 101(3) (1993); \ Plott, J. Econ.\ Management Strategy 6(3) (1997)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The rest of the work is engineering. <bookmark mark='a'/> Simulate the design on many draws of values, "
             "as Agora did in this part, and measure revenue, efficiency and the risk of no sale. "
@@ -107,8 +81,12 @@ class Practice(VoiceoverScene):
             "Island differed from honest ones. <bookmark mark='e'/> Part seventeen designs markets where prices "
             "can't be used, and part sixty-one goes inside the platforms."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.wrench(2.0), D.gavel(2.6), buff=1.4), r"the rest is engineering", E.ACCENT),
+                B.Panel(B.row(D.laptop(3.6), B.pic("dice", 2.2), buff=1.2), r"simulate it, many times over", GREY_A),
+                B.Panel(B.row(D.flask(2.8), B.people(4, SECOND, 1.5), buff=1.4), r"try it on people first", SECOND),
+                B.Panel(B.many(lambda k: B.note_((r"ties", r"increments", r"withdrawals", r"deposits")[k], FIRST, 44, 3.8), 4, 2, 0.4), r"write the rules that theory leaves out", FIRST),
+                B.Panel(B.row(B.people(4, HOLD, 1.6, buff=0.04), D.magnifier(1.2), buff=0.9), r"and watch for a ring", HOLD),
+                B.Panel(B.row(B.named(B.pic("matching", 2.2), r"part 17", E.ACCENT, 40), B.named(D.phone(2.2), r"part 61", E.ACCENT, 40), buff=2.6), r"markets without prices, and platforms", GREY_A),
+            ], tag=tag)
         self.clear_scene()

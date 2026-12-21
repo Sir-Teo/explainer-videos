@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 MANN = "#F2788F"
@@ -20,21 +23,7 @@ class Wrong(VoiceoverScene):
 
     def digits(self):
         s = load("spectrum")["signals"]["trailing"]
-        head = label(r"the FCC's PCS auction, \ 1996--97: \ US West and McLeod", font_size=28,
-                     color=E.ACCENT).to_edge(UP, buff=0.45)
-        bid = VGroup(label(r"\$313,", font_size=64, color=GREY_A), label(r"378", font_size=64, color=HOLD)).arrange(
-            RIGHT, buff=0.05).next_to(head, DOWN, buff=0.5)
-        rows = VGroup(
-            label(rf"round {s['uswest_bid_round']}: \ US West outbids McLeod for Waterloo, \ Iowa, \ with this bid",
-                  font_size=24),
-            label(rf"378 was the number of another licence: \ Rochester, \ Minnesota, \ which both wanted",
-                  font_size=24, color=HOLD),
-            label(r"the message: \ leave Rochester to us, \ or we fight you here", font_size=25, color=E.ACCENT),
-            label(rf"McLeod took Waterloo back; \ US West won Rochester in round {s['uswest_wins_rochester_round']}",
-                  font_size=23, color=GREY_A),
-            label(r"the FCC later stopped bidders typing their own amounts", font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).next_to(bid, DOWN, buff=0.45)
-        tag = published_tag(r"Cramton and Schwartz, JRE 17(3) (2000)", corner=DR, font_size=13)
+        tag = published_tag(r"Cramton and Schwartz, JRE 17(3) (2000)", corner=DR, font_size=16)
         with self.voiceover(
             "An ascending auction lets bidders talk, through their bids. <bookmark mark='a'/> In an FCC auction in "
             "1996 and 1997, the companies US West and McLeod both wanted licences in the American Midwest. In round "
@@ -47,14 +36,14 @@ class Wrong(VoiceoverScene):
             "enough that the FCC later stopped bidders from typing their own amounts: they choose from a short "
             "menu of increments."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(bid[0]), FadeIn(bid[1]), FadeIn(rows[0]))
-            vo.wait_until("b")
-            self.play(Indicate(bid[1], color=HOLD), FadeIn(rows[1]))
-            for mk, r in zip("cde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.2, color=FIRST), B.bubble(r"...", FIRST, 60), D.person(2.2, color=SECOND), buff=0.5), r"bidders can talk through their bids", E.ACCENT),
+                B.Panel(VGroup(label(r"\$313,", font_size=150, color=GREY_A), label(r"378", font_size=150, color=GREY_A)).arrange(RIGHT, buff=0.12, aligned_edge=UP), r"US West's bid for Waterloo, Iowa", GREY_A),
+                B.Panel(VGroup(label(r"\$313,", font_size=150, color=GREY_D), label(r"378", font_size=150, color=HOLD)).arrange(RIGHT, buff=0.12, aligned_edge=UP), r"378: the number of another licence, Rochester", HOLD),
+                B.Panel(B.row(D.person(2.6, color=FIRST), B.bubble(r"leave Rochester, or we fight here", HOLD, 46), buff=0.4), r"read as a message", HOLD),
+                B.Panel(B.row(B.named(B.note_(r"Waterloo", SECOND, 50, 3.4), r"McLeod", SECOND, 40), B.named(B.note_(r"Rochester", FIRST, 50, 3.4), r"US West", FIRST, 40), buff=1.6), r"and that is how it ended", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.calculator(2.4)), B.many(lambda k: B.note_((r"$+$5\%", r"$+$10\%", r"$+$15\%")[k], SECOND, 38, 2.6), 3, 1, 0.25), buff=1.8), r"now bidders pick from a menu (an example)", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def germany(self):

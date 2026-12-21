@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -55,34 +58,20 @@ class Outro(VoiceoverScene):
     def recap(self):
         p, m, c, uk = load("playit"), load("myerson"), load("curse"), load("spectrum")["uk"]
         items = [
-            (rf"Britain's airwaves: \ \pounds{uk['revenue_bn_gbp']} billion; \ the Dutch: \ under a third of the forecast",
-             PRICE),
-            (rf"Play it: \ bid {p['best_first']:.1f} when you pay your bid, \ 70 when you pay the next one", YOU),
-            (r"four formats, \ two games: \ Dutch is a sealed bid; \ English is nearly Vickrey's", SECOND),
-            (r"Vickrey: \ when the price isn't your bid, \ bid your value, \ whatever others do", SECOND),
-            (r"shading: \ $\tfrac{n-1}{n}$ of your value; \ more rivals, \ less shading", FIRST),
-            (r"revenue equivalence: \ who wins fixes what is paid; \ six shells either way", PRICE),
-            (r"risk, \ linked values, \ asymmetry, \ collusion and entry break it", HOLD),
-            (rf"Myerson's reserve: \ +{m['gain'] * 100:.0f}\% with two bidders; \ a third bidder is worth more",
-             RESERVE),
-            (rf"the winner's curse: \ the highest estimate wins; \ the jar's winners lost \${c['jar']['mean_loss']:.2f}",
-             CURSE),
-            (r"the airwaves: \ simultaneous rounds, \ the exposure problem, \ packages; \ signals in the digits",
-             SECOND),
-            (r"slots: \ not Vickrey's, \ but Vickrey's prices in equilibrium; \ one price invites demand reduction",
-             FIRST),
-            (r"reserves in practice: \ +2.7\%, \ depending on the setting; \ credible auctions, \ machines that bid",
-             E.ACCENT),
+            (D.cell_tower(2), rf"Britain: \pounds{uk['revenue_bn_gbp']} billion", PRICE),
+            (B.bars([(52.5, f"{p['best_first']:.1f}", "", FIRST), (70, r"70", "", SECOND)], height=1.7, buff=0.5), r"your best bids in Play it", YOU),
+            (B.many(lambda k: B.pic("envelope", 1.0) if k else D.gavel(1.4), 2, 2, 0.5), r"four formats, two games", SECOND),
+            (B.note_(r"bid your value", SECOND, 44), r"when you don't pay your bid", SECOND),
+            (MathTex(r"\tfrac{n-1}{n}\,v", font_size=80, color=FIRST), r"shade less with more rivals", FIRST),
+            (B.row(B.coins(4, 1.6, color=FIRST), label("=", font_size=70), B.coins(4, 1.6, color=SECOND), buff=0.3), r"revenue equivalence", PRICE),
+            (B.people(3, HOLD, 1.4, buff=0.03), r"collusion and entry break it", HOLD),
+            (D.price_tag(f"+{m['gain'] * 100:.0f}%", 2.2, color=RESERVE), r"the reserve, with two bidders", RESERVE),
+            (D.trophy(1.8), rf"the winner's curse: $-$\${c['jar']['mean_loss']:.2f}", CURSE),
+            (label(r"\$313,378", font_size=60, color=HOLD), r"signals in the digits", HOLD),
+            (D.search_page(1.8), r"slots: Vickrey's price after all", FIRST),
+            (D.laptop(2.4), r"credible sellers, machine bidders", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 16, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 16, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixteen in twelve lines. <bookmark mark='a'/> Britain sold its airwaves for twenty-two and a half "
             "billion pounds, and the Netherlands, with as many licences as incumbents, raised a third of its "
@@ -100,7 +89,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

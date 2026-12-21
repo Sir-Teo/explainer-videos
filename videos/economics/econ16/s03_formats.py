@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -159,20 +162,6 @@ class Formats(VoiceoverScene):
         self.clear_scene()
 
     def pairs(self):
-        left = VGroup(
-            label(r"Dutch \ $=$ \ first-price sealed", font_size=30, color=FIRST),
-            label(r"the same game exactly: \ a plan is a price, \\ and nothing is learned before it is used",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.2)
-        right = VGroup(
-            label(r"English \ $\approx$ \ second-price sealed", font_size=30, color=SECOND),
-            label(r"with private values: \ stay in to (or bid) your value; \\ the winner pays the second value",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.2)
-        VGroup(left, right).arrange(DOWN, buff=0.8).move_to(UP * 0.3)
-        head = label(r"four formats, \ two games", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.5)
-        foot = label(r"the English clock shows who quits, \ and when: \ that matters when values are shared "
-                     r"(chapters six and eight)", font_size=21, color=HOLD).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "So the four formats are two games. <bookmark mark='a'/> The Dutch clock and the first-price sealed bid "
             "are the same game exactly: in each, a strategy is a price, chosen before anything is learned. "
@@ -182,11 +171,10 @@ class Formats(VoiceoverScene):
             "clock you see others quit, and when. If the thing has a value shared by everyone, like oil under the "
             "ground, that tells you something, and chapters six and eight are about what."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(left))
-            vo.wait_until("b")
-            self.play(FadeIn(right))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.many(lambda k: B.note_((r"Dutch", r"first-price", r"English", r"second-price")[k], (FIRST, FIRST, SECOND, SECOND)[k], 44, 3.6), 4, 2, 0.5), r"four formats", WHITE),
+                B.Panel(B.row(B.named(B.pic("clock", 2.2), r"Dutch clock", FIRST, 38), label("=", font_size=110, color=FIRST), B.named(B.pic("envelope", 2.2), r"sealed, pay your bid", FIRST, 38), buff=0.9), r"the same game: name one price", FIRST),
+                B.Panel(B.row(B.named(D.gavel(2.8), r"English", SECOND, 38), label(r"$\approx$", font_size=110, color=SECOND), B.named(B.pic("envelope", 2.2), r"sealed, pay the next bid", SECOND, 38), buff=0.9), r"stay in until your value", SECOND),
+                B.Panel(B.row(B.people(5, SECOND, 1.8, lit=(0, 1), buff=0.4), D.magnifier(0.9), buff=0.8), r"but an open clock shows who quits, and when", HOLD),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -106,18 +109,7 @@ class Myerson(VoiceoverScene):
 
     def cost(self):
         m = load("myerson")
-        rows = VGroup(
-            label(rf"with two bidders and the reserve of one half, \ the canoe goes unsold "
-                  rf"{m['p_no_sale'] * 100:.0f}\% of the time", font_size=24, color=RESERVE),
-            label(r"though both bidders value it above the seller's nothing", font_size=24, color=HOLD),
-            label(r"the reserve is a monopolist's price: \ it trades some sales for a higher price on the rest",
-                  font_size=24),
-            label(r"part ten's triangle, \ again: \ the optimal auction is not the efficient one", font_size=24,
-                  color=GREY_A),
-            label(r"and to set it, \ the seller must know the spread of values: \ chapter thirteen measures what it "
-                  r"adds", font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
-        tag = agora_tag(corner=DR, font_size=15)
+        tag = agora_tag(corner=DR, font_size=16)
         with self.voiceover(
             "The reserve has a cost, and it falls on the buyers and on efficiency. <bookmark mark='a'/> With two "
             "bidders and a reserve of one half, the object goes unsold a quarter of the time, <bookmark mark='b'/> "
@@ -127,10 +119,14 @@ class Myerson(VoiceoverScene):
             "not the one that puts the object in the best hands. <bookmark mark='e'/> And to set the reserve the "
             "seller must know how values are spread. Chapter thirteen measures what reserves add in a real market."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.price_tag("50", 2.6, color=RESERVE), D.scales(3.0), buff=1.2), r"the reserve has a cost", RESERVE),
+                B.Panel(B.donut(m["p_no_sale"], RESERVE), r"of the time, the canoe goes unsold", RESERVE),
+                B.Panel(B.bars([(0.45, r"wants it", r"bidder 1", YOU), (0.3, r"wants it", r"bidder 2", YOU), (0.012, r"0", r"the seller", GREY_B)], width=1.5, buff=1.7), r"though both would value it more (an example)", HOLD),
+                B.Panel(B.row(B.crossed(B.coins(2, 1.4)), B.coins(6, 3.0), buff=2.0), r"fewer sales, at a higher price", PRICE),
+                B.Panel(VGroup(B.frame_(5.4, 3.5), Polygon([2.2, 2.07, 0], [2.2, 0, 0], [5.4, 0, 0], stroke_width=0, fill_color=HOLD, fill_opacity=0.6), Line([0, 3.5, 0], [5.4, 0, 0], stroke_width=9, color=PRICE)), r"part ten's triangle, again", HOLD),
+                B.Panel(B.row(D.magnifier(1.3), B.curve(lambda x: 2.8 * np.exp(-((x - 2) / 0.9) ** 2), 0, 4, VALUE), buff=0.9), r"and you must know how values are spread", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def ought(self):

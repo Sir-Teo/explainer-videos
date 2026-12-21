@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 
@@ -116,15 +119,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"which format should the seller choose: \ open or sealed, \ rising or falling?", font_size=28,
-                  color=SECOND),
-            label(r"how much should a bidder bid, \ when bidding more wins more often \ but earns less?",
-                  font_size=28, color=FIRST),
-            label(r"and what goes wrong: \ too few bidders, \ collusion, \ the winner's curse?", font_size=28,
-                  color=HOLD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Part fifteen was about the spillovers no market prices. This part is about markets built on purpose. "
             "How should something be sold, when nobody knows what it is worth to the buyers? "
@@ -133,10 +127,12 @@ class Hook(VoiceoverScene):
             "earns less when it wins? <bookmark mark='c'/> And what goes wrong: too few bidders, bidders who "
             "collude, and winners who pay too much?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.gavel(3.4), D.price_tag("?", 2.4), buff=1.0), r"how do you sell what nobody can price?", E.ACCENT),
+                B.Panel(B.row(B.pic("envelope", 2.4), B.named(B.arrow(1.8, PRICE).rotate(PI / 2), r"rising", PRICE, 38), B.named(B.arrow(1.8, HOLD).rotate(-PI / 2), r"falling", HOLD, 38), buff=1.6), r"sealed or open? up or down?", SECOND),
+                B.Panel(B.row(D.person(2.6, color=YOU), B.bubble(r"how high?", FIRST, 52), buff=0.4), r"bid more: win more often, earn less", FIRST),
+                B.Panel(B.row(B.named(B.people(1, GREY_B, 1.8), r"too few", HOLD, 36), B.named(B.people(3, HOLD, 1.4, buff=0.02), r"in league", HOLD, 36), B.named(D.trophy(1.9), r"won, and sorry", HOLD, 36), buff=1.6), r"what goes wrong", HOLD),
+            ])
         self.clear_scene()
 
     def title(self):

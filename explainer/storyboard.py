@@ -101,6 +101,29 @@ def row(*parts, buff=0.7, edge=ORIGIN):
     return VGroup(*parts).arrange(RIGHT, buff=buff, aligned_edge=edge)
 
 
+def people(n=5, color="#C9D3E0", h=1.4, cols=None, lit=(), other="#3A4454", buff=0.22):
+    """A crowd; with ``lit``, those members in the colour and the rest in ``other``."""
+    from .industry.draw import person
+
+    return many(lambda k: person(h, color=color if not lit or k in lit else other), n, cols or n, buff)
+
+
+def note_(words, color=WHITE, size=40, w=None):
+    """A slip of paper with a few words on it: a bid, an offer, a rule."""
+    t = label(words, font_size=size, color="#0B1014")
+    b = RoundedRectangle(corner_radius=0.12, width=max(w or 0, t.width + 0.7), height=t.height + 0.8, stroke_width=0, fill_color=color, fill_opacity=1)
+    return VGroup(b, t.move_to(b))
+
+
+def arrow(w=1.4, color=WHITE):
+    return Arrow(LEFT * w / 2, RIGHT * w / 2, buff=0, stroke_width=9, color=color, max_tip_length_to_length_ratio=0.35)
+
+
+def plot(*curves, w=6.6, h=3.5):
+    """Schematic curves on bare axes: each is (f on 0..1, colour), its values between 0 and 1."""
+    return VGroup(frame_(w, h), *[curve(lambda x, f=f: h * f(x / w), 0.02 * w, w, col, 9) for f, col in curves])
+
+
 def coins(n=5, h=2.2, color="#F6C453"):
     """A stack of coins you can count."""
     g, each = VGroup(), h / (n + 0.6)

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ16.common import *  # noqa: F403
 
 NAMES = ("ana", "bo", "dara", "friday")
@@ -17,19 +20,7 @@ class Ads(VoiceoverScene):
         self.practice()
 
     def history(self):
-        rows = VGroup(
-            label(r"1998: \ GoTo.com sells the places beside its search results, \ by auction, \ per click",
-                  font_size=24),
-            label(r"pay your own bid: \ advertisers outbid each other by a cent, \ then drop back, \ over and over",
-                  font_size=23, color=FIRST),
-            label(r"bids cycled in a sawtooth, \ changed by software many times an hour", font_size=23,
-                  color=HOLD),
-            label(r"2002: \ Google charges each advertiser the bid of the one below it, \ per click", font_size=24,
-                  color=SECOND),
-            label(r"the generalized second-price auction: \ soon the industry's standard", font_size=25,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
-        tag = published_tag(r"Edelman, Ostrovsky and Schwarz, AER 97(1) (2007)", corner=DR, font_size=13)
+        tag = published_tag(r"Edelman, Ostrovsky and Schwarz, AER 97(1) (2007)", corner=DR, font_size=16)
         with self.voiceover(
             "Every advertisement beside a search result is placed by an auction, run while the page loads. "
             "<bookmark mark='a'/> The idea began in 1998 with a company called GoTo.com, which sold the places "
@@ -41,10 +32,14 @@ class Ads(VoiceoverScene):
             "<bookmark mark='e'/> It is called the generalized second-price auction, and it became the industry's "
             "standard. It sounds like Vickrey's auction. It isn't."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.search_page(3.4), r"every search runs an auction", E.ACCENT),
+                B.Panel(B.row(label(r"1998", font_size=110, color=E.ACCENT), B.many(lambda k: B.note_((r"1st place", r"2nd place", r"3rd place")[k], (FIRST, GREY_B, GREY_B)[k], 38, 3.2), 3, 1, 0.2), buff=1.4), r"places for sale, paid by the click", FIRST),
+                B.Panel(B.row(D.person(2.4, color=FIRST), B.note_(r"$+$1 cent", FIRST, 50), D.person(2.4, color=SECOND), buff=0.7), r"pay your own bid, so top the rival by a cent", FIRST),
+                B.Panel(VGroup(B.frame_(8.4, 3.4), VMobject(stroke_color=HOLD, stroke_width=9).set_points_as_corners([[0.2 + 8.0 * (k // 2 + (k % 2) * 0.98) / 4, 0.6 + 2.5 * (k % 2), 0] for k in range(8)])), r"prices in a sawtooth, all day (schematic)", HOLD),
+                B.Panel(B.many(lambda k: B.row(B.note_((r"1st pays", r"2nd pays")[k], SECOND, 40, 2.8), B.arrow(1.0), B.note_((r"the 2nd's bid", r"the 3rd's bid")[k], GREY_B, 40, 3.6), buff=0.4), 2, 1, 0.5), r"2002, Google: pay the bid below yours", SECOND),
+                B.Panel(B.row(B.named(B.note_(r"next bid", SECOND, 50), r"Google", SECOND, 40), label(r"$\neq$", font_size=120, color=HOLD), B.named(B.note_(r"harm done", E.ACCENT, 50), r"Vickrey", E.ACCENT, 40), buff=1.0), r"it sounds like Vickrey's; it isn't", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def slots(self, g, center):
@@ -101,32 +96,7 @@ class Ads(VoiceoverScene):
 
     def vcg(self):
         g = load("gsp")
-        head = label(r"Vickrey's rule for slots: \ pay the harm you do to those below", font_size=28,
-                     color=E.ACCENT).to_edge(UP, buff=0.4)
-        hdr = [r"slot", r"clicks", r"all bid values: \ pay per click", r"Vickrey: \ pay per click",
-               r"Vickrey: \ total"]
-        rows_data = []
-        for k in range(3):
-            rows_data.append([rf"{k + 1}", rf"{g['ctrs'][k]:.0f}", rf"{g['truthful_pay'][k] / g['ctrs'][k]:.0f}",
-                              rf"{g['gsp_price_per_click'][k]:.1f}", rf"{g['vcg_total'][k]:,.0f}"])
-        xs = [-5.4, -3.6, -0.9, 2.4, 5.0]
-        table = VGroup()
-        for j, h in enumerate(hdr):
-            table.add(label(h, font_size=20, color=GREY_B).move_to([xs[j], 2.0, 0]))
-        cells = VGroup()
-        for i, r in enumerate(rows_data):
-            row = VGroup(*[label(t, font_size=28, color=[WHITE, GREY_A, FIRST, SECOND, SECOND][j]).move_to(
-                [xs[j], 1.25 - 0.7 * i, 0]) for j, t in enumerate(r)])
-            cells.add(row)
-        expl = VGroup(
-            label(r"slot 1's Vickrey price: \ Bo loses 80 clicks at 8, \ Dara 60 at 6, \ Friday 60 at 4: \ 1,240",
-                  font_size=21, color=SECOND),
-            label(r"Edelman, Ostrovsky and Schwarz; \ Varian (2007): \ the second-price auction for slots has an "
-                  r"equilibrium", font_size=21),
-            label(r"in which bidders shade, \ and each pays exactly Vickrey's price", font_size=21, color=E.ACCENT),
-            label(r"the same revenue, \ by a different road: \ chapter five, \ again", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.22).move_to(DOWN * 1.75)
-        tag = agora_tag(corner=DR, font_size=15)
+        tag = agora_tag(corner=DR, font_size=16)
         with self.voiceover(
             "What would Vickrey's rule be here? Each advertiser should pay the harm its presence does to the others. "
             "<bookmark mark='a'/> Ana, in the top slot, pushes Bo down from two hundred clicks to a hundred and "
@@ -139,17 +109,14 @@ class Ads(VoiceoverScene):
             "price. <bookmark mark='e'/> The same revenue as Vickrey's auction, by a different road: chapter five's "
             "theorem, at work in the largest auction market in the world."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(table), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(cells[0]), FadeIn(expl[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(cells[1]), FadeIn(cells[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(expl[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(expl[2]), *[Indicate(cells[i][3], color=WHITE) for i in range(3)])
-            vo.wait_until("e")
-            self.play(FadeIn(expl[3]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.note_(r"your slot", E.ACCENT, 48), B.arrow(), B.people(3, HOLD, 1.5), buff=0.8), r"Vickrey for slots: pay the harm you do", E.ACCENT),
+                B.Panel(B.bars([(640, r"640", r"Bo", BO), (360, r"360", r"Dara", DARA), (240, r"240", r"Friday", FRIDAY)], width=1.5, buff=1.6), r"Ana's harm: 1,240 shells, or 6.2 a click", SECOND),
+                B.Panel(B.row(*[B.bars([(a, f"{a:.1f}".rstrip("0").rstrip("."), "", FIRST), (b, f"{b:.1f}".rstrip("0").rstrip("."), n, SECOND)], height=3 * a / 8, width=1.0, buff=0.2) for a, b, n in ((8, g["vcg_total"][0] / g["ctrs"][0], r"slot 1"), (6, g["vcg_total"][1] / g["ctrs"][1], r"slot 2"), (4, g["vcg_total"][2] / g["ctrs"][2], r"slot 3"))], buff=1.5, edge=DOWN), r"amber: pay the next bid; blue: Vickrey's price", GREY_A),
+                B.Panel(B.row(B.people(3, FIRST, 1.8), B.arrow(), B.note_(r"shade the bid", FIRST, 50), buff=0.8), r"so bidders shade", FIRST),
+                B.Panel(B.row(B.note_(r"next bid, shaded", FIRST, 46), label("=", font_size=110), B.note_(r"Vickrey's price", SECOND, 46), buff=0.7), r"and end up paying Vickrey's price", E.ACCENT),
+                B.Panel(B.row(D.search_page(2.8), B.coins(6, 2.8), buff=1.4), r"the same revenue, by another road", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def practice(self):
