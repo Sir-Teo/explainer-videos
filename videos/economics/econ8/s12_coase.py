@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ8.common import *  # noqa: F403
 
 
@@ -47,17 +50,6 @@ class Coase(VoiceoverScene):
         self.clear_scene()
 
     def boundary(self):
-        rows = VGroup(
-            label(r"then why not one enormous firm?", font_size=32, color=E.ACCENT),
-            label(r"organizing has costs too, \ and they rise with size: \\ managers make more mistakes as they "
-                  r"direct more", font_size=26, color=FIRM),
-            label(r"a firm grows until organizing one more transaction inside it \\ costs as much as carrying it "
-                  r"out in the market", font_size=26),
-            label(r"the boundary of the firm is set at a margin, \ like everything else", font_size=26,
-                  color=E.ACCENT),
-            label(r"so firms should grow when organizing gets cheaper \ (the telephone, \ the computer) \\ and shrink "
-                  r"when markets do \ (chapter 15)", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.4)
         with self.voiceover(
             "But that raises the opposite question. <bookmark mark='a'/> If organizing inside a firm saves the costs of "
             "the market, why isn't the whole economy one enormous firm? <bookmark mark='b'/> Because organizing has "
@@ -69,10 +61,14 @@ class Coase(VoiceoverScene):
             "the telephone and the telegraph in his day, should make firms bigger; chapter fifteen asks what today's "
             "should do."
         ) as vo:
-            self.play(FadeIn(rows[0], shift=UP * 0.1))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("two_paths", 2.4), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"the opposite question", E.ACCENT),
+                B.Panel(B.row(B.city(3.2), B.arrow(), D.factory(3.0), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"why isn't the whole economy one firm?", FIRM),
+                B.Panel(B.row(D.person(2.2, color=FIRM), B.pic("spaghetti", 2.2), B.crossed(D.parcel(1.6)), buff=0.8), r"the more it directs, the more it gets wrong", COST),
+                B.Panel(B.row(B.named(D.factory(1.9), r"one more, inside", FIRM, 48), label("=", font_size=140), B.named(D.shop(1.9), r"one more, outside", MARKET, 48), buff=1.0), r"it grows until these two cost the same", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.15 + 0.75 * x ** 1.5, FIRM), (lambda x: 0.5, MARKET), names=((r"the market", 0.2, 0.6, MARKET), (r"inside", 0.95, 0.68, FIRM))), r"the boundary is a margin, like everything here (schematic)", E.ACCENT),
+                B.Panel(B.row(D.desk_phone(1.8), B.arrow(), D.factory(1.5), D.factory(2.6), buff=0.7, edge=DOWN), r"and it moves: the telephone should make firms bigger", FIRM),
+            ])
         self.clear_scene()
 
     def make_or_buy(self):

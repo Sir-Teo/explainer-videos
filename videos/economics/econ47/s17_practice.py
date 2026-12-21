@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ47.common import *  # noqa: F403
 
 
@@ -13,19 +16,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"governance teams: \ audits, \ procurement, \ published budgets, \ at development banks and "
-                  r"ministries", font_size=21, color=AUDIT),
-            label(r"regulators: \ designing agencies that are hard to capture", font_size=21, color=LOBBY),
-            label(r"political-risk analysts: \ for investors, \ the odds of expropriation, \ unrest, \ a change "
-                  r"of rules", font_size=21, color=LOSS),
-            label(r"campaigns and governments: \ the persuasion rates of chapter twelve, \ every election",
-                  font_size=21,
-                  color=VOTER),
-            label(r"economists in all four: \ measuring what is hidden, \ and designing institutions", font_size=21,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        head = label(r"the people who use this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PRACTICE_47.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Who uses political economy? <bookmark mark='a'/> Governance teams at development banks and finance "
@@ -37,12 +27,14 @@ class Practice(VoiceoverScene):
             "these places, measuring what is hidden, and designing institutions that do not depend on everyone "
             "being honest."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), D.capitol(2.4), buff=1.0), r"who uses this?", E.ACCENT),
+                B.Panel(B.row(D.bank_building(2.2), D.magnifier(1.1), D.newspaper(1.9), buff=0.9), r"governance teams: audits, tenders, open budgets", AUDIT),
+                B.Panel(B.row(D.person(2.3, color=POL), B.pic("shield_check", 1.8), B.crossed(D.briefcase(1.8)), buff=0.9), r"those who build regulators that can't be captured", POL),
+                B.Panel(B.row(D.world_map(4.0, color=GREY_C), D.flame(1.7), D.price_tag("$ ?", 1.8), buff=0.7), r"risk analysts: what if the rules change?", LOSS),
+                B.Panel(B.row(D.tv(2.4), D.certificate(2.0, title="BALLOT"), D.calculator(1.7), buff=0.8), r"campaigns, measuring persuasion", VOTER),
+                B.Panel(B.row(B.pic("mask", 1.7), D.magnifier(1.0), B.arrow(), D.gear(0.9), B.pic("shield_check", 1.7), buff=0.7), r"and economists: institutions that don't need everyone honest", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def design(self):

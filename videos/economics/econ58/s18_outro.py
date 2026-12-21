@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ58.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -54,39 +57,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        B, H, V, P, D, S, M, C, R = (load(x) for x in ("bridge", "hedonic", "vsl", "playit", "discount", "scoring",
-                                                        "microsim", "cge", "risk"))
+        B_, H, V, P_, D_, S, R = (load(x) for x in ("bridge", "hedonic", "vsl", "playit", "discount", "scoring", "risk"))
         h = S["horizon"]
         items = [
-            (r"benefits `to whomsoever they may accrue', \ against what happens anyway", E.ACCENT),
-            (rf"Dupuit's surplus: \ the bridge's travellers gain {B['year']['surplus']:.1f} a year; \ the rule of a "
-             r"half", TRAV),
-            (r"transfers net out: \ Bo's lost fares are not a gain to the Island", BO),
-            (rf"noise from house prices: \ {H['full']:.2f}\% a decibel, \ once the harbour is held fixed"
-             .replace("-", "{-}"), NOISE),
-            (rf"a statistical life: \ {V['controls']:.1f} million with ability held fixed, \ {V['naive']:.1f} "
-             r"without", SAFE),
-            (rf"Play it: \ {P['behavioural']:.0f} million, \ not the static {P['static']:.0f}", BEHAV),
-            (rf"the rate decides: \ the bridge {D['bridge']['0.030']:+.0f} at 3\%, \ {D['bridge']['0.070']:+.0f} "
-             r"at 7\%".replace("-", "{-}"), RATE),
-            (r"dynamic scores: \ growth pays some back; \ interest can take it back", DYN),
-            (rf"CBO's record: \ {h[0]['mae']:.1f}\% of GDP in the first year, \ {h[5]['mae']:.1f}\% by the sixth",
-             CBO),
-            (r"the distribution table: \ the poorest tenth gains nothing from a higher allowance", BEN),
-            (rf"the outside view: \ a forecast NPV of {R['forecast']:+.0f}, \ a {100 * R['p_negative']:.0f}\% "
-             r"chance of loss".replace("-", "{-}"), COST),
-            (r"targets change the numbers they target", E.ACCENT),
+            (B.people(6, BEN, 0.75, 3), r"everyone's gains, against no project", E.ACCENT),
+            (B.plot((lambda x: 0.88 - 0.7 * x, TRAV), w=2.3, h=1.4), r"Dupuit's surplus, and a half", TRAV),
+            (B.row(D.person(1.1, color=BO), B.arrow(0.7), D.coin(0.3), B.arrow(0.7), D.person(1.1, color=TRAV), buff=0.12), r"transfers net out", BO),
+            (D.house(1.4), r"quiet, priced from houses", NOISE),
+            (B.row(label(rf"\${V['naive']:.1f}m", font_size=46, color=GREY_B), B.arrow(0.6), label(rf"\${V['controls']:.1f}m", font_size=52, color=SAFE), buff=0.15), r"a life, once ability is counted", SAFE),
+            (B.row(label(rf"{P_['static']:.0f}", font_size=54, color=GREY_B), B.arrow(0.8), label(rf"{P_['behavioural']:.0f}", font_size=60, color=BEHAV), buff=0.2), r"million, once people respond", BEHAV),
+            (B.row(label(rf"${D_['bridge']['0.030']:+.0f}$", font_size=54, color=GAIN), B.arrow(0.8), label(rf"${D_['bridge']['0.070']:+.0f}$", font_size=54, color=LOSS), buff=0.2), r"the bridge, at 3\%, then at 7\%", RATE),
+            (B.row(D.wheat(1.1), B.say_(r"\%", RATE, 60), buff=0.4), r"dynamic scores: growth, interest", DYN),
+            (B.row(label(rf"{h[0]['mae']:.1f}\%", font_size=50, color=GREY_B), B.arrow(0.7), label(rf"{h[5]['mae']:.1f}\%", font_size=58, color=CBO), buff=0.2), r"CBO's error, year 1 to year 6", CBO),
+            (B.table_(1.8, 1.3), r"a table shows who gains", BEN),
+            (B.donut(R["p_negative"], COST, r=0.72), r"the chance the bridge loses", COST),
+            (B.pic("gauge_face", 1.4), r"targets bend their numbers", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 58, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del M, C
+        head = label(r"Part 58, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-eight in twelve lines. <bookmark mark='r1'/> Benefits to whomsoever they may accrue, against "
             "what would happen anyway. <bookmark mark='r2'/> Dupuit's surplus, and the rule of a half. <bookmark "
@@ -100,10 +87,7 @@ class Outro(VoiceoverScene):
             "fails. <bookmark mark='r12'/> And targets change the numbers they target."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ38.common import *  # noqa: F403
 
 
@@ -53,27 +56,7 @@ class Supply(VoiceoverScene):
     def elasticities(self):
         S = load("supply")
         lo, hi = S["el"]["6"], S["el"]["30"]
-        rows = [(r"Marshallian", r"the wage rises, \ nothing else", "marshallian", SUPPLY),
-                (r"income effect", r"$w\,\partial h/\partial y$", "income_effect", LOSS),
-                (r"Hicksian", r"the rise is compensated: \\ substitution alone", "hicksian", WAGE),
-                (r"Frisch", r"a temporary rise: \\ wealth unchanged", "frisch", E.ACCENT)]
-        head = VGroup(label(r"elasticity", font_size=20, color=GREY_A), label(r"what it holds fixed", font_size=20,
-                                                                              color=GREY_A),
-                      label(r"at \$6", font_size=20, color=GREY_A), label(r"at \$30", font_size=20, color=GREY_A))
-        xs = (-4.6, -1.2, 2.4, 4.6)
-        for m, x in zip(head, xs):
-            m.move_to(np.array([x, 2.2, 0]))
-        table = VGroup(head)
-        for k, (nm, what, key, col) in enumerate(rows):
-            y = 1.2 - 1.05 * k
-            r = VGroup(label(nm, font_size=22, color=col).move_to(np.array([xs[0], y, 0])),
-                       label(what, font_size=17, color=WHITE).move_to(np.array([xs[1], y, 0])),
-                       label(f"{lo[key]:+.2f}", font_size=24, color=col).move_to(np.array([xs[2], y, 0])),
-                       label(f"{hi[key]:+.2f}", font_size=24, color=col).move_to(np.array([xs[3], y, 0])))
-            table.add(r)
-        foot = label(r"Slutsky: \ Hicksian = Marshallian $-$ income effect", font_size=21, color=GREY_A).to_edge(
-            DOWN, buff=0.5)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "So 'how much do people respond to pay' has three answers, and economists mix them up at their peril. "
             "<bookmark mark='a'/> The Marshallian elasticity: raise the wage and nothing else. For this worker it is "
@@ -84,11 +67,13 @@ class Supply(VoiceoverScene):
             f"elasticity, {lo['frisch']:.1f}, answers a temporary rise: work hard while pay is high, rest when it is "
             "low. It is the number business-cycle models need."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, r in zip("abcd", table[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(str(k), SUPPLY, 100, 1.8) for k in range(1, 4)], buff=0.7), r"how much do people respond to pay? three answers", E.ACCENT),
+                B.Panel(B.row(B.named(label(rf"\${{6}}: ${lo['marshallian']:+.2f}$", font_size=110, color=SUPPLY), r"when pay is low", GREY_A, 46), B.named(label(rf"\${{30}}: ${hi['marshallian']:+.2f}$", font_size=110, color=LOSS), r"when it's high", GREY_A, 46), buff=1.3), r"Marshallian: the wage rises, and nothing else", SUPPLY),
+                B.Panel(B.row(B.crossed(B.coins(5, 1.7)), B.arrow(), B.named(D.sun(0.75), r"richer, so more rest", LOSS, 48), buff=1.0), r"now take out the income effect", LOSS),
+                B.Panel(B.row(B.named(label(rf"${lo['hicksian']:+.2f}$", font_size=140, color=WAGE), r"low pay", GREY_A, 46), B.named(label(rf"${hi['hicksian']:+.2f}$", font_size=140, color=WAGE), r"high pay", GREY_A, 46), D.invoice(1.9), buff=1.1), r"Hicksian: always positive. it measures a tax's harm", WAGE),
+                B.Panel(B.row(D.sun(0.7), B.pic("clock", 1.7), B.say_(rf"${lo['frisch']:.1f}$", MCL, 170), buff=0.9), r"Frisch: work hard while pay is high, rest when it's low", MCL),
+            ], tag=tag)
         self.clear_scene()
 
     def participation(self):

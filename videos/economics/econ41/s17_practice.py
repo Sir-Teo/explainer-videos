@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ41.common import *  # noqa: F403
 
 
@@ -13,16 +16,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"budget offices \ (CBO, \ the Joint Committee on Taxation, \ the OBR): \ revenue estimates",
-                  font_size=21, color=TOP),
-            label(r"treasuries' tax-policy offices: \ design, \ distributional tables (Part 40)", font_size=21,
-                  color=RATE),
-            label(r"tax authorities' research units: \ audits, \ the tax gap, \ experiments", font_size=21,
-                  color=WORKER),
-            label(r"firms and advisers: \ where to book profits, \ how to pay", font_size=21, color=CAPITAL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(DOWN * 0.2)
-        head = label(r"the people who do this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "Who does this for a living? <bookmark mark='a'/> Budget offices, like America's Congressional Budget "
             "Office and Joint Committee on Taxation or Britain's Office for Budget Responsibility, estimate what each "
@@ -31,10 +24,13 @@ class Practice(VoiceoverScene):
             "measure the tax gap and run experiments, like Denmark's audits. <bookmark mark='d'/> And on the other "
             "side, firms and their advisers decide where profits are booked and how people are paid."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), D.invoice(2.0), buff=1.0), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(D.capitol(2.4), D.calculator(1.9), label("?", font_size=160, color=REVENUE), buff=0.9), r"budget offices: what will it raise?", REVENUE),
+                B.Panel(B.row(D.bank_building(2.2), B.pic("clipboard", 1.9), D.person(0.9), D.person(1.5), D.person(2.1), buff=0.5, edge=DOWN), r"treasuries: design it, and show who pays", RATE),
+                B.Panel(B.row(D.magnifier(1.2), D.folder(2.0), B.pic("dice", 1.6), buff=0.9), r"tax authorities: measure the gap, by experiment", GAIN),
+                B.Panel(B.row(D.person(2.2, color=CAPITAL), D.world_map(4.0, color=GREY_C), B.coins(4, 1.4), buff=0.7), r"and advisers: where should the profits be booked?", CAPITAL),
+            ])
         self.clear_scene()
 
     def score(self):

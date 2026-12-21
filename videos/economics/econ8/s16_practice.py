@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from scipy.stats import norm
 
 from videos.economics.econ8.common import *  # noqa: F403
@@ -16,15 +19,6 @@ class Practice(VoiceoverScene):
         self.capacity()
 
     def scaling(self):
-        rows = VGroup(
-            label(r"estimating a plant you haven't built:", font_size=28),
-            MathTex(r"C_{\text{new}} = C_{\text{old}}\left(\frac{S_{\text{new}}}{S_{\text{old}}}\right)^{0.6}",
-                    font_size=46, color=OUT),
-            label(rf"twice the capacity: \ $2^{{0.6}}$ = {2 ** 0.6:.2f}, \ about half as much again", font_size=27),
-            label(r"the exponent varies by equipment, \ roughly 0.4 to 0.8; \ engineers keep tables of them",
-                  font_size=24, color=GREY_A),
-            label(r"a cost function with increasing returns, \ read off a spreadsheet", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4)
         with self.voiceover(
             "Engineers use returns to scale every day. <bookmark mark='a'/> To estimate the cost of a plant that "
             "hasn't been built, they scale the cost of one that has by the ratio of capacities, raised to a power, "
@@ -34,10 +28,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> It's a cost function with increasing returns, used for real decisions about what to "
             "build."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.hardhat(1.8), D.calculator(1.9), D.coal_plant(2.6), buff=0.9), r"engineers use this every day", E.ACCENT),
+                B.Panel(MathTex(r"C_{\text{new}} = C_{\text{old}}\left(\frac{S_{\text{new}}}{S_{\text{old}}}\right)^{0.6}", font_size=150, color=OUT), r"cost the plant you haven't built from one you have", OUT),
+                B.Panel(B.row(B.named(label(r"$\times 2$", font_size=170, color=CAP), r"the capacity", CAP, 50), B.arrow(), B.named(label(rf"$\times {2 ** 0.6:.2f}$", font_size=170, color=COST), r"the cost", COST, 50), buff=1.0), r"about half as much again", COST),
+                B.Panel(B.row(D.tank(1.8), D.gear(0.8), D.engine(1.8), B.table_(2.6, 1.8), buff=0.7), r"the power varies by equipment. there are tables of it", GREY_A),
+                B.Panel(B.row(D.calculator(1.9), B.arrow(), D.tower_crane(2.8), buff=1.0), r"increasing returns, deciding what gets built", E.ACCENT),
+            ])
         self.clear_scene()
 
     def learning(self):

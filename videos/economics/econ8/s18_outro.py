@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ8.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -54,49 +57,35 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        d, t, c, cu, p, s, i, se, b = (load(x) for x in ("douglas", "techs", "costmin", "curves", "playit", "supply",
-                                                          "industry", "selection", "boundary"))
+        d, t, c, i = (load(x) for x in ("douglas", "techs", "costmin", "industry"))
         items = [
-            (rf"Douglas's chart: \ output a quarter of the way from labour to capital ({d['where_mean']:.2f})", OUT),
-            (rf"$P' = {d['A']:.2f}\,L^{{3/4}}C^{{1/4}}$ refitted; \ with a trend, capital's exponent "
-             rf"{signed(d['trend']['capital'])}", OUT),
-            (r"the labour share: \ about 62\% for fifty years, \ then falling", LAB),
-            (rf"technology: \ isoquants, \ $MP_L$ falling ({t['inc'][0]:.2f}, {t['inc'][1]:.2f}, {t['inc'][2]:.2f}), "
-             rf"\ TRS {t['trs_at']['trs']:.0f}", ISO),
-            (r"CES and $\sigma$: \ Cobb--Douglas is $\sigma = 1$; \ shares move when $\sigma \neq 1$", LAB),
-            (r"returns to scale: \ pipelines, \ the six-tenths rule", CAP),
-            (rf"least cost: \ TRS = $w/r$; \ 8 boats for \${c['cost']:,.0f}".replace(",", "{,}"), COST),
-            (rf"cost curves: \ the U, \ marginal cost through its bottom; \ the long-run envelope", ATC),
-            (rf"the boatyard: \ hire {p['hired']}, \ where $p \cdot MP_L = w$; \ supply elastic {s['le_chatelier']['short']:.0f} "
-             rf"short run, {s['le_chatelier']['long']:.0f} long run", PRICE),
-            (rf"free entry: \ price \${i['same']['price']:,.0f}, \ about {i['same']['firms']:.0f} yards; \ with "
-             rf"differences, rents".replace(",", "{,}"), PRICE),
-            (rf"survival: \ markups converge on the optimum, \ {se['total_closed']} closures later", COST),
-            (r"Coase, \ Williamson, \ hold-up, \ Fisher Body's record, \ and who should own", FIRM),
+            (D.chalkboard(1.8), r"output, a quarter of the way over", OUT),
+            (MathTex(r"L^{3/4} C^{1/4}", font_size=80, color=OUT), r"it fits, until a trend goes in", OUT),
+            (B.say_(r"62\%", LAB, 80), r"labour's share, for fifty years", LAB),
+            (B.plot((lambda x: 0.12 / (x + 0.13), ISO), w=2.3, h=1.4), r"technology: isoquants", ISO),
+            (label(r"$\sigma$", font_size=110, color=LAB), r"how easily one replaces another", LAB),
+            (D.tank(1.3), r"returns to scale, from geometry", CAP),
+            (D.scales(1.7), r"least cost: match the prices", COST),
+            (B.plot((lambda x: 0.2 + 2.6 * (x - 0.5) ** 2, ATC), w=2.3, h=1.4), r"and so the cost curves", ATC),
+            (D.sailboat(1.5), r"hire while they earn their wage", PRICE),
+            (B.door(1.5), rf"free entry: about {i['same']['firms']:.0f} yards, no profit", PRICE),
+            (B.pic("hourglass", 1.4), r"survival does it too, slowly", COST),
+            (D.factory(1.5), r"why firms exist, and what to own", FIRM),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {txt}", font_size=28, color=col) for k, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 8, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 8, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part eight in twelve lines. <bookmark mark='a'/> Douglas saw output sitting a quarter of the way from "
-            "labour to capital, and Cobb gave him a formula that refits exactly, and falls apart with a time trend. "
-            "Labour's share held near sixty-two percent for half a century, then fell. Technology is isoquants and "
-            "marginal products, substitution measured by sigma, and returns to scale that come from geometry. Least "
-            "cost sets the rate of substitution equal to relative prices, and from it come the cost curves, short "
-            "run and long. You hired three shipwrights in the boatyard; supply is marginal cost, more elastic in the "
-            "long run; free entry drives profit to zero, except where something scarce earns a rent; and survival "
-            "can stand in for maximizing, slowly. Coase explained why firms exist at all, Williamson when to make "
+            "Part eight in twelve lines. <bookmark mark='r1'/> Douglas saw output sitting a quarter of the way from "
+            "labour to capital, <bookmark mark='r2'/> and Cobb gave him a formula that refits exactly, and falls apart with a time trend. "
+            "<bookmark mark='r3'/> Labour's share held near sixty-two percent for half a century, then fell. <bookmark mark='r4'/> Technology is isoquants and "
+            "marginal products, <bookmark mark='r5'/> substitution measured by sigma, <bookmark mark='r6'/> and returns to scale that come from geometry. <bookmark mark='r7'/> Least "
+            "cost sets the rate of substitution equal to relative prices, <bookmark mark='r8'/> and from it come the cost curves, short "
+            "run and long. <bookmark mark='r9'/> You hired three shipwrights in the boatyard; supply is marginal cost, more elastic in the "
+            "long run; <bookmark mark='r10'/> free entry drives profit to zero, except where something scarce earns a rent; <bookmark mark='r11'/> and survival "
+            "can stand in for maximizing, slowly. <bookmark mark='r12'/> Coase explained why firms exist at all, Williamson when to make "
             "rather than buy, and the record of Fisher Body why to check the story."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ38.common import *  # noqa: F403
 
 
@@ -16,23 +19,7 @@ class Returns(VoiceoverScene):
 
     def ability(self):
         R = load("returns")
-        rows = VGroup(
-            label(r"the 1980 survey, \ 935 men", font_size=22, color=GREY_A),
-            VGroup(label(r"least squares", font_size=22, color=SCHOOL),
-                   label(f"{R['w2_ols']:.3f}", font_size=26, color=SCHOOL)).arrange(RIGHT, buff=0.6),
-            VGroup(label(r"add IQ", font_size=22, color=ABILITY),
-                   label(f"{R['w2_iq']:.3f}", font_size=26, color=ABILITY)).arrange(RIGHT, buff=0.6),
-        ).arrange(DOWN, buff=0.45).move_to(LEFT * 3.4 + UP * 0.3)
-        eq = MathTex(r"\hat\rho_{\text{OLS}} = \rho + "
-                     r"\frac{\operatorname{Cov}(S, \text{ability})}{\operatorname{Var}(S)}"
-                     r"\,\beta_{\text{ability}}", font_size=32).move_to(RIGHT * 2.8 + UP * 1.6)
-        side = VGroup(
-            label(rf"each year of school: \\ IQ {R['iq_per_year']:.1f} points higher", font_size=19, color=ABILITY),
-            label(r"some of the regression's \\ return is ability: \\ the bias is positive", font_size=19, color=WHITE),
-            label(r"but IQ is not all of ability, \\ and some of it is schooling", font_size=17, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(RIGHT * 3.0 + DOWN * 1.0)
-        tag = data_tag(r"the 1980 National Longitudinal Survey, \ via Wooldridge's data", corner=DR, font_size=12)
-        bh = label(r"ability bias", font_size=30, color=ABILITY).next_to(eq, UP, buff=0.35)
+        tag = data_tag(r"the 1980 National Longitudinal Survey, \ via Wooldridge's data", corner=DR, font_size=16)
         with self.voiceover(
             "The worry has a name: ability bias. If abler people both stay longer in school and earn more, the "
             "regression credits school with what ability did. <bookmark mark='a'/> Among 935 men in a 1980 survey, "
@@ -42,16 +29,13 @@ class Returns(VoiceoverScene):
             "is a poor measure of ability, and school itself raises test scores, so controls cannot settle it. The "
             "field turned to natural experiments."
         ) as vo:
-            self.play(FadeIn(bh), FadeIn(tag))
-            self.play(Write(eq), run_time=1.5)
-            vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]), FadeIn(side[0]))
-            vo.wait_until("c")
-            self.play(Indicate(eq, color=ABILITY, scale_factor=1.05), FadeIn(side[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(side[2]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("brain", 2.0), VGroup(B.arrow(1.6).rotate(0.45), B.arrow(1.6).rotate(-0.45)).arrange(DOWN, buff=0.7), VGroup(D.schoolhouse(1.4), B.coins(3, 1.0)).arrange(DOWN, buff=0.5), buff=0.8), r"what if the able both study longer, and earn more?", ABILITY),
+                B.Panel(B.row(B.people(24, SCHOOL, 1.0, 8), B.say_(f"{R['w2_ols']:.3f}", SCHOOL, 170), buff=0.9), r"935 men, 1980: the return to a year, by least squares", SCHOOL),
+                B.Panel(B.bars([(R["w2_ols"], f"{R['w2_ols']:.3f}", r"schooling alone", SCHOOL), (R["w2_iq"], f"{R['w2_iq']:.3f}", r"with IQ", ABILITY)], width=1.8, buff=2.8), rf"each year goes with an IQ {R['iq_per_year']:.1f} points higher", ABILITY),
+                B.Panel(B.row(B.named(B.pic("brain", 1.7), r"pays", ABILITY, 46), label(r"$\times$", font_size=110), B.named(D.schoolhouse(1.7), r"goes with school", SCHOOL, 46), label(r"$> 0$", font_size=130), buff=0.8), r"so the bias is positive", ABILITY),
+                B.Panel(B.row(D.schoolhouse(1.9), B.arrow(), B.pic("exam", 1.9), label(r"$\neq$", font_size=120), B.pic("brain", 1.8), buff=0.7), r"but school raises test scores too. controls can't settle it", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def distance(self):

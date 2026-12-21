@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ55.common import *  # noqa: F403
 
 
@@ -61,23 +64,19 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what can a history of a few series say on its own?", font_size=26, color=DATA),
-            label(r"what assumptions turn correlations into the effect of a policy?", font_size=26, color=EST),
-            label(r"how are whole models of the economy estimated?", font_size=26, color=MODEL),
-            label(r"and which answers survive, \ whatever the method?", font_size=26, color=GAIN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: with one history and no control group, how can anyone say what a policy did? <bookmark "
             "mark='a'/> What can a history of a few series say on its own? <bookmark mark='b'/> What assumptions "
             "turn its correlations into the effect of a policy? <bookmark mark='c'/> How are whole models of the "
             "economy estimated? <bookmark mark='d'/> And which answers survive, whatever the method?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bank_building(2.2), B.pic("two_paths", 2.2), B.crossed(B.people(3, GREY_B, 1.1)), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"one history, no control group. what did policy do?", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.6 + 0.18 * np.sin(15 * x), OUT), (lambda x: 0.35 + 0.14 * np.sin(12 * x + 2), INFL), (lambda x: 0.2 + 0.1 * np.sin(10 * x + 4), RATE)), r"what can a few series say on their own? (schematic)", DATA),
+                B.Panel(B.row(B.pic("scatter", 2.0), label("+", font_size=110), B.pic("key", 1.6), B.arrow(), D.bank_building(1.9), buff=0.7), r"what assumption turns correlation into effect?", E.ACCENT),
+                B.Panel(B.row(D.gear(1.0), D.gear(0.65), D.calculator(1.8), label("?", font_size=160, color=E.ACCENT), buff=0.6), r"how are whole models of an economy estimated?", MODEL),
+                B.Panel(B.row(*[D.magnifier(0.75) for _ in range(4)], B.arrow(), B.pic("shield_check", 1.8), buff=0.5), r"and which answers survive every method?", TRUTHC),
+            ])
         self.clear_scene()
 
     def title(self):

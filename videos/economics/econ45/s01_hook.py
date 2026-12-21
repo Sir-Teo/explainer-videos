@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ45.common import *  # noqa: F403
 
 
@@ -93,14 +96,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 36, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"which of Part 5's assumptions fail, \ and how would we know?", font_size=26, color=PLAN),
-            label(r"how do economists measure a bias in the field, \ not just in the laboratory?", font_size=26,
-                  color=GYM),
-            label(r"what do markets, \ and the firms in them, \ do with people's biases?", font_size=26, color=FIRM),
-            label(r"if choices are not always in people's interest, \ what is welfare?", font_size=26, color=NUDGE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "So this part asks what changes in economics when people are not the agents of Part five, who knew "
             "what they wanted and chose it. <bookmark mark='a'/> Which of those assumptions fail, and how would we "
@@ -109,10 +104,13 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> And if choices are not always in people's interest, what does it mean to make "
             "someone better off?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2), FadeIn(rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.calculator(1.9), r"Part 5's agent", GREY_A, 48), label(r"$\neq$", font_size=140), B.named(D.person(2.2, color=DO), r"you", DO, 48), buff=1.1), r"what if people aren't what the model says?", E.ACCENT),
+                B.Panel(B.row(B.pic("chain_break", 2.2), D.magnifier(1.2), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"which assumptions fail, and how would we know?", LOSS),
+                B.Panel(B.row(B.crossed(D.flask(1.9)), B.arrow(), D.cart(1.9), D.house(1.7), D.car(2.0), buff=0.6), r"how do we measure a bias out in the world?", THEORY),
+                B.Panel(B.row(D.shop(2.3), B.pic("brain", 1.8), B.coins(4, 1.4), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"what do firms do with our biases?", FIRM),
+                B.Panel(B.row(D.scales(2.6), D.person(2.2, color=PLAN), D.person(2.2, color=DO), buff=0.8), r"and what does it mean to make someone better off?", NUDGE),
+            ])
         self.clear_scene()
 
     def title(self):

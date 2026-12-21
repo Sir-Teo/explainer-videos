@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ57.common import *  # noqa: F403
 
 
@@ -119,17 +122,6 @@ class Signals(VoiceoverScene):
         p22 = P["peak_2022"]
         inv = [e for e in P["episodes"] if e["from"] >= "2022"][0]
         a = dict(zip(A["quarters"], A["p"]))
-        rows = VGroup(
-            label(rf"the yield curve inverted from {inv['from'][:4]} to {inv['to'][:4]}: \ {inv['months']} months",
-                  font_size=23, color=NOW),
-            label(rf"the probit's chance of recession peaked at {100 * p22['prob']:.0f}\% \ ({p22['month'][:4]})",
-                  font_size=23, color=GB),
-            label(rf"the professional forecasters: \ a {a['2023Q2']:.0f}\% chance of a fall in 2023Q3", font_size=23,
-                  color=SPF),
-            label(r"the Sahm rule fired in July 2024", font_size=23, color=ERR),
-            label(r"no recession has been dated since 2020", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.1)
-        head = label(r"2022--2024: \ every alarm, \ and no fire", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "And then came the alarms of 2022 to 2024. <bookmark mark='a'/> The yield curve inverted for "
             f"{inv['months']} months, the longest inversion in the data. <bookmark mark='b'/> The probit's chance of "
@@ -141,8 +133,12 @@ class Signals(VoiceoverScene):
             "unemployment rose as more people looked for work, not only because people lost jobs. Every signal is "
             "a summary of past recessions, and the next one need not look like them."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.phone(2.2), D.storm(2.2), label(r"2022--24", font_size=120), buff=0.8), r"and then the alarms", ERR),
+                B.Panel(B.row(B.plot((lambda x: 0.8 - 0.55 * x, GB), w=3.8, h=2.3), B.named(label(rf"{inv['months']}", font_size=170, color=GB), r"months", GB, 50), buff=1.0), r"the yield curve upside down, for longer than ever (schematic)", GB),
+                B.Panel(B.row(B.donut(p22["prob"], ERR, r=1.35)), r"the probit's chance of a recession", ERR),
+                B.Panel(B.row(B.people(4, SPF, 1.3), B.donut(a["2023Q2"] / 100, SPF, r=1.3), buff=1.1), r"the forecasters' chance that output falls next, spring 2023", SPF),
+                B.Panel(B.row(D.phone(2.0), label(r"July 2024", font_size=130, color=ERR), buff=0.9), r"the Sahm rule fires", ERR),
+                B.Panel(B.row(B.crossed(D.storm(2.3)), B.arrow(), D.wheat(2.3), buff=1.0), r"and no recession came. the economy grew", GAIN),
+            ])
         self.clear_scene()

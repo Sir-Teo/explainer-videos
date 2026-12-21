@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ58.common import *  # noqa: F403
 
 
@@ -16,23 +19,9 @@ class Unpriced(VoiceoverScene):
 
     def value_of_time(self):
         V = tables.VALUES_58.data
-        B = load("bridge")
-        p = B["params"]
-        rows = VGroup(
-            label(r"the wage: \ what an hour of work is worth to the people who choose it", font_size=23,
-                  color=GREY_A),
-            label(rf"personal travel: \ {100 * V['vot_share']:.0f}\% of the median hourly household income \ "
-                  rf"(US DOT; \ {100 * V['vot_lo']:.0f}\% and {100 * V['vot_hi']:.0f}\% to test)", font_size=23,
-                  color=TRAV),
-            label(r"travel for work: \ the full cost of the worker's hour to the employer", font_size=23,
-                  color=GREY_A),
-            label(rf"the Island: \ half of a {p['wage']:.0f}-dollar wage, \ {p['vot_share'] * p['wage']:.0f} "
-                  rf"dollars an hour", font_size=24, color=ISL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.3)
-        head = label(r"the value of time", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.6)
-        saved = label(rf"the bridge saves {p['ferry_minutes'] - p['bridge_minutes']:.0f} minutes on every crossing",
-                      font_size=30, color=TRAV).move_to(UP * 0.2)
-        tag = published_tag(tables.VALUES_58.tag, corner=DL, font_size=12)
+        B_ = load("bridge")
+        p = B_["params"]
+        tag = published_tag(tables.VALUES_58.tag, corner=DL, font_size=16)
         with self.voiceover(
             "Most of what a transport project produces is time, and time has no price tag. <bookmark mark='a'/> The "
             "starting point is the wage, what people accept for an hour of work. <bookmark mark='b'/> But an hour "
@@ -43,12 +32,13 @@ class Unpriced(VoiceoverScene):
             f"Island, the bridge's travellers' time is valued at half a wage of {p['wage']:.0f} dollars: "
             f"{p['vot_share'] * p['wage']:.0f} dollars an hour."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(saved, shift=UP * 0.1))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                if mk == "a":
-                    self.play(FadeOut(saved), run_time=0.5)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("clock", 2.4), D.price_tag("$ ?", 2.2), buff=1.0), r"a road mostly makes time. and time has no price", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=TRAV), D.note_bill(2.0), label(r"per", font_size=70), B.pic("clock", 1.7), buff=0.7), r"start with the wage", TRAV),
+                B.Panel(B.row(B.donut(V["vot_share"], TRAV, r=1.35), B.named(label(rf"{100 * V['vot_lo']:.0f}--{100 * V['vot_hi']:.0f}\%", font_size=120, color=GREY_B), r"also tried", GREY_A, 48), buff=1.4), r"but a trip isn't work: America counts half of income", TRAV),
+                B.Panel(B.row(D.briefcase(2.0), D.car(2.6, color=TRAV), label(r"100\%", font_size=140, color=COST), buff=0.9), r"unless you're paid to travel: then, all of it", COST),
+                B.Panel(B.row(D.bridge(3.0), B.say_(rf"\${p['vot_share'] * p['wage']:.0f}", TRAV, 210), buff=1.0), rf"an hour on the Island: half a wage of \${p['wage']:.0f}", TRAV),
+            ], tag=tag)
         self.clear_scene()
 
     def hedonic(self):

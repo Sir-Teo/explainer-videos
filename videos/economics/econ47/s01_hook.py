@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ47.common import *  # noqa: F403
 
 
@@ -101,13 +104,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"why do small groups win policies that cost everyone else more?", font_size=26, color=FEW),
-            label(r"what do voters control, \ and what do lobbies buy?", font_size=26, color=VOTER),
-            label(r"how do you measure what is hidden, \ and what cuts it?", font_size=26, color=AUDIT),
-            label(r"why do bad institutions last, \ and what makes a state able to act?", font_size=26, color=ELITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "So this part asks why governments so often choose policies that economists can show are wasteful. "
             "<bookmark mark='a'/> Why do small groups win policies that cost everyone else more than they gain? "
@@ -115,10 +111,13 @@ class Hook(VoiceoverScene):
             "anyone measure what is hidden, like corruption, and what cuts it? <bookmark mark='d'/> And why do bad "
             "institutions last, and what makes a state able to act at all?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2), FadeIn(rows[0], shift=RIGHT * 0.2))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.capitol(2.6), B.arrow(), B.crossed(B.coins(5, 1.8)), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"why do governments choose what's wasteful?", E.ACCENT),
+                B.Panel(B.row(B.people(2, FEW, 1.9), label(r"$>$ ?", font_size=130), B.people(24, MANY, 0.9, 8), buff=0.9), r"why do small groups win at everyone's cost?", FEW),
+                B.Panel(B.row(B.named(D.certificate(2.0, title="BALLOT"), r"voters", VOTER, 48), D.capitol(2.2), B.named(D.briefcase(1.8), r"lobbies", LOBBY, 48), buff=0.9), r"what do votes control, and what does money buy?", LOBBY),
+                B.Panel(B.row(B.pic("mask", 1.9), D.magnifier(1.2), B.coins(4, 1.4), buff=0.9), r"how do you measure what's hidden?", CORRUPT),
+                B.Panel(B.row(D.capitol(2.2), B.pic("lock", 1.8), B.pic("hourglass", 1.8), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"and why do bad institutions last?", ELITE),
+            ])
         self.clear_scene()
 
     def title(self):

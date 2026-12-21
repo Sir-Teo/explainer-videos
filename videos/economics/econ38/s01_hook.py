@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ38.common import *  # noqa: F403
 
 
@@ -92,13 +95,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how much do people choose to work, \ and why?", font_size=26, color=SUPPLY),
-            label(r"what does a minimum wage do to jobs, \ and why do studies disagree?", font_size=26, color=NJ),
-            label(r"what is a year of school worth, \ and how can we tell?", font_size=26, color=SCHOOL),
-            label(r"who chooses which work, \ and what does that hide?", font_size=26, color=FISH),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "This part's question: what sets a wage, and what happens when the law sets it instead? "
             "<bookmark mark='a'/> How much do people choose to work, and why? <bookmark mark='b'/> What does a "
@@ -106,10 +102,13 @@ class Hook(VoiceoverScene):
             "school worth, and how could anyone tell? <bookmark mark='d'/> And who chooses which work, and what does "
             "that choice hide from a researcher?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.note_bill(2.2), D.person(2.3, color=WAGE), D.gavel(1.9), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"what sets a wage, and what if the law does?", E.ACCENT),
+                B.Panel(B.row(B.pic("clock", 2.0), D.scales(2.5), D.sun(0.75), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"how much do people choose to work?", SUPPLY),
+                B.Panel(B.row(D.burger(1.8), B.people(4, NJ, 1.4, 4), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"what does a minimum wage do to jobs?", NJ),
+                B.Panel(B.row(D.schoolhouse(2.3), B.arrow(), B.coins(5, 1.8), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"what is a year of school worth?", SCHOOL),
+                B.Panel(B.row(B.pic("fish", 1.8), B.pic("two_paths", 2.1), D.hardhat(1.6), B.pic("eye_crossed", 1.6), buff=0.8), r"who chooses which work, and what does that hide?", ABILITY),
+            ])
         self.clear_scene()
 
     def title(self):

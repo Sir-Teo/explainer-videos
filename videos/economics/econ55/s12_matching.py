@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ55.common import *  # noqa: F403
 
 YTICKS = ([-2.0, -1.0, 0], [-0.4, -0.2, 0, 0.2], [0, 0.5, 1.0])
@@ -14,16 +17,7 @@ class Matching(VoiceoverScene):
         self.fit()
 
     def idea(self):
-        eq = MathTex(r"\hat\theta = \arg\min_\theta \; \big(\hat\psi - \psi(\theta)\big)'\, V^{-1}\, "
-                     r"\big(\hat\psi - \psi(\theta)\big)", font_size=42, color=THEORY).move_to(UP * 1.4)
-        rows = VGroup(
-            label(r"$\hat\psi$: \ the responses to a monetary shock, \ estimated with an instrument", font_size=21,
-                  color=DATA),
-            label(r"$\psi(\theta)$: \ the same responses, \ computed from the model", font_size=21, color=MODEL),
-            label(r"$V$: \ how noisy each estimated response is", font_size=21, color=GREY_A),
-            label(r"Part 54's simulated moments, \ with responses as the moments", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).next_to(eq, DOWN, buff=0.7)
-        tag = published_tag(r"Christiano, \ Eichenbaum and Evans, \ JPE 113(1) (2005)", corner=DR, font_size=12)
+        tag = published_tag(r"Christiano, \ Eichenbaum and Evans, \ JPE 113(1) (2005)", corner=DR, font_size=16)
         with self.voiceover(
             "There is a middle way between estimating a whole model and estimating a single response. Lawrence "
             "Christiano, Martin Eichenbaum and Charles Evans first identified the effects of a monetary shock with "
@@ -33,10 +27,13 @@ class Matching(VoiceoverScene):
             "<bookmark mark='d'/> and minimize the distance: Part fifty-four's method of moments, with the "
             "responses as the moments."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq), run_time=1.5)
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(D.gear(0.95), r"a whole model", MODEL, 48), label(r"or", font_size=70), B.named(B.plot((lambda x: 0.5 - 1.5 * x * 2.718 ** (-3.2 * x), DATA), w=3.2, h=1.9), r"one response", DATA, 48), buff=1.1), r"a middle way between the two (schematic)", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.5 - 1.5 * x * 2.718 ** (-3.2 * x), DATA), names=((r"the data", 0.75, 0.62, DATA),)), r"measure how the economy responds (schematic)", DATA),
+                B.Panel(B.plot((lambda x: 0.5 - 1.5 * x * 2.718 ** (-3.2 * x), DATA), (lambda x: 0.5 - 0.8 * x * 2.718 ** (-2.2 * x), MODEL), names=((r"the data", 0.33, 0.12, DATA), (r"the model", 0.75, 0.62, MODEL))), r"then ask the model for the same (schematic)", MODEL),
+                B.Panel(B.row(*[VGroup(Line(UP * h, DOWN * h, stroke_width=5, color=DATA), Dot(radius=0.16, color=DATA)) for h in (0.3, 0.5, 0.8, 1.2, 1.6)], buff=1.0), r"weigh each point by how well it's known (schematic)", DATA),
+                B.Panel(B.plot((lambda x: 0.5 - 1.5 * x * 2.718 ** (-3.2 * x), DATA), (lambda x: 0.51 - 1.42 * x * 2.718 ** (-3.1 * x), MODEL)), r"and close the gap: Part 54's moments (schematic)", GAIN),
+            ], tag=tag)
         self.clear_scene()
 
     def fit(self):

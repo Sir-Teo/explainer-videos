@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ8.common import *  # noqa: F403
 
 RTS_COLOR = {"decreasing (0.75)": CAP, "constant (1.0)": OUT, "increasing (1.2)": LAB}
@@ -107,14 +110,6 @@ class Scale(VoiceoverScene):
         self.clear_scene()
 
     def limits(self):
-        rows = VGroup(
-            label(r"if bigger is cheaper, \ why isn't every industry one firm?", font_size=32, color=E.ACCENT),
-            label(r"some inputs don't scale: \ management, \ attention, \ the founder's time", font_size=27),
-            label(r"transport and demand: \ a boatyard serves one coast", font_size=27),
-            label(r"returns can be increasing for a plant \\ and decreasing for a firm that runs many", font_size=27),
-            label(r"Coase's answer, \ chapter 10: \ organizing inside a firm has costs too, \\ and they rise with its "
-                  r"size", font_size=25, color=FIRM),
-        ).arrange(DOWN, buff=0.4)
         with self.voiceover(
             "That raises an obvious question. <bookmark mark='a'/> If bigger is cheaper, why isn't every industry a "
             "single firm? <bookmark mark='b'/> Partly because some inputs don't scale: management, attention, the "
@@ -123,8 +118,12 @@ class Scale(VoiceoverScene):
             "firm running many plants has decreasing ones. <bookmark mark='e'/> Coase's answer, in chapter ten, is "
             "that organizing things inside a firm has costs too, and they rise as the firm grows."
         ) as vo:
-            self.play(FadeIn(rows[0], shift=UP * 0.1))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.factory(1.0), D.factory(1.7), D.factory(2.6), label("?", font_size=170, color=E.ACCENT), buff=0.6, edge=DOWN), r"bigger is cheaper. so what stops it?", E.ACCENT),
+                B.Panel(B.row(B.named(D.factory(2.8), r"one firm?", FIRM, 48), label(r"$\neq$", font_size=130), B.many(lambda j: D.factory(0.95), 6, 3, 0.25), buff=0.9), r"why isn't each industry a single firm?", FIRM),
+                B.Panel(B.row(D.person(2.2), B.pic("clock", 1.8), B.people(12, LAB, 0.9, 6), buff=0.8), r"some things don't scale: the founder's own time", LAB),
+                B.Panel(B.row(D.sailboat(2.2), D.van(2.2), B.pic("maze", 1.8), buff=0.9), r"and a boatyard serves one stretch of coast", COST),
+                B.Panel(B.row(B.named(D.factory(2.2), r"a plant: better, bigger", OUT, 44), B.named(B.many(lambda j: D.factory(0.75), 6, 3, 0.2), r"many plants: harder to run", COST, 44), buff=1.6), r"it depends what grows", ISO),
+                B.Panel(B.row(D.person(2.2, color=FIRM), *[D.folder(1.2 + 0.35 * k) for k in range(4)], buff=0.5, edge=DOWN), r"Coase: organizing costs something, and more as you grow", FIRM),
+            ])
         self.clear_scene()

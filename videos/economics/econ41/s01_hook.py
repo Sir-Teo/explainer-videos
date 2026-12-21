@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ41.common import *  # noqa: F403
 
 
@@ -97,15 +100,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"who bears a tax, \ whoever hands over the money?", font_size=26, color=WORKER),
-            label(r"why does a tax's cost grow faster than the tax?", font_size=26, color=LOSS),
-            label(r"how high should the top rate be, \ and why does the answer need only three numbers?",
-                  font_size=26, color=TOP),
-            label(r"how do people respond, \ by working, \ relabelling, \ moving and hiding?", font_size=26,
-                  color=RATE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "This part asks who really pays a tax, and how high the top rate should be. <bookmark mark='a'/> Who "
             "bears a tax, whoever hands over the money? <bookmark mark='b'/> Why does a tax's cost grow faster than "
@@ -113,10 +107,13 @@ class Hook(VoiceoverScene):
             "numbers? <bookmark mark='d'/> And how do people respond: by working less, by relabelling income, by "
             "moving, by hiding it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.invoice(2.2), D.person(2.2, color=WORKER), D.person(2.2, color=TOP), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"who really pays, and how high should it go?", E.ACCENT),
+                B.Panel(B.row(D.person(1.9, color=WORKER), B.coins(3, 1.0), B.arrow(), D.capitol(2.0), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"who bears it, whoever hands it over?", WORKER),
+                B.Panel(B.plot((lambda x: 0.45 * x, RATE), (lambda x: 0.95 * x * x, LOSS), names=((r"the tax", 0.55, 0.12, RATE), (r"its cost", 0.68, 0.72, LOSS))), r"why does its cost grow faster than it does? (schematic)", LOSS),
+                B.Panel(B.row(D.person(2.4, color=TOP), *[B.note_(t, TOP, 80, 1.5) for t in (r"$a$", r"$e$", r"$g$")], buff=0.6), r"how high at the top? it takes three numbers", TOP),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 42) for m, t in ((B.crossed(D.briefcase(1.6)), r"work less"), (D.price_tag("wage?", 1.7), r"relabel"), (D.plane(2.0), r"move"), (B.pic("mask", 1.5), r"hide it"))], buff=1.0), r"and how do people respond?", SUPPLY),
+            ])
         self.clear_scene()
 
     def title(self):

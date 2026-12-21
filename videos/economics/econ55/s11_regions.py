@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ55.common import *  # noqa: F403
 
 
@@ -82,20 +85,8 @@ class Regions(VoiceoverScene):
         self.clear_scene()
 
     def shift_share(self):
-        eq = MathTex(r"z_r = \sum_k \underbrace{s_{rk}}_{\text{region } r\text{'s share of industry } k}\;"
-                     r"\underbrace{g_k}_{\text{a national shock to } k}", font_size=40, color=THEORY).move_to(UP * 1.6)
-        rows = VGroup(
-            label(r"a shift-share instrument: \ exposure times national shocks \ (Part 36's China shock)",
-                  font_size=21, color=WHITE),
-            label(r"identified by the shares: \ they must be as good as random \ (Goldsmith-Pinkham, \ Sorkin and "
-                  r"Swift)", font_size=21, color=EST),
-            label(r"or by the shocks: \ many of them, \ as good as random \ (Borusyak, \ Hull and Jaravel)",
-                  font_size=21, color=MODEL),
-            label(r"either way, \ the answer is relative: \ the missing intercept again", font_size=21,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.32).next_to(eq, DOWN, buff=0.7)
         tag = published_tag(r"Goldsmith-Pinkham, \ Sorkin and Swift, \ AER (2020); \ Borusyak, \ Hull and Jaravel, "
-                            r"\ REStud (2022)", corner=DR, font_size=12)
+                            r"\ REStud (2022)", corner=DR, font_size=16)
         with self.voiceover(
             "The same logic powers the shift-share designs of Part thirty-six's China shock. <bookmark mark='a'/> A "
             "region's exposure is its mix of industries, times national shocks to those industries. <bookmark "
@@ -105,10 +96,11 @@ class Regions(VoiceoverScene):
             "them. <bookmark mark='d'/> Either way, the answer compares regions with each other, and the effect on "
             "the nation as a whole has to come from somewhere else."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eq), FadeIn(rows[0]), run_time=1.5)
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.world_map(4.4, color=GREY_C), D.ship(2.6), D.factory(1.9), buff=0.6), r"the logic behind Part 36's China shock", E.ACCENT),
+                B.Panel(B.row(B.named(B.stack([(r"toys", 0.5, SUPPLY), (r"steel", 0.3, RATE), (r"food", 0.2, MONEY)], 2.6, 1.2, 40), r"its mix", SUPPLY, 48), label(r"$\times$", font_size=120), B.named(B.row(B.arrow(2.0, SUPPLY), buff=1), r"national shocks", LOSS, 48), buff=1.1), r"a region's exposure (schematic)", SUPPLY),
+                B.Panel(B.row(B.named(B.row(B.pic("dice", 1.3), B.stack([(r"\ ", 0.5, SUPPLY), (r"\ ", 0.3, RATE), (r"\ ", 0.2, MONEY)], 2.2, 1.1, 30), buff=0.4), r"the mix is as good as random", SUPPLY, 50), buff=1), r"valid if this holds", SUPPLY),
+                B.Panel(B.row(B.named(B.row(B.pic("dice", 1.3), VGroup(*[B.arrow(w, LOSS) for w in (1.0, 1.9, 0.7, 1.5, 1.2)]).arrange(DOWN, buff=0.25, aligned_edge=LEFT), buff=0.6), r"or the shocks are, and there are many", LOSS, 50), buff=1), r"valid too, if this does", LOSS),
+                B.Panel(B.row(B.named(B.row(B.city(1.6), D.scales(1.8), B.city(1.6), buff=0.3), r"region against region", GAIN, 46), B.named(B.row(D.world_map(2.6, color=GREY_C), label("?", font_size=110, color=E.ACCENT), buff=0.2), r"the whole nation", GREY_A, 46), buff=1.2), r"it tells you the first, never the second", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

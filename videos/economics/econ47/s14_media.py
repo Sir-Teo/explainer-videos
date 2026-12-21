@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ47.common import *  # noqa: F403
 
 
@@ -43,21 +46,7 @@ class Media(VoiceoverScene):
     def rate(self):
         P_ = load("persuasion")
         T = tables.MEDIA_47.data
-        eq = MathTex(r"f = \frac{y_T - y_C}{e_T - e_C}\cdot\frac{1}{1 - y_C}", font_size=46, color=THEORY).move_to(
-            UP * 1.9)
-        rows = VGroup(
-            label(r"$y$: \ the share who vote for the party, \ with ($T$) and without ($C$) the message", font_size=21,
-                  color=WHITE),
-            label(r"$e$: \ the share who receive the message", font_size=21, color=WHITE),
-            label(rf"an Island town: \ $y$ = {P_['yT']:.3f} against {P_['yC']:.3f}; \ $e$ = {P_['eT']:.2f} against "
-                  rf"{P_['eC']:.2f} \ $\Rightarrow$ \ $f$ = {100 * P_['rate']:.0f}\%", font_size=21, color=VOTER),
-            label(rf"Fox News: \ {T['pers_lo']} to {T['pers_hi']}\% of viewers who were not already Republican, \ "
-                  r"depending on the audience measure", font_size=21, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(eq, DOWN, buff=0.45)
         dy, de = P_["yT"] - P_["yC"], P_["eT"] - P_["eC"]
-        work = MathTex(rf"f = \frac{{{dy:.3f}}}{{{de:.2f}}}\cdot\frac{{1}}{{1 - {P_['yC']:.2f}}} = {dy / de:.2f}"
-                       rf"\times {1 / (1 - P_['yC']):.0f} = {P_['rate']:.2f}", font_size=34,
-                       color=VOTER).next_to(rows, DOWN, buff=0.45)
         tag = published_tag(tables.MEDIA_47.tag, corner=DR, font_size=11)
         with self.voiceover(
             "A small change in votes can hide a large effect on the people who watched. DellaVigna and Kaplan "
@@ -71,14 +60,13 @@ class Media(VoiceoverScene):
             "with the broadest measures. Persuasion rates like these turn up in studies of advertising, canvassing "
             "and news alike."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq), run_time=1.5)
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
-                if mk == "a":
-                    self.play(Indicate(eq[0][2:7], color=WHITE))
-                if mk == "c":
-                    self.play(Write(work), run_time=2.0)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.tv(2.8), B.arrow(), D.certificate(2.2, title="BALLOT"), buff=0.9), r"a small change in votes can hide a big one in viewers", E.ACCENT),
+                B.Panel(B.row(B.named(D.tv(2.0), r"with it", VOTER, 48), label("$-$", font_size=140), B.named(B.crossed(D.tv(2.0)), r"without", GREY_A, 48), buff=1.0), r"take the difference in the vote", VOTER),
+                B.Panel(MathTex(r"\frac{\text{votes moved}}{\text{people reached} \times \text{not yet convinced}}", font_size=120), r"divide by those it reached, who weren't already sure", E.ACCENT),
+                B.Panel(B.row(B.named(label(rf"{100 * dy:.1f} points", font_size=100, color=GREY_B), r"of the vote", GREY_A, 48), B.arrow(), B.donut(P_["rate"], VOTER, r=1.3), buff=1.0), r"of those reached were persuaded, in an Island town", VOTER),
+                B.Panel(B.row(D.tv(2.4), B.say_(rf"{T['pers_lo']}--{T['pers_hi']}\%", VOTER, 180), buff=0.9), r"Fox News: viewers persuaded, by how you count them", VOTER),
+            ], tag=tag)
         self.clear_scene()
 
     def polarization(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ55.common import *  # noqa: F403
 
 PNAME = {"kappa": r"$\kappa$, \ Phillips slope", "sigma": r"$\sigma$, \ inverse EIS",
@@ -44,32 +47,20 @@ class DSGE(VoiceoverScene):
         self.posteriors()
 
     def state_space(self):
-        eqs = VGroup(
-            MathTex(r"\text{the model, solved:}\quad s_t = R\, s_{t-1} + w_t, \qquad y_t = \Gamma(\theta)\, s_t + e_t",
-                    font_size=34, color=MODEL),
-            MathTex(r"\text{the Kalman filter:}\quad \log p(y_1, \dots, y_T \mid \theta) = \sum_t \log "
-                    r"\mathcal{N}\big(y_t;\ \hat y_{t \mid t-1},\ F_t\big)", font_size=34, color=DATA),
-            MathTex(r"\text{Bayes:}\quad p(\theta \mid y) \propto p(y \mid \theta)\, p(\theta)", font_size=34,
-                    color=EST),
-            MathTex(r"\text{Metropolis--Hastings:}\quad \theta' = \theta + \text{step}; \ \text{accept with "
-                    r"probability } \min\!\Big(1, \tfrac{p(\theta' \mid y)}{p(\theta \mid y)}\Big)", font_size=32,
-                    color=THEORY),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.4)
-        foot = label(r"Part 30's three equations: \ a demand curve, \ a Phillips curve, \ a Taylor rule; \ three "
-                     r"shocks", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.6)
         tag = published_tag(r"An and Schorfheide, \ Econometric Reviews 26 (2007); \ Smets and Wouters, \ AER 97(3) "
-                            r"(2007)", corner=DR, font_size=12)
-        nk = VGroup(
-            MathTex(r"x_t = \mathbb{E}_t x_{t+1} - \tfrac{1}{\sigma}\big(i_t - \mathbb{E}_t \pi_{t+1}\big) + d_t",
-                    font_size=36, color=OUT),
-            MathTex(r"\pi_t = \beta\, \mathbb{E}_t \pi_{t+1} + \kappa\, x_t + u_t", font_size=36, color=INFL),
-            MathTex(r"i_t = \phi_\pi \pi_t + \phi_x x_t + v_t", font_size=36, color=RATE),
-        ).arrange(DOWN, buff=0.5)
-        nk_lab = VGroup(*[label(t_, font_size=20, color=c_) for t_, c_ in
-                          ((r"demand", OUT), (r"Phillips curve", INFL), (r"Taylor rule", RATE))])
-        for l_, e_ in zip(nk_lab, nk):
-            l_.next_to(e_, LEFT, buff=0.6)
-        nk_all = VGroup(nk, nk_lab).move_to(UP * 0.5)
+                            r"(2007)", corner=DR, font_size=16)
+        def bump(s, c):
+            # a bell of width s
+            return B.plot((lambda x: 0.05 + 0.85 * 2.718 ** (-((x - 0.5) / s) ** 2 / 2), c), w=2.7, h=1.9)
+        def walk():
+            # Metropolis and Hastings's walker, drawn towards the middle
+            r = np.random.default_rng(7)
+            p = [np.array([-2.0, 1.2, 0])]
+            for _ in range(140):
+                q = p[-1] + np.array([*r.normal(0, 0.34, 2), 0])
+                f = lambda z: -(z[0] ** 2 / 1.2 + (z[1] - 0.25 * z[0]) ** 2 / 0.35)
+                p.append(q if np.log(r.uniform()) < f(q) - f(p[-1]) else p[-1])
+            return VGroup(VMobject(stroke_color=THEORY, stroke_width=2, stroke_opacity=0.6).set_points_as_corners(p), *[Dot(q, radius=0.05, color=EST) for q in p[::2]])
         with self.voiceover(
             "Autoregressions ask what the data say about one shock at a time. A dynamic stochastic general "
             "equilibrium model, a DSGE model, claims to account for everything at once, and can be estimated "
@@ -84,14 +75,13 @@ class DSGE(VoiceoverScene):
             "recipe; Frank Smets and Rafael Wouters used it to estimate a model with seven observed series that "
             "central banks still build on."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(foot))
-            self.play(LaggedStart(*[FadeIn(VGroup(e_, l_), shift=UP * 0.1) for e_, l_ in zip(nk, nk_lab)],
-                                  lag_ratio=0.5), run_time=2.5)
-            for mk, e_ in zip("abcd", eqs):
-                vo.wait_until(mk)
-                if mk == "a":
-                    self.play(FadeOut(nk_all, shift=UP * 0.2), run_time=0.7)
-                self.play(FadeIn(e_, shift=UP * 0.1), run_time=1.0)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.named(B.arrow(1.8, RATE), r"one shock at a time", RATE, 46), label(r"or", font_size=70), B.named(B.row(D.gear(0.8), D.gear(0.5), D.gear(0.65), buff=0.1), r"everything at once", MODEL, 46), buff=1.2), r"a DSGE model accounts for it all", E.ACCENT),
+                B.Panel(B.row(B.named(B.row(B.pic("eye_crossed", 1.3), D.gear(0.7), buff=0.3), r"hidden states", MODEL, 48), B.arrow(), B.named(B.plot((lambda x: 0.5 + 0.3 * np.sin(11 * x), OUT), (lambda x: 0.4 + 0.2 * np.sin(9 * x + 2), INFL), w=3.4, h=2.0), r"what we see", DATA, 48), buff=1.0), r"solved, it's states that move and series that show them (schematic)", MODEL),
+                B.Panel(B.row(B.plot((lambda x: 0.5 + 0.3 * np.sin(11 * x), OUT), w=3.4, h=2.0), B.arrow(), B.named(B.pic("gauge_face", 1.9), r"how likely was that?", EST, 48), buff=1.0), r"the Kalman filter gives a likelihood", EST),
+                B.Panel(B.row(B.named(bump(0.24, GREY_B), r"before", GREY_A, 46), label(r"$\times$", font_size=90), B.named(bump(0.15, DATA), r"the data", DATA, 46), B.arrow(0.9), B.named(bump(0.09, EST), r"after", EST, 46), buff=0.4), r"times a prior: Bayes's rule (schematic)", EST),
+                B.Panel(B.row(walk(), B.pic("dice", 1.7), buff=1.1), r"step at random; keep it if it's better, and sometimes if not (schematic)", THEORY),
+            ], tag=tag)
         self.clear_scene()
 
     def data(self):

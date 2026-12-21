@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ58.common import *  # noqa: F403
 
 
@@ -139,28 +142,6 @@ class Risk(VoiceoverScene):
     def wait_(self):
         R = load("risk")
         W, Wo = R["wait"], R["wait_overrun"]
-
-        def tree(w, title, col):
-            now = label(rf"build now: \ ${w['now']:+.0f}$".replace("-", "{-}"), font_size=21, color=col)
-            hi = label(rf"high traffic: \ build, \ ${w['npv_high']:+.0f}$".replace("-", "{-}"), font_size=18,
-                       color=BEN)
-            lo = label(rf"low traffic: \ don't, \ 0 \ (would be ${w['npv_low']:+.0f}$)".replace("-", "{-}"),
-                       font_size=18, color=COST)
-            wt = label(rf"wait a year: \ ${w['wait']:+.0f}$".replace("-", "{-}"), font_size=21, color=col)
-            br = VGroup(hi, lo).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
-            g = VGroup(label(title, font_size=20, color=GREY_A), now, wt, br).arrange(DOWN, aligned_edge=LEFT,
-                                                                                       buff=0.25)
-            br.shift(RIGHT * 0.5)
-            val = label(rf"the option to wait: \ {w['value']:.0f}", font_size=22, color=E.ACCENT).next_to(g, DOWN,
-                                                                                                      buff=0.3)
-            return VGroup(g, val)
-
-        t1 = tree(W, r"the forecast costs", TRAV)
-        t2 = tree(Wo, r"costs 28\% over, \ as the record suggests", SAFE)
-        both = VGroup(t1, t2).arrange(RIGHT, buff=1.2, aligned_edge=UP)
-        both.scale(min(1.35, 12.4 / both.width)).move_to(DOWN * 0.2)
-        head = label(r"the option to wait: \ next year the traffic is known, \ high or low", font_size=26,
-                     color=E.ACCENT).to_edge(UP, buff=0.5)
         with self.voiceover(
             "Uncertainty has a second consequence. A bridge cannot be unbuilt, so waiting has a value, Part "
             "twenty-three's option to wait. <bookmark mark='a'/> Suppose that a year from now the Island will know "
@@ -173,15 +154,13 @@ class Risk(VoiceoverScene):
             "than the bridge itself. Irreversible decisions under uncertainty should be taken later than a simple "
             "net present value says."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(t1[0][0]), FadeIn(t1[0][1]))
-            vo.wait_until("b")
-            self.play(FadeIn(t1[0][2]), FadeIn(t1[0][3]), FadeIn(t1[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(t2[0]))
-            vo.wait_until("d")
-            self.play(FadeIn(t2[1]))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.bridge(3.4), B.pic("lock", 1.9), buff=1.0), r"a bridge can't be unbuilt, so waiting has a value", E.ACCENT),
+                B.Panel(B.row(B.pic("two_paths", 2.2), B.named(label(rf"${W['now']:+.0f}$", font_size=170, color=TRAV), r"million, if built now", TRAV, 48), buff=1.1), r"in a year we'll know: 30\% more traffic, or 30\% less", TRAV),
+                B.Panel(B.bars([(W["now"], rf"${W['now']:+.0f}$", r"build now", GREY_B), (W["wait"], rf"${W['wait']:+.0f}$", r"wait and see", GAIN)], width=1.8, buff=2.8), rf"the option is worth {W['value']:.0f} million", GAIN),
+                B.Panel(B.row(B.named(label(rf"${Wo['now']:+.0f}$", font_size=170, color=LOSS), r"build now", LOSS, 48), B.named(label(rf"${Wo['wait']:+.0f}$", font_size=170, color=GAIN), r"wait", GAIN, 48), buff=1.8), r"and if costs run 28\% over, as they do", COST),
+                B.Panel(B.row(B.named(D.bridge(2.6), r"the bridge", TRAV, 48), label(r"$<$", font_size=140), B.named(B.pic("hourglass", 2.0), rf"waiting: {Wo['value']:.0f} million", GAIN, 48), buff=1.0), r"if you can't undo it, don't rush it", E.ACCENT),
+            ])
         self.clear_scene()
 
     def track_record(self):

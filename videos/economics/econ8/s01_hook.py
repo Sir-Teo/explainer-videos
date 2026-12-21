@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ8.common import *  # noqa: F403
 
 
@@ -176,22 +179,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 38, E.ACCENT).to_edge(UP, buff=0.7)
-        rows = VGroup(
-            label(r"what can a firm make, \ and at what cost?", font_size=30, color=OUT),
-            label(r"how much should it make, \ and how many firms will there be?", font_size=30, color=COST),
-            label(r"which activities belong inside a firm, \ and which in the market?", font_size=30, color=FIRM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "So this part asks: how does a firm decide what to make and how, and why is there a firm at all? "
             "<bookmark mark='a'/> What can a firm make, and at what cost? <bookmark mark='b'/> How much should it "
             "make, and how many firms will an industry hold? <bookmark mark='c'/> And which activities belong "
             "inside a firm, and which should be left to the market?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.factory(2.8), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"what does a firm do, and why is there one at all?", E.ACCENT),
+                B.Panel(B.row(D.hardhat(1.6), label("+", font_size=100), D.wrench(1.7), B.arrow(), D.sailboat(2.2), B.coins(4, 1.4), buff=0.6), r"what can it make, and at what cost?", COST),
+                B.Panel(B.row(D.sailboat(2.2), label(r"$\times$ ?", font_size=130, color=PRICE), D.factory(1.5), D.factory(1.5), label("?", font_size=130, color=MARKET), buff=0.7), r"how much should it make, and how many firms will there be?", PRICE),
+                B.Panel(B.row(B.named(D.factory(2.0), r"make it", FIRM, 50), label(r"or", font_size=80), B.named(D.shop(2.0), r"buy it", MARKET, 50), buff=1.2), r"what belongs inside a firm?", FIRM),
+            ])
         self.clear_scene()
 
     def title(self):

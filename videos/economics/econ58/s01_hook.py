@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ58.common import *  # noqa: F403
 
 
@@ -60,14 +63,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"whose gains count, \ and against what would have happened anyway?", font_size=26, color=BEN),
-            label(r"how do you price time, \ quiet, \ a beach, \ or a life?", font_size=26, color=SAFE),
-            label(r"how much is a benefit in fifty years worth today?", font_size=26, color=RATE),
-            label(r"what will a law cost, \ once people respond to it?", font_size=26, color=BEHAV),
-            label(r"and how far can the forecasts behind it be trusted?", font_size=26, color=COST),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: how does a government decide whether a project or a law is worth it? <bookmark mark='a'/> "
             "Whose gains count, and against what would have happened anyway? <bookmark mark='b'/> How do you price "
@@ -75,10 +70,14 @@ class Hook(VoiceoverScene):
             "<bookmark mark='d'/> What will a law cost, once people respond to it? <bookmark mark='e'/> And how far "
             "can the forecasts behind all of it be trusted?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.bridge(3.4), D.scales(2.6), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"how does a government decide what's worth it?", E.ACCENT),
+                B.Panel(B.row(B.people(6, BEN, 1.2, 3), B.named(D.bridge(2.6), r"with", BEN, 46), B.named(B.crossed(D.bridge(2.6)), r"without", GREY_A, 46), buff=0.8), r"whose gains count, and against what?", BEN),
+                B.Panel(B.row(B.pic("clock", 1.7), D.house(1.7), D.sun(0.6), B.people(1, SAFE, 1.8), D.price_tag("$ ?", 1.9), buff=0.7), r"what price for time, quiet, a beach, a life?", TRAV),
+                B.Panel(B.row(B.named(B.coins(6, 2.0), r"in fifty years", GREY_A, 48), B.arrow(), B.named(label("?", font_size=170, color=RATE), r"today", RATE, 48), buff=1.0), r"how much is a distant benefit worth now?", RATE),
+                B.Panel(B.row(D.gavel(1.9), B.people(5, BEHAV, 1.2, 5), D.invoice(1.8), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"what will a law cost, once people respond?", BEHAV),
+                B.Panel(B.row(B.pic("gauge_face", 2.3), D.magnifier(1.1), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"and how far can the forecasts be trusted?", CBO),
+            ])
         self.clear_scene()
 
     def title(self):

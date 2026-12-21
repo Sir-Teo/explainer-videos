@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ57.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -52,33 +55,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        R, S_, I_, B, P, SC, G, Rg = (load(x) for x in ("revisions", "seasonal", "island", "bridge", "probit",
-                                                         "score", "greenbook", "regimes"))
-        r0 = SC["rows"]
+        R, I_, P, G_ = (load(x) for x in ("revisions", "island", "probit", "greenbook"))
         items = [
-            (r"recessions are recognized, \ not forecast: \ 5 of 153 a year ahead", NOW),
-            (rf"GDP's first estimate moves by {R['mae']:.1f} points on average; \ 2008Q4 doubled", FIRST),
-            (r"seasonal adjustment removes a pattern, \ and can invent one", LATEST),
-            (r"Play it: \ the survey said `fall' before the hard data did", NOW),
-            (rf"nowcast errors fall as the data arrive: \ {I_['rmse'][0]:.1f} to {I_['rmse'][-1]:.1f}", SPF),
-            (rf"the yield curve: \ AUC {P['auc']:.2f}, \ and a 25-month false alarm", GB),
-            (r"the Sahm rule: \ fast recognition, \ two false signals", ERR),
-            (rf"forecasts beat the average for two quarters, \ then match it \ ({r0[-1]['rmse']:.1f})", SPF),
-            (r"the Fed's staff forecast inflation better than the market", GB),
-            (r"the best forecast a year ahead is never a recession", ERR),
-            (r"new data and text: \ faster, \ to be checked against the slow numbers", LATEST),
-            (r"say the number, \ the range, \ and what would change your mind", E.ACCENT),
+            (D.storm(1.5), r"recessions are recognized, not forecast", NOW),
+            (B.say_(rf"$\pm{R['mae']:.1f}$", FIRST, 80), r"points, for a first estimate", FIRST),
+            (B.pic("repeat", 1.3), r"adjusting can invent a pattern", LATEST),
+            (B.pic("clipboard", 1.4), r"the survey said ``fall'' first", NOW),
+            (B.row(label(rf"{I_['rmse'][0]:.1f}", font_size=60, color=GREY_B), B.arrow(0.8), label(rf"{I_['rmse'][-1]:.1f}", font_size=60, color=SPF), buff=0.2), r"the error, as data arrive", SPF),
+            (B.plot((lambda x: 0.8 - 0.55 * x, GB), w=2.3, h=1.4), r"a good record, a long false alarm", GB),
+            (B.pic("bell", 1.3), r"Sahm: fast, and wrong twice", ERR),
+            (B.people(4, SPF, 0.8), r"better for two quarters, then level", SPF),
+            (D.bank_building(1.4), r"the Fed's staff beat the market", GB),
+            (B.crossed(D.storm(1.4)), r"the best bet is never a recession", ERR),
+            (D.laptop(1.8), r"new data: faster, to be checked", LATEST),
+            (B.pic("two_paths", 1.3), r"what would change your mind?", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=27, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 57, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del S_, B, G, Rg
+        head = label(r"Part 57, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-seven in twelve lines. <bookmark mark='r1'/> Recessions are recognized, not forecast. "
             "<bookmark mark='r2'/> A first estimate of GDP is a guess, revised by about a point and a half. "
@@ -93,10 +85,7 @@ class Outro(VoiceoverScene):
             "say the number, the range, and what would change your mind."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

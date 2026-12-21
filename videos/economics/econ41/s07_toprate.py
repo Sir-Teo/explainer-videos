@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ41.common import *  # noqa: F403
 
 
@@ -57,21 +60,6 @@ class TopRate(VoiceoverScene):
 
     def algebra(self):
         P = load("top")
-        lines = VGroup(
-            MathTex(r"(1 - g)\, d\tau\, (z_m - \bar z) \;=\; \tau\, \frac{e\, z_m\, d\tau}{1 - \tau}", font_size=38),
-            MathTex(r"\frac{\tau}{1 - \tau} \;=\; \frac{1 - g}{e}\cdot\frac{z_m - \bar z}{z_m} \;=\; "
-                    r"\frac{1 - g}{a\,e}, \qquad a = \frac{z_m}{z_m - \bar z}", font_size=38),
-            MathTex(r"\tau^{*} \;=\; \frac{1 - g}{1 - g + a\, e}", font_size=46, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.55).move_to(UP * 0.6)
-        notes = VGroup(
-            label(r"at the optimum, \ the net gain equals the behavioural loss", font_size=19, color=GREY_A),
-            label(r"a Pareto tail makes $a$ the same at every high threshold", font_size=19, color=GREY_A),
-            label(rf"$g$ = 0: \ the top of the top bracket's Laffer curve; \ with $a$ = {P['a']:.2f}, \ $e$ = 0.25: \ "
-                  rf"{100 * P['rates']['0.25']:.0f}\%", font_size=19, color=TOP),
-        )
-        for n_, l_ in zip(notes, lines):
-            n_.next_to(l_, RIGHT, buff=0.3)
-        notes.arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "At the best rate, a small change neither helps nor hurts. <bookmark mark='a'/> So the gain, net of its "
             "welfare cost, equals the behavioural loss. <bookmark mark='b'/> Rearranged, the rate over one minus the "
@@ -82,9 +70,10 @@ class TopRate(VoiceoverScene):
             "quarter. Three numbers: one the tax records measure well, one a value judgement, and one hard to "
             "measure. That is why the elasticity is the battleground."
         ) as vo:
-            self.play(Write(lines[0]), FadeIn(notes[0]), run_time=1.5)
-            vo.wait_until("b")
-            self.play(Write(lines[1]), FadeIn(notes[1]), run_time=1.5)
-            vo.wait_until("c")
-            self.play(Write(lines[2]), FadeIn(notes[2]))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.plot((lambda x: 0.15 + 2.6 * x * (1.0 - x), REVENUE), names=((r"the best rate", 0.5, 0.95, TOP),)), r"at the top, a small step changes nothing (schematic)", TOP),
+                B.Panel(B.row(B.named(B.coins(5, 1.7, color=GAIN), r"the gain, net", GAIN, 48), label("=", font_size=140), B.named(B.coins(5, 1.7, color=LOSS), r"what they stop earning", LOSS, 48), buff=1.0), r"so the two balance", TOP),
+                B.Panel(MathTex(r"\frac{\tau}{1-\tau} = \frac{1-g}{a\,e}, \qquad a = \frac{z_m}{z_m - \bar z}", font_size=130), r"and $a$ hardly changes, in the tax records", TOP),
+                B.Panel(VGroup(MathTex(r"\tau = \frac{1-g}{1-g+a\,e}", font_size=130, color=TOP), B.row(*[label(t, font_size=52, color=c) for t, c in ((r"$a$: measured", GAIN), (r"$g$: a judgement", CAPITAL), (r"$e$: the battleground", LOSS))], buff=0.9)).arrange(DOWN, buff=0.6), rf"{100 * P['rates']['0.25']:.0f}\%, if $g = 0$ and $e$ is a quarter", TOP),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ38.common import *  # noqa: F403
 
 
@@ -49,15 +52,7 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def questions(self):
-        rows = VGroup(
-            label(r"open questions", font_size=27, color=E.ACCENT),
-            label(r"employer concentration: \ do few employers in a town mean lower pay?", font_size=21, color=MCL),
-            label(r"non-competes: \ contracts that stop workers taking a rival's job", font_size=21, color=LOSS),
-            label(r"high minimums: \ where do the job losses begin?", font_size=21, color=NJ),
-            label(r"the return to college: \ for whom, \ and is it falling?", font_size=21, color=SCHOOL),
-            label(r"platform work: \ flexible hours, \ and who sets the pay", font_size=21, color=SUPPLY),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.2)
-        tag = published_tag(r"Manning (2003); \ Sokolova and Sorensen (2021)", corner=DR, font_size=12)
+        tag = published_tag(r"Manning (2003); \ Sokolova and Sorensen (2021)", corner=DR, font_size=16)
         with self.voiceover(
             "The open questions. <bookmark mark='a'/> Employer concentration: where a few firms do most of a town's "
             "hiring, are wages lower, and should antitrust care about labour markets as well as product markets? "
@@ -68,8 +63,12 @@ class Frontier(VoiceoverScene):
             "return to college: is it falling for the marginal student? <bookmark mark='e'/> And platform work, where "
             "hours are free and the platform sets the pay."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.3), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"the open questions", E.ACCENT),
+                B.Panel(B.row(D.factory(2.6), B.people(10, EMP, 1.0, 5), D.note_bill(1.6), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"where few firms hire, are wages lower?", MCL),
+                B.Panel(B.row(D.certificate(2.6, title="NON-COMPETE"), D.gavel(1.8), label(r"2024", font_size=120), buff=0.8), r"a ban was adopted, then set aside in court", LOSS),
+                B.Panel(B.row(*[D.note_bill(0.9 + 0.35 * k) for k in range(4)], label("?", font_size=160, color=LOSS), buff=0.5), r"high minimums: where do the losses begin?", WAGE),
+                B.Panel(B.row(D.mortarboard(2.2), B.coins(4, 1.4), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"is college worth less to the marginal student?", SCHOOL),
+                B.Panel(B.row(D.phone(2.4), D.car(2.6, color=PA), B.pic("clock", 1.7), buff=0.9), r"and platform work: free hours, set pay", PA),
+            ], tag=tag)
         self.clear_scene()

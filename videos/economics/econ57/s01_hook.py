@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ57.common import *  # noqa: F403
 
 
@@ -55,13 +58,6 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 34, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how is a number like GDP made, \ and how much does it change later?", font_size=26, color=FIRST),
-            label(r"how can anyone see this quarter before the statistics are out?", font_size=26, color=NOW),
-            label(r"which signals warn of a recession, \ and how often do they cry wolf?", font_size=26, color=GB),
-            label(r"and how should a forecast be scored, \ and its uncertainty told?", font_size=26, color=SPF),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(q, DOWN, buff=0.6)
         with self.voiceover(
             "The question: what is the economy doing right now, and how good is anyone's guess about next year? "
             "<bookmark mark='a'/> How is a number like GDP made, and how much does it change later? <bookmark "
@@ -69,10 +65,13 @@ class Hook(VoiceoverScene):
             "signals warn of a recession, and how often do they cry wolf? <bookmark mark='d'/> And how should a "
             "forecast be scored, and its uncertainty told?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("gauge_face", 2.4), B.pic("clock", 1.8), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"what is the economy doing now, and what will it do next?", E.ACCENT),
+                B.Panel(B.row(D.newspaper(2.2), B.pic("repeat", 1.6), D.newspaper(2.2), label("?", font_size=160, color=E.ACCENT), buff=0.7), r"how is GDP made, and how much does it change later?", FIRST),
+                B.Panel(B.row(B.pic("eye", 1.6), D.cart(1.8), D.factory(1.7), D.newspaper(1.8).set_opacity(0.3), buff=0.8), r"how can anyone see it before the statistics?", NOW),
+                B.Panel(B.row(B.pic("bell", 2.0), D.storm(2.1), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"which signals warn, and which cry wolf?", ERR),
+                B.Panel(B.row(D.trophy(1.9), D.magnifier(1.0), B.pic("dice", 1.7), buff=0.9), r"how to score a forecast, and tell its doubt?", SPF),
+            ])
         self.clear_scene()
 
     def title(self):

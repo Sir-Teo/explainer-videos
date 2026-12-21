@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ45.common import *  # noqa: F403
 
 
@@ -15,18 +18,6 @@ class Practice(VoiceoverScene):
         self.called()
 
     def people(self):
-        rows = VGroup(
-            label(r"product teams: \ defaults, \ sign-up and cancellation flows, \ tested in experiments", font_size=22,
-                  color=FIRM),
-            label(r"consumer-protection agencies: \ disclosure, \ cancellation and fee rules", font_size=22,
-                  color=LOSS),
-            label(r"pension designers: \ automatic enrollment and escalation", font_size=22, color=NUDGE),
-            label(r"government behavioural teams: \ letters, \ forms and reminders, \ tested at scale", font_size=22,
-                  color=PLAN),
-            label(r"economists in all four: \ estimating the bias, \ and who gains and loses", font_size=22,
-                  color=GYM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN * 0.2)
-        head = label(r"the people who use this", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.6)
         tag = published_tag(tables.PRACTICE_45.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Who uses behavioural economics? <bookmark mark='a'/> Product teams, who design defaults and the "
@@ -37,12 +28,14 @@ class Practice(VoiceoverScene):
             "scale of chapter twelve. <bookmark mark='e'/> And economists in all four places, whose job is to "
             "estimate the bias, and to say who gains and who loses from a design."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(rows[0], shift=RIGHT * 0.1))
-            vo.wait_until("a")
-            self.play(Indicate(rows[0], color=WHITE, scale_factor=1.03))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.briefcase(2.4), B.pic("brain", 2.0), buff=1.0), r"who uses this?", E.ACCENT),
+                B.Panel(B.row(D.phone(2.4), D.laptop(2.2), B.people(12, NUDGE, 0.9, 6), buff=0.7), r"product teams, testing on millions", NUDGE),
+                B.Panel(B.row(B.pic("shield_check", 1.9), D.invoice(1.9), D.gavel(1.7), buff=0.9), r"consumer protection: fees, and the right to leave", GAIN),
+                B.Panel(B.row(D.fund_jar(2.2), B.pic("clipboard", 1.9), B.pic("hourglass", 1.8), buff=0.9), r"pension designers: a default for a whole workforce", PLAN),
+                B.Panel(B.row(D.capitol(2.3), D.newspaper(1.9), B.pic("dice", 1.6), buff=0.9), r"governments: letters and forms, rewritten and tested", THEORY),
+                B.Panel(B.row(D.magnifier(1.1), D.scales(2.5), buff=1.0), r"and economists: how big is the bias, and who gains?", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def cancel(self):

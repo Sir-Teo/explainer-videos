@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ47.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -56,50 +59,35 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        R, S, K, Tl, V, Se, M, F, W, Tx, C, P_ = (load(x) for x in (
-            "roads", "sugar", "tokens", "tullock", "voting", "senate", "mayors", "franchise", "wgi", "tax",
-            "conflict", "persuasion"))
+        S, K, Tl, Se, Tx = (load(x) for x in ("sugar", "tokens", "tullock", "senate", "tax"))
         items = [
-            (r"roads: \ audits cut missing spending by about 8 points; \ meetings barely moved it", AUDIT),
-            (rf"sugar: \ twice the world price; \ about \${S['per_farm'] / 1000:,.0f},000 a farm against "
-             rf"\${S['per_person']:.0f} a head".replace(",", "{,}"), FEW),
-            (rf"build or lobby: \ everyone ends with {K['nash_payoff']:.0f}, \ not {K['best_payoff']:.0f}", LOBBY),
-            (rf"rent seeking: \ ten players spend {100 * Tl['dissipated'][8]:.0f}\% of the prize", LOSS),
-            (r"voters: \ swing groups and organized groups get more", VOTER),
-            (rf"close Senate races: \ winning is worth {Se['jump']:.1f} points next time", VOTER),
-            (rf"agency: \ lame ducks take more; \ first-term mayors {100 * M['fewer']:.0f}\% less", POL),
-            (r"measurement: \ core samples, \ share prices, \ parking tickets, \ surveys", AUDIT),
-            (r"the franchise: \ the vote as a promise that cannot be withdrawn", ELITE),
-            (rf"state capacity: \ poor states collect {Tx['median_poorest']:.0f}\% of GDP, \ rich "
-             rf"{Tx['median_richest']:.0f}\%", DEM),
-            (rf"conflict: \ rain as an instrument, \ {C['iv']:.2f} against a planted "
-             rf"{C['truth']:.0f}".replace("-", "{-}"), CORRUPT),
-            (r"media: \ persuasion rates; \ cycles: \ unemployment timed to elections", MANY),
+            (B.row(D.magnifier(0.5), D.bridge(1.6), buff=0.2), r"audits work; meetings, little", AUDIT),
+            (D.wheat(1.4), rf"sugar: \${S['per_person']:.0f} each, a fortune a farm", FEW),
+            (B.row(label(rf"{K['best_payoff']:.0f}", font_size=60, color=GAIN), B.arrow(0.8), label(rf"{K['nash_payoff']:.0f}", font_size=60, color=LOSS), buff=0.2), r"when everyone lobbies", LOBBY),
+            (B.say_(rf"{100 * Tl['dissipated'][8]:.0f}\%", LOSS, 76), r"of a prize, spent chasing it", LOSS),
+            (B.people(5, VOTER, 0.8, 5, lit=(2,), other=GREY_D), r"parties court the swing", VOTER),
+            (B.say_(rf"$+{Se['jump']:.1f}$", VOTER, 76), r"points next time, for winning", VOTER),
+            (B.row(D.person(1.3, color=POL), B.coins(3, 1.0), buff=0.2), r"lame ducks take more", POL),
+            (D.car(1.9, color=AUDIT), r"even parking tickets measure it", AUDIT),
+            (D.certificate(1.8, title="VOTE"), r"a promise you can't take back", ELITE),
+            (B.row(label(rf"{Tx['median_poorest']:.0f}\%", font_size=50, color=POOR), label(r"vs", font_size=32), label(rf"{Tx['median_richest']:.0f}\%", font_size=58, color=DEM), buff=0.2), r"of GDP in tax: poor states, rich", DEM),
+            (D.storm(1.4), r"rain: poverty breeds conflict", CORRUPT),
+            (D.tv(1.7), r"media persuade; elections time things", MANY),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 47, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del R, V, F, W, P_
+        head = label(r"Part 47, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part forty-seven in twelve lines. <bookmark mark='a'/> Audits cut the money missing from Indonesia's "
-            "roads; meetings did little. America's sugar program costs each consumer a few dollars and pays each "
-            "farm a fortune, so it survives. When tokens can build or lobby, everyone lobbies and everyone is "
-            "poorer. In a contest for a prize, competitors spend nearly all of it. Parties court swing voters and "
-            "organized groups. In close Senate races, winning is worth about seven points next time. Politicians "
-            "who cannot run again take more. Corruption can be measured with core samples, share prices, parking "
-            "tickets and surveys, each with its own blind spots. Extending the vote is how an elite makes a promise "
-            "it cannot take back. Poor states collect little tax. Rain shows that poverty breeds conflict. And "
+            "Part forty-seven in twelve lines. <bookmark mark='r1'/> Audits cut the money missing from Indonesia's "
+            "roads; meetings did little. <bookmark mark='r2'/> America's sugar program costs each consumer a few dollars and pays each "
+            "farm a fortune, so it survives. <bookmark mark='r3'/> When tokens can build or lobby, everyone lobbies and everyone is "
+            "poorer. <bookmark mark='r4'/> In a contest for a prize, competitors spend nearly all of it. <bookmark mark='r5'/> Parties court swing voters and "
+            "organized groups. <bookmark mark='r6'/> In close Senate races, winning is worth about seven points next time. <bookmark mark='r7'/> Politicians "
+            "who cannot run again take more. <bookmark mark='r8'/> Corruption can be measured with core samples, share prices, parking "
+            "tickets and surveys, each with its own blind spots. <bookmark mark='r9'/> Extending the vote is how an elite makes a promise "
+            "it cannot take back. <bookmark mark='r10'/> Poor states collect little tax. <bookmark mark='r11'/> Rain shows that poverty breeds conflict. <bookmark mark='r12'/> And "
             "media persuade, and governments time the economy to elections, unless the decision is delegated."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

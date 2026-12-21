@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ57.common import *  # noqa: F403
 
 
@@ -12,21 +15,6 @@ class Scoring(VoiceoverScene):
         self.by_horizon()
 
     def rules(self):
-        rows = VGroup(
-            MathTex(r"e_t = f_t - a_t", font_size=36, color=WHITE),
-            MathTex(r"\text{bias} = \bar e, \qquad \text{RMSE} = \sqrt{\tfrac1n \textstyle\sum e_t^2}", font_size=36,
-                    color=SPF),
-            MathTex(r"d_t = e_{A,t}^2 - e_{B,t}^2, \qquad \text{DM} = \frac{\bar d}{\widehat{\text{se}}_{\text{HAC}}"
-                    r"(\bar d)} \ \approx\ N(0, 1)", font_size=36, color=GB),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.8)
-        notes = VGroup(
-            label(r"score against what was knowable: \ the first estimate, \ not today's", font_size=21,
-                  color=FIRST),
-            label(r"forecasts $h$ quarters ahead overlap: \ their errors are correlated, \ so the standard error "
-                  r"must allow for it", font_size=21, color=GREY_A),
-            label(r"and always against a benchmark: \ the past average, \ or the last number", font_size=21,
-                  color=BENCH),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(rows, DOWN, buff=0.55)
         with self.voiceover(
             "How should a forecast be scored? <bookmark mark='a'/> The error is the forecast minus what happened. "
             "<bookmark mark='b'/> Its average is the bias; the square root of its average square, the root mean "
@@ -38,12 +26,15 @@ class Scoring(VoiceoverScene):
             "mark='e'/> Forecasts a year ahead made each quarter overlap, so their errors are correlated. "
             "<bookmark mark='f'/> And always compare with a benchmark that takes no skill."
         ) as vo:
-            for k, mk in enumerate("abc"):
-                vo.wait_until(mk)
-                self.play(FadeIn(rows[k], shift=UP * 0.1))
-            for k, mk in enumerate("def"):
-                vo.wait_until(mk)
-                self.play(FadeIn(notes[k], shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.trophy(2.2), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"how should a forecast be scored?", E.ACCENT),
+                B.Panel(B.row(B.named(D.newspaper(1.8), r"the forecast", SPF, 48), label("$-$", font_size=140), B.named(D.newspaper(1.8), r"what happened", FIRST, 48), buff=1.0), r"the error", ERR),
+                B.Panel(VGroup(MathTex(r"\text{bias} = \overline{e}", font_size=120, color=INFL), MathTex(r"\text{RMSE} = \sqrt{\overline{e^2}}", font_size=130, color=SPF)).arrange(DOWN, buff=0.6), r"its average, and its usual size", SPF),
+                B.Panel(B.row(D.person(2.0, color=SPF), D.scales(2.6), D.person(2.0, color=GB), buff=0.8), r"Diebold and Mariano: is one really better, or just lucky?", E.ACCENT),
+                B.Panel(B.row(B.named(D.newspaper(1.9), r"the first estimate", FIRST, 48), B.named(B.crossed(D.newspaper(1.9)), r"today's revision", GREY_A, 48), buff=1.8), r"1. score against what could be known", FIRST),
+                B.Panel(VGroup(*[Rectangle(width=4.2, height=0.42, stroke_width=0, fill_color=SPF, fill_opacity=0.9 - 0.15 * k).shift([0.95 * k, -0.58 * k, 0]) for k in range(4)]).center(), r"2. year-ahead forecasts overlap, and so do their errors", SPF),
+                B.Panel(B.row(D.person(2.2, color=SPF), label(r"vs", font_size=80), B.named(label("=", font_size=180, color=BENCH), r"the average", GREY_A, 48), buff=1.1), r"3. compare with something that takes no skill", BENCH),
+            ])
         self.clear_scene()
 
     def by_horizon(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ38.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -54,52 +57,36 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        C, S, M, P, B, Mi, R, Ro, F = (load(x) for x in ("ck", "supply", "market", "monopsony", "border", "mincer",
-                                                          "returns", "roy", "film"))
-        D = tables.CDLZ_2019.data
+        C, S, M, P, B_, Mi, Ro, F = (load(x) for x in ("ck", "supply", "market", "monopsony", "border", "mincer", "roy", "film"))
+        D_ = tables.CDLZ_2019.data
         items = [
-            (rf"New Jersey: \ +{C['did']:.2f} employees per restaurant, \ relative to Pennsylvania", NJ),
-            (rf"labour supply: \ bends back above \${S['peak']:.0f}; \ Hicksian 0.3, \ Frisch 0.5", SUPPLY),
-            (r"cab drivers: \ targets in 1997, \ standard responses since; \ Uber's Frisch 1.2", WHITE),
-            (rf"the textbook floor: \ 19\% higher, \ employment {100 * M['drop19']:.0f}\%", DEMAND),
-            (rf"the border: \ the law bound, \ prices +{100 * (C['price_nj'] - C['price_pa']):.0f}\% relative", NJ),
-            (rf"bunching: \ {D['events']} increases, \ own-wage elasticity {D['owe']:.2f}; \ Seattle's hours fell",
-             WAGE),
-            (rf"monopsony: \ a {100 * P['markdown']:.0f}\% markdown; \ a minimum up to \${P['w_c']:.2f} adds jobs",
-             MCL),
-            (rf"the Island: \ the design finds {B['competitive']['mean_did']:+.2f} or "
-             rf"{B['monopsony']['mean_did']:+.2f}",
-             E.ACCENT),
-            (rf"Mincer: \ {100 * Mi['b'][1]:.1f}\% a year of school \ (1976)", SCHOOL),
-            (rf"returns: \ least squares {R['ols']:.3f}, \ college distance {R['iv']:.3f}; \ with IQ {R['w2_iq']:.3f}",
-             SCHOOL),
-            (rf"Roy: \ seen {Ro['naive']:.2f}, \ true {Ro['truth']:.2f}, \ Heckman {Ro['corrected']:.2f}", FISH),
-            (rf"Mariel: \ +7\% labour force; \ no effect, \ or $-$10 to $-$30\%; \ real minimum \${F['peak']:.2f} in "
-             rf"{F['peak_y']}", BOAT),
+            (D.burger(1.2), rf"${C['did']:+.2f}$ workers per restaurant", NJ),
+            (B.plot((lambda x: 0.1 + 2.6 * x * (1.15 - x), SUPPLY), w=2.4, h=1.4), rf"hours bend back above \${S['peak']:.0f}", SUPPLY),
+            (D.car(2.0, color=NJ), r"cabbies work more when it pays", WHITE),
+            (B.say_(rf"${100 * M['drop19']:.0f}\%$", DEMAND, 76), r"jobs, says the textbook", DEMAND),
+            (D.magnifier(0.65), r"the border design: none lost", NJ),
+            (B.say_(rf"{D_['events']}", WAGE, 76), r"rises studied: few jobs lost", WAGE),
+            (D.factory(1.5), r"a wage-setter can hire more", MCL),
+            (B.row(label(rf"${B_['competitive']['mean_did']:+.2f}$", font_size=48, color=DEMAND), label(r"or", font_size=32), label(rf"${B_['monopsony']['mean_did']:+.2f}$", font_size=48, color=MCL), buff=0.2), r"one design tells two worlds apart", E.ACCENT),
+            (B.say_(rf"{100 * Mi['b'][1]:.1f}\%", SCHOOL, 76), r"more pay for a year of school", SCHOOL),
+            (B.pic("eye_crossed", 1.3), r"we don't see the other job", FISH),
+            (B.row(label(rf"{Ro['naive']:.2f}", font_size=52, color=GREY_B), B.arrow(0.8), label(rf"{Ro['corrected']:.2f}", font_size=58, color=FISH), buff=0.2), rf"Heckman's repair; the truth is {Ro['truth']:.2f}", FISH),
+            (D.sailboat(1.5), r"it depends whom you count", BOAT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 38, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 38, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part thirty-eight in twelve lines. <bookmark mark='a'/> New Jersey's higher minimum did not cost its "
-            "restaurants jobs. People supply labour according to substitution and income effects, with three "
-            "elasticities for three questions, and cab drivers, given the chance, work more when it pays. The "
-            "competitive textbook predicts losses from a floor; the border design found none, and bunching across "
-            "many increases found few, though Seattle's high minimum cut hours. Monopsony explains why: employers who "
-            "set wages can hire more under a minimum, and on the Island the same design tells the two worlds apart. "
-            "Schooling pays roughly six to fifteen percent a year, by regressions and natural experiments alike. "
-            "Selection hides what people would earn elsewhere, and Heckman's correction can recover it. And the "
+            "Part thirty-eight in twelve lines. <bookmark mark='r1'/> New Jersey's higher minimum did not cost its "
+            "restaurants jobs. <bookmark mark='r2'/> People supply labour according to substitution and income effects, with three "
+            "elasticities for three questions, <bookmark mark='r3'/> and cab drivers, given the chance, work more when it pays. <bookmark mark='r4'/> The "
+            "competitive textbook predicts losses from a floor; <bookmark mark='r5'/> the border design found none, <bookmark mark='r6'/> and bunching across "
+            "many increases found few, though Seattle's high minimum cut hours. <bookmark mark='r7'/> Monopsony explains why: employers who "
+            "set wages can hire more under a minimum, <bookmark mark='r8'/> and on the Island the same design tells the two worlds apart. "
+            "<bookmark mark='r9'/> Schooling pays roughly six to fifteen percent a year, by regressions and natural experiments alike. "
+            "<bookmark mark='r10'/> Selection hides what people would earn elsewhere, <bookmark mark='r11'/> and Heckman's correction can recover it. <bookmark mark='r12'/> And the "
             "Mariel boatlift, read three ways, shows how much depends on who is counted."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=40.0)
+            B.mosaic(self, items, run_time=40.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

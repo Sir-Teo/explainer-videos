@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ41.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -53,52 +56,36 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        N, H, Tr, P, R, M, E_, B, Ev = (load(x) for x in ("napkin", "harberger", "triangle", "top", "ramsey",
-                                                          "mirrlees", "eti", "bunching", "evasion"))
+        N, H, Tr, P, R, M, E_ = (load(x) for x in ("napkin", "harberger", "triangle", "top", "ramsey", "mirrlees", "eti"))
         O = H["open"]
         items = [
-            (rf"the napkin: \ the top of the curve at {100 * N['peak'][0]:.0f}\% or {100 * N['peak'][1]:.0f}\%, \ "
-             r"by the elasticity", REVENUE),
-            (rf"incidence: \ workers bear none (closed) to {100 * O['worker_per_revenue']:.0f}\% of revenue (open); "
-             r"\ Germany about half", WORKER),
-            (rf"the triangle: \ loss {100 * Tr['at']['0.1']['dwl'] / Tr['at']['0.1']['revenue']:.1f}\% of revenue at "
-             rf"10\%, \ {100 * Tr['at']['0.4']['dwl'] / Tr['at']['0.4']['revenue']:.1f}\% at 40\%", LOSS),
-            (rf"the game: \ $a$ = {P['a']:.2f}, \ $e$ = 0.25 \ $\Rightarrow$ {100 * P['rates']['0.25']:.0f}\%", TOP),
-            (rf"Ramsey: \ tax the inelastic; \ {R['total_uniform'] / R['total_ramsey']:.1f} times less loss", GOODS[0]),
-            (r"Mirrlees: \ the government sees income, \ not ability", WORKER),
-            (r"the top rate: \ $(1 - g)/(1 - g + ae)$, \ derived from one small reform", TOP),
-            (rf"the schedule: \ a U, \ {100 * M['bottom']:.0f}\%, \ {100 * M['min']['Tp']:.0f}\%, \ "
-             rf"{100 * M['top']:.0f}\%; \ the EITC at the bottom", RATE),
-            (rf"the elasticity: \ about {E_['tra86']:.1f} in 1986, \ much of it relabelling; \ a policy choice",
-             RATE),
-            (rf"bunching: \ {B['e_hat']:.2f} against {B['e']:.2f} planted; \ only the self-employed bunch", WORKER),
-            (r"salience, \ havens, \ capital: \ visibility, \ 36\% of profits shifted, \ Chamley-Judd revised",
-             CAPITAL),
-            (r"evasion: \ 0.3\% against 37\%: \ third-party reporting works", GAIN),
+            (B.plot((lambda x: 0.1 + 3.2 * x * (1 - x), REVENUE), w=2.4, h=1.4), r"Laffer's curve is right; its top moves", REVENUE),
+            (D.person(1.5, color=WORKER), r"it lands on who can't escape", WORKER),
+            (B.plot((lambda x: 0.95 * x * x, LOSS), w=2.4, h=1.4), r"the cost grows with the square", LOSS),
+            (B.say_(rf"{100 * P['rates']['0.25']:.0f}\%", TOP, 80), r"the top rate, from three numbers", TOP),
+            (D.bottle(1.4), r"Ramsey: tax what you can't skip", GOODS[0]),
+            (B.pic("eye_crossed", 1.3), r"it sees income, not ability", WORKER),
+            (B.row(B.arrow(0.9), D.coin(0.35), buff=0.2), r"one small reform finds it", TOP),
+            (B.plot((lambda x: 0.25 + 2.4 * (x - 0.5) ** 2, RATE), w=2.4, h=1.4), r"the schedule is a U", RATE),
+            (D.magnifier(0.65), r"read from reforms, and bunching", RATE),
+            (D.price_tag("wage?", 1.7), r"much of it is relabelling", WORKER),
+            (B.row(B.pic("eye_crossed", 0.9), D.plane(1.2), buff=0.2), r"unseen taxes, travelling profits", CAPITAL),
+            (D.folder(1.4), r"we pay because someone reports", GAIN),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 41, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 41, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part forty-one in twelve lines. <bookmark mark='a'/> The Laffer curve is right, and where its top lies "
-            "depends on the elasticity. A tax falls on whoever cannot escape it, so workers bear much of a tax on "
-            "mobile capital. A tax's cost grows with the square of its rate. Three numbers set the top rate. "
-            "Ramsey's rule taxes what people cannot avoid buying, though fairness and production efficiency qualify "
-            "it. Mirrlees showed that the income tax is limited by what the government can see. One small reform "
-            "derives the top rate, and the whole schedule is shaped like a U, with work subsidies at the bottom. "
-            "The elasticity is measured from reforms and bunching, and much of it is relabelling that tax design can "
-            "shut down. People ignore taxes they do not see; profits move to havens; the case against taxing capital "
-            "has weakened. And third-party reporting, not fear of audits, is why most people pay."
+            "Part forty-one in twelve lines. <bookmark mark='r1'/> The Laffer curve is right, and where its top lies "
+            "depends on the elasticity. <bookmark mark='r2'/> A tax falls on whoever cannot escape it, so workers bear much of a tax on "
+            "mobile capital. <bookmark mark='r3'/> A tax's cost grows with the square of its rate. <bookmark mark='r4'/> Three numbers set the top rate. "
+            "<bookmark mark='r5'/> Ramsey's rule taxes what people cannot avoid buying, though fairness and production efficiency qualify "
+            "it. <bookmark mark='r6'/> Mirrlees showed that the income tax is limited by what the government can see. <bookmark mark='r7'/> One small reform "
+            "derives the top rate, <bookmark mark='r8'/> and the whole schedule is shaped like a U, with work subsidies at the bottom. "
+            "<bookmark mark='r9'/> The elasticity is measured from reforms and bunching, <bookmark mark='r10'/> and much of it is relabelling that tax design can "
+            "shut down. <bookmark mark='r11'/> People ignore taxes they do not see; profits move to havens; the case against taxing capital "
+            "has weakened. <bookmark mark='r12'/> And third-party reporting, not fear of audits, is why most people pay."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

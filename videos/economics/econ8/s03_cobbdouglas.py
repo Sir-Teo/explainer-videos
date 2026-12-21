@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ8.common import *  # noqa: F403
 
 SIG_COLOR = {"0": CAP, "0.5": ATC, "1": OUT, "2": AVC, "inf": LAB}
@@ -162,19 +165,6 @@ class CobbDouglas(VoiceoverScene):
         self.clear_scene()
 
     def shares(self):
-        rows = VGroup(
-            label(r"with competitive markets, each input is paid its marginal product:", font_size=27),
-            MathTex(r"\frac{w L}{p\,q} = \frac{L\,\partial q/\partial L}{q} = b, \qquad \frac{r K}{p\,q} = a",
-                    font_size=42, color=OUT),
-            label(r"so under Cobb--Douglas the income shares are the exponents, \\ whatever wages and rents do",
-                  font_size=26, color=OUT),
-            label(r"with $\sigma < 1$, \ cheaper capital raises labour's share; \ with $\sigma > 1$, \ it lowers it",
-                  font_size=26, color=E.ACCENT),
-            label(r"the falling labour share since 2000 is one reason the value of $\sigma$ is contested: \ "
-                  r"chapter 13", font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.4)
-        head = label(r"why the exponents matter: \ income shares", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.4)
-        rows.next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Here's why it matters. <bookmark mark='a'/> If markets are competitive, each input is paid its marginal "
             "product. <bookmark mark='b'/> Then labour's share of income is the elasticity of output with respect to "
@@ -185,8 +175,12 @@ class CobbDouglas(VoiceoverScene):
             "<bookmark mark='e'/> So when labour's share began to fall, the value of sigma became a live question. "
             "Chapter thirteen has the estimates."
         ) as vo:
-            self.play(FadeIn(head, shift=DOWN * 0.2))
-            for mk, r_ in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.2, color=LAB), D.scales(2.6), D.gear(0.85), buff=0.9), r"why it matters: who gets what", E.ACCENT),
+                B.Panel(B.row(D.hardhat(1.8), label("=", font_size=130), B.named(D.sailboat(2.0), r"what it adds", OUT, 48), buff=1.0), r"in competition, each input is paid what it adds", LAB),
+                B.Panel(MathTex(r"\frac{wL}{pq} = b, \qquad \frac{rK}{pq} = a", font_size=150, color=OUT), r"then the shares are just the exponents", OUT),
+                B.Panel(B.plot((lambda x: 0.62, LAB), names=((r"labour's share", 0.5, 0.76, LAB),)), r"so they never move: the twentieth century's workhorse (schematic)", LAB),
+                B.Panel(B.row(B.named(label(r"$\sigma < 1$", font_size=110, color=LAB), r"labour's share rises", LAB, 46), B.named(label(r"$\sigma > 1$", font_size=110, color=CAP), r"it falls", CAP, 46), buff=1.8), r"with CES, when capital gets cheaper", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.68 if x < 0.6 else 0.68 - 0.5 * (x - 0.6), LAB)), r"then it began to fall, and sigma became a live question (schematic)", CAP),
+            ])
         self.clear_scene()

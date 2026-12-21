@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ8.common import *  # noqa: F403
 
 REGIMES = (("first best", r"if investment \\ could be contracted", GREY_B),
@@ -16,17 +19,6 @@ class Property(VoiceoverScene):
         self.bars()
 
     def idea(self):
-        rows = VGroup(
-            label(r"Grossman and Hart (1986); \ Hart and Moore (1990)", font_size=26, color=GREY_B),
-            label(r"contracts are incomplete: \ nobody can write down every future contingency", font_size=27),
-            label(r"ownership is the right to decide whatever the contract left out: \\ \emph{residual control "
-                  r"rights}", font_size=27, color=FIRM),
-            label(r"owning an asset improves your position when you bargain later, \\ so it strengthens your "
-                  r"incentive to invest now", font_size=26),
-            label(r"and weakens the incentive of whoever doesn't own it", font_size=26, color=HOLD),
-            label(r"integration is not free: \ it moves incentives from one party to another", font_size=27,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.35)
         with self.voiceover(
             "Williamson said that specific assets belong inside a firm. Sanford Grossman, Oliver Hart and John Moore "
             "asked what being inside a firm actually changes. <bookmark mark='a'/> Their starting point: contracts "
@@ -37,10 +29,14 @@ class Property(VoiceoverScene):
             "<bookmark mark='d'/> And the party who doesn't own it has less. <bookmark mark='e'/> So integration "
             "isn't free. Buying your supplier strengthens your incentives and weakens his."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            for mk, r_ in zip("abcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.factory(2.2), D.wrench(1.6), label("?", font_size=180, color=E.ACCENT), buff=0.9), r"what does being inside a firm really change?", E.ACCENT),
+                B.Panel(B.row(D.certificate(3.0, title="CONTRACT"), label(r"\ldots?", font_size=150, color=COST), buff=0.8), r"contracts are incomplete: no one can foresee it all", COST),
+                B.Panel(B.row(B.pic("key", 2.0), D.gear(0.95), buff=1.1), r"the owner decides whatever the contract left out", FIRM),
+                B.Panel(B.row(D.person(2.3, color=LAB), B.pic("key", 1.3), B.arrow(), B.coins(6, 2.0), buff=0.8), r"own the machine, and you have more reason to invest", LAB),
+                B.Panel(B.row(D.person(2.3, color=GREY_B), B.crossed(B.pic("key", 1.3)), B.arrow(), B.coins(2, 0.7), buff=0.8), r"and whoever doesn't has less", GREY_A),
+                B.Panel(B.row(D.person(2.0, color=LAB), D.scales(2.8), D.person(2.0, color=GREY_B), buff=0.8), r"so buying your supplier isn't free: his drive weakens", COST),
+            ])
         self.clear_scene()
 
     def bars(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ58.common import *  # noqa: F403
 
@@ -137,17 +140,7 @@ class Life(VoiceoverScene):
         V = load("vsl")
         S = tables.VALUES_58.data
         a40, a75 = V["by_age"]
-        rows = VGroup(
-            MathTex(r"\text{VSLY} = \frac{\text{VSL}}{\sum_{t=1}^{T} (1.03)^{-t}}", font_size=34, color=WHITE),
-            label(rf"a VSL of {V['vsl_dot']:.1f} million for a 40-year-old with 40 years left: \ a life-year worth "
-                  rf"{V['vsly']:.2f} million", font_size=22, color=TRAV),
-            label(rf"the same life-years for a 75-year-old with 10 left: \ {a75['value']:.1f} million", font_size=22,
-                  color=SAFE),
-            label(rf"2003: \ an alternative estimate cut older people's VSL by {S['senior_cut']}\%; \ after protests, "
-                  r"\ OMB told agencies to stop", font_size=22, color=COST),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(DOWN * 0.2)
-        head = label(r"the age question", font_size=32, color=E.ACCENT).to_edge(UP, buff=0.6)
-        tag = published_tag(r"OIRA memorandum, \ 30 May 2003; \ US DOT VSL guidance (2024)", corner=DL, font_size=12)
+        tag = published_tag(r"OIRA memorandum, \ 30 May 2003; \ US DOT VSL guidance (2024)", corner=DL, font_size=16)
         with self.voiceover(
             "Is a statistical life the same at every age? <bookmark mark='a'/> One answer spreads it over the years "
             "left, as a value of a statistical life-year. <bookmark mark='b'/> At the Department of Transportation's "
@@ -159,8 +152,11 @@ class Life(VoiceoverScene):
             "the adjustment. American agencies use one value for every age; how much an older person's remaining "
             "years should count is a question the method raises and cannot settle."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.15))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(1.4, color=SAFE), D.person(2.2, color=SAFE), D.person(2.0, color=GREY_B), label("?", font_size=180, color=E.ACCENT), buff=0.8, edge=DOWN), r"is it the same at every age?", E.ACCENT),
+                B.Panel(B.row(B.coins(6, 2.0), B.arrow(), *[B.pic("hourglass", 1.1) for _ in range(5)], buff=0.5), r"one answer: spread it over the years left", SAFE),
+                B.Panel(B.row(B.named(label(rf"\${V['vsl_dot']:.1f}m", font_size=120, color=SAFE), r"at 40, with 40 years left", SAFE, 44), B.arrow(), B.named(label(rf"\${V['vsly']:.2f}m", font_size=130, color=TRAV), r"for each year", TRAV, 44), buff=0.9), r"that prices a year", TRAV),
+                B.Panel(B.bars([(V["vsl_dot"], rf"\${V['vsl_dot']:.1f}m", r"at 40", SAFE), (a75["value"], rf"\${a75['value']:.1f}m", r"at 75", GREY_B)], width=1.8, buff=2.8), r"then the old count for less", LOSS),
+                B.Panel(B.row(B.crossed(D.price_tag("SENIOR", 2.6)), label(rf"$-{S['senior_cut']}\%$", font_size=150, color=LOSS), D.capitol(2.0), buff=0.8), r"tried in 2003, and dropped. one value for every age", LOSS),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ41.common import *  # noqa: F403
 
 
@@ -51,24 +54,6 @@ class ETI(VoiceoverScene):
 
     def tra86(self):
         Et = load("eti")
-        rows = [(r"the top rate, \ 1986 $\to$ 1988", rf"{Et['r1986']:.0f}\% $\to$ {Et['r1988']:.0f}\%", RATE),
-                (r"the share kept, \ $1 - t$", rf"{100 - Et['r1986']:.0f}\% $\to$ {100 - Et['r1988']:.0f}\% \ "
-                                                rf"(+{100 * ((100 - Et['r1988']) / (100 - Et['r1986']) - 1):.0f}\%)",
-                 GAIN),
-                (r"the top 1\% share of income", rf"{Et['s1986']:.1f}\% $\to$ {Et['s1988']:.1f}\% \ "
-                                                  rf"(+{100 * (Et['s1988'] / Et['s1986'] - 1):.0f}\%)", TOP),
-                (r"implied elasticity", rf"{Et['tra86']:.2f}", E.ACCENT)]
-        tbl = VGroup(*[VGroup(label(a, font_size=22, color=WHITE), label(b, font_size=22, color=c)).arrange(
-            RIGHT, buff=0.6) for a, b, c in rows]).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(UP * 0.5)
-        head = label(r"the Tax Reform Act of 1986", font_size=28, color=E.ACCENT).to_edge(UP, buff=0.5)
-        foot = VGroup(
-            label(r"much of it was relabelling: \ business profits moved from corporate to personal returns",
-                  font_size=19,
-                  color=GREY_A),
-            label(rf"and timing: \ with capital gains, \ the top share jumped to {Et['s1986_kg']:.1f}\% in 1986, \ "
-                  rf"before a higher capital-gains rate, \ then fell back to {Et['s1987_kg']:.1f}\%", font_size=19,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.55)
         tag = data_tag(r"IRS via FRED; \ Piketty and Saez; \ " + tables.ETI_STUDIES.tag, corner=DR, font_size=10)
         with self.voiceover(
             "The sharpest American reform cut the top rate from fifty percent in 1986 to twenty-eight in 1988. "
@@ -82,12 +67,13 @@ class ETI(VoiceoverScene):
             "return than a corporate one, so income moved onto the personal returns the series counts. And some was "
             "timing: realized capital gains surged in 1986, before a higher capital-gains rate began."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(tbl[0]))
-            for mk, k in zip("abc", range(1, 4)):
-                vo.wait_until(mk)
-                self.play(FadeIn(tbl[k], shift=RIGHT * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.bars([(Et["r1986"], rf"{Et['r1986']:.0f}\%", r"1986", GREY_B), (Et["r1988"], rf"{Et['r1988']:.0f}\%", r"1988", RATE)], width=1.8, buff=2.8), r"America's top rate: the sharpest cut", RATE),
+                B.Panel(B.row(D.coin(0.9), B.say_(rf"$+{100 * ((100 - Et['r1988']) / (100 - Et['r1986']) - 1):.0f}\%$", GAIN, 190), buff=1.0), r"kept, of each extra dollar at the top", GAIN),
+                B.Panel(B.row(D.person(2.4, color=TOP), B.say_(rf"$+{100 * (Et['s1988'] / Et['s1986'] - 1):.0f}\%$", TOP, 190), buff=1.0), r"the top one percent's share of income", TOP),
+                B.Panel(B.bars([(Et["tra86"], f"{Et['tra86']:.1f}", r"this reform", GREY_B), (1.0, r"1 or more", r"Feldstein, 1995", RATE), (0.4, r"0.4", r"Gruber and Saez", GAIN)], width=1.5, buff=2.0), r"an elasticity. and then, with more years, smaller", RATE),
+                B.Panel(B.row(B.named(D.folder(1.7), r"the firm's return", GREY_A, 46), B.arrow(), B.named(D.folder(1.7), r"your own", TOP, 46), B.pic("clock", 1.6), buff=0.8), r"much was only relabelling, and timing", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def choice(self):

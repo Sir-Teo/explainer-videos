@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ47.common import *  # noqa: F403
 
 GROUPS = (r"the poor", r"the middle", r"the rich")
@@ -91,22 +94,6 @@ class Capture(VoiceoverScene):
 
     def weights(self):
         T = tables.CAPTURE_47.data
-        eq = MathTex(r"G = \text{contributions} + a \times \text{welfare}", font_size=40, color=THEORY).move_to(
-            UP * 2.9)
-        rows = VGroup(
-            label(r"Grossman and Helpman, \ 1994: \ a government sells protection \\ to organized industries, \ "
-                  r"weighing their money against everyone's welfare", font_size=22, color=WHITE),
-            label(r"protection is higher where the industry is organized, \ produces much \\ and imports little, \ "
-                  r"and where imports respond little to the price", font_size=22, color=LOBBY),
-            label(rf"Goldberg and Maggi, \ 1999: \ the weight on welfare, \ $a$, \ {T['gm_lo']} to {T['gm_hi']} "
-                  r"times \\ the weight on money: \ the government is mostly benevolent, \\ and still sells "
-                  r"protection at the margin", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(eq, DOWN, buff=0.55)
-        gh = MathTex(r"\frac{t_i}{1+t_i} = \frac{I_i - \alpha_L}{a + \alpha_L}\cdot\frac{z_i}{e_i}",
-                     font_size=34, color=THEORY).next_to(rows, DOWN, buff=0.4)
-        gh_note = label(r"$I_i$: \ organized or not; \ $z_i$: \ output over imports; \ $e_i$: \ how much imports "
-                        r"respond; \ $\alpha_L$: \ the share of people organized", font_size=16,
-                        color=GREY_A).next_to(gh, DOWN, buff=0.2)
         tag = published_tag(tables.CAPTURE_47.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Part thirty-five met this in trade policy. <bookmark mark='a'/> In Gene Grossman and Elhanan "
@@ -118,13 +105,12 @@ class Capture(VoiceoverScene):
             "money. The government was mostly benevolent. It sold protection anyway, because at the margin a "
             "little protection costs everyone a little and pays a few a lot: Olson's arithmetic again."
         ) as vo:
-            self.play(FadeIn(tag), Write(eq), run_time=1.5)
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
-                if mk == "b":
-                    self.play(Write(gh), FadeIn(gh_note), run_time=2.0)
-            self.play(Circumscribe(gh, color=E.ACCENT, buff=0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.ship(2.8), D.capitol(2.2), buff=1.0), r"Part 35 met this in trade", E.ACCENT),
+                B.Panel(B.row(B.named(B.coins(4, 1.4), r"organized money", LOBBY, 46), D.scales(2.8), B.named(B.people(8, GAIN, 1.0, 4), r"everyone's welfare", GAIN, 46), buff=0.7), r"Grossman and Helpman: a government weighs the two", POL),
+                B.Panel(B.row(*[B.named(m, t, FEW, 42) for m, t in ((B.people(3, FEW, 1.1), r"organized"), (D.factory(1.8), r"makes much"), (B.crossed(D.ship(2.0)), r"few imports"), (B.pic("lock", 1.4), r"price barely matters"))], buff=0.9), r"who gets protection, it predicts", FEW),
+                B.Panel(B.row(B.named(label(rf"$\times {T['gm_lo']}$--${T['gm_hi']}$", font_size=140, color=GAIN), r"weight on welfare, against money", GAIN, 46), B.named(B.row(B.people(1, FEW, 1.5), B.coins(5, 1.6), buff=0.2), r"still, a few gain a lot", FEW, 46), buff=1.1), r"mostly benevolent, and it sold protection anyway", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def connections(self):

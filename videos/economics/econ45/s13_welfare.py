@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ45.common import *  # noqa: F403
 
 
@@ -64,21 +67,6 @@ class Welfare(VoiceoverScene):
         self.clear_scene()
 
     def nudge(self):
-        cols = VGroup()
-        spec = [(r"the case for nudges", NUDGE, [r"there is always a default, \\ a menu, \ an order",
-                                                  r"choose them to help, \\ and keep every option open",
-                                                  r"cheap, \ and easy \\ to opt out of"]),
-                (r"the objections", LOSS, [r"who decides what \\ is good for you?",
-                                           r"the same tools sell: \\ sludge, \ dark patterns",
-                                           r"small effects can \\ crowd out real reform"])]
-        for title, col, rows in spec:
-            t = label(title, font_size=25, color=col)
-            body = VGroup(*[label(r_, font_size=20, color=WHITE) for r_ in rows]).arrange(DOWN, aligned_edge=LEFT,
-                                                                                           buff=0.4)
-            cols.add(VGroup(t, body).arrange(DOWN, aligned_edge=LEFT, buff=0.45))
-        cols.arrange(RIGHT, buff=1.6, aligned_edge=UP).move_to(DOWN * 0.1)
-        head = label(r"libertarian paternalism, \ and its critics", font_size=28, color=E.ACCENT).to_edge(UP,
-                                                                                                      buff=0.6)
         tag = published_tag(tables.WELFARE_45.tag, corner=DR, font_size=11)
         with self.voiceover(
             "Richard Thaler and Cass Sunstein turned this into a policy philosophy they called libertarian "
@@ -91,12 +79,13 @@ class Welfare(VoiceoverScene):
             "a cheap nudge can become an excuse not to change prices, rules or institutions, where most of the "
             "leverage is."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tag), FadeIn(cols[0][0]), FadeIn(cols[1][0]))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_) for r_ in cols[0][1]], lag_ratio=0.5), run_time=2.0)
-            for mk, r_ in zip("bcd", cols[1][1]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(2.6), B.bubble(r"nudge", NUDGE, 90), buff=0.8), r"Thaler and Sunstein: libertarian paternalism", E.ACCENT),
+                B.Panel(B.row(B.pic("clipboard", 2.0), B.pic("two_paths", 2.2), B.door(2.4), buff=0.9), r"some default is unavoidable: pick a kind one, leave the door open", NUDGE),
+                B.Panel(B.row(D.person(2.3, color=FIRM), B.pic("mask", 1.7), label("?", font_size=180, color=LOSS), buff=0.9), r"but who decides what helps?", LOSS),
+                B.Panel(B.row(B.named(D.phone(1.8), r"one click in", GAIN, 48), B.named(B.pic("maze", 1.9), r"an hour to get out", LOSS, 48), buff=1.8), r"the same tools make sludge", LOSS),
+                B.Panel(B.row(B.named(D.coin(0.4), r"a cheap nudge", NUDGE, 48), label(r"instead of", font_size=60), B.named(D.gavel(1.9), r"prices, rules", E.ACCENT, 48), buff=0.8), r"and they can become an excuse", LOSS),
+            ], tag=tag)
         self.clear_scene()
 
     def disclose(self):

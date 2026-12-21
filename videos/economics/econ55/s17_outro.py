@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ55.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -59,34 +62,23 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        P, M, L, D, W, G, I = (load(x) for x in ("puzzle", "schemes_mc", "lpvar", "dsge", "dsge_weak", "regions",
-                                                  "irfmatch"))
+        P, L, W, G, I = (load(x) for x in ("puzzle", "lpvar", "dsge_weak", "regions", "irfmatch"))
         weak = [n for n in W["names"] if W["params"][n]["ratio"] > 0.5]
         items = [
-            (rf"the price puzzle: \ prices up for {P['months_above_zero']} months; \ commodity prices undo it", INFL),
-            (r"a VAR alone: \ six numbers known, \ nine needed", DATA),
-            (r"Play it: \ you knew a tightening by its signs", MONEY),
-            (r"timing wrong on the Island; \ instrument and variance right", METHOD["proxy"]),
-            (r"the long run finds supply; \ signs give a set, \ shaped by its prior", METHOD["long_run"]),
-            (rf"projections: \ unbiased but noisier \ ({L['methods']['lp']['sd'][-1]:.2f} against "
-             rf"{L['methods']['var1']['sd'][-1]:.2f})", METHOD["lp"]),
-            (r"narrative and clean surprises cure the puzzle", METHOD["narrative"]),
-            (r"a DSGE model: \ every posterior far narrower than its prior", EST),
-            (rf"drop the rate: \ {len(weak)} of {len(W['names'])} posteriors are mostly prior", MODEL),
-            (rf"regions: \ {G['b_fe']:.1f} relative, \ {G['b_nat']:.1f} national: \ the missing intercept", DEMAND),
-            (rf"matching: \ $\sigma$ {I['estimate']['sigma']:.2f}, \ $\kappa$ uncertain", THEORY),
-            (r"sign and timing agree; \ size depends on the assumption", E.ACCENT),
+            (B.row(D.price_tag("$ up", 1.5), label("?", font_size=80, color=E.ACCENT), buff=0.2), rf"for {P['months_above_zero']} months after a hike", INFL),
+            (B.row(label(r"6", font_size=70, color=DATA), label(r"$<$", font_size=50), label(r"9", font_size=70, color=LOSS), buff=0.25), r"known, against needed", DATA),
+            (B.pic("eye", 1.2), r"you knew it by its signs", MONEY),
+            (B.pic("key", 1.3), r"an outside instrument is right", METHOD["proxy"]),
+            (B.pic("hourglass", 1.4), r"the long run finds supply", METHOD["long_run"]),
+            (B.row(label(f"{L['methods']['var1']['sd'][-1]:.2f}", font_size=50, color=GREY_B), B.arrow(0.7), label(f"{L['methods']['lp']['sd'][-1]:.2f}", font_size=56, color=METHOD["lp"]), buff=0.2), r"projections: less bias, more noise", METHOD["lp"]),
+            (D.newspaper(1.4), r"clean surprises cure the puzzle", METHOD["narrative"]),
+            (B.row(D.gear(0.5), D.gear(0.32), buff=0.05), r"a whole model, estimated", EST),
+            (B.say_(rf"{len(weak)} of {len(W['names'])}", MODEL, 66), r"mostly prior, if the rate is dropped", MODEL),
+            (B.row(label(f"{G['b_fe']:.1f}", font_size=54, color=DEMAND), label(r"vs", font_size=34), label(f"{G['b_nat']:.1f}", font_size=54, color=GREY_B), buff=0.2), r"between regions; for the nation", DEMAND),
+            (B.plot((lambda x: 0.5 - 1.5 * x * 2.718 ** (-3.2 * x), DATA), (lambda x: 0.53 - 1.35 * x * 2.718 ** (-3.0 * x), MODEL), w=2.4, h=1.4), r"match what a shock does", THEORY),
+            (B.pic("shield_check", 1.4), r"sign and timing agree; size doesn't", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 55, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del M, D
+        head = label(r"Part 55, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-five in twelve lines. <bookmark mark='r1'/> On American data, a recursive autoregression "
             "says prices rise after a hike, until commodity prices are added. <bookmark mark='r2'/> A vector "
@@ -103,10 +95,7 @@ class Outro(VoiceoverScene):
             "depends on the assumption."
         ) as vo:
             self.play(FadeIn(head))
-            for i, r_ in enumerate(rows):
-                vo.wait_until(f"r{i + 1}")
-                self.play(FadeIn(r_, shift=RIGHT * 0.15), run_time=0.8)
-            self.play(Indicate(rows, color=WHITE, scale_factor=1.0), run_time=2.0)
+            B.mosaic(self, items, run_time=0.8, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

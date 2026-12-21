@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ38.common import *  # noqa: F403
 
 
@@ -12,17 +15,7 @@ class Practice(VoiceoverScene):
         self.called()
 
     def jobs(self):
-        rows = VGroup(
-            label(r"the people who do this", font_size=27, color=E.ACCENT),
-            label(r"minimum-wage commissions: \ how high, \ how fast, \ for whom", font_size=21, color=NJ),
-            label(r"labour ministries and statistical offices: \ wages, \ hours, \ the effects of rules",
-                  font_size=21, color=SUPPLY),
-            label(r"compensation analysts: \ pay bands, \ market surveys, \ what it takes to hire", font_size=21,
-                  color=WAGE),
-            label(r"people analytics: \ pay gaps, \ turnover, \ the return to training", font_size=21,
-                  color=SCHOOL),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Card and Krueger (1994); \ Cengiz et al.\ (2019)", corner=DR, font_size=12)
+        tag = published_tag(r"Card and Krueger (1994); \ Cengiz et al.\ (2019)", corner=DR, font_size=16)
         with self.voiceover(
             "Who does this for a living? <bookmark mark='a'/> Many countries set their minimum wage on the advice of "
             "a standing commission, Britain's Low Pay Commission among them, whose economists study each rise's "
@@ -32,10 +25,13 @@ class Practice(VoiceoverScene):
             "<bookmark mark='d'/> And people-analytics teams study pay gaps, turnover and what training is worth, "
             "with the selection problems of chapter eleven at every turn."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.briefcase(2.4), D.note_bill(2.2), buff=1.0), r"who does this for a living?", E.ACCENT),
+                B.Panel(B.row(B.people(5, NJ, 1.4), D.gavel(1.8), D.note_bill(1.9), buff=0.8), r"commissions that advise on the minimum wage", NJ),
+                B.Panel(B.row(D.capitol(2.2), B.pic("clock", 1.7), B.table_(2.6, 1.8), buff=0.9), r"ministries and statistical offices, measuring", PA),
+                B.Panel(B.row(B.tower(1.3), B.plot((lambda x: 0.15 + 0.7 * x, SUPPLY), w=3.6, h=2.2), buff=1.0), r"pay analysts: how many come at this wage? (schematic)", SUPPLY),
+                B.Panel(B.row(B.people(4, EMP, 1.4), D.laptop(2.2), D.magnifier(0.9), buff=0.8), r"and people analytics: pay gaps, turnover, training", EMP),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

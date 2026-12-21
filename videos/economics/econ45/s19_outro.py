@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ45.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -55,55 +58,37 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        G, M, Mr, Gf, Co, S, N, Ca, U, Nu, Fc, K = (load(x) for x in (
-            "gym", "mugs", "marathon", "golf", "condos", "seed", "enrol", "cars", "social", "nudges", "forecast",
-            "contract"))
+        G, M, Co, K, S, N, U = (load(x) for x in ("gym", "mugs", "condos", "contract", "seed", "enrol", "social"))
         T = tables.NUDGES_2022.data
         items = [
-            (rf"the gym: \ forecast {G['forecast']:.1f} visits, \ made {G['visits']:.1f}: \ "
-             rf"\${G['price_per_visit']:.2f} a visit", GYM),
-            (rf"the mug: \ asks {M['loss']['ratio']:.1f}$\times$ bids; \ {100 * M['loss']['share_traded']:.0f}\% "
-             r"traded, \ not 50\%", SELL),
-            (rf"runners bunch under round times; \ golfers try {100 * Gf['within']:.1f} points harder for par", PLAN),
-            (rf"sellers' losses: \ bounds {Co['lower']:.2f} and {Co['upper']:.2f} bracket {Co['m']:.1f}", SELL),
-            (r"present bias: \ plans reverse; \ naifs procrastinate, \ sophisticates bind themselves", NAIF),
-            (rf"the gym's contract: \ visits priced below cost, \ \${K['naif_monopoly']['p']:.2f}", FIRM),
-            (rf"commitment: \ {100 * S['take_up']:.0f}\% take a lock; \ effect on takers {S['tot']:.0f}", SOPH),
-            (rf"defaults: \ {100 * N['opt_in_naif']['participation'][11]:.0f}\% against "
-             rf"{100 * N['auto_naif']['participation'][11]:.0f}\% for naifs after a year", NUDGE),
-            (rf"inattention: \ shrouded add-ons; \ left digits, \ $\hat\theta$ = {Ca['theta_hat']:.2f}", BUY),
-            (rf"fairness: \ {100 * U['reject_20']:.0f}\% would reject a fifth; \ offers average "
-             rf"{100 * U['mean_offer']:.0f}\%", GAIN),
-            (rf"nudges at scale: \ {T['academic_effect']} points published, \ {T['unit_effect']} in full; \ "
-             rf"corrected {Nu['mle']['mu']:.2f}", HOLD),
-            (rf"forecasters: \ each over-reacts ({Fc['diagnostic']['individual']:+.2f}), \ the average under-reacts",
-             LOSS),
+            (B.row(label(rf"{G['forecast']:.1f}", font_size=60, color=PLAN), B.arrow(0.8), label(rf"{G['visits']:.1f}", font_size=60, color=GYM), buff=0.2), r"gym visits: forecast, and made", GYM),
+            (B.say_(rf"$\times{M['loss']['ratio']:.1f}$", SELL, 80), r"what owners ask, against bids", SELL),
+            (B.pic("clock", 1.4), r"just under a round time", PLAN),
+            (D.house(1.4), rf"a loss lifts the price: {Co['lower']:.2f} to {Co['upper']:.2f}", SELL),
+            (B.pic("two_paths", 1.3), r"plans reverse; some bind themselves", NAIF),
+            (B.say_(rf"$-$\${-K['naif_monopoly']['p']:.2f}", FIRM, 72), r"a visit, priced below cost", FIRM),
+            (B.row(B.pic("lock", 1.2), label(rf"{100 * S['take_up']:.0f}\%", font_size=60, color=SOPH), buff=0.25), r"take a lock on their savings", SOPH),
+            (B.row(label(rf"{100 * N['opt_in_naif']['participation'][11]:.0f}\%", font_size=50, color=GREY_B), label(r"vs", font_size=32), label(rf"{100 * N['auto_naif']['participation'][11]:.0f}\%", font_size=58, color=NUDGE), buff=0.2), r"enrolled: opt in, or opt out", NUDGE),
+            (D.price_tag("$ 9.99", 1.8), r"hidden fees, left digits", BUY),
+            (B.donut(U["reject_20"], GAIN, r=0.72), r"would reject a fifth", GAIN),
+            (B.row(label(rf"{T['academic_effect']}", font_size=60, color=GREY_B), B.arrow(0.8), label(rf"{T['unit_effect']}", font_size=52, color=NUDGE), buff=0.2), r"points: as published, in full", NUDGE),
+            (B.people(5, LOSS, 0.8), r"each over-reacts; the average, under", LOSS),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 45, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del Mr
+        head = label(r"Part 45, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "Part forty-five in twelve lines. <bookmark mark='a'/> Gym members forecast their visits as if they "
-            "were Part five's agents, and pay for the difference. Owners ask about twice what buyers bid, and too "
-            "few mugs change hands. Runners bunch under round times and golfers try harder for par. Sellers facing "
-            "a loss ask more, and two regressions bracket by how much. Present bias makes plans reverse; naifs "
-            "put things off, and sophisticates bind themselves. A gym prices visits below cost for present-biased "
-            "members. Commitment is demanded, mostly by those who know their bias. Defaults decide for people who "
-            "put off deciding. Shrouded fees survive competition, and left digits leave steps in prices. Fairness "
-            "rejects low offers and makes proposers generous. Published nudges look six times bigger than nudges in "
-            "full, and a model of the filter undoes most of it. And forecasters over-react one by one while their "
+            "Part forty-five in twelve lines. <bookmark mark='r1'/> Gym members forecast their visits as if they "
+            "were Part five's agents, and pay for the difference. <bookmark mark='r2'/> Owners ask about twice what buyers bid, and too "
+            "few mugs change hands. <bookmark mark='r3'/> Runners bunch under round times and golfers try harder for par. <bookmark mark='r4'/> Sellers facing "
+            "a loss ask more, and two regressions bracket by how much. <bookmark mark='r5'/> Present bias makes plans reverse; naifs "
+            "put things off, and sophisticates bind themselves. <bookmark mark='r6'/> A gym prices visits below cost for present-biased "
+            "members. <bookmark mark='r7'/> Commitment is demanded, mostly by those who know their bias. <bookmark mark='r8'/> Defaults decide for people who "
+            "put off deciding. <bookmark mark='r9'/> Shrouded fees survive competition, and left digits leave steps in prices. <bookmark mark='r10'/> Fairness "
+            "rejects low offers and makes proposers generous. <bookmark mark='r11'/> Published nudges look six times bigger than nudges in "
+            "full, and a model of the filter undoes most of it. <bookmark mark='r12'/> And forecasters over-react one by one while their "
             "average under-reacts."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0, vo=vo, marks=["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"])
         self.clear_scene()
 
     def problems(self):

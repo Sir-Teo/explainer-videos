@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ57.common import *  # noqa: F403
 
 ORD = {"1": "first", "2": "second", "3": "third", "4": "fourth"}
@@ -67,15 +70,6 @@ class Uncertainty(VoiceoverScene):
         self.clear_scene()
 
     def words(self):
-        rows = VGroup(
-            label(r"`likely' \ means 66 to 100\% \quad (the IPCC's calibrated language)", font_size=23, color=SPF),
-            label(r"a fan chart's centre is read as the forecast; \ its edges are ignored", font_size=23,
-                  color=FIRST),
-            label(r"scenarios tell stories; \ but which story is likeliest?", font_size=23, color=GB),
-            label(r"say the number, \ the range, \ and what would change your mind", font_size=25,
-                  color=E.ACCENT),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).move_to(DOWN * 0.1)
-        head = label(r"words, \ fans and stories", font_size=30, color=E.ACCENT).to_edge(UP, buff=0.6)
         with self.voiceover(
             "How to say it in words? <bookmark mark='a'/> The climate scientists of the IPCC tie their words to "
             "numbers: 'likely' means a probability of at least two in three. <bookmark mark='b'/> Fan charts have "
@@ -85,8 +79,11 @@ class Uncertainty(VoiceoverScene):
             "stories without saying which is likeliest. <bookmark mark='d'/> The practical rule is simple: give the "
             "number, the range, and what would change your mind."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r_ in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.bubble(r"probably\ldots", GREY_B, 80), label("?", font_size=180, color=E.ACCENT), buff=0.8), r"how do you say it in words?", E.ACCENT),
+                B.Panel(B.row(B.bubble(r"likely", NOW, 90), label("=", font_size=130), B.people(3, NOW, 1.5, 3, lit=(0, 1), other=GREY_D), buff=0.8), r"the IPCC's word means at least two in three", NOW),
+                B.Panel(B.row(VGroup(*[Polygon([-2.4, 0, 0], [2.4, h, 0], [2.4, -h, 0], stroke_width=0, fill_color=SPF, fill_opacity=0.28) for h in (0.5, 1.0, 1.5)], Line([-2.4, 0, 0], [2.4, 0, 0], color=WHITE, stroke_width=6)), B.pic("eye", 1.4), buff=0.9), r"a fan chart: readers see the middle, and miss the edges (schematic)", SPF),
+                B.Panel(B.row(D.sun(0.7), D.storm(1.9), B.pic("cloud", 1.8), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"scenarios: stories, but which is likeliest?", LATEST),
+                B.Panel(B.row(*[B.named(m, t, c, 46) for m, t, c in ((label(r"2\%", font_size=110, color=NOW), r"the number", NOW), (label(r"1--3\%", font_size=110, color=SPF), r"the range", SPF), (B.pic("two_paths", 1.7), r"what would change it", E.ACCENT))], buff=1.0), r"say all three (an example)", E.ACCENT),
+            ])
         self.clear_scene()

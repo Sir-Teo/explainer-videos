@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ45.common import *  # noqa: F403
 
 
@@ -102,17 +105,7 @@ class Scale(VoiceoverScene):
     def correct(self):
         N = load("nudges")
         M = N["mle"]
-        eq = MathTex(r"L(\mu, \tau, \gamma) = \prod_{i} \frac{p(z_i)\, \phi\!\left(\frac{x_i - \mu}{\sigma_i}\right) / "
-                     r"\sigma_i}{\Pr(\text{published}_i)}, \qquad p(z) = \begin{cases} 1 & z \ge 1.96 \\ \gamma & "
-                     r"z < 1.96 \end{cases}", font_size=30, color=THEORY).move_to(UP * 1.6)
-        rows = VGroup(
-            label(rf"naive average of the published: \ {M['naive']:.2f}", font_size=22, color=GYM),
-            label(rf"selection model: \ $\hat\mu$ = {M['mu']:.2f}, \ $\hat\gamma$ = {M['gamma']:.2f}", font_size=22,
-                  color=E.ACCENT),
-            label(rf"the truth: \ $\mu$ = {N['mu']}, \ $\gamma$ = {TRUTH['nudges']['gamma']}", font_size=22,
-                  color=GAIN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(DOWN * 0.9)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Can the filter be undone from the published trials alone? <bookmark mark='a'/> Isaiah Andrews and "
             "Maximilian Kasy's approach: model the filter. Each true effect is drawn around mu; each estimate "
@@ -123,10 +116,11 @@ class Scale(VoiceoverScene):
             f"<bookmark mark='d'/> The truth is {N['mu']} and {TRUTH['nudges']['gamma']}. The correction is not "
             "perfect, and it rests on the model of the filter being right, but it moves most of the way back."
         ) as vo:
-            self.play(FadeIn(tag))
-            vo.wait_until("a")
-            self.play(Write(eq), run_time=2.0)
-            for mk, r_ in zip("bcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.many(lambda j: D.newspaper(0.9), 6, 3, 0.15), B.arrow().flip(), D.fund_jar(1.9), label("?", font_size=170, color=E.ACCENT), buff=0.7), r"can the filter be undone, from what got through?", E.ACCENT),
+                B.Panel(B.row(B.named(B.pic("shield_check", 1.6), r"significant: printed", GAIN, 46), B.named(B.pic("dice", 1.6), r"if not, with chance $\gamma$", NUDGE, 46), buff=1.8), r"Andrews and Kasy: model the filter itself", THEORY),
+                B.Panel(B.row(B.named(label(f"{M['naive']:.2f}", font_size=190, color=GREY_B), r"the plain average", GREY_A, 48), buff=1), r"as published", GREY_A),
+                B.Panel(B.row(B.named(label(f"{M['naive']:.2f}", font_size=110, color=GREY_B), r"published", GREY_A, 46), B.arrow(), B.named(label(f"{M['mu']:.2f}", font_size=180, color=NUDGE), r"corrected", NUDGE, 46), buff=0.9), rf"and it finds $\gamma = {M['gamma']:.2f}$", NUDGE),
+                B.Panel(B.bars([(M["naive"], f"{M['naive']:.2f}", r"published", GREY_B), (M["mu"], f"{M['mu']:.2f}", r"corrected", NUDGE), (N["mu"], f"{N['mu']}", r"the truth", GAIN)], width=1.6, buff=2.2), r"most of the way back, if the filter's model is right", GAIN),
+            ], tag=tag)
         self.clear_scene()
