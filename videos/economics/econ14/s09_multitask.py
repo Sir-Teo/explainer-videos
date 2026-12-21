@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -15,15 +18,7 @@ class Multitask(VoiceoverScene):
         self.called()
 
     def teacher(self):
-        rows = VGroup(
-            label(r"a teacher has two tasks", font_size=28),
-            label(r"drilling for the test: \ measured, \ by the scores", font_size=25, color=SIGNAL),
-            label(r"teaching what the test can't see: \ understanding, \ curiosity, \ the subject itself",
-                  font_size=25, color=EFFORT),
-            label(r"both come out of the same hours and the same energy", font_size=25, color=RISK),
-            label(r"pay the teacher for scores: \ what happens to the second task?", font_size=27, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Holmström and Milgrom, JLEO 7 (1991)", corner=DR, font_size=13)
+        tag = published_tag(r"Holmström and Milgrom, JLEO 7 (1991)", corner=DR, font_size=16)
         with self.voiceover(
             "Most jobs are more than one task. <bookmark mark='a'/> Take a teacher, with two. "
             "<bookmark mark='b'/> One is drilling for the test, which is measured, by the scores. "
@@ -32,10 +27,14 @@ class Multitask(VoiceoverScene):
             "one makes the other more costly. <bookmark mark='e'/> Now pay the teacher a bonus for test scores. In "
             "1991 Bengt Holmström and Paul Milgrom worked out what happens to the second task."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.pic("clipboard", 2.2) for _ in range(3)], buff=0.8), r"most jobs are more than one task", E.ACCENT),
+                B.Panel(B.row(D.person(2.6, color=EFFORT), D.chalkboard(3.4), buff=0.9), r"take a teacher, with two", EFFORT),
+                B.Panel(B.row(B.pic("exam", 2.8), B.pic("gauge_face", 2.2), buff=1.0), r"1. drilling for the test: measured", SIGNAL),
+                B.Panel(B.row(B.pic("light_bulb", 2.6), B.pic("eye_crossed", 2.2), buff=1.0), r"2. curiosity, understanding: not", TEAM),
+                B.Panel(B.row(B.stack([(r"the test", 3.4, SIGNAL), (r"the rest", 1.6, TEAM)], width=1.4), B.pic("clock", 2.2), buff=1.4), r"both come out of the same hours", GREY_A),
+                B.Panel(B.row(B.pic("exam", 2.2), B.coins(4, 1.7), B.arrow(), B.pic("light_bulb", 2.2).set_opacity(0.35), label("?", font_size=140, color=HOLD), buff=0.6), r"pay a bonus for one, and the other?", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def curves(self):
@@ -77,19 +76,8 @@ class Multitask(VoiceoverScene):
         self.clear_scene()
 
     def design(self):
-        rows = VGroup(
-            label(r"when the measure misses much of the job, \ weak incentives can be best: \ even none", font_size=24,
-                  color=E.ACCENT),
-            label(r"why teachers, \ civil servants and judges are mostly paid flat salaries", font_size=23),
-            label(r"design the job: \ put the tasks that are easy to measure in one job, \ the rest in another",
-                  font_size=23, color=SIGNAL),
-            label(r"and owning the tools sharpens incentives too: \ the contractor who owns the van, \ the employee "
-                  r"who doesn't", font_size=22, color=PAY),
-            label(r"Steven Kerr, \ 1975: \ ``On the folly of rewarding A, \ while hoping for B''", font_size=23,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Holmström and Milgrom, JLEO 7 (1991); \ Kerr, Academy of Management Journal 18(4) "
-                            r"(1975)", corner=DR, font_size=13)
+                            r"(1975)", corner=DR, font_size=16)
         with self.voiceover(
             "Holmström and Milgrom drew three lessons. <bookmark mark='a'/> First, when the measure misses much of "
             "the job, weak incentives can be best, and sometimes none at all. A flat salary at least leaves the "
@@ -102,10 +90,14 @@ class Multitask(VoiceoverScene):
             "<bookmark mark='e'/> Sixteen years earlier, a management scholar, Steven Kerr, had put the problem in a "
             "title: on the folly of rewarding A, while hoping for B."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, E.ACCENT, 90, 1.8) for t in "123"], buff=1.2), r"three lessons", E.ACCENT),
+                B.Panel(B.row(D.scales(2.8), D.note_bill(2.8), buff=1.0), r"1. a bad measure? a flat salary keeps balance", TEAM),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 42) for m, t in ((D.schoolhouse(2.2), r"teachers"), (D.capitol(2.4), r"civil servants"), (D.gavel(2.0), r"judges"))], buff=1.4), r"mostly paid flat", GREY_A),
+                B.Panel(B.row(B.named(VGroup(B.pic("gauge_face", 1.6), B.coins(4, 1.3)).arrange(RIGHT, buff=0.4), r"easy to measure: a bonus", SIGNAL, 40), B.named(VGroup(B.pic("light_bulb", 1.6), D.note_bill(1.7)).arrange(RIGHT, buff=0.4), r"the rest: a salary", TEAM, 40), buff=1.4), r"2. split the job, not just the pay", SIGNAL),
+                B.Panel(B.row(B.named(D.van(2.8), r"my van: cared for", EQ, 42), B.named(D.van(2.8), r"the firm's van: less so", GREY_B, 42), buff=1.8), r"3. owning the tools is an incentive", PAY),
+                B.Panel(B.row(B.named(B.coins(5, 2.0), r"rewarding A", PAY, 46), B.named(B.pic("light_bulb", 2.0), r"hoping for B", TEAM, 46), buff=2.2), r"Steven Kerr called it a folly", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def called(self):

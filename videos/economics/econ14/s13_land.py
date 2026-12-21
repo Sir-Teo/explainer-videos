@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -17,22 +20,8 @@ class Land(VoiceoverScene):
         self.china()
 
     def debate(self):
-        rows = VGroup(
-            label(r"three ways to farm another's land:", font_size=27, color=E.ACCENT),
-            label(r"for a wage: \ the landlord bears all the risk, \ the worker has no stake", font_size=23,
-                  color=GREY_A),
-            label(r"for a fixed rent: \ the tenant keeps every extra sack, \ and bears every bad year", font_size=23,
-                  color=PAY),
-            label(r"for a share of the crop, \ often half: \ in between", font_size=23, color=EFFORT),
-            label(r"Alfred Marshall, \ 1890: \ a sharecropper keeps half of what extra work brings, \ so does too "
-                  r"little", font_size=22, color=RISK),
-            label(r"Steven Cheung, \ 1969: \ landlords watch, \ and write the effort into the contract", font_size=22,
-                  color=SIGNAL),
-            label(r"Joseph Stiglitz, \ 1974: \ the share is insurance, \ paid for with some of the effort", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.3).move_to(UP * 0.1)
         tag = published_tag(r"Marshall, Principles (1890); \ Cheung, The Theory of Share Tenancy (1969); \ Stiglitz, "
-                            r"RES 41(2) (1974)", corner=DR, font_size=12)
+                            r"RES 41(2) (1974)", corner=DR, font_size=16)
         with self.voiceover(
             "The oldest incentive contract is on the land. <bookmark mark='a'/> There are three ways to farm someone "
             "else's land. <bookmark mark='b'/> For a wage, where the landlord bears all the risk and the worker has no "
@@ -45,10 +34,16 @@ class Land(VoiceoverScene):
             "<bookmark mark='g'/> In 1974 Joseph Stiglitz gave the answer this part has been building: the share is "
             "insurance for the tenant, and it is paid for with some of the effort."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdefg", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(D.wheat(2.6), D.certificate(2.8, title="LEASE"), buff=1.0), r"the oldest incentive contract", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, PAY, 44) for m, t in ((D.note_bill(2.0), r"a wage"), (B.donut(0.5, PAY, r=0.8), r"a share"), (D.certificate(2.2, title="RENT"), r"a fixed rent"))], buff=1.5), r"three ways to farm another's land", GREY_A),
+                B.Panel(B.row(B.named(D.person(2.2, color=CRUSOE), r"all the risk", RISK, 42), B.named(D.person(2.2, color=FRIDAY), r"no stake in the crop", GREY_A, 42), buff=2.2), r"a wage", PAY),
+                B.Panel(B.row(B.named(D.person(2.2, color=CRUSOE), r"no risk", GREY_A, 42), B.named(D.person(2.2, color=FRIDAY), r"every extra sack, every bad year", RISK, 42), buff=1.6), r"a fixed rent", PAY),
+                B.Panel(B.donut(0.5, PAY, says=r"half"), r"a share of the crop: old, and common still", PAY),
+                B.Panel(B.row(D.person(2.4, color=GREY_A), B.bubble(r"half the gain, too little work", GREY_A, 46), buff=0.4), r"Marshall, 1890: wasteful", HOLD),
+                B.Panel(B.row(D.person(2.4, color=SIGNAL), B.bubble(r"landlords aren't fools", SIGNAL, 48), B.pic("eye", 1.8), buff=0.4), r"Cheung, 1969: they watch", SIGNAL),
+                B.Panel(B.row(D.umbrella(2.4), label("=", font_size=120), B.crossed(D.person(2.0, color=EFFORT)), buff=0.9), r"Stiglitz, 1974: insurance, paid for with effort", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def curve(self):
@@ -135,18 +130,7 @@ class Land(VoiceoverScene):
         self.clear_scene()
 
     def china(self):
-        rows = VGroup(
-            label(r"Xiaogang's contract was a fixed rent: \ deliver the quota, \ keep the rest", font_size=24,
-                  color=PAY),
-            label(r"each family kept all of what its extra effort brought", font_size=24, color=EFFORT),
-            label(r"by the early 1980s \ the household responsibility system covered almost all of rural China",
-                  font_size=23, color=CHINA),
-            label(r"Justin Yifu Lin, \ 1992: \ farm output grew fast from 1978 to 1984; \ about half of the growth "
-                  r"came from the new contracts", font_size=22, color=E.ACCENT),
-            label(r"the rest: \ higher prices paid by the state, \ more fertilizer, \ and more", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Lin, AER 82(1) (1992)", corner=DR, font_size=13)
+        tag = published_tag(r"Lin, AER 82(1) (1992)", corner=DR, font_size=16)
         with self.voiceover(
             "Now back to Xiaogang. <bookmark mark='a'/> Its secret contract was, in these terms, a fixed rent: each "
             "family delivered its quota to the state and kept everything above it. <bookmark mark='b'/> So each "
@@ -158,8 +142,12 @@ class Land(VoiceoverScene):
             "came from the higher prices the state paid for grain, from more fertilizer, and from other changes. "
             "The intermission's line for China begins its climb from these years."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.certificate(3.0, title="XIAOGANG"), D.wheat(2.4), buff=1.0), r"back to the secret contract", CHINA),
+                B.Panel(B.stack([(r"the family keeps this", 2.6, EQ), (r"the state's quota", 3, CHINA)]), r"a fixed rent: all above it is yours (schematic)", CHINA),
+                B.Panel(B.row(B.named(label(r"$\frac{1}{18}$", font_size=140, color=GREY_B), r"before", GREY_A, 42), B.arrow(), B.named(label(r"$1$", font_size=150, color=EFFORT), r"after", EFFORT, 42), buff=1.0), r"what a family keeps of its extra effort", EFFORT),
+                B.Panel(B.row(B.pic("lock", 1.8), B.arrow(), B.many(lambda j: D.wheat(1.3), 18, 9, 0.2), buff=0.8), r"quiet, then approved, then almost everywhere", CHINA),
+                B.Panel(B.donut(0.5, CHINA, says=r"half"), r"of farm growth, 1978--84, from the contract", CHINA),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 42) for m, t in ((D.price_tag("+", 2.2), r"higher prices"), (D.tank(2.0, level=0.6, liquid=EQ), r"more fertilizer"), (D.gear(0.8), r"and the rest"))], buff=1.3), r"the other half", GREY_A),
+            ], tag=tag)
         self.clear_scene()

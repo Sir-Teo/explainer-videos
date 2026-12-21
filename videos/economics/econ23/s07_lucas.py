@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -41,19 +44,6 @@ class Lucas(VoiceoverScene):
         self.clear_scene()
 
     def sdf(self):
-        rows = VGroup(
-            MathTex(r"p_t\,u'(c_t) \;=\; \beta\,\mathbb{E}_t\Big[u'(c_{t+1})\,\big(p_{t+1} + d_{t+1}\big)\Big]",
-                    font_size=42),
-            label(r"give up a share's price in marginal utility today; \ get its price and fruit tomorrow", font_size=22,
-                  color=GREY_A),
-            MathTex(r"p_t \;=\; \mathbb{E}_t\big[m_{t+1}\,x_{t+1}\big], \qquad m_{t+1} \;=\; \beta\,\frac{u'(c_{t+1})}"
-                    r"{u'(c_t)}", font_size=44, color=SDF),
-            label(r"$m$: \ the stochastic discount factor, \ high in bad times, \ low in good", font_size=24,
-                  color=SDF),
-            label(r"one formula prices every asset: \ trees, \ bonds, \ insurance, \ options", font_size=24,
-                  color=E.ACCENT),
-            label(r"the Island's 0.8 and 1.2 were $m$ in a good year and a bad one", font_size=22, color=GREY_B),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "Write it down. <bookmark mark='a'/> Buying a share costs its price, valued at today's marginal utility. "
             "It returns tomorrow's price plus the fruit, valued at tomorrow's marginal utility, discounted by beta. "
@@ -64,24 +54,17 @@ class Lucas(VoiceoverScene):
             "one formula prices every asset there is: trees, bonds, insurance, options. Only the payoff x changes. "
             "<bookmark mark='e'/> The Island's 0.8 and 1.2 in the game were m in a good year and in a bad one."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            for mk, r_ in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.4, color=CONS), B.pic("clipboard", 2.6), buff=0.9), r"write it down", E.ACCENT),
+                B.Panel(MathTex(r"u'(c_t)\, p_t = \mathbb{E}\big[\beta\, u'(c_{t+1})\,(p_{t+1} + d_{t+1})\big]", font_size=90), r"what it costs today, what it brings tomorrow", STOCK),
+                B.Panel(MathTex(r"p = \mathbb{E}[\,m\,x\,]", font_size=200), r"tomorrow's payoff $x$, times a number $m$", SDF),
+                B.Panel(B.row(B.named(B.bars([(3, "", "", HOLD)], height=2.6, width=1.4, top=3), r"bad times: high", HOLD, 44), B.named(B.bars([(1.4, "", "", CONS)], height=2.6, width=1.4, top=3), r"good times: low", CONS, 44), buff=2.4), r"$m$: how precious one more coconut is (schematic)", SDF),
+                B.Panel(B.row(*[B.named(m, t, STOCK, 40) for m, t in ((palm(2.2), r"trees"), (D.certificate(2.2, title="BOND"), r"bonds"), (D.umbrella(1.8), r"insurance"), (D.ticket(2.2, text="OPTION"), r"options"))], buff=1.0), r"one formula: only $x$ changes", E.ACCENT),
+                B.Panel(B.bars([(0.8, r"0.8", r"a good year", CONS), (1.2, r"1.2", r"a bad year", HOLD)], width=1.8, buff=2.6), r"the game's two numbers were $m$", SDF),
+            ])
         self.clear_scene()
 
     def riskfree(self):
-        rows = VGroup(
-            label(r"two consequences", font_size=28, color=E.ACCENT),
-            MathTex(r"1 \;=\; \mathbb{E}[m]\,R_f \quad\Longrightarrow\quad R_f \;=\; \frac{1}{\mathbb{E}[m]}",
-                    font_size=44, color=BILL),
-            label(r"the safe rate is set by patience and expected growth", font_size=23, color=BILL),
-            MathTex(r"\mathbb{E}[R] - R_f \;=\; -R_f\,\operatorname{cov}(m, R)", font_size=44, color=STOCK),
-            label(r"an asset that pays when $m$ is low, \ in good times, \ must offer a premium; \ insurance pays "
-                  r"less than safe", font_size=23, color=STOCK),
-            label(r"risk is priced by its covariance with bad times, \ not by its variance", font_size=26,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         with self.voiceover(
             "Two consequences follow in a line each. <bookmark mark='a'/> A safe asset pays the same in every state, "
             "so its gross return is one over the expected discount factor. <bookmark mark='b'/> The safe rate is set "
@@ -92,8 +75,12 @@ class Lucas(VoiceoverScene):
             "<bookmark mark='e'/> Risk is priced by its covariance with bad times, not by its variance. A share whose "
             "price jumps around for reasons unrelated to the economy carries no premium at all."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[B.note_(t, SDF, 90, 1.8) for t in "12"], buff=1.4), r"two consequences, a line each", E.ACCENT),
+                B.Panel(MathTex(r"R_f = \frac{1}{\mathbb{E}[m]}", font_size=180), r"a safe asset pays the same in every state", BILL),
+                B.Panel(B.row(B.named(B.pic("hourglass", 2.4), r"patience", BILL, 46), B.named(B.plot((lambda x: 0.1 + 0.75 * x, CONS), w=3.4, h=2.2), r"growth ahead", CONS, 46), buff=2.0), r"what sets the safe rate", BILL),
+                B.Panel(MathTex(r"\mathbb{E}[R] - R_f = -R_f \,\mathrm{Cov}(m, R)", font_size=120), r"the premium: how it moves with $m$", RISK),
+                B.Panel(B.row(B.named(D.sun(0.8), r"pays in good times: a premium", STOCK, 42), B.named(D.umbrella(1.8), r"pays in bad times: none needed", RISK, 42), buff=1.6), r"when does it pay?", E.ACCENT),
+                B.Panel(B.row(B.crossed(B.plot((lambda x: 0.5 + 0.35 * np.sin(23 * x) * np.cos(9 * x), HOLD), w=4.4, h=2.6)), label(r"\$0", font_size=130, color=GREY_A), buff=1.0), r"mere jumpiness earns nothing", HOLD),
+            ])
         self.clear_scene()

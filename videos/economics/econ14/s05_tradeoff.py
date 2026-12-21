@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -15,19 +18,7 @@ class Tradeoff(VoiceoverScene):
 
     def formula(self):
         p = load("playit")
-        steps = VGroup(
-            label(r"Friday is paid \ $w = \alpha + \beta\,y$, \ where the harvest is \ $y = e + \varepsilon$",
-                  font_size=26),
-            label(r"Friday picks effort where the share meets the extra cost: \ $\beta = c\,e$, \ so \ $e = \beta / c$",
-                  font_size=25, color=EFFORT),
-            label(r"the risk Friday carries costs them \ $\tfrac12\, r\, \beta^2 \sigma^2$", font_size=25, color=RISK),
-            label(r"what the two of them make together: \ $e - \tfrac12 c\, e^2 - \tfrac12 r\,\beta^2\sigma^2$",
-                  font_size=25),
-            label(r"$\beta^* \;=\; \dfrac{1}{1 + r\,c\,\sigma^2}$", font_size=46, color=E.ACCENT),
-            label(rf"here: \ $r = {p['r']:g}$, \ $c = {p['c']:g}$, \ $\sigma = {p['sigma']:g}$, \ so \ "
-                  rf"$\beta^* = 1/(1 + {p['r'] * p['c'] * p['sigma'] ** 2:g}) = 2/3$", font_size=24, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.05)
-        tag = published_tag(r"Holmström and Milgrom, Econometrica 55(2) (1987)", corner=DR, font_size=13)
+        tag = published_tag(r"Holmström and Milgrom, Econometrica 55(2) (1987)", corner=DR, font_size=16)
         with self.voiceover(
             "Friday's contract in the Play it had a formula behind it, from Bengt Holmström and Paul Milgrom in 1987. "
             "<bookmark mark='a'/> Friday is paid a fixed amount plus a share beta of the harvest, which is effort plus "
@@ -40,10 +31,15 @@ class Tradeoff(VoiceoverScene):
             "plus r times c times sigma squared. <bookmark mark='f'/> In the Play it, r times c times sigma squared "
             "was a half, so the best share was two-thirds."
         ) as vo:
-            self.play(FadeIn(steps[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", steps[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.4, color=FRIDAY), D.certificate(3.0, title="CONTRACT"), buff=1.0), r"the formula behind the game", E.ACCENT),
+                B.Panel(MathTex(r"\text{pay} = \alpha + \beta\,(e + \text{luck})", font_size=130), r"a fixed part, and a share $\beta$", PAY),
+                B.Panel(MathTex(r"e = \frac{\beta}{c}", font_size=190, color=EFFORT), r"a bigger share, more effort", EFFORT),
+                B.Panel(MathTex(r"\tfrac12\, r\, \beta^2 \sigma^2", font_size=180, color=RISK), r"but the luck Friday carries has a cost", RISK),
+                B.Panel(B.stack([(r"kept by the two", 3.4, EQ), (r"cost of effort", 1.4, EFFORT), (r"cost of risk", 0.9, RISK)]), r"choose the share that leaves most for both (schematic)", EQ),
+                B.Panel(MathTex(r"\beta^* = \frac{1}{1 + r\,c\,\sigma^2}", font_size=170), r"and that share is", E.ACCENT),
+                B.Panel(B.donut(2 / 3, PAY, says=r"$\frac{2}{3}$"), rf"with $r c \sigma^2 = {p['r'] * p['c'] * p['sigma'] ** 2:g}$: two-thirds", PAY),
+            ], tag=tag)
         self.clear_scene()
 
     def curves(self):
@@ -93,20 +89,7 @@ class Tradeoff(VoiceoverScene):
         self.clear_scene()
 
     def evidence(self):
-        rows = VGroup(
-            label(r"the prediction: \ riskier jobs, \ weaker incentives", font_size=26, color=E.ACCENT),
-            label(r"the evidence, \ surveyed by Canice Prendergast: \ mixed, \ and often the opposite", font_size=24,
-                  color=RISK),
-            label(r"franchised outlets in riskier places, \ executives of volatile firms: \ often more pay "
-                  r"for results, \ not less", font_size=22, color=GREY_A),
-            label(r"Prendergast's explanation: \ where things are uncertain, \ the principal can't tell the agent what to do",
-                  font_size=23, color=SIGNAL),
-            label(r"so it delegates, \ and pays on results \ because watching inputs tells little there", font_size=23,
-                  color=SIGNAL),
-            label(r"the trade-off is real, \ but uncertainty also changes what can be watched", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.33).move_to(UP * 0.1)
-        tag = published_tag(r"Prendergast, JEL 37(1) (1999); \ JPE 110(5) (2002)", corner=DR, font_size=13)
+        tag = published_tag(r"Prendergast, JEL 37(1) (1999); \ JPE 110(5) (2002)", corner=DR, font_size=16)
         with self.voiceover(
             "This is a clean prediction, and economists went looking for it. <bookmark mark='a'/> Riskier jobs should "
             "have weaker incentives. <bookmark mark='b'/> Canice Prendergast surveyed the studies in 1999. The "
@@ -118,8 +101,13 @@ class Tradeoff(VoiceoverScene):
             "inputs tells you little there. <bookmark mark='f'/> The trade-off between insurance and incentives is "
             "real, but uncertainty also changes what the principal can watch, and that can outweigh it."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.magnifier(1.4), B.pic("scatter", 2.8), buff=0.9), r"economists went looking for it", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.85 - 0.7 * x, RISK), names=((r"riskier job", 0.85, -0.13, GREY_A), (r"weaker incentives", 0.75, 0.62, RISK))), r"the prediction", RISK),
+                B.Panel(B.row(B.named(B.arrow(2.0, RISK), r"sometimes", RISK, 44), B.named(B.arrow(2.6, SIGNAL).flip(), r"often the other way", SIGNAL, 44), buff=1.6), r"1999: the evidence is mixed", GREY_A),
+                B.Panel(B.row(B.named(D.restaurant(3.0), r"risky place: franchised", SIGNAL, 40), B.named(D.briefcase(2.2), r"risky firm: paid on results", SIGNAL, 40), buff=1.6), r"more risk, stronger incentives", SIGNAL),
+                B.Panel(B.row(D.person(2.4, color=CRUSOE), B.bubble(r"what should you even be doing?", CRUSOE, 46), buff=0.4), r"where things are uncertain, the boss can't say", CRUSOE),
+                B.Panel(B.row(B.crossed(B.pic("eye", 2.4)), B.arrow(), D.wheat(2.2), B.coins(4, 1.6), buff=0.8), r"so let them choose, and pay on results", PAY),
+                B.Panel(B.row(D.umbrella(2.0), D.scales(2.8), B.coins(5, 1.9), buff=1.0), r"insurance or incentives: real, but not alone", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

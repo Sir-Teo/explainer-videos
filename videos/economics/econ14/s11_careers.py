@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -113,18 +116,8 @@ class Careers(VoiceoverScene):
         self.clear_scene()
 
     def remedies(self):
-        rows = VGroup(
-            label(r"the ratchet is everywhere a target is set from the record", font_size=25, color=E.ACCENT),
-            label(r"sales quotas raised after a good year; \ budgets cut when a department spends less", font_size=23),
-            label(r"the cure is commitment: \ fix the targets before the results are in", font_size=24,
-                  color=EFFORT),
-            label(r"Britain's privatized utilities: \ price caps fixed for years at a time, \ so savings are kept "
-                  r"until the next review", font_size=22, color=PAY),
-            label(r"but a principal who has learnt something is tempted to use it: \ commitment is hard", font_size=23,
-                  color=RISK),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Weitzman (1980); \ Laffont and Tirole, \ A Theory of Incentives in Procurement and "
-                            r"Regulation (1993)", corner=DR, font_size=13)
+                            r"Regulation (1993)", corner=DR, font_size=16)
         with self.voiceover(
             "The ratchet was not only a Soviet problem. <bookmark mark='a'/> It appears wherever a target is set "
             "from the record. <bookmark mark='b'/> Sales quotas are raised after a good year; a department that "
@@ -135,8 +128,12 @@ class Careers(VoiceoverScene):
             "is tempted to use it, and the agent knows that. Jean-Jacques Laffont and Jean Tirole worked out what "
             "that does to contracts when the principal can't commit."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("repeat", 2.6), D.factory(2.6), buff=1.0), r"the ratchet was not only Soviet", E.ACCENT),
+                B.Panel(B.bars([(v, "", "", c) for v, c in ((2, EFFORT), (2.6, HOLD), (3.2, HOLD), (3.8, HOLD))], width=1.1, buff=0.5), r"last year's record is this year's target", HOLD),
+                B.Panel(B.row(B.named(B.arrow(2.0, HOLD).rotate(PI / 2), r"a good year: more quota", HOLD, 40), B.named(B.arrow(2.0, GREY_B).rotate(-PI / 2), r"unspent money: less budget", GREY_A, 40), buff=1.8), r"in sales, in offices", GREY_A),
+                B.Panel(B.row(B.pic("clipboard", 2.6), B.pic("lock", 2.2), buff=1.0), r"the cure: set the target, and keep it", EQ),
+                B.Panel(B.row(D.tap(2.0), D.price_tag("CAP", 2.4), B.say_(r"5 years", EQ, 80), buff=0.9), r"Britain's utilities kept what they saved", EQ),
+                B.Panel(B.row(D.person(2.4, color=CRUSOE), B.bubble(r"now I know you can\dots", CRUSOE, 48), buff=0.4), r"but whoever learns is tempted to use it", CRUSOE),
+            ], tag=tag)
         self.clear_scene()

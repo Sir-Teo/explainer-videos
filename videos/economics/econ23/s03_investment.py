@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -47,21 +50,7 @@ class Investment(VoiceoverScene):
         self.clear_scene()
 
     def q(self):
-        rows = VGroup(
-            label(r"James Tobin, \ 1969: \ compare what the market pays for capital with what it costs to build",
-                  font_size=24, color=E.ACCENT),
-            MathTex(r"q \;=\; \frac{\text{market value of the firm}}{\text{replacement cost of its capital}}",
-                    font_size=44, color=FIRM),
-            label(r"$q > 1$: \ building adds more value than it costs, \ so build; \ $q < 1$: \ do not", font_size=24,
-                  color=WHITE),
-            label(r"but building in a hurry costs extra: \ installing, \ training, \ disruption", font_size=23,
-                  color=GREY_A),
-            MathTex(r"\text{cost of } I \;=\; I + \frac{\phi}{2}\,\frac{I^2}{K} \quad\Longrightarrow\quad "
-                    r"\frac{I}{K} = \frac{q - 1}{\phi}", font_size=40, color=STOCK),
-            label(r"Fumio Hayashi, \ 1982: \ with constant returns, \ the $q$ that matters equals the $q$ one can "
-                  r"measure", font_size=22, color=GREY_B),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Tobin, JMCB 1(1) (1969); \ Hayashi, Econometrica 50(1) (1982)", corner=DR, font_size=12)
+        tag = published_tag(r"Tobin, JMCB 1(1) (1969); \ Hayashi, Econometrica 50(1) (1982)", corner=DR, font_size=16)
         with self.voiceover(
             "James Tobin gave the same idea a market price. <bookmark mark='a'/> Divide what the stock market says a "
             "firm is worth by what it would cost to rebuild its capital. Call that q. <bookmark mark='b'/> If q is "
@@ -72,10 +61,14 @@ class Investment(VoiceoverScene):
             "is above one. <bookmark mark='e'/> And Fumio Hayashi showed in 1982 that under constant returns, the "
             "q that matters for the next machine equals the average q that a stock market reveals."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=FIRM), label(r"$q$", font_size=200, color=FIRM), buff=1.0), r"James Tobin's one number", E.ACCENT),
+                B.Panel(B.row(label(r"$q\ =$", font_size=130, color=FIRM), VGroup(B.row(D.certificate(1.7, title="SHARES"), B.say_(r"what the market says", STOCK, 44), buff=0.4), Line(LEFT * 3.6, RIGHT * 3.6, stroke_width=6), B.row(D.factory(1.7), B.say_(r"what rebuilding costs", GREY_A, 44), buff=0.4)).arrange(DOWN, buff=0.3), buff=0.6), r"worth, over cost", FIRM),
+                B.Panel(B.row(B.named(D.factory(2.8), r"$q > 1$: \ build", FIRM, 48), B.named(B.crossed(D.factory(2.8)), r"$q < 1$: \ don't", HOLD, 48), buff=2.0), r"does a machine add more than it costs?", E.ACCENT),
+                B.Panel(B.row(*[B.named(m, t, HOLD, 40) for m, t in ((D.tower_crane(2.2), r"installation"), (D.mortarboard(2.0), r"training"), (D.wrench(1.8), r"disruption"))], buff=1.4), r"but building fast is expensive", HOLD),
+                B.Panel(B.plot((lambda x: 0.05 + 0.85 * x, FIRM), names=((r"$q - 1$", 0.9, -0.12, GREY_A), (r"slope $1/\phi$", 0.62, 0.78, FIRM))), r"so invest in proportion to $q - 1$", FIRM),
+                B.Panel(B.row(B.named(D.gear(0.95, color=FIRM), r"the next machine", FIRM, 42), label("=", font_size=130), B.named(D.certificate(2.2, title="SHARES"), r"the average one", STOCK, 42), buff=1.0), r"Hayashi, 1982: so the market's $q$ will do", STOCK),
+            ], tag=tag)
         self.clear_scene()
 
     def path(self):

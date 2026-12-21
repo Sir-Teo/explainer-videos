@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -55,20 +58,8 @@ class Teams(VoiceoverScene):
         self.clear_scene()
 
     def fixes(self):
-        rows = VGroup(
-            label(r"Armen Alchian and Harold Demsetz (1972): \ hire a monitor, \ and make the monitor the residual "
-                  r"claimant", font_size=23),
-            label(r"the one who keeps what is left \ has every reason to watch: \ the classical firm", font_size=23,
-                  color=SIGNAL),
-            label(r"Bengt Holmström (1982): \ with many members, \ someone outside the team must break the budget",
-                  font_size=23, color=TEAM),
-            label(r"pay everyone their full contribution if the target is met, \ nothing if not: \ only an outsider can "
-                  r"afford the threat", font_size=23, color=GREY_A),
-            label(r"or divide the team: \ give each household its own land \ (Xiaogang)", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Alchian and Demsetz, AER 62(5) (1972); \ Holmström, Bell Journal 13(2) (1982)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "What can be done? <bookmark mark='a'/> In 1972 Armen Alchian and Harold Demsetz proposed that a team hire "
             "a monitor, and make the monitor the residual claimant, the one who keeps whatever is left after paying "
@@ -80,8 +71,12 @@ class Teams(VoiceoverScene):
             "threat, since the team alone can't throw its output away. <bookmark mark='e'/> Or divide the team: give "
             "each household its own land, which is what Xiaogang did."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(18, TEAM, 0.9, 9, buff=0.12), label("?", font_size=160, color=E.ACCENT), buff=0.8), r"what can a team do?", E.ACCENT),
+                B.Panel(B.row(B.people(6, TEAM, 1.1, 3), B.pic("eye", 2.4), B.named(B.coins(5, 1.8), r"keeps the rest", PAY, 42), buff=0.9), r"1972: hire a monitor", TEAM),
+                B.Panel(B.row(D.person(2.4, color=PAY), D.factory(2.8), buff=0.9), r"that, they argued, is what an owner is", PAY),
+                B.Panel(B.row(B.people(6, TEAM, 1.1, 3), DashedLine(UP * 1.5, DOWN * 1.5, stroke_width=8, color=GREY_A), D.person(2.4, color=SIGNAL), buff=0.9), r"1982: can't watch? bring in an outsider", SIGNAL),
+                B.Panel(B.row(B.named(B.coins(6, 2.2), r"target hit: all of it", EQ, 42), B.named(label(r"\$0", font_size=130, color=HOLD), r"missed: nothing", HOLD, 42), buff=2.0), r"a threat only an outsider can carry out", HOLD),
+                B.Panel(B.many(lambda j: VGroup(Square(1.1, stroke_width=0, fill_color="#5B7F4E", fill_opacity=0.8), D.house(0.6)), 18, 6, 0.15), r"or give each family its own land, like Xiaogang", CHINA),
+            ], tag=tag)
         self.clear_scene()

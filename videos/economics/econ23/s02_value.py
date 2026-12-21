@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -13,16 +16,6 @@ class Value(VoiceoverScene):
         self.history()
 
     def pv(self):
-        rows = VGroup(
-            label(r"a dollar a year from now is worth $\frac{1}{1+r}$ today; \ in $t$ years, \ $\frac{1}{(1+r)^t}$",
-                  font_size=25, color=BILL),
-            MathTex(r"P_0 \;=\; \sum_{t=1}^{\infty} \frac{D_t}{(1+r)^t}", font_size=50, color=WHITE),
-            label(r"an asset is worth the present value of what it will pay", font_size=24, color=GREY_A),
-            MathTex(r"D_t = D_1 (1+g)^{t-1}, \;\; r > g \quad\Longrightarrow\quad P_0 = \frac{D_1}{r - g}",
-                    font_size=46, color=STOCK),
-            label(r"the Gordon formula \ (Williams, \ 1938; \ Gordon and Shapiro, \ 1956)", font_size=22,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "Start with the arithmetic every asset price rests on. <bookmark mark='a'/> A dollar a year from now is "
             "worth one over one plus r today, where r is the rate at which you could grow a dollar instead. "
@@ -33,10 +26,14 @@ class Value(VoiceoverScene):
             "<bookmark mark='e'/> John Burr Williams wrote down the idea in 1938; Myron Gordon made the formula a "
             "tool in the 1950s."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.calculator(2.0), D.certificate(3.0, title="SHARE"), buff=1.0), r"the arithmetic under every price", E.ACCENT),
+                B.Panel(B.row(B.named(D.note_bill(2.8), r"in a year", GREY_A, 42), label("=", font_size=120), B.named(MathTex(r"\frac{1}{1+r}", font_size=130, color=BILL), r"today", BILL, 42), buff=0.9), r"a dollar later is worth less now", BILL),
+                B.Panel(MathTex(r"P = \frac{D_1}{1+r} + \frac{D_2}{(1+r)^2} + \cdots", font_size=110), r"add up what every dividend is worth today", STOCK),
+                B.Panel(B.row(B.named(label(r"$D$ ?", font_size=130, color=STOCK), r"the dividends", STOCK, 42), B.named(label(r"$r$ ?", font_size=130, color=BILL), r"the right rate", BILL, 42), buff=2.2), r"both are the hard part", HOLD),
+                B.Panel(MathTex(r"P = \frac{D_1}{r - g}", font_size=190), r"steady growth: one famous formula", VALUE),
+                B.Panel(B.row(B.named(D.book(1.8), r"Williams, 1938", GREY_A, 42), B.arrow(), B.named(D.calculator(1.6), r"Gordon, 1950s", GREY_A, 42), buff=1.2), r"first the idea, then the tool", GREY_B),
+            ])
         self.clear_scene()
 
     def gordon(self):

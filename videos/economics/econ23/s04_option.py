@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -13,18 +16,8 @@ class Option(VoiceoverScene):
         self.uncertainty()
 
     def irreversible(self):
-        rows = VGroup(
-            label(r"the textbook rule: \ build if the project is worth more than it costs", font_size=25,
-                  color=GREY_A),
-            label(r"but most investment cannot be undone: \ a mine, \ a factory, \ a pipeline is sunk", font_size=24,
-                  color=FIRM),
-            label(r"and most can be delayed: \ next year you will know more", font_size=24, color=STOCK),
-            label(r"building now kills an option to wait, \ and that option has value", font_size=26, color=E.ACCENT),
-            label(r"Robert McDonald and Daniel Siegel, \ 1986; \ Avinash Dixit and Robert Pindyck, \ 1994", font_size=21,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"McDonald and Siegel, QJE 101(4) (1986); \ Dixit and Pindyck, \emph{Investment under "
-                            r"Uncertainty} (1994)", corner=DR, font_size=12)
+                            r"Uncertainty} (1994)", corner=DR, font_size=16)
         with self.voiceover(
             "The user cost assumed a firm could sell a machine as easily as buy one. <bookmark mark='a'/> The "
             "textbook rule says build if the project is worth more than it costs. <bookmark mark='b'/> But most "
@@ -34,10 +27,14 @@ class Option(VoiceoverScene):
             "<bookmark mark='e'/> Robert McDonald and Daniel Siegel priced it in 1986, and Avinash Dixit and Robert "
             "Pindyck made it a theory of investment."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.gear(1.0), B.arrow(), D.note_bill(2.6), buff=0.9), r"can a machine be sold as easily as bought?", E.ACCENT),
+                B.Panel(B.row(B.named(D.scales(2.6), r"worth more than it costs?", GREY_A, 42), B.arrow(), D.factory(2.8), buff=1.0), r"the textbook: then build", GREY_A),
+                B.Panel(B.row(*[B.named(m, t, HOLD, 40) for m, t in ((D.open_pit(2.8), r"a mine"), (D.factory(2.6), r"a factory"), (Line(LEFT * 1.3, RIGHT * 1.3, stroke_width=46, color=GREY_B), r"a pipeline"))], B.pic("lock", 1.7), buff=0.9), r"but it can't be undone", HOLD),
+                B.Panel(B.row(B.pic("clock", 2.6), B.arrow(), B.pic("light_bulb", 2.6), buff=1.0), r"and next year you'll know more", E.ACCENT),
+                B.Panel(B.row(D.factory(2.8), B.crossed(B.pic("hourglass", 2.4)), D.price_tag("$", 2.2), buff=0.9), r"build now, and you lose the option to wait", HOLD),
+                B.Panel(B.row(label(r"1986", font_size=130, color=FIRM), D.price_tag("$", 2.6), B.pic("hourglass", 2.2), buff=0.9), r"the option gets a price, then a theory", FIRM),
+            ], tag=tag)
         self.clear_scene()
 
     def threshold(self):
@@ -81,17 +78,7 @@ class Option(VoiceoverScene):
         self.clear_scene()
 
     def uncertainty(self):
-        rows = VGroup(
-            label(r"Nicholas Bloom, \ 2009: \ the impact of uncertainty shocks", font_size=26, color=E.ACCENT),
-            label(r"when uncertainty jumps, \ the threshold jumps: \ firms pause hiring and investment", font_size=23,
-                  color=RISK),
-            label(r"then, \ as uncertainty fades, \ pent-up projects go ahead: \ a drop and a rebound", font_size=23,
-                  color=FIRM),
-            label(r"so policy that is itself uncertain has a cost, \ even before it is decided", font_size=23,
-                  color=GREY_A),
-            label(r"and investment is lumpy: \ long waits, \ then bursts \ (Part 52)", font_size=23, color=STOCK),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Bloom, Econometrica 77(3) (2009): \ 623--685", corner=DR, font_size=12)
+        tag = published_tag(r"Bloom, Econometrica 77(3) (2009): \ 623--685", corner=DR, font_size=16)
         with self.voiceover(
             "This matters for business cycles. <bookmark mark='a'/> In 2009 Nicholas Bloom modelled firms with "
             "such options facing shocks to uncertainty itself. <bookmark mark='b'/> When uncertainty jumps, the "
@@ -101,8 +88,12 @@ class Option(VoiceoverScene):
             "<bookmark mark='e'/> And investment in individual plants is lumpy, long waits and then bursts; whether "
             "that lumpiness survives in the aggregate is a question for Part fifty-two."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.plot((lambda x: 0.5 + 0.3 * np.sin(7 * x), GREY_A)), r"it matters for booms and slumps", E.ACCENT),
+                B.Panel(B.row(D.factory(2.8), B.pic("dice", 2.4), buff=1.0), r"Bloom, 2009: what if uncertainty itself jumps?", HOLD),
+                B.Panel(B.row(*[B.named(B.crossed(m), t, HOLD, 42) for m, t in ((D.person(2.0, color=GREY_A), r"hiring"), (D.tower_crane(2.4), r"building"))], buff=2.4), r"everyone pauses at once", HOLD),
+                B.Panel(B.plot((lambda x: 0.6 if x < 0.2 else (0.6 - 3.5 * (x - 0.2) if x < 0.3 else min(0.25 + 2.2 * (x - 0.3), 0.72 - 0.17 * (x - 0.5) if x > 0.5 else 0.72)), FIRM)), r"a sharp drop, then a rebound (schematic)", FIRM),
+                B.Panel(B.row(D.capitol(2.6), B.bubble(r"we'll see", GREY_A, 56), D.factory(2.4), buff=0.6), r"so doubt about policy costs, before any policy", GREY_A),
+                B.Panel(B.bars([(v, "", "", FIRM) for v in (0.2, 0.2, 0.2, 3.4, 0.2, 0.2, 0.2, 0.2, 2.8, 0.2)], width=0.6, buff=0.22), r"one plant waits, then bursts (schematic)", FIRM),
+            ], tag=tag)
         self.clear_scene()

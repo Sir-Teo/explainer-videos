@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -12,17 +15,8 @@ class Premia(VoiceoverScene):
         self.data()
 
     def ccapm(self):
-        rows = VGroup(
-            label(r"with power utility, \ $u'(c) = c^{-\gamma}$, \ and small changes:", font_size=24, color=GREY_A),
-            MathTex(r"m_{t+1} \;\approx\; \beta\,\big(1 - \gamma\,\Delta \ln c_{t+1}\big)", font_size=44, color=SDF),
-            MathTex(r"\mathbb{E}[R] - R_f \;\approx\; \gamma\;\operatorname{cov}\big(\Delta \ln c,\; R\big)",
-                    font_size=48, color=STOCK),
-            label(r"the consumption CAPM: \ an asset's premium is risk aversion times its covariance with consumption "
-                  r"growth", font_size=22, color=WHITE),
-            label(r"Douglas Breeden, \ 1979; \ tested by Hansen and Singleton, \ 1982", font_size=21, color=GREY_B),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Breeden, JFE 7(3) (1979); \ Hansen and Singleton, Econometrica 50(5) (1982)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Now put a number on it. <bookmark mark='a'/> With power utility, marginal utility is consumption to the "
             "minus gamma, and for small changes the discount factor falls one for one with gamma times consumption "
@@ -32,10 +26,13 @@ class Premia(VoiceoverScene):
             "Breeden derived it in 1979, and Lars Peter Hansen and Kenneth Singleton built the econometrics to "
             "test it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            for mk, r_ in zip("bcd", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.say_(r"premium $=\ ?$", RISK, 140), r"now put a number on it", E.ACCENT),
+                B.Panel(MathTex(r"u'(c) = c^{-\gamma} \;\Rightarrow\; m \approx 1 - \gamma\,\Delta c", font_size=110), r"growth of one percent cuts $m$ by $\gamma$ percent", SDF),
+                B.Panel(MathTex(r"\text{premium} \approx \gamma \,\mathrm{Cov}(R, \Delta c)", font_size=120), r"risk aversion, times moving with spending", RISK),
+                B.Panel(B.row(D.cart(2.6), label("+", font_size=120), D.certificate(2.8, title="SHARE"), buff=0.9), r"the consumption capital asset pricing model", E.ACCENT),
+                B.Panel(B.row(B.named(D.book(1.8), r"Breeden derived it, 1979", GREY_A, 40), B.named(D.magnifier(1.0), r"Hansen and Singleton tested it", GREY_A, 40), buff=1.6), r"theory, then test", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def data(self):

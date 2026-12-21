@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 FINE = "#F2788F"
@@ -97,20 +100,7 @@ class Backfire(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        rows = VGroup(
-            label(r"Roland Bénabou and Jean Tirole, \ 2003: \ an incentive is also a message", font_size=25,
-                  color=E.ACCENT),
-            label(r"a principal who pays for a task \ reveals that the task is unpleasant, \ or that you can't be "
-                  r"trusted", font_size=22, color=RISK),
-            label(r"and people do good partly to be seen doing good: \ pay muddies the signal", font_size=22,
-                  color=SIGNAL),
-            label(r"the contract can't list everything: \ what it leaves out is governed by norms", font_size=22,
-                  color=TEAM),
-            label(r"a price can replace a norm, \ and the norm may not return", font_size=22, color=FINE),
-            label(r"so: \ incentives work best where the task is narrow, \ the measure good, \ and the norm weak",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.1)
-        tag = published_tag(r"Bénabou and Tirole, RES 70(3) (2003); \ AER 96(5) (2006)", corner=DR, font_size=13)
+        tag = published_tag(r"Bénabou and Tirole, RES 70(3) (2003); \ AER 96(5) (2006)", corner=DR, font_size=16)
         with self.voiceover(
             "Why does this happen? <bookmark mark='a'/> In 2003 Roland Bénabou and Jean Tirole argued that an "
             "incentive is also a message. <bookmark mark='b'/> A principal who pays for a task reveals something: "
@@ -122,8 +112,13 @@ class Backfire(VoiceoverScene):
             "<bookmark mark='f'/> So the incentive contracts of this part work best where the task is narrow, the "
             "measure is good, and the norm they would replace is weak."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("repeat", 2.6), label("?", font_size=170, color=HOLD), buff=0.9), r"why does this happen?", HOLD),
+                B.Panel(B.row(B.coins(5, 2.0), label("=", font_size=120), B.pic("speech", 2.2), buff=0.8), r"an incentive is also a message", SIGNAL),
+                B.Panel(B.row(D.person(2.4, color=FRIDAY), B.bubble(r"it must be unpleasant, then", FRIDAY, 48), buff=0.4), r"pay reveals something", SIGNAL),
+                B.Panel(B.row(D.person(2.4, color=TEAM), B.crossed(D.trophy(2.0)), B.coins(3, 1.2), buff=0.9), r"paid, a volunteer can't show they volunteered", TEAM),
+                B.Panel(B.row(D.certificate(2.8, title="CONTRACT"), B.people(5, TEAM, 1.5), buff=1.0), r"what no contract lists, norms govern", TEAM),
+                B.Panel(B.row(D.price_tag("$", 2.2), B.arrow(), B.people(5, TEAM, 1.4).set_opacity(0.3), buff=0.8), r"a price can push a norm out, for good", HOLD),
+                B.Panel(B.row(*[B.note_(t, EQ, 44, 3.3) for t in (r"narrow task", r"good measure", r"weak norm")], buff=0.5), r"where these contracts work best", EQ),
+            ], tag=tag)
         self.clear_scene()

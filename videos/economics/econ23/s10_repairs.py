@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -60,20 +63,8 @@ class Repairs(VoiceoverScene):
         self.clear_scene()
 
     def longrun(self):
-        rows = VGroup(
-            label(r"the second: \ long-run risk \ (Ravi Bansal and Amir Yaron, \ 2004)", font_size=26, color=E.ACCENT),
-            MathTex(r"\Delta \ln c_{t+1} \;=\; \mu + x_t + \sigma\,\eta_{t+1}, \qquad x_{t+1} = \rho\,x_t + "
-                    r"\varphi_e\,\sigma\,e_{t+1}", font_size=38, color=CONS),
-            label(r"a small, \ very persistent component of growth, \ almost invisible in a few decades of data",
-                  font_size=22, color=GREY_A),
-            label(r"with preferences that separate risk aversion from the will to substitute over time \ "
-                  r"(Epstein and Zin, \ 1989)", font_size=22, color=SDF),
-            label(r"people fear news about the distant future, \ and stocks fall on exactly that news", font_size=24,
-                  color=RISK),
-            label(r"its weakness: \ the persistent component is hard to find in the data", font_size=22, color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Bansal and Yaron, JF 59(4) (2004); \ Epstein and Zin, Econometrica 57(4) (1989)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "The second answer is long-run risk. <bookmark mark='a'/> Ravi Bansal and Amir Yaron let consumption "
             "growth carry a small component that is extremely persistent: a slow drift in the economy's growth "
@@ -84,10 +75,14 @@ class Repairs(VoiceoverScene):
             "must pay a premium. <bookmark mark='e'/> Its weakness is the mirror of its strength: the persistent "
             "component that drives everything is hard to find in the data."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.wrench(2.4), B.say_(r"answer 2", RISK, 84), buff=0.9), r"long-run risk", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.5 + 0.09 * np.sin(5 * x) + 0.12 * np.sin(61 * x) * np.cos(37 * x), GREY_C), (lambda x: 0.5 + 0.09 * np.sin(5 * x), RISK)), r"under the noise, growth drifts slowly (schematic)", RISK),
+                B.Panel(B.row(B.pic("eye_crossed", 2.8), B.pic("scatter", 2.6), buff=1.0), r"almost invisible in a few decades", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=CONS), D.magnifier(1.0), B.pic("hourglass", 2.2), buff=0.8), r"but people care about the distant future", CONS),
+                B.Panel(B.row(D.newspaper(2.4), B.arrow(), B.plot((lambda x: 0.85 - (0.55 if x > 0.4 else 0), STOCK), w=4.0, h=2.6), buff=0.8), r"and shares fall on exactly that news", STOCK),
+                B.Panel(B.row(D.magnifier(1.4), label("?", font_size=170, color=HOLD), buff=0.8), r"its weakness: the drift is hard to find", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def disasters(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -49,15 +52,6 @@ class MM(VoiceoverScene):
         self.clear_scene()
 
     def leverage(self):
-        rows = VGroup(
-            MathTex(r"r_E \;=\; r_A + \frac{D}{E}\,\big(r_A - r_D\big)", font_size=48, color=STOCK),
-            label(r"borrowing makes the remaining equity riskier, \ so shareholders demand more", font_size=24,
-                  color=GREY_A),
-            label(r"the average cost of capital stays at $r_A$: \ cheap debt is not a free lunch", font_size=24,
-                  color=WHITE),
-            label(r"example: \ $r_A = 8\%$, \ $r_D = 4\%$; \ half debt: \ $r_E = 12\%$; \ average still $8\%$",
-                  font_size=23, color=BILL),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.1)
         with self.voiceover(
             "The theorem has a second half that every finance student learns. <bookmark mark='a'/> The return "
             "shareholders require rises with leverage: the return on the firm's assets, plus the debt-to-equity "
@@ -67,25 +61,17 @@ class MM(VoiceoverScene):
             "the assets earn eight percent and debt costs four, a firm financed half by debt has equity that must "
             "earn twelve; the average is still eight."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r_ in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.book(2.2), B.say_(r"part 2", GREY_A, 80), buff=0.9), r"the half every finance student learns", E.ACCENT),
+                B.Panel(MathTex(r"r_E = r_A + \frac{D}{E}\,(r_A - r_D)", font_size=130), r"what shareholders require rises with debt", STOCK),
+                B.Panel(B.row(B.named(B.stack([(r"shares", 5, STOCK), (r"debt", 1, BILL)], height=2.8, width=1.2, size=40), r"calm", GREY_A, 42), B.named(B.stack([(r"shares", 1.6, STOCK), (r"debt", 4.4, BILL)], height=2.8, width=1.2, size=40), r"riskier", HOLD, 42), buff=1.6), r"a thinner slice takes all the risk", HOLD),
+                B.Panel(B.plot((lambda x: 0.25, BILL), (lambda x: 0.45, WHITE), (lambda x: 0.45 + 0.45 * x * x, STOCK), names=((r"shares", 1.0, 0.9, STOCK), (r"average", 1.0, 0.45, WHITE), (r"debt", 1.0, 0.25, BILL))), r"cheap debt only makes shares dearer (schematic)", E.ACCENT),
+                B.Panel(B.bars([(4, r"4\%", r"debt", BILL), (8, r"8\%", r"the average", WHITE), (12, r"12\%", r"shares", STOCK)], width=1.6, buff=1.6), r"half and half: the average doesn't move", WHITE),
+            ])
         self.clear_scene()
 
     def breaks(self):
-        rows = VGroup(
-            label(r"what breaks it, \ and so what finance is about", font_size=28, color=E.ACCENT),
-            label(r"taxes: \ interest is deductible, \ dividends are not: \ debt saves tax", font_size=23, color=BILL),
-            label(r"bankruptcy: \ too much debt brings costly distress", font_size=23, color=RISK),
-            label(r"information: \ managers know more; \ issuing shares signals bad news \ (Myers and Majluf, \ 1984)",
-                  font_size=23, color=SDF),
-            label(r"agency: \ debt disciplines managers, \ and tempts shareholders to gamble \ (Part 14)", font_size=23,
-                  color=FIRM),
-            label(r"the theorem's value is the list: \ each failure is a reason financing matters", font_size=23,
-                  color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Myers and Majluf, JFE 13(2) (1984)", corner=DR, font_size=12)
+        tag = published_tag(r"Myers and Majluf, JFE 13(2) (1984)", corner=DR, font_size=16)
         with self.voiceover(
             "The theorem is false in practice, and that is its use. <bookmark mark='a'/> It tells you exactly what "
             "must be true for financing to matter. <bookmark mark='b'/> Taxes: interest is deductible and dividends "
@@ -95,9 +81,12 @@ class MM(VoiceoverScene):
             "disciplines managers, and tempts shareholders to gamble with lenders' money, as in Part fourteen. "
             "Each failure is a reason financing matters, and Parts twenty-six and thirty-three build on them."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:5]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.crossed(D.certificate(3.6, title="THEOREM")), r"false in practice: that is its use", E.ACCENT),
+                B.Panel(B.row(D.magnifier(1.3), B.stack([(r"shares", 3, STOCK), (r"debt", 3, BILL)], height=2.8, width=1.3, size=44), buff=1.0), r"it says what must be true for debt to matter", GREY_A),
+                B.Panel(B.row(D.invoice(2.8), D.price_tag("-TAX", 2.8), buff=1.0), r"1. taxes: interest is deductible", BILL),
+                B.Panel(B.row(D.factory(2.8), D.gavel(2.4), buff=1.0), r"2. bankruptcy: distress is costly", HOLD),
+                B.Panel(B.row(D.person(2.4, color=FIRM), B.bubble(r"we're selling shares!", FIRM, 46), D.person(2.0, color=GREY_B), label("?", font_size=130, color=HOLD), buff=0.4), r"3. information: are they too dear, then?", FIRM),
+                B.Panel(B.row(D.person(2.4, color=RISK), B.pic("dice", 2.2), B.coins(5, 2.0, color=BILL), buff=0.8), r"4. agency: gambling with lenders' money", RISK),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 LETTERS = "ABCD"
@@ -54,34 +57,7 @@ class PlayIt(VoiceoverScene):
 
     def reveal(self):
         p = load("playit")
-        table = VGroup(
-            VGroup(label(r"", font_size=22), label(r"good year", font_size=22, color=CONS),
-                   label(r"bad year", font_size=22, color=RISK), label(r"price today", font_size=22,
-                                                                         color=E.ACCENT)),
-            VGroup(label(r"value of a coconut \\ delivered then", font_size=19, color=SDF),
-                   MathTex(f"{p['m_good']:g}", font_size=34, color=SDF), MathTex(f"{p['m_bad']:g}", font_size=34,
-                                                                                color=SDF), label(r"", font_size=22)),
-            VGroup(label(r"the safe coconut", font_size=20, color=BILL), MathTex("1", font_size=34),
-                   MathTex("1", font_size=34), MathTex(r"\tfrac12(0.8) + \tfrac12(1.2) = 1", font_size=30,
-                                                      color=BILL)),
-            VGroup(label(r"the tree", font_size=20, color=STOCK), MathTex(f"{p['pay_good']:.0f}", font_size=34),
-                   MathTex(f"{p['pay_bad']:.0f}", font_size=34),
-                   MathTex(rf"\tfrac12(0.8)(20) + \tfrac12(1.2)(0) = {p['price']:.0f}", font_size=30, color=STOCK)),
-            VGroup(label(r"an insurance tree", font_size=20, color=HOUSE), MathTex(f"{p['pay_bad']:.0f}", font_size=34),
-                   MathTex(f"{p['pay_good']:.0f}", font_size=34),
-                   MathTex(rf"\tfrac12(0.8)(0) + \tfrac12(1.2)(20) = {p['insurance']:.0f}", font_size=30,
-                           color=HOUSE)),
-        )
-        widths = (2.6, 1.6, 1.6, 5.8)
-        for r, row in enumerate(table):
-            x = -6.2
-            for c, cell in enumerate(row):
-                cell.move_to([x + widths[c] / 2, 2.2 - 1.05 * r, 0])
-                x += widths[c] + 0.15
-        note_ = label(rf"the tree's expected return: \ {p['expected']:.0f} for {p['price']:.0f}, \ "
-                      rf"{100 * p['return']:.0f}\% \ against the safe {100 * p['rf']:.0f}\%: \ a risk premium",
-                      font_size=23, color=E.ACCENT).to_edge(DOWN, buff=0.8)
-        tag = island_tag(corner=DR, font_size=14)
+        tag = island_tag(corner=DR, font_size=16)
         with self.voiceover(
             "Here is how the Island prices it. <bookmark mark='a'/> A coconut delivered in a good year, when "
             "everyone has plenty, is worth less to people today than one delivered in a bad year, when they are "
@@ -95,15 +71,12 @@ class PlayIt(VoiceoverScene):
             f"returns {100 * p['return']:.0f} percent on average against the safe zero. That is a risk premium, and "
             "it comes from when the tree pays, not how much it varies."
         ) as vo:
-            self.play(FadeIn(table[0]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(table[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(table[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(table[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(table[4]))
-            vo.wait_until("e")
-            self.play(FadeIn(note_))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(palm(3.0), D.price_tag("?", 2.4), buff=1.0), r"how the island prices it", E.ACCENT),
+                B.Panel(B.bars([(p["m_good"], f"{p['m_good']:g}", r"in a good year", CONS), (p["m_bad"], f"{p['m_bad']:g}", r"in a bad year", HOLD)], width=1.8, buff=2.6), r"what one coconut is worth today", SDF),
+                B.Panel(B.say_(rf"$\tfrac12 \times {p['m_good']:g} + \tfrac12 \times {p['m_bad']:g} = 1$", BILL, 110), r"the safe coconut: exactly one", BILL),
+                B.Panel(B.bars([(p["expected"], f"{p['expected']:.0f}", r"average harvest", GREY_B), (p["price"], f"{p['price']:.0f}", r"what it's worth", STOCK)], width=1.8, buff=2.6), r"20, only in good years: worth less (it was B)", STOCK),
+                B.Panel(B.bars([(p["expected"], f"{p['expected']:.0f}", r"average harvest", GREY_B), (p["insurance"], f"{p['insurance']:.0f}", r"what it's worth", RISK)], width=1.8, buff=2.6), r"20, only in bad years: that's insurance", RISK),
+                B.Panel(B.bars([(100 * p["return"], rf"{100 * p['return']:.0f}\%", r"the tree", STOCK), (0.3, rf"{100 * p['rf']:.0f}\%", r"the safe coconut", BILL)], width=1.8, buff=2.6), r"a premium for when it pays, not how it varies", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

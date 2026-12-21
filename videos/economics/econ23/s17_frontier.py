@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -63,19 +66,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def intermediaries(self):
-        rows = VGroup(
-            label(r"intermediary asset pricing", font_size=28, color=E.ACCENT),
-            label(r"the marginal buyer of many assets is not a household but a bank or a dealer", font_size=23,
-                  color=GREY_A),
-            label(r"so the discount factor that matters may be the intermediaries': \ their capital and leverage",
-                  font_size=23, color=SDF),
-            label(r"Zhiguo He and Arvind Krishnamurthy, \ 2013; \ Tobias Adrian, \ Erkko Etula and Tyler Muir, \ 2014",
-                  font_size=21, color=GREY_B),
-            label(r"when intermediaries are short of capital, \ risk premia jump: \ 2008 \ (Parts 26 and 33)",
-                  font_size=23, color=RISK),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"He and Krishnamurthy, AER 103(2) (2013); \ Adrian, Etula and Muir, JF 69(6) (2014)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "A second frontier asks whose marginal utility prices assets. <bookmark mark='a'/> For many markets the "
             "marginal buyer is not a household but a bank or a dealer. <bookmark mark='b'/> Then the discount factor "
@@ -84,10 +76,13 @@ class Frontier(VoiceoverScene):
             "leverage prices a wide range of portfolios. <bookmark mark='d'/> When intermediaries run short of "
             "capital, risk premia jump, as they did in 2008: Parts twenty-six and thirty-three."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.6, color=CONS), label("?", font_size=170, color=E.ACCENT), buff=0.8), r"whose hunger sets the price?", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.house(2.4)), D.bank_building(3.0), buff=1.4), r"often not a household: a bank, or a dealer", FIRM),
+                B.Panel(B.row(D.bank_building(2.6), B.stack([(r"capital", 1, VALUE), (r"borrowed", 5, BILL)], height=2.8, width=1.3, size=44), buff=1.0), r"then $m$ moves with their borrowing (schematic)", SDF),
+                B.Panel(B.row(D.book(2.0), B.arrow(), B.pic("scatter", 2.8), buff=0.9), r"a theory, then a test on many portfolios", GREY_A),
+                B.Panel(B.row(B.crossed(B.coins(4, 1.8, color=VALUE)), B.arrow(1.4), B.bars([(1, "", "", RISK), (4, "", r"2008", RISK)], width=1.2, buff=0.9), buff=1.0), r"capital short, premia jump (schematic)", RISK),
+            ], tag=tag)
         self.clear_scene()
 
     def open(self):

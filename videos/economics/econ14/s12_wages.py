@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -98,19 +101,8 @@ class Wages(VoiceoverScene):
         self.clear_scene()
 
     def gifts(self):
-        rows = VGroup(
-            label(r"other reasons to pay more:", font_size=26, color=E.ACCENT),
-            label(r"fewer quits, \ so less spent hiring and training", font_size=23, color=PAY),
-            label(r"better applicants, \ since the able have better options", font_size=23, color=SIGNAL),
-            label(r"George Akerlof, \ 1982: \ a gift exchange, \ more than the market wage repaid with more than the "
-                  r"minimum effort", font_size=22, color=EFFORT),
-            label(r"in the laboratory: \ Fehr, \ Kirchsteiger and Riedl, \ 1993: \ higher wages, \ more effort",
-                  font_size=22, color=GREY_A),
-            label(r"in the field: \ Gneezy and List, \ 2006: \ the extra effort faded within hours", font_size=22,
-                  color=RISK),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.1)
         tag = published_tag(r"Akerlof, QJE 97(4) (1982); \ Fehr, Kirchsteiger and Riedl, QJE 108(2) (1993); \ Gneezy "
-                            r"and List, Econometrica 74(5) (2006)", corner=DR, font_size=12)
+                            r"and List, Econometrica 74(5) (2006)", corner=DR, font_size=16)
         with self.voiceover(
             "Shirking is not the only reason. <bookmark mark='a'/> There are others. <bookmark mark='b'/> A better-paid "
             "worker quits less, which saves the cost of hiring and training a replacement; that was Ford's problem. "
@@ -123,8 +115,13 @@ class Wages(VoiceoverScene):
             "work, some at a higher wage than advertised. The better-paid worked harder at first, but within hours "
             "the difference was gone. Reciprocity is real, but how long it lasts is an open question."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.coins(6, 2.4), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"why else pay above the market?", E.ACCENT),
+                B.Panel(B.row(*[B.note_(t, PAY, 80, 1.6) for t in "123"], buff=1.2), r"there are others", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=EFFORT), B.crossed(B.door(2.8)), buff=1.2), r"1. fewer quit: that was Ford's problem", EFFORT),
+                B.Panel(B.row(D.price_tag("$$", 2.4), B.arrow(), B.people(5, SIGNAL, 1.6), buff=0.8), r"2. better people apply", SIGNAL),
+                B.Panel(B.row(B.named(D.parcel(1.8), r"more pay", PAY, 44), VGroup(B.arrow(1.6), B.arrow(1.6).flip()).arrange(DOWN, buff=0.4), B.named(D.parcel(1.8), r"more effort", EFFORT, 44), buff=0.9), r"3. Akerlof, 1982: a gift exchange", TEAM),
+                B.Panel(B.row(D.flask(2.2), B.plot((lambda x: 0.1 + 0.75 * x, EFFORT), w=4.6, h=2.8, names=((r"wage", 0.85, -0.16, PAY),)), buff=0.9), r"in the laboratory: generous pay, more effort (schematic)", EFFORT),
+                B.Panel(B.plot((lambda x: 0.4 + 0.42 * np.exp(-5 * x), EFFORT), (lambda x: 0.4, GREY_B), names=((r"hours", 0.88, -0.13, GREY_A),)), r"in the field: gone within hours (schematic)", HOLD),
+            ], tag=tag)
         self.clear_scene()

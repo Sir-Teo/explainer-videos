@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -12,20 +15,8 @@ class Housing(VoiceoverScene):
         self.ratio()
 
     def user_cost(self):
-        rows = VGroup(
-            label(r"owning a home for a year costs:", font_size=25, color=GREY_A),
-            MathTex(r"\text{user cost} \;=\; P\,\big(r + \tau_p + \delta + \text{risk} - g_P\big)", font_size=46,
-                    color=HOUSE),
-            label(r"interest forgone, \ property tax, \ upkeep and a risk premium, \ less expected appreciation",
-                  font_size=22, color=GREY_A),
-            label(r"in equilibrium, \ owning and renting cost the same:", font_size=24, color=WHITE),
-            MathTex(r"\frac{P}{\text{rent}} \;=\; \frac{1}{r + \tau_p + \delta + \text{risk} - g_P}", font_size=46,
-                    color=HOUSE),
-            label(r"so the price-to-rent ratio rises when interest rates fall, \ or when people expect prices to "
-                  r"keep rising", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Poterba, QJE 99(4) (1984); \ Himmelberg, Mayer and Sinai, JEP 19(4) (2005)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "A house is the largest asset most families own, and Jorgenson's user cost applies to it directly. "
             "<bookmark mark='a'/> Owning a home for a year costs the interest you could have earned on its price, "
@@ -36,12 +27,14 @@ class Housing(VoiceoverScene):
             "<bookmark mark='e'/> It rises when interest rates fall, a Gordon formula for houses, or when people "
             "expect prices to keep rising: which is how expectations can feed a boom."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[2], shift=UP * 0.1))
-            for mk, r_ in zip("cde", rows[3:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.house(3.4), label(r"\$ ?", font_size=130, color=HOUSE), buff=1.0), r"most families' largest asset", HOUSE),
+                B.Panel(B.stack([(r"interest", 2.2, BILL), (r"property tax", 0.9, GREY_B), (r"upkeep", 1.0, CONS), (r"risk", 0.9, HOLD)]), r"a year's cost, less the rise you expect (schematic)", HOUSE),
+                B.Panel(B.row(D.house(2.6), label(r"1984", font_size=130, color=GREY_A), buff=1.0), r"James Poterba wrote it down", GREY_A),
+                B.Panel(B.row(B.named(D.house(2.4), r"own", HOUSE, 48), label("=", font_size=130), B.named(B.pic("key", 1.6), r"rent", BILL, 48), buff=1.2), r"the two should cost about the same", HOUSE),
+                B.Panel(MathTex(r"\frac{\text{price}}{\text{rent}} = \frac{1}{\text{user cost}}", font_size=130), r"a Gordon formula for houses", VALUE),
+                B.Panel(B.row(B.named(B.bubble(r"prices will rise", HOLD, 46), r"what people expect", GREY_A, 38), B.arrow(1.4, HOLD), D.house(3.2, color=HOLD), buff=0.7), r"so expecting a boom can feed one", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def ratio(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -58,37 +61,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        mo, g, f, o, r, h, d, v, hs = (load(k) for k in ("moments", "gordon", "firm", "option", "region", "hj",
-                                                         "disasters", "volatility", "housing"))
+        mo, g, f, o, r, h, d, v, hs = (load(k) for k in ("moments", "gordon", "firm", "option", "region", "hj", "disasters", "volatility", "housing"))
         items = [
-            (rf"the two numbers: \ the model's {100 * mo['published']['model_max_premium']:.2f}\% \ against the "
-             rf"record's {100 * mo['published']['premium_mean']:.2f}\%", STOCK),
-            (rf"present value: \ one point on $r$ takes {100 * g['fall_per_point']:.0f}\% off a long-lived asset",
-             STOCK),
-            (rf"the user cost and $q$: \ $q$ jumps to {f['q0']:.2f}, \ capital follows slowly", FIRM),
-            (rf"the option to wait: \ build at {o['rows'][1]['multiple']:.0f} times the cost when volatility is 20\%",
-             FIRM),
-            (r"Modigliani--Miller: \ the pie, \ not the slices; \ and what breaks it", BILL),
-            (r"Play it: \ the coconut tree is worth 8, \ the insurance tree 12", STOCK),
-            (r"the Lucas tree: \ $p = \mathbb{E}[mx]$ prices every asset", SDF),
-            (rf"the puzzle: \ Hansen--Jagannathan needs $\gamma \ge {h['needed_gamma']:.1f}$; \ the safe rate would "
-             rf"be {100 * h['rf_at_need']:.0f}\%", RISK),
-            (r"repairs: \ habits, \ long-run risk, \ disasters \ (5\% with $\gamma = 3.5$)", RISK),
-            (rf"excess volatility: \ s.d.\ of price {v['sd_P']:.0f} \ against $P^*$'s {v['sd_Pstar']:.0f}", VALUE),
-            (r"bubbles: \ 14 of 22 laboratory markets; \ Fisher's plateau, \ wrong", HOLD),
-            (rf"housing at {hs['peak']:.2f} times its 2000 ratio to rents in {hs['peak_when'][:4]}; \ two dials; \ "
-             r"the return on everything", HOUSE),
+            (B.bars([(100 * mo["published"]["model_max_premium"], f"{100 * mo['published']['model_max_premium']:.2f}", "", GREY_B), (100 * mo["published"]["premium_mean"], rf"{100 * mo['published']['premium_mean']:.2f}", "", STOCK)], height=1.6, buff=0.8), r"the model's premium, and the record's", STOCK),
+            (B.say_(rf"$-{100 * g['fall_per_point']:.0f}\%$", STOCK, 80), r"one point on the discount rate", STOCK),
+            (B.say_(rf"$q = {f['q0']:.2f}$", FIRM, 72), r"q jumps, capital follows", FIRM),
+            (B.pic("hourglass", 1.7), r"wait, when the future is volatile", FIRM),
+            (B.donut(0.4, BILL, r=0.8), r"the pie, not the slices", BILL),
+            (B.bars([(8, r"8", "", STOCK), (12, r"12", "", RISK)], height=1.6, buff=0.8), r"the harvest tree, the insurance tree", STOCK),
+            (MathTex(r"p = \mathbb{E}[mx]", font_size=66, color=SDF), r"one formula for every asset", SDF),
+            (B.say_(rf"$\gamma \geq {h['needed_gamma']:.1f}$", RISK, 66), r"more caution than anyone has", RISK),
+            (D.wrench(1.5), r"habits, long-run risk, disasters", RISK),
+            (B.bars([(v["sd_Pstar"], f"{v['sd_Pstar']:.0f}", "", VALUE), (v["sd_P"], f"{v['sd_P']:.0f}", "", STOCK)], height=1.6, buff=0.8), r"value's swings, and price's", VALUE),
+            (B.row(B.say_(r"14", HOLD, 76), B.say_(r"of 22", GREY_A, 52), buff=0.2), r"laboratory markets that bubbled", HOLD),
+            (D.house(1.7), r"houses, and the return on everything", HOUSE),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 23, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
-        del d, r
+        head = label(r"Part 23, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-three in twelve lines. <bookmark mark='a'/> The standard model allows a premium of a third "
             "of a point; the record shows six. One point on the discount rate takes a fifth off a long-lived "
@@ -102,7 +90,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

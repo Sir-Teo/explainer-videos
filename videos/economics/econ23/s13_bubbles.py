@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -14,20 +17,7 @@ class Bubbles(VoiceoverScene):
         self.call()
 
     def rational(self):
-        rows = VGroup(
-            MathTex(r"p_t \;=\; \underbrace{\sum_{s \ge 1} \mathbb{E}_t[m_{t,t+s}\,d_{t+s}]}_{\text{fundamental}} "
-                    r"\;+\; \underbrace{b_t}_{\text{bubble}}, \qquad b_t = \mathbb{E}_t[m_{t+1}\,b_{t+1}]",
-                    font_size=40),
-            label(r"a rational bubble must be expected to grow at the rate of interest, \ for ever", font_size=24,
-                  color=GREY_A),
-            label(r"so it cannot exist on an asset with a last date, \ or if it would outgrow the economy", font_size=23,
-                  color=RISK),
-            label(r"Jean Tirole, \ 1985: \ possible only when interest is below growth: \ Part 22's inefficient "
-                  r"economy", font_size=23, color=VALUE),
-            label(r"Samuelson's money is such a bubble: \ paper worth nothing, \ held because others will take it",
-                  font_size=23, color=BILL),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Tirole, Econometrica 53(6) (1985): \ 1499--1528", corner=DR, font_size=12)
+        tag = published_tag(r"Tirole, Econometrica 53(6) (1985): \ 1499--1528", corner=DR, font_size=16)
         with self.voiceover(
             "Can a price stay above value even if everyone is rational? <bookmark mark='a'/> Split any price into "
             "the present value of its dividends, the fundamental, and whatever is left, a bubble. For people to hold "
@@ -39,10 +29,14 @@ class Bubbles(VoiceoverScene):
             "<bookmark mark='e'/> Samuelson's money was exactly such a bubble: paper worth nothing in itself, held "
             "because the next generation will take it."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(5, CONS, 1.6), B.pic("light_bulb", 2.0), Circle(1.1, color=STOCK, stroke_width=7), buff=0.8), r"can there be a bubble with no fools?", E.ACCENT),
+                B.Panel(B.row(B.stack([(r"the fundamental", 3, VALUE), (r"the bubble: grows at $r$, for ever", 1.6, HOLD)], size=42), buff=1), r"split the price in two", STOCK),
+                B.Panel(B.row(*[Circle(0.7, color=HOLD, stroke_width=7) for _ in range(2)], B.crossed(Circle(0.7, color=HOLD, stroke_width=7)), Line(UP * 1.4, DOWN * 1.4, stroke_width=10), B.named(label("0", font_size=110), r"the last day", GREY_A, 40), buff=0.6), r"with a last day, it unravels from the end", GREY_A),
+                B.Panel(B.plot((lambda x: 0.1 + 0.35 * x, CONS), (lambda x: 0.03 + 0.03 * np.exp(3.3 * x), HOLD), names=((r"the bubble", 1.0, 0.85, HOLD), (r"the economy", 1.0, 0.42, CONS))), r"nor can it outgrow the economy (schematic)", HOLD),
+                B.Panel(B.say_(r"$r < g$", VALUE, 190), r"Tirole, 1985: only then, as in Part 22", VALUE),
+                B.Panel(B.then(*[VGroup(D.person(1.6, color=c), D.note_bill(1.3)).arrange(DOWN, buff=0.2) for c in (ANA, BO, DARA)]), r"money: held because the next will take it", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def lab(self):

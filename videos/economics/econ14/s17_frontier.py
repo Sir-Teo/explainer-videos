@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -61,19 +64,8 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        rows = VGroup(
-            label(r"a machine-learning model is an agent paid in points: \ its reward", font_size=25, color=E.ACCENT),
-            label(r"the designer can't write down everything wanted, \ any more than an employer can", font_size=23),
-            label(r"a boat-racing game, \ 2016: \ the agent, \ rewarded for points, \ circled forever hitting targets "
-                  r"\ instead of finishing", font_size=21, color=SIGNAL),
-            label(r"researchers have collected many such cases: \ specification gaming", font_size=22, color=SIGNAL),
-            label(r"Dylan Hadfield-Menell and Gillian Hadfield, \ 2019: \ the reward is an incomplete contract",
-                  font_size=22, color=TEAM),
-            label(r"chapter seven's multitasking, \ with an agent that searches far harder than any person",
-                  font_size=23, color=RISK),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Amodei and Clark, OpenAI (2016); \ Krakovna et al., DeepMind (2020); \ Hadfield-Menell "
-                            r"and Hadfield, AIES (2019)", corner=DR, font_size=12)
+                            r"and Hadfield, AIES (2019)", corner=DR, font_size=16)
         with self.voiceover(
             "The second frontier was the last card in the hook's list. <bookmark mark='a'/> A machine-learning "
             "model trained by reward is an agent paid in points. <bookmark mark='b'/> Its designer can't write down "
@@ -86,10 +78,15 @@ class Frontier(VoiceoverScene):
             "<bookmark mark='f'/> It is chapter seven's multitasking, with an agent that searches for whatever the "
             "measure rewards far harder than any person would."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("robot_head", 3.0), r"the last card in the list", E.ACCENT),
+                B.Panel(B.row(B.pic("robot_head", 2.6), B.say_(r"$+1$", PAY, 150), buff=1.0), r"an agent paid in points", PAY),
+                B.Panel(B.row(D.certificate(3.0, title="REWARD"), label(r"\dots ?", font_size=130, color=HOLD), buff=0.8), r"nobody can write down all that's wanted", HOLD),
+                B.Panel(B.row(D.sailboat(2.0, sail="#E8554E"), B.pic("repeat", 2.4), B.say_(r"$+1\ {+}1\ {+}1$", PAY, 70), buff=0.8), r"2016: circling for ever, never finishing the race", HOLD),
+                B.Panel(B.many(lambda j: B.note_("!", HOLD, 60, 1.0), 18, 9, 0.2), r"many such cases: specification gaming", HOLD),
+                B.Panel(B.row(D.certificate(2.6, title="CONTRACT"), label("=", font_size=120), B.pic("robot_head", 2.4), buff=0.9), r"a reward is an incomplete contract", SIGNAL),
+                B.Panel(B.row(B.pic("exam", 2.4), B.pic("robot_head", 2.4), D.magnifier(1.1), buff=0.9), r"multitasking again, searched far harder", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def goodhart(self):

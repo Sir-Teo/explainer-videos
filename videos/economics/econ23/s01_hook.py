@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -69,22 +72,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how does a firm decide whether to build, \ and when to wait?", font_size=26, color=FIRM),
-            label(r"what makes one asset pay more than another?", font_size=26, color=STOCK),
-            label(r"and do prices track value, \ or run away from it?", font_size=26, color=VALUE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "This part's question: what is a claim on the future worth, and how does that decide what gets built? "
             "<bookmark mark='a'/> How does a firm decide whether to build, and when to wait? "
             "<bookmark mark='b'/> What makes one asset pay more than another? <bookmark mark='c'/> And do prices "
             "track value, or run away from it?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r_ in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.certificate(3.0, title="SHARE"), B.arrow(), B.pic("hourglass", 2.4), label(r"\$ ?", font_size=120, color=E.ACCENT), buff=0.7), r"what is a claim on the future worth?", E.ACCENT),
+                B.Panel(B.row(D.factory(3.0), label(r"now?", font_size=90, color=FIRM), B.pic("clock", 2.2), buff=0.9), r"when should a firm build, and when wait?", FIRM),
+                B.Panel(B.bars([(1, "", r"a bond", BILL), (3.2, "", r"a share", STOCK)], width=1.8, buff=2.4), r"why does one asset pay more? (schematic)", STOCK),
+                B.Panel(B.plot((lambda x: 0.2 + 0.4 * x, VALUE), (lambda x: 0.2 + 0.4 * x + 0.3 * np.sin(9 * x) * x, STOCK), names=((r"price", 1.0, 0.8, STOCK), (r"value", 1.0, 0.56, VALUE))), r"do prices track value? (schematic)", VALUE),
+            ])
         self.clear_scene()
 
     def advice(self):

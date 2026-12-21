@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -107,22 +110,18 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"how much should pay depend on results, \ when results are partly luck?", font_size=29, color=PAY),
-            label(r"what should pay depend on, \ and what happens to what it ignores?", font_size=29, color=SIGNAL),
-            label(r"when do incentives work, \ and when do they backfire?", font_size=29, color=RISK),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Part thirteen was about what people know. This part is about what they do. How do you get someone to "
             "work for you, when you can't see what they do? <bookmark mark='a'/> How much should pay depend on "
             "results, when results are partly luck? <bookmark mark='b'/> What should pay depend on, and what happens "
             "to everything it ignores? <bookmark mark='c'/> And when do incentives work, and when do they backfire?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.6, color=CRUSOE), B.pic("eye_crossed", 2.4), D.person(2.6, color=FRIDAY), buff=0.8), r"you can't see what they do", E.ACCENT),
+                B.Panel(B.row(B.coins(5, 2.2), B.arrow().flip(), D.wheat(2.2), label("+", font_size=110), B.pic("dice", 2.0), buff=0.7), r"pay for results that are partly luck?", RISK),
+                B.Panel(B.row(D.magnifier(1.2), D.wheat(2.0), B.people(4, GREY_D, 1.4), buff=0.9), r"and what of everything pay ignores?", SIGNAL),
+                B.Panel(B.row(B.named(B.pic("light_bulb", 2.0), r"work", EQ, 46), B.named(B.pic("repeat", 2.0), r"backfire", HOLD, 46), buff=2.2), r"when do incentives do which?", E.ACCENT),
+            ])
         self.clear_scene()
 
     def title(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -68,20 +71,8 @@ class Practice(VoiceoverScene):
         self.clear_scene()
 
     def executives(self):
-        rows = VGroup(
-            label(r"Michael Jensen and Kevin Murphy, \ 1990: \ for each \$1,000 of shareholders' wealth, \ chief "
-                  r"executives' wealth moved about \$3.25", font_size=22),
-            label(r"in this part's terms: \ a share of about $0.003$", font_size=24, color=PAY),
-            label(r"their reading: \ paid like bureaucrats", font_size=23, color=RISK),
-            label(r"Brian Hall and Jeffrey Liebman, \ 1998: \ count stock and options, \ and the link was far stronger, "
-                  r"\ and growing", font_size=22, color=SIGNAL),
-            label(r"a small share of a very large firm \ is still a great deal of money", font_size=23,
-                  color=E.ACCENT),
-            label(r"and few firms filter out the market, \ as chapter five's principle says they should", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.34).move_to(UP * 0.1)
         tag = published_tag(r"Jensen and Murphy, JPE 98(2) (1990); \ Hall and Liebman, QJE 113(3) (1998)", corner=DR,
-                            font_size=13)
+                            font_size=16)
         with self.voiceover(
             "Where do chief executives sit? <bookmark mark='a'/> In 1990 Michael Jensen and Kevin Murphy estimated "
             "that for each thousand dollars of shareholders' wealth, a chief executive's own wealth moved by about "
@@ -94,10 +85,15 @@ class Practice(VoiceoverScene):
             "<bookmark mark='f'/> What remains a puzzle is how rarely pay filters out the market as a whole, as "
             "Bertrand and Mullainathan's oil executives showed."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.briefcase(2.4), B.tower(3.0), buff=1.0), r"where do chief executives sit?", E.ACCENT),
+                B.Panel(B.row(B.named(label(r"\$1{,}000", font_size=110, color=GREY_A), r"to shareholders", GREY_A, 42), B.arrow(), B.named(label(r"\$3.25", font_size=110, color=PAY), r"to the chief executive", PAY, 42), buff=0.9), r"1990: Jensen and Murphy's estimate", PAY),
+                B.Panel(B.say_(r"$\beta \approx 0.003$", PAY, 160), r"a share of three thousandths", PAY),
+                B.Panel(B.row(D.person(2.6, color=GREY_B), D.folder(2.6), buff=0.9), r"paid like bureaucrats, they concluded", GREY_A),
+                B.Panel(B.row(*[D.certificate(2.0, title="STOCK") for _ in range(3)], buff=0.4), r"eight years on: count the shares they hold", SIGNAL),
+                B.Panel(B.row(label(r"$0.3\%$", font_size=100, color=GREY_A), label(r"$\times$", font_size=90), B.city(3.4), label("=", font_size=100), B.coins(7, 2.6), buff=0.6), r"a sliver of a huge firm is a fortune", PAY),
+                B.Panel(B.row(D.pumpjack(2.4), B.pic("dice", 2.0), B.coins(5, 1.9), buff=1.0), r"the puzzle: still paid for luck", RISK),
+            ], tag=tag)
         self.clear_scene()
 
     def procurement(self):

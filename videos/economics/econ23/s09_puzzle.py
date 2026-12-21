@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ23.common import *  # noqa: F403
 
 
@@ -103,18 +106,7 @@ class Puzzle(VoiceoverScene):
 
     def riskfree(self):
         h = load("hj")
-        rows = VGroup(
-            label(r"and then a second puzzle", font_size=28, color=E.ACCENT),
-            MathTex(r"r_f \;\approx\; \rho + \gamma\, g - \tfrac{1}{2}\gamma^2\sigma_c^2", font_size=46, color=BILL),
-            label(rf"with $\gamma = {h['needed_gamma']:.1f}$, \ patience $\beta = {h['beta']}$ and growth "
-                  rf"{100 * h['moments']['growth']:.1f}\%: \ a safe rate of {100 * h['rf_at_need']:.0f}\% a year",
-                  font_size=24, color=HOLD),
-            label(rf"the record: \ about {100 * h['moments']['bill']:.0f}\%", font_size=24, color=STOCK),
-            label(r"people so averse to risk want to borrow against a richer future; \ only a very high rate stops "
-                  r"them", font_size=22, color=GREY_A),
-            label(r"the risk-free rate puzzle \ (Philippe Weil, \ 1989)", font_size=24, color=WHITE),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Weil, JME 24(3) (1989): \ 401--421", corner=DR, font_size=12)
+        tag = published_tag(r"Weil, JME 24(3) (1989): \ 401--421", corner=DR, font_size=16)
         with self.voiceover(
             "And raising risk aversion that far creates a second puzzle. <bookmark mark='a'/> With power utility, "
             "the safe rate is roughly impatience, plus gamma times expected growth, less a precautionary term. "
@@ -126,10 +118,14 @@ class Puzzle(VoiceoverScene):
             "rate puzzle in 1989. Power utility ties two things together, aversion to risk and willingness to "
             "substitute over time, that the data want apart."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            for mk, r_ in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.note_(r"puzzle 1", GREY_B, 60), B.arrow(), B.note_(r"puzzle 2", HOLD, 70), buff=0.7), r"solving one makes another", E.ACCENT),
+                B.Panel(B.say_(r"impatience $+\ \gamma\, \times$ growth $-$ precaution", BILL, 80), r"what sets the safe rate", BILL),
+                B.Panel(B.bars([(100 * h["moments"]["bill"], "", r"in the record", GREY_D), (100 * h["rf_at_need"], rf"{100 * h['rf_at_need']:.0f}\%", r"what the model needs", HOLD)], width=1.8, buff=2.6), r"with $\gamma$ above eight, a safe rate this high", HOLD),
+                B.Panel(B.bars([(100 * h["moments"]["bill"], rf"{100 * h['moments']['bill']:.0f}\%", r"in the record", BILL), (100 * h["rf_at_need"], rf"{100 * h['rf_at_need']:.0f}\%", r"what the model needs", HOLD)], width=1.8, buff=2.6), r"but the safe rate was about this", BILL),
+                B.Panel(B.row(D.person(2.4, color=CONS), B.bubble(r"I'll be richer: lend me some now", CONS, 46), buff=0.4), r"everyone would want to borrow", GREY_A),
+                B.Panel(B.row(B.note_(r"fear of risk", RISK, 50), B.pic("chain_break", 2.2), B.note_(r"patience over time", CONS, 50), buff=0.6), r"Weil, 1989: the data want these apart", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def fact(self):

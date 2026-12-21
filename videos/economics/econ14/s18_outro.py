@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -58,32 +61,20 @@ class Outro(VoiceoverScene):
         p, t, d, s = (load(x) for x in ("playit", "team", "discrete", "shirking"))
         cr = tables.CROWDING.data
         items = [
-            (r"Xiaogang, \ 1978: \ eighteen thumbprints, \ and each family keeps what it adds", CHINA),
-            (rf"your contract: \ two-thirds of the harvest, \ {p['best_profit']:.2f} a day against "
-             rf"{p['fb_profit']:.0f}", PAY),
-            (rf"teams: \ an eighteenth of the effort, \ {100 * t['n18']['lost']:.0f}\% of the surplus lost", TEAM),
-            (rf"the agency problem: \ {d['w_high']:.2f} after a good harvest, \ {d['w_low']:.2f} after a poor one: \ "
-             r"an inference", SIGNAL),
-            (r"$\beta^* = 1/(1 + r c \sigma^2)$; \ and Prendergast's puzzle", E.ACCENT),
-            (r"informativeness: \ filter out the weather; \ executives paid for luck", SIGNAL),
-            (r"Safelite: \ 44\%, \ half of it sorting; \ tree planters 20\%; \ fruit pickers 50\%", EFFORT),
-            (r"multitasking: \ teaching to the test; \ cheating in 4 to 5\% of classrooms", RISK),
-            (r"tournaments: \ the prize gap; \ golf; \ funds that gamble when behind", PAY),
-            (r"careers fade and bonuses take over; \ the ratchet: \ a tenth of the effort", SIGNAL),
-            (rf"efficiency wages: \ Ford, \ and {100 * s['u_eq']:.0f}\% unemployed as discipline; \ sharecropping and "
-             r"China's reform", CHINA),
-            (rf"backfire: \ Haifa, \ and the Swiss repository, \ {100 * cr['accept_unpaid']:.0f}\% to "
-             rf"{100 * cr['accept_paid']:.0f}\%; \ relational contracts; \ machines", E.ACCENT),
+            (B.row(D.certificate(1.7, title="1978"), D.wheat(1.4), buff=0.3), r"eighteen thumbprints in Xiaogang", CHINA),
+            (B.donut(2 / 3, PAY, r=0.8, says=r"$\frac23$"), r"the best share for Friday", PAY),
+            (B.say_(r"$\frac{1}{18}$", TEAM, 84), r"of the effort, in a team of eighteen", TEAM),
+            (B.bars([(d["w_high"], f"{d['w_high']:.2f}", "", SIGNAL), (d["w_low"], f"{d['w_low']:.2f}", "", GREY_B)], height=1.6, buff=0.8), r"pay by harvest: an inference", SIGNAL),
+            (MathTex(r"\tfrac{1}{1 + r c \sigma^2}", font_size=70, color=E.ACCENT), r"and Prendergast's puzzle", E.ACCENT),
+            (B.pic("dice", 1.6), r"executives, paid for luck", SIGNAL),
+            (B.say_(r"$+44\%$", EFFORT, 80), r"Safelite: half of it sorting", EFFORT),
+            (B.pic("exam", 1.8), r"teaching to the test", RISK),
+            (D.trophy(1.7), r"it's the gap between prizes", PAY),
+            (B.pic("repeat", 1.7), r"the ratchet cuts effort", SIGNAL),
+            (B.row(D.car(1.8), label(r"\$5", font_size=64, color=PAY), buff=0.2), r"Ford's wage, and unemployment", CHINA),
+            (B.bars([(cr["accept_unpaid"], rf"{100 * cr['accept_unpaid']:.0f}\%", "", TEAM), (cr["accept_paid"], rf"{100 * cr['accept_paid']:.0f}\%", "", HOLD)], height=1.6, buff=0.8), r"Swiss votes, unpaid and paid", E.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 14, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 14, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fourteen in twelve lines. <bookmark mark='a'/> In 1978 eighteen farmers in Xiaogang put their "
             "thumbprints on a contract that let each family keep what it added. Your contract for Friday was best at "
@@ -102,7 +93,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=44.0)
+            B.mosaic(self, items, run_time=44.0)
         self.clear_scene()
 
     def problems(self):

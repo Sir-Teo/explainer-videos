@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ14.common import *  # noqa: F403
 
 
@@ -185,18 +188,8 @@ class Agency(VoiceoverScene):
         self.clear_scene()
 
     def lessons(self):
-        rows = VGroup(
-            label(r"Crusoe knows Friday works hard: \ the contract makes sure of it", font_size=24),
-            label(r"yet he still pays less after a poor harvest", font_size=24, color=RISK),
-            label(r"the pay is not a reward for the harvest: \ it is an inference about effort", font_size=24,
-                  color=SIGNAL),
-            label(r"pay rises with outcomes that are likelier under hard work \ (the likelihood ratio)", font_size=24,
-                  color=EFFORT),
-            label(r"so the best contract need not rise with output: \ it rises with what output reveals", font_size=24,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Mirrlees, RES 66(1) (1999; written 1975); \ Holmström, Bell Journal 10(1) (1979)",
-                            corner=DR, font_size=13)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "There is something strange here. <bookmark mark='a'/> Crusoe knows Friday works hard, because the "
             "contract makes sure of it. <bookmark mark='b'/> Yet he still pays less after a poor harvest, knowing it "
@@ -207,8 +200,12 @@ class Agency(VoiceoverScene):
             "<bookmark mark='e'/> So the best contract need not rise with output at all. It rises with what output "
             "reveals about effort."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.certificate(3.0, title="CONTRACT"), label("?", font_size=170, color=E.ACCENT), buff=0.9), r"something strange here", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=CRUSOE), B.pic("shield_check", 2.0), D.person(2.4, color=FRIDAY), buff=0.9), r"Crusoe knows Friday works hard", EFFORT),
+                B.Panel(B.row(B.named(D.wheat(1.2), r"poor harvest", GREY_A, 42), B.arrow(), B.coins(2, 0.9), D.person(2.0, color=FRIDAY), buff=0.8), r"and still pays less for bad luck", RISK),
+                B.Panel(B.row(B.crossed(B.note_(r"a reward", GREY_B, 46)), B.crossed(B.note_(r"a punishment", GREY_B, 46)), B.note_(r"a test", SIGNAL, 60), buff=0.6), r"had they shirked, the harvest would show it", SIGNAL),
+                B.Panel(VGroup(MathTex(r"\frac{P(\text{harvest} \mid \text{work})}{P(\text{harvest} \mid \text{shirk})}", font_size=120)), r"pay follows the likelihood ratio", SIGNAL),
+                B.Panel(B.row(D.magnifier(1.3), D.person(2.6, color=EFFORT), buff=0.9), r"pay for what output reveals, not for output", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
