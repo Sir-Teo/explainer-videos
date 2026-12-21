@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -29,17 +32,7 @@ class Pareto(VoiceoverScene):
         self.liberal()
 
     def compensation(self):
-        rows = VGroup(
-            label(r"Pareto: \ if a change helps someone and hurts nobody, \ it is better", font_size=25, color=WELF),
-            label(r"almost no policy passes: \ a tariff cut, \ a new road, \ a vaccine mandate all have losers",
-                  font_size=23, color=GREY_A),
-            label(r"Kaldor and Hicks, \ 1939: \ call it better if the winners \emph{could} compensate the losers",
-                  font_size=24, color=MONEY),
-            label(r"whether or not they do", font_size=23, color=HOLD),
-            label(r"this is the test behind every cost-benefit analysis: \ gains exceed losses, \ in money",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Kaldor, EJ 49(195) (1939); \ Hicks, EJ 49(196) (1939)", corner=DR, font_size=13)
+        tag = published_tag(r"Kaldor, EJ 49(195) (1939); \ Hicks, EJ 49(196) (1939)", corner=DR, font_size=16)
         with self.voiceover(
             "If comparing people is an ethical choice, perhaps we can avoid it. <bookmark mark='a'/> Vilfredo "
             "Pareto's criterion needs no comparison: a change that helps someone and hurts nobody is better. "
@@ -49,10 +42,14 @@ class Pareto(VoiceoverScene):
             "<bookmark mark='d'/> whether or not they actually do. <bookmark mark='e'/> That is the test behind every "
             "cost-benefit analysis: the gains, in money, exceed the losses."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.2, color=WELF), B.crossed(D.scales(2.6)), D.person(2.2, color=RAWLS), buff=0.9), r"can we avoid comparing people?", E.ACCENT),
+                B.Panel(B.row(*[VGroup(Arrow(DOWN * 0.6, UP * 0.6, buff=0, stroke_width=12, color=WELF) if j != 2 else label("=", font_size=80), D.person(1.7, color=WELF if j != 2 else GREY_B)).arrange(DOWN, buff=0.2) for j in range(4)], buff=0.8), r"Pareto: someone gains, nobody loses", GREY_A),
+                B.Panel(B.row(*[B.named(m, t, CYCLE, 38) for m, t in ((D.ship(2.6), r"a tariff cut"), (D.toll_road(2.4), r"a new road"), (D.vial(1.9), r"a vaccine rule"))], buff=1.2), r"almost nothing passes: each has losers", CYCLE),
+                B.Panel(B.row(B.named(B.coins(7, 2.8, color=WELF), r"winners gain", WELF, 42), label(r"$>$", font_size=130), B.named(B.coins(4, 1.6, color=CYCLE), r"losers lose", CYCLE, 42), buff=1.0, edge=DOWN), r"1939: could the winners pay the losers?", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=WELF), B.crossed(B.arrow(2.0)), D.person(2.2, color=CYCLE), buff=0.7), r"could, not do", HOLD),
+                B.Panel(B.row(D.calculator(2.0), D.scales(2.8), buff=1.0), r"the test behind every cost-benefit analysis", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def reversal(self):

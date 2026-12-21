@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -35,21 +38,8 @@ class Patents(VoiceoverScene):
         self.clear_scene()
 
     def evidence(self):
-        rows = VGroup(
-            label(r"what the evidence says", font_size=30, color=E.ACCENT),
-            label(r"Petra Moser, \ 2005: \ at the world's fairs of 1851 and 1876, \ inventors from countries without "
-                  r"patents \\ were not obviously less inventive, \ but worked where secrets could be kept", font_size=20,
-                  color=IDEA),
-            label(r"patents shifted the direction of invention more than its rate", font_size=21, color=GREY_A),
-            label(r"Heidi Williams, \ 2013: \ genes sequenced first by Celera, \ under its temporary IP, \\ saw "
-                  r"20--30\% less later research and product development than genes in the public domain",
-                  font_size=20, color=WEDGE),
-            label(r"protection can block the next inventor: \ the spillover of chapter five, \ cut", font_size=21,
-                  color=GREY_A),
-            label(r"public science and tax credits: \ the next two chapters", font_size=21, color=INST),
-        ).arrange(DOWN, buff=0.35).move_to(UP * 0.1)
         tag = published_tag(r"Moser, AER 95(4) (2005); \ Williams, JPE 121(1) (2013): \ 1--27", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Which works best is an empirical question, and a few natural experiments have answered parts of it. "
             "<bookmark mark='a'/> Petra Moser studied the inventions shown at the world's fairs of 1851 and 1876. "
@@ -63,8 +53,12 @@ class Patents(VoiceoverScene):
             "inventor can block the next, cutting exactly the spillover that makes research valuable. "
             "<bookmark mark='e'/> How large that value is, and what public money does with it, come next."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.certificate(2.8, title="PATENT"), D.flask(2.4), buff=1.0), r"which works best? ask nature", E.ACCENT),
+                B.Panel(B.row(D.ferris_wheel(2.8) , B.named(D.magnifier(0.9), r"instruments", GREY_A, 38), B.named(D.can(1.6), r"food", GREY_A, 38), buff=1.2), r"world's fairs: no patents, so keep it secret", GREY_A),
+                B.Panel(B.row(B.pic("two_paths", 2.8), B.pic("light_bulb", 2.0), buff=1.0), r"patents steer invention more than speed it", IDEA),
+                B.Panel(B.bars([(100, r"public genes", "", IDEA), (75, r"$-20$ to $30\%$", r"Celera's genes", HOLD)], width=1.8, buff=2.6), r"later research on each", HOLD),
+                B.Panel(B.row(B.pic("light_bulb", 1.9), B.pic("lock", 1.9), B.crossed(B.arrow(1.8)), B.pic("light_bulb", 1.9).set_opacity(0.35), buff=0.6), r"rewarding the first can block the next", HOLD),
+                B.Panel(B.row(D.capitol(2.6), D.price_tag("?", 2.4), buff=1.0), r"next: how big, and what public money does", GREY_B),
+            ], tag=tag)
         self.clear_scene()

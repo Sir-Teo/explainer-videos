@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -13,20 +16,8 @@ class Borders(VoiceoverScene):
         self.rd()
 
     def cases(self):
-        rows = VGroup(
-            label(r"the two Koreas \ (Part 20): \ one people, \ split in 1945; \ 26 to 1 by 2022", font_size=23,
-                  color=OUTPUT),
-            label(r"Nogales, \ Arizona, \ and Nogales, \ Sonora: \ one town, \ a fence through the middle", font_size=23,
-                  color=INST),
-            label(r"the average household on the American side: \ about \$30{,}000 a year; \ on the Mexican side, \ "
-                  r"about a third of that", font_size=21, color=GREY_A),
-            label(r"same climate, \ same diseases, \ much the same culture: \ different institutions", font_size=23,
-                  color=E.ACCENT),
-            label(r"but a border also changes laws, \ markets, \ money and schools at once", font_size=21,
-                  color=HOLD),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Acemoglu and Robinson, \emph{Why Nations Fail} (2012), \ ch.\ 1", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "A cleaner test is a border that cuts through one people. <bookmark mark='a'/> Part twenty began with "
             "the cleanest of all: the two Koreas, one people split in 1945, now twenty-six to one apart. "
@@ -38,10 +29,14 @@ class Borders(VoiceoverScene):
             "<bookmark mark='e'/> But a border changes many things at once, laws, markets, money and schools, so a "
             "border alone cannot say which institution matters."
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(3, INST, 1.8), DashedLine(UP * 1.6, DOWN * 1.6, stroke_width=9, color=WHITE), B.people(3, INST, 1.8), buff=0.6), r"one people, cut by a border", E.ACCENT),
+                B.Panel(B.bars([(26, r"26", r"South Korea", INST), (1, r"1", r"North Korea", HOLD)], width=1.8, buff=2.6), r"split in 1945", INST),
+                B.Panel(B.row(B.named(D.house(2.4), r"Arizona", INST, 42), DashedLine(UP * 1.6, DOWN * 1.6, stroke_width=9, color=WHITE), B.named(D.house(2.4), r"Sonora", HOLD, 42), buff=1.0), r"Nogales: a town cut in half", E.ACCENT),
+                B.Panel(B.bars([(30, r"\$30{,}000", r"north side", INST), (10, r"about a third", r"south side", HOLD)], width=1.8, buff=2.6), r"what a household earns, they write", LIGHT),
+                B.Panel(B.row(B.named(D.sun(0.9), r"same climate", GREY_A, 38), B.named(B.pic("cell_virus", 1.7), r"same diseases", GREY_A, 38), B.named(D.capitol(2.0), r"other institutions", INST, 38), buff=1.3), r"what differs?", INST),
+                B.Panel(B.row(*[B.named(m, t, HOLD, 36) for m, t in ((D.scales(1.8), r"laws"), (D.shop(1.9), r"markets"), (D.note_bill(1.9), r"money"), (D.schoolhouse(1.7), r"schools"))], buff=1.0), r"but a border changes many at once", HOLD),
+            ], tag=tag)
         self.clear_scene()
 
     def rd(self):

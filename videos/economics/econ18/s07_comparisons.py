@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -13,18 +16,17 @@ class Comparisons(VoiceoverScene):
         self.grid()
 
     def robbins(self):
-        rows = VGroup(
-            label(r"Arrow used only rankings: \ who prefers what, \ not by how much, \ nor who is better off",
-                  font_size=24),
-            label(r"Lionel Robbins, \ 1932: \ comparing one person's satisfaction with another's is not science",
-                  font_size=24, color=GREY_A),
-            label(r"but every judgment that a policy helps the poor more than it hurts the rich makes one",
-                  font_size=24, color=RAWLS),
-            label(r"Amartya Sen, \ 1970: \ the impossibility comes from the poverty of the information, \ not from "
-                  r"democracy", font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Robbins, \emph{An Essay on the Nature and Significance of Economic Science} (1932); \ "
-                            r"Sen, \emph{Collective Choice and Social Welfare} (1970)", corner=DR, font_size=12)
+                            r"Sen, \emph{Collective Choice and Social Welfare} (1970)", corner=DR, font_size=16)
+        def ballot(order, h=2.6):
+            slip = RoundedRectangle(width=1.5, height=0.62 * len(order) + 0.3, corner_radius=0.08, stroke_width=0, fill_color="#EEF1F6", fill_opacity=1)
+            rows = VGroup(*[VGroup(RoundedRectangle(width=1.2, height=0.5, corner_radius=0.08, stroke_width=0, fill_color=VOTE[o], fill_opacity=1),
+                                   label(o, font_size=34, color=BLACK)) for o in order]).arrange(DOWN, buff=0.12)
+            g = VGroup(slip, rows.move_to(slip))
+            return g.scale(h / g.height)
+        
+        def chip(o, h=1.3):
+            return B.note_(o, VOTE[o], 80, 1.3).set(height=h)
         with self.voiceover(
             "The third way out asks for more information. <bookmark mark='a'/> Arrow's rules used only rankings: who "
             "prefers what, but not by how much, and not who is better off than whom. <bookmark mark='b'/> That was "
@@ -34,10 +36,13 @@ class Comparisons(VoiceoverScene):
             "<bookmark mark='d'/> Amartya Sen argued from 1970 that the impossibility comes from the poverty of the "
             "information allowed, not from democracy itself."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.magnifier(1.3), D.scales(2.8), buff=1.0), r"the third way out: more information", E.ACCENT),
+                B.Panel(B.row(ballot("ABC", 2.8), B.crossed(B.bars([(3, "", "", WELF), (1, "", "", RAWLS)], width=1.0, buff=0.4)), buff=1.4), r"Arrow's rules knew who prefers what, not how much", RULE),
+                B.Panel(B.row(D.person(2.4, color=GREY_B), B.bubble(r"that isn't science", GREY_B, 50), label(r"1932", font_size=90, color=GREY_B), buff=0.5), r"Lionel Robbins, on comparing two people", GREY_A),
+                B.Panel(B.row(B.named(D.person(1.8, color=RAWLS), r"helps the poor more", RAWLS, 40), D.scales(2.6), B.named(D.person(2.4, color=MONEY), r"than it hurts the rich", MONEY, 40), buff=0.9), r"yet every policy makes that comparison", MONEY),
+                B.Panel(B.row(D.person(2.6, color=WELF), B.bubble(r"the information is poor, not democracy", WELF, 46), buff=0.4), r"Amartya Sen, from 1970", WELF),
+            ], tag=tag)
         self.clear_scene()
 
     def grid(self):

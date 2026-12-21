@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -13,16 +16,8 @@ class Directed(VoiceoverScene):
         self.curves()
 
     def puzzle(self):
-        rows = VGroup(
-            label(r"in America, \ the share of workers with college degrees rose steeply after 1960", font_size=24,
-                  color=SKILL),
-            label(r"supply and demand: \ the premium they earn should have fallen", font_size=24, color=GREY_A),
-            label(r"it rose, \ sharply, \ from about 1980", font_size=26, color=WEDGE),
-            label(r"the usual answer: \ skill-biased technical change", font_size=24, color=E.ACCENT),
-            label(r"the deeper question: \ why was technology biased toward skill?", font_size=24, color=IDEA),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Katz and Murphy, QJE 107(1) (1992); \ Acemoglu, REStud 69(4) (2002)", corner=DR,
-                            font_size=12)
+                            font_size=16)
         with self.voiceover(
             "Ideas also have a direction. <bookmark mark='a'/> In America, the share of workers with college degrees "
             "rose steeply from the 1960s. <bookmark mark='b'/> More supply should have lowered the premium they "
@@ -31,26 +26,17 @@ class Directed(VoiceoverScene):
             "raised the demand for skill faster than supply grew. <bookmark mark='e'/> Daron Acemoglu asked the "
             "deeper question: why did inventors aim their ideas at skilled workers?"
         ) as vo:
-            self.play(FadeIn(tag))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), B.arrow(2.2, IDEA), buff=0.7), r"ideas have a direction", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.15 + 0.7 * x, SKILL), names=((r"graduates", 1.0, 0.85, SKILL),)), r"from the 1960s, many more of them (schematic)", SKILL),
+                B.Panel(B.row(B.people(6, SKILL, 1.2, 3), B.arrow(), D.price_tag("-", 2.4), buff=0.9), r"more supply should lower their premium", GREY_A),
+                B.Panel(B.plot((lambda x: 0.4 - 0.1 * x if x < 0.35 else 0.365 + 0.8 * (x - 0.35), SKILL), names=((r"1980", 0.35, -0.12, GREY_B),)), r"instead it rose sharply (schematic)", SKILL),
+                B.Panel(B.row(D.laptop(3.0), B.arrow(), D.person(2.4, color=SKILL), D.mortarboard(1.6), buff=0.6), r"new technology wanted skill, faster", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=IDEA), B.pic("light_bulb", 1.8), B.arrow(), D.person(2.2, color=SKILL), label("?", font_size=140, color=E.ACCENT), buff=0.5), r"Acemoglu: but why aim ideas at them?", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def model(self):
-        rows = VGroup(
-            MathTex(r"\frac{w_H}{w_L} = \Big(\frac{N_H}{N_L}\Big)^{\frac{\sigma-1}{\sigma}}\Big(\frac{H}{L}\Big)^"
-                    r"{-\frac{1}{\sigma}}", font_size=46),
-            label(r"technology fixed: \ more skilled workers lower their premium", font_size=22, color=GREY_A),
-            label(r"price effect: \ invent for the scarce factor, \ whose products are dear", font_size=22,
-                  color=WEDGE),
-            label(r"market-size effect: \ invent for the abundant factor, \ which has more users", font_size=22,
-                  color=SKILL),
-            MathTex(r"\frac{N_H}{N_L} \propto \Big(\frac{H}{L}\Big)^{\sigma-1} \;\Rightarrow\; \frac{w_H}{w_L} "
-                    r"\propto \Big(\frac{H}{L}\Big)^{\sigma-2}", font_size=42, color=E.ACCENT),
-            label(r"if $\sigma > 2$, \ the market-size effect wins: \ more skills, \ a higher premium, \ in the long run",
-                  font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.35).move_to(UP * 0.1)
         with self.voiceover(
             "Acemoglu's model has two kinds of workers, skilled H and unskilled L, and two kinds of technology, "
             "N H and N L. <bookmark mark='a'/> The skill premium rises with the relative productivity of skilled "
@@ -63,12 +49,14 @@ class Directed(VoiceoverScene):
             "two. <bookmark mark='e'/> If the elasticity of substitution between the two kinds of work is above "
             "two, more skilled workers raise the premium in the long run: supply creates its own demand."
         ) as vo:
-            self.play(Write(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            for mk, r in zip("bcde", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.person(2.2, color=SKILL), r"skilled $H$", SKILL, 42), B.named(D.laptop(2.2), r"$N_H$", SKILL, 42), B.named(D.wrench(1.7), r"$N_L$", LABOUR, 42), B.named(D.person(2.2, color=LABOUR), r"unskilled $L$", LABOUR, 42), buff=0.9), r"two kinds of worker, two kinds of tool", WHITE),
+                B.Panel(B.plot((lambda x: 0.9 - 0.7 * x, SKILL)), r"tools fixed: more skill, a lower premium", SKILL),
+                B.Panel(B.row(D.person(2.4, color=SKILL), D.price_tag("$$$", 2.6), buff=0.9), r"price effect: invent for the scarce", HOLD),
+                B.Panel(B.row(B.people(12, SKILL, 0.95, 6, buff=0.14), D.cart(2.4), buff=1.0), r"market-size effect: invent for the many", OUTPUT),
+                B.Panel(MathTex(r"\frac{N_H}{N_L} \propto \Big(\frac{H}{L}\Big)^{\sigma - 1}, \quad \frac{w_H}{w_L} \propto \Big(\frac{H}{L}\Big)^{\sigma - 2}", font_size=84), r"when inventors respond", WHITE),
+                B.Panel(B.plot((lambda x: 0.45 - 0.9 * x if x < 0.3 else 0.18 + 0.95 * (x - 0.3), E.ACCENT)), r"if $\sigma > 2$: supply makes its own demand (schematic)", E.ACCENT),
+            ])
         self.clear_scene()
 
     def curves(self):

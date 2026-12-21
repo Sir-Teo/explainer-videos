@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ18.common import *  # noqa: F403
 
@@ -41,18 +44,6 @@ class Dials(VoiceoverScene):
         self.clear_scene()
 
     def why(self):
-        rows = VGroup(
-            label(r"why the methods disagree", font_size=28, color=E.ACCENT),
-            label(r"wage studies: \ risky jobs differ from safe ones in more than risk \ (omitted variables, \ part "
-                  r"four)", font_size=22),
-            label(r"workers in risky jobs may care less about risk: \ they chose them", font_size=22, color=GREY_A),
-            label(r"people misjudge small risks, \ so what they accept may not be what they would choose informed",
-                  font_size=22, color=LIFE),
-            label(r"the speed limit counts time at the wage: \ an upper bound, \ by design", font_size=22,
-                  color=MONEY),
-            label(r"a regulator still needs one number: \ the choice among them is part of the policy", font_size=22,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "Why such a spread? <bookmark mark='a'/> Wage studies compare risky jobs with safe ones, but risky jobs "
             "differ in more than risk, the omitted variables of part four. <bookmark mark='b'/> The people in "
@@ -62,8 +53,12 @@ class Dials(VoiceoverScene):
             "bound by design. <bookmark mark='e'/> A regulator still needs one number, and choosing it is part of "
             "the policy."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("gauge_face", 3.0), label("?", font_size=160, color=E.ACCENT), buff=0.9), r"why such a spread?", E.ACCENT),
+                B.Panel(B.row(B.named(D.tower_crane(2.4), r"risky: also outdoors, unionized", GREY_A, 36), B.named(D.laptop(2.4), r"safe: also seated, salaried", GREY_A, 36), buff=1.6), r"risky jobs differ in more than risk (an example)", GREY_A),
+                B.Panel(B.row(D.person(2.6, color=RAWLS), D.hardhat(1.6), B.bubble(r"doesn't bother me", RAWLS, 44), buff=0.4), r"and they were chosen by the unworried", RAWLS),
+                B.Panel(B.row(B.many(lambda j: Square(0.24, stroke_width=0, fill_color=CYCLE if j == 137 else GREY_D, fill_opacity=1), 250, 25, 0.07), label("?", font_size=140, color=CYCLE), buff=0.7), r"small chances are easily misjudged", CYCLE),
+                B.Panel(B.row(D.car(3.0), B.pic("clock", 2.2), buff=1.0), r"the speed-limit study: an upper bound", MONEY),
+                B.Panel(B.row(D.capitol(2.8), label(r"$1$ number", font_size=110, color=E.ACCENT), buff=1.0), r"and still a regulator needs one", E.ACCENT),
+            ])
         self.clear_scene()

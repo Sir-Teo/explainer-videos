@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -12,20 +15,8 @@ class Diffusion(VoiceoverScene):
         self.levels()
 
     def lags(self):
-        rows = VGroup(
-            label(r"Diego Comin and Bart Hobijn, \ 2010", font_size=27, color=E.ACCENT),
-            label(r"15 technologies, \ from steam ships and the telegraph to personal computers", font_size=22,
-                  color=GREY_A),
-            label(r"166 countries, \ two centuries", font_size=22, color=GREY_A),
-            label(r"on average, \ a country adopted a technology 45 years after its invention", font_size=26,
-                  color=IDEA),
-            label(r"differences in adoption lags explain at least a quarter of differences in income per head",
-                  font_size=23, color=OUTPUT),
-            label(r"and the technology of rich countries may not suit poor ones \ (Basu and Weil, \ 1998): \ "
-                  r"appropriate technology", font_size=21, color=HOLD),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Comin and Hobijn, AER 100(5) (2010): \ 2031--2059, \ abstract; \ Basu and Weil, QJE "
-                            r"113(4) (1998)", corner=DR, font_size=12)
+                            r"113(4) (1998)", corner=DR, font_size=16)
         with self.voiceover(
             "An idea can be used by everyone at once. In practice it is not. <bookmark mark='a'/> Diego Comin and "
             "Bart Hobijn traced the spread of fifteen technologies, from steam and the telegraph to the personal "
@@ -37,10 +28,14 @@ class Diffusion(VoiceoverScene):
             "countries, rich in capital and skills, may not suit poor ones at all: Susanto Basu and David Weil's "
             "appropriate technology."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), B.arrow(), D.world_map(5.6, color=GREY_D), buff=0.7), r"usable by all at once? not in practice", E.ACCENT),
+                B.Panel(B.row(B.named(D.locomotive(3.4), r"steam", IDEA, 42), B.arrow(2.4), B.named(D.laptop(2.8), r"the personal computer", IDEA, 42), buff=0.9), r"fifteen technologies, traced", IDEA),
+                B.Panel(B.row(D.world_map(6.0, color=GREY_D), label(r"166", font_size=150), buff=0.6), r"countries, over two centuries", GREY_A),
+                B.Panel(B.say_(r"45 years", E.ACCENT, 180), r"from invention to adoption, on average", E.ACCENT),
+                B.Panel(B.donut(0.25, HOLD, says=r"$\geq \frac{1}{4}$"), r"of income gaps, from these lags alone", HOLD),
+                B.Panel(B.row(D.robot_arm(2.6), B.arrow(), D.person(2.2, color=GREY_B), label("?", font_size=140, color=HOLD), buff=0.7), r"and rich countries' tools may not fit", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def levels(self):

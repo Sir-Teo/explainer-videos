@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -52,32 +55,22 @@ class Outro(VoiceoverScene):
         self.clear_scene()
 
     def recap(self):
-        w, v = load("welfare"), load("vsl")
+        w = load("welfare")
         items = [
-            (r"Condorcet, \ 1785: \ majorities can go in circles", CYCLE),
-            (r"Play it: \ 38 ballots, \ five rules, \ five winners", VOTE["A"]),
-            (r"Borda against Condorcet; \ independence broken; \ whoever sets the agenda picks the winner", VOTE["B"]),
-            (r"Arrow: \ no rule meets four modest conditions; \ the pivotal voter becomes a dictator", RULE),
-            (r"single peaks: \ the median voter wins; \ May: \ between two, \ majority rule", WELF),
-            (r"Gibbard and Satterthwaite: \ every rule can be gamed; \ Duverger's two parties", VOTE["D"]),
-            (r"what we may compare decides which rules survive", E.ACCENT),
-            (rf"Bentham to Rawls: \ Atkinson's $\varepsilon$; \ at 1 the island is worth {w['table']['1.0']:.0f}, "
-             rf"\ not {w['mean']:.0f}", WELF),
-            (r"two veils: \ Harsanyi's average, \ Rawls's minimum, \ one number apart", RAWLS),
-            (r"Pareto's limits: \ Scitovsky's reversal; \ the Paretian liberal", CYCLE),
-            (rf"cost-benefit: \ weights and discount rates; \ a statistical life, \ \${v['vsl'] / 1e6:.0f} million, "
-             rf"\ contested", MONEY),
-            (r"capabilities and the HDI; \ behavioural welfare, \ quadratic votes, \ Borda inside machines", LIFE),
+            (B.row(*[B.note_(o, VOTE[o], 50, 0.8) for o in "ABCA"], buff=0.25), r"majorities can go in circles", CYCLE),
+            (B.row(*[B.note_(o, VOTE[o], 44, 0.7) for o in "ABCDE"], buff=0.12), r"38 ballots, five rules, five winners", VOTE["A"]),
+            (B.pic("clipboard", 1.9), r"whoever sets the agenda wins", VOTE["B"]),
+            (B.crossed(D.gear(0.9)), r"no rule meets four modest demands", RULE),
+            (VGroup(Line(LEFT * 1.5, RIGHT * 1.5, stroke_width=7, color=GREY_C), Dot(radius=0.2, color=WELF)), r"the voter in the middle wins", WELF),
+            (B.pic("mask", 1.3), r"every rule can be gamed", VOTE["D"]),
+            (D.scales(1.9), r"what may we compare?", E.ACCENT),
+            (B.bars([(w["mean"], f"{w['mean']:.0f}", "", GREY_B), (w["table"]["1.0"], f"{w['table']['1.0']:.0f}", "", WELF)], height=1.6, buff=0.8), r"the mean, and what it is worth", WELF),
+            (B.row(D.person(1.5, color=HARS), D.person(1.5, color=RAWLS), buff=0.5), r"the average, or the minimum?", RAWLS),
+            (B.pic("repeat", 1.7), r"Scitovsky's reversal", CYCLE),
+            (B.say_(r"\$10 million", MONEY, 60), r"a statistical life, contested", MONEY),
+            (B.pic("robot_head", 1.8), r"Borda, inside machines", LIFE),
         ]
-        rows = VGroup(*[label(rf"{n + 1}.\ \ {txt}", font_size=28, color=col) for n, (txt, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        head = label(r"Part 18, \ in twelve lines", font_size=42).to_edge(UP, buff=0.3)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.35 + 3.75
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.35)
+        head = label(r"Part 18, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eighteen in twelve lines. <bookmark mark='a'/> In 1785 Condorcet found that majorities can go in "
             "circles. In Play it, thirty-eight ballots gave five winners under five rules. Borda's count breaks "
@@ -95,7 +88,7 @@ class Outro(VoiceoverScene):
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=46.0)
+            B.mosaic(self, items, run_time=46.0)
         self.clear_scene()
 
     def problems(self):

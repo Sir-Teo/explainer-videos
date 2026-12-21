@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -50,16 +53,7 @@ class Hook(VoiceoverScene):
 
     def unrecorded(self):
         l_ = load("light")
-        rows = VGroup(
-            label(r"price indexes followed candles, \ lamp oil, \ gas, \ bulbs: \ the goods, \ not the light", font_size=25,
-                  color=GREY_A),
-            label(r"each new technology entered the index late, \ and its fall was missed", font_size=25,
-                  color=LIGHT),
-            label(rf"Nordhaus: \ since 1800 the traditional indexes overstated the price of light \\ by a factor of "
-                  rf"900 to 1{{,}}600 \ ({100 * l_['bias']:.1f}\% a year)", font_size=25, color=WEDGE),
-            label(r"so real wages and real output were understated too", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(tables.NORDHAUS_LIGHT.tag + r", \ section 1.5", corner=DR, font_size=12)
+        tag = published_tag(tables.NORDHAUS_LIGHT.tag + r", \ section 1.5", corner=DR, font_size=16)
         with self.voiceover(
             "What happened next is the subject of this part's game, so hold it for a moment. Here is why Nordhaus "
             "bothered. <bookmark mark='a'/> The price indexes in the national accounts followed the things people "
@@ -71,21 +65,16 @@ class Hook(VoiceoverScene):
             "wages and real output have grown much faster than the statistics say. And the source of that growth was "
             "not more capital. It was better ideas about how to make light."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0], shift=UP * 0.1))
-            for mk, r in zip("bcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 3.0), label("?", font_size=170, color=E.ACCENT), buff=1.0), r"why did Nordhaus bother?", LIGHT),
+                B.Panel(B.row(*[B.named(m, t, GREY_A, 38) for m, t in ((D.flame(1.8), r"candles"), (D.drop(1.6), r"lamp oil"), (D.tap(1.6), r"gas"), (B.pic("light_bulb", 1.9), r"bulbs"))], buff=1.2), r"price indexes follow what we buy", GREY_A),
+                B.Panel(B.row(D.flame(2.0), B.arrow(), B.crossed(D.price_tag("$", 2.8)), B.arrow(), B.pic("light_bulb", 2.2), buff=0.6), r"the fall between them was missed (schematic)", HOLD),
+                B.Panel(B.say_(r"900 to 1{,}600$\times$", LIGHT, 140), r"how far they overstated the price of light", LIGHT),
+                B.Panel(B.row(B.crossed(D.factory(2.8)), B.pic("light_bulb", 2.8), buff=1.2), r"the source was not capital: better ideas", IDEA),
+            ], tag=tag)
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"what is an idea, \ economically, \ and why does it change growth theory?", font_size=27,
-                  color=IDEA),
-            label(r"why do some countries use the world's ideas so much better than others?", font_size=27,
-                  color=WEDGE),
-            label(r"and do institutions, \ geography or culture decide it?", font_size=27, color=INST),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
         with self.voiceover(
             "Part twenty ended with a residual: half of American growth, and most of the gap between rich and poor "
             "countries, unexplained by capital and schooling. This part's question: where does the growth that "
@@ -93,10 +82,12 @@ class Hook(VoiceoverScene):
             "change growth theory? <bookmark mark='b'/> Why do some countries use the world's ideas so much better "
             "than others? <bookmark mark='c'/> And what decides it: institutions, geography or culture?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.donut(0.5, TFP, says=r"half?"), D.factory(2.8), D.mortarboard(2.2), buff=1.0), r"the growth that capital can't explain", E.ACCENT),
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=170, color=IDEA), buff=0.9), r"what is an idea, economically?", IDEA),
+                B.Panel(B.row(B.pic("light_bulb", 2.0), B.arrow(), B.bars([(4, "", "", TFP), (0.8, "", "", GREY_B)], width=1.4, buff=1.0), buff=0.8), r"why do some countries use them so much better?", TFP),
+                B.Panel(B.row(*[B.named(m, t, INST, 38) for m, t in ((D.capitol(2.0), r"institutions"), (D.world_map(3.6, color=GREY_D), r"geography"), (B.people(3, INST, 1.4), r"culture"))], buff=1.1), r"and what decides it?", INST),
+            ])
         self.clear_scene()
 
     def romer(self):

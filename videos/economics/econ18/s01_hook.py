@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -96,22 +99,27 @@ class Hook(VoiceoverScene):
         self.clear_scene()
 
     def question(self):
-        q = wrapped_label(ASK, 12.0, 40, E.ACCENT).to_edge(UP, buff=0.8)
-        rows = VGroup(
-            label(r"which voting rule is right, \ if every rule fails somewhere?", font_size=29, color=VOTE["B"]),
-            label(r"can a society's welfare be measured, \ and whose counts for how much?", font_size=29, color=WELF),
-            label(r"and what is left for someone who must choose a policy?", font_size=29, color=MONEY),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(q, DOWN, buff=0.7)
+        def ballot(order, h=2.6):
+            slip = RoundedRectangle(width=1.5, height=0.62 * len(order) + 0.3, corner_radius=0.08, stroke_width=0, fill_color="#EEF1F6", fill_opacity=1)
+            rows = VGroup(*[VGroup(RoundedRectangle(width=1.2, height=0.5, corner_radius=0.08, stroke_width=0, fill_color=VOTE[o], fill_opacity=1),
+                                   label(o, font_size=34, color=BLACK)) for o in order]).arrange(DOWN, buff=0.12)
+            g = VGroup(slip, rows.move_to(slip))
+            return g.scale(h / g.height)
+        
+        def chip(o, h=1.3):
+            return B.note_(o, VOTE[o], 80, 1.3).set(height=h)
         with self.voiceover(
             "Part seventeen matched people one by one. This part chooses for everyone at once. Can the wants of many "
             "people be added up into what society wants? <bookmark mark='a'/> Which voting rule is right, if every "
             "rule fails somewhere? <bookmark mark='b'/> Can a society's welfare be measured, and whose counts for how "
             "much? <bookmark mark='c'/> And what is left for someone who has to choose a policy?"
         ) as vo:
-            self.play(FadeIn(q, shift=DOWN * 0.2))
-            for mk, r in zip("abc", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(8, GREY_B, 1.1, 4), B.arrow(), label("?", font_size=190, color=E.ACCENT), buff=1.0), r"many wants, one answer?", E.ACCENT),
+                B.Panel(B.row(*[ballot(o) for o in ("ABCD", "BDCA", "CDAB")], label("?", font_size=160, color=RULE), buff=0.8), r"which voting rule, if all fail somewhere?", RULE),
+                B.Panel(B.row(D.scales(3.0), B.people(3, WELF, 1.8), buff=1.0), r"whose welfare counts, and for how much?", WELF),
+                B.Panel(B.row(D.person(2.6, color=E.ACCENT), B.pic("two_paths", 2.6), buff=1.0), r"and what is left for whoever must choose?", E.ACCENT),
+            ])
         self.clear_scene()
 
     def title(self):

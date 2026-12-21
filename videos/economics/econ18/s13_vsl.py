@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -92,17 +95,6 @@ class VSL(VoiceoverScene):
         self.clear_scene()
 
     def not_it(self):
-        rows = VGroup(
-            label(r"not the value of a person: \ it prices a small change in risk spread over many", font_size=23),
-            label(r"not what you would pay to avoid certain death: \ that is limited by what you have", font_size=23,
-                  color=GREY_A),
-            label(r"higher where people are richer: \ the same rule can count lives differently by income",
-                  font_size=23, color=MONEY),
-            label(r"by age? \ in 2003, \ after protests, \ the EPA dropped a lower value for people over seventy",
-                  font_size=23, color=LIFE),
-            label(r"most agencies use one number for everyone: \ an ethical choice, \ like chapter ten's weights",
-                  font_size=23, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "The number is easy to misread. <bookmark mark='a'/> It is not the value of a person. It prices a "
             "small change in risk, spread over many people. <bookmark mark='b'/> Nor is it what anyone would pay to "
@@ -115,8 +107,12 @@ class VSL(VoiceoverScene):
             "too is an ethical choice, of the same kind as chapter ten's weights: it counts the willingness to pay of "
             "poorer people for more than their own."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(label(r"\$10 million", font_size=130, color=MONEY), buff=1), r"an easy number to misread", E.ACCENT),
+                B.Panel(B.row(B.crossed(D.price_tag("$", 2.4)), D.person(2.4, color=LIFE), B.arrow(), B.people(40, GREY_C, 0.6, 10, buff=0.1, lit=(17,), other=GREY_C), buff=0.6), r"not a person's price: a small risk, spread wide", WELF),
+                B.Panel(B.row(B.coins(5, 2.2), B.crossed(D.casket(2.6)), buff=1.2), r"nor what you'd pay to escape certain death", GREY_A),
+                B.Panel(B.row(B.bars([(1, "", r"poorer", MONEY), (2.6, "", r"richer", MONEY)], width=1.8, buff=2.4)), r"the rich pay more for safety (schematic)", MONEY),
+                B.Panel(B.row(D.person(2.4, color=GREY_B), label(r"70+", font_size=130, color=HOLD), B.crossed(D.calculator(1.8)), buff=0.9), r"2003: a lower value for the old, dropped after protest", HOLD),
+                B.Panel(B.row(*[VGroup(D.person(1.5, color=c), D.price_tag("$", 1.3)).arrange(DOWN, buff=0.25) for c in (ANA, BO, DARA, GREY_B, FRIDAY)], buff=0.7), r"so one number for all: an ethical choice too", E.ACCENT),
+            ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -46,16 +49,6 @@ class Fundamentals(VoiceoverScene):
         self.clear_scene()
 
     def verdict(self):
-        rows = VGroup(
-            label(r"the causes are entangled", font_size=30, color=E.ACCENT),
-            label(r"disease shaped where settlers went, \ and so institutions", font_size=23, color=MORT),
-            label(r"the slave trades shaped trust, \ and trust shapes institutions", font_size=23, color=RESEARCH),
-            label(r"geography shaped which crops and animals, \ and so early states", font_size=23, color="#D4A373"),
-            label(r"a horse race between them needs instruments for each, \ and those are hard to find", font_size=23,
-                  color=HOLD),
-            label(r"Part 47 \ (political economy) \ returns to institutions; \ Part 46 \ (development) \ to poverty",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         with self.voiceover(
             "The honest verdict is that the causes are entangled. <bookmark mark='a'/> Disease decided where "
             "settlers went, and so which institutions they built. <bookmark mark='b'/> The slave trades shaped "
@@ -65,8 +58,12 @@ class Fundamentals(VoiceoverScene):
             "comes back to institutions and how they change, and part forty-six to what can be done about poverty "
             "within a generation."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("spaghetti", 3.0), r"the causes are entangled", E.ACCENT),
+                B.Panel(B.then(B.pic("cell_virus", 1.9), D.person(1.9, color=MORT), D.capitol(2.2)), r"disease chose settlers, who chose the rules", MORT),
+                B.Panel(B.then(B.note_(r"the slave trades", GREY_B, 46), B.crossed(B.note_(r"trust", HOLD, 50)), D.capitol(2.2)), r"the slave trades broke trust, which shapes them too", HOLD),
+                B.Panel(B.then(D.wheat(2.0), D.cow(2.0), D.castle(2.2)), r"crops and animals decided the first states", LIGHT),
+                B.Panel(B.row(B.pic("horse", 2.6), label(r"$\times 3$", font_size=130), label("?", font_size=150, color=HOLD), buff=0.8), r"a fair race needs an instrument for each", GREY_A),
+                B.Panel(B.row(B.named(D.capitol(2.2), r"Part 47", GREY_B, 42), B.named(D.house(2.0), r"Part 46", GREY_B, 42), buff=2.2), r"how they change, and what can be done", GREY_B),
+            ])
         self.clear_scene()

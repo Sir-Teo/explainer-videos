@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -42,15 +45,6 @@ class Rival(VoiceoverScene):
 
     def replication(self):
         r = load("replication")
-        rows = VGroup(
-            MathTex(r"Y = F(K, L, A) = A\,K^{\alpha} L^{1-\alpha}", font_size=48),
-            MathTex(rf"F(2K, 2L, A) = 2\,F(K, L, A)", font_size=44, color=OUTPUT),
-            label(r"build a second factory, \ copy everything: \ twice the output", font_size=22, color=GREY_A),
-            MathTex(rf"F(2K, 2L, 2A) = {r['double_KLA']:.0f}\,F(K, L, A)", font_size=44, color=IDEA),
-            label(r"but the blueprint need not be invented twice", font_size=22, color=GREY_A),
-            label(r"constant returns to the rival inputs \ $\Rightarrow$ \ increasing returns once ideas count",
-                  font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.35).move_to(UP * 0.1)
         with self.voiceover(
             "Non-rivalry changes the arithmetic of production. <bookmark mark='a'/> Write output as a function of "
             "capital, labour and the stock of ideas, A. <bookmark mark='b'/> The replication argument: to double "
@@ -60,30 +54,19 @@ class Rival(VoiceoverScene):
             "the stock of ideas, output more than doubles: here it quadruples. <bookmark mark='e'/> Constant returns "
             "to the things that are used up means increasing returns once ideas are counted."
         ) as vo:
-            self.play(Write(rows[0]))
-            vo.wait_until("b")
-            self.play(Write(rows[1]), FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(Indicate(rows[2]))
-            vo.wait_until("d")
-            self.play(Write(rows[3]), FadeIn(rows[4]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.4), B.arrow(), D.factory(2.8), buff=0.9), r"non-rivalry changes the arithmetic", E.ACCENT),
+                B.Panel(B.say_(r"$Y = F(K, L, A)$", WHITE, 160), r"capital, labour, and ideas", WHITE),
+                B.Panel(B.row(D.factory(3.0), label(r"$+$", font_size=130), D.factory(3.0), label(r"$= 2Y$", font_size=110, color=OUTPUT), buff=0.6), r"build it twice, get twice as much", CAPITAL),
+                B.Panel(B.row(D.factory(2.4), D.blueprint(2.8), D.factory(2.4), buff=0.8), r"one blueprint serves both", IDEA),
+                B.Panel(B.bars([(1, r"1", r"now", GREY_B), (2, r"2", r"double $K$, $L$", CAPITAL), (r["double_KLA"], f"{r['double_KLA']:.0f}", r"and the ideas", IDEA)], width=1.6, buff=1.8), r"double the ideas too, and it quadruples", IDEA),
+                B.Panel(B.plot((lambda x: 0.05 + 0.4 * x, CAPITAL), (lambda x: 0.05 + 0.88 * x * x, IDEA), names=((r"without ideas", 1.0, 0.42, CAPITAL), (r"with ideas", 1.0, 0.92, IDEA))), r"increasing returns", OUTPUT),
+            ])
         self.clear_scene()
 
     def euler(self):
-        rows = VGroup(
-            MathTex(r"r K + w L = \frac{\partial F}{\partial K}K + \frac{\partial F}{\partial L}L = F", font_size=46),
-            label(r"Euler's theorem: \ under constant returns, \ paying capital and labour their marginal products "
-                  r"uses up all of output", font_size=22, color=GREY_A),
-            label(r"nothing is left to pay for the ideas", font_size=26, color=WEDGE),
-            label(r"so ideas must be paid for some other way:", font_size=24, color=GREY_A),
-            label(r"monopoly profits \ (patents, \ secrecy) \quad $\cdot$ \quad public funding \ (science) \quad "
-                  r"$\cdot$ \quad prizes \quad $\cdot$ \quad as a by-product", font_size=22, color=IDEA),
-            label(r"perfect competition cannot be the whole story of growth", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Arrow, \emph{The Rate and Direction of Inventive Activity} (NBER, 1962); \ Romer (1990)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "And increasing returns break perfect competition. <bookmark mark='a'/> If output has constant returns "
             "in capital and labour, then paying each its marginal product exactly exhausts output: Euler's theorem. "
@@ -94,14 +77,12 @@ class Rival(VoiceoverScene):
             "precisely because an idea, once known, is cheap to share. <bookmark mark='e'/> Growth driven by ideas "
             "cannot be a story of perfect competition alone, and Romer's model makes room for monopoly."
         ) as vo:
-            self.play(Write(rows[0]), FadeIn(tag))
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("d")
-            self.play(FadeIn(rows[4]))
-            vo.wait_until("e")
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.crossed(D.scales(3.0)), buff=1), r"increasing returns break perfect competition", E.ACCENT),
+                B.Panel(B.stack([(r"paid to labour", 2, LABOUR), (r"paid to capital", 1, CAPITAL)]), r"pay each its worth, and output is used up", GREY_A),
+                B.Panel(B.row(D.person(2.4, color=IDEA), D.blueprint(2.4), label(r"\$0", font_size=130, color=HOLD), buff=0.8), r"nothing is left for the inventor", HOLD),
+                B.Panel(B.row(D.person(2.6, color=IDEA), label("?", font_size=170, color=HOLD), B.coins(4, 1.8), buff=0.9), r"so ideas must be paid some other way", HOLD),
+                B.Panel(B.row(*[B.named(m, t, IDEA, 38) for m, t in ((D.certificate(2.0, title="PATENT"), r"monopoly"), (D.capitol(1.9), r"public money"), (D.trophy(1.7), r"prizes"), (D.gear(0.8), r"by-product"))], buff=1.0), r"four ways to pay for them", GREY_A),
+                B.Panel(B.row(B.pic("light_bulb", 2.4), B.pic("lock", 2.0), D.price_tag("$", 2.0), buff=0.9), r"Romer's model makes room for monopoly", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

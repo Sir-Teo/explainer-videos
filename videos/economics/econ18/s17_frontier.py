@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -23,18 +26,16 @@ class Frontier(VoiceoverScene):
         self.machines()
 
     def behavioural(self):
-        rows = VGroup(
-            label(r"welfare economics assumed that what people choose shows what is good for them", font_size=23),
-            label(r"but choices shift with framing, \ defaults and the moment: \ parts seven and forty-five",
-                  font_size=23, color=GREY_A),
-            label(r"Bernheim and Rangel, \ 2009: \ count x as better than y only if y is never chosen when x is "
-                  r"available", font_size=22, color=WELF),
-            label(r"the ranking has gaps where choices conflict: \ welfare stays silent there", font_size=23,
-                  color=RULE),
-            label(r"which choices to trust, \ the planner's or the doer's, \ is the new form of Robbins's question",
-                  font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Bernheim and Rangel, QJE 124(1) (2009)", corner=DR, font_size=13)
+        tag = published_tag(r"Bernheim and Rangel, QJE 124(1) (2009)", corner=DR, font_size=16)
+        def ballot(order, h=2.6):
+            slip = RoundedRectangle(width=1.5, height=0.62 * len(order) + 0.3, corner_radius=0.08, stroke_width=0, fill_color="#EEF1F6", fill_opacity=1)
+            rows = VGroup(*[VGroup(RoundedRectangle(width=1.2, height=0.5, corner_radius=0.08, stroke_width=0, fill_color=VOTE[o], fill_opacity=1),
+                                   label(o, font_size=34, color=BLACK)) for o in order]).arrange(DOWN, buff=0.12)
+            g = VGroup(slip, rows.move_to(slip))
+            return g.scale(h / g.height)
+        
+        def chip(o, h=1.3):
+            return B.note_(o, VOTE[o], 80, 1.3).set(height=h)
         with self.voiceover(
             "The first frontier is inside each person. <bookmark mark='a'/> Welfare economics assumed that what "
             "people choose shows what is good for them. <bookmark mark='b'/> But choices shift with framing, with "
@@ -44,10 +45,14 @@ class Frontier(VoiceoverScene):
             "welfare economics stays silent rather than guess. <bookmark mark='e'/> Deciding which choices to trust, "
             "the planner's in January or the doer's in December, is the new form of Robbins's old question."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(3.0, color=E.ACCENT), D.magnifier(1.2), buff=0.8), r"the first frontier is inside each person", E.ACCENT),
+                B.Panel(B.then(D.person(2.0, color=GREY_A), B.note_(r"chooses", GREY_B, 46), B.note_(r"wants", WELF, 46)), r"the old assumption: choice shows welfare", GREY_A),
+                B.Panel(B.row(B.note_(r"90\% survive", WELF, 50), label(r"$\neq$", font_size=110, color=CYCLE), B.note_(r"10\% die", CYCLE, 50), buff=0.7), r"but choices bend with the frame (an example)", CYCLE),
+                B.Panel(B.row(label(r"$x \succ y$", font_size=120, color=WELF), B.crossed(B.note_(r"ever chose $y$", GREY_B, 48)), buff=1.0), r"count it only if $y$ is never chosen over $x$", WELF),
+                B.Panel(B.row(chip("A"), B.arrow(), chip("B"), label("?", font_size=110, color=GREY_B), chip("C"), B.arrow(), chip("D"), buff=0.4), r"a ranking with honest gaps", GREY_A),
+                B.Panel(B.row(B.named(D.person(2.0, color=WELF), r"January", WELF, 42), label(r"vs", font_size=60), B.named(D.person(2.0, color=CYCLE), r"December", CYCLE, 42), buff=1.1), r"which self do we trust?", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def quadratic(self):
@@ -93,21 +98,17 @@ class Frontier(VoiceoverScene):
         self.clear_scene()
 
     def machines(self):
-        rows = VGroup(
-            label(r"language models are tuned on many people's comparisons of answers", font_size=23),
-            label(r"fit one reward to everyone, \ and the model aggregates them: \ but by which rule?", font_size=23,
-                  color=RULE),
-            label(r"Siththaranjan, \ Laidlaw and Hadfield-Menell, \ 2024: \ implicitly, \ Borda's count", font_size=23,
-                  color=VOTE["D"]),
-            label(r"so, \ by Gibbard and Satterthwaite, \ annotators can gain by misreporting", font_size=23,
-                  color=CYCLE),
-            label(r"Conitzer and colleagues, \ 2024: \ who gives feedback, \ what kind, \ how to aggregate: \ social "
-                  r"choice's questions", font_size=21, color=WELF),
-            label(r"2023: \ about 1{,}000 Americans proposed and voted on rules for a model \ (Collective "
-                  r"Constitutional AI)", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"ICLR 2024 (arXiv 2312.08358); \ ICML 2024, PMLR 235; \ Huang et al., FAccT 2024",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
+        def ballot(order, h=2.6):
+            slip = RoundedRectangle(width=1.5, height=0.62 * len(order) + 0.3, corner_radius=0.08, stroke_width=0, fill_color="#EEF1F6", fill_opacity=1)
+            rows = VGroup(*[VGroup(RoundedRectangle(width=1.2, height=0.5, corner_radius=0.08, stroke_width=0, fill_color=VOTE[o], fill_opacity=1),
+                                   label(o, font_size=34, color=BLACK)) for o in order]).arrange(DOWN, buff=0.12)
+            g = VGroup(slip, rows.move_to(slip))
+            return g.scale(h / g.height)
+        
+        def chip(o, h=1.3):
+            return B.note_(o, VOTE[o], 80, 1.3).set(height=h)
         with self.voiceover(
             "The newest frontier is choosing for machines. <bookmark mark='a'/> Large language models are tuned on "
             "many people's comparisons between pairs of answers. <bookmark mark='b'/> Fitting a single reward to "
@@ -121,8 +122,13 @@ class Frontier(VoiceoverScene):
             "about a thousand Americans to propose and vote on rules for a model, then trained one on the result. "
             "Condorcet's problem has a new electorate."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.pic("robot_head", 3.2), r"the newest: choosing for machines", E.ACCENT),
+                B.Panel(B.row(B.note_(r"answer 1", WELF, 50), label(r"or", font_size=60), B.note_(r"answer 2", GREY_B, 50), B.people(4, GREY_A, 1.4), buff=0.6), r"people compare pairs of answers", GREY_A),
+                B.Panel(B.then(B.people(6, GREY_A, 1.0, 3), D.gear(0.9, color=RULE), B.pic("robot_head", 2.2)), r"one reward from many people: a voting rule!", RULE),
+                B.Panel(B.row(ballot("DEBCA", 3.0), B.arrow(), B.pic("robot_head", 2.4), buff=0.9), r"2024: and the rule is Borda's", VOTE["D"]),
+                B.Panel(B.row(D.person(2.4, color=CYCLE), B.pic("mask", 2.0), buff=0.8), r"so annotators can gain by misreporting", CYCLE),
+                B.Panel(B.row(*[B.note_(t, RULE, 46, 3.2) for t in (r"who?", r"what kind?", r"combined how?")], buff=0.5), r"alignment's questions are social choice's", RULE),
+                B.Panel(B.row(B.people(30, WELF, 0.7, 10, buff=0.1), B.arrow(), B.pic("robot_head", 2.4), buff=0.8), r"2023: about 1,000 Americans vote on its rules", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

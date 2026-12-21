@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -47,19 +50,8 @@ class AK(VoiceoverScene):
         self.clear_scene()
 
     def learning(self):
-        rows = VGroup(
-            label(r"Kenneth Arrow, \ 1962: \ learning by doing", font_size=27, color=E.ACCENT),
-            label(r"productivity rises with experience, \ even with no new machines", font_size=23, color=GREY_A),
-            label(r"his example: \ the Horndal iron works in Sweden, \ where output per worker kept rising for years "
-                  r"with no new investment", font_size=21, color=GREY_A),
-            label(r"Paul Romer, \ 1986: \ each firm's investment adds to knowledge that spills over to all", font_size=23,
-                  color=IDEA),
-            MathTex(r"Y_i = A(K)\,K_i^{\alpha} L_i^{1-\alpha}, \quad A(K) \propto K^{1-\alpha} \;\Rightarrow\; Y = "
-                    r"\text{const}\cdot K", font_size=36),
-            label(r"Robert Lucas, \ 1988: \ the same with human capital", font_size=23, color=SKILL),
-        ).arrange(DOWN, buff=0.35).move_to(UP * 0.1)
         tag = published_tag(r"Arrow, REStud 29(3) (1962); \ Romer, JPE 94(5) (1986); \ Lucas, JME 22(1) (1988)",
-                            corner=DR, font_size=12)
+                            corner=DR, font_size=16)
         with self.voiceover(
             "Two answers came from spillovers. <bookmark mark='a'/> In 1962 Kenneth Arrow argued that productivity "
             "rises with experience: workers and managers learn by doing. <bookmark mark='b'/> His example was the "
@@ -70,23 +62,17 @@ class AK(VoiceoverScene):
             "economy as a whole does not: aggregate output is proportional to aggregate capital, an AK economy. "
             "<bookmark mark='e'/> Robert Lucas told the same story in 1988 with human capital in place of machines."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.4), B.many(lambda j: D.factory(1.5), 4, 2, 0.25), buff=1.0), r"two answers came from spillovers", E.ACCENT),
+                B.Panel(B.row(D.person(2.2, color=LABOUR), D.wrench(1.6), B.arrow(), D.person(2.6, color=IDEA), B.pic("light_bulb", 1.5), buff=0.6), r"Arrow, 1962: we learn by doing", IDEA),
+                B.Panel(B.row(D.blast_furnace(2.8), B.plot((lambda x: 0.15 + 0.7 * x, OUTPUT), w=4.0, h=2.6), buff=0.9), r"Horndal: no new investment, rising output (schematic)", GREY_A),
+                B.Panel(B.row(D.factory(2.4), B.arrow(), B.pic("light_bulb", 2.2), B.arrow(), B.many(lambda j: D.factory(1.2), 4, 2, 0.2), buff=0.6), r"Romer, 1986: one firm's capital teaches all", CAPITAL),
+                B.Panel(B.plot((lambda x: 0.05 + 0.85 * x ** 0.45, GREY_B), (lambda x: 0.05 + 0.88 * x, IDEA), names=((r"the economy", 1.0, 0.97, IDEA), (r"each firm", 1.0, 0.8, GREY_B))), r"diminishing for each, not for all: $Y = AK$", IDEA),
+                B.Panel(B.row(D.mortarboard(3.0), label(r"1988", font_size=110, color=HUMAN), buff=1.0), r"Lucas: the same, with skills for machines", HUMAN),
+            ], tag=tag)
         self.clear_scene()
 
     def scale(self):
-        rows = VGroup(
-            label(r"two problems", font_size=30, color=E.ACCENT),
-            label(r"knife edge: \ the exponent must be exactly right, \ or growth dies out or explodes", font_size=23,
-                  color=WEDGE),
-            label(r"scale: \ if knowledge is shared across the whole economy, \ bigger economies should grow faster",
-                  font_size=23, color=WEDGE),
-            label(r"neither has the look of a law of nature", font_size=23, color=GREY_A),
-            label(r"the next step: \ make ideas the product of deliberate work, \ for profit", font_size=24,
-                  color=IDEA),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         with self.voiceover(
             "The spillover models have two problems. <bookmark mark='a'/> The first is a knife edge, like Harrod's: "
             "if knowledge grows slightly less than one for one with capital, growth dies out; slightly more, and it "
@@ -95,8 +81,11 @@ class AK(VoiceoverScene):
             "like a law of nature. <bookmark mark='d'/> Romer's next step, in 1990, was to make ideas the product of "
             "deliberate work, done for profit."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.note_(t, HOLD, 90, 1.8) for t in "12"], buff=1.4), r"two problems", HOLD),
+                B.Panel(B.plot((lambda x: 0.3 + 0.3 * x, WHITE), (lambda x: 0.3 + 0.3 * x + 0.36 * x ** 3, HOLD), (lambda x: 0.3 + 0.3 * x - 0.4 * x ** 2.5, GREY_B), names=((r"explodes", 1.0, 0.96, HOLD), (r"dies out", 1.0, 0.2, GREY_B))), r"a knife edge", HOLD),
+                B.Panel(B.row(B.named(B.people(2, GREY_B, 1.4), r"small: slow", GREY_B, 42), B.named(B.people(18, HOLD, 0.8, 9, buff=0.1), r"big: fast for ever?", HOLD, 42), buff=1.8), r"scale: should bigger always grow faster?", HOLD),
+                B.Panel(B.crossed(D.certificate(3.6, title="LAW OF NATURE")), r"neither looks like one", GREY_A),
+                B.Panel(B.row(D.person(2.6, color=RESEARCH), D.flask(2.4), D.price_tag("$", 1.9), buff=0.8), r"Romer, 1990: ideas made on purpose, for profit", E.ACCENT),
+            ])
         self.clear_scene()

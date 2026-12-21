@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 SHOW = {"LKA": (r"Sri Lanka", WELF, UP, RIGHT * 0.75), "GNQ": (r"Equatorial Guinea", CYCLE, DOWN, ORIGIN),
@@ -19,19 +22,8 @@ class Capabilities(VoiceoverScene):
         self.index()
 
     def idea(self):
-        rows = VGroup(
-            label(r"income is a means: \ what it buys depends on health, \ place, \ disability, \ and the law",
-                  font_size=23),
-            label(r"happiness adapts: \ people who have little often learn to want little", font_size=23,
-                  color=GREY_A),
-            label(r"Sen: \ judge by capabilities, \ what people are able to do and to be", font_size=24, color=WELF),
-            label(r"to live long, \ to read, \ to move freely, \ to take part in the life of the community",
-                  font_size=23, color=WELF),
-            label(r"which capabilities, \ and how to weigh them: \ \emph{Philosophy, Built}, \ Part 38", font_size=21,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Sen, \emph{Commodities and Capabilities} (1985); \ \emph{Development as Freedom} "
-                            r"(1999)", corner=DR, font_size=12)
+                            r"(1999)", corner=DR, font_size=16)
         with self.voiceover(
             "Everything so far has added up incomes or utilities. Sen asked whether either is the right thing to "
             "add. <bookmark mark='a'/> Income is only a means. What it buys depends on your health, where you live, "
@@ -43,10 +35,14 @@ class Capabilities(VoiceoverScene):
             "and how to weigh them, is a question for philosophy; Part thirty-eight of Philosophy, Built takes it "
             "up."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.coins(5, 2.2), label("+", font_size=120), B.coins(3, 1.4), label("=", font_size=120), label("?", font_size=170, color=E.ACCENT), buff=0.6), r"is income even the right thing to add?", E.ACCENT),
+                B.Panel(B.row(B.coins(4, 1.7, color=MONEY), B.arrow(), B.named(D.stethoscope(1.7), r"health", MONEY, 38), B.named(D.house(1.7), r"place", MONEY, 38), B.named(D.scales(1.9), r"law", MONEY, 38), buff=0.9), r"what money buys depends on the rest", MONEY),
+                B.Panel(B.row(D.person(2.4, color=GREY_B), B.bubble(r"I'm fine", GREY_B, 56), buff=0.4), r"people with little learn to want little", GREY_A),
+                B.Panel(B.row(D.person(2.8, color=LIFE), B.pic("two_paths", 2.6), buff=1.0), r"Sen: what can you do, and be?", LIFE),
+                B.Panel(B.row(*[B.named(m, t, LIFE, 38) for m, t in ((B.pic("hourglass", 1.9), r"live long"), (D.book(1.5), r"read"), (D.car(2.4), r"move freely"), (B.people(3, LIFE, 1.2), r"take part"))], buff=1.0), r"capabilities", LIFE),
+                B.Panel(B.row(D.scales(2.8), D.book(2.0), buff=1.0), r"which count? Philosophy, Built, Part 38", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def scatter(self):

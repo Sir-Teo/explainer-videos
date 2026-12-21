@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -14,21 +17,7 @@ class Misallocation(VoiceoverScene):
         self.dial()
 
     def idea(self):
-        rows = VGroup(
-            label(r"in an efficient economy, \ a worker or a machine earns the same extra revenue in every firm",
-                  font_size=23, color=GREY_A),
-            label(r"if not, \ moving it from a low-return firm to a high-return one raises output for free", font_size=23,
-                  color=CONS),
-            MathTex(r"\text{TFPR}_i = P_i \times \text{TFPQ}_i \;\propto\; \text{MRPK}_i^{\alpha}\,"
-                    r"\text{MRPL}_i^{1-\alpha}", font_size=40),
-            label(r"revenue productivity should be equal across firms: \ its spread measures the wedges", font_size=22,
-                  color=WEDGE),
-            MathTex(r"\ln\frac{\text{TFP}_{\text{efficient}}}{\text{TFP}} \approx \frac{\sigma}{2}\,"
-                    r"\operatorname{var}(\ln \text{TFPR})", font_size=42, color=E.ACCENT),
-            label(r"(lognormal, \ $\sigma$ the elasticity of substitution between varieties)", font_size=18,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.35).move_to(UP * 0.1)
-        tag = published_tag(r"Hsieh and Klenow, QJE 124(4) (2009): \ 1403--1448", corner=DR, font_size=12)
+        tag = published_tag(r"Hsieh and Klenow, QJE 124(4) (2009): \ 1403--1448", corner=DR, font_size=16)
         with self.voiceover(
             "Part nine proved that competitive markets put every resource where it earns the most. "
             "<bookmark mark='a'/> In an efficient economy, an extra worker or an extra machine adds the same revenue "
@@ -40,11 +29,14 @@ class Misallocation(VoiceoverScene):
             "wedges: taxes, subsidies, credit and connections that favour some firms over others. "
             "<bookmark mark='e'/> If it is lognormal, the output lost is about sigma over two times its variance."
         ) as vo:
-            self.play(FadeIn(tag), FadeIn(rows[0], shift=UP * 0.1))
-            for mk, r in zip("bcde", rows[1:5]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-            self.play(FadeIn(rows[5]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.many(lambda j: D.factory(1.6), 6, 3, 0.3), D.scales(2.4), buff=1.0), r"markets put things where they earn most?", E.ACCENT),
+                B.Panel(B.bars([(2, "", "", CAPITAL)] * 5, width=1.0, buff=0.5), r"then one more worker adds the same everywhere", GREY_A),
+                B.Panel(B.row(B.named(D.factory(2.2), r"adds little", GREY_B, 40), D.person(1.5, color=LABOUR), B.arrow(2.0, OUTPUT), B.named(D.factory(2.8), r"adds a lot", OUTPUT, 40), buff=0.5), r"if not, move one, and output rises", OUTPUT),
+                B.Panel(B.row(D.price_tag("P", 2.2), label(r"$\times$", font_size=120), D.factory(2.6), buff=0.8), r"Hsieh and Klenow: a firm's revenue productivity", TFP),
+                B.Panel(B.bars([(v, "", "", WEDGE) for v in (1, 3.4, 1.8, 4.2, 0.7)], width=1.0, buff=0.5), r"its spread shows the wedges (schematic)", WEDGE),
+                B.Panel(B.say_(r"loss $\approx \frac{\sigma}{2}\,\mathrm{Var}$", E.ACCENT, 140), r"output lost, from the spread", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def plants(self):

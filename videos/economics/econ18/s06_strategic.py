@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -18,18 +21,17 @@ class Strategic(VoiceoverScene):
         self.called()
 
     def theorem(self):
-        rows = VGroup(
-            label(r"Allan Gibbard, \ 1973, \ and Mark Satterthwaite, \ 1975:", font_size=25),
-            label(r"with three or more options, \ every rule that picks a winner \ and is not a dictatorship", font_size=24,
-                  color=RULE),
-            label(r"can be manipulated: \ someone, \ somewhere, \ gains by voting against their true ranking",
-                  font_size=24, color=CYCLE),
-            label(r"Arrow's theorem, \ seen from the voter's side", font_size=24, color=E.ACCENT),
-            label(r"part seventeen's deferred acceptance escaped it only because it isn't a vote over shared outcomes",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
         tag = published_tag(r"Gibbard, Econometrica 41(4) (1973); \ Satterthwaite, JET 10(2) (1975)", corner=DR,
-                            font_size=13)
+                            font_size=16)
+        def ballot(order, h=2.6):
+            slip = RoundedRectangle(width=1.5, height=0.62 * len(order) + 0.3, corner_radius=0.08, stroke_width=0, fill_color="#EEF1F6", fill_opacity=1)
+            rows = VGroup(*[VGroup(RoundedRectangle(width=1.2, height=0.5, corner_radius=0.08, stroke_width=0, fill_color=VOTE[o], fill_opacity=1),
+                                   label(o, font_size=34, color=BLACK)) for o in order]).arrange(DOWN, buff=0.12)
+            g = VGroup(slip, rows.move_to(slip))
+            return g.scale(h / g.height)
+        
+        def chip(o, h=1.3):
+            return B.note_(o, VOTE[o], 80, 1.3).set(height=h)
         with self.voiceover(
             "Borda's honest men are rare, and a theorem says why it matters. <bookmark mark='a'/> Allan Gibbard in "
             "1973 and Mark Satterthwaite in 1975 proved independently that <bookmark mark='b'/> with three or more "
@@ -39,10 +41,14 @@ class Strategic(VoiceoverScene):
             "<bookmark mark='e'/> Part seventeen's deferred acceptance made honesty safe for one side only because "
             "matching is not a vote over one outcome that everyone shares."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.person(2.6, color=WELF), B.people(5, GREY_C, 1.6), buff=0.8), r"honest voters are rare", E.ACCENT),
+                B.Panel(B.row(B.named(D.person(2.2, color=RULE), r"Gibbard, 1973", RULE, 42), B.named(D.person(2.2, color=RULE), r"Satterthwaite, 1975", RULE, 42), buff=1.8), r"the same proof, twice", E.ACCENT),
+                B.Panel(B.row(chip("A"), chip("B"), chip("C"), B.arrow(), D.trophy(1.8), buff=0.5), r"three options or more, one winner", GREY_A),
+                B.Panel(B.row(B.crossed(ballot("ABC", 2.6)), B.arrow(), ballot("BAC", 2.6), D.person(2.2, color=CYCLE), buff=0.6), r"some voter, somewhere, gains by a false ballot", CYCLE),
+                B.Panel(B.row(B.pic("speech", 2.2), D.person(2.6, color=RULE), buff=0.8), r"Arrow's theorem, from the voter's side", RULE),
+                B.Panel(B.row(B.pic("matching", 2.6), B.pic("shield_check", 2.4), buff=1.2), r"matching was safe: it isn't one shared outcome", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def island(self):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ7.s15_dials import dial_rows, status_head
 from videos.economics.econ21.common import *  # noqa: F403
 
@@ -45,14 +48,6 @@ class Dials(VoiceoverScene):
         self.clear_scene()
 
     def gap(self):
-        rows = VGroup(
-            label(r"what the dials say together", font_size=30, color=E.ACCENT),
-            label(r"research: \ the market does too little, \ by a factor of two to four", font_size=24, color=IDEA),
-            label(r"misallocation: \ tens of percent of manufacturing output, \ contested by measurement error",
-                  font_size=24, color=WEDGE),
-            label(r"so the residual is not one thing: \ ideas found, \ ideas adopted, \ ideas used well", font_size=24,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.1)
         with self.voiceover(
             "Put the two dials side by side. <bookmark mark='a'/> On research, the evidence says the market does "
             "too little, perhaps by a factor of two to four. <bookmark mark='b'/> On misallocation, the gains from "
@@ -60,8 +55,10 @@ class Dials(VoiceoverScene):
             "though measurement error inflates them. <bookmark mark='c'/> The residual, in other words, is not one "
             "thing. It is ideas found, ideas adopted and ideas used well, and each has its own policy."
         ) as vo:
-            self.play(FadeIn(rows[0]))
-            for mk, r in zip("abc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("gauge_face", 2.6), B.pic("gauge_face", 2.6), buff=1.6), r"the two dials, side by side", E.ACCENT),
+                B.Panel(B.bars([(1, r"1", r"research we do", GREY_B), (3, r"2 to 4", r"research worth doing", IDEA)], width=1.8, buff=2.8), r"the market does too little, perhaps this much", IDEA),
+                B.Panel(B.row(B.many(lambda j: D.factory(1.5), 4, 2, 0.25), B.arrow(), D.factory(3.0), buff=0.9), r"better firms could add tens of percent", HOLD),
+                B.Panel(B.row(*[B.named(m, t, IDEA, 42) for m, t in ((B.pic("light_bulb", 2.0), r"found"), (D.parcel(1.7), r"adopted"), (D.gear(0.95), r"used well"))], buff=1.7), r"the residual is three things", E.ACCENT),
+            ])
         self.clear_scene()

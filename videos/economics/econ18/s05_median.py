@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 WHO = ("ana", "bo", "chidi", "dara", "friday")
@@ -58,17 +61,7 @@ class Median(VoiceoverScene):
         self.clear_scene()
 
     def downs(self):
-        rows = VGroup(
-            label(r"Anthony Downs, \ 1957: \ two parties competing for votes on one line", font_size=24),
-            label(r"each moves toward the median voter, \ since that is where the majority is", font_size=24,
-                  color=WELF),
-            label(r"so platforms converge, \ and the median voter decides", font_size=24, color=E.ACCENT),
-            label(r"but if politics has two dimensions, \ cycles return \ (McKelvey's chaos)", font_size=24,
-                  color=CYCLE),
-            label(r"and parties also answer to activists, \ donors and primaries: \ parts forty-seven and fifty-eight",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Downs, \emph{An Economic Theory of Democracy} (1957)", corner=DR, font_size=13)
+        tag = published_tag(r"Downs, \emph{An Economic Theory of Democracy} (1957)", corner=DR, font_size=16)
         with self.voiceover(
             "In 1957 Anthony Downs turned the result into a theory of elections. <bookmark mark='a'/> Two parties "
             "compete for votes along a single line from left to right. <bookmark mark='b'/> Each moves toward the "
@@ -78,23 +71,27 @@ class Median(VoiceoverScene):
             "back. <bookmark mark='e'/> And real parties also answer to activists, donors and primary voters, as "
             "part forty-seven explores."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.book(2.2), label(r"1957", font_size=130, color=E.ACCENT), buff=1.0), r"Anthony Downs: a theory of elections", E.ACCENT),
+                B.Panel(VGroup(Line(LEFT * 5, RIGHT * 5, stroke_width=9, color=GREY_C), label(r"left", font_size=48, color=GREY_B).move_to([-5, -0.7, 0]), label(r"right", font_size=48, color=GREY_B).move_to([5, -0.7, 0]), D.person(1.5, color=VOTE["B"]).move_to([-3.6, 1.0, 0]), D.person(1.5, color=VOTE["C"]).move_to([3.6, 1.0, 0])), r"two parties on one line", GREY_A),
+                B.Panel(VGroup(Line(LEFT * 5, RIGHT * 5, stroke_width=9, color=GREY_C), Dot(ORIGIN, radius=0.2, color=WELF), D.person(1.5, color=VOTE["B"]).move_to([-2.2, 1.0, 0]), D.person(1.5, color=VOTE["C"]).move_to([2.2, 1.0, 0]), Arrow([-1.4, 0.7, 0], [-0.2, 0.7, 0], buff=0, stroke_width=9, color=VOTE["B"]), Arrow([1.4, 0.7, 0], [0.2, 0.7, 0], buff=0, stroke_width=9, color=VOTE["C"])), r"each moves to where the majority is", WELF),
+                B.Panel(VGroup(Line(LEFT * 5, RIGHT * 5, stroke_width=9, color=GREY_C), Dot(ORIGIN, radius=0.2, color=WELF), D.person(1.5, color=VOTE["B"]).move_to([-0.8, 1.0, 0]), D.person(1.5, color=VOTE["C"]).move_to([0.8, 1.0, 0])), r"and the median voter decides", WELF),
+                B.Panel(VGroup(B.frame_(5.6, 3.4), *[Dot([x, y, 0], radius=0.17, color=c) for x, y, c in ((1.2, 2.6, VOTE["A"]), (4.4, 2.2, VOTE["B"]), (2.8, 0.7, VOTE["C"]))], CurvedArrow([1.4, 2.8, 0], [4.2, 2.5, 0], angle=-0.6, color=CYCLE, stroke_width=7), CurvedArrow([4.4, 1.9, 0], [3.1, 0.6, 0], angle=-0.6, color=CYCLE, stroke_width=7), CurvedArrow([2.5, 0.7, 0], [1.2, 2.3, 0], angle=-0.6, color=CYCLE, stroke_width=7)), r"with two issues, the cycles come back", CYCLE),
+                B.Panel(B.row(D.capitol(2.6), B.arrow(1.4).flip(), B.named(B.coins(5, 2.0), r"donors", GREY_A, 40), B.named(B.people(3, GREY_A, 1.4), r"activists", GREY_A, 40), buff=0.8), r"and real parties answer to others too", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def may(self):
-        rows = VGroup(
-            label(r"with only two options, \ there is no cycle", font_size=26),
-            label(r"anonymous: \ every voter counts the same", font_size=24, color=RULE),
-            label(r"neutral: \ the two options are treated the same", font_size=24, color=RULE),
-            label(r"positively responsive: \ one more vote for x never hurts x, \ and can break a tie for it",
-                  font_size=24, color=RULE),
-            label(r"Kenneth May, \ 1952: \ only simple majority rule satisfies all three", font_size=26,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"May, Econometrica 20(4) (1952)", corner=DR, font_size=13)
+        tag = published_tag(r"May, Econometrica 20(4) (1952)", corner=DR, font_size=16)
+        def ballot(order, h=2.6):
+            slip = RoundedRectangle(width=1.5, height=0.62 * len(order) + 0.3, corner_radius=0.08, stroke_width=0, fill_color="#EEF1F6", fill_opacity=1)
+            rows = VGroup(*[VGroup(RoundedRectangle(width=1.2, height=0.5, corner_radius=0.08, stroke_width=0, fill_color=VOTE[o], fill_opacity=1),
+                                   label(o, font_size=34, color=BLACK)) for o in order]).arrange(DOWN, buff=0.12)
+            g = VGroup(slip, rows.move_to(slip))
+            return g.scale(h / g.height)
+        
+        def chip(o, h=1.3):
+            return B.note_(o, VOTE[o], 80, 1.3).set(height=h)
         with self.voiceover(
             "With only two options, the picture is clean. <bookmark mark='a'/> Ask for three things. The rule "
             "should be anonymous, counting every voter the same. <bookmark mark='b'/> It should be neutral, treating "
@@ -103,8 +100,11 @@ class Median(VoiceoverScene):
             "that simple majority rule is the only rule with all three. Between two options, majority rule is not "
             "one choice among many; it is the fair one."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(chip("A", 1.9), label(r"or", font_size=80), chip("B", 1.9), buff=0.9), r"with only two options, it is clean", E.ACCENT),
+                B.Panel(B.row(*[VGroup(D.person(1.5, color=c), label("1", font_size=70, color=RULE)).arrange(DOWN, buff=0.2) for c in (ANA, BO, DARA, FRIDAY)], buff=0.9), r"anonymous: every voter counts the same", RULE),
+                B.Panel(B.row(chip("A", 1.6), label("=", font_size=130), chip("B", 1.6), buff=0.8), r"neutral: both options count the same", RULE),
+                B.Panel(B.row(B.stack([(r"", 5, VOTE["A"]), (r"$+1$ vote", 1, WHITE)], height=2.8, width=1.4), B.stack([("", 5, VOTE["B"])], height=2.33, width=1.4), buff=0.8, edge=DOWN), r"responsive: one more vote breaks a tie", RULE),
+                B.Panel(B.row(B.people(9, WELF, 1.4, 9, lit=(0, 1, 2, 3, 4), other=GREY_C), buff=1), r"May, 1952: only majority rule has all three", WELF),
+            ], tag=tag)
         self.clear_scene()

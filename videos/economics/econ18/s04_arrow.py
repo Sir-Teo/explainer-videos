@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 ABC = {"a": "#F2C14E", "b": "#F2788F", "c": "#7EC8F5"}
@@ -28,17 +31,16 @@ class ArrowTheorem(VoiceoverScene):
         self.rest()
 
     def conditions(self):
-        rows = VGroup(
-            label(r"a rule takes everyone's ranking of three or more options, \ and returns a ranking for society",
-                  font_size=24),
-            label(r"1. \ any rankings allowed \ (unrestricted domain)", font_size=24, color=RULE),
-            label(r"2. \ if everyone prefers x to y, \ so does society \ (Pareto)", font_size=24, color=RULE),
-            label(r"3. \ society's x against y depends only on how people rank x against y \ (independence)",
-                  font_size=24, color=RULE),
-            label(r"4. \ no one whose ranking always becomes society's \ (no dictator)", font_size=24, color=RULE),
-            label(r"Arrow: \ no rule satisfies all four", font_size=30, color=CYCLE),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Arrow, \emph{Social Choice and Individual Values} (1951)", corner=DR, font_size=13)
+        tag = published_tag(r"Arrow, \emph{Social Choice and Individual Values} (1951)", corner=DR, font_size=16)
+        def ballot(order, h=2.6):
+            slip = RoundedRectangle(width=1.5, height=0.62 * len(order) + 0.3, corner_radius=0.08, stroke_width=0, fill_color="#EEF1F6", fill_opacity=1)
+            rows = VGroup(*[VGroup(RoundedRectangle(width=1.2, height=0.5, corner_radius=0.08, stroke_width=0, fill_color=VOTE[o], fill_opacity=1),
+                                   label(o, font_size=34, color=BLACK)) for o in order]).arrange(DOWN, buff=0.12)
+            g = VGroup(slip, rows.move_to(slip))
+            return g.scale(h / g.height)
+        
+        def chip(o, h=1.3):
+            return B.note_(o, VOTE[o], 80, 1.3).set(height=h)
         with self.voiceover(
             "Arrow asked for very little. <bookmark mark='a'/> A rule takes everyone's ranking of three or more "
             "options, and returns a ranking for society, complete and consistent. <bookmark mark='b'/> First, people "
@@ -48,10 +50,15 @@ class ArrowTheorem(VoiceoverScene):
             "Borda's count broke. <bookmark mark='e'/> Fourth, there is no dictator, no one person whose ranking "
             "always becomes society's. <bookmark mark='f'/> Arrow proved that no rule satisfies all four."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.8, color=RULE), B.bubble(r"just four things", RULE, 52), buff=0.4), r"Arrow asked for very little", E.ACCENT),
+                B.Panel(B.then(VGroup(*[ballot(o, 1.9) for o in ("ABC", "BCA", "CAB")]).arrange(RIGHT, buff=0.2), D.gear(0.9, color=RULE), ballot("BAC", 2.3)), r"everyone's ranking in, society's ranking out", GREY_A),
+                B.Panel(B.row(*[ballot(o, 2.2) for o in ("ABC", "ACB", "BAC", "BCA", "CAB", "CBA")], buff=0.35), r"1. any ranking is allowed", RULE),
+                B.Panel(B.row(B.people(5, WELF, 1.6), B.bubble(r"$x$ over $y$", WELF, 48), B.arrow(), label(r"$x \succ y$", font_size=90, color=WELF), buff=0.4), r"2. if everyone agrees, so does society", RULE),
+                B.Panel(B.row(chip("A"), label(r"vs", font_size=60), chip("B"), B.crossed(chip("C").set_opacity(0.5)), buff=0.6), r"3. other options don't matter", RULE),
+                B.Panel(B.row(B.crossed(D.person(3.0, color=CYCLE)), B.people(5, GREY_B, 1.6), buff=1.0), r"4. no dictator", RULE),
+                B.Panel(B.row(*[B.note_(t, RULE, 70, 1.5) for t in "1234"], B.crossed(D.gear(1.1)), buff=0.6), r"no rule satisfies all four", CYCLE),
+            ], tag=tag)
         self.clear_scene()
 
     def proof(self):
@@ -110,17 +117,7 @@ class ArrowTheorem(VoiceoverScene):
         self.clear_scene()
 
     def rest(self):
-        rows = VGroup(
-            label(r"so something must give", font_size=27, color=E.ACCENT),
-            label(r"restrict the rankings people may hold: \ single peaks, \ chapter four", font_size=24, color=RULE),
-            label(r"drop independence: \ Borda and its cousins, \ open to manipulation, \ chapter five", font_size=24,
-                  color=RULE),
-            label(r"use more information than rankings: \ how much each gains, \ compared across people, \ chapter six",
-                  font_size=24, color=RULE),
-            label(r"the theorem is not that democracy is impossible, \ but that no procedure is neutral", font_size=24,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Geanakoplos, Econ.\ Theory 26(1) (2005)", corner=DR, font_size=13)
+        tag = published_tag(r"Geanakoplos, Econ.\ Theory 26(1) (2005)", corner=DR, font_size=16)
         with self.voiceover(
             "So something must give. <bookmark mark='a'/> One way out is to restrict the rankings people may hold, "
             "as chapter four does. <bookmark mark='b'/> Another is to drop independence, as Borda's count does, at "
@@ -129,8 +126,11 @@ class ArrowTheorem(VoiceoverScene):
             "six takes up. <bookmark mark='d'/> Arrow's theorem does not say that democracy is impossible. It says "
             "that no procedure for adding people up is neutral: every one builds in a choice."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("two_paths", 3.0), r"so something must give", E.ACCENT),
+                B.Panel(B.plot((lambda x: 0.92 - 3.2 * (x - 0.3) ** 2 if x < 0.8 else 0.12, WELF), (lambda x: max(0.08, 0.92 - 3.2 * (x - 0.65) ** 2), VOTE["B"])), r"restrict what people may rank (chapter 4)", WELF),
+                B.Panel(B.row(D.person(2.6, color=VOTE["D"]), B.pic("mask", 2.2), buff=0.8), r"or drop independence, and be gamed (chapter 5)", VOTE["D"]),
+                B.Panel(B.row(B.bars([(3, "", r"gains a lot", RAWLS), (0.8, "", r"loses a little", HARS)], width=1.6, buff=1.8)), r"or ask how much, person by person (chapter 6)", RAWLS),
+                B.Panel(B.row(B.people(5, RULE, 1.7), D.scales(2.6), buff=1.0), r"not that democracy is impossible: no rule is neutral", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -14,17 +17,6 @@ class Practice(VoiceoverScene):
         self.ballots()
 
     def regulators(self):
-        rows = VGroup(
-            label(r"since 1981, \ major American regulations need an analysis of costs and benefits, \ reviewed at "
-                  r"the White House", font_size=22),
-            label(r"Circular A-4, \ 2003: \ discount at 3\% and at 7\%", font_size=23, color=MONEY),
-            label(r"its 2023 revision: \ 2\%, \ and room for distributional weights", font_size=23, color=WELF),
-            label(r"January 2025: \ an executive order restores the 2003 version", font_size=23, color=CYCLE),
-            label(r"Britain's Green Book: \ 3.5\% for the first thirty years, \ then lower", font_size=23,
-                  color=RULE),
-            label(r"the parameters of chapters seven and ten, \ set by each administration", font_size=23,
-                  color=E.ACCENT),
-        ).arrange(DOWN, buff=0.4).move_to(UP * 0.1)
         tag = published_tag(r"E.O.\ 12291 (1981), \ 12866 (1993), \ 14192 (2025); \ OMB Circular A-4 (2003, 2023); "
                             r"\ HM Treasury, \emph{The Green Book}", corner=DR, font_size=11)
         with self.voiceover(
@@ -38,23 +30,19 @@ class Practice(VoiceoverScene):
             "less after that. <bookmark mark='f'/> The epsilon and the discount rate of this part are set, and "
             "reset, by each administration."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.capitol(3.0), D.calculator(1.9), buff=1.1), r"governments do this every day", E.ACCENT),
+                B.Panel(B.row(label(r"1981", font_size=130, color=E.ACCENT), D.folder(3.0), buff=1.0), r"every major rule needs costs and benefits", GREY_A),
+                B.Panel(B.bars([(3, r"3\%", "", HARS), (7, r"7\%", "", HARS)], width=1.8, buff=2.0), r"2003: discount the future at both", GREY_A),
+                B.Panel(B.row(B.bars([(2, r"2\%", r"", RAWLS)], width=1.8, top=7), B.named(D.person(1.8, color=RAWLS), r"the poor may count more", RAWLS, 40), buff=1.4, edge=DOWN), r"2023: lower, and weighted", RAWLS),
+                B.Panel(B.row(B.pic("repeat", 2.8), label(r"2003", font_size=130, color=HOLD), buff=1.0), r"January 2025: back to the old version", HOLD),
+                B.Panel(B.plot((lambda x: 0.75 if x < 0.4 else 0.75 - 0.35 * (x - 0.4), HARS), names=((r"$3.5\%$", 0.2, 0.9, HARS), (r"30 years", 0.42, -0.12, GREY_B))), r"Britain: less for the far future (schematic)", GREY_A),
+                B.Panel(B.row(D.person(2.6, color=E.ACCENT), B.pic("gauge_face", 2.6), buff=0.9), r"ethics, reset by each administration", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def courts(self):
-        rows = VGroup(
-            label(r"and sometimes the law forbids the arithmetic", font_size=27, color=E.ACCENT),
-            label(r"\emph{Whitman v.\ American Trucking}, \ 2001: \ the Clean Air Act bars the EPA from weighing "
-                  r"costs when it sets air-quality standards", font_size=22, color=LIFE),
-            label(r"\emph{Michigan v.\ EPA}, \ 2015: \ but it must consider cost before regulating power plants' "
-                  r"mercury", font_size=22, color=MONEY),
-            label(r"a legislature can choose its own welfare function: \ health first, \ or costs and benefits",
-                  font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.5).move_to(UP * 0.1)
-        tag = published_tag(r"531 U.S.\ 457 (2001); \ 576 U.S.\ 743 (2015)", corner=DR, font_size=13)
+        tag = published_tag(r"531 U.S.\ 457 (2001); \ 576 U.S.\ 743 (2015)", corner=DR, font_size=16)
         with self.voiceover(
             "And sometimes the law forbids the arithmetic. <bookmark mark='a'/> In 2001 the Supreme Court held, in "
             "Whitman against American Trucking, that the Clean Air Act bars the Environmental Protection Agency from "
@@ -63,10 +51,12 @@ class Practice(VoiceoverScene):
             "from power plants. <bookmark mark='c'/> A legislature can write its own welfare function into the "
             "statute: health first, or costs against benefits."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abc", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.gavel(3.0), B.crossed(D.calculator(1.9)), buff=1.2), r"sometimes the law forbids the arithmetic", E.ACCENT),
+                B.Panel(B.row(label(r"2001", font_size=110, color=LIFE), B.pic("cloud", 2.4), B.crossed(D.price_tag("$", 2.2)), buff=0.9), r"clean-air standards: costs may not be weighed", LIFE),
+                B.Panel(B.row(label(r"2015", font_size=110, color=MONEY), D.coal_plant(2.6), D.price_tag("$", 2.2), buff=0.9), r"mercury: costs must be", MONEY),
+                B.Panel(B.row(D.capitol(2.6), D.certificate(3.0, title="STATUTE"), buff=1.0), r"a law can hold a welfare function", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def ballots(self):

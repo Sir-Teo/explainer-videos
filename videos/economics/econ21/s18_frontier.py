@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ21.common import *  # noqa: F403
 
 
@@ -15,18 +18,7 @@ class Frontier(VoiceoverScene):
 
     def empty(self):
         s = load("semi")
-        rows = VGroup(
-            MathTex(r"g_A = \frac{\lambda\, n}{1 - \phi}", font_size=54, color=IDEA),
-            label(r"semi-endogenous growth: \ the growth of ideas follows the growth of researchers", font_size=23,
-                  color=GREY_A),
-            label(r"fertility in rich countries is below replacement; \ the UN projects world population to peak, \ "
-                  r"then fall \ (Part 19)", font_size=22, color=WEDGE),
-            label(r"with $n < 0$: \ the stock of ideas stops growing, \ and living standards stagnate", font_size=23,
-                  color=WEDGE),
-            label(r"Charles Jones, \ 2022: \ ``an empty planet''; \ even an optimal policy can be trapped if it starts "
-                  r"too late", font_size=22, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.42).move_to(UP * 0.1)
-        tag = published_tag(r"Jones, AER 112(11) (2022): \ 3489--3527, \ abstract", corner=DR, font_size=12)
+        tag = published_tag(r"Jones, AER 112(11) (2022): \ 3489--3527, \ abstract", corner=DR, font_size=16)
         with self.voiceover(
             "The semi-endogenous model ends with an unsettling implication. <bookmark mark='a'/> Long-run growth of "
             "ideas is proportional to the growth of the number of researchers, n. <bookmark mark='b'/> In the "
@@ -38,26 +30,19 @@ class Frontier(VoiceoverScene):
             "living standards stagnate for a population that vanishes, and even an optimal policy can be caught in "
             "that trap if it begins too late."
         ) as vo:
-            self.play(Write(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
-        del s
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.people(5, GREY_B, 1.5), B.pic("light_bulb", 2.0), label("?", font_size=140, color=HOLD), buff=0.8), r"an unsettling implication", E.ACCENT),
+                B.Panel(B.row(B.people(6, RESEARCH, 1.2, 3), B.arrow(), B.pic("light_bulb", 2.6), buff=0.9), r"ideas grow as fast as researchers do", IDEA),
+                B.Panel(B.row(B.people(24, GREY_B, 0.75, 8, buff=0.12), B.arrow(), B.people(4, RESEARCH, 1.3), buff=0.8), r"and so, in the end, as fast as people", GREY_A),
+                B.Panel(B.plot((lambda x: 0.2 + 2.3 * x - 1.9 * x * x if x < 0.95 else 0.67, WHITE)), r"but population will peak, then decline (schematic)", HOLD),
+                B.Panel(B.row(B.people(24, GREY_D, 0.75, 8, buff=0.12, lit=(3, 9, 12)), B.pic("light_bulb", 2.2).set_opacity(0.35), buff=1.0), r"then ideas stop, and living standards stall", HOLD),
+                B.Panel(B.row(B.pic("hourglass", 2.6), label(r"2022", font_size=120, color=E.ACCENT), buff=1.0), r"Jones: even good policy can come too late", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def machines(self):
-        rows = VGroup(
-            label(r"unless researchers need not be people", font_size=28, color=E.ACCENT),
-            label(r"if machines can do part of research, \ the researchers in $n$ can grow without more people",
-                  font_size=23, color=RESEARCH),
-            label(r"Aghion, \ Jones and Jones, \ 2019: \ automation of idea production could raise growth, \ "
-                  r"or even bring a singularity", font_size=22, color=IDEA),
-            label(r"or the hardest tasks, \ the ones machines cannot do, \ set the pace: \ Baumol's cost disease",
-                  font_size=22, color=HOLD),
-            label(r"Part 65 takes this up: \ the economics of AI", font_size=23, color=GREY_A),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
         tag = published_tag(r"Aghion, Jones and Jones, in Agrawal, Gans and Goldfarb (eds), \emph{The Economics of "
-                            r"Artificial Intelligence} (2019)", corner=DR, font_size=12)
+                            r"Artificial Intelligence} (2019)", corner=DR, font_size=16)
         with self.voiceover(
             "There is an escape, and it is the subject of a later part. <bookmark mark='a'/> The model needs "
             "researchers, not people. <bookmark mark='b'/> If machines can do part of the work of research, the "
@@ -67,10 +52,14 @@ class Frontier(VoiceoverScene):
             "tasks machines cannot do, as the slowest sectors set the pace in William Baumol's cost disease. "
             "<bookmark mark='e'/> Part sixty-five takes up the economics of artificial intelligence."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("abcde", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.pic("door", 3.2), r"there is an escape", E.ACCENT),
+                B.Panel(B.row(D.flask(2.6), B.crossed(D.person(2.4, color=GREY_B)), buff=1.2), r"the model needs researchers, not people", RESEARCH),
+                B.Panel(B.row(B.pic("robot_head", 2.4), D.flask(2.2), B.arrow(), B.pic("light_bulb", 2.4), buff=0.8), r"machines could do part of the work", OUTPUT),
+                B.Panel(B.plot((lambda x: 0.08 + 0.05 * 2.72 ** (2.9 * x), IDEA)), r"growth could rise, even without limit (schematic)", IDEA),
+                B.Panel(B.row(*[B.pic("robot_head", 1.5) for _ in range(3)], D.person(2.0, color=HOLD), B.pic("clock", 1.9), buff=0.5), r"or be held back by what they can't do", HOLD),
+                B.Panel(B.row(B.pic("robot_head", 2.6), label(r"Part 65", font_size=100, color=GREY_B), buff=1.0), r"the economics of artificial intelligence", GREY_B),
+            ], tag=tag)
         self.clear_scene()
 
     def open_(self):

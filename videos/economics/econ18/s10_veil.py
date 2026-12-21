@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+
 from videos.economics.econ18.common import *  # noqa: F403
 
 
@@ -26,18 +29,8 @@ class Veil(VoiceoverScene):
         self.debate()
 
     def idea(self):
-        rows = VGroup(
-            label(r"choose the rules of a society \ before you know who in it you will be", font_size=25),
-            label(r"John Harsanyi, \ 1953 and 1955: \ any member, \ with equal chance", font_size=24, color=HARS),
-            label(r"a rational chooser maximizes expected utility, \ which is average utility: \ Bentham's sum, "
-                  r"\ derived", font_size=23, color=HARS),
-            label(r"John Rawls, \ 1971: \ behind the veil you would not gamble with your one life", font_size=24,
-                  color=RAWLS),
-            label(r"you would secure the worst position: \ the difference principle", font_size=23, color=RAWLS),
-            label(r"the same thought experiment, \ two answers", font_size=26, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
         tag = published_tag(r"Harsanyi, JPE 61(5) (1953) and 63(4) (1955); \ Rawls, \emph{A Theory of Justice} "
-                            r"(1971)", corner=DR, font_size=12)
+                            r"(1971)", corner=DR, font_size=16)
         with self.voiceover(
             "Two philosophers proposed the same test for fairness. <bookmark mark='a'/> Choose the rules of a society "
             "before you know who in it you will be. <bookmark mark='b'/> The economist John Harsanyi, in 1953 and "
@@ -49,10 +42,15 @@ class Veil(VoiceoverScene):
             "if they benefit the least advantaged: the difference principle. "
             "<bookmark mark='f'/> The same thought experiment gave two answers."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(*[D.person(2.4, color=c) for c in (HARS, RAWLS)], buff=2.0), r"two philosophers, one test", E.ACCENT),
+                B.Panel(B.row(D.person(2.6, color=E.ACCENT), Rectangle(width=0.5, height=3.2, stroke_width=0, fill_color=GREY_C, fill_opacity=0.8), B.people(6, GREY_D, 1.2, 3), buff=0.7), r"choose the rules before you know who you'll be", E.ACCENT),
+                B.Panel(B.row(B.pic("dice", 2.4), B.people(5, HARS, 1.7), buff=0.9), r"Harsanyi: you could be anyone, equally", HARS),
+                B.Panel(B.row(B.bars([(v, "", "", HARS) for v in (1, 2, 3, 4, 5)], width=0.7, buff=0.2), B.arrow(), B.bars([(3, r"average", "", HARS)], width=1.4, top=5), buff=0.8), r"so choose the highest average", HARS),
+                B.Panel(B.row(D.person(2.6, color=RAWLS), B.crossed(B.pic("dice", 2.4)), buff=1.0), r"Rawls: for a whole life, you wouldn't gamble", RAWLS),
+                B.Panel(B.row(B.bars([(v, "", "", RAWLS if j == 0 else GREY_D) for j, v in enumerate((2.4, 3, 3.4, 3.8, 4.2))], width=0.9, buff=0.3)), r"raise the lowest as high as it will go", RAWLS),
+                B.Panel(B.row(B.named(B.say_(r"average", HARS, 76), r"Harsanyi", HARS, 40), label(r"$\neq$", font_size=110), B.named(B.say_(r"minimum", RAWLS, 76), r"Rawls", RAWLS, 40), buff=0.9), r"one thought experiment, two answers", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
 
     def choice(self):
@@ -103,19 +101,8 @@ class Veil(VoiceoverScene):
         self.clear_scene()
 
     def debate(self):
-        rows = VGroup(
-            label(r"Harsanyi, \ 1975: \ maximin is infinitely risk averse", font_size=24, color=HARS),
-            label(r"it would turn down a better life elsewhere for fear of the smallest chance of disaster",
-                  font_size=22, color=GREY_A),
-            label(r"Rawls: \ the original position is no ordinary gamble", font_size=24, color=RAWLS),
-            label(r"it is one choice, \ for life, \ with no probabilities you could trust, \ and it must be lived with",
-                  font_size=22, color=GREY_A),
-            label(r"in the laboratory, \ groups behind a veil mostly chose the highest average income with a floor",
-                  font_size=22, color=WELF),
-            label(r"neither pure answer: \ a minimum, \ then growth", font_size=24, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.36).move_to(UP * 0.1)
         tag = published_tag(r"Harsanyi, APSR 69(2) (1975); \ Frohlich and Oppenheimer, \emph{Choosing Justice} "
-                            r"(1992)", corner=DR, font_size=12)
+                            r"(1992)", corner=DR, font_size=16)
         with self.voiceover(
             "The two argued for years. <bookmark mark='a'/> Harsanyi said maximin is infinitely risk averse: "
             "<bookmark mark='b'/> someone who lived by it would turn down a better life elsewhere for fear of the "
@@ -126,8 +113,13 @@ class Veil(VoiceoverScene):
             "in the laboratory, most groups chose neither rule. They chose the highest average income subject to a "
             "floor. <bookmark mark='f'/> A minimum first, then growth."
         ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(tag))
-            for mk, r in zip("bcdef", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.person(2.4, color=HARS), B.pic("speech", 2.0), D.person(2.4, color=RAWLS), buff=0.8), r"they argued for years", E.ACCENT),
+                B.Panel(B.row(D.person(2.4, color=HARS), B.bubble(r"that's infinite caution", HARS, 50), buff=0.4), r"Harsanyi on Rawls", HARS),
+                B.Panel(B.row(D.person(2.2, color=GREY_B), B.crossed(D.plane(3.2)), D.house(2.2, color=HARS), buff=0.8), r"you'd refuse a better life for fear of the flight", HARS),
+                B.Panel(B.row(D.person(2.4, color=RAWLS), B.bubble(r"this is no ordinary bet", RAWLS, 50), buff=0.4), r"Rawls on Harsanyi", RAWLS),
+                B.Panel(B.row(B.pic("dice", 2.0), label(r"$\times\, 1$", font_size=130, color=RAWLS), B.pic("lock", 2.0), buff=0.8), r"made once, for a whole life", RAWLS),
+                B.Panel(B.row(D.flask(2.2), B.bars([(v, "", "", GOLD_C if j else RAWLS) for j, v in enumerate((2, 3, 4.4, 5.6))], width=0.8, buff=0.25), buff=1.1), r"in the laboratory: most chose neither", E.ACCENT),
+                B.Panel(VGroup(B.bars([(v, "", "", WELF) for v in (2, 3, 4.4, 5.6)], width=0.9, buff=0.3), DashedLine([-2.9, -0.6, 0], [2.9, -0.6, 0], stroke_width=8, color=RAWLS)), r"a floor first, then growth", E.ACCENT),
+            ], tag=tag)
         self.clear_scene()
