@@ -35,7 +35,7 @@ import os
 from contextlib import contextmanager
 
 import numpy as np
-from manim import AnimationGroup, FadeOut, MovingCameraScene, ValueTracker, Wait, rate_functions
+from manim import DOWN, AnimationGroup, FadeIn, FadeOut, MovingCameraScene, ValueTracker, Wait, rate_functions
 from manim.animation.animation import prepare_animation
 
 from explainer.voiceover import VoiceoverScene
@@ -233,6 +233,15 @@ class Directed:
         s = self._shot_for([box(m) for m in mobs if box(m)], all(is_text(m) for m in mobs))
         if s and self._frame() is not None:
             self._go(s, run_time or self.MOVE)
+
+    def phrase(self, new, at=DOWN * 3.0):
+        """The animations that put one short phrase on screen, large, in place of the last one.  A few words name what
+        the picture shows; the narrator says the rest."""
+        new.move_to(at)
+        old, self._phrase = getattr(self, "_phrase", None), new
+        if old is None or old not in self.mobjects:
+            return [FadeIn(new)]
+        return [AnimationGroup(FadeOut(old, run_time=0.3), FadeIn(new, run_time=0.7), lag_ratio=1.0)]   # never both
 
     # --------------------------------------------------------------------------------------------------- the frame
     def _frame(self):

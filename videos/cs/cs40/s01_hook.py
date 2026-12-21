@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, load)
 
@@ -13,18 +14,29 @@ class Hook(WatchScene):
         self.title(PART)
 
     def crisis(self):
-        head = label(r"Garmisch, \ October 1968", font_size=38).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            wrapped_label(r"a NATO conference with a deliberately provocative title: \ \textbf{Software Engineering}",
-                          12.4, font_size=25, color=WHITE),
-            wrapped_label(r"the ``software crisis'': \ systems delivered late, \ over budget, \ unreliable, \ and "
-                          r"hard to change \ (Naur and Randell, \ eds., 1969)", 12.4, font_size=25, color=NO),
-            wrapped_label(r"IBM's OS/360: \ more than a thousand people at its peak; \ its manager, \ Fred Brooks, \ "
-                          r"wrote \textit{The Mythical Man-Month} \ (1975) \ about what went wrong", 12.4,
-                          font_size=25, color=HEAD),
-            wrapped_label(r"\textbf{Brooks' law}: \ adding manpower to a late software project makes it later", 12.4,
-                          font_size=27, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(head, DOWN, buff=0.6)
+        """A bridge and a program; a project that overruns; and the crowd that makes it later."""
+        when = label(r"Garmisch, October 1968", font_size=40).to_edge(UP, buff=0.35)
+        room = VGroup(*[D.person(0.62, color=GREY_B) for _ in range(50)]).arrange_in_grid(5, 10, buff=(0.4, 0.18)).move_to(UP * 0.4)
+        span = D.bridge(5.2).move_to(LEFT * 3.5 + UP * 0.6)
+        rng = np.random.default_rng(68)
+        pts = [np.array([RIGHT[0] * (3.6 + 2.0 * x), 0.7 + 1.5 * y, 0]) for x, y in rng.uniform(-1, 1, (13, 2))]
+        tangle = VGroup(*[Line(pts[i], pts[j], stroke_color=NO, stroke_width=2, stroke_opacity=0.7)
+                          for i in range(13) for j in rng.choice(13, 3, replace=False) if i != j],
+                        *[Square(0.42, stroke_width=0, fill_color=DATA, fill_opacity=1).move_to(p) for p in pts])
+        lb = label(r"engineering", font_size=36, color=YES).move_to([-3.5, -1.7, 0])
+        lt = label(r"writing programs?", font_size=36, color=NO).move_to([3.6, -1.7, 0])
+        due = DashedLine(UP * 2.7, DOWN * 1.5, color=WHITE, stroke_width=4).move_to(LEFT * 0.6 + UP * 0.55)
+        ld = label(r"promised", font_size=32, color=WHITE).next_to(due, DOWN, buff=0.15)
+        plan = VGroup(*[RoundedRectangle(corner_radius=0.08, width=5.4, height=0.55, stroke_width=0, fill_color=DATA, fill_opacity=0.9)
+                        .move_to([-3.3, 2.0 - 0.95 * k, 0]) for k in range(4)])
+        late = VGroup(*[Rectangle(width=w, height=0.55, stroke_width=0, fill_color=NO, fill_opacity=0.9)
+                        .move_to([-0.6 + w / 2, 2.0 - 0.95 * k, 0]) for k, w in enumerate((3.4, 5.6, 4.3, 6.6))])
+        army = VGroup(*[Dot(radius=0.05, color=HEAD) for _ in range(1000)]).arrange_in_grid(20, 50, buff=0.09).move_to(UP * 0.55)
+        team = VGroup(*[D.person(0.62, color=HEAD) for _ in range(12)]).arrange(RIGHT, buff=0.3).move_to(UP * 1.9)
+        bar = RoundedRectangle(corner_radius=0.08, width=6.0, height=0.7, stroke_width=0, fill_color=NO, fill_opacity=0.9)
+        bar.move_to([-3.2, 0.2, 0])
+        end = Line(UP * 0.7, DOWN * 0.7, color=WHITE, stroke_width=5).move_to(bar.get_right())
+        note_ = tag(r"schematic").to_corner(DR, buff=0.3)
         with self.voiceover(
             "In October 1968, about fifty people met in the Bavarian town of Garmisch for a NATO conference with a "
             "deliberately provocative title. <bookmark mark='a'/> Software Engineering. Building bridges was "
@@ -35,11 +47,27 @@ class Hook(WatchScene):
             "a book about what went wrong, The Mythical Man-Month. <bookmark mark='d'/> Its best-known sentence is "
             "Brooks' law: adding manpower to a late software project makes it later. We will test that, and much "
             "else, with simulations and with data."
-        ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l, shift=UP * 0.1))
+        ) as vo, self.wide():
+            self.play(FadeIn(when), LaggedStart(*[FadeIn(x) for x in room], lag_ratio=0.04, run_time=2.4))
+            vo.wait_until("a")
+            self.play(FadeOut(room), FadeIn(span), FadeIn(lb), *self.phrase(label(r"Software Engineering", font_size=50, color=WHITE)))
+            self.play(LaggedStart(*[FadeIn(x) for x in tangle], lag_ratio=0.03, run_time=1.6), FadeIn(lt))
+            vo.wait_until("b")
+            self.play(FadeOut(VGroup(span, tangle, lb, lt)), Create(due), FadeIn(ld), FadeIn(note_),
+                      LaggedStart(*[GrowFromEdge(x, LEFT) for x in plan], lag_ratio=0.15), run_time=1.6)
+            self.play(LaggedStart(*[GrowFromEdge(x, LEFT) for x in late], lag_ratio=0.25, run_time=3.0),
+                      *self.phrase(label(r"late, over budget, unreliable", font_size=46, color=NO)))
+            vo.wait_until("c")
+            self.play(FadeOut(VGroup(due, ld, plan, late, note_)),
+                      LaggedStart(*[FadeIn(army[k:k + 50]) for k in range(0, 1000, 50)], lag_ratio=0.12, run_time=2.6),
+                      *self.phrase(label(r"IBM's OS/360: over 1,000 people", font_size=46, color=HEAD)))
+            vo.wait_until("d")
+            self.play(FadeOut(army), FadeIn(team[:4]), GrowFromEdge(bar, LEFT), FadeIn(end), FadeIn(note_),
+                      *self.phrase(label(r"Brooks' law: add people, finish later", font_size=46, color=YES)))
+            for k in (4, 6, 8, 10):
+                self.play(FadeIn(team[k:k + 2], shift=DOWN * 0.2),
+                          bar.animate.stretch_to_fit_width(bar.width + 1.45, about_edge=LEFT), end.animate.shift(RIGHT * 1.45),
+                          run_time=0.9)
         self.wait(0.4)
         self.clear_scene()
 

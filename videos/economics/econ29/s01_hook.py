@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from videos.economics.econ29.common import *  # noqa: F403
 
 
@@ -11,19 +12,30 @@ class Hook(VoiceoverScene):
         self.title()
 
     def paper(self):
-        rows = VGroup(
-            label(r"\emph{Econometrica}, \ November 1982", font_size=30, color=E.ACCENT),
-            label(r"Finn Kydland and Edward Prescott, \ ``Time to Build and Aggregate Fluctuations''", font_size=24,
-                  color=GREY_A),
-            label(r"take the growth model; \ add random shocks to technology; \ choose the numbers from growth facts",
-                  font_size=23, color=TECH),
-            label(r"the result looks like the American business cycle", font_size=24, color=OUTPUT),
-            label(r"if so, \ recessions are not failures, \ and policy has nothing to fix", font_size=24,
-                  color=HOLD),
-            label(r"the claim was mostly wrong; \ the method won completely", font_size=25, color=E.ACCENT),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Kydland and Prescott, \ \emph{Econometrica} 50(6) (1982): \ 1345--1370; \ Nobel "
-                            r"Prize 2004", corner=DR, font_size=12)
+        """The recipe drawn: a smooth growth path, knocked by random shocks, wobbles like a business cycle."""
+        tag = published_tag(r"Kydland and Prescott, \emph{Econometrica} 50(6) (1982): 1345--1370; the path is simulated by "
+                            r"the Island's model", corner=DR, font_size=16)
+        cover = VGroup(Rectangle(width=2.9, height=3.9, stroke_color=GREY_B, stroke_width=2, fill_color="#1C2B45",
+                                 fill_opacity=1),
+                       label(r"Econometrica", font_size=34, color=WHITE), label(r"November 1982", font_size=26, color=GREY_A))
+        cover[1].move_to(cover[0].get_top() + DOWN * 0.7)
+        cover[2].move_to(cover[0].get_bottom() + UP * 0.6)
+        cover.move_to(LEFT * 1.9 + UP * 0.5)
+        pair = VGroup(person(1.5, color=TECH), person(1.5, color=OUTPUT)).arrange(RIGHT, buff=0.35).move_to(RIGHT * 2.2 + UP * 0.4)
+        y = np.asarray(load("rbc")["sim_hp"]["y"], float)[:120]
+        t = np.arange(len(y))
+        ax = plane([0, 120], [-4, 40], center=LEFT * 0.4 + UP * 0.5, x_length=12.0, y_length=5.2, xlabel=r"time",
+                   ylabel=r"output", font_size=30)
+        grow = 0.27 * t
+        smooth_ = path(ax, t, grow, GREY_B, 4)
+        wob = path(ax, t, grow + 1.6 * y, OUTPUT, 5, smooth=False)
+        big = []        # the largest quarterly changes, far enough apart to be told apart
+        for k in np.argsort(-np.abs(np.diff(y))):
+            if 20 <= k <= 112 and all(abs(k - j) >= 9 for j in big) and len(big) < 7:
+                big.append(int(k))
+        bolts = VGroup(*[Arrow(ax.ax.c2p(k, grow[k] + 13 * s_), ax.ax.c2p(k, grow[k] + 2.5 * s_), buff=0, stroke_width=6,
+                               color=TECH, max_tip_length_to_length_ratio=0.3)
+                         for k in big for s_ in [1 if y[k + 1] < y[k] else -1]])
         with self.voiceover(
             "In November 1982, the journal Econometrica published a paper by Finn Kydland and Edward Prescott "
             "called Time to Build and Aggregate Fluctuations. <bookmark mark='a'/> They took the growth model of "
@@ -33,11 +45,24 @@ class Hook(VoiceoverScene):
             "best response to bad luck, and policy had nothing to fix. <bookmark mark='d'/> That claim turned out "
             "to be mostly wrong. But the method they used to make it won completely, and it is the method this part "
             "teaches."
-        ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+        ) as vo, self.wide():
+            self.play(FadeIn(cover, shift=RIGHT * 0.2), FadeIn(pair), FadeIn(tag))
+            vo.wait_until("a")
+            self.play(FadeOut(cover), FadeOut(pair), FadeIn(ax), Create(smooth_), run_time=1.6)
+            self.play(*self.phrase(label(r"growth + random shocks", font_size=46, color=TECH)),
+                      LaggedStart(*[GrowArrow(b) for b in bolts], lag_ratio=0.25, run_time=2.6))
+            vo.wait_until("b")
+            self.play(*self.phrase(label(r"out comes a business cycle", font_size=46, color=OUTPUT)),
+                      FadeOut(bolts), smooth_.animate.set_stroke(opacity=0.35), Create(wob), run_time=3.0)
+            vo.wait_until("c")
+            fix = VGroup(D.capitol(1.7), D.wrench(1.1)).arrange(RIGHT, buff=0.35).move_to(LEFT * 3.4 + UP * 1.9)
+            cross = Cross(fix, stroke_color=TECH, stroke_width=8)
+            self.play(FadeIn(fix), *self.phrase(label(r"so there is nothing to fix?", font_size=46, color=HOLD)))
+            self.play(Create(cross))
+            vo.wait_until("d")
+            self.play(FadeOut(fix), FadeOut(cross),
+                      *self.phrase(VGroup(label(r"the claim: mostly wrong", font_size=42, color=TECH),
+                                          label(r"the method: won", font_size=42, color=OUTPUT)).arrange(RIGHT, buff=1.0)))
         self.clear_scene()
 
     def twins(self):

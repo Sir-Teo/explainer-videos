@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from videos.economics.econ28.common import *  # noqa: F403
 
 
@@ -11,18 +12,27 @@ class Hook(VoiceoverScene):
         self.title()
 
     def address(self):
-        rows = VGroup(
-            label(r"Washington, \ 29 December 1967", font_size=30, color=E.ACCENT),
-            label(r"Milton Friedman's presidential address to the American Economic Association", font_size=24,
-                  color=GREY_A),
-            label(r"the profession steers by a menu: \ a little more inflation buys a little less unemployment",
-                  font_size=23, color=CB),
-            label(r"``there is always a temporary trade-off between inflation and unemployment; \ there is no "
-                  r"permanent trade-off''", font_size=23, color=EXPECT),
-            label(r"the menu will vanish once people come to expect the inflation", font_size=24, color=INFL),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"Friedman, \ ``The Role of Monetary Policy'', \ AER 58(1) (1968): \ 1--17", corner=DR,
-                            font_size=12)
+        """The menu as a curve you can choose from, and what expectations do to it."""
+        tag = published_tag(r"Friedman, ``The Role of Monetary Policy'', AER 58(1) (1968): 1--17; the curves are schematic",
+                            corner=DR, font_size=16)
+        when = label(r"29 December 1967", font_size=44, color=E.ACCENT).to_edge(UP, buff=0.5)
+        speaker = VGroup(person(1.7, color=EXPECT), Rectangle(width=1.5, height=0.85, stroke_width=0, fill_color="#8A6A3B",
+                                                               fill_opacity=1)).arrange(DOWN, buff=-0.45)
+        speaker.move_to(UP * 0.9)
+        crowd_ = VGroup(*[person(0.6, color=GREY_C) for _ in range(33)]).arrange_in_grid(3, 11, buff=(0.45, 0.2))
+        crowd_.move_to(DOWN * 1.9)
+        ax = plane([0, 10], [0, 10], center=RIGHT * 1.6 + UP * 0.45, x_length=8.2, y_length=5.0, xlabel=r"unemployment",
+                   ylabel=r"inflation", font_size=30)
+        u = np.linspace(1.6, 9.4, 60)
+        menu = path(ax, u, 14 / (u + 0.6) - 0.6, CB, 6)
+        later = path(ax, u, 14 / (u + 0.6) + 2.9, INFL, 6, yr=(0, 10))
+        nat = 5.0
+
+        def at(x, lift=0.0):
+            return ax.ax.c2p(x, 14 / (x + 0.6) - 0.6 + lift)
+
+        spot = Dot(at(nat), radius=0.16, color=WHITE)
+        line_ = DashedLine(ax.ax.c2p(nat, 0), ax.ax.c2p(nat, 9.6), color=OUTPUT, stroke_width=3)
         with self.voiceover(
             "On the twenty-ninth of December 1967, in Washington, Milton Friedman gave his presidential address to "
             "the American Economic Association. <bookmark mark='a'/> Most of his audience believed that a government "
@@ -30,11 +40,21 @@ class Hook(VoiceoverScene):
             "liked. <bookmark mark='b'/> Friedman told them that there is always a temporary trade-off between "
             "inflation and unemployment, but no permanent one. <bookmark mark='c'/> Once people came to expect the "
             "inflation, the menu would vanish, and the unemployment would come back."
-        ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            for mk, r_ in zip("abc", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+        ) as vo, self.wide():
+            self.play(FadeIn(when), FadeIn(speaker, shift=UP * 0.2), FadeIn(tag))
+            self.play(LaggedStart(*[FadeIn(c) for c in crowd_], lag_ratio=0.03, run_time=2.0))
+            vo.wait_until("a")
+            self.play(FadeOut(crowd_), FadeOut(when), speaker.animate.scale(0.85).move_to(LEFT * 5.3 + UP * 0.2), FadeIn(ax))
+            self.play(Create(menu), FadeIn(spot), *self.phrase(label(r"a menu: pick a point", font_size=44, color=CB)),
+                      run_time=1.4)
+            self.play(MoveAlongPath(spot, path(ax, np.linspace(nat, 2.4, 30), 14 / (np.linspace(nat, 2.4, 30) + 0.6) - 0.6)),
+                      run_time=2.6)
+            vo.wait_until("b")
+            self.play(*self.phrase(label(r"temporary, yes; permanent, no", font_size=44, color=EXPECT)), Create(line_))
+            vo.wait_until("c")
+            self.play(*self.phrase(label(r"people come to expect it", font_size=44, color=INFL)),
+                      menu.animate.set_stroke(opacity=0.25), Create(later), run_time=1.4)
+            self.play(spot.animate(path_arc=-0.3).move_to(at(nat, 3.5)), run_time=2.2)
         self.clear_scene()
 
     def decade(self):

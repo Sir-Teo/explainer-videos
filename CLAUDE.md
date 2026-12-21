@@ -26,6 +26,13 @@ Manim videos with local neural narration. See README.md for layout and build com
   `tests/test_courses.py` runs every lab. *Quant, Built* keeps its own older copy of the same scheme.
 - Chinese narration: `videos/<series>/<name>/narration_zh.json`; each bilingual series (`analysis`, `ai`, `philosophy`, `psychology`) keeps its on-screen text
   table (`<series>_text_zh.json`) and term guide in `videos/<series>/`.
+- What a viewer sees (Economics, Psychology, Statistics, Computer Science): scenes are filmed by the camera director
+  (`explainer/director.py`; read its docstring): it goes in on what is being said and stands back for anything with
+  `.wide_shot = True`, inside `with self.wide():`, or with `EXPLAINER_DIRECTOR=0`. A scene whose camera moves must be a
+  `MovingCameraScene`, or manim films a frozen frame. Draw what the narrator says: `self.phrase(label(...))` puts one
+  short phrase (font size 40 or more) under a picture; text a viewer must read is at least 28 as filmed. Openings go
+  from the hook to the question to the title, with no contents list. `python tools/text_beats.py <series|film>` lists the beats that are
+  only words, `python tools/watch_audit.py <film> [--scenes ...] [--compare]` measures legibility and motion as filmed.
 - *AI, Built* (`videos/ai/`): thirty-one parts (`ai1` … `ai31`); the series plan is `videos/ai/README.md`, the
   chapter-by-chapter syllabus and the lecture standard every part meets are `videos/ai/SYLLABUS.md`; shared
   instruments in `explainer/ai/`.

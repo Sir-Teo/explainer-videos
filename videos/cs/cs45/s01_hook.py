@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -12,23 +13,29 @@ class Hook(WatchScene):
         self.title(PART)
 
     def utility(self):
-        head = label(r"Computing as a utility", font_size=38).to_edge(UP, buff=0.35)
-        quote = wrapped_label(r"``computing may someday be organized as a public utility, \ just as the telephone "
-                              r"system is a public utility''", 10.0, font_size=26, color=WHITE)
-        who = label(r"John McCarthy, \ MIT's centennial, \ 1961", font_size=20, color=GREY_B)
-        q = VGroup(quote, who).arrange(DOWN, buff=0.25).next_to(head, DOWN, buff=0.45)
-        steps = [(r"1960s", r"time-sharing: \ one mainframe, \ many terminals", GREY_A),
-                 (r"1990s", r"own your servers, \ or rent a rack in someone's building", DATA),
-                 (r"March 2006", r"Amazon S3: \ storage by the gigabyte-month", YES),
-                 (r"August 2006", r"Amazon EC2: \ a computer by the hour", HEAD),
-                 (r"today", r"by the second, \ or by the request", KERN)]
-        rows = VGroup()
-        for t, d, c in steps:
-            rows.add(VGroup(label(t, font_size=21, color=c), label(d, font_size=21, color=GREY_A)).arrange(
-                RIGHT, buff=0.35))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(q, DOWN, buff=0.55)
-        for r in rows:
-            r[1].align_to(rows[0][1], LEFT).shift(RIGHT * 0.9)
+        """Telephone wires, then computers sold the same way: a room, a building, an hour, a second."""
+        year = label(r"1961", font_size=48).to_edge(UP, buff=0.35)
+        poles = VGroup(*[VGroup(Line(DOWN * 1.9, UP * 1.5, stroke_color="#9C7A4B", stroke_width=14),
+                                *[Line(LEFT * 0.85, RIGHT * 0.85, stroke_color="#9C7A4B", stroke_width=9).shift(UP * y) for y in (0.95, 0.45)])
+                         .shift(RIGHT * x + UP * 0.7) for x in (-5.0, 0.0, 5.0)])
+        wires = VGroup(*[ArcBetweenPoints(np.array([a, 0.7 + dy, 0]), np.array([a + 5.0, 0.7 + dy, 0]), angle=0.35, stroke_color=HEAD,
+                                          stroke_width=4) for a in (-5.0, 0.0) for dy in (0.95, 0.45)])
+        main = VGroup(*[D.server_rack(2.2) for _ in range(3)]).arrange(RIGHT, buff=0.05).move_to(UP * 0.7)
+        spots = [np.array([5.0 * np.cos(x), 2.1 * np.sin(x) + 0.7, 0]) for x in np.linspace(0, TAU, 8, endpoint=False) + 0.39]
+        terms = VGroup(*[D.laptop(1.05, screen=YES).move_to(p) for p in spots])
+        cords = VGroup(*[Line(main.get_center(), p, stroke_color=YES, stroke_width=3, stroke_opacity=0.7) for p in spots])
+        own = VGroup(D.warehouse(4.4), VGroup(*[D.server_rack(1.7) for _ in range(5)]).arrange(RIGHT, buff=0.12)).arrange(RIGHT, buff=0.7)
+        own.move_to(UP * 0.7)
+        s3 = VGroup(VGroup(*[RoundedRectangle(corner_radius=0.2, width=2.5, height=0.62, stroke_width=0, fill_color=YES, fill_opacity=o)
+                          for o in (0.95, 0.75, 0.55)]).arrange(DOWN, buff=0.12), label(r"storage, by the gigabyte", font_size=34, color=YES)).arrange(DOWN, buff=0.35)
+        ec2 = VGroup(VGroup(D.server_rack(2.2), D.billing_clock(1.7, accent=HEAD, fraction=0.98)).arrange(RIGHT, buff=0.4),
+                     label(r"a computer, by the hour", font_size=34, color=HEAD)).arrange(DOWN, buff=0.35)
+        rent = VGroup(s3, ec2).arrange(RIGHT, buff=1.4, aligned_edge=DOWN).move_to(UP * 0.55)
+        hour = Rectangle(width=11.4, height=0.9, stroke_width=0, fill_color=HEAD, fill_opacity=0.9).move_to(UP * 1.5)
+        lh = label(r"one hour", font_size=34, color=HEAD).next_to(hour, UP, buff=0.2).align_to(hour, LEFT)
+        secs = VGroup(*[Rectangle(width=0.06, height=0.9, stroke_width=0, fill_color=KERN, fill_opacity=1) for _ in range(76)])
+        secs.arrange(RIGHT, buff=0.09).scale_to_fit_width(11.4).move_to(DOWN * 0.6)
+        ls = label(r"seconds, or single requests", font_size=34, color=KERN).next_to(secs, UP, buff=0.2).align_to(secs, LEFT)
         with self.voiceover(
             "In 1961, at a celebration of MIT's centennial, John McCarthy predicted that computing might one day be "
             "organized as a public utility, like the telephone system. <bookmark mark='a'/> Time-sharing came "
@@ -36,14 +43,25 @@ class Hook(WatchScene):
             "space for them in someone else's building. <bookmark mark='b'/> In 2006 Amazon began selling storage "
             "by the gigabyte-month, with S3, and computers by the hour, with EC2. <bookmark mark='c'/> Today a "
             "computer can be rented by the second, and a function can be billed per request."
-        ) as vo:
-            self.play(FadeIn(head), FadeIn(q))
+        ) as vo, self.wide():
+            self.play(FadeIn(year), LaggedStart(*[FadeIn(p, shift=UP * 0.2) for p in poles], lag_ratio=0.2), run_time=1.4)
+            self.play(LaggedStart(*[Create(w) for w in wires], lag_ratio=0.15, run_time=1.8),
+                      *self.phrase(label(r"computing, like the telephone", font_size=46, color=HEAD)))
             vo.wait_until("a")
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
+            self.play(FadeOut(VGroup(poles, wires)), FadeOut(year), FadeIn(main), LaggedStart(*[Create(c) for c in cords], lag_ratio=0.08),
+                      LaggedStart(*[FadeIn(t) for t in terms], lag_ratio=0.08),
+                      *self.phrase(label(r"one mainframe, many terminals", font_size=46, color=YES)), run_time=1.6)
+            half = (vo.mark_time("b") - vo.elapsed()) * 0.42
+            self.wait(max(0.1, half))
+            self.play(FadeOut(VGroup(main, cords, terms)), FadeIn(own), *self.phrase(label(r"then: buy your own", font_size=46, color=DATA)))
             vo.wait_until("b")
-            self.play(FadeIn(rows[2]), FadeIn(rows[3]))
+            self.play(FadeOut(own), FadeIn(s3, shift=UP * 0.2), *self.phrase(label(r"2006: rent it", font_size=46, color=HEAD)))
+            self.wait(1.6)
+            self.play(FadeIn(ec2, shift=UP * 0.2))
             vo.wait_until("c")
-            self.play(FadeIn(rows[4]))
+            self.play(FadeOut(rent), GrowFromEdge(hour, LEFT), FadeIn(lh))
+            self.play(LaggedStart(*[FadeIn(s) for s in secs], lag_ratio=0.03, run_time=2.4), FadeIn(ls),
+                      *self.phrase(label(r"today: pay only while it runs", font_size=46, color=KERN)))
         self.wait(0.4)
         self.clear_scene()
 

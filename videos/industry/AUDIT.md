@@ -55,6 +55,9 @@ chapter but not where the story stood, and the outros answered the question with
 
 **Motion** (every film)
 
+- *Correction, 21 December 2026.* Until that date `IndustryScene` was not a `MovingCameraScene`, and manim redraws still
+  objects during a camera move only for those, so the push-in described here was filmed as a frozen frame. Films rendered
+  earlier do not show it, and the column "only the camera moves" below was, on screen, "nothing moves".
 - Every scene is an `IndustryScene`, filmed through a moving camera: a pause in the narration becomes a slow push-in of
   a few per cent (the documentary's slow zoom), which on a long beat eases back out and in again, so the frame never
   freezes. It moves nothing relative to anything else, so hand-placed arrows and labels in Parts 1–17 stay aligned.

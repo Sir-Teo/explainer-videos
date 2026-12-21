@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, grid_table, load, mono, words)
 
@@ -11,18 +12,32 @@ class Hook(WatchScene):
         self.title(PART)
 
     def diet(self):
-        head = label(r"The cheapest diet, \ 1945", font_size=36).to_edge(UP, buff=0.4)
-        rows = VGroup(
-            label(r"George Stigler: \ 77 foods, \ 9 nutrients, \ the cheapest year that keeps a person healthy",
-                  font_size=24, color=WHITE),
-            label(r"by trial and insight: \ \$39.93 a year \ (1939 prices)", font_size=24, color=HEAD),
-            label(r"1947: \ Dantzig's new simplex method, \ worked by Jack Laderman's team on desk calculators", font_size=24,
-                  color=DATA),
-            label(r"about 120 person-days of arithmetic: \ \$39.69, \ and a \textbf{proof} that nothing is cheaper",
-                  font_size=24, color=YES),
-            label(r"today the same problem solves in milliseconds; \ the proof is the part that lasts", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.42).next_to(head, DOWN, buff=0.6)
+        """Stigler's cheapest diet: 77 foods on a shelf, nine nutrients to fill, and a floor nobody can go under."""
+        year = label(r"The cheapest diet, 1945", font_size=40).to_edge(UP, buff=0.4)
+        rng = np.random.default_rng(77)
+        foods = VGroup(*[RoundedRectangle(corner_radius=0.06, width=0.34, height=0.34, stroke_width=0, fill_opacity=0.9,
+                                          fill_color=(DATA, HEAD, YES, LAM, NO)[int(c)]) for c in rng.integers(0, 5, 77)])
+        foods.arrange_in_grid(7, 11, buff=0.1).move_to(LEFT * 4.0 + UP * 0.35)
+        nf = label(r"77 foods", font_size=34, color=GREY_A).next_to(foods, DOWN, buff=0.25)
+        cups = VGroup(*[RoundedRectangle(corner_radius=0.05, width=0.42, height=2.9, stroke_color=GREY_B, stroke_width=2,
+                                         fill_opacity=0) for _ in range(9)]).arrange(RIGHT, buff=0.2)
+        cups.move_to(RIGHT * 3.6 + UP * 0.65)
+        need = Line(cups.get_corner(UL) + DOWN * 0.45 + LEFT * 0.15, cups.get_corner(UR) + DOWN * 0.45 + RIGHT * 0.15,
+                    color=YES, stroke_width=4)
+        nn = label(r"9 nutrients, enough of each", font_size=34, color=GREY_A).move_to([cups.get_center()[0], nf.get_center()[1], 0])
+        fills = VGroup(*[Rectangle(width=0.36, height=2.5 + e, stroke_width=0, fill_color=YES, fill_opacity=0.75)
+                         .move_to(c.get_bottom(), aligned_edge=DOWN).shift(UP * 0.04)
+                         for c, e in zip(cups, (0.0, 0.3, 0.05, 0.36, 0.2, 0.0, 0.34, 0.1, 0.02))])
+        basket = VGroup(D.sack(1.5), VGroup(Circle(radius=0.55, stroke_width=0, fill_color="#5DBB63", fill_opacity=1),
+                        Circle(radius=0.36, stroke_width=3, stroke_color="#A7E3A1"), Circle(radius=0.18, stroke_width=3,
+                        stroke_color="#A7E3A1")), D.can(1.2, band="#7EC8F5")).arrange(RIGHT, buff=0.35).move_to(foods)
+        three = label(r"flour, cabbage, evaporated milk", font_size=34, color=GREY_A).move_to(nf)
+        desks = VGroup(*[Square(0.27, stroke_width=0, fill_color=DATA, fill_opacity=0.9) for _ in range(120)])
+        desks.arrange_in_grid(8, 15, buff=0.09).move_to(foods)
+        nd = label(r"120 person-days of arithmetic", font_size=34, color=DATA).move_to(nf)
+        floor = Line(LEFT * 2.6, RIGHT * 2.6, color=YES, stroke_width=8).move_to(RIGHT * 3.6 + DOWN * 0.35)
+        paid = D.price_tag("$39.93", 2.7, color=HEAD).move_to(RIGHT * 3.6 + UP * 1.6)
+        best = D.price_tag("$39.69", 2.7, color=YES).next_to(floor, UP, buff=0.05)
         with self.voiceover(
             "In 1945 the economist George Stigler asked what it costs, at the least, to feed a person for a year. He "
             "had seventy-seven foods and nine nutrients, and a person needs enough of each. <bookmark mark='a'/> By "
@@ -33,11 +48,22 @@ class Hook(WatchScene):
             "twenty person-days of arithmetic, and found thirty-nine sixty-nine. And it came with something Stigler "
             "could not have: a proof that no diet is cheaper. <bookmark mark='d'/> That proof, which this part calls "
             "duality, is the idea that lasts."
-        ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=UP * 0.1))
+        ) as vo, self.wide():
+            self.play(FadeIn(year), LaggedStart(*[FadeIn(f, scale=0.7) for f in foods], lag_ratio=0.02, run_time=2.4), FadeIn(nf))
+            self.play(FadeIn(cups), Create(need), FadeIn(nn))
+            vo.wait_until("a")
+            self.play(FadeOut(foods), FadeOut(nf), FadeIn(basket), FadeIn(three),
+                      LaggedStart(*[GrowFromEdge(f, DOWN) for f in fills], lag_ratio=0.12, run_time=2.4),
+                      *self.phrase(label(r"\$39.93 a year, found by hand", font_size=46, color=HEAD)))
+            vo.wait_until("b")
+            self.play(FadeOut(basket), FadeOut(three), FadeOut(VGroup(cups, need, fills, nn)), FadeIn(nd), FadeIn(paid),
+                      LaggedStart(*[FadeIn(d) for d in desks], lag_ratio=0.03, run_time=4.0),
+                      *self.phrase(label(r"1947: the simplex method", font_size=46, color=DATA)))
+            vo.wait_until("c")
+            self.play(paid.animate.set_opacity(0.4), FadeIn(best, shift=DOWN * 0.5), run_time=1.0)
+            self.play(Create(floor), *self.phrase(label(r"and a proof: nothing is cheaper", font_size=46, color=YES)))
+            vo.wait_until("d")
+            self.play(Flash(floor, color=YES, line_length=0.3), *self.phrase(label(r"duality", font_size=60, color=YES)))
         self.wait(0.3)
         self.clear_scene()
 

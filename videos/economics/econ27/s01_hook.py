@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from videos.economics.econ27.common import *  # noqa: F403
 
 
@@ -11,17 +12,19 @@ class Hook(VoiceoverScene):
         self.title()
 
     def coop(self):
-        rows = VGroup(
-            label(r"Capitol Hill, \ Washington, \ the 1970s", font_size=30, color=E.ACCENT),
-            label(r"about 150 young couples run a babysitting co-operative", font_size=24, color=GREY_A),
-            label(r"an evening of sitting is paid in coupons, \ the co-op's own money", font_size=24, color=COUPON),
-            label(r"couples want a reserve of coupons for the evenings they will need later", font_size=24,
-                  color=SAVE),
-            label(r"so they stay in, \ and offer to sit", font_size=24, color=SAVE),
-            label(r"nobody goes out, \ so nobody can earn: \ the co-op has a recession", font_size=26, color=PRICE),
-        ).arrange(DOWN, buff=0.38).move_to(UP * 0.1)
-        tag = published_tag(r"Sweeney and Sweeney, \ JMCB 9(1) (1977): \ 86--89; \ retold by Krugman (1998)",
-                            corner=DR, font_size=12)
+        """The co-op as two streets of houses paying each other in coupons, until every couple stays in."""
+        tag = published_tag(r"Sweeney and Sweeney, JMCB 9(1) (1977): 86--89; retold by Krugman (1998)", corner=DR,
+                            font_size=16)
+        ring = [np.array([x, y, 0]) for y in (2.75, -0.55) for x in np.linspace(-5.4, 5.4, 5)]
+        homes = VGroup(*[D.house(1.05).move_to(x) for x in ring])
+        couples = VGroup(*[VGroup(person(0.42, color=SPEND), person(0.42, color=SPEND)).arrange(RIGHT, buff=0.05)
+                           .next_to(h, DOWN, buff=0.08) for h in homes])
+
+        def coupon():
+            return RoundedRectangle(corner_radius=0.04, width=0.42, height=0.25, stroke_width=2, stroke_color="#0E1117",
+                                    fill_color=COUPON, fill_opacity=1)
+
+        trips = [(0, 4), (7, 2), (5, 9), (3, 8), (6, 1)]
         with self.voiceover(
             "On Capitol Hill in Washington, in the 1970s, about a hundred and fifty young couples ran a "
             "babysitting co-operative. <bookmark mark='a'/> Instead of paying each other in dollars, they paid in "
@@ -31,11 +34,32 @@ class Hook(VoiceoverScene):
             "and offered to sit. <bookmark mark='d'/> But if everyone wants to sit, nobody is going out, and "
             "nobody can earn anything. The co-op had a recession: a whole economy with willing workers, willing "
             "customers and nothing broken, except that hardly anyone was buying."
-        ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+        ) as vo, self.wide():
+            self.play(LaggedStart(*[FadeIn(h, shift=UP * 0.15) for h in homes], lag_ratio=0.12, run_time=2.2), FadeIn(tag))
+            self.play(LaggedStart(*[FadeIn(c) for c in couples], lag_ratio=0.1),
+                      *self.phrase(label(r"150 couples, sitting for each other", font_size=44, color=SPEND)))
+            vo.wait_until("a")
+            self.play(*self.phrase(label(r"an evening out costs coupons", font_size=44, color=COUPON)), run_time=0.8)
+            for i, j in trips:
+                c = coupon().move_to(homes[i])
+                back = couples[i].get_center()
+                self.play(couples[i].animate(path_arc=0.4).move_to(UP * 0.95 + RIGHT * 1.35), run_time=0.7)
+                self.play(c.animate(path_arc=-0.5).move_to(homes[j]), run_time=0.8)
+                self.play(FadeOut(c), couples[i].animate(path_arc=0.4).move_to(back), run_time=0.6)
+                if vo.elapsed() > vo.mark_time("b") - 2.4:
+                    break
+            vo.wait_until("b")
+            piles = VGroup(*[VGroup(*[coupon() for _ in range(3)]).arrange(UP, buff=-0.12).next_to(h, RIGHT, buff=0.06)
+                             for h in homes])
+            self.play(*self.phrase(label(r"keep some for later", font_size=44, color=SAVE)),
+                      LaggedStart(*[FadeIn(q, shift=DOWN * 0.15) for q in piles], lag_ratio=0.08))
+            vo.wait_until("c")
+            self.play(*self.phrase(label(r"so stay in, and offer to sit", font_size=44, color=SAVE)),
+                      *[c.animate.set_color(SAVE).move_to(h.get_center() + DOWN * 0.05) for c, h in zip(couples, homes)])
+            vo.wait_until("d")
+            self.play(*self.phrase(label(r"everyone selling, nobody buying", font_size=48, color=PRICE)),
+                      homes.animate.set_opacity(0.3), run_time=1.6)
+            self.play(LaggedStart(*[Indicate(c, color=PRICE, scale_factor=1.15) for c in couples], lag_ratio=0.12, run_time=3))
         self.clear_scene()
 
     def island(self):

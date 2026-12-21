@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
 from videos.economics.econ30.common import *  # noqa: F403
 
 
@@ -11,19 +12,29 @@ class Hook(VoiceoverScene):
         self.title()
 
     def collectors(self):
-        rows = VGroup(
-            label(r"every month, \ the Bureau of Labor Statistics", font_size=30, color=E.ACCENT),
-            label(r"about 100{,}000 prices, \ from about 23{,}000 shops and service businesses", font_size=24,
-                  color=GREY_A),
-            label(r"2004: \ Mark Bils and Peter Klenow open the records behind the consumer price index", font_size=23,
-                  color=PRICE),
-            label(r"and count how often each price changes", font_size=24, color=PRICE),
-            label(r"the median price lasts about four months: \ far less than economists had assumed", font_size=23,
-                  color=FLEX),
-            label(r"and yet long enough for money to move the real economy", font_size=24, color=STICKY),
-        ).arrange(DOWN, buff=0.45).move_to(UP * 0.1)
-        tag = published_tag(r"BLS, \ \emph{Handbook of Methods}: \ the CPI; \ Bils and Klenow, \ \emph{JPE} 112(5) "
-                            r"(2004)", corner=DR, font_size=12)
+        """Prices as rows of months: how long each lasts before it changes."""
+        tag = published_tag(r"BLS, \emph{Handbook of Methods}: the CPI; Bils and Klenow, \emph{JPE} 112(5) (2004); the rows are "
+                            r"schematic", corner=DR, font_size=16)
+        rng = np.random.default_rng(30)
+        wall = VGroup(*[D.price_tag(f"${v:.2f}", 1.25, color=PRICE) for v in rng.uniform(0.8, 60, 40)])
+        wall.arrange_in_grid(5, 8, buff=(0.32, 0.32)).move_to(UP * 0.75)
+        lasts = [1, 2, 3, 4, 4, 6, 9]       # months each good's price lasts; the middle one is the median, four
+        goods = [D.loaf(0.7), D.banana(0.55), D.bottle(0.6), D.can(0.55), D.tshirt(0.6), D.book(0.45), D.house_key(0.6)]
+        rows, order = VGroup(), []
+        for k, (n, g) in enumerate(zip(lasts, goods)):
+            y = 3.1 - 0.75 * k
+            g.move_to([-6.1, y, 0])
+            cells, m, shade = VGroup(), 0, 0
+            while m < 12:
+                w = min(n, 12 - m)
+                cells.add(RoundedRectangle(corner_radius=0.08, width=0.86 * w - 0.08, height=0.5, stroke_width=0,
+                                           fill_color=(PRICE, STICKY)[shade % 2], fill_opacity=0.9)
+                          .move_to([-5.2 + 0.86 * (m + w / 2), y, 0]))
+                m, shade = m + w, shade + 1
+            rows.add(VGroup(g, cells))
+            order.append(cells)
+        months = label(r"twelve months", font_size=28, color=GREY_A).move_to([-5.2 + 0.86 * 6, -2.2, 0])
+        frame = SurroundingRectangle(rows[3], color=FLEX, stroke_width=5, buff=0.1, corner_radius=0.1)
         with self.voiceover(
             "Every month, the Bureau of Labor Statistics records about a hundred thousand prices, from about "
             "twenty-three thousand shops and service businesses across America, to build the consumer price index. "
@@ -31,11 +42,23 @@ class Hook(VoiceoverScene):
             "did something simple: they counted how often each price changes. <bookmark mark='c'/> The median "
             "price lasted about four months, far less time than economists had been assuming. "
             "<bookmark mark='d'/> And yet, as this part will show, long enough for money to move the real economy."
-        ) as vo:
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]), FadeIn(tag))
-            for mk, r_ in zip("abcd", rows[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(r_, shift=UP * 0.1))
+        ) as vo, self.wide():
+            self.play(LaggedStart(*[FadeIn(w, scale=0.8) for w in wall], lag_ratio=0.05, run_time=3.0), FadeIn(tag))
+            self.play(*self.phrase(label(r"100,000 prices, every month", font_size=46, color=PRICE)))
+            vo.wait_until("a")
+            self.play(FadeOut(wall), LaggedStart(*[FadeIn(r_[0]) for r_ in rows], lag_ratio=0.1),
+                      *self.phrase(label(r"how long does a price last?", font_size=46, color=PRICE)))
+            vo.wait_until("b")
+            self.play(FadeIn(months), LaggedStart(*[LaggedStart(*[GrowFromEdge(c, LEFT) for c in cells], lag_ratio=0.6)
+                                                    for cells in order], lag_ratio=0.1, run_time=3.0))
+            vo.wait_until("c")
+            self.play(Create(frame), *[r_.animate.set_opacity(0.35) for k, r_ in enumerate(rows) if k != 3],
+                      *self.phrase(label(r"the median: about four months", font_size=46, color=FLEX)))
+            vo.wait_until("d")
+            chain_ = VGroup(D.coin_stack(5, 0.6), Arrow(LEFT * 0.7, RIGHT * 0.7, stroke_width=7, color=WHITE), D.factory(1.9))
+            chain_.arrange(RIGHT, buff=0.4).move_to(RIGHT * 0.2 + UP * 0.8)
+            self.play(FadeOut(rows), FadeOut(frame), FadeOut(months), FadeIn(chain_),
+                      *self.phrase(label(r"long enough for money to matter", font_size=46, color=STICKY)))
         self.clear_scene()
 
     def two(self):

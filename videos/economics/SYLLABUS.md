@@ -72,7 +72,8 @@ A chapter that does not serve the part's story is cut, or moved to the part it s
 6. The takeaway, with a forward link (a payoff card).
 
 **Per part:**
-- An objectives card.
+- No objectives card in the film: it costs forty seconds before the first chapter. The question card says what the part
+  is for; the objectives are on the course page.
 - Definition, model, theorem, study and history cards. **(Econ)** A *study card* always shows the design (what
   varied and why), the sample, the estimate with its interval, and the Dial it moves.
 - **(Econ)** One **Play it** segment (§2.7) in the first third.
