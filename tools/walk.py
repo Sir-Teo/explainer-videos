@@ -30,6 +30,7 @@ import hashlib
 import importlib
 import json
 import multiprocessing as mp
+import multiprocessing.connection
 import os
 import re
 import signal
@@ -163,7 +164,8 @@ def look(scene, view) -> list[tuple]:
 def scene_job(job):
     film, module, cls, limit = job
     t0 = time.time()
-    gc.disable()        # a scene is a short-lived process that copies a great many small objects
+    gc.freeze()         # a scene copies a great many small objects: collect seldom, and never what was loaded before it
+    gc.set_threshold(200_000, 20, 50)
     signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError(f"over {limit} s")))
     signal.alarm(limit)
     got = {"film": film, "scene": cls, "faults": [], "frames": [], "seconds": 0.0}
@@ -332,6 +334,44 @@ def _walk(film, module, cls, got):
     got["seconds"] = round(renderer.time, 1)
 
 
+def _child(job, to) -> None:
+    to.send(scene_job(job))
+    to.close()
+    os._exit(0)
+
+
+def workers(jobs, n: int, most: int):
+    """``(job, what scene_job found)`` for each job as it ends, each in a process of its own, ``n`` at a time.  One that
+    is killed (the memory ran out) is tried once more when nothing else is running."""
+    ctx = mp.get_context("fork")
+    waiting, alone, on = list(jobs), [], {}
+    while waiting or alone or on:
+        while waiting and len(on) < n or (alone and not on and not waiting):
+            job, again = (waiting.pop(0), False) if waiting else (alone.pop(0), True)
+            here, there = ctx.Pipe(duplex=False)
+            p = ctx.Process(target=_child, args=(job, there))
+            p.start()
+            there.close()
+            on[here] = (p, job, again, time.time())
+            if again:
+                break
+        for here in mp.connection.wait(list(on), timeout=5):
+            p, job, again, _ = on.pop(here)
+            try:
+                got = here.recv()
+            except EOFError:
+                got = None
+            p.join()
+            if got is None and not again:
+                alone.append(job)
+                continue
+            yield job, got or {"film": job[0], "scene": job[2], "frames": [], "seconds": 0.0, "took": 0.0,
+                               "faults": [["crash", f"killed (exit {p.exitcode}): out of memory?", "", "", 0]]}
+        for p, _, _, since in on.values():
+            if time.time() - since > most + 60:     # stuck where the alarm does not reach
+                p.kill()
+
+
 # -------------------------------------------------------------------------------------------------------- the films
 def key_of(film: str) -> str:
     from explainer.paths import video_dir
@@ -414,28 +454,27 @@ def main() -> int:
     todo = {f: [(f, f"{video_package(f)}.{m}", c, args.timeout) for m, c, *_ in importlib.import_module(f"{video_package(f)}.manifest").SCENES
                 if not args.scenes or c in args.scenes] for f in names}
     crashed = 0
-    with mp.get_context("fork").Pool(args.j, maxtasksperchild=1) as pool:
-        waiting = {f: [pool.apply_async(scene_job, (j,)) for j in todo[f]] for f in names}
-        while waiting:      # a film is reported when it is done, not when the ones before it are
-            f = next((f for f in waiting if all(r.ready() for r in waiting[f])), None)
-            if f is None:
-                time.sleep(0.5)
-                continue
-            scenes = [r.get() for r in waiting.pop(f)]
-            if not args.scenes:
-                (OUT / f"{f}.json").write_text(json.dumps({"key": keys[f], "scenes": scenes}))
-            sheet(f, scenes)
-            n: dict = {}
+    done: dict = {f: {} for f in names}
+    for job, got in workers([j for f in names for j in todo[f]], args.j, args.timeout):
+        f = job[0]
+        done[f][job[2]] = got
+        if len(done[f]) < len(todo[f]):
+            continue
+        scenes = [done[f][j[2]] for j in todo[f]]       # a film is reported as soon as it is done
+        if not args.scenes:
+            (OUT / f"{f}.json").write_text(json.dumps({"key": keys[f], "scenes": scenes}))
+        sheet(f, scenes)
+        n: dict = {}
+        for s in scenes:
+            for k, *_ in s["faults"]:
+                n[k] = n.get(k, 0) + 1
+        crashed += n.get("crash", 0)
+        print(f"{f:10} {len(scenes):3} scenes {sum(s['seconds'] for s in scenes) / 60:5.1f} min  work {sum(s['took'] for s in scenes):5.0f} s  "
+              + "  ".join(f"{k} {v}" for k, v in sorted(n.items())), flush=True)
+        if args.scenes:
             for s in scenes:
-                for k, *_ in s["faults"]:
-                    n[k] = n.get(k, 0) + 1
-            crashed += n.get("crash", 0)
-            print(f"{f:10} {len(scenes):3} scenes {sum(s['seconds'] for s in scenes) / 60:5.1f} min  work {sum(s['took'] for s in scenes):5.0f} s  "
-                  + "  ".join(f"{k} {v}" for k, v in sorted(n.items())), flush=True)
-            if args.scenes:
-                for s in scenes:
-                    for x in s["faults"]:
-                        print("   ", s["scene"], *x)
+                for x in s["faults"]:
+                    print("   ", s["scene"], *x)
     return 1 if crashed else 0
 
 
