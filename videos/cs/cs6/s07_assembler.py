@@ -155,8 +155,9 @@ class Assembler(WatchScene):
                             VGroup(*[mono(o, 18) for o in p["out"]]).arrange(DOWN, aligned_edge=LEFT, buff=0.06))
                      .arrange(RIGHT, buff=0.35))
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to(LEFT * 1.6 + DOWN * 0.1)
+        x = max(r[0].get_right()[0] for r in rows) + 0.35
         for r in rows:
-            r[1].set_x(rows[0][1].get_x())
+            r[1].set_x(x)
             r[2].next_to(r[1], RIGHT, buff=0.35)
         side = VGroup(
             label(r"\texttt{li}: \ any 32-bit constant, \\ the top 22 bits by \texttt{lui}, \ the low 10 by \texttt{ori}",

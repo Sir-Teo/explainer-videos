@@ -155,6 +155,15 @@ class EventStrip(VGroup):
 # ---------------------------------------------------------------------------
 # the pipeline, live
 # ---------------------------------------------------------------------------
+class Packet(VGroup):
+    """An instruction in the pipeline: its text on a tinted chip."""
+
+    def appear(self):
+        self[0].set_stroke(opacity=1).set_fill(opacity=0.32)
+        self[1].set_opacity(1)
+        return self
+
+
 class PipelineFlow(VGroup):
     """Pebble's five-stage pipeline with instructions moving through it, from a recorded chart (the dict that
     ``videos/cs/cs7/compute.py``'s ``_chart`` returns: ``chart`` rows of stage -> sequence number plus ``events``,
@@ -228,7 +237,7 @@ class PipelineFlow(VGroup):
             txt.scale(sc)
             if txt.width > wmax - 0.12 * sc:
                 txt.width = wmax - 0.12 * sc
-            p = VGroup(box, txt.move_to(box))
+            p = Packet(box, txt.move_to(box))
             p.box = box
             p.move_to(self.slot("IF") + LEFT * (self.stage_w * 0.9 * sc))
             p.set_opacity(0)
@@ -270,7 +279,7 @@ class PipelineFlow(VGroup):
                 scene.add(p)
             target = self.slot(st)
             if seq not in where_prev:
-                moves.append(p.animate.move_to(target).set_opacity(1))
+                moves.append(p.animate.move_to(target).appear())
             elif where_prev[seq] != st:
                 moves.append(p.animate.move_to(target))
             else:  # held in place: stalled
@@ -329,6 +338,10 @@ class PipelineFlow(VGroup):
             self.cycle(scene, c, run_time=per_cycle, flash=flash)
             if on_cycle:
                 on_cycle(c)
+
+    def riders(self):
+        """The packets and bubbles, which stand on the instrument without being part of it."""
+        return [*self.packets.values(), *self.bubbles.get("all", [])]
 
     def everything(self):
         """Every mobject the run may have added (to clear them together)."""

@@ -102,7 +102,7 @@ class Remember(VoiceoverScene):
             if kind == "nmda":
                 if dep:
                     plug = Dot([cx + 0.5, y + 0.75, 0], radius=0.12, color=MG)
-                    g.add(plug, label(r"Mg$^{2+}$", font_size=18, color=MG).next_to(plug, UP, buff=0.06))
+                    g.add(plug, label(r"Mg$^{2+}$", font_size=18, color=MG).next_to(plug, RIGHT, buff=0.06))
                     if glu:
                         g.add(Arrow([cx, y + 0.35, 0], [cx, y - 0.95, 0], color=DATA, stroke_width=6, buff=0,
                                     max_tip_length_to_length_ratio=0.18),

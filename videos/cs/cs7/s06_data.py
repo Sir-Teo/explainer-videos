@@ -38,8 +38,8 @@ class Data(WatchScene):
                 self.play(Create(arrows[k]), Indicate(prog[k + 2], color=HEAD), run_time=0.45)
         self.play(VGroup(prog, arrows).animate.scale(0.6).to_corner(UL, buff=0.35), FadeIn(flow.boxes),
                   FadeIn(flow.regs), FadeIn(flow.readouts), run_time=1.0)
-        card = self.predict(rf"No tricks: \ an instruction waits in decode \ until its operand is written back. "
-                            rf"\ How many cycles for these {n}?",
+        card = self.predict(rf"No tricks: \ an instruction waits in decode \\ until its operand is written back. "
+                            rf"\\ How many cycles for these {n}?",
                             [rf"{n + 4}", rf"{d['cycles']}", rf"{5 * n}"],
                             narration="Suppose the only rule is: wait in decode until your operand has been written "
                                       f"back. How many cycles for these {n}? {n + 4}, as if nothing happened? "

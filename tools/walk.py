@@ -64,7 +64,7 @@ def look(scene, view) -> list[tuple]:
     from manim import ValueTracker, VMobject
 
     from explainer.director import box, is_text
-    from explainer.legible import ground, luminance
+    from explainer.legible import ground, luminance, shade
 
     x0, x1, y0, y1 = view
     texts, shapes, order = [], [], 0
@@ -111,7 +111,7 @@ def look(scene, view) -> list[tuple]:
         under = ground(o, b, [(n, x, xb) for n, x, xb, f, _ in shapes if f > 0.6])
         if glyphs and getattr(m, "background_rectangle", None) is None:
             ink = glyphs[len(glyphs) // 2]
-            back = luminance(under.get_fill_color()) if under is not None else 0.006
+            back = shade(under) if under is not None else 0.006
             a, c = luminance(ink.get_fill_color()) * ink.get_fill_opacity() + back * (1 - ink.get_fill_opacity()), back
             ratio = (max(a, c) + 0.05) / (min(a, c) + 0.05)
             if ratio < 1.7 and ink.get_fill_opacity() > 0.6 and len(glyphs) > 2:

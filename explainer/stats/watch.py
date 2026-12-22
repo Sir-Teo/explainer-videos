@@ -168,6 +168,7 @@ def predict_card(question: str, options, font_size=26, max_width=12.6) -> VGroup
         card.width = max_width
     if card.height > 7.2:
         card.height = 7.2
+    panel.wide_shot = card.width > 10.5         # it fills the frame as it is; closer would cut its edges
     card.panel, card.head, card.question, card.options = panel, head, q, opts
     return card
 

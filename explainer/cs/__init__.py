@@ -417,13 +417,17 @@ def ledger_table(rows: list[dict], shown: int | None = None, highlight=(), lo=-9
         out.add(row)
     bottom = -(len(rows) - 1) * row_h - 0.35
     axis = VGroup(Line([x0, 0.4, 0], [x0, bottom, 0], color=GREY_C, stroke_width=1.5))
+    free = -np.inf
     for sec, name in ((1e-6, r"$\mu$s"), (1.0, r"second"), (86400.0, r"day"), (3.15e7, r"year"),
                       (3.15e9, r"century"), (4.35e17, r"age of the universe")):
         e = np.log10(sec)
         if lo <= e <= hi:
             x = x0 + (e - lo) * scale
             axis.add(DashedLine([x, 0.4, 0], [x, bottom, 0], color=GREY_D, stroke_width=1, dash_length=0.06))
-            axis.add(label(name, font_size=15, color=GREY_B).move_to([x, bottom - 0.22, 0]))
+            tick = label(name, font_size=15, color=GREY_B).move_to([x, bottom - 0.22, 0])
+            if tick.get_left()[0] > free:       # a short axis names only the marks it has room for
+                axis.add(tick)
+                free = tick.get_right()[0] + 0.12
     g = VGroup(axis, out)
     g.rows, g.axis = out, axis
     return g.move_to(ORIGIN)

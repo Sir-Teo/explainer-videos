@@ -25,6 +25,12 @@ def contrast(a: float, b: float) -> float:
     return (max(a, b) + 0.05) / (min(a, b) + 0.05)
 
 
+def shade(m) -> float:
+    """The luminance of a shape as it is seen: a translucent one lets the dark background through."""
+    a = m.get_fill_opacity()
+    return luminance(ManimColor([a * x + (1 - a) * y for x, y in zip(m.get_fill_color().to_rgb(), DARK.to_rgb())]))
+
+
 def layers(mobjects, is_text, box):
     """``(texts, fills, lines)`` in the order they are drawn: ``(order, mobject, box, ...)``."""
     texts, fills, lines = [], [], []
@@ -104,8 +110,8 @@ def tidy(scene, coming, is_text, box, moving=()) -> None:
         if id(m) not in new or b is None:
             continue
         under = ground(o, b, fills)
-        if under is not None and under.get_fill_opacity() > 0.75:
-            back = luminance(under.get_fill_color())
+        if under is not None:
+            back = shade(under)
             for g in glyphs:
                 if g.get_fill_opacity() > 0.6:
                     now = contrast(luminance(g.get_fill_color()), back)

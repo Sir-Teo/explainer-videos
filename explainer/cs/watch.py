@@ -250,13 +250,20 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         x = f.get_left()[0] + buff * s + new_w / 2 if np.allclose(side, LEFT) else \
             f.get_right()[0] - buff * s - new_w / 2
         mob._room = (center, k)
-        self.play(mob.animate.scale(k).move_to([x, center[1], 0]), run_time=run_time)
+        self.play(*self._carry(mob, k, [x, center[1], 0]), run_time=run_time)
         return mob
+
+    def _carry(self, mob, k, to):
+        """Scale ``mob`` by ``k`` and move it ``to`` a point, with what its run has put on the screen (``riders``)."""
+        c, to = mob.get_center().copy(), np.array(to, float)
+        riders = [m for m in getattr(mob, "riders", list)() if m in self.mobjects]
+        return [mob.animate.scale(k).move_to(to)] + [
+            m.animate.scale(k).move_to(to + k * (m.get_center() - c)) for m in riders]
 
     def give_back_anim(self, mob):
         center, k = mob._room
         del mob._room
-        return mob.animate.scale(1 / k).move_to(center)
+        return AnimationGroup(*self._carry(mob, 1 / k, center))
 
     def give_back(self, mob, run_time=0.8):
         self.play(self.give_back_anim(mob), run_time=run_time)

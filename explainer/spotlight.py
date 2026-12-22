@@ -71,7 +71,8 @@ def read(m, box, is_text):
         bar = rect and min(w, h) < 0.12
         if not (holds or bar or max(w, h) < 0.3):
             return None
-    spoken = [t for t in out if set(_plain(t[0])) - set("`'\"“”")]       # a quotation card's ornamental mark is not said
+    spoken = [t for t in out if set(_plain(t[0])) - set("`'\"“”")       # not a quotation card's ornamental mark, nor
+              and max(ManimColor(t[1]).to_rgb()) >= 0.3]                # the dark words on a chip beside the sentence
     return (spoken or out) if b else None
 
 
@@ -192,8 +193,8 @@ def set_large(items, fs, room, wrapped, fill="#101820"):
     W = min(room[1] - room[0], 12.4) - 0.9
     H = room[3] - room[2] - 0.5
     accent = next((c for _, c, _, _ in items if not _grey(c)), ManimColor(WHITE))
-    while True:
-        words = VGroup(*[wrapped(t, W, fs, c) for t, c, _, _ in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
+    while True:         # a dark ink was for the chip it stood on
+        words = VGroup(*[wrapped(t, W, fs, WHITE if max(ManimColor(c).to_rgb()) < 0.3 else c) for t, c, _, _ in items]).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         if words.height <= H or fs <= READ:
             break
         fs = max(READ, fs - 2.0)

@@ -75,7 +75,7 @@ class Giffen(VoiceoverScene):
             DashedLine(a.c2p(0, p_lo), a.c2p(12, p_lo), color=GREY_D, stroke_width=1.5),
             DashedLine(a.c2p(0, p_hi), a.c2p(12, p_hi), color=GREY_D, stroke_width=1.5))
         rule = VGroup(label(rf"middle zone: \ $\varepsilon = \dfrac{{r}}{{1-r}} = {d['giffen']:.2f}$ \ at \$1.20",
-                            font_size=26, color=GIFF),
+                            font_size=22, color=GIFF),
                       label(r"$r$: \ fish calories per dollar \\ over coconut calories per dollar", font_size=22,
                             color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
         rule.next_to(names, DOWN, buff=0.45).align_to(names, LEFT)

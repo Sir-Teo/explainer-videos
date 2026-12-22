@@ -94,7 +94,7 @@ class Laundry(WatchScene):
                      r"1 + \frac{t}{o}", font_size=44).next_to(f1, DOWN, buff=0.5)
         f2[0].set_color(YES)
         w1 = why(r"each register adds $o$", font_size=28).next_to(f1, RIGHT, buff=0.4)
-        w2 = why(r"registers, not logic, set the limit", font_size=28).next_to(f2, RIGHT, buff=0.4)
+        w2 = why(r"registers, not logic, \\ set the limit", font_size=28).next_to(f2, RIGHT, buff=0.4)
         with self.voiceover(
             "Now the arithmetic. Say an instruction is t of logic, cut into k equal stages, and every pipeline "
             "register adds a little overhead, o. <bookmark mark='a'/> The cycle is t over k, plus o. <bookmark "

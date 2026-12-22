@@ -75,6 +75,7 @@ class Intermission(SoundScene):
         for c in NAMED:
             j = codes.index(c)
             lab = label(SHORT[c], font_size=16, color=CAT_COLOR[c])
+            lab.set_stroke(config.background_color, width=4, opacity=1, background=True)     # read across the trails
             lab.j_ = j
             names.add(lab)
 

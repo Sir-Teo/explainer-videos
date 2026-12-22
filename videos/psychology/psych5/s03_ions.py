@@ -161,7 +161,7 @@ class Ions(VoiceoverScene):
         rest = Dot(ax.c2p(np.log10(d["rest_ratio"]), d["rest_v"]), radius=0.11, color=K)
         peak = Dot(ax.c2p(np.log10(d["peak_ratio"]), d["peak_v"]), radius=0.11, color=NA)
         rest_l = label(r"at rest", font_size=24, color=K).next_to(rest, UP, buff=0.1)
-        peak_l = label(r"at the peak of the signal", font_size=24, color=NA).next_to(peak, DR, buff=0.12)
+        peak_l = label(r"at the peak of the signal", font_size=24, color=NA).next_to(peak, DOWN, buff=0.6).shift(RIGHT * 0.1)
         side = VGroup(
             wrapped_label(r"A membrane open to both ions settles between the two batteries, nearer the one "
                           r"whose channels are more open.", 4.4, 27, WHITE),
