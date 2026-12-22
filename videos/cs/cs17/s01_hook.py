@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, big, load, mono, words)
 
@@ -74,16 +78,6 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"hashing: \ expected $O(1)$, \ and how an adversary breaks it", font_size=27, color=DATA),
-            label(r"linear probing's $\tfrac12\bigl(1 + 1/(1-\alpha)^2\bigr)$, \ measured", font_size=27,
-                  color=CTRL),
-            label(r"balanced trees: \ guarantees instead of expectations", font_size=27, color=LAM),
-            label(r"amortized structures: \ splay trees, \ Fibonacci heaps, \ union--find", font_size=27,
-                  color=YES),
-            label(r"the Job with a hash table: \ ledger row 8", font_size=27, color=COST),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Here is where we are going. <bookmark mark='a'/> Hashing, which makes insert and find "
             "constant time on average, and the attack that breaks a careless hash function. <bookmark "
@@ -93,10 +87,13 @@ class Hook(WatchScene):
             "Fibonacci heaps and union–find. <bookmark mark='e'/> And the Job with a hash table: ledger "
             "row eight."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.magnifier(1.1), D.bookshelf(2.8), buff=0.9), r"how do you find one thing among millions?", HEAD),
+                B.Panel(B.row(pix.mono("whale", DATA, 84), B.arrow(), pix.math("h", HEAD, 140), B.arrow(), pix.cells([""] * 6, color=DATA, lit=(4,), side=0.8), buff=0.4), r"hashing: jump straight to it", DATA),
+                B.Panel(B.row(B.named(label(r"Knuth", font_size=84, color=CTRL), r"1963", GREY_A, 56), pix.cells([""] * 8, color=CTRL, lit=(2, 3, 4, 5), side=0.85), buff=0.9), r"linear probing, and the first analysis", CTRL),
+                B.Panel(B.row(pix.tree(("8", ("4", "2", "6"), ("12", "10", "14")), dx=1.4, dy=1.15, color=LAM, r=0.42, size=44), B.pic("shield_check", 2.0), buff=0.9), r"balanced trees: a guarantee", LAM),
+                B.Panel(B.bars([(1, "", "", YES), (1, "", "", YES), (4, "", "", NO), (1, "", "", YES), (1, "", "", YES), (1, "", "", YES)], 0.8, 0.3), r"cheap over a whole sequence", YES),
+                B.Panel(B.row(D.bookshelf(2.6), B.arrow(), pix.cells([""] * 6, color=COST, lit=(1, 4), side=0.85), buff=0.7), r"and the Job, with a hash table", COST),
+            ])
         self.clear_scene()
 

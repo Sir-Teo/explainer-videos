@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, mono, region)
 
@@ -175,27 +179,13 @@ class Frontier(WatchScene):
 
 
     def open(self):
-        head = label(r"Open questions", font_size=36).to_edge(UP, buff=0.35)
-        qs = VGroup(
-            label("spilling research: distinguish fixed/input register counts, holes and cost models", font_size=21, color=GREY_A),
-            label(r"extracting the cheapest program from an e-graph is NP-hard when costs are shared: \ which "
-                  r"cost models are tractable?", font_size=21, color=GREY_A),
-            label("verified optimization: compare supported features, targets and measured workloads",
-                  font_size=21, color=GREY_A),
-            label("loop synthesis adds state, memory, invariants and termination questions",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.6)
-        star = label(r"$\bigstar$ \ the part's research problem takes the first one", font_size=22,
-                     color=HEAD).to_edge(DOWN, buff=0.6)
         with self.voiceover("These directions require carefully stated problems. <bookmark mark='a'/> Strict SSA makes uniform-register graph coloring tractable. Spill selection and copy coalescing add different optimization problems. For spill-everywhere without holes, a fixed number of registers already has known polynomial algorithms; allowing that number as input can make the chordal-graph problem hard. The notes separate these cases. <bookmark mark='b'/> E-graph extraction depends on whether costs count expression occurrences or shared computations. Some formulations admit simple dynamic programming; sharing and extra constraints can create harder problems. <bookmark mark='c'/> Verified optimization also faces an engineering frontier: supported language features, target coverage, proof effort, compilation time and generated-code performance. CompCert's published speed comparisons name particular targets and compiler versions. They are not a universal ranking against current optimization levels. <bookmark mark='d'/> Extending synthesis and validation to loops adds state, memory, invariants and termination questions. No five-instruction cutoff defines that entire field. <bookmark mark='e'/> Our starred exercise starts by reproducing a known restricted spilling result, then asks for a precisely scoped research investigation.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, q in zip('abcd', qs):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(q, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-            vo.wait_until('e')
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),
+                B.Panel(B.row(pix.cells(("a", "b", "c"), color=FUNC, side=1.2, size=62), B.named(pix.cells(("d",), color=NO, side=1.2, size=62), r"to memory", NO, 50), pix.math("?", HEAD, 170), buff=0.8), r"too few registers: which values must leave?", GREY_A),
+                B.Panel(B.row(pix.over(pix.mono("x * 2", CODE, 72), pix.mono("x + x", CODE, 72), pix.mono("x << 1", CODE, 72), buff=0.3), D.price_tag("$$$", 2.2, HEAD), buff=1.1), r"many equal programs: pick the cheapest", GREY_A),
+                B.Panel(B.row(B.pic("shield_check", 2.4), B.pic("gauge_face", 2.2), buff=1.0), r"proved compilers, as fast as the others?", GREY_A),
+                B.Panel(B.row(B.pic("repeat", 2.4), pix.math("?", HEAD, 180), buff=0.9), r"finding programs that loop", GREY_A),
+                B.Panel(B.row(pix.cells(("a", "b", "c"), color=FUNC, side=1.1, size=58), B.pic("clipboard", 2.4), buff=1.0), r"the research problem: the first one", HEAD),
+            ])
         self.clear_scene()

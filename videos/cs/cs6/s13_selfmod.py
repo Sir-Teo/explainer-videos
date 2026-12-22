@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -80,15 +84,6 @@ class SelfMod(WatchScene):
 
     # ------------------------------------------------------------------
     def why_not(self):
-        head = label(r"Why modern programs don't", font_size=38).to_edge(UP, buff=0.35)
-        pts = VGroup(
-            label(r"1949: \ the Manchester Mark 1's \textit{B-lines}, \ the first index registers: \\ base plus offset, "
-                  r"\ as Pebble's \texttt{lw t0, 8(s0)}, \ made the trick unnecessary", font_size=24, color=HIST),
-            label(r"pipelines and caches fetch instructions early \ (Parts 7 and 9): \\ a rewritten instruction may "
-                  r"already be on its way, \ stale", font_size=24, color=GREY_A),
-            label("write xor execute: \\ restrict simultaneous write and execute permissions \\\\ a code-injection defence, \\ not complete attack prevention (Part 55)", font_size=24, color=NO),
-            label("a JIT can generate machine code at runtime, \\ then arrange executable permissions \\ (Part 15)", font_size=24, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(DOWN * 0.15)
         with self.voiceover(
             "Self-modifying code has almost disappeared, for three reasons. <bookmark mark='a'/> The first was "
             "invented in 1949 at Manchester: the B-lines, the first index registers, which add a register to an "
@@ -101,9 +96,11 @@ class SelfMod(WatchScene):
             "just-in-time compiler compiles hot code to machine code while your page runs, writes it into memory as "
             "data, and only then flips that memory to executable. Code is data, still."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p_ in zip("abcd", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p_, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("code_page", 2.2), B.pic("quill", 2.0), pix.cross(1.2), buff=0.8), r"code that rewrites itself: almost gone", HEAD),
+                B.Panel(B.row(pix.mono("lw t0, 8(s0)", CODE, 80), B.arrow(), pix.math(r"s_0 + 8", HIST, 130), buff=0.7), r"1949: index registers made it needless", HIST),
+                B.Panel(B.row(pix.box(r"new", YES, 60), pix.math(r"\neq", NO, 120), pix.box(r"old copy", NO, 60), B.arrow(), D.chip(2.0), buff=0.5), r"the old copy may already be on its way", GREY_A),
+                B.Panel(B.row(pix.box(r"write", DATA, 76), pix.math(r"\text{or}", GREY_B, 80), pix.box(r"execute", CTRL, 76), B.pic("lock", 2.0), buff=0.5), r"a page may be one, not both at once", NO),
+                B.Panel(B.row(B.named(B.pic("browser", 2.0), r"hot code", GREY_A, 50), B.arrow(), B.named(pix.box(r"write", DATA, 60), r"as data", GREY_A, 50), B.arrow(), B.named(pix.box(r"execute", CTRL, 60), r"as code", GREY_A, 50), buff=0.5), r"yet your browser does it, carefully fenced", YES),
+            ])
         self.clear_scene()

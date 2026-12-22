@@ -22,8 +22,6 @@ class Lsh(WatchScene):
         self.chapter(13, r"Near-duplicates: \ MinHash and LSH", r"Which of 600 million pairs are alike?", lit=(1997, 1998), extra=((1997, r"Broder's MinHash"), (1998, r"Indyk--Motwani LSH")), part=PART, said='Chapter thirteen. Near-duplicates: MinHash and locality-sensitive hashing.')
 
     def jaccard(self):
-        a = r"the king's attorney is informed by a friend to the throne"
-        b = r"the king's attorney is informed by a friend of the throne"
         def shingles():
             w = pix.cells(("the", "king's", "attorney", "is", "informed", "by", "a"), color=GREY_B, side=1.5, size=50)
             lines = VGroup(*[Line([w[k].get_left()[0] + 0.1, -0.95 - 0.32 * k, 0], [w[k + 4].get_right()[0] - 0.1, -0.95 - 0.32 * k, 0], stroke_width=12, color=c) for k, c in enumerate((DATA, LAM, YES))])

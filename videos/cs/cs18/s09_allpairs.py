@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, draw_graph,
                                    grid_table, load, mono, words)
@@ -114,15 +118,6 @@ class AllPairs(WatchScene):
         self.clear_scene()
 
     def minplus(self):
-        head = label(r"Shortest paths are matrix products", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            MathTex(r"(A \star B)_{ij} = \min_k \bigl(A_{ik} + B_{kj}\bigr)", font_size=38, color=YES),
-            label(r"the \textbf{min-plus} product: \ ordinary matrix multiplication with $(+, \times)$ replaced by "
-                  r"$(\min, +)$", font_size=22, color=GREY_A),
-            label("with zero diagonal, \\ $W^{\\star k}$ holds walks of at most $k$ edges; \\ squaring $\\lg V$ times gives all of them", font_size=22, color=GREY_A),
-            label("ordinary products have fast algorithms; \\\\ subtraction-based tricks do not automatically give fast min-plus products", font_size=22, color=HEAD),
-            label("\\textbf{the APSP conjecture}: \\ general weighted APSP: \\ no $O(V^{3-\\varepsilon})$ in the stated model \\ (Part 16's frontier; \\ Part 27)", font_size=21, color=NO),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "All-pairs distances also have an algebraic form. <bookmark mark='a'/> Define the i-j entry "
             "of a product as the minimum over k of a i-k plus b k-j. <bookmark mark='b'/> This is the "
@@ -134,9 +129,12 @@ class AllPairs(WatchScene):
             "fixed polynomial improvement below cubic time in its stated model. Restricted weight ranges "
             "and graph classes have different algorithms and are not ruled out by this broad slogan."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(steps[0]))
-            for mk, s in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(Indicate(s, color=YES) if mk == "a" else FadeIn(s), run_time=.7)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.graph({"a": (-1.3, 0.9), "b": (1.3, 0.9), "c": (0, -1.2)}, ["ab", "bc", "ac"], r=0.42), B.arrow(), pix.grid([[0, 1, 1], [1, 0, 1], [1, 1, 0]], on=YES, side=0.8), buff=0.9), r"every distance, as a matrix", HEAD),
+                B.Panel(B.row(pix.graph({"i": (-2.4, 0), "k": (0, 1.0), "j": (2.4, 0)}, ["ik", "kj"], directed=True, lit=("k",), r=0.5, hot=("ik", "kj")), pix.math(r"\min_k\,(A_{ik} + B_{kj})", YES, 100), buff=0.8), r"from $i$ to $j$, through the best $k$", YES),
+                B.Panel(B.row(pix.math(r"(+, \times)", GREY_B, 140), B.arrow(), pix.math(r"(\min, +)", YES, 140), buff=0.8), r"the min-plus product", GREY_A),
+                B.Panel(B.row(*[x for k in (r"W", r"W^2", r"W^4", r"W^8") for x in (pix.math(k, YES, 120), B.arrow(0.9))][:-1], buff=0.35), r"square it, and paths grow twice as long", YES),
+                B.Panel(B.row(pix.math(r"n^{2.37}", GREY_B, 140), pix.cross(1.1), pix.math(r"\text{no subtraction}", HEAD, 80), buff=0.8), r"the fast tricks do not carry over", HEAD),
+                B.Panel(pix.math(r"V^{3 - \varepsilon}\ ?", NO, 200), r"the conjecture: no such algorithm, in general", NO),
+            ])
         self.clear_scene()

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region, tree)
 
@@ -15,50 +19,13 @@ class Languages(WatchScene):
         self.chapter(1, r"Languages as sets of strings", r"What does it mean to recognize a language?", lit=(1956,), extra=((1956, r"Chomsky: \ three models of language"),), part=PART, said="Chapter one. Languages as sets of strings.")
 
     def sets(self):
-        head = label(r"A language is a set of strings", font_size=36).to_edge(UP, buff=0.35)
-        defs = VGroup(
-            label(r"an alphabet $\Sigma$: \ a finite set of symbols, \ say $\{0, 1\}$", font_size=22, color=GREY_A),
-            label(r"a string: \ a finite sequence of them, \ including the empty string $\varepsilon$", font_size=22,
-                  color=GREY_A),
-            label(r"a language: \ \textit{any} set of strings, \ $L \subseteq \Sigma^*$", font_size=22, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(head, DOWN, buff=0.4)
-        rows = [
-            (r"binary numbers divisible by 3", ["0", "11", "110", "1001"], ["10", "111"], DATA),
-            (r"balanced parentheses", ["()", "(())()", "((()))"], ["())(", "(()"], CTRL),
-            (r"$a^n b^n$: \ some $a$'s, \ then as many $b$'s", ["ab", "aabb", "aaabbb"], ["aab", "abab"], YES),
-            (r"palindromes over $\{a, b\}$", ["abba", "aba", "baab"], ["ab", "abab"], FUNC),
-            (r"Pebble programs", ["the Job"], ["fn f( {"], NO),
-        ]
-        g = VGroup()
-        for name, ins, outs, c in rows:
-            r = VGroup(label(name, font_size=21, color=c),
-                       VGroup(*[Text(s, font="DejaVu Sans Mono", font_size=17, color=YES) for s in ins]).arrange(
-                           RIGHT, buff=0.3),
-                       VGroup(*[Text(s, font="DejaVu Sans Mono", font_size=17, color=NO) for s in outs]).arrange(
-                           RIGHT, buff=0.3))
-            r[0].move_to([-6.6, 0, 0], aligned_edge=LEFT)
-            r[1].move_to([-0.6, 0, 0], aligned_edge=LEFT)
-            r[2].move_to([3.6, 0, 0], aligned_edge=LEFT)
-            g.add(r)
-        g.arrange(DOWN, buff=0.32, aligned_edge=LEFT).next_to(defs, DOWN, buff=0.55)
-        for r in g:
-            r[0].align_to([-6.6, 0, 0], LEFT)
-            r[1].align_to([-0.6, 0, 0], LEFT)
-            r[2].align_to([3.6, 0, 0], LEFT)
-        hdr = VGroup(label(r"in $L$", font_size=18, color=YES).move_to([-0.3, 0, 0], aligned_edge=LEFT),
-                     label(r"not in $L$", font_size=18, color=NO).move_to([3.6, 0, 0], aligned_edge=LEFT)).next_to(
-            g, UP, buff=0.15)
-        hdr[0].align_to([-0.6, 0, 0], LEFT)
-        hdr[1].align_to([3.6, 0, 0], LEFT)
         with self.voiceover("A formal language is a set of strings. <bookmark mark='a'/> First fix a finite alphabet, such as zero and one. A string is a finite sequence of symbols; epsilon is the empty string. A language may contain finitely or infinitely many strings. <bookmark mark='b'/> Examples include binary multiples of three, balanced parentheses, equal runs of a's and b's, and palindromes. <bookmark mark='c'/> A programming language also has a syntactic language: strings admitted by its grammar. The Job is such a Pebble program; a missing parenthesis may break its syntax. Type rules and other semantic checks impose additional conditions, beyond what this parser establishes.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(LaggedStart(*[FadeIn(d) for d in defs], lag_ratio=0.4), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(hdr), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in g[:4]], lag_ratio=0.4), run_time=4)
-            vo.wait_until('c')
-            self.play(FadeIn(g[4], shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Ellipse(width=5.4, height=3.0, stroke_width=6, color=HEAD), buff=0).add(*[pix.mono(s, YES, 56).move_to(p) for s, p in (("0", [-1.5, 0.5, 0]), ("11", [0, 0.8, 0]), ("110", [1.2, 0, 0]), ("1001", [-0.5, -0.6, 0]))]), r"a language is a set of strings", HEAD),
+                B.Panel(B.row(pix.cells(("0", "1"), color=DATA, side=1.3, size=70), B.arrow(), pix.mono("0110", YES, 100), pix.math(r"\varepsilon", GREY_A, 150), buff=0.9), r"an alphabet; strings; and the empty one", GREY_A),
+                B.Panel(pix.over(*[B.row(label(n, font_size=52, color=c), pix.mono(s, c, 64), pix.tick(0.55), pix.mono(b, GREY_B, 64), pix.cross(0.55), buff=0.5) for n, s, b, c in ((r"multiples of 3", "1001", "111", DATA), (r"balanced", "(())()", "(()", CTRL), (r"palindromes", "abba", "abab", FUNC))], buff=0.45), r"some strings are in, and some are not", WHITE),
+                B.Panel(B.row(B.pic("code_page", 2.4), pix.tick(1.0), pix.mono("fn f( {", GREY_B, 84), pix.cross(1.0), buff=0.7), r"Pebble programs are a language too", YES),
+            ])
         self.clear_scene()
 
     def recognize(self):

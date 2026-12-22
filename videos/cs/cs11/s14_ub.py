@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -132,36 +136,18 @@ class Undefined(WatchScene):
         self.clear_scene()
 
     def sanitizers(self):
-        sa = load("sanitize")["cases"]
-        head = label(r"Catching it as it happens: \ sanitizers", font_size=34).to_edge(UP, buff=0.3)
-        rows = [(r"\texttt{x + 1} for the largest \texttt{int}", r"\texttt{-fsanitize=undefined}", "overflow", DATA),
-                (r"write one element past a 64-byte \texttt{malloc}", r"\texttt{-fsanitize=address}", "heap", NO),
-                (r"read a block after \texttt{free}", r"\texttt{-fsanitize=address}", "freed", CTRL),
-                (r"write one byte past a stack array", r"\texttt{-fsanitize=address}", "stack", FUNC)]
-        g = VGroup()
-        for bug, flag, key, c in rows:
-            rep = sa[key]["report"]
-            where = sa[key]["where"]
-            where = where.split(" is ", 1)[1] if " is " in where else ""
-            body = VGroup(Text(rep[:78], font="DejaVu Sans Mono", font_size=15, color=c))
-            if where:
-                body.add(Text(where[:78], font="DejaVu Sans Mono", font_size=13, color=GREY_B))
-            body.arrange(DOWN, aligned_edge=LEFT, buff=0.06)
-            g.add(VGroup(VGroup(label(bug, font_size=20, color=GREY_A), label(flag, font_size=16, color=GREY_B))
-                         .arrange(RIGHT, buff=0.3), body).arrange(DOWN, aligned_edge=LEFT, buff=0.1))
-        g.arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.5).to_edge(LEFT, buff=0.8)
-        foot = note(r"each report also names the source line, \ and for the heap, \ where the block was allocated",
-                    font_size=17).to_edge(DOWN, buff=0.35)
+        def cellsw(n, at, own, color):
+            # n cells the program owns, and the one it touches
+            k = max(n, at + 1)
+            return pix.cells([""] * k, colors=[own if i < n and i != at else NO if i == at else GREY_D for i in range(k)], lit=(at,), hue=NO, side=1.0)
         with self.voiceover("The practical defence is to catch undefined behaviour as it happens. <bookmark mark='a'/> Compile with the undefined-behaviour sanitizer, and our overflowing addition stops to report it: the largest int plus one cannot be represented in type int. <bookmark mark='b'/> AddressSanitizer catches memory errors: a write just past the end of a sixty-four-byte block from malloc, <bookmark mark='c'/> a read from a block already freed, <bookmark mark='d'/> and a write past an array on the stack, the very bug of the next chapter. Each report gives the address, the line of source, and for the heap, where the block was allocated.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, r in zip('abcd', g):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.magnifier(1.1), pix.mono("-fsanitize", FUNC, 90), buff=0.7), r"catch it as it happens", HEAD),
+                B.Panel(B.row(pix.mono("2147483647 + 1", DATA, 80), pix.cross(1.1), buff=0.7), r"one more than an int can hold", DATA),
+                B.Panel(B.row(cellsw(6, 6, YES, NO), B.arrow(1.2, NO).rotate(PI), buff=0.3), r"one step past the block", NO),
+                B.Panel(B.row(B.crossed(pix.cells([""] * 4, color=GREY_B, side=1.1)), B.arrow(1.2, CTRL).rotate(PI), pix.mono("p", CTRL, 110), buff=0.4), r"reading what was already freed", CTRL),
+                B.Panel(B.row(pix.over(pix.box(r"return address", NO, 50, w=4.6, h=0.9), pix.box(r"array", FUNC, 50, w=4.6, h=1.6), buff=0.05), Arrow([0, -1.3, 0], [0, 1.0, 0], buff=0, stroke_width=12, color=NO), buff=0.5), r"past an array on the stack: next chapter's bug", FUNC),
+            ])
         self.clear_scene()
 
     def shadow(self):

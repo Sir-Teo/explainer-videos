@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
@@ -123,23 +127,25 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 30, \ Public Keys", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"Diffie--Hellman: \ a secret agreed in public", DATA),
-            (r"RSA from scratch, \ and how factoring attacks it", YES),
-            (r"elliptic curves: \ the chord, \ the tangent, \ and Curve25519", LAM),
-            (r"TLS 1.3 between two machines; \ lattices and ML-KEM", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act V: \ limits and secrets", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
+        def elliptic():
+            # y^2 = x^3 - 2x + 2
+            top = [np.array([x, np.sqrt(max(x ** 3 - 2 * x + 2, 0)), 0]) for x in np.linspace(-1.7692, 1.9, 60)]
+            pts = [p * [1, -1, 1] for p in reversed(top)] + top
+            return VMobject(stroke_width=8, color=LAM).set_points_smoothly(pts).scale(0.62)
         with self.voiceover(
-            "Next time: public keys. Everything in this part assumed the two sides already share a key. Part 30 "
-            "shows how two strangers can agree on one while everyone listens: Diffie and Hellman's exchange, RSA "
-            "built from scratch, elliptic curves, and a full TLS handshake between two of our machines, ending with "
+            "Next time: public keys. Everything in this part assumed the two sides already share a key. <bookmark mark='a'/> Part 30 "
+            "shows how two strangers can agree on one while everyone listens: Diffie and Hellman's exchange, <bookmark mark='b'/> RSA "
+            "built from scratch, <bookmark mark='c'/> elliptic curves, <bookmark mark='d'/> and a full TLS handshake between two of our machines, <bookmark mark='e'/> ending with "
             "the lattices meant to survive a quantum computer. Part 30, Public Keys."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.person(2.0, DATA), "", DATA), B.pic("key", 1.6), B.named(D.person(2.0, YES), "", YES), buff=0.8), r"so far: they already share a key", HEAD),
+                B.Panel(B.row(D.person(2.0, DATA), B.pic("speech", 1.7), B.pic("eye", 1.5), B.pic("speech", 1.7), D.person(2.0, YES), buff=0.5), r"strangers agree while everyone listens", DATA),
+                B.Panel(pix.math(r"m^e \bmod N", YES, 220), r"RSA, from scratch", YES),
+                B.Panel(B.row(elliptic(), buff=0), r"elliptic curves", LAM),
+                B.Panel(B.row(D.laptop(2.6), B.pic("lock", 1.9), D.laptop(2.6), buff=0.8), r"TLS, between two of our machines", HEAD),
+                B.Panel(B.row(VGroup(*[Dot([0.7 * i + 0.25 * j, 0.62 * j, 0], radius=0.09, color=LAM) for i in range(-3, 4) for j in range(-2, 3)]), B.pic("qubit", 2.2), pix.tick(1.1), buff=1.0), r"lattices, against a quantum computer", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

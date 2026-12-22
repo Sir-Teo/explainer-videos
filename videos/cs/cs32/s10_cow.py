@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, NO, PART, YES, load, mono)
 
@@ -77,17 +81,6 @@ class Cow(WatchScene):
         self.clear_scene()
 
     def measured(self):
-        d = load("cow")
-        head = label(r"Measured on this machine", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup(*[label(t, font_size=24, color=c) for t, c in (
-            (rf"a parent using {d['mib']} MiB forks: \ {d['fork_ms']:.1f} ms \ (copying tables, \ not memory)", WHITE),
-            (rf"the child's first write to each page: \ {d['cow_ns'] / 1000:.1f} $\mu$s \ (a fault and a 4 KiB copy)",
-             NO),
-            (rf"its second write: \ {d['after_ns']:.0f} ns \ (an ordinary store)", YES),
-            (r"Part 31: \ fork with 1 GiB in use took 33 ms; \ the cost is the tables, \ and it grows with memory",
-             GREY_A),
-            (r"so a forked child that writes all its memory pays the copy anyway, \ one fault at a time", HEAD))]
-                     ).arrange(DOWN, buff=0.38, aligned_edge=LEFT).next_to(head, DOWN, buff=0.7)
         with self.voiceover(
             "On this machine: <bookmark mark='a'/> a parent using two hundred and fifty-six mebibytes forks in under "
             "six milliseconds, because only the tables are copied. <bookmark mark='b'/> Then the child writes one byte "
@@ -96,25 +89,17 @@ class Cow(WatchScene):
             "mark='d'/> Part 31's fork with a gibibyte took thirty-three milliseconds, all of it tables. <bookmark "
             "mark='e'/> And a child that writes all its memory still pays for the copy in the end, one fault at a time."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcde", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.laptop(3.0), B.pic("clock", 2.4), buff=0.9), r"measured on this machine", HEAD),
+                B.Panel(B.row(B.named(B.say_("256", DATA, 130), r"MiB in use", GREY_A, 54), B.arrow(), B.named(pix.math("< 6", YES, 130), r"ms to fork", GREY_A, 54), buff=0.9), r"it copies the tables, not the memory", WHITE),
+                B.Panel(B.row(B.named(B.say_("3", NO, 170), r"microseconds", GREY_A, 54), pix.cells(("",), color=GREY_B, side=1.4), B.arrow(), pix.cells(("",), color=NO, lit=(0,), hue=NO, side=1.4), buff=0.6), r"the first write: a fault, and a copy", NO),
+                B.Panel(B.bars([(3000, "3{,}000 ns", r"first write", NO), (26, "26 ns", r"second write", YES)], 2.2, 2.0), r"after that, an ordinary store", YES),
+                B.Panel(B.row(B.named(B.say_("1", DATA, 150), r"GiB in use", GREY_A, 54), B.arrow(), B.named(B.say_("33", NO, 150), r"ms to fork", GREY_A, 54), buff=0.9), r"the tables grow with the memory", GREY_A),
+                B.Panel(B.row(pix.cells([""] * 10, color=NO, lit=range(10), hue=NO, side=0.85), B.pic("hourglass", 1.8), buff=0.7), r"write it all, and you pay for the copy after all", HEAD),
+            ])
         self.clear_scene()
 
     def mmap(self):
-        head = label(r"The same machinery, \ three more uses", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(*[VGroup(label(t, font_size=26, color=c), label(s, font_size=21, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.1) for t, s, c in (
-            (r"the zero page", r"untouched anonymous memory reads as zeros from one shared frame; \ the first write "
-                               r"gives a private copy", YES),
-            (r"\texttt{mmap} of a file", r"the file's pages, \ from the kernel's page cache, \ appear in the address "
-                                        r"space: \ a load is a read", DATA),
-            (r"shared libraries", r"\texttt{libc}'s code is mapped read-only into every process from the same frames "
-                                  r"\ (Part 11's linker, \ made cheap)", HEAD),
-            (r"and the cost", r"a mapped file that faults reads the disk in the middle of an ordinary load", NO))]
-                      ).arrange(DOWN, buff=0.4, aligned_edge=LEFT).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "The same machinery, mapping and faulting, serves three more purposes. <bookmark mark='a'/> Memory a "
             "process has asked for but never written reads as zeros from one shared frame of zeros, and the first "
@@ -124,9 +109,11 @@ class Cow(WatchScene):
             "hundred processes hold one copy. <bookmark mark='d'/> The price is that a load from a mapped file can, "
             "invisibly, wait for the disk."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[pix.box(t, HEAD, 80, w=1.6, h=1.6) for t in "123"], buff=0.7), r"the same machinery, three more uses", HEAD),
+                B.Panel(B.row(pix.grid([[1] * 4] * 3, on=GREY_D, side=0.6), B.arrow(), pix.cells(("0",), color=YES, side=1.5, size=84), buff=0.8), r"memory never written: one shared page of zeros", YES),
+                B.Panel(B.row(D.folder(2.4), B.arrow(), pix.cells([""] * 5, color=DATA, lit=(1, 2), side=1.0), buff=0.8), r"a file, read as if it were memory", DATA),
+                B.Panel(B.row(*[pix.box("", HEAD, 30, w=0.9, h=1.4) for _ in range(5)], B.arrow(), B.named(D.book(1.5, HEAD), r"libc", HEAD, 54), buff=0.3), r"a hundred programs, one copy of the library", HEAD),
+                B.Panel(B.row(pix.mono("x = *p", HEAD, 90), B.pic("hourglass", 1.9), B.pic("disc", 1.9), buff=0.8), r"the price: a load may wait for the disk", NO),
+            ])
         self.clear_scene()

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -109,19 +113,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def gap(self):
-        lay = load("layouts")["rows"][-1]
-        head = label(r"The theory--practice gap, \ measured", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('four lower-bound implementations; different comparisons and SIMD work',
-                  font_size=22, color=WHITE),
-            label('word-RAM: bounded-width operations; external memory: block transfers', font_size=22,
-                  color=NO),
-            label(r"external memory \ (Aggarwal and Vitter, 1988): \ count block transfers of size $B$", font_size=22,
-                  color=LAM),
-            label('cache-oblivious search: $O(1+\\log_B n)$ transfers in an ideal-cache model \\\\ model and layout assumptions are required', font_size=22, color=HEAD),
-            label('research task: specify a model, then test held-out workload predictions', font_size=22,
-                  color=YES),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Cost models describe selected resources. <bookmark mark='a'/> Our four searches share a lower-bound "
             'specification while performing different scalar comparisons, vector work and memory accesses. '
@@ -135,11 +126,14 @@ class Frontier(WatchScene):
             'experiments. The research task is to specify a useful model and test its predictions on held-out '
             'workloads.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.math(r"O(\log n)", GREY_A, 130), pix.math(r"\neq", NO, 130), B.pic("clock", 2.2), buff=0.8), r"theory counts one thing, the clock another", HEAD),
+                B.Panel(B.row(*[pix.box(t, c, 52) for t, c in ((r"plain", GREY_B), (r"no branches", DATA), (r"new layout", LAM), (r"SIMD", CTRL))], buff=0.35), r"one search, written four ways", WHITE),
+                B.Panel(B.row(pix.cells(tuple("0110"), color=NO, side=1.0, size=54), B.arrow(), pix.math("1", NO, 180), buff=0.8), r"one model counts operations", NO),
+                B.Panel(B.row(B.pic("disc", 2.0), B.arrow(), pix.cells([""] * 6, color=LAM, lit=range(6), side=0.8), B.arrow(), D.chip(1.9), buff=0.5), r"another counts blocks moved", LAM),
+                B.Panel(B.row(pix.math(r"\log_B n", HEAD, 150), B.named(pix.math(r"B = \,?", GREY_A, 110), r"it never needs to know", GREY_A, 50), buff=1.2), r"cache-oblivious: good for every block size", HEAD),
+                B.Panel(B.row(pix.box(r"model", YES, 66), B.arrow(), pix.box(r"new workload", GREY_A, 60), B.arrow(), pix.math("?", HEAD, 170), buff=0.5), r"the task: a model that predicts what it has not seen", YES),
+            ])
         self.clear_scene()
 
     def open_(self):

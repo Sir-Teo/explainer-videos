@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -78,22 +82,6 @@ class Hierarchy(WatchScene):
         self.clear_scene()
 
     def guess(self):
-        pd = load("pda")
-        head = label(r"Nondeterminism matters here", font_size=34).to_edge(UP, buff=0.3)
-        pal = pd["palindromes"]
-        g = VGroup(*[VGroup(Text(w, font="DejaVu Sans Mono", font_size=22, color=CODE),
-                            label(r"accepted" if ok else r"rejected", font_size=19, color=YES if ok else NO)).arrange(
-            RIGHT, buff=0.3) for w, ok in pal.items()]).arrange_in_grid(2, 3, buff=(0.9, 0.3)).next_to(head, DOWN,
-                                                                                                buff=0.6)
-        pts = VGroup(
-            label(r"palindromes: \ push the first half, \ pop against the second \ --- \ but where is the middle?",
-                  font_size=21, color=GREY_A),
-            label("unmarked palindromes over $\\{a,b\\}$: NPDA guesses the midpoint; no DPDA recognizes this language", font_size=21, color=NO),
-            label(r"context-free grammars $\iff$ nondeterministic PDAs \ (Chomsky, \ Evey, \ Schützenberger, \ "
-                  r"1962--63)", font_size=21, color=HEAD),
-            label("deterministic PDA languages correspond to LR languages under standard end-marker conventions",
-                  font_size=21, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(g, DOWN, buff=0.55)
         with self.voiceover(
             (
             "Nondeterminism does not enlarge the regular languages, but it does enlarge what a single-stack "
@@ -109,11 +97,13 @@ class Hierarchy(WatchScene):
             "aims for a deterministic core."
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g))
-            for mk, p in zip("abcd", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.over(*[pix.box("", CTRL, 40, w=1.8, h=0.6) for _ in range(4)], buff=0.06), B.pic("dice", 2.0), buff=1.1), r"what if a stack machine may guess?", HEAD),
+                B.Panel(B.row(pix.cells(tuple("abba"), colors=[DATA, FUNC, FUNC, DATA], side=1.4, size=74), pix.math("?", HEAD, 180), buff=0.8), r"a palindrome: but where is the middle?", GREY_A),
+                B.Panel(B.row(pix.over(*[pix.cells(tuple("abba"), color=YES if k == 1 else GREY_B, lit=range(k + 1), hue=YES if k == 1 else GREY_B, side=0.85, size=48) for k in range(3)], buff=0.25), B.arrow(), pix.tick(1.3), buff=0.8), r"guess every middle; one guess fits", YES),
+                B.Panel(B.row(pix.box(r"context-free grammar", HEAD, 60), pix.math("=", WHITE, 120), pix.box(r"stack, and guessing", HEAD, 60), buff=0.5), r"exactly the same languages", HEAD),
+                B.Panel(VGroup(Ellipse(width=9.0, height=3.4, stroke_width=6, color=HEAD), Ellipse(width=4.6, height=2.0, stroke_width=6, color=YES, fill_color=YES, fill_opacity=0.15).shift(LEFT * 1.6), label(r"no guessing", font_size=56, color=YES).shift(LEFT * 1.6), label(r"palindromes", font_size=48, color=HEAD).shift(RIGHT * 2.5)), r"without the guess: strictly fewer", YES),
+            ])
         self.clear_scene()
 
     def ladder(self):

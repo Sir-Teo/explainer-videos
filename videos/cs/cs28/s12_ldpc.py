@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load)
 
@@ -183,20 +187,11 @@ class Ldpc(WatchScene):
         self.clear_scene()
 
     def history(self):
-        head = label(r"Forgotten, \ then everywhere", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"1962: \ Gallager's codes are too costly for the hardware of the day, \ and are forgotten",
-                  font_size=22, color=GREY_A),
-            label(r"1993: \ Berrou, \ Glavieux and Thitimajshima's \textbf{turbo codes}: \ two convolutional codes and "
-                  r"an interleaver, \ within 0.7 dB of capacity", font_size=22, color=HEAD),
-            label(r"the audience doubted the numbers; \ they were right, \ and decoding was belief propagation in "
-                  r"disguise", font_size=22, color=WHITE),
-            label(r"1996: \ MacKay and Neal rediscover Gallager's codes; \ they match turbo codes", font_size=22,
-                  color=DATA),
-            label(r"today: \ LDPC in Wi-Fi \ (802.11n onward), \ DVB-S2 satellite TV, \ 10-gigabit Ethernet, \ 5G "
-                  r"data, \ SSDs", font_size=22, color=YES),
-            label(r"turbo codes carried 3G and 4G data, \ and spacecraft since 2000", font_size=22, color=LAM),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
+        def tanner(hot=()):
+            # bits above, parity checks below
+            at = {**{k: (1.1 * i - 2.75, 1.0) for i, k in enumerate("abcdef")}, **{k: (1.8 * i - 1.8, -1.1) for i, k in enumerate("xyz")}}
+            e = ["ax", "bx", "dx", "by", "cy", "ey", "cz", "dz", "fz"]
+            return pix.graph(at, e, names={k: "$+$" if k in "xyz" else "" for k in at}, lit=tuple("xyz"), hot=hot, hue=HEAD, r=0.32)
         with self.voiceover(
             "The history is strange. <bookmark mark='a'/> Gallager's codes needed more computation than the hardware "
             "of the 1960s could give, and they were forgotten for thirty years. <bookmark mark='b'/> In 1993 Claude "
@@ -209,9 +204,13 @@ class Ldpc(WatchScene):
             "channels and the flash in solid-state drives. <bookmark mark='f'/> Turbo codes carried 3G and 4G, and "
             "spacecraft data since 2000."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(tanner(), B.pic("hourglass", 2.2), buff=1.0), r"a strange history", HEAD),
+                B.Panel(B.row(B.named(label(r"Gallager", font_size=84, color=DATA), r"1962", GREY_A, 56), B.arrow(), D.folder(2.4), pix.math(r"\text{30 years}", GREY_A, 90), buff=0.7), r"too slow for the machines, so forgotten", GREY_A),
+                B.Panel(B.row(pix.over(pix.box(r"code 1", HEAD, 56, w=3.0), pix.box(r"code 2, shuffled", HEAD, 56), buff=0.3), B.pic("repeat", 2.2), buff=1.0), r"1993, turbo codes: two codes trade beliefs", HEAD),
+                B.Panel(B.row(B.people(6, GREY_B, h=1.1, cols=3), pix.math(r"\text{a mistake?}", GREY_A, 80), pix.cross(1.0), buff=0.7), r"so near Shannon's limit that few believed it", WHITE),
+                B.Panel(B.row(tanner(), B.named(label(r"MacKay, Neal", font_size=76, color=DATA), r"1996", GREY_A, 56), buff=0.9), r"found again, and just as good", DATA),
+                B.Panel(B.row(*[B.named(m, t, YES, 48) for m, t in ((B.pic("wave", 1.6), r"Wi-Fi"), (D.cell_tower(2.0), r"5G"), (D.satellite_dish(1.8), r"satellite TV"), (D.chip(1.6, YES), r"SSDs"))], buff=1.0), r"now they are everywhere", YES),
+                B.Panel(B.row(D.cell_tower(2.4), D.rocket(2.8), buff=1.4), r"turbo codes: 3G, 4G and deep space", LAM),
+            ])
         self.clear_scene()

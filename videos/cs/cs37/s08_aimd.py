@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, WIN, YES, axes, grid_table, load, trace)
 
@@ -124,21 +128,16 @@ class Aimd(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"Why AIMD converges", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            wrapped_label(r"Measure unfairness by the difference $d = x_2 - x_1$.", 12.4, font_size=25, color=WHITE),
-            MathTex(r"\text{increase: } (x_2 + a) - (x_1 + a) = d \text{, unchanged}", font_size=36,
-                    color=KERN),
-            MathTex(r"\text{decrease: } b x_2 - b x_1 = b\,d \text{, halved when } b = \tfrac12",
-                    font_size=36, color=LAM),
-            wrapped_label(r"The increases always reach overload again \ (the sum grows by $2a$ a round), \ so "
-                          r"decreases happen infinitely often, \ and after $k$ of them $d = b^k d_0 \to 0$. \ "
-                          r"Meanwhile the sum oscillates between $bC$ and $C$: \ the load averages $(1 + b)C/2$.", 12.4,
-                          font_size=24, color=YES),
-            wrapped_label(r"Chiu and Jain prove more: \ of all linear rules, \ AIMD is the only one that converges "
-                          r"to fair and efficient from every start. \ Jacobson's TCP was AIMD with $a = 1$ packet "
-                          r"per round trip and $b = \tfrac12$.", 12.4, font_size=24, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.42).next_to(head, DOWN, buff=0.6)
+        def gapbars(x, y, up=0.0):
+            # two rates side by side, and the gap between them
+            k = 0.95
+            a = Rectangle(width=1.0, height=k * x, stroke_width=0, fill_color=DATA, fill_opacity=0.9)
+            b = Rectangle(width=1.0, height=k * y, stroke_width=0, fill_color=HEAD, fill_opacity=0.9).next_to(a, RIGHT, buff=0.35, aligned_edge=DOWN)
+            gap = Line([a.get_x(), a.get_top()[1], 0], [a.get_x(), b.get_top()[1], 0], stroke_width=6, color=NO)
+            g = VGroup(a, b, DashedLine([a.get_left()[0], b.get_top()[1], 0], b.get_corner(UL), stroke_width=4, color=GREY_B), gap)
+            if up:
+                g.add(*[Rectangle(width=1.0, height=k * up, stroke_width=0, fill_color=KERN, fill_opacity=1).align_to(m, DOWN).align_to(m, LEFT) for m in (a, b)])
+            return g.add(MathTex("d", font_size=64, color=NO).next_to(gap, LEFT, buff=0.15))
         with self.voiceover(
             "The proof fits in four lines. <bookmark mark='a'/> Measure the unfairness by the difference between "
             "the two rates. <bookmark mark='b'/> An additive increase adds the same to both, so the difference does "
@@ -151,11 +150,14 @@ class Aimd(WatchScene):
             "fairness and efficiency from every starting point. Jacobson had chosen it by engineering intuition a "
             "year before; it was the only answer."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.6)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("seal", 2.4), B.named(B.say_("4", HEAD, 180), r"lines", GREY_A, 56), buff=1.0), r"why it always comes out fair", HEAD),
+                B.Panel(gapbars(1.0, 2.6), r"measure the gap between the two", WHITE),
+                B.Panel(B.row(gapbars(1.0, 2.6), B.arrow(), gapbars(1.5, 3.1, up=0.5), buff=0.8), r"both add the same: the gap stays", KERN),
+                B.Panel(B.row(gapbars(1.5, 3.1), B.arrow(), gapbars(0.75, 1.55), buff=0.8), r"both halve: the gap halves", LAM),
+                B.Panel(B.row(pix.math(r"d,\ \tfrac{d}{2},\ \tfrac{d}{4},\ \tfrac{d}{8},\ \ldots \to 0", YES, 140), buff=0), r"again and again, until it is gone", YES),
+                B.Panel(B.row(*[pix.box(t, c, 54) for t, c in ((r"add, add", GREY_B), (r"multiply, multiply", GREY_B), (r"add, multiply", YES))], pix.tick(1.0), buff=0.4), r"the only linear rule that works from everywhere", HEAD),
+            ])
         self.clear_scene()
 
 

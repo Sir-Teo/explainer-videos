@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, LAM, NO, PART, T0C, T1C, YES, load, mono, num)
 
@@ -107,19 +111,9 @@ class Mutex(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"Why it works: \ a proof", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            label(r"suppose both threads are in the critical section", font_size=23, color=WHITE),
-            label(r"each wrote \texttt{turn} once on the way in; \ say thread 0 wrote it last, \ so "
-                  r"\texttt{turn = 1} from then on", font_size=23, color=WHITE),
-            label(r"thread 1 raised \texttt{flag[1]} \textit{before} it wrote \texttt{turn}, \ so before thread 0's "
-                  r"write too", font_size=23, color=WHITE),
-            label(r"after its write, \ thread 0 read \texttt{flag[1] = 1} and \texttt{turn = 1}: \ it must have "
-                  r"waited", font_size=23, color=NO),
-            label(r"contradiction: \ so at most one is inside \qquad $\blacksquare$", font_size=23, color=YES),
-            label(r"the proof uses the \textbf{order} of each thread's own writes and reads", font_size=23,
-                  color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.55)
+        def seq(*ev):
+            # events in time order: (what, thread colour)
+            return pix.over(*[pix.mono(t, c, 66) for t, c in ev], buff=0.32, align=LEFT)
         with self.voiceover(
             "Why does it work? <bookmark mark='a'/> Suppose both threads are in the critical section. <bookmark "
             "mark='b'/> Each wrote turn once on the way in. Say thread zero wrote it last, so turn is one from then on. "
@@ -129,11 +123,15 @@ class Mutex(WatchScene):
             "so at most one thread is ever inside. <bookmark mark='f'/> Notice what the proof relies on: that each "
             "thread's own writes and reads happen in the order the program gives them. Remember that."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcdef", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("lock", 2.6), pix.math(r"\text{why?}", HEAD, 130), buff=1.0), r"why does it work?", HEAD),
+                B.Panel(VGroup(b := pix.box("", NO, 40, w=5.0, h=3.0), B.row(D.person(1.9, T0C), D.person(1.9, T1C), buff=0.6).move_to(b)), r"suppose both are inside", WHITE),
+                B.Panel(B.row(seq(("turn = 0", T1C), ("turn = 1", T0C)), B.arrow(), pix.mono("turn = 1", HEAD, 84), buff=0.9), r"say thread 0 wrote last", WHITE),
+                B.Panel(seq(("flag[1] = 1", T1C), ("turn = 0", T1C), ("turn = 1", T0C)), r"thread 1 raised its flag before all that", WHITE),
+                B.Panel(B.row(seq(("flag[1] = 1 ?  yes", NO), ("turn = 1 ?     yes", NO)), D.person(2.0, T0C), B.pic("hourglass", 1.8), buff=0.7), r"so thread 0 had to wait", NO),
+                B.Panel(B.row(VGroup(b := pix.box("", YES, 40, w=2.6, h=2.2), D.person(1.5, T1C).move_to(b)), D.person(1.5, T0C), pix.tick(1.2), buff=0.8), r"at most one is ever inside", YES),
+                B.Panel(B.row(pix.cells(("1", "2", "3"), color=HEAD, side=1.3, size=70), pix.math(r"\neq\,?", NO, 120), pix.cells(("2", "1", "3"), color=NO, side=1.3, size=70), buff=0.6), r"if each thread's steps happen in order", HEAD),
+            ])
         self.clear_scene()
 
     def bakery(self):

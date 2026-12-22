@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region)
 
@@ -53,17 +57,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def semantics(self):
-        head = label(r"What does a C program mean?", font_size=34).to_edge(UP, buff=0.35)
-        pts = VGroup(
-            label(r"to prove a compiler correct you need a precise meaning for the source, \ undefined behaviour "
-                  r"included", font_size=21, color=GREY_A),
-            label("CompCert: semantic preservation for verified passes and supported C, under explicit assumptions", font_size=21, color=YES),
-            label(r"Cerberus \ (Memarian, \ Sewell and others, \ 2016 onward): \ an executable semantics of C as "
-                  r"real code uses it", font_size=21, color=DATA),
-            label("pointer provenance: which storage instance may a pointer access? standards work continues", font_size=21, color=HEAD),
-            label(r"open: \ a semantics that the standard, \ compilers \textit{and} existing code all agree with",
-                  font_size=22, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(DOWN * 0.1)
         with self.voiceover(
             (
             "Compiler correctness requires an explicit source semantics and a stated proof boundary. <bookmark "
@@ -77,22 +70,17 @@ class Frontier(WatchScene):
             "version before claiming that all three agree."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("code_page", 2.4), pix.math(r"= \;?", HEAD, 170), buff=0.8), r"what does a C program mean?", HEAD),
+                B.Panel(B.row(pix.box(r"source", DATA, 64), B.arrow(), pix.box(r"machine code", CTRL, 64), pix.math(r"\text{same meaning?}", GREY_A, 64), buff=0.5), r"a proof needs both meanings", GREY_A),
+                B.Panel(B.row(B.pic("shield_check", 2.4), B.named(label(r"CompCert", font_size=84, color=YES), r"its verified passes", GREY_A, 52), buff=0.9), r"meaning preserved, by proof", YES),
+                B.Panel(B.row(B.named(label(r"Cerberus", font_size=84, color=DATA), r"C, as people use it", GREY_A, 52), B.arrow(), D.laptop(2.4), buff=0.8), r"a meaning you can run", DATA),
+                B.Panel(B.row(pix.mono("p", HEAD, 90), pix.math("=", WHITE, 90), pix.mono("q", CTRL, 90), pix.cells(("A", "B"), colors=[HEAD, CTRL], side=1.4, size=70), buff=0.6), r"same address: but whose memory may it touch?", HEAD),
+                B.Panel(B.row(*[pix.box(t, c, 58) for t, c in ((r"the standard", DATA), (r"the compilers", CTRL), (r"the code", FUNC))], pix.math("=\\,?", NO, 130), buff=0.5), r"do all three agree?", NO),
+            ])
         self.clear_scene()
 
     def allocation(self):
-        fr = load("frontier")
-        head = label(r"And the allocator's open questions", font_size=34).to_edge(UP, buff=0.35)
-        pts = VGroup(
-            label("worst-case bounds depend on allocation model and policy; our replay tests two implementations", font_size=21, color=GREY_A),
-            label("Johnstone and Wilson (1998): low fragmentation on studied policies and workloads", font_size=21, color=YES),
-            label("research: predictive models of lifetimes, size distributions, locality and concurrency", font_size=21, color=HEAD),
-            label("temporal safety needs more than spatial bounds: quarantines, type segregation, checked references", font_size=21, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(DOWN * 0.1)
         with self.voiceover(
             (
             "Allocator research depends strongly on the model and workload. <bookmark mark='a'/> Robson's lower "
@@ -108,9 +96,11 @@ class Frontier(WatchScene):
             "coverage and overhead limits; a spatial capability by itself does not revoke every stale reference."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcd", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.cells([""] * 10, color=YES, lit=(0, 3, 4, 8), side=0.9), pix.math("?", HEAD, 170), buff=0.6), r"what is still open about the heap?", HEAD),
+                B.Panel(B.row(B.pic("seal", 2.2), pix.math(r"\neq", NO, 130), B.pic("gauge_face", 2.2), buff=0.9), r"a bound for every program; a measurement of ours", GREY_A),
+                B.Panel(B.row(pix.cells([""] * 10, color=YES, lit=range(9), side=0.8), B.named(label(r"1998", font_size=90, color=YES), r"real programs", GREY_A, 52), buff=0.9), r"little waste, on the programs they studied", YES),
+                B.Panel(B.row(B.named(B.pic("hourglass", 1.8), r"lifetimes", GREY_A, 50), B.named(B.pic("hist", 1.8), r"sizes", GREY_A, 50), B.named(B.pic("threads", 1.8), r"threads", GREY_A, 50), pix.math("?", HEAD, 170), buff=0.9), r"can we predict a program's requests?", HEAD),
+                B.Panel(B.row(pix.mono("free(p)", CTRL, 72), B.arrow(), B.named(B.pic("hourglass", 1.7), r"quarantine", HEAD, 50), B.arrow(), pix.box(r"reuse", YES, 60), buff=0.5), r"make a stale pointer harmless", NO),
+            ])
         self.clear_scene()

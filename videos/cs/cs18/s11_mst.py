@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -115,25 +119,12 @@ class Mst(WatchScene):
         self.clear_scene()
 
     def algorithms(self):
-        d = load("mst")
-        head = label(r"Three schedules of the same property", font_size=34).to_edge(UP, buff=0.3)
-        rows = VGroup(
-            VGroup(label(r"\textbf{Kruskal} \ (1956)", font_size=22, color=YES),
-                   label(r"edges in order of weight; \ union--find: \ $O(E \log E)$", font_size=20, color=GREY_A)),
-            VGroup(label(r"\textbf{Prim} \ (1957; \ Jarn\'ik 1930)", font_size=22, color=DATA),
-                   label(r"grow one tree; \ the lightest edge leaving it, \ from a heap: \ $O(E \log V)$", font_size=20,
-                         color=GREY_A)),
-            VGroup(label(r"\textbf{Bor\r{u}vka} \ (1926)", font_size=22, color=LAM),
-                   label(rf"every component picks its lightest edge out, \ at once; \ components at least halve: \ "
-                         rf"{d['rounds']} rounds here", font_size=20, color=GREY_A)),
-            VGroup(label(r"\textbf{Karger, \ Klein and Tarjan} \ (1995)", font_size=22, color=HEAD),
-                   label(r"Bor\r{u}vka steps plus random sampling: \ expected $O(E)$", font_size=20, color=GREY_A)),
-        )
-        for r in rows:
-            r.arrange(DOWN, aligned_edge=LEFT, buff=0.08)
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.55)
-        note_ = label(r"Bor\r{u}vka's steps are independent: \ the parallel and distributed algorithms start there",
-                      font_size=20, color=GREY_B).to_edge(DOWN, buff=0.4)
+        AT = {"a": (-2.6, 0), "b": (-0.9, 1.1), "c": (-0.9, -1.1), "d": (0.9, 1.1), "e": (0.9, -1.1), "f": (2.6, 0)}
+        ED = ["ab", "ac", "bc", "bd", "ce", "de", "df", "ef"]
+        
+        
+        def net(lit=(), hot=(), hue=None, names=None, directed=False):
+            return pix.graph(AT, ED, lit=lit, hot=hot, hue=hue or YES, directed=directed, r=0.36, names=names or {k: "" for k in AT})
         with self.voiceover(
             "Three classic methods schedule safe edges differently. <bookmark mark='a'/> Kruskal sorts "
             "edges and uses union-find, taking order E log E for this implementation. <bookmark "
@@ -146,11 +137,12 @@ class Mst(WatchScene):
             "mark='e'/> Boruvka's simultaneous choices also motivate parallel and distributed algorithms,"
             " whose communication costs require their own analysis."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(Indicate(r, color=YES) if mk == "a" else FadeIn(r, shift=RIGHT * .1), run_time=.7)
-            vo.wait_until("e")
-            self.play(FadeIn(note_))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(net(hot=("ab", "ac", "bd", "de", "df"), hue=YES), r"which safe edge next?", HEAD),
+                B.Panel(B.row(pix.cells(("1", "2", "3", "5", "8"), color=YES, lit=(0, 1), side=1.0, size=56), B.arrow(), net(hot=("ab", "df"), hue=YES), buff=0.6), r"Kruskal: sort them, take the lightest", YES),
+                B.Panel(net(lit=("a", "b", "c"), hot=("ab", "ac"), hue=DATA), r"Prim: grow one tree", DATA),
+                B.Panel(net(hot=("ab", "ce", "df"), hue=LAM), r"Bor\r{u}vka: everyone picks at once", LAM),
+                B.Panel(B.row(B.pic("dice", 2.2), net(hot=("ab", "ce", "df"), hue=HEAD), pix.math(r"O(E)", HEAD, 130), buff=0.7), r"add luck: linear time, on average", HEAD),
+                B.Panel(B.row(*[D.chip(1.6, c) for c in (DATA, YES, LAM, CTRL)], buff=0.5), r"and picking at once suits many machines", GREY_A),
+            ])
         self.clear_scene()

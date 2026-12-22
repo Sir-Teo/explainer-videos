@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -234,13 +238,6 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def open(self):
-        head = label(r"Where the research stands", font_size=36).to_edge(UP, buff=0.35)
-        rows = VGroup(
-            label(r"\textbf{physics.} Half-Double (2021), RowPress (2023): \\ neighbour range and row-open time matter", font_size=21, color=NO),
-            label(r"\textbf{PRAC.} DDR5 framework (2024): row counts and back-off; \\ safety depends on updates, resets, queues and refresh timing", font_size=21, color=CTRL),
-            label(r"\textbf{CoMeT (2024).} Count-min estimates never undercount under specified rules; \\ collisions can increase refresh cost", font_size=21, color=DATA),
-            label(r"\textbf{verify the model.} AutoPRAC (June 2026 preprint): reported reset-policy flaw. \\ Research: validated guarantees with affordable area, time, energy and refresh cost", font_size=21, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).move_to(DOWN*0.15)
         with self.voiceover(
             "Where the research stands. <bookmark mark='a'/> Half-Double in 2021 and RowPress in 2023 show why "
             "the physical model matters: disturbance can reach farther rows, and long row-open times can reduce "
@@ -255,9 +252,11 @@ class Frontier(WatchScene):
             "flaw in a proposed PRAC design. Its result is attributed here, not independently proved. The "
             "challenge is a sound guarantee with affordable area, delay, energy and refresh cost."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(Indicate(r, scale_factor=1.02) if mk == "a" else FadeIn(r, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"where the research stands", HEAD),
+                B.Panel(B.row(B.named(pix.over(*[pix.cells([""] * 7, colors=[c] * 7, lit=() if k == 1 else range(7), hue=c, side=0.55) for k, c in enumerate((HEAD, GREY_D, NO))], buff=0.05), r"farther rows", NO, 50), B.named(B.row(pix.cells([""] * 7, color=HEAD, lit=range(7), hue=HEAD, side=0.55), B.pic("hourglass", 1.6), buff=0.4), r"or one held open", NO, 50), buff=1.2), r"2021, 2023: new ways to disturb a row", NO),
+                B.Panel(B.row(pix.over(*[B.row(pix.cells([""] * 6, color=GREY_B, side=0.6), pix.cells((t,), color=CTRL, lit=(0,) if t == "512" else (), side=0.9, size=40), buff=0.2) for t in ("3", "512", "7")], buff=0.12), B.arrow(), pix.box(r"back off", CTRL, 66), buff=0.8), r"PRAC: count each row, and ask for a pause", CTRL),
+                B.Panel(B.row(pix.math(r"\text{count} \ge \text{truth}", DATA, 130), pix.tick(1.1), buff=0.8), r"CoMeT: a sketch that may overcount, never under", DATA),
+                B.Panel(B.row(B.pic("shield_check", 2.4), D.magnifier(1.1), D.price_tag("$$$", 2.2, HEAD), buff=0.8), r"prove the whole defence, at a price we can pay", HEAD),
+            ])
         self.clear_scene()

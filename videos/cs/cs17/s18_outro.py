@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono, slots)
@@ -130,24 +134,27 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 18, \ Graphs", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"Euler's bridges, \ breadth and depth", DATA), (r"Dijkstra, \ and why it is universally optimal", LAM),
-            (r"spanning trees with union--find", YES), (r"flows and cuts: \ one theorem, \ two faces", COST))]
-                      ).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"the shape of road maps, \ the internet and compilers", font_size=26, color=GREY_A).to_edge(
-            DOWN, buff=0.8)
+        def bridges():
+            # four pieces of land, seven bridges
+            p = {"a": [-2, 1.4, 0], "b": [-2, 0, 0], "c": [-2, -1.4, 0], "d": [1.8, 0, 0]}
+            k = dict(stroke_width=6, color=HEAD)
+            g = VGroup(*[ArcBetweenPoints(p[u], p[v], angle=s, **k) for u, v in ("ab", "bc") for s in (1.2, -1.2)], *[Line(p[u], p["d"], **k) for u in "abc"])
+            return g.add(*[Circle(radius=0.34, stroke_width=5, color=DATA, fill_color=DATA, fill_opacity=0.9).move_to(q) for q in p.values()])
         with self.voiceover(
-            "Next time. Euler invented the graph to walk the bridges of Königsberg, and graphs are now "
-            "the shape of road maps, the internet and compilers. Breadth-first and depth-first search; "
-            "Dijkstra's algorithm on this part's heaps, and the recent proof that it is universally "
-            "optimal; spanning trees with union–find; and flows and cuts, two faces of one theorem. Part "
+            "Next time. Euler invented the graph to walk the bridges of Königsberg, <bookmark mark='a'/> and graphs are now "
+            "the shape of road maps, the internet and compilers. <bookmark mark='b'/> Breadth-first and depth-first search; "
+            "<bookmark mark='c'/> Dijkstra's algorithm on this part's heaps, and the recent proof that it is universally "
+            "optimal; <bookmark mark='d'/> spanning trees with union–find; <bookmark mark='e'/> and flows and cuts, two faces of one theorem. Part "
             "18, Graphs."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(bridges(), r"Euler, and the bridges of K\"onigsberg", HEAD),
+                B.Panel(B.row(B.pic("map_dots", 2.2), B.pic("world", 2.2), B.pic("code_page", 2.2), buff=1.0), r"maps, the internet, compilers", HEAD),
+                B.Panel(pix.tree(("", ("", "", ""), ("", "", "")), dx=1.4, dy=1.2, color=DATA, r=0.36), r"search: wide, or deep", DATA),
+                B.Panel(B.row(pix.graph({"a": (-2.4, 0), "b": (0, 1.1), "c": (0, -1.1), "d": (2.4, 0)}, ["ab", "ac", "bd", "cd"], hot=("ac", "cd"), lit=("a", "d"), names={k: "" for k in "abcd"}, hue=LAM, r=0.4), B.pic("seal", 2.0), buff=0.9), r"Dijkstra, now proved the best", LAM),
+                B.Panel(pix.graph({"a": (-2.4, 0), "b": (0, 1.1), "c": (0, -1.1), "d": (2.4, 0)}, ["ab", "ac", "bc", "bd", "cd"], hot=("ab", "bc", "cd"), names={k: "" for k in "abcd"}, hue=YES, r=0.4), r"the cheapest tree", YES),
+                B.Panel(B.row(pix.math(r"\text{max flow}", COST, 110), pix.math("=", WHITE, 130), pix.math(r"\text{min cut}", COST, 110), buff=0.6), r"one theorem, two faces", COST),
+            ])
         self.clear_scene()
 
     def references(self):

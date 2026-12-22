@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -122,23 +126,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 34, \ Storage", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"memory forgets when the power goes", NO),
-            (r"disks and flash: \ seeks, \ erase blocks, \ write amplification", DATA),
-            (r"file systems, \ and a crash between two writes", HEAD),
-            (r"journals, \ logs and copy-on-write trees", YES))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"PebbleOS gets a disk and a file system", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Next time, Part 34: Storage. Memory forgets when the power goes, so data must live on spinning disks or "
-            "in flash that wears out. Disks and flash, measured; file systems; and the crash that cuts an update short "
-            "between two of its writes, with the journals, logs and copy-on-write trees that survive it. PebbleOS "
+            "in flash that wears out. <bookmark mark='a'/> Disks and flash, measured; file systems; <bookmark mark='b'/> and the crash that cuts an update short "
+            "between two of its writes, <bookmark mark='c'/> with the journals, logs and copy-on-write trees that survive it. PebbleOS "
             "gets a disk and a file system. Part 34, Storage."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.chip(2.2), B.pic("power_cut", 2.4), buff=1.0), r"memory forgets when the power goes", NO),
+                B.Panel(B.row(B.pic("disc", 2.4), D.chip(2.0, DATA), D.folder(2.4), buff=0.9), r"disks, flash and file systems", DATA),
+                B.Panel(B.row(pix.box(r"write 1", YES, 60), B.pic("explosion", 1.9), pix.box(r"write 2", GREY_B, 60), buff=0.5), r"a crash between two writes", HEAD),
+                B.Panel(B.row(D.book(1.8, YES), B.named(D.server_rack(2.2), r"PebbleOS", GREY_A, 50), pix.tick(1.2), buff=0.8), r"and the journals that survive it", YES),
+            ])
         self.clear_scene()
 
     def references(self):

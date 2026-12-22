@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import crypto as K
 from videos.cs.cs29.common import (DATA, HEAD, NO, PART, YES, flow_box, load, mono)
@@ -143,25 +147,6 @@ class Integrity(WatchScene):
 
     def aead(self):
         d = load("mac")
-        head = label(r"Authenticated encryption", font_size=34).to_edge(UP, buff=0.3)
-        f = MathTex(r"\mathrm{tag} = E_k(N \| 1) \;\oplus\; \sum_{i=1}^{m} B_i \, H^{\,m-i+1}, \qquad "
-                    r"H = E_k(0^{128})", font_size=36, color=YES).next_to(head, DOWN, buff=0.5)
-        fl = label(r"GCM's GHASH: \ the ciphertext blocks $B_i$ are the coefficients of a polynomial, \ evaluated at "
-                   r"a secret point $H$ of $\mathrm{GF}(2^{128})$", font_size=20, color=GREY_A).next_to(f, DOWN,
-                                                                                                      buff=0.2)
-        lines = VGroup(
-            label(r"encrypt-then-MAC: \ IND-CPA encryption + strong MAC, \ independent keys; \\ authenticate IVs "
-                  r"and verify before decrypting", font_size=21, color=WHITE),
-            label(r"\textbf{AEAD}: \ one mode does both: \ GCM = CTR encryption + GHASH; \ TLS 1.3 allows nothing "
-                  r"else", font_size=21, color=DATA),
-            label(rf"ours matches NIST's GCM test vectors: \ tag \texttt{{{d['gcm_tag'][:16]}}}$\ldots$", font_size=21,
-                  color=YES),
-            label(r"nonce reuse exposes equations in $H$: \ key recovery can enable forgeries \ (Joux, "
-                  r"2006)", font_size=21, color=NO),
-            label(r"2016: \ 184 HTTPS servers found repeating GCM nonces", font_size=21, color=NO),
-            label(r"ChaCha20-Poly1305: \ the same idea, \ a polynomial modulo the prime $2^{130} - 5$", font_size=21,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.16).next_to(fl, DOWN, buff=0.4)
         with self.voiceover(
             "Combine encryption and a MAC, and in which order? <bookmark mark='a'/> Mihir Bellare and Chanathip "
             "Namprempre proved a composition theorem in 2000: combine IND-CPA encryption and a strongly "
@@ -178,13 +163,13 @@ class Integrity(WatchScene):
             "HTTPS servers repeating GCM nonces. <bookmark mark='f'/> ChaCha20 pairs with Poly1305, the same idea "
             "with a polynomial modulo the prime two to the hundred and thirty minus five."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(lines[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(f), FadeIn(fl), FadeIn(lines[1]))
-            for mk, ln in zip("cdef", lines[2:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.box(r"encrypt", DATA, 72), pix.math("+", GREY_A, 120), pix.box(r"tag", YES, 72), pix.math("?", HEAD, 180), buff=0.6), r"secret and untampered: in which order?", HEAD),
+                B.Panel(B.row(pix.box(r"check the tag", YES, 62), B.arrow(), pix.box(r"then decrypt", DATA, 62), pix.tick(1.1), buff=0.6), r"encrypt first, tag the result", WHITE),
+                B.Panel(B.row(pix.math(r"\text{tag} = \cdots \oplus \sum_i B_i H^{\,m-i+1}", YES, 110), B.pic("lock", 1.9), buff=0.7), r"GCM: a polynomial, at a secret point $H$", DATA),
+                B.Panel(B.row(pix.mono(d['gcm_tag'][:16], YES, 84), pix.tick(1.2), buff=0.8), r"ours matches the standard's own tests", YES),
+                B.Panel(B.row(pix.box(r"$N$", NO, 70), pix.box(r"$N$", NO, 70), B.arrow(), pix.math(r"p(H) = 0", NO, 120), buff=0.6), r"the same nonce twice gives the secret away", NO),
+                B.Panel(B.row(D.server_rack(2.8), B.named(B.say_("184", NO, 170), r"servers did it", GREY_A, 56), buff=1.1), r"found in 2016", NO),
+                B.Panel(B.row(pix.box(r"ChaCha20", HEAD, 64), pix.math("+", GREY_A, 100), pix.box(r"Poly1305", HEAD, 64), pix.math(r"\bmod\ 2^{130} - 5", HEAD, 90), buff=0.4), r"the same idea, with a prime", HEAD),
+            ])
         self.clear_scene()

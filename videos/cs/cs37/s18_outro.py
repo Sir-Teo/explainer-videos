@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (BG, CCC, DATA, HEAD, KERN, LAM, NO, PART, WIN, YES)
@@ -126,24 +130,20 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 38, \ Distributed Systems I: \ Agreement", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"the two generals cannot agree over a lossy link", NO),
-            (r"Lamport clocks, \ vector clocks, \ consistent snapshots", HEAD),
-            (r"FLP: \ consensus is impossible in an asynchronous system", KERN),
-            (r"Paxos and Raft, \ built and attacked", YES))]).arrange(DOWN, buff=0.35)
-        q = label(r"Raft on our network, \ under partitions and crashes", font_size=26, color=GREY_A).to_edge(
-            DOWN, buff=0.8)
         with self.voiceover(
             "Next time, Part 38: Distributed systems, agreement. Over the lossy network of this part, two generals "
-            "can never be sure they agree, and with no clock in common, even the order of events is a matter of "
-            "definition. Fischer, Lynch and Paterson proved that consensus is impossible when messages can be "
-            "arbitrarily slow. Paxos and Raft reach it anyway, and we build Raft on our network and try to break "
+            "can never be sure they agree, <bookmark mark='a'/> and with no clock in common, even the order of events is a matter of "
+            "definition. <bookmark mark='b'/> Fischer, Lynch and Paterson proved that consensus is impossible when messages can be "
+            "arbitrarily slow. <bookmark mark='c'/> Paxos and Raft reach it anyway, <bookmark mark='d'/> and we build Raft on our network and try to break "
             "it. Part 38, Agreement."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.0, DATA), B.pic("envelope", 1.5), pix.math("?", NO, 160), D.person(2.0, YES), buff=0.7), r"two generals who can never be sure", NO),
+                B.Panel(B.row(B.pic("clock", 2.0), pix.math(r"\neq", NO, 130), B.pic("clock", 2.0).rotate(2.1), buff=0.8), r"no clock in common, so what is ``before''?", HEAD),
+                B.Panel(B.row(B.pic("hourglass", 2.4), pix.box(r"agreement", KERN, 72), pix.cross(1.1), buff=0.7), r"if messages can be arbitrarily slow: impossible", KERN),
+                B.Panel(B.row(B.pic("raft", 2.4), pix.tick(1.2), buff=0.9), r"Paxos and Raft reach it anyway", YES),
+                B.Panel(B.row(*[D.server_rack(2.6) for _ in range(2)], B.pic("cable_cut", 1.9), D.server_rack(2.6), buff=0.5), r"we build Raft, and try to break it", YES),
+            ])
         self.clear_scene()
 
     def references(self):

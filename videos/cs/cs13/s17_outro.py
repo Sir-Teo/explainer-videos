@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (BG, CODE, COST, CTRL, DATA, DEMO_POS_SMALL, FUNC, HEAD, NO, PART, YES, cfg_view,
@@ -127,20 +131,17 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 14, \ Lambda and Types", font_size=42).to_edge(UP, buff=0.6)
-        lam = MathTex(r"(\lambda x.\, x\,x)\,(\lambda x.\, x\,x)", font_size=48, color=HEAD).move_to(UP * 0.6)
-        rule = MathTex(r"\frac{\Gamma,\, x : A \vdash e : B}{\Gamma \vdash \lambda x.\, e : A \to B}", font_size=44,
-                       color=YES).next_to(lam, DOWN, buff=0.6)
-        q = label(r"a language made of functions alone, \ and types that prove programs cannot go wrong",
-                  font_size=28, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Next time. A whole programming language made of nothing but functions, Church's lambda calculus. "
-            "Types that tame it, a proof that well-typed programs cannot go wrong, and types inferred without "
+            "<bookmark mark='a'/> Types that tame it, <bookmark mark='b'/> a proof that well-typed programs cannot go wrong, <bookmark mark='c'/> and types inferred without "
             "being written. Part 14, Lambda and Types."
-        ):
-            self.play(FadeIn(nxt), FadeIn(lam))
-            self.play(FadeIn(rule), FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.math(r"(\lambda x.\, x\,x)\,(\lambda x.\, x\,x)", HEAD, 170), r"a language made of functions alone", HEAD),
+                B.Panel(pix.math(r"\frac{\Gamma,\, x : A \vdash e : B}{\Gamma \vdash \lambda x.\, e : A \to B}", YES, 130), r"and types that tame it", YES),
+                B.Panel(B.row(B.pic("shield_check", 2.4), B.crossed(pix.box(r"goes wrong", GREY_B, 64)), buff=0.9), r"well-typed programs cannot go wrong", YES),
+                B.Panel(B.row(pix.mono("fn x -> x + 1", CODE, 72), B.arrow(), pix.mono("Int -> Int", DATA, 72), buff=0.6), r"and nobody had to write the type", DATA),
+            ])
         self.clear_scene()
 
     def references(self):

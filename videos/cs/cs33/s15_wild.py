@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, LAM, NO, PART, YES, load, mono, num)
 
@@ -14,18 +18,6 @@ class Wild(WatchScene):
         self.chapter(14, r"Concurrency bugs in the wild", r"What happens when a race escapes?", lit=(1985, 2003), extra=((1985, r"Therac-25"), (2003, r"the Northeast blackout")), part=PART, said="Chapter fourteen. Concurrency bugs in the wild.")
 
     def cases(self):
-        head = label(r"Three races that escaped", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(*[VGroup(label(t, font_size=24, color=c), label(s, font_size=20, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08) for t, s, c in (
-            (r"Therac-25, \ 1985--87", r"a radiation machine: \ a fast operator's edit raced the task setting up the "
-                                      r"beam; \ six massive overdoses \ (Leveson and Turner, 1993)", NO),
-            (r"Mars Pathfinder, \ 1997", r"priority inversion through a shared lock: \ Part 31's watchdog resets, \ "
-                                        r"fixed from Earth", LAM),
-            (r"the Northeast blackout, \ 2003", r"a race in an alarm system's event handling silenced its alarms; \ "
-                                                r"operators missed the cascade: \ 50 million people without power",
-             HEAD),
-            (r"what they share", r"rare schedules, \ invisible in testing, \ certain at scale", WHITE),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Races are not just lost increments. <bookmark mark='a'/> The Therac-25 radiation therapy machine, in the "
             "mid nineteen-eighties: an operator who edited the treatment settings quickly could race the software task "
@@ -37,11 +29,13 @@ class Wild(WatchScene):
             "power. <bookmark mark='d'/> What these share: schedules too rare to show up in testing, and certain to "
             "occur in years of operation."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("threads", 2.6), B.pic("explosion", 2.2), buff=1.0), r"three races that escaped", HEAD),
+                B.Panel(B.row(D.person(2.2, WHITE), B.pic("shock", 2.2), B.named(B.say_("6", NO, 180), r"people harmed", GREY_A, 54), buff=0.8), r"Therac-25: type too fast, and the beam is wrong", NO),
+                B.Panel(B.row(B.pic("robot_head", 2.2), B.pic("repeat", 2.2), buff=1.0), r"Mars Pathfinder: resetting itself, again and again", HEAD),
+                B.Panel(B.row(B.pic("power_cut", 2.4), B.named(B.say_("50", NO, 180), r"million without power", GREY_A, 54), buff=1.0), r"2003: the alarm that stayed silent", NO),
+                B.Panel(B.row(B.named(B.pic("clipboard", 2.0), r"never in testing", GREY_A, 52), B.named(B.pic("hourglass", 2.0), r"certain, in years", NO, 52), buff=1.6), r"what they share", LAM),
+            ])
         self.clear_scene()
 
     def detectors(self):

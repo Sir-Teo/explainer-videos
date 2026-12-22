@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region,
                                    tree)
@@ -22,33 +26,13 @@ class Grammars(WatchScene):
                                                      (1960, r"Backus and Naur: \ ALGOL 60")), part=PART, said="Chapter nine. Context-free grammars.")
 
     def rules(self):
-        head = label(r"A grammar: \ rules for rewriting", font_size=36).to_edge(UP, buff=0.3)
-        g = VGroup(*[Text(t, font="DejaVu Sans Mono", font_size=28, color=CODE) for t in
-                     ("E → E + T | T", "T → T * F | F", "F → ( E ) | id")]).arrange(DOWN, aligned_edge=LEFT,
-                                                                                buff=0.2)
-        g.next_to(head, DOWN, buff=0.5)
-        parts = VGroup(
-            label(r"\textit{nonterminals} \ ($E$, $T$, $F$): \ names for kinds of phrase: \ expression, \ term, \ "
-                  r"factor", font_size=21, color=GREY_A),
-            label(r"\textit{terminals} \ (\texttt{+}, \texttt{*}, \texttt{(}, \texttt{)}, \texttt{id}): \ the tokens "
-                  r"from the lexer", font_size=21, color=GREY_A),
-            label(r"a rule $A \to \alpha$: \ wherever $A$ appears, \ it may be replaced by $\alpha$, \ "
-                  r"\textit{whatever surrounds it} \ (context-free)", font_size=21, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(g, DOWN, buff=0.5)
-        hist = VGroup(
-            label(r"Noam Chomsky, \ 1956: \ grammars as a model of natural language", font_size=20, color=GREY_B),
-            label(r"John Backus and Peter Naur, \ 1960: \ the same idea, \ ``BNF'', \ defines ALGOL 60 \ --- \ "
-                  r"the first major language defined by a formal grammar", font_size=20, color=GREY_B),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_edge(DOWN, buff=0.35)
         with self.voiceover("Nesting needs a more powerful description: a grammar. <bookmark mark='a'/> Here is a grammar for arithmetic expressions. It has three rules, each with alternatives separated by a bar. <bookmark mark='b'/> E, T and F are nonterminals: names for kinds of phrase, an expression, a term and a factor. Plus, times, the brackets and id are terminals: the tokens the lexer produces. A rule says that wherever its left side appears, it may be replaced by its right side, whatever surrounds it; that is what context-free means. Notice the third rule: an expression in brackets is a factor, so the grammar can nest without limit. <bookmark mark='c'/> Noam Chomsky defined such grammars in 1956 as a model of human language. Four years later John Backus and Peter Naur used the same idea to define ALGOL 60, the first major programming language defined by a formal grammar, and nearly every language since has had one.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(LaggedStart(*[FadeIn(x) for x in g], lag_ratio=0.3), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(LaggedStart(*[FadeIn(p) for p in parts], lag_ratio=0.6), run_time=5)
-            vo.wait_until('c')
-            self.play(FadeIn(hist))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.mono("( ( id ) )", CTRL, 96), B.arrow(), pix.tree(("", ("", ("",))), dx=1.0, dy=0.9, color=YES, r=0.3), buff=0.9), r"nesting needs a stronger description", HEAD),
+                B.Panel(pix.code("E → E + T | T", "T → T * F | F", "F → ( E ) | id", color=CODE, size=70), r"a grammar for arithmetic", CODE),
+                B.Panel(B.row(pix.mono("F", HEAD, 120), B.arrow(), pix.mono("( E )", YES, 120), buff=0.8), r"replace the left by the right, anywhere", HEAD),
+                B.Panel(B.row(B.named(label(r"Chomsky", font_size=80, color=DATA), r"human language, 1956", GREY_A, 50), B.arrow(), B.named(label(r"Backus and Naur", font_size=80, color=YES), r"ALGOL 60", GREY_A, 50), buff=0.8), r"from linguistics to programming", GREY_A),
+            ])
         self.clear_scene()
 
     def derive(self):

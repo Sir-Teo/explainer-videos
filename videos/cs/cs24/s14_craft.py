@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -15,20 +19,6 @@ class Craft(WatchScene):
         self.chapter(13, r"Problem solving as a craft", r"What do you do with a problem you have never seen?", lit=(1945,), extra=((1945, r"P\'olya, \textit{How to Solve It}"),), part=PART, said="Chapter thirteen. Problem solving as a craft.")
 
     def polya(self):
-        head = label(r"P\'olya's four steps, \ for programs", font_size=34).to_edge(UP, buff=0.35)
-        steps = VGroup(
-            label(r"\textbf{1. Understand the problem.} \ Work three tiny examples by hand; \ find the edge cases "
-                  r"(empty, \ one element, \ duplicates, \ overflow)", font_size=22, color=WHITE),
-            label(r"\textbf{2. Make a plan.} \ Have you seen it before, \ in disguise? \ Reduce it to a known problem; "
-                  r"\ specialize; \ generalize; \ work backwards", font_size=22, color=DATA),
-            label(r"\textbf{3. Carry it out.} \ Write the brute force first: \ it is the reference you test against",
-                  font_size=22, color=HEAD),
-            label(r"\textbf{4. Look back.} \ Check the invariant; \ stress-test the fast version against the slow one "
-                  r"on thousands of random inputs", font_size=22, color=YES),
-            label('this episode: explicit checked cases, domains and complete-output receipts', font_size=20, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.5)
-        if steps.width > 13.0:
-            steps.width = 13.0
         with self.voiceover(
             "Pólya's problem-solving advice is useful for programs. <bookmark mark='a'/> Understand the "
             'specification and work small cases, including empty inputs and boundary values. <bookmark '
@@ -39,11 +29,14 @@ class Craft(WatchScene):
             "<bookmark mark='e'/> This episode's receipts identify which illustrated algorithms, input domains "
             'and native workloads were actually checked.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s_ in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s_, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(*[pix.box(str(k), HEAD, 90, w=1.6, h=1.6) for k in range(1, 5)], buff=0.5), r"P\'olya's four steps, for programs", HEAD),
+                B.Panel(B.row(pix.cells(("",), color=DATA, side=1.1), pix.cells(("7",), color=DATA, side=1.1, size=60), pix.cells(("7", "7"), color=DATA, side=1.1, size=60), D.magnifier(1.0), buff=0.7), r"1. understand: tiny cases, by hand", WHITE),
+                B.Panel(B.row(B.pic("mask", 1.8), B.arrow(), pix.graph({"a": (-1.3, 0.8), "b": (1.3, 0.8), "c": (0, -1)}, ["ab", "bc", "ca"], names={k: "" for k in "abc"}, r=0.34), buff=0.8), r"2. plan: have you seen it in disguise?", DATA),
+                B.Panel(B.row(pix.box(r"simple and slow", HEAD, 64), B.arrow(), pix.box(r"fast", YES, 64), buff=0.7), r"3. carry it out: the plain version first", HEAD),
+                B.Panel(B.row(pix.box(r"slow", HEAD, 60), pix.math("=\\,?", YES, 130), pix.box(r"fast", YES, 60), B.pic("dice", 2.0), buff=0.6), r"4. look back: compare them on random cases", YES),
+                B.Panel(B.row(B.pic("clipboard", 2.4), pix.tick(1.2), buff=0.8), r"and say what was really checked", GREY_A),
+            ])
         self.clear_scene()
 
     def worked(self):

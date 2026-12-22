@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -25,33 +29,22 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def proof(self):
-        head = label(r"How do you prove a machine never halts?", font_size=36).to_edge(UP, buff=0.35)
-        inv = MathTex(r"c_0 \in I", r",\qquad", r"\mathrm{step}(I) \subseteq I", r",\qquad",
-                      r"I \cap \mathrm{Halt} = \varnothing", r"\quad\Longrightarrow\quad", r"\text{never halts}",
-                      font_size=34).move_to(UP * 1.6)
-        inv[0].set_color(DATA)
-        inv[2].set_color(CTRL)
-        inv[4].set_color(LIMIT)
-        inv[6].set_color(YES)
-        il = label(r"a certificate: \ a set $I$ of configurations that contains the start, \ is closed under a step, \\ "
-                   r"and contains no halting one \ (Part 2's invariants, \ for machines)", font_size=22,
-                   color=GREY_A).next_to(inv, DOWN, buff=0.3)
-        rows = [
-            (r"cyclers", r"the whole configuration repeats"),
-            (r"translated cyclers", r"it repeats, shifted along the tape"),
-            (r"n-gram, \ repeated words", r"the tape is always made of a finite set of pieces"),
-            (r"finite automata reduction", r"a finite automaton recognises a set $I$ like the one above"),
-            (r"13 sporadic machines", r"each needed a proof of its own"),
-        ]
-        tab = VGroup()
-        for k, (n, d) in enumerate(rows):
-            c = LIMIT if k == 4 else CTRL
-            tab.add(VGroup(label(n, font_size=22, color=c), label(d, font_size=20, color=GREY_A)))
-        for k, r in enumerate(tab):
-            r[0].move_to([-3.2, -0.5 - 0.5 * k, 0], aligned_edge=RIGHT)
-            r[1].move_to([-2.9, -0.5 - 0.5 * k, 0], aligned_edge=LEFT)
-        foot = label(r"about 100 million five-state machines, \ every one decided, \ the whole proof checked by the "
-                     r"Coq proof assistant \ (bbchallenge, \ 2024)", font_size=20, color=HIST).to_edge(DOWN, buff=0.35)
+        def trap():
+            # a set of configurations: the walk starts in it and stays in it; the halting one lies outside
+            g = VGroup(Ellipse(width=6.0, height=3.2, stroke_width=6, color=CTRL, fill_color=CTRL, fill_opacity=0.12).shift(LEFT * 1.4))
+            p = [np.array(q) for q in ([-3.6, 0.2, 0], [-2.4, 0.9, 0], [-1.2, 0.2, 0], [-0.1, 0.7, 0], [-0.4, -0.7, 0], [-2.2, -0.8, 0])]
+            for a, b in zip(p, p[1:] + p[1:2]):
+                g.add(Arrow(a, b, buff=0.16, stroke_width=6, color=GREY_B, max_tip_length_to_length_ratio=0.2))
+            g.add(*[Dot(q, radius=0.14, color=DATA if k == 0 else YES) for k, q in enumerate(p)])
+            return g.add(pix.box(r"halt", LIMIT, 56).move_to([3.4, 0, 0]))
+        
+        
+        def shifted():
+            # one block of tape, appearing further along each time
+            g = VGroup()
+            for k in range(3):
+                g.add(pix.cells([""] * 6, color=GREY_D, lit=range(k, k + 3), hue=CTRL, side=0.5).move_to([0, -0.6 * k, 0]))
+            return g
         with self.voiceover(
             "Chapter thirteen ended on the proof that the five-state busy beaver is forty-seven million, one hundred "
             "and seventy-six thousand, eight hundred and seventy. How do you prove that a machine never halts, when "
@@ -65,15 +58,12 @@ class Frontier(WatchScene):
             "fell to these deciders, and the thirteen sporadic machines each needed an argument of its own. Every step "
             "of the proof was checked by a proof assistant, which Part 54 explains."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(Write(inv), run_time=2.0)
-            self.play(FadeIn(il))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in tab[:4]], lag_ratio=0.3), run_time=2.5)
-            vo.wait_until("c")
-            self.play(FadeIn(tab[4]), FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(B.say_("47{,}176{,}870", HEAD, 110), r"the five-state record", GREY_A, 54), B.pic("repeat", 2.0), pix.math("?", HEAD, 180), buff=0.8), r"how do you prove a machine never stops?", HEAD),
+                B.Panel(trap(), r"trap it: a set it starts in and never leaves", CTRL),
+                B.Panel(B.row(*[B.named(m, t, CTRL, 48) for m, t in ((B.pic("repeat", 1.8), r"it repeats"), (shifted(), r"it repeats, shifted"), (B.pic("tiles", 1.8), r"built from pieces"))], buff=1.3), r"computers looked for such traps", CTRL),
+                B.Panel(B.row(B.named(B.say_("13", LIMIT, 180), r"needed their own proof", GREY_A, 52), pix.math(r"\text{of } 100{,}000{,}000", GREY_A, 80), B.pic("shield_check", 2.2), buff=0.7), r"and every step was checked by machine", HIST),
+            ])
         self.clear_scene()
 
 

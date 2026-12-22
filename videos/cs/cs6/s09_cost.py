@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -19,22 +23,6 @@ class Cost(WatchScene):
 
     # ------------------------------------------------------------------
     def iron(self):
-        head = label(r"The iron law of performance", font_size=38).to_edge(UP, buff=0.35)
-        law = MathTex(r"\text{time}", r"=", r"\text{instructions}", r"\times", r"\frac{\text{cycles}}{\text{instruction}}",
-                      r"\times", r"\frac{\text{seconds}}{\text{cycle}}", font_size=44).move_to(UP * 1.2)
-        law[0].set_color(COST)
-        law[2].set_color(CODE)
-        law[4].set_color(YES)
-        law[6].set_color(CLOCK)
-        braces = VGroup(
-            label(r"the program \\ and the compiler \\ (Parts 13, 16--24)", font_size=22, color=CODE).next_to(law[2],
-                                                                                                         DOWN, buff=0.5),
-            label(r"the machine's organization \\ (CPI; \ Parts 7--9)", font_size=22, color=YES).next_to(law[4], DOWN,
-                                                                                                    buff=0.35),
-            label(r"the circuits \\ (Parts 3--5)", font_size=22, color=CLOCK).next_to(law[6], DOWN, buff=0.35),
-        )
-        peb = label(r"single-cycle Pebble: \ CPI $= 1$ exactly; \ the clock is set by the slowest instruction",
-                    font_size=26, color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "How long does a program take? Computer architects call the answer the iron law of performance. "
             "<bookmark mark='a'/> Time is the number of instructions executed, times the average number of clock "
@@ -44,14 +32,12 @@ class Cost(WatchScene):
             "<bookmark mark='c'/> Our single-cycle Pebble makes the middle factor exactly one: every instruction "
             "takes one cycle. The price is that the cycle must be long enough for the slowest instruction of all."
         ) as vo:
-            self.play(FadeIn(head))
-            self.play(Write(law), run_time=2.0)
-            vo.wait_until("a")
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(b, shift=UP * 0.1) for b in braces], lag_ratio=0.4), run_time=2.0)
-            vo.wait_until("c")
-            self.play(FadeIn(peb), Indicate(law[4], color=YES))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.laptop(2.8), B.pic("clock", 2.4), pix.math("?", HEAD, 180), buff=0.8), r"how long does a program take?", HEAD),
+                B.Panel(B.row(pix.math(r"\text{time}", COST, 100), pix.math("=", WHITE, 100), pix.math(r"\text{instructions}", CODE, 90), pix.math(r"\times", WHITE, 90), pix.math(r"\frac{\text{cycles}}{\text{instruction}}", YES, 90), pix.math(r"\times", WHITE, 90), pix.math(r"\frac{\text{seconds}}{\text{cycle}}", CLOCK, 90), buff=0.3), r"the iron law", COST),
+                B.Panel(B.row(B.named(B.pic("code_page", 1.9), r"the program", CODE, 54), B.named(D.gear(0.95, color=YES), r"the processor", YES, 54), B.named(B.pic("gate", 1.7), r"the circuits", CLOCK, 54), buff=1.5), r"one factor each", WHITE),
+                B.Panel(B.row(B.named(B.say_("1", YES, 190), r"cycle for each", GREY_A, 54), B.arrow(), B.named(B.pic("hourglass", 2.2), r"as long as the slowest", GREY_A, 54), buff=1.0), r"Pebble's bargain, for now", HEAD),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

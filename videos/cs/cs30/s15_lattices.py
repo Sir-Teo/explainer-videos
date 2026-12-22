@@ -178,7 +178,6 @@ class Lattices(WatchScene):
 
     def mlkem(self):
         L = load("lattices")
-        b = load("beyond")
         nbits = f"{L['kpke_trials'] * 256:,}".replace(",", "{,}")
         with self.voiceover(
             "Plain LWE needs enormous keys, so the standard uses structure. <bookmark mark='a'/> ML-KEM, formerly called "

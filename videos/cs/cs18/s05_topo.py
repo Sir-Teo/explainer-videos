@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, load,
                                    mono, words)
@@ -109,15 +113,6 @@ class Topo(WatchScene):
         self.clear_scene()
 
     def uses(self):
-        head = label(r"Orders everywhere", font_size=34).to_edge(UP, buff=0.3)
-        rows = VGroup(*[label(t, font_size=23, color=c) for t, c in (
-            (r"\texttt{make}, \ Bazel, \ \texttt{cargo}: \ build order, \ and what can run in parallel", DATA),
-            (r"spreadsheets: \ recompute cells after the cells they refer to", YES),
-            (r"Part 13's compiler: \ basic blocks in reverse postorder for data-flow analysis", LAM),
-            (r"package managers: \ install dependencies first; \ report cycles", CTRL),
-            (r"course prerequisites, \ task scheduling, \ neural networks' forward pass", GREY_A),
-            ("critical path: weighted task durations \\\\ unlimited workers; no extra resource or communication costs", HEAD),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Topological order applies when dependencies form a directed acyclic graph. <bookmark "
             "mark='a'/> It orders compilation prerequisites and acyclic spreadsheet recalculation. In a "
@@ -128,10 +123,9 @@ class Topo(WatchScene):
             " no other resource or communication costs, the critical-path length is the minimum project "
             "completion time."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[:5]))
-            vo.wait_until("a")
-            self.play(Indicate(rows[:5], color=DATA, scale_factor=1.02), run_time=.7)
-            vo.wait_until("b")
-            self.play(FadeIn(rows[5]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(pix.graph({"a": (-2.6, 0), "b": (0, 1.1), "c": (0, -1.1), "d": (2.6, 0)}, ["ab", "ac", "bd", "cd"], directed=True, r=0.45), B.arrow(), pix.cells(tuple("abcd"), color=YES, side=1.1, size=60), buff=0.7), r"dependencies in, an order out", HEAD),
+                B.Panel(B.row(*[B.named(m, t, YES, 48) for m, t in ((D.wrench(2.0), r"builds"), (pix.grid([[1, 0, 1], [0, 1, 1], [1, 1, 0]], on=YES, side=0.6), r"spreadsheets"), (D.parcel(1.8), r"packages"))], buff=1.4), r"what must come first, comes first", DATA),
+                B.Panel(B.row(pix.graph({"s": (-3.2, 0), "a": (0, 1.1), "b": (-1, -1.1), "c": (1.2, -1.1), "t": (3.2, 0)}, ["sa", "at", "sb", "bc", "ct"], directed=True, names={"s": "", "a": "3", "b": "4", "c": "5", "t": ""}, hot=("sb", "bc", "ct"), lit=("b", "c"), hue=HEAD, r=0.48), pix.math("9", HEAD, 180), buff=0.9), r"the longest path sets the finish, with workers to spare", HEAD),
+            ])
         self.clear_scene()

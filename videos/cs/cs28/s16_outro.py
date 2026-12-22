@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
@@ -119,23 +123,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 29, \ Secrets", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"frequency analysis, \ Enigma, \ and Bletchley Park", DATA),
-            (r"perfect secrecy, \ and why it is impractical", YES),
-            (r"AES from scratch: \ the field of bytes again", LAM),
-            (r"the ECB penguin, \ modes, \ MACs and hashes", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act V: \ limits and secrets", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time: secrets. Codes in this part fought random noise. Part 29 faces an adversary. From frequency "
-            "analysis and the Enigma to Shannon's perfect secrecy, and then AES, built from scratch on the same "
+            "Next time: secrets. Codes in this part fought random noise. <bookmark mark='a'/> Part 29 faces an adversary. <bookmark mark='b'/> From frequency "
+            "analysis and the Enigma <bookmark mark='c'/> to Shannon's perfect secrecy, <bookmark mark='d'/> and then AES, built from scratch on the same "
             "field of bytes, with the modes, hashes and message authentication codes that make it safe to use. Part "
             "29, Secrets."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.bits("10110", size=100), B.pic("stream", 1.9), buff=0.8), r"so far: codes against random noise", HEAD),
+                B.Panel(B.row(B.pic("envelope", 2.0), B.pic("mask", 1.9), buff=1.0), r"next: against an enemy", NO),
+                B.Panel(B.row(B.pic("hist", 2.4), D.gear(0.9), D.gear(0.7), D.gear(0.9), buff=0.4), r"counting letters, and the Enigma", DATA),
+                B.Panel(B.row(pix.math(r"P(m \mid c) = P(m)", YES, 140), buff=0), r"a cipher that gives nothing away", YES),
+                B.Panel(B.row(pix.grid([[1, 0, 1, 1], [0, 1, 1, 0], [1, 1, 0, 1], [0, 1, 0, 1]], on=LAM, side=0.6), B.pic("lock", 2.4), buff=1.0), r"AES, from the same field of bytes", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

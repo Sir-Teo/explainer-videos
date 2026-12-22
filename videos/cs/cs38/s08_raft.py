@@ -166,8 +166,6 @@ class Raft(WatchScene):
         self.clear_scene()
 
     def commit_rule(self):
-        r = load("raft")
-        bug = r["commit-old-term"]
         with self.voiceover(
             "When is an entry safe? <bookmark mark='a'/> An entry is committed once the leader that created it "
             "has stored it on a majority of servers, and committed entries are applied, in order, to each "

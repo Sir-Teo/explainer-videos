@@ -54,7 +54,6 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def coins(self):
-        k = load("karger")
         def cut():
             at = {"a": (0, 0.9), "b": (0, -0.9), "c": (1.5, 0), "d": (4.3, 0), "e": (5.8, 0.9), "f": (5.8, -0.9)}
             return pix.graph(at, ["ab", "ac", "bc", "cd", "de", "df", "ef"], names={k: "" for k in at}, hot=["cd"], hue=NO, colors={"d": YES, "e": YES, "f": YES}, r=0.34)

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -115,19 +119,17 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 57, \ Learning Theory", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"PAC learning, \ and why it needs a bound", HEAD),
-            (r"VC dimension and Rademacher complexity", YES),
-            (r"boosting, \ margins and kernels", DATA),
-            (r"why overparameterized networks generalize", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 57: learning theory. When can a machine learn from examples, how many examples does it "
-            "need, and why do enormous neural networks generalize at all, when the classical theory says they should "
+            "Next time, Part 57: learning theory. When can a machine learn from examples, <bookmark mark='a'/> how many examples does it "
+            "need, <bookmark mark='b'/> and why do enormous neural networks generalize at all, <bookmark mark='c'/> when the classical theory says they should "
             "not?"
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("scatter", 2.4), B.arrow(), B.pic("robot_head", 2.2), pix.math("?", HEAD, 170), buff=0.6), r"when can a machine learn from examples?", HEAD),
+                B.Panel(B.row(B.pic("map_dots", 2.2), pix.math(r"n = \,?", YES, 170), buff=0.9), r"how many does it need?", YES),
+                B.Panel(B.row(B.pic("neuron", 2.6), B.pic("neuron", 2.6), pix.tick(1.2), buff=0.6), r"enormous networks work on new data", DATA),
+                B.Panel(B.row(D.book(2.0, GREY_B), pix.cross(1.1), pix.math("?", LAM, 180), buff=0.8), r"though the old theory says they should not", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

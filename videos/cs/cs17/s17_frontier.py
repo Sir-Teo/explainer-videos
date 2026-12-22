@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -128,19 +132,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def learned(self):
-        head = label(r"Lower bounds, \ and learning the data", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            label(r"\textbf{cell-probe lower bounds}: \ the exact time--space trade-off for predecessor search \ "
-                  r"(P\u{a}tra\c{s}cu and Thorup, \ 2006)", font_size=21, color=GREY_A),
-            label(r"dynamic partial sums: \ word-size-dependent update/query trade-offs (P\u{a}tra\c{s}cu and "
-                  r"Demaine, \ 2004)", font_size=21, color=GREY_A),
-            label(r"\textbf{learned indexes} \ (Kraska et al., \ 2018): \ a model of the keys' distribution "
-                  r"predicts where a key is", font_size=21, color=YES),
-            label(r"a B-tree is a model too, \ of a step function; \ fitting the real distribution can be smaller "
-                  r"and faster", font_size=21, color=YES),
-            label(r"which correction/update/distribution assumptions make learned indexes useful?", font_size=21,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Two directions sharpen the design questions. <bookmark mark='a'/> Cell-probe predecessor "
             "bounds depend on key universe, word size, available space and query model. <bookmark "
@@ -153,25 +144,17 @@ class Frontier(WatchScene):
             "question is which complete guarantees a particular structure provides under a particular "
             "model, not whether learned structures have any guarantees at all."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.6), pix.math("?", HEAD, 180), buff=0.8), r"two directions", HEAD),
+                B.Panel(B.row(B.named(pix.cells([""] * 5, color=GREY_B, side=0.8), r"space", GREY_A, 54), pix.math(r"\leftrightarrow", HEAD, 140), B.named(B.pic("clock", 1.8), r"time", GREY_A, 54), buff=0.9), r"finding a neighbour: what it must cost", GREY_A),
+                B.Panel(B.row(B.named(pix.cells(("$+$",), color=CTRL, side=1.4, size=76), r"updates", GREY_A, 54), pix.math(r"\leftrightarrow", HEAD, 140), B.named(pix.math(r"\Sigma", YES, 150), r"sums", GREY_A, 54), buff=0.9), r"fast updates, or fast sums", GREY_A),
+                B.Panel(B.row(pix.math(r"x", DATA, 130), B.arrow(), B.pic("ecdf", 2.6), B.arrow(), pix.math(r"\text{position}", YES, 90), buff=0.5), r"learn where the keys lie, and guess", YES),
+                B.Panel(B.row(pix.cells([""] * 9, color=DATA, lit=(3, 4, 5), side=0.9), D.magnifier(0.9), buff=0.7), r"then check, and correct", YES),
+                B.Panel(B.row(B.pic("seal", 2.4), pix.math(r"\text{if}\ldots", HEAD, 130), buff=0.8), r"which promises, under which assumptions?", HEAD),
+            ])
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open questions", font_size=36).to_edge(UP, buff=0.35)
-        qs = VGroup(
-            label(r"is the splay tree dynamically optimal? \ is any BST $O(1)$-competitive?", font_size=24,
-                  color=GREY_A),
-            label(r"which pairing-heap variant and operation model?", font_size=24, color=GREY_A),
-            label(r"high-load hashing: \ reordering, \ deletions, \ adaptivity, \ hash assumptions?", font_size=24,
-                  color=GREY_A),
-            label(r"which complete learned-index guarantees survive updates and distribution shift?", font_size=24, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.45).next_to(head, DOWN, buff=0.6)
-        star = label(r"$\bigstar$ \ the part's research problem takes the first one", font_size=22,
-                     color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Ask each open question with its model attached. <bookmark mark='a'/> Can Splay, Greedy, or "
             "any online BST achieve constant competitiveness? <bookmark mark='b'/> Which pairing-heap "
@@ -183,13 +166,12 @@ class Frontier(WatchScene):
             "the guarantees useful? <bookmark mark='e'/> The research exercise is an investigation plan. "
             "The notes do not contain a solution to dynamic optimality."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(qs[0]))
-            vo.wait_until("a")
-            self.play(Indicate(qs[0], color=HEAD, scale_factor=1.02), run_time=0.7)
-            for mk, q in zip("bcd", qs[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(q))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),
+                B.Panel(B.row(pix.tree(("8", ("4", "2", "6"), ("12", "10", "14")), dx=1.4, dy=1.15, color=YES, r=0.42, size=44), pix.math(r"O(1)\times \text{best}\,?", HEAD, 90), buff=0.9), r"is one search tree nearly best for everything?", GREY_A),
+                B.Panel(B.row(pix.tree(("1", "4", ("2", "7"), "5"), dx=1.3, dy=1.2, color=LAM, r=0.42, size=44), pix.math("?", HEAD, 180), buff=0.9), r"pairing heaps: which kind, and which rules?", GREY_A),
+                B.Panel(B.row(pix.cells([""] * 10, color=DATA, lit=range(9), side=0.9), pix.math("?", HEAD, 170), buff=0.7), r"tables almost full: what is allowed?", GREY_A),
+                B.Panel(B.row(B.pic("ecdf", 2.4), B.arrow(), B.pic("two_humps", 2.4), pix.math("?", HEAD, 170), buff=0.6), r"learned indexes, when the data move", GREY_A),
+                B.Panel(B.row(pix.tree(("8", "4", "12"), dx=1.4, dy=1.15, color=YES, r=0.42, size=44), B.pic("clipboard", 2.4), buff=1.0), r"the research problem: the first one", HEAD),
+            ])
         self.clear_scene()

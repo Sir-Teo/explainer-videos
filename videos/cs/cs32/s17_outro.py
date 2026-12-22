@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -124,23 +128,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 33, \ Concurrency", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"two threads add one to a counter, \ and it goes up by one", NO),
-            (r"Peterson's lock, \ proved, \ and broken by the hardware", YES),
-            (r"locks, \ semaphores, \ monitors, \ deadlock", HEAD),
-            (r"memory models, \ and the hierarchy of atomic operations", LAM))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"threads share everything this part kept apart", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Next time, Part 33: Concurrency. Two threads each add one to a counter, and the count goes up by one. "
-            "Peterson's lock, proved correct, and then broken by the hardware's reordering; locks, semaphores, "
-            "monitors and deadlock; and the theory of memory models and of which atomic operations can build which. "
-            "Threads share everything this part worked to keep apart. Part 33, Concurrency."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "<bookmark mark='a'/> Peterson's lock, proved correct, and then broken by the hardware's reordering; <bookmark mark='b'/> locks, semaphores, "
+            "monitors and deadlock; <bookmark mark='c'/> and the theory of memory models and of which atomic operations can build which. "
+            "<bookmark mark='d'/> Threads share everything this part worked to keep apart. Part 33, Concurrency."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math("+1", DATA, 140), pix.math("+1", YES, 140), B.arrow(), pix.math("1", NO, 190), buff=0.8), r"two threads each add one", NO),
+                B.Panel(B.row(B.pic("lock", 2.2), pix.tick(1.1), D.chip(1.9), pix.cross(1.1), buff=0.6), r"a lock: proved right, broken by hardware", YES),
+                B.Panel(pix.graph({"a": (-1.6, 1), "b": (1.6, 1), "c": (1.6, -1), "d": (-1.6, -1)}, ["ab", "bc", "cd", "da"], directed=True, hot=("ab", "bc", "cd", "da"), hue=NO, names={k: "" for k in "abcd"}, r=0.4), r"locks, semaphores, monitors, and deadlock", HEAD),
+                B.Panel(B.row(*[pix.box(t, LAM, 60, w=1.7 + 0.5 * k, h=1.0 + 0.5 * k) for k, t in enumerate(("1", "2", r"$\infty$"))], buff=0.6), r"which atomic operation can build which", LAM),
+                B.Panel(B.row(D.chip(1.8, DATA), pix.cells([""] * 4, color=NO, lit=range(4), hue=HEAD, side=1.0), D.chip(1.8, YES), buff=0.6), r"threads share what this part kept apart", GREY_A),
+            ])
         self.clear_scene()
 
     def references(self):

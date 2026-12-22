@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -112,19 +116,27 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 60, \ Domain-Specific Hardware", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"the roofline: \ arithmetic intensity", HEAD),
-            (r"a systolic array, \ gate by gate", YES),
-            (r"the TPU and quantization", DATA),
-            (r"the Job in hardware", LAM))]).arrange(DOWN, buff=0.35)
+        def systolic():
+            # a grid of multipliers, numbers marching right and down
+            g = VGroup()
+            for i in range(3):
+                for j in range(4):
+                    c = pix.box(r"$\times$", YES, 44, w=0.8, h=0.8).move_to([1.25 * j, -1.15 * i, 0])
+                    g.add(c)
+                    g.add(Arrow([1.25 * j - 0.85, -1.15 * i, 0], [1.25 * j - 0.4, -1.15 * i, 0], buff=0, stroke_width=5, color=DATA))
+                    g.add(Arrow([1.25 * j, -1.15 * i + 0.75, 0], [1.25 * j, -1.15 * i + 0.4, 0], buff=0, stroke_width=5, color=HEAD))
+            return g
         with self.voiceover(
             "Next time, Part 60: hardware built for one job. When the free speedups ended, the answer was "
-            "specialization. We build a systolic array in Pebble's gate simulator, put it on the roofline, and end "
+            "specialization. <bookmark mark='a'/> We build a systolic array in Pebble's gate simulator, <bookmark mark='b'/> put it on the roofline, <bookmark mark='c'/> and end "
             "with the Job in hardware."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("plateau", 2.4), B.arrow(), pix.box(r"one job", HEAD, 76), D.chip(2.2, HEAD), buff=0.6), r"the free speedups ended: so specialize", HEAD),
+                B.Panel(systolic(), r"a systolic array, gate by gate", YES),
+                B.Panel(B.plot((lambda x: min(0.12 + 1.75 * x, 0.85), DATA), w=6.0, h=3.0), r"the roofline: what holds it back? (schematic)", DATA),
+                B.Panel(B.row(D.bookshelf(2.6), B.arrow(), D.chip(2.4, LAM), buff=0.9), r"and the Job, in hardware", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

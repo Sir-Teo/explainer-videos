@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, chips, code, load, region)
 
@@ -104,15 +108,12 @@ class Hook(WatchScene):
 
     # ------------------------------------------------------------------
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"regular expressions, \ finite automata, \ and the constructions that join them", font_size=27,
-                  color=DATA),
-            label("why this failing pattern is fast in grep and expensive in Python", font_size=27, color=NO),
-            label(r"what no finite machine can recognize, \ and the stack that fixes it", font_size=27, color=CTRL),
-            label("grammars and several top-down / bottom-up parsing methods", font_size=27, color=YES),
-            label(r"the Pebble language: \ its lexer, \ its grammar, \ its parser", font_size=27, color=FUNC),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
+        def machine():
+            # the machine for (0|1)*1: stay, or guess that this 1 is the last
+            a, b = np.array([-1.6, 0, 0]), np.array([1.6, 0, 0])
+            loop = CurvedArrow(a + [-0.3, 0.55, 0], a + [0.3, 0.55, 0], angle=-4.2, stroke_width=6, color=GREY_B, tip_length=0.25)
+            g = VGroup(loop, Arrow(a, b, buff=0.68, stroke_width=6, color=GREY_B), Circle(radius=0.6, stroke_width=6, color=DATA).move_to(a), Circle(radius=0.6, stroke_width=6, color=YES).move_to(b), Circle(radius=0.48, stroke_width=5, color=YES).move_to(b))
+            return g.add(MathTex("0,1", font_size=60, color=DATA).next_to(loop, UP, buff=0.12), MathTex("1", font_size=60, color=DATA).move_to([0, 0.45, 0]))
         with self.voiceover(
             (
             "We will connect five views of reading a program. <bookmark mark='a'/> Regular expressions and finite "
@@ -124,10 +125,13 @@ class Hook(WatchScene):
             "and parser read the Job, ready for the compiler in the next part."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), pix.tree(("", ("", "", ""), ("", "", "")), dx=1.0, dy=1.0, color=YES, r=0.28), buff=0.8), r"how is a program read?", HEAD),
+                B.Panel(B.row(pix.mono("(0|1)*1", CODE, 80), pix.math(r"\Longleftrightarrow", WHITE, 90), machine(), buff=0.5), r"patterns and machines: the same languages", DATA),
+                B.Panel(B.row(B.named(B.pic("clock", 1.9), r"grep", YES, 56), B.named(B.pic("hourglass", 1.9), r"Python", NO, 56), buff=1.8), r"one pattern, two engines", NO),
+                B.Panel(B.row(pix.mono("((((...))))", CTRL, 80), pix.over(*[pix.box("(", CTRL, 48, w=1.6, h=0.6) for _ in range(4)], buff=0.06), buff=1.0), r"nesting needs a memory: a stack", CTRL),
+                B.Panel(B.row(pix.mono("id + id * id", CODE, 72), B.arrow(), pix.tree(("+", "id", ("$*$", "id", "id")), dx=1.4, dy=1.0, color=YES, r=0.42, size=42), buff=0.7), r"grammars turn tokens into trees", YES),
+                B.Panel(B.row(D.bookshelf(2.4), B.arrow(), pix.box(r"lexer", FUNC, 60), B.arrow(), pix.box(r"parser", FUNC, 60), buff=0.5), r"and Pebble's own, reading the Job", FUNC),
+            ])
         self.clear_scene()
 

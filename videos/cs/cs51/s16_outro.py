@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -119,19 +123,17 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 52, \ Computing with Real Numbers", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"conditioning against stability", HEAD),
-            (r"elimination, \ QR and the SVD", YES),
-            (r"conjugate gradients and multigrid", DATA),
-            (r"stiff equations and symplectic orbits", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 52: computing with real numbers. With rounding in every operation, which answers can we "
-            "trust? The answer separates how hard a problem is from how good an algorithm is, and leads to the "
+            "Next time, Part 52: computing with real numbers. With rounding in every operation, <bookmark mark='a'/> which answers can we "
+            "trust? <bookmark mark='b'/> The answer separates how hard a problem is from how good an algorithm is, <bookmark mark='c'/> and leads to the "
             "algorithms that power all of scientific computing."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.code(">>> 0.1 + 0.2", "0.30000000000000004", color=DATA, size=72), r"rounding, in every operation", HEAD),
+                B.Panel(B.row(D.calculator(2.4), pix.math(r"\approx\,?", HEAD, 170), buff=0.9), r"which answers can we trust?", HEAD),
+                B.Panel(B.row(B.named(B.pic("spike", 2.0), r"a hard problem", NO, 54), pix.math(r"\neq", WHITE, 130), B.named(B.pic("code_page", 2.0), r"a bad algorithm", LAM, 54), buff=0.9), r"two different things to blame", YES),
+                B.Panel(B.row(pix.orbit(2.2), B.pic("matrix", 2.2), B.pic("wave", 2.0), buff=1.0), r"the algorithms under all of science", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

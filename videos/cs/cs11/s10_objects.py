@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load)
 
@@ -110,30 +114,13 @@ class Objects(WatchScene):
         self.clear_scene()
 
     def rules(self):
-        e = load("elf")
-        head = label(r"The linker's rules", font_size=34).to_edge(UP, buff=0.35)
-        pts = VGroup(
-            label("referenced strong symbols need a selected definition; unresolved weak symbols have special rules", font_size=22, color=GREY_A),
-            label(r"two \textit{strong} definitions of one name: \ an error", font_size=22, color=NO),
-            label(r"one strong and any number of \textit{weak}: \ the strong one wins", font_size=22, color=YES),
-            label(r"only weak ones: \ any one of them \ (the first, \ in practice)", font_size=22, color=CTRL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(head, DOWN, buff=0.4)
-        errs = VGroup(label(r"what this machine's linker said:", font_size=19, color=GREY_B))
-        for k in ("undefined", "duplicate"):
-            for line in e["errors"][k][:1]:
-                errs.add(Text(line.split(";")[0][:78], font="DejaVu Sans Mono", font_size=14, color=NO))
-        errs.arrange(DOWN, aligned_edge=LEFT, buff=0.15).next_to(pts, DOWN, buff=0.5)
-        use = note(r"weak symbols let a library offer a default that a program may replace: \ a default "
-                   r"\texttt{malloc}, \ a default handler", font_size=18).to_edge(DOWN, buff=0.35)
         with self.voiceover("For this static-link example, distinguish definitions from references and binding strength. <bookmark mark='a'/> An ordinary referenced strong symbol must resolve to a definition in the final link. Unresolved weak references have special platform rules and can resolve to zero. <bookmark mark='b'/> Multiple ordinary strong definitions are an error in this example. <bookmark mark='c'/> A selected strong definition takes precedence over weak definitions. <bookmark mark='d'/> If only weak definitions exist, the linker selects one under its rules; source code should not depend on an unspecified choice among differing implementations. <bookmark mark='e'/> Leaving out lib produces undefined references; including it twice produces duplicate strong definitions. Weak defaults are one override mechanism. Dynamic symbol interposition and library-specific hooks have related but different resolution rules.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, p in zip('abcd', pts):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-            vo.wait_until('e')
-            self.play(FadeIn(errs), FadeIn(use))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.box(r"uses $f$", GREY_A, 60), B.arrow(), pix.math("?", HEAD, 180), buff=0.8), r"which definition does the linker choose?", HEAD),
+                B.Panel(B.row(pix.box(r"uses $f$", GREY_A, 60), B.arrow(), pix.box(r"defines $f$", YES, 60), pix.tick(1.0), buff=0.6), r"every strong use needs a definition", GREY_A),
+                B.Panel(B.row(pix.box(r"strong $f$", NO, 60), pix.box(r"strong $f$", NO, 60), B.arrow(), pix.cross(1.2), buff=0.5), r"two strong ones: an error", NO),
+                B.Panel(B.row(pix.box(r"strong $f$", YES, 64), pix.box(r"weak $f$", GREY_C, 52), pix.box(r"weak $f$", GREY_C, 52), pix.tick(1.0), buff=0.5), r"strong beats weak", YES),
+                B.Panel(B.row(pix.box(r"weak $f$", CTRL, 60), pix.box(r"weak $f$", CTRL, 60), B.arrow(), pix.math(r"\text{one}\,?", CTRL, 110), buff=0.5), r"only weak ones: it picks, so do not rely on which", CTRL),
+                B.Panel(B.row(B.named(B.crossed(pix.box(r"lib", GREY_B, 60)), r"undefined", NO, 52), B.named(B.row(pix.box(r"lib", FUNC, 60), pix.box(r"lib", FUNC, 60), buff=0.2), r"duplicate", NO, 52), buff=1.6), r"leave the library out, or put it in twice", NO),
+            ])
         self.clear_scene()

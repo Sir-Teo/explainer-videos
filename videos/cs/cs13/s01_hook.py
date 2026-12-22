@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load
 
@@ -55,16 +59,10 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"a whole compiler: \ from the syntax tree to Pebble machine code", font_size=27, color=DATA),
-            label(r"the program as a graph: \ dominators, \ SSA, \ dataflow and fixed points", font_size=27,
-                  color=CTRL),
-            label(r"optimizations, \ each measured on the Job", font_size=27, color=YES),
-            label(r"register allocation as graph colouring, \ and why SSA makes it easy", font_size=27, color=FUNC),
-            label(r"how to know the compiler is right, \ and how to search for the best program", font_size=27,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
+        def cfg(lit=(), hot=()):
+            # a control-flow graph with a loop
+            at = {"a": (0, 1.5), "b": (0, 0.4), "c": (-1.4, -0.8), "d": (1.4, -0.8)}
+            return pix.graph(at, ["ab", "bc", "bd", "cb"], directed=True, lit=lit, hot=hot, hue=CTRL, names={k: "" for k in at}, r=0.34)
         with self.voiceover(
             "Here is where we are going. <bookmark mark='a'/> A whole compiler, from the tree Part 12's parser "
             "builds down to Pebble machine code. <bookmark mark='b'/> The program as a graph, with dominators, the "
@@ -74,10 +72,13 @@ class Hook(WatchScene):
             "makes it easy on SSA programs. <bookmark mark='e'/> And the questions at the edge: how do we know a "
             "compiler is right, and can a machine search for the best possible program?"
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), D.chip(2.2), buff=0.9), r"from what you write to what runs", HEAD),
+                B.Panel(B.row(pix.tree(("$+$", "x", ("$*$", "2", "y")), dx=1.4, dy=1.1, color=DATA, r=0.42, size=46), B.arrow(), pix.code("slli t0, a1, 1", "add  a0, a0, t0", color=CODE, size=56), buff=0.7), r"a whole compiler: tree in, machine code out", DATA),
+                B.Panel(B.row(cfg(lit=("b",), hot=("bc", "cb")), pix.math(r"x_1,\ x_2,\ x_3", CTRL, 110), buff=1.0), r"the program as a graph", CTRL),
+                B.Panel(B.row(*[D.gear(0.75, color=YES) for _ in range(5)], D.bookshelf(2.2), B.pic("clock", 1.9), buff=0.4), r"one optimization at a time, timed on the Job", YES),
+                B.Panel(pix.graph({"a": (-1.8, 0.9), "b": (0, 1.4), "c": (1.8, 0.9), "d": (-1.0, -1.1), "e": (1.0, -1.1)}, ["ab", "bc", "ad", "bd", "be", "ce"], names={k: "" for k in "abcde"}, colors={"a": YES, "b": DATA, "c": CTRL, "d": CTRL, "e": YES}, lit=(), r=0.42), r"registers, by colouring a graph", FUNC),
+                B.Panel(B.row(B.pic("shield_check", 2.4), D.magnifier(1.1), pix.math("?", HEAD, 180), buff=0.8), r"is it right? Is there a better one?", HEAD),
+            ])
         self.clear_scene()
 

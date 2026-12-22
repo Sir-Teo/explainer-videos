@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -31,22 +35,18 @@ class Series(WatchScene):
 
     # ------------------------------------------------------------------
     def lesson(self):
-        lines = VGroup(*[label(t, font_size=34, color=c) for t, c in (
-            (r"to compute is to follow finite rules on symbols", DATA),
-            (r"one machine, given a description, can do what any machine does", CODE),
-            (r"and some questions no machine can answer", LIMIT),
-        )]).arrange(DOWN, buff=0.55).move_to(UP * 0.3)
         with self.voiceover(
             "Here is what this part found. <bookmark mark='a'/> Computing is following finite rules on symbols, and every "
             "reasonable way of saying that precisely gives the same answer. <bookmark mark='b'/> One machine, given a "
             "description, can do what any machine does. <bookmark mark='c'/> And some questions, including whether a "
             "program halts, no machine can answer."
         ) as vo:
-            for mk, l in zip("abc", lines):
-                if mk != "a":
-                    vo.wait_until(mk)
-                self.play(FadeIn(l, shift=UP * 0.15))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), buff=0), r"what this part found", HEAD),
+                B.Panel(B.row(pix.cells(("1", "0", "1"), color=DATA, lit=(1,), side=1.2, size=64), B.arrow(), pix.box(r"rule", DATA, 64), B.arrow(), pix.cells(("1", "1", "1"), color=DATA, lit=(1,), side=1.2, size=64), buff=0.5), r"computing: finite rules on symbols", DATA),
+                B.Panel(B.row(pix.box(r"any machine", GREY_B, 60), B.arrow(), D.laptop(3.0), buff=0.8), r"one machine can be all of them", CODE),
+                B.Panel(B.row(pix.box(r"does it halt?", LIMIT, 76), pix.cross(1.3), buff=0.9), r"and some questions no machine can answer", LIMIT),
+            ])
         self.clear_scene()
 
 

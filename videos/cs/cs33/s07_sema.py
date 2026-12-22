@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (BG, HEAD, LAM, NO, PART, T0C, T1C, YES, load, mono)
 
@@ -115,19 +119,6 @@ class Sema(WatchScene):
         self.clear_scene()
 
     def rw(self):
-        head = label(r"Readers and writers, \ and other puzzles", font_size=34).to_edge(UP, buff=0.3)
-        items = VGroup(*[VGroup(label(t, font_size=24, color=c), label(s, font_size=20, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08) for t, s, c in (
-            (r"readers--writers \ (Courtois, Heymans and Parnas, 1971)",
-             r"many readers at once, \ or one writer alone; \ the first reader locks the writers out, \ the last lets "
-             r"them in", HEAD),
-            (r"\ldots{} and its catch", r"a steady stream of readers starves every writer; \ the fix, \ a turnstile, "
-                                        r"\ starves nobody but reads less in parallel", NO),
-            (r"the sleeping barber, \ the cigarette smokers, \ the dining savages",
-             r"Downey's \textit{Little Book of Semaphores} \ (2005): \ each a pattern you will meet in real code", LAM),
-            (r"why semaphores fell out of favour", r"P and V scattered through a program: \ forget one V and a thread "
-                                                    r"sleeps forever; \ nothing ties the semaphore to the data", WHITE),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Semaphores can express almost any pattern of waiting. <bookmark mark='a'/> Readers and writers: many "
             "readers may share the data, but a writer needs it alone. The first reader to arrive locks the writers "
@@ -138,9 +129,11 @@ class Sema(WatchScene):
             "fell out of favour. The P's and V's end up scattered across a program; forget one V and a thread sleeps "
             "forever; and nothing in the code says which data a semaphore protects."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("door", 2.6), B.people(4, YES, h=1.2, cols=4), buff=0.9), r"almost any pattern of waiting", HEAD),
+                B.Panel(B.row(B.named(B.people(4, YES, h=1.2, cols=4), r"many readers", YES, 54), pix.math(r"\text{or}", GREY_B, 80), B.named(D.person(1.6, NO), r"one writer", NO, 54), buff=0.9), r"readers together, writers alone", YES),
+                B.Panel(B.row(B.people(6, YES, h=1.0, cols=6), B.arrow(), D.book(1.6, HEAD), D.person(1.5, NO), B.pic("hourglass", 1.6), buff=0.4), r"readers keep coming; the writer starves", NO),
+                B.Panel(B.row(D.book(2.0, LAM), B.pic("maze", 2.2), buff=1.1), r"Downey's little book: dozens of puzzles", LAM),
+                B.Panel(B.row(pix.cells(("P", "V", "P", "", "P", "V"), colors=[YES, YES, NO, NO, YES, YES], side=1.2, size=64), D.person(1.7, GREY_B), pix.math(r"\text{zzz}", GREY_B, 90), buff=0.6), r"forget one V, and a thread sleeps for ever", NO),
+            ])
         self.clear_scene()

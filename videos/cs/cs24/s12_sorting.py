@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, curve, grid_table, load, mono, words)
 
@@ -68,20 +72,6 @@ class Sorting(WatchScene):
         self.clear_scene()
 
     def inside(self):
-        head = label(r"Inside \texttt{std::sort}", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"\textbf{introsort} \ (Musser, 1997): \ quicksort with a median-of-three pivot", font_size=22,
-                  color=WHITE),
-            label(r"if the recursion gets deeper than $2 \log_2 n$, \ switch to heapsort: \ never quadratic",
-                  font_size=22, color=NO),
-            label('small partitions: insertion-sort finish in this libstdc++ build', font_size=22, color=HEAD),
-            label('pdqsort: a pattern-defeating quicksort family; library choices change',
-                  font_size=22, color=LAM),
-            label('Timsort family: stable natural-run merging; type and version matter', font_size=22,
-                  color=YES),
-            label(r"every one of them is Part 16's algorithms, \ stitched together by measurement", font_size=21,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "What does this production sort do? <bookmark mark='a'/> This GCC libstdc++ implementation uses an "
             "introsort family: quicksort partitioning with a depth limit. <bookmark mark='b'/> A fallback "
@@ -94,11 +84,15 @@ class Sorting(WatchScene):
             "choices; primitive arrays need not use the object-sorting algorithm. <bookmark mark='f'/> Match any "
             'library claim to a concrete version, type, comparator contract and retained build.'
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.mono("std::sort", LAM, 96), D.magnifier(1.1), buff=0.8), r"what is inside?", HEAD),
+                B.Panel(B.row(pix.cells(("3", "1", "2"), color=DATA, side=1.0, size=56), pix.cells(("5",), color=HEAD, lit=(0,), side=1.0, size=56), pix.cells(("8", "6", "9"), color=CTRL, side=1.0, size=56), buff=0.4), r"quicksort, with one eye on the depth", WHITE),
+                B.Panel(B.row(B.crossed(pix.math(r"n^2", GREY_B, 150)), B.arrow(), pix.tree(("9", ("7", "3", "5"), ("8", "2", "6")), dx=1.1, dy=1.0, color=YES, r=0.36, size=40), buff=0.8), r"too deep? Switch to a heap", NO),
+                B.Panel(B.row(pix.cells(("2", "4", "7"), color=HEAD, side=1.2, size=62), B.arrow(1.2, HEAD).rotate(PI), pix.cells(("5",), color=HEAD, lit=(0,), side=1.2, size=62), buff=0.4), r"small pieces: insert one by one", HEAD),
+                B.Panel(B.row(B.pic("maze", 2.0), pix.math(r"\rightarrow", WHITE, 110), B.pic("shuffle", 2.0), buff=0.7), r"pdqsort: break up the bad patterns", LAM),
+                B.Panel(B.row(pix.cells(("1", "4", "9"), color=YES, side=1.0, size=56), pix.cells(("2", "3", "8"), color=DATA, side=1.0, size=56), B.arrow(), pix.cells(("1", "2", "3", "4", "8", "9"), colors=[YES, DATA, DATA, YES, DATA, YES], side=1.0, size=56), buff=0.4), r"Timsort: merge what is already in order", YES),
+                B.Panel(B.row(B.pic("clipboard", 2.4), B.named(label(r"which version?", font_size=70, color=GREY_A), r"which type?", GREY_A, 60), buff=0.9), r"so always say which library you measured", GREY_A),
+            ])
         self.clear_scene()
 
     def topk(self):

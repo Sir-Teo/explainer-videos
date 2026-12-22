@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -25,15 +29,6 @@ class History(WatchScene):
 
     # ------------------------------------------------------------------
     def timeline_(self):
-        head = label(r"Five ways to hold a bit", font_size=38).to_edge(UP, buff=0.35)
-        rows = VGroup()
-        for i, (y, name, what) in enumerate(MEMS):
-            r = VGroup(label(str(y), font_size=28, color=HIST), label(name, font_size=28, color=CTRL),
-                       label(what, font_size=22, color=GREY_A))
-            r[0].move_to([-6.0, 2.0 - 0.95 * i, 0], aligned_edge=LEFT)
-            r[1].move_to([-4.6, 2.0 - 0.95 * i, 0], aligned_edge=LEFT)
-            r[2].move_to([-1.8, 2.0 - 0.95 * i, 0], aligned_edge=LEFT)
-            rows.add(r)
         with self.voiceover(
             "Before chips, computers remembered in ways that sound like science fiction. <bookmark mark='a'/> Delay "
             "lines turned bits into pulses of sound travelling down tubes of mercury; a bit was available only at the "
@@ -46,11 +41,13 @@ class History(WatchScene):
             "<bookmark mark='d'/> Flash memory, which keeps its charge without power, arrived in the 1980s; it is the "
             "storage of Part 34."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0]))
-            for mk, r in zip("abcd", (rows[0], rows[1], VGroup(rows[2], rows[3]), rows[4])):
-                vo.wait_until(mk)
-                self.play(Indicate(r, scale_factor=1.02) if mk == "a" else FadeIn(r, shift=RIGHT * 0.15), run_time=1.0)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.cells(("1",), color=HIST, side=1.8, size=100), pix.math("?", HEAD, 180), buff=0.8), r"how did they remember a bit?", HEAD),
+                B.Panel(B.row(VGroup(RoundedRectangle(width=7.0, height=1.2, corner_radius=0.5, stroke_width=5, color=GREY_B), *[Line([x, -0.4, 0], [x, 0.4, 0], stroke_width=9, color=DATA) for x in (-2.8, -2.2, -1.0, 0.8, 1.4, 2.6)]), B.pic("repeat", 1.7), buff=0.6), r"1949: sound, running through mercury", DATA),
+                B.Panel(B.row(VGroup(Circle(radius=1.5, stroke_width=6, color=GREY_B), *[Dot([0.55 * i - 1.1 + 0.27, 0.5 * j - 0.75, 0], radius=0.12, color=YES if (i * 3 + j) % 4 else GREY_D) for i in range(4) for j in range(4)]), B.named(B.say_("32", YES, 140), r"words: the Baby, 1948", GREY_A, 52), buff=1.0), r"spots of charge on a screen, redrawn for ever", YES),
+                B.Panel(B.row(VGroup(*[Line([-1.7, y, 0], [1.7, y, 0], stroke_width=3, color=GREY_B) for y in (-1, 0, 1)], *[Line([x, -1.6, 0], [x, 1.6, 0], stroke_width=3, color=GREY_B) for x in (-1, 0, 1)], *[Circle(radius=0.3, stroke_width=10, color=CTRL).move_to([x, y, 0]) for x in (-1, 0, 1) for y in (-1, 0, 1)]), B.arrow(), D.chip(2.2), buff=0.8), r"magnetic rings, until a chip in 1970", CTRL),
+                B.Panel(B.row(D.chip(2.2, YES), B.pic("power_cut", 2.2), pix.tick(1.2), buff=0.8), r"flash: it keeps its charge without power", YES),
+            ])
         self.clear_scene()
 
 

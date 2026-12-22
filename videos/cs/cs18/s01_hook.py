@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -96,18 +100,12 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"breadth and depth: \ the two ways to explore, \ and what each one proves", font_size=27,
-                  color=DATA),
-            label(r"Dijkstra's algorithm, \ its invariant, \ and exact routes with less search", font_size=27,
-                  color=LAM),
-            label(r"spanning trees, \ flows and cuts: \ the max-flow min-cut theorem, \ proved", font_size=27,
-                  color=YES),
-            label(r"stable matching, \ PageRank, \ and why Euler tours are easy and Hamilton's are not",
-                  font_size=27, color=CTRL),
-            label(r"the 2020s: \ distance ordering and distance-only algorithms", font_size=27, color=HEAD),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
+        AT = {"a": (-2.6, 0), "b": (-0.9, 1.1), "c": (-0.9, -1.1), "d": (0.9, 1.1), "e": (0.9, -1.1), "f": (2.6, 0)}
+        ED = ["ab", "ac", "bc", "bd", "ce", "de", "df", "ef"]
+        
+        
+        def net(lit=(), hot=(), hue=None, names=None, directed=False):
+            return pix.graph(AT, ED, lit=lit, hot=hot, hue=hue or YES, directed=directed, r=0.36, names=names or {k: "" for k in AT})
         with self.voiceover(
             "Here is where we are going. <bookmark mark='a'/> Breadth-first and depth-first exploration, "
             "and the different structure each reveals. <bookmark mark='b'/> Dijkstra's shortest-path "
@@ -118,10 +116,13 @@ class Hook(WatchScene):
             "research tasks: sorting vertices by distance, and computing distances without sorting them. "
             "Their bounds need not be the same."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(facts[0]))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(Indicate(f, color=DATA) if mk == "a" else FadeIn(f, shift=UP * .1), run_time=.7)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(net(), r"dots and lines: a great many questions", HEAD),
+                B.Panel(B.row(net(lit=("a", "b", "c"), hot=("ab", "ac")), net(lit=("a", "b", "d", "f"), hot=("ab", "bd", "df")), buff=1.0), r"go wide, or go deep", DATA),
+                B.Panel(net(lit=("a", "f"), hot=("ac", "ce", "ef"), hue=LAM), r"Dijkstra, and faster routes", LAM),
+                B.Panel(B.row(net(hot=("ab", "ac", "bd", "de", "df"), hue=YES), pix.math(r"\text{flow} = \text{cut}", YES, 100), buff=0.9), r"spanning trees, flows and cuts", YES),
+                B.Panel(B.row(B.pic("matching", 2.4), B.pic("hubs", 2.4), buff=1.1), r"matching, ranking and touring", CTRL),
+                B.Panel(B.row(pix.cells(("1", "2", "4", "7"), color=HEAD, side=1.2, size=64), pix.math(r"\text{or}", GREY_B, 80), pix.cells(("2", "7", "1", "4"), color=DATA, side=1.2, size=64), buff=0.7), r"distances sorted, or distances alone", HEAD),
+            ])
         self.clear_scene()
 

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -121,19 +125,17 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 54, \ Proving Programs Correct", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"Floyd and Hoare: \ assertions and invariants", HEAD),
-            (r"weakest preconditions", YES),
-            (r"separation logic and the heap", DATA),
-            (r"verified compilers and kernels", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 54: proving programs correct. Testing can show the presence of bugs but never their "
-            "absence. Floyd and Hoare turned programs into logical formulas, and today whole compilers and operating "
+            "Next time, Part 54: proving programs correct. <bookmark mark='a'/> Testing can show the presence of bugs but never their "
+            "absence. <bookmark mark='b'/> Floyd and Hoare turned programs into logical formulas, <bookmark mark='c'/> and today whole compilers and operating "
             "system kernels come with machine-checked proofs."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("code_page", 2.4), B.pic("seal", 2.2), buff=1.0), r"next: programs with proofs", HEAD),
+                B.Panel(B.row(*[pix.tick(0.8) for _ in range(5)], pix.math("?", NO, 180), buff=0.4), r"tests find bugs, but never their absence", NO),
+                B.Panel(pix.math(r"\{P\}\ \ x := x + 1\ \ \{Q\}", YES, 170), r"Floyd and Hoare: a program as a formula", YES),
+                B.Panel(B.row(B.named(pix.box(r"compiler", LAM, 64), "", LAM), B.named(pix.box(r"kernel", LAM, 64), "", LAM), B.pic("shield_check", 2.4), buff=0.7), r"whole systems, checked by machine", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

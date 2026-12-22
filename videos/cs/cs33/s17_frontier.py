@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -110,19 +114,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def waitfree(self):
-        head = label(r"The price of strong guarantees", font_size=34).to_edge(UP, buff=0.3)
-        items = VGroup(*[VGroup(label(t, font_size=24, color=c), label(s, font_size=20, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08) for t, s, c in (
-            (r"laws of order \ (Attiya et al., \ 2011)",
-             r"linearizable sets, \ queues, \ counters must use an expensive fence or atomic in some operation: \ "
-             r"provably", HEAD),
-            (r"wait-free, \ fast \ (Kogan and Petrank, \ 2011--12)",
-             r"a lock-free fast path, \ and a wait-free slow path when a thread is starved", YES),
-            (r"universal constructions are slow",
-             r"Herlihy's universality is a proof, \ not a recipe: \ $O(n)$ work per operation", NO),
-            (r"testing with probability guarantees \ (PCT, \ Burckhardt et al. 2010)",
-             r"random priorities find any bug of depth $d$ with probability at least $1 / (n k^{d-1})$", LAM),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "The third frontier is the price of the strongest guarantees. <bookmark mark='a'/> Attiya and colleagues "
             "proved in 2011 that linearizable sets, queues and counters cannot avoid an expensive fence or atomic "
@@ -134,10 +125,12 @@ class Frontier(WatchScene):
             "Burckhardt and colleagues assigns random priorities, and finds any bug that needs d ordering constraints "
             "with a probability that can be computed in advance."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("seal", 2.4), D.price_tag("$$$", 2.6, NO), buff=1.0), r"what do the strongest promises cost?", HEAD),
+                B.Panel(B.row(*[pix.box(t, LAM, 56) for t in (r"set", r"queue", r"counter")], B.arrow(), pix.box(r"fence", NO, 64), buff=0.5), r"2011: some fence is always needed. It is a law", NO),
+                B.Panel(B.row(B.named(B.arrow(3.0, YES), r"fast path", YES, 56), B.named(B.arrow(3.0, HEAD), r"slow, but never starving", HEAD, 56), buff=1.2), r"wait-free, and quick after all", YES),
+                B.Panel(B.row(pix.box(r"any object", LAM, 64), B.arrow(), pix.box(r"wait-free", YES, 64), B.pic("steps", 2.2), buff=0.6), r"anything can be; it costs more with every thread", LAM),
+                B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), D.magnifier(1.0), pix.math(r"\ge \frac{1}{n\,k^{d-1}}", HEAD, 110), buff=0.6), r"random schedules, with a known chance of finding the bug", HEAD),
+            ])
         self.clear_scene()
 

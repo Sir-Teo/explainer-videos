@@ -75,7 +75,6 @@ class DiffieHellman(WatchScene):
         self.clear_scene()
 
     def maths(self):
-        d = load("toydh")
         def paint(c):
             return D.paint_can(2.0, c)
         with self.voiceover(

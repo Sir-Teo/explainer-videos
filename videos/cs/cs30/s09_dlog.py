@@ -104,7 +104,6 @@ class DiscreteLogs(WatchScene):
         self.clear_scene()
 
     def index(self):
-        d = load("dlog")
         def ec():
             f = [ParametricFunction(lambda t, s=s: np.array([t, s * np.sqrt(max(t ** 3 - 2 * t + 2, 0)), 0]), t_range=[-1.7692, 1.9, 0.01], stroke_width=8, color=LAM) for s in (1, -1)]
             return VGroup(*f, *[Dot([x, s * np.sqrt(x ** 3 - 2 * x + 2), 0], radius=0.13, color=HEAD) for x, s in ((-1.2, 1), (0.4, 1), (1.5, -1))]).scale_to_fit_height(3.4)

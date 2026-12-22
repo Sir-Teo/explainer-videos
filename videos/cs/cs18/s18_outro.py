@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
@@ -125,22 +129,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 19, \ The Great Paradigms", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"divide and conquer: \ FFT, \ closest pair", DATA), (r"greedy, \ and when it is right", LAM),
-            (r"dynamic programming: \ edit distance, \ knapsack", YES),
-            (r"backtracking and branch-and-bound", COST))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"four ways to design an algorithm", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Next time. This part used several design ideas without naming them: divide and conquer, greedy "
-            "choices, dynamic programming, search. Part 19 makes them methods: the fast Fourier transform and the "
-            "closest pair of points, when greedy choices are provably right, dynamic programming from edit "
-            "distance to knapsack, and backtracking. Part 19, The Great Paradigms."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "choices, dynamic programming, search. Part 19 makes them methods: <bookmark mark='a'/> the fast Fourier transform and the "
+            "closest pair of points, <bookmark mark='b'/> when greedy choices are provably right, <bookmark mark='c'/> dynamic programming from edit "
+            "distance to knapsack, <bookmark mark='d'/> and backtracking. Part 19, The Great Paradigms."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[pix.box(t, c, 60) for t, c in ((r"divide", DATA), (r"greedy", LAM), (r"remember", YES), (r"search", COST))], buff=0.4), r"four ideas we used without naming", HEAD),
+                B.Panel(B.row(B.pic("wave", 2.4), pix.tree(("", ("", "", ""), ("", "", "")), dx=1.0, dy=1.0, color=DATA, r=0.28), buff=1.0), r"divide: the fast Fourier transform", DATA),
+                B.Panel(B.row(D.coin_stack(5, 0.9), pix.math("?", LAM, 180), buff=0.9), r"greedy: when is it right?", LAM),
+                B.Panel(B.row(pix.mono("kitten", DATA, 84), B.arrow(), pix.mono("sitting", YES, 84), buff=0.7), r"remember: edit distance", YES),
+                B.Panel(B.row(B.pic("maze", 2.6), B.pic("repeat", 1.9), buff=0.9), r"search: try, and step back", COST),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, COST, CTRL, DATA, FILE_COLORS, FUNC, HEAD, NO, PART, YES, code, load,
                                    region)
@@ -72,24 +76,16 @@ class Hook(WatchScene):
 
     # ------------------------------------------------------------------
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"data in memory: \ bytes, \ alignment, \ arrays, \ pointers", font_size=27, color=DATA),
-            label(r"procedures: \ the call stack, \ frames, \ calling conventions, \ recursion", font_size=27,
-                  color=CTRL),
-            label(r"the heap: \ five allocators on a real program's trace, \ and their theory", font_size=27,
-                  color=YES),
-            label(r"object files, \ linking, \ loading: \ Pebble's linker, \ and this machine's", font_size=27,
-                  color=FUNC),
-            label(r"undefined behaviour, \ and the stack smash: \ attack and defences", font_size=27, color=NO),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "The route through this part connects representation to behavior. <bookmark mark='a'/> Bytes, alignment, arrays and typed pointers explain where data goes. <bookmark mark='b'/> Calling conventions and frames explain how separately compiled functions cooperate. <bookmark mark='c'/> A recorded allocation trace lets us compare five simulated policies under explicit accounting rules. <bookmark mark='d'/> Object files, linking and loading connect Pebble's small implementation to compiled host examples. <bookmark mark='e'/> Finally, undefined behavior and a toy stack overwrite show why bounds, lifetime rules and defense coverage matter. Each measurement belongs to its stated program, model and build."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("code_page", 2.2), B.arrow(), pix.over(*[pix.box("", c, 30, w=2.6, h=0.6) for c in (CTRL, GREY_D, YES, DATA)], buff=0.05), buff=0.9), r"where do a program's things live?", HEAD),
+                B.Panel(B.row(pix.cells(("4D", "61", "72", "00"), color=DATA, side=1.2, size=52), B.arrow(1.2, HEAD).rotate(PI), pix.box(r"pointer", HEAD, 60), buff=0.5), r"bytes, arrays and pointers", DATA),
+                B.Panel(B.row(pix.over(*[pix.box(t, CTRL, 48, w=3.2, h=0.8) for t in (r"main", r"count", r"find")], buff=0.06), B.arrow(), pix.mono("ret", CTRL, 90), buff=0.8), r"calls: a stack of frames", CTRL),
+                B.Panel(pix.cells([""] * 12, color=YES, lit=(0, 1, 4, 5, 6, 9), side=0.95), r"the heap: five ways to hand out memory", YES),
+                B.Panel(B.row(*[pix.box(t, FUNC, 52) for t in (r"job.o", r"lib.o")], B.arrow(), pix.box(r"program", YES, 60), buff=0.5), r"linking pieces into one", FUNC),
+                B.Panel(B.row(B.pic("stack_smash", 2.6), B.pic("shield_check", 2.4), buff=1.0), r"an attack, and the defences", NO),
+            ])
         self.clear_scene()
 

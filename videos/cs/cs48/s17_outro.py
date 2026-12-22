@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
@@ -122,18 +126,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 49, \ System Design II: \ Case Studies", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"a URL shortener, \ a news feed, \ a chat service", HEAD),
-            (r"a video platform, \ a ride-hailing dispatcher", DATA),
-            (r"each from the napkin up, \ stress-tested in simulation", YES))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 49: system design case studies. Eight systems everyone uses, a URL shortener, a news "
-            "feed, a chat service, a video platform, a ride-hailing dispatcher and more, each designed from the "
-            "napkin up with this part's blocks, and stress-tested in simulation."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "Next time, Part 49: system design case studies. Eight systems everyone uses, <bookmark mark='a'/> a URL shortener, a news "
+            "feed, a chat service, <bookmark mark='b'/> a video platform, a ride-hailing dispatcher and more, <bookmark mark='c'/> each designed from the "
+            "napkin up with this part's blocks, <bookmark mark='d'/> and stress-tested in simulation."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[D.phone(2.2) for _ in range(4)], buff=0.6), r"eight systems everyone uses", HEAD),
+                B.Panel(B.row(*[B.named(m, t, HEAD, 48) for m, t in ((pix.box(r"/x7Q", DATA, 60), r"short links"), (D.feed_phone(2.2), r"a news feed"), (B.pic("speech", 1.6), r"a chat"))], buff=1.1), r"links, feeds and chats", HEAD),
+                B.Panel(B.row(B.named(B.pic("browser", 2.0), r"video", DATA, 50), B.named(B.pic("taxi", 1.7), r"ride hailing", DATA, 50), buff=1.5), r"videos and rides", DATA),
+                B.Panel(B.row(B.pic("napkin", 2.4), B.arrow(), D.server_rack(2.6), buff=0.8), r"each from the napkin up", YES),
+                B.Panel(B.row(D.server_rack(2.6), B.pic("explosion", 2.0), pix.tick(1.1), buff=0.8), r"and tested to breaking, in simulation", YES),
+            ])
         self.clear_scene()
 
     def references(self):

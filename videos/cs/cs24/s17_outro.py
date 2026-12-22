@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (BG, COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, load)
@@ -128,24 +132,20 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 25, \ Undecidable", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"reductions, \ and Rice's theorem", DATA),
-            (r"Diophantine equations and tilings of the plane", YES),
-            (r"G\"odel's incompleteness, \ from a program that prints itself", LAM),
-            (r"the busy beaver: \ where provability runs out", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act V: \ limits and secrets", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time, Act Five begins, with limits. Part 1 proved that one problem cannot be solved. Part 25 finds "
+            "Next time, Act Five begins, with limits. Part 1 proved that one problem cannot be solved. <bookmark mark='a'/> Part 25 finds "
             "the same impossibility everywhere: in every non-trivial question about what programs do, in equations "
-            "over the integers, in tilings of the plane, and in Gödel's theorem, all from the fact that a program "
-            "can print its own source. And the busy beaver marks the place where proof itself runs out. Part 25, "
+            "over the integers, <bookmark mark='b'/> in tilings of the plane, and in <bookmark mark='c'/> Gödel's theorem, all from the fact that a program "
+            "can print its own source. <bookmark mark='d'/> And the busy beaver marks the place where proof itself runs out. Part 25, "
             "Undecidable."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("maze", 2.4), pix.cross(1.2), buff=0.9), r"next: limits", HEAD),
+                B.Panel(B.row(B.pic("code_page", 2.4), D.magnifier(1.0), pix.cross(1.1), buff=0.8), r"what programs do: never decidable in general", DATA),
+                B.Panel(B.row(B.pic("tiles", 2.8), pix.math(r"p(x, y) = 0\,?", YES, 100), buff=1.0), r"equations, and tilings of the plane", YES),
+                B.Panel(B.row(B.pic("code_page", 2.2), B.arrow(), B.pic("code_page", 2.2), pix.math("G", LAM, 170), buff=0.7), r"G\"odel, from a program that prints itself", LAM),
+                B.Panel(B.row(pix.math(r"BB(n)", HEAD, 170), pix.math("?", HEAD, 180), buff=0.6), r"and the place where proof runs out", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

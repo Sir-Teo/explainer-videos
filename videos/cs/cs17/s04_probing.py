@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -63,22 +67,6 @@ class Probing(WatchScene):
         self.clear_scene()
 
     def knuth(self):
-        head = label(r"Knuth's first analysis of an algorithm \ (1963)", font_size=34).to_edge(UP, buff=0.3)
-        f = VGroup(
-            MathTex(r"\text{successful search: } \ \tfrac12\Bigl(1 + \frac{1}{1-\alpha}\Bigr)", font_size=36,
-                    color=YES),
-            MathTex(r"\text{unsuccessful search, or insert: } \ \tfrac12\Bigl(1 + \frac{1}{(1-\alpha)^2}\Bigr)",
-                    font_size=36, color=NO),
-            MathTex(r"\text{uniform probing, for comparison: } \ \frac{1}{1-\alpha}", font_size=32, color=GREY_A),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
-        pts = VGroup(
-            label(r"at $\alpha = \tfrac12$: \ 1.5 and 2.5 probes; \ at $\alpha = 0.9$: \ 5.5 and 50.5", font_size=22,
-                  color=HEAD),
-            label(r"the square is the price of clustering: \ near full, \ linear probing degrades much faster",
-                  font_size=22, color=GREY_A),
-            label(r"large-table references: \ independent uniform homes; \ fixed load below one; "
-                  r"not exact finite-table identities for this affine hash family", font_size=20, color=GREY_B),
-        ).arrange(DOWN, buff=0.22).next_to(f, DOWN, buff=0.55)
         with self.voiceover(
             "Knuth analyzed linear probing under random home addresses. <bookmark mark='a'/> The first "
             "expression is the large-table expected successful-search reference at load alpha. <bookmark "
@@ -91,15 +79,14 @@ class Probing(WatchScene):
             "mark='e'/> The rapid growth explains why leaving free space matters. Resizing, deletions, "
             "key hashing and adversarial choices need their own accounting."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, x in zip("abc", f):
-                vo.wait_until(mk)
-                self.play(FadeIn(x))
-            vo.wait_until("d")
-            self.play(FadeIn(pts[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(pts[1:]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(pix.cells([""] * 10, color=DATA, lit=(1, 4, 5, 6, 7), side=0.95), r"how long is the walk to a free slot?", HEAD),
+                B.Panel(B.row(B.named(pix.tick(1.2), r"found", YES, 60), pix.math(r"\tfrac12\Bigl(1 + \tfrac{1}{1 - \alpha}\Bigr)", YES, 130), buff=1.0), r"searching for a key that is there", YES),
+                B.Panel(B.row(B.named(pix.cross(1.2), r"not there", NO, 60), pix.math(r"\tfrac12\Bigl(1 + \tfrac{1}{(1 - \alpha)^2}\Bigr)", NO, 130), buff=1.0), r"for one that is not: a square appears", NO),
+                B.Panel(B.row(B.pic("dice", 2.2), pix.math(r"\tfrac{1}{1 - \alpha}", GREY_A, 170), buff=1.0), r"if every probe were at random", GREY_A),
+                B.Panel(B.bars([(1.5, "1.5", r"half full: found", YES), (2.5, "2.5", r"half full: not", NO), (5.5, "5.5", r"90\% full: found", YES), (50.5, "50.5", r"90\% full: not", NO)], 2.0, 1.2), r"steps on average, and what a crowded table costs", HEAD),
+                B.Panel(pix.cells([""] * 10, color=DATA, lit=(0, 1, 2, 4, 6, 7), side=0.95), r"so leave some room", GREY_A),
+            ])
         self.clear_scene()
 
     def measured(self):

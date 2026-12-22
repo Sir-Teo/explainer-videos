@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load)
 
@@ -17,21 +21,6 @@ class Frontier(WatchScene):
                                                      (2023, r"Reed--Muller")), part=PART, said="Chapter fourteen. The frontier: capacity and locality.")
 
     def capacity(self):
-        head = label(r"Old codes, \ new theorems", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"\textbf{Reed--Muller codes} \ (1954): \ evaluations of low-degree polynomials in many variables",
-                  font_size=22, color=WHITE),
-            label(r"do they reach capacity? \ On erasure channels: \ yes \ (Kudekar et al., 2016, \ by symmetry and "
-                  r"sharp thresholds)", font_size=22, color=DATA),
-            label(r"on every binary symmetric channel: \ yes \ (Abbe and Sandon, 2023) \ --- seventy years after the "
-                  r"codes", font_size=22, color=YES),
-            label(r"\textbf{list decoding}: \ return a short list of candidates instead of one \ (Elias, \ Wozencraft, "
-                  r"1957)", font_size=22, color=HEAD),
-            label(r"Sudan \ (1997), \ Guruswami--Sudan: \ Reed--Solomon codes list-decode far beyond half their "
-                  r"distance", font_size=22, color=HEAD),
-            label(r"Guruswami and Rudra \ (2008): \ \textbf{folded} RS codes correct a $1 - R - \varepsilon$ "
-                  r"fraction of errors: \ optimal", font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Some of the newest results are about the oldest codes. <bookmark mark='a'/> Reed-Muller codes, from "
             "1954, evaluate low-degree polynomials in many variables. <bookmark mark='b'/> Do they reach Shannon's "
@@ -44,11 +33,15 @@ class Frontier(WatchScene):
             "Reed-Solomon codes that correct a fraction of errors approaching one minus the rate: the best "
             "possible."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.book(2.0, GREY_B), B.arrow(), B.pic("seal", 2.4), buff=0.9), r"old codes, new theorems", HEAD),
+                B.Panel(B.row(pix.math(r"1 + x_1 + x_2x_3", DATA, 110), B.arrow(), pix.bits("11100001", size=80), buff=0.7), r"Reed--Muller, 1954: a polynomial's values", WHITE),
+                B.Panel(B.row(pix.cells(("1", "?", "0", "1", "?"), colors=[DATA, GREY_C, DATA, DATA, GREY_C], side=1.2, size=64), pix.tick(1.1), B.say_("2016", DATA, 100), buff=0.8), r"they reach capacity when bits are erased", DATA),
+                B.Panel(B.row(pix.cells(("1", "0", "0", "1", "1"), color=DATA, lit=(1,), hue=NO, side=1.2, size=64), pix.tick(1.1), B.say_("2023", YES, 100), buff=0.8), r"and when bits are flipped, 70 years on", YES),
+                B.Panel(B.row(pix.cells(("?", "?", "1", "?"), color=NO, side=1.1, size=60), B.arrow(), B.pic("clipboard", 2.4), buff=0.8), r"too many errors? Return a short list", HEAD),
+                B.Panel(B.row(B.named(Circle(radius=0.75, stroke_width=7, color=GREY_B), r"half the distance", GREY_A, 50), B.arrow(), B.named(Circle(radius=1.3, stroke_width=7, color=HEAD), r"Sudan, 1997", HEAD, 50), buff=0.9), r"decoding far past the old radius", HEAD),
+                B.Panel(pix.math(r"\text{errors} \to 1 - R", YES, 150), r"folded codes: the best possible", YES),
+            ])
         self.clear_scene()
 
     def local(self):
@@ -95,20 +88,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def good(self):
-        head = label(r"2021--22: \ good codes that are also local", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"a \textbf{locally testable} code: \ a few random reads tell a codeword from a word far from all "
-                  r"codewords", font_size=22, color=WHITE),
-            label(r"wanted for decades: \ constant rate, \ constant relative distance, \ \textbf{and} constant "
-                  r"queries \ (``c$^3$'')", font_size=22, color=GREY_A),
-            label(r"Dinur, \ Evra, \ Livne, \ Lubotzky, \ Mozes \ (2021), \ and Panteleev and Kalachev: \ built, \ "
-                  r"from high-dimensional expanders", font_size=22, color=YES),
-            label(r"the same ideas gave \textbf{good quantum LDPC codes} \ (Panteleev and Kalachev, 2021): \ a "
-                  r"20-year question", font_size=22, color=DATA),
-            label(r"quantum computers need codes to survive at all \ (Part 53): \ the surface code, \ and now "
-                  r"these", font_size=22, color=LAM),
-            label(r"and back to Part 27: \ PCPs are built from locally testable codes", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Two linked breakthroughs came in 2021. <bookmark mark='a'/> A locally testable code lets you check, by "
             "reading a few random symbols, whether a word is a codeword or far from every codeword. <bookmark "
@@ -120,27 +99,22 @@ class Frontier(WatchScene):
             "Quantum computers cannot work at all without error correction, as Part 53 shows. <bookmark mark='f'/> "
             "And locally testable codes are what the PCP theorems of Part 27 are made of."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("light_bulb", 2.4), pix.math("+", GREY_A, 130), B.pic("light_bulb", 2.4), buff=0.7), r"2021: two linked breakthroughs", HEAD),
+                B.Panel(B.row(pix.cells([""] * 10, color=GREY_B, lit=(2, 6, 7), hue=HEAD, side=0.85), D.magnifier(0.9), buff=0.7), r"read three symbols; know if it is a codeword", WHITE),
+                B.Panel(B.row(*[pix.box(t, GREY_A, 60) for t in (r"rate", r"distance", r"queries")], pix.math("?", HEAD, 170), buff=0.5), r"all three constant, at once?", GREY_A),
+                B.Panel(B.row(pix.ring(10, 1.5, chords=[(0, 3), (1, 6), (2, 7), (4, 8), (5, 9)], color=YES), pix.tick(1.3), buff=0.9), r"yes: built from expanders, twice over", YES),
+                B.Panel(B.row(B.pic("qubit", 2.6), pix.tick(1.3), buff=0.9), r"and with them, good quantum codes", DATA),
+                B.Panel(B.row(B.pic("qubit", 2.2), B.pic("shield_check", 2.4), buff=1.0), r"no quantum computer works without one", LAM),
+                B.Panel(B.row(pix.box(r"testable codes", HEAD, 60), B.arrow(), pix.box(r"PCP theorem", CTRL, 60), buff=0.7), r"and they are what PCPs are made of", HEAD),
+            ])
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open problems", font_size=34).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label(r"1. \ Do long binary codes exist above the Gilbert--Varshamov bound?", font_size=22, color=WHITE),
-            label(r"2. \ Close the gap between GV and the linear-programming bound", font_size=22, color=WHITE),
-            label(r"3. \ Explicit binary codes that reach the GV bound at all", font_size=22, color=WHITE),
-            label(r"4. \ How short can a 3-query locally decodable code be?", font_size=22, color=WHITE),
-            label(r"5. \ Fast decoders that reach capacity at \textbf{short} lengths \ (hundreds of bits)",
-                  font_size=22, color=WHITE),
-            label(r"6. \ Do Reed--Muller codes reach capacity under \textbf{efficient} decoding?", font_size=22,
-                  color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)
-        star = label(r"$\bigstar$ \ the part's research problem takes a small case of the fifth", font_size=22,
-                     color=GREY_A).to_edge(DOWN, buff=0.5)
+        def bounds_plot(gap=False):
+            # the two bounds on rate against distance (schematic): GV below, linear programming above
+            lo, hi = (lambda x: 0.9 * (1 - x) ** 2.6), (lambda x: 0.9 * (1 - x) ** 1.3)
+            return B.plot((lo, DATA), (hi, NO), w=5.4, h=3.0)
         with self.voiceover(
             "Six open problems. <bookmark mark='a'/> Whether any long binary codes beat the random ones of Gilbert "
             "and Varshamov. <bookmark mark='b'/> Where, between that bound and the linear-programming bound, the "
@@ -151,11 +125,14 @@ class Frontier(WatchScene):
             "with an efficient decoder, not just in principle. <bookmark mark='g'/> This part's research problem "
             "takes a small, computable case of the fifth."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcdef", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-            vo.wait_until("g")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"six open problems", HEAD),
+                B.Panel(B.row(B.pic("dice", 2.2), pix.math(r"<\ ?", HEAD, 170), buff=0.8), r"does any binary code beat the random ones?", WHITE),
+                B.Panel(B.row(bounds_plot(), pix.math("?", HEAD, 170), buff=0.6), r"where, between the two bounds? (schematic)", WHITE),
+                B.Panel(B.row(B.pic("dice", 2.0), pix.math("=", WHITE, 130), pix.code("def code():", "    ...", size=60), pix.math("?", HEAD, 170), buff=0.5), r"can we write one down that matches them?", WHITE),
+                B.Panel(B.row(pix.cells([""] * 10, color=GREY_B, lit=(1, 5, 8), hue=HEAD, side=0.85), B.arrow(), pix.cells(("1",), color=YES, side=1.1, size=60), buff=0.6), r"recover one bit from three: how short?", WHITE),
+                B.Panel(B.row(pix.bits("101101", size=100), B.pic("clock", 2.0), buff=0.9), r"fast decoders for short messages", WHITE),
+                B.Panel(B.row(pix.box(r"Reed--Muller", DATA, 66), B.pic("clock", 2.0), pix.math("?", HEAD, 170), buff=0.7), r"an efficient decoder at capacity?", WHITE),
+                B.Panel(B.row(pix.bits("101101", size=90), B.pic("clipboard", 2.4), buff=0.9), r"the research problem: a small case of the fifth", GREY_A),
+            ])
         self.clear_scene()

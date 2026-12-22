@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -117,18 +121,6 @@ class Interrupts(WatchScene):
 
     # ------------------------------------------------------------------
     def exceptions(self):
-        head = label(r"The machine interrupts itself", font_size=38).to_edge(UP, buff=0.35)
-        rows = VGroup(*[VGroup(label(a, font_size=24, color=c), label(b, font_size=22, color=GREY_A)).arrange(
-            RIGHT, buff=0.5) for a, b, c in (
-            (r"illegal instruction", r"Pebble's control unit already flags it: \ the \texttt{ill} signal", NO),
-            (r"divide by zero", r"Pebble choice; RISC-V defines a result", NO),
-            (r"page fault", r"memory that isn't there yet: \ the operating system fetches it \ (Part 32)", HEAD),
-            (r"system call", r"a program asks the operating system for a service, \ on purpose \ (Part 31)", YES),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(DOWN * 0.1)
-        for r in rows:
-            r[1].align_to(rows[0][1], LEFT).shift(RIGHT * 0.3)
-        foot = label(r"for now, \ Pebble just stops; \ Part 31 gives it somewhere to jump", font_size=24,
-                     color=GREY_B).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "The same mechanism handles events that come from inside. <bookmark mark='a'/> An instruction the machine "
             "does not understand: Pebble's control unit already raises a signal for that, and today the machine simply"
@@ -140,14 +132,10 @@ class Interrupts(WatchScene):
             "are called exceptions or traps, and they are how an operating system takes control. Until Part 31, Pebble"
             " has none to return to, so it stops."
         ) as vo:
-            self.play(FadeIn(head))
-            self.play(FadeIn(rows[0]))
-            vo.wait_until("a")
-            self.play(FadeIn(rows[1]))
-            vo.wait_until("b")
-            self.play(FadeIn(rows[2]))
-            self.play(FadeIn(rows[3]))
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.chip(2.4), B.pic("shock", 2.2), buff=0.9), r"interruptions from inside", HEAD),
+                B.Panel(B.row(pix.mono("0xFFFFFFFF", NO, 84), B.arrow(), D.chip(2.0), pix.math("?", HEAD, 180), buff=0.6), r"an instruction it does not understand", NO),
+                B.Panel(B.row(B.named(B.row(B.pic("disc", 1.7), B.arrow(1.0), D.chip(1.6, DATA), buff=0.25), r"fetch what was moved to disk", DATA, 48), B.named(B.row(D.person(1.5, YES), pix.mono("ecall", YES, 64), buff=0.4), r"ask the system for help", YES, 48), buff=1.4), r"a missing page, and a request", DATA),
+                B.Panel(B.row(pix.box(r"program", CODE, 60), B.arrow(), pix.box(r"trap", NO, 60), B.arrow(), B.named(pix.box(r"system", GREY_B, 60), r"from Part 31", GREY_A, 48), buff=0.5), r"exceptions: how an operating system takes control", GREY_A),
+            ])
         self.clear_scene()
