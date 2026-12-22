@@ -51,7 +51,7 @@ class Hook(StatsScene):
         deg, est = np.asarray(d["deg"]), np.asarray(d["est"])
         A = axes([0, 100], [1050, 1320], x_length=7.4, y_length=5.0, xlabel=r"position in Galton's array (percent of guesses)",
                  ylabel=r"estimate (lb)", xticks=[0, 25, 50, 75, 100], yticks=[1100, 1150, 1200, 1250, 1300],
-                 center=[-2.4, -0.4, 0])
+                 center=[-2.4, -0.25, 0])
         ax = A.ax
         pts = VGroup(*[Dot(ax.c2p(a, b), radius=0.06, color=DATA) for a, b in zip(deg, est)])
         xs = np.linspace(2, 98, 120)
