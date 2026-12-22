@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -124,22 +128,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def learned(self):
-        head = label(r"Learning to guess", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"chapter 7's problem: \ estimates wrong by $10^4$ in every system \ (Leis et al., 2015)",
-                  font_size=21, color=NO),
-            label(r"\textbf{learned cardinalities}: \ train a model on the data, \ or on past queries, \ to predict "
-                  r"sizes \ (Kipf et al., 2019; \ Yang et al., 2019)", font_size=21, color=HEAD),
-            label(r"\textbf{learned optimizers}: \ Neo \ (Marcus et al., 2019) \ learns whole plans; \ Bao \ (2021) "
-                  r"\ only steers the existing optimizer with hints", font_size=21, color=YES),
-            label(r"the catch: \ a model can be wrong in new ways; \ a plan that regresses in production is worse "
-                  r"than a plan that was always mediocre", font_size=21, color=KERN),
-            label(r"the open goal: \ learned methods with \textbf{guarantees}: \ never much worse than the classical "
-                  r"optimizer", font_size=21, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(head, DOWN, buff=0.55)
-        for ln in lines:
-            if ln.width > 12.8:
-                ln.width = 12.8
         with self.voiceover(
             "The second frontier is estimation. <bookmark mark='a'/> We saw how badly independence assumptions fail. "
             "<bookmark mark='b'/> One line of research trains models, on the data itself or on the queries already "
@@ -151,30 +139,17 @@ class Frontier(WatchScene):
             "a second is worse for its users than one that was always a little slow. <bookmark mark='e'/> The goal is "
             "learning with guarantees: never much worse than the classical method, often much better."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("dice", 2.2), pix.math(r"\text{rows} \approx\, ?", HEAD, 120), buff=0.9), r"learning to guess", HEAD),
+                B.Panel(B.row(pix.math(r"P(A)\,P(B)", GREY_A, 120), pix.math(r"\neq", NO, 130), pix.math(r"P(A, B)", YES, 120), buff=0.5), r"independence can be wrong by 10{,}000 times", NO),
+                B.Panel(B.row(pix.grid([[1, 0, 1, 1], [0, 1, 1, 0], [1, 1, 0, 1]], on=DATA, side=0.6), B.arrow(), B.pic("neuron", 2.2), B.arrow(), pix.math(r"\text{rows}", YES, 100), buff=0.6), r"a model that has seen the correlations", HEAD),
+                B.Panel(B.row(B.named(B.pic("neuron", 2.0), r"Neo: whole plans", HEAD, 50), B.named(B.row(D.person(1.6, DATA), pix.math("+", GREY_A, 80), pix.box(r"hint", YES, 56), buff=0.3), r"Bao: only hints", YES, 50), buff=1.6), r"replace the optimizer, or steer it", YES),
+                B.Panel(B.row(B.named(pix.math(r"1\ \text{s}", YES, 130), r"yesterday", GREY_A, 50), B.arrow(), B.named(pix.math(r"1\ \text{hour}", NO, 130), r"today", GREY_A, 50), buff=0.8), r"wrong in new ways", KERN),
+                B.Panel(B.row(B.pic("shield_check", 2.4), B.pic("gauge_face", 2.2), buff=1.0), r"the goal: never much worse, often better", LAM),
+            ])
         self.clear_scene()
 
     def checking(self):
-        head = label(r"Does the database keep its promise?", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"black-box testing: \ run concurrent transactions, \ record what each read and wrote, \ then ask "
-                  r"whether the history meets the promised level", font_size=20, color=WHITE),
-            label(r"serializability of a history: \ NP-complete \ (Papadimitriou, 1979); \ snapshot isolation too \ "
-                  r"(Biswas and Enea, 2019); \ read committed: \ polynomial", font_size=20, color=NO),
-            label(r"the escape: \ design the test so that versions are recoverable \ (append to lists, \ unique "
-                  r"values), \ and the graph of chapter 12 can be built directly", font_size=20, color=HEAD),
-            label(r"Elle \ (2020) \ and Cobra \ (2020, \ SMT-based) \ check millions of operations; \ Jepsen reports "
-                  r"have found anomalies in many shipped systems", font_size=20, color=YES),
-            label(r"and proofs: \ verified query optimizers and SQL semantics \ (Cosette, 2017); \ SQL query "
-                  r"equivalence is undecidable in general \ (Part 25)", font_size=20, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(head, DOWN, buff=0.55)
-        for ln in lines:
-            if ln.width > 12.8:
-                ln.width = 12.8
         with self.voiceover(
             "The third frontier is checking. <bookmark mark='a'/> How do we know a database delivers the isolation "
             "it promises? Run many transactions against it at once, record what each read and wrote, and check the "
@@ -188,11 +163,14 @@ class Frontier(WatchScene):
             "SQL and verified rewrites, though in general deciding whether two SQL queries are equivalent is "
             "undecidable, a cousin of Part 25's halting problem."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("seal", 2.2), D.magnifier(1.1), pix.math("?", HEAD, 180), buff=0.8), r"does it keep its promise?", HEAD),
+                B.Panel(B.row(B.pic("threads", 2.2), B.arrow(), D.server_rack(2.6), B.arrow(), B.pic("clipboard", 2.2), buff=0.6), r"run many at once; write down what each saw", WHITE),
+                B.Panel(B.row(B.named(pix.box(r"serializable", NO, 56), r"NP-complete", NO, 50), B.named(pix.box(r"snapshot", NO, 56), r"NP-complete", NO, 50), B.named(pix.box(r"read committed", YES, 56), r"easy", YES, 50), buff=0.6), r"checking a history is hard", NO),
+                B.Panel(B.row(pix.cells(("1", "2", "3"), color=DATA, side=1.2, size=60), B.arrow(), pix.cells(("1", "2", "3", "4"), color=DATA, lit=(3,), hue=HEAD, side=1.2, size=60), buff=0.7), r"append, and every read names its writers", HEAD),
+                B.Panel(B.row(pix.box(r"Elle", YES, 76), pix.box(r"Cobra", YES, 76), B.named(label(r"millions", font_size=84, color=YES), r"of operations checked", GREY_A, 50), buff=0.6), r"real anomalies, in shipped databases", YES),
+                B.Panel(B.row(pix.mono("SELECT a", DATA, 64), pix.math(r"\equiv\,?", LAM, 130), pix.mono("SELECT b", DATA, 64), B.pic("hourglass", 1.9), buff=0.5), r"are two queries equal? Undecidable, in general", LAM),
+            ])
         self.clear_scene()
 
 

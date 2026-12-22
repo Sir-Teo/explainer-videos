@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, graph, grid_table, load)
 
@@ -72,20 +76,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def innetwork(self):
-        head = label(r"Computing inside the network", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"\textbf{in-band telemetry}: \ each P4 switch appends its queue depth and a timestamp to the packet; "
-                  r"\ the receiver sees the path's congestion, \ hop by hop", font_size=20, color=WHITE),
-            label(r"\textbf{NetCache} \ (Jin et al., 2017): \ a key-value cache in the switch itself, \ answering hot "
-                  r"keys at billions of queries a second", font_size=20, color=HEAD),
-            label(r"\textbf{in-network aggregation} \ (SwitchML, 2021): \ switches sum the gradients of distributed "
-                  r"training as they pass \ (AI, Built)", font_size=20, color=YES),
-            label(r"the open questions: \ what a switch's few megabytes and fixed pipeline can compute, \ and how to "
-                  r"verify it", font_size=20, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.6)
-        for ln in lines:
-            if ln.width > 12.8:
-                ln.width = 12.8
         with self.voiceover(
             "Once switches are programmable, they can do more than forward. <bookmark mark='a'/> In-band telemetry "
             "has every switch append its queue depth and a timestamp to passing packets, so the receiver sees, hop "
@@ -95,11 +85,13 @@ class Frontier(WatchScene):
             "through. <bookmark mark='d'/> What a pipeline with a few megabytes of memory and a fixed number of "
             "stages can compute, and how to verify it, are open."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.server_rack(2.6), D.chip(2.2), buff=0.9), r"a switch that computes", HEAD),
+                B.Panel(B.row(D.parcel(1.6), B.arrow(), *[x for t in (r"3", r"17", r"2") for x in (pix.box(t, NO if t == "17" else YES, 64, w=1.3, h=1.3), B.arrow(0.8))][:-1], buff=0.3), r"each hop writes its queue on the packet", WHITE),
+                B.Panel(B.row(D.person(2.2, DATA), B.arrow(), pix.box(r"switch", HEAD, 60, h=1.6), VGroup(a := B.arrow(1.4, GREY_D), pix.cross(0.6).move_to(a)), D.server_rack(2.6), buff=0.5), r"NetCache: answered before it reaches a server", HEAD),
+                B.Panel(pix.graph({"a": (-2.4, 1.2), "b": (-2.4, 0), "c": (-2.4, -1.2), "s": (0, 0), "o": (2.6, 0)}, ["as", "bs", "cs", "so"], directed=True, names={"a": "1", "b": "4", "c": "2", "s": "$+$", "o": "7"}, lit=("s",), hue=YES, r=0.52), r"or it adds up the gradients on the way", YES),
+                B.Panel(B.row(pix.cells([""] * 4, color=KERN, side=1.1), pix.math("?", HEAD, 180), buff=0.8), r"how much fits in a few stages?", KERN),
+            ])
         self.clear_scene()
 
     def gadget(self):
@@ -151,17 +143,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open_problems(self):
-        head = label(r"Open problems", font_size=36).to_edge(UP, buff=0.3)
-        probs = VGroup(*[label(t, font_size=21, color=WHITE) for t in (
-            r"1. \ Verifying networks whose forwarding rules change thousands of times a second",
-            r"2. \ Updating a network's tables in an order that never loops or black-holes, \ as fast as possible",
-            r"3. \ Securing BGP's paths, \ not just its origins, \ in a way that can be deployed piecemeal",
-            r"4. \ Inter-domain routing with guaranteed convergence under realistic policies",
-            r"5. \ Programmable data planes that are verified as well as fast",
-            r"6. \ Getting closer to Shannon and MIMO limits in crowded, \ moving radio channels",
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(head, DOWN, buff=0.5).to_edge(LEFT, buff=0.8)
-        star = label(r"$\bigstar$ \ the part's research problem asks for a safe order of table updates after a link "
-                     r"fails", font_size=19, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "Six problems at the frontier. <bookmark mark='a'/> Verifying networks whose rules change thousands of "
             "times a second. <bookmark mark='b'/> Updating every router's table in an order that never loops or "
@@ -173,12 +154,15 @@ class Frontier(WatchScene):
             "for the second in its simplest form: after one link fails, in what order should routers change their "
             "tables so that no packet ever loops?"
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcdef", probs):
-                vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1))
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"six problems", HEAD),
+                B.Panel(B.row(B.pic("shield_check", 2.4), B.pic("repeat", 2.2), buff=1.1), r"prove a network right while its rules keep changing", WHITE),
+                B.Panel(pix.graph({"a": (-1.6, 0.9), "b": (1.6, 0.9), "c": (0, -1.2)}, ["ab", "bc", "ca"], directed=True, hot=("ab", "bc", "ca"), hue=NO, r=0.5), r"update the tables, and never make a loop", WHITE),
+                B.Panel(B.row(B.pic("lock", 2.0), pix.graph({"a": (-2.4, 0), "b": (0, 0), "c": (2.4, 0)}, ["ab", "bc"], directed=True, hot=("ab", "bc"), hue=YES, r=0.5), buff=0.9), r"secure the whole path, not just its end", WHITE),
+                B.Panel(B.row(*[B.pic(n, 2.0) for n in ("hubs", "graph", "ring")], pix.tick(1.1), buff=0.7), r"networks with their own rules, and still agreement", WHITE),
+                B.Panel(B.row(D.chip(2.2), B.pic("shield_check", 2.4), buff=1.0), r"programmable switches, fast and proved", WHITE),
+                B.Panel(B.row(B.pic("wave", 2.2), B.people(8, DATA, h=1.0, cols=4), buff=0.9), r"radio near its limit, in a moving crowd", WHITE),
+            ])
         self.clear_scene()
 
 

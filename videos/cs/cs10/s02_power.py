@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -19,19 +23,6 @@ class Power(WatchScene):
 
     # ------------------------------------------------------------------
     def formula(self):
-        head = label(r"Where a chip's power goes", font_size=36).to_edge(UP, buff=0.35)
-        eq = MathTex(r"P", r"\;=\;", r"\alpha", r"\,", r"C", r"\,", r"V^2", r"\,", r"f", r"\;+\;", r"V I_{\text{leak}}",
-                     font_size=60).shift(UP * 1.2)
-        parts = [(2, r"$\alpha$: \ switching activity", GREY_A),
-                 (4, r"$C$: \ effective switched capacitance", DATA),
-                 (6, r"$V$: \ the supply voltage, \ squared", NO),
-                 (8, r"$f$: \ the clock frequency", CTRL),
-                 (10, r"leakage: \ current that flows even when nothing switches", FUNC)]
-        notes = VGroup(*[label(t, font_size=23, color=c) for _, t, c in parts]).arrange(DOWN, aligned_edge=LEFT,
-                                                                                       buff=0.22)
-        notes.next_to(eq, DOWN, buff=0.55)
-        why = note(r"every switch moves charge $CV$ through a voltage $V$: \ energy $CV^2$ per cycle, \ $f$ cycles a "
-                   r"second", font_size=19).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
             "Where does a chip's power go? Mostly into one formula. <bookmark mark='a'/> Each time a transistor "
@@ -43,16 +34,13 @@ class Power(WatchScene):
             "The strong voltage dependence and leakage explain why simple frequency scaling became much harder."
         )
         ) as vo:
-            self.play(FadeIn(head), Write(eq))
-            vo.wait_until("a")
-            self.play(FadeIn(notes[1]), FadeIn(notes[2]), Indicate(eq[4]), Indicate(eq[6]), FadeIn(why))
-            vo.wait_until("b")
-            self.play(FadeIn(notes[0]), Indicate(eq[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(notes[3]), Indicate(eq[8]))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[4]), Indicate(eq[10]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("power_cut", 2.2), B.arrow(), D.chip(2.2, NO), pix.math("?", HEAD, 180), buff=0.7), r"where does the power go?", HEAD),
+                B.Panel(B.row(B.named(pix.math("C", DATA, 170), r"tiny capacitance", GREY_A, 50), pix.math(r"\times", GREY_B, 100), B.named(pix.math("V^2", NO, 170), r"voltage, squared", GREY_A, 50), buff=0.8), r"the energy of one switch", NO),
+                B.Panel(B.row(*[pix.switch(on, 0.7) for on in (1, 0, 0, 1, 0)], B.arrow(), pix.math(r"\alpha", GREY_A, 190), buff=0.4), r"how many of them switch each time", GREY_A),
+                B.Panel(pix.math(((r"P = \alpha\,", WHITE), ("C", DATA), (r"\,V^2", NO), (r"\,f", CTRL)), size=190), r"and $f$ times a second", CTRL),
+                B.Panel(B.row(pix.switch(0, 1.4), B.arrow(1.6, FUNC), pix.math(r"V I_{\text{leak}}", FUNC, 140), buff=0.8), r"off, and still leaking", FUNC),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

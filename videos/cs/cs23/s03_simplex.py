@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import optim as O
 from fractions import Fraction
@@ -167,19 +171,18 @@ class Simplex(WatchScene):
         self.clear_scene()
 
     def rules(self):
-        s = load("simplex")
-        head = label(r"Choosing the edge", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('Dantzig: \\ largest improving reduced-cost coefficient', font_size=22, color=WHITE),
-            label(r"degenerate vertices \ (more than $n$ tight constraints) \ allow pivots that go nowhere, \ and "
-                  r"\textbf{cycling} forever", font_size=22, color=NO),
-            label(rf"Bland's rule \ (1977): \ always the smallest index; \ provably never cycles \ "
-                  rf"({s['bland']['pivots']} pivots here too)", font_size=22, color=YES),
-            label('full teaching tableau: \\ $O(m(n+m))$ arithmetic per pivot; \\\\ revised simplex maintains basis factors',
-                  font_size=22, color=LAM),
-            label(r"one of the ``top ten algorithms of the 20th century'' \ (Dongarra and Sullivan, 2000)",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.34).next_to(head, DOWN, buff=0.55)
+        def region(path=(), hot=None, goal=False):
+            # a feasible region with its corners; the walk along its edges in yellow
+            v = [(-2.4, -1.1), (-0.4, -1.5), (1.7, -0.9), (2.3, 0.5), (0.9, 1.6), (-1.5, 1.2)]
+            p = [np.array([x, y, 0]) for x, y in v]
+            g = VGroup(Polygon(*p, stroke_width=5, stroke_color=DATA, fill_color=DATA, fill_opacity=0.18))
+            if goal:
+                g.add(Arrow([-0.4, -0.3, 0], [1.2, 0.8, 0], buff=0, stroke_width=9, color=LAM))
+            for a, b in zip(path, path[1:]):
+                g.add(Arrow(p[a], p[b], buff=0.05, stroke_width=9, color=HEAD))
+            if hot is not None:
+                g.add(Dot(p[hot], radius=0.17, color=YES))
+            return g
         with self.voiceover(
             (
             "Which pivot should the walk take? <bookmark mark='a'/> Dantzig chooses the largest improving "
@@ -193,11 +196,14 @@ class Simplex(WatchScene):
             'guarantee; the next chapters examine that distinction.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(region(path=(0, 1, 2)), r"at a corner, which edge?", HEAD),
+                B.Panel(B.row(pix.cells(("5", "4", "3"), color=GREY_B, lit=(0,), side=1.4, size=70), B.arrow(), region(path=(0, 1)), buff=0.8), r"Dantzig: the largest coefficient", WHITE),
+                B.Panel(B.row(B.pic("repeat", 2.4), pix.math(r"\infty", NO, 190), buff=1.0), r"some corners let you circle for ever", NO),
+                B.Panel(B.row(pix.cells(("$x_1$", "$x_2$", "$x_3$"), color=GREY_B, lit=(0,), hue=YES, side=1.4, size=60), pix.tick(1.3), buff=0.9), r"Bland: always the smallest index, and never a circle", YES),
+                B.Panel(B.row(B.named(pix.grid([[1] * 7] * 4, on=LAM, side=0.42), r"ours: every entry", GREY_A, 50), B.named(pix.grid([[1 if i >= j else 0 for j in range(4)] for i in range(4)], on=YES, side=0.42), r"in practice: factors", GREY_A, 50), buff=1.6), r"the work in one step", LAM),
+                B.Panel(B.row(region(path=(0, 1, 2, 3, 4), hot=4), pix.math("?", NO, 190), buff=1.0), r"quick here; no promise in general", GREY_A),
+            ])
         self.clear_scene()
 
 

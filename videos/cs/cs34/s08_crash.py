@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BITS, FILEC, HEAD, KERN, LAM, META, NO, PART, YES, grid_table, load, num)
 
@@ -23,19 +27,6 @@ class Crash(WatchScene):
         self.chapter(7, r"Crash consistency", r"What must be true after a crash at any moment?", lit=(1994,), extra=((1994, r"Ganger and Patt: \ soft updates"),), part=PART, said="Chapter seven. Crash consistency.")
 
     def invariants(self):
-        head = label(r"What \texttt{fsck} checks", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup(*[VGroup(label(a, font_size=25, color=c), label(b, font_size=20, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.07) for a, b, c in (
-            (r"every block a file uses is marked used", r"else: \ the next allocation hands it out twice", NO),
-            (r"every block marked used belongs to someone", r"else: \ a \textbf{leak}, \ space lost but nothing "
-                                                            r"damaged", HEAD),
-            (r"no block belongs to two files", r"else: \ writing one corrupts the other", NO),
-            (r"every directory entry names a live inode", r"else: \ a name that leads to garbage", NO),
-            (r"an inode's link count equals its names", r"else: \ freed too early, \ or never", KERN),
-            (r"a file's size is covered by its blocks", r"else: \ a hole where data should be", LAM),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(head, DOWN, buff=0.45).to_edge(LEFT, buff=1.0)
-        side = label(r"what fsck \textbf{cannot} see: \\ a file whose blocks hold \\ the wrong bytes", font_size=24,
-                     color=NO).move_to([4.5, -1.2, 0])
         with self.voiceover(
             "What does it mean for a file system to survive a crash? Its structures must agree with each other. The "
             "Unix tool fsck, the file system check, tests exactly these. <bookmark mark='a'/> Every block in use is "
@@ -46,13 +37,16 @@ class Crash(WatchScene):
             "<bookmark mark='g'/> What no checker can see is a file that is perfectly consistent but full of the wrong "
             "bytes, as in the hook."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcdef", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-            vo.wait_until("g")
-            self.play(FadeIn(side))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(D.magnifier(1.1), pix.mono("fsck", FILEC, 120), buff=0.7), r"does the structure still agree?", HEAD),
+                B.Panel(B.row(pix.box(r"file", FILEC, 60), B.arrow(), pix.cells(("", "", ""), color=YES, side=1.1), pix.tick(1.1), buff=0.6), r"every block in use is marked used", NO),
+                B.Panel(B.row(pix.cells(("", "", ""), color=HEAD, side=1.1), B.arrow(1.4).rotate(PI), pix.math("?", HEAD, 170), buff=0.6), r"every marked block has an owner", HEAD),
+                B.Panel(B.row(pix.box(r"file A", FILEC, 60), B.arrow(), pix.cells(("",), color=NO, lit=(0,), hue=NO, side=1.3), B.arrow().rotate(PI), pix.box(r"file B", LAM, 60), buff=0.5), r"no block has two", NO),
+                B.Panel(B.row(pix.mono("notes.txt", FILEC, 72), B.arrow(), pix.box(r"inode", META, 64), pix.tick(1.1), buff=0.6), r"every name leads somewhere", NO),
+                B.Panel(B.row(pix.over(pix.mono("a", FILEC, 72), pix.mono("b", FILEC, 72), buff=0.4), B.arrow(), pix.box(r"links: 2", META, 64), buff=0.7), r"the count matches the names", KERN),
+                B.Panel(B.row(pix.box(r"size", LAM, 64), pix.math(r"\le", LAM, 130), pix.cells([""] * 4, color=LAM, lit=range(4), side=1.0), buff=0.6), r"the blocks cover the size", LAM),
+                B.Panel(B.row(pix.tick(1.2), pix.cells(("7", "\\#", "?", "3"), color=NO, side=1.2, size=62), buff=0.9), r"consistent, and full of the wrong bytes", NO),
+            ])
         self.clear_scene()
 
     def checker(self):

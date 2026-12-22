@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.ai.viz import grow_type
@@ -139,26 +143,16 @@ class Hook(WatchScene):
 
     # ------------------------------------------------------------------
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"why the clock stopped: \ the power wall", font_size=27, color=NO),
-            label(r"caches that agree, \ and memory that reorders: \ measured on this machine", font_size=27,
-                  color=DATA),
-            label(r"vectors and GPUs: \ one instruction, \ many data", font_size=27, color=CTRL),
-            label(r"the theory: \ work, \ span, \ Brent's theorem, \ scans, \ sorting networks", font_size=27,
-                  color=HEAD),
-            label(r"the Job on four cores: \ ledger row 4", font_size=27, color=COST),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             "Here is the route from hardware limits to correct parallel programs. <bookmark mark='a'/> First, the power wall and why rapid clock scaling slowed. <bookmark mark='b'/> Then shared memory: a coherence protocol simulated step by step, followed by host measurements of false sharing and store buffering. <bookmark mark='c'/> Next, SIMD inside a core and the throughput-oriented GPU. <bookmark mark='d'/> Then the theory: work and span, a scheduling bound, scans and sorting networks. <bookmark mark='e'/> Finally, the Job on four cores: a conditional model and a separate compiled host experiment, with their costs kept explicit."
         ) as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, f in zip('abcde', facts):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1), run_time=0.6 if mk == 'a' else 1.0)
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.chip(2.0), B.arrow(), *[D.chip(1.4, c) for c in CORE_COLORS[:4]], buff=0.4), r"from one fast core to many", HEAD),
+                B.Panel(B.row(D.chip(2.2, NO), B.pic("thermometer", 2.4), B.pic("plateau", 2.2), buff=0.8), r"why the clock stopped", NO),
+                B.Panel(B.row(D.chip(1.6, CORE_COLORS[0]), pix.cells(("7", "", "7"), color=DATA, side=1.2, size=60), D.chip(1.6, CORE_COLORS[1]), buff=0.6), r"caches that must agree", DATA),
+                B.Panel(B.row(pix.box("+", CTRL, 90, w=1.6, h=1.6), B.arrow(), pix.over(*[pix.cells([""] * 8, color=CTRL, side=0.6)], buff=0.1), D.gpu_board(3.0), buff=0.5), r"one instruction, many numbers", CTRL),
+                B.Panel(B.row(pix.tree(("", ("", "", ""), ("", "", "")), dx=1.0, dy=1.0, color=HEAD, r=0.28), pix.math(r"\tfrac{W}{p} + D", HEAD, 150), buff=1.1), r"work, span and a promise", HEAD),
+                B.Panel(B.row(D.bookshelf(2.6), B.arrow(), *[D.chip(1.3, c) for c in CORE_COLORS[:4]], buff=0.4), r"the Job, on four cores", COST),
+            ])
         self.clear_scene()
 

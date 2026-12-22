@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, grid_table, load, mono, words)
 
@@ -15,21 +19,18 @@ class LinearPrograms(WatchScene):
         self.chapter(1, r"Linear programs", r"What does it mean to choose the best point?", lit=(1939, 1947), extra=((1939, r"Kantorovich"), (1947, r"Dantzig")), part=PART, said="Chapter one. Linear programs.")
 
     def history(self):
-        head = label(r"Maximize a linear function over linear constraints", font_size=32).to_edge(UP, buff=0.35)
-        lp = MathTex(r"\max\ 5x_1 + 4x_2 + 3x_3", r"\\ \text{s.t.}\quad 2x_1 + 3x_2 + x_3 \le 5",
-                     r"\\ 4x_1 + x_2 + 2x_3 \le 11", r"\\ 3x_1 + 4x_2 + 2x_3 \le 8", r"\\ x_1, x_2, x_3 \ge 0",
-                     font_size=34, color=WHITE).next_to(head, DOWN, buff=0.4).to_edge(LEFT, buff=0.9)
-        std = MathTex(r"\max\ c^{\mathsf T} x \quad \text{s.t.} \quad A x \le b,\ \ x \ge 0", font_size=36,
-                      color=LAM)
-        side = VGroup(
-            label(r"three products, \ three scarce resources: \\ Chv\'atal's first example", font_size=22,
-                  color=GREY_A),
-            std,
-            label(r"Kantorovich (1939): \ planning a plywood trust \\ in Leningrad", font_size=22, color=DATA),
-            label(r"Dantzig (1947): \ scheduling for the US Air Force; \\ the word ``programming'' meant ``planning''",
-                  font_size=22, color=HEAD),
-            label(r"Kantorovich and Koopmans: \ Nobel prize in economics, \ 1975", font_size=22, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.3)
+        def region(path=(), hot=None, goal=False):
+            # a feasible region with its corners; the walk along its edges in yellow
+            v = [(-2.4, -1.1), (-0.4, -1.5), (1.7, -0.9), (2.3, 0.5), (0.9, 1.6), (-1.5, 1.2)]
+            p = [np.array([x, y, 0]) for x, y in v]
+            g = VGroup(Polygon(*p, stroke_width=5, stroke_color=DATA, fill_color=DATA, fill_opacity=0.18))
+            if goal:
+                g.add(Arrow([-0.4, -0.3, 0], [1.2, 0.8, 0], buff=0, stroke_width=9, color=LAM))
+            for a, b in zip(path, path[1:]):
+                g.add(Arrow(p[a], p[b], buff=0.05, stroke_width=9, color=HEAD))
+            if hot is not None:
+                g.add(Dot(p[hot], radius=0.17, color=YES))
+            return g
         with self.voiceover(
             "A linear program asks for the largest value of a linear function, subject to linear inequalities. "
             "<bookmark mark='a'/> Here is a small one, the first example in Vašek Chvátal's textbook: three products "
@@ -41,13 +42,14 @@ class LinearPrograms(WatchScene):
             "<bookmark mark='e'/> Kantorovich and Tjalling Koopmans shared the 1975 Nobel prize in economics for "
             "this work; Dantzig, famously, did not."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(lp), FadeIn(side[0]))
-            for mk, s_ in zip("bcde", side[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(s_))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(region(goal=True), r"push as far as the fences allow", HEAD),
+                B.Panel(pix.over(pix.math(r"\max\ 5x_1 + 4x_2 + 3x_3", YES, 100), pix.math(r"2x_1 + 3x_2 + x_3 \le 5,\ \ \ldots", DATA, 84), buff=0.6), r"three products, three scarce resources", GREY_A),
+                B.Panel(pix.math(r"\max\ c^{\mathsf T}x \quad Ax \le b,\ x \ge 0", LAM, 130), r"all of it, in one line", LAM),
+                B.Panel(B.row(D.gear(1.1), B.named(label(r"Kantorovich", font_size=84, color=DATA), r"1939", GREY_A, 56), buff=1.0), r"planning plywood, in Leningrad", DATA),
+                B.Panel(B.row(B.pic("clipboard", 2.4), B.named(label(r"Dantzig", font_size=84, color=HEAD), r"1947", GREY_A, 56), buff=1.0), r"``programming'' still meant planning", HEAD),
+                B.Panel(B.row(B.pic("seal", 2.4), B.named(label(r"Kantorovich, Koopmans", font_size=70, color=HEAD), r"Nobel, 1975", GREY_A, 56), buff=0.9), r"but not Dantzig", GREY_A),
+            ])
         self.clear_scene()
 
     def modelling(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -122,19 +126,10 @@ class Unimodular(WatchScene):
         self.clear_scene()
 
     def flows(self):
-        head = label(r"Flows, \ cuts, \ and other free integrality", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"max-flow is an LP whose matrix \ (a directed incidence matrix) \ is totally unimodular", font_size=22,
-                  color=WHITE),
-            label(r"its dual is min-cut: \ Part 18's max-flow min-cut theorem \textbf{is} LP duality", font_size=22,
-                  color=YES),
-            label(r"integral capacities give an integral maximum flow \ (as Ford--Fulkerson found by augmenting)",
-                  font_size=22, color=LAM),
-            label(r"also totally unimodular: \ interval matrices \ (scheduling), \ network matrices, \ shortest paths",
-                  font_size=22, color=HEAD),
-            label('Seymour: \\ regular-matroid decomposition and polynomial recognition; \\\\ our exhaustive minors are a separate small-matrix check',
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.36).next_to(head, DOWN, buff=0.6)
+        def net(cut=False, flow=False):
+            at = {"s": (-3, 0), "a": (-1, 1.2), "b": (-1, -1.2), "c": (1, 1.2), "d": (1, -1.2), "t": (3, 0)}
+            e = ["sa", "sb", "ac", "bd", "ad", "ct", "dt"]
+            return pix.graph(at, e, directed=True, lit=("s", "t"), hot=("sa", "ac", "ct", "sb", "bd", "dt") if flow else ("ac", "ad", "bd") if cut else (), hue=YES if flow else NO)
         with self.voiceover(
             (
             "Integrality explains familiar combinatorial optimization results. <bookmark mark='a'/> A directed "
@@ -149,9 +144,12 @@ class Unimodular(WatchScene):
             'recognition algorithm.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(net(), r"flows, cuts, and whole numbers for free", HEAD),
+                B.Panel(B.row(net(), pix.cells(("$1$", "$-1$", "$0$"), color=LAM, side=1.2, size=60), buff=0.9), r"a network's matrix is totally unimodular", WHITE),
+                B.Panel(B.row(net(flow=True), pix.math("=", WHITE, 130), net(cut=True), buff=0.5), r"max-flow and min-cut: duality again", YES),
+                B.Panel(B.row(pix.cells(("3", "2", "5"), color=DATA, side=1.2, size=64), B.arrow(), pix.cells(("2", "2", "4"), color=YES, side=1.2, size=64), buff=0.8), r"whole capacities, a whole-number flow", LAM),
+                B.Panel(pix.grid([[1, 1, 1, 0, 0, 0], [0, 1, 1, 1, 0, 0], [0, 0, 0, 1, 1, 0], [0, 0, 1, 1, 1, 1]], on=HEAD, side=0.68), r"schedules too: ones in a row", HEAD),
+                B.Panel(B.row(B.named(D.magnifier(1.0), r"ours: every minor", GREY_A, 50), B.named(B.pic("tiles", 2.0), r"Seymour: take it apart", GREY_A, 50), buff=1.6), r"two ways to recognize one", GREY_A),
+            ])
         self.clear_scene()

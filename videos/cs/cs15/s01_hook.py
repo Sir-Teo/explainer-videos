@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, load, mono,
                                    sawtooth, words)
@@ -90,16 +94,14 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"closures: \ how a function remembers where it was made", font_size=27, color=LAM),
-            label(r"continuations: \ the call stack, \ turned into data", font_size=27, color=CTRL),
-            label(r"a bytecode machine, \ written in the Pebble language, \ running on Pebble", font_size=27,
-                  color=DATA),
-            label(r"four garbage collectors, \ and the invariant that lets one run concurrently", font_size=27,
-                  color=YES),
-            label(r"how a JIT makes a dynamic language fast, \ measured on this machine", font_size=27, color=HEAD),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
+        def heap(black=(), grey=(), dead=()):
+            # objects and pointers, coloured as a collector sees them
+            at = {"a": (-2.4, 0.9), "b": (-0.8, 0.9), "c": (-0.8, -0.9), "d": (0.8, 0.9), "e": (0.8, -0.9), "f": (2.4, 0.9), "g": (2.4, -0.9)}
+            g = VGroup(*[Line([*at[u], 0], [*at[v], 0], stroke_width=5, color=GREY_B) for u, v in ("ab", "ac", "bd", "fg")])
+            for k, (x, y) in at.items():
+                fill = "#0b0f14" if k in black else GREY_C if k in grey else "#7A2F3A" if k in dead else WHITE
+                g.add(Circle(radius=0.38, stroke_width=5, color=YES if k in black else HEAD if k in grey else GREY_B, fill_color=fill, fill_opacity=1).move_to([x, y, 0]))
+            return g
         with self.voiceover(
             "Here is where we are going. <bookmark mark='a'/> Closures: how a function remembers the place where "
             "it was made, long after that place is gone. <bookmark mark='b'/> Continuations: the call stack, "
@@ -109,10 +111,13 @@ class Hook(WatchScene):
             "changing the heap. <bookmark mark='e'/> And just-in-time compilers, which make dynamic languages fast, "
             "measured on real runtimes on this machine."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), D.gear(1.1), buff=0.9), r"what runs under your program", HEAD),
+                B.Panel(B.row(pix.math(r"\lambda x.\, x + n", LAM, 130), VGroup(b := pix.box("", HEAD, 40, w=2.6, h=1.5), MathTex("n = 5", font_size=70, color=HEAD).move_to(b)), buff=0.8), r"closures: a function with a memory", LAM),
+                B.Panel(B.row(pix.over(*[pix.box("", CTRL, 30, w=2.6, h=0.55) for _ in range(4)], buff=0.08), B.arrow(), pix.math("k", CTRL, 200), buff=0.9), r"continuations: the call stack, in your hand", CTRL),
+                B.Panel(B.row(pix.cells((r"push", r"push", r"add"), color=DATA, side=1.7, size=48), B.arrow(), D.chip(2.0), buff=0.8), r"a bytecode machine, on Pebble", DATA),
+                B.Panel(B.row(heap("ab", "cd", "fg"), D.wheelie_bin(2.0), buff=1.0), r"four garbage collectors", YES),
+                B.Panel(B.row(B.pic("code_page", 2.0), B.arrow(), D.chip(1.8, YES), B.pic("clock", 1.9), buff=0.6), r"and JITs: slow languages, made fast", HEAD),
+            ])
         self.clear_scene()
 

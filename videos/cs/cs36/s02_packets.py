@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 import random
 
@@ -135,22 +139,11 @@ class Packets(WatchScene):
         self.clear_scene()
 
     def history(self):
-        head = label(r"From ARPANET to the Internet", font_size=36).to_edge(UP, buff=0.3)
-        events = [
-            ("1964", r"Paul Baran, \ RAND: \ a mesh of message blocks that survives losing most of its nodes", DATA),
-            ("1965", r"Donald Davies, \ NPL: \ names them \textit{packets}", DATA),
-            ("1969", r"ARPANET's first message, \ UCLA to SRI: \ ``LO'' \ (the system crashed at the G of LOGIN)", HEAD),
-            ("1974", r"Cerf and Kahn: \ a protocol to join \textit{different} networks: \ an inter-net", YES),
-            ("1983", r"1 January, \ the flag day: \ ARPANET switches to TCP/IP", YES),
-            ("1990s", r"the Web; \ commercial networks join; \ today some 75{,}000 networks, \ one Internet", LAM),
-        ]
-        rows = VGroup()
-        for yr, txt, c in events:
-            rows.add(VGroup(label(yr, font_size=24, color=c), label(txt, font_size=20, color=WHITE)).arrange(
-                RIGHT, buff=0.4, aligned_edge=DOWN))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5).to_edge(LEFT, buff=0.8)
-        for r in rows:
-            r[1].shift(RIGHT * (1.3 - r[0].width))
+        def mesh():
+            at = {k: (1.1 * (i % 4) - 1.65, 1.1 * (i // 4) - 1.1) for i, k in enumerate("abcdefghijkl")}
+            dead = "fgbk"
+            e = [u + v for u in at for v in at if u < v and abs(at[u][0] - at[v][0]) + abs(at[u][1] - at[v][1]) < 1.2]
+            return pix.graph(at, e, names={k: "" for k in at}, colors={k: GREY_D if k in dead else DATA for k in at}, hot=tuple(x for x in e if x[0] not in dead and x[1] not in dead), hue=YES, r=0.22)
         with self.voiceover(
             "The idea had two inventors. <bookmark mark='a'/> Paul Baran at RAND, in 1964, designed a network for "
             "the Cold War, a mesh of small message blocks that would keep working after losing most of its nodes. "
@@ -161,11 +154,15 @@ class Packets(WatchScene):
             "<bookmark mark='e'/> On the first of January 1983, ARPANET switched to it, TCP and IP. "
             "<bookmark mark='f'/> Today some seventy-five thousand independent networks run it as one Internet."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcdef", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(D.parcel(1.8), B.arrow(), D.parcel(1.8), B.arrow(), D.parcel(1.8), buff=0.4), r"an idea with two inventors", HEAD),
+                B.Panel(B.row(mesh(), B.named(label(r"Baran", font_size=84, color=DATA), r"1964", GREY_A, 56), buff=1.1), r"a mesh that survives losing most of itself", DATA),
+                B.Panel(B.row(D.parcel(2.0), B.named(label(r"``packets''", font_size=84, color=DATA), r"Davies, 1965", GREY_A, 56), buff=1.0), r"and a name", DATA),
+                B.Panel(B.row(pix.cells(tuple("LOGIN"), colors=[YES, YES, NO, GREY_D, GREY_D], side=1.3, size=70), B.pic("explosion", 1.9), buff=0.7), r"1969: the first message, two letters long", HEAD),
+                B.Panel(B.row(B.pic("ring", 2.0), pix.math(r"\leftrightarrow", YES, 140), B.pic("hubs", 2.0), pix.math(r"\leftrightarrow", YES, 140), B.pic("graph", 2.0), buff=0.4), r"1974: join different networks into one", YES),
+                B.Panel(B.row(label(r"1 January 1983", font_size=84, color=YES), B.arrow(), pix.box(r"TCP/IP", YES, 80), buff=0.8), r"the day everyone switched", YES),
+                B.Panel(B.row(B.pic("world", 2.8), B.named(B.say_("75{,}000", LAM, 130), r"networks", GREY_A, 56), buff=1.0), r"one Internet", LAM),
+            ])
         self.clear_scene()
 
 

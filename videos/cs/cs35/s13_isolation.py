@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -68,24 +72,6 @@ class Isolation(WatchScene):
         self.clear_scene()
 
     def definitions(self):
-        head = label(r"What should a level \textit{mean}?", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            label(r"ANSI SQL-92 defined the levels by the phenomena each forbids, \ in English", font_size=21,
-                  color=WHITE),
-            label(r"Berenson, \ Bernstein, \ Gray et al. \ (1995): \ the wording is ambiguous, \ and missing "
-                  r"anomalies; \ snapshot isolation fits nowhere", font_size=21, color=NO),
-            label(r"Adya \ (1999): \ define levels as forbidden \textbf{cycles} in a graph of read, \ write and "
-                  r"anti-dependencies among \textit{committed} transactions", font_size=21, color=HEAD),
-            label(r"\ \ G0: \ a cycle of write edges; \ G1: \ dirty and intermediate reads; \ G2: \ any cycle with "
-                  r"an anti-dependency \ (write skew)", font_size=19, color=GREY_A),
-            label(r"independent of locks or versions: \ a level is a property of the history, \ checkable after the "
-                  r"fact", font_size=21, color=YES),
-            label(r"Kingsbury and Alvaro's Elle \ (2020) \ checks real histories this way, \ and has found violations "
-                  r"of the promised level in many production databases", font_size=21, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(head, DOWN, buff=0.5)
-        for ln in lines:
-            if ln.width > 12.8:
-                ln.width = 12.8
         with self.voiceover(
             "The standard's definitions turned out to be a problem. <bookmark mark='a'/> SQL-92 defined each level "
             "by the phenomena it forbids, described in English. <bookmark mark='b'/> In 1995 Hal Berenson, Phil "
@@ -100,11 +86,15 @@ class Isolation(WatchScene):
             "happened. <bookmark mark='f'/> That is exactly what the tool Elle does, and testing real databases with "
             "it has found many that do not deliver the level they promise."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.box(r"isolation level", HEAD, 76), pix.math("= ?", HEAD, 150), buff=0.6), r"what should it mean?", HEAD),
+                B.Panel(B.row(D.book(1.8, GREY_B), B.named(label(r"SQL-92", font_size=84), r"in English", GREY_A, 56), buff=0.9), r"a list of things each level forbids", WHITE),
+                B.Panel(B.row(*[B.named(pix.box(t, NO, 56), "missed", NO, 46) for t in (r"lost update", r"write skew")], B.named(pix.box(r"snapshot", LAM, 56), r"fits nowhere", LAM, 46), buff=0.6), r"1995: ambiguous, and with holes", NO),
+                B.Panel(pix.graph({"a": (-2, 0.9), "b": (2, 0.9), "c": (0, -1.2)}, ["ab", "bc", "ca"], directed=True, names={"a": "$T_1$", "b": "$T_2$", "c": "$T_3$"}, r=0.55), r"Adya, 1999: draw who depends on whom", HEAD),
+                B.Panel(pix.graph({"a": (-2, 0.9), "b": (2, 0.9), "c": (0, -1.2)}, ["ab", "bc", "ca"], directed=True, names={"a": "$T_1$", "b": "$T_2$", "c": "$T_3$"}, hot=("ab", "bc", "ca"), hue=NO, r=0.55), r"each level forbids a kind of cycle", NO),
+                B.Panel(B.row(B.crossed(B.pic("lock", 2.0).set_color(GREY_C)), pix.cells(("$w_1$", "$r_2$", "$w_2$", "$r_1$"), color=YES, side=1.2, size=56), pix.tick(1.1), buff=0.8), r"no word of locks: check what happened", YES),
+                B.Panel(B.row(D.magnifier(1.1), pix.box(r"Elle", LAM, 90), B.arrow(), pix.cross(1.2), buff=0.8), r"real databases, found breaking their promise", LAM),
+            ])
         self.clear_scene()
 
 

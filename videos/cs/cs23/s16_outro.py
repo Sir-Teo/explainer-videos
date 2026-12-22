@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (BG, COST, CTRL, DATA, HEAD, LAM, NO, PART, YES)
@@ -131,24 +135,20 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 24, \ Algorithms in Practice", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"prefix sums, \ Fenwick and segment trees", DATA),
-            (r"two pointers, \ monotonic stacks, \ bit tricks", YES),
-            (r"algorithm engineering: \ caches, \ branches and SIMD", LAM),
-            (r"benchmarking honestly", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"same big-O, \ twenty times apart", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Next time, algorithms in practice. Big-O hides constants, and in production the constants and the "
-            "machine decide. The everyday tools of real code: prefix sums, Fenwick and segment trees, two pointers, "
-            "monotonic stacks and bit tricks. Then algorithm engineering, where a textbook hash table or binary "
+            "machine decide. <bookmark mark='a'/> The everyday tools of real code: prefix sums, Fenwick and segment trees, <bookmark mark='b'/> two pointers, "
+            "monotonic stacks and bit tricks. <bookmark mark='c'/> Then algorithm engineering, where a textbook hash table or binary "
             "search becomes many times faster by respecting the caches, branch predictors and vector units of Act "
-            "Two, and how to measure that honestly. Part 24, Algorithms in Practice."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "Two, <bookmark mark='d'/> and how to measure that honestly. Part 24, Algorithms in Practice."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math(r"O(n)", GREY_A, 150), pix.math(r"\times 20\,?", HEAD, 150), buff=1.1), r"big-O hides the constants", HEAD),
+                B.Panel(pix.tree(("36", ("10", "3", "7"), ("26", "11", "15")), dx=1.5, dy=1.25, color=DATA, r=0.46, size=48), r"prefix sums and segment trees", DATA),
+                B.Panel(B.row(pix.cells(("1", "3", "4", "6", "8", "9"), color=GREY_B, lit=(0, 5), hue=YES, side=1.1, size=56), pix.bits("0110", size=90), buff=0.9), r"two pointers, stacks, bit tricks", YES),
+                B.Panel(B.row(D.chip(2.2), B.pic("pagetable", 2.2), B.pic("two_paths", 2.2), buff=0.8), r"caches, branches, vector units", LAM),
+                B.Panel(B.row(B.pic("clock", 2.4), pix.tick(1.2), buff=0.9), r"and how to time them honestly", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

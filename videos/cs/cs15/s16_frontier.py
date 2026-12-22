@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono, words)
 
@@ -70,20 +74,15 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def realtime(self):
-        head = label(r"Pauses you can promise", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"a short \textit{longest} pause is not enough: \ many short pauses close together are a long one",
-                  font_size=21, color=GREY_A),
-            label(r"\textbf{minimum mutator utilization}: \ in every window of $w$ ms, \ the program gets at least "
-                  r"$u$ of the time", font_size=21, color=GREY_A),
-            label(r"Metronome \ (Bacon, Cheng and Rajan, \ 2003): \ a collector \textit{scheduled} like a real-time "
-                  r"task, \ with a proved bound", font_size=21, color=YES),
-            label(r"it has run real-time Java in industrial and military systems; \ the bound needs the allocation rate "
-                  r"to be known",
-                  font_size=20, color=GREY_B),
-            label('start from known real-time bounds; specify a precise extension',
-                  font_size=21, color=HEAD),
-        ).arrange(DOWN, buff=0.22).next_to(head, DOWN, buff=0.6)
+        def track(pauses, w=9.0, window=None):
+            # time runs right: the program in green, the collector in red
+            g = VGroup(Rectangle(width=w, height=0.8, stroke_width=0, fill_color=YES, fill_opacity=0.85))
+            for a, b in pauses:
+                g.add(Rectangle(width=w * (b - a), height=0.8, stroke_width=0, fill_color=NO, fill_opacity=1).move_to([w * ((a + b) / 2 - 0.5), 0, 0]))
+            if window:
+                a, b = window
+                g.add(Rectangle(width=w * (b - a), height=1.4, stroke_width=7, stroke_color=HEAD).move_to([w * ((a + b) / 2 - 0.5), 0, 0]))
+            return g
         with self.voiceover(
             (
             "A measured maximum pause is not a real-time guarantee. <bookmark mark='a'/> Many short pauses close "
@@ -98,11 +97,14 @@ class Frontier(WatchScene):
             "particular extension."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(track([(0.4, 0.55)]), r"a longest pause, measured, is not a promise", HEAD),
+                B.Panel(track([(0.35 + 0.07 * k, 0.395 + 0.07 * k) for k in range(5)]), r"many short pauses add up to a long one", NO),
+                B.Panel(track([(0.15, 0.2), (0.42, 0.47), (0.52, 0.57), (0.8, 0.85)], window=(0.38, 0.62)), r"ask of \emph{every} window: how much for the program?", HEAD),
+                B.Panel(track([(0.05 + 0.1 * k, 0.08 + 0.1 * k) for k in range(10)]), r"Metronome schedules its pauses, and proves it", YES),
+                B.Panel(B.row(B.pic("seal", 2.2), B.pic("clipboard", 2.2), buff=1.1), r"bounds exist already", GREY_A),
+                B.Panel(B.row(B.pic("seal", 2.0), B.arrow(), B.pic("seal", 2.8), buff=0.9), r"so start from one, and improve it", HEAD),
+            ])
         self.clear_scene()
 
     def futamura(self):
@@ -147,20 +149,8 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def warmup(self):
-        head = label(r"Do JITs even warm up?", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"the textbook story: \ slow at first, \ then compiled, \ then a steady peak", font_size=22,
-                  color=GREY_A),
-            label(r"Barrett et al. \ (2017): \ benchmarks on seven VMs, \ thousands of iterations each, \ with "
-                  r"statistics",
-                  font_size=21, color=GREY_A),
-            label(r"many never reached a steady state; \ some got \textit{slower} as they ran", font_size=22,
-                  color=NO),
-            label(r"and correctness: \ WebAssembly's semantics, \ machine-checked \ (Watt, \ 2018); \ "
-                  r"verified collectors \ (CakeML)", font_size=21, color=YES),
-            label('integrate verified components with production JITs and native interfaces',
-                  font_size=21, color=HEAD),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.6)
+        def curve(f, color):
+            return VGroup(Line(ORIGIN, RIGHT * 5, stroke_width=4, color=GREY_B), Line(ORIGIN, UP * 2.6, stroke_width=4, color=GREY_B), FunctionGraph(f, x_range=[0.1, 4.8], stroke_width=8, color=color))
         with self.voiceover(
             (
             "Measurement needs more than one appealing run. <bookmark mark='a'/> The usual JIT story predicts a "
@@ -174,33 +164,24 @@ class Frontier(WatchScene):
             "that no runtime has ever been verified."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.chip(2.2, YES), B.pic("thermometer", 2.4), buff=1.0), r"do JITs even warm up?", HEAD),
+                B.Panel(curve(lambda x: 0.5 + 1.9 * 2.718281828 ** (-2.2 * x), YES), r"the story: slow, then compiled, then steady", GREY_A),
+                B.Panel(B.row(*[D.chip(1.0, c) for c in (DATA, YES, LAM, CTRL, HEAD, NO, FUNC)], B.pic("repeat", 1.8), buff=0.3), r"2017: seven machines, thousands of runs", GREY_A),
+                B.Panel(curve(lambda x: 0.6 + 0.33 * x + 0.18 * np.sin(6 * x), NO), r"some never settled, and some got slower (schematic)", NO),
+                B.Panel(B.row(B.pic("shield_check", 2.4), pix.over(*[label(t, font_size=60, color=YES) for t in (r"WebAssembly", r"CakeML")], buff=0.4, align=LEFT), buff=0.9), r"correctness: parts are proved already", YES),
+                B.Panel(B.row(B.pic("shield_check", 1.9), pix.math("+", GREY_A, 120), D.chip(2.0, YES), pix.math("+", GREY_A, 120), B.pic("threads", 2.0), buff=0.5), r"now join them to a real runtime", HEAD),
+            ])
         self.clear_scene()
 
     def open(self):
-        head = label(r"Open questions", font_size=36).to_edge(UP, buff=0.35)
-        qs = VGroup(
-            label('improve a specified known collector bound under explicit assumptions', font_size=21, color=GREY_A),
-            label(r"compilers derived from interpreters, \ with guaranteed speed", font_size=21, color=GREY_A),
-            label(r"JIT performance that can be predicted, \ not just measured", font_size=21, color=GREY_A),
-            label(r"a production runtime, \ JIT and concurrent collector included, \ proved correct", font_size=21,
-                  color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.6)
-        star = label(r"$\bigstar$ \ the part's research problem takes the first one", font_size=22,
-                     color=HEAD).to_edge(DOWN, buff=0.6)
         with self.voiceover("Here are useful research directions with explicit scope. <bookmark mark='a'/> Start from a known real-time collector bound. State the machine, allocation rate, roots, object sizes and liveness limits, then seek a precise improvement or matching lower bound. <bookmark mark='b'/> Can interpreter-derived compilers provide useful performance guarantees for a defined class of programs? <bookmark mark='c'/> Can JIT performance be predicted across changing phases rather than summarized by a best run? <bookmark mark='d'/> How far can verified compilation and collection be integrated with production concurrency, native interfaces and optimizing JITs? Existing verified components provide starting points. <bookmark mark='e'/> This part's research exercise chooses the first direction and asks for a model, a baseline theorem and a testable extension.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, q in zip('abcd', qs):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(q, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-            vo.wait_until('e')
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"research directions", HEAD),
+                B.Panel(B.row(B.pic("seal", 2.2), B.arrow(), pix.math(r"\text{tighter}", YES, 100), buff=0.8), r"improve one known collector bound", GREY_A),
+                B.Panel(B.row(pix.box(r"interpreter", DATA, 58), B.arrow(), pix.box(r"compiler", YES, 58), buff=0.7), r"derive one from the other, with guarantees", GREY_A),
+                B.Panel(B.row(D.chip(2.0, YES), B.pic("gauge_face", 2.2), pix.math("?", HEAD, 150), buff=0.8), r"predict a JIT's speed, not just measure it", GREY_A),
+                B.Panel(B.row(B.pic("shield_check", 2.6), D.chip(2.2), buff=1.0), r"a whole production runtime, proved correct", GREY_A),
+                B.Panel(B.row(B.pic("clipboard", 2.4), B.pic("seal", 2.2), buff=1.1), r"the research problem: the first of these", HEAD),
+            ])
         self.clear_scene()

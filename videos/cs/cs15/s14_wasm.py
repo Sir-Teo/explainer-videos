@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import textwrap
 
 from explainer.cs import *  # noqa: F403
@@ -153,27 +157,12 @@ class Machines(WatchScene):
         self.clear_scene()
 
     def others(self):
-        head = label(r"Other ways to run", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"\textbf{actors} \ (Hewitt, \ 1973; \ Erlang, \ 1986): \ processes that share nothing and send "
-                  r"messages", font_size=21, color=DATA),
-            label(r"Erlang's runtime: \ millions of tiny processes, \ each with its own heap and its own small "
-                  r"collections", font_size=20, color=GREY_A),
-            label(r"``let it crash'': \ a supervisor restarts what fails \ (Part 50)", font_size=20, color=GREY_A),
-            label(r"\textbf{dataflow}: \ an operation runs when its inputs arrive \ --- \ spreadsheets, \ TensorFlow's "
-                  r"graphs, \ Part 8's out-of-order core", font_size=21, color=LAM),
-            label(r"every one is a different answer to: \ what does it mean for a program to take a step?",
-                  font_size=22, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(head, DOWN, buff=0.6)
         with self.voiceover("Two more models deserve a mention. <bookmark mark='a'/> Actors, proposed by Carl Hewitt in 1973 and built into Erlang at Ericsson in 1986, are processes that share nothing and only send each other messages. Erlang's runtime runs millions of them, each with its own small heap, so each collects its own garbage without stopping the others. <bookmark mark='b'/> And its philosophy, let it crash, restarts failed processes from a supervisor, an idea Part 50 brings to distributed systems. <bookmark mark='c'/> In dataflow, an operation runs as soon as its inputs exist. A spreadsheet is a dataflow program, so is a TensorFlow graph, and so, inside, is Part 8's out-of-order core. <bookmark mark='d'/> Each runtime is an answer to the same question: what does it mean for a program to take a step?") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(pts[:2]), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(pts[2]))
-            vo.wait_until('c')
-            self.play(FadeIn(pts[3]))
-            vo.wait_until('d')
-            self.play(FadeIn(pts[4]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.gear(1.0), D.gear(0.7, color=LAM), D.gear(1.3, color=YES), buff=0.5), r"other ways to run", HEAD),
+                B.Panel(B.row(D.person(2.0, DATA), B.pic("envelope", 1.5), D.person(2.0, YES), B.pic("envelope", 1.5), D.person(2.0, LAM), buff=0.6), r"actors share nothing: they send messages", DATA),
+                B.Panel(B.row(pix.cells(("", "", "", ""), colors=[YES, NO, YES, YES], side=1.2), B.arrow(), B.pic("repeat", 1.9), buff=0.7), r"let it crash, and start it again", GREY_A),
+                B.Panel(pix.graph({"a": (-2.6, 1), "b": (-2.6, -1), "p": (0, 0), "o": (2.6, 0)}, ["ap", "bp", "po"], directed=True, names={"a": "2", "b": "3", "p": "$+$", "o": "5"}, lit=("p",), hue=LAM, r=0.55), r"dataflow: run when the inputs arrive", LAM),
+                B.Panel(B.row(*[pix.box(str(k), HEAD, 70, w=1.3, h=1.3) for k in (1, 2, 3)], pix.math("?", HEAD, 170), buff=0.5), r"what is one step of a program?", HEAD),
+            ])
         self.clear_scene()

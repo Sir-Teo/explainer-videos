@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table,
                                    load, mono, words)
@@ -73,21 +77,6 @@ class Dispatch(WatchScene):
         self.clear_scene()
 
     def beyond(self):
-        head = label(r"Interfaces, \ and dispatch on every argument", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"\textbf{single} dispatch: \ the receiver's class picks the method \ (C++, Java, Python)",
-                  font_size=22, color=GREY_A),
-            label(r"an \textbf{interface} can be implemented by unrelated classes: \ no fixed slot for its method",
-                  font_size=22, color=GREY_A),
-            label(r"Java searches an itable, \ and caches the answer at the call site; \ Go builds one table "
-                  r"per (type, interface) pair", font_size=21, color=GREY_A),
-            label(r"\textbf{multiple} dispatch: \ every argument's type picks the method \ (CLOS, \ Julia)",
-                  font_size=22, color=DATA),
-            label(r"\texttt{collide(a::Asteroid, b::Ship)}: \ the classic case single dispatch handles badly",
-                  font_size=21, color=CODE),
-            label('static specialization can remove dispatch; dyn traits and dictionaries may remain',
-                  font_size=21, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             (
             "A dispatch mechanism chooses code from runtime type information. <bookmark mark='a'/> Single "
@@ -101,11 +90,14 @@ class Dispatch(WatchScene):
             "removes them. Static types alone do not imply that every call has zero dispatch cost."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", [pts[0], pts[1], pts[2], pts[3:5], pts[5]]):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.mono("x.draw()", CODE, 84), B.arrow(), pix.math("?", HEAD, 170), buff=0.8), r"which code should run?", HEAD),
+                B.Panel(B.row(pix.box(r"Circle", DATA, 60), pix.mono(".draw()", CODE, 72), buff=0.3), r"single dispatch: ask the object", GREY_A),
+                B.Panel(B.row(pix.over(*[pix.box(t, DATA, 50, w=2.8) for t in (r"File", r"Socket", r"Buffer")], buff=0.2), B.arrow(), pix.mono("read()", CODE, 76), buff=0.8), r"interfaces: unrelated types, one promise", GREY_A),
+                B.Panel(B.row(pix.cells((r"type", r"code"), colors=[HEAD, DATA], side=2.0, size=56), B.pic("clipboard", 2.0), buff=1.0), r"look it up once, and remember", GREY_A),
+                B.Panel(B.row(pix.mono("collide(", CODE, 72), pix.box(r"rock", DATA, 56), pix.box(r"ship", LAM, 56), pix.mono(")", CODE, 72), buff=0.2), r"multiple dispatch: ask every argument", DATA),
+                B.Panel(B.row(B.named(pix.box(r"known early", YES, 60), r"no lookup", YES, 50), B.named(pix.box(r"known late", HEAD, 60), r"still a lookup", HEAD, 50), buff=1.2), r"types alone do not make it free", YES),
+            ])
         self.clear_scene()
 
     def exceptions(self):

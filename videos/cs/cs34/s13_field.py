@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, LAM, META, NO, PART, YES, load)
 
@@ -74,19 +78,6 @@ class Field(WatchScene):
         self.clear_scene()
 
     def latent(self):
-        head = label(r"Errors that do not announce themselves", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(*[VGroup(label(a, font_size=22, color=c), label(b, font_size=18, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.07) for a, b, c in (
-            (r"\textbf{latent sector errors}: \ a sector that can no longer be read",
-             r"Bairavasundaram et al. \ (2007): \ 3.45\% of 1.53 million disks developed them within 32 months; \ "
-             r"found only when someone reads", HEAD),
-            (r"\textbf{silent corruption}: \ the disk returns the wrong bytes, \ and says nothing",
-             r"the same group \ (2008): \ more than 400{,}000 checksum mismatches over 41 months", NO),
-            (r"\textbf{lost and misdirected writes}: \ acknowledged, \ but never written, \ or written elsewhere",
-             r"the disk's own checks pass: \ its error-correcting code is correct for the wrong block", KERN),
-            (r"\textbf{firmware}, \ cables, \ controllers, \ memory", r"every layer between the program and the "
-                                                                     r"platter can damage data", LAM),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.5).to_edge(LEFT, buff=0.9)
         with self.voiceover(
             "Whole-disk failures at least announce themselves. Worse are the errors that do not. <bookmark mark='a'/> "
             "A latent sector error is a sector that has quietly become unreadable. A study of one and a half million "
@@ -98,11 +89,13 @@ class Field(WatchScene):
             "it is attached to. <bookmark mark='d'/> And every layer in between, from firmware to cables to memory, "
             "can do damage."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("disc", 2.4), pix.math(r"\ldots", GREY_A, 150), buff=0.8), r"errors that say nothing", HEAD),
+                B.Panel(B.row(pix.grid([[1, 1, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 1, 1]], on=DATA, off=NO, side=0.6), B.named(B.say_(r"3.45\%", HEAD, 120), r"of 1.5 million disks", GREY_A, 50), buff=1.0), r"a sector, quietly unreadable", HEAD),
+                B.Panel(B.row(pix.cells(("4", "2"), color=YES, side=1.2, size=64), B.arrow(), pix.cells(("4", "9"), color=YES, lit=(1,), hue=NO, side=1.2, size=64), B.named(B.say_("400{,}000", NO, 110), r"mismatches", GREY_A, 50), buff=0.6), r"the wrong bytes, and no error", NO),
+                B.Panel(B.row(pix.box(r"write to 5", KERN, 60), B.arrow(), pix.cells(("4", "5", "6", "7"), color=GREY_B, lit=(3,), hue=NO, side=1.1, size=56), pix.tick(1.0), buff=0.5), r"written elsewhere, and reported done", KERN),
+                B.Panel(B.row(*[x for t in (r"memory", r"cable", r"firmware", r"disk") for x in (pix.box(t, LAM, 52), B.arrow(0.6))][:-1], buff=0.2), r"any layer can do damage", LAM),
+            ])
         self.clear_scene()
 
     def end_to_end(self):

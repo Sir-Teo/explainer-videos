@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -80,17 +84,6 @@ class Frontier(WatchScene):
 
     # ------------------------------------------------------------------
     def open(self):
-        head = label(r"And the power wall itself", font_size=36).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"near-threshold computing: \ energy, \ speed and noise-margin trade-offs", font_size=21, color=GREY_A),
-            label(r"specialization: \ circuits for one job, \ dark until needed \ (Part 60)", font_size=21,
-                  color=DATA),
-            label(r"3-D stacking: \ memory on top of logic, \ shorter wires, \ and harder cooling", font_size=21,
-                  color=GREY_A),
-            wrapped_label(r"Landauer: \ $kT \ln 2$ minimum average heat for ideal erasure of an unknown unbiased bit; "
-                          r"not every transistor transition", 12.0, font_size=21, color=FUNC),
-            label(r"reversible and adiabatic designs reduce dissipation; \ resets and errors still count", font_size=21, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(DOWN * 0.1)
         with self.voiceover(
             (
             "Energy is another frontier with several different scales. <bookmark mark='a'/> Near-threshold "
@@ -107,12 +100,12 @@ class Frontier(WatchScene):
             "eventual reset still require accounting. Practical energy efficiency remains a system problem."
         )
         ) as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, p in zip('abcde', pts):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1), run_time=0.6 if mk == 'a' else 1.0)
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.chip(2.2), B.pic("power_cut", 2.2), pix.math("?", HEAD, 180), buff=0.8), r"how little energy could it take?", HEAD),
+                B.Panel(B.row(pix.math(r"V \downarrow", YES, 170), B.named(B.pic("clock", 1.7), r"slower", NO, 50), B.named(B.pic("stream", 1.7), r"noisier", NO, 50), buff=0.9), r"a lower voltage, at a price", GREY_A),
+                B.Panel(B.row(D.chip(2.2, DATA), B.arrow(), pix.box(r"one job", DATA, 76), buff=0.8), r"circuits that do one job", DATA),
+                B.Panel(B.row(pix.over(*[pix.box(t, c, 50, w=4.6, h=0.8) for t, c in ((r"memory", DATA), (r"memory", DATA), (r"logic", CTRL))], buff=0.12), B.pic("thermometer", 2.4), buff=1.0), r"stack them: shorter wires, harder cooling", GREY_A),
+                B.Panel(B.row(pix.cells(("?",), color=FUNC, side=1.3, size=72), B.arrow(), pix.cells(("0",), color=FUNC, side=1.3, size=72), pix.math(r"kT\ln 2", FUNC, 140), buff=0.7), r"the least heat to erase one unknown bit", FUNC),
+                B.Panel(B.row(pix.box(r"input", DATA, 70), pix.math(r"\rightleftarrows", HEAD, 150), pix.box(r"output", YES, 70), buff=0.6), r"or erase nothing: reversible computing", HEAD),
+            ])
         self.clear_scene()

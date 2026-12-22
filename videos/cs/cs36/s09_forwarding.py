@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (CODE, DATA, HEAD, IPC, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load,
                                    mono, num)
@@ -121,25 +125,6 @@ class Forwarding(WatchScene):
 
     def speed(self):
         lp = load("lpm")
-        head = label(r"A nanosecond and a half", font_size=36).to_edge(UP, buff=0.3)
-        eq = MathTex(r"\frac{400 \times 10^9 \ \text{bits/s}}{(64 + 20) \times 8 \ \text{bits}} \approx "
-                     rf"{lp['pps_400g'] / 1e6:.0f} \times 10^6 \ \text{{packets/s}}", font_size=36, color=WHITE)
-        eq.next_to(head, DOWN, buff=0.6)
-        per = MathTex(rf"\Rightarrow \ {lp['ns_per_packet']:.2f} \ \text{{ns per packet, per port}}", font_size=38,
-                      color=NO).next_to(eq, DOWN, buff=0.35)
-        lines = VGroup(
-            label(r"a DRAM access takes about 50 ns \ (Part 9): \ thirty packets arrive while one read completes",
-                  font_size=20, color=NO),
-            label(r"\textbf{TCAM}: \ memory that compares a key with \textit{every} entry at once, \ with don't-care "
-                  r"bits, \ and returns the first match", font_size=20, color=YES),
-            label(r"sort entries longest-first, \ and the first match is the longest prefix: \ one lookup per clock",
-                  font_size=20, color=HEAD),
-            label(r"the price: \ power and area; \ so routers also use compressed tries in SRAM, \ and pipeline the "
-                  r"steps", font_size=20, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(per, DOWN, buff=0.6)
-        for ln in lines:
-            if ln.width > 12.8:
-                ln.width = 12.8
         with self.voiceover(
             "How fast must this be? <bookmark mark='a'/> A port at four hundred gigabits a second receives a "
             "minimum-size packet, sixty-four bytes plus twenty of preamble and gap, every one point seven "
@@ -151,15 +136,14 @@ class Forwarding(WatchScene):
             "power-hungry, so routers also pipeline compressed tries in fast on-chip memory. Forwarding is "
             "algorithms and hardware designed together."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(eq))
-            vo.wait_until("b")
-            self.play(FadeIn(per), FadeIn(lines[0]))
-            for mk, ln in zip("cde", lines[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.parcel(1.8), B.arrow(), D.server_rack(2.8), B.pic("clock", 2.0), buff=0.7), r"how fast must a router be?", HEAD),
+                B.Panel(B.row(B.named(B.say_(f"{lp['ns_per_packet']:.1f}", NO, 180), r"nanoseconds", GREY_A, 56), D.parcel(1.8), buff=1.1), r"and then the next packet arrives", NO),
+                B.Panel(B.bars([(50, r"50 ns", r"one memory read", NO), (lp['ns_per_packet'], rf"{lp['ns_per_packet']:.1f} ns", r"one packet", YES)], 2.2, 2.0), r"thirty packets behind before you have looked once", NO),
+                B.Panel(B.row(pix.mono("10110", HEAD, 80), B.arrow(), pix.over(*[pix.mono(t, YES if k == 1 else GREY_B, 60) for k, t in enumerate(("0110*", "1011*", "10***", "1****"))], buff=0.15), buff=0.8), r"a memory that compares with every entry at once", YES),
+                B.Panel(B.row(pix.over(*[pix.mono(t, YES if k == 0 else GREY_B, 66) for k, t in enumerate(("1011*", "10***", "1****"))], buff=0.2), B.arrow().rotate(PI), label(r"first match", font_size=70, color=HEAD), buff=0.7), r"longest first: the first match is the best", HEAD),
+                B.Panel(B.row(B.pic("thermometer", 2.4), B.pic("pipeline", 2.4), buff=1.1), r"it runs hot, so tries on chip share the work", LAM),
+            ])
         self.clear_scene()
 
 

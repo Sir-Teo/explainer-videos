@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, BLACK_OBJ, CODE, COST, CTRL, DATA, FUNC, GRAY_OBJ, HEAD, LAM, NO, PART,
@@ -169,23 +173,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 16, \ Counting Steps", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"the ledger so far: \ can thinking beat silicon?", COST), (r"merge sort and the master theorem", DATA),
-            (r"a lower bound from information: \ $n \log_2 n$", YES),
-            (r"quicksort's average, \ $2n \ln n$, \ by calculus", LAM))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act IV, \ Algorithms: \ seven rows of better machines, \ and then one better idea", font_size=26,
-                  color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Next time, Act Four begins. Seven rows of the ledger have made the machine faster, and the runtime "
-            "more comfortable. The Job is still quadratic. Part 16 counts steps: merge sort and the master "
-            "theorem, a lower bound on sorting that comes from information, and quicksort's average case, which "
+            "more comfortable. <bookmark mark='a'/> The Job is still quadratic. <bookmark mark='b'/> Part 16 counts steps: merge sort and the master "
+            "theorem, <bookmark mark='c'/> a lower bound on sorting that comes from information, <bookmark mark='d'/> and quicksort's average case, which "
             "is a small piece of calculus. Part 16, Counting Steps."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[pix.box(str(k), COST, 56, w=1.1, h=1.1) for k in range(1, 8)], D.chip(1.6), buff=0.2), r"seven rows: a faster and faster machine", COST),
+                B.Panel(B.row(D.bookshelf(2.8), pix.math(r"n^2", NO, 200), buff=1.0), r"and the Job is still quadratic", NO),
+                B.Panel(pix.tree(("", ("", "", ""), ("", "", "")), dx=1.4, dy=1.3, color=DATA, r=0.36), r"next: count the steps", DATA),
+                B.Panel(pix.math(r"n \log_2 n", YES, 220), r"the least any comparison sort can do", YES),
+                B.Panel(pix.math(r"2n \ln n", LAM, 220), r"and quicksort, by a little calculus", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BG, BITS, DATA, HEAD, JRN, KERN, NO, PART, YES)
@@ -125,22 +129,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 35, \ Databases", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"ask for \textit{what}, \ never \textit{how}: \ Codd, \ 1970", HEAD),
-            (r"relational algebra, \ joins, \ and an optimizer that searches", DATA),
-            (r"transactions: \ serializability, \ two-phase locking, \ MVCC", YES),
-            (r"recovery: \ ARIES, \ on this part's log", KERN))]).arrange(DOWN, buff=0.35)
-        q = label(r"the Job becomes one line of SQL", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "Next time, Part 35: Databases. In 1970 Codd said that programs should say what data they want, never how "
-            "to find it. From that came relational algebra, an optimizer that searches for the cheapest plan, and "
+            "to find it. <bookmark mark='a'/> From that came relational algebra, an optimizer that searches for the cheapest plan, <bookmark mark='b'/> and "
             "transactions that let thousands of users act as if each were alone, even through crashes, using this "
-            "part's log. The Job becomes one line of SQL. Part 35, Databases."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "part's log. <bookmark mark='c'/> The Job becomes one line of SQL. Part 35, Databases."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.box(r"what", YES, 90), B.crossed(pix.box(r"how", GREY_B, 90)), B.named(label(r"Codd", font_size=76, color=HEAD), r"1970", GREY_A, 54), buff=0.8), r"say what you want, never how to get it", HEAD),
+                B.Panel(B.row(pix.tree((r"$\Join$", (r"$\sigma$", "R"), "S"), dx=1.5, dy=1.1, color=DATA, r=0.45, size=48), pix.math(r"\equiv", WHITE, 130), pix.tree((r"$\sigma$", (r"$\Join$", "R", "S")), dx=1.5, dy=1.1, color=DATA, r=0.45, size=48), buff=0.9), r"many plans for one question: find the cheapest", DATA),
+                B.Panel(B.row(B.people(9, DATA, h=0.9, cols=3), B.arrow(), D.server_rack(2.8), B.pic("shield_check", 2.0), buff=0.7), r"thousands at once, each as if alone", YES),
+                B.Panel(B.row(D.bookshelf(2.6), B.arrow(), pix.mono("SELECT word, COUNT(*) ...", KERN, 54), buff=0.6), r"the Job, in one line", KERN),
+            ])
         self.clear_scene()
 
     def references(self):

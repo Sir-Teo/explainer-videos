@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, grid_table, load, mono, words)
 
@@ -17,20 +21,18 @@ class Frontier(WatchScene):
                             "games conjecture.")
 
     def fast(self):
-        head = label(r"How fast can a linear program be solved?", font_size=32).to_edge(UP, buff=0.35)
-        bars = VGroup(
-            label('selected dense-LP arithmetic bounds; \\ dated results, \\ not a speed benchmark', font_size=22, color=WHITE),
-            MathTex(r'O((n^{\omega}+n^{2.5-\alpha/2}+n^{2+1/6})\log(n/\delta))', font_size=31, color=HEAD),
-            label('Cohen--Lee--Song (2019): \\ at the published exponent estimates, \\ the $n^\\omega$ term dominates', font_size=22, color=YES),
-            label('van den Brand: \\ a related deterministic bound; \\ reading dense input already needs $\\Omega(n^2)$ entries', font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=.26).next_to(head, DOWN, buff=.45)
-        if bars.width > 13: bars.width=13
-        cap = label('$\\alpha$: \\ rectangular matrix exponent; \\ $\\delta$: \\ accuracy; \\ retain input scaling assumptions',font_size=19,color=GREY_A).next_to(bars,DOWN,buff=.3)
-        notes = VGroup(*[label(text,font_size=21,color=color) for text,color in (
-            ('maintain successive Newton systems; \\ arithmetic work is distinct from bit complexity',WHITE),('the full bound has additional exponent terms and a log accuracy factor',YES),
-            ('Chen et al. (2022): \\ exact directed max flow and min-cost flow in $m^{1+o(1)}$',LAM),('polynomially bounded integral data; \\ theorem algorithms are not executed here',LAM),
-        )]).arrange(DOWN,buff=.23).next_to(cap,DOWN,buff=.35)
-        if notes.width > 13: notes.width=13
+        def region(path=(), hot=None, goal=False):
+            # a feasible region with its corners; the walk along its edges in yellow
+            v = [(-2.4, -1.1), (-0.4, -1.5), (1.7, -0.9), (2.3, 0.5), (0.9, 1.6), (-1.5, 1.2)]
+            p = [np.array([x, y, 0]) for x, y in v]
+            g = VGroup(Polygon(*p, stroke_width=5, stroke_color=DATA, fill_color=DATA, fill_opacity=0.18))
+            if goal:
+                g.add(Arrow([-0.4, -0.3, 0], [1.2, 0.8, 0], buff=0, stroke_width=9, color=LAM))
+            for a, b in zip(path, path[1:]):
+                g.add(Arrow(p[a], p[b], buff=0.05, stroke_width=9, color=HEAD))
+            if hot is not None:
+                g.add(Dot(p[hot], radius=0.17, color=YES))
+            return g
         with self.voiceover(
             (
             "The first frontier is complexity under a stated input model. <bookmark mark='a'/> Interior-point "
@@ -46,17 +48,13 @@ class Frontier(WatchScene):
             'theorem; none of these asymptotic algorithms is executed by our small Python examples.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(bars[0]), FadeIn(cap),
-                      FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(bars[1]), FadeIn(bars[2]), FadeIn(bars[3]), FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(notes[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(notes[3]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("clock", 2.4), region(goal=True), buff=1.0), r"how fast can a linear program be solved?", HEAD),
+                B.Panel(B.row(B.named(pix.math("+\\ \\times", DATA, 130), r"operations", GREY_A, 54), pix.math(r"\neq", NO, 130), B.named(pix.bits("0110", size=100), r"bits", GREY_A, 54), buff=0.9), r"two ways to count", WHITE),
+                B.Panel(B.row(pix.math(r"n^{\omega}", YES, 190), B.named(label(r"one matrix product", font_size=64, color=YES), r"times a logarithm", GREY_A, 52), buff=0.9), r"2019: dense LPs, at today's exponents", YES),
+                B.Panel(B.row(pix.graph({"s": (-2, 0), "a": (0, 1), "b": (0, -1), "t": (2, 0)}, ["sa", "sb", "at", "bt", "ab"], directed=True, lit=("s", "t")), pix.math(r"m^{1 + o(1)}", LAM, 170), buff=1.0), r"2022: exact flows, in almost linear time", LAM),
+                B.Panel(B.row(B.pic("seal", 2.2), pix.math(r"\neq", NO, 130), B.pic("code_page", 2.2), buff=0.9), r"theorems, with conditions; not our code", GREY_A),
+            ])
         self.clear_scene()
 
     def hirsch(self):
@@ -183,17 +181,18 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open questions", font_size=36).to_edge(UP, buff=0.4)
-        qs = VGroup(
-            label(r"a \textbf{strongly} polynomial algorithm for LP: \ steps depending on the size, \ not the bits \ "
-                  r"(Smale's 9th problem)", font_size=23, color=NO),
-            label(r"the polynomial Hirsch conjecture, \ or a polytope that defeats it", font_size=23, color=HEAD),
-            label(r"is the unique games conjecture true?", font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).next_to(head, DOWN, buff=0.8)
-        if qs.width > 13.0:
-            qs.width = 13.0
-        star = label('$\\bigstar$ \\ finite study: \\ bounded samples, \\ BFS distances and a specified routing rule', font_size=22, color=GREY_A
-                     ).to_edge(DOWN, buff=0.8)
+        def region(path=(), hot=None, goal=False):
+            # a feasible region with its corners; the walk along its edges in yellow
+            v = [(-2.4, -1.1), (-0.4, -1.5), (1.7, -0.9), (2.3, 0.5), (0.9, 1.6), (-1.5, 1.2)]
+            p = [np.array([x, y, 0]) for x, y in v]
+            g = VGroup(Polygon(*p, stroke_width=5, stroke_color=DATA, fill_color=DATA, fill_opacity=0.18))
+            if goal:
+                g.add(Arrow([-0.4, -0.3, 0], [1.2, 0.8, 0], buff=0, stroke_width=9, color=LAM))
+            for a, b in zip(path, path[1:]):
+                g.add(Arrow(p[a], p[b], buff=0.05, stroke_width=9, color=HEAD))
+            if hot is not None:
+                g.add(Dot(p[hot], radius=0.17, color=YES))
+            return g
         with self.voiceover(
             (
             "Three questions organize this frontier. <bookmark mark='a'/> Strongly polynomial LP asks for an "
@@ -207,11 +206,11 @@ class Frontier(WatchScene):
             'finite experiment does not settle any of these open questions.'
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, q in zip("abc", qs):
-                vo.wait_until(mk)
-                self.play(FadeIn(q, shift=UP * 0.1))
-            vo.wait_until("d")
-            self.play(FadeIn(star))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"three questions", HEAD),
+                B.Panel(B.row(pix.mono("7", DATA, 110), pix.math(r"\text{or}", GREY_B, 60), pix.mono("7.38190562", DATA, 80), B.pic("clock", 1.9), buff=0.7), r"the same steps, however long the numbers?", NO),
+                B.Panel(B.row(region(path=(0, 1, 2, 3), hot=3), pix.math("?", HEAD, 180), buff=0.9), r"how many corners between any two?", HEAD),
+                B.Panel(B.row(B.pic("matching", 2.4), pix.math("?", LAM, 180), buff=0.9), r"is the unique games conjecture true?", LAM),
+                B.Panel(B.row(B.pic("polytope", 2.2), D.magnifier(0.9), B.pic("clipboard", 2.2), buff=0.8), r"the exercise: small polytopes, checked exactly", GREY_A),
+            ])
         self.clear_scene()

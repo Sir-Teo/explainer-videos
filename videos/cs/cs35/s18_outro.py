@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -126,22 +130,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 36, \ Networks I: \ Moving Bits", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"circuits against packets: \ Baran, \ Davies, \ ARPANET", HEAD),
-            (r"layers and the end-to-end argument", DATA),
-            (r"Shannon's capacity, \ ALOHA's $1/2e$, \ Ethernet's backoff", YES),
-            (r"IP, \ forwarding, \ routing, \ and BGP", KERN))]).arrange(DOWN, buff=0.35)
-        q = label(r"the Job's words leave the machine", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time, Part 36: Networks, moving bits. The telephone network reserved a wire for every call; Paul "
-            "Baran and Donald Davies proposed cutting messages into packets that find their own way. We derive what "
-            "limits each layer of the Internet, from Shannon's capacity to ALOHA's one over two e, and route packets "
+            "Next time, Part 36: Networks, moving bits. The telephone network reserved a wire for every call; <bookmark mark='a'/> Paul "
+            "Baran and Donald Davies proposed cutting messages into packets that find their own way. <bookmark mark='b'/> We derive what "
+            "limits each layer of the Internet, from Shannon's capacity to ALOHA's one over two e, <bookmark mark='c'/> and route packets "
             "across a network of our own. Part 36, Networks."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, DATA), B.arrow(4.5, NO), D.person(2.2, YES), buff=0.5), r"the telephone: one wire for every call", HEAD),
+                B.Panel(B.row(*[D.parcel(1.5) for _ in range(3)], B.pic("two_paths", 2.4), buff=0.6), r"or packets that find their own way", DATA),
+                B.Panel(B.row(pix.math(r"C = B\log_2(1 + \tfrac{S}{N})", LAM, 100), pix.math(r"\tfrac{1}{2e}", YES, 130), buff=1.2), r"Shannon's limit, and ALOHA's", YES),
+                B.Panel(pix.graph({"a": (-3, 0), "b": (-1, 1.1), "c": (-1, -1.1), "d": (1, 1.1), "e": (1, -1.1), "f": (3, 0)}, ["ab", "ac", "bd", "ce", "be", "df", "ef"], hot=("ac", "ce", "ef"), hue=KERN, r=0.42), r"a network of our own", KERN),
+            ])
         self.clear_scene()
 
     def references(self):

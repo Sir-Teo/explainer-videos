@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, ETH, HEAD, KERN, LAM, NO, PART, YES, graph, load, num)
 
@@ -115,23 +119,16 @@ class Bridges(WatchScene):
 
     def learning(self):
         b = load("bridges")
-        head = label(r"Learning where everyone is", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup()
-        for (src, dst), c in zip(b["frames"], b["copies"]):
-            rows.add(VGroup(label(rf"\texttt{{{src}}} $\rightarrow$ \texttt{{{dst}}}", font_size=22, color=DATA),
-                            label(rf"{c} frame copies", font_size=22, color=YES if c <= 3 else NO)).arrange(
-                RIGHT, buff=0.8))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(head, DOWN, buff=0.6)
-        lines = VGroup(
-            label(r"a switch notes the \textit{source} address of every frame, \ and the port it came in on", font_size=20,
-                  color=WHITE),
-            label(r"to an unknown destination, \ flood along the tree; \ to a known one, \ one port", font_size=20,
-                  color=HEAD),
-            label(r"after one reply, \ traffic follows the shortest tree path, \ and other hosts never see it",
-                  font_size=20, color=YES),
-            label(r"no configuration at all: \ plug and play, \ which is why Ethernet won the building", font_size=20,
-                  color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.4)
+        def switchbox(lit=(), src=None, names=("Ana", "Ben", "Cy", "Di")):
+            # a switch with four hosts; the ports that carry the frame are lit
+            c = RoundedRectangle(width=1.7, height=1.0, corner_radius=0.12, stroke_width=5, stroke_color=HEAD, fill_color=HEAD, fill_opacity=0.15)
+            at = [(-3, 1.2), (3, 1.2), (3, -1.2), (-3, -1.2)]
+            g = VGroup()
+            for k, (x, y) in enumerate(at):
+                on = k in lit or k == src
+                a, b = np.array([x * 0.72, y * 0.72, 0]), np.array([0.6 * np.sign(x), 0.35 * np.sign(y), 0])
+                g.add(Arrow(*((a, b) if k == src else (b, a)), buff=0.05, stroke_width=9, color=YES) if on else Line(a, b, stroke_width=4, color=GREY_C), label(names[k], font_size=52, color=YES if on else GREY_B).move_to([x * 0.95, y, 0]))
+            return g.add(c, label(r"switch", font_size=40, color=HEAD).move_to(c))
         with self.voiceover(
             "Bridges also learn. <bookmark mark='a'/> Each one notes the source address of every frame it sees and "
             "the port it arrived on. <bookmark mark='b'/> A frame for an address it has never seen is flooded along the "
@@ -140,16 +137,13 @@ class Bridges(WatchScene):
             "between them, and the rest of the network never sees them. <bookmark mark='d'/> None of this needs "
             "configuring. Plug in a switch and it works, which is a large part of why Ethernet won."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(lines[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(lines[1]))
-            vo.wait_until("c")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.3), FadeIn(lines[2]))
-            vo.wait_until("d")
-            self.play(FadeIn(lines[3]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(switchbox(), r"who is where? A switch works it out", HEAD),
+                B.Panel(B.row(switchbox(src=0), pix.cells((r"Ana", r"port 1"), color=HEAD, side=1.9, size=46), buff=0.8), r"it notes who sent, and from which port", WHITE),
+                B.Panel(B.row(switchbox(lit=(1, 2, 3), src=0), pix.math(r"\text{or}", GREY_B, 60), switchbox(lit=(0,), src=1), buff=0.5), r"unknown: send it everywhere. Known: one port", HEAD),
+                B.Panel(B.bars([(max(b['copies']), str(max(b['copies'])), r"first frame", NO), (b['copies'][1], str(b['copies'][1]), r"every one after", YES)], 2.2, 2.0), r"copies of each frame between Ana and Ben", YES),
+                B.Panel(B.row(pix.box(r"no setup", LAM, 76), pix.tick(1.3), buff=0.9), r"plug it in, and it works", LAM),
+            ])
         self.clear_scene()
 
 

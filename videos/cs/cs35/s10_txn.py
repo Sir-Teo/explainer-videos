@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, T1C, T2C, YES, load, precedence_view,
                                    schedule_view)
@@ -17,24 +21,6 @@ class Txn(WatchScene):
                                                      (1981, r"Gray: \ the transaction concept")), part=PART, said="Chapter nine. Transactions.")
 
     def acid(self):
-        head = label(r"A transaction: \ all of it, \ or none, \ as if alone", font_size=36).to_edge(UP, buff=0.3)
-        code_ = VGroup(*[Text(t, font="DejaVu Sans Mono", font_size=17, color=c) for t, c in (
-            ("BEGIN;", GREY_A),
-            ("UPDATE accounts SET balance = balance - 100 WHERE name = 'ana';", T1C),
-            ("UPDATE accounts SET balance = balance + 100 WHERE name = 'ben';", T1C),
-            ("COMMIT;", YES))]).arrange(DOWN, aligned_edge=LEFT, buff=0.08).next_to(head, DOWN, buff=0.45)
-        props = VGroup(
-            label(r"\textbf{Atomic}: \ a crash between the two updates must not leave the money half moved",
-                  font_size=20, color=NO),
-            label(r"\textbf{Consistent}: \ each transaction takes a correct database to a correct one \ (total "
-                  r"money unchanged)", font_size=20, color=LAM),
-            label(r"\textbf{Isolated}: \ running together, \ transactions behave as if they ran one at a time",
-                  font_size=20, color=HEAD),
-            label(r"\textbf{Durable}: \ once \texttt{COMMIT} returns, \ the change survives any crash",
-                  font_size=20, color=YES),
-            label(r"Gray \ (1981) \ framed the concept; \ H\"arder and Reuter \ (1983) \ named it ACID; \ "
-                  r"atomicity and durability are chapter 13, \ isolation the next four", font_size=18, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(code_, DOWN, buff=0.5)
         with self.voiceover(
             "Now the second machine inside a database. Move a hundred from Ana's account to Ben's: two updates, "
             "wrapped in a transaction. <bookmark mark='a'/> It must be atomic: if the machine crashes between the "
@@ -46,11 +32,14 @@ class Txn(WatchScene):
             "them their initials, ACID. Atomicity and durability come in chapter thirteen. Isolation takes the next "
             "four."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(code_))
-            for mk, p in zip("abcde", props):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.named(D.person(2.0, DATA), r"Ana", DATA, 56), B.arrow(), B.named(D.coin_stack(4, 0.8), r"100", HEAD, 56), B.arrow(), B.named(D.person(2.0, YES), r"Ben", YES, 56), buff=0.6), r"two updates, one transaction", HEAD),
+                B.Panel(B.row(pix.box(r"Ana $-100$", T1C, 64), B.pic("explosion", 1.9), B.crossed(pix.box(r"Ben $+100$", GREY_B, 64)), buff=0.5), r"atomic: never half of it", NO),
+                B.Panel(B.row(pix.math(r"500 + 300", DATA, 110), pix.math("=", WHITE, 110), pix.math(r"400 + 400", YES, 110), buff=0.5), r"consistent: the total stays the same", LAM),
+                B.Panel(B.row(B.pic("threads", 2.4), pix.math(r"\approx", HEAD, 130), pix.over(pix.box(r"one", T1C, 54, w=3.2), pix.box(r"then another", T2C, 54, w=3.2), buff=0.15), buff=0.8), r"isolated: as if each ran alone", HEAD),
+                B.Panel(B.row(pix.mono("COMMIT", YES, 90), B.pic("power_cut", 2.0), pix.tick(1.2), buff=0.8), r"durable: it survives any crash", YES),
+                B.Panel(B.row(*[pix.math(rf"\textbf{{{t}}}", c, 200) for t, c in (("A", NO), ("C", LAM), ("I", HEAD), ("D", YES))], buff=0.6), r"Gray's ideas; H\"arder and Reuter's initials", GREY_A),
+            ])
         self.clear_scene()
 
     def conflicts(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, NO, PART, YES, code, grid_table, load)
 
@@ -125,20 +129,6 @@ class Fsync(WatchScene):
         self.clear_scene()
 
     def studies(self):
-        head = label(r"What the studies found", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(*[VGroup(label(a, font_size=22, color=c), label(b, font_size=18, color=GREY_A)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.07) for a, b, c in (
-            (r"Pillai et al., \ \textit{All File Systems Are Not Created Equal} \ (2014)",
-             r"a tool that explores crash states of real programs: \ 60 vulnerabilities in 11 applications, \ "
-             r"including databases and version control", HEAD),
-            (r"each file system persists in its own order",
-             r"code that survives crashes on one may lose data on another; \ POSIX promises very little", KERN),
-            (r"``fsyncgate'' \ (PostgreSQL, \ 2018)",
-             r"after a failed write-back, \ Linux reported the error once and marked the pages clean; \ PostgreSQL "
-             r"retried fsync, \ which succeeded, \ and the data was gone", NO),
-            (r"the lesson", r"a failed fsync means the data is lost: \ do not retry, \ recover from your own log; \ "
-                            r"PostgreSQL now stops and replays its journal", YES),
-        )]).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.5).to_edge(LEFT, buff=0.9)
         with self.voiceover(
             "Real programs get this wrong all the time. <bookmark mark='a'/> In 2014 Pillai and colleagues built a "
             "tool that records a program's system calls and explores the crash states a file system allows. Across "
@@ -151,9 +141,11 @@ class Fsync(WatchScene):
             "a failed fsync means the data is gone. Do not retry. PostgreSQL now stops, and recovers from its own "
             "write-ahead log, which is where Part 35 picks up."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("code_page", 2.2), D.magnifier(1.1), buff=0.9), r"do real programs get it right?", HEAD),
+                B.Panel(B.row(B.named(B.say_("11", HEAD, 180), r"applications", GREY_A, 54), B.arrow(), B.named(B.say_("60", NO, 180), r"ways to lose data", GREY_A, 54), buff=1.0), r"2014: every crash explored", HEAD),
+                B.Panel(B.row(B.named(pix.cells(("1", "2", "3"), color=YES, side=1.1, size=60), r"one file system", GREY_A, 50), B.named(pix.cells(("3", "1", "2"), color=NO, side=1.1, size=60), r"another", GREY_A, 50), buff=1.4), r"each has its own order on disk", KERN),
+                B.Panel(B.row(pix.mono("fsync", DATA, 72), pix.cross(0.9), pix.mono("fsync", DATA, 72), pix.tick(0.9), pix.math(r"\Rightarrow", NO, 90), label(r"lost", font_size=84, color=NO), buff=0.45), r"2018: the retry ``worked'', and the write was gone", NO),
+                B.Panel(B.row(B.crossed(pix.box(r"retry", GREY_B, 72)), B.arrow(), pix.box(r"stop, and recover from the log", YES, 64), buff=0.6), r"a failed fsync means the data is gone", YES),
+            ])
         self.clear_scene()

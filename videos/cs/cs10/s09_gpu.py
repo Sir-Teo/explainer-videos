@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -119,21 +123,6 @@ class Gpu(WatchScene):
 
     # ------------------------------------------------------------------
     def job(self):
-        head = label(r"What GPUs are for", font_size=36).to_edge(UP, buff=0.35)
-        pts = VGroup(
-            label(r"the same arithmetic on millions of independent items: \ pixels, \ particles, \ matrix entries",
-                  font_size=22, color=YES),
-            label(r"memory read in wide, \ regular blocks: \ each warp's 32 loads merged into a few lines", font_size=22,
-                  color=DATA),
-            label(r"matrix multiply above all: \ tensor cores multiply small matrices in one instruction", font_size=22,
-                  color=CTRL),
-            label(r"the Job as written is the opposite: \ one long chain, \ data-dependent scans", font_size=22,
-                  color=NO),
-            label(r"a GPU word count sorts first, \ then counts runs: \ Part 16's algorithm", font_size=22,
-                  color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(DOWN * 0.1)
-        cite = note(r"how a neural network uses one: \ \textit{AI, Built}, \ Part 17", font_size=18).to_edge(DOWN,
-                                                                                                         buff=0.3)
         with self.voiceover(
             (
             "So GPUs shine on a particular kind of work. <bookmark mark='a'/> The same arithmetic on millions of "
@@ -146,12 +135,12 @@ class Gpu(WatchScene):
             "the runs; hashing is another option, and Part 16 develops the sorting approach."
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(cite), run_time=0.5)
-            for mk, p in zip('abcde', pts):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(p, shift=RIGHT * 0.1), run_time=0.6 if mk == 'a' else 1.0)
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(D.gpu_board(5.0), r"what is it good at?", HEAD),
+                B.Panel(B.row(pix.box(r"$\times$", YES, 90, w=1.6, h=1.6), B.arrow(), pix.grid([[1] * 12] * 6, on=YES, side=0.38), buff=0.8), r"the same sum, on millions of items", YES),
+                B.Panel(B.row(pix.over(B.say_("32", DATA, 130), label(r"loads", font_size=52, color=GREY_A), buff=0.2), B.arrow(), pix.cells([""] * 8, color=DATA, lit=range(8), side=0.8), buff=0.8), r"memory in wide, regular blocks", DATA),
+                B.Panel(B.row(pix.grid([[1] * 4] * 4, on=CTRL, side=0.5), pix.math(r"\times", WHITE, 100), pix.grid([[1] * 4] * 4, on=FUNC, side=0.5), pix.math("=", WHITE, 100), pix.grid([[1] * 4] * 4, on=YES, side=0.5), buff=0.45), r"small matrices, in one instruction", CTRL),
+                B.Panel(B.row(*[x for k in range(5) for x in (pix.box("", NO, 40, w=0.9 + 0.35 * ((k * 3) % 4), h=0.9), B.arrow(0.7, GREY_B))][:-1], buff=0.15), r"the Job: one long chain, each step its own length", NO),
+                B.Panel(B.row(pix.cells(("a", "a", "a", "of", "the", "the"), colors=[DATA] * 3 + [CTRL] + [YES] * 2, side=1.1, size=48), B.arrow(), pix.cells(("3", "1", "2"), colors=[DATA, CTRL, YES], side=1.1, size=60), buff=0.6), r"so sort the words first, then count the runs", HEAD),
+            ])
         self.clear_scene()

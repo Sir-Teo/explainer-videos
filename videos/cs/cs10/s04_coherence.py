@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import numpy as np
 
 from explainer.cs import *  # noqa: F403
@@ -70,17 +74,9 @@ class Coherence(WatchScene):
 
     # ------------------------------------------------------------------
     def rules(self):
-        head = label(r"What coherence promises", font_size=36).to_edge(UP, buff=0.35)
-        rules = VGroup(
-            label(r"\textit{single writer, \ or many readers}: \ at any moment, \ for each line, \ either one cache may "
-                  r"write it, \ or any number may read it", font_size=23, color=DATA),
-            label(r"\textit{coherent order}: \ reads respect the per-address write order and required synchronization",
-                  font_size=23, color=YES),
-            label(r"to keep the first, \ a cache must hear what the others do: \ \textit{snooping} on a shared bus, \ "
-                  r"or a \textit{directory}", font_size=23, color=GREY_A),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(UP * 0.2)
-        cite = note(r"the invariants as Sorin, \ Hill and Wood state them, \ \textit{A Primer on Memory Consistency "
-                    r"and Cache Coherence}", font_size=18).to_edge(DOWN, buff=0.4)
+        def cores(states, colors):
+            # each core with its copy of the line and what it may do
+            return B.row(*[B.named(D.chip(1.7, CORE_COLORS[k]), s, c, 54) for k, (s, c) in enumerate(zip(states, colors))], buff=0.9)
         with self.voiceover(
             (
             "A coherence protocol makes the copies behave as if there were only one. It keeps two promises. "
@@ -93,14 +89,12 @@ class Coherence(WatchScene):
             "a shared bus that carries every miss. On a big one, a directory keeps track of who holds what."
         )
         ) as vo:
-            self.play(FadeIn(head), FadeIn(cite), run_time=0.5)
-            for mk, r in zip('abc', rules):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1), run_time=0.6 if mk == 'a' else 1.0)
-                if mk == 'a':
-                    vo.wait_until(mk)
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[VGroup(D.chip(1.7, c), pix.cells(("7",), color=DATA, side=0.9, size=54)).arrange(DOWN, buff=0.25) for c in CORE_COLORS[:4]], buff=0.8), r"four copies that behave as one", HEAD),
+                B.Panel(B.row(cores([r"write", r"wait"], [NO, GREY_B]), pix.math(r"\text{or}", GREY_B, 70), cores([r"read"] * 2, [YES] * 2), buff=0.7), r"one writer, or many readers", DATA),
+                B.Panel(B.row(pix.cells(("3", "5", "8"), color=YES, side=1.4, size=70), B.arrow(), *[D.chip(1.4, c) for c in CORE_COLORS[:3]], buff=0.6), r"one address: everyone sees one order", YES),
+                B.Panel(B.row(B.named(VGroup(b := B.row(*[D.chip(1.1, c) for c in CORE_COLORS[:4]], buff=0.4), Line(b.get_corner(DL) + DOWN * 0.35, b.get_corner(DR) + DOWN * 0.35, stroke_width=10, color=HEAD)), r"snoop on a shared bus", HEAD, 50), B.named(D.book(1.5, FUNC), r"or keep a directory", FUNC, 50), buff=1.6), r"every cache must hear of the others", GREY_A),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------

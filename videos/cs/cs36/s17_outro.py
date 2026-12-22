@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (BG, DATA, ETH, HEAD, IPC, KERN, LAM, NO, PART, YES)
@@ -120,23 +124,19 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 37, \ Networks II: \ Reliable Conversation", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"a reliable byte stream from unreliable packets", HEAD),
-            (r"October 1986: \ the Internet's congestion collapse", NO),
-            (r"Jacobson's fix, \ AIMD, \ and why it is fair", YES),
-            (r"CUBIC, \ BBR, \ QUIC", LAM))]).arrange(DOWN, buff=0.35)
-        q = label(r"the novels, \ fetched over our TCP on a lossy link", font_size=26, color=GREY_A).to_edge(DOWN,
-                                                                                                            buff=0.8)
         with self.voiceover(
-            "Next time, Part 37: Networks, reliable conversation. IP loses, reorders and duplicates packets, and TCP "
-            "turns that into a reliable stream. In October 1986 the Internet collapsed under its own traffic, and Van "
-            "Jacobson's fix, additive increase and multiplicative decrease, is why it still works. We fetch the "
+            "Next time, Part 37: Networks, reliable conversation. IP loses, reorders and duplicates packets, <bookmark mark='a'/> and TCP "
+            "turns that into a reliable stream. <bookmark mark='b'/> In October 1986 the Internet collapsed under its own traffic, <bookmark mark='c'/> and Van "
+            "Jacobson's fix, additive increase and multiplicative decrease, is why it still works. <bookmark mark='d'/> We fetch the "
             "novels over our own TCP on a lossy link. Part 37, Networks."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.cells(("1", "3", "", "4", "4"), colors=[DATA, HEAD, NO, DATA, HEAD], side=1.3, size=64), buff=0), r"packets arrive late, twice, or never", HEAD),
+                B.Panel(B.row(pix.cells(("1", "2", "3", "4", "5"), color=YES, side=1.3, size=64), pix.tick(1.1), buff=0.8), r"TCP makes them a stream again", YES),
+                B.Panel(B.row(B.plot((lambda x: 0.9 if x < 0.5 else 0.05, NO), w=6.5, h=3.0), buff=0), r"October 1986: the Internet collapses (schematic)", NO),
+                B.Panel(B.row(B.plot((lambda x: 0.45 + 0.5 * ((x * 4) % 1), YES), w=6.5, h=3.0), buff=0), r"climb slowly, back off fast", YES),
+                B.Panel(B.row(D.bookshelf(2.8), B.arrow(), D.laptop(2.6), buff=0.8), r"the novels, over our own TCP", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -75,25 +79,6 @@ class Persist(WatchScene):
         self.clear_scene()
 
     def volatile(self):
-        head = label(r"Memory forgets; \ storage remembers", font_size=36).to_edge(UP, buff=0.3)
-        cols = VGroup()
-        for title, color, items in (
-            (r"main memory \ (DRAM)", HEAD, [r"a bit is charge on a tiny capacitor", r"it leaks: \ refreshed every "
-                                             r"64 ms \ (Part 5)", r"power off: \ it fades away within minutes",
-                                             r"any byte, \ in 100 ns"]),
-            (r"storage", YES, [r"a bit is a magnetized patch, \ or charge \\ trapped behind an insulator",
-                               r"no power needed: \ years", r"but read and written in \textbf{blocks}",
-                               r"and slow, \ by the ladder before"])):
-            rows = VGroup(*[label(t, font_size=21, color=WHITE) for t in items]).arrange(DOWN, aligned_edge=LEFT,
-                                                                                         buff=0.22)
-            cols.add(VGroup(label(title, font_size=26, color=color), rows).arrange(DOWN, aligned_edge=LEFT, buff=0.3))
-        cols.arrange(RIGHT, buff=1.2, aligned_edge=UP).next_to(head, DOWN, buff=0.6)
-        hist = VGroup(
-            label(r"1956: \ IBM's 350 disk: \ 5 million characters on fifty 24-inch platters, \ 1{,}200 rpm",
-                  font_size=20, color=GREY_A),
-            label(r"today: \ about twenty terabytes in a box that fits in your hand; \ the same idea", font_size=20,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Why have storage at all? <bookmark mark='a'/> Because memory forgets. A bit of main memory is a little "
             "charge on a capacitor, and it leaks away; Part 5's DRAM is refreshed every sixty-four milliseconds, and "
@@ -103,14 +88,12 @@ class Persist(WatchScene):
             "mark='c'/> IBM's first disk, in 1956, held five million characters on fifty platters two feet across. "
             "A modern drive holds four million times as much in the palm of a hand, by the same principle."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(cols[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(cols[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(hist))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.chip(2.2, HEAD), pix.math(r"\neq", WHITE, 130), B.pic("disc", 2.2), buff=0.9), r"why have storage at all?", HEAD),
+                B.Panel(B.row(pix.bits("1011", size=110), B.pic("power_cut", 2.0), pix.math(r"\text{?\,?\,?\,?}", GREY_C, 110), buff=0.7), r"memory leaks, and forgets", HEAD),
+                B.Panel(B.row(B.named(B.pic("disc", 2.0), r"magnetism", GREY_A, 50), B.named(D.chip(1.9, YES), r"trapped charge", GREY_A, 50), B.named(pix.cells([""] * 4, color=YES, lit=range(4), side=0.8), r"in whole blocks", GREY_A, 50), buff=1.0), r"storage keeps for years, but slowly", YES),
+                B.Panel(B.row(B.named(B.row(*[B.pic("disc", 1.3) for _ in range(3)], pix.math(r"\cdots", GREY_A, 70), buff=0.2), r"1956: 5 million characters", GREY_A, 48), B.arrow(), B.named(B.pic("disc", 1.3), r"4 million times as much", YES, 48), buff=0.7), r"from fifty platters to one hand", GREY_A),
+            ])
         self.clear_scene()
 
     def blocks(self):
