@@ -38,7 +38,7 @@ class Hook(WatchScene):
                 ("random walk, \\ 8 MiB", pts[8 << 20], NO),
                 ("random walk, \\ 512 MiB", pts[512 << 20], NO),
                 ("SSD access \\ (rough example)", 100e3, INF), ("disk access \\ (rough example)", 5e6, INF)]
-        head = label(rf"One cycle at an {ghz:g} GHz \ $\to$ \ one second", font_size=34).to_edge(
+        head = label(rf"One cycle at {ghz:g} GHz \ $\to$ \ one second", font_size=34).to_edge(
             UP, buff=0.35)
         table = VGroup()
         for name, ns, c in rows:

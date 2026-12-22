@@ -22,9 +22,9 @@ class Hook(WatchScene):
         led = d["ledger"]
         head = label(r"Seven rows of better machines", font_size=36).to_edge(UP, buff=0.35)
         rows = led + [{"part": 16, "label": r"sort, then count"}, {"part": 17, "label": r"a hash table"}]
-        tab = ledger_table(rows, shown=len(led), font_size=21, row_h=0.42, label_width=4.8).move_to(DOWN * 0.3)
+        tab = ledger_table(rows, shown=len(led), font_size=29, row_h=0.5, bar_width=5.0, label_width=5.4).move_to(DOWN * 0.1)
         best = min(r["seconds"] for r in led)
-        cap = label(rf"the best so far: \ {human_time(best)} \ (four cores, \ Part 10)", font_size=23,
+        cap = label(rf"the best so far: \ {human_time(best)} \ (four cores, \ Part 10)", font_size=32,
                     color=COST).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (

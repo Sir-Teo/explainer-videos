@@ -20,10 +20,10 @@ class Hook(WatchScene):
         led = d["ledger"]
         head = label(r"Row 7 projection: \ sort, \ then count", font_size=36).to_edge(UP, buff=0.35)
         rows = led + [{"part": 17, "label": r"a hash table"}]
-        tab = ledger_table(rows, shown=len(led), highlight=(len(led) - 1,), font_size=21, row_h=0.42,
-                           label_width=4.8).move_to(DOWN * 0.3)
+        tab = ledger_table(rows, shown=len(led), highlight=(len(led) - 1,), font_size=29, row_h=0.5, bar_width=5.0,
+                           label_width=5.4).move_to(DOWN * 0.1)
         cap = label(rf"{human_time(d['v1_seconds'])} \ projected on one core: \ {big(d['v1_cmp'])} comparisons of words",
-                    font_size=23, color=COST).to_edge(DOWN, buff=0.4)
+                    font_size=32, color=COST).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "How do you find one word among fifty-eight thousand, without looking through the others? <bookmark "
             "mark='a'/> Part 16 sorted the words first and then counted them, and brought the Job to about five "

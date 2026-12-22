@@ -17,21 +17,21 @@ class Hook(WatchScene):
     def kilobytes(self):
         d = load("job")
         head = label(r"The top words of thirty novels, \ twice", font_size=36).to_edge(UP, buff=0.35)
-        rep = d["report"][:8]
+        rep = d["report"][:6]
         rows = [[w, words(c), words(c)] for w, c in rep]
         tab = grid_table([r"word", r"Part 17: \ every word kept", r"this part: \ a sketch"], rows,
-                         widths=[1.8, 3.8, 3.8], row_h=0.38, font_size=20, mono_cols=(0,),
+                         widths=[2.2, 4.9, 4.9], row_h=0.5, font_size=30, mono_cols=(0,),
                          colors=[[DATA, GREY_A, YES]] * len(rows)).next_to(head, DOWN, buff=0.4)
         tab.set_x(0)
-        dots = label(r"\dots \ all twenty words, \ all twenty counts, \ identical", font_size=20, color=GREY_A
-                     ).next_to(tab, DOWN, buff=0.2)
+        dots = label(r"\dots \ all twenty words, \ all twenty counts, \ identical", font_size=30, color=GREY_A
+                     ).next_to(tab, DOWN, buff=0.25)
         mem = VGroup(
-            label(rf"{d['v2_bytes'] / 1e6:.1f} MB", font_size=34, color=NO),
-            label(r"against", font_size=22, color=GREY_A),
-            label(rf"{d['v3_bytes'] / 1000:.1f} KB", font_size=34, color=YES),
-        ).arrange(RIGHT, buff=0.5).next_to(dots, DOWN, buff=0.45)
-        how = label('a sketch and 32 candidate words; the whole vocabulary is not retained', font_size=24, color=HEAD
-                    ).to_edge(DOWN, buff=0.5)
+            label(rf"{d['v2_bytes'] / 1e6:.1f} MB", font_size=48, color=NO),
+            label(r"against", font_size=30, color=GREY_A),
+            label(rf"{d['v3_bytes'] / 1000:.1f} KB", font_size=48, color=YES),
+        ).arrange(RIGHT, buff=0.5).next_to(dots, DOWN, buff=0.3)
+        how = label('a sketch and 32 candidate words; the rest is forgotten', font_size=32, color=HEAD
+                    ).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
             "Here are the most common words in thirty novels, counted by two programs. <bookmark mark='a'/> The "
