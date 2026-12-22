@@ -42,7 +42,7 @@ class OooChart(VGroup):
     ``rows[i]``, ``bars[i]`` (a VGroup of the phases), ``commits[i]``; ``x(c)`` is the x of cycle c."""
 
     def __init__(self, timeline, cw=0.3, ch=0.32, label_width=2.6, label_size=14, max_rows=None, show_fetch=False,
-                 c0=None, c1=None, heads_every=5):
+                 c0=None, c1=None, heads_every=5, head_size=11):
         super().__init__()
         tl = timeline[:max_rows] if max_rows else timeline
         self.c0 = c0 if c0 is not None else min(u["t"][1] for u in tl if u["t"][1] >= 0)
@@ -92,7 +92,7 @@ class OooChart(VGroup):
         self.heads = VGroup()
         for c in range(self.c0, self.c1):
             if (c - self.c0) % heads_every == 0:
-                self.heads.add(Text(str(c - self.c0), font_size=11, color=GREY_C).move_to([self.x(c), ch * 0.9, 0]))
+                self.heads.add(Text(str(c - self.c0), font_size=head_size, color=GREY_C).move_to([self.x(c), ch * 0.9, 0]))
         self.add(self.heads)
         self.n = len(tl)
 

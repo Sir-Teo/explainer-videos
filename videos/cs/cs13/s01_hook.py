@@ -68,8 +68,9 @@ class Hook(WatchScene):
             self.play(FadeIn(found, shift=UP * 0.2))
             vo.wait_until('d')
             self.play(FadeOut(VGroup(both, found)), FadeIn(what), run_time=0.5)
-            for r, cue in zip(res, ("On the first chapter", "The compiler's first attempt", "Its best executes")):
-                vo.wait_until(cue)
+            for r, cue in zip(res, ("", "The compiler's first attempt", "Its best executes")):
+                if cue:
+                    vo.wait_until(cue)
                 self.play(FadeIn(r[0]), GrowFromEdge(r[1], LEFT), FadeIn(r[2]), run_time=0.9)
         self.wait(0.3)
         self.clear_scene()
