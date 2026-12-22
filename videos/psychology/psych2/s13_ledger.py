@@ -20,7 +20,7 @@ class Ledger(VoiceoverScene):
 
     def one_row(self):
         f = ledger.get("bright_rats")
-        card = ledger_card(f, width=12.8, font_size=28)
+        card = ledger_card(f, width=13.2, font_size=28, fill=6.3)
         with self.voiceover(
             "Five rows today, and one of them needs care, so let's read it in full. The claim: rats labelled "
             "bright at random learn faster, because of what their experimenters expect. <bookmark mark='a'/> "

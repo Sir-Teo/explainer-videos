@@ -41,7 +41,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_deprivation_foster_care(self):
-        card = ledger_card(self._get("deprivation_foster_care"), width=12.8, font_size=22)
+        card = ledger_card(self._get("deprivation_foster_care"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "Nine new rows today. The first: early institutional deprivation harms development, and placement in a "
             "family early in life helps. <bookmark mark='a'/> The original: the Bucharest lottery, reported in "
@@ -55,7 +55,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_perry_long_run(self):
-        card = ledger_card(self._get("perry_long_run"), width=12.8, font_size=21)
+        card = ledger_card(self._get("perry_long_run"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The second: a preschool programme for poor three- and four-year-olds improved their lives as adults. "
             "<bookmark mark='a'/> The original: Perry Preschool at forty. <bookmark mark='b'/> The record: "
@@ -68,7 +68,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_word_gap(self):
-        card = ledger_card(self._get("word_gap"), width=12.8, font_size=22)
+        card = ledger_card(self._get("word_gap"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The third: by age four, children in poor families have heard thirty million fewer words. "
             "<bookmark mark='a'/> The original: Hart and Risley, 1995. <bookmark mark='b'/> The record: day-long "
@@ -81,7 +81,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_birth_order_personality(self):
-        card = ledger_card(self._get("birth_order_personality"), width=12.8, font_size=22)
+        card = ledger_card(self._get("birth_order_personality"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fourth: birth order shapes personality. <bookmark mark='a'/> The original: Frank Sulloway's Born to "
             "Rebel, 1996. <bookmark mark='b'/> The record: twenty thousand adults compared within families, and "
@@ -93,7 +93,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_birth_order_iq(self):
-        card = ledger_card(self._get("birth_order_iq"), width=12.8, font_size=22)
+        card = ledger_card(self._get("birth_order_iq"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fifth: firstborns score slightly higher on intelligence tests. <bookmark mark='a'/> The original: "
             "nearly four hundred thousand Dutch men in 1973. <bookmark mark='b'/> The record: Norway's conscripts, "
@@ -105,7 +105,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_chronotype_age(self):
-        card = ledger_card(self._get("chronotype_age"), width=12.8, font_size=22)
+        card = ledger_card(self._get("chronotype_age"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The sixth: chronotype is latest at about twenty. <bookmark mark='a'/> The original: Roenneberg's "
             "survey of twenty-five thousand people, 2004. <bookmark mark='b'/> The record: twelve years of the "
@@ -117,7 +117,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_moral_stage_sex(self):
-        card = ledger_card(self._get("moral_stage_sex"), width=12.8, font_size=22)
+        card = ledger_card(self._get("moral_stage_sex"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The seventh: Kohlberg's stages score women's moral reasoning lower than men's. <bookmark mark='a'/> "
             "The original: Carol Gilligan, 1982. <bookmark mark='b'/> The record: Walker's review of a hundred and "
@@ -129,7 +129,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_positivity_effect(self):
-        card = ledger_card(self._get("positivity_effect"), width=12.8, font_size=22)
+        card = ledger_card(self._get("positivity_effect"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The eighth: older adults favour positive over negative material. <bookmark mark='a'/> The original: "
             "Charles, Mather and Carstensen, 2003. <bookmark mark='b'/> The record: a meta-analysis of a hundred "
@@ -141,7 +141,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_adult_neurogenesis(self):
-        card = ledger_card(self._get("adult_neurogenesis"), width=12.8, font_size=21)
+        card = ledger_card(self._get("adult_neurogenesis"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "And the ninth: the adult human hippocampus keeps making new neurons into old age. "
             "<bookmark mark='a'/> The original: Eriksson and Gage, 1998. <bookmark mark='b'/> The record: one study "

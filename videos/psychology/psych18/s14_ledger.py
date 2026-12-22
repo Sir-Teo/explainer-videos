@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def latent(self):
-        card = ledger_card(self._row("latent_inhibition"), width=12.8, font_size=25)
+        card = ledger_card(self._row("latent_inhibition"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "Six rows today, and the first was promised in Part 16: a stimulus presented many times without "
             "consequence is later learned about more slowly. <bookmark mark='a'/> The original: Lubow and Moore, "
@@ -51,7 +51,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def stroop(self):
-        card = ledger_card(self._row("stroop"), width=12.8, font_size=25)
+        card = ledger_card(self._row("stroop"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The second: naming the ink of a colour word is slower when the word names another "
             "colour. <bookmark mark='a'/> The original: Stroop, 1935, with cards of a hundred items. "
@@ -65,7 +65,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def blindness(self):
-        card = ledger_card(self._row("inattentional_blindness"), width=12.8, font_size=24)
+        card = ledger_card(self._row("inattentional_blindness"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The third: people busy with a demanding task often miss an unexpected, plainly visible object. "
             "<bookmark mark='a'/> The original: Simons and Chabris, 1999, one hundred and ninety-two observers, "
@@ -79,7 +79,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def cueing(self):
-        card = ledger_card(self._row("posner_cueing"), width=12.8, font_size=25)
+        card = ledger_card(self._row("posner_cueing"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fourth: a cue to a location speeds responses there and slows them elsewhere, without moving the "
             "eyes. <bookmark mark='a'/> The original: Posner, 1980. <bookmark mark='b'/> The record: Posner and Cohen "
@@ -92,7 +92,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def blink(self):
-        card = ledger_card(self._row("attentional_blink"), width=12.8, font_size=25)
+        card = ledger_card(self._row("attentional_blink"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fifth: a second target in a rapid stream is often missed two to five hundred milliseconds after "
             "the first. <bookmark mark='a'/> The original: Raymond, Shapiro and Arnell, 1992. "
@@ -105,7 +105,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def media(self):
-        card = ledger_card(self._row("media_multitasking"), width=12.8, font_size=25)
+        card = ledger_card(self._row("media_multitasking"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The sixth: heavy media multitaskers are worse at filtering distraction. <bookmark mark='a'/> The "
             "original: Ophir, Nass and Wagner, 2009, a small sample with a large effect. <bookmark mark='b'/> The "

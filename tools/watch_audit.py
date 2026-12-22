@@ -28,6 +28,7 @@ import concurrent.futures as cf
 import importlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -158,8 +159,9 @@ def audit(video: str, jobs: int, only=None, director: bool = True) -> tuple[list
             p = subprocess.run([sys.executable, __file__, "_scene", m, c, str(out)], cwd=ROOT, env=env,
                                capture_output=True, text=True)
             if p.returncode or not out.exists():
-                tail = [x for x in (p.stderr + p.stdout).splitlines() if x.strip()]
-                return None, f"{video}.{c}: {tail[-1] if tail else p.returncode}"
+                said = [x.strip(" │") for x in (p.stderr + p.stdout).splitlines() if x.strip()]
+                why = [x for x in said if re.match(r"(\w+\.)*\w*(Error|Exception|Interrupt)\b", x)] or said
+                return None, f"{video}.{c} (exit {p.returncode}): {why[-1] if why else ''}"
             return json.loads(out.read_text()), None
 
         with cf.ThreadPoolExecutor(jobs) as ex:

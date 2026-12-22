@@ -34,7 +34,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def dopamine(self):
-        card = ledger_card(self._row("dopamine_rpe"), width=12.8, font_size=25)
+        card = ledger_card(self._row("dopamine_rpe"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "Four rows today. The first: midbrain dopamine neurons signal reward prediction errors. "
             "<bookmark mark='a'/> The original: Schultz, Dayan and Montague, 1997, drawing on Schultz's recordings in "
@@ -49,7 +49,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def twostep(self):
-        card = ledger_card(self._row("two_step"), width=12.8, font_size=25)
+        card = ledger_card(self._row("two_step"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The second: in the two-step task, people's choices show both model-free and model-based signatures. "
             "<bookmark mark='a'/> The original: Daw and colleagues, 2011, seventeen people. <bookmark mark='b'/> The "
@@ -63,7 +63,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def latent(self):
-        card = ledger_card(self._row("latent_learning"), width=12.8, font_size=25)
+        card = ledger_card(self._row("latent_learning"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The third: rats explore a maze without reward and learn its layout, showing it as soon as a reward "
             "appears. <bookmark mark='a'/> The original: Tolman and Honzik, 1930. <bookmark mark='b'/> The record: "
@@ -76,7 +76,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def grid(self):
-        card = ledger_card(self._row("grid_cells"), width=12.8, font_size=25)
+        card = ledger_card(self._row("grid_cells"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fourth: cells in the entorhinal cortex fire on a triangular grid as an animal moves through space. "
             "<bookmark mark='a'/> The original: Hafting, Fyhn, Molden and the Mosers, 2005, in rats. "

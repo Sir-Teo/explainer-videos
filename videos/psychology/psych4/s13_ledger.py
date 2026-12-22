@@ -21,7 +21,7 @@ class Ledger(VoiceoverScene):
     def one_row(self):
         f = ledger.get("precognition")
         g = archive.BEM_2011.data["galak"]
-        card = ledger_card(f, width=12.8, font_size=27)
+        card = ledger_card(f, width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "The Ledger has been open since Part 1. Today you know why the series keeps it. Six rows, and the "
             "first is the one the part began with. The claim: people's responses are influenced by events that "

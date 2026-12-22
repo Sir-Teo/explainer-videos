@@ -34,7 +34,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def weber(self):
-        card = ledger_card(self._row("weber_law"), width=12.8, font_size=27)
+        card = ledger_card(self._row("weber_law"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "Two rows today. The first. The claim: the smallest noticeable change in a stimulus is a "
             "constant fraction of its size. <bookmark mark='a'/> The original: Weber, 1834, with weights, "
@@ -48,7 +48,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def stevens(self):
-        card = ledger_card(self._row("stevens_power_law"), width=12.8, font_size=27)
+        card = ledger_card(self._row("stevens_power_law"), width=13.2, font_size=27, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

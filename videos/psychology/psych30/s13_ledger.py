@@ -40,7 +40,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_a_not_b(self):
-        card = ledger_card(self._get("a_not_b"), width=12.8, font_size=22)
+        card = ledger_card(self._get("a_not_b"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "Eight new rows today. The first: infants of about eight to twelve months, having found a toy at A, "
             "search at A after seeing it hidden at B. <bookmark mark='a'/> The original: Piaget's observations of "
@@ -54,7 +54,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_infant_object_permanence(self):
-        card = ledger_card(self._get("infant_object_permanence"), width=12.8, font_size=22)
+        card = ledger_card(self._get("infant_object_permanence"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The second: infants of three to five months know that a hidden object still exists. <bookmark "
             "mark='a'/> The original: the drawbridge, 1985. <bookmark mark='b'/> The record: Baillargeon's younger "
@@ -67,7 +67,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_infant_arithmetic(self):
-        card = ledger_card(self._get("infant_arithmetic"), width=12.8, font_size=22)
+        card = ledger_card(self._get("infant_arithmetic"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The third: five-month-olds expect one plus one to make two. <bookmark mark='a'/> The original: Wynn, "
             "1992. <bookmark mark='b'/> The record: a careful failure in 2000, and a meta-analysis of five hundred "
@@ -79,7 +79,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_ans_math(self):
-        card = ledger_card(self._get("ans_math"), width=12.8, font_size=22)
+        card = ledger_card(self._get("ans_math"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fourth: the acuity of the approximate number system predicts mathematics. <bookmark mark='a'/> The "
             "original: Halberda, Mazzocco and Feigenson, 2008. <bookmark mark='b'/> The record: two meta-analyses, "
@@ -91,7 +91,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_false_belief_explicit(self):
-        card = ledger_card(self._get("false_belief_explicit"), width=12.8, font_size=22)
+        card = ledger_card(self._get("false_belief_explicit"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fifth: children begin to pass explicit false-belief tasks at about four. <bookmark mark='a'/> The "
             "original: Wimmer and Perner, 1983. <bookmark mark='b'/> The record: the Sally-Anne task in 1985, and "
@@ -103,7 +103,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_false_belief_implicit(self):
-        card = ledger_card(self._get("false_belief_implicit"), width=12.8, font_size=22)
+        card = ledger_card(self._get("false_belief_implicit"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The sixth: fifteen-month-olds expect people to act on false beliefs. <bookmark mark='a'/> The original: "
             "Onishi and Baillargeon, 2005. <bookmark mark='b'/> The record: two sets of replications in 2018 that "
@@ -115,7 +115,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_neonatal_imitation(self):
-        card = ledger_card(self._get("neonatal_imitation"), width=12.8, font_size=22)
+        card = ledger_card(self._get("neonatal_imitation"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The seventh: newborns imitate facial gestures. <bookmark mark='a'/> The original: Meltzoff and Moore, "
             "1977. <bookmark mark='b'/> The record: a hundred and six infants followed in 2016, and Meltzoff's "
@@ -127,7 +127,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_ids_preference(self):
-        card = ledger_card(self._get("ids_preference"), width=12.8, font_size=22)
+        card = ledger_card(self._get("ids_preference"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "And the eighth: infants prefer infant-directed speech. <bookmark mark='a'/> The original: Anne Fernald, "
             "1985. <bookmark mark='b'/> The record: ManyBabies, in sixty-five laboratories, recomputed here. "

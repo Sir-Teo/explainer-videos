@@ -39,7 +39,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_big_five_structure(self):
-        card = ledger_card(self._get("big_five_structure"), width=12.8, font_size=21)
+        card = ledger_card(self._get("big_five_structure"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "Seven new rows today. The first: ratings and self-reports of personality are summarized by five broad "
             "recurring factors. <bookmark mark='a'/> The original: Tupes and Christal's Air Force report, in 1961. "
@@ -52,7 +52,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_big_five_universal(self):
-        card = ledger_card(self._get("big_five_universal"), width=12.8, font_size=21)
+        card = ledger_card(self._get("big_five_universal"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The second: the same five factors describe personality in every human population. "
             "<bookmark mark='a'/> The original: McCrae and Costa, calling the structure a human universal, in 1997. "
@@ -67,7 +67,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_trait_outcomes(self):
-        card = ledger_card(self._get("trait_outcomes"), width=12.8, font_size=22)
+        card = ledger_card(self._get("trait_outcomes"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The third: personality traits predict consequential outcomes, from health to relationships to work. "
             "<bookmark mark='a'/> The original: Roberts and colleagues' review, in 2007. <bookmark mark='b'/> The "
@@ -80,7 +80,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_person_situation(self):
-        card = ledger_card(self._get("person_situation"), width=12.8, font_size=21)
+        card = ledger_card(self._get("person_situation"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The fourth: traits predict behaviour only up to about point three, so behaviour is mostly situational. "
             "<bookmark mark='a'/> The original: Mischel's 1968 review. <bookmark mark='b'/> The record: Epstein's "
@@ -93,7 +93,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_mbti_types(self):
-        card = ledger_card(self._get("mbti_types"), width=12.8, font_size=22)
+        card = ledger_card(self._get("mbti_types"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fifth: people fall into distinct personality types that a questionnaire identifies reliably. "
             "<bookmark mark='a'/> The original: the type indicator's first manual, in 1962. <bookmark mark='b'/> The "
@@ -107,7 +107,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_likes_prediction(self):
-        card = ledger_card(self._get("likes_prediction"), width=12.8, font_size=21)
+        card = ledger_card(self._get("likes_prediction"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The sixth: personality traits can be estimated from digital records such as likes. "
             "<bookmark mark='a'/> The original: Kosinski, Stillwell and Graepel, 2013. <bookmark mark='b'/> The "
@@ -121,7 +121,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_psychographic_targeting(self):
-        card = ledger_card(self._get("psychographic_targeting"), width=12.8, font_size=22)
+        card = ledger_card(self._get("psychographic_targeting"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The seventh: ads matched to a person's personality are substantially more persuasive. "
             "<bookmark mark='a'/> The original: Matz and colleagues' field experiments, 2017. <bookmark mark='b'/> The "

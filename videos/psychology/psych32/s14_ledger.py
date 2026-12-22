@@ -40,7 +40,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_positive_manifold(self):
-        card = ledger_card(self._get("positive_manifold"), width=12.8, font_size=21)
+        card = ledger_card(self._get("positive_manifold"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "Eight new rows today. The first: scores on different kinds of mental test correlate positively with one "
             "another. <bookmark mark='a'/> The original: Spearman's schoolboys, in 1904. <bookmark mark='b'/> The "
@@ -54,7 +54,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_gma_job_validity(self):
-        card = ledger_card(self._get("gma_job_validity"), width=12.8, font_size=21)
+        card = ledger_card(self._get("gma_job_validity"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The second: general mental ability predicts job performance with a validity of about point five, "
             "better than any other single selection method. <bookmark mark='a'/> The original: Schmidt and Hunter's "
@@ -69,7 +69,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_flynn_effect(self):
-        card = ledger_card(self._get("flynn_effect"), width=12.8, font_size=20)
+        card = ledger_card(self._get("flynn_effect"), width=13.2, font_size=20, fill=7.0)
         with self.voiceover(
             "The third: average scores on intelligence tests rose by about three points a decade through the "
             "twentieth century. <bookmark mark='a'/> The original: Flynn's American norming samples, in 1984. "
@@ -84,7 +84,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_schooling_iq(self):
-        card = ledger_card(self._get("schooling_iq"), width=12.8, font_size=22)
+        card = ledger_card(self._get("schooling_iq"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fourth: an extra year of schooling raises scores on intelligence tests. <bookmark mark='a'/> The "
             "original: Stephen Ceci's review, in 1991. <bookmark mark='b'/> The record: Ritchie and Tucker-Drob's "
@@ -97,7 +97,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_heritability_age(self):
-        card = ledger_card(self._get("heritability_age"), width=12.8, font_size=22)
+        card = ledger_card(self._get("heritability_age"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fifth: the heritability of general cognitive ability rises from childhood to young adulthood. "
             "<bookmark mark='a'/> The original: Haworth and colleagues' eleven thousand twin pairs, in 2010. "
@@ -111,7 +111,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_ses_heritability(self):
-        card = ledger_card(self._get("ses_heritability"), width=12.8, font_size=21)
+        card = ledger_card(self._get("ses_heritability"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The sixth, also promised in Part 9: among children raised in poverty, the heritability of IQ is close "
             "to zero. <bookmark mark='a'/> The original: Turkheimer and colleagues' three hundred and nineteen twin "
@@ -126,7 +126,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_mozart_effect(self):
-        card = ledger_card(self._get("mozart_effect"), width=12.8, font_size=21)
+        card = ledger_card(self._get("mozart_effect"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The seventh: listening to Mozart improves spatial reasoning. <bookmark mark='a'/> The original: "
             "Rauscher, Shaw and Ky, in Nature, in 1993. <bookmark mark='b'/> The record: a 2010 meta-analysis of "
@@ -139,7 +139,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_multiple_intelligences(self):
-        card = ledger_card(self._get("multiple_intelligences"), width=12.8, font_size=22)
+        card = ledger_card(self._get("multiple_intelligences"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The eighth: human abilities form several independent intelligences, rather than one general factor. "
             "<bookmark mark='a'/> The original: Howard Gardner's Frames of Mind, in 1983. <bookmark mark='b'/> The "

@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def position(self):
-        card = ledger_card(self._row("serial_position"), width=12.8, font_size=24)
+        card = ledger_card(self._row("serial_position"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "Six rows today. The first: in free recall the first and the last few items of a list are recalled "
             "best, and recall usually starts at the end. <bookmark mark='a'/> The original: Murdock, 1962. "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def contiguity(self):
-        card = ledger_card(self._row("contiguity"), width=12.8, font_size=24)
+        card = ledger_card(self._row("contiguity"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The second: after recalling one item, people tend to recall next an item studied near it, more often "
             "forward than backward. <bookmark mark='a'/> The original: Kahana, 1996. <bookmark mark='b'/> The "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def levels(self):
-        card = ledger_card(self._row("levels_of_processing"), width=12.8, font_size=24)
+        card = ledger_card(self._row("levels_of_processing"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The third: words processed for meaning are remembered better than words processed for sound or "
             "appearance. <bookmark mark='a'/> The original: Craik and Tulving, 1975. <bookmark mark='b'/> The record: "
@@ -78,7 +78,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def generation(self):
-        card = ledger_card(self._row("generation_effect"), width=12.8, font_size=24)
+        card = ledger_card(self._row("generation_effect"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fourth: words people generate are remembered better than words they read. "
             "<bookmark mark='a'/> The original: Slamecka and Graf, 1978. <bookmark mark='b'/> The record: Bertsch "
@@ -91,7 +91,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def specificity(self):
-        card = ledger_card(self._row("encoding_specificity"), width=12.8, font_size=24)
+        card = ledger_card(self._row("encoding_specificity"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fifth: a cue helps retrieval when it was part of what was encoded, and words can be recalled to a "
             "weak cue that were not recognised when seen. <bookmark mark='a'/> The original: Tulving and Thomson, "
@@ -105,7 +105,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def divers(self):
-        card = ledger_card(self._row("underwater_context"), width=12.8, font_size=24)
+        card = ledger_card(self._row("underwater_context"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the sixth: divers recall words better in the environment where they learned them, on land or under "
             "water. <bookmark mark='a'/> The original: Godden and Baddeley, 1975. <bookmark mark='b'/> The record: "

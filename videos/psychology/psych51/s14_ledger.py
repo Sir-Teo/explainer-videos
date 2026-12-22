@@ -48,7 +48,7 @@ class Ledger(VoiceoverScene):
         return {f.key: f for f in ledger.rows(part=PART)}[key]
 
     def row(self, key, text):
-        card = ledger_card(self._get(key), width=12.8, font_size=21)
+        card = ledger_card(self._get(key), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(text) as vo:
             self.play(FadeIn(card.box), FadeIn(card.tag), FadeIn(card.claim))
             vo.wait_until("a")

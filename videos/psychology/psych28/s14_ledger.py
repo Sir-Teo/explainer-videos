@@ -37,7 +37,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_stimulation(self):
-        card = ledger_card(self._get("brain_stimulation_reward"), width=12.8, font_size=23)
+        card = ledger_card(self._get("brain_stimulation_reward"), width=13.2, font_size=23, fill=7.0)
         with self.voiceover(
             "Six new rows today. The first: animals will work for electrical stimulation of certain brain sites, "
             "often in preference to food. <bookmark mark='a'/> The original: Olds and Milner, 1954. "
@@ -51,7 +51,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_overjustification(self):
-        card = ledger_card(self._get("overjustification"), width=12.8, font_size=22)
+        card = ledger_card(self._get("overjustification"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The second: an expected, tangible reward for something people already enjoy reduces how much they "
             "choose to do it later. <bookmark mark='a'/> The original: Lepper, Greene and Nisbett's markers, 1973. "
@@ -65,7 +65,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_goals(self):
-        card = ledger_card(self._get("goal_setting"), width=12.8, font_size=22)
+        card = ledger_card(self._get("goal_setting"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The third: specific, difficult goals lead to better performance than do your best. "
             "<bookmark mark='a'/> The original: Locke, 1968. <bookmark mark='b'/> The record: Mento, Steel and "
@@ -79,7 +79,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_depletion(self):
-        card = ledger_card(self._get("ego_depletion"), width=12.8, font_size=22)
+        card = ledger_card(self._get("ego_depletion"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fourth: exerting self-control on one task impairs it on the next, as if a resource were used up. "
             "<bookmark mark='a'/> The original: Baumeister and colleagues' radishes, 1998. <bookmark mark='b'/> The "
@@ -93,7 +93,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_delay(self):
-        card = ledger_card(self._get("delay_of_gratification"), width=12.8, font_size=22)
+        card = ledger_card(self._get("delay_of_gratification"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fifth: how long a preschooler waits for a larger treat predicts achievement years later. "
             "<bookmark mark='a'/> The original: Shoda, Mischel and Peake, 1990. <bookmark mark='b'/> The record: "
@@ -107,7 +107,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_grit(self):
-        card = ledger_card(self._get("grit"), width=12.8, font_size=23)
+        card = ledger_card(self._get("grit"), width=13.2, font_size=23, fill=7.0)
         with self.voiceover(
             "And the sixth: grit predicts achievement beyond conscientiousness. <bookmark mark='a'/> The original: "
             "Duckworth and colleagues, 2007. <bookmark mark='b'/> The record: a twin study in 2016 finding that grit "

@@ -39,7 +39,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_typicality(self):
-        card = ledger_card(self._row("typicality"), width=12.8, font_size=24)
+        card = ledger_card(self._row("typicality"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "Eight rows today. The first: members of a category differ reliably in how typical they are, and typical "
             "members are classified faster. <bookmark mark='a'/> The original: Rips, Shoben and Smith, 1973, timing "
@@ -53,7 +53,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_basic_level(self):
-        card = ledger_card(self._row("basic_level"), width=12.8, font_size=24)
+        card = ledger_card(self._row("basic_level"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The second: things are named, verified and first learned at a middle level of abstraction. <bookmark "
             "mark='a'/> The original: Rosch and colleagues, 1976. <bookmark mark='b'/> The record: Murphy and Smith's "
@@ -65,7 +65,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_prototype_effect(self):
-        card = ledger_card(self._row("prototype_effect"), width=12.8, font_size=24)
+        card = ledger_card(self._row("prototype_effect"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The third: after learning distortions of a prototype, people classify the unseen prototype as well as the "
             "items they studied. <bookmark mark='a'/> The original: Posner and Keele's dot patterns, 1968. <bookmark "
@@ -78,7 +78,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_shj_ordering(self):
-        card = ledger_card(self._row("shj_ordering"), width=12.8, font_size=24)
+        card = ledger_card(self._row("shj_ordering"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fourth: the six problems of Shepard, Hovland and Jenkins are learned in the order one, two, then three "
             "to five, then six. <bookmark mark='a'/> The original: 1961. <bookmark mark='b'/> The record: Nosofsky and "
@@ -91,7 +91,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_shepard_law(self):
-        card = ledger_card(self._row("shepard_law"), width=12.8, font_size=24)
+        card = ledger_card(self._row("shepard_law"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fifth: generalization falls off exponentially with distance in psychological space. <bookmark mark='a'/> "
             "The original: Shepard, 1957. <bookmark mark='b'/> The record: Nosofsky's practised observers, whose "
@@ -104,7 +104,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_similarity_asymmetry(self):
-        card = ledger_card(self._row("similarity_asymmetry"), width=12.8, font_size=24)
+        card = ledger_card(self._row("similarity_asymmetry"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The sixth: similarity is asymmetric, the lesser thing more like the greater than the reverse. <bookmark "
             "mark='a'/> The original: Tversky, 1977. <bookmark mark='b'/> The record: Tversky and Gati in 1978; Aguilar "
@@ -117,7 +117,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_hierarchical_network(self):
-        card = ledger_card(self._row("hierarchical_network"), width=12.8, font_size=24)
+        card = ledger_card(self._row("hierarchical_network"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The seventh: knowledge is a hierarchy with each fact stored once, so a fact takes longer to check the more "
             "links it crosses. <bookmark mark='a'/> The original: Collins and Quillian, 1969. <bookmark mark='b'/> The "
@@ -130,7 +130,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_semantic_priming(self):
-        card = ledger_card(self._row("semantic_priming"), width=12.8, font_size=24)
+        card = ledger_card(self._row("semantic_priming"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the eighth: a word is recognized faster after a related word. <bookmark mark='a'/> The original: Meyer "
             "and Schvaneveldt, 1971. <bookmark mark='b'/> The record: Lucas's meta-analysis of priming by meaning alone, "

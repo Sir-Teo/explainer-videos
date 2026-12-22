@@ -37,7 +37,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_two_factor(self):
-        card = ledger_card(self._get("schachter_singer"), width=12.8, font_size=22)
+        card = ledger_card(self._get("schachter_singer"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "Six new rows today. The first: unexplained arousal is felt as whatever emotion the situation suggests. "
             "<bookmark mark='a'/> The original: Schachter and Singer's adrenaline study, 1962. "
@@ -51,7 +51,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_bridge(self):
-        card = ledger_card(self._get("bridge_misattribution"), width=12.8, font_size=23)
+        card = ledger_card(self._get("bridge_misattribution"), width=13.2, font_size=23, fill=7.0)
         with self.voiceover(
             "The second: men who met a woman on a frightening bridge were more attracted to her. "
             "<bookmark mark='a'/> The original: Dutton and Aron, 1974. <bookmark mark='b'/> The record: Foster and "
@@ -65,7 +65,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_faces(self):
-        card = ledger_card(self._get("universal_expressions"), width=12.8, font_size=21)
+        card = ledger_card(self._get("universal_expressions"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The third: people in every culture recognize the same six emotions from the same faces. "
             "<bookmark mark='a'/> The original: Ekman and Friesen in New Guinea, 1971. <bookmark mark='b'/> The "
@@ -79,7 +79,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_feedback(self):
-        card = ledger_card(self._get("facial_feedback"), width=12.8, font_size=21)
+        card = ledger_card(self._get("facial_feedback"), width=13.2, font_size=21, fill=7.0)
         with self.voiceover(
             "The fourth: moving the face into an expression changes the emotion felt. <bookmark mark='a'/> The "
             "original: Strack, Martin and Stepper's pens, 1988. <bookmark mark='b'/> The record: seventeen "
@@ -93,7 +93,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_money(self):
-        card = ledger_card(self._get("money_wellbeing"), width=12.8, font_size=22)
+        card = ledger_card(self._get("money_wellbeing"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "The fifth: emotional well-being rises with income, but stops rising above a moderate income. "
             "<bookmark mark='a'/> The original: Kahneman and Deaton, 2010. <bookmark mark='b'/> The record: "
@@ -107,7 +107,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_ratio(self):
-        card = ledger_card(self._get("positivity_ratio"), width=12.8, font_size=22)
+        card = ledger_card(self._get("positivity_ratio"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "And the sixth: people flourish when their ratio of positive to negative emotions exceeds 2.9013. "
             "<bookmark mark='a'/> The original: Fredrickson and Losada, 2005. <bookmark mark='b'/> The record: "

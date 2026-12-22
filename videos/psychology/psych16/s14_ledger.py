@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def blocking(self):
-        card = ledger_card(self._row("blocking"), width=12.8, font_size=25)
+        card = ledger_card(self._row("blocking"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "Six rows today. The first: a cue paired with an outcome that another cue already predicts acquires "
             "little or no association. <bookmark mark='a'/> The original: Kamin, 1969, with rats. "
@@ -52,7 +52,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def taste(self):
-        card = ledger_card(self._row("taste_aversion"), width=12.8, font_size=25)
+        card = ledger_card(self._row("taste_aversion"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The second: rats readily learn to avoid a taste followed by illness, even hours later, and a light or "
             "sound followed by shock, but not the reverse pairings. <bookmark mark='a'/> The original: Garcia and "
@@ -66,7 +66,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tolerance(self):
-        card = ledger_card(self._row("conditioned_tolerance"), width=12.8, font_size=25)
+        card = ledger_card(self._row("conditioned_tolerance"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The third is a row Part 10 promised: tolerance to a drug is partly a conditioned response to the cues that "
             "come with it, so the same dose is more dangerous somewhere new. <bookmark mark='a'/> The original: Shepard "
@@ -81,7 +81,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def albert(self):
-        card = ledger_card(self._row("little_albert"), width=12.8, font_size=25)
+        card = ledger_card(self._row("little_albert"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fourth: an infant was conditioned to fear a white rat, the fear spread to furry things, and it showed "
             "how phobias are learned. <bookmark mark='a'/> The original: Watson and Rayner, 1920: one infant, seven "
@@ -95,7 +95,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def matching(self):
-        card = ledger_card(self._row("matching_law"), width=12.8, font_size=25)
+        card = ledger_card(self._row("matching_law"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fifth: given two sources of reward, animals divide their responses in proportion to the rewards "
             "each provides. <bookmark mark='a'/> The original: Herrnstein, 1961, with pigeons. "
@@ -109,7 +109,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def renewal(self):
-        card = ledger_card(self._row("renewal"), width=12.8, font_size=25)
+        card = ledger_card(self._row("renewal"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The sixth: a fear extinguished in one context returns when the cue is met in the context where the fear "
             "was learned. <bookmark mark='a'/> The original: Bouton and Bolles, 1979. <bookmark mark='b'/> The record: "

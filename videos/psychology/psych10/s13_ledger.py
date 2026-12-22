@@ -37,7 +37,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def rem(self):
-        card = ledger_card(self._row("rem_sleep"), width=12.8, font_size=27)
+        card = ledger_card(self._row("rem_sleep"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "Four rows today. The first. The claim: sleep contains recurring periods of rapid eye "
             "movement, and people woken from them usually report a dream. <bookmark mark='a'/> The "
@@ -52,7 +52,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def loss(self):
-        card = ledger_card(self._row("sleep_loss_vigilance"), width=12.8, font_size=27)
+        card = ledger_card(self._row("sleep_loss_vigilance"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "The second. The claim: too little sleep, night after night, impairs sustained attention, "
             "and the impairment accumulates. <bookmark mark='a'/> The original: Van Dongen and "
@@ -66,7 +66,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def memory(self):
-        card = ledger_card(self._row("sleep_memory"), width=12.8, font_size=27)
+        card = ledger_card(self._row("sleep_memory"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "The third. The claim: reactivating a memory during slow-wave sleep strengthens it. "
             "<bookmark mark='a'/> The original: Rasch and colleagues, 2007, with the smell of roses. "
@@ -79,7 +79,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def mortality(self):
-        card = ledger_card(self._row("short_sleep_mortality"), width=12.8, font_size=27)
+        card = ledger_card(self._row("short_sleep_mortality"), width=13.2, font_size=27, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

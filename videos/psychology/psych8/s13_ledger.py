@@ -35,7 +35,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def n400(self):
-        card = ledger_card(self._row("n400"), width=12.8, font_size=27)
+        card = ledger_card(self._row("n400"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "Three rows today. The first. The claim: a word that doesn't fit the meaning of its sentence is "
             "followed, about four hundred milliseconds later, by a negative brain potential. "
@@ -51,7 +51,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def training(self):
-        card = ledger_card(self._row("brain_training"), width=12.8, font_size=27)
+        card = ledger_card(self._row("brain_training"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "The second. The claim: practising brain-training games improves abilities you didn't "
             "practise. <bookmark mark='a'/> One origin: Jaeggi and colleagues, 2008, who trained students "
@@ -67,7 +67,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def lies(self):
-        card = ledger_card(self._row("fmri_lie_detection"), width=12.8, font_size=27)
+        card = ledger_card(self._row("fmri_lie_detection"), width=13.2, font_size=27, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

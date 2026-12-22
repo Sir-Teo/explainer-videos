@@ -35,7 +35,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def quanta(self):
-        card = ledger_card(self._row("few_quanta"), width=12.8, font_size=25)
+        card = ledger_card(self._row("few_quanta"), width=13.2, font_size=25, fill=6.3)
         with self.voiceover(
             "Five rows today. The first: a fully dark-adapted eye sees a flash when only a handful of quanta, roughly "
             "five to fourteen, are absorbed, spread so thinly that a rod must respond to a single quantum. <bookmark mark='a'/> The original: "
@@ -51,7 +51,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def rate(self):
-        card = ledger_card(self._row("rate_code"), width=12.8, font_size=25)
+        card = ledger_card(self._row("rate_code"), width=13.2, font_size=25, fill=6.3)
         with self.voiceover(
             "The second, carried over from Part 5. The claim: a single sensory fibre signals the strength of a "
             "stimulus by how often it fires, not by the size of its impulses, and its rate falls during a steady "
@@ -66,7 +66,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def orientation(self):
-        card = ledger_card(self._row("orientation_cells"), width=12.8, font_size=25)
+        card = ledger_card(self._row("orientation_cells"), width=13.2, font_size=25, fill=6.3)
         with self.voiceover(
             "The third. The claim: neurons in primary visual cortex respond best to an edge or a bar at one "
             "orientation, and simple cells' fields are built from aligned centre-surround inputs. "
@@ -81,7 +81,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def csf(self):
-        card = ledger_card(self._row("csf_channels"), width=12.8, font_size=25)
+        card = ledger_card(self._row("csf_channels"), width=13.2, font_size=25, fill=6.3)
         with self.voiceover(
             "The fourth. The claim: sensitivity to contrast is band-pass, peaking at a few cycles per degree, and "
             "adapting to one grating lowers sensitivity mainly near its own frequency and orientation. "
@@ -96,7 +96,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def dress(self):
-        card = ledger_card(self._row("dress_illuminant"), width=12.8, font_size=25)
+        card = ledger_card(self._row("dress_illuminant"), width=13.2, font_size=25, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

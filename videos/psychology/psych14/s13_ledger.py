@@ -34,7 +34,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def cues(self):
-        card = ledger_card(self._row("cue_combination"), width=12.8, font_size=25)
+        card = ledger_card(self._row("cue_combination"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "Four rows today. The first: when two senses report the same property, people combine them roughly as an "
             "optimal observer would, each cue weighted by its reliability, and the combination less variable than "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def speed(self):
-        card = ledger_card(self._row("contrast_speed"), width=12.8, font_size=25)
+        card = ledger_card(self._row("contrast_speed"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The second: a moving pattern of low contrast looks slower than the same pattern at high contrast. "
             "<bookmark mark='a'/> The original: Thompson, 1982. <bookmark mark='b'/> The record: Weiss, Simoncelli "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def culture(self):
-        card = ledger_card(self._row("muller_lyer_culture"), width=12.8, font_size=25)
+        card = ledger_card(self._row("muller_lyer_culture"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The third: the Müller-Lyer illusion is much weaker in people who grow up without rectangular buildings. "
             "<bookmark mark='a'/> The original: Segall, Campbell and Herskovits, 1966. <bookmark mark='b'/> The "
@@ -79,7 +79,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def faces(self):
-        card = ledger_card(self._row("face_area"), width=12.8, font_size=25)
+        card = ledger_card(self._row("face_area"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fourth: a region of the fusiform gyrus responds much more to faces than to other objects, in most "
             "people tested. <bookmark mark='a'/> The original: Kanwisher, McDermott and Chun, 1997, in twelve of "

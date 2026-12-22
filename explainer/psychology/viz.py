@@ -187,7 +187,7 @@ def demo_stage(width: float = 9.0, height: float = 5.0, tag: str = r"On you", ce
     box = RoundedRectangle(width=width, height=height, corner_radius=0.2, stroke_color=P.ACCENT, stroke_width=3,
                            fill_color="#05070B", fill_opacity=1)
     icon = little_person(0.34, color=P.ACCENT)
-    t = label(tag, font_size=26, color=P.ACCENT)
+    t = label(tag, font_size=28, color=P.ACCENT)
     tg = VGroup(icon, t).arrange(RIGHT, buff=0.14)
     plate = RoundedRectangle(width=tg.width + 0.4, height=tg.height + 0.22, corner_radius=0.1, stroke_color=P.ACCENT,
                              stroke_width=2, fill_color=BACKGROUND, fill_opacity=1)
@@ -338,14 +338,26 @@ def _study_line(s, filled: bool, color, width, font_size) -> VGroup:
     return row
 
 
-def ledger_card(f, width: float = 9.6, font_size=22, max_record: int | None = None) -> VGroup:
+def ledger_card(f, width: float = 9.6, font_size=22, max_record: int | None = None, fill: float = 0.0) -> VGroup:
     """One row of the Replication Ledger as a card: the claim, the original study (a hollow marker), what happened
     when it was run again (filled markers), the status, and the note.  ``f`` is an
     :class:`explainer.psychology.ledger.Finding`.  ``.status``, ``.claim``, ``.original``, ``.record`` (a VGroup of
-    lines) and ``.note`` can be revealed one at a time."""
+    lines) and ``.note`` can be revealed one at a time.  With ``fill`` the type is set as large as a card of that
+    height allows, up to 30: a card that is alone on screen is read, not looked at."""
+    if fill:
+        size, card = font_size, ledger_card(f, width, font_size, max_record)
+        for _ in range(3):
+            better = min(30.0, round(size * (fill / card.height) ** 0.55, 1))
+            if better < size + 0.5:
+                break
+            bigger = ledger_card(f, width, better, max_record)
+            if bigger.height > fill + 0.05:
+                break
+            size, card = better, bigger
+        return card
     color = STATUS_COLOR[f.status]
     tag = label(r"The Ledger", font_size=font_size - 5, color=P.ACCENT)
-    chip = status_chip(f.status, font_size - 3)
+    chip = status_chip(f.status, 28 if font_size >= 28 else font_size - 3)
     top = VGroup(tag, chip).arrange(RIGHT, buff=0.3)
     claim = wrapped_label(_tex(f.claim), width - 0.7, font_size + 1, WHITE)
     orig = _study_line(f.original, False, P.ARCHIVE, width - 0.7, font_size - 2)
@@ -357,7 +369,7 @@ def ledger_card(f, width: float = 9.6, font_size=22, max_record: int | None = No
         parts.append(rec)
     nt = None
     if f.note:
-        nt = wrapped_label(_tex(f.note), width - 0.7, font_size - 3, GREY_B)
+        nt = wrapped_label(_tex(f.note), width - 0.7, font_size - (1 if font_size > 24 else 3), GREY_B)
         parts.append(nt)
     inner = VGroup(*parts).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
     box = RoundedRectangle(width=width, height=inner.height + 0.6, corner_radius=0.14, stroke_color=color,

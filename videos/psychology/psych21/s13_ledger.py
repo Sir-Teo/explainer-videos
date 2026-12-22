@@ -38,7 +38,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_forgetting_curve(self):
-        card = ledger_card(self._row("forgetting_curve"), width=12.8, font_size=24)
+        card = ledger_card(self._row("forgetting_curve"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             'Eight rows today. The first: memory, measured by savings, falls fast at first and then ever more slowly.'
             " <bookmark mark='a'/> The original: Ebbinghaus, 1885, one subject. <bookmark mark='b'/> The record: "
@@ -52,7 +52,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_spacing_effect(self):
-        card = ledger_card(self._row("spacing_effect"), width=12.8, font_size=24)
+        card = ledger_card(self._row("spacing_effect"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             'The second: study spread over time beats the same study massed together, and the best gap grows with how'
             " long you need to remember. <bookmark mark='a'/> The original: Ebbinghaus again. <bookmark mark='b'/> "
@@ -65,7 +65,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_testing_effect(self):
-        card = ledger_card(self._row("testing_effect"), width=12.8, font_size=24)
+        card = ledger_card(self._row("testing_effect"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             'The third: retrieving material improves long-term memory more than studying it again. <bookmark '
             "mark='a'/> The original, for the modern literature: Roediger and Karpicke, 2006. <bookmark mark='b'/> "
@@ -79,7 +79,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_drm_false_memory(self):
-        card = ledger_card(self._row("drm_false_memory"), width=12.8, font_size=24)
+        card = ledger_card(self._row("drm_false_memory"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             'The fourth: after a list of associates, people recall and recognise the missing word, and say they '
             "remember it. <bookmark mark='a'/> The original: Roediger and McDermott, 1995. <bookmark mark='b'/> The "
@@ -92,7 +92,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_misinformation_effect(self):
-        card = ledger_card(self._row("misinformation_effect"), width=12.8, font_size=24)
+        card = ledger_card(self._row("misinformation_effect"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fifth: misleading information after an event gets into people's reports of the event. <bookmark "
             "mark='a'/> The original: Loftus and Palmer's broken glass, 1974. <bookmark mark='b'/> The record: Loftus, "
@@ -105,7 +105,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_implanted_memories(self):
-        card = ledger_card(self._row("implanted_memories"), width=12.8, font_size=24)
+        card = ledger_card(self._row("implanted_memories"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             'The sixth: suggesting a false childhood event leads a substantial minority to remember it. <bookmark '
             "mark='a'/> The original: Loftus and Pickrell, 1995, twenty-four people. <bookmark mark='b'/> The record:"
@@ -118,7 +118,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_reconsolidation_humans(self):
-        card = ledger_card(self._row("reconsolidation_humans"), width=12.8, font_size=24)
+        card = ledger_card(self._row("reconsolidation_humans"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The seventh: reactivating a human memory makes it open to change by new learning. <bookmark mark='a'/> "
             "The original: Matthew Walker and colleagues, 2003, with a finger-tapping skill. <bookmark mark='b'/> The "
@@ -132,7 +132,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_verbal_overshadowing(self):
-        card = ledger_card(self._row("verbal_overshadowing"), width=12.8, font_size=24)
+        card = ledger_card(self._row("verbal_overshadowing"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the eighth: describing a face makes it harder to pick from a line-up. <bookmark mark='a'/> The "
             "original: Schooler and Engstler-Schooler, 1990. <bookmark mark='b'/> The record: Meissner and Brigham's "

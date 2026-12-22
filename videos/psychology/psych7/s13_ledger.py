@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def gage(self):
-        card = ledger_card(self._row("gage"), width=12.8, font_size=27)
+        card = ledger_card(self._row("gage"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "Four rows today. The first. The claim: damage to the frontal lobes turned a careful, capable "
             "man into an impulsive and unreliable one. <bookmark mark='a'/> The original: Harlow, 1868, one "
@@ -52,7 +52,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def broca(self):
-        card = ledger_card(self._row("broca_area"), width=12.8, font_size=27)
+        card = ledger_card(self._row("broca_area"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "The second. The claim: damage low in the left frontal lobe, toward the back, takes away fluent "
             "speech and spares understanding. <bookmark mark='a'/> The original: Broca, 1861, the patient "
@@ -67,7 +67,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def taxi(self):
-        card = ledger_card(self._row("taxi_hippocampus"), width=12.8, font_size=27)
+        card = ledger_card(self._row("taxi_hippocampus"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "The third. The claim: years of finding your way around London enlarge the back of the "
             "hippocampus. <bookmark mark='a'/> The original: Maguire and colleagues, 2000, sixteen drivers "
@@ -80,7 +80,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def types(self):
-        card = ledger_card(self._row("brain_types"), width=12.8, font_size=27)
+        card = ledger_card(self._row("brain_types"), width=13.2, font_size=27, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

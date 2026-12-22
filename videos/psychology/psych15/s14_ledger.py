@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def mcgurk(self):
-        card = ledger_card(self._row("mcgurk"), width=12.8, font_size=25)
+        card = ledger_card(self._row("mcgurk"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "Six rows today. The first: a voice saying one syllable, dubbed onto lips saying another, is often heard "
             "as a third. <bookmark mark='a'/> The original: McGurk and MacDonald, 1976. <bookmark mark='b'/> The record: "
@@ -51,7 +51,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def categories(self):
-        card = ledger_card(self._row("categorical_speech"), width=12.8, font_size=25)
+        card = ledger_card(self._row("categorical_speech"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The second: along a continuum of speech sounds, people discriminate much better across a phoneme "
             "boundary than within a category. <bookmark mark='a'/> The original: Liberman, Harris, Hoffman and "
@@ -65,7 +65,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def homunculus(self):
-        card = ledger_card(self._row("homunculus"), width=12.8, font_size=25)
+        card = ledger_card(self._row("homunculus"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The third is a row Part 7 promised: the body is mapped in order along the cortex, with the hands, lips and "
             "tongue given far more of it than the trunk. <bookmark mark='a'/> The original: Penfield and Boldrey, "
@@ -81,7 +81,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def rubber(self):
-        card = ledger_card(self._row("rubber_hand"), width=12.8, font_size=25)
+        card = ledger_card(self._row("rubber_hand"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fourth: stroke a visible rubber hand and a hidden real one together, and people feel the touch on "
             "the rubber hand and call it their own. <bookmark mark='a'/> The original: Botvinick and Cohen, 1998. "
@@ -95,7 +95,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def tongue(self):
-        card = ledger_card(self._row("tongue_map"), width=12.8, font_size=25)
+        card = ledger_card(self._row("tongue_map"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fifth: different parts of the tongue are sensitive to different tastes. <bookmark mark='a'/> The "
             "original: Hänig, 1901, who found small differences. <bookmark mark='b'/> The record: Collings, 1974: "
@@ -108,7 +108,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def odours(self):
-        card = ledger_card(self._row("trillion_odours"), width=12.8, font_size=25)
+        card = ledger_card(self._row("trillion_odours"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The sixth: people can discriminate more than a trillion smells. <bookmark mark='a'/> The original: "
             "Bushdid, Magnasco, Vosshall and Keller, 2014, with twenty-six people. <bookmark mark='b'/> The record: two "

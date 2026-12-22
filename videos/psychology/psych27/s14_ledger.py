@@ -35,7 +35,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_blindsight(self):
-        card = ledger_card(self._get("blindsight"), width=12.8, font_size=22)
+        card = ledger_card(self._get("blindsight"), width=13.2, font_size=22, fill=7.0)
         with self.voiceover(
             "Four new rows today; the gorilla already has its row, from Part 18. The first: after damage to the "
             "primary visual cortex, people can locate and discriminate what they say they don't see. "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_priming(self):
-        card = ledger_card(self._get("masked_semantic_priming"), width=12.8, font_size=24)
+        card = ledger_card(self._get("masked_semantic_priming"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The second: a masked word or number that can't be reported still speeds responses to a related one. "
             "<bookmark mark='a'/> The original: Dehaene and colleagues, 1998. <bookmark mark='b'/> The record: a "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_libet(self):
-        card = ledger_card(self._get("libet_timing"), width=12.8, font_size=23)
+        card = ledger_card(self._get("libet_timing"), width=13.2, font_size=23, fill=7.0)
         with self.voiceover(
             "The third: the readiness potential begins several hundred milliseconds before people report the urge "
             "to move. <bookmark mark='a'/> The original: Libet and colleagues, 1983. <bookmark mark='b'/> The "
@@ -78,7 +78,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_covert(self):
-        card = ledger_card(self._get("covert_awareness"), width=12.8, font_size=24)
+        card = ledger_card(self._get("covert_awareness"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the fourth: some patients who show no sign of awareness at the bedside follow commands with their "
             "brain activity. <bookmark mark='a'/> The original: Owen and colleagues, 2006. <bookmark mark='b'/> The "

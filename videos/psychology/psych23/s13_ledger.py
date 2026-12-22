@@ -37,7 +37,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_word_superiority(self):
-        card = ledger_card(self._row("word_superiority"), width=12.8, font_size=24)
+        card = ledger_card(self._row("word_superiority"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "Six rows today. The first: a letter is reported more accurately inside a briefly shown word than alone. "
             "<bookmark mark='a'/> The original: Reicher, 1969. <bookmark mark='b'/> The record: Wheeler's "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_statistical_segmentation(self):
-        card = ledger_card(self._row("statistical_segmentation"), width=12.8, font_size=24)
+        card = ledger_card(self._row("statistical_segmentation"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The second: infants can find word boundaries from the transitional probabilities between syllables. "
             "<bookmark mark='a'/> The original: Saffran, Aslin and Newport, 1996. <bookmark mark='b'/> The record: "
@@ -63,7 +63,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_surprisal_reading(self):
-        card = ledger_card(self._row("surprisal_reading"), width=12.8, font_size=24)
+        card = ledger_card(self._row("surprisal_reading"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The third: reading time grows with a word's surprisal. <bookmark mark='a'/> The original: Smith and "
             "Levy, 2013, with eye-tracking and self-paced reading. <bookmark mark='b'/> The record: many corpora and "
@@ -76,7 +76,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_critical_period(self):
-        card = ledger_card(self._row("critical_period"), width=12.8, font_size=24)
+        card = ledger_card(self._row("critical_period"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fourth: there is a sharp age after which a second language's grammar cannot be fully learned. "
             "<bookmark mark='a'/> The original: Johnson and Newport, 1989. <bookmark mark='b'/> The record: studies "
@@ -90,7 +90,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_color_relativity(self):
-        card = ledger_card(self._row("color_relativity"), width=12.8, font_size=24)
+        card = ledger_card(self._row("color_relativity"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fifth: a language's colour words speed the discrimination of colours across their boundaries. "
             "<bookmark mark='a'/> The original: Winawer and colleagues' Russian blues, 2007. "
@@ -103,7 +103,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_bilingual_advantage(self):
-        card = ledger_card(self._row("bilingual_advantage"), width=12.8, font_size=24)
+        card = ledger_card(self._row("bilingual_advantage"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the sixth: speaking two languages improves executive control. <bookmark mark='a'/> The original: "
             "Bialystok and colleagues, 2004. <bookmark mark='b'/> The record: Paap and Greenberg's failures to find "

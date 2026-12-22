@@ -21,7 +21,7 @@ class Ledger(VoiceoverScene):
         rows = ledger.rows(part=PART)
         f = rows[0]
         c = load("cable")
-        card = ledger_card(f, width=12.8, font_size=27)
+        card = ledger_card(f, width=13.2, font_size=27, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.45)
         with self.voiceover(

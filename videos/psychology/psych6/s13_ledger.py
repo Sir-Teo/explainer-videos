@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
 
     def ltp(self):
         f = self._row("ltp")
-        card = ledger_card(f, width=12.8, font_size=27)
+        card = ledger_card(f, width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "Three rows today. The first. The claim: a brief burst of strong activity leaves a synapse "
             "stronger for a long time. <bookmark mark='a'/> The original: Bliss and Lømo, 1973, in the "
@@ -52,7 +52,7 @@ class Ledger(VoiceoverScene):
 
     def inhibition(self):
         f = self._row("lateral_inhibition")
-        card = ledger_card(f, width=12.8, font_size=27)
+        card = ledger_card(f, width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "The second. The claim: neighbouring receptors in an eye inhibit one another, in proportion to "
             "how active each one is. <bookmark mark='a'/> The original: Hartline and Ratliff, 1957, recording "
@@ -67,7 +67,7 @@ class Ledger(VoiceoverScene):
 
     def grid(self):
         f = self._row("hermann_grid")
-        card = ledger_card(f, width=12.8, font_size=27)
+        card = ledger_card(f, width=13.2, font_size=27, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

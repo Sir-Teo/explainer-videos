@@ -20,7 +20,7 @@ class Ledger(VoiceoverScene):
 
     def one_row(self):
         f = ledger.get("telling_more")
-        card = ledger_card(f, width=12.8, font_size=28)
+        card = ledger_card(f, width=13.2, font_size=28, fill=6.3)
         with self.voiceover(
             "Three rows today. One of them carries a limit that matters as much as the finding, so let's read it "
             "in full. The claim: people's reports of why they acted are often inferences, and not observations "

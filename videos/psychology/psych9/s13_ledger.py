@@ -35,7 +35,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def twins(self):
-        card = ledger_card(self._row("twin_heritability"), width=12.8, font_size=27)
+        card = ledger_card(self._row("twin_heritability"), width=13.2, font_size=27, fill=6.3)
         with self.voiceover(
             "Three rows today. The first. The claim: on almost every psychological trait, identical twins "
             "are more alike than fraternal twins. <bookmark mark='a'/> An early summary: Bouchard and "
@@ -49,7 +49,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def candidates(self):
-        card = ledger_card(self._row("candidate_genes"), width=12.8, font_size=26)
+        card = ledger_card(self._row("candidate_genes"), width=13.2, font_size=26, fill=6.3)
         with self.voiceover(
             "The second. The claim: common variants in a few named genes explain who becomes depressed "
             "after stress, or who scores higher on tests. <bookmark mark='a'/> The original: Caspi and "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def score(self):
-        card = ledger_card(self._row("education_polygenic_score"), width=12.8, font_size=26)
+        card = ledger_card(self._row("education_polygenic_score"), width=13.2, font_size=26, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def partial(self):
-        card = ledger_card(self._row("partial_report"), width=12.8, font_size=25)
+        card = ledger_card(self._row("partial_report"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "Six rows today. The first: right after a brief display, a cued part of it can be reported far better "
             "than whole report suggests, and the advantage fades within about a second. <bookmark mark='a'/> The "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def forgetting(self):
-        card = ledger_card(self._row("brown_peterson"), width=12.8, font_size=25)
+        card = ledger_card(self._row("brown_peterson"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The second: without rehearsal, three consonants are mostly forgotten within eighteen seconds, because "
             "their trace decays. <bookmark mark='a'/> The original: Peterson and Peterson, 1959. "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def word_length(self):
-        card = ledger_card(self._row("word_length"), width=12.8, font_size=25)
+        card = ledger_card(self._row("word_length"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The third: span is shorter for words that take longer to say, and suppression removes the difference. "
             "<bookmark mark='a'/> The original: Baddeley, Thomson and Buchanan, 1975. <bookmark mark='b'/> The "
@@ -78,7 +78,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def scanning(self):
-        card = ledger_card(self._row("sternberg"), width=12.8, font_size=25)
+        card = ledger_card(self._row("sternberg"), width=13.2, font_size=25, fill=7.0)
         with self.voiceover(
             "The fourth: deciding whether a probe is in a short list takes time that rises linearly with the list, "
             "equally for yes and no. <bookmark mark='a'/> The original: Sternberg, 1966. <bookmark mark='b'/> The "
@@ -91,7 +91,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def four(self):
-        card = ledger_card(self._row("capacity_four"), width=12.8, font_size=24)
+        card = ledger_card(self._row("capacity_four"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fifth: without rehearsal or chunking, people hold about three or four items. "
             "<bookmark mark='a'/> The original: Luck and Vogel, 1997. <bookmark mark='b'/> The record: Cowan's "
@@ -105,7 +105,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def training(self):
-        card = ledger_card(self._row("wm_training"), width=12.8, font_size=24)
+        card = ledger_card(self._row("wm_training"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the sixth: training working memory raises fluid intelligence. <bookmark mark='a'/> The original: "
             "Jaeggi and colleagues, 2008. <bookmark mark='b'/> The record: Redick and colleagues' placebo-controlled "

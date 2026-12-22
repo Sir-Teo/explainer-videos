@@ -37,7 +37,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_framing_disease(self):
-        card = ledger_card(self._get("framing_disease"), width=12.8, font_size=24)
+        card = ledger_card(self._get("framing_disease"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             'Six rows today. The first: described as lives saved, people choose the sure programme; described as '
             "deaths, the gamble. <bookmark mark='a'/> The original: Tversky and Kahneman, 1981. <bookmark "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_anchoring(self):
-        card = ledger_card(self._get("anchoring"), width=12.8, font_size=24)
+        card = ledger_card(self._get("anchoring"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The second: an arbitrary number pulls an estimate toward it. <bookmark mark='a'/> The original: the "
             "wheel of fortune, 1974. <bookmark mark='b'/> The record: Karen Jacowitz and Kahneman in 1995, Many "
@@ -63,7 +63,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_allais(self):
-        card = ledger_card(self._get("allais"), width=12.8, font_size=24)
+        card = ledger_card(self._get("allais"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The third: the Allais pattern. <bookmark mark='a'/> The original, as we saw it: Kahneman and "
             "Tversky, 1979, with seventy-two respondents. <bookmark mark='b'/> The record: Steffen Huck and "
@@ -77,7 +77,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_conjunction_fallacy(self):
-        card = ledger_card(self._get("conjunction_fallacy"), width=12.8, font_size=24)
+        card = ledger_card(self._get("conjunction_fallacy"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fourth: the conjunction fallacy. <bookmark mark='a'/> The original: Linda, 1983. <bookmark "
             "mark='b'/> The record: Klaus Fiedler's frequency version in 1988; Hertwig and Gigerenzer in 1999, "
@@ -91,7 +91,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_loss_aversion(self):
-        card = ledger_card(self._get("loss_aversion"), width=12.8, font_size=24)
+        card = ledger_card(self._get("loss_aversion"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fifth: losses weigh about twice as much as gains. <bookmark mark='a'/> The original: prospect "
             "theory, 1979. <bookmark mark='b'/> The record: the coefficient of two point two five in 1992; "
@@ -105,7 +105,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_hot_hand(self):
-        card = ledger_card(self._get("hot_hand"), width=12.8, font_size=24)
+        card = ledger_card(self._get("hot_hand"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the sixth: the hot-hand fallacy. <bookmark mark='a'/> The original: Gilovich, Vallone and "
             "Tversky, 1985. <bookmark mark='b'/> The record: Miller and Sanjurjo, 2018, who corrected the "

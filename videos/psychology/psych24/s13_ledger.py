@@ -37,7 +37,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_selection_content(self):
-        card = ledger_card(self._row("selection_content"), width=12.8, font_size=24)
+        card = ledger_card(self._row("selection_content"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "Six rows today. The first: the selection task is solved far more often when the rule is a familiar "
             "permission than when it is abstract. <bookmark mark='a'/> The original: Griggs and Cox, 1982, with the "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_belief_bias(self):
-        card = ledger_card(self._row("belief_bias"), width=12.8, font_size=24)
+        card = ledger_card(self._row("belief_bias"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The second: people accept believable conclusions more than unbelievable ones, most of all when they "
             "don't follow. <bookmark mark='a'/> The original: Evans, Barston and Pollard, 1983. "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_mental_rotation(self):
-        card = ledger_card(self._row("mental_rotation"), width=12.8, font_size=24)
+        card = ledger_card(self._row("mental_rotation"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The third: the time to compare two figures grows linearly with the angle between them. "
             "<bookmark mark='a'/> The original: Shepard and Metzler, 1971, with eight people. "
@@ -77,7 +77,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_chess_chunking(self):
-        card = ledger_card(self._row("chess_chunking"), width=12.8, font_size=24)
+        card = ledger_card(self._row("chess_chunking"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fourth: chess experts recall positions from real games far better than novices, but not random "
             "positions. <bookmark mark='a'/> The original: Chase and Simon, 1973, with three players. "
@@ -91,7 +91,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_ten_thousand_hours(self):
-        card = ledger_card(self._row("ten_thousand_hours"), width=12.8, font_size=24)
+        card = ledger_card(self._row("ten_thousand_hours"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fifth: expert performance is mainly the product of about ten thousand hours of deliberate practice. "
             "<bookmark mark='a'/> The original: Ericsson, Krampe and Tesch-Römer, 1993. <bookmark mark='b'/> The "
@@ -104,7 +104,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_everyday_prediction(self):
-        card = ledger_card(self._row("everyday_prediction"), width=12.8, font_size=24)
+        card = ledger_card(self._row("everyday_prediction"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the sixth: people's everyday predictions match the optimal Bayesian predictions for each domain. "
             "<bookmark mark='a'/> The original: Griffiths and Tenenbaum, 2006. <bookmark mark='b'/> The record: "

@@ -35,7 +35,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def criterion(self):
-        card = ledger_card(self._row("criterion_shift"), width=12.8, font_size=26)
+        card = ledger_card(self._row("criterion_shift"), width=13.2, font_size=26, fill=6.3)
         with self.voiceover(
             "Three rows today. The first is the foundation. The claim: changing the payoffs or the base rate moves "
             "where an observer says yes, while its sensitivity stays the same. <bookmark mark='a'/> The original: "
@@ -51,7 +51,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def prevalence(self):
-        card = ledger_card(self._row("prevalence_effect"), width=12.8, font_size=26)
+        card = ledger_card(self._row("prevalence_effect"), width=13.2, font_size=26, fill=6.3)
         with self.voiceover(
             "The second. The claim: when targets are rare, searchers miss more of them. <bookmark mark='a'/> The "
             "original: Wolfe, Horowitz and Kenner, 2005, with misses rising from eleven to fifty-two percent. "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def zroc(self):
-        card = ledger_card(self._row("zroc_slope"), width=12.8, font_size=26)
+        card = ledger_card(self._row("zroc_slope"), width=13.2, font_size=26, fill=6.3)
         total = len(ledger.rows(upto=PART))
         tally = label(rf"the Ledger so far: \ {total} rows", font_size=28, color=GREY_A).to_edge(DOWN, buff=0.4)
         if card.get_bottom()[1] < tally.get_top()[1] + 0.2:

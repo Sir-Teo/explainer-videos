@@ -36,7 +36,7 @@ class Ledger(VoiceoverScene):
         self.play(FadeIn(card.status, scale=1.3))
 
     def row_fitts(self):
-        card = ledger_card(self._row("fitts_law"), width=12.8, font_size=24)
+        card = ledger_card(self._row("fitts_law"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "Five rows today; Hick's law already has its row, from Part 1. The first: the time of an aimed movement grows with the logarithm of twice the distance over the "
             "width. <bookmark mark='a'/> The original: Fitts, 1954, with the tapping plates. <bookmark mark='b'/> "
@@ -50,7 +50,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_bound(self):
-        card = ledger_card(self._row("speed_bound"), width=12.8, font_size=24)
+        card = ledger_card(self._row("speed_bound"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The second: instructions to be fast or accurate act on the diffusion model's bound. "
             "<bookmark mark='a'/> The original: Ratcliff and Rouder, 1998. <bookmark mark='b'/> The record: Voss "
@@ -64,7 +64,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_errors(self):
-        card = ledger_card(self._row("fast_slow_errors"), width=12.8, font_size=24)
+        card = ledger_card(self._row("fast_slow_errors"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The third: errors are faster than correct answers when speed is stressed, and slower when accuracy is. "
             "<bookmark mark='a'/> The original: Ratcliff and Rouder, 1998. <bookmark mark='b'/> The record: the "
@@ -78,7 +78,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_lip(self):
-        card = ledger_card(self._row("lip_ramping"), width=12.8, font_size=24)
+        card = ledger_card(self._row("lip_ramping"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "The fourth: single neurons in LIP accumulate evidence, ramping to a bound. <bookmark mark='a'/> The "
             "original: Roitman and Shadlen, 2002. <bookmark mark='b'/> The record: Latimer and colleagues' steps in "
@@ -91,7 +91,7 @@ class Ledger(VoiceoverScene):
         self.clear_scene()
 
     def row_stop(self):
-        card = ledger_card(self._row("stop_race"), width=12.8, font_size=24)
+        card = ledger_card(self._row("stop_race"), width=13.2, font_size=24, fill=7.0)
         with self.voiceover(
             "And the fifth: stopping is a race between independent go and stop processes, from which the stop time "
             "can be read. <bookmark mark='a'/> The original: Logan and Cowan, 1984. <bookmark mark='b'/> The "
