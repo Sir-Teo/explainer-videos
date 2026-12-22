@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych7.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -38,35 +40,21 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        t, m, d, mp, b = load("tour"), load("massaction"), load("dissociation"), load("maps"), load("blindspot")
-        chance = float(d["chance_typical"][99])
         items = [
-            (r"Gage survived, and something changed: \ the record is a few sentences", DATA),
-            (rf"{t['neurons'] / 1e9:.0f} billion neurons; \ {pct(t['mass_share'])} of your weight, \ "
-             rf"{pct(t['energy_share'])} of your energy", VOLT),
-            (r"Gall asked the right question with the wrong method; \ Lashley's maze could be run six ways",
-             CEREBELLUM),
-            (r"Broca and Wernicke: \ two aphasias, \ and a diagram that predicted a third", FRONTAL),
-            (rf"a double dissociation rules out one resource, \ unless noise fakes it: \ {pct(chance)} in a "
-             r"screen of 100", THRESH),
-            (rf"maps: \ $M = 17.3/(E + 0.75)$ mm per degree; \ {pct(mp['share_at'][0])} of the map for the "
-             r"central degree", OCCIPITAL),
-            (rf"a hole in each eye's view, \ {b['centre_deg']:.0f} degrees out, \ that the brain fills in",
-             PARIETAL),
-            (r"H.M.: \ no new memories of events, \ and a skill learned all the same", TEMPORAL),
-            (r"the split brain: \ one half knows what the other cannot say; \ brain ``types'' failed", LESION),
-            (r"maps rewire with use; \ the unit is a network; \ the ten-percent myth fails on the energy bill",
-             GREY_A),
+            (B.pic("brain_rod"), r"Gage survived, and changed", DATA),
+            (B.pair(B.pic("brain"), B.pic("light_bulb")), r"a fifth of your energy", VOLT),
+            (B.pic("maze"), r"right question, wrong method", CEREBELLUM),
+            (B.pair(B.pic("speech"), B.pic("chain_break")), r"two aphasias predict a third", FRONTAL),
+            (B.pic("separator"), r"a double dissociation", THRESH),
+            (B.pair(B.pic("world"), B.pic("brain")), r"the cortex holds maps", OCCIPITAL),
+            (B.pic("eye"), r"a hole the brain fills in", PARIETAL),
+            (B.pair(D.book(), B.pic("cable_cut")), r"H.M.: no new memories", TEMPORAL),
+            (B.pair(B.pic("brain"), B.pic("snip")), r"half of it cannot say", LESION),
+            (B.pic("brain_grid"), r"the unit is a network", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=32, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 7, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Gage survived, and", "A brain has", "Gall asked the", "Broca and Wernicke", "A double dissociation",
+                "The cortex holds", "Each eye has", "H.M. could lay", "In the split", "And the maps"]
+        head = label(r"Part 7, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part seven in ten lines. <bookmark mark='a'/> Gage survived, and something changed, and the "
             "record of what is a few sentences long. A brain has eighty-six billion neurons, and it takes a "
@@ -80,9 +68,8 @@ class Outro(VoiceoverScene):
             "people failed. And the maps rewire with use, the unit is a network, and the ten-percent myth "
             "fails on the energy bill."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows[1:]], lag_ratio=0.9), run_time=42.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

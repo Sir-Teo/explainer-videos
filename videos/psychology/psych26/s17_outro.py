@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych26.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -34,27 +36,21 @@ class Outro(VoiceoverScene):
     def recap(self):
         d = load("c13k")
         items = [
-            (r"the disease problem: \ the same outcomes, \ framed as lives or deaths, \ reverse the choice", RISKY),
-            (r"expected value, \ Bernoulli's utility, \ and four axioms; \ independence is the one people break", NORM),
-            (r"Allais in the triangle: \ parallel lines, \ parallel steps, \ and people who choose B and C", LOSS),
-            (r"prospect theory: \ a kinked value curve and an inverse-S weighting of probabilities", MODEL),
-            (r"the fourfold pattern: \ lottery tickets and insurance from one pair of curves", GAIN),
-            (rf"choices13k: \ prospect theory explains {100 * d['r2']['cpt']:.0f}\% out of sample; \ loss aversion "
-             rf"only {d['params']['cpt']['lam']:.2f} at small stakes", DATA),
-            (r"heuristics err systematically; \ frequencies and simple rules often do well", HEUR),
-            (r"the hot hand: \ the fallacy was in the statistic", RISKY),
-            (r"hyperbolic discounting reverses plans; \ beta--delta names present bias", TIME),
-            (r"experience underweights rare events; \ values come partly from what we have sampled", SURE),
+            (D.hospital_bill(), r"lives saved, or lives lost", RISKY),
+            (B.pic("tangent"), r"four axioms", NORM),
+            (B.pic("two_trends"), r"Allais breaks independence", LOSS),
+            (B.pic("prospect"), r"losses hurt more", MODEL),
+            (B.pair(D.ticket(), D.umbrella()), r"lotteries and insurance", GAIN),
+            (B.pic("results"), r"a test on 13,000 choices", DATA),
+            (B.pic("compass"), r"simple rules often do well", HEUR),
+            (B.pic("ball_pass"), r"the error was in the statistic", RISKY),
+            (B.pair(B.pic("hourglass"), D.coin()), r"now beats later", TIME),
+            (B.pic("dice"), r"rare events, underweighted", SURE),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 26, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["In the disease", "The standard is", "In the probability", "Prospect theory replaces",
+                "and from that", "On almost two", "Heuristics err systematically", "The hot-hand fallacy",
+                "Hyperbolic discounting reverses", "And experience underweights"]
+        head = label(r"Part 26, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-six in ten lines. <bookmark mark='a'/> In the disease problem, the same outcomes framed as "
             "lives or as deaths reverse the choice. The standard is expected value, Bernoulli's utility and four "
@@ -68,9 +64,8 @@ class Outro(VoiceoverScene):
             "plans, and beta and delta give present bias a name. And experience underweights rare events, while "
             "values come partly from what we've sampled."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

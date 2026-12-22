@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych2.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -35,31 +37,22 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        w, h = load("within"), load("hans")
-        num = h["numerals"]
         items = [
-            (r"Berlin, 1904: \ thirteen experts look for the trick, and find none", KANT),
-            (rf"Pfungst: \ {100 * num['with_knowledge']['correct']:.0f}\% right when the questioner knows, "
-             rf"\ {100 * num['without_knowledge']['correct']:.0f}\% when he does not", HORSE),
-            (r"the cue is a movement of a millimetre; \ the remedy is a blind", BLIND),
-            (r"compared with what? \ the control group", CTRL),
-            (r"six unsound designs, six effects, \ and the truth was zero", BIAS),
-            (r"Peirce and Jastrow, 1884: \ the shuffle balances what nobody measured", P.ARCHIVE),
-            (rf"each person as their own control: \ about {w['n_within_sim']} people do the work of "
-             rf"{w['n_between_total']}, \ if the order is balanced", P.ACCENT),
-            (r"expectations leak both ways: \ rats, classrooms, dogs, and the willing subject", "#F2A65A"),
-            (r"interactions depend on the scale; \ four kinds of validity; \ who was studied", "#B48EF0"),
-            (r"the subject is a person: \ respect, benefit, justice", "#7BD88F"),
+            (B.pic("horse"), r"thirteen experts, no trick found", KANT),
+            (B.pair(B.pic("eye_crossed"), B.pic("horse")), r"he must see someone who knows", HORSE),
+            (B.pic("ruler"), r"a cue of one millimetre", BLIND),
+            (B.pic("two_crowds"), r"compared with what?", CTRL),
+            (B.pic("bars_two"), r"six effects, and the truth was zero", BIAS),
+            (B.pic("shuffle"), r"shuffle what nobody measured", P.ARCHIVE),
+            (B.pair(D.person(), D.person()), r"yourself as your own control", P.ACCENT),
+            (B.pair(B.pic("robot_head"), B.pic("speech")), r"expectations leak", "#F2A65A"),
+            (B.pic("two_trends"), r"effects depend on the scale", "#B48EF0"),
+            (B.pair(D.person(), B.pic("shield_check")), r"the subject is a person", "#7BD88F"),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=32, color=c) for i, (t, c) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 2, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Thirteen experts looked", "One student varied", "The horse had", "An experiment is",
+                "Six tempting designs", "Peirce and Jastrow", "Using each person", "Expectations leak, from",
+                "Interactions can depend", "And the subject"]
+        head = label(r"Part 2, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part two in ten lines. <bookmark mark='a'/> Thirteen experts looked for the trick in a horse that "
             "did arithmetic, and found none. One student varied who knew the answer, and the ability vanished. "
@@ -72,8 +65,7 @@ class Outro(VoiceoverScene):
             "wrong in four separate ways, and it matters who was in the room. And the subject is a person."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.75), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

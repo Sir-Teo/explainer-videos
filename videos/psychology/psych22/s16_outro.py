@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych22.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,28 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"few concepts have definitions; \ membership is graded, \ and typical members come first", CAT_A),
-            (r"a prototype is the average member; \ it is recognised though never seen", PROTO),
-            (r"exemplar models remember every member and sum the similarities, \ with attention to what matters",
-             EXEMPLAR),
-            (r"the six problems are learned in an order that attention which learns can explain", MODEL),
-            (r"scaling turns confusions into a map: \ Ekman's colour circle, \ Rothkopf's Morse code", SPACE),
-            (r"generalization falls exponentially with distance, \ because the region of a consequence is "
-             r"uncertain", MODEL),
-            (r"similarity is not distance: \ it is asymmetric, \ and built from features", PROTO),
-            (r"knowledge is a network, \ not a tree; \ priming is real, \ and small", CAT_B),
-            (r"concepts are theories: \ the pizza, \ the raccoon, \ the size principle", CAT_A),
-            (r"meaning can be read from company, \ biases included, \ but company is not grounding", LOST),
+            (B.pic("penguin"), r"membership is graded", CAT_A),
+            (B.pic("ellipse_cloud"), r"the average member", PROTO),
+            (D.crowd(), r"or remember every member", EXEMPLAR),
+            (B.pair(B.pic("eye"), B.pic("growth_line")), r"attention that learns", MODEL),
+            (B.pic("hues"), r"a map of colours", SPACE),
+            (B.pic("growth_line"), r"closeness fades fast with distance", MODEL),
+            (D.scales(), r"similarity is not distance", PROTO),
+            (B.pic("graph"), r"a network, not a tree", CAT_B),
+            (B.pic("bulb"), r"concepts are theories", CAT_A),
+            (B.pic("cloud"), r"meaning from company", LOST),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 22, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Few everyday concepts", "A prototype is", "Exemplar models remember", "The six problems",
+                "Scaling turns confusions", "Generalization falls exponentially", "But similarity is",
+                "Knowledge is a", "Concepts are also", "And meaning can"]
+        head = label(r"Part 22, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-two in ten lines. <bookmark mark='a'/> Few everyday concepts have definitions: membership "
             "is graded, and typical members come first. A prototype is the average member, and people recognise it "
@@ -67,9 +62,8 @@ class Outro(VoiceoverScene):
             "real, and small. Concepts are also theories, as the pizza, the raccoon and the size principle show. And "
             "meaning can be read from the company words keep, prejudices included, though company is not grounding."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

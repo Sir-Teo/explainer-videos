@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats20.common import *  # noqa: F403
 
 
@@ -15,21 +17,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"a question $\to$ an estimand", SALT), (r"NHANES: \ strata, \ PSUs, \ weights", DES),
-            (r"weighted 123.9 vs raw 127.1", DES), (r"design effect 3.6", DES),
-            (r"cleaning: \ 5,533 $\to$ 3,071, \ logged", OBS), (r"age confounds, \ the other way", GREY_A),
-            (r"the plan: \ $+0.07$ [$-0.50$, $+0.63$]", SALT), (r"checks: \ curvature, \ no harm", HIT),
-            (r"four SEs; \ $t$ with 15 df", DES), (r"64 analyses, \ all near zero", OBS),
-            (r"two recalls: \ $r=0.32$; \ conditional calibration 0.06", RES), (r"the trials: \ 2--3 mm Hg per g", HIT),
-            (r"the World: \ 0.23, \ 0.74, \ 0.96; \ trial 1.9", WLD), (r"one page; \ one command", SALT),
+            (D.magnifier(), r"ask one thing", SALT),
+            (B.pair(B.pic("clipboard"), D.crowd()), r"who was sampled", DES),
+            (B.pic("two_docs"), r"weighted, or raw", DES),
+            (B.pic("shrink"), r"worth fewer people", DES),
+            (D.bin_lorry(), r"every cut, logged", OBS),
+            (B.pair(B.pic("hourglass"), B.pic("causal_graph")), r"age works the other way", GREY_A),
+            (B.pair(B.pic("lock"), B.pic("clipboard")), r"the plan, first", SALT),
+            (D.umbrella(), r"checks that held", HIT),
+            (B.pair(B.pic("ruler"), B.pic("ruler")), r"four error bars", DES),
+            (B.pic("intervals"), r"64 ways, near zero", OBS),
+            (B.pair(B.pic("calendar"), B.pic("calendar")), r"two days, two answers", RES),
+            (D.flask(), r"what the trials say", HIT),
+            (B.pic("world"), r"where truth is known", WLD),
+            (B.pic("code_page"), r"one page, one command", SALT),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 20, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["We turned a", "NHANES's strata", "changed the mean", "and tripled its", "Cleaning took",
+                "exploration showed age", "The illustrative plan's", "the checks found", "the four standard",
+                "and sixty-four", "But the repeat", "to randomized diet", "On repeated World", "And it all fits"]
+        head = label(r"Part 20, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty in fourteen lines. <bookmark mark='a'/> We turned a question about salt into an estimand for"
             " a stated population. NHANES's strata, PSUs and weights changed the mean pressure by three points and "
@@ -45,8 +51,7 @@ class Outro(StatsScene):
             "one command."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=36.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

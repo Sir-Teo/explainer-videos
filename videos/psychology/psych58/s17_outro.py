@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych58.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -59,28 +61,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"sparse codes for images grow edge detectors", WHITE),
-            (r"efficient codes match the world's statistics (Laughlin)", MODEL),
-            (r"whitening derives centre-surround", MODEL),
-            (r"adaptation re-centres the code; \ after-effects are the price", PERSON),
-            (r"efficient encoding makes biases repulsive", PERSON),
-            (r"rate-distortion derives generalization gradients", MODEL),
-            (r"normalization: \ one equation, \ many places", GOOD),
-            (r"predictive coding: \ errors up, \ predictions down; \ contested", AUTH),
-            (r"free energy: \ a theorem, \ a framework, \ untested as a principle", AUTH),
-            (r"Bayesian models predict when priors are measured", SYMP),
-            (r"heuristics can be rational when thinking costs", SYMP),
-            (r"a principle is judged by what it risks", YOU),
+            (B.pic("orient"), r"sparse codes find edges", WHITE),
+            (B.pic("ecdf"), r"match the code to the world", MODEL),
+            (B.pic("dip"), r"centre minus surround", MODEL),
+            (D.scales(), r"the code moves its centre", PERSON),
+            (B.pic("two_trends"), r"pushed away from the usual", PERSON),
+            (B.pic("growth_line"), r"why closeness fades", MODEL),
+            (label(r"$\frac{x^n}{\sigma^n + \sum x^n}$", font_size=60), r"one equation, many places", GOOD),
+            (B.pair(B.pic("two_paths"), B.pic("brain")), r"errors up, predictions down", AUTH),
+            (B.pic("seal"), r"a theorem, not yet tested", AUTH),
+            (B.pic("bell_shift"), r"measure the priors", SYMP),
+            (B.pair(B.pic("hourglass"), B.pic("brain")), r"when thinking costs", SYMP),
+            (B.pic("gate"), r"judged by what it risks", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 58, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Sparse codes for", "Efficient codes match", "Whitening derives centre-surround",
+                "Adaptation re-centres the", "Efficient encoding makes", "Rate-distortion theory derives",
+                "Normalization is one", "Predictive coding sends", "The free energy", "Bayesian models predict",
+                "Heuristics can be", "And a principle"]
+        head = label(r"Part 58, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-eight in twelve lines. <bookmark mark='a'/> Sparse codes for images grow edge detectors. "
             "Efficient codes match the world's statistics, as Laughlin's fly showed. Whitening derives centre-surround "
@@ -90,9 +88,8 @@ class Outro(VoiceoverScene):
             "is a theorem and a framework, untested as a principle. Bayesian models predict when priors are measured. "
             "Heuristics can be rational when thinking costs. And a principle is judged by what it risks."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

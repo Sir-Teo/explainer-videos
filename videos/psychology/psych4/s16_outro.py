@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych4.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -39,27 +41,20 @@ class Outro(VoiceoverScene):
     def recap(self):
         b, o, f, s = archive.BEM_2011.data, archive.OSC_2015.data, load("forking"), load("stopping")
         items = [
-            (rf"2011: \ {b['experiments']} experiments, run by the book, show people feeling the future", KANT),
-            (r"an effect size says how big; \ ``significant'' does not", SIZE["0.5"]),
-            (r"a p-value: \ how rare the data would be if nothing were going on", NULLC),
-            (r"small studies miss real effects, and overstate the ones they catch", SIZE["0.2"]),
-            (rf"four defensible choices: \ nothing becomes ``something'' {pct(f['rates']['any'])} of the time", SIG),
-            (r"print only the successes, and a literature of nothing reports a medium effect", ORIG),
-            (rf"look ten times and stop when it works: \ {pct(s['rate_10'])}; \ honesty is not the remedy", BAD),
-            (r"Meehl: \ rejecting ``no effect'' is a weak test of a theory", "#B48EF0"),
-            (rf"{o['studies']} studies run again: \ {pct(o['original_significant'])} $\rightarrow$ "
-             rf"{pct(o['replication_significant'])} significant, at half the size", REP),
-            (r"the repairs are procedures: \ decide first, publish regardless, repeat", TRUTH),
+            (B.pic("crystal"), r"people ``feel'' the future", KANT),
+            (B.pic("dumbbell"), r"significant is not big", SIZE["0.5"]),
+            (B.pic("dice"), r"how rare, if nothing is going on", NULLC),
+            (B.pair(D.magnifier(), B.pic("bell")), r"small studies overstate", SIZE["0.2"]),
+            (B.pic("maze"), r"four choices make ``something''", SIG),
+            (B.pair(D.newspaper(), D.bin_lorry()), r"print only the successes", ORIG),
+            (B.pair(B.pic("clock"), B.pic("seal")), r"stop when it works", BAD),
+            (B.pic("steps"), r"a weak test of a theory", "#B48EF0"),
+            (B.pic("repeat"), r"run again: half the size", REP),
+            (B.pair(B.pic("clipboard"), B.pic("lock")), r"decide first, then publish", TRUTH),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=32, color=c) for i, (t, c) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 4, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["In 2011, nine", "An effect size", "A p-value says", "Small studies miss", "Four defensible choices",
+                "Print only the", "Look ten times", "Meehl: rejecting no", "A hundred studies", "And the repairs"]
+        head = label(r"Part 4, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part four in ten lines. <bookmark mark='a'/> In 2011, nine experiments run by the book showed "
             "people feeling the future. An effect size tells you how big a difference is; significance "
@@ -74,8 +69,7 @@ class Outro(VoiceoverScene):
             "decide first, publish regardless, repeat."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.9), run_time=44.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

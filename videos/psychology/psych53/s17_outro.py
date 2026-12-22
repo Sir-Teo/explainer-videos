@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych53.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -62,28 +64,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"Hawthorne's story outlived its data", WHITE),
-            (r"validity is a correlation with a criterion", SYMP),
-            (r"ratings are noisy, \ and the rater is half the rating", SYMP),
-            (r"selection hides validity; \ corrections can restore it", MODEL),
-            (r"the wrong correction overshoots", MODEL),
-            (r"2022: \ structured interviews top, \ ability near 0.3", MODEL),
-            (r"unstructured impressions dilute good predictors", PERSON),
-            (r"Taylor-Russell and utility turn $r$ into outcomes", PERSON),
-            (r"cuts magnify group differences; \ choose on the frontier", AUTH),
-            (r"algorithms learn the criterion they are given", AUTH),
-            (r"goals work; \ fines can become prices", GOOD),
-            (r"satisfaction, \ safety and where people work, \ tested", YOU),
+            (B.pair(D.factory(), B.pic("light_bulb")), r"Hawthorne's story", WHITE),
+            (B.pic("scatter"), r"a correlation with the job", SYMP),
+            (B.pair(B.pic("clipboard"), D.person()), r"half of it is the rater", SYMP),
+            (B.pair(B.pic("snip"), B.pic("scatter")), r"selection hides validity", MODEL),
+            (B.pic("plateau"), r"a correction can overshoot", MODEL),
+            (B.pair(D.trophy(), B.pic("clipboard")), r"structured interviews lead", MODEL),
+            (B.pic("speech"), r"first impressions dilute", PERSON),
+            (D.coin_stack(), r"from $r$ to outcomes", PERSON),
+            (B.pic("two_humps"), r"a cut magnifies a gap", AUTH),
+            (B.pic("robot_head"), r"it learns what you score", AUTH),
+            (B.pair(B.pic("target"), D.invoice()), r"a fine becomes a price", GOOD),
+            (B.pair(D.house(), D.laptop()), r"work from home, tested", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 53, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Hawthorne's story outlived", "Validity is a", "Ratings are noisy", "Selection hides validity",
+                "but the wrong", "In 2022, structured", "Unstructured impressions dilute",
+                "Taylor-Russell tables and", "Cuts magnify group", "Algorithms learn the", "Goals work, and",
+                "And satisfaction, safety"]
+        head = label(r"Part 53, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-three in twelve lines. <bookmark mark='a'/> Hawthorne's story outlived its data. Validity is a "
             "correlation with a criterion. Ratings are noisy, and the rater is half the rating. Selection hides "
@@ -93,9 +91,8 @@ class Outro(VoiceoverScene):
             "differences, so choose on the frontier. Algorithms learn the criterion they're given. Goals work, and "
             "fines can become prices. And satisfaction, safety and where people work can all be tested."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

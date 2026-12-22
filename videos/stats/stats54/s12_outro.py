@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats54.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,22 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Vapnik--Chervonenkis: \ shattering", CLASSC), (r"ERM and uniform convergence", TRAINC),
-            (r"VC bounds; \ selection on the Board", BOUNDC), (r"Rademacher complexity, \ contraction", BOUNDC),
-            (r"localization: \ fast rates", GOODC), (r"margins: \ boosting, \ SVMs", CLASSC),
-            (r"PAC-Bayes and Gibbs posteriors", BOUNDC), (r"stability: \ ridge, \ SGD", TESTC),
-            (r"online learning: \ Hedge, \ regret", CLASSC), (r"calibrated surrogates", TESTC),
-            (r"double descent, \ benign overfitting", GOODC),
+            (B.pic("separator"), r"what can lines pick out?", CLASSC),
+            (B.pic("growth_line"), r"all rules at once", TRAINC),
+            (B.pic("floor_line"), r"a bound that must hold", BOUNDC),
+            (B.pair(D.coin(), B.pic("matching")), r"can it fit coin flips?", BOUNDC),
+            (D.race_car(), r"faster near the best", GOODC),
+            (B.pic("two_crowds"), r"leave a wide gap", CLASSC),
+            (B.pair(B.pic("dice"), B.pic("lock")), r"a bet on every rule", BOUNDC),
+            (B.pic("shield_check"), r"one point changes little", TESTC),
+            (B.pair(D.crowd(), D.scales()), r"follow the best expert", CLASSC),
+            (B.pic("plateau"), r"a smoother mistake", TESTC),
+            (B.pic("double_descent"), r"down, up, down again", GOODC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 54, \ in eleven lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Vapnik and Chervonenkis's", "Empirical risk minimization", "VC bounds, and",
+                "Rademacher complexity and", "Localization and fast", "Margins for boosting", "PAC-Bayes and Gibbs",
+                "Stability, for ridge", "Online learning and", "Calibrated surrogate losses", "And double descent"]
+        head = label(r"Part 54, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part fifty-four in eleven lines. Vapnik and Chervonenkis's shattering. Empirical risk "
             "minimization and uniform convergence. VC bounds, and selection on the Board. Rademacher complexity and "
@@ -47,11 +51,7 @@ class Outro(StatsScene):
             "Online learning and regret. Calibrated surrogate losses. And double descent with benign overfitting."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

@@ -1223,6 +1223,180 @@ def separator():
     return g
 
 
+# ------------------------------------------------------------------------- small pictures for the recaps and boards
+def heart():
+    a = np.linspace(0, 2 * PI, 120)
+    return p([(0.16 * 16 * np.sin(u) ** 3, 0.16 * (13 * np.cos(u) - 5 * np.cos(2 * u) - 2 * np.cos(3 * u) - np.cos(4 * u))) for u in a], R, 0, R)
+
+
+def ruler():
+    g = VGroup(r(0, 0, 6.0, 1.5, Y))
+    return g.add(*[ln((-2.7 + 0.45 * k, 0.75), (-2.7 + 0.45 * k, 0.75 - (0.75 if k % 4 == 0 else 0.4)), BG, 7) for k in range(13)])
+
+
+def crowd_dots():
+    return VGroup(*[c(-2.2 + 1.1 * i, 1.65 - 1.1 * j, 0.36, Y if (i, j) == (3, 1) else B) for i in range(5) for j in range(4)])
+
+
+def nine_dots():
+    g = VGroup(p([(-1.5, 1.5), (3.0, 1.5), (-1.5, -3.0), (-1.5, 1.5), (1.5, -1.5)], Y, 11))
+    return g.add(*[c(-1.5 + 1.5 * i, 1.5 - 1.5 * j, 0.26, W) for i in range(3) for j in range(3)])
+
+
+def target():
+    return VGroup(*[c(0, 0, 2.5 - 0.62 * k, (R, W)[k % 2]) for k in range(4)], ar((3.1, 2.7), (0.12, 0.1), Y, 14, 0.6))
+
+
+def speaker():
+    g = VGroup(r(-2.0, 0, 1.1, 1.7, L), p([(-1.7, 0.85), (-0.3, 2.0), (-0.3, -2.0), (-1.7, -0.85)], W, 0, W))
+    return g.add(*[Arc(radius=q, start_angle=-0.7, angle=1.4, arc_center=[-0.2, 0, 0], stroke_width=13, color=B) for q in (0.9, 1.7, 2.5)])
+
+
+def puzzle():
+    def bit(x, y, col, dx, dy):
+        return VGroup(r(x, y, 2.1, 2.1, col, rad=0.08), c(x + dx * 1.1, y + dy * 1.1, 0.36, col))
+    return VGroup(bit(-1.1, 1.1, B, 1, 0), bit(1.1, 1.1, G, 0, -1), bit(-1.1, -1.1, V, 0, 1), bit(1.9, -1.8, Y, -1, 0))
+
+
+def pin():
+    return VGroup(p([(-1.25, 0.4), (1.25, 0.4), (0, -2.6)], R, 0, R), c(0, 0.9, 1.35, R), c(0, 0.9, 0.55, W))
+
+
+def pigeon():
+    body = blob([(-2.6, -0.9), (-1.2, 0.2), (0.6, 0.5), (1.3, 1.5), (2.0, 1.7), (2.3, 1.1), (1.9, 0.2), (1.2, -1.1), (-0.4, -1.4)], L)
+    return VGroup(ln((0.0, -1.2), (0.0, -2.2), O, 9), ln((0.6, -1.2), (0.6, -2.2), O, 9), body,
+                  blob([(-2.0, -0.7), (-0.6, 0.1), (0.7, -0.1), (0.2, -0.9), (-0.9, -1.0)], "#6F7C8E"),
+                  p([(2.2, 1.4), (2.95, 1.05), (2.2, 0.95)], O, 0, O), c(1.85, 1.3, 0.12, BG))
+
+
+def megaphone():
+    return VGroup(p([(-1.6, 0.6), (1.4, 1.9), (1.4, -1.9), (-1.6, -0.6)], Y, 0, Y), r(-1.9, 0, 0.9, 1.4, O), r(-1.0, -1.35, 0.6, 1.4, L),
+                  *[ln((1.9, y), (2.9, y * 1.7), W, 10) for y in (0.9, 0, -0.9)])
+
+
+def hand():
+    g = VGroup(r(0, -1.0, 2.4, 2.3, "#E8B48C", rad=0.6))
+    for x, h in ((-0.9, 1.9), (-0.3, 2.3), (0.3, 2.2), (0.9, 1.7)):
+        g.add(r(x, 0.0 + h / 2 - 0.4, 0.5, h, "#E8B48C", rad=0.25))
+    return g.add(r(1.5, -0.7, 0.55, 1.7, "#E8B48C", rad=0.27).rotate(-0.7))
+
+
+def mosaic_cells():
+    g = VGroup()
+    for j in range(4):
+        for i in range(5):
+            g.add(c(-2.2 + i * 1.05 + 0.52 * (j % 2), 1.4 - 0.92 * j, 0.5, (R, G, R, G, B)[(3 * i + 2 * j) % 5]))
+    return g
+
+
+def marshmallow():
+    return VGroup(Ellipse(width=5.4, height=1.3, stroke_width=0, fill_color=L, fill_opacity=1).move_to([0, -1.5, 0]),
+                  r(0, -0.35, 2.4, 2.1, W, rad=0.5), Ellipse(width=2.4, height=0.8, stroke_width=0, fill_color="#D9DEE6", fill_opacity=1).move_to([0, 0.6, 0]))
+
+
+def calendar():
+    g = VGroup(r(0, -0.2, 5.0, 4.4, W), r(0, 1.6, 5.0, 0.95, R))
+    for k in range(15):
+        g.add(r(-1.8 + 0.9 * (k % 5), 0.55 - 1.0 * (k // 5), 0.6, 0.6, G if k in (1, 4, 13) else "#C9D1DC"))
+    return g
+
+
+def compass():
+    return VGroup(c(0, 0, 2.5, D, W, 12), p([(0.5, 0.2), (1.2, 1.7), (-0.2, 0.5)], R, 0, R), p([(-0.5, -0.2), (-1.2, -1.7), (0.2, -0.5)], W, 0, W),
+                  p([(-0.45, 0.45), (1.3, 1.8), (0.45, -0.45)], R, 0, R), p([(-0.45, 0.45), (-1.3, -1.8), (0.45, -0.45)], W, 0, W), c(0, 0, 0.2, BG))
+
+
+def urn_balls():
+    g = VGroup(p([(-2.0, 1.8), (-2.2, -2.0), (2.2, -2.0), (2.0, 1.8)], W, 12))
+    for k, (x, y) in enumerate([(-1.5, -1.5), (-0.5, -1.5), (0.5, -1.5), (1.5, -1.5), (-1.0, -0.6), (0, -0.6), (1.0, -0.6), (-0.5, 0.3), (0.6, 0.3)]):
+        g.add(c(x, y, 0.45, R if k in (1, 4, 8) else B))
+    return g
+
+
+def fan():
+    g = VGroup(ax())
+    rng = np.random.default_rng(3)
+    for k in range(9):
+        y = np.cumsum(rng.normal(0, 0.28, 24))
+        g.add(p([(-3 + 0.25 * i, 0.2 + v) for i, v in enumerate([0, *y])], (B, Y, G)[k % 3], 6))
+    return g
+
+
+def funnel():
+    rng = np.random.default_rng(8)
+    g = VGroup(p([(0, 2.5), (-2.6, -2.2), (2.6, -2.2)], L, 6, close=True))
+    for k in range(22):
+        y = rng.uniform(-2.0, 1.6)
+        x = float(np.clip(rng.normal(0, 0.45), -0.9, 0.9)) * (2.5 - y) * 0.55
+        if not (x < -0.35 and y < -0.6):        # the small studies nobody saw
+            g.add(c(x, y, 0.15, Y))
+    return g
+
+
+def snip():
+    """A pair of scissors (``scissors`` is the supply-and-demand cross)."""
+    g = VGroup()
+    for k in (1, -1):
+        g.add(p([(-0.5, 0.35 * k), (3.0, -1.0 * k), (2.9, -0.65 * k), (-0.2, 0.75 * k)], W, 0, W), ring_(-1.55, 0.95 * k, 0.75, R, 20),
+              ln((-0.95, 0.55 * k), (0.2, 0.0), R, 20))
+    return g.add(c(0.55, 0, 0.14, BG))
+
+
+def cheese():
+    g = VGroup()
+    for k, holes in enumerate((((0.1, 0.9, 0.3), (-0.2, -0.7, 0.25)), ((0.1, 0.9, 0.3), (0.2, -0.2, 0.22)), ((0.1, 0.9, 0.3), (-0.1, -1.1, 0.28)))):
+        x = -1.9 + 1.7 * k
+        g.add(p([(x - 0.6, 1.7), (x + 0.6, 2.2), (x + 0.6, -1.7), (x - 0.6, -2.2)], Y, 0, Y))
+        g.add(*[Ellipse(width=q * 1.4, height=q * 2.2, stroke_width=0, fill_color=BG, fill_opacity=1).move_to([x + a, b, 0]) for a, b, q in holes])
+    return g.add(ar((-3.0, 0.9), (3.1, 0.9), R, 10))
+
+
+def venn():
+    return VGroup(c(-0.95, 0.6, 1.5, B, o=0.55), c(0.95, 0.6, 1.5, R, o=0.55), c(0, -0.95, 1.5, Y, o=0.55))
+
+
+def u_curve():
+    return VGroup(ax(), f(lambda x: -1.2 + 3.0 * np.exp(-2.2 * (x + 2.7)) + 3.6 * np.exp(-1.5 * (2.7 - x)), -2.7, 2.7, Y, 14))
+
+
+def skew():
+    fn = lambda x: -2.0 + 3.6 * ((x + 2.8) / 0.9) * np.exp(1 - (x + 2.8) / 0.9)  # noqa: E731
+    return VGroup(under(fn, -2.8, 3.0, B, 0.45), ax(), f(fn, -2.8, 3.0, B, 12), ln((-0.6, -2), (-0.6, 1.0), Y, 8))
+
+
+def outcomes():
+    g = VGroup()
+    for k, (x, y) in enumerate(((-1.2, 1.2), (1.2, 1.2), (-1.2, -1.2), (1.2, -1.2))):
+        ok = k in (0, 3)
+        g.add(r(x, y, 2.1, 2.1, D, G if ok else R))
+        g.add(p([(x - 0.5, y), (x - 0.12, y - 0.45), (x + 0.6, y + 0.5)], G, 16) if ok else
+              VGroup(ln((x - 0.45, y - 0.45), (x + 0.45, y + 0.45), R, 16), ln((x - 0.45, y + 0.45), (x + 0.45, y - 0.45), R, 16)))
+    return g
+
+
+def hues():
+    cols = ("#FF6B6B", "#FF9F43", "#FFD166", "#A8E05F", "#4CD98A", "#48D6C8", "#5AC8FA", "#6E8BFF", "#B79CFF", "#FF7AC6")
+    return VGroup(*[c(2.1 * np.cos(2 * PI * k / 10), 2.1 * np.sin(2 * PI * k / 10), 0.55, q) for k, q in enumerate(cols)])
+
+
+def needles():
+    rng = np.random.default_rng(4)
+    g = VGroup(*[ln((-3, y), (3, y), L, 6) for y in (-1.8, -0.6, 0.6, 1.8)])
+    for _ in range(11):
+        x, y, a = rng.uniform(-2.5, 2.5), rng.uniform(-1.9, 1.9), rng.uniform(0, PI)
+        dx, dy = 0.48 * np.cos(a), 0.48 * np.sin(a)
+        hit = any(min(y - dy, y + dy) <= q <= max(y - dy, y + dy) for q in (-1.8, -0.6, 0.6, 1.8))
+        g.add(ln((x - dx, y - dy), (x + dx, y + dy), Y if hit else B, 10))
+    return g
+
+
+def elephant():
+    g = VGroup(*[r(x, -1.35, 0.6, 1.7, "#7E8A9A", rad=0.15) for x in (-1.6, -0.75, 0.45, 1.1)])
+    g.add(Ellipse(width=4.2, height=2.7, stroke_width=0, fill_color=L, fill_opacity=1).move_to([-0.4, 0, 0]), c(1.75, 0.7, 1.05, L))
+    g.add(p([(2.55, 0.7), (2.85, -0.3), (2.75, -1.4), (3.15, -1.6)], L, 34), Ellipse(width=1.15, height=1.7, stroke_width=0, fill_color="#7E8A9A", fill_opacity=1).move_to([1.15, 0.7, 0]))
+    return g.add(c(2.15, 0.95, 0.11, BG), p([(-2.4, 0.3), (-2.85, -0.7)], L, 10))
+
+
 def _pictures() -> dict:
     """The drawings: the functions above that can be called with nothing (the strokes they are made of cannot)."""
     out = {}

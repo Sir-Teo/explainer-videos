@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych23.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,26 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"knowing a language is productive at every level: \ wugs, \ new sentences", WORD),
-            (r"words follow Zipf's law, \ and so does a typing monkey", STAT),
-            (r"common words are found faster; \ a spoken word narrows a cohort", WORD),
-            (r"words feed back into letters: \ the interactive activation model", MODEL),
-            (r"readers commit as they go; \ garden paths make them pay", RULE),
-            (r"reading time grows with surprisal, \ in ten stories and many corpora", STAT),
-            (r"infants and Psyche find words by transitional probabilities", SOUND),
-            (r"one network gives a U-shaped past tense; \ whether rules exist is argued", RULE),
-            (r"learning a language gets harder with the age of starting, \ late into the teens", WORD),
-            (r"language has a network of its own; \ claims that it reshapes other abilities mostly failed", LOST),
+            (B.pic("speech"), r"new words, new sentences", WORD),
+            (B.pic("phillips"), r"Zipf, and a typing monkey", STAT),
+            (B.pair(D.book(), D.magnifier()), r"common words come faster", WORD),
+            (B.pic("brain_grid"), r"words feed back to letters", MODEL),
+            (B.pic("maze"), r"garden paths cost time", RULE),
+            (B.pair(B.pic("explosion"), D.book()), r"surprise slows reading", STAT),
+            (D.chain(), r"infants find words", SOUND),
+            (D.neural_net(), r"a U-shaped past tense", RULE),
+            (B.pair(B.pic("hourglass"), B.pic("speech")), r"harder with age", WORD),
+            (B.pic("brain"), r"a network of its own", LOST),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 23, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Knowing a language", "Words follow Zipf's", "Common words are", "Knowledge of words",
+                "Readers commit to", "Reading time grows", "Infants, and Psyche", "A single network",
+                "Learning a language", "And language has"]
+        head = label(r"Part 23, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-three in ten lines. <bookmark mark='a'/> Knowing a language is productive at every level, "
             "from wugs to sentences never heard before. Words follow Zipf's law, and so does a monkey at a "
@@ -64,9 +61,8 @@ class Outro(VoiceoverScene):
             "harder with the age of starting, late into the teens. And language has a network of its own in the "
             "brain, while claims that it reshapes other abilities have mostly failed."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

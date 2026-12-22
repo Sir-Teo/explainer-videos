@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych37.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -62,27 +64,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"proposers offer about 40\%, \ and low offers are rejected at a cost", PERSON),
-            (r"five games: \ people are neither selfish nor saints", CROWD),
-            (r"kin, \ reciprocity, \ reputation and punishment make cooperation pay", GOOD),
-            (r"which strategy wins a tournament depends on the field and on noise", MODEL),
-            (r"public goods decay; \ punishment holds them up, \ unless it targets cooperators", AUTH),
-            (r"inequity aversion turns fairness into a utility function", MODEL),
-            (r"offers ranged from 26\% to 58\% across fifteen societies", CROWD),
-            (r"proximity and exposure make liking", GOOD),
-            (r"stated preferences do not predict desire in person; \ pair chemistry is unpredicted", PERSON),
-            (r"in-sample accuracy is not prediction: \ cross-validate", AUTH),
-            (r"relationships and survival are linked; \ the cause is open", YOU),
+            (B.pair(D.scales(), D.coin()), r"a low offer, refused", PERSON),
+            (B.pair(D.coin(), B.pic("heart")), r"neither selfish nor saints", CROWD),
+            (B.pair(B.pic("repeat"), D.person()), r"why helping pays", GOOD),
+            (D.trophy(), r"it depends on the field", MODEL),
+            (B.pair(B.pic("bucket"), D.coin()), r"the common pot decays", AUTH),
+            (B.pic("two_trends"), r"fairness as a utility", MODEL),
+            (B.pic("world"), r"fifteen societies", CROWD),
+            (B.pair(D.house(), D.house()), r"near makes dear", GOOD),
+            (B.pair(D.phone(), B.pic("heart")), r"what we say we want", PERSON),
+            (B.pair(B.pic("snip"), B.pic("scatter")), r"fit is not prediction", AUTH),
+            (B.pair(D.hospital(), D.person()), r"friends and survival", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 37, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Proposers offer about", "Across five games", "Kin, reciprocity, reputation", "Which strategy wins",
+                "Public goods decay", "Inequity aversion turns", "Offers ranged from", "Proximity and exposure",
+                "Stated preferences don't", "In-sample accuracy isn't", "And relationships and"]
+        head = label(r"Part 37, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-seven in eleven lines. <bookmark mark='a'/> Proposers offer about forty percent, and low "
             "offers are rejected at a cost. Across five games, people are neither selfish nor saints. Kin, "
@@ -94,9 +91,8 @@ class Outro(VoiceoverScene):
             "accuracy isn't prediction, so cross-validate. And relationships and survival are linked, while the "
             "cause is still open."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

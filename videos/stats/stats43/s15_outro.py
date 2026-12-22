@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats43.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Vitali: \ not every set has a size", BADC), (r"$\sigma$-algebras; \ $\pi$--$\lambda$; \ Carath\'eodory", LAWC),
-            (r"$X$: \ a measurable map; \ its law, \ a push-forward", LAWC), (r"MCT, \ Fatou, \ DCT; \ uniform integrability", GOODC),
-            (r"products, \ Fubini, \ Kolmogorov's extension", GOODC), (r"Borel--Cantelli; \ the 0--1 laws", S.ACCENT),
-            (r"the strong law: \ three series, \ Etemadi", S.ACCENT), (r"weak convergence: \ four distances, \ Skorokhod", WASC),
-            (r"characteristic functions: \ uniqueness, \ continuity", WASC), (r"Lindeberg--Feller; \ Stein: \ $1/\sqrt n$, \ 0.4748", S.PRIOR),
-            (r"stable laws; \ large deviations: \ $e^{-nI(a)}$", S.PRIOR), (r"extremes: \ max-stability, \ the GEV", S.PRIOR),
+            (B.pair(B.pic("ruler"), B.pic("eye_crossed")), r"some sets have no size", BADC),
+            (B.pic("blocks_tower"), r"build sets from sets", LAWC),
+            (B.pic("transport"), r"chance, moved to numbers", LAWC),
+            (label(r"$\lim\!\int = \int\!\lim$", font_size=60), r"when limits pass", GOODC),
+            (B.pic("matrix"), r"one axis at a time", GOODC),
+            (B.pair(B.pic("dice"), B.pic("repeat")), r"once, or for ever", S.ACCENT),
+            (B.pic("fan"), r"averages settle", S.ACCENT),
+            (B.pic("map_dots"), r"four distances", WASC),
+            (B.pic("wave"), r"a wave for each law", WASC),
+            (B.pic("bell"), r"sums turn into a bell", S.PRIOR),
+            (B.pic("phillips"), r"tails that stay", S.PRIOR),
+            (D.storm(), r"the biggest of many", S.PRIOR),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 43, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Vitali showed that", "so probabilities live", "A random variable", "Monotone and dominated",
+                "Product measures, Fubini", "Borel–Cantelli decides what", "The strong law", "Weak convergence has",
+                "characteristic functions determine", "under Feller's maximal-variance", "Beyond the normal",
+                "and the extreme-value"]
+        head = label(r"Part 43, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-three in twelve lines. <bookmark mark='a'/> Vitali showed that not every set can have a size,"
             " so probabilities live on sigma-algebras, built from intervals by Carathéodory's theorem and pinned down"
@@ -53,8 +59,7 @@ class Outro(StatsScene):
             "normal lie stable laws, exponential large deviations, and the extreme-value laws."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=36.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

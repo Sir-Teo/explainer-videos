@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych16.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,26 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a response that comes, \ goes, \ and comes back", YOU),
-            (r"Pavlov: \ signals come to predict; \ the response prepares, \ it does not substitute", CS),
-            (r"Thorndike and Skinner: \ consequences shape action; \ schedules leave signatures", CR),
-            (r"Little Albert: \ a demonstration, \ retold larger than it was", GREY_A),
-            (r"contingency, \ not pairing: \ Rescorla's random control, \ and $\Delta P$", US),
-            (r"blocking: \ learning is driven by surprise", CUE_A),
-            (r"Rescorla-Wagner: \ gradient descent on a prediction error, \ with its asymptote at $\Delta P$", CR),
-            (r"extinction is new learning bound to context: \ renewal, \ recovery, \ relapse", INHIB),
-            (r"attention, \ time and choice: \ learned $\alpha$, \ scalar timing, \ matching by melioration", CONTEXT),
-            (r"biology sets limits: \ taste and sickness, \ instinctive drift, \ learning by watching", US),
+            (B.pair(D.sparks(), B.pic("repeat")), r"a response comes and goes", YOU),
+            (B.pic("bell_ring"), r"signals come to predict", CS),
+            (B.pic("pigeon"), r"consequences shape action", CR),
+            (D.newspaper(), r"Little Albert, retold larger", GREY_A),
+            (B.pic("two_crowds"), r"contingency, not pairing", US),
+            (B.pic("explosion"), r"surprise drives learning", CUE_A),
+            (B.pic("growth_line"), r"descend the prediction error", CR),
+            (B.pair(B.pic("door"), B.pic("repeat")), r"extinction can relapse", INHIB),
+            (B.pair(B.pic("eye"), B.pic("clock")), r"attention, time and choice", CONTEXT),
+            (B.pair(D.burger(), D.bed()), r"taste and sickness", US),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 16, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A conditioned response", "Pavlov's signals come", "Thorndike and Skinner", "Little Albert was",
+                "Rescorla showed that", "and Kamin that", "The Rescorla-Wagner rule", "Extinction is new",
+                "Attention is learned", "And biology sets"]
+        head = label(r"Part 16, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixteen in ten lines. <bookmark mark='a'/> A conditioned response comes, goes in extinction, and "
             "comes back. Pavlov's signals come to predict, and the response prepares the animal for what's coming. "
@@ -64,9 +61,8 @@ class Outro(VoiceoverScene):
             "scale of its own, and choices match their rewards by melioration. And biology sets limits: taste goes "
             "with sickness, animals drift back to instinct, and people learn by watching."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=44.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

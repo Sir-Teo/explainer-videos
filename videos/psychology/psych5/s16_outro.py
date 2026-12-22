@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych5.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -37,30 +39,22 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        i, c = load("ions"), load("cable")
         items = [
-            (r"Galvani: \ nerves are electrical. \ Helmholtz: \ and far too slow to be wires", DATA),
-            (r"the nervous system is separate cells, \ and a neuron has a direction", VOLT),
-            (rf"a difference in concentration is a battery: \ $E_K = {i['nernst']['K']:.0f}$ mV, \ "
-             rf"$E_{{Na}} = {i['nernst']['Na']:+.0f}$ mV", K),
-            (r"the voltage moves because doors open, \ not because the salt moves", NA),
-            (r"the membrane is a leaky capacitor: \ it adds up a few milliseconds", LEAK),
-            (r"the voltage clamp: \ sodium on fast and off by itself, \ potassium late", GATE["m"]),
-            (r"four equations, fitted to the clamp, give threshold, one size, a dead time", MODEL),
-            (rf"on a cable the signal renews itself: \ {c['velocity']:.1f} m/s computed, {c['observed']} measured",
-             MODEL),
-            (r"two variables keep the behaviour; \ one keeps the rate", GATE["n"]),
-            (r"strength is carried by rate; \ and a cell with dendrites is more than a switch", THRESH),
+            (D.sparks(), r"nerves are electrical", DATA),
+            (B.pic("neuron"), r"separate cells, one direction", VOLT),
+            (D.battery(), r"a difference in salt is a battery", K),
+            (B.pic("door"), r"doors open, salt barely moves", NA),
+            (B.pic("bucket"), r"a leaky bucket adds things up", LEAK),
+            (B.pic("gauge_face"), r"the voltage clamp", GATE["m"]),
+            (B.pic("spike"), r"one size, then a dead time", MODEL),
+            (B.pic("cable_cut"), r"the signal renews itself", MODEL),
+            (B.pic("ellipse_cloud"), r"two variables keep the behaviour", GATE["n"]),
+            (B.pic("bars_two"), r"strength is a rate", THRESH),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t}", font_size=32, color=col) for k, (t, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 5, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Galvani showed that", "The nervous system", "A difference in", "The voltage moves",
+                "The membrane is", "The voltage clamp", "Four equations fitted", "On a cable", "Two variables keep",
+                "And strength is"]
+        head = label(r"Part 5, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part five in ten lines. <bookmark mark='a'/> Galvani showed that nerves are electrical, and "
             "Helmholtz that they're far too slow to be wires. The nervous system is made of separate cells, "
@@ -74,8 +68,7 @@ class Outro(VoiceoverScene):
             "strength is carried by the rate of signals, in a cell that's more than a switch."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.9), run_time=44.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

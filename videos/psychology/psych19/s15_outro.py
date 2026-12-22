@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych19.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,26 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"span counts chunks, \ not bits: \ recode, \ and the span grows", EXEC),
-            (r"a large icon fades in a second; \ report, \ not seeing, \ is the bottleneck", MODEL),
-            (r"forgetting in seconds is crowding, \ not decay: \ the first trial forgets nothing", LOST),
-            (r"a system, \ not a store: \ the loop holds about two seconds of speech", LOOP),
-            (r"memory scanning is linear, \ and a parallel model can draw the same line", MEM),
-            (r"without rehearsal, \ about four: \ $K = N(H - F)$", MEM),
-            (r"precision falls continuously with load; \ variable precision fits the open data best", MODEL),
-            (r"a ring of neurons holds a bump, \ which diffuses: \ memory blurs with time", MEM),
-            (r"working memory tracks reasoning, \ but training it does not raise reasoning", LOST),
-            (r"a small workspace may be a budget spent well, \ not a defect", EXEC),
+            (D.chain(), r"chunks, not bits", EXEC),
+            (B.pair(D.tv(), B.pic("hourglass")), r"an image gone in a second", MODEL),
+            (D.crowd(), r"crowding, not decay", LOST),
+            (B.pair(B.pic("repeat"), B.pic("speech")), r"two seconds of speech", LOOP),
+            (B.pair(B.pic("lineup"), B.pic("clock")), r"scanning is linear", MEM),
+            (B.pic("slots"), r"about four", MEM),
+            (B.pic("bell_shift"), r"more items, less precision", MODEL),
+            (B.pic("ring"), r"a bump that drifts", MEM),
+            (B.pair(B.pic("dumbbell"), B.pic("brain")), r"training does not raise reasoning", LOST),
+            (D.coin_stack(), r"a budget, not a defect", EXEC),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 19, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Span counts chunks", "A large visual", "Forgetting in seconds", "Working memory is",
+                "Scanning it takes", "Without rehearsal, people", "Precision falls continuously", "A ring of",
+                "Working memory tracks", "And the small"]
+        head = label(r"Part 19, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part nineteen in ten lines. <bookmark mark='a'/> Span counts chunks, not bits, so recoding makes it grow. "
             "A large visual icon fades within a second, and reporting, not seeing, is the bottleneck. Forgetting in "
@@ -65,9 +62,8 @@ class Outro(VoiceoverScene):
             "does not raise reasoning. And the small size of the workspace may be a budget well spent, rather than a "
             "defect."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

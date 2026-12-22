@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych51.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -64,28 +66,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"error is designed in: \ shape, \ position and compatibility", WHITE),
-            (r"Fitts's and Hick's laws predict movement and choice time", SYMP),
-            (r"slips, \ lapses, \ mistakes and violations need different fixes", SYMP),
-            (r"show the state, \ not the command", MODEL),
-            (r"workload is several resources, \ measured several ways", MODEL),
-            (r"vigilance falls within the first half hour", PERSON),
-            (r"rare targets raise the criterion", PERSON),
-            (r"awareness fails most often at perception", PERSON),
-            (r"reliable automation leaves an unready human", AUTH),
-            (r"an alarm is a criterion; \ trust is a second one", AUTH),
-            (r"defences fail together through shared causes", GOOD),
-            (r"fatigue is a measured, \ manageable risk", YOU),
+            (B.pic("lever"), r"error is designed in", WHITE),
+            (B.pic("target"), r"Fitts and Hick", SYMP),
+            (B.pic("chain_break"), r"four errors, four fixes", SYMP),
+            (B.pic("light_bulb"), r"show the state", MODEL),
+            (B.pair(D.battery(), D.battery()), r"workload is several things", MODEL),
+            (B.pair(B.pic("radar"), B.pic("clock")), r"the first half hour", PERSON),
+            (B.pic("lineup"), r"rare targets are missed", PERSON),
+            (B.pic("eye_crossed"), r"most often, not perceived", PERSON),
+            (B.pair(D.robot_arm(), D.person()), r"reliable, then unready", AUTH),
+            (B.pic("bell_ring"), r"an alarm is a line drawn", AUTH),
+            (B.pic("cheese"), r"holes that line up", GOOD),
+            (B.pair(D.moon(), B.pic("gauge_face")), r"fatigue, managed", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 51, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Error is designed", "Fitts's and Hick's", "Slips, lapses, mistakes", "Show the state",
+                "Workload is several", "Vigilance falls within", "Rare targets raise", "Awareness fails most",
+                "Reliable automation leaves", "An alarm is", "Defences fail together", "And fatigue is"]
+        head = label(r"Part 51, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-one in twelve lines. <bookmark mark='a'/> Error is designed in, through shape, position and "
             "compatibility. Fitts's and Hick's laws predict movement and choice time. Slips, lapses, mistakes and "
@@ -95,9 +92,8 @@ class Outro(VoiceoverScene):
             "trust is a second one. Defences fail together through shared causes. And fatigue is a measured, "
             "manageable risk."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

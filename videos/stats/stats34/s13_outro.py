@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats34.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -58,20 +60,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Breiman's two cultures, \ and the replies", PREDC), (r"Rashomon: \ equal accuracy, \ different stories", TREEC),
-            (r"forests: \ $\rho\sigma^2 + (1 - \rho)\sigma^2/B$", TREEC), (r"IJ intervals: \ variance, \ not bias", MISSC),
-            (r"boosting: \ stagewise additive modelling", BOOSTC), (r"CV estimates Err, \ not $\mathrm{Err}_{XY}$", CALC),
-            (r"calibration: \ Platt, \ isotonic, \ temperature", CALC), (r"the quantile lemma: \ split conformal", BANDC),
-            (r"jackknife+ and CV+; \ CQR's adaptive bands", BANDC), (r"weighted conformal; \ adaptive conformal online", BANDC),
-            (r"prediction sets; \ Mondrian; \ conformal $p$-values", BANDC), (r"PPI: \ guesses plus a rectifier; \ PPI++", GUESSC),
+            (B.pic("two_docs"), r"two cultures", PREDC),
+            (B.pic("two_paths"), r"equal scores, new stories", TREEC),
+            (B.pair(B.pic("multiply_tree"), B.pic("multiply_tree")), r"many trees, averaged", TREEC),
+            (B.pic("intervals"), r"how sure is a forest?", MISSC),
+            (B.pic("blocks_tower"), r"fix the last mistake", BOOSTC),
+            (D.magnifier(), r"what does CV measure?", CALC),
+            (B.pic("target"), r"does 70\% mean 70\%?", CALC),
+            (B.pic("conformal"), r"a band that must cover", BANDC),
+            (B.pair(B.pic("snip"), B.pic("hist")), r"leave one out, plus", BANDC),
+            (B.pic("weights"), r"the world has moved", BANDC),
+            (B.pic("slots"), r"a set, not a guess", BANDC),
+            (B.pair(B.pic("robot_head"), B.pic("clipboard")), r"guesses, corrected", GUESSC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 34, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Breiman told statisticians", "Many models predict", "A forest's variance",
+                "The infinitesimal jackknife", "Boosting is forward", "Cross-validation estimates the",
+                "Probabilities can be", "The quantile lemma", "The jackknife plus", "Weighting repairs a",
+                "Prediction sets admit", "And prediction-powered inference"]
+        head = label(r"Part 34, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-four in twelve lines. <bookmark mark='a'/> Breiman told statisticians that algorithms had won "
             "prediction, and Cox and Efron replied that prediction is not all of science. Many models predict equally well "
@@ -85,8 +91,7 @@ class Outro(StatsScene):
             "turns biased guesses into valid estimates with a rectifier."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

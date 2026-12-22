@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats16.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Efron's question: \ the SE of $r$", BOOT), (r"permutation tests from exchangeability", NULLC),
-            (r"the sign test; \ Fisher's sign flip", RANK), (r"Wilcoxon's signed rank; \ Hodges--Lehmann", RANK),
-            (r"Mann--Whitney $U$ = the AUC", RANK), (r"Kruskal--Wallis, \ Friedman, \ Spearman, \ Kendall", RANK),
-            (r"efficiency: \ $3/\pi$, \ never below 0.864", OBS), (r"the jackknife: \ bias, \ SE, \ influence", BOOT),
-            (r"the bootstrap: \ two worlds", BOOT), (r"percentile, \ basic, \ $t$, \ BCa", BOOT),
-            (r"the maximum: \ a spike of $1 - 1/e$", RES), (r"cross-validation and optimism", FIT),
-            (r"kernel densities and the bandwidth", S.ALT),
+            (B.pair(D.magnifier(), B.pic("scatter")), r"how sure is $r$?", BOOT),
+            (B.pic("shuffle"), r"shuffle the labels", NULLC),
+            (D.coin(), r"flip the signs", RANK),
+            (B.pic("steps"), r"rank the differences", RANK),
+            (B.pic("curves_race"), r"who beats whom?", RANK),
+            (B.pic("lineup"), r"more groups, more ranks", RANK),
+            (D.trophy(), r"almost no loss", OBS),
+            (B.pair(B.pic("snip"), B.pic("hist")), r"leave one out", BOOT),
+            (B.pair(B.pic("repeat"), B.pic("urn_balls")), r"resample the sample", BOOT),
+            (B.pic("intervals"), r"four intervals", BOOT),
+            (B.pic("spike"), r"it fails at the maximum", RES),
+            (B.pic("two_docs"), r"test on what you held out", FIT),
+            (B.pic("bumps"), r"how smooth?", S.ALT),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=27, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 16, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Efron asked for", "Permutation tests give", "The sign test", "Wilcoxon's signed rank",
+                "Mann and Whitney's", "Ranks extend to", "They cost four", "The jackknife estimates",
+                "The bootstrap mirrors", "Its intervals come", "For a maximum",
+                "Cross-validation measures prediction", "and kernel estimates"]
+        head = label(r"Part 16, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixteen in thirteen lines. <bookmark mark='a'/> Efron asked for the standard error of a correlation from "
             "fifteen law schools, without a normal model. Permutation tests give exact p-values whenever the null makes the data "
@@ -53,8 +59,7 @@ class Outro(StatsScene):
             "bins, if the bandwidth is right."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=30.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

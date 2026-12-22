@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych3.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -35,29 +37,21 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        d, ts = archive.STEVENS_1946.data, load("truescore")
         items = [
-            (rf"{d['final_report']}: \ a committee cannot agree whether a sensation can be measured", KANT),
-            (r"Stevens: \ ask what a number survives; \ four kinds of scale", SCALE["interval"]),
-            (r"an order with enough structure gives a scale, \ with nothing added to anything", SCALE["ordinal"]),
-            (r"``it fits me'' proves nothing: \ a measure has to tell people apart", P.ACCENT),
-            (rf"$X = T + E$; \ reliability is the true share of the variance, \ {r2(ts['reliability'])} for our "
-             r"ten questions", TRUE),
-            (r"error shrinks correlations; \ Spearman's correction restores them, at a price", OBS),
-            (r"longer tests are better; \ alpha is a lower bound, and not a test of one dimension", "#F2A65A"),
-            (r"validity is an argument: \ agree with other methods, differ from other traits", "#B48EF0"),
-            (r"a new name is not a new thing; \ a construct may be a hidden cause or a tangle", GRIT),
-            (r"people can report what, not why; \ and the best experiments make poor tests", "#7BD88F"),
+            (B.pair(D.gavel(), B.pic("thermometer")), r"can a sensation be measured?", KANT),
+            (B.pic("head_ruler"), r"what does a number survive?", SCALE["interval"]),
+            (B.pic("steps"), r"an order can make a scale", SCALE["ordinal"]),
+            (B.pair(D.magnifier(), D.person()), r"``it fits me'' proves nothing", P.ACCENT),
+            (label(r"$X = T + E$", font_size=60), r"a true score plus error", TRUE),
+            (B.pic("scatter"), r"error shrinks correlations", OBS),
+            (B.pair(B.pic("clipboard"), B.pic("clipboard")), r"longer tests are better", "#F2A65A"),
+            (B.pic("matching"), r"validity is an argument", "#B48EF0"),
+            (B.pic("mask"), r"a new name, not a new thing", GRIT),
+            (B.pair(B.pic("speech"), B.pic("brain")), r"people report what, not why", "#7BD88F"),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=32, color=c) for i, (t, c) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 3, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A committee of", "Stevens replied by", "An order with", "A description that", "A score is",
+                "Error shrinks every", "Longer tests are", "Validity is an", "A new name", "And people can"]
+        head = label(r"Part 3, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part three in ten lines. <bookmark mark='a'/> A committee of physicists and psychologists couldn't "
             "agree whether a sensation can be measured. Stevens replied by asking what a number survives, and "
@@ -71,8 +65,7 @@ class Outro(VoiceoverScene):
             "tell you what, but not why; while the tasks that never fail make poor tests of a person."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.75), run_time=42.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

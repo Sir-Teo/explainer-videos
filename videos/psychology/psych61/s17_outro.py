@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych61.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -67,28 +69,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"life outcomes have low predictability ceilings", WHITE),
-            (r"explain and predict: \ score causal models out of sample", MODEL),
-            (r"many labs: \ most heterogeneity is small", GOOD),
-            (r"size fixes noise, \ not selection or validity", AUTH),
-            (r"most participants and authors are still WEIRD, \ and English", AUTH),
-            (r"experiments as spaces, \ with surrogate models", MODEL),
-            (r"machines can search theory space; \ people judge", PERSON),
-            (r"theories as code make risky predictions", PERSON),
-            (r"selection on publications breeds bad methods", AUTH),
-            (r"digital traces need validation at the right level", SYMP),
-            (r"automate tasks, \ not responsibility", SYMP),
-            (r"rank reforms by evidence: \ power and registered reports first", YOU),
+            (B.pic("crystal"), r"a ceiling on prediction", WHITE),
+            (B.pic("causal_graph"), r"causes, scored out of sample", MODEL),
+            (B.pic("world"), r"labs differ less than feared", GOOD),
+            (D.crowd(), r"size cures noise only", AUTH),
+            (B.pair(B.pic("pin"), B.pic("world")), r"still WEIRD, and English", AUTH),
+            (B.pic("matrix"), r"experiments as spaces", MODEL),
+            (D.robot_arm(), r"machines search, people judge", PERSON),
+            (B.pic("code_page"), r"theories as code", PERSON),
+            (D.newspaper(), r"selection breeds bad methods", AUTH),
+            (B.pair(D.phone(), B.pic("ruler")), r"check what traces measure", SYMP),
+            (D.gear(), r"automate tasks, not duty", SYMP),
+            (B.pic("steps"), r"rank reforms by evidence", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 61, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Life outcomes have", "To explain and", "Across many labs", "Size fixes noise",
+                "Most participants and", "Experiments can be", "Machines can search", "Theories written as",
+                "Selection on publications", "Digital traces need", "Automate tasks, not", "And rank reforms"]
+        head = label(r"Part 61, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-one in twelve lines. <bookmark mark='a'/> Life outcomes have low ceilings of predictability. "
             "To explain and predict, score causal models out of sample. Across many labs, most heterogeneity is "
@@ -98,9 +95,8 @@ class Outro(VoiceoverScene):
             "breeds bad methods. Digital traces need validation at the right level. Automate tasks, not "
             "responsibility. And rank reforms by evidence, with power and registered reports first."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

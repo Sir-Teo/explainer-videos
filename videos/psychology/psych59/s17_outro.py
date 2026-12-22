@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych59.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -61,28 +63,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"robust group effects can be unreliable individual measures", WHITE),
-            (r"theory-driven and data-driven routes need the same discipline", MODEL),
-            (r"compulsivity goes with less model-based control", MODEL),
-            (r"anxiety and volatility: \ an idea with mixed evidence", MODEL),
-            (r"mood as an integral of prediction errors", MODEL),
-            (r"more trials, \ hierarchical models, \ many sessions", GOOD),
-            (r"circular clusters always differ in symptoms; \ check stability", AUTH),
-            (r"in-sample accuracy does not travel", AUTH),
-            (r"choice rules need four times the sample", PERSON),
-            (r"stimulation and psychedelics: \ sham, \ blinding, \ size", PERSON),
-            (r"phones: \ small samples' strong correlations shrink", SYMP),
-            (r"five tests for a target; \ none passed yet", YOU),
+            (B.pic("scatter"), r"a sure effect, an unsure score", WHITE),
+            (B.pic("two_paths"), r"two routes, one discipline", MODEL),
+            (B.pair(B.pic("lock"), B.pic("repeat")), r"habit over planning", MODEL),
+            (D.storm(), r"anxiety: mixed evidence", MODEL),
+            (B.pic("bumps"), r"mood adds up surprises", MODEL),
+            (B.pic("calendar"), r"more trials, more days", GOOD),
+            (B.pic("ellipse_cloud"), r"clusters always differ", AUTH),
+            (B.pair(B.pic("snip"), B.pic("scatter")), r"fit does not travel", AUTH),
+            (D.crowd(), r"four times the sample", PERSON),
+            (B.pair(B.pic("two_chairs"), D.pill_bottle()), r"sham, blinding, size", PERSON),
+            (D.phone(), r"strong, until large", SYMP),
+            (B.pic("target"), r"five tests, none passed", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 59, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Robust group effects", "The theory-driven and", "Compulsivity goes with", "Anxiety and volatility",
+                "Mood may be", "More trials, hierarchical", "Circular clusters always", "In-sample accuracy doesn't",
+                "Choice rules need", "Stimulation and psychedelics", "Phones' strong correlations", "And there are"]
+        head = label(r"Part 59, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-nine in twelve lines. <bookmark mark='a'/> Robust group effects can be unreliable measures of "
             "individuals. The theory-driven and data-driven routes need the same discipline. Compulsivity goes with "
@@ -93,9 +90,8 @@ class Outro(VoiceoverScene):
             "Phones' strong correlations from small samples shrink. And there are five tests for a target, and none "
             "has been passed yet."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

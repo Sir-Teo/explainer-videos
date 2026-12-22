@@ -60,6 +60,9 @@ if not isinstance(_svg_mobject.SVG_HASH_TO_MOB_MAP, _BoundedCache):
 _BOOKMARK = re.compile(r"<bookmark\s+mark\s*=\s*['\"]([^'\"]+)['\"]\s*/>")
 
 
+LATE = 0.4      # seconds a picture may trail its bookmark before it is worth a line in an audit
+
+
 def _strip_bookmarks(text: str) -> tuple[str, dict[str, int]]:
     """Return clean text and {mark: index of the word (token) that follows it}."""
     marks: dict[str, int] = {}
@@ -74,12 +77,23 @@ def _strip_bookmarks(text: str) -> tuple[str, dict[str, int]]:
     return clean, marks
 
 
+def find_words(phrase: str, said: list[str]) -> int:
+    """Where ``phrase`` starts in ``said``, ignoring case and punctuation."""
+    bare = lambda w: re.sub(r"[^\w]", "", w).lower()  # noqa: E731
+    want, have = [bare(w) for w in phrase.split()], [bare(w) for w in said]
+    for k in range(len(have) - len(want) + 1):
+        if have[k:k + len(want)] == want:
+            return k
+    raise ValueError(f"the narration does not say {phrase!r}: {' '.join(said[:12])}...")
+
+
 class VoiceoverTracker:
     def __init__(self, scene: Scene, utt: tts.Utterance, marks: dict[str, int], start: float):
         self.scene = scene
         self.utt = utt
         self.marks = marks
         self.start = start
+        self.said: list[str] = []       # the English words, to find a phrase in (`mark_time`)
 
     @property
     def duration(self) -> float:
@@ -93,8 +107,15 @@ class VoiceoverTracker:
         return max(minimum, self.duration - self.elapsed())
 
     def mark_time(self, mark: str) -> float:
-        idx = self.marks[mark]
+        """Seconds into the line at which ``mark`` falls: a bookmark, or a few words of the English narration itself
+        (in another language, the same share of the way through)."""
         words = self.utt.words
+        if mark in self.marks:
+            idx = self.marks[mark]
+        else:
+            idx = find_words(mark, self.said)
+            if lang.LANG != "en":
+                return self.duration * idx / len(self.said)
         if idx >= len(words):
             return self.duration
         return words[idx].start
@@ -107,6 +128,8 @@ class VoiceoverTracker:
         dt = self.mark_time(mark) - self.elapsed()
         if dt > 1 / 60:
             self.scene.wait(dt)
+        elif dt < -LATE and hasattr(self.scene, "_late"):
+            self.scene._late.append({"mark": mark, "late": round(-dt, 2), "line": " ".join(self.said[:8])})
 
 
 class VoiceoverScene(Scene):
@@ -116,6 +139,7 @@ class VoiceoverScene(Scene):
         super().setup()
         self._narration: list[dict] = []
         self._marks: list[dict] = []
+        self._late: list[dict] = []     # pictures that came after their words (tools/watch_audit.py lists them)
 
     def mark(self, name: str) -> None:
         """Record a named moment of the scene (``title``, ``run``, ...) in its ``.narration.json``, for whatever
@@ -131,6 +155,7 @@ class VoiceoverScene(Scene):
         start = self.renderer.time
         self._add_narration(str(utt.audio_path), gain)
         tracker = VoiceoverTracker(self, utt, marks, start)
+        tracker.said = _BOOKMARK.sub(" ", raw).split()
         yield tracker
         left = utt.duration - tracker.elapsed()
         if left > 1 / 60:

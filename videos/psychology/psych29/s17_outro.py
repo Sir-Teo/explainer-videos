@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych29.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -62,27 +64,20 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"James: \ the feeling is the body, \ perceived; \ Cannon: \ the body is too slow and too alike", BODY),
-            (r"two factors, \ as inference: \ unexplained arousal gets a cause; \ the strong version failed", COG),
-            (r"six faces, \ recognized with a list to choose from, \ and less without one", FACE),
-            (r"a map of feelings: \ two dimensions, \ from 1962 data, \ and from you", PLEAS),
-            (r"constructed emotion: \ categories built from core affect and concepts", COG),
-            (r"a pen in the teeth: \ 0.82 points, \ then 0.03 in seventeen laboratories, \ and $d \approx 0.2$ "
-             r"across 286 effects", UNPL),
-            (r"appraisal: \ an emotion as an evaluation of an event, \ computed", COG),
-            (r"two roads to the amygdala; \ S.\,M., \ without fear of the world, \ but not of suffocation", FEAR),
-            (r"reappraise early; \ we misjudge how long feelings last; \ money plateaus for the unhappiest", PLEAS),
-            (r"a ratio from fluid dynamics, \ withdrawn after a student checked the mathematics", LOST),
+            (B.pair(B.pic("heart"), B.pic("brain")), r"is the feeling the body?", BODY),
+            (B.pair(B.pic("lever"), B.pic("speech")), r"arousal looks for a cause", COG),
+            (B.pair(B.pic("mask"), B.pic("clipboard")), r"six faces, and a list", FACE),
+            (B.pic("ellipse_cloud"), r"two dimensions of feeling", PLEAS),
+            (B.pic("blocks_tower"), r"emotion, constructed", COG),
+            (B.pair(B.pic("quill"), B.pic("mask")), r"a pen in the teeth", UNPL),
+            (D.scales(), r"an event, appraised", COG),
+            (B.pair(B.pic("two_paths"), B.pic("brain")), r"two roads to fear", FEAR),
+            (B.pair(B.pic("hourglass"), D.coin_stack()), r"feelings fade sooner than we think", PLEAS),
+            (B.pic("seal"), r"a ratio, withdrawn", LOST),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 29, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["James said the", "The two-factor theory", "Six faces are", "A map of", "Constructed emotion builds",
+                "A pen in", "Appraisal treats an", "There are two", "Reappraise early; we", "And a ratio"]
+        head = label(r"Part 29, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-nine in ten lines. <bookmark mark='a'/> James said the feeling is the body, perceived, and "
             "Cannon answered that the body is too slow and too much alike across emotions. The two-factor theory, "
@@ -97,9 +92,8 @@ class Outro(VoiceoverScene):
             "and money stops helping only the unhappiest. And a ratio borrowed from fluid dynamics was withdrawn "
             "after a student checked the mathematics."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

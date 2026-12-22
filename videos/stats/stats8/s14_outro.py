@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats8.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,27 +26,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Student's cards: \ $1.96$ covers 87\%", DATA),
-            (r"sampling distributions; \ SE $= \sigma/\sqrt n$", SIM),
-            (r"$n - 1$: \ a dimension", S.ACCENT),
-            (r"Fisher's rotation: \ $\bar x \perp s^2$", S.PRIOR),
-            (r"$\chi^2$ and Cochran", EXACT),
-            (r"Student's $t$: \ a scale mixture", EXACT),
-            (r"$F$: \ ratios of variances", S.POST),
-            (r"MSE $=$ variance $+$ bias$^2$; \ $n + 1$", S.ACCENT),
-            (r"plug-in and consistency", S.LIK),
-            (r"ratios: \ Laplace's 28 million", DATA),
-            (r"the finite-population correction", EXACT),
-            (r"the Coverage Board's first rows", S.KEPT),
-            (r"$t$ is robust; \ $F$ for variances is not", RESID),
+            (B.pair(B.pic("teacup"), B.pic("four_cards")), r"Student's cards", DATA),
+            (B.pic("bell_shift"), r"averages vary less", SIM),
+            (label(r"$n - 1$", font_size=60), r"one dimension used", S.ACCENT),
+            (B.pair(B.pic("repeat"), B.pic("scatter")), r"rotate, and split", S.PRIOR),
+            (B.pic("spectrum"), r"sums of squares", EXACT),
+            (B.pic("bell"), r"Student's wider bell", EXACT),
+            (D.scales(), r"ratios of spreads", S.POST),
+            (B.pic("target"), r"bias and spread", S.ACCENT),
+            (B.pic("growth_line"), r"closer with more data", S.LIK),
+            (B.pic("world"), r"count France by ratio", DATA),
+            (B.pic("bucket"), r"nearly all of a small world", EXACT),
+            (B.pic("exam"), r"did 95\% cover?", S.KEPT),
+            (B.pic("dumbbell"), r"which test is robust?", RESID),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=30, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.44),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.44)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 8, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Gosset's shuffled cards", "A statistic has", "The n minus", "residuals live in",
+                "independent of each", "Student's t, a", "and F, a", "Mean squared error", "and among constant",
+                "Laplace estimated France's", "the finite-population correction", "The Coverage Board",
+                "And the t-test"]
+        head = label(r"Part 8, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eight in thirteen lines. <bookmark mark='a'/> Gosset's shuffled cards showed that the textbook "
             "interval covers only eighty-seven percent with four observations. A statistic has a sampling distribution, "
@@ -58,8 +58,7 @@ class Outro(StatsScene):
             "the F-test for variances is not."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=26.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

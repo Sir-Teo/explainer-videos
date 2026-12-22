@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych50.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,28 +59,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"the published pile is not the pile of studies run", WHITE),
-            (r"fixed effects: \ one truth; \ random effects: \ a distribution", SYMP),
-            (r"the prediction interval answers the practitioner's question", SYMP),
-            (r"moderators hide: \ meta-regression has few cases and no randomization", MODEL),
-            (r"a funnel with a bite: \ Egger, \ PET and PEESE", MODEL),
-            (r"every correction method fails somewhere", PERSON),
-            (r"filtered meta-analyses run about three times the replications", PERSON),
-            (r"registered reports remove the filter", GOOD),
-            (r"GRIM, \ SPRITE and statcheck test numbers without data", AUTH),
-            (r"open data is what makes fabrication findable", AUTH),
-            (r"many analysts, \ one dataset: \ show the whole curve", GOOD),
-            (r"large samples cure noise, \ not weak theory", YOU),
+            (D.pile(), r"the pile you cannot see", WHITE),
+            (B.pic("forest"), r"one truth, or many?", SYMP),
+            (B.pic("bell"), r"what will the next one find?", SYMP),
+            (B.pic("clipboard"), r"few studies, no shuffle", MODEL),
+            (B.pic("funnel"), r"a funnel with a bite", MODEL),
+            (D.umbrella(), r"every correction fails somewhere", PERSON),
+            (B.pic("bars_two"), r"three times the replications", PERSON),
+            (B.pair(B.pic("clipboard"), B.pic("lock")), r"accepted before the results", GOOD),
+            (D.calculator(), r"numbers that cannot be", AUTH),
+            (B.pair(D.folder(), B.pic("key")), r"open data finds the fakes", AUTH),
+            (B.pic("two_paths"), r"many analysts, one dataset", GOOD),
+            (B.pair(D.crowd(), D.scales()), r"size cures noise, not theory", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 50, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["The published pile", "Fixed effects assume", "and the prediction", "Moderators hide, because",
+                "A filtered funnel", "Every correction method", "and filtered meta-analyses",
+                "Registered reports remove", "GRIM, SPRITE and", "and open data", "With many analysts",
+                "And large samples"]
+        head = label(r"Part 50, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty in twelve lines. <bookmark mark='a'/> The published pile isn't the pile of studies run. Fixed "
             "effects assume one truth, random effects a distribution, and the prediction interval answers the "
@@ -89,9 +87,8 @@ class Outro(VoiceoverScene):
             "findable. With many analysts and one dataset, show the whole curve. And large samples cure noise, not "
             "weak theory."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=38.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

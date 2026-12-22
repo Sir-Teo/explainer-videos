@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych45.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -64,28 +66,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"classical difficulty depends on the sample, \ and scores on the test", WHITE),
-            (r"Rasch: \ the log-odds of success is ability minus difficulty", MODEL),
-            (r"specific objectivity, \ and the sum score is sufficient", MODEL),
-            (r"discrimination and guessing: \ two and three parameters", PERSON),
-            (r"information adds; \ the standard error is one over its root", PERSON),
-            (r"marginal maximum likelihood by EM; \ EAP and ML abilities", SYMP),
-            (r"an adaptive test: \ the same precision with half the items", GOOD),
-            (r"graded responses for rating scales", GOOD),
-            (r"DIF compares people of equal ability; \ a gap is not a bias", AUTH),
-            (r"anchors link this year's scale to last year's", AUTH),
-            (r"surveys report populations with plausible values", YOU),
-            (r"knowledge tracing follows ability as it changes", YOU),
+            (B.pair(B.pic("clipboard"), D.crowd()), r"hard for whom?", WHITE),
+            (label(r"$\theta - b$", font_size=60), r"ability minus difficulty", MODEL),
+            (D.calculator(), r"the sum is enough", MODEL),
+            (B.pic("item_curves"), r"guessing and discrimination", PERSON),
+            (B.pic("bell"), r"information adds up", PERSON),
+            (B.pic("likelihood"), r"fitted by EM", SYMP),
+            (B.pic("steps"), r"half the items, same precision", GOOD),
+            (B.pic("item_curves"), r"rating scales", GOOD),
+            (B.pic("two_crowds"), r"equal ability, compared", AUTH),
+            (D.chain(), r"this year linked to last", AUTH),
+            (B.pic("world"), r"populations, not persons", YOU),
+            (B.pic("growth_line"), r"ability as it changes", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 45, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Classical difficulty depends", "In Rasch's model", "That gives specific",
+                "Discrimination and guessing", "Information adds across", "Items are estimated", "An adaptive test",
+                "Graded responses model", "Fairness compares people", "Anchors link this",
+                "Surveys report populations", "And knowledge tracing"]
+        head = label(r"Part 45, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-five in twelve lines. <bookmark mark='a'/> Classical difficulty depends on the sample, and "
             "scores on the test. In Rasch's model, the log-odds of success is ability minus difficulty. That gives "
@@ -96,9 +94,8 @@ class Outro(VoiceoverScene):
             "equal ability, because a gap is not a bias. Anchors link this year's scale to last year's. Surveys report "
             "populations with plausible values. And knowledge tracing follows ability as it changes."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

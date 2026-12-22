@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats30.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,23 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Tukey: \ 1 error in 570 tips the scales", PATH), (r"Newcomb: \ robust, \ and still short of 33", RES),
-            (r"Wilcoxon: \ $3/\pi$, \ never below 0.864", HLC), (r"Hodges--Lehmann: \ the median of Walsh averages", HLC),
-            (r"influence functions: \ bounded or not", HUBC), (r"breakdown: \ $1/n$ to $1/2$", MEDC),
-            (r"Huber: \ the minimax $\psi$", HUBC), (r"scale: \ MAD, \ $Q_n$", MEDC),
-            (r"regression: \ LTS, \ MM on the stars", BIWC), (r"MCD: \ masking undone", HLC),
-            (r"median of means: \ sub-Gaussian from a variance", MOMC), (r"the World: \ HL 40\% shorter, \ one-sided errors win", RES),
+            (B.pair(D.scales(), B.pic("outlier")), r"one bad point in 570", PATH),
+            (B.pair(B.pic("light_bulb"), B.pic("clock")), r"Newcomb's light", RES),
+            (B.pic("steps"), r"ranks lose little", HLC),
+            (B.pair(B.pic("two_paths"), B.pic("hist")), r"the median of averages", HLC),
+            (B.pic("lever"), r"how hard can one pull?", HUBC),
+            (B.pic("crash"), r"how many can go bad?", MEDC),
+            (B.pic("plateau"), r"cap the pull", HUBC),
+            (B.pic("ruler"), r"spread, safely", MEDC),
+            (B.pic("outlier"), r"a line past the stars", BIWC),
+            (B.pic("mask"), r"outliers hide outliers", HLC),
+            (B.pic("slots"), r"medians of means", MOMC),
+            (D.trophy(), r"40\% shorter", RES),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 30, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Tukey showed that", "Newcomb's light gave", "The Wilcoxon test", "Hodges and Lehmann",
+                "Influence functions measure", "breakdown what a", "Huber's clipped psi", "Robust scale comes",
+                "Least trimmed squares", "The minimum covariance", "With iid sampling", "And on the"]
+        head = label(r"Part 30, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty in twelve lines. <bookmark mark='a'/> Tukey showed that one gross error in five hundred and "
             "seventy is enough to make the standard deviation lose to a cruder rival. Newcomb's light gave robust "
@@ -54,8 +59,7 @@ class Outro(StatsScene):
             " while one-sided errors defeat them all."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

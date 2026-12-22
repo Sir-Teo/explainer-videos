@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych28.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -32,26 +34,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a rat at a lever: \ reward reached directly, \ without the body's needs", WANT),
-            (r"homeostasis: \ negative feedback, \ with an error unless the loop remembers", BODY),
-            (r"weight: \ a settling point, \ defended against loss", BODY),
-            (r"curiosity is rewarding; \ the Yerkes--Dodson law was a story about mice", INTR),
-            (r"wanting is not liking: \ value recomputed from the body's state", WANT),
-            (r"expected rewards can undermine interest; \ specific, \ hard goals work", EXTR),
-            (r"your discount curve, \ by six questions per delay", YOU),
-            (r"ego depletion: \ hundreds of studies, \ and 23 laboratories found $d = 0.04$", LOST),
-            (r"the marshmallow test and grit: \ real, \ smaller, \ and mostly something else", CTRL),
-            (r"effort is a cost, \ chosen: \ try when it pays, \ stop when it does not", MODEL),
+            (B.pic("lever"), r"reward reached directly", WANT),
+            (B.pic("thermometer"), r"a thermostat needs memory", BODY),
+            (D.scales(), r"weight settles, and defends itself", BODY),
+            (D.magnifier(), r"curiosity rewards itself", INTR),
+            (B.pair(D.burger(), B.pic("heart")), r"wanting is not liking", WANT),
+            (D.trophy(), r"rewards can kill interest", EXTR),
+            (B.pic("curves_race"), r"your discount curve", YOU),
+            (D.battery(), r"willpower that did not run out", LOST),
+            (B.pic("marshmallow"), r"the marshmallow, smaller", CTRL),
+            (B.pair(B.pic("dumbbell"), D.scales()), r"effort is a cost, chosen", MODEL),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 28, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A rat at", "Homeostasis is negative", "Body weight has", "Curiosity is rewarding", "Wanting is not",
+                "Expected rewards can", "You measured your", "Ego depletion grew", "The marshmallow test",
+                "And effort is"]
+        head = label(r"Part 28, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-eight in ten lines. <bookmark mark='a'/> A rat at a lever showed reward reached directly, "
             "without passing through the body's needs. Homeostasis is negative feedback, with a steady error unless "
@@ -64,9 +61,8 @@ class Outro(VoiceoverScene):
             "stories, and mostly something else. And effort is a cost the brain chooses to pay: try when it pays, "
             "stop when it doesn't."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

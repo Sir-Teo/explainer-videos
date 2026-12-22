@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych12.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,30 +35,22 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        p, i, b, pv = (load(k) for k in ("payoffs", "ideal", "baserates", "prevalence"))
         items = [
-            (r"radar observers missed contacts: \ but did they see less, \ or say less?", WHITE),
-            (r"four outcomes; \ two numbers carry them: \ hits and false alarms", HIT),
-            (r"two distributions and a line: \ $d' = z(H) - z(F)$, \ $c = -\tfrac12\,(z(H) + z(F))$", MODEL),
-            (r"the ROC traces every criterion; \ its area is the two-choice score", ROCC),
-            (r"the ideal line: \ likelihood ratio against base rate and payoffs; \ accuracy rewards silence", CRIT),
-            (r"zROC slopes test equal spreads; \ recognition's is about 0.8", SIGNALC),
-            (r"forced choice: \ $\Phi(d'/\sqrt2)$, \ no criterion", HIT),
-            (r"curved ROCs retired the gate-like threshold; \ mixtures remain rivals", RIVAL),
-            (rf"base rates: \ a positive mammogram is cancer {pct(b['nf_ppv'])} of the time; \ rare targets are missed",
-             FA),
-            (r"the watch: \ false alarms tell caution from fatigue", THRESH),
+            (B.pic("radar"), r"did they see less, or say less?", WHITE),
+            (B.pic("outcomes"), r"hits and false alarms", HIT),
+            (B.pic("bell_shift"), r"seeing, and saying", MODEL),
+            (B.pic("contour"), r"the ROC draws every line", ROCC),
+            (D.scales(), r"when signals are rare, stay silent", CRIT),
+            (B.pic("two_trends"), r"are the spreads equal?", SIGNALC),
+            (B.pic("two_chairs"), r"choose one of two", HIT),
+            (B.pic("door"), r"the old gate is retired", RIVAL),
+            (D.hospital(), r"what a yes means", FA),
+            (B.pair(B.pic("clock"), B.pic("eye")), r"caution, or fatigue?", THRESH),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=31, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 12, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
-        del p, i, pv
+        CUES = ["Radar observers missed", "Every detection has", "Two distributions and", "The ROC traces",
+                "The ideal line", "The slope of", "Forced choice gives", "Curved ROCs retired", "Base rates decide",
+                "And on the"]
+        head = label(r"Part 12, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twelve in ten lines. <bookmark mark='a'/> Radar observers missed contacts, and the question was "
             "whether they saw less or said less. Every detection has four outcomes, and two numbers carry them: hits "
@@ -69,9 +63,8 @@ class Outro(VoiceoverScene):
             "means: a positive mammogram is cancer about eight percent of the time, and rare targets are missed. "
             "And on the long watch, the false alarms tell caution from fatigue."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=44.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

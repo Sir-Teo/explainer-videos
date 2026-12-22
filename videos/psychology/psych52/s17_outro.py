@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych52.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -59,28 +61,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"the Model Human Processor: \ three processors, \ cycle times", WHITE),
-            (r"the keystroke-level model: \ add the operators", SYMP),
-            (r"overlapping operators: \ shorten the critical path", SYMP),
-            (r"throughput from where the clicks land", MODEL),
-            (r"steering is a ratio, \ not a logarithm", MODEL),
-            (r"Hick's law needs a practised user", MODEL),
-            (r"foragers leave a page by the marginal value theorem", PERSON),
-            (r"two gulfs; \ affordances need signifiers", PERSON),
-            (r"five users find less than promised", AUTH),
-            (r"position beats length beats angle beats area", GOOD),
-            (r"contrast and colour as psychophysics", GOOD),
-            (r"habits take months; \ dark patterns turn biases against users", YOU),
+            (B.pair(D.gear(), D.person()), r"three processors", WHITE),
+            (D.laptop(), r"add up the keystrokes", SYMP),
+            (B.pic("pipeline"), r"shorten the critical path", SYMP),
+            (B.pair(B.pic("cursor"), B.pic("target")), r"where the clicks land", MODEL),
+            (B.pic("two_paths"), r"steering is a ratio", MODEL),
+            (B.pic("item_curves"), r"practice first", MODEL),
+            (B.pair(B.pic("fish"), B.pic("maze")), r"when to leave the page", PERSON),
+            (B.pair(B.pic("door"), B.pic("hand")), r"a door that says push", PERSON),
+            (B.pair(D.magnifier(), D.crowd()), r"five users find less", AUTH),
+            (B.pic("ruler"), r"position beats area", GOOD),
+            (B.pic("hues"), r"contrast you can see", GOOD),
+            (B.pair(B.pic("mask"), D.cart()), r"patterns made to trick", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 52, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["The Model Human", "The keystroke-level model", "When operators overlap", "Measure throughput from",
+                "Steering is a", "Hick's law needs", "Foragers leave a", "There are two", "Five users find",
+                "Position beats length", "Contrast and colour", "And habits take"]
+        head = label(r"Part 52, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-two in twelve lines. <bookmark mark='a'/> The Model Human Processor: three processors with "
             "cycle times. The keystroke-level model: add the operators. When operators overlap, shorten the critical "
@@ -90,9 +87,8 @@ class Outro(VoiceoverScene):
             "area. Contrast and colour are psychophysics. And habits take months, while dark patterns turn our biases "
             "against us."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

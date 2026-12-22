@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
 from videos.stats.stats4.common import *  # noqa: F403
 
@@ -27,27 +28,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"the hat matrix: \ eigenvalues $0$ and $1$; \ $n - p$", S.ACCENT),
-            (r"data are vectors; \ centring is a projection", DATA),
-            (r"$P = A(A^\top A)^{-1}A^\top$; \ Gram--Schmidt, \ QR", FIT),
-            (r"$\operatorname{tr}(AB) = \operatorname{tr}(BA)$; \ $E\,\mathbf x^\top A\mathbf x$", EIG),
-            (r"spectral theorem: \ ellipses and the Rayleigh quotient", EIG),
-            (r"PSD $=$ possible covariance; \ Cholesky; \ Loewner", SPACE),
-            (r"SVD: \ orthogonal maps and stretches; \ Eckart--Young", S.WORLD),
-            (r"the pseudoinverse: \ minimum-norm solutions", FIT),
-            (r"Schur complements; \ Woodbury updates", RES),
-            (r"Kronecker products and $\operatorname{vec}$", SPACE),
-            (r"$\partial \log\det\Sigma = \Sigma^{-1}$; \ the Gaussian MLE", EIG),
-            (r"$\mathbf z^\top P\mathbf z \sim \chi^2_{\operatorname{rank} P}$; \ Cochran", EXACT),
-            (r"never invert $X^\top X$: \ $\kappa(X^\top X) = \kappa(X)^2$", RES),
+            (B.pair(B.pic("light_bulb"), B.pic("matrix")), r"fit is a shadow", S.ACCENT),
+            (B.pic("orient"), r"data are vectors", DATA),
+            (label(r"$P^2 = P$", font_size=60), r"project twice, no change", FIT),
+            (label(r"$\mathrm{tr}(AB)$", font_size=60), r"the trace trick", EIG),
+            (B.pic("ellipse_cloud"), r"a matrix is an ellipse", EIG),
+            (label(r"$x^\top\Sigma x \ge 0$", font_size=60), r"variance is never negative", SPACE),
+            (B.pic("matrix"), r"turn, stretch, turn", S.WORLD),
+            (label(r"$A^+$", font_size=60), r"the shortest solution", FIT),
+            (label(r"$S = D - CA^{-1}B$", font_size=60), r"solve block by block", RES),
+            (label(r"$A \otimes B$", font_size=60), r"big from small", SPACE),
+            (B.pic("contour"), r"the Gaussian's peak", EIG),
+            (B.pic("pipeline"), r"split a sum of squares", EXACT),
+            (B.pair(B.pic("seal"), B.pic("matrix")), r"never invert it", RES),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=30, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.44),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.44)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 4, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The hat matrix's", "Data are vectors", "Projections are A", "The trace cycles",
+                "The spectral theorem", "Covariance matrices are", "Every matrix has", "The pseudoinverse picks",
+                "Schur complements and", "Kronecker products build", "The derivative of", "Quadratic forms in",
+                "And you should"]
+        head = label(r"Part 4, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part four in thirteen lines. <bookmark mark='a'/> The hat matrix's eigenvalues are zero and one, and "
             "degrees of freedom count the ones. Data are vectors, and centring is a projection. Projections are A, A "
@@ -61,8 +60,7 @@ class Outro(StatsScene):
             "transpose X."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=26.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

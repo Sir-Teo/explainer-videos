@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats23.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,27 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Longley: \ 0 digits vs 12", PATH), (r"what Part 12 assumed", GREY_A),
-            (r"$C\beta = d$: \ one $F$ for all", OLS_C), (r"GLS: \ whiten, \ then OLS", GLS_C),
-            (r"AR(1): \ naive SE covers 48\%", RES), (r"HC0 to HC3; \ the wild bootstrap", OLS_C),
-            (r"clusters: \ Moulton's factor 7.9", CLUSTER), (r"few clusters: \ the wild cluster bootstrap", CLUSTER),
-            (r"$\beta^*$: \ the best linear predictor", TEAL), (r"attenuation; \ Hubble's three slopes", NOISY),
-            (r"quantile regression: \ the fan", PATH), (r"B-splines: \ curves as bases", GLS_C),
-            (r"Householder: \ mirrors, \ not $X^\top X$", OLS_C), (r"influence and the jackknife", PATH),
+            (B.pair(D.calculator(), B.pic("crash")), r"every digit lost", PATH),
+            (B.pic("clipboard"), r"the old assumptions", GREY_A),
+            (label(r"$C\beta = d$", font_size=60), r"one test for all", OLS_C),
+            (B.pair(B.pic("wave"), B.pic("orient")), r"whiten, then fit", GLS_C),
+            (B.pic("shrink"), r"too sure by half", RES),
+            (B.pic("shuffle"), r"resample the errors", OLS_C),
+            (B.pair(D.house(), D.house()), r"neighbours repeat", CLUSTER),
+            (B.pair(D.coin(), D.house()), r"too few towns", CLUSTER),
+            (B.pic("target"), r"the best line, anyway", TEAL),
+            (B.pic("sphere"), r"noise flattens Hubble's line", NOISY),
+            (B.pic("fan"), r"the whole fan", PATH),
+            (B.pic("puzzle"), r"curves from pieces", GLS_C),
+            (B.pic("orient"), r"mirrors keep the digits", OLS_C),
+            (B.pic("outlier"), r"who moves the line?", PATH),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 23, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Longley's data defeated", "Part 12's guarantees", "Every linear question",
+                "Generalized least squares", "With autocorrelated errors", "HC estimators address",
+                "Clustering greatly inflated", "The Board assesses", "A wrong line", "Classical error in",
+                "Quantile regression shows", "B-splines make curves", "Householder's mirrors avoid",
+                "And the deletion"]
+        head = label(r"Part 23, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-three in fourteen lines. <bookmark mark='a'/> Longley's data defeated the normal equations: "
             "no correct digits in single precision, against twelve for QR in double. Part 12's guarantees rested on a"
@@ -55,8 +63,7 @@ class Outro(StatsScene):
             "gives the jackknife for free."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=38.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

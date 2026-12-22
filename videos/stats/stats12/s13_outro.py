@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats12.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Ceres; \ Legendre vs Gauss", DATA), (r"minimize the squared misses", FIT), (r"normal equations; \ $r\,s_y/s_x$", FIT),
-            (r"why squares; \ Boscovich's absolute errors", S.POST), (r"a projection; \ $H$; \ Pythagoras, \ $R^2$", OBS),
-            (r"Gauss--Markov: \ BLUE", FIT), (r"$t$ and $F$ under normality", S.LIK), (r"FWL: \ what ``controlling'' means", OBS),
-            (r"omitted-variable bias $= \gamma\delta$", RES), (r"dummies, \ interactions, \ logs, \ splines", S.CTRL),
-            (r"confidence vs prediction bands", S.PRIOR), (r"collinearity, \ leverage, \ Cook's $D$", S.ACCENT),
-            (r"HC3; \ the regression fallacy", MISS),
+            (B.pair(B.pic("sphere"), B.pic("quill")), r"finding Ceres", DATA),
+            (B.pic("scatter"), r"square the misses", FIT),
+            (label(r"$b = r\,s_y/s_x$", font_size=60), r"the slope", FIT),
+            (D.scales(), r"squares, or sizes?", S.POST),
+            (B.pair(B.pic("light_bulb"), B.pic("orient")), r"a fit is a shadow", OBS),
+            (D.trophy(), r"best of its kind", FIT),
+            (B.pic("bell"), r"with normal errors", S.LIK),
+            (B.pair(B.pic("snip"), B.pic("causal_graph")), r"what ``control'' means", OBS),
+            (B.pair(B.pic("mask"), B.pic("scatter")), r"what you left out", RES),
+            (B.pic("puzzle"), r"dummies, logs, curves", S.CTRL),
+            (B.pic("conformal"), r"two kinds of band", S.PRIOR),
+            (B.pic("outlier"), r"one point pulls the line", S.ACCENT),
+            (D.umbrella(), r"errors that vary", MISS),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=27, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 12, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Gauss's recovery of", "The method minimizes", "the normal equations", "Squares are convenient",
+                "Geometrically the fit", "Gauss–Markov makes it", "and normal errors",
+                "Frisch–Waugh–Lovell says what", "and leaving one", "Dummies, interactions, logs",
+                "Confidence bands are", "Collinearity inflates variances", "independent uneven noise"]
+        head = label(r"Part 12, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twelve in thirteen lines. <bookmark mark='a'/> Gauss's recovery of Ceres motivates orbit fitting; Legendre published least squares first, followed by Gauss's 1809 account. The method minimizes the squared misses; the normal equations solve it, and for one predictor the slope is "
             "the correlation rescaled. Squares are convenient, are maximum likelihood for normal errors, and are optimal among "
@@ -50,8 +57,7 @@ class Outro(StatsScene):
             "and Cook's distance find influential points; independent uneven noise suggests robust covariance estimates such as HC3. And regression to the mean is not a cause."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=28.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

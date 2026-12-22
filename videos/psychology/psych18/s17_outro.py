@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych18.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -32,26 +34,20 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"much reaches the senses, \ little reaches report: \ the gorilla, \ the flicker", ATT),
-            (r"Broadbent's filter, \ the first information-flow diagram of a mind", CUE),
-            (r"your name gets through: \ attenuation, \ late selection, \ and load", ATT),
-            (r"a spotlight moves without the eyes, \ and avoids where it has been", CUE),
-            (r"pop-out and conjunction search: \ features, \ binding, \ guidance, \ saliency", TARGET),
-            (r"what we attend decides what else we see, \ for experts too", ATT),
-            (r"limits in time: \ the blink and the central bottleneck", CONTROL),
-            (r"conflict and control: \ Stroop, \ flankers, \ switching", CONFLICT),
-            (r"attention multiplies a neuron's drive before normalization", CONTROL),
-            (r"capacity, \ vigilance and rare targets; \ phones, \ alarms and screens", BAD),
+            (B.pic("ball_pass"), r"much is seen, little reported", ATT),
+            (B.pic("pipeline"), r"Broadbent's filter", CUE),
+            (B.pair(B.pic("speech"), B.pic("door")), r"your name gets through", ATT),
+            (B.pair(B.pic("light_bulb"), B.pic("eye")), r"a spotlight without the eyes", CUE),
+            (B.pic("lineup"), r"does it pop out?", TARGET),
+            (D.magnifier(), r"looking for one thing hides another", ATT),
+            (B.pair(B.pic("clock"), B.pic("eye_crossed")), r"the attentional blink", CONTROL),
+            (B.pic("two_paths"), r"Stroop: conflict and control", CONFLICT),
+            (B.pair(B.pic("lever"), B.pic("neuron")), r"attention multiplies", CONTROL),
+            (B.pair(D.phone(), D.car()), r"alarms, screens and phones", BAD),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 18, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Far more reaches", "Broadbent drew the", "Your own name", "A spotlight moves", "A single feature",
+                "What we attend", "In time, there", "Conflict between pathways", "In a neuron", "And capacity is"]
+        head = label(r"Part 18, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eighteen in ten lines. <bookmark mark='a'/> Far more reaches the senses than reaches report: half of "
             "the observers miss a gorilla, and a flicker hides a large change for many seconds. Broadbent drew the "
@@ -64,9 +60,8 @@ class Outro(VoiceoverScene):
             "And capacity is limited, vigilance decays, rare targets are missed, and phones, alarms and screens all "
             "compete for the same limited resource."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=50.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

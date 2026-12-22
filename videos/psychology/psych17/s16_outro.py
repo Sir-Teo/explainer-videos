@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych17.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -32,26 +34,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"dopamine neurons fire at surprise: \ unpredicted reward, \ a predicting cue, \ a dip at omission", DELTA),
-            (r"credit over time: \ learn a prediction from the next prediction", CUE),
-            (r"TD learning, \ derived from the Bellman equation: \ $\delta = r + \gamma V' - V$", VALUE),
-            (r"on Pavlov's task the error moves to the cue; \ an artificial error teaches", DELTA),
-            (r"actor and critic, \ Q-learning, \ Go and NoGo; \ Parkinson's on and off medication", MB),
-            (r"bandits: \ a learning rate read from choices, \ checked by recovery; \ directed exploration", REWARD),
-            (r"maps: \ latent learning, \ place and grid cells", VALUE),
-            (r"habits and plans: \ devaluation, \ the two-step task, \ the successor representation, \ replay", MB),
-            (r"dopamine is more than an error: \ ramps, \ movement, \ a distributional code", CUE),
-            (r"a drug that fakes the error; \ recommenders; \ a medicine's side effect", INHIB),
+            (B.pic("spike"), r"dopamine fires at surprise", DELTA),
+            (B.pic("dominoes"), r"learn a prediction from the next", CUE),
+            (label(r"$\delta = r + \gamma V' - V$", font_size=60), r"the prediction error", VALUE),
+            (B.pic("bell_ring"), r"the error moves to the cue", DELTA),
+            (B.pic("two_paths"), r"actor and critic", MB),
+            (B.pair(B.pic("two_paths"), D.coin()), r"bandits: explore or repeat", REWARD),
+            (B.pair(B.pic("world"), B.pic("brain")), r"place cells and grid cells", VALUE),
+            (B.pair(B.pic("key"), B.pic("maze")), r"habits and plans", MB),
+            (B.pic("bumps"), r"more than an error", CUE),
+            (D.pill_bottle(), r"a drug fakes the error", INHIB),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 17, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Dopamine neurons fire", "Credit over time", "Temporal-difference learning follows",
+                "On Pavlov's task", "Actor and critic", "A learning rate", "Animals learn maps", "Habits and plans",
+                "Dopamine is more", "And a drug"]
+        head = label(r"Part 17, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part seventeen in ten lines. <bookmark mark='a'/> Dopamine neurons fire at surprise: at unpredicted "
             "reward, at a cue that predicts reward, and they dip when a promised reward fails. Credit over time is "
@@ -64,9 +61,8 @@ class Outro(VoiceoverScene):
             "apart, by devaluation, the two-step task and revaluation, with replay in between. Dopamine is more "
             "than one error. And a drug can fake it, a recommender can exploit it, and a medicine can derail it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=48.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

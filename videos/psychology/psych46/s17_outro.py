@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych46.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,28 +62,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"inconsistent comparisons carry the information", WHITE),
-            (r"Thurstone: \ normal impressions; \ proportions become distances", MODEL),
-            (r"Luce: \ one axiom gives a ratio scale; \ Bradley-Terry by MM", MODEL),
-            (r"random utility with Gumbel noise gives the logit", PERSON),
-            (r"similar options break the axiom: \ red bus, \ blue bus", AUTH),
-            (r"decoys and compromises: \ the menu bends the choice", AUTH),
-            (r"a comparing chooser produces both, \ more with time", SYMP),
-            (r"conjoint prices attributes from choices", GOOD),
-            (r"comprehend, \ retrieve, \ judge, \ report", PERSON),
-            (r"wording, \ order, \ styles and satisficing", AUTH),
-            (r"careless answers can manufacture correlations", AUTH),
-            (r"one number is still a number with an error", YOU),
+            (B.pic("cycle3"), r"inconsistent choices inform", WHITE),
+            (B.pic("bell_shift"), r"proportions become distances", MODEL),
+            (D.scales(), r"one axiom, a ratio scale", MODEL),
+            (B.pair(B.pic("explosion"), B.pic("dice")), r"noise gives the logit", PERSON),
+            (D.car_carrier(), r"red bus, blue bus", AUTH),
+            (D.price_board(), r"the menu bends the choice", AUTH),
+            (B.pair(B.pic("two_paths"), B.pic("clock")), r"a chooser who compares", SYMP),
+            (D.price_tag(), r"what is each feature worth?", GOOD),
+            (B.pic("pipeline"), r"understand, recall, judge, report", PERSON),
+            (B.pic("two_docs"), r"wording and order", AUTH),
+            (B.pair(D.bin_lorry(), B.pic("scatter")), r"careless answers mislead", AUTH),
+            (B.pic("ruler"), r"one number, with an error", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 46, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Inconsistent comparisons carry", "Thurstone turned proportions", "Luce derived a",
+                "Random utility with", "Similar options break", "Decoys and compromises", "and a comparing",
+                "Conjoint prices attributes", "Answering a survey", "Wording, order, styles", "Careless answers can",
+                "And one number"]
+        head = label(r"Part 46, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-six in twelve lines. <bookmark mark='a'/> Inconsistent comparisons carry the information. "
             "Thurstone turned proportions into distances between normal impressions. Luce derived a ratio scale from "
@@ -91,9 +89,8 @@ class Outro(VoiceoverScene):
             "means comprehending, retrieving, judging and reporting. Wording, order, styles and satisficing all leave "
             "marks. Careless answers can manufacture correlations. And one number is still a number with an error."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

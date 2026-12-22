@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats13.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,21 +27,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Rothamsted; \ design the data", DATA), (r"replicate, \ randomize, \ control locally", OBS),
-            (r"the randomization distribution", S.LIK), (r"randomization balances the unseen", S.WORLD),
-            (r"ANOVA: \ SST = SSB + SSW, \ $F$", FIT), (r"orthogonal contrasts; \ Tukey, \ Dunnett, \ Scheff\'e", S.PRIOR),
-            (r"blocks: \ the soil leaves the error", BLOCK), (r"Latin squares; \ crossovers", S.ALT),
-            (r"factorials: \ every plot, \ every question", OBS), (r"fractions, \ aliases, \ resolution", S.POST),
-            (r"response surfaces: \ climb, \ then fit a quadratic", S.POST), (r"split plots: \ the right error", RES),
-            (r"D-optimality; \ power; \ CUPED, \ SRM", HIT),
+            (B.pic("field_plots"), r"design the data", DATA),
+            (B.pair(B.pic("shuffle"), B.pic("repeat")), r"repeat, shuffle, block", OBS),
+            (B.pair(B.pic("dice"), B.pic("hist")), r"the shuffle's own law", S.LIK),
+            (D.scales(), r"balance the unseen", S.WORLD),
+            (B.pic("blocks_tower"), r"between and within", FIT),
+            (B.pic("lineup"), r"which groups differ?", S.PRIOR),
+            (B.pair(B.pic("field_plots"), B.pic("snip")), r"take the soil out", BLOCK),
+            (B.pic("tiles"), r"Latin squares", S.ALT),
+            (B.pic("matrix"), r"every plot, every question", OBS),
+            (B.pair(B.pic("matrix"), B.pic("snip")), r"half the runs", S.POST),
+            (B.pic("contour"), r"climb to the peak", S.POST),
+            (B.pic("two_docs"), r"the right error", RES),
+            (D.battery(), r"plan for power", HIT),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=27, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 13, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Fisher found that", "Replicate, randomize, and", "The randomization itself", "with no model",
+                "The analysis of", "orthogonal contrasts ask", "Blocks take the", "Latin squares do",
+                "Factorials use every", "fractions trade aliases", "response surfaces climb", "Split plots need",
+                "D-optimal designs put"]
+        head = label(r"Part 13, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirteen in thirteen lines. <bookmark mark='a'/> Fisher found that seventy years of records couldn't answer "
             "a question, and decided to design the data instead. Replicate, randomize, and control locally. The randomization "
@@ -53,8 +59,7 @@ class Outro(StatsScene):
             "check carry it all to millions of users."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=30.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

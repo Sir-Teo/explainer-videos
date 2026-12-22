@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats57.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,29 +27,27 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Bahadur--Savage: \ no free mean", MISSC), (r"the quantile lemma, \ exact to $1/n$", COVC),
-            (r"coverage given the calibration set: \ Beta", CALC), (r"full, \ split, \ jackknife$+$, \ CV$+$", CALC),
-            (r"no conditional coverage without infinite length", MISSC), (r"functional-specific limits; \ quantiles remain possible", MISSC),
-            (r"coverage over a function class", COVC), (r"weighted and nonexchangeable conformal", WEIGHTC),
-            (r"online: \ ACI for every sequence", WEIGHTC), (r"outliers and risk control", COVC),
-            (r"groups on NHANES; \ six open problems", S.ACCENT),
+            (B.pic("skew"), r"no free average", MISSC),
+            (B.pic("hist"), r"the next one's rank", COVC),
+            (B.pic("bell_shift"), r"luck of the calibration", CALC),
+            (B.pic("two_docs"), r"four ways to split", CALC),
+            (B.pair(B.pic("seal"), D.person()), r"not for you alone", MISSC),
+            (B.pic("ruler"), r"what can be promised", MISSC),
+            (B.pic("venn"), r"for groups you name", COVC),
+            (B.pic("weights"), r"when the world has moved", WEIGHTC),
+            (B.pic("repeat"), r"learn from each miss", WEIGHTC),
+            (B.pic("outlier"), r"spot the stranger", COVC),
+            (D.crowd(), r"groups, and open problems", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 57, \ in eleven lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["No informative finite-width", "The quantile lemma", "For IID continuous", "Full, split, jackknife",
+                "Conditional coverage needs", "while the possibility", "Coverage over a", "Weights carry the",
+                "Online, ACI controls", "The same lemma", "And on NHANES"]
+        head = label(r"Part 57, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part fifty-seven in eleven lines. No informative finite-width uniformly honest mean interval exists over all finite-mean distributions. The quantile lemma makes prediction exact to within one over n. For IID continuous scores, coverage conditional on the calibration set has a Beta law. Full, split, jackknife plus and cross-validation plus trade computation for data. Conditional coverage needs infinite intervals, while the possibility of parameter confidence intervals depends on the functional; marginal quantiles are possible. <bookmark mark='b'/> Coverage over a chosen function class is possible, and exact. Weights carry the guarantee beyond exchangeability. Online, ACI controls the miss rate for every sequence. The same lemma tests for outliers and controls risks. And on NHANES, every named group can be covered at once."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.5), run_time=12.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.5), run_time=10.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

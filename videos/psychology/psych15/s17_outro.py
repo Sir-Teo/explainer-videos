@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych15.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,26 +35,20 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a pitch you hear that is not in the sound: \ the missing fundamental", YOU),
-            (r"sound in physics' units; \ the decibel is Fechner's law in engineering", SOUND),
-            (r"the cochlea: \ a travelling wave, \ a place map, \ an amplifier, \ a bank of filters", PLACE),
-            (r"masking and critical bands; \ pitch from the timing of spikes, \ by autocorrelation", TIMING),
-            (r"where: \ microsecond delays, \ Jeffress's circuit, \ and what mammals do instead", WHITE),
-            (r"scenes are grouped by sound's own Gestalt rules", PRIOR),
-            (r"speech: \ no invariant, \ categories that do not erase, \ a voice changed by a face", TIMING),
-            (r"music: \ roughness is shared; \ the taste for consonance is learned", SOUND),
-            (r"touch, \ position and pain: \ four channels, \ a rubber hand, \ a gate", TOUCH),
-            (r"smell is a code of hundreds of dimensions; \ the tongue map and the trillion, \ corrected", SMELL),
+            (D.headphones(), r"a pitch that is not in the sound", YOU),
+            (B.pic("speaker"), r"the decibel is Fechner's law", SOUND),
+            (B.pic("wave"), r"a wave along the cochlea", PLACE),
+            (B.pic("waves_match"), r"pitch from the timing of spikes", TIMING),
+            (B.pair(D.headset(), B.pic("clock")), r"where: microseconds", WHITE),
+            (B.pic("stream"), r"sounds group themselves", PRIOR),
+            (B.pair(B.pic("speech"), B.pic("eye")), r"a face changes a voice", TIMING),
+            (D.vinyl(), r"roughness shared, taste learned", SOUND),
+            (B.pic("hand"), r"four channels, a rubber hand", TOUCH),
+            (D.flask(), r"the tongue map, corrected", SMELL),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 15, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["You heard a", "Sound is pressure", "The cochlea carries", "Masking shows the", "Where a sound",
+                "Scenes are grouped", "Speech has no", "In music, roughness", "Touch has four", "And smell is"]
+        head = label(r"Part 15, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifteen in ten lines. <bookmark mark='a'/> You heard a pitch that wasn't in the sound. Sound is "
             "pressure, and the decibel is Fechner's law turned into engineering. The cochlea carries a travelling "
@@ -65,9 +61,8 @@ class Outro(VoiceoverScene):
             "through a gate. And smell is a code of hundreds of dimensions, where the tongue map and the trillion "
             "smells needed correcting."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=46.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych6.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -37,30 +39,22 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        q, d, h, la = load("quanta"), load("integration"), load("hebb"), load("lateral")
         items = [
-            (r"Loewi's two hearts: \ the signal crosses the gap as a chemical", EXC),
-            (r"it is released in packets, by chance: \ strength $= n\,p\,q$", RULE),
-            (r"a handful of transmitters, \ and six places where a drug can act", DATA),
-            (rf"inputs add if they arrive within about {d['tau']:.0f} ms; \ a shunt divides", VOLT),
-            (r"Hebb's rule, $\Delta w = \eta\,x\,y$: \ local, and it runs away", BAD),
-            (rf"Oja's repair finds the direction of most variance: \ {pct(h['share'])} of it here", MODEL),
-            (r"LTP, the NMDA receptor, spike timing: \ Hebb's rule in a molecule", EXC),
-            (rf"lateral inhibition turns a ratio of 2 into {la['edge_out']:.1f} at an edge; \ it does not explain "
-             r"the grid", INH),
-            (r"the same motif with self-excitation holds a choice; \ with fatigue, it keeps time", THRESH),
-            (r"populations swing when excitation and inhibition balance; \ modulators set gain and learning "
-             r"rate", GREY_A),
+            (B.pair(B.pic("heart"), B.pic("heart")), r"the signal crosses as a chemical", EXC),
+            (B.pair(B.pic("envelope"), B.pic("dice")), r"released in packets, by chance", RULE),
+            (D.pill_bottle(), r"six places a drug can act", DATA),
+            (B.pic("synapse"), r"inputs add within milliseconds", VOLT),
+            (label(r"$\Delta w = \eta x y$", font_size=60), r"Hebb's rule runs away", BAD),
+            (B.pic("ellipse_cloud"), r"Oja finds the longest direction", MODEL),
+            (D.molecule(), r"Hebb's rule in a molecule", EXC),
+            (B.pic("two_squares"), r"edges are exaggerated", INH),
+            (B.pic("brain_grid"), r"hold a choice, or keep time", THRESH),
+            (B.pic("wave"), r"excitation and inhibition swing", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t}", font_size=32, color=col) for k, (t, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 6, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Loewi's two hearts", "It's released in", "A handful of", "A neuron adds", "Hebb's rule is",
+                "Oja's repair makes", "Long-term potentiation, the", "Lateral inhibition exaggerates",
+                "The same motif", "And populations swing"]
+        head = label(r"Part 6, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part six in ten lines. <bookmark mark='a'/> Loewi's two hearts showed that the signal crosses "
             "the gap as a chemical. It's released in packets, by chance, so a synapse's strength is a "
@@ -74,9 +68,8 @@ class Outro(VoiceoverScene):
             "excitation and inhibition are in balance, while the modulators set the gain and the learning "
             "rate."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

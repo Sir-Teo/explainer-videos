@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych43.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,27 +62,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a good target is important, \ uncertain and feasible", WHITE),
-            (r"a direct replication repeats procedure, \ materials and analysis", SYMP),
-            (r"the smallest effect of interest sets the sample size", MODEL),
-            (r"$d_{33}$: \ the effect the original could have seen", MODEL),
-            (r"the plan is code, \ run on simulated data before any real data", PERSON),
-            (r"trial strips, \ counterbalancing, \ checks, \ consent and debriefing", PERSON),
-            (r"open multi-lab data: \ 22 and 23 laboratories", GOOD),
-            (r"verbal overshadowing held, \ smaller; \ ego depletion did not", GOOD),
-            (r"three criteria and a Bayes factor can disagree", AUTH),
-            (r"exploration is labelled, \ and makes hypotheses, \ not findings", AUTH),
-            (r"the report is registered, \ and its data and code are open", YOU),
+            (B.pic("target"), r"important, uncertain, feasible", WHITE),
+            (B.pic("repeat"), r"repeat it exactly", SYMP),
+            (B.pic("ruler"), r"the smallest effect that matters", MODEL),
+            (D.magnifier(), r"what the original could see", MODEL),
+            (B.pic("code_page"), r"the plan is code", PERSON),
+            (B.pair(B.pic("clipboard"), B.pic("shield_check")), r"consent, checks, debriefing", PERSON),
+            (B.pic("world"), r"22 and 23 laboratories", GOOD),
+            (B.pic("seal"), r"one held, one did not", GOOD),
+            (D.scales(), r"criteria can disagree", AUTH),
+            (B.pic("compass"), r"exploration makes hypotheses", AUTH),
+            (B.pair(D.book(), B.pic("key")), r"registered and open", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 43, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A good target", "A direct replication", "The smallest effect", "D thirty-three is", "The plan is",
+                "Trial strips, counterbalancing", "Open multi-lab data", "Verbal overshadowing held",
+                "Three criteria and", "Exploration is labelled", "And the report"]
+        head = label(r"Part 43, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-three in eleven lines. <bookmark mark='a'/> A good target is important, uncertain and "
             "feasible. A direct replication repeats the procedure, the materials and the analysis. The smallest effect "
@@ -91,9 +88,8 @@ class Outro(VoiceoverScene):
             "disagree. Exploration is labelled, and makes hypotheses, not findings. And the report is registered, with "
             "its data and code open."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

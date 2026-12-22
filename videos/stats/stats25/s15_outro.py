@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats25.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"18 hitters: \ shrinking wins 3.5 to 1", PATH), (r"James--Stein dominates; \ SURE", SHRUNK),
-            (r"empirical Bayes; \ Tweedie, \ the winner's curse", PRIOR), (r"variance components; \ ICC 0.18", SHRUNK),
-            (r"the LMM: \ GLS and Henderson's BLUPs", SHRUNK), (r"REML: \ adjusts for fitted fixed effects", HIT),
-            (r"Satterthwaite 94\%; \ boundary mixtures", HIT), (r"growth curves: \ random slopes", SHRUNK),
-            (r"nested and crossed: \ raters corrected", PATH), (r"Mundlak and Hausman", RES),
-            (r"GLMMs; \ league tables shrunk", POOLED), (r"Fay--Herriot: \ 383 to 21", SHRUNK),
-            (r"meta-analysis: \ Hartung--Knapp 94\%", HIT), (r"Rasch: \ an exam is a GLMM", PATH),
+            (B.pic("shrink"), r"18 hitters, shrunk", PATH),
+            (D.trophy(), r"three beat one", SHRUNK),
+            (B.pair(B.pic("dice"), D.trophy()), r"the winner's curse", PRIOR),
+            (B.pic("blocks_tower"), r"two kinds of spread", SHRUNK),
+            (B.pic("lever"), r"lean on the group", SHRUNK),
+            (B.pic("bucket"), r"pay for what you fit", HIT),
+            (B.pic("intervals"), r"a fairer interval", HIT),
+            (B.pic("fan"), r"a line for each child", SHRUNK),
+            (B.pic("matrix"), r"raters and rated", PATH),
+            (B.pic("two_paths"), r"two ways to compare", RES),
+            (B.pair(D.hospital(), D.trophy()), r"league tables, shrunk", POOLED),
+            (B.pic("map_dots"), r"small towns borrow", SHRUNK),
+            (B.pic("forest"), r"a few trials, combined", HIT),
+            (B.pic("exam"), r"an exam is a model", PATH),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 25, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Shrinking eighteen hitters", "For known equal-variance", "It is empirical",
+                "Variance components split", "The linear mixed", "REML adjusts", "Satterthwaite's t",
+                "Random slopes model", "Nested and crossed", "Mundlak's model and", "Mixed logistic models",
+                "Fay–Herriot cut small-area", "Hartung–Knapp kept meta-analysis", "And an exam"]
+        head = label(r"Part 25, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-five in fourteen lines. <bookmark mark='a'/> Shrinking eighteen hitters' averages towards "
             "each other cut the error three and a half times. For known equal-variance normal observations and at "
@@ -55,8 +62,7 @@ class Outro(StatsScene):
             "eighty-three to twenty-one. Hartung–Knapp kept meta-analysis coverage at ninety-four percent. And an "
             "exam is a mixed model, Rasch's."       ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

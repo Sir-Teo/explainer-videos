@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats64.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,30 +27,31 @@ class Outro(LectureMixin, StatsScene):
 
     def recap(self):
         items = [
-            (r"85.2 vs 84.7: \ the order flips a third of the time", MODB), (r"clusters: \ iid 76\% vs clustered about 95\%", HONC),
-            (r"pairs: \ unpaired 99\%, \ paired 95\%", HONC), (r"arenas: \ Bradley--Terry, \ style control", MODA),
-            (r"IRT: \ 100 anchors; model-based approximation", HONC), (r"holdouts: \ adaptive reuse; noisy-threshold heuristic", NAIVEC),
-            (r"judges: \ PPI covers 95\%", HONC), (r"collapse: \ the variance random walk", NAIVEC),
-            (r"conformal factuality", HONC), (r"watermarks: \ a binomial test", MODB),
-            (r"simulators: \ check coverage", JUDGEC), (r"diffusion: \ the empirical score memorizes", JUDGEC),
-            (r"markets: \ A/B 4$\times$ too large", NAIVEC), (r"open problems", S.ACCENT),
+            (B.pair(D.trophy(), D.coin()), r"who is really ahead?", MODB),
+            (B.pair(D.house(), D.house()), r"questions come in groups", HONC),
+            (B.pair(D.person(), D.person()), r"compare in pairs", HONC),
+            (B.pair(D.gavel(), B.pic("robot_head")), r"votes in an arena", MODA),
+            (B.pic("item_curves"), r"a hundred questions do", HONC),
+            (B.pair(B.pic("eye"), B.pic("clipboard")), r"a test used too often", NAIVEC),
+            (B.pair(B.pic("robot_head"), B.pic("clipboard")), r"a judge, corrected", HONC),
+            (B.pair(B.pic("repeat"), B.pic("shrink")), r"fed on its own words", NAIVEC),
+            (B.pair(B.pic("shield_check"), B.pic("speech")), r"say less, be right", HONC),
+            (B.pair(D.magnifier(), B.pic("code_page")), r"a hidden mark", MODB),
+            (B.pic("exam"), r"check the simulator", JUDGEC),
+            (B.pic("stream"), r"noise into pictures", JUDGEC),
+            (B.pair(D.cart(), B.pic("shuffle")), r"shuffle whole markets", NAIVEC),
+            (D.crowd(), r"not the buyers", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.36),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.36)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 64, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.45)
+        CUES = ["A half-point lead", "Clustered questions need", "Models on the", "Arenas are Bradley-Terry",
+                "Item response theory", "A reused holdout", "A few human", "The fixed-size Gaussian",
+                "Conformal filtering gives", "Watermarks are binomial", "Simulators' posteriors need",
+                "The exact empirical", "And marketplaces need", "not randomized buyers"]
+        head = label(r"Part 64, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part sixty-four in fourteen lines. A half-point lead reversed a third of the time on a fresh benchmark. Clustered questions need clustered error bars. Models on the same questions need paired comparisons, and crowded leaderboards inflate the winner. Arenas are Bradley-Terry regressions, with explicit equal-style conditional comparisons. Item response theory makes small benchmarks informative. A reused holdout reported sixty-four percent for a coin flip. <bookmark mark='b'/> A few human labels rectify a biased judge. The fixed-size Gaussian replacement chain collapses; synthetic-data pipelines need their own analysis. Conformal filtering gives marginal all-kept-claims coverage under reliable labels and exchangeable responses, sometimes by keeping no claims. Watermarks are binomial tests. Simulators' posteriors need their coverage checked. The exact empirical score memorizes. And marketplaces need randomized markets, not randomized buyers."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:7]], lag_ratio=0.5), run_time=14.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[7:]], lag_ratio=0.5), run_time=12.0)
-        self.wait(1.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

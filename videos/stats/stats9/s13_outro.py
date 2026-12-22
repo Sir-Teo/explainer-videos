@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats9.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -28,26 +30,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"serial numbers beat the spies", DATA),
-            (r"estimators: \ recipes with sampling distributions", SIM),
-            (r"moments: \ match averages (Pearson)", MOM),
-            (r"likelihood: \ make the data probable (Fisher)", LIK),
-            (r"Newton, \ invariance, \ the boundary MLE", LIK),
-            (r"consistency by KL; \ SE $= 1/\sqrt{J}$", S.ACCENT),
-            (r"sufficiency and factorization", S.PRIOR),
-            (r"Rao--Blackwell: \ conditioning never hurts", UMVUE),
-            (r"completeness: \ the UMVUE, \ $m + $ the average gap", UMVUE),
-            (r"Fisher information: \ the score's variance", LIK),
-            (r"Cram\'er--Rao, \ and how the tanks beat it", EXACT),
-            (r"efficiency is bought with assumptions", S.RESID),
+            (B.pic("army_tank"), r"serial numbers beat spies", DATA),
+            (B.pic("clipboard"), r"an estimator is a recipe", SIM),
+            (D.scales(), r"match the averages", MOM),
+            (B.pic("likelihood"), r"make the data probable", LIK),
+            (B.pic("tangent"), r"Newton climbs", LIK),
+            (B.pic("growth_line"), r"closer to the truth", S.ACCENT),
+            (B.pic("bucket"), r"keep what matters", S.PRIOR),
+            (B.pic("shrink"), r"average away the noise", UMVUE),
+            (D.trophy(), r"the best unbiased", UMVUE),
+            (D.magnifier(), r"how much the data say", LIK),
+            (B.pic("floor_line"), r"a floor on variance", EXACT),
+            (B.pair(D.coin(), B.pic("lock")), r"assumptions cost", S.RESID),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=28, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.46),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.46)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 9, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Serial numbers on", "An estimator is", "The method of", "maximum likelihood chooses",
+                "solved by calculus", "It's consistent because", "Sufficiency says which",
+                "Rao–Blackwell improves any", "and with completeness", "Fisher information is", "and the Cramér–Rao",
+                "And efficiency is"]
+        head = label(r"Part 9, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part nine in twelve lines. <bookmark mark='a'/> Serial numbers on captured tanks beat the intelligence "
             "services. An estimator is a recipe, judged by its sampling distribution. The method of moments matches "
@@ -61,8 +61,7 @@ class Outro(StatsScene):
             "problems like the tanks. And efficiency is bought with assumptions."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=28.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

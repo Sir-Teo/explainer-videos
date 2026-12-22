@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats27.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"hard disks: \ a random walk integrates", PATH), (r"importance: \ $\hat k$ 0.93 says no", RES),
-            (r"MH; \ 0.234 for a smooth product-target limit", SAMPLER), (r"Gibbs and data augmentation", SAMPLER),
-            (r"$\hat R$ 1.53 for stuck chains", RES), (r"HMC: \ 140 times the random walk", HIT),
-            (r"NUTS: \ stop at the U-turn", HIT), (r"the funnel: \ non-centre", HIT),
-            (r"a PPL, \ checked against exact answers", SAMPLER), (r"particles; \ SMC evidence within 0.15", SAMPLER),
-            (r"VI: \ scalable, \ uncertainty needs checking", VIC), (r"Laplace and INLA", HIT),
-            (r"ABC: \ the summary decides", RES), (r"coupling from the past: \ exact", PATH),
+            (B.pic("billiard"), r"hard disks", PATH),
+            (B.pic("weights"), r"a few weights rule", RES),
+            (B.pic("random_walk"), r"try a step, keep it?", SAMPLER),
+            (B.pic("steps"), r"one at a time", SAMPLER),
+            (B.pic("chain_break"), r"chains that disagree", RES),
+            (D.rocket(), r"glide, do not stumble", HIT),
+            (B.pic("repeat"), r"stop at the U-turn", HIT),
+            (B.pic("funnel"), r"open up the funnel", HIT),
+            (B.pic("code_page"), r"write the model down", SAMPLER),
+            (B.pic("crowd_dots"), r"a cloud of guesses", SAMPLER),
+            (B.pic("puzzle"), r"a fast stand-in", VIC),
+            (B.pic("bell"), r"a bell at the peak", HIT),
+            (B.pair(B.pic("mask"), B.pic("dice")), r"simulate and compare", RES),
+            (B.pic("two_paths"), r"two chains, one end", PATH),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 27, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["A random walk", "Importance sampling reweights", "Metropolis–Hastings needs only",
+                "Gibbs updates one", "R-hat and effective", "Hamiltonian Monte Carlo", "NUTS stops each",
+                "Neal's funnel defeats", "Statkit's probabilistic programming", "Particle filters track",
+                "Variational inference can", "Laplace and INLA", "ABC needs only", "And coupling from"]
+        head = label(r"Part 27, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-seven in fourteen lines. <bookmark mark='a'/> A random walk over hard disks integrated what "
             "no grid could. Importance sampling reweights a proposal, and Pareto's k-hat says when not to trust it. "
@@ -53,8 +60,7 @@ class Outro(StatsScene):
             "summaries. And coupling from the past samples exactly."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych8.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -37,34 +39,22 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        e, b, d, v, c, r, p = (load(k) for k in ("erp", "bold", "tests", "voodoo", "ceiling", "reverse", "power"))
         items = [
-            (r"the salmon: \ enough tests on noise always find something", DATA),
-            (r"one neuron has a tuning curve: \ the real signal, through a keyhole", SPIKE),
-            (r"the scalp hears only cells that are aligned and in step; \ \emph{when}, not \emph{where}", EEGC),
-            (rf"averaging: \ noise falls as $1/\sqrt{{n}}$; \ {e['trials_for_1uv']} trials turn 20 microvolts into 1",
-             EEGC),
-            (rf"fMRI measures blood: \ an echo that peaks {b['peak_s']:.0f} s late; \ \emph{{where}}, not "
-             r"\emph{when}", BLOOD),
-            (r"a map is a regression in every voxel, \ of a difference between two tasks", MODEL),
-            (rf"uncorrected, {pct(d['rate_uncorrected'])} of empty slices show activity; \ every correction "
-             r"costs misses", THRESH),
-            (rf"voxels chosen by the answer: \ $r = {r2(v['r_same'])}$ from noise, \ above the ceiling of "
-             rf"{r2(c['ceiling'])}", BAD),
-            (rf"reading backwards is Bayes' rule: \ 0.5 becomes {archive.POLDRACK_2006.data['posterior']:.2f}, \ and "
-             r"to know a region is needed you must intervene", THRESH),
-            (rf"links between brains and behaviour are small: \ {fmt_int(round(p['small_need'], -2))} people "
-             rf"for $r = {p['small_r']:.2f}$", GREY_A),
+            (B.pic("fish"), r"enough tests always find something", DATA),
+            (B.pic("bell"), r"one neuron's tuning curve", SPIKE),
+            (B.pair(D.headset(), B.pic("wave")), r"the scalp says when, not where", EEGC),
+            (B.pic("waves_match"), r"averaging finds the signal", EEGC),
+            (D.scanner(), r"blood says where, not when", BLOOD),
+            (B.pic("brain_grid"), r"a regression in every voxel", MODEL),
+            (B.pair(D.sparks(), B.pic("fish")), r"uncorrected, empty brains light up", THRESH),
+            (B.pair(D.magnifier(), B.pic("scatter")), r"chosen by the answer", BAD),
+            (label(r"$P(A \mid B)$", font_size=60), r"reading a map backwards", THRESH),
+            (D.crowd(), r"it takes thousands of people", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=32, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 8, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["The salmon showed", "One neuron has", "The scalp hears", "Averaging pulls a",
+                "Functional MRI measures", "A map is", "Without correction, most", "Choose voxels by",
+                "Reading a map", "And the links"]
+        head = label(r"Part 8, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eight in ten lines. <bookmark mark='a'/> The salmon showed that enough tests on noise "
             "always find something. One neuron has a tuning curve, and it's the real signal, seen through "
@@ -78,9 +68,8 @@ class Outro(VoiceoverScene):
             "is needed you have to intervene. And the links between brains and behaviour are small, so "
             "finding them takes thousands of people."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=42.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

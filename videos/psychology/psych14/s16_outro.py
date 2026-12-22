@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych14.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -34,26 +36,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"two squares send equal light, \ and look different: \ you saw the surfaces", YOU),
-            (r"every image fits many scenes: \ seeing must add assumptions", LIKE),
-            (r"grouping, \ illusory edges and figure-ground: \ the Gestalt laws as priors", PRIOR),
-            (r"two eyes give disparity, \ falling with the square of distance", LIKE),
-            (r"constancy multiplies by seen distance; \ misapplied, \ it makes illusions", WORLD),
-            (r"Bayes: \ precisions add, \ and means are precision-weighted", POST),
-            (r"cues combined by reliability: \ predicted in advance, \ and nearly met", POST),
-            (r"priors you can see: \ light from above, \ and slow motion", PRIOR),
-            (r"objects need invariance; \ faces are seen as wholes, \ in their own cortex", WHITE),
-            (r"deep networks predict the brain, \ and still see by texture", MODEL),
+            (B.pic("two_squares"), r"the same light looks different", YOU),
+            (B.pic("hollow_mask"), r"every image fits many scenes", LIKE),
+            (B.pic("crowd_dots"), r"grouping is a prior", PRIOR),
+            (B.pair(B.pic("eye"), B.pic("eye")), r"two eyes give depth", LIKE),
+            (B.pic("towers"), r"size times seen distance", WORLD),
+            (label(r"$\tfrac{1}{\sigma_1^2}+\tfrac{1}{\sigma_2^2}$", font_size=60), r"precisions add", POST),
+            (B.pic("bell_shift"), r"cues count by reliability", POST),
+            (D.sun_height(), r"light comes from above", PRIOR),
+            (B.pair(D.person(), B.pic("eye")), r"faces are seen as wholes", WHITE),
+            (D.neural_net(), r"deep networks see by texture", MODEL),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 14, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Two squares sent", "Every image fits", "Grouping, illusory edges", "Two eyes give",
+                "Constancy multiplies an", "Bayes's rule for", "Cues are combined", "Some priors you",
+                "Recognizing objects needs", "and deep networks"]
+        head = label(r"Part 14, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fourteen in ten lines. <bookmark mark='a'/> Two squares sent your eye the same light and looked "
             "different, because you saw the surfaces, with the shadow taken out. Every image fits many scenes, so "
@@ -66,9 +63,8 @@ class Outro(VoiceoverScene):
             "Recognizing objects needs invariance, faces are seen as wholes and have cortex of their own, and deep "
             "networks predict the brain's responses, and still see by texture."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=44.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

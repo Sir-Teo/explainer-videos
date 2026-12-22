@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych10.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -36,35 +38,21 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        c, s, st, d, tol = (load(k) for k in ("clock", "sleep", "stress", "dose", "tolerance"))
-        a = archive.ASERINSKY_1953.data
-        r = archive.RASCH_2007.data
         items = [
-            (r"a month in a cave: \ one man's rhythm followed a 28-hour day, \ the other's kept to 24", CLOCKC),
-            (rf"the clock: \ ${c['published_period']:.2f}$ hours in people, \ ${c['free_period']:.2f}$ in the model; \ it "
-             r"locks to days of 23 to 25 hours, \ not 28", CLOCKC),
-            (r"light sets it: \ later before the low point, \ earlier after; \ a flight leaves it behind for days", LIGHTC),
-            (rf"sleep has stages, in ninety-minute cycles; \ REM: \ {a['dreams_rem']} dreams in {a['awakenings_rem']} "
-             r"awakenings", REMC),
-            (rf"two processes, a pressure and a gate: \ ${s['usual']:.1f}$ hours of sleep, \ ${s['recovery']:.1f}$ after a "
-             r"lost night", SLEEPC),
-            (r"six hours a night for two weeks: \ as impaired as two nights awake, \ and unaware of it", BAD),
-            (rf"a memory cued in deep sleep: \ $g = {r['g']:.2f}$; \ what dreams and sleep are for: \ open", SLEEPC),
-            (rf"the stress loop switches itself off within ${st['gone_hours']:.1f}$ hours; \ a worn brake does not", HORM),
-            (rf"a drug mimics, blocks, holds or amplifies; \ occupancy $D/(D+K)$; \ ${d['caf_at_23']:.2f}$ of a cup at "
-             r"23:00", DRUG),
-            (rf"the body answers back: \ the effect felt falls from ${tol['felt_first']:.2f}$ to ${tol['felt_last']:.2f}$; "
-             r"\ in a new room, deaths double", OPP),
+            (B.pair(D.cabin(), D.moon()), r"a month in a cave", CLOCKC),
+            (B.pic("clock"), r"a clock ten minutes slow", CLOCKC),
+            (D.sun(), r"light sets it", LIGHTC),
+            (B.pic("cycle_wave"), r"sleep comes in cycles", REMC),
+            (B.pair(B.pic("bucket"), B.pic("door")), r"a pressure and a gate", SLEEPC),
+            (B.pair(D.bed(), B.pic("gauge_face")), r"six hours, and unaware of it", BAD),
+            (B.pair(D.bed(), D.book()), r"a cued memory grows", SLEEPC),
+            (B.pic("repeat"), r"stress switches itself off", HORM),
+            (D.pill_bottle(), r"a drug mimics or blocks", DRUG),
+            (D.scales(), r"the body answers back", OPP),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=32, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 10, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Two men spent", "The body has", "Light sets it", "Sleep has stages", "Two processes decide",
+                "Six hours a", "A memory cued", "The stress loop", "A drug mimics", "And the body"]
+        head = label(r"Part 10, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part ten in ten lines. <bookmark mark='a'/> Two men spent a month in a cave. One man's "
             "rhythm followed a twenty-eight-hour day, and the other's kept to twenty-four. The body has "
@@ -79,9 +67,8 @@ class Outro(VoiceoverScene):
             "occupancy. And the body answers back, which is tolerance while the drug is there, and "
             "withdrawal when it's gone."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=46.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

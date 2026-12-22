@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych47.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,28 +62,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"stimuli are a sample: \ ignore them and false positives soar", WHITE),
-            (r"averaging over trials throws away structure", PERSON),
-            (r"multilevel models: \ regressions within regressions", MODEL),
-            (r"partial pooling describes each person better", MODEL),
-            (r"participants and items crossed; \ maximal or parsimonious", SYMP),
-            (r"power comes from stimuli too", SYMP),
-            (r"split predictors into person means and departures", GOOD),
-            (r"a relation can reverse within a person", AUTH),
-            (r"ergodicity rarely holds; \ groups may describe no one", AUTH),
-            (r"diaries make each person a time series; \ inertia is biased", PERSON),
-            (r"cause over time needs within-person change", MODEL),
-            (r"tipping points slow down first, \ but diaries see it poorly", YOU),
+            (B.pic("urn_balls"), r"the items are a sample too", WHITE),
+            (B.pic("hist"), r"averages throw structure away", PERSON),
+            (B.pic("blocks_tower"), r"regressions inside regressions", MODEL),
+            (B.pic("shrink"), r"each person, drawn to the group", MODEL),
+            (B.pic("matrix"), r"people crossed with items", SYMP),
+            (D.battery(), r"power comes from items too", SYMP),
+            (B.pair(B.pic("snip"), D.person()), r"person means and departures", GOOD),
+            (B.pic("two_trends"), r"it can reverse within a person", AUTH),
+            (B.pair(D.crowd(), B.pic("eye_crossed")), r"groups may describe no one", AUTH),
+            (B.pic("calendar"), r"a diary is a time series", PERSON),
+            (B.pic("dominoes"), r"change has to come within", MODEL),
+            (B.pic("plateau"), r"tipping points slow down first", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 47, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Stimuli are a", "Averaging over trials", "Multilevel models are", "and partial pooling",
+                "Participants and items", "Power comes from", "Split predictors into", "because a relation",
+                "Ergodicity rarely holds", "Diaries make each", "Cause over time", "And tipping points"]
+        head = label(r"Part 47, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-seven in twelve lines. <bookmark mark='a'/> Stimuli are a sample, and ignoring them sends "
             "false positives soaring. Averaging over trials throws away structure. Multilevel models are regressions "
@@ -92,9 +89,8 @@ class Outro(VoiceoverScene):
             "biased. Cause over time needs within-person change. And tipping points slow down first, though diaries "
             "see it poorly."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

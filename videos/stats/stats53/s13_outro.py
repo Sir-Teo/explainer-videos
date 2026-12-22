@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats53.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Diaconis--Freedman: \ a reasonable prior, \ wrong forever", BADC), (r"Doob: \ consistent, \ prior-almost surely", POSTC),
-            (r"Schwartz: \ KL support plus tests", POSTC), (r"contraction rates; \ the contraction ball", POSTC),
-            (r"Bernstein--von Mises", FREQC), (r"its failures, \ and BvM for functionals", BADC),
-            (r"Dirichlet processes, \ Pólya trees", PRIORC), (r"Gaussian processes: \ RKHS, \ small balls", PRIORC),
-            (r"adaptation by empirical Bayes", GOODC), (r"polished tails, \ on the Board", BALLC),
-            (r"spike-and-slab, \ the horseshoe", PRIORC), (r"misspecification, \ tempered posteriors", BALLC),
+            (B.pair(B.pic("compass"), B.pic("seal")), r"wrong for ever", BADC),
+            (B.pic("growth_line"), r"right, almost surely", POSTC),
+            (B.pic("key"), r"two conditions", POSTC),
+            (B.pic("target"), r"closing on the truth", POSTC),
+            (B.pic("bell"), r"data drown the prior", FREQC),
+            (B.pic("crash"), r"when they do not", BADC),
+            (B.pic("slots"), r"as many groups as needed", PRIORC),
+            (B.pic("wave"), r"curves as a prior", PRIORC),
+            (B.pic("lever"), r"tune it from the data", GOODC),
+            (B.pic("exam"), r"when the bands are honest", BALLC),
+            (B.pair(B.pic("spike"), B.pic("skew")), r"zero, or free", PRIORC),
+            (D.umbrella(), r"when the model is wrong", BALLC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 53, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Diaconis and Freedman's", "Doob's consistency, almost", "Schwartz's two ingredients",
+                "Contraction rates, and", "Bernstein–von Mises, its", "and its rescue", "Dirichlet processes and",
+                "Gaussian processes through", "Adaptation by empirical", "Polished tails on",
+                "The spike-and-slab and", "And misspecified models"]
+        head = label(r"Part 53, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part fifty-three in twelve lines. Diaconis and Freedman's reasonable prior that is wrong "
             "forever. Doob's consistency, almost surely under the prior. Schwartz's two ingredients. Contraction rates, and "
@@ -48,11 +54,7 @@ class Outro(StatsScene):
             "misspecified models with tempered posteriors."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

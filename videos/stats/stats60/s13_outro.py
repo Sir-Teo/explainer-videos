@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats60.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,29 +27,28 @@ class Outro(LectureMixin, StatsScene):
 
     def recap(self):
         items = [
-            (r"ImageNet rebuilt: \ 11--14 points lost", NAIVEC), (r"Tukey depth: \ robust, \ hard to compute", DEPTHC),
-            (r"the filter: \ robust and efficient", FIXC), (r"list decoding: \ a majority of outliers", DEPTHC),
-            (r"median of means: \ two moments suffice", FIXC), (r"covariate shift: \ weights, \ and their price", TGTC),
-            (r"label shift: \ BBSE and EM", TGTC), (r"DRO: \ a certificate for a ball", FIXC),
-            (r"invariance: \ ICP and anchors", FIXC), (r"transfer: \ borrow, \ then correct", SRCC),
-            (r"detection: \ MMD and classifiers", SRCC), (r"open problems", S.ACCENT),
+            (B.pair(B.pic("clipboard"), B.pic("shrink")), r"the same test, 11 points lost", NAIVEC),
+            (B.pic("target"), r"the deepest point", DEPTHC),
+            (D.bin_lorry(), r"filter out the bad", FIXC),
+            (B.pic("two_crowds"), r"when most are bad", DEPTHC),
+            (B.pic("slots"), r"medians of means", FIXC),
+            (B.pic("weights"), r"reweight the past", TGTC),
+            (B.pic("two_humps"), r"new shares, same classes", TGTC),
+            (D.umbrella(), r"plan for the worst", FIXC),
+            (D.chain(), r"what stays the same?", FIXC),
+            (B.pic("hops"), r"borrow, then correct", SRCC),
+            (B.pic("bell_ring"), r"has it changed?", SRCC),
+            (B.pic("compass"), r"open problems", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 60, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The MatchedFrequency rebuilt", "Tukey's depth is", "certified spectral filters", "our trimming is",
+                "and median of", "Covariate shift is", "Label shift is", "Distributionally robust optimization",
+                "Invariance turns causal", "Transfer learning borrows", "Kernel and classifier", "And five problems"]
+        head = label(r"Part 60, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part sixty in twelve lines. The MatchedFrequency rebuilt ImageNet set cost the evaluated models eleven to fourteen percentage points. Tukey's depth is robust in any dimension but hard to compute; certified spectral filters are robust and efficient; our trimming is an illustration. List decoding handles a majority of outliers, and median of means needs only two moments. Covariate shift is corrected by importance weights, at a price in effective sample size. <bookmark mark='b'/> Label shift is corrected through the confusion matrix, or by EM. Distributionally robust optimization certifies the risk over a ball of distributions. Invariance turns causal structure into robustness. Transfer learning borrows from a source and corrects the difference. Kernel and classifier tests detect a shift. And five problems remain open."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.5), run_time=12.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.5), run_time=12.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

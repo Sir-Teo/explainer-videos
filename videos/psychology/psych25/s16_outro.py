@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych25.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,26 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"moving dots: \ you chose your own exchange rate between speed and accuracy", SPEED),
-            (r"Hick and Fitts: \ a constant cost per bit, \ for choosing and for moving", BOUND),
-            (r"17 people, \ every one slower and almost every one more accurate when told to be careful", CAREFUL),
-            (r"response times are skewed; \ the mean misleads, \ the quantiles do not", EVIDENCE),
-            (r"Wald's test: \ add up evidence to a line; \ about half the shots of a fixed test", BOUND),
-            (r"the diffusion model: \ drift, \ bound, \ start, \ $t_0$; \ accuracy and mean time in closed form", MODEL),
-            (r"speed instructions lower the bound for 16 of 17, \ though not only the bound", BOUND),
-            (r"fast and slow errors: \ variability in start and in drift", LOST),
-            (r"LIP: \ a population that diffuses; \ single neurons that may step", DRIFT),
-            (r"races, \ stopping and confidence: \ the same accumulator, \ read three ways", TIME),
+            (B.pic("dots_motion"), r"speed or accuracy?", SPEED),
+            (B.pic("growth_line"), r"a constant cost per bit", BOUND),
+            (B.pic("two_trends"), r"slower, and more accurate", CAREFUL),
+            (B.pic("skew"), r"skewed: use the quantiles", EVIDENCE),
+            (B.pic("betting"), r"add evidence up to a line", BOUND),
+            (B.pic("random_walk"), r"the diffusion model", MODEL),
+            (B.pair(B.pic("clock"), B.pic("steps")), r"hurry lowers the bound", BOUND),
+            (B.pic("curves_race"), r"fast errors, slow errors", LOST),
+            (B.pic("neuron"), r"a population that diffuses", DRIFT),
+            (D.race_car(), r"races, stopping, confidence", TIME),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 25, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["With the moving", "Hick's and Fitts's", "Seventeen people were", "Response times are",
+                "Wald's test adds", "The diffusion model", "Telling people to", "Fast and slow", "In LIP, a",
+                "And races, stopping"]
+        head = label(r"Part 25, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-five in ten lines. <bookmark mark='a'/> With the moving dots, you chose your own rate of "
             "exchange between speed and accuracy. Hick's and Fitts's laws put a constant price on each bit, for "
@@ -64,9 +61,8 @@ class Outro(VoiceoverScene):
             "in where a trial starts and how strong its evidence is. In LIP, a population diffuses, while single "
             "neurons may step. And races, stopping and confidence are the same accumulator, read three ways."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

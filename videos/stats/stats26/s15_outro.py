@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats26.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"eight schools: \ neither 28 nor 7.7", PATH), (r"exchangeability motivates sharing; \ normality is a choice", PRIOR),
-            (r"$p(\tau \mid y)$ on a grid; \ A: \ 10 [$-2$, 32]", SHRUNK), (r"Jeffreys, \ reference, \ half-Cauchy", PRIOR),
-            (r"conjugacy: \ priors as pseudo-data", SHRUNK), (r"BvM: \ TV 0.08 $\to$ 0.008", HIT),
-            (r"Bayes factors: \ Bartlett's warning", RES), (r"PEAR: \ $p = 0.0003$, \ BF 12 for $H_0$", RES),
-            (r"Occam: \ evidence peaks at the simulated degree here", SHRUNK), (r"decisions; \ EVPI 2.20, \ EVSI 1.23", POST),
-            (r"checks: \ Poisson fails, \ NB passes", HIT), (r"workflow; \ SBC catches two bugs", HIT),
-            (r"coherence, \ and calibrated Bayes", PATH), (r"the Dirichlet process", SHRUNK),
+            (B.pair(D.schoolhouse(), D.schoolhouse()), r"eight schools", PATH),
+            (B.pic("shuffle"), r"names do not matter", PRIOR),
+            (B.pic("likelihood"), r"how much do they differ?", SHRUNK),
+            (B.pic("lever"), r"which prior?", PRIOR),
+            (B.pic("coins_up"), r"data you imagined", SHRUNK),
+            (B.pic("bell"), r"data drown the prior", HIT),
+            (D.scales(), r"weigh two models", RES),
+            (B.pair(B.pic("dice"), B.pic("robot_head")), r"mind over dice?", RES),
+            (B.pic("compass"), r"simple enough", SHRUNK),
+            (B.pair(D.coin(), D.magnifier()), r"what is knowing worth?", POST),
+            (B.pair(B.pic("mask"), B.pic("hist")), r"fake data as a check", HIT),
+            (B.pair(B.pic("bell_ring"), D.gear()), r"catch the bug", HIT),
+            (B.pic("exam"), r"consistent, and right", PATH),
+            (B.pic("slots"), r"as many groups as needed", SHRUNK),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 26, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The eight schools", "Infinite exchangeability motivates", "A checked wide-grid",
+                "Jeffreys's rule, reference", "Conjugate priors act", "Bernstein–von Mises made",
+                "Bayes factors compare", "The PEAR data", "The evidence carries", "Decisions maximize expected",
+                "Checks flagged the", "the negative binomial", "Coherence is the", "And the Dirichlet"]
+        head = label(r"Part 26, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-six in fourteen lines. <bookmark mark='a'/> The eight schools' coaching effects were neither"
             " each school's own estimate nor one pooled number. Infinite exchangeability motivates a mixture "
@@ -55,8 +62,7 @@ class Outro(StatsScene):
             " a prior on distributions themselves."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

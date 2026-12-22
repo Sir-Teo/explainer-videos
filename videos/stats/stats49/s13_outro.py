@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats49.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"adaptation: \ Stein, \ Stone, \ Bickel", EFFC), (r"tangent spaces: \ the directions of a model", TANC),
-            (r"gradients; \ $\phi^*$ as a projection", GRADC), (r"bounds: \ the least favourable submodel", EFFC),
-            (r"worked: \ mean, \ ATE, \ PLR, \ Cox", GRADC), (r"the efficient score; \ adaptation explained", NUIC),
-            (r"one-step, \ estimating equations, \ TMLE", OSC), (r"double robustness: \ a product", TANC),
-            (r"DML: \ orthogonality, \ cross-fitting, \ $\|\hat e-e\|\,\|\hat\mu-\mu\|=o_P(n^{-1/2})$", OSC), (r"missing data: \ RRZ's augmentation", GRADC),
-            (r"higher order: \ $\int f^2$ and U-statistics", EFFC), (r"the World test", NUIC),
+            (D.trophy(), r"as good as knowing", EFFC),
+            (B.pic("orient"), r"directions of a model", TANC),
+            (B.pair(B.pic("light_bulb"), B.pic("orient")), r"the best is a shadow", GRADC),
+            (B.pic("floor_line"), r"the hardest line", EFFC),
+            (B.pic("clipboard"), r"worked by hand", GRADC),
+            (B.pair(B.pic("snip"), B.pic("orient")), r"take out the nuisance", NUIC),
+            (B.pic("steps"), r"one step to the best", OSC),
+            (B.pair(B.pic("shield_check"), B.pic("shield_check")), r"two chances to be right", TANC),
+            (label(r"$\Vert\hat e-e\Vert\,\Vert\hat\mu-\mu\Vert$", font_size=60), r"two errors, multiplied", OSC),
+            (B.pair(B.pic("mask"), B.pic("puzzle")), r"fill the gaps", GRADC),
+            (B.pic("tangent"), r"go one bend further", EFFC),
+            (B.pic("world"), r"tested where truth is known", NUIC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 49, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Adaptive estimation, from", "Tangent spaces. Gradients", "and the efficient", "The bound, as",
+                "Worked influence functions", "The efficient score", "One-step, estimating-equation and",
+                "Double robustness, as", "The theory of", "Missing data, by", "Higher-order influence functions",
+                "And the World"]
+        head = label(r"Part 49, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part forty-nine in twelve lines. Adaptive estimation, from Stein to Bickel. Tangent spaces. "
             "Gradients, and the efficient influence function as a projection. The bound, as the hardest one-dimensional "
@@ -48,11 +54,7 @@ class Outro(StatsScene):
             "augmentation. Higher-order influence functions. And the World test."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats32.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -26,20 +28,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"the phantom: \ exact from a fifth of k-space", SPIKE), (r"$p > n$: \ bet on sparsity", LASSO),
-            (r"ridge: \ shrinks, \ never selects", RIDGE), (r"$\ell_1$: \ the convex envelope of $\ell_0$", LASSO),
-            (r"the lasso: \ KKT, \ soft thresholds, \ corners", LASSO), (r"LARS: \ the exact path; \ HDL drops out", LASSO),
-            (r"elastic net, \ group, \ fused, \ MCP", ENET), (r"CV predicts; \ stability selects", LASSO),
-            (r"Laplace and horseshoe: continuous shrinkage, no exact-zero posterior mass", S.KEPT), (r"null space property, \ RIP, \ phase transitions", SPIKE),
-            (r"naive CIs 75\%; \ debiased 95.6\%", RES), (r"matrix completion: \ $\ell_1$ of singular values", LASSO),
+            (D.scanner(), r"an image from a fifth", SPIKE),
+            (B.pic("bars_two"), r"bet that most are zero", LASSO),
+            (B.pic("shrink"), r"smaller, never zero", RIDGE),
+            (B.pic("polytope"), r"the nearest bend", LASSO),
+            (B.pic("steps"), r"zero, then in", LASSO),
+            (B.pic("two_paths"), r"the whole path", LASSO),
+            (B.pic("puzzle"), r"groups, and neighbours", ENET),
+            (D.trophy(), r"predict, or choose?", LASSO),
+            (B.pic("hockey"), r"pull small ones in", S.KEPT),
+            (B.pic("floor_line"), r"recover it, or not", SPIKE),
+            (D.umbrella(), r"undo the shrinking", RES),
+            (B.pic("tiles"), r"fill in the table", LASSO),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 32, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The phantom came", "With more unknowns", "Ridge stabilizes but", "On a unit",
+                "The lasso's optimality", "Least angle regression", "The elastic net",
+                "Cross-validation predicts well", "Both Laplace and", "The null space", "Naive intervals after",
+                "And matrix completion"]
+        head = label(r"Part 32, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-two in twelve lines. <bookmark mark='a'/> The phantom came back exactly from a fifth of its "
             "Fourier coefficients. With more unknowns than equations we need structure; sparsity is one useful "
@@ -55,8 +61,7 @@ class Outro(StatsScene):
             "singular values."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade52(self):

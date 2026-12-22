@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych44.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -62,28 +64,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a correlation is a sum over the paths that join two variables", WHITE),
-            (r"a factor model is a diagram: \ $\Sigma = \Lambda\Phi\Lambda^\top + \Theta$", MODEL),
-            (r"identification: \ fix a scale, \ count parameters against moments", MODEL),
-            (r"maximum likelihood fits the diagram to the covariances", MODEL),
-            (r"$\chi^2$ rejects every model in time; \ fixed cut-offs pass wrong ones", AUTH),
-            (r"modelled measurement undoes attenuation", GOOD),
-            (r"compare means only with scalar invariance", SYMP),
-            (r"a randomized X does not randomize the mediator", AUTH),
-            (r"equivalent models fit identically; \ arrows come from design", PERSON),
-            (r"the cross-lag confuses stable people with change", PERSON),
-            (r"factors and networks can imply the same data", GOOD),
-            (r"eight questions for reading a path diagram", YOU),
+            (B.pic("causal_graph"), r"add up the paths", WHITE),
+            (B.pic("latent"), r"a model is a diagram", MODEL),
+            (B.pic("ruler"), r"fix a scale, then count", MODEL),
+            (B.pic("likelihood"), r"fit it to the covariances", MODEL),
+            (D.gavel(), r"enough data rejects every model", AUTH),
+            (D.magnifier(), r"measurement, modelled", GOOD),
+            (D.scales(), r"compare means only if fair", SYMP),
+            (B.pair(B.pic("shuffle"), B.pic("causal_graph")), r"the middle was not shuffled", AUTH),
+            (B.pic("two_docs"), r"two models, the same fit", PERSON),
+            (B.pic("two_trends"), r"stable people, or change?", PERSON),
+            (B.pic("graph"), r"factors or networks?", GOOD),
+            (B.pic("clipboard"), r"eight questions to ask", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 44, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A correlation is", "A factor model", "Identification fixes a", "Maximum likelihood fits",
+                "The chi-square test", "Modelled measurement undoes", "Compare means only", "A randomized treatment",
+                "Equivalent models fit", "The cross-lagged panel", "Factors and networks", "And eight questions"]
+        head = label(r"Part 44, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-four in twelve lines. <bookmark mark='a'/> A correlation is a sum over the paths that join two "
             "variables. A factor model is a diagram, written as a matrix equation. Identification fixes a scale and "
@@ -94,9 +91,8 @@ class Outro(VoiceoverScene):
             "confuses stable people with change. Factors and networks can imply the same data. And eight questions "
             "for reading a path diagram."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=38.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

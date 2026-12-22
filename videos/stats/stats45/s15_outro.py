@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats45.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,21 +27,27 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Stein (1956): \ $X$ is inadmissible for $p \ge 3$", JSC), (r"risk, \ admissibility, \ minimax, \ Bayes", MMC),
-            (r"risk sets; \ least favourable priors", MMC), (r"complete classes; \ limits of Bayes rules", BAYESC),
-            (r"exponential families: \ $A$ and $A^*$", MLEC), (r"sufficiency, \ minimality, \ completeness", MLEC),
-            (r"Rao--Blackwell, \ Lehmann--Scheff\'e; \ $(-1)^X$", ADMC),
-            (r"Basu; \ Cox's instruments; \ conditioning", ADMC), (r"Cram\'er--Rao, \ Bhattacharyya, \ Chapman--Robbins", S.PRIOR),
-            (r"equivariance; \ Pitman's estimator", S.PRIOR), (r"Stein's lemma, \ SURE, \ James--Stein", JSC),
-            (r"Brown: \ admissibility $\iff$ recurrence", JSC), (r"Baranchik, \ Strawderman", JSC), (r"Robbins, \ the NPMLE, \ regret", BAYESC),
+            (B.pic("shrink"), r"the average is beaten", JSC),
+            (D.scales(), r"which rule is best?", MMC),
+            (B.pic("polytope"), r"the set of risks", MMC),
+            (B.pic("lever"), r"limits of priors", BAYESC),
+            (B.pair(B.pic("two_paths"), B.pic("tangent")), r"two faces of $A$", MLEC),
+            (B.pic("bucket"), r"keep what matters", MLEC),
+            (B.pair(B.pic("snip"), B.pic("seal")), r"best, and absurd", ADMC),
+            (B.pic("two_docs"), r"which experiment ran?", ADMC),
+            (B.pic("floor_line"), r"floors under variance", S.PRIOR),
+            (B.pic("compass"), r"moves with the data", S.PRIOR),
+            (B.pair(B.pic("target"), B.pic("shrink")), r"risk without the truth", JSC),
+            (B.pic("random_walk"), r"does the walk return?", JSC),
+            (D.trophy(), r"beating the beater", JSC),
+            (D.crowd(), r"learn from the others", BAYESC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 45, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.45)
+        CUES = ["Stein's paradox. Wald's", "admissibility, minimax and", "and the risk", "Complete classes, and",
+                "Exponential families as", "Sufficiency, minimality and", "Rao–Blackwell and Lehmann–Scheffé",
+                "Basu's theorem and", "The information bounds", "Pitman's equivariant estimator",
+                "Stein's lemma, SURE", "Brown's link between", "Baranchik's and Strawderman's",
+                "and Robbins's empirical"]
+        head = label(r"Part 45, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part forty-five in fourteen lines. Stein's paradox. Wald's risk, admissibility, "
             "minimax and Bayes rules, and the risk set with its least favourable prior. Complete classes, and "
@@ -52,11 +60,7 @@ class Outro(StatsScene):
             "asymptotic theory for vanishing regret."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:7]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[7:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

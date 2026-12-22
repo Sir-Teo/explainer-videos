@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
 from videos.stats.stats5.common import *  # noqa: F403
 
@@ -27,28 +28,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Galton's ellipses; \ regression towards mediocrity", DATA),
-            (r"joint, marginal, conditional: \ slice and renormalize", COND),
-            (r"uncorrelated $\ne$ independent", S.RESID),
-            (r"$E[Y \mid X]$: \ the best predictor, \ a projection", COND),
-            (r"Eve: \ $\mathrm{Var} = E\,\mathrm{Var} + \mathrm{Var}\,E$", S.ACCENT),
-            (r"the multivariate normal: \ $A\mathbf Z + \boldsymbol\mu$", S.EST),
-            (r"Gaussian conditionals: \ linear mean, \ Schur variance", COND),
-            (r"regression to the mean is not a force", S.RESID),
-            (r"three lines through one ellipse", LINE_MAJ),
-            (r"Jacobians, \ convolutions, \ ratios", EXACT),
-            (r"latent classes and mixtures", S.PRIOR),
-            (r"copulas: \ margins apart from dependence; \ tails", S.POST),
-            (r"P\'olya, \ exchangeability, \ de Finetti", S.PRIOR),
-            (r"rank, distance and information measures; \ Dirichlet", S.LIK),
+            (B.pic("heights"), r"towards the average", DATA),
+            (B.pic("venn"), r"slice, then rescale", COND),
+            (B.pic("ring"), r"uncorrelated, not independent", S.RESID),
+            (B.pic("target"), r"the best prediction", COND),
+            (B.pic("blocks_tower"), r"within plus between", S.ACCENT),
+            (B.pic("ellipse_cloud"), r"the normal in many dimensions", S.EST),
+            (B.pic("tangent"), r"slice it: a line", COND),
+            (B.pic("impulse"), r"not a force", S.RESID),
+            (B.pic("two_trends"), r"three lines, one cloud", LINE_MAJ),
+            (B.pic("transport"), r"change the variables", EXACT),
+            (B.pic("two_humps"), r"hidden groups", S.PRIOR),
+            (B.pic("puzzle"), r"margins, then dependence", S.POST),
+            (B.pic("urn_balls"), r"P\'olya's urn", S.PRIOR),
+            (B.pic("map_dots"), r"distances between laws", S.LIK),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=30, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.44),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.44)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 5, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Galton's table held", "A joint distribution", "Uncorrelated is not", "The conditional mean",
+                "and the law", "The multivariate normal", "and its conditionals", "regression is born",
+                "and three different", "Densities change with", "Latent classes make", "Copulas separate margins",
+                "Pólya's urn is", "Rank, distance and"]
+        head = label(r"Part 5, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part five in fourteen lines. <bookmark mark='a'/> Galton's table held ellipses, and children regressed "
             "toward the mean. A joint distribution is read three ways, and conditioning slices and renormalizes. "
@@ -62,8 +61,7 @@ class Outro(StatsScene):
             "distance and information measures see what correlation misses; and the Dirichlet lives on the simplex."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=28.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

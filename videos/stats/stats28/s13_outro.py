@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats28.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,20 +26,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Freedman: \ noise becomes a model", RES), (r"optimism $= 2\sigma^2\,\mathrm{df}/n$", HIT),
-            (r"Cp, \ AIC, \ TIC, \ AICc", AICC), (r"BIC: \ identification and prediction have different aims", BICC),
-            (r"CV estimates the procedure's error", CVC), (r"PSIS-LOO, \ $\hat k$, \ WAIC", LOOC),
-            (r"singular: \ $\lambda = \tfrac12$, \ not 1", LOOC), (r"MDL: \ the shortest code", PATH),
-            (r"stacking helps in this misspecified mixture example", HIT), (r"after selection: \ 75\% coverage", RES),
-            (r"subsets vs lasso: \ signal and design matter", PATH), (r"PIT and proper scores", HIT),
+            (B.pair(D.magnifier(), B.pic("dice")), r"noise becomes a model", RES),
+            (B.pair(B.pic("mask"), B.pic("growth_line")), r"training flatters", HIT),
+            (D.scales(), r"fit, minus a price", AICC),
+            (B.pic("two_paths"), r"two aims, two scores", BICC),
+            (B.pair(B.pic("shuffle"), B.pic("two_docs")), r"test the procedure", CVC),
+            (B.pair(B.pic("snip"), B.pic("hist")), r"leave one out", LOOC),
+            (B.pic("crash"), r"where the count breaks", LOOC),
+            (B.pic("envelope"), r"the shortest message", PATH),
+            (B.pic("blocks_tower"), r"stack the models", HIT),
+            (B.pic("bucket"), r"after choosing: 75\%", RES),
+            (B.pic("polytope"), r"subsets, or the lasso?", PATH),
+            (B.pic("target"), r"score the honest", HIT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 28, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Freedman's screening turned", "Training error is", "Mallows's Cp and", "BIC, from the",
+                "Cross-validation estimates procedure", "PSIS-LOO and WAIC", "Singular models like",
+                "MDL chooses the", "In our symmetric", "Intervals after selection", "Our sparse-design experiment",
+                "And forecasts should"]
+        head = label(r"Part 28, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-eight in twelve lines. <bookmark mark='a'/> Freedman's screening turned fifty columns of "
             "noise into a significant regression. Training error is optimistic by two sigma squared times the degrees"
@@ -55,8 +61,7 @@ class Outro(StatsScene):
             "PIT, and compared by proper scores."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

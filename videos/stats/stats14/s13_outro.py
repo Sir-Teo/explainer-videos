@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats14.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,20 +26,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Challenger: \ the chart without the zeros", EVENT), (r"least squares on 0/1 fails", RES),
-            (r"logistic regression: \ linear log-odds", OBS), (r"odds ratios; \ logit vs probit", S.ALT),
-            (r"maximum likelihood by IRLS", FIT), (r"deviance; \ LR vs Wald", S.LIK), (r"$\hat p(31) = 0.9996$, \ profile [0.80, 1]", EVENT),
-            (r"extrapolation lives in the tails", RES), (r"Poisson regression with offsets", S.WORLD),
-            (r"overdispersion: \ quasi, \ sandwich", RES), (r"tables: \ $\chi^2$, \ OR, \ RR; \ Simpson at Berkeley", WOMEN),
-            (r"Mantel--Haenszel; \ case--control", S.ALT), (r"ROC, \ calibration, \ Brier", OBS),
+            (D.rocket(), r"the chart left out the zeros", EVENT),
+            (B.pair(B.pic("scatter"), B.pic("seal")), r"a line fails at 0 and 1", RES),
+            (B.pic("logistic"), r"a curve for yes or no", OBS),
+            (D.scales(), r"odds ratios", S.ALT),
+            (B.pic("tangent"), r"solve it in steps", FIT),
+            (B.pic("growth_line"), r"does it fit better?", S.LIK),
+            (B.pair(D.rocket(), B.pic("thermometer")), r"0.9996 at 31 degrees", EVENT),
+            (B.pic("two_paths"), r"beyond the data", RES),
+            (B.pic("hist"), r"counts", S.WORLD),
+            (B.pic("skew"), r"more spread than Poisson", RES),
+            (B.pic("outcomes"), r"tables, and Berkeley", WOMEN),
+            (B.pic("blocks_tower"), r"table by table", S.ALT),
+            (B.pic("target"), r"sharp and honest?", OBS),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=27, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 14, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["On the eve", "Least squares on", "Logistic regression makes", "so its coefficients",
+                "Maximum likelihood is", "and deviances compare", "At thirty-one degrees", "but that number",
+                "Poisson regression models", "and overdispersion makes", "Tables have chi-squared",
+                "Mantel and Haenszel", "Finally, a forecast"]
+        head = label(r"Part 14, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fourteen in thirteen lines. <bookmark mark='a'/> On the eve of the Challenger launch, a chart without the "
             "flights that had no damage hid the effect of cold. Least squares on zeros and ones gives impossible probabilities. "
@@ -51,8 +58,7 @@ class Outro(StatsScene):
             "sampling on the outcome. Finally, a forecast is judged by its ranking, its calibration and its Brier score."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=30.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

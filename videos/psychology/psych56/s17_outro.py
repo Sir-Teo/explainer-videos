@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych56.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -56,28 +58,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"most early DNA exonerations involved a mistaken witness", WHITE),
-            (r"a line-up is signal detection: \ judge it by its ROC", SYMP),
-            (r"sequential line-ups shift the criterion", SYMP),
-            (r"initial high confidence is diagnostic; \ later confidence is not", MODEL),
-            (r"double-blind, \ fair fillers, \ confidence recorded", MODEL),
-            (r"false evidence produces false confessions", AUTH),
-            (r"lie detection: \ 54\%", AUTH),
-            (r"context bends experts on ambiguous evidence", PERSON),
-            (r"suggestion can create detailed false memories", PERSON),
-            (r"hungry judges, \ or the order of cases", PERSON),
-            (r"calibration and equal errors cannot both hold", GOOD),
-            (r"a score in court has an error and a date", YOU),
+            (B.pair(D.person(), B.pic("eye")), r"a mistaken witness", WHITE),
+            (B.pic("lineup"), r"a line-up is detection", SYMP),
+            (B.pic("two_trends"), r"one at a time shifts the line", SYMP),
+            (B.pair(B.pic("clock"), B.pic("speech")), r"the first confidence counts", MODEL),
+            (B.pair(B.pic("eye_crossed"), B.pic("clipboard")), r"run it blind", MODEL),
+            (B.pic("two_chairs"), r"false evidence, false confession", AUTH),
+            (D.coin(), r"54\%: nearly a coin toss", AUTH),
+            (B.pair(D.magnifier(), B.pic("two_docs")), r"context bends experts", PERSON),
+            (B.pic("cloud_head"), r"a memory suggested", PERSON),
+            (B.pair(D.gavel(), D.burger()), r"hungry, or just the order?", PERSON),
+            (D.scales(), r"two fairnesses, one choice", GOOD),
+            (B.pair(B.pic("calendar"), D.gavel()), r"a score with an error", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 56, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Most early DNA", "A line-up is", "Sequential line-ups shift", "Initial high confidence",
+                "Run line-ups double-blind", "False evidence produces", "Lie detection runs",
+                "Context bends experts", "Suggestion can create", "Hungry judges may", "Calibration and equal",
+                "And a score"]
+        head = label(r"Part 56, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-six in twelve lines. <bookmark mark='a'/> Most early DNA exonerations involved a mistaken "
             "witness. A line-up is signal detection, so judge it by its ROC. Sequential line-ups shift the criterion. "
@@ -87,9 +85,8 @@ class Outro(VoiceoverScene):
             "memories. Hungry judges may be the order of cases. Calibration and equal error rates can't both hold. "
             "And a score in court has an error and a date."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

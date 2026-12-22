@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych30.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,26 +59,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"A-not-B: \ reaching back to where the toy was found", A_COL),
-            (r"Piaget: \ a mind built by acting, \ in stages", OBJ),
-            (r"looking time: \ habituation, \ surprise, \ and the Goldilocks middle", LOOK),
-            (r"ManyBabies: \ $d = 0.35$ in 65 laboratories, \ with age, \ method and language as moderators", NUM),
-            (r"objects and arithmetic by looking: \ patterns that repeat, \ readings that are argued", OBJ),
-            (r"number by ratio: \ Weber's law, \ sharpening with age", NUM),
-            (r"infants as statisticians: \ samples judged against populations", MODEL),
-            (r"A-not-B as a field: \ an error from dynamics, \ outgrown by a parameter", B_COL),
-            (r"false belief at four, \ robust; \ at fifteen months, \ contested", MIND),
-            (r"attachment, \ temperament and copying: \ modest predictions, \ faithful learners", CARE),
+            (B.pair(B.pic("bucket"), B.pic("bucket")), r"where the toy was found", A_COL),
+            (B.pic("steps"), r"a mind built in stages", OBJ),
+            (B.pair(B.pic("eye"), B.pic("clock")), r"looking time", LOOK),
+            (D.crowd(), r"65 laboratories, one effect", NUM),
+            (B.pair(B.pic("blocks_tower"), B.pic("eye")), r"objects and arithmetic", OBJ),
+            (B.pic("crowd_dots"), r"number by ratio", NUM),
+            (B.pair(B.pic("dice"), D.cart()), r"infants as statisticians", MODEL),
+            (B.pic("field_plots"), r"an error, outgrown", B_COL),
+            (B.pic("cloud_head"), r"false belief at four", MIND),
+            (B.pair(D.person(), D.person()), r"attachment and copying", CARE),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 30, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Infants of eight", "Piaget saw a", "Looking time replaced", "ManyBabies measured one",
+                "Knowledge of objects", "Number is judged", "Infants judge samples", "The A-not-B error",
+                "False belief at", "And attachment, temperament"]
+        head = label(r"Part 30, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty in ten lines. <bookmark mark='a'/> Infants of eight to twelve months reach back to where a "
             "toy was found, not where they saw it go. Piaget saw a mind built by acting, in stages. Looking time "
@@ -89,9 +86,8 @@ class Outro(VoiceoverScene):
             "months it's contested. And attachment, temperament and copying make modest predictions about faithful "
             "learners."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

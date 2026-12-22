@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats56.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,22 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"the winner's curse: \ selection inflates", SELC), (r"PoSI: \ cover every model, \ up to $\sqrt p$", SIMC),
-            (r"the polyhedral lemma: \ truncated normals", CONDC), (r"the lasso's selective intervals", CONDC),
-            (r"randomization and carving", SPLITC), (r"splitting, \ fission, \ thinning", SPLITC),
-            (r"knockoffs: \ a supermartingale proof", HYBC), (r"conformal selection: \ BH on conformal $p$-values", HYBC),
-            (r"winners: \ conditional and hybrid", HYBC), (r"after clustering: \ condition on the clusters", CONDC),
-            (r"six open problems", S.ACCENT),
+            (B.pair(D.trophy(), B.pic("shrink")), r"the winner is inflated", SELC),
+            (B.pic("lineup"), r"cover every choice", SIMC),
+            (B.pic("polytope"), r"the region you chose in", CONDC),
+            (B.pair(B.pic("snip"), B.pic("bell")), r"a cut-off bell", CONDC),
+            (B.pair(B.pic("dice"), B.pic("shield_check")), r"a little noise helps", SPLITC),
+            (B.pair(B.pic("snip"), B.pic("two_docs")), r"split the data", SPLITC),
+            (B.pair(D.coin(), B.pic("mask")), r"fakes as a control", HYBC),
+            (B.pic("conformal"), r"pick, with a guarantee", HYBC),
+            (B.pair(D.trophy(), B.pic("intervals")), r"an honest winner", HYBC),
+            (B.pic("two_humps"), r"clusters found, then tested", CONDC),
+            (B.pic("compass"), r"six open problems", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 56, \ in eleven lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Selection inflates what", "PoSI covers every", "The polyhedral lemma", "and gives the",
+                "Randomization and carving", "Splitting, fission and", "Knockoffs control the",
+                "Conformal selection does", "The hybrid interval", "Conditioning on the", "And six problems"]
+        head = label(r"Part 56, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part fifty-six in eleven lines. Selection inflates what it selects. PoSI covers every "
             "model you might have chosen, at a price of up to root p. The polyhedral lemma turns selection into a "
@@ -49,11 +53,7 @@ class Outro(StatsScene):
             "honest. And six problems remain open."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.5), run_time=12.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.5), run_time=10.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

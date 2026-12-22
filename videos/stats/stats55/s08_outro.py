@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats55.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -27,28 +29,28 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"$M_n/\log n \to 1$: \ Borel--Cantelli twice", PROBC), (r"$E S_T = 1$: \ no uniform integrability", PROBC),
-            (r"$(1 - 1/n)^T$, \ above Cram\'er--Rao", ESTC5), (r"$X$ admissible in 1D; \ gap $\times$ mass $\to 0$", ESTC5),
-            (r"Snow: \ rate ratio 8.4, \ $P \approx 10^{-163}$", TESTC5), (r"local power: \ AREs 0.91 and 0.75", TESTC5),
-            (r"half-lines: \ brackets, \ Donsker", EMPC), (r"the median: \ $(\frac12 - 1\{x \le m\})/f(m)$", EMPC),
-            (r"Fano: \ $\sigma^2 s\log(d/s)/n$", HDC), (r"matrix Bernstein: \ a ball for $\Sigma$", HDC),
-            (r"the lasso: \ $9s\lambda^2/\phi^2$", BAYC), (r"contraction: \ $n^{-\min(\alpha,\beta)/(1+2\alpha)}$", BAYC),
+            (D.storm(), r"records grow like a log", PROBC),
+            (B.pic("betting"), r"fair, and still lost", PROBC),
+            (D.trophy(), r"best, not at the floor", ESTC5),
+            (B.pic("seal"), r"unbeaten in one dimension", ESTC5),
+            (B.pic("water_pump"), r"Snow, by the numbers", TESTC5),
+            (D.race_car(), r"who needs less data?", TESTC5),
+            (B.pic("conformal"), r"the whole curve at once", EMPC),
+            (B.pic("lever"), r"how one point pulls", EMPC),
+            (B.pic("lineup"), r"find the right few", HDC),
+            (B.pic("matrix"), r"a ball for a matrix", HDC),
+            (B.pic("polytope"), r"the lasso's bound", BAYC),
+            (B.pic("target"), r"closing on the truth", BAYC),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"The exam, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The maximum of", "The walk stopped", "The UMVUE of", "X is admissible", "Snow's rate ratio",
+                "The t and", "Half-line indicators have", "The median's influence", "Fano gives the",
+                "Matrix Bernstein gives", "On the noise", "And a Gaussian"]
+        head = label(r"Part 55, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> The exam in twelve lines. The maximum of exponentials over log n tends to one, by Borel–Cantelli on each side. The walk stopped at one has mean one, because the stopped walk is not uniformly integrable. The UMVUE of a Poisson zero is one minus one over n to the total, strictly above the Cramér–Rao bound. X is admissible in one dimension, because the Bayes-risk gap times the prior mass vanishes. Snow's rate ratio is eight point four, with a one-sided exact upper-tail P-value near ten to the minus one hundred and sixty-three. The t and sign tests have relative efficiencies of ninety-one and seventy-five percent in the logistic model. <bookmark mark='b'/> Half-line indicators have a finite bracketing entropy integral and are Donsker. The median's influence function is a bounded step. Fano gives the sparse rate. Matrix Bernstein gives a confidence ball for a covariance. On the noise event and under compatibility, the lasso prediction error has the displayed bound. And a Gaussian prior contracts at a rate set by the smaller of its smoothness and the truth's."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.6), run_time=16.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.6), run_time=14.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def results(self):

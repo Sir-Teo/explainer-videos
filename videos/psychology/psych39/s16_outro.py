@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych39.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -61,27 +63,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"Rosenhan's study changed diagnosis; \ its data are in serious doubt", AUTH),
-            (r"rarity, \ distress, \ dysfunction and harm each fail alone; \ harmful dysfunction combines two", PERSON),
-            (r"kappa is agreement beyond chance; \ depression's is about 0.3", SYMP),
-            (r"reliability caps validity; \ it does not create it", MODEL),
-            (r"227 symptom combinations make one diagnosis", SYMP),
-            (r"most disorders are dimensions with conventional cut-offs", GOOD),
-            (r"comorbidity is the rule, \ and a p factor summarizes it", PERSON),
-            (r"symptom networks can tip suddenly and recover slowly", MODEL),
-            (r"nearly half of adults meet criteria at some point; \ most are untreated", WHITE),
-            (r"formulas beat clinical judgment, \ and nobody beats the base rate", GOOD),
-            (r"suffering speaks in cultural idioms, \ and labels can harm", YOU),
+            (B.pair(D.hospital(), B.pic("mask")), r"Rosenhan, in doubt", AUTH),
+            (B.pic("venn"), r"four tests, each fails alone", PERSON),
+            (B.pic("two_docs"), r"two doctors, beyond chance", SYMP),
+            (B.pair(B.pic("shield_check"), B.pic("ruler")), r"reliable is not valid", MODEL),
+            (B.pic("tiles"), r"227 ways to one diagnosis", SYMP),
+            (B.pic("rejection"), r"dimensions, cut at a line", GOOD),
+            (B.pic("venn"), r"disorders come together", PERSON),
+            (B.pic("dominoes"), r"a network can tip", MODEL),
+            (B.pair(D.crowd(), D.person()), r"nearly half, mostly untreated", WHITE),
+            (D.calculator(), r"formulas beat judgment", GOOD),
+            (B.pair(B.pic("speech"), B.pic("world")), r"suffering has many idioms", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 39, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Rosenhan's study changed", "Rarity, distress, dysfunction", "Kappa is agreement",
+                "Reliability caps validity", "Two hundred and", "Most disorders are", "Comorbidity is the",
+                "Symptom networks can", "Nearly half of", "Formulas beat clinical", "And suffering speaks"]
+        head = label(r"Part 39, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-nine in eleven lines. <bookmark mark='a'/> Rosenhan's study changed diagnosis, and its data "
             "are in serious doubt. Rarity, distress, dysfunction and harm each fail alone, and harmful dysfunction "
@@ -92,9 +89,8 @@ class Outro(VoiceoverScene):
             "criteria at some point, and most go untreated. Formulas beat clinical judgment, and nobody beats the "
             "base rate. And suffering speaks in cultural idioms, and labels can harm."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

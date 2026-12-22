@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats10.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -26,27 +28,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Arbuthnot's coins; \ the lady's tea", DATA),
-            (r"Fisher: \ a null, \ a statistic, \ a tail", NULLC),
-            (r"exact tests from the randomization", OBS),
-            (r"continuous-null $p$ is uniform; discrete $p$ is super-uniform", OBS),
-            (r"two errors: \ size and power", ALTC),
-            (r"the most powerful test: \ a knapsack", ALTC),
-            (r"likelihood ratios and Wilks", S.LIK),
-            (r"$z$, \ $t$, \ paired, \ Welch", SIM),
-            (r"Pearson's $\chi^2$; \ Mendel too good", DATA),
-            (r"power; \ types S and M", OBS),
-            (r"peeking breaks the size", REJ),
-            (r"$p \ne P(H_0 \mid \text{data})$", REJ),
-            (r"many tests; \ Bonferroni", REJ),
+            (B.pic("teacup"), r"the lady tasting tea", DATA),
+            (B.pic("rejection"), r"a null and its tail", NULLC),
+            (B.pic("shuffle"), r"chance we made ourselves", OBS),
+            (label(r"$p \sim U(0,1)$", font_size=60), r"when nothing is there", OBS),
+            (B.pic("outcomes"), r"two ways to be wrong", ALTC),
+            (B.pic("bucket"), r"spend $\alpha$ wisely", ALTC),
+            (D.scales(), r"compare two likelihoods", S.LIK),
+            (B.pic("two_crowds"), r"comparing two means", SIM),
+            (B.pair(D.flask(), B.pic("seal")), r"Mendel, too good", DATA),
+            (D.battery(), r"power", OBS),
+            (B.pair(B.pic("clock"), B.pic("eye")), r"peeking breaks it", REJ),
+            (B.pair(B.pic("seal"), D.gavel()), r"what $p$ is not", REJ),
+            (B.pic("lineup"), r"many tests, more luck", REJ),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=28, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 10, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Arbuthnot's eighty-two years", "a null hypothesis", "When the experimenter", "Under an exact",
+                "Neyman and Pearson", "the most powerful", "and the likelihood", "The everyday tests",
+                "Pearson's chi-squared tests", "Power decides whether", "Peeking breaks a", "a p-value is not",
+                "and many tests"]
+        head = label(r"Part 10, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part ten in thirteen lines. <bookmark mark='a'/> Arbuthnot's eighty-two years and the lady's eight cups "
             "share Fisher's logic: a null hypothesis, a statistic, and the probability of something at least as "
@@ -60,8 +60,7 @@ class Outro(StatsScene):
             "not the probability that the null is true; and many tests need correcting."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=26.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych36.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -64,27 +66,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a meaningless label is enough for favouritism", IN),
-            (r"part of who we are is our groups; \ favouritism is mostly warmth for us", CROWD),
-            (r"Robbers Cave was a demonstration, \ after a first run that failed", P.ACCENT),
-            (r"stereotypes are categories with consequences; \ a minority can earn a bad name from memory alone", PERSON),
-            (r"a list experiment buys privacy with precision", MODEL),
-            (r"the IAT: \ clear for a crowd, \ noisy for a person, \ and changing it does not change behaviour", MODEL),
-            (r"identical r\'esum\'es: \ 50\% more callbacks, \ and no change in 25 years", AUTH),
-            (r"stereotype threat: \ a misread adjustment and a null registered test", AUTH),
-            (r"contact helps on average; \ randomized tests are few", GOOD),
-            (r"norms moved in Rwanda; \ a real conversation moved attitudes for months", GOOD),
-            (r"small biases compound on a ladder", YOU),
+            (D.price_tag(), r"a label is enough", IN),
+            (B.pair(B.pic("heart"), D.crowd()), r"warmth for us", CROWD),
+            (B.pic("hockey"), r"Robbers Cave, second try", P.ACCENT),
+            (B.pic("two_crowds"), r"a bad name from memory", PERSON),
+            (B.pair(B.pic("clipboard"), B.pic("lock")), r"privacy, at a cost", MODEL),
+            (B.pair(B.pic("clock"), D.scales()), r"clear for a crowd, not a person", MODEL),
+            (B.pic("two_docs"), r"50\% more callbacks", AUTH),
+            (B.pic("seal"), r"a null, registered test", AUTH),
+            (D.crowd(), r"contact helps, on average", GOOD),
+            (B.pair(B.pic("speech"), D.house()), r"a conversation that lasted", GOOD),
+            (B.pic("steps"), r"small biases compound", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 36, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A meaningless label", "Part of who", "Robbers Cave was", "Stereotypes are categories",
+                "A list experiment", "The IAT is", "Identical résumés get", "Stereotype threat rests",
+                "Contact helps on", "Norms moved in", "And small biases"]
+        head = label(r"Part 36, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-six in eleven lines. <bookmark mark='a'/> A meaningless label is enough for favouritism. "
             "Part of who we are is our groups, and favouritism is mostly warmth for us. Robbers Cave was a "
@@ -96,9 +93,8 @@ class Outro(VoiceoverScene):
             "on average, but randomized tests are few. Norms moved in Rwanda, and a real conversation moved "
             "attitudes for months. And small biases compound on a ladder."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=42.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

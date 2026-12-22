@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych48.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -62,28 +64,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"an average can describe no one: \ Estes's jumping learners", WHITE),
-            (r"a cognitive model is a program from parameters to behaviour", MODEL),
-            (r"maximum likelihood, \ with restarts and bounds", MODEL),
-            (r"recover parameters from simulations before trusting them", PERSON),
-            (r"some parameters trade off along a ridge", PERSON),
-            (r"compare models by penalized fit or prediction", SYMP),
-            (r"check that comparison can recover the true model", SYMP),
-            (r"a good fit can be bad: \ ask what the model rules out", AUTH),
-            (r"posterior predictive checks: \ does it make the effect?", AUTH),
-            (r"hierarchical fits borrow strength across people", GOOD),
-            (r"rational analysis asks why; \ networks ask how", GOOD),
-            (r"prediction is not yet explanation", YOU),
+            (B.pic("steps"), r"an average can describe no one", WHITE),
+            (B.pic("code_page"), r"a model is a program", MODEL),
+            (B.pic("contour"), r"climb, and start again", MODEL),
+            (B.pair(B.pic("repeat"), B.pic("key")), r"recover what you planted", PERSON),
+            (B.pic("ellipse_cloud"), r"two knobs, one ridge", PERSON),
+            (D.scales(), r"fit, minus a penalty", SYMP),
+            (B.pair(D.magnifier(), B.pic("code_page")), r"can the test tell them apart?", SYMP),
+            (B.pic("gate"), r"what does it rule out?", AUTH),
+            (B.pair(B.pic("dice"), B.pic("hist")), r"does it make the effect?", AUTH),
+            (D.crowd(), r"people lend each other strength", GOOD),
+            (B.pic("compass"), r"why, and how", GOOD),
+            (B.pic("crystal"), r"predicting is not explaining", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 48, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["An average can", "A cognitive model", "fitted by maximum", "Recover parameters from",
+                "and watch for", "Compare models by", "and check that", "A good fit", "and whether it",
+                "Hierarchical fits borrow", "Rational analysis asks", "And prediction is"]
+        head = label(r"Part 48, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-eight in twelve lines. <bookmark mark='a'/> An average can describe no one. A cognitive model "
             "is a program from parameters to behaviour, fitted by maximum likelihood with restarts and bounds. "
@@ -93,9 +90,8 @@ class Outro(VoiceoverScene):
             "Hierarchical fits borrow strength across people. Rational analysis asks why, networks ask how. And "
             "prediction is not yet explanation."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=38.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

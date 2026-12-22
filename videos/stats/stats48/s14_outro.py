@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats48.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,21 +27,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Doob's heuristic; \ Donsker's theorem", EMPC), (r"Glivenko--Cantelli; \ symmetrization; \ Rademacher", EMPC),
-            (r"VC dimension; \ Sauer--Shelah", CLASSC), (r"covering and bracketing; \ entropy", CLASSC),
-            (r"chaining: \ Dudley's refining nets", CLASSC), (r"Donsker classes: \ entropy integrals", GOODC),
-            (r"Talagrand, \ Bousquet, \ DKW", BOUNDC),
-            (r"the functional delta method: \ quantiles, \ KM", GOODC), (r"nuisance parameters: \ the footprint", S.ALT),
-            (r"rates: \ $n^{1/3}$, \ Chernoff's distribution", S.ALT), (r"learning: \ ERM and VC bounds", S.ALT),
-            (r"bootstraps: \ Giné--Zinn; \ multipliers", BADC), (r"KS with estimated parameters: \ Durbin", BADC),
+            (B.pic("random_walk"), r"errors become a bridge", EMPC),
+            (B.pic("conformal"), r"the whole curve at once", EMPC),
+            (B.pic("separator"), r"what can lines pick out?", CLASSC),
+            (B.pic("tiles"), r"cover the space", CLASSC),
+            (B.pic("hops"), r"nets inside nets", CLASSC),
+            (B.pic("growth_line"), r"how fast does it grow?", GOODC),
+            (B.pic("plateau"), r"the worst case, tamed", BOUNDC),
+            (B.pic("tangent"), r"bend, then a line", GOODC),
+            (B.pic("mask"), r"an estimate leaves a print", S.ALT),
+            (B.pic("steps"), r"a slower rate", S.ALT),
+            (D.gear(), r"why learning works", S.ALT),
+            (B.pair(B.pic("repeat"), B.pic("urn_balls")), r"resample the curve", BADC),
+            (B.pair(B.pic("ruler"), B.pic("bell")), r"estimated, so adjusted", BADC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 48, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.45)
+        CUES = ["Doob's heuristic and", "Glivenko–Cantelli classes, proved", "The VC dimension",
+                "Covering and bracketing", "Dudley's chaining", "Donsker classes and", "Talagrand's concentration",
+                "The functional delta", "Nuisance parameters and", "Rates of convergence",
+                "Empirical risk minimization", "The bootstrap and", "And the Kolmogorov–Smirnov"]
+        head = label(r"Part 48, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part forty-eight in thirteen lines. Doob's heuristic and Donsker's theorem. "
             "Glivenko–Cantelli classes, proved by symmetrization and Rademacher averages. The VC dimension and the "
@@ -50,11 +56,7 @@ class Outro(StatsScene):
             "multiplier empirical processes. And the Kolmogorov–Smirnov test with estimated parameters, done right."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:7]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[7:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats40.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"6-MP: \ twelve open rings", MPC), (r"$S$, \ $h$, \ $H$; \ Graunt and Gompertz", HAZC),
-            (r"censoring and truncation, \ handled", CENSC), (r"Kaplan--Meier: \ the risk set's product", SURVC),
-            (r"Greenwood; \ use log-log", SURVC), (r"Nelson--Aalen: \ the hazard, \ summed", HAZC),
-            (r"martingales: \ observed minus expected", TAUC), (r"log-rank: \ 16.8 on Gehan's data", TAUC),
-            (r"Cox: \ $h_0$ cancels; \ the Mayo model", SURVC), (r"checking PH; \ Karnofsky fades", MISSC),
-            (r"hazard ratios select; \ RMST; \ immortal time", MISSC), (r"AFT, \ competing risks, \ frailty, \ prediction", CIFC),
+            (B.pic("ring"), r"twelve still waiting", MPC),
+            (B.pic("curves_race"), r"survival and hazard", HAZC),
+            (B.pair(B.pic("snip"), B.pic("clock")), r"not all seen to the end", CENSC),
+            (B.pic("km_steps"), r"a staircase of survival", SURVC),
+            (B.pic("conformal"), r"a band around it", SURVC),
+            (B.pic("coins_up"), r"risk, added up", HAZC),
+            (D.scales(), r"seen, minus expected", TAUC),
+            (B.pic("two_trends"), r"two curves, one test", TAUC),
+            (B.pic("bars_two"), r"a ratio of risks", SURVC),
+            (B.pic("wave"), r"a risk that fades", MISSC),
+            (B.pic("hourglass"), r"time you could not die", MISSC),
+            (D.race_car(), r"time, stretched", CIFC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 40, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Twelve patients still", "The survival function", "Censoring and truncation", "Kaplan and Meier",
+                "and Greenwood's formula", "Nelson and Aalen", "Counting processes make", "The log-rank test",
+                "Cox's partial likelihood", "Schoenfeld residuals check", "Hazard ratios select",
+                "And accelerated failure"]
+        head = label(r"Part 40, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty in twelve lines. <bookmark mark='a'/> Twelve patients still in remission made the average "
             "remission impossible to compute naively. The survival function, the hazard and the cumulative hazard are "
@@ -53,8 +59,7 @@ class Outro(StatsScene):
             "models, competing risks, frailty and honest prediction complete the toolkit."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

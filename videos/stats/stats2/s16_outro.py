@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats2.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -30,33 +32,27 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Fermat counts the futures; \ Pascal averages them", PA),
-            (r"equally likely cases: \ Cardano, Galileo, de M\'er\'e", S.MUSEUM),
-            (r"counting: \ $n!$, \ $\binom nk$, \ stars and bars", EXACT),
-            (r"Bertrand: \ ``at random'' needs a measure", S.ACCENT),
-            (r"Kolmogorov's three axioms, \ and $1/e$", EXACT),
-            (r"conditioning renormalizes a slice", S.EST),
-            (r"posterior odds $=$ prior odds $\times$ likelihood ratio", S.POST),
-            (r"$P(E \mid H) \ne P(H \mid E)$", S.RESID),
-            (r"Monty Hall: \ the protocol is part of the data", GOAT),
-            (r"independence: \ a product rule, \ pairwise $\ne$ mutual", S.LIK),
-            (r"random variables push $P$ forward; \ the Cantor staircase", S.EST),
-            (r"linearity of expectation needs no independence", EXACT),
-            (r"St.\ Petersburg: \ an infinite mean", S.ACCENT),
-            (r"generating functions: \ sums become products", S.PRIOR),
-            (r"frequency, \ logic, \ belief: \ shared probability rules", GREY_A),
+            (B.pair(D.coin(), B.pic("two_paths")), r"count the futures", PA),
+            (B.pic("dice"), r"equally likely cases", S.MUSEUM),
+            (label(r"$\binom nk$", font_size=60), r"count without listing", EXACT),
+            (B.pic("orient"), r"``at random'' how?", S.ACCENT),
+            (label(r"$P(\Omega) = 1$", font_size=60), r"three axioms", EXACT),
+            (B.pic("venn"), r"zoom in on a slice", S.EST),
+            (D.scales(), r"update the odds", S.POST),
+            (B.pair(D.gavel(), B.pic("dice")), r"do not swap the two", S.RESID),
+            (B.pair(B.pic("door"), B.pic("door"), B.pic("door")), r"three doors", GOAT),
+            (B.pair(D.coin(), D.coin()), r"when chances multiply", S.LIK),
+            (B.pic("steps"), r"numbers from chance", S.EST),
+            (label(r"$E[X+Y]$", font_size=60), r"averages just add", EXACT),
+            (B.pic("coins_up"), r"an infinite average", S.ACCENT),
+            (label(r"$G_X G_Y$", font_size=60), r"sums become products", S.PRIOR),
+            (B.pic("cycle3"), r"three meanings, one rule", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=31, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:8]).arrange(DOWN, aligned_edge=LEFT, buff=0.44),
-                      VGroup(*rows[8:]).arrange(DOWN, aligned_edge=LEFT, buff=0.44)).arrange(RIGHT, buff=0.7,
-                                                                                            aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 2, \ in fifteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.45)
-        if cols.get_bottom()[1] < -3.7:
-            cols.height = cols.height - (-3.7 - cols.get_bottom()[1])
-            cols.next_to(head, DOWN, buff=0.45)
+        CUES = ["Fermat completed the", "Probability began with", "We learned to", "Bertrand showed that",
+                "and Kolmogorov's three", "from them came", "and Bayes' theorem", "The chance of", "In Monty Hall",
+                "Independence is a", "Random variables push", "Expectation is linear", "the St. Petersburg",
+                "generating functions turn", "Different interpretations can"]
+        head = label(r"Part 2, \ in fifteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part two in fifteen lines. <bookmark mark='a'/> Fermat completed the future and counted it; Pascal "
             "averaged over it, and expectation was born. Probability began with equally likely cases, and Galileo "
@@ -72,8 +68,7 @@ class Outro(StatsScene):
             "probability calculus; assumptions about infinite collections still matter."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=30.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

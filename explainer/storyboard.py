@@ -62,7 +62,9 @@ def fit(m, room=ROOM, at=CENTRE, grow=1.35):
     return m.move_to(at)
 
 
-def storyboard(scene, vo, marks: str, panels: list[Panel], tag=None, strip: bool = True):
+def storyboard(scene, vo, marks, panels: list[Panel], tag=None, strip: bool = True):
+    """Film ``panels`` one after another; ``marks`` are bookmarks ("abc"), or a list of them or of the words each panel
+    comes in on (["In 1890", "but nobody"]), which leaves the narration, and its translation, as they are."""
     if len(marks) not in (len(panels), len(panels) - 1):
         raise ValueError(f"{len(panels)} panels, bookmarks {marks!r}: one for each panel, or for each but the first")
     marks = [*([None] * (len(panels) - len(marks))), *marks]
@@ -100,6 +102,11 @@ def storyboard(scene, vo, marks: str, panels: list[Panel], tag=None, strip: bool
 # ------------------------------------------------------------------------------------------------- small compositions
 def row(*parts, buff=0.7, edge=ORIGIN):
     return VGroup(*parts).arrange(RIGHT, buff=buff, aligned_edge=edge)
+
+
+def pair(*parts, h=2.0, w=2.8, buff=0.45):
+    """Pictures side by side at one size, whatever size each was drawn at."""
+    return VGroup(*[m.scale(min(h / max(m.height, 1e-6), w / max(m.width, 1e-6))) for m in parts]).arrange(RIGHT, buff=buff)
 
 
 def people(n=5, color="#C9D3E0", h=1.4, cols=None, lit=(), other="#3A4454", buff=0.22):
@@ -312,12 +319,14 @@ def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.6
            vo=None, marks=()):
     """The recap as a wall of pictures, one arriving for each thing the narrator lists: items are (picture, words, colour).
 
-    With `vo` and `marks` (a bookmark for each item) a picture waits for its own words; else they share `run_time`."""
+    With `vo` and `marks` (a bookmark, or the first words of its line, for each item) a picture waits for its own words;
+    else they share `run_time`."""
     rows = -(-len(items) // cols)
     w, h = 13.4 / cols, (top + 3.75) / rows
     tiles = VGroup()
     for k, (m, words, col) in enumerate(items):
-        at = np.array([(k % cols - (cols - 1) / 2) * w, top - h * (k // cols + 0.5), 0])
+        here = min(cols, len(items) - k // cols * cols)      # a short last row stands in the middle
+        at = np.array([(k % cols - (here - 1) / 2) * w, top - h * (k // cols + 0.5), 0])
         t = phrase_of(words, col, size, w - 0.3)
         t.move_to(at + DOWN * (h / 2 - 0.12 - t.height / 2))
         fit(m, (w - 0.7, h - t.height - 0.5), at + UP * (t.height / 2 + 0.05))

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych49.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -59,28 +61,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"one dataset, \ many pipelines, \ different answers", WHITE),
-            (r"preprocessing choices are forks; \ motion makes connections", SYMP),
-            (r"the second level treats people as the sample", SYMP),
-            (r"lenient clusters fail; \ permutation lets the noise set the bar", MODEL),
-            (r"the threshold is a decision about errors", MODEL),
-            (r"decoders leak when any choice sees the test data", PERSON),
-            (r"geometry compares tables of distances, \ up to a noise ceiling", PERSON),
-            (r"encoding models are judged by prediction", AUTH),
-            (r"global-signal regression makes anticorrelations", AUTH),
-            (r"windows chosen from the answer give false positives", GOOD),
-            (r"populations code what single cells cannot", GOOD),
-            (r"brain-behaviour claims need thousands of people and reliable measures", YOU),
+            (B.pair(B.pic("two_paths"), B.pic("brain")), r"one dataset, many answers", WHITE),
+            (B.pic("maze"), r"every choice is a fork", SYMP),
+            (D.crowd(), r"people are the sample", SYMP),
+            (B.pic("shuffle"), r"let shuffling set the bar", MODEL),
+            (B.pic("rejection"), r"a threshold is a decision", MODEL),
+            (B.pair(B.pic("key"), B.pic("clipboard")), r"the test data leaks", PERSON),
+            (B.pic("matrix"), r"compare tables of distances", PERSON),
+            (B.pair(B.pic("crystal"), B.pic("brain")), r"judged by prediction", AUTH),
+            (B.pair(B.pic("seal"), B.pic("wave")), r"a correlation we made", AUTH),
+            (B.pair(D.magnifier(), B.pic("wave")), r"chosen from the answer", GOOD),
+            (B.pic("crowd_dots"), r"together, cells say more", GOOD),
+            (B.pic("world"), r"thousands of people", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 49, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["One dataset, many", "Preprocessing choices are", "The second level", "Lenient clusters fail",
+                "The threshold is", "Decoders leak when", "Geometry compares tables", "Encoding models are",
+                "Global-signal regression makes", "Windows chosen from", "Populations code what",
+                "And brain-behaviour claims"]
+        head = label(r"Part 49, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-nine in twelve lines. <bookmark mark='a'/> One dataset, many pipelines, different answers. "
             "Preprocessing choices are forks, and head motion makes connections. The second level treats people as "
@@ -90,9 +88,8 @@ class Outro(VoiceoverScene):
             "makes anticorrelations. Windows chosen from the answer give false positives. Populations code what "
             "single cells cannot. And brain-behaviour claims need thousands of people, and reliable measures."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=38.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

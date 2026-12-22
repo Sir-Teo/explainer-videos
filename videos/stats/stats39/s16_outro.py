@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats39.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,23 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Krige: \ weights from covariance, \ 1951", TAUC), (r"Tobler; \ three kinds of spatial data", GREY_A),
-            (r"Bochner: \ which functions are covariances", FIELDC), (r"variograms: \ nugget, \ sill, \ range", VARC),
-            (r"kriging: \ the BLUP, \ and the GP posterior", FIELDC), (r"Mat\'ern: fixed-domain microergodic combination, for known $\nu$", TAUC),
-            (r"ML and REML; \ the $O(n^3)$ wall", BANDC), (r"Vecchia: \ 100,000 sites in seconds", BANDC),
-            (r"GMRFs, \ the SPDE, \ INLA", FIELDC), (r"Moran's $I$; \ BYM disease maps", AREAC),
-            (r"Ripley's $K$; \ Snow's pump; \ Cox processes", PTC), (r"confounding; \ space--time; \ BO; \ honest CV", MISSC),
+            (B.pair(B.pic("pin"), D.gold_bar()), r"guess the gold between", TAUC),
+            (B.pic("map_dots"), r"near things are alike", GREY_A),
+            (B.pic("wave"), r"which curves are allowed?", FIELDC),
+            (B.pic("growth_line"), r"alike, until too far", VARC),
+            (B.pic("conformal"), r"the best guess, and its error", FIELDC),
+            (D.magnifier(), r"what can be learned?", TAUC),
+            (B.pair(B.pic("hourglass"), B.pic("matrix")), r"the cost of big maps", BANDC),
+            (B.pic("graph"), r"only a few neighbours", BANDC),
+            (B.pic("tiles"), r"a web of neighbours", FIELDC),
+            (B.pic("world"), r"disease on a map", AREAC),
+            (B.pic("water_pump"), r"do cases cluster?", PTC),
+            (B.pic("compass"), r"where to look next", MISSC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 39, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Krige weighted his", "Tobler's law says", "Bochner's theorem says", "those with non-negative",
+                "Kriging is the", "The Matérn family", "Likelihood and REML", "Vecchia's conditioning on",
+                "Markov random fields", "Moran's I detects", "A modern Ripley", "And a spatial"]
+        head = label(r"Part 39, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-nine in twelve lines. <bookmark mark='a'/> Krige weighted his boreholes by how gold grades "
             "covary with distance. Tobler's law says near things are more related, and spatial data come as fields, areas "
@@ -54,8 +59,7 @@ class Outro(StatsScene):
             "must be checked with a cross-validation that matches the task."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

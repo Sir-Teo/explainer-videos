@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats17.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Yule: \ nonsense correlations", RES), (r"stationarity; \ the ACF and its bands", SERIES),
-            (r"dependence changes $n_{\mathrm{eff}}$: \ HAC, \ blocks", OBS), (r"AR, \ MA, \ ARMA; \ $\psi$ weights", MODEL),
-            (r"roots outside the unit circle", MODEL), (r"complex roots: \ pseudo-cycles; \ Slutsky", OBS),
-            (r"ACF and PACF signatures", SERIES), (r"Box--Jenkins: \ identify, \ estimate, \ check", SERIES),
-            (r"Yule--Walker, \ AIC, \ Ljung--Box", MODEL), (r"forecasts revert; \ intervals widen", FC),
-            (r"trend, \ season, \ remainder", S.ALT), (r"exponential smoothing; \ Holt--Winters", FC),
-            (r"spurious regression; \ difference first", RES), (r"combine forecasts", HIT),
+            (B.pic("two_trends"), r"nonsense correlations", RES),
+            (B.pic("wave"), r"a steady law", SERIES),
+            (B.pic("hourglass"), r"fewer than they look", OBS),
+            (D.chain(), r"today from yesterday", MODEL),
+            (B.pic("ring"), r"inside, or outside?", MODEL),
+            (B.pic("cycle_wave"), r"cycles from noise", OBS),
+            (B.pic("hist"), r"a series' fingerprint", SERIES),
+            (B.pic("repeat"), r"look, fit, check", SERIES),
+            (D.magnifier(), r"which model?", MODEL),
+            (B.pic("conformal"), r"forecasts widen", FC),
+            (B.pic("puzzle"), r"trend plus season", S.ALT),
+            (B.pic("growth_line"), r"smooth, and roll on", FC),
+            (B.pic("random_walk"), r"difference first", RES),
+            (D.crowd(), r"average the forecasts", HIT),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 17, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Yule showed that", "Stationarity makes a", "Positive autocorrelation usually",
+                "Autoregressions and moving", "and the roots", "Complex roots make", "The ACF and",
+                "Box and Jenkins", "with Yule–Walker, AIC", "Stable causal ARMA", "Trend and season",
+                "and exponential smoothing", "Regressions between wandering", "And when unsure"]
+        head = label(r"Part 17, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part seventeen in fourteen lines. <bookmark mark='a'/> Yule showed that series which merely drift correlate by "
             "nonsense. Stationarity makes a series' dependence stable, and the autocorrelation function, with Bartlett's "
@@ -51,8 +58,7 @@ class Outro(StatsScene):
             "Regressions between wandering series need a dependence model: differencing can help, while cointegration can make a levels relationship meaningful. And when unsure, combine forecasts."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=32.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych1.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -36,26 +38,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"Kant, 1786: \ three objections to a science of the mind", KANT),
-            (r"Helmholtz, 1850: \ $v = \Delta x / \Delta t$, \ 25 to 43 m/s in a frog's nerve", NERVE),
-            (r"Donders, 1868: \ $c - a = 36$ ms, \ $b - c = 47$ ms", CHOOSE),
-            (r"pure insertion: \ means cannot test it; \ variances can", DISC),
-            (r"additive factors: \ different stages add, \ the same stage interacts", P.ACCENT),
-            (r"Fechner, 1860: \ $S = \frac{1}{k}\ln(I / I_0)$", "#C9A227"),
-            (r"Ebbinghaus, 1885: \ memory, measured by the time saved", P.ARCHIVE),
-            (r"the mind banned in 1913, \ and back by 1956: \ maps, plans, bits", "#7EC8F5"),
-            (r"Marr: \ what is computed, \ by what algorithm, \ in what tissue", "#7BD88F"),
-            (r"explain a faculty by building it: \ Psyche, the Pool, the Battery, the Ledger", P.PSYCHE),
+            (B.pic("quill"), r"Kant's three objections", KANT),
+            (B.pair(B.pic("lever"), B.pic("clock")), r"Helmholtz times a nerve", NERVE),
+            (B.pair(B.pic("clock"), B.pic("clock")), r"Donders subtracts two tasks", CHOOSE),
+            (label(r"$\sigma^2$", font_size=60), r"spreads test what means cannot", DISC),
+            (B.pic("blocks_tower"), r"separate stages add", P.ACCENT),
+            (B.pic("steps"), r"Fechner counts just noticeable steps", "#C9A227"),
+            (B.pic("hourglass"), r"Ebbinghaus: time saved", P.ARCHIVE),
+            (B.pair(B.pic("lock"), B.pic("brain")), r"banned in 1913, back by 1956", "#7EC8F5"),
+            (B.pair(B.pic("code_page"), B.pic("brain")), r"Marr: what, how, in what tissue", "#7BD88F"),
+            (B.pair(D.gear(), B.pic("brain")), r"explain it by building it", P.PSYCHE),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=34, color=c) for i, (t, c) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.34)
-        head = label(r"Part 1, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7  # Chinese lines are taller: keep the tenth inside the frame
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Kant gave three", "Helmholtz showed that", "Donders subtracted one", "His subtraction assumes",
+                "Sternberg's additive factors", "Fechner defined sensation", "Ebbinghaus measured memory",
+                "The behaviourists banned", "Marr separated what", "And the way"]
+        head = label(r"Part 1, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part one in ten lines. <bookmark mark='a'/> Kant gave three reasons why the mind could never be a "
             "subject for science. Helmholtz showed that a signal in a nerve takes time, and measured its speed "
@@ -68,8 +65,7 @@ class Outro(VoiceoverScene):
             "tissue. And the way to explain a faculty without a little person inside is to build it."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.75), run_time=38.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

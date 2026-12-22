@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats1.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -30,29 +32,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"population $\theta$, \ sample $\hat\theta$", S.TRUTH),
-            (r"the World: \ a population whose truth we know", S.WORLD),
-            (r"histograms: \ bin width is a bias--variance choice", S.EST),
-            (r"mean, median, mode: \ minimizers of losses", MEAN),
-            (r"variance: \ Pythagoras in $\mathbb R^n$", DEV),
-            (r"the ECDF, \ quantiles, \ box plots", MEDIAN),
-            (r"skew, \ heavy tails, \ power laws", S.ACCENT),
-            (r"QQ plots: \ near a line for the right family", S.EST),
-            (r"Box--Cox: \ the log is $\lambda = 0$", S.LIK),
-            (r"correlation $= \cos\theta$", MEDIAN),
-            (r"same statistics, \ different pictures", S.MUSEUM),
-            (r"aggregation can reverse a comparison", S.TREAT),
-            (r"honest graphics: \ position, \ zero baselines", GREY_A),
-            (r"every statistic has a sampling distribution", S.EST),
+            (B.pic("urn_balls"), r"a sample from a whole", S.TRUTH),
+            (B.pic("world"), r"a world whose truth we know", S.WORLD),
+            (B.pic("hist"), r"bins: coarse or fine?", S.EST),
+            (D.scales(), r"mean, median, mode", MEAN),
+            (label(r"$s^2 = \tfrac{\Vert x-\bar x\Vert^2}{n-1}$", font_size=60), r"spread is a distance", DEV),
+            (B.pic("ecdf"), r"every quantile at once", MEDIAN),
+            (B.pic("skew"), r"a long tail", S.ACCENT),
+            (B.pic("scatter"), r"on the line, it fits", S.EST),
+            (B.pic("growth_line"), r"take logs", S.LIK),
+            (label(r"$r = \cos\theta$", font_size=60), r"correlation is an angle", MEDIAN),
+            (B.pic("two_docs"), r"same numbers, new picture", S.MUSEUM),
+            (B.pic("two_trends"), r"a total can reverse", S.TREAT),
+            (B.pic("ruler"), r"honest axes", GREY_A),
+            (B.pic("bell"), r"every statistic varies", S.EST),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=31, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8,
-                                                                                            aligned_edge=UP)
-        if cols.width > 13.2:
-            cols.width = 13.2
-        head = label(r"Part 1, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["A population has", "and the World", "Histograms show shape", "The mean, the", "and squares won",
+                "The empirical distribution", "Some distributions have", "QQ plots test", "and the Box–Cox",
+                "Correlation is the", "The same summaries", "combining groups can", "and a picture",
+                "And every statistic"]
+        head = label(r"Part 1, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part one in fourteen lines. <bookmark mark='a'/> A population has parameters, gold; a sample has "
             "statistics, blue; and the World is a population we built so we'd always know the truth. Histograms "
@@ -66,8 +65,7 @@ class Outro(StatsScene):
             "compute is random: it has a distribution of its own."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.45), run_time=24.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

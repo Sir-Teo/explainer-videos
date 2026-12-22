@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych32.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,27 +62,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"1904: \ Spearman's one factor and Binet's practical scale", G),
-            (r"the positive manifold, \ in Spearman's table and in 301 children's nine tests", G),
-            (r"the factor model: \ loadings, \ tetrads, \ one factor too few, \ three enough, \ and $g$ above them",
-             MODEL),
-            (r"a common cause, \ sampling and mutualism: \ one pattern of correlations, \ three worlds", MODEL),
-            (r"the scale: \ ratio, \ then deviation IQs, \ and a band of error around every score", VERB),
-            (r"validity: \ school strongly, \ jobs moderately, \ and range restriction in between", GOOD),
-            (r"matrices: \ difficulty from rules held at once", VIS),
-            (r"genes, \ school and generations: \ heritable, \ and still changeable", COHORT),
-            (r"group differences: \ overlap, \ invariance, \ and Lewontin's two fields", VERB),
-            (r"harm, \ fraud and a checked critic; \ and intelligences that turned out to correlate", HARM),
+            (D.mortarboard(), r"one factor, and a practical scale", G),
+            (B.pic("matrix"), r"every test agrees", G),
+            (B.pic("latent"), r"$g$ above three factors", MODEL),
+            (B.pic("causal_graph"), r"one pattern, three worlds", MODEL),
+            (B.pic("bell"), r"a score with a band", VERB),
+            (B.pair(D.schoolhouse(), D.briefcase()), r"it predicts school, then jobs", GOOD),
+            (B.pic("matrix_puzzle"), r"rules held at once", VIS),
+            (B.pic("helix"), r"heritable, still changeable", COHORT),
+            (B.pic("two_humps"), r"two fields of seed", VERB),
+            (D.gavel(), r"harm, fraud, and a checked critic", HARM),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        head = label(r"Part 32, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["In 1904 Spearman", "The positive manifold", "The factor model", "A common cause", "The scale went",
+                "Scores predict school", "Matrix items are", "Scores are heritable", "Group differences need",
+                "And the history"]
+        head = label(r"Part 32, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-two in ten lines. <bookmark mark='a'/> In 1904 Spearman proposed one general factor, and "
             "Binet built a practical scale. The positive manifold appeared in Spearman's table and in three hundred "
@@ -93,9 +89,8 @@ class Outro(VoiceoverScene):
             "Lewontin's two fields. And the history includes harm, fraud, a critic who needed checking, and "
             "intelligences that turned out to correlate."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=42.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

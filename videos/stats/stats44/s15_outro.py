@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats44.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Markov: \ \emph{Onegin}'s letters, \ a dependent law of large numbers", VOWC), (r"$E[X \mid \mathcal G]$: \ Radon--Nikodym, \ projection", CHAINC),
-            (r"martingales: \ likelihood ratios, \ P\'olya's urn", MARTC), (r"optional stopping; \ ruin; \ doubling fails", MARTC),
-            (r"Ville: \ $P(\sup M \ge 1/\alpha) \le \alpha$", MARTC), (r"convergence: \ upcrossings; \ reverse martingales", MARTC),
-            (r"Azuma, \ McDiarmid, \ Freedman", S.PRIOR), (r"the martingale CLT; \ AR(1) and its unit root", S.PRIOR),
-            (r"drift and minorization; \ the MCMC CLT", CHAINC), (r"coupling, \ mixing, \ seven shuffles, \ P\'olya", CHAINC),
-            (r"Brownian motion; \ Donsker; \ Dickey--Fuller", S.ALT), (r"the LIL; \ counting processes", S.ALT),
+            (B.pair(D.book(), D.chain()), r"letters in Onegin", VOWC),
+            (B.pic("target"), r"the best guess so far", CHAINC),
+            (B.pic("betting"), r"a fair game", MARTC),
+            (B.pair(B.pic("hourglass"), D.coin()), r"when may you stop?", MARTC),
+            (B.pic("floor_line"), r"a bound for all time", MARTC),
+            (B.pic("plateau"), r"it must settle", MARTC),
+            (B.pic("shield_check"), r"small steps, small drift", S.PRIOR),
+            (B.pic("bell"), r"a bell, from bets", S.PRIOR),
+            (B.pic("hops"), r"a chain comes home", CHAINC),
+            (B.pic("shuffle"), r"seven shuffles", CHAINC),
+            (B.pic("random_walk"), r"Brownian motion", S.ALT),
+            (B.pic("fan"), r"how far it strays", S.ALT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 44, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Markov counted Onegin's", "Conditional expectation is", "Martingales are fair",
+                "Optional stopping cannot", "Ville's inequality bounds", "Upcrossings make martingales",
+                "Azuma and Freedman", "and the martingale", "Drift, minorization, irreducibility",
+                "Coupling measures mixing", "Brownian motion is", "And the iterated"]
+        head = label(r"Part 44, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-four in twelve lines. <bookmark mark='a'/> Markov counted Onegin's letters to show that the "
             "law of large numbers survives dependence. Conditional expectation is a Radon–Nikodym derivative and, for"
@@ -56,8 +62,7 @@ class Outro(StatsScene):
             "counting processes close the part."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=38.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

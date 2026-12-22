@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats47.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,21 +27,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Hodges: \ superefficiency and its bump", HODC), (r"$o_P$, \ $O_P$, \ Slutsky, \ the delta method", MLEC),
-            (r"M-estimators: \ consistency, \ the sandwich", MLEC), (r"quantiles: \ Bahadur's representation", MLEC),
-            (r"influence functions; \ Hadamard derivatives", S.PRIOR), (r"U-statistics; \ Hoeffding; \ degeneracy", S.PRIOR),
-            (r"rank tests: \ Wilcoxon, \ 0.864, \ normal scores", S.PRIOR),
-            (r"LAN: \ one Gaussian observation", GOODC), (r"contiguity; \ the third lemma; \ local power", GOODC),
-            (r"Hájek: \ convolution and LAM", GOODC), (r"Pitman and Bahadur efficiency", ALTC),
-            (r"the bootstrap: \ second-order accuracy", ALTC), (r"saddlepoints; \ Lugannani--Rice", ALTC), (r"non-regular: \ the maximum; \ $m$ out of $n$", HODC),
+            (B.pic("spike"), r"better, and worse", HODC),
+            (label(r"$o_P(1)$", font_size=60), r"small, in chance", MLEC),
+            (D.umbrella(), r"when the model is wrong", MLEC),
+            (B.pic("steps"), r"quantiles as averages", MLEC),
+            (B.pic("lever"), r"how one point pulls", S.PRIOR),
+            (B.pic("matching"), r"average over pairs", S.PRIOR),
+            (D.trophy(), r"ranks lose little", S.PRIOR),
+            (B.pic("bell"), r"every model turns normal", GOODC),
+            (B.pic("bell_shift"), r"shift the world a little", GOODC),
+            (B.pic("floor_line"), r"no one does better", GOODC),
+            (D.race_car(), r"who needs less data?", ALTC),
+            (B.pair(B.pic("repeat"), B.pic("urn_balls")), r"better than the bell", ALTC),
+            (B.pic("horse"), r"a saddle for the tail", ALTC),
+            (B.pic("crash"), r"where it breaks", HODC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 47, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.45)
+        CUES = ["Hodges's superefficient estimator", "The stochastic orders", "M-estimators, their consistency",
+                "Bahadur's representation of", "Influence functions and", "U-statistics, with Hoeffding's",
+                "Rank tests and", "Local asymptotic normality", "Contiguity and the", "Hájek's convolution and",
+                "Pitman and Bahadur", "The bootstrap's second-order", "Saddlepoints", "And non-regular"]
+        head = label(r"Part 47, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part forty-seven in fourteen lines. Hodges's superefficient estimator and its bump of "
             "risk. The stochastic orders, Slutsky and the delta method. M-estimators, their consistency and the sandwich. "
@@ -50,11 +57,7 @@ class Outro(StatsScene):
             "models, with the m out of n bootstrap."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:7]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[7:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

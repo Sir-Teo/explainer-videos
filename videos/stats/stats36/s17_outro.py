@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats36.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"LaLonde: \ methods disagree, \ overlap decides", MISSC), (r"unconfoundedness and overlap", TAUC),
-            (r"DAGs; \ chains, \ forks, \ colliders", Y0C), (r"back door; \ Berkson; \ M-bias; \ mediators", Y0C),
-            (r"front door; \ do-calculus is complete", Y0C), (r"Simpson: \ the graph decides", BANDC),
-            (r"g-computation; \ propensity scores", PSC), (r"IPW: \ the pseudo-trial, \ extreme weights", PSC),
-            (r"AIPW: \ two chances; \ Kang--Schafer", BANDC), (r"DML: \ orthogonality and cross-fitting", BANDC),
-            (r"CATE: \ meta-learners, \ causal forests", TAUC), (r"sensitivity; \ smoking; \ MSMs; \ target trials", MISSC),
+            (B.pic("two_docs"), r"methods disagree", MISSC),
+            (B.pic("venn"), r"do the groups overlap?", TAUC),
+            (B.pic("causal_graph"), r"draw the causes", Y0C),
+            (B.pair(B.pic("door"), B.pic("lock")), r"shut the back door", Y0C),
+            (B.pair(B.pic("door"), B.pic("key")), r"the front door", Y0C),
+            (B.pic("two_trends"), r"the graph decides", BANDC),
+            (B.pair(B.pic("clipboard"), D.crowd()), r"fill in the other world", PSC),
+            (B.pic("weights"), r"a trial from weights", PSC),
+            (B.pair(B.pic("shield_check"), B.pic("shield_check")), r"two chances to be right", BANDC),
+            (B.pair(B.pic("snip"), B.pic("repeat")), r"split, and cross", BANDC),
+            (B.pic("multiply_tree"), r"for whom does it work?", TAUC),
+            (B.pair(B.pic("hourglass"), B.pic("cloud")), r"how much hidden bias?", MISSC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 36, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["LaLonde showed that", "Without a coin", "Causal diagrams make", "The back-door criterion",
+                "The front door", "Simpson's paradox is", "g-computation models the", "and weighting builds",
+                "Doubly robust estimation", "Double machine learning", "Meta-learners and causal",
+                "And sensitivity analysis"]
+        head = label(r"Part 36, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-six in twelve lines. <bookmark mark='a'/> LaLonde showed that non-experimental methods could miss "
             "an experimental answer, and forty years later the lesson is that overlap and pre-treatment outcomes decide more "
@@ -53,8 +59,7 @@ class Outro(StatsScene):
             "with marginal structural models and target trials for treatments over time, completes the toolkit."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

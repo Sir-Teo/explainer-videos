@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych60.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,28 +62,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"AI began in psychology; \ now the debt runs both ways", WHITE),
-            (r"networks predict brains; \ errors and controls test mechanism", MODEL),
-            (r"classic items are contaminated; \ use new and perturbed ones", AUTH),
-            (r"one model is a sample of one", AUTH),
-            (r"machine theory of mind: \ contested", PERSON),
-            (r"benchmarks are tests: \ validity, \ IRT, \ size", MODEL),
-            (r"aversion and appreciation, \ by task", PERSON),
-            (r"a dialogue durably moved beliefs; \ awaiting replication", GOOD),
-            (r"chatbot care needs active controls and counted harms", CARE),
-            (r"silicon samples shrink spread and erase minorities", AUTH),
-            (r"screens: \ tiny associations, \ few experiments", SYMP),
-            (r"machine behaviour needs psychology's methods", YOU),
+            (B.pair(B.pic("brain"), B.pic("robot_head")), r"the debt runs both ways", WHITE),
+            (D.neural_net(), r"networks predict brains", MODEL),
+            (B.pair(D.book(), B.pic("eye")), r"it has read the test", AUTH),
+            (B.pic("robot_head"), r"one model is one subject", AUTH),
+            (B.pair(B.pic("robot_head"), B.pic("cloud_head")), r"a mind for other minds?", PERSON),
+            (B.pair(B.pic("ruler"), B.pic("robot_head")), r"benchmarks are tests", MODEL),
+            (D.scales(), r"trusted here, shunned there", PERSON),
+            (B.pic("speech"), r"a talk that moved beliefs", GOOD),
+            (B.pair(B.pic("robot_head"), B.pic("heart")), r"count the harms", CARE),
+            (B.pair(D.chip(), D.crowd()), r"silicon samples shrink us", AUTH),
+            (D.phone(), r"tiny links, few experiments", SYMP),
+            (B.pair(D.magnifier(), B.pic("robot_head")), r"treat it as a subject", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 60, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["AI began in", "Networks predict brains", "Classic items are", "One model is", "Machine theory of",
+                "Benchmarks are tests", "Aversion and appreciation", "A dialogue durably", "Chatbot care needs",
+                "Silicon samples shrink", "Screens show tiny", "And machine behaviour"]
+        head = label(r"Part 60, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty in twelve lines. <bookmark mark='a'/> AI began in psychology, and now the debt runs both "
             "ways. Networks predict brains, and errors and controls test mechanism. Classic items are contaminated, "
@@ -91,9 +88,8 @@ class Outro(VoiceoverScene):
             "controls and counted harms. Silicon samples shrink the spread and erase minorities. Screens show tiny "
             "associations, with few experiments. And machine behaviour needs psychology's methods."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

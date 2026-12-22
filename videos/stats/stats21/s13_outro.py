@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats21.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Dantzig's homework; \ the simplex", PATH), (r"convexity: \ local is global", FIT),
-            (r"Jensen; \ KL $\ge 0$", FIT), (r"Lagrange, \ KKT, \ slackness", NEWT),
-            (r"duality: \ shadow prices", NEWT), (r"Neyman--Pearson as an LP", TRUE),
-            (r"LAD and quantiles: \ LPs", RES), (r"Newton: \ local quadratic convergence", NEWT),
-            (r"MM: \ touching majorizers give descent", PATH), (r"coordinate descent: \ glmnet", PATH),
-            (r"ISTA $1/k$, \ FISTA $1/k^2$", FAST), (r"ADMM: \ split and conquer", TEAL),
-            (r"SGD; \ Polyak--Ruppert: \ 93\%", GRAD), (r"curvature and uncertainty: \ with assumptions", TRUE),
+            (B.pic("polytope"), r"walk the corners", PATH),
+            (B.pic("bucket"), r"one lowest point", FIT),
+            (B.pic("tangent"), r"a chord lies above", FIT),
+            (D.scales(), r"a price on each limit", NEWT),
+            (B.pic("two_paths"), r"two problems, one answer", NEWT),
+            (B.pic("rejection"), r"the best test, by LP", TRUE),
+            (B.pic("ruler"), r"absolute misses", RES),
+            (B.pic("target"), r"Newton lands fast", NEWT),
+            (B.pic("steps"), r"down, never up", PATH),
+            (B.pic("maze"), r"one coordinate at a time", PATH),
+            (B.pic("curves_race"), r"slow, then fast", FAST),
+            (B.pair(B.pic("snip"), D.gear()), r"split and agree", TEAL),
+            (B.pic("random_walk"), r"noisy steps, averaged", GRAD),
+            (D.magnifier(), r"curvature is precision", TRUE),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 21, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Dantzig's homework led", "Convex problems have", "and Jensen's inequality",
+                "Lagrange multipliers and", "duality turns constraints", "and the Neyman–Pearson",
+                "Least absolute deviations", "Near a regular", "MM algorithms never", "coordinate descent powers",
+                "FISTA's momentum turns", "ADMM splits hard", "Averaged stochastic gradient", "the Board illustrates"]
+        head = label(r"Part 21, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-one in fourteen lines. <bookmark mark='a'/> Dantzig's homework led to linear programming and"
             " the simplex method. Convex problems have no local traps, and Jensen's inequality shows why likelihood "
@@ -52,8 +59,7 @@ class Outro(StatsScene):
             "supports regular likelihood inference, while misspecification requires more than the Hessian alone."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=34.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

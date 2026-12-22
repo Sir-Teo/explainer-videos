@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats52.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,19 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"noise with structure: \ PCA on nothing", BULKC), (r"the lasso's oracle inequality", LASSOC),
-            (r"support recovery; \ $2s\log p$", LASSOC), (r"decomposable regularizers", BNDC2),
-            (r"matrix completion", BULKC), (r"banding, \ thresholding, \ shrinkage", BULKC),
-            (r"Davis--Kahan", BNDC2), (r"Stieltjes; \ MP; \ the semicircle", TRUEC), (r"spikes and BBP; \ Harman's tests", SPIKEC),
-            (r"Tracy--Widom; \ Roy's test", SPIKEC), (r"sparse PCA; \ graphs", LASSOC), (r"the debiased lasso", GOODC),
+            (B.pic("spectrum"), r"patterns in pure noise", BULKC),
+            (B.pic("floor_line"), r"almost as good as knowing", LASSOC),
+            (B.pic("lineup"), r"find the right few", LASSOC),
+            (B.pic("polytope"), r"penalties with corners", BNDC2),
+            (B.pic("tiles"), r"fill in the table", BULKC),
+            (B.pair(B.pic("snip"), B.pic("matrix")), r"trim the matrix", BULKC),
+            (B.pic("orient"), r"how far does it turn?", BNDC2),
+            (B.pair(B.pic("wave"), B.pic("spectrum")), r"the shape of noise", TRUEC),
+            (B.pic("spike"), r"out of the bulk", SPIKEC),
+            (B.pic("bell_shift"), r"the edge has a law", SPIKEC),
+            (B.pic("graph"), r"a few links", LASSOC),
+            (D.umbrella(), r"undo the shrinking", GOODC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 52, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Principal components on", "The lasso's oracle", "Support recovery and",
+                "Decomposable regularizers, one", "Matrix completion", "Banding, thresholding", "Davis and Kahan's",
+                "The Stieltjes transform", "Spikes and the", "Tracy–Widom and Roy's", "Sparse PCA and",
+                "And the debiased"]
+        head = label(r"Part 52, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part fifty-two in twelve lines. Principal components on pure noise. The lasso's oracle "
             "inequality under restricted eigenvalues. Support recovery and its threshold. Decomposable regularizers, one "
@@ -47,11 +54,7 @@ class Outro(StatsScene):
             "And the debiased lasso."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

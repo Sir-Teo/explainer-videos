@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
 from videos.stats.stats11.common import *  # noqa: F403
 
@@ -26,27 +27,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"the Wald sawtooth: \ 591 vs 592", MISS),
-            (r"Neyman: \ $\ge 1 - \alpha$ for every $\theta$", OBS),
-            (r"the 95\% belongs to the procedure", OBS),
-            (r"pivots: \ $t$, \ $\chi^2$, \ $F$, \ gamma, \ beta", S.LIK),
-            (r"invert a test: \ Neyman's belt", S.LIK),
-            (r"Wilson, \ Agresti--Coull, \ Clopper--Pearson, \ Jeffreys", METHOD_COL["wilson"]),
-            (r"likelihood intervals; \ the rule of three", METHOD_COL["lr"]),
-            (r"discreteness: \ guarantee or average", GREY_A),
-            (r"Fieller: \ sometimes the whole line", S.POST),
-            (r"simultaneous: \ Bonferroni, \ Scheff\'e, \ DKW", S.POST),
-            (r"prediction is not confidence", HIT),
-            (r"credible vs confidence; \ Welch 1939", METHOD_COL["jeffreys"]),
-            (r"the Board's protocol", S.KEPT),
+            (B.pair(B.pic("snip"), B.pic("wave")), r"coverage has teeth", MISS),
+            (B.pic("lock"), r"95\%, whatever is true", OBS),
+            (B.pic("intervals"), r"the promise is the method", OBS),
+            (B.pic("key"), r"a pivot", S.LIK),
+            (B.pic("conformal"), r"invert a test", S.LIK),
+            (B.pair(B.pic("ruler"), B.pic("ruler")), r"four better intervals", METHOD_COL["wilson"]),
+            (label(r"$3/n$", font_size=60), r"never seen in $n$ tries", METHOD_COL["lr"]),
+            (B.pic("steps"), r"at least, or on average", GREY_A),
+            (label(r"$(-\infty, \infty)$", font_size=60), r"sometimes everything", S.POST),
+            (B.pic("lineup"), r"all at once", S.POST),
+            (B.pic("crystal"), r"one more is harder", HIT),
+            (B.pic("two_docs"), r"two kinds of 95\%", METHOD_COL["jeffreys"]),
+            (B.pic("exam"), r"keep the score", S.KEPT),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=27, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 11, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The textbook interval", "Neyman's promise is", "and the ninety-five percent", "Pivots give exact",
+                "inverting tests gives", "For proportions, use", "likelihood intervals follow",
+                "Discrete data force", "Fieller's ratio sets", "Several promises at", "Prediction is not",
+                "Credible and confidence", "And the Coverage"]
+        head = label(r"Part 11, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eleven in thirteen lines. <bookmark mark='a'/> The textbook interval for a proportion fails in a "
             "sawtooth, ninety-four and a half percent at one sample size, seventy-nine at the next. Neyman's promise is "
@@ -60,8 +59,7 @@ class Outro(StatsScene):
             "And the Coverage Board's protocol is now written down."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=28.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

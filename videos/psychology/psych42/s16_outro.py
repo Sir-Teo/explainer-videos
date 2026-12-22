@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych42.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -60,27 +62,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"Eysenck, \ 1952: \ people improve anyway; \ only a control can say how much therapy adds", WHITE),
-            (r"regression to the mean: \ people enrol at their worst, \ so every arm improves", MODEL),
-            (r"the control sets the effect: \ waiting list, \ no treatment, \ placebo therapy", SYMP),
-            (r"meta-analysis: \ standardized effects, \ weighted; \ Smith and Glass found 0.68", PERSON),
-            (r"the dodo bird: \ bona fide therapies near-equal on average, \ with exceptions", SYMP),
-            (r"the alliance correlates 0.28 with outcome; \ its direction is argued", MODEL),
-            (r"therapy and medication do about equally well; \ therapy's effect outlasts it", GOOD),
-            (r"publication bias inflates the effect; \ the real one is smaller, \ and real", AUTH),
-            (r"reliable change and a cut-off say whether one person got better", PERSON),
-            (r"some treatments harm: \ debriefing, \ Scared Straight, \ recovered memories", AUTH),
-            (r"half improve by about 8 sessions; \ most people get no therapy at all", YOU),
+            (B.pic("growth_line"), r"people improve anyway", WHITE),
+            (B.pic("impulse"), r"they enrol at their worst", MODEL),
+            (B.pair(B.pic("two_chairs"), B.pic("hourglass")), r"the control sets the effect", SYMP),
+            (B.pic("forest"), r"a weighted average", PERSON),
+            (B.pair(D.trophy(), B.pic("two_chairs")), r"everyone wins, almost", SYMP),
+            (D.crowd(), r"the alliance", MODEL),
+            (B.pair(D.pill_bottle(), B.pic("speech")), r"equal now, longer after", GOOD),
+            (B.pair(D.newspaper(), B.pic("shrink")), r"smaller, and still real", AUTH),
+            (B.pair(D.person(), B.pic("growth_line")), r"did this person get better?", PERSON),
+            (D.storm(), r"some treatments harm", AUTH),
+            (B.pair(B.pic("hist"), B.pic("clock")), r"half improve by eight sessions", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 42, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Eysenck, in 1952", "Regression to the", "The control sets", "Meta-analysis puts studies",
+                "The dodo bird", "The alliance correlates", "Therapy and medication", "Publication bias inflates",
+                "Reliable change and", "Some treatments harm", "And half of"]
+        head = label(r"Part 42, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-two in eleven lines. <bookmark mark='a'/> Eysenck, in 1952: people improve anyway, and only a "
             "control can say how much therapy adds. Regression to the mean: people enrol at their worst, so every arm "
@@ -93,9 +90,8 @@ class Outro(VoiceoverScene):
             "Scared Straight, recovered memories. And half of clients improve by about eight sessions, while most "
             "people get no therapy at all."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

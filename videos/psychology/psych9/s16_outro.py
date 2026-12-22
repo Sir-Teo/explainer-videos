@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych9.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -36,33 +38,22 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        tw, v, c, g = (load(k) for k in ("twins", "violate", "candidate", "gwas"))
-        lee = archive.LEE_2018.data
         items = [
-            (r"two Jims: \ a list chosen after looking proves nothing; \ a design fixed in advance can", MZC),
-            (r"a family passes on genes and a home together; \ twins and adoption pull them apart", HOME),
-            (r"many small genes make a bell curve; \ heritability is the genes' share of the variance", GENE),
-            (rf"the twin formula, $h^2 = 2\,(r_{{\!I}} - r_{{\!F}})$: \ on the Pool, ${tw['est_h2']:.2f}$ for a planted "
-             rf"${tw['a2']:.1f}$", GENE),
-            (rf"its assumptions fail both ways: \ genes read as ${v['est_h2'][1]:.2f}$, \ or the home as "
-             rf"${v['est_c2'][4]:.2f}$", BAD),
-            (r"heritability is not fixedness, \ not about groups, \ not about you, \ not a constant", THRESH),
-            (r"three laws: \ everything is heritable, \ the shared home counts for less, \ much is neither", DATA),
-            (rf"candidate genes: \ 1{{,}}000 people had a {pct(c['power_1000'])} chance; \ the decade's findings failed", BAD),
-            (rf"a million tests need $5 \times 10^{{-8}}$ and huge samples: \ 3 positions became "
-             rf"{lee['okbay_snps']:,}".replace(",", "{,}"), GENE),
-            (rf"a score predicts groups, not persons; \ between siblings its effect is {pct(lee['within_family_smaller'])} "
-             r"smaller", GREY_A),
+            (B.pair(D.person(), D.person()), r"coincidences chosen after looking", MZC),
+            (B.pair(D.house(), B.pic("helix")), r"families share genes and a home", HOME),
+            (B.pic("bell"), r"many small genes, one bell", GENE),
+            (label(r"$2(r_I - r_F)$", font_size=60), r"the twin formula", GENE),
+            (D.scales(), r"its assumptions fail both ways", BAD),
+            (B.pair(B.pic("seal"), B.pic("helix")), r"heritable is not fixed", THRESH),
+            (B.pic("rings"), r"three laws", DATA),
+            (B.pair(D.magnifier(), B.pic("helix")), r"candidate genes failed", BAD),
+            (B.pic("lineup"), r"a million tests, a tiny threshold", GENE),
+            (D.crowd(), r"a score predicts groups", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=32, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 9, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A list of", "A family passes", "Many small genes", "The twin formula", "Its assumptions fail",
+                "Heritability isn't fixedness", "Three laws: everything", "Candidate genes were", "A million tests",
+                "And a polygenic"]
+        head = label(r"Part 9, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part nine in ten lines. <bookmark mark='a'/> A list of coincidences chosen after looking "
             "proves nothing, and a design fixed in advance can. A family passes on genes and a home "
@@ -77,9 +68,8 @@ class Outro(VoiceoverScene):
             "threshold of five in a hundred million and enormous samples, and then three positions became "
             "thousands. And a polygenic score predicts groups, not persons, and part of it is the home."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=44.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

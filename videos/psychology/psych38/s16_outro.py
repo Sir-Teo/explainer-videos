@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych38.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -63,28 +65,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"psychology's samples are mostly WEIRD, \ and still are", PERSON),
-            (r"even the Müller-Lyer illusion varies; \ why is argued", WEST),
-            (r"independent and interdependent selves: \ the idea is strong, \ the scales are weak", WORLD),
-            (r"rice, \ mobility and kinship: \ theories of where differences come from", GOOD),
-            (r"rating yourself against your neighbours can hide a real difference", MODEL),
-            (r"conformity makes groups uniform inside and different from each other", MODEL),
-            (r"prestige spreads useless traits along with useful ones; \ children copy faithfully", WORLD),
-            (r"intuition comes first in moral judgment, \ more often than reasoning", PERSON),
-            (r"Switch, \ Loop, \ Footbridge: \ the same order in 42 countries, \ different levels", WEST),
-            (r"babies' preference for helpers did not replicate at scale", AUTH),
-            (r"findings travel or fail mostly by the finding, \ not by the place: \ say where yours should hold",
-             YOU),
+            (B.pic("world"), r"samples mostly WEIRD", PERSON),
+            (B.pic("steps"), r"even an illusion varies", WEST),
+            (B.pair(D.person(), D.crowd()), r"two kinds of self", WORLD),
+            (B.pair(D.wheat(), D.chain()), r"rice, mobility, kinship", GOOD),
+            (B.pic("heights"), r"compared with whom?", MODEL),
+            (B.pic("two_crowds"), r"alike within, different between", MODEL),
+            (B.pair(D.trophy(), B.pic("repeat")), r"prestige spreads the useless", WORLD),
+            (B.pair(B.pic("heart"), D.scales()), r"intuition comes first", PERSON),
+            (B.pair(B.pic("two_paths"), D.scales()), r"the same order in 42 countries", WEST),
+            (B.pic("crowd_dots"), r"babies' helpers, not at scale", AUTH),
+            (B.pic("pin"), r"say where yours should hold", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 38, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Psychology's samples are", "Even the Müller-Lyer", "Independent and interdependent",
+                "Rice, mobility and", "Rating yourself against", "Conformity makes groups",
+                "Prestige spreads useless", "Intuition comes first", "Switch, Loop and", "Babies' preference for",
+                "And findings travel"]
+        head = label(r"Part 38, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-eight in eleven lines. <bookmark mark='a'/> Psychology's samples are mostly WEIRD, and "
             "still are. Even the Müller-Lyer illusion varies, and why is argued. Independent and interdependent "
@@ -96,9 +93,8 @@ class Outro(VoiceoverScene):
             "Babies' preference for helpers didn't replicate at scale. And findings travel or fail mostly by the "
             "finding, not by the place, so say where yours should hold."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

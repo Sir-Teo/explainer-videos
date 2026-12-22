@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych35.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -64,27 +66,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"we see minds in moving shapes, \ automatically", PERSON),
-            (r"Kelley's cube: \ attribution is an analysis of variance", MODEL),
-            (r"the correspondence bias replicates, \ and may be a rational bet", CROWD),
-            (r"self-perception rivals dissonance; \ the 39-lab test found no effect of choice", AUTH),
-            (r"attitudes predict acts that match them in kind", GOOD),
-            (r"almost everyone is above average; \ much of Dunning-Kruger's graph is regression", PERSON),
-            (r"faces are judged in a tenth of a second, \ and thin slices carry information", CROWD),
-            (r"behavioural priming and power posing's hormones failed; \ semantic priming holds", AUTH),
-            (r"a small significant study has overestimated: \ the winner's curse", MODEL),
-            (r"mind reading is inverse planning: \ Bayes with a rational planner inside", MODEL),
-            (r"we often explain ourselves as observers would", YOU),
+            (B.pair(B.pic("crowd_dots"), B.pic("eye")), r"minds in moving shapes", PERSON),
+            (B.pic("tiles"), r"Kelley's cube", MODEL),
+            (B.pic("two_docs"), r"a bias that replicates", CROWD),
+            (B.pair(B.pic("teacup"), D.scales()), r"39 laboratories, no effect", AUTH),
+            (B.pic("clipboard"), r"attitudes match their acts", GOOD),
+            (B.pic("two_trends"), r"above average, all of us", PERSON),
+            (B.pair(D.person(), B.pic("clock")), r"a face in a tenth of a second", CROWD),
+            (B.pair(B.pic("seal"), B.pic("dominoes")), r"priming and posing failed", AUTH),
+            (B.pair(D.magnifier(), D.trophy()), r"the winner's curse", MODEL),
+            (B.pic("robot_head"), r"Bayes with a planner inside", MODEL),
+            (B.pair(B.pic("eye"), D.person()), r"watching ourselves", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 35, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["We see minds", "Kelley's cube makes", "The correspondence bias",
+                "Self-perception rivals dissonance", "Attitudes predict the", "Almost everyone is",
+                "Faces are judged", "Behavioural priming and", "A small study", "Mind reading is", "And we often"]
+        head = label(r"Part 35, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-five in eleven lines. <bookmark mark='a'/> We see minds in moving shapes, automatically. "
             "Kelley's cube makes attribution an analysis of variance. The correspondence bias replicates, and may be "
@@ -96,9 +93,8 @@ class Outro(VoiceoverScene):
             "overestimated: the winner's curse. Mind reading is inverse planning, Bayes' rule with a rational "
             "planner inside. And we often explain ourselves the way an observer would."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=42.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

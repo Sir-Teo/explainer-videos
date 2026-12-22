@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych62.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -59,28 +61,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a question from a collision of two results", WHITE),
-            (r"ethics is a practice, \ checked by others", CARE),
-            (r"the plan as code, \ hashed before analysis", MODEL),
-            (r"a design check says what the design can decide", MODEL),
-            (r"reviews before results", PERSON),
-            (r"a deviation, \ reported with the original rule", AUTH),
-            (r"inconclusive, \ and leaning against the paradox", PERSON),
-            (r"exploratory analyses, \ labelled", MODEL),
-            (r"one Psyche: \ five of seven tasks", AUTH),
-            (r"the Ledger: \ about three in five held", GOOD),
-            (r"Kant answered, \ and a fourth objection named", KANT),
-            (r"the next row is yours", YOU),
+            (B.pic("explosion"), r"two results collide", WHITE),
+            (B.pic("shield_check"), r"checked by others", CARE),
+            (B.pair(B.pic("code_page"), B.pic("lock")), r"the plan, hashed", MODEL),
+            (D.magnifier(), r"what can this design decide?", MODEL),
+            (B.pic("clipboard"), r"reviewed before results", PERSON),
+            (B.pic("two_paths"), r"a change, reported", AUTH),
+            (D.scales(), r"inconclusive", PERSON),
+            (B.pic("compass"), r"labelled as exploration", MODEL),
+            (B.pic("brain"), r"one Psyche, five of seven", AUTH),
+            (D.book(), r"three in five held", GOOD),
+            (B.pic("quill"), r"Kant, answered", KANT),
+            (B.pic("steps"), r"the next row is yours", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 62, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A question came", "Ethics is a", "The plan was", "A design check", "Reviews come before",
+                "A deviation was", "The answer was", "Exploratory analyses were", "One Psyche did", "In the Ledger",
+                "Kant was answered", "And the next"]
+        head = label(r"Part 62, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part sixty-two in twelve lines. <bookmark mark='a'/> A question came from a collision of two results. "
             "Ethics is a practice, checked by others. The plan was written as code, and hashed before the analysis. "
@@ -89,9 +86,8 @@ class Outro(VoiceoverScene):
             "analyses were labelled. One Psyche did five of seven tasks. In the Ledger, about three rows in five "
             "held. Kant was answered, and a fourth objection named. And the next row is yours."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def problems(self):

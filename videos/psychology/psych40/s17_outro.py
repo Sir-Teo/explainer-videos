@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych40.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -63,27 +65,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"control protects; \ the explanation of helplessness was reversed", PERSON),
-            (r"avoidance keeps fear alive by preventing the test", AUTH),
-            (r"exposure works; \ extinction is new, \ context-bound learning, \ so fear can return", GOOD),
-            (r"anxiety disorders differ in what is feared and share what maintains it", SYMP),
-            (r"attention to threat is a group effect, \ not a measure or a treatment", MODEL),
-            (r"depression: \ negative thinking, \ lost control, \ blunted reward", PERSON),
-            (r"momentary mood tracks recent reward prediction errors", MODEL),
-            (r"the serotonin-deficit story failed as stated", AUTH),
-            (r"antidepressants beat placebo, \ modestly, \ on average", GOOD),
-            (r"stress matters; \ the celebrated gene did not", SYMP),
-            (r"suicide cannot be predicted well for individuals; \ care must not wait on prediction", YOU),
+            (B.pair(B.pic("lever"), B.pic("shield_check")), r"control protects", PERSON),
+            (B.pair(B.pic("door"), B.pic("lock")), r"avoidance keeps fear alive", AUTH),
+            (B.pic("steps"), r"exposure works", GOOD),
+            (B.pair(D.gear(), D.storm()), r"many fears, one engine", SYMP),
+            (B.pic("two_crowds"), r"true of groups, not of you", MODEL),
+            (B.pair(D.storm(), D.person()), r"thoughts, control, reward", PERSON),
+            (B.pic("bumps"), r"mood tracks surprise", MODEL),
+            (B.pair(D.molecule(), B.pic("seal")), r"the deficit story failed", AUTH),
+            (B.pair(D.pill_bottle(), D.pill_bottle()), r"a modest edge over placebo", GOOD),
+            (B.pair(B.pic("helix"), B.pic("seal")), r"the famous gene did not hold", SYMP),
+            (D.umbrella(), r"care must not wait", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 40, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Control protects, and", "Avoidance keeps fear", "Exposure works, and", "Anxiety disorders differ",
+                "Attention to threat", "Depression brings negative", "Momentary mood tracks",
+                "The serotonin-deficit story", "Antidepressants beat placebo", "Stress matters, and",
+                "And suicide can't"]
+        head = label(r"Part 40, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty in eleven lines. <bookmark mark='a'/> Control protects, and the explanation of helplessness "
             "was reversed. Avoidance keeps fear alive by preventing the test. Exposure works, and because extinction "
@@ -94,9 +92,8 @@ class Outro(VoiceoverScene):
             "modestly, on average. Stress matters, and the celebrated gene didn't. And suicide can't be predicted "
             "well for individuals, so care must not wait on prediction."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

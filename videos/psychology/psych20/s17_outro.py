@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych20.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,27 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"savings show memory that recall can't; \ forgetting is fast, \ then slow, \ like the odds of need", WORD),
-            (r"recall favours the first and the last, \ and starts at the end", WORD),
-            (r"one word brings back its neighbour, \ forward more than back, \ in almost everyone", CTX),
-            (r"what you do at study, \ and the match at test, \ decide what comes back", CUE),
-            (r"context helps a little; \ the famous divers did not replicate", LOST),
-            (r"SAM's buffer gives both ends, \ but symmetric contiguity and no long-term recency", SAM),
-            (r"a drifting context gives recency, \ contiguity and its forward lean, \ and why a delay ends recency",
-             MODEL),
-            (r"fitted by maximum likelihood, \ it predicts each next word far better than position alone", MODEL),
-            (r"a Hopfield network completes a memory from a part, \ up to about $0.14N$ memories", CTX),
-            (r"memory has systems, \ or one system tested many ways; \ the hippocampus indexes and separates", WORD),
+            (B.pair(B.pic("hourglass"), D.book()), r"savings outlive recall", WORD),
+            (B.pic("u_curve"), r"the first and the last", WORD),
+            (D.chain(), r"one word brings its neighbour", CTX),
+            (B.pair(B.pic("key"), B.pic("lock")), r"study must match the test", CUE),
+            (D.sailboat(), r"the divers did not replicate", LOST),
+            (B.pic("bucket"), r"a buffer gives both ends", SAM),
+            (B.pic("random_walk"), r"a context that drifts", MODEL),
+            (B.pic("likelihood"), r"it predicts the next word", MODEL),
+            (B.pic("brain_grid"), r"a part completes the whole", CTX),
+            (D.bookshelf(), r"one system, or several?", WORD),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 20, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Savings show memory", "Recall favours the", "One word brings", "What you do", "Context helps a",
+                "SAM's buffer gives", "A drifting context", "Fitted by maximum", "A Hopfield network",
+                "And memory has"]
+        head = label(r"Part 20, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty in ten lines. <bookmark mark='a'/> Savings show memory that recall cannot, and forgetting "
             "is fast and then ever slower, like the odds that a memory will be needed. Recall favours the first and "
@@ -67,9 +63,8 @@ class Outro(VoiceoverScene):
             "it, up to about 0.14 memories per unit. And memory has systems, or one system tested in many ways, "
             "with the hippocampus as the index that separates and binds."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

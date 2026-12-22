@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats7.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -26,27 +28,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"a state of sin: \ RANDU's fifteen planes", BAD),
-            (r"LCGs, \ periods, \ lattices; \ PCG; \ testing", GOOD),
-            (r"the inverse CDF, \ continuous and discrete", EXACT),
-            (r"rejection: \ darts under a curve, \ rate $1/M$", ACC),
-            (r"Box--Muller, \ Marsaglia--Tsang, \ the alias table", S.POST),
-            (r"Monte Carlo: \ $\sigma/\sqrt n$ in any dimension", GOOD),
-            (r"Buffon's needle, \ and Lazzarini's", S.MUSEUM),
-            (r"ADEMP, \ Monte Carlo SEs, \ seeds and streams", S.ACCENT),
-            (r"antithetic, \ control variates, \ importance", S.POST),
-            (r"Markov chains: \ mass flowing to $\pi$", CHAIN),
-            (r"detailed balance; \ random walks; \ PageRank", CHAIN),
-            (r"seven shuffles: \ the cutoff", S.EST),
-            (r"Metropolis: \ detailed balance by design", CHAIN),
+            (B.pic("polytope"), r"fifteen planes", BAD),
+            (D.gear(), r"a machine for numbers", GOOD),
+            (B.pic("ecdf"), r"read it backwards", EXACT),
+            (B.pic("target"), r"darts under a curve", ACC),
+            (B.pic("cycle_wave"), r"normals from circles", S.POST),
+            (B.pair(B.pic("dice"), B.pic("hist")), r"answer by simulation", GOOD),
+            (B.pic("needles"), r"drop needles, get $\pi$", S.MUSEUM),
+            (B.pic("clipboard"), r"plan the simulation", S.ACCENT),
+            (B.pic("weights"), r"less noise, same work", S.POST),
+            (B.pic("hops"), r"a walk that settles", CHAIN),
+            (B.pic("repeat"), r"balance, step by step", CHAIN),
+            (B.pic("shuffle"), r"seven shuffles", S.EST),
+            (B.pic("contour"), r"walk to the answer", CHAIN),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=30, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.44),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.44)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 7, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Arithmetic randomness is", "Linear congruential generators", "The inverse CDF",
+                "Rejection keeps the", "Box and Muller", "Monte Carlo integration", "Buffon's needle estimates",
+                "Simulation studies need", "Antithetic pairs, control", "A Markov chain", "detailed balance builds",
+                "Seven riffle shuffles", "And Metropolis builds"]
+        head = label(r"Part 7, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part seven in thirteen lines. <bookmark mark='a'/> Arithmetic randomness is a state of sin, and RANDU's "
             "triples fell on fifteen planes. Linear congruential generators have periods and lattices; PCG hides "
@@ -62,8 +62,7 @@ class Outro(StatsScene):
             "stationary law we like."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=26.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

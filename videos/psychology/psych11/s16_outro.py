@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych11.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -34,30 +36,22 @@ class Outro(VoiceoverScene):
         end_screen(self)
 
     def recap(self):
-        w, f, fit, st, q, s = (load(k) for k in ("weber", "fechner", "fit", "stairs", "quest", "stevens"))
         items = [
-            (r"Fechner's morning, 1850: \ measure the mind by counting just noticeable steps", FECHC),
-            (rf"Weber: \ $\Delta I = k I$; \ on Psyche, \ $k = {w['w']:.3f}$ over the middle, \ larger near the floor", WEBERC),
-            (rf"Fechner: \ count the steps and get a logarithm; \ {f['jnds_to_1000']:.0f} steps from 1 to 1{{,}}000", FECHC),
-            (r"three methods: \ limits, \ adjustment, \ constant stimuli; \ yes-no mixes seeing with willingness", WHITE),
-            (r"a threshold is a curve with four numbers: \ guess, \ threshold, \ spread, \ lapse", MODEL),
-            (rf"fitted by maximum likelihood: \ ${fit['threshold']:.1f}$, \ between ${fit['ci'][0]:.1f}$ and "
-             rf"${fit['ci'][1]:.1f}$; \ one slip without $\lambda$ moves it to ${fit['th_no_lapse']:.1f}$", MODEL),
-            (r"a 2-down staircase settles at 70.7\%; \ QUEST keeps a belief and is fastest", THRESH),
-            (r"Stevens: \ ask for numbers, \ get power laws, \ exponents 0.33 to 3.5, \ moved by the range", STEVC),
-            (r"growing noise or a compressed code give the same thresholds; \ the slope says which noise rules", WEBERC),
-            (rf"Weber's law for number ($k \approx {load('elsewhere')['w_adult']:.2f}$), \ for time, \ and Bernoulli's "
-             rf"for money", GREY_A),
+            (B.pair(D.sun(), B.pic("quill")), r"Fechner's morning", FECHC),
+            (label(r"$\Delta I = kI$", font_size=60), r"a constant fraction", WEBERC),
+            (B.pic("growth_line"), r"count the steps: a logarithm", FECHC),
+            (B.pair(B.pic("speech"), B.pic("eye")), r"what you see, what you say", WHITE),
+            (B.pic("logistic"), r"a threshold is a curve", MODEL),
+            (B.pic("likelihood"), r"fitted by likelihood", MODEL),
+            (B.pic("steps"), r"a staircase finds 70.7\%", THRESH),
+            (B.pic("phillips"), r"ask for numbers, get power laws", STEVC),
+            (B.pic("two_trends"), r"which noise is in charge", WEBERC),
+            (B.pic("coins_up"), r"the same law for money", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=32, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        head = label(r"Part 11, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["On a morning", "Weber had found", "Count the steps", "Three classical methods", "A threshold is",
+                "Maximum likelihood fits", "A two-down staircase", "Stevens asked for", "Growing noise and",
+                "And a constant"]
+        head = label(r"Part 11, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eleven in ten lines. <bookmark mark='a'/> On a morning in 1850, Fechner saw how to "
             "measure the mind: by counting just noticeable steps. Weber had found that the step is a "
@@ -72,9 +66,8 @@ class Outro(VoiceoverScene):
             "a threshold against its background says which noise is in charge. And a constant fraction "
             "holds for number, for time, and in Bernoulli's hands, for money."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=44.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

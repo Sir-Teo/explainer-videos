@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych24.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,26 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"four cards: \ abstract rules defeat most people; \ a drinking rule almost none", CONTENT),
-            (r"twenty-seven valid syllogisms, \ and 139 people right on 41\% of answers", LOGIC),
-            (r"mental models, \ rules and shortcuts: \ no single account fits", LOGIC),
-            (r"rarity makes the ``wrong'' cards informative: \ optimal data selection", MODEL),
-            (r"problems are spaces of states; \ searching them well needs subgoals", SEARCH),
-            (r"insight is hard to see coming: \ the nine dots need the outside of the box", INSIGHT),
-            (r"experts see chunks; \ practice matters, \ but ten thousand hours is a story", CONTENT),
-            (r"analogy maps relations, \ not looks: \ the fortress and the tumour", INSIGHT),
-            (r"mental rotation, \ about 93 degrees a second, \ in 54 people's open data", SEARCH),
-            (r"causal power, \ everyday priors, \ and a mind that satisfices", MODEL),
+            (B.pic("four_cards"), r"four cards beat most people", CONTENT),
+            (B.pic("venn"), r"139 people, 27 syllogisms", LOGIC),
+            (B.pic("two_paths"), r"models, rules and shortcuts", LOGIC),
+            (B.pair(B.pic("dice"), B.pic("four_cards")), r"rarity makes cards informative", MODEL),
+            (B.pic("maze"), r"search needs subgoals", SEARCH),
+            (B.pic("nine_dots"), r"think outside the nine dots", INSIGHT),
+            (B.pic("tiles"), r"experts see chunks", CONTENT),
+            (D.castle(), r"the fortress and the tumour", INSIGHT),
+            (B.pair(B.pic("repeat"), B.pic("blocks_tower")), r"rotated in the mind", SEARCH),
+            (B.pic("causal_graph"), r"causes, priors, good enough", MODEL),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 24, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Abstract rules defeat", "Twenty-seven syllogisms have", "Mental models, rules", "Under rarity, the",
+                "Problems are spaces", "Insight is hard", "Experts see chunks", "Analogy maps relations",
+                "Mental rotation runs", "And causes, everyday"]
+        head = label(r"Part 24, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-four in ten lines. <bookmark mark='a'/> Abstract rules defeat most people on four cards; a "
             "drinking rule defeats almost no one. Twenty-seven syllogisms have a valid conclusion, and a hundred and "
@@ -64,9 +61,8 @@ class Outro(VoiceoverScene):
             "about ninety-three degrees a second in fifty-four people's open data. And causes, everyday priors, and "
             "a mind that settles for good enough."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

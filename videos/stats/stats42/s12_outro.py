@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats42.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -26,20 +28,23 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"randomize what is delivered: \ towns", CASE1), (r"the ICC from a one-way ANOVA", CASE1),
-            (r"design effect $1 + (m - 1)\rho$: \ towns are the $n$", CASE1), (r"a pre-registered cluster ANCOVA", CASE1),
-            (r"confounding by indication: \ the sign flips", CASE2), (r"no mediators, \ no colliders", CASE2),
-            (r"MI with the outcome, \ then AIPW", CASE2), (r"robustness values and benchmarks; \ one page", CASE2),
-            (r"sandwich, \ IRLS, \ REML, \ partial pooling", S.ACCENT), (r"$\hat R$ and ESS; \ AIC vs BIC", S.ACCENT),
-            (r"bandwidths, \ influence, \ KKT", S.ACCENT), (r"BH, \ conformal, \ Kaplan--Meier", S.ACCENT),
+            (B.pair(D.house(), B.pic("shuffle")), r"shuffle the towns", CASE1),
+            (B.pic("blocks_tower"), r"how alike are neighbours?", CASE1),
+            (B.pair(D.house(), D.house()), r"towns are the sample", CASE1),
+            (B.pair(B.pic("lock"), B.pic("clipboard")), r"the plan, first", CASE1),
+            (B.pair(D.hospital(), B.pic("repeat")), r"the sign flips", CASE2),
+            (B.pic("causal_graph"), r"leave these out", CASE2),
+            (B.pic("puzzle"), r"fill, then weigh", CASE2),
+            (D.umbrella(), r"how much hidden bias?", CASE2),
+            (B.pic("shrink"), r"towns borrow strength", S.ACCENT),
+            (D.chain(), r"do the chains agree?", S.ACCENT),
+            (B.pic("lever"), r"which points pull?", S.ACCENT),
+            (B.pic("lineup"), r"three more checks", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 42, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Randomize the unit", "Estimate the intraclass", "The design effect", "Write the analysis",
+                "In observational data", "Draw the graph", "Impute with the", "Measure how strong", "And the exam",
+                "R hat, effective", "bandwidths, influence functions", "Benjamini–Hochberg, conformal intervals"]
+        head = label(r"Part 42, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-two in twelve lines. <bookmark mark='a'/> Randomize the unit that receives the intervention, here "
             "towns. Estimate the intraclass correlation from a pilot by one-way analysis of variance, and plan with the "
@@ -52,8 +57,7 @@ class Outro(StatsScene):
             "bandwidths, influence functions and KKT checks; Benjamini–Hochberg, conformal intervals and Kaplan–Meier."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=36.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def degree(self):

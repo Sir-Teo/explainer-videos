@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats61.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,29 +27,28 @@ class Outro(LectureMixin, StatsScene):
 
     def recap(self):
         items = [
-            (r"Monge's earthworks, \ Kantorovich's LP", TGT), (r"duality: \ plans and prices", PLANC),
-            (r"the line: \ sort and pair", PLANC), (r"$W_p$: \ a geometry on laws", PLANC),
-            (r"NHANES BMI: \ $W_1 = 1.25$, \ mostly spread", SRC), (r"geodesics: \ clouds in transit", FLOWC),
-            (r"the curse: \ $n^{-1/d}$", NAIVEC2), (r"Sinkhorn: \ blur, \ and $n^{-1/2}$", ENTC),
-            (r"maps: \ entropic smoothing helps in the example", ENTC), (r"barycenters: \ average positions", PLANC),
-            (r"ranks: \ exactly distribution-free", TGT), (r"flows: \ Langevin, \ flow matching", FLOWC),
+            (D.excavator(), r"moving earth", TGT),
+            (D.price_tag(), r"plans and prices", PLANC),
+            (B.pic("steps"), r"sort, and pair", PLANC),
+            (B.pic("transport"), r"a distance between shapes", PLANC),
+            (B.pic("bell_shift"), r"America's weight, moved", SRC),
+            (B.pic("stream"), r"halfway between clouds", FLOWC),
+            (B.pic("map_dots"), r"lost in many dimensions", NAIVEC2),
+            (B.pic("cloud"), r"blur makes it easy", ENTC),
+            (B.pic("matching"), r"a map from samples", ENTC),
+            (B.pic("puzzle"), r"average the places", PLANC),
+            (B.pic("target"), r"ranks in a plane", TGT),
+            (B.pair(B.pic("stream"), B.pic("robot_head")), r"noise into pictures", FLOWC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 61, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Monge asked how", "Its dual is", "On the line", "The Wasserstein distance", "in NHANES, men's",
+                "Geodesics are clouds", "The plug-in is", "Fixed-epsilon entropic estimation",
+                "Entropic maps improve", "Barycenters average positions", "Transport ranks give", "And sampling and"]
+        head = label(r"Part 61, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part sixty-one in twelve lines. Monge asked how to move earth at least cost, and Kantorovich made it a linear program. Its dual is a system of prices. On the line, the solution sorts and pairs. The Wasserstein distance is a geometry on distributions; in NHANES, men's and women's body-mass index differ by one and a quarter units, mostly in spread. Geodesics are clouds in transit. <bookmark mark='b'/> The plug-in is cursed, at n to the minus one over d. Fixed-epsilon entropic estimation has parametric bounds under stated conditions. Entropic maps improve the illustrated Gaussian fit. Barycenters average positions, not heights. Transport ranks give exactly distribution-free tests. And sampling and generation are flows in the space of distributions."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.5), run_time=12.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.5), run_time=12.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

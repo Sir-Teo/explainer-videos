@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats15.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Bayes's table; \ Laplace's births", PRIOR), (r"posterior $\propto$ likelihood $\times$ prior", POST),
-            (r"sequential = batch", POST), (r"conjugacy: \ beta, \ gamma, \ normal", S.ALT),
-            (r"the prior as imaginary data", PRIOR), (r"mean, \ median, \ mode as decisions", OBS),
-            (r"equal-tailed and HPD intervals", OBS), (r"the predictive distribution", LIKE),
-            (r"priors: \ sensitivity, \ Jeffreys", S.ALT), (r"the normal model gives Student's $t$", FIT),
-            (r"grids; \ Metropolis, \ steps and coordinates", POST), (r"coverage: \ calibrated over the prior", HIT),
-            (r"Bayes factors; \ Lindley's warning", RES),
+            (B.pic("billiard"), r"Bayes's table", PRIOR),
+            (B.pic("bell_shift"), r"data times prior", POST),
+            (B.pic("repeat"), r"one by one, or at once", POST),
+            (B.pic("puzzle"), r"priors that fit", S.ALT),
+            (B.pic("coins_up"), r"data you imagined", PRIOR),
+            (D.scales(), r"which number to report?", OBS),
+            (B.pic("intervals"), r"two intervals", OBS),
+            (B.pic("crystal"), r"what comes next?", LIKE),
+            (B.pic("lever"), r"move the prior", S.ALT),
+            (B.pic("bell"), r"Student's $t$ again", FIT),
+            (B.pic("contour"), r"grids and walks", POST),
+            (B.pic("exam"), r"right, on average", HIT),
+            (B.pic("seal"), r"Lindley's warning", RES),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=27, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 15, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Bayes's billiard table", "The posterior is", "and updating step", "Conjugate priors make",
+                "and the prior", "The posterior's mean", "and its intervals", "Predictions average over",
+                "Priors matter with", "The normal model's", "Grids compute any", "Credible intervals are",
+                "And Bayes factors"]
+        head = label(r"Part 15, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifteen in thirteen lines. <bookmark mark='a'/> Bayes's billiard table gave the first posterior, and Laplace "
             "used one to make the excess of boys a near certainty. The posterior is proportional to likelihood times prior, and "
@@ -50,8 +56,7 @@ class Outro(StatsScene):
             "prior, but not at every fixed truth. And Bayes factors, unlike p-values, can favour the null."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=30.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

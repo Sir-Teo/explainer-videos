@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych31.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -58,28 +60,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"Bucharest's lottery: \ foster care raised IQ, \ most for the youngest", GOOD),
-            (r"age, \ period and cohort: \ any two fix the third, \ so every answer needs an assumption", AGE),
-            (r"three designs: \ cross-sections see cohorts, \ panels see practice and drop-out", COHORT),
-            (r"growth curves: \ a mixed model, \ and each child's line shrunk toward the fan", CHILD),
-            (r"windows: \ sharp in vision, \ blurrier in grammar, \ six months for care", AGE),
-            (r"adolescence: \ risk with peers, \ two timetables, \ a late clock", PERIOD),
-            (r"parents: \ shared environment fades; \ birth order touches IQ slightly, \ personality not at all",
-             CARE),
-            (r"programmes: \ fade-out, \ then adult effects, \ smaller after many outcomes are counted", CARE),
-            (r"moral stages, \ and a sex difference that was not there", COHORT),
-            (r"ageing: \ speed down, \ knowledge up, \ feelings better; \ reserve, \ and fractions that assume "
-             r"causes", OLD),
+            (B.pair(D.house(), D.ticket()), r"a lottery for foster care", GOOD),
+            (B.pic("cycle3"), r"any two fix the third", AGE),
+            (B.pic("heights"), r"three designs, three blind spots", COHORT),
+            (B.pic("two_trends"), r"each child's own line", CHILD),
+            (B.pair(B.pic("door"), B.pic("clock")), r"windows, some sharper", AGE),
+            (B.pair(D.crowd(), B.pic("dice")), r"risk, with friends", PERIOD),
+            (B.pair(D.house(), D.person()), r"the shared home fades", CARE),
+            (D.schoolhouse(), r"gains fade, then return", CARE),
+            (D.scales(), r"no difference after all", COHORT),
+            (B.pic("curves_race"), r"slower, but knowing more", OLD),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        head = label(r"Part 31, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Bucharest's lottery showed", "Age, period and", "Cross-sectional studies see", "Growth curves are",
+                "Windows are sharp", "Adolescence brings risk", "A family's shared", "Early programmes fade",
+                "Kohlberg's stages showed", "And ageing brings"]
+        head = label(r"Part 31, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-one in ten lines. <bookmark mark='a'/> Bucharest's lottery showed foster care raising IQ, "
             "most for the children placed youngest. Age, period and cohort are tied by an identity, so every answer "
@@ -92,9 +87,8 @@ class Outro(VoiceoverScene):
             "there. And ageing brings slower speed, more knowledge and better feelings, with reserve, and "
             "attributable fractions that assume their causes."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

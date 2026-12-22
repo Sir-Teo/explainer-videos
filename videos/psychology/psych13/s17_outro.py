@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych13.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -34,26 +36,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a dark room in 1942: \ a flash seen when five to fourteen quanta are absorbed", LIGHT),
-            (r"the Poisson curve's steepness counts quanta nobody can see; \ a rod answers one", LIGHT),
-            (r"optics and the mosaic: \ nothing finer than about 60 cycles per degree", WHITE),
-            (r"gain control spans ten log units, \ and gives Weber's law", MODEL),
-            (r"the retina sends differences: \ centre minus surround, \ a band-pass filter", CENTRE),
-            (r"the cortex looks for edges: \ Gabor fields, \ simple and complex cells, \ normalization", CELL),
-            (r"your CSF peaks at a few cycles per degree, \ and hides what falls outside it", YOU),
-            (r"colour is three numbers: \ matching is a 3-by-3 solve, \ metamers are the null space", SCONE),
-            (r"opponent channels explain hue; \ colour blindness is a lost dimension", LCONE),
-            (r"constancy discounts the light, \ and the dress shows the bet", GREY_A),
+            (B.pair(D.moon(), B.pic("eye")), r"five to fourteen quanta", LIGHT),
+            (B.pair(B.pic("dice"), B.pic("light_bulb")), r"a rod answers one quantum", LIGHT),
+            (B.pic("mosaic_cells"), r"nothing finer than the mosaic", WHITE),
+            (B.pic("gauge_face"), r"ten log units of light", MODEL),
+            (B.pic("dip"), r"centre minus surround", CENTRE),
+            (B.pic("orient"), r"the cortex looks for edges", CELL),
+            (B.pic("hist"), r"sensitivity has a peak", YOU),
+            (B.pic("hues"), r"colour is three numbers", SCONE),
+            (B.pic("two_squares"), r"a lost dimension", LCONE),
+            (B.pair(D.tshirt(), D.sun()), r"the bet the dress revealed", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 13, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["In a dark", "The steepness of", "The optics and", "Gain control spans", "The retina sends",
+                "The cortex looks", "Your own contrast", "Colour is three", "Opponent channels explain",
+                "And constancy discounts"]
+        head = label(r"Part 13, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirteen in ten lines. <bookmark mark='a'/> In a dark room in 1942, a flash was seen when five to "
             "fourteen quanta were absorbed. The steepness of a Poisson curve counted quanta nobody could see, and "
@@ -66,9 +63,8 @@ class Outro(VoiceoverScene):
             "look, and colour blindness is a lost dimension. And constancy discounts the light, which is the bet the "
             "dress revealed."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=46.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

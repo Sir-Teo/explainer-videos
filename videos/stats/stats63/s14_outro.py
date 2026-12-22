@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats63.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,21 +27,25 @@ class Outro(LectureMixin, StatsScene):
 
     def recap(self):
         items = [
-            (r"Weld's record; \ 99.6\% unique in NHANES", BADC), (r"DP: \ a promise about the process", PRIVC),
-            (r"DP is a test: \ trade-off curves, \ GDP", PRIVC), (r"accountants: \ 1{,}047 vs 50", OKC),
-            (r"cost: \ central $1/n^2$, \ local $n\varepsilon^2$", PRIVC), (r"noise-aware CIs: \ 95.2\% kept", OKC),
-            (r"Census: \ $\rho = 2.63$, \ small-block bias", BADC), (r"DP-SGD and membership audits", PRIVC),
-            (r"criteria: \ independence, \ separation, \ sufficiency", GRPA), (r"impossibility: \ exact criteria can conflict", S.ACCENT),
-            (r"multicalibration: \ women 0.070 to 0.030", OKC), (r"counterfactual fairness: \ a causal model", GRPB),
-            (r"open problems", S.ACCENT),
+            (B.pic("lineup"), r"99.6\% are unique", BADC),
+            (B.pic("lock"), r"a promise by the process", PRIVC),
+            (B.pic("outcomes"), r"a spy as a test", PRIVC),
+            (D.coin_stack(), r"spend the budget", OKC),
+            (D.scales(), r"privacy costs accuracy", PRIVC),
+            (B.pic("intervals"), r"own up to the noise", OKC),
+            (B.pic("tiles"), r"the census, blurred", BADC),
+            (B.pair(D.neural_net(), B.pic("lock")), r"train without telling", PRIVC),
+            (B.pic("two_crowds"), r"three kinds of fair", GRPA),
+            (B.pic("crash"), r"they cannot all hold", S.ACCENT),
+            (D.crowd(), r"fair within groups", OKC),
+            (D.scales(), r"fair, compared to whom?", GRPB),
+            (B.pic("causal_graph"), r"a causal model decides", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.38),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.38)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 63, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.45)
+        CUES = ["A governor's medical", "Differential privacy is", "and it is a statement", "Modern accountants",
+                "Central privacy", "Noise-aware intervals", "The census paid", "Private training",
+                "The three fairness", "and COMPAS exhibits", "Multicalibration repairs", "And deciding which",
+                "needs a causal"]
+        head = label(r"Part 63, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part sixty-three in thirteen lines. A governor's medical record was found from three "
             "harmless facts, and almost everyone in the NHANES extract is unique by four. Differential privacy is a promise "
@@ -51,11 +57,7 @@ class Outro(LectureMixin, StatsScene):
             "missed. And deciding which dependence is unfair needs a causal model."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:7]], lag_ratio=0.5), run_time=14.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[7:]], lag_ratio=0.5), run_time=10.0)
-        self.wait(1.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

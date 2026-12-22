@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych57.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -59,28 +61,24 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"stress raises susceptibility to infection", WHITE),
-            (r"observational stress research cannot separate causes", SYMP),
-            (r"placebo: \ small, \ subjective, \ partly opioid", SYMP),
-            (r"open-label placebo: \ promising, \ contested", MODEL),
-            (r"expectation is a prior on bodily signals; \ nocebo too", MODEL),
-            (r"chronic pain is learned and maintained", PERSON),
-            (r"behaviour is the treatment: \ adherence and diabetes", PERSON),
-            (r"CBT for insomnia before pills", GOOD),
-            (r"mindfulness: \ real for some, \ null in schools", AUTH),
-            (r"capacity must match the flow", GOOD),
-            (r"measure every session; \ flag the off-track", GOOD),
-            (r"lay counsellors and apps, \ with their limits", YOU),
+            (B.pic("cell_virus"), r"stress, then a cold", WHITE),
+            (B.pic("two_paths"), r"observing is not enough", SYMP),
+            (D.pill_bottle(), r"placebo: small, and real", SYMP),
+            (B.pair(D.pill_bottle(), B.pic("eye")), r"even when you know", MODEL),
+            (B.pair(B.pic("brain"), B.pic("heart")), r"expecting is a prior", MODEL),
+            (B.pair(B.pic("repeat"), D.sparks()), r"pain that is learned", PERSON),
+            (B.pair(B.pic("calendar"), D.pill_bottle()), r"taking it is the treatment", PERSON),
+            (D.bed(), r"sleep therapy before pills", GOOD),
+            (B.pair(D.person(), D.schoolhouse()), r"real for some, not schools", AUTH),
+            (B.pic("bucket"), r"capacity must match the flow", GOOD),
+            (B.pair(B.pic("clipboard"), B.pic("clock")), r"measure every session", GOOD),
+            (B.pair(D.person(), D.phone()), r"helpers and apps", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 57, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Stress raises susceptibility", "Observational stress research", "The placebo effect",
+                "Open-label placebo is", "Expectation is a", "Chronic pain is", "Behaviour is the",
+                "CBT for insomnia", "Mindfulness is real", "Capacity must match", "Measure every session",
+                "And lay counsellors"]
+        head = label(r"Part 57, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-seven in twelve lines. <bookmark mark='a'/> Stress raises susceptibility to infection. "
             "Observational stress research can't separate causes. The placebo effect is small, subjective, and partly "
@@ -90,9 +88,8 @@ class Outro(VoiceoverScene):
             "Capacity must match the flow. Measure every session, and flag the off-track. And lay counsellors and apps "
             "help, with their limits."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

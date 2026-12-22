@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats59.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,23 @@ class Outro(LectureMixin, StatsScene):
 
     def recap(self):
         items = [
-            (r"$p/n = 0.2$: \ the logistic MLE inflated by half", CLASSC), (r"the LRT: \ $\kappa\sigma_\star^2/\lambda_\star$, \ not 1", CLASSC),
-            (r"OLS: \ variance times $1/(1 - \kappa)$", SIMC), (r"Marchenko--Pastur and Stieltjes", RMTC),
-            (r"free convolution, \ by Pastur's equation", RMTC), (r"ridge risk in closed form", PROPC),
-            (r"double descent, \ derived", PROPC), (r"LAD loses to OLS at large $\kappa$", CLASSC),
-            (r"AMP and its state evolution", AMPC), (r"Gordon: \ a matrix becomes two vectors", PROPC),
-            (r"replicas, \ Bayes-AMP, \ hard phases", AMPC), (r"random features; \ corrections; \ open problems", S.ACCENT),
+            (B.pic("heights"), r"too big by half", CLASSC),
+            (B.pair(B.pic("ruler"), B.pic("seal")), r"the test, mis-scaled", CLASSC),
+            (B.pic("growth_line"), r"variance explodes", SIMC),
+            (B.pic("spectrum"), r"the shape of noise", RMTC),
+            (B.pair(B.pic("wave"), B.pic("wave")), r"add two random matrices", RMTC),
+            (B.pic("bucket"), r"the best penalty", PROPC),
+            (B.pic("double_descent"), r"down, up, down again", PROPC),
+            (B.pic("outlier"), r"squares win after all", CLASSC),
+            (B.pic("repeat"), r"an iteration you can predict", AMPC),
+            (B.pair(B.pic("matrix"), B.pic("orient")), r"a matrix becomes two arrows", PROPC),
+            (B.pic("maze"), r"possible, but hard", AMPC),
+            (D.neural_net(), r"towards networks", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 59, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["In the stated", "and the likelihood-ratio", "Least squares' variance", "The Marchenko–Pastur law",
+                "and free convolution", "Ridge's risk is", "Double descent is", "Least absolute deviations",
+                "AMP's trajectory is", "and Gordon's comparison", "Replicas give the", "random features give"]
+        head = label(r"Part 59, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
             "<bookmark mark='a'/> Part fifty-nine in twelve lines. In the stated Gaussian logistic example with "
@@ -53,11 +58,7 @@ class Outro(LectureMixin, StatsScene):
         )
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.5), run_time=12.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.5), run_time=12.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych34.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -62,26 +64,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"groups make norms, \ and people keep them alone: \ Sherif's light", CROWD),
-            (r"a unanimous majority sways about a third of answers; \ one ally removes most of it", AUTH),
-            (r"obedience is a dose-response curve, \ from 0\% to 92.5\%, \ set by the situation", AUTH),
-            (r"the archives show doubt, \ coaching and improvised prods behind the famous numbers", P.ACCENT),
-            (r"the prison study was coached, \ and the 38 witnesses were a parable", P.ACCENT),
-            (r"each bystander helps less; \ a crowd still helps more often than not", GOOD),
-            (r"audiences inhibit; \ groups loaf, \ polarize and under-share", CROWD),
-            (r"persuasion runs through arguments or cues; \ norm messages depend on the place", PERSON),
-            (r"thresholds and networks: \ one person can flip a crowd, \ and clustering spreads costly habits", MODEL),
-            (r"crowds are wise when independent, \ and influence can destroy or improve that", GOOD),
+            (B.pair(B.pic("light_bulb"), D.moon()), r"a norm in the dark", CROWD),
+            (B.pic("crowd_dots"), r"one ally breaks the spell", AUTH),
+            (B.pic("two_chairs"), r"set by the situation", AUTH),
+            (D.folder(), r"the archives show doubt", P.ACCENT),
+            (B.pair(D.castle(), B.pic("speech")), r"the prison was coached", P.ACCENT),
+            (B.pair(D.crowd(), D.person()), r"a crowd still helps", GOOD),
+            (D.stage(), r"audiences inhibit", CROWD),
+            (B.pic("megaphone"), r"arguments, or cues", PERSON),
+            (B.pic("dominoes"), r"one person flips a crowd", MODEL),
+            (B.pair(D.scales(), D.crowd()), r"wise when independent", GOOD),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        head = label(r"Part 34, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Groups make norms", "A unanimous majority", "Obedience is a", "The archives show",
+                "The prison study", "Each bystander helps", "Audiences inhibit, and", "Persuasion runs through",
+                "One person can", "And crowds are"]
+        head = label(r"Part 34, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-four in ten lines. <bookmark mark='a'/> Groups make norms, and people keep them when they're "
             "alone again. A unanimous majority sways about a third of answers, and one ally removes most of that. "
@@ -93,9 +90,8 @@ class Outro(VoiceoverScene):
             "crowd, and clustered networks spread costly habits. And crowds are wise when they're independent; "
             "influence can destroy that, or, in the right network, improve it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=42.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych54.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,28 +59,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"two sigma became about half a sigma, \ still large", WHITE),
-            (r"a test is a learning event", SYMP),
-            (r"space reviews against the date you need them", SYMP),
-            (r"interleave confusable problems", MODEL),
-            (r"performance during practice misleads", MODEL),
-            (r"testing and spacing top the ten techniques", MODEL),
-            (r"cut extraneous load; \ fade worked examples", PERSON),
-            (r"styles fail the crossover test", AUTH),
-            (r"tutors model the learner, \ inner and outer loops", PERSON),
-            (r"where a review goes beats how many", GOOD),
-            (r"reading needs decoding and comprehension", GOOD),
-            (r"mindset and feedback: \ small, \ for some, \ sometimes negative", YOU),
+            (B.pic("bars_two"), r"two sigma became a half", WHITE),
+            (B.pair(B.pic("clipboard"), B.pic("brain")), r"a test teaches", SYMP),
+            (B.pic("calendar"), r"space it to the date", SYMP),
+            (B.pic("shuffle"), r"mix what looks alike", MODEL),
+            (B.pair(B.pic("mask"), B.pic("growth_line")), r"practice can flatter", MODEL),
+            (D.trophy(), r"testing and spacing win", MODEL),
+            (B.pair(B.pic("dumbbell"), B.pic("snip")), r"cut the needless load", PERSON),
+            (B.pair(B.pic("seal"), B.pic("eye")), r"styles fail the test", AUTH),
+            (B.pair(B.pic("robot_head"), D.book()), r"the tutor models you", PERSON),
+            (B.pair(B.pic("pin"), B.pic("calendar")), r"where, not how many", GOOD),
+            (D.book(), r"decode, then understand", GOOD),
+            (B.pic("growth_line"), r"small, and for some", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 54, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Two sigma became", "A test is", "Space reviews against", "Interleave confusable problems",
+                "Performance during practice", "Testing and spacing", "Cut extraneous load", "Learning styles fail",
+                "Tutors model the", "Where a review", "Reading needs decoding", "And mindset and"]
+        head = label(r"Part 54, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-four in twelve lines. <bookmark mark='a'/> Two sigma became about half a sigma, and that's "
             "still large. A test is a learning event. Space reviews against the date you'll need them. Interleave "
@@ -88,9 +85,8 @@ class Outro(VoiceoverScene):
             "decoding and comprehension. And mindset and feedback effects are small, for some, and sometimes "
             "negative."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

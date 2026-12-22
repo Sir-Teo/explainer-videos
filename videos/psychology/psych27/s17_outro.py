@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych27.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,26 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a digit for one frame: \ the same stimulus, \ seen or not", SEEN),
-            (r"the contrastive method: \ hold the stimulus fixed, \ vary awareness", WHITE),
-            (r"masking: \ above-chance guesses on unseen trials can be a strict criterion", UNSEEN),
-            (r"blindsight: \ real, \ replicated, \ and maybe not entirely blind", LOST),
-            (r"rivalry: \ inhibition plus adaptation; \ more neurons follow the percept further up the stream", GNW),
-            (r"no-report: \ some frontal activity belongs to reporting, \ not seeing", HOT),
-            (r"the workspace: \ graded early, \ all or none late", GNW),
-            (r"integrated information: \ $\Phi$ computed, \ bold predictions, \ fierce critics", IIT),
-            (r"the adversarial test: \ each theory lost something it had staked", MODEL),
-            (r"Libet's ramp can be noise; \ hidden awareness is real; \ complexity measures it", RPT),
+            (B.pair(B.pic("hourglass"), B.pic("eye")), r"seen, or not", SEEN),
+            (B.pic("two_squares"), r"hold the stimulus, vary awareness", WHITE),
+            (B.pic("mask"), r"unseen, yet guessed", UNSEEN),
+            (B.pair(B.pic("eye_crossed"), B.pic("brain")), r"blindsight", LOST),
+            (B.pic("two_paths"), r"two images take turns", GNW),
+            (B.pair(B.pic("speech"), B.pic("brain")), r"reporting is not seeing", HOT),
+            (B.pair(B.pic("explosion"), B.pic("brain")), r"late, and all or none", GNW),
+            (label(r"$\Phi$", font_size=60), r"integrated information", IIT),
+            (D.gavel(), r"each theory lost something", MODEL),
+            (B.pic("wave"), r"a ramp made of noise", RPT),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 27, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A digit shown", "The contrastive method", "Above-chance guessing on", "Blindsight is real",
+                "Rivalry comes from", "No-report designs show", "The workspace predicts",
+                "Integrated information can", "The adversarial test", "And Libet's ramp"]
+        head = label(r"Part 27, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-seven in ten lines. <bookmark mark='a'/> A digit shown for a single frame showed the "
             "question: the same stimulus, seen or not. The contrastive method holds the stimulus fixed and varies "
@@ -65,9 +62,8 @@ class Outro(VoiceoverScene):
             "something it had staked. And Libet's ramp can be accumulated noise, hidden awareness in unresponsive "
             "patients is real, and the complexity of the brain's echo can measure it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

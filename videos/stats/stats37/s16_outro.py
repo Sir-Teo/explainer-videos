@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats37.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Snow: \ two companies, \ one street, \ 315 vs 37", Y1C), (r"design before regression", TAUC),
-            (r"instruments: \ the Wald ratio, \ 2SLS", IVC), (r"weak instruments: \ $F$, \ $tF$, \ Anderson--Rubin", IVC),
-            (r"many instruments; \ LIML; \ Mendelian randomization", IVC), (r"RD: \ local fits, \ robust bias correction", CUTC),
-            (r"RD checks: \ density, \ covariates; \ fuzzy RD", CUTC), (r"DiD: \ parallel trends; \ Card--Krueger", Y0C),
-            (r"DiD inference: \ cluster; \ placebo laws", Y0C), (r"staggered adoption: \ TWFE's sign; \ CS, \ imputation", MISSC),
-            (r"honest trends; \ synthetic control; \ SDID", BANDC), (r"fixed effects; \ Nickell; \ Manski and Lee bounds", GREY_A),
+            (B.pic("water_pump"), r"one street, two waters", Y1C),
+            (B.pic("clipboard"), r"design comes first", TAUC),
+            (B.pic("lever"), r"a push from outside", IVC),
+            (B.pic("quill"), r"too weak a push", IVC),
+            (B.pic("helix"), r"genes as a lottery", IVC),
+            (B.pic("steps"), r"just over the line", CUTC),
+            (B.pair(D.magnifier(), B.pic("steps")), r"did they cheat the line?", CUTC),
+            (B.pic("two_trends"), r"differences, differenced", Y0C),
+            (B.pic("intervals"), r"honest errors", Y0C),
+            (B.pic("stream"), r"not all at once", MISSC),
+            (B.pair(B.pic("mask"), B.pic("two_trends")), r"a twin, built", BANDC),
+            (B.pic("bucket"), r"compare with yourself", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 37, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Snow's two water", "The credibility revolution", "An instrument identifies",
+                "Weak instruments make", "Many instruments drag", "Regression discontinuities compare",
+                "and must be", "Differences-in-differences assume parallel", "and need standard",
+                "With staggered adoption", "Honest parallel trends", "Fixed effects remove"]
+        head = label(r"Part 37, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-seven in twelve lines. <bookmark mark='a'/> Snow's two water companies ran down the same "
             "streets, and the contaminated-water group had about eight times as many deaths per house. The "
@@ -57,8 +63,7 @@ class Outro(StatsScene):
             "bounds show what the data say before the assumptions speak."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

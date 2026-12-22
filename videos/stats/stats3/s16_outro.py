@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats3.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -29,29 +31,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"horse kicks fit a Poisson model: \ Bortkiewicz, 1898", S.MUSEUM),
-            (r"binomial: \ paths, \ $\binom nk$, \ $np$ and $np(1-p)$", DISC),
-            (r"many rare chances $\to$ Poisson; \ Le Cam's bound", DISC),
-            (r"geometric and exponential forget the past", DISC),
-            (r"capture--recapture: \ the hypergeometric, \ and a biased ratio", S.WORLD),
-            (r"the inspection paradox: \ you land in long gaps", S.RESID),
-            (r"the normal: \ de Moivre, \ Gauss, \ Herschel--Maxwell", CONT),
-            (r"densities transform with the Jacobian; \ Box--Muller", CONT),
-            (r"$\chi^2$, $t$, $F$; \ the lighthouse has no mean", CONT),
-            (r"order statistics of uniforms are beta; \ tanks", CONT),
-            (r"power laws: \ use likelihood, not log--log lines", S.ACCENT),
-            (r"generating functions turn sums into products", EXACT),
-            (r"mixtures make overdispersion and heavy tails", S.PRIOR),
-            (r"exponential families: \ $A'(\eta) = E T$", S.POST),
+            (B.pic("horse"), r"deaths by horse kick", S.MUSEUM),
+            (B.pic("two_paths"), r"count the paths", DISC),
+            (B.pic("hist"), r"many rare chances", DISC),
+            (B.pic("hourglass"), r"no memory of the past", DISC),
+            (B.pic("fish"), r"tag, release, recount", S.WORLD),
+            (B.pair(B.pic("calendar"), D.person()), r"you land in long gaps", S.RESID),
+            (B.pic("bell"), r"the normal, three ways", CONT),
+            (B.pic("transport"), r"densities stretch", CONT),
+            (B.pic("light_bulb"), r"a lighthouse with no mean", CONT),
+            (B.pic("army_tank"), r"the largest of many", CONT),
+            (B.pic("phillips"), r"power laws, with care", S.ACCENT),
+            (label(r"$M_X M_Y$", font_size=60), r"sums become products", EXACT),
+            (B.pic("two_humps"), r"mixtures spread more", S.PRIOR),
+            (label(r"$A'(\eta)$", font_size=60), r"one family for all", S.POST),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=30, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.44),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.44)).arrange(RIGHT, buff=0.7,
-                                                                                            aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 3, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The horse-kick counts", "The binomial counts", "Many rare chances", "The geometric and",
+                "Sampling without replacement", "You land in", "The normal came", "Densities transform with",
+                "Chi-squared, t and", "Uniform order statistics", "Power laws need", "Generating functions turn",
+                "mixtures make overdispersion", "and exponential families"]
+        head = label(r"Part 3, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part three in fourteen lines. <bookmark mark='a'/> The horse-kick counts fit a Poisson model. The binomial counts "
             "paths, with mean n p and variance n p q. Many rare chances make a Poisson, and Le Cam said how closely. "
@@ -64,8 +63,7 @@ class Outro(StatsScene):
             "together."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=28.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

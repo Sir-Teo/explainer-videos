@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats6.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,27 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Galton's ox: \ the crowd within 1\%", DATA),
-            (r"Markov, \ Chebyshev (tight), \ Jensen", BOUND),
-            (r"the weak law: \ the funnel narrows like $1/\sqrt n$", SIM),
-            (r"in probability, \ in distribution, \ almost surely", S.PRIOR),
-            (r"the CLT, seen: \ cumulants die away", EXACT),
-            (r"the CLT, proved: \ $n \log M(t/\sqrt n) \to t^2/2$", EXACT),
-            (r"de Moivre--Laplace; \ the continuity correction", S.MUSEUM),
-            (r"thirty is not enough for skewed data", WORLD),
-            (r"the delta method; \ variance stabilizing", S.POST),
-            (r"Slutsky: \ the $t$ statistic without normality", S.ACCENT),
-            (r"Cauchy and stable laws: \ averaging can fail", BOUND),
-            (r"Hoeffding: \ exponential, \ for every $n$", S.PRIOR),
-            (r"maxima: \ Gumbel, \ Fr\'echet, \ Weibull; \ return levels", S.LIK),
+            (B.pic("ox"), r"the crowd guesses an ox", DATA),
+            (B.pic("floor_line"), r"bounds for any law", BOUND),
+            (B.pic("fan"), r"the funnel narrows", SIM),
+            (B.pic("two_paths"), r"three ways to converge", S.PRIOR),
+            (B.pic("bell"), r"sums turn into a bell", EXACT),
+            (label(r"$M(t/\sqrt n)^n$", font_size=60), r"and why", EXACT),
+            (B.pic("hist"), r"counts under a curve", S.MUSEUM),
+            (B.pic("skew"), r"thirty is not enough", WORLD),
+            (B.pic("tangent"), r"bend, then a line", S.POST),
+            (B.pic("shuffle"), r"swap in an estimate", S.ACCENT),
+            (B.pic("crash"), r"when averages fail", BOUND),
+            (label(r"$2e^{-2nt^2}$", font_size=60), r"a bound for every $n$", S.PRIOR),
+            (D.storm(), r"the biggest of many", S.LIK),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=30, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.44),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.44)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 6, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Galton's crowd guessed", "Markov's inequality needs", "The weak law", "Random things converge",
+                "The central limit", "and it's proved", "De Moivre found", "For skewed data", "The delta method",
+                "and Slutsky's theorem", "Cauchy averages never", "Hoeffding's inequality gives", "And maxima have"]
+        head = label(r"Part 6, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part six in thirteen lines. <bookmark mark='a'/> Galton's crowd guessed the ox within one percent. "
             "Markov's inequality needs only a mean, Chebyshev's a variance, and Chebyshev's can't be improved; "
@@ -60,8 +59,7 @@ class Outro(StatsScene):
             "three laws, which predict floods."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=26.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

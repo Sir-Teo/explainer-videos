@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats46.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,21 +27,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Behrens--Fisher: \ Welch, \ Linnik", H1C), (r"Neyman--Pearson, \ randomized; \ the LP", UMPC),
-            (r"MLR and Karlin--Rubin; \ no UMP two-sided", UMPC), (r"UMPU; \ Neyman structure; \ the $t$ test", UMPC),
-            (r"invariance; \ Hunt--Stein; \ the $F$ test", UMPC), (r"Wilks; \ Chernoff's boundary mixture", S.PRIOR),
-            (r"inversion; \ belts; \ UMA sets; \ Pratt", CIC),
-            (r"Fieller; \ Gleser--Hwang", REJC), (r"Feldman--Cousins vs flip-flopping", CIC),
-            (r"Scheff\'e; \ closed testing", S.PRIOR), (r"Welch's uniform; \ Buehler's subsets", REJC),
-            (r"Berger--Sellke; \ $-e\,p\log p$", CIC), (r"Pearson's $\chi^2$; \ Lilliefors; \ Durbin", H0C),
+            (B.pic("two_humps"), r"two unknown spreads", H1C),
+            (B.pic("bucket"), r"spend $\alpha$ wisely", UMPC),
+            (B.pic("two_paths"), r"best on one side only", UMPC),
+            (D.scales(), r"fair on both sides", UMPC),
+            (B.pic("repeat"), r"turn it, same answer", UMPC),
+            (B.pic("chain_break"), r"at the edge", S.PRIOR),
+            (B.pic("conformal"), r"invert the test", CIC),
+            (label(r"$(-\infty, \infty)$", font_size=60), r"sometimes everything", REJC),
+            (B.pair(D.coin(), B.pic("ruler")), r"choose first, then look", CIC),
+            (B.pic("lineup"), r"all at once", S.PRIOR),
+            (B.pic("mask"), r"sets you can bet on", REJC),
+            (D.gavel(), r"what $p$ can prove", CIC),
+            (B.pic("hist"), r"estimated, so adjusted", H0C),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 46, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.45)
+        CUES = ["The Behrens–Fisher problem", "The Neyman–Pearson lemma", "Monotone likelihood ratio",
+                "Unbiased tests by", "Invariance, Hunt–Stein and", "Wilks's theorem and", "Confidence sets by",
+                "Fieller's unbounded sets", "Feldman and Cousins", "Scheffé's projections and",
+                "Welch's uniform example", "Berger and Sellke's", "And goodness of"]
+        head = label(r"Part 46, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part forty-six in thirteen lines. The Behrens–Fisher problem, Welch's answer and "
             "Linnik's theorem. The Neyman–Pearson lemma with its randomization and its linear programme. Monotone "
@@ -51,11 +57,7 @@ class Outro(StatsScene):
             "Berger and Sellke's bounds. And goodness of fit, with Lilliefors and Durbin."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:7]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[7:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

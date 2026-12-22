@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats19.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"\emph{upon}: \ the dull words decide", HAM), (r"training error is optimistic; \ $C_p$", TRAIN),
-            (r"test error $=$ noise $+$ bias$^2$ $+$ variance", OBS), (r"$\mathrm{df} = \mathrm{tr}\,S$", GREY_A),
-            (r"cross-validation; \ the one-SE rule", CVC), (r"CV $\pm$ 2 SE: \ 90.15\%, \ broken", RES),
-            (r"$k$-NN; \ the curse of dimensionality", BLUE), (r"naive Bayes vs logistic", MAD),
-            (r"trees: \ grow, \ then prune", HIT), (r"ridge and the lasso: \ the diamond", OBS),
-            (r"recall, \ precision, \ ROC, \ calibration", TEST), (r"the \emph{Federalist}: \ Madison, \ 12 of 12", MAD),
-            (r"No. 55: \ the fragile case", RES), (r"leakage: \ 11\% from pure noise", RED),
+            (B.pic("quill"), r"the dull words decide", HAM),
+            (B.pair(B.pic("mask"), B.pic("growth_line")), r"training flatters", TRAIN),
+            (B.pic("blocks_tower"), r"noise, bias, variance", OBS),
+            (B.pic("lever"), r"how flexible is it?", GREY_A),
+            (B.pair(B.pic("shuffle"), B.pic("two_docs")), r"test on each fifth", CVC),
+            (B.pic("intervals"), r"a broken error bar", RES),
+            (B.pic("map_dots"), r"far away in many dimensions", BLUE),
+            (B.pic("two_paths"), r"two ways to classify", MAD),
+            (B.pic("multiply_tree"), r"grow, then prune", HIT),
+            (B.pic("polytope"), r"corners give zeros", OBS),
+            (B.pic("outcomes"), r"catch, or cry wolf", TEST),
+            (D.book(), r"Madison, 12 of 12", MAD),
+            (B.pair(D.book(), D.magnifier()), r"the fragile case", RES),
+            (B.pair(B.pic("key"), B.pic("clipboard")), r"the answers leaked", RED),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 19, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Mosteller and Wallace", "familiar fitted rules", "Test error splits", "and the effective degrees",
+                "Cross-validation estimates the", "though the Board", "Nearest neighbours need", "Naive Bayes and",
+                "trees grow and", "ridge and the", "Accuracy is one", "Naive Bayes favoured",
+                "ridge logistic agreed", "And selection outside"]
+        head = label(r"Part 19, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part nineteen in fourteen lines. <bookmark mark='a'/> Mosteller and Wallace told Hamilton from Madison "
             "by the rates of dull words like upon. Prediction has its own measure of success, the test error, and "
@@ -55,8 +62,7 @@ class Outro(StatsScene):
             "selection outside the loop found eleven percent error in pure noise."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=34.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

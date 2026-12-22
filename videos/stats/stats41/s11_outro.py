@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats41.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,23 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Wald: \ armour where the survivors were not hit", MNC), (r"MCAR, \ MAR, \ MNAR; \ ignorability", TAUC),
-            (r"complete cases: \ fine for some questions", CCC), (r"mean imputation and LOCF: \ don't", CCC),
-            (r"EM and FIML: \ use everything seen", OBSV), (r"MI: \ draw, \ analyse, \ combine", MIC),
-            (r"congeniality: \ impute with the outcome", MIC), (r"weighting = causal inference; \ AIPW", IPWC),
-            (r"Heckman; \ pattern mixtures; \ tipping points", MNC), (r"MRP: \ the Xbox poll; \ small areas", MIC),
-            (r"attenuation; \ regression calibration; \ SIMEX", MNC), (r"misclassification; \ recall bias", MNC),
+            (B.pic("bomber"), r"look where they were not hit", MNC),
+            (B.pic("mask"), r"missing, for a reason", TAUC),
+            (D.bin_lorry(), r"throw away, sometimes", CCC),
+            (B.pic("spike"), r"do not fill the mean", CCC),
+            (B.pic("puzzle"), r"use all you have", OBSV),
+            (B.pair(B.pic("dice"), B.pic("repeat")), r"fill it many times", MIC),
+            (B.pic("clipboard"), r"include the outcome", MIC),
+            (B.pic("weights"), r"weigh those who stayed", IPWC),
+            (B.pic("lever"), r"how bad must it be?", MNC),
+            (D.console_box(), r"an election by Xbox", MIC),
+            (B.pic("shrink"), r"noise flattens slopes", MNC),
+            (B.pair(B.pic("tiles"), B.pic("eye_crossed")), r"errors in the labels", MNC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 41, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Wald armoured the", "completely at random", "Complete cases are", "Mean imputation and",
+                "EM and full", "Multiple imputation draws", "and the imputation", "Weighting by response",
+                "When data are", "MRP repairs a", "given the right", "Measurement error dilutes"]
+        head = label(r"Part 41, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-one in twelve lines. <bookmark mark='a'/> Wald armoured the bombers where the survivors had "
             "not been hit. Rubin's mechanisms decide what can be learned: completely at random, at random, or not at "
@@ -54,8 +59,7 @@ class Outro(StatsScene):
             "direction."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

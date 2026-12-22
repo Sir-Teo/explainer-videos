@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats33.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,23 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"a dead salmon `responds'", SIGC), (r"5{,}000 genes: \ half the uncorrected list is noise", FALSEC),
-            (r"Bonferroni, \ Holm, \ closed testing, \ Westfall--Young", FWC), (r"BH: \ 184 discoveries, \ 10\% false", BHC),
-            (r"Storey's $\pi_0$ and $q$-values", BHC), (r"Efron: \ local fdr, \ the empirical null", BHC),
-            (r"FDR is an average: \ dependence spreads the FDP", BYC), (r"knockoffs: \ a coin flip controls the FDR", BHC),
-            (r"forking paths: \ 61\% false positives", FALSEC), (r"replication: \ 36\%; \ effects halved", FALSEC),
-            (r"publication bias: \ funnels, \ Egger, \ $p$-curves", SIGC), (r"FCR: \ widen the selected intervals", BHC),
+            (B.pic("fish"), r"a dead salmon responds", SIGC),
+            (B.pic("lineup"), r"half the list is noise", FALSEC),
+            (B.pic("key"), r"share out the $\alpha$", FWC),
+            (B.pic("steps"), r"BH: 10\% false", BHC),
+            (B.pic("hist"), r"how many are nothing?", BHC),
+            (B.pic("bell_shift"), r"the null, from the data", BHC),
+            (B.pic("dice"), r"right, on average", BYC),
+            (B.pair(D.coin(), B.pic("mask")), r"fakes as a control", BHC),
+            (B.pic("maze"), r"forking paths: 61\%", FALSEC),
+            (B.pic("repeat"), r"run again: 36\%", FALSEC),
+            (B.pic("funnel"), r"the missing studies", SIGC),
+            (B.pic("intervals"), r"widen the chosen ones", BHC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 33, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["A dead salmon", "In the World's", "Bonferroni, Holm, closed", "Benjamini and Hochberg",
+                "and find three", "Efron estimates the", "The false discovery", "With valid knockoffs",
+                "Forking paths turn", "Replication rates near", "Funnels, Egger’s test", "And intervals for"]
+        head = label(r"Part 33, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-three in twelve lines. <bookmark mark='a'/> A dead salmon responded to photographs because "
             "thousands of voxels were tested without correction. In the World's five thousand genes, half the "
@@ -53,8 +58,7 @@ class Outro(StatsScene):
             "identify publication bias. And intervals for selected effects must be widened to keep their promise."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

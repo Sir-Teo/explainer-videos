@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats50.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,22 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Farrell and Stone: \ a speed limit", LOWC), (r"the Gaussian sequence model", HYPC),
-            (r"Pinsker: \ an exact constant", LINC), (r"Le Cam: \ two points", LOWC), (r"Fano: \ packings, \ $s\log(p/s)$", LOWC),
-            (r"Assouad: \ hypercubes of bumps", LOWC),
-            (r"block James--Stein, \ thresholding", UPC), (r"Lepski: \ adaptation, \ and its price", ADAPTC),
-            (r"minimax testing; \ higher criticism", HYPC), (r"statistical--computational gaps", LOWC),
-            (r"honest intervals, \ on the Board", ADAPTC),
+            (D.race_car(), r"a speed limit", LOWC),
+            (B.pic("stream"), r"noise on every wave", HYPC),
+            (D.trophy(), r"an exact constant", LINC),
+            (B.pic("two_docs"), r"can you tell two apart?", LOWC),
+            (B.pic("tiles"), r"or tell many apart?", LOWC),
+            (B.pic("bumps"), r"a bump, or none", LOWC),
+            (B.pic("slots"), r"shrink in blocks", UPC),
+            (B.pic("lever"), r"tune it unseen", ADAPTC),
+            (D.magnifier(), r"is anything there?", HYPC),
+            (B.pair(B.pic("hourglass"), D.gear()), r"possible, but too slow", LOWC),
+            (B.pic("intervals"), r"honest intervals", ADAPTC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 50, \ in eleven lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Farrell's and Stone's", "The Gaussian sequence", "Pinsker's exact minimax", "Lower bounds by",
+                "Fano's packings", "and Assouad's", "by blockwise James–Stein", "Lepski's adaptation and",
+                "Minimax testing and", "The gaps between", "And honest intervals"]
+        head = label(r"Part 50, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part fifty in eleven lines. Farrell's and Stone's speed limits. The Gaussian sequence "
             "model, which stands for regression and densities. Pinsker's exact minimax constant. Lower bounds by Le Cam's "
@@ -47,11 +51,7 @@ class Outro(StatsScene):
             "between what is possible and what is efficiently computable. And honest intervals on the Board."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

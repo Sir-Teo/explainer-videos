@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats35.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Salk: \ the randomized half told the truth", BANDC), (r"potential outcomes; \ the science table", TAUC),
-            (r"estimands; \ SUTVA", TAUC), (r"selection bias: \ $-2.2$ vs $-7.8$", MISSC),
-            (r"Fisher: \ the sharp null, \ exactly", Y0C), (r"Neyman: \ the conservative variance", Y0C),
-            (r"blocks and pairs: \ variance $\times 0.6$", BANDC), (r"adjustment: \ Freedman's warning, \ Lin's fix", BANDC),
-            (r"clusters: \ deff about 11; \ 36\% vs 90\%", MISSC), (r"noncompliance: \ ITT, \ LATE $= -8.7$", TAUC),
-            (r"interference; \ subgroups; \ sequential boundaries", SEQC), (r"surrogates (CAST); \ transport", MISSC),
+            (B.pair(B.pic("shuffle"), B.pic("shield_check")), r"the shuffled half told the truth", BANDC),
+            (B.pic("two_paths"), r"the road not taken", TAUC),
+            (B.pic("clipboard"), r"say what you want", TAUC),
+            (D.scales(), r"who chose to join?", MISSC),
+            (B.pic("dice"), r"exactly, by shuffling", Y0C),
+            (B.pic("ruler"), r"a cautious error", Y0C),
+            (B.pair(D.person(), D.person()), r"pairs: 40\% less noise", BANDC),
+            (B.pair(B.pic("snip"), B.pic("scatter")), r"adjust, with care", BANDC),
+            (B.pair(D.house(), D.house()), r"towns, not people", MISSC),
+            (B.pair(D.pill_bottle(), B.pic("eye_crossed")), r"not all took it", TAUC),
+            (B.pic("dominoes"), r"one changes another", SEQC),
+            (B.pair(B.pic("heart"), B.pic("seal")), r"the wrong measure", MISSC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 35, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The Salk trial", "A causal effect", "Estimands must be", "When a doctor", "Fisher's sharp null",
+                "Neyman's conservative variance", "Blocking and pairing", "Regression adjustment helps",
+                "Randomizing schools means", "With noncompliance, intention", "Vaccination strategies with",
+                "Surrogates can mislead"]
+        head = label(r"Part 35, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-five in twelve lines. <bookmark mark='a'/> The Salk trial ran two designs, and the "
             "randomized comparison avoids the selection bias that threatens the observed-control comparison. A causal"
@@ -53,8 +59,7 @@ class Outro(StatsScene):
             "boundaries. Surrogates can mislead, and trials must be transported to the people who will use them."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

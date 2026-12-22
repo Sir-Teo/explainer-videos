@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats58.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(LectureMixin, StatsScene):
 
     def recap(self):
         items = [
-            (r"the SPRT: \ about half the shells on average, \ in this example", SPRTC), (r"Wald--Wolfowitz: \ optimal at two simple hypotheses", SPRTC),
-            (r"group-sequential looks, \ and biased early stops", FIXEDC), (r"Ville: \ a test martingale rarely gets rich", WEALTHC),
-            (r"e-values: \ calibrate, \ average, \ multiply", WEALTHC), (r"composite nulls: \ split LRT, \ GROW", WEALTHC),
-            (r"confidence sequences, \ by mixtures and bets", CSC), (r"CAST totals: \ wealth 333 under a working death-label model", FIXEDC),
-            (r"e-BH under any dependence; \ CUSUM on the Nile", CHANGEC), (r"Thompson sampling: \ earn while learning", BANDITC),
-            (r"adaptive data: \ biased means, \ weighted AIPW", BANDITC), (r"off-policy values; \ five open problems", S.ACCENT),
+            (B.pic("army_tank"), r"half the shells", SPRTC),
+            (D.trophy(), r"the fastest test", SPRTC),
+            (B.pair(B.pic("clock"), B.pic("eye")), r"stop early, and overstate", FIXEDC),
+            (B.pic("betting"), r"a fair bet rarely pays", WEALTHC),
+            (D.coin(), r"evidence as money", WEALTHC),
+            (B.pic("puzzle"), r"when the null is vague", WEALTHC),
+            (B.pic("intervals"), r"always valid", CSC),
+            (B.pair(B.pic("heart"), B.pic("coins_up")), r"333 to one", FIXEDC),
+            (B.pic("river"), r"a change on the Nile", CHANGEC),
+            (B.pair(B.pic("two_paths"), D.coin()), r"earn while you learn", BANDITC),
+            (B.pic("two_trends"), r"adaptive data mislead", BANDITC),
+            (B.pic("compass"), r"what if we had chosen else?", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 58, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The example SPRT", "its optimality", "Group-sequential designs calibrate",
+                "Ville protects nonnegative", "E-values average under", "Composite nulls need",
+                "Confidence sequences provide", "CAST's aggregate totals", "CUSUM uses mean",
+                "Adaptive allocation needs", "appropriate inference", "and logged propensities"]
+        head = label(r"Part 58, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
             "<bookmark mark='a'/> Part fifty-eight in twelve lines. The example SPRT uses about half the fixed "
@@ -54,11 +60,7 @@ class Outro(LectureMixin, StatsScene):
         )
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.5), run_time=12.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.5), run_time=12.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats18.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"the \emph{Digest}: \ 2.4 million, \ wrong", RED), (r"coverage and nonresponse bias", RESP),
-            (r"Meng: \ quality $\times$ quantity $\times$ difficulty", OBS), (r"$n_{\text{eff}}$: \ 34,588 ballots, \ worth 6", RES),
-            (r"design-based: \ the randomness is ours", HIT), (r"SRS: \ the fpc; \ $\pm 3$ points from 1,000", BLUE),
-            (r"strata: \ Neyman allocation", OBS), (r"clusters: \ the design effect", RESP),
-            (r"PPS: \ SD reduced by a factor of 174", HIT), (r"Horvitz--Thompson; \ Basu's elephants", OBS),
-            (r"ratio and regression estimators", FIT), (r"weights: \ post-strata, \ raking", WEIGHT),
-            (r"MAR vs MNAR nonresponse", RES), (r"1948, \ 2016, \ 2020", GREY_A),
+            (D.newspaper(), r"2.4 million, and wrong", RED),
+            (B.pair(D.crowd(), B.pic("eye_crossed")), r"who never answered", RESP),
+            (label(r"$\rho\sqrt{\tfrac{N-n}{n}}\,\sigma$", font_size=60), r"three things multiply", OBS),
+            (B.pic("shrink"), r"34,588 worth 6", RES),
+            (B.pair(B.pic("dice"), D.crowd()), r"chance we control", HIT),
+            (B.pic("urn_balls"), r"a thousand is enough", BLUE),
+            (B.pic("slots"), r"a share of each", OBS),
+            (B.pair(D.house(), D.house()), r"neighbours repeat", RESP),
+            (B.pic("weights"), r"big ones more often", HIT),
+            (B.pic("elephant"), r"Basu's elephants", OBS),
+            (B.pic("two_trends"), r"lean on what you know", FIT),
+            (D.scales(), r"reweight to the whole", WEIGHT),
+            (B.pic("mask"), r"silence with a reason", RES),
+            (B.pair(B.pic("clipboard"), D.capitol()), r"three famous misses", GREY_A),
         ]
-        rows = VGroup(*[label(rf"{i + 1}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.7, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 18, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["The Literary Digest's", "and who replied", "Meng's identity splits", "and showed the World's",
+                "Design-based inference puts", "and a simple", "Stratification with Neyman's",
+                "clustering costs precision", "probability proportional to", "Horvitz–Thompson weighting is",
+                "Ratio and regression", "Weights and raking", "what they can see", "of 1948"]
+        head = label(r"Part 18, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part eighteen in fourteen lines. <bookmark mark='a'/> The Literary Digest's two point four million "
             "ballots were wrong because of whom they reached and who replied. Meng's identity splits any sample's "
@@ -51,8 +58,7 @@ class Outro(StatsScene):
             "regression estimators borrow strength from known totals. Weights and raking correct what they can see, "
             "which is why the polls of 1948, 2016 and 2020 went wrong in different ways."       ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=32.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

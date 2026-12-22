@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych55.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -57,28 +59,23 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"a default is a decision someone already made", WHITE),
-            (r"inertia, \ endorsement and loss aversion", SYMP),
-            (r"framing, \ reminders, \ commitment and norms", SYMP),
-            (r"a megastudy's winner is inflated; \ shrink it", MODEL),
-            (r"journals 8.7 points, \ nudge units 1.4", MODEL),
-            (r"for whom and where is the finding", MODEL),
-            (r"money works while it is paid", PERSON),
-            (r"messages cost attention and can backfire", AUTH),
-            (r"campaigns and ads barely measurable", AUTH),
-            (r"accuracy prompts and inoculation: \ small", PERSON),
-            (r"a celebrated nudge was fabricated", AUTH),
-            (r"steer transparently, \ and fix the system too", YOU),
+            (B.pair(B.pic("clipboard"), B.pic("pin")), r"someone chose the default", WHITE),
+            (B.pic("lever"), r"inertia, and fear of loss", SYMP),
+            (B.pic("bell_ring"), r"frames, reminders, norms", SYMP),
+            (B.pair(D.trophy(), B.pic("shrink")), r"the winner is inflated", MODEL),
+            (B.pic("bars_two"), r"8.7 points, or 1.4", MODEL),
+            (B.pic("world"), r"for whom, and where?", MODEL),
+            (B.pic("coins_up"), r"it works while it pays", PERSON),
+            (B.pic("envelope"), r"messages can backfire", AUTH),
+            (B.pic("megaphone"), r"ads, barely measurable", AUTH),
+            (B.pair(B.pic("shield_check"), D.phone()), r"small protection", PERSON),
+            (B.pic("seal"), r"a famous nudge, made up", AUTH),
+            (B.pic("compass"), r"steer openly", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 55, \ in twelve lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["A default is", "It works through", "The toolbox adds", "A megastudy's winner", "Journals say eight",
+                "For whom and", "Money works while", "Messages cost attention", "Campaigns and ads",
+                "Accuracy prompts and", "A celebrated nudge", "And steer transparently"]
+        head = label(r"Part 55, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part fifty-five in twelve lines. <bookmark mark='a'/> A default is a decision someone already made. It "
             "works through inertia, endorsement and loss aversion. The toolbox adds framing, reminders, commitment and "
@@ -87,9 +84,8 @@ class Outro(VoiceoverScene):
             "attention and can backfire. Campaigns and ads are barely measurable. Accuracy prompts and inoculation "
             "help a little. A celebrated nudge was fabricated. And steer transparently, and fix the system too."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=34.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

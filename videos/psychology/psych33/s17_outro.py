@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych33.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -62,26 +64,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"17{,}953 words, \ reduced to five factors: \ and a sixth, \ honesty-humility, \ in many languages", YOU),
-            (r"in 2{,}800 people's answers, \ parallel analysis keeps five, \ and every item finds its factor", E_),
-            (r"types cut a single hump in two: \ unstable at the cut, \ and poorer predictors", O_),
-            (r"one act predicts another at about .3, \ as Hartshorne, \ May and Mischel found", LOST),
-            (r"many acts predict many others well: \ Spearman-Brown, \ Epstein, \ Fleeson", PERSON),
-            (r"stability rises with age; \ on average we grow more agreeable, \ conscientious and calm", C_),
-            (r"about 40\% of trait differences come with genes, \ little with the shared family", A_),
-            (r"traits predict health, \ love and work modestly, \ and 87\% of 78 links replicated", GOOD),
-            (r"Freud's themes survived; \ his specific theory and the inkblots did not", N_),
-            (r"small sex differences that add up in many dimensions; \ and traits read from likes", MODEL),
+            (B.pair(D.book(), B.pic("big_five")), r"17,953 words, five factors", YOU),
+            (B.pic("hist"), r"how many to keep", E_),
+            (B.pair(B.pic("snip"), B.pic("bell")), r"types cut one hump in two", O_),
+            (B.pic("dice"), r"one act predicts little", LOST),
+            (B.pic("crowd_dots"), r"many acts predict well", PERSON),
+            (B.pic("growth_line"), r"steadier with age", C_),
+            (B.pic("helix"), r"two fifths with the genes", A_),
+            (B.pic("results"), r"87\% of links replicated", GOOD),
+            (B.pair(D.castle(), B.pic("eye_crossed")), r"the inkblots did not hold", N_),
+            (D.phone(), r"traits read from likes", MODEL),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.26)
-        head = label(r"Part 33, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Seventeen thousand nine", "In two thousand", "Types cut a", "One act predicts", "Many acts predict",
+                "Stability rises with", "About forty percent", "Traits predict health", "Freud's broad themes",
+                "And small sex"]
+        head = label(r"Part 33, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-three in ten lines. <bookmark mark='a'/> Seventeen thousand nine hundred and fifty-three "
             "words were reduced to five factors, with a sixth, honesty-humility, in many languages. In two thousand "
@@ -94,9 +91,8 @@ class Outro(VoiceoverScene):
             "seventy-eight links replicated. Freud's broad themes survived; his specific theory and the inkblots "
             "didn't. And small sex differences add up across many dimensions, while traits can be read from likes."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=42.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych21.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -33,27 +35,21 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"forgetting is fast, \ then slow, \ in every replication; \ a power law, \ with a caution about "
-             r"averages", LOST),
-            (r"much forgetting is interference, \ from what came before and after, \ and even from remembering", CUE),
-            (r"memories consolidate from hippocampus to cortex, \ in sleep, \ and reopen when recalled", CTX),
-            (r"a fast and a slow learner, \ joined by replay, \ learn the penguin without losing the robin", MODEL),
-            (r"space your study, \ with the gap set by how long you need it", TRACE),
-            (r"test yourself: \ retrieval strengthens, \ and the feeling of fluency misleads", TRACE),
-            (r"recall blends the trace with the schema: \ biased, \ and more accurate on average", CTX),
-            (r"a memory that sums similar experiences remembers the word that was never there", FALSE),
-            (r"suggestion becomes memory; \ verbal overshadowing is real, \ and smaller than first reported", FALSE),
-            (r"initial confidence, \ under good procedures, \ tells you a lot; \ later confidence, \ little", MODEL),
+            (B.pic("curves_race"), r"fast, then slow", LOST),
+            (B.pic("crash"), r"forgetting is interference", CUE),
+            (B.pair(B.pic("brain"), D.moon()), r"consolidated in sleep", CTX),
+            (B.pic("penguin"), r"learn the penguin, keep the robin", MODEL),
+            (B.pic("calendar"), r"space your study", TRACE),
+            (B.pair(B.pic("clipboard"), B.pic("quill")), r"test yourself", TRACE),
+            (B.pic("puzzle"), r"recall blends in the schema", CTX),
+            (B.pic("cloud_head"), r"the word that was never there", FALSE),
+            (B.pair(B.pic("speech"), B.pic("mask")), r"suggestion becomes memory", FALSE),
+            (B.pic("lineup"), r"trust the first confidence", MODEL),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=30, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.3)
-        head = label(r"Part 21, \ in ten lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["Forgetting is fast", "Much forgetting is", "Memories consolidate, moving", "A fast learner",
+                "Space your study", "Test yourself, because", "Recall blends a", "A memory that",
+                "Suggestion becomes memory", "And a witness's"]
+        head = label(r"Part 21, \ in ten pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-one in ten lines. <bookmark mark='a'/> Forgetting is fast and then slow, in every attempt "
             "to repeat Ebbinghaus, and a power law describes it, with a caution about what averages can hide. Much "
@@ -67,9 +63,8 @@ class Outro(VoiceoverScene):
             "memory, and verbal overshadowing is real, and smaller than first reported. And a witness's first "
             "confidence, under good procedures, tells you a lot; their later confidence, very little."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=45.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

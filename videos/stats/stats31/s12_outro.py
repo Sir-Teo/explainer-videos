@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats31.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"a map from road distances: \ Torgerson", MAPC), (r"Mahalanobis: \ distance in the data's own units", MAPC),
-            (r"Wishart: \ the chi-squared of matrices", PCC), (r"Hotelling: \ the best combination's $t^2$", PCC),
-            (r"MANOVA: \ four statistics, \ one eigenproblem", PCC), (r"PCA: \ the SVD; \ units matter", PCC),
-            (r"factors: rotations within four factors preserve $\Sigma$", FAC), (r"CCA: \ age and income, \ $r = 0.82$", CCC),
-            (r"LDA and QDA: \ 2\% of irises wrong", SP[2]), (r"clustering: this mixture BIC prefers two components", MAPC),
-            (r"graphs: \ zeros of $\Sigma^{-1}$, \ the graphical lasso", MAPC), (r"$p/n$: \ $\chi^2$ fails, \ drop $S^{-1}$", RES),
+            (B.pic("world"), r"a map from distances", MAPC),
+            (B.pic("ellipse_cloud"), r"distance in the data's units", MAPC),
+            (B.pic("matrix"), r"chi-squared, for matrices", PCC),
+            (B.pic("orient"), r"look from the best side", PCC),
+            (B.pic("two_crowds"), r"four statistics, one idea", PCC),
+            (B.pair(B.pic("tangent"), B.pic("ellipse_cloud")), r"the long direction", PCC),
+            (B.pic("latent"), r"hidden factors", FAC),
+            (B.pic("matching"), r"two sets, matched", CCC),
+            (B.pic("separator"), r"2\% of irises wrong", SP[2]),
+            (B.pic("two_humps"), r"how many clusters?", MAPC),
+            (B.pic("graph"), r"who links to whom", MAPC),
+            (B.pic("crash"), r"too many columns", RES),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 31, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Classical scaling rebuilt", "Mahalanobis distance measures", "The Wishart distribution",
+                "Hotelling's T squared", "and MANOVA's four", "Principal components are",
+                "Orthogonal rotations within", "Canonical correlation linked", "Discriminant analysis misclassified",
+                "and clustering, without", "For a Gaussian", "And when the"]
+        head = label(r"Part 31, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-one in twelve lines. <bookmark mark='a'/> Classical scaling rebuilt a map from nothing but "
             "road distances, and identified entries whose residuals warrant source checking. Mahalanobis distance "
@@ -54,8 +60,7 @@ class Outro(StatsScene):
             "fails and methods that avoid S inverse take over."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

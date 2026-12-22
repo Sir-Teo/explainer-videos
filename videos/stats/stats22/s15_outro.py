@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats22.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Pearson's nonic vs likelihood", PATH), (r"upgrade: \ six conditions", GREY_A),
-            (r"consistency: \ KL $\ge 0$, \ the argmax", LIK), (r"normality: \ expand the score", LIK),
-            (r"observed vs expected: \ conditional precision", LIK), (r"many parameters: \ the profile", PATH),
-            (r"Wald, \ score, \ LR; \ Hauck--Donner", LRC), (r"Neyman--Scott: \ $\sigma^2/2$", RES),
-            (r"EM: \ Jensen's bound, \ 1,622 steps", CRAB1), (r"spikes, \ twins and edges", RES),
-            (r"the sandwich: \ 77\% vs 93\%", HIT), (r"quasi-, \ composite, \ pseudo", TEAL),
-            (r"the likelihood principle", PRIOR), (r"the Fisher metric", PATH),
+            (B.pic("two_humps"), r"Pearson's crabs", PATH),
+            (B.pic("key"), r"six conditions", GREY_A),
+            (B.pic("likelihood"), r"the truth scores best", LIK),
+            (B.pic("bell"), r"the peak turns normal", LIK),
+            (D.magnifier(), r"information, seen", LIK),
+            (B.pic("contour"), r"ride along the ridge", PATH),
+            (B.pic("tangent"), r"three views of one hill", LRC),
+            (B.pic("crash"), r"too many parameters", RES),
+            (B.pic("steps"), r"EM climbs, slowly", CRAB1),
+            (B.pic("spike"), r"traps on the hill", RES),
+            (D.umbrella(), r"when the model is wrong", HIT),
+            (B.pic("puzzle"), r"almost a likelihood", TEAL),
+            (D.scales(), r"only the data seen", PRIOR),
+            (B.pic("map_dots"), r"a distance between models", PATH),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 22, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Pearson split Weldon's", "Our six-item checklist", "Consistency follows from",
+                "asymptotic normality from", "Observed information tracked", "With many parameters",
+                "Wald, score and", "Neyman and Scott's", "EM climbs a", "Mixture likelihoods spike", "Under a wrong",
+                "Quasi-, composite and", "The likelihood principle", "And the information"]
+        head = label(r"Part 22, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-two in fourteen lines. <bookmark mark='a'/> Pearson split Weldon's crabs with a ninth-degree"
             " polynomial; a midpoint-density local fit improved the likelihood. Our six-item checklist summarizes "
@@ -54,8 +61,7 @@ class Outro(StatsScene):
             "whether unseen outcomes should matter. And the information is a ruler on the space of distributions."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=36.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

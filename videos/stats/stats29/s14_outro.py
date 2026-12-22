@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
 from videos.stats.stats29.common import *  # noqa: F403
 
@@ -25,21 +26,25 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Old Faithful: \ two broad humps; no compelling third", PATH), (r"histograms: \ $h \propto n^{-1/3}$, \ $n^{-2/3}$", HISTC),
-            (r"kernels: \ $h \propto n^{-1/5}$, \ $n^{-4/5}$; \ Epanechnikov", KDEC), (r"bandwidths: \ Sheather--Jones, \ LSCV", KDEC),
-            (r"the curse: \ 842,000 points in 10-D", RES), (r"local linear: \ boundary bias $O(h^2)$", KDEC),
-            (r"splines: \ Reinsch--Schoenberg; \ the spectrum", SPLC), (r"$\lambda$: \ GCV, \ REML (steadier)", SPLC),
-            (r"RKHS: \ the representer theorem; \ GPs", KDEC), (r"wavelets: \ sparse, \ SureShrink", WAVC),
-            (r"additive models for ozone", SPLC), (r"honest intervals: \ RBC 95\%, \ naive 91\%", HIT),
-            (r"shape: \ PAVA, \ Grenander, \ $n^{-1/3}$", SPLC),
+            (B.pic("two_humps"), r"two humps, not three", PATH),
+            (B.pic("hist"), r"how wide a bin?", HISTC),
+            (B.pair(B.pic("bell"), B.pic("bell")), r"a bell on each point", KDEC),
+            (B.pic("bumps"), r"how smooth?", KDEC),
+            (B.pic("map_dots"), r"lost in ten dimensions", RES),
+            (B.pic("tangent"), r"a line at each place", KDEC),
+            (B.pic("wave"), r"a bent strip of wood", SPLC),
+            (B.pic("lever"), r"let the data choose", SPLC),
+            (B.pic("matrix"), r"one kernel for all", KDEC),
+            (B.pic("spike"), r"small waves", WAVC),
+            (B.pic("puzzle"), r"add up the curves", SPLC),
+            (B.pic("intervals"), r"an honest band", HIT),
+            (B.pic("steps"), r"only ever up", SPLC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 29, \ in thirteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Old Faithful has", "The histogram's best", "Kernel estimates do", "Plug-in bandwidths outperform",
+                "In ten dimensions", "Local linear fitting", "Smoothing splines are", "and REML chooses",
+                "The representer theorem", "Wavelets exploit sparsity", "Fixed-dimensional additive structure",
+                "Intervals at the", "And shape constraints"]
+        head = label(r"Part 29, \ in thirteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-nine in thirteen lines. <bookmark mark='a'/> Old Faithful has two broad modes, without "
             "compelling evidence of a third in our approximate bootstrap calculation. The histogram's best bin "
@@ -57,8 +62,7 @@ class Outro(StatsScene):
             "at all."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=42.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

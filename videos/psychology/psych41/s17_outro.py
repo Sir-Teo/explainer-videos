@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.psychology.psych41.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -61,27 +63,22 @@ class Outro(VoiceoverScene):
 
     def recap(self):
         items = [
-            (r"the hollow mask needs a strong prior, \ and many people with schizophrenia are not fooled", SYMP),
-            (r"schizophrenia: \ positive, \ negative and cognitive symptoms, \ and a course that varies widely", WHITE),
-            (r"antipsychotics block dopamine D2 receptors, \ and work on positive symptoms, \ at a cost", AUTH),
-            (r"aberrant salience: \ dopamine out of step makes the irrelevant feel meant", MODEL),
-            (r"hallucinations as strong priors: \ influential, \ contested", SYMP),
-            (r"heritability near 0.8, \ from hundreds of variants; \ and blaming mothers did harm", PERSON),
-            (r"addiction: \ reward, \ tolerance, \ wanting without liking, \ habit and steep discounting", AUTH),
-            (r"a drug's surge that cannot be learned away, \ computed, \ and a prediction that failed", MODEL),
-            (r"setting matters; \ vouchers for clean samples work while they last", GOOD),
-            (r"autism: \ a fraud retracted, \ a method failed, \ priors as a trade-off, \ more diagnoses", SYMP),
-            (r"ADHD: \ age within a class, \ and stimulants that help in the short term", YOU),
+            (B.pic("hollow_mask"), r"not everyone is fooled", SYMP),
+            (B.pic("two_paths"), r"a course that varies", WHITE),
+            (D.pill_bottle(), r"block dopamine, at a cost", AUTH),
+            (B.pic("explosion"), r"the irrelevant feels meant", MODEL),
+            (B.pair(D.headphones(), B.pic("eye")), r"hearing what you expect", SYMP),
+            (B.pic("helix"), r"hundreds of variants", PERSON),
+            (B.pair(B.pic("repeat"), B.pic("lock")), r"wanting without liking", AUTH),
+            (B.pic("spike"), r"a surge that cannot be learned away", MODEL),
+            (D.ticket(), r"vouchers for clean samples", GOOD),
+            (B.pic("seal"), r"a fraud, retracted", SYMP),
+            (B.pair(D.schoolhouse(), B.pic("hourglass")), r"the youngest in the class", YOU),
         ]
-        rows = VGroup(*[label(rf"{k + 1}.\ \ {t_}", font_size=28, color=col) for k, (t_, col) in enumerate(items)])
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.24)
-        head = label(r"Part 41, \ in eleven lines", font_size=42).to_edge(UP, buff=0.35)
-        if rows.width > 13.2:
-            rows.width = 13.2
-        room = head.get_bottom()[1] - 0.4 + 3.7
-        if rows.height > room:
-            rows.scale_to_fit_height(room)
-        rows.next_to(head, DOWN, buff=0.4)
+        CUES = ["The hollow mask", "Schizophrenia has positive", "Antipsychotics block dopamine",
+                "Aberrant salience: dopamine", "Hallucinations as strong", "Heritability near eighty",
+                "Addiction draws on", "A drug's surge", "Setting matters, and", "Autism: a fraud", "And ADHD: age"]
+        head = label(r"Part 41, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part forty-one in eleven lines. <bookmark mark='a'/> The hollow mask needs a strong prior, and many "
             "people with schizophrenia aren't fooled. Schizophrenia has positive, negative and cognitive symptoms, "
@@ -94,9 +91,8 @@ class Outro(VoiceoverScene):
             "fraud retracted, a method failed, priors as a trade-off, and more diagnoses. And ADHD: age within a "
             "class, and stimulants that help in the short term."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(rows[0], shift=RIGHT * 0.2))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.2) for r_ in rows[1:]], lag_ratio=0.9), run_time=40.0)
+            self.play(FadeIn(head))
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def score(self):

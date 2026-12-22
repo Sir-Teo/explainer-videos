@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats51.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,22 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Lévy: \ the sphere's equator", SPHC), (r"sub-Gaussian and sub-exponential tails", BNDC),
-            (r"thin shells; \ Johnson--Lindenstrauss", GAUSSC), (r"Lipschitz functions concentrate", GAUSSC),
-            (r"$\sqrt n \pm \sqrt p$; \ Marchenko--Pastur; \ a real spectrum", MATC), (r"matrix Bernstein", MATC),
-            (r"Dudley, \ Sudakov, \ generic chaining", BNDC), (r"Slepian, \ Fernique, \ Gordon", GAUSSC),
-            (r"widths; \ escape through the mesh", SPHC), (r"the statistical dimension", SPHC),
-            (r"intervals from concentration, \ on the Board", GOODC),
+            (B.pic("sphere"), r"all near the equator", SPHC),
+            (B.pic("bell"), r"tails that fall fast", BNDC),
+            (B.pic("ring"), r"a thin shell", GAUSSC),
+            (B.pic("plateau"), r"smooth things settle", GAUSSC),
+            (B.pic("spectrum"), r"a spread from noise", MATC),
+            (B.pic("matrix"), r"the same for matrices", MATC),
+            (B.pic("hops"), r"nets inside nets", BNDC),
+            (D.scales(), r"compare two clouds", GAUSSC),
+            (B.pair(B.pic("snip"), B.pic("sphere")), r"slip through the net", SPHC),
+            (label(r"$\delta(C)$", font_size=60), r"how big is a cone?", SPHC),
+            (B.pic("intervals"), r"intervals that must cover", GOODC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 51, \ in eleven lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Lévy's equator. Sub-Gaussian", "Sub-Gaussian and", "Thin shells", "The concentration of",
+                "Random matrices without", "Matrix Bernstein", "Chaining by Dudley", "Gaussian comparison by",
+                "Widths and the", "The statistical dimension", "And intervals from"]
+        head = label(r"Part 51, \ in eleven pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part fifty-one in eleven lines. Lévy's equator. Sub-Gaussian and sub-exponential tails. "
             "Thin shells and the Johnson–Lindenstrauss lemma. The concentration of Lipschitz functions. Random matrices "
@@ -48,11 +52,7 @@ class Outro(StatsScene):
             "the phase transition of sparse recovery. And intervals from concentration on the Board."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.3), run_time=5.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.3), run_time=5.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

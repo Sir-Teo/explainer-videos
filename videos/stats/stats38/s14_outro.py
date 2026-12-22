@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats38.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Hurst: \ the Nile's range grows like $n^{0.85}$", LMC), (r"Wold, \ and four ways to leave Part 17", GREY_A),
-            (r"spectra: \ smooth the periodogram; \ 11 years", SPECC), (r"unit roots: \ Dickey--Fuller, \ not the normal", MISSC),
-            (r"spurious regression; \ cointegration", MISSC), (r"GARCH: \ the variance remembers", VOLC),
-            (r"long memory: \ $d$, \ $H$, \ an uncertain mean", LMC), (r"Kalman: \ Gaussian conditioning, \ one step at a time", STATEC),
-            (r"smoothing, \ likelihood, \ EM; \ Apollo", STATEC), (r"EKF, \ UKF, \ particles; \ Hamilton's regimes", STATEC),
-            (r"VARs, \ Granger, \ impulse responses", TAUC), (r"block bootstraps; \ honest forecasting", BANDC),
+            (B.pic("river"), r"the Nile remembers", LMC),
+            (B.pic("stream"), r"four ways out", GREY_A),
+            (B.pic("spectrum"), r"eleven years in the sun", SPECC),
+            (B.pic("random_walk"), r"a walk with no home", MISSC),
+            (B.pic("two_trends"), r"two walks, one leash", MISSC),
+            (D.storm(), r"calm, then storm", VOLC),
+            (B.pic("plateau"), r"a memory that fades slowly", LMC),
+            (D.satellite(), r"predict, then correct", STATEC),
+            (B.pair(D.rocket(), D.moon()), r"Apollo's filter", STATEC),
+            (B.pic("two_paths"), r"two regimes", STATEC),
+            (B.pic("impulse"), r"a shock runs through", TAUC),
+            (B.pic("slots"), r"resample in blocks", BANDC),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.45),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.45)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 38, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Hurst found the", "Wold's theorem frames", "The spectrum spreads", "A unit root's",
+                "Regressions of one", "GARCH lets the", "Long memory makes", "Kalman's filter tracks",
+                "the smoother uses", "and Hamilton's filter", "Vector autoregressions forecast",
+                "And block bootstraps"]
+        head = label(r"Part 38, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part thirty-eight in twelve lines. <bookmark mark='a'/> Hurst found the Nile's range growing faster than "
             "independence allows. Wold's theorem frames four ways to leave Part seventeen's world. The spectrum spreads a "
@@ -52,8 +58,7 @@ class Outro(StatsScene):
             "block bootstraps and honest evaluation keep the inference and the forecasts truthful."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=40.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):

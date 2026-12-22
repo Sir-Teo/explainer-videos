@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import ast
+import re
 from pathlib import Path
 
 import pytest
 
 pytest.importorskip("manim")
 from explainer import storyboard as B  # noqa: E402
+from explainer.voiceover import find_words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -44,4 +46,25 @@ def test_every_storyboard_has_a_picture_for_each_bookmark_it_names():
     for where, said, c in calls():
         marks, panels = ast.literal_eval(c.args[2]), c.args[3].elts
         assert len(marks) in (len(panels), len(panels) - 1), where
-        assert all(f"<bookmark mark='{m}'/>" in said for m in marks), where
+        named = [f"<bookmark mark='{m}'/>" in said for m in marks]
+        if isinstance(marks, str) or all(named):
+            assert all(named), where
+        else:       # the words each panel comes in on, said in this order
+            words = re.sub(r"<bookmark[^>]*/>", " ", said).split()
+            at = [find_words(m, words) for m in marks]
+            assert at == sorted(at), where
+
+
+def test_every_recap_picture_comes_in_on_words_the_narrator_says():
+    for f in sorted(ROOT.glob("videos/*/*/s*.py")):
+        text = f.read_text()
+        if "marks=CUES" not in text:
+            continue
+        tree = ast.parse(text)
+        for fn in (x for x in ast.walk(tree) if isinstance(x, ast.FunctionDef) and "marks=CUES" in ast.unparse(x)):
+            got = {t.id: a.value for a in ast.walk(fn) if isinstance(a, ast.Assign) for t in a.targets if isinstance(t, ast.Name)}
+            cues, said = ast.literal_eval(got["CUES"]), "".join(
+                str(x.value) for w in ast.walk(fn) if isinstance(w, ast.With)
+                for x in ast.walk(w.items[0].context_expr) if isinstance(x, ast.Constant))
+            at = [find_words(c, re.sub(r"<bookmark[^>]*/>", " ", said).split()) for c in cues]
+            assert len(cues) == len(got["items"].elts) and at == sorted(at), f

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats24.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -24,21 +26,26 @@ class Outro(StatsScene):
 
     def recap(self):
         items = [
-            (r"Bliss's probits; \ cloglog 3.45", PATH), (r"three parts: \ family, \ predictor, \ link", MODEL),
-            (r"$\theta$, \ $b(\theta)$, \ $V(\mu)$", MODEL), (r"IRLS: \ scoring as WLS, \ 7 steps", MODEL),
-            (r"deviance, \ quantile residuals", PATH), (r"binary deviance: \ 63\% false alarms", RES),
-            (r"separation; \ Firth 2.55", RES), (r"quasi-Poisson 90\%, \ sandwich 94\%", HIT),
-            (r"NB beats ZIP and hurdle", NBC), (r"log-linear: \ independence as zeros", TEAL),
-            (r"proportional odds, \ checked", PATH), (r"GEE: \ 55\% vs 95\%", HIT),
-            (r"marginal vs conditional", TEAL), (r"proper scores; \ accuracy is not", MODEL),
+            (B.pic("logistic"), r"beetles and poison", PATH),
+            (B.pic("puzzle"), r"three parts", MODEL),
+            (label(r"$V(\mu)$", font_size=60), r"variance follows the mean", MODEL),
+            (B.pic("steps"), r"seven steps to the fit", MODEL),
+            (B.pic("ruler"), r"how far off?", PATH),
+            (B.pic("bell_ring"), r"a false alarm", RES),
+            (B.pic("separator"), r"perfect, so it breaks", RES),
+            (D.umbrella(), r"spread, repaired", HIT),
+            (D.trophy(), r"the better count model", NBC),
+            (B.pic("matrix"), r"zeros mean apart", TEAL),
+            (B.pair(B.pic("steps"), B.pic("clipboard")), r"ordered answers", PATH),
+            (B.pair(B.pic("repeat"), D.person()), r"the same people again", HIT),
+            (B.pair(D.crowd(), D.person()), r"the crowd, or you", TEAL),
+            (B.pic("target"), r"score the honest", MODEL),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:7]).arrange(DOWN, aligned_edge=LEFT, buff=0.4),
-                      VGroup(*rows[7:]).arrange(DOWN, aligned_edge=LEFT, buff=0.4)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 24, \ in fourteen lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["Bliss's probits fitted", "A generalized linear", "The exponential dispersion", "IRLS is Fisher",
+                "The deviance and", "for binary data", "Separation sends coefficients", "In our experiment",
+                "The negative binomial beat", "Graphical log-linear", "Proportional odds share",
+                "GEE turned fifty-five", "it estimates marginal", "And probability forecasts"]
+        head = label(r"Part 24, \ in fourteen pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "Part twenty-four in fourteen lines. <bookmark mark='a'/> Bliss's probits fitted the beetles; the "
             "asymmetric complementary log-log fitted them best. A generalized linear model has a family, a linear "
@@ -55,8 +62,7 @@ class Outro(StatsScene):
             "scores, which accuracy is not."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=38.0)
+            B.mosaic(self, items, cols=5, vo=vo, marks=CUES)
         self.clear_scene()
 
     def payoffs(self):

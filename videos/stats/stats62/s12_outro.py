@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
 from explainer.endscreen import end_screen
+from explainer.industry import draw as D
 from videos.stats.stats62.common import *  # noqa: F403
 
 PROBLEMS = [
@@ -25,20 +27,24 @@ class Outro(LectureMixin, StatsScene):
 
     def recap(self):
         items = [
-            (r"HIV-CAUSAL and START: \ complementary evidence", TRTC), (r"the front door: \ 1.01 vs naive 2.83", IDC),
-            (r"do-calculus is complete", IDC), (r"NSW: \ sensitivity to $\Lambda$", HIDC),
-            (r"proximal: \ two proxies, \ 95\% kept", IDC), (r"interference: \ exposure mappings", TRTC),
-            (r"EWM: \ the winner's curse", NAIVEC), (r"Q-learning: \ backward induction", TRTC),
-            (r"discovery: \ equivalence, \ varsortability", HIDC), (r"transport: \ selection diagrams", IDC),
-            (r"surrogates: \ the index, \ the paradox", GOLDC), (r"open problems", S.ACCENT),
+            (B.pair(D.hospital(), B.pic("two_docs")), r"a trial, and a cohort", TRTC),
+            (B.pair(B.pic("door"), B.pic("key")), r"the front door", IDC),
+            (B.pic("key"), r"the rules are complete", IDC),
+            (D.umbrella(), r"how much hidden bias?", HIDC),
+            (B.pair(B.pic("mask"), B.pic("mask")), r"two stand-ins", IDC),
+            (B.pic("graph"), r"neighbours change you", TRTC),
+            (B.pair(D.trophy(), B.pic("shrink")), r"a policy, overpraised", NAIVEC),
+            (B.pair(B.pic("hourglass"), B.pic("steps")), r"solve it backwards", TRTC),
+            (B.pic("causal_graph"), r"arrows from data?", HIDC),
+            (B.pair(B.pic("pin"), B.pic("world")), r"from here to there", IDC),
+            (B.pair(B.pic("clock"), D.magnifier()), r"a stand-in for later", GOLDC),
+            (B.pic("mask"), r"and it can mislead", S.ACCENT),
         ]
-        rows = VGroup(*[label(rf"{i}.\ \ {t}", font_size=26, color=c) for i, (t, c) in enumerate(items)])
-        cols = VGroup(VGroup(*rows[:6]).arrange(DOWN, aligned_edge=LEFT, buff=0.42),
-                      VGroup(*rows[6:]).arrange(DOWN, aligned_edge=LEFT, buff=0.42)).arrange(RIGHT, buff=0.8, aligned_edge=UP)
-        if cols.width > 13.3:
-            cols.width = 13.3
-        head = label(r"Part 62, \ in twelve lines", font_size=38).to_edge(UP, buff=0.4)
-        cols.next_to(head, DOWN, buff=0.5)
+        CUES = ["An observational emulation", "The front door", "The do-calculus is", "The National Supported",
+                "Appropriate proxies and", "Exposure mappings separate", "Learned rules suffer",
+                "Q-learning optimizes", "Discovery is limited", "Selection diagrams say", "Surrogates save",
+                "and can mislead"]
+        head = label(r"Part 62, \ in twelve pictures", font_size=42).to_edge(UP, buff=0.3)
         with self.voiceover(
             "<bookmark mark='a'/> Part sixty-two in twelve lines. An observational emulation of when to start HIV treatment, "
             "followed by a trial with a related but different target and endpoint. The front door identified an effect through a mediator, where the naive estimate "
@@ -49,11 +55,7 @@ class Outro(LectureMixin, StatsScene):
             "fooled by scale. Selection diagrams say when to transport. Surrogates save time and can mislead silently."
         ) as vo:
             self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[:6]], lag_ratio=0.5), run_time=12.0)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows[6:]], lag_ratio=0.5), run_time=12.0)
-        self.wait(1.0)
+            B.mosaic(self, items, vo=vo, marks=CUES)
         self.clear_scene()
 
     def upgrade(self):
