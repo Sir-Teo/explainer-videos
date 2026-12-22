@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load, seq_diagram)
 
@@ -100,21 +104,16 @@ class Generals(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"Why no protocol works", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            wrapped_label(r"\textbf{Claim.} \ No protocol over a link that can lose any message guarantees that both "
-                          r"generals attack, or neither.", 12.4, font_size=26, color=HEAD),
-            wrapped_label(r"Suppose one does, \ and take a run in which both attack using the \textbf{fewest} "
-                          r"messages, $k$.", 12.4, font_size=25, color=WHITE),
-            wrapped_label(r"Remove the last message. \ Its sender cannot tell the difference, \ so still attacks. \ "
-                          r"So the receiver must attack too, \ with $k - 1$ messages.", 12.4, font_size=25,
-                          color=KERN),
-            wrapped_label(r"That contradicts minimality \ --- \ unless $k = 0$, \ and with no messages at all neither "
-                          r"general can know the other's plan.", 12.4, font_size=25, color=NO),
-            wrapped_label(r"The argument is \textbf{induction on messages}: \ no message can be the one that makes "
-                          r"agreement certain. \ TCP's handshake and teardown live with this: \ they make "
-                          r"agreement likely, \ and time out.", 12.4, font_size=25, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)
+        def msgs(n, lost=False):
+            # two generals and the messages between them, one under another
+            a, b = D.person(2.4, HEAD).move_to(LEFT * 4), D.person(2.4, DATA).move_to(RIGHT * 4)
+            g = VGroup()
+            for k in range(n):
+                s = 1 if k % 2 == 0 else -1
+                last = lost and k == n - 1
+                ar = Arrow(LEFT * 2.7 * s, RIGHT * 2.7 * s, buff=0, stroke_width=9, color=NO if last else [HEAD, DATA][k % 2]).shift(UP * (1.35 - 0.9 * k))
+                g.add(VGroup(ar, pix.cross(0.7).move_to(ar)) if last else ar)
+            return VGroup(a, b, g)
         with self.voiceover(
             "The proof is an induction on messages. <bookmark mark='a'/> Suppose some protocol does guarantee "
             "that both attack or neither does. <bookmark mark='b'/> Look at a run in which both attack, using as "
@@ -126,11 +125,14 @@ class Generals(WatchScene):
             "that makes agreement certain. Real protocols, like TCP's handshake and its closing, settle for "
             "likely, and use timeouts for the rest."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcde", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(D.castle(2.2, HEAD), B.pic("dice", 1.6), D.castle(2.2, DATA), buff=1.2), r"why no protocol can work", HEAD),
+                B.Panel(B.row(D.person(2.4, HEAD), pix.over(pix.tick(1.1), pix.cross(0.9), buff=0.6), D.person(2.4, DATA), buff=1.3), r"suppose: both attack, or neither, always", HEAD),
+                B.Panel(msgs(4), r"take the run with the fewest messages: $k$", WHITE),
+                B.Panel(msgs(4, lost=True), r"lose the last: its sender cannot tell", KERN),
+                B.Panel(B.row(pix.math(r"k \to k-1 \to \cdots \to 0", NO, 120), buff=0), r"so no messages at all: and then nobody knows", NO),
+                B.Panel(B.row(D.laptop(2.4), B.named(B.pic("clock", 2.0), r"timeout", HEAD, 48), D.laptop(2.4), buff=1.0), r"TCP settles for likely, and a timeout", YES),
+            ])
         self.clear_scene()
 
 

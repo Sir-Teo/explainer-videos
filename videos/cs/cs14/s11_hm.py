@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -45,29 +49,15 @@ class Inference(WatchScene):
         self.clear_scene()
 
     def unify(self):
-        head = label(r"Unification \ (Robinson, \ 1965)", font_size=36).to_edge(UP, buff=0.3)
-        rules = VGroup(
-            label(r"$\alpha = T$: \ bind $\alpha$ to $T$ everywhere \ --- \ unless $\alpha$ occurs in $T$", font_size=23,
-                  color=GREY_A),
-            label(r"$A \to B \;=\; C \to D$: \ \ solve $A = C$ \ and \ $B = D$", font_size=23, color=GREY_A),
-            label(r"$\mathsf{int} = \mathsf{bool}$, \ or \ $A \to B = \mathsf{int}$: \ a type error", font_size=23,
-                  color=NO),
-            label(r"the occurs check: \ $\alpha = \alpha \to \beta$ \ has no finite solution \ ($\Omega$, \ chapter 9)",
-                  font_size=23, color=NO),
-        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(head, DOWN, buff=0.6).to_edge(LEFT, buff=0.9)
-        res = label(r"the result is the \textbf{most general} solution: \ every other solution is an instance of it",
-                    font_size=23, color=HEAD).to_edge(DOWN, buff=0.7)
         with self.voiceover("Alan Robinson gave the algorithm in 1965, for automated theorem proving. <bookmark mark='a'/> An equation between a variable and a type binds the variable to that type, everywhere it appears. <bookmark mark='b'/> An equation between two function types splits into two equations: arguments equal, results equal. <bookmark mark='c'/> Two different type constructors, like int and bool, cannot be equal: that is a type error. <bookmark mark='d'/> And a variable cannot be bound to a type that contains it: that would be the infinite type of omega. <bookmark mark='e'/> When unification succeeds, it finds the most general solution, of which every other solution is a special case.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, r in zip('abcd', rules):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(r, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-            vo.wait_until('e')
-            self.play(FadeIn(res))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(pix.math(r"\alpha \to \mathsf{int}", DATA, 110), label(r"$\stackrel{?}{=}$", font_size=130, color=HEAD), pix.math(r"\mathsf{bool} \to \beta", FUNC, 110), buff=0.6), r"Robinson, 1965: solve equations between types", HEAD),
+                B.Panel(B.row(pix.math(r"\alpha = \mathsf{int}", DATA, 120), B.arrow(), pix.math(r"\mathsf{int} \to \beta", YES, 120), buff=0.7), r"a variable: replace it everywhere", DATA),
+                B.Panel(pix.over(pix.math((("A", DATA), ("\\to", GREY_A), ("B", FUNC), ("\\;=\\;", GREY_A), ("C", DATA), ("\\to", GREY_A), ("D", FUNC)), 120), pix.math((("A = C", DATA), ("\\qquad", GREY_A), ("B = D", FUNC)), 120), buff=0.7), r"two functions: inputs equal, results equal", FUNC),
+                B.Panel(pix.marked(pix.math(r"\mathsf{int} = \mathsf{bool}", NO, 150), False, 1.2), r"a type error", NO),
+                B.Panel(B.row(pix.math(r"\alpha = \alpha \to \beta", NO, 110), B.arrow(), pix.math(r"((\cdots \to \beta) \to \beta) \to \beta", GREY_B, 80), buff=0.5), r"no type contains itself: that is $\Omega$", NO),
+                B.Panel(pix.over(pix.box(r"$\alpha \to \beta$", HEAD, 76), B.row(*[pix.box(t, DATA, 54) for t in (r"$\mathsf{int} \to \beta$", r"$\alpha \to \alpha$", r"$\mathsf{int} \to \mathsf{bool}$")], buff=0.5), buff=0.9), r"the most general answer covers the others", HEAD),
+            ])
         self.clear_scene()
 
     def trace(self):

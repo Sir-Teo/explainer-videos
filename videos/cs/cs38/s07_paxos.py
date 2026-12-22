@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
@@ -54,20 +58,10 @@ class Paxos(WatchScene):
         self.clear_scene()
 
     def invariant(self):
-        head = label(r"Why only one value is ever chosen", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            wrapped_label(r"\textbf{Invariant.} \ If $v$ is chosen in ballot $b$, \ every accept request with a "
-                          r"ballot $b' > b$ carries $v$.", 12.4, font_size=26, color=HEAD),
-            wrapped_label(r"\textbf{Induction on $b'$.} \ The proposer of $b'$ heard promises from a majority $Q$; "
-                          r"the majority $A$ that accepted $v$ in $b$ meets $Q$ \ (two majorities of five share at "
-                          r"least one acceptor).", 12.4, font_size=25, color=WHITE),
-            wrapped_label(r"That shared acceptor reported an accepted ballot $\ge b$. \ The highest reported ballot $c$ "
-                          r"therefore has $b \le c < b'$, \ and by induction its value is $v$. \ So the proposer of "
-                          r"$b'$ must propose $v$.", 12.4, font_size=25, color=KERN),
-            wrapped_label(r"Hence any value chosen later, \ in any ballot, \ is $v$: \ \textbf{agreement}, \ with no "
-                          r"assumption about timing at all. \ Majorities intersecting is the whole trick.", 12.4,
-                          font_size=25, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
+        def quorums():
+            dots = VGroup(*[Circle(radius=0.45, stroke_width=0, fill_color=HEAD if k == 2 else GREY_B, fill_opacity=1) for k in range(5)]).arrange(RIGHT, buff=0.6)
+            a, b = [Ellipse(width=4.2, height=2.3, stroke_width=7, color=c).move_to(VGroup(*dots[i:i + 3])) for c, i in ((YES, 0), (DATA, 2))]
+            return VGroup(dots, a, b)
         with self.voiceover(
             "Safety is a short induction. <bookmark mark='a'/> Suppose v was chosen in ballot b. We show every "
             "accept request with a larger ballot carries v. <bookmark mark='b'/> Take such a ballot, b prime. Its "
@@ -79,11 +73,13 @@ class Paxos(WatchScene):
             "other value can ever be chosen. The proof uses no timing assumption at all; the intersection of "
             "majorities does all the work."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcd", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box("$v$", YES, 100, w=1.9, h=1.9), pix.box("$w$", NO, 100, w=1.9, h=1.9), pix.cross(1.2), buff=0.9), r"why only one value is ever chosen", HEAD),
+                B.Panel(B.row(B.named(pix.box("$v$", YES, 80, w=1.6, h=1.6), r"ballot $b$", GREY_A, 52), B.arrow(1.4), B.named(pix.box("$v$", YES, 80, w=1.6, h=1.6), r"any later $b'$", GREY_A, 52), buff=0.8), r"claim: every later ballot carries $v$", HEAD),
+                B.Panel(quorums(), r"two majorities of five always share one", WHITE),
+                B.Panel(pix.math(r"b \;\le\; c \;<\; b' \;\Rightarrow\; v", KERN, 150), r"the shared one reports $v$: it must be proposed", KERN),
+                B.Panel(B.row(quorums().scale(0.7), pix.tick(1.3), B.crossed(B.pic("clock", 2.0)), buff=0.7), r"no clock in the proof: overlap does it all", YES),
+            ])
         self.clear_scene()
 
     def duel(self):

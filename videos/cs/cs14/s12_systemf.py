@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -15,54 +19,23 @@ class SystemF(WatchScene):
         self.chapter(11, r"Polymorphism and free theorems", r"What can a type tell you about a program?", lit=(1972,), extra=((1972, r"Karp's 21; \ Girard's System F"),), part=PART, said="Chapter eleven. Polymorphism and free theorems.")
 
     def system(self):
-        head = label(r"System F: \ $\forall$ anywhere", font_size=36).to_edge(UP, buff=0.3)
-        g = VGroup(
-            MathTex(r"T \;::=\; \alpha \;\mid\; T \to T \;\mid\; \forall \alpha.\, T", font_size=40),
-            MathTex(r"t \;::=\; \cdots \;\mid\; \Lambda \alpha.\; t \;\mid\; t\,[T]", font_size=40),
-            MathTex(r"\mathit{id} \;=\; \Lambda \alpha.\; \lambda x{:}\alpha.\; x \;\;:\;\; \forall \alpha.\; \alpha \to \alpha",
-                    font_size=36, color=YES),
-            MathTex(r"\lambda \mathit{id}{:}(\forall \alpha.\, \alpha \to \alpha).\;\; (\mathit{id}\,[\mathsf{int}]\;1,\;\; "
-                    r"\mathit{id}\,[\mathsf{bool}]\;\mathsf{true})", font_size=32, color=HEAD),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.5)
-        pts = VGroup(
-            label(r"functions that take types as arguments \ (Girard, \ 1972; \ Reynolds, \ 1974)", font_size=21,
-                  color=GREY_A),
-            label(r"the program ML could not type, \ chapter 10, \ is fine here", font_size=21, color=HEAD),
-            label("explicit Church-style checking is decidable; unrestricted Curry-style inference is not", font_size=21, color=NO),
-        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover("System F makes polymorphism explicit and allows quantifiers inside function types. <bookmark mark='a'/> Types gain for all alpha. Terms gain type abstraction, capital lambda alpha, and explicit type application. Girard introduced the system in 1972 and Reynolds independently in 1974. <bookmark mark='b'/> The identity first receives a type and then a value of that type. <bookmark mark='c'/> A function can now receive a polymorphic identity and instantiate it at both int and bool. The displayed pair uses the corresponding product extension. Ordinary Hindley Milner does not allow this higher-rank parameter without an extension. <bookmark mark='d'/> Distinguish two tasks. Checking fully annotated Church-style System F is decidable. Finding omitted type abstractions and applications in the unrestricted Curry-style typability problem is undecidable. Annotations or restricted inference systems make useful intermediate choices.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(Write(g[0]), Write(g[1]), FadeIn(pts[0]), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(Write(g[2]))
-            vo.wait_until('c')
-            self.play(Write(g[3]), FadeIn(pts[1]))
-            vo.wait_until('d')
-            self.play(FadeIn(pts[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.math(r"\forall \alpha.\; \alpha \to \alpha", YES, 170), r"for all, allowed anywhere", HEAD),
+                B.Panel(pix.lines((r"\Lambda \alpha.\; t", HEAD), (r"t\,[T]", DATA), size=140, buff=0.6, align=ORIGIN), r"functions that take types (1972, 1974)", HEAD),
+                B.Panel(pix.math((("\\mathit{id}", YES), ("\\;[\\mathsf{int}]", HEAD), ("\\;3", DATA)), 180), r"the identity takes a type, then a value", YES),
+                B.Panel(B.row(pix.math(r"\mathit{id}", YES, 170), B.arrow(), pix.lines((r"\mathit{id}\,[\mathsf{int}]\;1", DATA), (r"\mathit{id}\,[\mathsf{bool}]\;\mathsf{true}", CTRL), size=84), buff=0.8), r"one argument, used at two types", HEAD),
+                B.Panel(B.row(B.named(pix.tick(1.6), r"check what is written", YES, 48), B.named(pix.cross(1.4), r"guess what is left out", NO, 48), buff=2.0), r"checking is decidable; full inference is not", NO),
+            ])
         self.clear_scene()
 
     def church(self):
-        head = label(r"Church's encodings, \ typed", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup(
-            MathTex(r"\mathsf{Bool} \;=\; \forall \alpha.\; \alpha \to \alpha \to \alpha", font_size=38),
-            MathTex(r"\mathsf{Nat} \;=\; \forall \alpha.\; (\alpha \to \alpha) \to \alpha \to \alpha", font_size=38),
-            MathTex(r"\mathsf{List}\;\tau \;=\; \forall \alpha.\; (\tau \to \alpha \to \alpha) \to \alpha \to \alpha",
-                    font_size=38),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
-        pts = VGroup(
-            label("closed pure normal inhabitants encode booleans, numerals and lists", font_size=22,
-                  color=GREY_A),
-            label("pure System F strongly normalizes; recursion and effects change the assumptions", font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.2).next_to(rows, DOWN, buff=0.6)
         with self.voiceover("Church encodings receive explicit polymorphic types here. <bookmark mark='a'/> A boolean chooses between two arguments of one arbitrary type. A numeral iterates a function, and a list provides a fold over its element type. The quantifiers let callers choose the result type. <bookmark mark='b'/> For closed terms in the pure total system, normalization and parametricity give these encodings their expected behavior. System F is strongly normalizing, yet represents a large class of total numerical functions related to second-order arithmetic's provably total functions. That is a precise proof-theoretic connection, not a claim that every mathematical function is computable or expressible. General recursion, effects and additional primitives require a fresh analysis of these properties.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(LaggedStart(*[Write(r) for r in rows], lag_ratio=0.5), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(pts))
-        self.wait(0.3)
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(pix.math(r"\lambda", LAM, 260), B.arrow(), pix.math(r"\forall \alpha.\,\cdots", HEAD, 160), buff=0.8), r"Church's encodings, now with types", HEAD),
+                B.Panel(pix.lines((r"\mathsf{Bool} = \forall \alpha.\; \alpha \to \alpha \to \alpha", CTRL), (r"\mathsf{Nat} = \forall \alpha.\; (\alpha \to \alpha) \to \alpha \to \alpha", DATA), (r"\mathsf{List}\,\tau = \forall \alpha.\; (\tau \to \alpha \to \alpha) \to \alpha \to \alpha", YES), size=66, buff=0.5), r"choose one, repeat, or fold", DATA),
+                B.Panel(B.row(B.named(pix.tick(1.6), r"pure: always ends", YES, 48), B.named(B.pic("repeat", 1.7), r"recursion, effects: think again", HEAD, 48), buff=1.4), r"the guarantees belong to the pure system", YES),
+            ])
         self.clear_scene()
 
     def parametric(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, load, mono
 
@@ -59,32 +63,14 @@ class Data(WatchScene):
         self.clear_scene()
 
     def subtyping(self):
-        head = label(r"Subtyping, \ and which way the arrows point", font_size=34).to_edge(UP, buff=0.3)
-        sub = MathTex(r"\frac{\Gamma \vdash t : S \qquad S <: T}{\Gamma \vdash t : T}", font_size=38).next_to(
-            head, DOWN, buff=0.5)
-        sl = label(r"a \texttt{Dog} can go wherever an \texttt{Animal} is expected", font_size=22,
-                   color=GREY_A).next_to(sub, DOWN, buff=0.2)
-        fn = MathTex(r"\frac{A' <: A \qquad B <: B'}{A \to B \;<:\; A' \to B'}", font_size=40, color=YES).next_to(
-            sl, DOWN, buff=0.5)
-        pts = VGroup(
-            label(r"results: \ \textbf{covariant} \ (a function returning a \texttt{Dog} returns an \texttt{Animal})",
-                  font_size=21, color=GREY_A),
-            label(r"arguments: \ \textbf{contravariant} \ (a function that accepts any \texttt{Animal} accepts a "
-                  r"\texttt{Dog})", font_size=21, color=GREY_A),
-            label("unrestricted mutable arrays need invariant element types, or another safety mechanism", font_size=22,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.2).next_to(fn, DOWN, buff=0.4)
         with self.voiceover("Subtyping specifies which replacements preserve an interface's guarantees. <bookmark mark='a'/> A value of subtype S can be used where a T is expected under the language's subtype rules. A Dog can supply an Animal interface. <bookmark mark='b'/> For ordinary function subtyping, the replacement accepts at least the promised inputs and returns a sufficiently specific result. A function that can handle every Animal can serve a caller that supplies only Dogs. <bookmark mark='c'/> Results are covariant; arguments are contravariant. The arrows in the rule point in opposite directions for that reason. <bookmark mark='d'/> An unchecked mutable array both produces and consumes elements. Allowing Dog arrays to be used as writable Animal arrays would let a caller insert a Cat. Invariance prevents that substitution. Read-only views or runtime store checks permit other designs, with different contracts and costs.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(Write(sub), FadeIn(sl), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(Write(fn))
-            vo.wait_until('c')
-            self.play(FadeIn(pts[:2]))
-            vo.wait_until('d')
-            self.play(FadeIn(pts[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box(r"plug", DATA, 66), B.arrow(), pix.box(r"socket", HEAD, 66), label("?", font_size=150, color=HEAD), buff=0.6), r"what may stand in for what?", HEAD),
+                B.Panel(B.row(pix.box(r"Dog", YES, 72), B.arrow(1.4), pix.box(r"Animal", DATA, 72, w=5, h=2.4), buff=0.7), r"a Dog goes wherever an Animal is expected", YES),
+                B.Panel(B.row(pix.box(r"any Animal", DATA, 52), B.arrow(), pix.box(r"$f$", FUNC, 80, w=1.6, h=1.6), B.arrow(), pix.box(r"a Dog", YES, 52), buff=0.35), r"accept at least that; return at most that", FUNC),
+                B.Panel(pix.rule(r"A' <: A \qquad B <: B'", r"A \to B \;<:\; A' \to B'", size=110), r"the arrows point in opposite directions", HEAD),
+                B.Panel(B.row(pix.cells((r"Dog", r"Dog", r"Cat"), colors=[YES, YES, NO], side=1.9, size=54), pix.cross(1.2), buff=0.6), r"a Dog array used as Animals lets in a Cat", NO),
+            ])
         self.clear_scene()
 
     def unsound(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -111,24 +115,19 @@ class Counting(WatchScene):
         self.clear_scene()
 
     def toda(self):
-        head = label(r"How powerful is counting?", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label('Toda: $\\mathrm{PH}\\subseteq\\mathrm{P}^{\\#\\mathrm{P}}$; polynomial-time computation with a counting oracle', font_size=22, color=HEAD),
-            label(r"\textbf{Valiant and Vazirani} \ (1986): \ random constraints isolate one solution: \ unique SAT "
-                  r"is as hard as SAT, \ under randomized reductions", font_size=22, color=DATA),
-            label('Stockmeyer: randomized multiplicative approximate counting with an NP oracle', font_size=22, color=WHITE),
-            label('JSV: FPRAS for nonnegative rational permanent; polynomial in input bits and $1/\\varepsilon$', font_size=22, color=YES),
-            label(r"by a Markov chain on matchings \ (\textit{AI, Built} 5, \ MCMC): \ sampling and counting are one "
-                  r"problem", font_size=22, color=GREY_A),
-            label(r"FKT \ (Kasteleyn, 1961): \ matchings of a \textbf{planar} graph exactly: \ a Pfaffian, \ a "
-                  r"determinant with chosen signs", font_size=22, color=LAM),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
+        def match():
+            return pix.graph({(i, j): (1.5 * i, 1.4 * j) for i in range(4) for j in range(2)}, [((i, j), (i + 1, j)) for i in range(3) for j in range(2)] + [((i, 0), (i, 1)) for i in range(4)],
+                             names={(i, j): "" for i in range(4) for j in range(2)}, hot=[((0, 0), (0, 1)), ((1, 0), (2, 0)), ((1, 1), (2, 1)), ((3, 0), (3, 1))], hue=LAM, r=0.3)
         with self.voiceover(
             "Counting has striking relationships with decision and approximation. <bookmark mark='a'/> Toda’s theorem places the polynomial hierarchy inside deterministic polynomial time with a number-P oracle. We state this oracle-class inclusion without deriving a query-count refinement here. <bookmark mark='b'/> Valiant and Vazirani give randomized isolation reductions connecting SAT with the promise of a unique solution. This is not a deterministic NP-completeness claim for the unique-solution promise problem. <bookmark mark='c'/> Stockmeyer’s approximate counting uses randomness and an NP oracle to obtain a specified multiplicative accuracy with polynomial dependence on the relevant precision parameters. It is not an ordinary polynomial-time counting algorithm. <bookmark mark='d'/> Jerrum, Sinclair and Vigoda give a fully polynomial randomized approximation scheme for the permanent of nonnegative rational matrices, including input-bit, accuracy and failure-probability costs. <bookmark mark='e'/> <bookmark mark='f'/> For planar graphs, Pfaffian methods count perfect matchings exactly under their specified graph and weight conventions. Structural restrictions can therefore change the counting problem substantially."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.math(r"\#", HEAD, 260), label("?", font_size=170, color=HEAD), buff=0.8), r"how powerful is counting?", HEAD),
+                B.Panel(pix.math(r"\mathrm{PH} \subseteq \mathrm{P}^{\#\mathrm{P}}", HEAD, 190), r"Toda: counting contains the whole hierarchy", HEAD),
+                B.Panel(B.row(pix.grid(["001010", "100100", "010001", "001100"], on=DATA, side=0.6), B.arrow(), pix.grid(["000000", "000100", "000000", "000000"], on=YES, side=0.6), buff=0.8), r"random constraints leave a single solution", DATA),
+                B.Panel(B.row(pix.mono("1,048,576", GREY_B, 66), label(r"$\approx$", font_size=120, color=YES), pix.math(r"(1 \pm \varepsilon) \cdot 2^{20}", YES, 80), buff=0.5), r"Stockmeyer: close counts, given an NP oracle", WHITE),
+                B.Panel(B.row(pix.math(r"\mathrm{perm}(A),\; A \ge 0", YES, 110), B.pic("random_walk", 2.4), buff=0.9), r"the permanent, approximated by sampling", YES),
+                B.Panel(B.row(B.pic("random_walk", 2.4), label("=", font_size=130), pix.math(r"\#", DATA, 200), buff=1.0), r"sampling and counting, one problem", GREY_A),
+                B.Panel(match(), r"flat graphs: matchings counted exactly", LAM),
+            ])
         self.clear_scene()

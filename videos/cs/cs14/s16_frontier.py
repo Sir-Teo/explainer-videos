@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -114,17 +118,18 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def hott(self):
-        head = label(r"Equality, \ rethought", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"in dependent type theory, \ $a = b$ is itself a type: \ its values are proofs of equality",
-                  font_size=22, color=GREY_A),
-            label(r"Voevodsky's insight: \ read those proofs as \textit{paths} in a space \ (homotopy type theory, \ "
-                  r"2013)", font_size=22, color=GREY_A),
-            label(r"the \textbf{univalence} axiom: \ equivalent types are equal", font_size=24, color=YES),
-            label("opaque axioms can block reduction; the original STLC theorem keeps its assumptions", font_size=22, color=NO),
-            label(r"cubical type theory \ (Cohen, Coquand, Huber, M\"ortberg, \ 2015): \ univalence as a theorem, \ "
-                  r"and it runs", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.6)
+        def paths():
+            a, b = np.array([-3.0, 0, 0]), np.array([3.0, 0, 0])
+            g = VGroup(ArcBetweenPoints(a, b, angle=-1.3, stroke_width=8, color=YES), ArcBetweenPoints(a, b, angle=1.3, stroke_width=8, color=DATA),
+                       Arrow([0, 0.75, 0], [0, -0.75, 0], buff=0, stroke_width=8, color=LAM))
+            return VGroup(g, *[Dot(p, radius=0.16) for p in (a, b)], MathTex("a", font_size=90).next_to(a, LEFT, buff=0.3), MathTex("b", font_size=90).next_to(b, RIGHT, buff=0.3))
+        
+        
+        def cube(s=1.7, d=0.75):
+            f = [np.array(p, float) for p in ((0, 0, 0), (s, 0, 0), (s, s, 0), (0, s, 0))]
+            o = np.array([d, d * 0.8, 0])
+            es = [Line(f[k], f[(k + 1) % 4], stroke_width=7, color=HEAD) for k in range(4)] + [Line(f[k] + o, f[(k + 1) % 4] + o, stroke_width=5, color=DATA) for k in range(4)]
+            return VGroup(*es, *[Line(p, p + o, stroke_width=5, color=LAM) for p in f])
         with self.voiceover(
             (
             "Identity types give equality mathematical structure. <bookmark mark='a'/> A proof that a equals b is "
@@ -141,24 +146,17 @@ class Frontier(WatchScene):
             "Implementations such as Cubical Agda turn these ideas into proof-assistant tools."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(pix.math(r"a = b", HEAD, 260), r"what is a proof of equality?", HEAD),
+                B.Panel(B.row(pix.math(r"p", YES, 200), pix.math(r":\; a = b", DATA, 150), buff=0.5), r"equality is a type; its proofs are values", DATA),
+                B.Panel(paths(), r"read the proofs as paths in a space", LAM),
+                B.Panel(pix.math(r"(A = B) \;\simeq\; (A \simeq B)", YES, 120), r"univalence: equality is equivalence", YES),
+                B.Panel(B.row(pix.math(r"\mathsf{axiom}(\cdots) : \mathsf{Nat}", GREY_A, 90), B.arrow(), label("?", font_size=170, color=NO), buff=0.7), r"an axiom may not compute to a number", NO),
+                B.Panel(B.row(cube(), pix.tick(1.4), buff=1.0), r"cubical type theories: univalence that runs", HEAD),
+            ])
         self.clear_scene()
 
     def effects(self):
-        head = label(r"Typing what programs \textit{do}", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"a type says what a function returns, \ not whether it reads files, \ throws, \ or loops", font_size=22,
-                  color=GREY_A),
-            label(r"\textbf{effect handlers} \ (Plotkin and Pretnar, \ 2009): \ exceptions, \ generators, \ async, \ "
-                  r"one mechanism", font_size=22, color=GREY_A),
-            label(r"shipped in OCaml 5 \ (2022); \ effect types in Koka and Eff", font_size=22, color=YES),
-            label(r"open: \ effect types programmers will accept, \ and compile to fast code", font_size=22,
-                  color=HEAD),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.7)
         with self.voiceover(
             (
             "In a language with unrestricted effects, an ordinary int-to-int type does not list every action a "
@@ -174,10 +172,12 @@ class Frontier(WatchScene):
             "effects as interchangeable."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcd", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math(r"\mathsf{int} \to \mathsf{int}", DATA, 150), label("?", font_size=170, color=HEAD), buff=0.7), r"what else might this function do?", HEAD),
+                B.Panel(B.row(B.named(D.folder(1.7, HEAD), r"read a file", HEAD, 46), B.named(B.pic("explosion", 1.8), r"raise", NO, 46), B.named(B.pic("repeat", 1.7), r"loop forever", CTRL, 46), buff=1.4), r"an ordinary type does not say", GREY_A),
+                B.Panel(B.row(pix.box(r"program", DATA, 56), VGroup(a := B.arrow(1.6, HEAD), label(r"request", font_size=42, color=HEAD).next_to(a, UP, buff=0.12), b := B.arrow(1.6, YES).rotate(PI).next_to(a, DOWN, buff=0.4), label(r"resume", font_size=42, color=YES).next_to(b, DOWN, buff=0.12)), pix.box(r"handler", LAM, 56), buff=0.4), r"an effect asks a handler, which may resume", LAM),
+                B.Panel(B.row(B.named(pix.box(r"OCaml 5", YES, 64), r"handlers, 2022", GREY_A, 46), B.named(pix.box(r"Koka", DATA, 64), r"effects in types", GREY_A, 46), buff=1.2), r"already in real languages", YES),
+                B.Panel(B.row(B.named(B.pic("clipboard", 1.9), r"usable", HEAD, 46), B.named(B.pic("blocks_tower", 1.9), r"composable", HEAD, 46), B.named(B.pic("gauge_face", 1.7), r"fast", HEAD, 46), buff=1.3), r"still open: all three at once", HEAD),
+            ])
         self.clear_scene()
 

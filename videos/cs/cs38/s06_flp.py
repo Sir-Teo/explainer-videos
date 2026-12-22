@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load)
 
@@ -110,23 +114,6 @@ class Flp(WatchScene):
         self.clear_scene()
 
     def proof(self):
-        head = label(r"The proof, \ in two lemmas", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            wrapped_label(r"\textbf{Lemma 1.} \ Some initial configuration is bivalent. \ Line the inputs up "
-                          r"$000, 001, 011, 111$, \ each differing from the next in one process. \ The first is "
-                          r"0-valent and the last 1-valent, \ so two neighbours $C, C'$ differ in valency. \ Crash "
-                          r"the process where they differ, \ at the start: \ no one can tell $C$ from $C'$, \ so "
-                          r"some run decides the same from both \ --- \ one of them was bivalent.", 12.4,
-                          font_size=24, color=HEAD),
-            wrapped_label(r"\textbf{Lemma 2.} \ From any bivalent configuration and any pending message $e$, \ some "
-                          r"schedule ending with $e$ reaches a bivalent configuration again. \ \textit{Idea}: \ if "
-                          r"delivering $e$ always made it univalent, \ two such steps on different processes "
-                          r"would commute; \ on the same process, \ crash that process and the others cannot tell "
-                          r"which happened.", 12.4, font_size=24, color=KERN),
-            wrapped_label(r"\textbf{Theorem.} \ Start bivalent; \ repeatedly deliver the oldest pending message, \ "
-                          r"staying bivalent. \ Every message is delivered eventually and at most one process is "
-                          r"slow, \ a fair run, \ and no one ever decides.", 12.4, font_size=24, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
             "The proof has two lemmas. <bookmark mark='a'/> The first says some starting configuration is "
             "bivalent. Line up the inputs from all zeros to all ones, changing one process at a time. The first is "
@@ -140,26 +127,15 @@ class Flp(WatchScene):
             "<bookmark mark='c'/> Now start bivalent and keep delivering the oldest message, staying bivalent each "
             "time. Every message arrives eventually; no one is ever silenced; and no one ever decides."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abc", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.box("0", DATA, 90, w=1.7, h=1.7), B.arrow().rotate(PI), pix.box("?", HEAD, 90, w=1.7, h=1.7), B.arrow(), pix.box("1", NO, 90, w=1.7, h=1.7), buff=0.5), r"bivalent: either decision is still possible", HEAD),
+                B.Panel(pix.over(B.row(pix.mono("000", DATA, 84), pix.mono("001", DATA, 84), pix.mono("011", NO, 84), pix.mono("111", NO, 84), buff=0.9), label(r"0-valent \hspace{4.2cm} 1-valent", font_size=52, color=GREY_A), buff=0.6), r"neighbours differ in one input: crash that one", HEAD),
+                B.Panel(pix.graph({"a": (0, 0), "b": (2.4, 1.3), "c": (2.4, 0), "d": (2.4, -1.3)}, ["ab", "ac", "ad"], directed=True, names={"a": "?", "b": "0", "c": "?", "d": "1"}, colors={"a": HEAD, "b": DATA, "c": HEAD, "d": NO}, hot=["ac"], r=0.55, size=60), r"whatever arrives, one move stays undecided", KERN),
+                B.Panel(B.row(*[x for k in range(5) for x in (pix.box("?", HEAD, 70, w=1.2, h=1.2), B.arrow(0.8))], label(r"$\cdots$", font_size=110), buff=0.2), r"every message arrives, and nobody ever decides", NO),
+            ])
         self.clear_scene()
 
     def around(self):
-        head = label(r"Three ways around", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup(
-            wrapped_label(r"\textbf{give up determinism}: \ flip coins. \ Ben-Or (1983) decides with probability 1; "
-                          r"\ the adversary cannot predict the coins", 12.4, font_size=25, color=YES),
-            wrapped_label(r"\textbf{give up asynchrony}: \ assume partial synchrony \ (DLS 1988): \ always safe, \ and "
-                          r"live once the network behaves for long enough", 12.4, font_size=25, color=HEAD),
-            wrapped_label(r"\textbf{add an oracle}: \ a failure detector \ $\Diamond S$; \ in practice a timeout "
-                          r"that is sometimes wrong", 12.4, font_size=25, color=LAM),
-            wrapped_label(r"what nobody gets: \ a deterministic protocol that is \textit{always} safe \textit{and} "
-                          r"\textit{always} live; \ Paxos and Raft keep safety unconditionally and give up liveness "
-                          r"only while the network misbehaves", 12.4, font_size=25, color=NO),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "FLP is about guarantees, and there are three ways to weaken what is guaranteed. "
             "<bookmark mark='a'/> Give up determinism: flip coins. The adversary controls the schedule but cannot "
@@ -171,11 +147,13 @@ class Flp(WatchScene):
             "always safe and always live. Paxos and Raft choose: safety always, liveness only while the network "
             "is good. That is what the five Pebbles gave up."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, r in zip("abcd", rows):
-                vo.wait_until(mk)
-                self.play(FadeIn(r))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.pic(n, 2.0) for n in ("dice", "clock", "eye")], buff=1.6), r"three ways to weaken the guarantee", HEAD),
+                B.Panel(B.row(B.pic("dice", 2.8), pix.math(r"P = 1", YES, 150), buff=1.1), r"flip coins: Ben-Or, 1983", YES),
+                B.Panel(B.row(D.storm(2.2), B.arrow(1.4), D.sun(0.9), B.arrow(1.4), pix.box(r"decide", HEAD, 60), buff=0.6), r"assume the network behaves, eventually", HEAD),
+                B.Panel(B.row(B.pic("eye", 2.4), B.arrow(), B.pic("clock", 2.0), label(r"$\approx$", font_size=110, color=GREY_B), pix.box(r"is it dead?", LAM, 56), buff=0.5), r"an oracle: in practice, a timeout", LAM),
+                B.Panel(B.row(B.named(pix.tick(1.7), r"always safe", YES, 56), B.named(pix.switch(False, 1.3), r"live only in calm", NO, 56), buff=2.0), r"Paxos and Raft: safety first", NO),
+            ])
         self.clear_scene()
 
     def benor(self):

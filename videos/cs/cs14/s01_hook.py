@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, load, mono
 
@@ -79,14 +83,6 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def preview(self):
-        head = label(r"By the end of this part", font_size=40).to_edge(UP, buff=0.4)
-        facts = VGroup(
-            label(r"arithmetic, \ data and recursion \ from functions alone", font_size=27, color=LAM),
-            label(r"why the order of evaluation can matter, \ and why the answer cannot", font_size=27, color=CTRL),
-            label(r"types, \ and a proof that well-typed programs cannot go wrong", font_size=27, color=YES),
-            label(r"how a machine infers types nobody wrote", font_size=27, color=DATA),
-            label(r"why a type is a theorem, \ and a program its proof", font_size=27, color=HEAD),
-        ).arrange(DOWN, buff=0.38).move_to(DOWN * 0.1)
         with self.voiceover(
             (
             "Here is the route through the lesson. <bookmark mark='a'/> Build numbers, booleans, lists and "
@@ -100,10 +96,13 @@ class Hook(WatchScene):
             "language."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, f in zip("abcde", facts):
-                vo.wait_until(mk)
-                self.play(FadeIn(f, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(pix.math(r"\lambda", LAM, 380), r"the route through this part", HEAD),
+                B.Panel(B.row(pix.math(r"\lambda", LAM, 220), B.arrow(), *[pix.box(t, LAM, 50) for t in (r"0, 1, 2", r"true", r"[1, 2, 3]")], buff=0.5), r"numbers, truth, lists: from functions alone", LAM),
+                B.Panel(pix.graph({"a": (0, 0), "b": (2.2, 1.1), "c": (2.2, -1.1), "d": (4.4, 0)}, ["ab", "ac", "bd", "cd"], directed=True, names={k: "" for k in "abcd"}, colors={"d": YES}, r=0.42), r"many orders of evaluation, one answer", CTRL),
+                B.Panel(B.row(pix.math(r"\vdash t : T", YES, 150), B.pic("shield_check", 2.4), buff=0.9), r"well-typed programs cannot go wrong", YES),
+                B.Panel(B.row(pix.math(r"\lambda x.\,\lambda y.\,x", DATA, 96), B.arrow(), pix.math(r"\alpha \to \beta \to \alpha", HEAD, 96), buff=0.6), r"types that nobody wrote", DATA),
+                B.Panel(pix.over(B.row(pix.box(r"type", HEAD, 60, w=2.6), label("=", font_size=90), pix.box(r"theorem", HEAD, 60, w=3.2), buff=0.6), B.row(pix.box(r"program", YES, 60, w=2.6), label("=", font_size=90), pix.box(r"proof", YES, 60, w=3.2), buff=0.6)), r"types as propositions", HEAD),
+            ])
         self.clear_scene()
 

@@ -180,7 +180,7 @@ def cross(h=0.8, color=BAD):
 
 def marked(m, good=True, h=0.8):
     """A picture with its verdict beside it."""
-    return VGroup(m, (tick(h) if good else cross(h)).next_to(m, RIGHT, buff=0.35))
+    return VGroup(m, (tick(h) if good else cross(h)).next_to(m, RIGHT, buff=0.7))
 
 
 def versus(a, b, words="or", buff=0.8):

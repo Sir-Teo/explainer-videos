@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono)
 
@@ -69,28 +73,17 @@ class Interactive(WatchScene):
         self.clear_scene()
 
     def classes(self):
-        head = label(r"IP, \ and Arthur and Merlin", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"\textbf{IP}: \ a randomized polynomial-time verifier talks to an all-powerful prover", font_size=22,
-                  color=WHITE),
-            label('completeness: true inputs have some prover accepted with probability $\\ge \\tfrac23$',
-                  font_size=22, color=YES),
-            label('soundness: every prover on a false input is accepted with probability $\\le \\tfrac13$', font_size=22, color=NO),
-            label(r"Goldwasser, \ Micali and Rackoff \ (1985): \ private coins, \ and the idea of \textbf{knowledge}",
-                  font_size=22, color=DATA),
-            label(r"Babai \ (1985): \ \textbf{Arthur--Merlin} games, \ where the coins are public", font_size=22,
-                  color=HEAD),
-            label('Goldwasser--Sipser (1986): private/public coins have equal power with polynomial rounds', font_size=22,
-                  color=LAM),
-            label(r"NP is IP with no coins and one message. \ How much more does interaction buy? \ Next chapter",
-                  font_size=22, color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "IP formalizes interactive proofs with a probabilistic polynomial-time verifier and a computationally unbounded prover. <bookmark mark='a'/> The conversation has polynomially many rounds and polynomial communication. <bookmark mark='b'/> Completeness says that for a true input there exists a prover strategy making the verifier accept with probability at least two thirds. <bookmark mark='c'/> Soundness says that for a false input every prover strategy is accepted with probability at most one third. The input is fixed; probability is over verifier randomness. <bookmark mark='d'/> Goldwasser, Micali and Rackoff introduced the framework together with zero knowledge. <bookmark mark='e'/> Babai’s Arthur–Merlin protocols expose the verifier’s random coins. Constant-round AM is distinguished from the full polynomial-round class. <bookmark mark='f'/> Goldwasser and Sipser showed that private coins can be replaced by public coins with controlled round overhead; allowing polynomially many rounds preserves the power of IP. <bookmark mark='g'/> NP is the one-message deterministic-verification special case. IP equals PSPACE, but a strict separation between NP and IP has not been proved."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(B.named(D.person(2.2, DATA), r"verifier", DATA, 48), B.pic("speech", 1.9), B.named(B.pic("robot_head", 2.2), r"prover", LAM, 48), buff=0.9), r"a proof can be a conversation", HEAD),
+                B.Panel(B.row(B.pic("clock", 2.0), *[x for _ in range(2) for x in (B.arrow(1.2, DATA), B.arrow(1.2, LAM).rotate(PI))], label(r"$n^{O(1)}$ rounds", font_size=70), buff=0.35), r"short talk, unlimited prover", WHITE),
+                B.Panel(B.row(pix.box(r"true", YES, 76), B.arrow(), B.donut(2 / 3, YES, r=1.4, says=r"$\ge \frac23$"), buff=0.9), r"completeness: some prover convinces you", YES),
+                B.Panel(B.row(pix.box(r"false", NO, 76), B.arrow(), B.donut(1 / 3, NO, r=1.4, says=r"$\le \frac13$"), buff=0.9), r"soundness: no prover fools you often", NO),
+                B.Panel(B.row(B.pic("dice", 2.2), B.pic("eye_crossed", 2.2), B.pic("key", 2.0), buff=0.9), r"1985: private coins, and zero knowledge", DATA),
+                B.Panel(B.row(B.pic("dice", 2.4), B.pic("eye", 2.4), buff=1.2), r"Arthur and Merlin: the coins are public", HEAD),
+                B.Panel(B.row(B.named(B.row(B.pic("dice", 1.5), B.pic("eye_crossed", 1.6), buff=0.2), r"private", DATA, 50), label("=", font_size=150), B.named(B.row(B.pic("dice", 1.5), B.pic("eye", 1.6), buff=0.2), r"public", HEAD, 50), buff=0.8), r"equal power, over many rounds", LAM),
+                B.Panel(B.row(pix.math(r"\mathrm{NP} \;\subseteq\; \mathrm{IP} = \mathrm{PSPACE}", HEAD, 120), buff=0), r"one message is NP; talking gives this", GREY_A),
+            ])
         self.clear_scene()

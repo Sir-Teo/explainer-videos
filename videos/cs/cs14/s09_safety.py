@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, load, mono
 
@@ -48,44 +52,18 @@ class Safety(WatchScene):
         self.clear_scene()
 
     def progress(self):
-        head = label(r"Proving progress: \ induction on the derivation", font_size=34).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            label(r"case \textsc{App}: \ \ $\vdash f : A \to B$ \ and \ $\vdash a : A$", font_size=24, color=WHITE),
-            label(r"by induction, \ $f$ is a value or steps; \ if it steps, \ so does $f\,a$ \ (\textsc{E-App1})",
-                  font_size=22, color=GREY_A),
-            label(r"if $f$ is a value of type $A \to B$, \ it must be a $\lambda$ \ (\textit{canonical forms})",
-                  font_size=22, color=GREY_A),
-            label(r"then $a$ is a value or steps \ (\textsc{E-App2}); \ if a value, \ $(\lambda x.\,t)\;a$ is a "
-                  r"redex \ (\textsc{E-AppAbs})", font_size=22, color=GREY_A),
-            label(r"case \textsc{If}: \ the condition is a value of type $\mathsf{Bool}$, \ so \textsf{true} or "
-                  r"\textsf{false}, \ or it steps", font_size=22, color=GREY_A),
-            label(r"the other cases are alike: \ types say which values can appear where", font_size=22,
-                  color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(head, DOWN, buff=0.5).to_edge(LEFT, buff=0.8)
         with self.voiceover("The proofs go by induction on the typing derivation, one case per rule. Here is the interesting case of progress. <bookmark mark='a'/> The term is an application, f of a, where f has type A to B and a has type A. <bookmark mark='b'/> By induction, f is a value or can step. If it can step, so can f of a. <bookmark mark='c'/> If f is a value, then because its type is an arrow, it must be a lambda: the only values of function type are functions. This little lemma, canonical forms, is where the types do their work. <bookmark mark='d'/> Then the argument is a value or can step, and if it is a value, the whole term is a redex. <bookmark mark='e'/> For an if, the condition is either a step away or a value of type bool, which can only be true or false. In every case, the types say which values can appear in which positions, and no stuck combination survives.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            for mk, s in zip('abcde', steps[:5]):
-                if mk != 'a':
-                    vo.wait_until(mk)
-                self.play(FadeIn(s, shift=RIGHT * 0.1))
-                if mk == 'a':
-                    vo.wait_until(mk)
-            self.play(FadeIn(steps[5]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(pix.over(pix.math(r"\vdash t : T", YES, 130), pix.versus(pix.box(r"$t$ is a value", YES, 56), pix.box(r"$t$ takes a step", DATA, 56)), buff=0.7), r"progress: prove it, one rule at a time", HEAD),
+                B.Panel(pix.math((("f", FUNC), ("\\;", WHITE), ("a", DATA), ("\\qquad f : ", GREY_A), ("A \\to B", FUNC), (",\\;\\; a : ", GREY_A), ("A", DATA)), 100), r"the interesting case: a call", WHITE),
+                B.Panel(B.row(pix.math(r"f\,a", FUNC, 140), B.arrow(1.4), pix.math(r"f'\,a", FUNC, 140), buff=0.7), r"if $f$ can step, so can $f\,a$", DATA),
+                B.Panel(B.row(pix.math(r"f : A \to B", FUNC, 120), B.arrow(), pix.math(r"\lambda x.\,t", LAM, 140), buff=0.7), r"a value of function type must be a $\lambda$", HEAD),
+                B.Panel(B.row(pix.math(r"(\lambda x.\,t)\;a", LAM, 120), B.arrow(1.4), pix.math(r"t[x := a]", YES, 120), buff=0.6), r"then $a$ steps, or the whole call does", YES),
+                B.Panel(B.row(pix.math(r"\mathsf{if}\;c", CTRL, 120), B.arrow(), pix.over(pix.box(r"true", YES, 54, w=2.2), pix.box(r"false", NO, 54, w=2.2), pix.box(r"a step", DATA, 54, w=2.2), buff=0.22), buff=0.7), r"every case moves on: nothing gets stuck", HEAD),
+            ])
         self.clear_scene()
 
     def preservation(self):
-        head = label(r"Proving preservation: \ the substitution lemma", font_size=34).to_edge(UP, buff=0.3)
-        lem = MathTex(r"\Gamma,\, x{:}A \vdash t : B \quad\text{and}\quad \Gamma \vdash s : A \;\implies\; \Gamma \vdash "
-                      r"t[x := s] : B", font_size=34, color=HEAD).next_to(head, DOWN, buff=0.6)
-        pts = VGroup(
-            label(r"the only step that changes much is \textsc{E-AppAbs}: \ $(\lambda x{:}A.\, t)\; s \to t[x := s]$",
-                  font_size=22, color=GREY_A),
-            label(r"typing the redex gave: \ $x{:}A \vdash t : B$, \ and $s : A$", font_size=22, color=GREY_A),
-            label(r"the lemma: \ putting an $A$ where an $A$ was assumed keeps the type $B$", font_size=22,
-                  color=YES),
-            label(r"proved itself by induction on $t$'s derivation", font_size=22, color=GREY_B),
-        ).arrange(DOWN, buff=0.25).next_to(lem, DOWN, buff=0.6)
         with self.voiceover(
             "Preservation rests on one lemma. <bookmark mark='a'/> The only step that changes a term's shape much "
             "is beta reduction, which substitutes an argument for a parameter. <bookmark mark='b'/> When we typed "
@@ -94,14 +72,12 @@ class Safety(WatchScene):
             "body's type unchanged. It is proved, in turn, by induction on the derivation of t. With it, "
             "preservation follows case by case."
         ) as vo:
-            self.play(FadeIn(head), Write(lem))
-            vo.wait_until("a")
-            self.play(FadeIn(pts[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(pts[1]))
-            vo.wait_until("c")
-            self.play(FadeIn(pts[2:]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.math(r"t : T", DATA, 120), B.arrow(1.4), pix.math(r"t' : T", DATA, 120), buff=0.7), r"preservation: a step keeps the type", HEAD),
+                B.Panel(B.row(pix.math(r"(\lambda x{:}A.\,t)\;s", LAM, 110), B.arrow(1.2), pix.math(r"t[x := s]", YES, 110), buff=0.6), r"the one step that changes much", LAM),
+                B.Panel(pix.lines((r"x{:}A \vdash t : B", LAM), (r"\vdash s : A", DATA), size=120, buff=0.6), r"what typing the redex already told us", GREY_A),
+                B.Panel(B.row(VGroup(q := RoundedRectangle(corner_radius=0.2, width=4.4, height=2.4, stroke_width=6, stroke_color=YES), pix.box("$A$", DATA, 70, w=1.4, h=1.4).move_to(q)), label(r": $B$", font_size=130, color=YES), buff=0.4), r"a real $A$ where an $A$ was assumed: still $B$", YES),
+            ])
         self.clear_scene()
 
     def checked(self):

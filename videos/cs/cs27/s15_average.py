@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -127,27 +131,20 @@ class Average(WatchScene):
         self.clear_scene()
 
     def bridge(self):
-        head = label(r"From hardness to cryptography", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"\textbf{Levin} \ (1986): \ average-case completeness: \ problems hard on average if any "
-                  r"distributional NP problem is", font_size=22, color=WHITE),
-            label(r"\textbf{H\aa stad, \ Impagliazzo, \ Levin, \ Luby} \ (1999): \ any one-way function gives a "
-                  r"pseudorandom generator", font_size=22, color=DATA),
-            label(r"and from those: \ private-key encryption, \ signatures, \ commitments \ (chapter 7): \ "
-                  r"\textbf{Minicrypt}", font_size=22, color=YES),
-            label('Ajtai: specified average-case lattice problems from worst-case approximate lattice assumptions',
-                  font_size=22, color=HEAD),
-            label(r"\textbf{Regev} \ (2005): \ learning with errors; \ the basis of post-quantum public keys \ "
-                  r"(ML-KEM, \ Part 30)", font_size=22, color=LAM),
-            label(r"but basing cryptography on NP-hardness itself seems out of reach \ (Feigenbaum and Fortnow; \ "
-                  r"Bogdanov and Trevisan)", font_size=22, color=NO),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
+        def lattice():
+            pts = VGroup(*[Dot([0.85 * i + 0.3 * j, 0.75 * j, 0], radius=0.09, color=GREY_B) for i in range(-4, 5) for j in range(-2, 3)])
+            q = np.array([1.35, 0.55, 0])
+            return VGroup(pts, Line(q, [1.15, 0.75, 0], stroke_width=7, color=HEAD), Dot(q, radius=0.15, color=NO), Dot([1.15, 0.75, 0], radius=0.15, color=YES))
         with self.voiceover(
             "Average-case complexity provides the bridge from algorithms to cryptographic assumptions. <bookmark mark='a'/> Levin’s distributional problems specify both a language and an efficiently samplable input distribution; the reduction must preserve the relevant average-case guarantees. <bookmark mark='b'/> Håstad, Impagliazzo, Levin and Luby showed that one-way functions imply pseudorandom generators, with the necessary quantitative reductions. <bookmark mark='c'/> Further constructions give fundamental private-key primitives. Public-key encryption requires additional capabilities and does not follow from an arbitrary one-way function by this theorem. <bookmark mark='d'/> Ajtai’s lattice results relate particular average-case problems to specified worst-case approximate lattice problems, with dimension and approximation parameters. <bookmark mark='e'/> Regev’s original LWE result uses a quantum reduction from appropriate worst-case lattice problems under its modulus and noise conditions. <bookmark mark='f'/> Worst-case-to-average-case reductions from unrestricted NP-complete problems face known barriers in particular reduction models. Those barriers do not establish that cryptography is impossible."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.box(r"hard", NO, 80), D.bridge(3.6), B.pic("lock", 2.2), buff=0.6), r"from hardness to secrets", HEAD),
+                B.Panel(B.row(pix.box(r"a problem", DATA, 60), label("+", font_size=100), B.pic("hist", 2.3), buff=0.7), r"Levin, 1986: hard on typical inputs", WHITE),
+                B.Panel(B.row(pix.math(r"x \rightarrow f(x)", DATA, 110), B.arrow(), B.named(pix.bits("0110100111"), r"looks random", GREY_A, 48), buff=0.6), r"any one-way function makes good fake coins", DATA),
+                B.Panel(B.row(B.named(B.pic("key", 1.9), r"private keys", YES, 48), B.named(B.pic("seal", 1.9), r"signatures", YES, 48), B.named(B.crossed(B.pic("key", 1.9)), r"public keys", NO, 48), buff=1.2), r"which gives these, though not public keys", YES),
+                B.Panel(lattice(), r"Ajtai: typical lattices as hard as the worst", HEAD),
+                B.Panel(B.row(pix.math(r"A s + e", LAM, 170), B.arrow(), B.pic("shield_check", 2.3), buff=0.8), r"Regev, 2005: noise that hides a secret", LAM),
+                B.Panel(B.row(pix.box(r"NP-complete", NO, 62), VGroup(a := B.arrow(1.8), pix.cross(0.7).move_to(a)), B.pic("lock", 2.2), buff=0.7), r"known methods cannot start from NP itself", NO),
+            ])
         self.clear_scene()

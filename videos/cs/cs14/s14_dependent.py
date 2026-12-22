@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load, mono
 
@@ -50,35 +54,14 @@ class Dependent(WatchScene):
         self.clear_scene()
 
     def pisigma(self):
-        head = label(r"$\Pi$ and $\Sigma$: \ for all, \ and there exists", font_size=34).to_edge(UP, buff=0.3)
-        pi = VGroup(MathTex(r"\Pi_{n : \mathsf{Nat}}\; \mathsf{Vec}\;A\;n", font_size=40, color=YES),
-                    label(r"a function whose \textit{result type} depends on its argument: \ $\forall n$", font_size=21,
-                          color=GREY_A)).arrange(DOWN, buff=0.15)
-        sg = VGroup(MathTex(r"\Sigma_{n : \mathsf{Nat}}\; \mathsf{Vec}\;A\;n", font_size=40, color=DATA),
-                    label(r"a pair whose \textit{second type} depends on its first: \ $\exists n$", font_size=21,
-                          color=GREY_A)).arrange(DOWN, buff=0.15)
-        VGroup(pi, sg).arrange(RIGHT, buff=1.2).next_to(head, DOWN, buff=0.6)
-        hist = VGroup(
-            label(r"Martin-L\"of's intuitionistic type theory \ (1972--1984): \ mathematics as programs", font_size=22,
-                  color=GREY_A),
-            label(r"the Calculus of Constructions \ (Coquand and Huet, \ 1988) \ $\to$ \ Coq, \ now Rocq", font_size=22,
-                  color=GREY_A),
-            label(r"Agda; \ Lean \ (2013), \ in which mathematicians formalize research proofs", font_size=22,
-                  color=GREY_A),
-            label(r"types contain programs, \ so checking a type may run one: \ that is why they must terminate",
-                  font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.22).next_to(VGroup(pi, sg), DOWN, buff=0.6)
         with self.voiceover("Dependent function and pair types express two forms of evidence. <bookmark mark='a'/> Pi is a function type whose result can depend on its argument, such as a function taking n and returning a vector of length n. It corresponds to universal quantification under the propositions-as-types interpretation. <bookmark mark='b'/> Sigma pairs a witness with evidence depending on that witness: a length together with a vector of that length. It corresponds to an existential statement with explicit data. <bookmark mark='c'/> Martin-Lof's type theories and the calculus of constructions helped build constructive foundations and proof assistants. Rocq, Agda and Lean provide different systems; their kernels and computational features should not be identified with one tiny calculus. <bookmark mark='d'/> When types contain programs, definitional equality may require computation. The trusted logical core needs controlled reduction and recursion to preserve its metatheory. Executable partial or unsafe facilities can exist outside that core, with explicit restrictions on their use in proofs.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(pi), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(sg))
-            vo.wait_until('c')
-            self.play(LaggedStart(*[FadeIn(h) for h in hist[:3]], lag_ratio=0.5), run_time=3)
-            vo.wait_until('d')
-            self.play(FadeIn(hist[3]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math(r"\Pi", YES, 300), pix.math(r"\Sigma", DATA, 300), buff=2.0), r"for all, and there exists", HEAD),
+                B.Panel(B.row(pix.box(r"$n = 3$", DATA, 64), B.arrow(), pix.cells(("a", "b", "c"), color=YES, side=1.3, size=60), buff=0.7), r"$\Pi$: the input decides the result's type", YES),
+                B.Panel(VGroup(q := RoundedRectangle(corner_radius=0.2, width=8.6, height=2.6, stroke_width=5, stroke_color=DATA), B.row(pix.box("3", DATA, 80, w=1.5, h=1.5), label(",", font_size=120), pix.cells(("a", "b", "c"), color=YES, side=1.3, size=60), buff=0.5).move_to(q)), r"$\Sigma$: a length, with a vector that long", DATA),
+                B.Panel(B.row(*[pix.box(t, c, 60) for t, c in ((r"Rocq", HEAD), (r"Agda", DATA), (r"Lean", YES))], D.book(1.6, LAM), buff=0.7), r"proof assistants, each its own system", GREY_A),
+                B.Panel(B.row(pix.math(r"\mathsf{Vec}\,A\,(1 + 2)", DATA, 90), label("=", font_size=110), pix.math(r"\mathsf{Vec}\,A\,3", YES, 90), buff=0.5), r"checking a type may run a program: it must end", HEAD),
+            ])
         self.clear_scene()
 
     def linear(self):

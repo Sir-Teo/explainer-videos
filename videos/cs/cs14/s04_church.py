@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, church_boxes,
                                    grid_table, load, mono)
@@ -144,27 +148,11 @@ class Church(WatchScene):
         self.clear_scene()
 
     def lists(self):
-        head = label(r"Lists are folds", font_size=36).to_edge(UP, buff=0.3)
-        defs = VGroup(
-            MathTex(r"\mathsf{nil} = \lambda c\,n.\; n \qquad \mathsf{cons}\;h\;t = \lambda c\,n.\; c\;h\;(t\;c\;n)",
-                    font_size=32),
-            MathTex(r"[1, 2, 3] \;=\; \lambda c\,n.\; c\;1\;(c\;2\;(c\;3\;n))", font_size=32, color=YES),
-        ).arrange(DOWN, buff=0.35).next_to(head, DOWN, buff=0.5)
-        uses = VGroup(
-            label(r"a list \textit{is} its own loop: \ give it $c = +$ and $n = 0$, \ and it sums itself", font_size=22,
-                  color=GREY_A),
-            label(r"the same idea as the numerals: \ a structure is what you can do with it", font_size=22,
-                  color=GREY_A),
-            label(r"so booleans, \ numbers, \ pairs, \ lists: \ all from $\lambda$, \ variables and application",
-                  font_size=24, color=HEAD),
-        ).arrange(DOWN, buff=0.25).next_to(defs, DOWN, buff=0.55)
         with self.voiceover("Lists follow the same pattern. <bookmark mark='a'/> A list is a function of two arguments, c and n. The empty list returns n. A list with head h and tail t applies c to h and to whatever the tail produces. So the list one, two, three is c one, c two, c three, n. <bookmark mark='b'/> A list is its own loop: hand it addition for c and zero for n, and it sums itself. The same idea made the numerals work: a data structure is defined by what you can do with it. <bookmark mark='c'/> Booleans, numbers, pairs and lists, built from lambda, variables and application, and nothing else.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(defs), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(uses[:2]))
-            vo.wait_until('c')
-            self.play(FadeIn(uses[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.cells((1, 2, 3), color=YES, side=1.7, size=80), r"what is a list, made of functions?", HEAD),
+                B.Panel(pix.lines(r"\mathsf{nil} = \lambda c\,n.\; n", (r"[1,2,3] = \lambda c\,n.\; c\;1\;(c\;2\;(c\;3\;n))", YES), size=84, buff=0.7, align=ORIGIN), r"nil gives $n$; each item applies $c$", YES),
+                B.Panel(B.row(pix.tree(("+", "1", ("+", "2", ("+", "3", "0"))), dx=1.3, dy=0.95, r=0.38, color=DATA), B.arrow(), label("6", font_size=170, color=YES), buff=0.7), r"$c = +$, $n = 0$: the list sums itself", HEAD),
+                B.Panel(B.row(pix.math(r"\lambda", LAM, 260), B.arrow(), B.many(lambda k: pix.box((r"true", r"3", r"$(a, b)$", r"[1, 2]")[k], (CTRL, DATA, FUNC, YES)[k], 50, w=2.4), 4, 2, 0.35), buff=0.8), r"all from $\lambda$, and nothing else", HEAD),
+            ])
         self.clear_scene()

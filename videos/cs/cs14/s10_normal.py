@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, load, mono, region
 
@@ -50,32 +54,14 @@ class Normalization(WatchScene):
         self.clear_scene()
 
     def theorem(self):
-        head = label(r"Strong normalization \ (Tait, \ 1967)", font_size=34).to_edge(UP, buff=0.3)
-        thm = label(r"every well-typed term of the simply typed calculus reaches a normal form, \ by \textit{every} "
-                    r"reduction order", font_size=24, color=HEAD).next_to(head, DOWN, buff=0.5)
-        why = VGroup(
-            label(r"the obvious induction fails: \ a step can make a term \textit{bigger}", font_size=22, color=NO),
-            label(r"Tait's idea: \ a stronger property, \ defined by induction on the \textit{type}", font_size=22,
-                  color=GREY_A),
-            MathTex(r"\mathrm{R}_{\mathsf{Nat}} = \{\, t \text{ that terminate} \,\}", font_size=32),
-            MathTex(r"\mathrm{R}_{A \to B} = \{\, f \;:\; f\,a \in \mathrm{R}_B \text{ for every } a \in "
-                    r"\mathrm{R}_A \,\}", font_size=32),
-            label(r"show every typed term is in $\mathrm{R}$; \ everything in $\mathrm{R}$ terminates", font_size=22,
-                  color=YES),
-            label(r"the method of \textbf{logical relations}: \ the workhorse of type theory since", font_size=21,
-                  color=GREY_B),
-        ).arrange(DOWN, buff=0.22).next_to(thm, DOWN, buff=0.5)
         with self.voiceover("In fact no typed term runs forever. <bookmark mark='a'/> William Tait proved in 1967 that every well-typed term of the simply typed calculus reaches a normal form, whichever order of reduction you choose. <bookmark mark='b'/> The obvious proof by induction on the size of the term fails, because a beta step can make a term bigger, by copying its argument. <bookmark mark='c'/> Tait's idea was to prove something stronger, defined by induction on the type. A number is good if it terminates. A function is good if it sends every good argument to a good result. <bookmark mark='d'/> Then show that every typed term is good, and every good term terminates. This method, now called logical relations, has been the workhorse of type theory ever since.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(thm), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(why[0]))
-            vo.wait_until('c')
-            self.play(FadeIn(why[1:4]))
-            vo.wait_until('d')
-            self.play(FadeIn(why[4:]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box(r"typed term", YES, 60), B.arrow(), pix.math(r"\infty", GREY_B, 240), pix.cross(1.3), buff=0.8), r"no typed term runs forever", HEAD),
+                B.Panel(pix.graph({"a": (0, 0), "b": (2.0, 1.2), "c": (2.0, -1.2), "e": (3.7, 0), "d": (5.6, 0)}, ["ab", "ac", "be", "ce", "ed", "bd", "cd"], directed=True, names={k: "" for k in "abced"}, colors={"d": YES}, r=0.4), r"Tait, 1967: every order of reduction ends", HEAD),
+                B.Panel(B.row(pix.math(r"(\lambda x.\,f\,x\,x)\,", LAM, 90), pix.box("$s$", NO, 60, w=1.2), B.arrow(), pix.math("f", LAM, 90), pix.box("$s$", NO, 60, w=1.2), pix.box("$s$", NO, 60, w=1.2), buff=0.4), r"size will not do: a step can copy, and grow", NO),
+                B.Panel(B.row(pix.box(r"good input", DATA, 56), B.arrow(), pix.box(r"$f$", FUNC, 80, w=1.6, h=1.6), B.arrow(), pix.box(r"good result", YES, 56), buff=0.35), r"a good function keeps good things good", FUNC),
+                B.Panel(B.row(pix.box(r"typed", DATA, 60), B.arrow(), pix.box(r"good", HEAD, 60), B.arrow(), pix.box(r"terminates", YES, 60), buff=0.4), r"logical relations", YES),
+            ])
         self.clear_scene()
 
     def measured(self):

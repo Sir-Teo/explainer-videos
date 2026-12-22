@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono)
 
@@ -95,26 +99,18 @@ class Pcp(WatchScene):
         self.clear_scene()
 
     def dinur(self):
-        head = label(r"Dinur's proof \ (2005): \ amplify the gap", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"view the PCP theorem as a statement about constraint graphs: \ some constant fraction of "
-                  r"constraints must be violated", font_size=21, color=WHITE),
-            label(r"start: \ an NP-hard graph where unsatisfiable means \textbf{at least one} violated constraint",
-                  font_size=21, color=DATA),
-            label('gap amplification: expander powering gives controlled constant-factor growth', font_size=21, color=HEAD),
-            label(r"then shrink the alphabet back down \ (composition), \ losing only a constant", font_size=21,
-                  color=LAM),
-            label(r"after $O(\log n)$ steps: \ a constant fraction violated, \ in polynomial size: \ the PCP theorem",
-                  font_size=21, color=YES),
-            label(r"a 1992 proof of algebra and coding theory, \ redone combinatorially in about 40 pages",
-                  font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.55)
+        def cons(bad):
+            return pix.ring(9, 1.7, chords=[(0, 3), (2, 6), (4, 7), (1, 5), (3, 8)], edge=YES, color=DATA) if not bad else VGroup(*[g for g in (pix.ring(9, 1.7, chords=[(0, 3), (2, 6), (4, 7), (1, 5), (3, 8)], edge=GREY_D, color=DATA, hot=bad, hue=NO),)])
         with self.voiceover(
             "Dinur’s combinatorial PCP proof amplifies a constraint-satisfaction gap. <bookmark mark='a'/> A constraint graph represents a verifier: an assignment to its labels must satisfy all constraints in a yes-instance. <bookmark mark='b'/> Initially, a no-instance may force only an inverse-polynomial fraction of constraints to fail. <bookmark mark='c'/> Expander-based powering increases a sufficiently small gap by a controlled constant factor; it also changes the alphabet and graph size. <bookmark mark='d'/> Alphabet reduction and composition control that growth. These steps require careful completeness and size analysis; the gap does not double without limits. <bookmark mark='e'/> After logarithmically many amplification stages, the no-instance has a constant unsatisfied fraction while the total construction remains polynomial. <bookmark mark='f'/> This gives the PCP theorem through a combinatorial route."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.box(r"tiny gap", NO, 50), B.arrow(), pix.box(r"big gap", NO, 100), buff=0.8), r"Dinur's proof: amplify the gap", HEAD),
+                B.Panel(cons(()), r"a graph of constraints, one for each edge", WHITE),
+                B.Panel(cons(((0, 1),)), r"a false case may break only one", DATA),
+                B.Panel(cons(((0, 1), (2, 6), (4, 7), (1, 2))), r"powering an expander spreads the failure", HEAD),
+                B.Panel(B.row(pix.cells("abcdefgh", color=LAM, side=0.75, size=36), B.arrow(), pix.cells("01", color=YES, side=1.1), buff=0.6), r"then shrink the alphabet again", LAM),
+                B.Panel(B.plot((lambda x: min(0.85, 0.02 * 2 ** (7 * x)), YES), w=7, h=3.2), r"after $\log n$ stages: a constant share fails (schematic)", YES),
+                B.Panel(B.row(pix.box(r"PCP theorem", YES, 80), pix.tick(1.3), buff=0.7), r"proved by combinatorics alone", GREY_A),
+            ])
         self.clear_scene()

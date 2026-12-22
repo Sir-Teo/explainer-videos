@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, deriv_tree, grid_table, load,
                                    mono, term_tex)
@@ -44,66 +48,25 @@ class Types(WatchScene):
         self.clear_scene()
 
     def syntax(self):
-        head = label(r"The simply typed $\lambda$-calculus", font_size=36).to_edge(UP, buff=0.3)
-        g = VGroup(
-            MathTex(r"T \;::=\; \mathsf{Bool} \;\mid\; \mathsf{Nat} \;\mid\; T \to T", font_size=42),
-            MathTex(r"t \;::=\; x \;\mid\; \lambda x{:}T.\; t \;\mid\; t\;t \;\mid\; \mathsf{true} \mid \mathsf{false} "
-                    r"\mid \mathsf{if}\;t\;t\;t \mid 0 \mid \mathsf{succ}\;t \mid \mathsf{pred}\;t \mid \mathsf{iszero}\;t",
-                    font_size=32),
-        ).arrange(DOWN, buff=0.4).next_to(head, DOWN, buff=0.6)
-        pts = VGroup(
-            label(r"every parameter carries a type: \ $\lambda x{:}\mathsf{Nat}.\; \mathsf{succ}\;x$", font_size=23,
-                  color=GREY_A),
-            label(r"$A \to B$: \ the functions from $A$ to $B$; \ $\mathsf{Nat} \to \mathsf{Nat} \to \mathsf{Nat}$ "
-                  r"\ takes two numbers", font_size=23, color=GREY_A),
-            label(r"Church, \ 1940: \ types were invented to keep logic consistent", font_size=22, color=HEAD),
-        ).arrange(DOWN, buff=0.25).next_to(g, DOWN, buff=0.6)
         with self.voiceover("The simply typed lambda calculus adds types to the language. <bookmark mark='a'/> A type is bool, or nat, or a function type A arrow B. <bookmark mark='b'/> Terms are as before, with booleans, numbers and their operations, except that every lambda states the type of its parameter. <bookmark mark='c'/> A arrow B is the type of functions from A to B. Arrows group to the right, so nat to nat to nat is a function of two numbers. <bookmark mark='d'/> Church introduced this system in 1940, not for programming, but to keep logic consistent: the untyped calculus could express paradoxes.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(Write(g[0]), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(Write(g[1]), FadeIn(pts[0]))
-            vo.wait_until('c')
-            self.play(FadeIn(pts[1]))
-            vo.wait_until('d')
-            self.play(FadeIn(pts[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math(r"\lambda x.\,t", LAM, 150), label("+", font_size=110), pix.box(r"types", HEAD, 80), buff=0.7), r"add types to the calculus", HEAD),
+                B.Panel(B.row(*[pix.box(rf"$\mathsf{{{t}}}$", c, 72, w=2.6, h=1.4) for t, c in (("Bool", CTRL), ("Nat", DATA))], pix.box(r"$A \to B$", FUNC, 72, w=3.2, h=1.4), buff=0.6), r"three kinds of type", DATA),
+                B.Panel(pix.math((("\\lambda x", LAM), ("{:}\\mathsf{Nat}", HEAD), (".\\;\\mathsf{succ}\\;x", LAM)), 150), r"every parameter states its type", LAM),
+                B.Panel(pix.over(pix.math(r"\mathsf{Nat} \to (\mathsf{Nat} \to \mathsf{Nat})", FUNC, 110), B.row(pix.box("2", DATA, 60), pix.box("3", DATA, 60), B.arrow(), pix.box("5", YES, 60), buff=0.5), buff=0.7), r"a function of two numbers", FUNC),
+                B.Panel(B.row(D.book(1.8, HEAD), pix.math(r"P \Rightarrow \neg P", NO, 110), pix.cross(1.2), buff=1.0), r"Church, 1940: types to keep logic consistent", HEAD),
+            ])
         self.clear_scene()
 
     def rules(self):
-        head = label(r"Typing rules", font_size=36).to_edge(UP, buff=0.3)
-        rs = VGroup(
-            MathTex(r"\frac{x{:}T \in \Gamma}{\Gamma \vdash x : T}\;\textsc{Var}", font_size=34),
-            MathTex(r"\frac{\Gamma,\, x{:}A \vdash t : B}{\Gamma \vdash \lambda x{:}A.\, t \;:\; A \to B}\;\textsc{Abs}",
-                    font_size=34),
-            MathTex(r"\frac{\Gamma \vdash f : A \to B \qquad \Gamma \vdash a : A}{\Gamma \vdash f\;a : B}\;\textsc{App}",
-                    font_size=34),
-        ).arrange(RIGHT, buff=0.7).next_to(head, DOWN, buff=0.6)
-        if rs.width > 13:
-            rs.scale_to_fit_width(13)
-        rs2 = VGroup(
-            MathTex(r"\frac{\Gamma \vdash t : \mathsf{Nat}}{\Gamma \vdash \mathsf{succ}\;t : \mathsf{Nat}}", font_size=32),
-            MathTex(r"\frac{\Gamma \vdash c : \mathsf{Bool} \quad \Gamma \vdash a : T \quad \Gamma \vdash b : T}"
-                    r"{\Gamma \vdash \mathsf{if}\;c\;a\;b : T}", font_size=32),
-        ).arrange(RIGHT, buff=0.9).next_to(rs, DOWN, buff=0.6)
-        pts = VGroup(
-            label(r"\textsc{Abs}: \ to type a function, \ assume its parameter has its declared type, \ type the body",
-                  font_size=21, color=GREY_A),
-            label(r"\textsc{App}: \ a function from $A$ accepts only an $A$", font_size=21, color=GREY_A),
-            label(r"\textsc{If}: \ both branches must have the same type", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.15, aligned_edge=LEFT).next_to(rs2, DOWN, buff=0.5)
         with self.voiceover("The type checker applies a handful of rules, written as in Part 13: what must be known above the line, what follows below. <bookmark mark='a'/> A variable has the type the context gives it. <bookmark mark='b'/> To type a function, assume its parameter has the declared type, and type the body; the function's type is the arrow from one to the other. <bookmark mark='c'/> A function from A to B, applied to an A, gives a B, and only an A will do. <bookmark mark='d'/> The successor of a number is a number, and an if needs a boolean condition and two branches of the same type. That is the whole checker.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(FadeIn(rs[0]), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(FadeIn(rs[1]), FadeIn(pts[0]))
-            vo.wait_until('c')
-            self.play(FadeIn(rs[2]), FadeIn(pts[1]))
-            vo.wait_until('d')
-            self.play(FadeIn(rs2), FadeIn(pts[2]))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.over(label(r"what must be known", font_size=64, color=DATA), Line(LEFT * 3.6, RIGHT * 3.6, stroke_width=6), label(r"what follows", font_size=64, color=YES), buff=0.35), r"how to read a rule", HEAD),
+                B.Panel(pix.rule(r"x{:}T \in \Gamma", r"\Gamma \vdash x : T", size=100), r"a variable: ask the context", DATA),
+                B.Panel(pix.rule(r"\Gamma,\, x{:}A \vdash t : B", r"\Gamma \vdash \lambda x{:}A.\,t \,:\, A \to B", size=96), r"a function: assume the input, type the body", LAM),
+                B.Panel(pix.rule(r"\Gamma \vdash f : A \to B \qquad \Gamma \vdash a : A", r"\Gamma \vdash f\;a : B", size=92), r"a call: only an $A$ will do", FUNC),
+                B.Panel(pix.rule(r"\Gamma \vdash c : \mathsf{Bool} \quad \Gamma \vdash a : T \quad \Gamma \vdash b : T", r"\Gamma \vdash \mathsf{if}\;c\;a\;b : T", size=84), r"an if: two branches, one type", CTRL),
+            ])
         self.clear_scene()
 
     def derivation(self):

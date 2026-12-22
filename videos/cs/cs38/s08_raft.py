@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, ROLEC, YES, box, grid_table, load)
 
@@ -164,21 +168,6 @@ class Raft(WatchScene):
     def commit_rule(self):
         r = load("raft")
         bug = r["commit-old-term"]
-        head = label(r"The commit rule, \ and the subtle part", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"an entry is \textbf{committed} once the leader that created it has it on a majority; \ "
-                          r"committed entries are applied to the state machine", 12.4, font_size=23, color=WHITE),
-            wrapped_label(r"\textbf{the election restriction} \ (vote only for logs at least as up to date) \ plus "
-                          r"majority intersection gives \textbf{leader completeness}: \ every committed entry is in "
-                          r"every later leader's log", 12.4, font_size=23, color=YES),
-            wrapped_label(r"\textbf{but}: \ a new leader must not count replicas of an \textit{older} term's entry to "
-                          r"commit it; \ such an entry can be on a majority and still be overwritten \ (the paper's "
-                          r"Figure 8). \ It commits them only indirectly, \ by committing an entry of its own term "
-                          r"after them.", 12.4, font_size=23, color=NO),
-            wrapped_label(rf"we planted that bug: \ in 1{{,}}000 random fault schedules, \ "
-                          rf"{bug['violating_runs']} exposed it \ (schedule {bug['first']['seed']}: \ "
-                          rf"``{bug['first']['violation'][1]}'')", 12.4, font_size=22, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "When is an entry safe? <bookmark mark='a'/> An entry is committed once the leader that created it "
             "has stored it on a majority of servers, and committed entries are applied, in order, to each "
@@ -193,11 +182,13 @@ class Raft(WatchScene):
             "fault schedules, it was exposed once: a later leader lacked an entry that had been committed. The bug "
             "is real, and random testing barely finds it."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.cells(("x=1", "y=4", "x=2"), color=DATA, side=1.9, size=54), r"when is an entry safe?", HEAD),
+                B.Panel(B.row(*[pix.box("x=2", YES if k < 3 else GREY_D, 54, w=1.7, h=1.3) for k in range(5)], buff=0.35), r"committed: stored on a majority", WHITE),
+                B.Panel(B.row(*[VGroup(pix.box("x=2" if k < 3 else "", YES if k < 3 else GREY_D, 46, w=1.6, h=1.1), D.person(1.2, HEAD if k >= 2 else GREY_D)).arrange(DOWN, buff=0.25) for k in range(5)], buff=0.35), r"some voter holds it, so the winner must too", YES),
+                B.Panel(B.row(*[VGroup(pix.box(t, c, 46, w=2.0, h=1.1)) for t, c in ((r"old term", NO), (r"old term", NO), (r"old term", NO))], B.arrow(), B.crossed(pix.box(r"safe", GREY_B, 60)), buff=0.35), r"counting an old term's copies is not enough", NO),
+                B.Panel(B.row(B.named(B.say_("1", NO, 200), r"in 1000 runs", GREY_A, 54), D.magnifier(1.1), buff=1.3), r"we planted the bug: random tests saw it once", HEAD),
+            ])
         self.clear_scene()
 
 

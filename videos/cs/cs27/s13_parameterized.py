@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, sci, words)
 
@@ -49,26 +53,20 @@ class Parameterized(WatchScene):
         self.clear_scene()
 
     def theory(self):
-        head = label(r"FPT, \ W[1], \ and treewidth", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"\textbf{FPT}: \ solvable in $f(k) \cdot n^{O(1)}$ for some function $f$ \ (Downey and Fellows)",
-                  font_size=22, color=WHITE),
-            label('vertex cover is FPT; dated example: $O(1.2738^k+kn)$ (Chen--Kanj--Xia, 2010)', font_size=22,
-                  color=YES),
-            label('$k$-clique is W[1]-hard; no FPT algorithm unless FPT = W[1]', font_size=22, color=NO),
-            label(r"\textbf{treewidth}: \ how tree-like a graph is \ (Robertson and Seymour)", font_size=22,
-                  color=DATA),
-            label(r"Courcelle \ (1990): \ any property expressible in monadic second-order logic \\ is linear-time on "
-                  r"graphs of bounded treewidth", font_size=22, color=HEAD),
-            label(r"colouring, \ Hamiltonicity, \ independent set: \ easy on trees, \ series-parallel circuits, \ "
-                  r"many real networks", font_size=21, color=GREY_A),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
+        def bags():
+            at = {"abc": (0, 1.3), "bcd": (-2.6, -0.6), "ace": (2.6, -0.6)}
+            m = {t: pix.box(" ".join(t), DATA, 56, w=2.6, h=1.2).move_to([x, y, 0]) for t, (x, y) in at.items()}
+            return VGroup(*[Line(m["abc"].get_bottom(), m[t].get_top(), stroke_width=7, color=GREY_B) for t in ("bcd", "ace")], *m.values())
         with self.voiceover(
             "Fixed-parameter tractability has a precise runtime definition. <bookmark mark='a'/> FPT means time f of k times n to a constant exponent independent of k. <bookmark mark='b'/> Vertex cover is FPT; the displayed one-point-two-seven-three-eight-to-the-k bound is a dated 2010 algorithmic example, not a verified current-record claim. <bookmark mark='c'/> Parameterized clique is W-one-hard. An FPT algorithm would collapse FPT and W-one; this does not rule out every improvement to the naive n-to-the-k enumeration. Stronger exponent barriers require stronger assumptions such as ETH. <bookmark mark='d'/> Treewidth measures how a graph can be decomposed into a tree of small overlapping bags. <bookmark mark='e'/> Courcelle’s theorem gives linear input-size dependence for each fixed monadic-second-order formula and fixed treewidth bound, with parameter-dependent constants and decomposition conditions. <bookmark mark='f'/> Colouring with a fixed palette, Hamiltonicity and independent-set variants illustrate this structural approach. Arbitrary formulas and unbounded treewidth are outside that fixed-parameter statement."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(pix.math(r"n", DATA, 230), pix.math(r"k", HEAD, 230), buff=2.0), r"two sizes: the input, and a parameter", HEAD),
+                B.Panel(pix.math((("f(k)", HEAD), ("\\,\\cdot\\,", GREY_A), ("n^{O(1)}", DATA)), 180), r"FPT: the explosion stays in $k$", WHITE),
+                B.Panel(pix.math((("1.2738^{k}", HEAD), ("\\;+\\;", GREY_A), ("k\\,n", DATA)), 160), r"vertex cover, 2010", YES),
+                B.Panel(B.row(pix.ring(5, 1.5, chords=[(0, 2), (0, 3), (1, 3), (1, 4), (2, 4)], color=NO), pix.math(r"n^{k}", NO, 170), buff=1.4), r"cliques seem to need $k$ in the exponent", NO),
+                B.Panel(bags(), r"treewidth: a tree of small overlapping bags", DATA),
+                B.Panel(B.row(pix.box(r"any MSO formula", LAM, 54), label("+", font_size=90), pix.box(r"small treewidth", DATA, 54), B.arrow(), pix.math("O(n)", YES, 90), buff=0.35), r"Courcelle, 1990", HEAD),
+                B.Panel(pix.graph({0: (0, 0), 1: (1.6, 1), 2: (1.6, -1), 3: (3.2, 0), 4: (4.8, 1), 5: (4.8, -1), 6: (6.4, 0)}, [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5), (4, 6), (5, 6)], names={k: "" for k in range(7)}, colors={0: DATA, 1: YES, 2: YES, 3: DATA, 4: NO, 5: NO, 6: DATA}, r=0.42), r"colouring becomes easy when a graph is tree-like", GREY_A),
+            ])
         self.clear_scene()

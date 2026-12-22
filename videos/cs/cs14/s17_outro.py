@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.cs.lam import parse
@@ -110,21 +114,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 15, \ Runtimes", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"closures and environments", LAM), (r"continuations: \ the stack as data", CTRL),
-            (r"a bytecode VM", DATA), (r"garbage collection, \ in three colours", YES))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"a program needs a place to live: \ what does it cost to run a language like this?", font_size=26,
-                  color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time. The lambda core gets a runtime: closures and environments instead of substitution, "
-            "continuations that turn the stack into data, a bytecode virtual machine, and a garbage collector kept "
+            "Next time. The lambda core gets a runtime: <bookmark mark='a'/> closures and environments instead of substitution, "
+            "<bookmark mark='b'/> continuations that turn the stack into data, <bookmark mark='c'/> a bytecode virtual machine, <bookmark mark='d'/> and a garbage collector kept "
             "correct by an invariant stated in three colours. Part 15, Runtimes."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.math(r"\lambda", LAM, 240), B.arrow(), D.laptop(3.0), buff=0.9), r"next: Part 15, Runtimes", HEAD),
+                B.Panel(B.row(pix.math(r"\lambda y.\,x + y", LAM, 100), label("+", font_size=100), pix.box(r"$x = 3$", DATA, 64), buff=0.5), r"closures and environments", LAM),
+                B.Panel(B.row(pix.over(*[pix.box(t, CTRL, 44, w=2.6) for t in (r"frame", r"frame", r"frame")], buff=0.12), B.arrow(), pix.box(r"a value", DATA, 60), buff=0.7), r"the stack becomes data", CTRL),
+                B.Panel(pix.code("PUSH 2", "PUSH 3", "ADD", size=60, hot=(2,)), r"a bytecode machine", DATA),
+                B.Panel(B.row(*[Circle(radius=0.85, stroke_width=5, stroke_color=GREY_A, fill_color=c, fill_opacity=1) for c in (WHITE, GREY_C, BLACK)], buff=0.8), r"garbage collection, in three colours", YES),
+            ])
         self.clear_scene()
 
     def references(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -109,24 +113,15 @@ class Communication(WatchScene):
                               "collapse a small-width formula to a shallow decision tree.")
 
     def streaming(self):
-        head = label(r"Why streaming algorithms must approximate", font_size=32).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"a streaming algorithm with $s$ bits of memory is a one-way protocol: \\ Alice runs it on her half "
-                  r"of the stream \ and sends the $s$ bits to Bob", font_size=22, color=WHITE),
-            label(r"so a stream question that would solve disjointness needs $s = \Omega(n)$", font_size=22,
-                  color=DATA),
-            label('one-pass exact distinct counts and higher moments have hard instances; $F_1$ is a counter',
-                  font_size=22, color=NO),
-            label(r"Alon, \ Matias and Szegedy \ (1996): \ the lower bounds behind Part 20's sketches", font_size=22,
-                  color=HEAD),
-            label(r"so HyperLogLog and Count-Min approximate \textbf{because they must}", font_size=22, color=YES),
-        ).arrange(DOWN, buff=0.38).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             "Communication lower bounds explain some streaming-space limits. <bookmark mark='a'/> In a one-pass protocol, Alice processes the first portion of a stream and sends its memory state to Bob, who processes the rest. A streaming algorithm using s bits therefore yields a one-way communication protocol using s bits. <bookmark mark='b'/> For a suitably encoded disjointness problem over a growing universe, this yields linear worst-case space bounds even with bounded error. <bookmark mark='c'/> Exact distinct counting and higher frequency moments have hard instances in the relevant models. The first frequency moment in an insertion-only stream is simply the stream length and needs only a counter. <bookmark mark='d'/> The Alon–Matias–Szegedy results establish specific approximation and space trade-offs, rather than a universal lower bound for every statistic. <bookmark mark='e'/> HyperLogLog and Count-Min choose approximation to obtain useful small-space guarantees. The pass count, update model, universe size and desired error remain part of each statement."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcde", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("stream", 2.6), pix.box(r"small memory", HEAD, 56), buff=0.9), r"why must a sketch approximate?", HEAD),
+                B.Panel(B.row(B.named(D.person(2.2, DATA), r"Alice", DATA, 48), VGroup(a := B.arrow(2.4, HEAD), label(r"$s$ bits", font_size=60, color=HEAD).next_to(a, UP, buff=0.2)), B.named(D.person(2.2, LAM), r"Bob", LAM, 48), buff=0.7), r"half a stream each: send the memory across", WHITE),
+                B.Panel(B.row(pix.over(pix.cells("10110", colors=[YES if c == "1" else GREY_D for c in "10110"], side=0.95), pix.cells("01001", colors=[LAM if c == "1" else GREY_D for c in "01001"], side=0.95), buff=0.3), pix.math(r"s = \Omega(n)", DATA, 130), buff=1.0), r"do they share an item? that needs $n$ bits", DATA),
+                B.Panel(B.row(B.named(pix.cross(1.3), r"distinct items, exactly", NO, 48), B.named(pix.tick(1.4), r"length: just a counter", YES, 48), buff=1.6), r"some statistics are hard, one is trivial", NO),
+                B.Panel(B.row(pix.box(r"memory", DATA, 60), pix.over(B.arrow(1.6), B.arrow(1.6).rotate(PI), buff=0.3), pix.box(r"error", NO, 60), buff=0.6), r"Alon, Matias, Szegedy: space against error", HEAD),
+                B.Panel(B.row(pix.mono("1,000,000", GREY_B, 70), label(r"$\approx$", font_size=130, color=YES), pix.mono("1,013,000", YES, 70), buff=0.5), r"so HyperLogLog estimates, because it must", YES),
+            ])
         self.clear_scene()

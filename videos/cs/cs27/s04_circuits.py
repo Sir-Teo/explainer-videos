@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import random
 
 from explainer.cs import *  # noqa: F403
@@ -23,28 +27,25 @@ class Circuits(WatchScene):
         self.chapter(3, r"Circuit lower bounds", r"Which functions need big circuits?", lit=(1981, 2011), extra=((1986, r"H\aa stad's switching lemma"), (2011, r"Williams")), part=PART, said="Chapter three. Circuit lower bounds.")
 
     def karp_lipton(self):
-        head = label(r"Why circuits?", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"P/poly: \ a polynomial-size circuit for each input length \ (no uniformity)", font_size=22,
-                  color=WHITE),
-            label(r"P $\subseteq$ P/poly, \ and BPP $\subseteq$ P/poly \ (chapter 1)", font_size=22, color=DATA),
-            label(r"so to show P $\ne$ NP, \ it would suffice to show SAT $\notin$ P/poly: \ a pure counting of gates",
-                  font_size=22, color=HEAD),
-            label(r"Karp and Lipton \ (1980): \ if NP $\subseteq$ P/poly, \ the polynomial hierarchy collapses to "
-                  r"its second level", font_size=22, color=NO),
-            label(r"so most believe SAT needs superpolynomial circuits: \ but proving it is the barrier of Part 26",
-                  font_size=22, color=GREY_A),
-            label(r"what we \textbf{can} prove: \ restricted circuits. \ First, \ constant depth", font_size=22,
-                  color=YES),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
+        def nest(*layers):
+            # classes inside classes, the largest first
+            g, w, h = VGroup(), 8.4, 4.0
+            for k, (t, c) in enumerate(layers):
+                e = Ellipse(width=w - 2.6 * k, height=h - 1.15 * k, stroke_width=6, color=c, fill_opacity=0.08).shift(DOWN * 0.42 * k)
+                g.add(e, label(t, font_size=52, color=c).move_to(e.get_top() + DOWN * 0.42))
+            return g
         with self.voiceover(
             "Circuits give a sufficient route to separating P from NP. <bookmark mark='a'/> P over poly allows a nonuniform family, with one circuit per input length and a common polynomial size bound. <bookmark mark='b'/> Every P language and, by Adleman’s argument, every BPP language has such a family. <bookmark mark='c'/> Proving SAT has no polynomial-size circuit family would imply P differs from NP, and would establish the stronger statement that NP is not contained in P over poly. It is a sufficient route, not an equivalence. <bookmark mark='d'/> Karp and Lipton showed that if NP were contained in P over poly, the polynomial hierarchy would collapse to its second level. <bookmark mark='e'/> These implications explain the interest in circuit lower bounds while retaining the natural-proof and other barriers discussed in Part 26. <bookmark mark='f'/>"
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("gate", 3.0), label("?", font_size=170, color=HEAD), buff=0.9), r"why study circuits?", HEAD),
+                B.Panel(B.row(*[B.named(B.many(lambda k: pix.box("", DATA, 10, w=0.45, h=0.35), m, min(m, 4), 0.1), rf"$n = {n}$", GREY_A, 48) for n, m in ((2, 2), (3, 4), (4, 8), (5, 16))], buff=1.0), r"P/poly: one small circuit for each length", WHITE),
+                B.Panel(nest((r"P/poly", DATA), (r"BPP", LAM), (r"P", YES)), r"every P and BPP problem has such circuits", DATA),
+                B.Panel(B.row(pix.math(r"\mathrm{SAT} \notin \mathrm{P/poly}", HEAD, 110), B.arrow(), pix.math(r"\mathrm{P} \ne \mathrm{NP}", YES, 110), buff=0.6), r"enough to separate them, though not required", HEAD),
+                B.Panel(B.row(pix.over(pix.cross(0.8), *[pix.box(t, c, 44, w=2.4) for t, c in ((r"$\Sigma_3$", GREY_D), (r"$\Sigma_2$", NO), (r"NP", DATA))], buff=0.15), label(r"if NP $\subseteq$ P/poly", font_size=70, color=NO), buff=1.2), r"Karp and Lipton: the hierarchy collapses", NO),
+                B.Panel(B.row(B.pic("lock", 2.4), pix.box(r"natural proofs", NO, 60), buff=0.8), r"but Part 26's barriers still stand", GREY_A),
+                B.Panel(B.row(pix.math(r"\wedge\;\vee\;\neg", YES, 180), label(r"constant depth", font_size=70, color=YES), buff=0.9), r"start with what can be proved", YES),
+            ])
         self.clear_scene()
 
     def restriction(self):

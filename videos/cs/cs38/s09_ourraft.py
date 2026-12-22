@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, PROCC, YES, axes, box, grid_table, load,
                                    trace)
@@ -197,21 +201,13 @@ class OurRaft(WatchScene):
         self.clear_scene()
 
     def reads(self):
-        head = label(r"Reading without lying", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"a leader that answers reads from its own state may be \textbf{deposed} without knowing "
-                          r"it: \ partitioned away, \ while a new leader commits writes", 12.4, font_size=25,
-                          color=NO),
-            wrapped_label(r"\textbf{linearizable reads}: \ confirm leadership with a round of heartbeats to a "
-                          r"majority before answering \ (ReadIndex), \ or put the read in the log", 12.4,
-                          font_size=25, color=YES),
-            wrapped_label(r"\textbf{leases}: \ followers promise not to elect anyone for a lease period, \ so the "
-                          r"leader can answer alone \ --- \ if clocks drift by less than the safety margin", 12.4,
-                          font_size=25, color=HEAD),
-            wrapped_label(r"with a 10 s lease and clocks drifting 100 ppm, \ the margin must exceed 2 ms; \ a paused "
-                          r"process \ (a long garbage collection, \ Part 15) \ can break any lease", 12.4,
-                          font_size=24, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.55)
+        def pebbles(states, h=1.7, gap=0.5):
+            # a row of machines: "y" up, "n" crashed, "?" unknown, "l" the leader
+            out = VGroup()
+            for s in states:
+                m = D.laptop(1.7, screen={"y": YES, "n": GREY_D, "?": GREY_C, "l": HEAD, "d": DATA}[s])
+                out.add(VGroup(m, pix.cross(0.9).move_to(m)) if s == "n" else m)
+            return out.arrange(RIGHT, buff=gap)
         with self.voiceover(
             "One more trap: reads. <bookmark mark='a'/> A leader might answer a read from its own state, but it "
             "may have been deposed without knowing it, cut off by a partition while a new leader commits writes on "
@@ -224,11 +220,13 @@ class OurRaft(WatchScene):
             "paused for a long garbage collection, as in Part 15, can outlive any lease and wake up believing it "
             "still leads."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.2), B.arrow(), pix.box(r"$x = {}$?", HEAD, 76), B.arrow(), pebbles("l"), buff=0.6), r"one more trap: reads", HEAD),
+                B.Panel(B.row(B.named(pebbles("?"), r"old leader: $x = 1$", NO, 50), Line(UP * 1.6, DOWN * 1.6, stroke_width=8, color=NO), B.named(pebbles("lyy", gap=0.25), r"new leader: $x = 2$", YES, 50), buff=0.7), r"cut off, and answering with stale data", NO),
+                B.Panel(B.row(pebbles("l"), VGroup(a := B.arrow(1.8, YES), label(r"still leader?", font_size=46, color=YES).next_to(a, UP, buff=0.2)), pebbles("yy", gap=0.3), pix.tick(1.0), buff=0.5), r"ask a majority before you answer", YES),
+                B.Panel(B.row(pebbles("l"), B.pic("hourglass", 2.2), label(r"nobody else until", font_size=60, color=HEAD), buff=0.7), r"or hold a lease, and trust the clocks", HEAD),
+                B.Panel(B.row(pix.math(r"10\,\mathrm{s} \times 2 \times 100\,\mathrm{ppm} = 2\,\mathrm{ms}", KERN, 90), D.moon(0.7), pebbles("?"), buff=0.6), r"drift is easy; a long pause is not", KERN),
+            ])
         self.clear_scene()
 
 

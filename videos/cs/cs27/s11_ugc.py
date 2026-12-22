@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -88,23 +92,17 @@ class Ugc(WatchScene):
         self.clear_scene()
 
     def consequences(self):
-        head = label(r"If it is true", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"vertex cover: \ factor 2 is optimal \ (Khot and Regev, 2003)", font_size=22, color=YES),
-            label(r"MAX-CUT: \ Goemans--Williamson's 0.878 is optimal \ (Khot, \ Kindler, \ Mossel, \ O'Donnell, "
-                  r"2004)", font_size=22, color=YES),
-            label('Raghavendra: each fixed finite-domain bounded-arity MAX-CSP; optimal SDP threshold under UGC', font_size=22, color=HEAD),
-            label('near-satisfiable unique-game algorithms: subexponential, parameter-dependent (ABS, 2010)', font_size=22, color=NO),
-            label('Grassmann / 2-to-2 results: related hardness with different completeness promises (2018)', font_size=22, color=DATA),
-            label(r"which already gives vertex cover hardness $\sqrt 2 - \varepsilon$", font_size=22, color=GREY_A),
-            label(r"the conjecture itself: \ open", font_size=24, color=LAM),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "The consequences below are conditional on the Unique Games Conjecture, except where a separate theorem is explicitly stated. <bookmark mark='a'/> It would make improving vertex cover below factor two by any fixed positive constant NP-hard. <bookmark mark='b'/> It would make the Goemans–Williamson MAX-CUT approximation constant optimal up to arbitrarily small additive error in the appropriate worst-case sense. <bookmark mark='c'/> Raghavendra’s theorem concerns each fixed finite-domain, bounded-arity MAX-CSP: a canonical semidefinite relaxation and rounding achieve its optimal approximation threshold under the conjecture. It does not cover every optimization problem. <bookmark mark='d'/> Subexponential algorithms solve certain near-satisfiable unique-game promises with parameter-dependent runtimes. They neither refute the conjecture nor establish P equals NP. <bookmark mark='e'/> The Grassmann-graph and two-to-two games results establish related hardness theorems with different completeness promises. <bookmark mark='f'/> In particular, the known unique-game hardness regime with completeness near one half must not be confused with the conjecture’s near-one completeness requirement. <bookmark mark='g'/> These are precise conditional and partial results; our planted seven-label experiment decides none of the outstanding worst-case questions."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdefg", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(pix.box(r"if it is true ...", LAM, 80), buff=0), r"consequences of the Unique Games Conjecture", HEAD),
+                B.Panel(B.row(pix.graph({k: (1.5 * (k % 3), 1.4 * (k // 3)) for k in range(6)}, [(0, 1), (1, 2), (3, 4), (4, 5), (1, 4), (0, 3)], names={k: "" for k in range(6)}, lit=(1, 4, 3), hue=YES, r=0.3), label(r"$2$", font_size=200, color=YES), buff=1.5), r"vertex cover: no better than twice the best", YES),
+                B.Panel(B.row(B.donut(0.878, YES, r=1.5, says=r"0.878"), label(r"Goemans--Williamson", font_size=60, color=GREY_A), buff=1.0), r"MAX-CUT: already as good as it gets", YES),
+                B.Panel(B.row(pix.box(r"any fixed MAX-CSP", DATA, 54), B.arrow(), pix.box(r"one SDP, rounded", HEAD, 54), buff=0.6), r"Raghavendra: one method is best for all of them", HEAD),
+                B.Panel(B.row(pix.math(r"2^{n^{\delta}}", NO, 180), label(r"slower than polynomial, faster than $2^n$", font_size=50, color=GREY_A), buff=0.7), r"easier than expected, but not refuted", NO),
+                B.Panel(B.row(pix.math(r"2 \to 2", DATA, 170), pix.tick(1.2), buff=0.8), r"a cousin was proved in 2018", DATA),
+                B.Panel(B.row(B.named(pix.math(r"\approx \tfrac12", DATA, 130), r"proved", GREY_A, 50), label(r"$\neq$", font_size=130, color=NO), B.named(pix.math(r"\approx 1", LAM, 130), r"conjectured", GREY_A, 50), buff=1.1), r"satisfiable share: a different promise", GREY_A),
+                B.Panel(B.row(label("?", font_size=300, color=LAM), buff=0), r"the conjecture is still open", LAM),
+            ])
         self.clear_scene()

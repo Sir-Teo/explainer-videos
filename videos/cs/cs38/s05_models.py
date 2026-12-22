@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
@@ -91,17 +95,6 @@ class Models(WatchScene):
         self.clear_scene()
 
     def consensus(self):
-        head = label(r"Consensus", font_size=36).to_edge(UP, buff=0.3)
-        props = VGroup(
-            label(r"each process proposes a value; \ each correct process must eventually \textbf{decide} one, \ "
-                  r"so that:", font_size=23, color=WHITE),
-            label(r"\textbf{agreement}: \ no two correct processes decide differently", font_size=24, color=YES),
-            label(r"\textbf{validity}: \ the decision was someone's proposal", font_size=24, color=DATA),
-            label(r"\textbf{termination}: \ every correct process decides", font_size=24, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.6)
-        uses = wrapped_label(r"agree on one value, \ and you can agree on a sequence: \ the next log entry, \ the next "
-                             r"leader, \ whether to commit a transaction \ (Part 39), \ who holds a lock", 12.4,
-                             font_size=22, color=GREY_A).next_to(props, DOWN, buff=0.8)
         with self.voiceover(
             "Now the problem itself. Each process proposes a value, and each correct process must eventually "
             "decide on one. <bookmark mark='a'/> Agreement: no two correct processes decide differently. "
@@ -111,13 +104,13 @@ class Models(WatchScene):
             "a log, the next leader, whether a transaction commits, who holds a lock. Consensus is the core of "
             "every replicated system."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(props[0]))
-            for mk, p in zip("abc", props[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-            vo.wait_until("d")
-            self.play(FadeIn(uses))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(*[B.named(D.laptop(1.8), t, HEAD, 60) for t in ("3", "7", "3")], B.arrow(), label("?", font_size=160, color=HEAD), buff=0.6), r"everyone proposes, everyone must decide", HEAD),
+                B.Panel(B.row(*[B.named(D.laptop(1.8), "3", YES, 70) for _ in range(3)], pix.tick(1.2), buff=0.7), r"agreement: never two different decisions", YES),
+                B.Panel(B.row(pix.cells(("3", "7", "3"), color=DATA, side=1.3, size=64), B.arrow(), pix.box("7", YES, 80, w=1.5, h=1.5), buff=0.8), r"validity: somebody proposed it", DATA),
+                B.Panel(B.row(B.pic("clock", 2.4), B.arrow(), pix.box(r"decided", YES, 70), buff=0.8), r"termination: every correct process decides", HEAD),
+                B.Panel(pix.cells(("x=1", "y=4", "x=2", "del y", "?"), lit=(4,), color=DATA, side=1.8, size=50), r"one decision gives a log: the core of replication", GREY_A),
+            ])
         self.clear_scene()
 
     def floodset(self):
@@ -164,20 +157,13 @@ class Models(WatchScene):
         self.clear_scene()
 
     def lower_bound(self):
-        head = label(r"Why $f + 1$ is necessary, \ and sufficient", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            wrapped_label(r"\textbf{Sufficient.} \ In $f + 1$ rounds with at most $f$ crashes, \ some round has "
-                          r"\textbf{no} crash. \ In that round every live process sends its whole set to every "
-                          r"other, \ so afterwards all live sets are equal, \ and stay equal: \ the same minimum.",
-                          12.4, font_size=25, color=YES),
-            wrapped_label(r"\textbf{Necessary} \ (Fischer and Lynch, 1982; \ Dolev and Strong, 1983). \ Any "
-                          r"protocol deciding in $f$ rounds can be attacked by crashing one process per round, \ "
-                          r"each just after telling a single other: \ a chain of runs, \ each indistinguishable from "
-                          r"the next to someone, \ leads from all-0 to all-1, \ so two neighbours must decide "
-                          r"differently.", 12.4, font_size=25, color=NO),
-            wrapped_label(r"the bound counts \textit{time}: \ even with perfect clocks, \ tolerating $f$ crashes "
-                          r"costs $f + 1$ round trips", 12.4, font_size=25, color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.55).next_to(head, DOWN, buff=0.7)
+        def rnd(k, bad):
+            c = NO if bad else YES
+            q = RoundedRectangle(corner_radius=0.16, width=3.2, height=2.6, stroke_width=5, stroke_color=c)
+            dots = VGroup(*[Circle(radius=0.3, stroke_width=0, fill_color=GREY_D if bad and j == k - 1 else c, fill_opacity=1) for j in range(3)]).arrange(RIGHT, buff=0.3).move_to(q)
+            if bad:
+                dots.add(pix.cross(0.55).move_to(dots[k - 1]))
+            return VGroup(q, dots, label(rf"round {k}", font_size=46, color=c).next_to(q, UP, buff=0.2))
         with self.voiceover(
             "Both halves are provable. <bookmark mark='a'/> Sufficiency first. With at most f crashes in f plus "
             "one rounds, some round has no crash at all. In that clean round every live process sends its whole set "
@@ -190,11 +176,12 @@ class Models(WatchScene):
             "<bookmark mark='c'/> So even with perfect clocks, tolerating f crashes costs f plus one rounds of "
             "messages. And without clocks it gets much worse."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abc", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.math(r"f \text{ crashes} \;\Rightarrow\; f + 1 \text{ rounds}", HEAD, 110), r"both halves can be proved", HEAD),
+                B.Panel(B.row(*[rnd(k, bad) for k, bad in ((1, True), (2, False), (3, True))], buff=0.7), r"some round is clean: then all sets are equal", YES),
+                B.Panel(B.row(pix.mono("000", DATA, 80), B.arrow(), pix.mono("001", GREY_B, 80), B.arrow(), pix.mono("011", GREY_B, 80), B.arrow(), pix.mono("111", NO, 80), buff=0.35), r"in $f$ rounds: look-alike runs, opposite ends", NO),
+                B.Panel(B.row(B.pic("clock", 2.4), pix.math(r"f + 1", HEAD, 200), buff=1.0), r"even perfect clocks cost $f + 1$ rounds", HEAD),
+            ])
         self.clear_scene()
 
 

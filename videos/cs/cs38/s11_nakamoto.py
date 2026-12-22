@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 import math
 
 from explainer.cs import *  # noqa: F403
@@ -155,20 +159,6 @@ class Nakamoto(WatchScene):
         self.clear_scene()
 
     def stake(self):
-        head = label(r"The price, \ and proof of stake", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"Bitcoin settles about 7 transactions a second, \ a block every 10 minutes, \ and spends "
-                          r"electricity on the scale of a mid-sized country \ (Cambridge estimates, \ 2020s) \ "
-                          r"--- \ the cost of voting by computation", 12.4, font_size=24, color=NO),
-            wrapped_label(r"\textbf{proof of stake}: \ voting power by deposited currency, \ which a misbehaving "
-                          r"validator forfeits \ (``slashing''); \ Ethereum switched in 2022, \ cutting its energy use "
-                          r"by over 99.9\%", 12.4, font_size=24, color=YES),
-            wrapped_label(r"underneath, \ a BFT protocol again: \ with known validators weighted by stake, \ "
-                          r"$n \ge 3f + 1$ returns, \ measured in coins instead of machines", 12.4, font_size=24,
-                          color=HEAD),
-            wrapped_label(r"finality: \ Nakamoto's is probabilistic and grows with waiting; \ BFT's is absolute "
-                          r"once a quorum signs", 12.4, font_size=24, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Open membership has a price. <bookmark mark='a'/> Bitcoin settles about seven transactions a second, "
             "one block every ten minutes, and its miners consume electricity on the scale of a mid-sized country: "
@@ -180,11 +170,13 @@ class Nakamoto(WatchScene):
             "<bookmark mark='d'/> The difference that remains is finality: Nakamoto's chain is only ever probably "
             "final, more so the longer you wait; a BFT decision is final the moment a quorum signs it."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.coin_stack(8, 0.7), label("?", font_size=160, color=HEAD), buff=1.0), r"open membership has a price", HEAD),
+                B.Panel(B.row(B.named(B.say_("7", NO, 200), r"payments a second", GREY_A, 50), D.pylon(3.0), B.named(B.many(lambda k: D.house(0.8, HEAD), 8, 4, 0.15), r"a country's electricity", GREY_A, 50), buff=0.9), r"Bitcoin: voting by computation", NO),
+                B.Panel(B.row(D.coin_stack(7, 0.55), B.arrow(), pix.box(r"vote", YES, 64), label(r"$-99.9\%$", font_size=100, color=YES), buff=0.7), r"proof of stake: deposits vote (Ethereum, 2022)", YES),
+                B.Panel(B.row(pix.math(r"n \ge 3f + 1", HEAD, 130), D.coin_stack(7, 0.55), buff=1.1), r"the same bound, counted in coins", HEAD),
+                B.Panel(B.row(B.plot((lambda x: 1 - 0.75 ** (12 * x), LAM), w=4.6, h=2.6), B.plot((lambda x: 0.02 if x < 0.4 else 0.98, YES), w=4.6, h=2.6), buff=1.0), r"final: more likely as you wait, or at a stroke", LAM),
+            ])
         self.clear_scene()
 
 

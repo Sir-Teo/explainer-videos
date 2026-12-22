@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -123,21 +127,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 39, \ Distributed Systems II: \ Scale", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"replication and quorums; \ two-phase commit, \ and why it blocks", HEAD),
-            (r"the CAP theorem, \ precisely; \ consistency models", NO),
-            (r"Spanner and TrueTime: \ consistency from atomic clocks", YES),
-            (r"MapReduce on sixteen Pebbles, \ one of which crashes", LAM))]).arrange(DOWN, buff=0.35)
-        q = label(r"ledger row 15", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next time, Part 39: Distributed systems, scale. Replication and quorums, two-phase commit and why it "
-            "can block for ever, the CAP theorem stated precisely, and Spanner, which buys consistency with atomic "
-            "clocks. And the Job runs on sixteen Pebbles, one of which crashes in the middle: ledger row fifteen."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "Next time, Part 39: Distributed systems, scale. <bookmark mark='a'/> Replication and quorums, two-phase commit and why it "
+            "can block for ever, <bookmark mark='b'/> the CAP theorem stated precisely, <bookmark mark='c'/> and Spanner, which buys consistency with atomic "
+            "clocks. <bookmark mark='d'/> And the Job runs on sixteen Pebbles, one of which crashes in the middle: ledger row fifteen."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(D.rack_row(7, 2.6), r"next: Part 39, distributed systems at scale", HEAD),
+                B.Panel(B.row(pix.box(r"commit?", HEAD, 56), B.arrow(), D.laptop(1.9), D.laptop(1.9), B.pic("hourglass", 1.9), buff=0.5), r"two-phase commit, and why it can block", HEAD),
+                B.Panel(B.row(*[pix.box(t, c, 90, w=1.8, h=1.8) for t, c in (("C", DATA), ("A", YES), ("P", NO))], buff=0.7), r"the CAP theorem, precisely", NO),
+                B.Panel(B.row(B.pic("clock", 2.6), D.satellite(2.4), buff=1.0), r"Spanner: consistency from atomic clocks", YES),
+                B.Panel(B.many(lambda k: VGroup(D.laptop(1.0), *([pix.cross(0.6)] if k == 10 else [])), 16, 8, 0.25), r"sixteen Pebbles, and one of them crashes", LAM),
+            ])
         self.clear_scene()
 
     def references(self):

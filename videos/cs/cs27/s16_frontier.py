@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table)
 
@@ -131,30 +135,17 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open_(self):
-        head = label(r"Open problems", font_size=34).to_edge(UP, buff=0.35)
-        items = VGroup(
-            label(r"1. \ Is P = BPP? \ Can it be proved without proving circuit lower bounds?", font_size=22,
-                  color=WHITE),
-            label(r"2. \ Is the Unique Games Conjecture true?", font_size=22, color=WHITE),
-            label('3. How do specified SETH, 3SUM and APSP variants relate through reductions?', font_size=22,
-                  color=WHITE),
-            label(r"4. \ VP vs VNP: \ does the permanent need superpolynomial \textbf{algebraic} circuits?",
-                  font_size=22, color=WHITE),
-            label(r"5. \ Can one-way functions be built from the hardness of an NP-complete problem?",
-                  font_size=22, color=WHITE),
-            label(r"6. \ How sound can the simplest tests be? \ The exact rejection curve of linearity testing",
-                  font_size=22, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)
-        star = label(r"$\bigstar$ \ the part's research problem takes a small case of the sixth", font_size=22,
-                     color=GREY_A).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "Here are the broader questions behind the examples. <bookmark mark='a'/> Does randomness increase the power of polynomial-time computation, and what new hardness results would derandomization imply? <bookmark mark='b'/> What is the status of the precise near-satisfiable Unique Games promise? <bookmark mark='c'/> How do the stated variants of SETH, 3SUM and APSP relate through fine-grained reductions? We do not assert an equivalence between them. <bookmark mark='d'/> Over a suitable field, such as characteristic zero, does the permanent require superpolynomial arithmetic circuits? Characteristic two is different because signs vanish and permanent equals determinant. <bookmark mark='e'/> Can useful average-case cryptographic hardness be derived from standard worst-case assumptions through suitable reductions? The reduction model matters. <bookmark mark='f'/> How do exact local-test soundness bounds behave as the dimension grows? Our exhaustive four-bit BLR computation settles only that finite domain. <bookmark mark='g'/> The research exercise starts with complete finite witnesses, then asks which general patterns can actually be proved."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcdef", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it, shift=RIGHT * 0.1))
-            vo.wait_until("g")
-            self.play(FadeIn(star))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdefg", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open problems", HEAD),
+                B.Panel(B.row(B.pic("dice", 2.2), pix.math(r"\mathrm{P} \stackrel{?}{=} \mathrm{BPP}", HEAD, 140), buff=0.9), r"does luck help?", WHITE),
+                B.Panel(B.row(pix.graph({"a": (0, 0), "b": (3, 0)}, ["ab"], names={"a": "3", "b": "5"}, r=0.8, size=70), label("?", font_size=170, color=HEAD), buff=0.9), r"are unique games hard?", WHITE),
+                B.Panel(B.row(*[pix.box(t, c, 60) for t, c in ((r"SETH", NO), (r"3SUM", DATA), (r"APSP", LAM))], buff=1.2), r"how do these three relate?", WHITE),
+                B.Panel(B.row(pix.math(r"\det", YES, 150), label(r"$\neq$", font_size=120, color=GREY_B), pix.math(r"\mathrm{perm}", NO, 150), label("?", font_size=150, color=HEAD), buff=0.7), r"one is easy; must the other be hard?", WHITE),
+                B.Panel(B.row(pix.box(r"worst case", NO, 58), B.arrow(), B.pic("lock", 2.2), label("?", font_size=150, color=HEAD), buff=0.6), r"can secrets rest on worst-case hardness?", WHITE),
+                B.Panel(B.row(pix.math(r"f(x) + f(y) = f(x + y)", DATA, 110), pix.tick(1.0), buff=0.7), r"how much does a small test tell you?", WHITE),
+                B.Panel(B.row(pix.grid([format(k * 11 % 16, "04b") for k in range(8)], on=LAM, side=0.42), B.arrow(), label(r"for every $n$?", font_size=80, color=LAM), buff=0.8), r"the research problem: the small case first", LAM),
+            ])
         self.clear_scene()

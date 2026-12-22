@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -129,21 +133,9 @@ class Sumcheck(WatchScene):
         self.clear_scene()
 
     def ipspace(self):
-        head = label(r"IP = PSPACE \ (Shamir, 1990)", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"sum-check puts \#SAT in IP: \ \textbf{counting} is checkable \ (Lund, \ Fortnow, \ Karloff, \ "
-                  r"Nisan)", font_size=22, color=WHITE),
-            label(r"Shamir: \ the same idea handles $\forall$ and $\exists$ \ ($\forall \to$ product, \ $\exists \to$ "
-                  r"$1 - \prod(1 - \cdot)$), \ so TQBF $\in$ IP", font_size=22, color=DATA),
-            label(r"a degree-reduction trick keeps the polynomials small through $n$ quantifiers", font_size=22,
-                  color=GREY_A),
-            label(r"and IP $\subseteq$ PSPACE: \ the best prover strategy can be computed in polynomial space",
-                  font_size=22, color=HEAD),
-            label(r"so \textbf{IP = PSPACE}: \ a polynomial-time verifier can be convinced of any PSPACE truth, \ such "
-                  r"as who wins a game", font_size=22, color=YES),
-            label(r"and the proof does \textbf{not} relativize: \ the first crack in Part 26's first barrier",
-                  font_size=22, color=NO),
-        ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.55)
+        def chess(n=6, s=0.45):
+            return VGroup(*[Square(side_length=s, stroke_width=0, fill_color=GREY_B if (i + j) % 2 else GREY_D, fill_opacity=1).move_to([j * s, -i * s, 0]) for i in range(n) for j in range(n)],
+                          *[Circle(radius=0.16, stroke_width=0, fill_color=c, fill_opacity=1).move_to([j * s, -i * s, 0]) for i, j, c in ((0, 2, NO), (1, 4, NO), (4, 1, YES), (3, 3, YES), (5, 4, YES))])
         with self.voiceover(
             "This was a breakthrough. <bookmark mark='a'/> Sum-check shows that counting solutions has interactive "
             "proofs, far beyond NP. <bookmark mark='b'/> Weeks later Adi Shamir extended it to quantified formulas: "
@@ -155,9 +147,13 @@ class Sumcheck(WatchScene):
             "And the proof does not relativize: there are oracles relative to which it is false. It was the first "
             "major technique to get past Part 26's first barrier."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(pix.math(r"\mathrm{IP} = \mathrm{PSPACE}", HEAD, 200), r"Shamir, 1990", HEAD),
+                B.Panel(B.row(pix.math(r"\#\mathrm{SAT}", DATA, 130), B.arrow(), B.pic("speech", 2.0), pix.tick(1.1), buff=0.7), r"even counting can be checked by talking", WHITE),
+                B.Panel(pix.lines((r"\forall x \;\to\; \prod_x", DATA), (r"\exists x \;\to\; 1 - \prod_x (1 - \cdot)", YES), size=100, buff=0.5), r"for-all and exists become products", DATA),
+                B.Panel(B.row(B.plot((lambda x: 0.5 + 0.4 * __import__("math").sin(19 * x), NO), w=4.2, h=2.4), B.arrow(), B.plot((lambda x: 0.1 + 0.8 * x, YES), w=4.2, h=2.4), buff=0.6), r"keep the degree low, round after round", GREY_A),
+                B.Panel(B.row(pix.box(r"best prover", LAM, 60), B.arrow(), pix.box(r"polynomial space", HEAD, 60), buff=0.7), r"and small memory can play the prover", HEAD),
+                B.Panel(B.row(chess(), B.arrow(), D.person(2.2, DATA), pix.tick(1.0), buff=0.7), r"who wins from here? you can be convinced", YES),
+                B.Panel(B.row(B.crossed(pix.box(r"relativizes", NO, 70)), buff=0), r"the first way past Part 26's first barrier", NO),
+            ])
         self.clear_scene()

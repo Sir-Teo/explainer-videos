@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -104,27 +108,16 @@ class Derandom(WatchScene):
         self.clear_scene()
 
     def tradeoff(self):
-        head = label(r"Either hardness or randomness", font_size=34).to_edge(UP, buff=0.35)
-        lines = VGroup(
-            label(r"Impagliazzo and Wigderson \ (1997): \ if some problem in $\mathrm{E} = \mathrm{TIME}(2^{O(n)})$ "
-                  r"needs circuits of size $2^{\Omega(n)}$, \ then \textbf{P = BPP}", font_size=22, color=HEAD),
-            label(r"most researchers believe the hypothesis, \ so most believe randomness adds \textbf{no} power to "
-                  r"polynomial time", font_size=22, color=YES),
-            label(r"the converse also holds, \ in part: \ derandomizing identity testing would itself prove circuit "
-                  r"lower bounds \ (Kabanets and Impagliazzo, 2004)", font_size=22, color=NO),
-            label('precise conditional links connect derandomization and circuit lower bounds',
-                  font_size=22, color=DATA),
-            label(r"the poster child: \ primality, \ randomized since the 1970s, \ deterministic since 2002 \ (AKS)",
-                  font_size=22, color=LAM),
-            label(r"in practice we keep the coins: \ Miller--Rabin is far faster than AKS", font_size=22,
-                  color=GREY_A),
-        ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             "Hardness and derandomization have precise conditional connections. <bookmark mark='a'/> Impagliazzo and Wigderson showed that if some language in E, deterministic time two to a constant times n, requires exponential-size Boolean circuits, then P equals BPP. <bookmark mark='b'/> This is a circuit-hardness assumption with a particular quantitative strength, rather than a consequence of P differing from NP alone. <bookmark mark='c'/> Kabanets and Impagliazzo connected suitable deterministic identity testing over integer arithmetic circuits to a disjunction of new Boolean or arithmetic circuit lower bounds. <bookmark mark='d'/> These implications connect different problems; they do not establish an unrestricted equivalence between all lower bounds and all derandomization. <bookmark mark='e'/> Primality provides a concrete success: the AKS algorithm places it in deterministic polynomial time. <bookmark mark='f'/> Efficient probabilistic tests remain useful in practice; this engineering comparison depends on the algorithms and input sizes."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, ln in zip("abcdef", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(ln, shift=UP * 0.1))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(B.row(B.pic("dumbbell", 2.2), label("or", font_size=80, color=GREY_B), B.pic("dice", 2.4), buff=1.0), r"either hardness or randomness", HEAD),
+                B.Panel(B.row(pix.box(r"needs $2^{\Omega(n)}$ gates", NO, 60), B.arrow(), pix.math(r"\mathrm{P} = \mathrm{BPP}", YES, 130), buff=0.6), r"one hard problem, and coins add nothing", HEAD),
+                B.Panel(B.row(pix.math(r"\mathrm{P} \ne \mathrm{NP}", GREY_B, 120), B.crossed(B.arrow(1.6)), pix.math(r"\mathrm{P} = \mathrm{BPP}", YES, 120), buff=0.6), r"it asks for more than P $\neq$ NP", YES),
+                B.Panel(B.row(pix.box(r"test identities, no coins", DATA, 52), B.arrow(), pix.box(r"new circuit bounds", NO, 52), buff=0.5), r"and backwards: less luck proves hardness", NO),
+                B.Panel(B.row(pix.box(r"some bounds", NO, 56), pix.over(B.arrow(1.6), B.arrow(1.6).rotate(PI), buff=0.3), pix.box(r"some coins removed", DATA, 56), buff=0.5), r"links, not an equivalence", DATA),
+                B.Panel(B.row(pix.math(r"n \text{ prime?}", LAM, 130), B.crossed(B.pic("dice", 2.2)), pix.tick(1.2), buff=0.9), r"primality: no coins needed since AKS, 2002", LAM),
+                B.Panel(B.row(B.pic("dice", 2.6), B.pic("gauge_face", 2.2), buff=1.4), r"in practice the coins stay: they are fast", GREY_A),
+            ])
         self.clear_scene()

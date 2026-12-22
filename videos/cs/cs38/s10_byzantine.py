@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
@@ -112,21 +116,13 @@ class Byzantine(WatchScene):
         self.clear_scene()
 
     def bound(self):
-        head = label(r"$n \ge 3f + 1$", font_size=40).to_edge(UP, buff=0.3)
-        steps = VGroup(
-            wrapped_label(r"\textbf{Necessary.} \ Suppose $n \le 3f$ generals could tolerate $f$ traitors. \ Split "
-                          r"them into three groups of at most $f$; \ let each of three generals simulate one group. \ "
-                          r"That would solve the three-general problem with one traitor \ --- \ impossible.",
-                          12.4, font_size=25, color=NO),
-            wrapped_label(r"\textbf{Sufficient.} \ OM($f$) works for $n \ge 3f + 1$, \ but sends $O(n^{f+1})$ "
-                          r"messages.", 12.4, font_size=25, color=YES),
-            wrapped_label(r"\textbf{Signatures} change the picture: \ a lieutenant cannot forge what the commander "
-                          r"signed, \ and agreement is possible for any $n > f$ \ (Dolev and Strong) \ --- \ the "
-                          r"signatures of Part 30.", 12.4, font_size=25, color=HEAD),
-            wrapped_label(r"the same bound, \ $n > 3f$, \ holds for \textit{any} asynchronous Byzantine protocol "
-                          r"\ (Bracha and Toueg, 1985): \ to survive one liar, \ four machines", 12.4, font_size=25,
-                          color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.5)
+        def pebbles(states, h=1.7, gap=0.5):
+            # a row of machines: "y" up, "n" crashed, "?" unknown, "l" the leader
+            out = VGroup()
+            for s in states:
+                m = D.laptop(1.7, screen={"y": YES, "n": GREY_D, "?": GREY_C, "l": HEAD, "d": DATA}[s])
+                out.add(VGroup(m, pix.cross(0.9).move_to(m)) if s == "n" else m)
+            return out.arrange(RIGHT, buff=gap)
         with self.voiceover(
             "The bound is exact. <bookmark mark='a'/> Necessary: if three f generals or fewer could tolerate f "
             "traitors, divide them into three groups of at most f, and let each of three generals simulate a "
@@ -138,11 +134,13 @@ class Byzantine(WatchScene):
             "network, the three f plus one bound holds for every Byzantine protocol. To survive one liar you need "
             "four machines; to survive two, seven."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, s in zip("abcd", steps):
-                vo.wait_until(mk)
-                self.play(FadeIn(s))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.math(r"n \ge 3f + 1", HEAD, 220), r"the bound is exact", HEAD),
+                B.Panel(B.row(*[VGroup(Circle(radius=1.15, stroke_width=6, color=c), B.people(3, c, 0.6, 3, None).scale_to_fit_width(1.5)).arrange(ORIGIN) for c in (DATA, HEAD, NO)], buff=0.6), r"$3f$ is three groups: the case we proved impossible", NO),
+                B.Panel(B.row(B.people(4, YES, 1.6, 4, None), pix.tick(1.2), pix.math(r"n^{f+1}", NO, 130), buff=0.7), r"$3f + 1$ is enough, at a price in messages", YES),
+                B.Panel(B.row(B.pic("code_page", 2.2), B.pic("seal", 2.2), pix.math(r"n > f", HEAD, 130), buff=0.9), r"signatures: nobody can forge the order", HEAD),
+                B.Panel(B.row(B.named(pebbles("yyyn", gap=0.2).scale(0.75), r"4 for one liar", KERN, 48), B.named(pebbles("yyyyynn", gap=0.15).scale(0.45), r"7 for two", KERN, 48), buff=0.9), r"with no clocks, every protocol needs it", KERN),
+            ])
         self.clear_scene()
 
     def pbft_flow(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, NO, PART, ROLEC, YES, load, role_strip)
 
@@ -63,16 +67,13 @@ class Hook(WatchScene):
         self.clear_scene()
 
     def paradox(self):
-        head = label(r"And yet", font_size=36).to_edge(UP, buff=0.3)
-        quote = label(r"``A distributed system is one in which the failure of a computer you didn't even know existed "
-                      r"\\ can render your own computer unusable.'' \ --- Leslie Lamport, 1987", font_size=23,
-                      color=GREY_A).next_to(head, DOWN, buff=0.5)
-        flp = VGroup(
-            label(r"\textbf{Fischer, Lynch and Paterson} \ (1985):", font_size=26, color=HEAD),
-            label(r"no deterministic protocol can guarantee agreement \\ in an asynchronous network, \ if even one "
-                  r"machine may crash", font_size=26, color=NO),
-        ).arrange(DOWN, buff=0.25).next_to(quote, DOWN, buff=0.7)
-        q = label(r"so what did those five Pebbles give up?", font_size=26, color=YES).to_edge(DOWN, buff=0.8)
+        def pebbles(states, h=1.7, gap=0.5):
+            # a row of machines: "y" up, "n" crashed, "?" unknown, "l" the leader
+            out = VGroup()
+            for s in states:
+                m = D.laptop(1.7, screen={"y": YES, "n": GREY_D, "?": GREY_C, "l": HEAD, "d": DATA}[s])
+                out.add(VGroup(m, pix.cross(0.9).move_to(m)) if s == "n" else m)
+            return out.arrange(RIGHT, buff=gap)
         with self.voiceover(
             "And yet there is a theorem that says this is impossible. <bookmark mark='a'/> Leslie Lamport once "
             "defined a distributed system as one in which the failure of a computer you did not even know existed "
@@ -82,13 +83,11 @@ class Hook(WatchScene):
             "<bookmark mark='c'/> The five Pebbles agree anyway. So what did they give up? That is the story of "
             "this part."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(quote))
-            vo.wait_until("b")
-            self.play(FadeIn(flp))
-            vo.wait_until("c")
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pebbles("yyyyy"), buff=0), r"five machines agree; a theorem says they can't", HEAD),
+                B.Panel(B.row(pebbles("y"), B.arrow(), D.server_rack(2.4), B.arrow(), B.pic("explosion", 2.2), buff=0.6), r"a computer you never knew existed takes yours down", GREY_A),
+                B.Panel(B.row(B.pic("hourglass", 2.2), label("+", font_size=110), pebbles("n"), label("=", font_size=110), pix.cross(1.5), buff=0.6), r"FLP, 1985: any delay, one crash, no guarantee", NO),
+                B.Panel(B.row(pebbles("yyyyy").scale(0.8), label("?", font_size=170, color=HEAD), buff=0.6), r"so what did they give up?", YES),
+            ])
         self.clear_scene()
 

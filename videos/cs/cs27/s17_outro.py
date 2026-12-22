@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
@@ -107,23 +111,25 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 28, \ Error-Correcting Codes", font_size=42).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"Hamming's weekend jobs, \ and the code that fixed them", DATA),
-            (r"Reed--Solomon: \ polynomials that survive scratches", YES),
-            (r"Shannon's theorem: \ noise costs only a fixed rate", LAM),
-            (r"a scratched QR code, \ recovered", HEAD))]).arrange(DOWN, buff=0.35)
-        items.move_to(UP * 0.0)
-        q = label(r"Act V: \ limits and secrets", font_size=26, color=GREY_A).to_edge(DOWN, buff=0.8)
+        def poly():
+            f = lambda x: 0.35 * x ** 3 - 1.3 * x
+            c = FunctionGraph(f, x_range=[-2.35, 2.35])
+            c.set_stroke(YES, 7)
+            pts = VGroup(*[Dot([x, f(x), 0], radius=0.14, color=HEAD) for x in (-2.2, -1.3, -0.5, 1.2, 2.2)], *[pix.cross(0.35).move_to([x, f(x), 0]) for x in (0.4, 1.8)])
+            return VGroup(c, pts).scale(1.35)
         with self.voiceover(
-            "Next time: errors. In 1947 Richard Hamming's weekend jobs kept dying on bad bits, so he taught the "
-            "machine to fix them. Polynomials, the same ones that powered sum-check, become codes that survive "
-            "scratches. Claude Shannon proved how much noise costs, and it took fifty years to reach his limit. "
-            "We will scratch a QR code and recover its message. Part 28, Error-Correcting Codes."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-            self.play(FadeIn(q))
-        self.wait(0.5)
+            "Next time: errors. <bookmark mark='a'/> In 1947 Richard Hamming's weekend jobs kept dying on bad bits, so he taught the "
+            "machine to fix them. <bookmark mark='b'/> Polynomials, the same ones that powered sum-check, become codes that survive "
+            "scratches. <bookmark mark='c'/> Claude Shannon proved how much noise costs, and it took fifty years to reach his limit. "
+            "<bookmark mark='d'/> We will scratch a QR code and recover its message. Part 28, Error-Correcting Codes."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.bits("1011010", size=110), buff=0), r"next: Part 28, Error-Correcting Codes", HEAD),
+                B.Panel(B.row(pix.bits("101"), B.crossed(pix.bits("1", size=100)), pix.bits("010"), B.arrow(), B.pic("tape", 2.0), buff=0.4), r"Hamming's weekend jobs, and one bad bit", DATA),
+                B.Panel(poly(), r"polynomials that survive scratches", YES),
+                B.Panel(B.row(B.plot((lambda x: 0.5 + 0.4 * __import__("math").sin(9 * x) + 0.08 * __import__("math").sin(71 * x), LAM), w=6.5, h=2.8), buff=0), r"Shannon: what noise costs", LAM),
+                B.Panel(B.row(VGroup(q := D.qr(3.0), Line(q.get_corner(UL) + DR * 0.3, q.get_corner(DR) + UL * 0.5, stroke_width=22, color=BG)), B.arrow(), D.qr(3.0), buff=0.8), r"a scratched QR code, recovered", HEAD),
+            ])
         self.clear_scene()
 
     def references(self):

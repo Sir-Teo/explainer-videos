@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -98,25 +102,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open(self):
-        head = label(r"Open", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(
-            wrapped_label(r"1. \ \textbf{Finding bugs efficiently}: \ which fault schedules expose which bugs? \ "
-                          r"Random search is hopeless for deep ones; \ coverage-guided and ``lineage-driven'' fault "
-                          r"injection help, \ with no theory of how many runs suffice.", 12.4, font_size=25,
-                          color=WHITE),
-            wrapped_label(r"2. \ \textbf{Verifying what runs}: \ proofs cover protocols, \ but real systems add "
-                          r"reconfiguration, \ snapshots, \ storage faults \ (``protocol-aware recovery'', \ 2018) \ "
-                          r"--- \ and the proofs rarely keep up with the code.", 12.4, font_size=25, color=YES),
-            wrapped_label(r"3. \ \textbf{Communication}: \ the best latency and message complexity achievable "
-                          r"together, \ for Byzantine agreement with optimistic fast paths.", 12.4, font_size=25,
-                          color=HEAD),
-            wrapped_label(r"4. \ \textbf{Gray failure}: \ machines that are slow, \ or fail only some requests, \ "
-                          r"defeat every model in this part; \ detecting them is largely empirical.", 12.4,
-                          font_size=25, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.45)
-        star = wrapped_label(r"$\bigstar$ \ this part's research problem: \ a fault-injection strategy that finds our "
-                             r"three planted Raft bugs in few runs", 12.4, font_size=24, color=LAM).to_edge(DOWN,
-                                                                                                    buff=0.35)
         with self.voiceover(
             "Where this leaves the field. <bookmark mark='a'/> Finding bugs efficiently: which fault schedules "
             "expose which bugs? Random search is hopeless for deep ones, and smarter strategies, guided by coverage "
@@ -129,13 +114,14 @@ class Frontier(WatchScene):
             "research problem asks for a fault-injection strategy that finds all three of our planted Raft bugs in "
             "as few runs as possible."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.6)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"where this leaves the field", HEAD),
+                B.Panel(B.row(B.many(lambda k: pix.box("", NO if k == 17 else GREY_D, 20, w=0.7, h=0.5), 32, 8, 0.12), D.magnifier(1.0), buff=0.8), r"which faults expose which bugs?", WHITE),
+                B.Panel(B.row(B.named(B.pic("seal", 2.0), r"the proof", YES, 50), label(r"$\neq$", font_size=150, color=NO), B.named(B.pic("code_page", 2.2), r"what runs", NO, 50), buff=0.9), r"proofs lag behind the code", YES),
+                B.Panel(B.row(B.pic("clock", 2.2), B.row(*[B.arrow(1.0, HEAD) for _ in range(3)], buff=0.15), buff=0.9), r"fewest messages and least delay, together", HEAD),
+                B.Panel(B.row(*[D.laptop(2.0, screen=c) for c in (YES, YES, "#8a8f98", YES)], buff=0.6), r"gray failure: not dead, only slow", KERN),
+                B.Panel(B.row(*[B.named(pix.box(r"bug", NO, 56), t, GREY_A, 48) for t in ("1", "2", "3")], B.pic("explosion", 2.0), buff=0.7), r"find our three planted bugs, in few runs", LAM),
+            ])
         self.clear_scene()
 
 
