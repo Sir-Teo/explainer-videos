@@ -260,7 +260,7 @@ class Directed:
         self._big_until = None      # when what was said over a dimmed picture has been read
         self._over_next = 0.0       # no sooner than this again
         self._big = None            # (words said large, what they stand for, what made way for them)
-        self._line = None           # the line being spoken, its last wait included (``_vo`` is None by then)
+        self._saying = None           # the line being spoken, its last wait included (``_vo`` is None by then)
         self._pointing = False      # one of the director's own small movements is being played
         self._moved_last = 0.0      # when anything last moved
         self._met: dict = {}        # labels on screen: when each was first there
@@ -431,7 +431,7 @@ class Directed:
     def voiceover(self, *a, **k):
         with super().voiceover(*a, **k) as tr:
             before, self._vo = self._vo, tr
-            self._line, self._lit = tr, {}
+            self._saying, self._lit = tr, {}
             try:
                 yield tr
                 left = tr.duration - tr.elapsed()
@@ -449,7 +449,7 @@ class Directed:
                         self._go(whole, self.MOVE + 0.2)
             finally:
                 self._vo = before
-        self._line = before
+        self._saying = before
 
     def _entrance(self, anim):
         """A hook for a series' livelier entrances."""
@@ -701,7 +701,7 @@ class Directed:
 
     def _to_point(self, end) -> list:
         """``[(when, a function that gives the animation), ...]`` until ``end``."""
-        tr, frame = self._line, self._frame()
+        tr, frame = self._saying, self._frame()
         if (tr is None or frame is None or self._big or not self.POINT or not self.DIRECT
                 or os.environ.get("EXPLAINER_DIRECTOR", "1") == "0" or os.environ.get("EXPLAINER_STILL")):
             return []

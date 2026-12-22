@@ -90,8 +90,8 @@ class Hook(VoiceoverScene):
         left = brain_side(4.6).move_to([-4.0, 0.6, 0])
         g = np.random.default_rng(7)
         names = [r"speech", r"memory", r"sight", r"caution", r"number", r"music"]
-        spots = [(-0.55, 0.15), (0.05, -0.2), (0.72, 0.05), (-0.75, 0.3), (0.25, 0.4), (-0.25, -0.25)]
-        tags = VGroup(*[label(n, font_size=20, color=BLACK).move_to(at(left, x, y)) for n, (x, y) in zip(names, spots)])
+        spots = [(-0.55, 0.15), (0.05, -0.2), (0.68, 0.05), (-0.75, 0.3), (0.25, 0.4), (-0.25, -0.25)]
+        tags = VGroup(*[label(n, font_size=20, color=WHITE).move_to(at(left, x, y)) for n, (x, y) in zip(names, spots)])
         left_l = VGroup(label(r"a place for each faculty", font_size=30, color=THRESH),
                         wrapped_label(r"remove the place, \ lose the faculty", 4.4, 26, WHITE)).arrange(
             DOWN, buff=0.1).next_to(left, DOWN, buff=0.3)
