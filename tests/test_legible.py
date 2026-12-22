@@ -42,6 +42,22 @@ def test_dark_ink_on_a_pale_bar_only(tmp_path, monkeypatch):
     assert ink(b).get_fill_color() == ink(away).get_fill_color() == WHITE
 
 
+def test_a_shape_on_its_way_out_is_not_the_ground(tmp_path, monkeypatch):
+    monkeypatch.setenv("EXPLAINER_TTS", "silent")
+    pale, _ = bar(BLUE_B, 0)
+    words = label("how hard is it", font_size=30, color=WHITE)
+
+    class S(DirectedScene):
+        def construct(self):
+            self.play(FadeIn(pale), run_time=0.2)
+            self.play(pale.animate.scale(0.2).move_to(UP * 3), FadeIn(words), run_time=0.2)
+
+    with tempconfig({"dry_run": True, "quality": "low_quality", "frame_rate": 5, "media_dir": str(tmp_path),
+                     "disable_caching": True}):
+        S().render()
+    assert ink(words).get_fill_color() == WHITE
+
+
 def test_beside_a_slanted_shape_is_not_on_it(tmp_path, monkeypatch):
     slant = Polygon([-4, -2, 0], [4, 2, 0], [4, 2.4, 0], [-4, -1.6, 0], stroke_width=0, fill_color=BLUE_B, fill_opacity=1)
     word = label("340,000", font_size=30, color=WHITE).move_to([-2, 1.5, 0])

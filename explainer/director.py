@@ -377,6 +377,14 @@ class Directed:
             elif a.mobject is not None and not isinstance(a, FadeOut):
                 yield a.mobject
 
+    def _moving(self, anims):
+        """Everything ``anims`` act on, what they take away included."""
+        for a in anims:
+            if isinstance(a, AnimationGroup):
+                yield from self._moving(a.animations)
+            elif a.mobject is not None:
+                yield a.mobject
+
     def _shot_for(self, boxes, wordy=False, coming=(), need=1.0):
         if not boxes:
             return None
@@ -470,7 +478,8 @@ class Directed:
             return super().play(*anims, **kw)
         self._file(instead=anims)
         if self._frame() is not None and self.DIRECT and os.environ.get("EXPLAINER_DIRECTOR", "1") != "0":
-            legible.tidy(self, [m for m in self._coming(anims) if isinstance(m, VMobject)], is_text, box)
+            legible.tidy(self, [m for m in self._coming(anims) if isinstance(m, VMobject)], is_text, box,
+                         moving=[m for m in self._moving(anims) if isinstance(m, VMobject)])
         plain, anims = anims, tuple(self._entrance(a) for a in anims)
         lively = anims
         if not self._directing():

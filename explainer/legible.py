@@ -88,14 +88,18 @@ def ground(o, b, fills):
     return under
 
 
-def tidy(scene, coming, is_text, box) -> None:
-    """Redraw what is about to come on (``coming``) so that it can be read where it lands."""
-    new = {id(x) for m in coming for x in m.get_family()}
+def tidy(scene, coming, is_text, box, moving=()) -> None:
+    """Redraw what is about to come on (``coming``) so that it can be read where it lands.  ``moving``: what the same
+    step moves, changes or takes away; it is not where it will be, so it is not the ground of anything."""
+    here = {id(x) for m in scene.mobjects for x in m.get_family()}
+    coming = [m for m in coming if id(m) not in here]
     if not any(is_text(x) for m in coming for x in m.get_family()):
         return
-    here = {id(x) for m in scene.mobjects for x in m.get_family()}
+    new = {id(x) for m in coming for x in m.get_family()}
+    going = {id(x) for m in moving if id(m) in here for x in m.get_family()}
     on = [m for m in scene.mobjects if m is not getattr(scene.camera, "frame", None)]
-    texts, fills, lines = layers(on + [m for m in coming if id(m) not in here], is_text, box)
+    texts, fills, lines = layers(on + coming, is_text, box)
+    fills, lines = ([x for x in kind if id(x[1]) not in going] for kind in (fills, lines))
     for o, m, b, glyphs in texts:
         if id(m) not in new or b is None:
             continue
