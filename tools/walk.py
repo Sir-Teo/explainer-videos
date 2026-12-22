@@ -58,18 +58,13 @@ def films(names) -> list[str]:
 
 
 # ------------------------------------------------------------------------------------------------------- one frame
-def _lum(c) -> float:
-    r, g, b = c.to_rgb()
-    f = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in (r, g, b)]
-    return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]
-
-
 def look(scene, view) -> list[tuple]:
     """Faults in the frame as it stands: (kind, what, more)."""
     import numpy as np
     from manim import ValueTracker, VMobject
 
     from explainer.director import box, is_text
+    from explainer.legible import ground, luminance
 
     x0, x1, y0, y1 = view
     texts, shapes, order = [], [], 0
@@ -113,13 +108,11 @@ def look(scene, view) -> list[tuple]:
             inside = (min(b[1], x1) - max(b[0], x0)) / max(b[1] - b[0], 1e-6)
             if home or 0.15 < inside < 0.97:
                 out.append(("cut", said, round(float(over), 2)))
-        cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
-        under = [s for s in shapes if s[0] < o and s[3] > 0.6 and s[2][0] <= cx <= s[2][1] and s[2][2] <= cy <= s[2][3]
-                 and s[2][1] - s[2][0] > 0.8 * (b[1] - b[0])]
+        under = ground(o, b, [(n, x, xb) for n, x, xb, f, _ in shapes if f > 0.6])
         if glyphs:
             ink = glyphs[len(glyphs) // 2]
-            back = _lum(under[-1][1].get_fill_color()) if under else 0.006
-            a, c = _lum(ink.get_fill_color()) * ink.get_fill_opacity() + back * (1 - ink.get_fill_opacity()), back
+            back = luminance(under.get_fill_color()) if under is not None else 0.006
+            a, c = luminance(ink.get_fill_color()) * ink.get_fill_opacity() + back * (1 - ink.get_fill_opacity()), back
             ratio = (max(a, c) + 0.05) / (min(a, c) + 0.05)
             if ratio < 1.7 and ink.get_fill_opacity() > 0.6 and len(glyphs) > 2:
                 out.append(("faint", said, round(float(ratio), 1)))
@@ -142,7 +135,9 @@ def look(scene, view) -> list[tuple]:
         if line <= 0.3 or fill > 0.3:
             continue
         pts = None
-        for ot, _, g, b, said, _ in on:
+        for ot, _, g, b, said, glyphs in on:
+            if o < ot and glyphs and glyphs[0].get_stroke_width(background=True) > 0:
+                continue        # it has a halo
             if s[1] <= b[0] or b[1] <= s[0] or s[3] <= b[2] or b[3] <= s[2] or b[1] - b[0] < 0.5:
                 continue
             if any(so > min(o, ot) and so < max(o, ot) and sf > 0.6 and sb[0] <= b[0] and sb[1] >= b[1] for so, _, sb, sf, _ in shapes):
@@ -195,7 +190,7 @@ def _walk(film, module, cls, got):
     shots = OUT / "frames" / film
     shots.mkdir(parents=True, exist_ok=True)
     seen: dict = {}
-    state = {"still": 0.0, "last": None, "n": 0, "depth": 0}
+    state = {"still": 0.0, "last": None, "n": 0, "depth": 0, "beat": 0}
 
     def finger(scene):
         frame = getattr(scene.camera, "frame", None)
@@ -232,6 +227,11 @@ def _walk(film, module, cls, got):
                 [f for f in got["faults"] if f[0] == "still"][-1][4] = round(state["still"], 1)
             if dt >= HELD:
                 self._walk_held(t, dt)
+            return r
+
+        def clear_scene(self, *a, **k):
+            r = super().clear_scene(*a, **k)
+            state["beat"] += 1
             return r
 
         def _walk_where(self):
@@ -271,7 +271,11 @@ def _walk(film, module, cls, got):
             from PIL import Image
             Image.fromarray(self.renderer.get_frame()[:, :, :3]).save(name)
             state["n"] += 1
-            got["frames"].append([name.name, round(t, 1), round(dt, 1), sorted({k for k, *_ in faults})])
+            f = sys._getframe(1)
+            while f and f.f_code.co_name != "storyboard":
+                f = f.f_back
+            got["frames"].append([name.name, round(t, 1), round(dt, 1), sorted({k for k, *_ in faults}), f is not None,
+                                  state["beat"]])
 
     Walk.__module__, Walk.__name__ = Scene.__module__, cls
     s = Walk(skip_animations=True)       # the scene picks its own camera (a moving one, mostly)
@@ -321,7 +325,7 @@ def sheet(film: str, scenes: list[dict], cols: int = 10) -> None:
     rows = -(-len(cells) // cols)
     out = Image.new("RGB", (cols * (w + 4), rows * (h + 4)), "#3A3F4B")
     d = ImageDraw.Draw(out)
-    for k, (cls, i, (name, t, dt, bad)) in enumerate(cells):
+    for k, (cls, i, (name, _, _, bad, *_)) in enumerate(cells):
         x, y = (k % cols) * (w + 4), (k // cols) * (h + 4)
         p = OUT / "frames" / film / name
         if p.exists():
@@ -370,6 +374,9 @@ def main() -> int:
     from manim import config, logger
     from explainer.paths import video_package
 
+    for shared in ("scipy.stats", "scipy.optimize", "explainer.director", "explainer.storyboard", "explainer.alive",
+                   "explainer.chapter_art", "explainer.endscreen", *(f"explainer.{n}" for n in SERIES)):
+        importlib.import_module(shared)
     logger.setLevel("ERROR")
     config.dry_run, config.disable_caching, config.progress_bar = True, True, "none"
     names = films(args.films)
@@ -387,7 +394,7 @@ def main() -> int:
             scenes = [r.get() for r in waiting[f]]
             if not args.scenes:
                 (OUT / f"{f}.json").write_text(json.dumps({"key": keys[f], "scenes": scenes}))
-            sheet(f if not args.scenes else f"{f}_{'_'.join(args.scenes)}"[:60], [{**s} for s in scenes]) if not args.scenes else sheet(f, scenes)
+            sheet(f, scenes)
             n: dict = {}
             for s in scenes:
                 for k, *_ in s["faults"]:

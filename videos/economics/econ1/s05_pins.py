@@ -80,7 +80,7 @@ class Pins(VoiceoverScene):
         la.next_to(alone, DOWN, buff=0.25).align_to(alone, LEFT)
         lb = label(rf"in the factory: \ {s['per_person']:,} each".replace(",", "{,}"), font_size=26,
                    color=E.FIRMS).next_to(block, UP, buff=0.15)
-        ratio = label(rf"$\times\,{s['ratio_low']}$ \ at the least", font_size=34, color=E.ACCENT)
+        ratio = label(rf"$\times\,{s['ratio_low']}$ \\ at the least", font_size=34, color=E.ACCENT)
         ratio.next_to(la, DOWN, buff=0.4).align_to(la, LEFT)
         men = VGroup(*[person(0.55, E.FIRMS) for _ in range(s["men"])]).arrange(RIGHT, buff=0.25).move_to(UP * 0.4)
         with self.voiceover(

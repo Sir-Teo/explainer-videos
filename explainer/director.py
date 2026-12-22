@@ -23,6 +23,8 @@ chooses the shot for it:
   an empty frame fill the picture instead;
 * **it points**: through a wait, the label whose words are being spoken lights up, a light runs along a curve nobody
   names, and the camera breathes when there is neither (``explainer/pointing.py``; ``POINT = False`` turns it off);
+* **words can be read where they land**: dark ink on a pale shape, a halo on a label a line runs behind
+  (``explainer/legible.py``);
 * **sources and ``simulated`` tags travel with the camera** in their corner, at the size they were set, and a shot in
   which one would cover something is not taken.
 
@@ -43,10 +45,10 @@ from contextlib import contextmanager
 
 import numpy as np
 from manim import (DOWN, UP, AnimationGroup, FadeIn, FadeOut, MovingCameraScene, Rectangle, ValueTracker, VGroup,
-                   Wait, config, rate_functions)
+                   VMobject, Wait, config, rate_functions)
 from manim.animation.animation import prepare_animation
 
-from explainer import pointing, spotlight
+from explainer import legible, pointing, spotlight
 from explainer.entrances import regroup
 from explainer.voiceover import VoiceoverScene
 
@@ -467,6 +469,8 @@ class Directed:
         if not anims or all(isinstance(a, Wait) for a in anims):
             return super().play(*anims, **kw)
         self._file(instead=anims)
+        if self._frame() is not None and self.DIRECT and os.environ.get("EXPLAINER_DIRECTOR", "1") != "0":
+            legible.tidy(self, [m for m in self._coming(anims) if isinstance(m, VMobject)], is_text, box)
         plain, anims = anims, tuple(self._entrance(a) for a in anims)
         lively = anims
         if not self._directing():
