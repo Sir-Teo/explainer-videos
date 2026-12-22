@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import ast
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -12,6 +15,7 @@ from manim import (DOWN, LEFT, RIGHT, UP, Circle, Create, FadeIn, MovingCameraSc
 from explainer import director as d  # noqa: E402
 
 NONE = np.zeros((0, 4))
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def inside(b, shot, pad=0.0):
@@ -240,3 +244,29 @@ def test_a_listing_is_gone_in_for():
     assert d.listing_size(small) == pytest.approx(16, abs=0.5)
     assert d.listing_size(VGroup(small.copy(), Dot())) is None      # a drawing with words on it
     assert d.listing_size(Text("k = 1", font_size=16)) is None
+
+
+def _methods(cls):
+    return {n.name for n in cls.body if isinstance(n, ast.FunctionDef)}
+
+
+def _class(path, name):
+    return next(n for n in ast.parse((ROOT / path).read_text()).body if isinstance(n, ast.ClassDef) and n.name == name)
+
+
+def test_no_scene_overrides_what_its_kit_calls():
+    """A section named like a method the camera director or the watch kit calls (``_frame``, ``predict``) breaks the
+    scene when it is filmed, and one named ``answer`` plays twice and leaves its quiz unanswered."""
+    kits = {"cs": ("explainer/cs/watch.py", "WatchScene"), "stats": ("explainer/stats/watch.py", "StatsScene")}
+    director = _class("explainer/director.py", "Directed")
+    bad = []
+    for series in ("cs", "stats", "economics", "psychology"):
+        parts = [director] + ([_class(*kits[series])] if series in kits else [])
+        called = {n.func.attr for p in parts for n in ast.walk(p) if isinstance(n, ast.Call)
+                  and isinstance(n.func, ast.Attribute) and getattr(n.func.value, "id", "") == "self"} | {"answer"}
+        kept = set().union(*map(_methods, parts)) & called
+        for f in sorted((ROOT / "videos" / series).glob("*/s[0-9]*.py")):
+            for c in ast.parse(f.read_text()).body:
+                if isinstance(c, ast.ClassDef) and any("Scene" in ast.unparse(b) for b in c.bases):
+                    bad += [f"{f.relative_to(ROOT)}: {c.name}.{m}" for m in sorted(_methods(c) & kept)]
+    assert not bad

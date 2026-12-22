@@ -98,7 +98,7 @@ class GPML(StatsScene):
                 step(k, transform=False)
         self.clear_scene()
 
-    def _frame(self, d, s, k):
+    def _panels(self, d, s, k):
         grid = np.asarray(d["grid"], float)
         lows = [np.min(np.asarray(q["mu"])-1.645*np.asarray(q["sd"])) for q in d["steps"]]
         highs = [np.max(np.asarray(q["mu"])+1.645*np.asarray(q["sd"])) for q in d["steps"]]
@@ -123,7 +123,7 @@ class GPML(StatsScene):
         d = load("bayesopt")
         grid = np.asarray(d["grid"], float)
         steps = d["steps"]
-        A, B, g, e, nx, t = self._frame(d, steps[0], 0)
+        A, B, g, e, nx, t = self._panels(d, steps[0], 0)
         truth = polyline(A.ax, grid, np.asarray(d["f"], float), GREY_B, 2, 0.6)
         side = fit_rows(VGroup(
             label(r"grey: \ the hidden function", font_size=22, color=GREY_B),
@@ -147,7 +147,7 @@ class GPML(StatsScene):
             self.play(FadeIn(B), Create(e), Create(nx), FadeIn(side[2]))
             vo.wait_until("d")
             for k in (2, 4, 7):
-                A2, B2, g2, e2, nx2, t2 = self._frame(d, steps[k], k)
+                A2, B2, g2, e2, nx2, t2 = self._panels(d, steps[k], k)
                 self.play(ReplacementTransform(g, g2), ReplacementTransform(e, e2), ReplacementTransform(nx, nx2),
                           ReplacementTransform(t, t2), run_time=1.2)
                 g, e, nx, t = g2, e2, nx2, t2

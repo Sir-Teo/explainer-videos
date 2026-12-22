@@ -66,9 +66,9 @@ class Zoo(StatsScene):
         x = -np.log10(lams / lams[0])
         cols = [LASSO, S.TREAT, S.KEPT, GREY_C, GREY_C, GREY_C]
         A1 = axes([0, 2.6], [-0.2, 1.1], x_length=5.4, y_length=3.8, xlabel=r"$-\log_{10}(\lambda/\lambda_{\max})$",
-                  ylabel=r"lasso", xticks=[0, 1, 2], yticks=[0, 0.5, 1], center=[-3.3, 0.4, 0])
+                  ylabel=r"lasso", xticks=[0, 1, 2], yticks=[0, 0.5, 1], center=[-3.3, 0.55, 0])
         A2 = axes([0, 2.6], [-0.2, 1.1], x_length=5.4, y_length=3.8, xlabel=r"$-\log_{10}(\lambda/\lambda_{\max})$",
-                  ylabel=r"elastic net, \ $\alpha = 0.5$", xticks=[0, 1, 2], yticks=[0, 0.5, 1], center=[3.3, 0.4, 0])
+                  ylabel=r"elastic net, \ $\alpha = 0.5$", xticks=[0, 1, 2], yticks=[0, 0.5, 1], center=[3.3, 0.55, 0])
         l1 = VGroup(*[polyline(A1.ax, x, L[:, j], cols[j], 3 if j < 3 else 1.5) for j in range(6)])
         l2 = VGroup(*[polyline(A2.ax, x, E[:, j], cols[j], 3 if j < 3 else 1.5) for j in range(6)])
         foot = fit_rows(VGroup(

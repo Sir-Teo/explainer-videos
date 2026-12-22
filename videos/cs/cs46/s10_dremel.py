@@ -133,7 +133,7 @@ class Dremel(WatchScene):
         self.wait(0.4)
         self.clear_scene()
 
-    def _frame(self, d):
+    def _tree_frame(self, d):
         tr = book_tree(d["records"])
         names = VGroup(label(r"$r$", font_size=28, color=WHITE).move_to([-6.4, Y_R, 0]),
                        label(r"$d$", font_size=28, color=WHITE).move_to([-6.4, Y_D, 0]))
@@ -147,7 +147,7 @@ class Dremel(WatchScene):
         d = load("dremel")
         lv = d["levels"]
         head = label(r"Repetition level: \ where does the value repeat?", font_size=36).to_edge(UP, buff=0.3)
-        tr, names = self._frame(d)
+        tr, names = self._tree_frame(d)
         rr = level_row(tr, lv, 1, R_COL, Y_R)
         defs = VGroup(*[label(t, font_size=20, color=R_COL[k]) for k, t in (
             (0, r"$r = 0$: \ a new record"), (1, r"$r = 1$: \ a new chapter, \ same book"),
@@ -187,7 +187,7 @@ class Dremel(WatchScene):
         d = load("dremel")
         lv = d["levels"]
         head = label(r"Definition level: \ how much of the path exists?", font_size=36).to_edge(UP, buff=0.3)
-        tr, names = self._frame(d)
+        tr, names = self._tree_frame(d)
         rr = level_row(tr, lv, 1, R_COL, Y_R)
         dd = level_row(tr, lv, 2, D_COL, Y_D)
         defs = VGroup(*[label(t, font_size=20, color=D_COL[k]) for k, t in (

@@ -19,7 +19,7 @@ class Question(LectureMixin, StatsScene):
         self.chosen()
         self.why()
         self.scope()
-        self.answer()
+        self.what_counts()
         self.answer()
 
     def criteria(self):
@@ -86,7 +86,7 @@ class Question(LectureMixin, StatsScene):
             [r"a clean separation", r"Part 60's setting", r"a provable case", r"stated, \ not hidden"],
             colors=[(3, NAIVEC)])
 
-    def answer(self):
+    def what_counts(self):
         self.lad_voiceover(
             "<bookmark mark='a'/> What would count as an answer? Decide before starting. <bookmark mark='b'/> A bound on "
             "the coverage loss in terms of something a user can estimate, or at least reason about. <bookmark mark='c'/> "

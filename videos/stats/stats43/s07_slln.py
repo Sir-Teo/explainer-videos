@@ -93,9 +93,9 @@ class StrongLaw(StatsScene):
         d = load("series")
         k = np.asarray(d["k"], float)
         A = axes([0, 5000], [-4, 4], x_length=5.6, y_length=3.6, xlabel=r"terms", ylabel=r"$\sum_{j \le k} \pm 1/j$", xticks=[0, 2500, 5000],
-                 yticks=[-4, 0, 4], center=[-3.6, 0.9, 0])
+                 yticks=[-4, 0, 4], center=[-3.6, 1.0, 0])
         B = axes([0, 5000], [-15, 15], x_length=5.6, y_length=3.6, xlabel=r"terms", ylabel=r"$\sum_{j \le k} \pm 1/j^{0.4}$", xticks=[0, 2500, 5000],
-                 yticks=[-15, 0, 15], center=[3.2, 0.9, 0])
+                 yticks=[-15, 0, 15], center=[3.2, 1.0, 0])
         cols = [LAWC, S.ALT, S.ACCENT, S.PRIOR, S.KEPT, S.RESID]
         p1 = VGroup(*[polyline(A.ax, k, np.asarray(d["p1"][i]), cols[i % 6], 1.8) for i in range(6)])
         p4 = VGroup(*[polyline(B.ax, k, np.asarray(d["p4"][i]), cols[i % 6], 1.8) for i in range(6)])

@@ -23,7 +23,7 @@ class Metropolis(StatsScene):
         self.steps()
         self.reparam()
         self.burnin()
-        self.answer()
+        self.posterior()
         self.functions()
         self.answer()
 
@@ -172,7 +172,7 @@ class Metropolis(StatsScene):
                 self.play(FadeIn(rows[k + 1]))
         self.clear_scene()
 
-    def answer(self):
+    def posterior(self):
         d = load("mcmc")
         g = load("grid")
         A = axes([-3.5, 1.0], [-0.75, 0.0], x_length=5.4, y_length=4.0, xlabel=r"$\alpha = $ log-odds at 70$^\circ$F", ylabel=r"$\beta_1$",

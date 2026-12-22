@@ -19,7 +19,7 @@ class LMM(StatsScene):
         self.blup_formula()
         self.fit()
         self.picture()
-        self.predict()
+        self.shrinkage()
         self.answer()
         self.checkpoint([(r"James--Stein beats the raw means once $p \ge$?", "3"),
                          ("A school with few pupils: its BLUP is pulled?", "strongly toward the overall mean")],
@@ -176,7 +176,7 @@ class LMM(StatsScene):
             self.play(FadeIn(rows[1]))
         self.clear_scene()
 
-    def predict(self):
+    def shrinkage(self):
         rows = [
             cmath(r"\text{a school in the data}", r":", r"x^\top\hat\beta + \hat u_g", font_size=30),
             cmath(r"\text{new pupil, new school}", r":", r"x^\top\hat\beta, \ \ \text{variance } \tau^2 + \sigma^2 + x^\top\mathrm{Var}(\hat\beta)x", font_size=28),
