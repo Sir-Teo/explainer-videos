@@ -228,3 +228,15 @@ def test_a_group_brought_on_part_by_part_is_still_that_group():
             s = Film()
             s.render()
         assert s.kept and s.on == s.want and s._is_home(), cls.__name__
+
+
+def test_a_listing_is_gone_in_for():
+    """Code cannot be said large, so the camera has to go close enough to read it."""
+    from manim import Dot
+
+    from explainer.ai.viz import code_block
+
+    small = code_block(["class Square(Rectangle):", "    def set_width(self, w):"], font_size=16)
+    assert d.listing_size(small) == pytest.approx(16, abs=0.5)
+    assert d.listing_size(VGroup(small.copy(), Dot())) is None      # a drawing with words on it
+    assert d.listing_size(Text("k = 1", font_size=16)) is None

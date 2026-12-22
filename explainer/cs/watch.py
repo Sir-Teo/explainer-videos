@@ -221,6 +221,8 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         mob._pin = (mob.get_center() - f.get_center()) / s0, s0
 
         def follow(m):
+            if getattr(m, "parked", None) and self._directed_move:
+                return      # a card put away stays in the wide picture: the director's close-ups leave it out
             off, s_prev = m._pin
             s_now = f.width / FRAME_W
             if abs(s_now - s_prev) > 1e-9:
@@ -359,11 +361,14 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
 
     # ------------------------------------------------------------------ predictions
     def predict(self, question: str, options, narration: str | None = None, seconds: float = 3.0,
-                where: str = "right", font_size=26, room=None):
+                where: str = "right", font_size=28, room=None):
         """Ask, count down, and return the card; answer it with :meth:`reveal` after the run.  The narration asks
         the question aloud (it should name the options); the countdown runs in silence.  ``room``: a mobject to
         slide aside while the card is up (it comes back at the reveal)."""
-        card = self._fit(predict_card(question, options, font_size=font_size), where)
+        card = predict_card(question, options, font_size=font_size)
+        if card.width > 13.4:
+            card.scale(13.4 / card.width)
+        card = self._fit(card, where)
         card.room = room
         if room is not None:
             self.make_room(room, card, side=LEFT if where == "right" else RIGHT)
@@ -384,7 +389,7 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         card.ring = ring
         return self.pin(card)
 
-    def park(self, card, corner=UR, scale=0.5, run_time=0.8):
+    def park(self, card, corner=UR, scale=0.465, run_time=0.8):
         """After the countdown: shrink the card into a corner and give the instrument its room back, so the run
         that answers it plays full size.  :meth:`reveal` answers it there."""
         self.unpin(card)
@@ -396,8 +401,8 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         f = self.camera.frame
         if abs(f.width - FRAME_W) > 1e-3 or np.linalg.norm(f.get_center()) > 1e-3:
             self.unpin(card)  # placed in the frame as it is
+        card.parked = card.width / self.frame_scale()       # what it comes back to
         self.play(*anims, run_time=run_time)
-        card.parked = scale
         return self.pin(card)
 
     def unpark_anims(self, card):
@@ -405,7 +410,7 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         is what the viewer has been waiting for, and in its corner it is too small to read."""
         f = self.camera.frame
         s = self.frame_scale()
-        big = min(1 / card.parked, 0.92 * f.width / card.width, 0.86 * f.height / card.height)
+        big = min(card.parked * s / card.width, 0.92 * f.width / card.width, 0.86 * f.height / card.height)
         card.parked = None
         veil = Rectangle(width=f.width * 1.6, height=f.height * 1.6, stroke_width=0, fill_color=BLACK,
                          fill_opacity=0.72).move_to(f)

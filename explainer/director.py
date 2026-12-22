@@ -113,6 +113,25 @@ def is_tag(b) -> bool:
     return b[3] - b[2] < TAG_H and (y < -TAG_Y or (y > TAG_Y and abs(b[0] + b[1]) / 2 > 3.0))
 
 
+def listing_size(m) -> float | None:
+    """The type size of a program listing in ``m`` (lines of ``Text`` and at most their panel), or None: what a
+    camera has to go in for although nobody could say it large."""
+    lines, other = [], []
+
+    def walk(x):
+        if is_text(x):
+            if box(x) and len(getattr(x, "text", "") or "") >= 12:
+                lines.append(float(x.font_size))
+            return
+        if len(getattr(x, "points", ())) and _shown(x) and not any(c.__name__ == "Rectangle" for c in type(x).__mro__):
+            other.append(x)
+        for s in x.submobjects:
+            walk(s)
+
+    walk(m)
+    return min(lines) if lines and not other else None
+
+
 def union(boxes):
     b = np.array(boxes, float)
     return b[:, 0].min(), b[:, 1].max(), b[:, 2].min(), b[:, 3].max()
@@ -233,6 +252,7 @@ class Directed:
         self._wide = 0              # nested ``with self.wide()``
         self._moved_at = -1e9       # when the camera last moved
         self._by_hand = False       # the scene is moving the camera itself
+        self._directed_move = False     # the last camera move was the director's
         self._big_until = None      # when what was said over a dimmed picture has been read
         self._over_next = 0.0       # no sooner than this again
         self._big = None            # (words said large, what they stand for, what made way for them)
@@ -292,6 +312,7 @@ class Directed:
 
     def _move(self, shot, run_time, tags=True):
         """The animations that take the camera to ``shot`` (None for the wide shot), its tags with it."""
+        self._directed_move = True
         cx, cy, w = shot or (0.0, 0.0, FRAME_W)
         kw = dict(run_time=run_time, rate_func=rate_functions.ease_in_out_sine)
         out = []
@@ -423,6 +444,7 @@ class Directed:
         except Exception:       # let manim report what is wrong with it
             return super().play(*anims, **kw)
         if frame is not None and any(getattr(a, "mobject", None) is frame for a in anims):
+            self._directed_move = False
             super().play(*anims, **kw)      # the scene's own camera work: stand back until it brings it home
             self._by_hand = not self._is_home()
             return None
@@ -495,6 +517,8 @@ class Directed:
             items = spotlight.read(m, box, is_text)
             if items and spotlight.says_something(items):
                 sizes.append(spotlight.size(items))
+            elif items is None and (fs := listing_size(m)):
+                sizes.append(fs)
         return max(1.0, spotlight.READ / min(sizes)) if sizes else 1.0
 
     def _say_large(self, small, shot, move, gap, anims):

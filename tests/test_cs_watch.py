@@ -108,3 +108,31 @@ def test_fades_get_the_entrance_their_content_suggests(manim, monkeypatch):
     assert type(lively(long)) is m.FadeIn  # a long formula keeps its fade
     monkeypatch.setenv("EXPLAINER_PLAIN_FADES", "1")
     assert type(lively(m.FadeIn(m.Arrow(m.LEFT, m.RIGHT)))) is m.FadeIn
+
+
+def test_a_quiz_is_answered_at_full_size(manim):
+    """The question waits small in a corner, out of the director's way, and is answered large in the middle."""
+    from explainer.cs import watch
+
+    seen = {}
+
+    class S(watch.WatchScene):
+        def construct(self):
+            card = self.predict("How many modules must change?", ["one", "three"], seconds=0.4)
+            seen["full"] = card.width
+            self.park(card)
+            seen["parked"], seen["corner"] = card.width, card.get_center().copy()
+            self._move((2.0, 0.0, 7.0), 0.5)        # the director goes in: the card stays in the wide picture
+            self.camera.frame.set(width=7.0)
+            card.update()
+            seen["left"] = card.get_center().copy()
+            self.camera.frame.set(width=watch.FRAME_W)
+            self.reveal(card, 1, keep=True)
+            seen["answered"], seen["middle"] = card.width, card.get_center().copy()
+
+    with manim.tempconfig({"dry_run": True, "quality": "low_quality", "disable_caching": True, "verbosity": "ERROR"}):
+        S().render()
+    assert seen["parked"] < 0.5 * seen["full"]
+    assert np.allclose(seen["left"], seen["corner"])
+    assert seen["answered"] == pytest.approx(seen["full"], rel=0.02)
+    assert abs(seen["middle"][0]) < 0.1

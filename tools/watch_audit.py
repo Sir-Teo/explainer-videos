@@ -87,7 +87,9 @@ def run_scene(module: str, cls: str, out: str) -> None:
             new = []
             for a in anims:
                 m = getattr(a, "mobject", None)
-                if m is not None and "FadeOut" not in type(a).__name__:
+                if getattr(m, "parked", None):      # a question already read, put away in a corner
+                    last["size"] = None
+                elif m is not None and "FadeOut" not in type(a).__name__:
                     try:
                         new += list(sizes(m))
                     except Exception:
