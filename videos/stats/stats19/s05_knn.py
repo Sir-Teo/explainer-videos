@@ -45,7 +45,7 @@ class Neighbours(StatsScene):
         panels = VGroup()
         for j, k in enumerate((1, 51)):
             A = axes([0.6, 2.6], [18, 95], x_length=5.4, y_length=3.8, xlabel=r"income, \ thousands \ (log scale)", ylabel=r"age",
-                     xticks=[1, 1.5, 2, 2.5], yticks=[20, 40, 60, 80], center=[-3.4 + 6.8 * j, 0.4, 0], font_size=16,
+                     xticks=[1, 1.5, 2, 2.5], yticks=[20, 40, 60, 80], center=[-3.4 + 6.8 * j, 0.55, 0], font_size=16,
                      xfmt=lambda u: f"{10 ** u:.0f}")
             ax = A.ax
             cells = self.region_map(ax, X, v, k)

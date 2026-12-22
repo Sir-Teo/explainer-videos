@@ -149,9 +149,9 @@ class Randomization(StatsScene):
         dh = np.asarray(d["dh"])
         di = np.asarray(d["di"]) / 1000
         A1 = axes([-5, 5], [0, 260], x_length=5.4, y_length=3.0, xlabel=r"difference in mean height, \ cm", ylabel=r"",
-                  xticks=[-4, -2, 0, 2, 4], yticks=[0, 100, 200], center=[-3.4, 0.2, 0])
+                  xticks=[-4, -2, 0, 2, 4], yticks=[0, 100, 200], center=[-3.4, 0.4, 0])
         A2 = axes([-15, 15], [0, 260], x_length=5.4, y_length=3.0, xlabel=r"difference in mean income, \ thousands", ylabel=r"",
-                  xticks=[-10, 0, 10], yticks=[0, 100, 200], center=[3.4, 0.2, 0])
+                  xticks=[-10, 0, 10], yticks=[0, 100, 200], center=[3.4, 0.4, 0])
         e1 = np.linspace(-5, 5, 41)
         e2 = np.linspace(-15, 15, 41)
         b1 = hist_bars(A1.ax, e1, np.histogram(dh, e1)[0], color=S.WORLD, opacity=0.8)

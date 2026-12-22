@@ -95,7 +95,7 @@ class Surface(StatsScene):
 
     def ascent(self):
         d = load("rsm")
-        A, ax, cells = bakery_map([-3.6, 0.6, 0], width=5.2, height=3.6)
+        A, ax, cells = bakery_map([-3.6, 0.7, 0], width=5.2, height=3.6)
         cells.set_opacity(0.0)
         path = np.asarray(d["path"])
         yp = np.asarray(d["ypath"])
@@ -103,7 +103,7 @@ class Surface(StatsScene):
         arrow = Arrow(ax.c2p(*path[0]), ax.c2p(*path[2]), buff=0, color=S.POST, stroke_width=5)
         pdots = VGroup(*[Dot(ax.c2p(*p), radius=0.08, color=S.POST) for p in path[1:]])
         B = axes([0, 8.5], [30, 95], x_length=5.0, y_length=3.4, xlabel=r"steps along the path", ylabel=r"quality",
-                 xticks=[0, 2, 4, 6, 8], yticks=[40, 60, 80], center=[3.6, 0.6, 0])
+                 xticks=[0, 2, 4, 6, 8], yticks=[40, 60, 80], center=[3.6, 0.7, 0])
         bx = B.ax
         qd = VGroup(*[Dot(bx.c2p(k, v), radius=0.08, color=S.POST) for k, v in enumerate(yp)])
         ql = VMobject(stroke_color=S.POST, stroke_width=3).set_points_as_corners([bx.c2p(k, v) for k, v in enumerate(yp)])

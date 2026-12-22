@@ -30,7 +30,7 @@ class Peeking(StatsScene):
         crit = np.asarray(d["crit"])
         n = np.arange(1, 201)
         A = axes([0, 200], [-4, 4], x_length=9.6, y_length=4.4, xlabel=r"observations so far, \ $n$", ylabel=r"the running $t$ statistic",
-                 xticks=[10, 50, 100, 150, 200], yticks=[-4, -2, 0, 2, 4], center=[-0.6, 0.2, 0])
+                 xticks=[10, 50, 100, 150, 200], yticks=[-4, -2, 0, 2, 4], center=[-0.6, 0.35, 0])
         ax = A.ax
         keep = n >= 10
         up = polyline(ax, n[keep], crit[keep], REJ, 2.5)

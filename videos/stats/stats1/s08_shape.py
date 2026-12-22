@@ -169,7 +169,7 @@ class Shape(StatsScene):
         A = axes([4.3, 6.8], [-6.2, 0.2], x_length=7.2, y_length=5.0, xlabel=r"income $y$ (log scale)",
                  ylabel=r"share earning more than $y$ (log scale)",
                  xticks=[5, 6], xfmt=lambda v: {5: r"100{,}000", 6: r"1{,}000{,}000"}[int(round(v))],
-                 yticks=[0, -2, -4, -6], yfmt=lambda v: f"10^{{{int(v)}}}", center=[-2.4, -0.4, 0])
+                 yticks=[0, -2, -4, -6], yfmt=lambda v: f"10^{{{int(v)}}}", center=[-2.4, -0.2, 0])
         ax = A.ax
         pts = VGroup(*[Dot(ax.c2p(np.log10(a), np.log10(b)), radius=0.05, color=S.TRUTH)
                        for a, b in zip(xs[ok], ss[ok])])

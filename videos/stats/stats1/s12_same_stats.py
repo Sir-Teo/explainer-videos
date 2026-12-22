@@ -35,7 +35,7 @@ class SameStats(StatsScene):
                         stroke_width=2.5)
             t = label(rf"{'I' * int(k) if k != '4' else 'IV'}", font_size=24, color=GREY_A).next_to(P, UP, buff=0.05)
             panels.add(VGroup(P, line, pts, t))
-        panels.arrange_in_grid(2, 2, buff=(0.5, 0.55)).move_to([-3.0, -0.2, 0])
+        panels.arrange_in_grid(2, 2, buff=(0.5, 0.55)).move_to([-2.75, -0.2, 0])
         s1 = d["1"]
         rows = [(r"mean of $x$", f"{s1['mx']:.1f}"), (r"mean of $y$", f"{s1['my']:.2f}"),
                 (r"variance of $x$", f"{s1['vx']:.1f}"), (r"variance of $y$", f"{s1['vy']:.2f}"),

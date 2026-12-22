@@ -209,7 +209,7 @@ class PredictionError(StatsScene):
         lg = lambda v: np.log10(np.asarray(v, float))
         deg = np.asarray(d["deg"])
         A = axes([0.5, 14.5], [-1.6, 1.0], x_length=8.4, y_length=4.4, xlabel=r"polynomial degree", ylabel=r"mean squared error",
-                 xticks=[1, 3, 5, 7, 9, 11, 13], yticks=[-1.5, -1, -0.5, 0, 0.5, 1], center=[-1.4, 0.3, 0],
+                 xticks=[1, 3, 5, 7, 9, 11, 13], yticks=[-1.5, -1, -0.5, 0, 0.5, 1], center=[-1.4, 0.1, 0],
                  yfmt=lambda v: f"{10 ** v:.2g}")
         ax = A.ax
         ct = polyline(ax, deg, lg(d["train"]), TRAIN, 3)
