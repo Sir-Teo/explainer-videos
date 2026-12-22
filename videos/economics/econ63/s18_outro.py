@@ -125,9 +125,8 @@ class Outro(VoiceoverScene):
              r"Baqaee and Farhi (2019); \ Boehm et al.\ (2019); \ Carvalho et al.\ (2021); \ Elliott, \ Golub and "
              r"Leduc (2022); \ Rajkumar et al.\ (2022)"])
         with self.voiceover(
-            "The reading: Matthew Jackson's Social and Economic Networks; Vasco Carvalho and Alireza Tahbaz-Salehi's "
-            "primer on production networks; and Sanjeev Goyal's Connections. Then the papers, from Leontief to the "
-            "experiments on weak ties."
+            "If you read one thing after this, make it Matthew Jackson's Social and Economic Networks. It's the "
+            "field's textbook. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

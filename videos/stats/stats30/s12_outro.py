@@ -123,9 +123,8 @@ class Outro(StatsScene):
              r"P. Rousseeuw (1984); \ V. Yohai (1987); \ P. Rousseeuw \& K. Van Driessen (1999, 2006)",
              r"A. Nemirovski \& D. Yudin (1983); \ N. Alon, Y. Matias \& M. Szegedy (1996); \ O. Catoni (2012); \ G. Lugosi \& S. Mendelson (2019)"])
         with self.voiceover(
-            "The books this part follows: Huber and Ronchetti; Hampel, Ronchetti, Rousseeuw and Stahel on influence "
-            "functions; Maronna, Martin, Yohai and Salibián-Barrera; Rousseeuw and Leroy on robust regression; and "
-            "Lehmann's Nonparametrics; with the papers from Tukey to Lugosi and Mendelson."
+            "If you read one thing after this, make it Huber's book, now Huber and Ronchetti. It's where the "
+            "field was set out. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

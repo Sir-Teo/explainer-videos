@@ -113,8 +113,8 @@ class Outro(LectureMixin, StatsScene):
              r"C. Mohri \& T. Hashimoto, \ ICML (2024); \ J. Kirchenbauer et al., \ ICML (2023); \ S. Dathathri et al., \ \emph{Nature} (2024)",
              r"J. Hermans et al., \ TMLR (2022); \ K. Oko, \ S. Akiyama \& T. Suzuki, \ ICML (2023)"])
         with self.voiceover(
-            "The books behind this part: Barocas, Hardt and Narayanan; Frederic Lord's item response theory; and Dwork and "
-            "Roth; with the papers from Miller's error bars to the minimax rates of diffusion models."
+            "If you read one thing after this, make it Barocas, Hardt and Narayanan's chapter on datasets. It's "
+            "free online. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

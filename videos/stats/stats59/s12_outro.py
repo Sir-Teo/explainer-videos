@@ -124,9 +124,9 @@ class Outro(LectureMixin, StatsScene):
              r"M. Bayati \& A. Montanari (2011, 2012); \ C. Thrampoulidis et al. (2015); \ J. Barbier et al., \ \emph{PNAS} (2019); \ S. Mei \& A. Montanari (2022)"])
         with self.voiceover(
             (
-            'The books behind this part: Bai and Silverstein on random matrices; Mingo and Speicher on free '
-            'probability; and Mézard and Montanari on information, physics and computation; with the papers from '
-            'Marchenko and Pastur to Sur and Candès.'
+            "If you read one thing after this, make it Mézard and Montanari's Information, Physics, and "
+            "Computation. It's where the physicists' side is explained. The rest are on the card, and in the "
+            "notes."
         )
         ):
             self.play(FadeIn(card))

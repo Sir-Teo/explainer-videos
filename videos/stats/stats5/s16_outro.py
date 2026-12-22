@@ -117,9 +117,8 @@ class Outro(StatsScene):
              r"A. Tversky \& D. Kahneman (1974); \ D. Kahneman, \emph{Thinking, Fast and Slow} (2011)",
              r"E. Lukacs (1955); \ A. Dempster (1972); \ P. Diaconis \& D. Freedman (1980); \ J. Aitchison (1982)"])
         with self.voiceover(
-            "The books and papers this part follows: Blitzstein and Hwang, Anderson's classic on multivariate "
-            "analysis, Nelsen and Joe on copulas, and Stigler's histories, along with the original papers from "
-            "Galton to Székely, Rizzo and Bakirov."
+            "If you read one thing after this, make it Blitzstein and Hwang's chapters on joint distributions, "
+            "and do the problems. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

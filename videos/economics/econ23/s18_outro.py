@@ -123,9 +123,8 @@ class Outro(VoiceoverScene):
              r"(2011)",
              r"Jordà et al.\ (2019); \ He and Krishnamurthy (2013); \ Adrian, Etula and Muir (2014)"])
         with self.voiceover(
-            "The reading: John Cochrane's Asset Pricing, whose first chapters this part follows; Romer for the "
-            "macroeconomics of investment; Dixit and Pindyck for the option to wait; and Shiller's Irrational "
-            "Exuberance for the other side. Then the papers, from Williams to the return on everything."
+            "If you read one thing after this, make it Shiller's Irrational Exuberance. Then read its critics. "
+            "The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

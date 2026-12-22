@@ -124,10 +124,8 @@ class Outro(VoiceoverScene):
              r"McLeay, Radia and Thomas (2014); \ Sidrauski (1967); \ Friedman (1969); \ Lucas (2000)",
              r"Ball (2001); \ Ireland (2009); \ Gorton and Zhang (2023)"])
         with self.voiceover(
-            "The reading: Carl Walsh's Monetary Theory and Policy, whose first chapters this part follows; Friedman "
-            "and Schwartz's Monetary History; Sargent's essays on inflation, including the four big inflations; and "
-            "the survey of the new monetarist search models by Lagos, Rocheteau and Wright. Then the papers, from "
-            "Jevons to the stablecoins."
+            "If you read one thing after this, make it Friedman and Schwartz's chapter on the great contraction. "
+            "It's sold as a book of its own. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

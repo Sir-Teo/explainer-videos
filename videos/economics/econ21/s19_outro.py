@@ -123,10 +123,8 @@ class Outro(VoiceoverScene):
              r"Moser (2005); \ Williams (2013); \ Jones and Williams (1998); \ Bloom, Schankerman and Van Reenen (2013)",
              r"Dechezlepr\^etre et al.\ (2023); \ Bloom, Van Reenen and Williams (2019); \ Aghion, Jones and Jones (2019)"])
         with self.voiceover(
-            "The reading: Jones and Vollrath for the first pass; Acemoglu's and Aghion and Howitt's books for the "
-            "graduate one; and David Warsh's Knowledge and the Wealth of Nations for the story of how the theory was "
-            "built. For institutions, Acemoglu and Robinson's Why Nations Fail. Then the papers, from Nordhaus's "
-            "lamps to an empty planet."
+            "If you read one thing after this, make it David Warsh's Knowledge and the Wealth of Nations. It's "
+            "the story of how the theory was built. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

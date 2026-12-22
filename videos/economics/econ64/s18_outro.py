@@ -120,9 +120,8 @@ class Outro(VoiceoverScene):
              r"Calvano et al.\ (2020); \ Chouldechova (2017); \ Zheng et al.\ (2022); \ Horton (2023); \ Ludwig and "
              r"Mullainathan (2024)"])
         with self.voiceover(
-            "The reading: Susan Athey and Guido Imbens on the machine-learning methods economists should know; "
-            "Mullainathan and Spiess's applied econometric approach; and Hastie, Tibshirani and Friedman's Elements "
-            "of Statistical Learning. Then the papers, from Meehl to the language models."
+            "If you read one thing after this, make it Mullainathan and Spiess's article on machine learning for "
+            "economists. It's short, and there's no better start. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

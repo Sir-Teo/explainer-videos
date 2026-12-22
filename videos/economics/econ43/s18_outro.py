@@ -126,9 +126,8 @@ class Outro(VoiceoverScene):
              r"Weinberg (2017)",
              r"Traina (2018); \ Basu (2019); \ De Loecker, \ Eeckhout and Unger (2020); \ Bond et al.\ (2021)"])
         with self.voiceover(
-            "The reading: Tirole's text on industrial organization; Kenneth Train's book on discrete choice; Nevo's "
-            "practitioner's guide to the random-coefficient estimator; and Berry and Haile's survey of what demand "
-            "data can identify. Then the papers, from Bain to the debate over rising markups."
+            "If you read one thing after this, make it Nevo's practitioner's guide to the random-coefficient "
+            "estimator. Keep it open beside your code. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

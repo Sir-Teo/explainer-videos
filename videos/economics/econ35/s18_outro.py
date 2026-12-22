@@ -123,10 +123,8 @@ class Outro(VoiceoverScene):
              r"Eaton and Kortum (2002); \ Bernhofen and Brown (2004, 2005); \ Irwin (2005)",
              r"Arkolakis, \ Costinot and Rodr\'iguez-Clare (2012); \ Costinot and Donaldson (2012)"])
         with self.voiceover(
-            "The reading: Krugman, Obstfeld and Melitz for the undergraduate course; Feenstra's Advanced "
-            "International Trade for the graduate one; Douglas Irwin's history of American trade policy; and "
-            "Costinot and Rodriguez-Clare's chapter, which puts numbers on the theories. Then the papers, from "
-            "Ricardo to Costinot and Donaldson."
+            "If you read one thing after this, make it Douglas Irwin's history of American trade policy. Every "
+            "argument you hear today is in it already. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

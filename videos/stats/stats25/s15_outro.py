@@ -108,9 +108,8 @@ class Outro(StatsScene):
              r"Y. Mundlak (1978); \ J. Hausman (1978); \ N. Breslow \& D. Clayton (1993); \ R. Fay \& R. Herriot (1979)",
              r"R. DerSimonian \& N. Laird (1986); \ J. Hartung \& G. Knapp (2001); \ G. Rasch (1960); \ B. Efron (2011)"])
         with self.voiceover(
-            "The books this part follows: Efron's Large-Scale Inference, Gelman and Hill's multilevel models, Pinheiro and "
-            "Bates on mixed-effects models, and Rao and Molina on small areas; with the papers from Stein to Efron's "
-            "Tweedie's formula."
+            "If you read one thing after this, make it Efron's Large-Scale Inference. The first chapter alone "
+            "will change how you see many small estimates. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

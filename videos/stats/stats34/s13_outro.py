@@ -161,9 +161,8 @@ class Outro(StatsScene):
              r"J. Lei et al. (2018); \ R. Barber et al. (2021); \ Y. Romano et al. (2019, 2020); \ R. Tibshirani et al. (2019); \ I. Gibbs \& E. Cand\`es (2021)",
              r"A. Angelopoulos et al. (2023); \ S. Bates, T. Hastie \& R. Tibshirani (2024); \ R. Caruana et al. (2015)"])
         with self.voiceover(
-            "The books this part follows: Vovk, Gammerman and Shafer's Algorithmic Learning in a Random World; Angelopoulos "
-            "and Bates's gentle introduction to conformal prediction; The Elements of Statistical Learning; and Efron and "
-            "Hastie's Computer Age Statistical Inference; with the papers from Breiman to Caruana."
+            "If you read one thing after this, make it Angelopoulos and Bates's gentle introduction to conformal "
+            "prediction. It's free, and it's as gentle as it says. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

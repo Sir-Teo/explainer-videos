@@ -116,9 +116,8 @@ class Outro(VoiceoverScene):
              r"Ahlfeldt et al.\ (2015); \ Chetty, \ Hendren and Katz (2016); \ Donaldson (2018)",
              r"Diamond, \ McQuade and Qian (2019); \ Hsieh and Moretti (2019); \ Greaney (2026)"])
         with self.voiceover(
-            "The reading: Jan Brueckner's lectures for the models; Edward Glaeser's Triumph of the City; Fujita, "
-            "Krugman and Venables for core and periphery; and Redding and Rossi-Hansberg's survey of quantitative "
-            "spatial models. Then the papers, from von Thünen to the comment of 2026."
+            "If you read one thing after this, make it Edward Glaeser's Triumph of the City. It's written for "
+            "everyone. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

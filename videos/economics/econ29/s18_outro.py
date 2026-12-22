@@ -122,10 +122,8 @@ class Outro(VoiceoverScene):
              r"Gal\'i (1999); \ Christiano, \ Eichenbaum and Vigfusson (2003); \ Basu, \ Fernald and Kimball (2006)",
              r"Chari, \ Kehoe and McGrattan (2007); \ Chetty, \ Guren, \ Manoli and Weber (2011)"])
         with self.voiceover(
-            "The reading: Stokey, Lucas and Prescott's Recursive Methods for dynamic programming; Ljungqvist and "
-            "Sargent's Recursive Macroeconomic Theory; Romer's chapter on real business cycles, which this part "
-            "follows; and King and Rebelo's survey, Resuscitating Real Business Cycles. Then the papers, from "
-            "Kydland and Prescott to the review behind the dial."
+            "If you read one thing after this, make it Romer's chapter on real business cycles. It's this part, "
+            "in one sitting. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

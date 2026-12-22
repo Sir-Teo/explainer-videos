@@ -113,9 +113,8 @@ class Outro(VoiceoverScene):
              r"Farrell and Newman (2019); \ Clayton, \ Maggiori and Schreger (2023); \ Alfaro and Chor (2023)",
              r"Kalouptsidi (2018); \ Barwick, \ Kalouptsidi and Zahur (2025); \ Juh\'asz, \ Lane and Rodrik (2024)"])
         with self.voiceover(
-            "The reading: Douglas Irwin's history of American trade policy, Clashing over Commerce; Kyle Bagwell "
-            "and Robert Staiger on the economics of the world trading system; and Henry Farrell and Abraham "
-            "Newman's Underground Empire. Then the papers, from Brander and Spencer to the new industrial policy."
+            "If you read one thing after this, make it Douglas Irwin's Clashing over Commerce. Every argument "
+            "about tariffs is older than you think. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

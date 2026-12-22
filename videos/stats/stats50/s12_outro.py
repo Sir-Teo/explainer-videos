@@ -113,9 +113,8 @@ class Outro(StatsScene):
              r"Yu. Ingster (1982, 1997); \ D. Donoho \& J. Jin (2004); \ T. Cai (1999); \ L. Cavalier \& A. Tsybakov (2002)",
              r"Q. Berthet \& P. Rigollet (2013); \ S. Hopkins (2018); \ M. Brennan \& G. Bresler (2020)"])
         with self.voiceover(
-            "The books this part follows: Tsybakov's Introduction to Nonparametric Estimation, Johnstone's Gaussian "
-            "Estimation, Giné and Nickl, and Polyanskiy and Wu on information theory; with Bin Yu's essay, and the papers "
-            "from Farrell to Brennan and Bresler."
+            "If you read one thing after this, make it Tsybakov's Introduction to Nonparametric Estimation. It's "
+            "short, and its second chapter is this part. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

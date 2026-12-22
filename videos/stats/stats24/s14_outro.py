@@ -111,9 +111,8 @@ class Outro(StatsScene):
              r"M. Greenwood \& G. U. Yule (1920); \ J. Mullahy (1986); \ D. Lambert (1992)",
              r"K.-Y. Liang \& S. Zeger (1986); \ S. Zeger, K.-Y. Liang \& P. Albert (1988); \ T. Gneiting \& A. Raftery (2007)"])
         with self.voiceover(
-            "The books this part follows: McCullagh and Nelder's Generalized Linear Models, Agresti's Categorical Data "
-            "Analysis, Dunn and Smyth's GLMs with examples in R, and Dobson and Barnett's introduction; with the papers from "
-            "Bliss to Gneiting and Raftery."
+            "If you read one thing after this, make it Dunn and Smyth on generalized linear models. Every idea "
+            "comes with an example you can run. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

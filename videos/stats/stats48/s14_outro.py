@@ -120,9 +120,8 @@ class Outro(StatsScene):
              r"D. Pollard (1982); \ M. Ossiander (1987); \ P. Massart (1990); \ E. Giné \& J. Zinn (1990); \ J. Kim \& D. Pollard (1990)",
              r"M. Talagrand (1996); \ P. Groeneboom \& J. Wellner (2001); \ O. Bousquet (2002); \ V. Chernozhukov, \ D. Chetverikov \& K. Kato (2013)"])
         with self.voiceover(
-            "The books this part follows: van der Vaart and Wellner's Weak Convergence and Empirical Processes, Kosorok, "
-            "Pollard, Giné and Nickl, and Dudley's Uniform Central Limit Theorems; with the papers from Kolmogorov and Doob "
-            "to Chernozhukov, Chetverikov and Kato."
+            "If you read one thing after this, make it van der Vaart and Wellner's Weak Convergence and Empirical "
+            "Processes. Read its first part slowly. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

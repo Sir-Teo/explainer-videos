@@ -104,8 +104,8 @@ class Outro(StatsScene):
              r"F. Anscombe (1973); \ D. Cook (1977); \ H. White (1980); \ J. MacKinnon \& H. White (1985)",
              r"H. Secrist (1933) and H. Hotelling's review; \ S. Stigler, ``Gauss and the invention of least squares'' (1981)"])
         with self.voiceover(
-            "The books and papers this part follows: Weisberg's Applied Linear Regression, Gelman, Hill and Vehtari's "
-            "Regression and Other Stories, Seber and Lee, Fox, and Stigler's history, with the papers from Boscovich to White."
+            "If you read one thing after this, make it Gelman, Hill and Vehtari's Regression and Other Stories. "
+            "It's about using regression, not only fitting it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"Quillian et al.\ (2017); \ Kleven, \ Landais and S\o{}gaard (2019); \ Acemoglu and Restrepo (2020)",
              r"Autor et al.\ (2020); \ Cullen and Pakzad-Hurson (2023)"])
         with self.voiceover(
-            "The reading: Goldin and Katz's The Race between Education and Technology; Becker's The Economics of "
-            "Discrimination; Goldin's Career and Family; and David Card's lecture, Who Set Your Wage? Then the "
-            "papers, from Rosen's hedonic prices to pay transparency."
+            "If you read one thing after this, make it Claudia Goldin's Career and Family. It's a century of "
+            "American women's work, told by its best historian. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

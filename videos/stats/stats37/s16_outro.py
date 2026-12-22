@@ -130,9 +130,8 @@ class Outro(StatsScene):
              r"D. Card \& A. Krueger (1994); \ M. Bertrand, E. Duflo \& S. Mullainathan (2004); \ A. Goodman-Bacon (2021)",
              r"A. Abadie et al. (2010); \ D. Arkhangelsky et al. (2021); \ A. Rambachan \& J. Roth (2023); \ D. Lee (2009)"])
         with self.voiceover(
-            "The books this part follows: Angrist and Pischke's Mostly Harmless Econometrics; Scott Cunningham's Mixtape "
-            "and Nick Huntington-Klein's The Effect; Cattaneo, Idrobo and Titiunik on regression discontinuity; and Manski "
-            "on partial identification; with the papers from Snow to Rambachan and Roth."
+            "If you read one thing after this, make it Scott Cunningham's Mixtape. It's free online, and it's "
+            "fun. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

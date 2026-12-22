@@ -122,10 +122,8 @@ class Outro(VoiceoverScene):
              r"Korinek and Suh (2024); \ Korinek and Vipra (2025); \ Guerreiro, \ Rebelo and Teles (2022); \ "
              r"Varian (1980)"])
         with self.voiceover(
-            "The reading: the National Bureau of Economic Research's volume on the economics of artificial "
-            "intelligence, edited by Ajay Agrawal, Joshua Gans and Avi Goldfarb; Acemoglu and Johnson's Power and "
-            "Progress; and David Autor's essay on why there are still so many jobs. Then the papers, from Keynes to "
-            "the scenarios for transformative AI."
+            "If you read one thing after this, make it David Autor's essay, Why Are There Still So Many Jobs? "
+            "It's short, and it asks the right question. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

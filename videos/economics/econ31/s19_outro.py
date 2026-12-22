@@ -121,10 +121,8 @@ class Outro(VoiceoverScene):
              r"Wallace (1981); \ Gagnon, \ Raskin, \ Remache and Sack (2011); \ Swanson (2021); \ Bernanke (2020)",
              r"Calvo (1988); \ De Grauwe (2011)"])
         with self.voiceover(
-            "The reading: Mishkin's textbook for the institutions; Carl Walsh for the theory; Alan Blinder's short "
-            "book on central banking from the inside; and Valerie Ramey's survey of how shocks are identified. "
-            "Then the papers, from Sims's price puzzle to the information effect, and Ben Bernanke's 2020 lecture "
-            "on the new tools of monetary policy."
+            "If you read one thing after this, make it Alan Blinder's Central Banking in Theory and Practice. "
+            "It's short, and it's from the inside. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

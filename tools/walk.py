@@ -389,9 +389,12 @@ def main() -> int:
     crashed = 0
     with mp.get_context("fork").Pool(args.j, maxtasksperchild=1) as pool:
         waiting = {f: [pool.apply_async(scene_job, (j,)) for j in todo[f]] for f in names}
-        for f in names:
-            t = time.time()
-            scenes = [r.get() for r in waiting[f]]
+        while waiting:      # a film is reported when it is done, not when the ones before it are
+            f = next((f for f in waiting if all(r.ready() for r in waiting[f])), None)
+            if f is None:
+                time.sleep(0.5)
+                continue
+            scenes = [r.get() for r in waiting.pop(f)]
             if not args.scenes:
                 (OUT / f"{f}.json").write_text(json.dumps({"key": keys[f], "scenes": scenes}))
             sheet(f, scenes)

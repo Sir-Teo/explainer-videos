@@ -127,10 +127,8 @@ class Outro(VoiceoverScene):
              r"Kopecky and Suen (2010); \ Guerrieri and Iacoviello (2015); \ Maliar, Maliar and Winant (2021)",
              r"Achdou, Han, Lasry, Lions and Moll (2022); \ Azinovic, Gaegauf and Scheidegger (2022)"])
         with self.voiceover(
-            "The reading: Kenneth Judd's Numerical Methods in Economics; Stokey and Lucas, with Prescott, for the "
-            "theory of recursive methods; Sargent and Stachurski's lectures, with code; and the handbook chapter by "
-            "Fernández-Villaverde, Rubio-Ramírez and Schorfheide. Then the papers, from Bellman to the neural "
-            "networks."
+            "If you read one thing after this, make it Sargent and Stachurski's lectures. They're free online, "
+            "and the code runs. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

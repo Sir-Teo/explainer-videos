@@ -128,9 +128,8 @@ class Outro(VoiceoverScene):
              r"Horton (2017); \ Belot, Kircher and Muller (2019); \ Hershbein and Kahn (2018); \ Marinescu and "
              r"Rathelot (2018); \ Hansen et al.\ (2023)"])
         with self.voiceover(
-            "The reading: Pissarides's Equilibrium Unemployment Theory, the model's own book; Cahuc, Carcillo and "
-            "Zylberberg for the labour economics; Ljungqvist and Sargent for the recursive methods; and the survey "
-            "by Rogerson, Shimer and Wright. Then the papers, from Stigler to the geography of remote work."
+            "If you read one thing after this, make it Pissarides's Equilibrium Unemployment Theory. It's the "
+            "model's own book. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

@@ -112,9 +112,8 @@ class Outro(LectureMixin, StatsScene):
              r"W. Miao, \ Z. Geng \& E. Tchetgen Tchetgen, \ \emph{Biometrika} (2018); \ P. Aronow \& C. Samii, \ \emph{Ann. Appl. Stat.} (2017)",
              r"T. Kitagawa \& A. Tetenov, \ \emph{Econometrica} (2018); \ S. Athey \& S. Wager, \ \emph{Econometrica} (2021); \ S. Athey et al. (2019)"])
         with self.voiceover(
-            "The books behind this part: Pearl's Causality; Hernán and Robins's Causal Inference: What If; and Peters, "
-            "Janzing and Schölkopf's Elements of Causal Inference; with the papers from the HIV-CAUSAL Collaboration to the "
-            "surrogate index."
+            "If you read one thing after this, make it Peters, Janzing and Schölkopf's Elements of Causal "
+            "Inference. It's free online, and short. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

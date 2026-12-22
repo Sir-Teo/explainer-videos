@@ -123,9 +123,8 @@ class Outro(VoiceoverScene):
              r"Abdulkadiroğlu, Angrist and Pathak (2014); \ Abdulkadiroğlu, Angrist, Narita and Pathak (2017); \ "
              r"Bansak et al.\ (2018)"])
         with self.voiceover(
-            "The reading: Alvin Roth's Who Gets What, and Why, for everyone; Roth and Marilda Sotomayor's Two-Sided "
-            "Matching, the graduate text; Tilman Börgers on mechanism design; and the chapters on mechanism design "
-            "in Algorithmic Game Theory. Then the papers, from Gale and Shapley to the refugees."
+            "If you read one thing after this, make it Alvin Roth's Who Gets What, and Why. It's written for "
+            "everyone. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

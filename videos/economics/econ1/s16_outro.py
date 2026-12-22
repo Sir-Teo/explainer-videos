@@ -108,9 +108,8 @@ class Outro(VoiceoverScene):
              r"Friedman (1953), ``The Methodology of Positive Economics''; \ Read (1958), ``I, Pencil''",
              r"Bolt and van Zanden (2024), the Maddison Project Database 2023; \ Besley and Hennessy (2009)"])
         with self.voiceover(
-            "The reading for this part: Smith, Ricardo and Bastiat in the original; the first chapters of any "
-            "principles textbook, such as the CORE team's free one, or Mankiw's; and the papers by Hayek, Coase, "
-            "Simon, Smith, and Gneezy and Rustichini. Each is short, and each is still worth reading."
+            "If you read one thing after this, make it Hayek's essay on the use of knowledge in society. It's "
+            "short, and it will change how you see a price tag. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

@@ -127,9 +127,8 @@ class Outro(VoiceoverScene):
              r"Gertler and Karadi (2015); \ Goldsmith-Pinkham, Sorkin and Swift (2020); \ Plagborg-M{\o}ller and "
              r"Wolf (2021)"])
         with self.voiceover(
-            "The reading: Kilian and Lütkepohl's book on structural autoregressions; Hamilton's chapters on vector "
-            "autoregressions; Valerie Ramey's survey of shocks; and Nakamura and Steinsson on identification in "
-            "macroeconomics. Then the papers, from Sims to the projections."
+            "If you read one thing after this, make it Valerie Ramey's handbook survey of macroeconomic shocks. "
+            "It tells you which results survive. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

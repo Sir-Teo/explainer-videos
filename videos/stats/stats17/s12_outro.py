@@ -106,9 +106,8 @@ class Outro(StatsScene):
              r"C. Granger \& P. Newbold (1974); \ G. Ljung \& G. Box (1978); \ P. Phillips (1986); \ W. Newey \& K. West (1987)",
              r"S. Makridakis \& M. Hibon (1979); \ S. Makridakis et al.\ (1982, 2000, 2020); \ J. Bates \& C. Granger (1969)"])
         with self.voiceover(
-            "The books and papers this part follows: Box and Jenkins, now in its fifth edition; Brockwell and Davis; Hyndman "
-            "and Athanasopoulos's free online text; Shumway and Stoffer; with the papers from Yule and Slutsky to Newey, West "
-            "and the M-competitions."
+            "If you read one thing after this, make it Hyndman and Athanasopoulos's forecasting book. It's free "
+            "online, and full of real series. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

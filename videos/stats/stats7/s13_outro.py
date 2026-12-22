@@ -117,9 +117,8 @@ class Outro(StatsScene):
              r"A. Markov (1906, 1913); \ S. Brin \& L. Page (1998); \ D. Bayer \& P. Diaconis (1992)",
              r"N. Metropolis, A. \& M. Rosenbluth, A. \& E. Teller (1953); \ W. K. Hastings (1970)"])
         with self.voiceover(
-            "The books and papers this part follows: Knuth's second volume, Devroye's encyclopedia of samplers, Robert "
-            "and Casella, Owen on Monte Carlo, and Levin and Peres on mixing, with the original papers from von "
-            "Neumann to Bayer and Diaconis."
+            "If you read one thing after this, make it Art Owen's Monte Carlo book. It's free online, and it's a "
+            "pleasure to use. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

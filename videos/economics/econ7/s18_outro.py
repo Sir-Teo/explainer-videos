@@ -120,10 +120,8 @@ class Outro(VoiceoverScene):
              r"Hansen and Sargent, \emph{Robustness} (2008); \ Manski (2004); \ Madrian and Shea (2001); \ Thaler and "
              r"Benartzi (2004)"])
         with self.voiceover(
-            "The reading for this part: Varian's chapters on intertemporal choice and uncertainty; chapter six of "
-            "Mas-Colell, Whinston and Green for the graduate version; Kreps's Microeconomic Foundations; and Christian "
-            "Gollier's book, The Economics of Risk and Time, for everything beyond. Then the papers, from Bernoulli to "
-            "Hansen and Sargent."
+            "If you read one thing after this, make it the choice chapters of Hal Varian's intermediate textbook, "
+            "on time and on risk. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

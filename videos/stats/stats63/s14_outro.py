@@ -118,9 +118,9 @@ class Outro(LectureMixin, StatsScene):
              r"A. Chouldechova, \ \emph{Big Data} (2017); \ J. Kleinberg, \ S. Mullainathan \& M. Raghavan (2016)",
              r"U. H\'ebert-Johnson et al. (2018); \ M. Kusner, \ J. Loftus, \ C. Russell \& R. Silva (2017)"])
         with self.voiceover(
-            "The books behind this part: Dwork and Roth's Algorithmic Foundations of Differential Privacy, and Barocas, "
-            "Hardt and Narayanan's Fairness and Machine Learning; with the papers from Sweeney's re-identification to "
-            "counterfactual fairness."
+            "If you read one thing after this, make it Barocas, Hardt and Narayanan's Fairness and Machine "
+            "Learning. It's free online, and it's honest about the limits. The rest are on the card, and in the "
+            "notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

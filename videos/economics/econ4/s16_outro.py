@@ -121,10 +121,8 @@ class Outro(VoiceoverScene):
              r"Crépon et al.\ (2013), \emph{QJE} 128; \ Egger et al.\ (2022) and Muralidharan et al.\ (2023), "
              r"\emph{Econometrica}"])
         with self.voiceover(
-            "The reading for this part: Angrist and Pischke's two books, Mostly Harmless Econometrics and Mastering "
-            "Metrics; the instrumental-variables chapters of Stock and Watson; Scott Cunningham's Mixtape, free "
-            "online; and the evidence chapter of Acemoglu, Laibson and List. Then the papers, from Working's cloud "
-            "and Wright's appendix to the trials that randomize whole villages."
+            "If you read one thing after this, make it Angrist and Pischke's Mastering Metrics. It's this part as "
+            "a book, with jokes. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

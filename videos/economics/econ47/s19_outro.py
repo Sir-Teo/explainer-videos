@@ -117,10 +117,8 @@ class Outro(VoiceoverScene):
              r"Olken (2007); \ Fisman and Miguel (2007); \ DellaVigna and Kaplan (2007); \ Lee (2008)",
              r"Ferraz and Finan (2011); \ Cattaneo et al. (2015); \ Acemoglu et al. (2019); \ Funke et al. (2023)"])
         with self.voiceover(
-            "The reading: Mancur Olson's Logic of Collective Action; Torsten Persson and Guido Tabellini's graduate "
-            "text, Political Economics; Daron Acemoglu and James Robinson's Economic Origins of Dictatorship and "
-            "Democracy; and Timothy Besley and Torsten Persson's Pillars of Prosperity. Then the papers, from "
-            "Tullock's rectangle to the economics of populism."
+            "If you read one thing after this, make it Mancur Olson's Logic of Collective Action. It's short, and "
+            "you'll see it everywhere afterwards. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

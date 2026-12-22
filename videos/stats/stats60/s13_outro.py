@@ -109,9 +109,8 @@ class Outro(LectureMixin, StatsScene):
              r"H. Shimodaira (2000); \ Z. Lipton, \ Y.-X. Wang \& A. Smola, \ ICML (2018); \ J. Duchi \& H. Namkoong, \ \emph{Ann. Stat.} (2021)",
              r"J. Peters, \ P. B\"uhlmann \& N. Meinshausen, \ \emph{JRSS B} (2016); \ D. Rothenh\"ausler et al., \ \emph{JRSS B} (2021); \ S. Li, \ T. Cai \& H. Li, \ \emph{JRSS B} (2022)"])
         with self.voiceover(
-            "The books behind this part: Diakonikolas and Kane on algorithmic robust statistics; Quiñonero-Candela, "
-            "Sugiyama, Schwaighofer and Lawrence on dataset shift; and Peters, Janzing and Schölkopf on causal inference; "
-            "with the papers from Tukey to Trans-Lasso."
+            "If you read one thing after this, make it Diakonikolas and Kane on algorithmic robust statistics. It "
+            "starts from the picture you saw here. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

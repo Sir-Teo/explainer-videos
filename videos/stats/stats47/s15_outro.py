@@ -118,9 +118,8 @@ class Outro(StatsScene):
              r"R. Lugannani \& S. Rice (1980); \ P. Bickel \& D. Freedman (1981); \ D. Politis \& J. Romano (1994)",
              r"P. Bickel, \ F. Götze \& W. van Zwet (1997); \ H. Leeb \& B. Pötscher (2005)"])
         with self.voiceover(
-            "The books this part follows: van der Vaart's Asymptotic Statistics, Le Cam and Yang, Lehmann's Elements of "
-            "Large-Sample Theory, Hall on the bootstrap and Edgeworth expansions, Hájek and Šidák, and Serfling; with the "
-            "papers from Hoeffding to Leeb and Pötscher."
+            "If you read one thing after this, make it van der Vaart's Asymptotic Statistics. It's dense, and "
+            "nothing in it is wasted. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

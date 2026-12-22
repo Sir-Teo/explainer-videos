@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"Auerbach (2005); \ Kehoe (2005); \ Bevan and Hood (2006); \ Drupp et al.\ (2018); \ Hendren and "
              r"Sprung-Keyser (2020)"])
         with self.voiceover(
-            "The reading: Boardman, Greenberg, Vining and Weimer's textbook of cost-benefit analysis; the Green Book "
-            "and Circular A-4, which are short and worth reading whole; and Flyvbjerg's Megaprojects and Risk. Then "
-            "the papers, from Dupuit to Hendren and Sprung-Keyser."
+            "If you read one thing after this, make it the Green Book. The British Treasury gives it away, and "
+            "it's worth reading whole. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

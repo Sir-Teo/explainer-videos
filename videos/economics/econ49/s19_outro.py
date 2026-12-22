@@ -130,9 +130,8 @@ class Outro(VoiceoverScene):
              r"Nagin (2013); \ Chetty et al. (2014); \ Case and Deaton (2015); \ Lee and McCrary (2017)",
              r"Chalfin and McCrary (2018); \ Cooper et al. (2019); \ Alpert et al. (2022); \ Durkin et al. (2022)"])
         with self.voiceover(
-            "The reading: Becker's own The Economic Approach to Human Behavior and A Treatise on the Family; "
-            "Freakonomics, for its stories, read critically; Claudia Goldin's Career and Family; and Anne Case and "
-            "Angus Deaton's Deaths of Despair. Then the papers, from Becker's to the newest experiments."
+            "If you read one thing after this, make it Anne Case and Angus Deaton's Deaths of Despair. It's about "
+            "lives, and it's careful with numbers. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

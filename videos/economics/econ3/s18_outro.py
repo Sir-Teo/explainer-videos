@@ -115,10 +115,8 @@ class Outro(VoiceoverScene):
              r"Corrado, Hulten and Sichel (2009); \ Henderson, Storeygard and Weil (2012), \emph{AER} 102; \ "
              r"Martinez (2022), \emph{JPE} 130"])
         with self.voiceover(
-            "The reading for this part: Diane Coyle's short history of GDP, Lequiller and Blades on how the "
-            "accounts are actually built, the data chapter of any intermediate macroeconomics textbook, and "
-            "Leontief's own essays. Then the papers: Kuznets's report, the price-index audits, Deaton and Heston "
-            "on purchasing power, Jones and Klenow on welfare, and the newer work on what the accounts miss."
+            "If you read one thing after this, make it Diane Coyle's short history of GDP. It's the story behind "
+            "the most famous number in economics. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

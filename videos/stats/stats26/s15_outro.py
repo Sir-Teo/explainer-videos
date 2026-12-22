@@ -110,8 +110,8 @@ class Outro(StatsScene):
              r"W. Jefferys (1990); \ T. Sellke, M. J. Bayarri \& J. Berger (2001); \ D. MacKay (1992); \ L. Savage (1954)",
              r"A. Gelman, X.-L. Meng \& H. Stern (1996); \ S. Talts et al.\ (2018); \ A. Gelman et al.\ (2020); \ T. Ferguson (1973)"])
         with self.voiceover(
-            "The books this part follows: Gelman and colleagues' Bayesian Data Analysis, McElreath's Statistical Rethinking, "
-            "Robert's The Bayesian Choice, and McGrayne's history; with the papers from de Finetti to the Bayesian workflow."
+            "If you read one thing after this, make it Gelman and colleagues' Bayesian Data Analysis. The authors "
+            "have put it online, free to read. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

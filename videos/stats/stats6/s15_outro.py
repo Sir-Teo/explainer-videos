@@ -116,9 +116,8 @@ class Outro(StatsScene):
              r"H. Chernoff (1952); \ W. Hoeffding (1963); \ H. Cram\'er (1938); \ P. L\'evy (1925); \ B. Mandelbrot (1963)",
              r"F. Galton (1907); \ R. A. Fisher \& L. Tippett (1928); \ B. Gnedenko (1943); \ D. van Dantzig (1956)"])
         with self.voiceover(
-            "The books and papers this part follows: Blitzstein and Hwang, Grimmett and Stirzaker, van der Vaart's "
-            "Asymptotic Statistics, Vershynin on concentration, and Coles on extremes, along with the original "
-            "papers from Bernoulli to van Dantzig."
+            "If you read one thing after this, make it Vershynin's High-Dimensional Probability. Its opening "
+            "chapters are concentration at its cleanest. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

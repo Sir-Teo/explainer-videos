@@ -106,10 +106,8 @@ class Outro(VoiceoverScene):
              r"Brock and Hommes (1997); \ Heckman and Moktan (2020); \ Akerlof (2020); \ Ludwig and Mullainathan "
              r"(2024)"])
         with self.voiceover(
-            "The reading: Garret Christensen, Jeremy Freese and Edward Miguel on transparent and reproducible "
-            "social science; Dani Rodrik's Economics Rules, on what models are for; and Joshua Angrist and "
-            "Jörn-Steffen Pischke's Mastering Metrics, on designs. Then the papers, from Leamer's con to the "
-            "machines."
+            "If you read one thing after this, make it Dani Rodrik's Economics Rules. It's short, and it's about "
+            "what models are for. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

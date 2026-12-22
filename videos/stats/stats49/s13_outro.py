@@ -113,9 +113,8 @@ class Outro(StatsScene):
              r"M. van der Laan \& D. Rubin (2006); \ J. Robins, \ L. Li, \ E. Tchetgen Tchetgen \& A. van der Vaart (2008)",
              r"V. Chernozhukov, \ D. Chetverikov, \ M. Demirer, \ E. Duflo, \ C. Hansen, \ W. Newey \& J. Robins (2018)"])
         with self.voiceover(
-            "The books this part follows: Bickel, Klaassen, Ritov and Wellner; Tsiatis on semiparametric theory and missing "
-            "data; chapter twenty-five of van der Vaart; van der Laan and Rose on targeted learning; and Kennedy's review; "
-            "with the papers from Stein to Chernozhukov and colleagues."
+            "If you read one thing after this, make it Edward Kennedy's review of semiparametric methods. It's "
+            "free, and it's the friendliest way in. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -123,10 +123,8 @@ class Outro(VoiceoverScene):
              r"Gopinath, \ Itskhoki and Rigobon (2010); \ Gopinath et al.\ (2020); \ Gabaix and Maggiori (2015)",
              r"Itskhoki and Mukhin (2021); \ Caballero, \ Farhi and Gourinchas (2017); \ Rossi (2013)"])
         with self.voiceover(
-            "The reading: Krugman, Obstfeld and Melitz for the undergraduate course; Obstfeld and Rogoff's "
-            "Foundations for the graduate one; Barry Eichengreen's history of the international monetary system; "
-            "and Uribe and Schmitt-Grohe on open-economy business cycles. Then the papers, from Mundell to "
-            "Itskhoki and Mukhin."
+            "If you read one thing after this, make it Barry Eichengreen's Globalizing Capital. It's the whole "
+            "history of the international system, and it's short. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

@@ -124,10 +124,8 @@ class Outro(VoiceoverScene):
              r"Feenstra (1994); \ Jaravel (2019), \emph{QJE}; \ Redding and Weinstein (2020); \ Jaravel and Lashkari "
              r"(2024); \ Atkin et al.\ (2024)"])
         with self.voiceover(
-            "The reading for this part: the demand chapters of Varian's intermediate textbook; chapters two and "
-            "three of Mas-Colell, Whinston and Green for the graduate version; Deaton and Muellbauer's book on "
-            "consumer behaviour, which is still the best account of demand systems; and Nicholson and Snyder. Then "
-            "the papers, from Slutsky's to the scanner-data frontier."
+            "If you read one thing after this, make it Deaton and Muellbauer's Economics and Consumer Behavior. "
+            "It's still the best account of demand systems. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

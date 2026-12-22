@@ -111,9 +111,8 @@ class Outro(StatsScene):
              r"O. Catoni (2007); \ O. Bousquet \& A. Elisseeff (2002); \ M. Hardt, \ B. Recht \& Y. Singer (2016); \ P. Bartlett, \ M. Jordan \& J. McAuliffe (2006)",
              r"C. Zhang et al. (2017); \ M. Belkin et al. (2019); \ P. Bartlett, \ P. Long, \ G. Lugosi \& A. Tsigler (2020); \ V. Nagarajan \& Z. Kolter (2019)"])
         with self.voiceover(
-            "The books this part follows: Shalev-Shwartz and Ben-David, Bach's Learning Theory from First Principles, Mohri, "
-            "Rostamizadeh and Talwalkar, Wainwright, Vapnik's own book, and Cesa-Bianchi and Lugosi on prediction and games; "
-            "with the papers from Vapnik and Chervonenkis to Bartlett, Long, Lugosi and Tsigler."
+            "If you read one thing after this, make it Shalev-Shwartz and Ben-David's Understanding Machine "
+            "Learning. It's free online, and it starts gently. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -127,9 +127,8 @@ class Outro(VoiceoverScene):
              r"Gourinchas and Parker (2002); \ Todd and Wolpin (2006); \ Chetty (2009)",
              r"Andrews, Gentzkow and Shapiro (2017); \ Cranmer, Brehmer and Louppe (2020)"])
         with self.voiceover(
-            "The reading: Kenneth Train's book on discrete choice and simulation; Fumio Hayashi's chapters on the "
-            "generalized method of moments; Hamish Low and Costas Meghir on what structural models are for; and "
-            "Charles Manski on partial identification. Then the papers, from Marschak to the frontier."
+            "If you read one thing after this, make it Kenneth Train's Discrete Choice Methods with Simulation. "
+            "It's free online, and it's a model of clear writing. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

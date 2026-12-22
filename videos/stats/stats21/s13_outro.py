@@ -108,9 +108,8 @@ class Outro(StatsScene):
              r"A. Beck \& M. Teboulle (2009); \ Y. Nesterov (1983); \ S. Boyd et al.\ (2011)",
              r"H. Robbins \& S. Monro (1951); \ B. Polyak \& A. Juditsky (1992); \ L. Bottou \& O. Bousquet (2008)"])
         with self.voiceover(
-            "The books this part follows: Boyd and Vandenberghe's Convex Optimization, Kenneth Lange's books on optimization and "
-            "MM, Nocedal and Wright's Numerical Optimization, and Koenker's Quantile Regression; with the papers from Dantzig "
-            "and Wald to Polyak and Juditsky."
+            "If you read one thing after this, make it Boyd and Vandenberghe's Convex Optimization. It's free "
+            "online, and its pictures are as good as its proofs. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

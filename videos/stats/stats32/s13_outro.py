@@ -143,9 +143,8 @@ class Outro(StatsScene):
              r"E. Cand\`es, J. Romberg \& T. Tao (2006); \ D. Donoho (2006); \ D. Donoho \& J. Tanner (2009); \ E. Cand\`es \& B. Recht (2009)",
              r"H. Zou \& T. Hastie (2005); \ J. Fan \& R. Li (2001); \ C.-H. Zhang (2010); \ C. Carvalho, N. Polson \& J. Scott (2010); \ S. van de Geer et al. (2014); \ A. Belloni et al. (2014)"])
         with self.voiceover(
-            "The books this part follows: Hastie, Tibshirani and Wainwright's Statistical Learning with Sparsity; Bühlmann "
-            "and van de Geer; Foucart and Rauhut on compressive sensing; and The Elements of Statistical Learning; with the "
-            "papers from Hoerl and Kennard to Belloni, Chernozhukov and Hansen."
+            "If you read one thing after this, make it Statistical Learning with Sparsity, by Hastie, Tibshirani "
+            "and Wainwright. It's free online. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

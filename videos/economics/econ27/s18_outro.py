@@ -122,9 +122,8 @@ class Outro(VoiceoverScene):
              r"Eichengreen and Sachs (1985); \ Romer (1992); \ Lucas and Sargent (1979); \ Mantoux (1946)",
              r"Ball, \ Leigh and Loungani (2017); \ Guerrieri, \ Lorenzoni, \ Straub and Werning (2022)"])
         with self.voiceover(
-            "The reading: Keynes's General Theory itself, hard going but worth it; Blanchard's Macroeconomics, "
-            "whose early chapters this part follows; Eichengreen's Golden Fetters on gold and the Depression; and "
-            "Skidelsky's life of Keynes. Then the papers, from Say to the economics of the pandemic."
+            "If you read one thing after this, make it Keynes's General Theory itself. It's hard going, but it's "
+            "worth it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

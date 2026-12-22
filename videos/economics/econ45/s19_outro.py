@@ -120,10 +120,8 @@ class Outro(VoiceoverScene):
              r"DellaVigna (2009); \ Bernheim and Rangel (2009); \ Pope and Schweitzer (2011); \ DellaVigna and Linos "
              r"(2022)"])
         with self.voiceover(
-            "The reading: Richard Thaler's Misbehaving, a history of the field by one of its founders; Daniel "
-            "Kahneman's Thinking, Fast and Slow; Sanjit Dhami's graduate text; and the Handbook of Behavioral "
-            "Economics, edited by Douglas Bernheim, Stefano DellaVigna and David Laibson. Then the papers, from "
-            "prospect theory to nudges at scale."
+            "If you read one thing after this, make it Richard Thaler's Misbehaving. It's the history of the "
+            "field, and it's funny. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

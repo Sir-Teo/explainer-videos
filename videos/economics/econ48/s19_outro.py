@@ -125,9 +125,8 @@ class Outro(VoiceoverScene):
              r"Ebenstein et al. (2017); \ Deryugina et al. (2020); \ Dietz et al. (2021); \ Rennert et al. (2022)",
              r"Barrage and Nordhaus (2024); \ Bilal and K\"anzig (2024)"])
         with self.voiceover(
-            "The reading: William Nordhaus's A Question of Balance and The Climate Casino; the Stern Review; Paul "
-            "Sabin's history of the bet; and Tom Tietenberg and Lynne Lewis's textbook on environmental and natural "
-            "resource economics. Then the papers, from Hotelling's rule to the newest estimates of global damage."
+            "If you read one thing after this, make it The Bet, by Paul Sabin. It's Ehrlich and Simon, and what "
+            "their wager did to politics. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

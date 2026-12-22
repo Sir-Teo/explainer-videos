@@ -118,9 +118,8 @@ class Outro(StatsScene):
              r"C. Petersen (1896); \ D. Chapman (1951); \ R. Ruggles \& H. Brodie (1947)",
              r"A. Clauset, C. Shalizi \& M. Newman (2009); \ L. Leemis \& J. McQueston (2008)"])
         with self.voiceover(
-            "The books and papers this part follows are on screen and in the README: Blitzstein and Hwang, Casella "
-            "and Berger, the encyclopedic volumes of Johnson, Kotz and Balakrishnan, Feller and Stigler, and the "
-            "original papers, from Poisson to Clauset, Shalizi and Newman."
+            "If you read one thing after this, make it Blitzstein and Hwang, for the way they tie each "
+            "distribution to a story. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

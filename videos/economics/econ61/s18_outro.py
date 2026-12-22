@@ -116,9 +116,8 @@ class Outro(VoiceoverScene):
              r"Athey, \ Chetty, \ Imbens and Kang (2019); \ Brynjolfsson, \ Collis and Eggers (2019); \ Fradkin, \ "
              r"Grewal and Holtz (2021); \ Bajari et al.\ (2023)"])
         with self.voiceover(
-            "The reading: Kohavi, Tang and Xu on online experiments; Evans and Schmalensee on multisided "
-            "platforms. Then the papers, from Rochet and Tirole's two-sided markets to Bajari and his colleagues "
-            "on experiments in marketplaces."
+            "If you read one thing after this, make it Kohavi, Tang and Xu's Trustworthy Online Controlled "
+            "Experiments. It's full of tests that fooled people. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

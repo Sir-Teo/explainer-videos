@@ -135,10 +135,9 @@ class Outro(VoiceoverScene):
              r"Ananat, Glasner, Hamilton and Parolin (2022); \ Baker, Messacar and Stabile (2023)",
              r"Noble, Magnuson, Duncan, Gennetian et al. (2025); \ Egger et al. (2022)"])
         with self.voiceover(
-            "The reading: Gruber's public finance textbook for cost-benefit analysis and welfare programmes; "
-            "Boardman and his co-authors on cost-benefit practice; Angrist and Pischke's Mastering Metrics for the "
-            "designs; and Bardach and Patashnik's practical guide to writing policy analysis. Then the papers this "
-            "memo rests on."
+            "If you read one thing after this, make it Bardach and Patashnik's practical guide for policy "
+            "analysis. It's short, and it will improve your next memo. The rest are on the card, and in the "
+            "notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

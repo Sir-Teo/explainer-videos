@@ -124,9 +124,8 @@ class Outro(StatsScene):
              r"W. James \& C. Stein (1961); \ A. Baranchik (1970); \ L. Brown (1971); \ W. Strawderman (1971)",
              r"J. Kiefer \& J. Wolfowitz (1956); \ W. Jiang \& C.-H. Zhang (2009); \ B. Efron (2014)"])
         with self.voiceover(
-            "The books this part follows: Lehmann and Casella's Theory of Point Estimation, Berger's Statistical Decision "
-            "Theory, Ferguson, Keener, and Brown's monograph on exponential families, with Efron and Hastie; and the papers "
-            "from Wald to Jiang and Zhang."
+            "If you read one thing after this, make it Lehmann and Casella's Theory of Point Estimation. This "
+            "part is a walk through its middle. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

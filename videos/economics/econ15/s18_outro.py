@@ -121,9 +121,8 @@ class Outro(VoiceoverScene):
              r"Schmalensee and Stavins (2013); \ Chay and Greenstone (2003); \ Currie and Walker (2011); \ Deryugina "
              r"et al.\ (2019)"])
         with self.voiceover(
-            "The reading: Jonathan Gruber's Public Finance and Public Policy; chapter eleven of Mas-Colell, Whinston "
-            "and Green; Elinor Ostrom's Governing the Commons; and Tietenberg and Lewis on environmental economics. "
-            "Then the papers, from Pigou to the wind."
+            "If you read one thing after this, make it Elinor Ostrom's Governing the Commons. It's about people "
+            "who solved the problem themselves. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

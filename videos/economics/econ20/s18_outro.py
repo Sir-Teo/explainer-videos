@@ -126,10 +126,8 @@ class Outro(VoiceoverScene):
              r"Fernald (2015); \ Syverson (2017); \ Kremer, Willis and You (2022); \ Acemoglu and Molina (2022)",
              r"Feenstra, Inklaar and Timmer, \ the Penn World Table (2015; \ version 11.0, \ 2025)"])
         with self.voiceover(
-            "The reading: Charles Jones and Dietrich Vollrath's Introduction to Economic Growth, the clearest first "
-            "book; Daron Acemoglu's Introduction to Modern Economic Growth and David Romer's Advanced "
-            "Macroeconomics, for the graduate versions; and William Easterly's Elusive Quest for Growth, for what "
-            "went wrong in practice. Then the papers, from Harrod to the frontier."
+            "If you read one thing after this, make it Jones and Vollrath's Introduction to Economic Growth. It's "
+            "the clearest first book. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

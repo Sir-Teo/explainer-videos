@@ -115,9 +115,8 @@ class Outro(StatsScene):
              r"V. Marchenko \& L. Pastur (1967); \ M. Talagrand (1987, 1995); \ R. Ahlswede \& A. Winter (2002); \ J. Tropp (2012)",
              r"V. Chandrasekaran et al. (2012); \ D. Amelunxen, \ M. Lotz, \ M. McCoy \& J. Tropp (2014); \ A. Maurer \& M. Pontil (2009)"])
         with self.voiceover(
-            "The books this part follows: Vershynin's High-Dimensional Probability, Wainwright's chapters two to six, "
-            "Boucheron, Lugosi and Massart, Ledoux, Tropp's matrix concentration, and Talagrand; with the papers from Lévy to "
-            "Amelunxen, Lotz, McCoy and Tropp."
+            "If you read one thing after this, make it Vershynin's High-Dimensional Probability. It's free "
+            "online, and it reads like good lectures. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

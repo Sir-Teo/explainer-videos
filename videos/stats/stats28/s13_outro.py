@@ -109,9 +109,8 @@ class Outro(StatsScene):
              r"A. Vehtari, A. Gelman \& J. Gabry (2017); \ S. Watanabe (2010, 2013); \ J. Rissanen (1978, 1996); \ A. P. Dawid (1984)",
              r"J. Hoeting et al.\ (1999); \ Y. Yao et al.\ (2018); \ R. Berk et al.\ (2013); \ T. Hastie, R. \& R. Tibshirani (2020); \ T. Gneiting \& A. Raftery (2007)"])
         with self.voiceover(
-            "The books this part follows: Burnham and Anderson on multimodel inference, chapters three and seven of The "
-            "Elements of Statistical Learning, Claeskens and Hjort on model selection and averaging, Watanabe's algebraic "
-            "geometry and Grünwald's MDL; with the papers from Mallows and Akaike to Bates, Hastie and Tibshirani."
+            "If you read one thing after this, make it chapter seven of The Elements of Statistical Learning. "
+            "It's free online, and it's this part in forty pages. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

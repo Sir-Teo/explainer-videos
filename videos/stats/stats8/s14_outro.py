@@ -111,8 +111,8 @@ class Outro(StatsScene):
              r"P.-S. Laplace (1802, 1812); \ W. G. Cochran, ``Laplace's ratio estimator'' (1978)",
              r"R. C. Geary (1936); \ G. E. P. Box (1953); \ W. James \& C. Stein (1961)"])
         with self.voiceover(
-            "The books and papers this part follows: Casella and Berger, Rice, Cochran on sampling, Stigler's history, "
-            "and Egon Pearson's biography of Gosset, with the original papers from Student to Box."
+            "If you read one thing after this, make it Casella and Berger's chapter on random samples. And for "
+            "the story, read about Gosset at the brewery. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -124,9 +124,8 @@ class Outro(VoiceoverScene):
              r"Damme (1993)",
              r"Morris and Shin (1998); \ Levin (2003); \ DellaVigna and Kaplan (2007); \ Kamenica and Gentzkow (2011)"])
         with self.voiceover(
-            "The reading: Fudenberg and Tirole's chapters on games of incomplete information; Emir Kamenica's "
-            "survey of Bayesian persuasion; Bergemann and Morris's unified view of information design; and Morris "
-            "and Shin on global games. Then the papers, from Harsanyi to the prosecutor."
+            "If you read one thing after this, make it Emir Kamenica's survey of Bayesian persuasion. It's short, "
+            "and it starts from the prosecutor. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

@@ -128,9 +128,8 @@ class Outro(StatsScene):
              r"D. Donoho \& I. Johnstone (1994, 1995); \ T. Hastie \& R. Tibshirani (1990); \ C. Stone (1980, 1985)",
              r"U. Grenander (1956); \ P. Hall (1992); \ S. Calonico, M. Cattaneo \& M. Farrell (2018)"])
         with self.voiceover(
-            "The books this part follows: Silverman on density estimation, Wand and Jones on kernel smoothing, Fan and "
-            "Gijbels on local polynomials, Green and Silverman and Wahba on splines, Wasserman's All of Nonparametric "
-            "Statistics and Wood on additive models; with the papers from Rosenblatt to Calonico, Cattaneo and Farrell."
+            "If you read one thing after this, make it Wasserman's All of Nonparametric Statistics. It's short, "
+            "and it covers most of this part. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

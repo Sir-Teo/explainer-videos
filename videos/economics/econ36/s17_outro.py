@@ -121,9 +121,8 @@ class Outro(VoiceoverScene):
              r"Arkolakis, \ Costinot and Rodr\'iguez-Clare (2012); \ Autor, \ Dorn and Hanson (2013)",
              r"Amiti, \ Redding and Weinstein (2019); \ Fajgelbaum et al.\ (2020); \ Boehm et al.\ (2023)"])
         with self.voiceover(
-            "The reading: Krugman, Obstfeld and Melitz, and Feenstra, for the theory; Head and Mayer's chapter on "
-            "gravity equations; and Marc Levinson's history of the box. Then the papers, from Tinbergen to the "
-            "tariffs of 2018."
+            "If you read one thing after this, make it The Box, by Marc Levinson. It's how a steel container "
+            "changed the world. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

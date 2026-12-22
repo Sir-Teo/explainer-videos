@@ -118,9 +118,8 @@ class Outro(VoiceoverScene):
              r"Chetty et al.\ (2016, 2017); \ Chetty and Hendren (2018); \ Piketty, \ Saez and Zucman (2018)",
              r"Jakobsen et al.\ (2020); \ Black et al.\ (2020); \ Auten and Splinter (2024)"])
         with self.voiceover(
-            "The reading: Anthony Atkinson's Inequality: What Can Be Done?; Piketty's Capital in the Twenty-First "
-            "Century; Milanovic's Global Inequality; and Frank Cowell's Measuring Inequality for the measures. Then "
-            "the papers, from Pareto to the measurement dispute."
+            "If you read one thing after this, make it Anthony Atkinson's Inequality: What Can Be Done? It ends "
+            "with proposals, not complaints. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

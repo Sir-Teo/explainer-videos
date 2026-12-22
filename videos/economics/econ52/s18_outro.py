@@ -126,9 +126,8 @@ class Outro(VoiceoverScene):
              r"Auclert, Bardóczy, Rognlie and Straub (2021); \ Fagereng, Holm and Natvik (2021); \ Achdou et al. "
              r"(2022)"])
         with self.voiceover(
-            "The reading: Ljungqvist and Sargent's chapters on incomplete markets; lecture notes by Greg Kaplan "
-            "and by Benjamin Moll; Krusell and Smith's own survey; and the documentation of the sequence-space "
-            "Jacobian toolkit. Then the papers, from Gorman to the fake news."
+            "If you read one thing after this, make it the lecture notes that Benjamin Moll has put online. "
+            "They're free, and the code is there too. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

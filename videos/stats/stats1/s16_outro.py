@@ -123,9 +123,8 @@ class Outro(StatsScene):
              r"W. Cleveland \& R. McGill (1984); \ A. Clauset, C. Shalizi \& M. Newman (2009); \ P. Westfall (2014)",
              r"J. Matejka \& G. Fitzmaurice, ``Same stats, different graphs'' (2017)"])
         with self.voiceover(
-            "The books and papers this part follows are listed here and in the README: Tukey's Exploratory Data "
-            "Analysis, the classic textbook by Freedman, Pisani and Purves, Cleveland and Tufte on graphics, and "
-            "Stigler's histories, along with the original papers from Graunt to Matejka and Fitzmaurice."
+            "If you read one thing after this, make it Tukey's Exploratory Data Analysis. It teaches looking "
+            "before calculating. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

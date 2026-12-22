@@ -122,9 +122,8 @@ class Outro(StatsScene):
              r"T. Bollerslev (1986); \ R. Engle \& C. Granger (1987); \ S. Johansen (1988); \ J. Hamilton (1989); \ H. K\"unsch (1989)",
              r"D. Kwiatkowski et al. (1992); \ N. Gordon et al. (1993); \ D. Politis \& J. Romano (1994); \ S. Julier \& J. Uhlmann (1997)"])
         with self.voiceover(
-            "The books this part follows: Shumway and Stoffer; Hamilton's Time Series Analysis and Brockwell and Davis; "
-            "Durbin and Koopman on state space methods; Beran on long memory, and Hyndman and Athanasopoulos on forecasting; "
-            "with the papers from Hurst to Julier and Uhlmann."
+            "If you read one thing after this, make it Shumway and Stoffer. Every method comes with a real series "
+            "and code. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

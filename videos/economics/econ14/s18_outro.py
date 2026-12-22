@@ -126,9 +126,8 @@ class Outro(VoiceoverScene):
              r"Baker, Gibbons and Murphy (2002); \ Levin (2003); \ Hadfield-Menell and Hadfield (2019); \ Gao, "
              r"Schulman and Hilton (2023)"])
         with self.voiceover(
-            "The reading: Bolton and Dewatripont's Contract Theory; Laffont and Martimort's Theory of Incentives; "
-            "Milgrom and Roberts on organization and management; and the Handbook of Organizational Economics. Then "
-            "the papers, from Ross and Mirrlees to the reward models of 2023."
+            "If you read one thing after this, make it Milgrom and Roberts on economics, organization and "
+            "management. It's full of real firms. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

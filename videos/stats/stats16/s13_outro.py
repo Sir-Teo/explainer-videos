@@ -110,9 +110,8 @@ class Outro(StatsScene):
              r"B. Efron (1979, 1987); \ P. Bickel \& D. Freedman (1981); \ P. Hall (1988)",
              r"M. Stone (1974); \ S. Geisser (1975); \ M. Rosenblatt (1956); \ E. Parzen (1962)"])
         with self.voiceover(
-            "The books and papers this part follows: Efron and Tibshirani's introduction to the bootstrap, Davison and Hinkley, "
-            "Lehmann on ranks, Wasserman's all of nonparametric statistics and Silverman on density estimation, with the papers "
-            "from Fisher and Wilcoxon to Efron, Hall and Parzen."
+            "If you read one thing after this, make it Efron and Tibshirani's introduction to the bootstrap. One "
+            "of them invented it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

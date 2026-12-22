@@ -120,10 +120,8 @@ class Outro(VoiceoverScene):
              r"Schelling (1968); \ Thaler and Rosen (1976); \ Ashenfelter and Greenstone (2004); \ Ravallion (2012)",
              r"Bernheim and Rangel (2009); \ Lalley and Weyl (2018); \ Conitzer et al.\ (2024)"])
         with self.voiceover(
-            "The reading: Arrow's Social Choice and Individual Values, short and still fresh; Sen's Collective "
-            "Choice and Social Welfare, in its expanded edition; the social choice and welfare chapters of "
-            "Mas-Colell, Whinston and Green, the graduate text; and Matthew Adler's Measuring Social Welfare. Then "
-            "the papers, from Condorcet to choosing for machines."
+            "If you read one thing after this, make it Arrow's Social Choice and Individual Values. It's short, "
+            "and still fresh. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

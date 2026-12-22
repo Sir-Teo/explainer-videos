@@ -123,10 +123,8 @@ class Outro(VoiceoverScene):
              r"(2013)",
              r"Hackmann, Kolstad and Kowalski (2015); \ Angrist and Krueger (1991)"])
         with self.voiceover(
-            "The reading: Bolton and Dewatripont's Contract Theory and chapter thirteen of Mas-Colell, Whinston and "
-            "Green; Laffont and Martimort's Theory of Incentives; Risky Business, by Einav, Finkelstein and Ray Fisman, and "
-            "their paper of pictures; and, for the case against school, Bryan Caplan. Then the papers, from Akerlof "
-            "to the Massachusetts mandate."
+            "If you read one thing after this, make it Risky Business, by Einav, Finkelstein and Fisman. It tells "
+            "you why insurance markets fail, in plain English. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

@@ -114,9 +114,8 @@ class Outro(StatsScene):
              r"D. Hoaglin \& R. Welsch, ``The hat matrix in regression and ANOVA'' (1978)",
              r"J. von Neumann \& H. Goldstine (1947); \ J. H. Wilkinson, \emph{Rounding Errors} (1963); \ G. Golub (1965)"])
         with self.voiceover(
-            "The books and papers this part follows: Harville, Searle and Khuri, Magnus and Neudecker, Seber, "
-            "Strang, and Trefethen and Bau for numerical linear algebra, along with the original papers from "
-            "Cochran to Golub."
+            "If you read one thing after this, make it Trefethen and Bau's Numerical Linear Algebra. It's written "
+            "as forty short lectures. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

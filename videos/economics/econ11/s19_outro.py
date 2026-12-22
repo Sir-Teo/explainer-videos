@@ -127,10 +127,8 @@ class Outro(VoiceoverScene):
              r"Hart and Mas-Colell (2000); \ Erev and Roth (1998); \ Bowling et al.\ (2015); \ Brown and Sandholm "
              r"(2018, 2019)"])
         with self.voiceover(
-            "The reading: Osborne's introduction, and Osborne and Rubinstein's course; the first five chapters of "
-            "Fudenberg and Tirole, and Gibbons's primer; Schelling's Strategy of Conflict and Axelrod's Evolution of "
-            "Cooperation; and Camerer's Behavioral Game Theory. Then the papers, from von Neumann to the poker "
-            "programs."
+            "If you read one thing after this, make it Schelling's Strategy of Conflict. It has almost no "
+            "equations, and you'll quote it for years. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

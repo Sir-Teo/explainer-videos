@@ -161,11 +161,8 @@ class Outro(StatsScene):
              r"J. Tropp (2012); \ S. van de Geer (2007); \ P. Bickel, \ Y. Ritov \& A. Tsybakov (2009); \ D. Donoho \& I. Johnstone (1994)",
              r"S. Ghosal, \ J. Ghosh \& A. van der Vaart (2000); \ B. Knapik, \ A. van der Vaart \& H. van Zanten (2011)"])
         with self.voiceover(
-            "The books behind the exam: Hilbert's problems, and Cox and Hinkley's book of problems and solutions; Durrett on "
-            "probability; Lehmann with Casella and with Romano on estimation and testing; van der Vaart, van der Vaart and "
-            "Wellner, and Tsybakov on asymptotics, empirical processes and minimax theory; Vershynin, Bühlmann and van de "
-            "Geer, Ghosal and van der Vaart, and Rigollet and Hütter for the high-dimensional problems; with the papers "
-            "from Snow and Newcomb to Knapik, van der Vaart and van Zanten."
+            "If you read one thing after this, make it Cox and Hinkley's problems and solutions. Cover the "
+            "solutions. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

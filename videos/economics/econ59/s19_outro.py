@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"Prager and Schmitt (2021); \ Shapiro (2021) on AT\&T; \ Krueger and Ashenfelter (2022); \ "
              r"Brot-Goldberg et al.\ (2024)"])
         with self.voiceover(
-            "The reading: Davis and Garcés's book of quantitative techniques, the working manual of the trade; "
-            "Kwoka on mergers and remedies; and the guidelines themselves, American and European. Then the papers, "
-            "from Harris and Simons's critical loss to the hospital studies."
+            "If you read one thing after this, make it the merger guidelines themselves. They're free, and "
+            "they're clearer than most commentary on them. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

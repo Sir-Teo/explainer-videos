@@ -124,9 +124,8 @@ class Outro(StatsScene):
              r"M. Hudgens \& E. Halloran (2008); \ ISIS-2 (1988); \ S. Pocock (1977); \ P. O'Brien \& T. Fleming (1979); \ K. Lan \& D. DeMets (1983)",
              r"R. Prentice (1989); \ D. Echt et al. (1991); \ E. Stuart et al. (2011); \ I. Dahabreh et al. (2019)"])
         with self.voiceover(
-            "The books this part follows: Imbens and Rubin's Causal Inference; Peng Ding's First Course in Causal "
-            "Inference; Rosenbaum's Design of Observational Studies and Gerber and Green's Field Experiments; and Jennison "
-            "and Turnbull on group sequential methods; with the papers from Neyman to Dahabreh."
+            "If you read one thing after this, make it Peng Ding's First Course in Causal Inference. It's "
+            "careful, and it's free online. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

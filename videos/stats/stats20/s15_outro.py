@@ -89,9 +89,9 @@ class Outro(StatsScene):
              r"W. DuMouchel \& G. Duncan (1983); \ G. Solon, S. Haider \& J. Wooldridge (2015); \ J. Rao \& C. Wu (1988)",
              r"U. Simonsohn, J. Simmons \& L. Nelson (2020); \ A. Gelman \& E. Loken (2013)"])
         with self.voiceover(
-            "The sources for this part: NHANES's own documentation and analytic guidelines, Thomas Lumley's book on complex "
-            "surveys, Carroll and colleagues on measurement error, and Frank Harrell's Regression Modeling Strategies; with "
-            "the trials, INTERSALT, and the papers on weights, the survey bootstrap and specification curves."
+            "If you read one thing after this, make it The guidelines NHANES publishes for its own analysts. "
+            "They're free, and they answer most of the questions this part raised. The rest are on the card, and "
+            "in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

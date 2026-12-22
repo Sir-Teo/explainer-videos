@@ -118,10 +118,8 @@ class Outro(StatsScene):
              r"R. Ruggles \& H. Brodie, \emph{JASA} 42 (1947); \ L. Goodman, \emph{JASA} 47 (1952)",
              r"M. Fr\'echet (1943); \ S. Kullback \& R. Leibler (1951); \ L. Hansen (1982)"])
         with self.voiceover(
-            "The books and papers this part follows: Casella and Berger, Lehmann and Casella's Theory of Point "
-            "Estimation, Rice and Wasserman, Cramér's 1946 book and Stephen Stigler's history of maximum likelihood, "
-            "with the original papers from Pearson and Fisher to Ruggles and Brodie, and Leo Goodman's 1952 analysis "
-            "of serial-number estimation."
+            "If you read one thing after this, make it Casella and Berger's chapter on point estimation, with a "
+            "pencil. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

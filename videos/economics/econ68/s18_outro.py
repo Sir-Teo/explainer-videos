@@ -102,10 +102,8 @@ class Outro(VoiceoverScene):
              r"the MTA's open data; \ the Office of the Governor (2024, \ 2026)",
              r"and the sixty-seven parts before this one"])
         with self.voiceover(
-            "The reading for a dissertation: William Thomson's guide for the young economist; Hal Varian on building "
-            "a model in your spare time; John Cochrane's writing tips and Jesse Shapiro on giving a talk. Then the "
-            "economics of congestion, from Walters and Vickrey on, and the methods. And the sixty-seven parts "
-            "before this one."
+            "If you read one thing after this, make it Hal Varian's essay, How to Build an Economic Model in Your "
+            "Spare Time. It's free online, and it's good advice. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

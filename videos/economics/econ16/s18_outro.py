@@ -121,9 +121,8 @@ class Outro(VoiceoverScene):
              r"Edelman, Ostrovsky and Schwarz (2007); \ Varian (2007); \ Ostrovsky and Schwarz (2009)",
              r"Garbade and Ingber (2005); \ Akbarpour and Li (2020); \ Milgrom and Segal (2020)"])
         with self.voiceover(
-            "The reading: Vijay Krishna's Auction Theory, the graduate text; Paul Klemperer's Auctions, Theory and "
-            "Practice; Paul Milgrom's Putting Auction Theory to Work; and Kagel and Levin on the winner's curse. "
-            "Then the papers, from Vickrey to the incentive auction."
+            "If you read one thing after this, make it Paul Klemperer's Auctions: Theory and Practice. It begins "
+            "with a guide anyone can read. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

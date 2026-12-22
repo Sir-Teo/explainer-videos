@@ -128,9 +128,8 @@ class Outro(StatsScene):
              r"D. Lawley (1940); \ K. J\"oreskog (1967); \ H. Kaiser (1958); \ J. Horn (1965); \ S. Lloyd (1957/1982)",
              r"V. Marchenko \& L. Pastur (1967); \ A. Dempster (1972); \ Z. Bai \& H. Saranadasa (1996); \ J. Friedman, T. Hastie \& R. Tibshirani (2008)"])
         with self.voiceover(
-            "The books this part follows: T. W. Anderson's classic text; Mardia, Kent and Bibby; Muirhead's distribution "
-            "theory; Jolliffe on principal components; Lauritzen on graphical models; and The Elements of Statistical "
-            "Learning; with the papers from Pearson to Friedman, Hastie and Tibshirani."
+            "If you read one thing after this, make it the unsupervised chapter of The Elements of Statistical "
+            "Learning. It's free online. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

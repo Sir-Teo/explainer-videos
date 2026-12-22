@@ -115,9 +115,8 @@ class Outro(StatsScene):
              r"C. Davis \& W. Kahan (1970); \ V. Marchenko \& L. Pastur (1967); \ J. Baik, \ G. Ben Arous \& S. Péché (2005); \ D. Paul (2007)",
              r"C. Tracy \& H. Widom (1994, 1996); \ I. Johnstone (2001); \ I. Johnstone \& A. Lu (2009); \ A. Javanmard \& A. Montanari (2014)"])
         with self.voiceover(
-            "The books this part follows: Wainwright's High-Dimensional Statistics, Bühlmann and van de Geer, Bai and "
-            "Silverstein on spectral analysis, Couillet and Liao, and Hastie, Tibshirani and Wainwright; with the papers from "
-            "Marchenko and Pastur to Javanmard and Montanari."
+            "If you read one thing after this, make it Wainwright's High-Dimensional Statistics. It proves what "
+            "this part drew. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

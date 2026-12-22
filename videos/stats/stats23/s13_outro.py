@@ -111,9 +111,8 @@ class Outro(StatsScene):
              r"K.-Y. Liang \& S. Zeger (1986); \ A. C. Cameron, \ J. Gelbach \& D. Miller (2008); \ M. Webb (2014)",
              r"A. Buja et al.\ (2019); \ E. Hubble (1929); \ R. Koenker \& G. Bassett (1978); \ A. Householder (1958)"])
         with self.voiceover(
-            "The books this part follows: Weisberg's Applied Linear Regression, Cameron and Trivedi's Microeconometrics, "
-            "Koenker's Quantile Regression, and Golub and Van Loan's Matrix Computations; with the papers from Aitken and "
-            "Hubble to Buja and his colleagues."
+            "If you read one thing after this, make it Weisberg's Applied Linear Regression. It's short, and it "
+            "never forgets the data. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -112,10 +112,8 @@ class Outro(StatsScene):
              r"Y. Jin \& E. Cand\`es, \ \emph{JMLR} (2023); \ S. Bates et al. (2023); \ R. Barber, \ E. Cand\`es \& R. Samworth (2020)",
              r"D. Kivaranovic \& H. Leeb (2021); \ Y. Chen \& D. Witten (2023); \ Z. Ren \& R. Barber (2024); \ T. Stamey et al. (1989)"])
         with self.voiceover(
-            "The papers behind this part: Berk and colleagues on PoSI; Fithian, Sun and Taylor, and Lee, Sun, Sun and Taylor, "
-            "on conditional inference; Tian and Taylor on randomization; Barber and Candès, and Candès, Fan, Janson and Lv, "
-            "on knockoffs; Andrews, Kitagawa and McCloskey on winners; Gao, Bien and Witten on clustering; Leiner and "
-            "colleagues, and Neufeld and colleagues, on fission and thinning; and Jin and Candès on conformal selection."
+            "If you read one thing after this, make it the paper by Berk and colleagues on valid inference after "
+            "selection. It states the problem better than anyone. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

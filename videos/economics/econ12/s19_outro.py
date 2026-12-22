@@ -129,10 +129,8 @@ class Outro(VoiceoverScene):
              r"Azar, Schmalz and Tecu (2018); \ Dennis, Gerardi and Schenone (2022); \ Calvano et al.\ (2020); \ "
              r"Assad et al.\ (2024)"])
         with self.voiceover(
-            "The reading: chapters five to nine of Tirole's Theory of Industrial Organization, and Cabral's "
-            "introduction; Carlton and Perloff, and Belleflamme and Peitz; Motta's Competition Policy and "
-            "Whinston's lectures on antitrust; and for the story, Connor's Global Price Fixing and Kurt Eichenwald's "
-            "The Informant. Then the papers, from Cournot to the pricing algorithms."
+            "If you read one thing after this, make it The Informant, by Kurt Eichenwald. It's a real cartel, "
+            "caught on tape. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

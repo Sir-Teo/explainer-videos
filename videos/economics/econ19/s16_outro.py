@@ -123,10 +123,8 @@ class Outro(VoiceoverScene):
              r"Becker and Lewis (1973); \ Kremer (1993); \ Galor and Weil (2000)",
              r"Comin, Easterly and Gong (2010); \ Spolaore and Wacziarg (2009); \ Kelly (2019); \ Ehrlich (1968)"])
         with self.voiceover(
-            "The reading: Gregory Clark's A Farewell to Alms, for the Malthusian view at its boldest; Robert Allen's "
-            "British Industrial Revolution in Global Perspective, for prices; Joel Mokyr's A Culture of Growth, for "
-            "ideas; Oded Galor's Unified Growth Theory, and Kenneth Pomeranz's The Great Divergence. Then the papers, "
-            "from Malthus to spatial noise."
+            "If you read one thing after this, make it Robert Allen's British Industrial Revolution in Global "
+            "Perspective. Then read the people who disagree with it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

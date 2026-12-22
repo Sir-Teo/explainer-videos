@@ -120,9 +120,8 @@ class Outro(VoiceoverScene):
              r"Hazell, \ Herre\~no, \ Nakamura and Steinsson (2022); \ Bernanke and Blanchard (2023)",
              r"Benigno and Eggertsson (2023); \ Coibion, \ Gorodnichenko and Kumar (2018); \ Weber et al.\ (2022)"])
         with self.voiceover(
-            "The reading: David Romer's Advanced Macroeconomics, the graduate text this part follows; Thomas "
-            "Sargent's Conquest of American Inflation, on how policymakers learned; Blanchard's chapters on the "
-            "Phillips curve; and Lucas's collected papers. Then the papers, from Phillips to the surveys of today."
+            "If you read one thing after this, make it Thomas Sargent's Conquest of American Inflation. It's "
+            "short, and it's about how policymakers learned. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

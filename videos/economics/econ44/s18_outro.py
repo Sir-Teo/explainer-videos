@@ -119,10 +119,8 @@ class Outro(VoiceoverScene):
              r"Armstrong (2006); \ Bajari, \ Benkard and Levin (2007); \ Ryan (2012); \ Kwoka (2013, \ 2015)",
              r"Khan (2017); \ Calvano et al.\ (2020); \ Cunningham, \ Ederer and Ma (2021); \ Assad et al.\ (2024)"])
         with self.voiceover(
-            "The reading: Tirole's text again; Victor Aguirregabiria's book on empirical industrial organization, "
-            "which covers the dynamic methods; Michael Whinston's lectures on antitrust economics; and Tirole's "
-            "Economics for the Common Good, on regulating platforms. Then the papers, from Spengler to the "
-            "algorithms."
+            "If you read one thing after this, make it Tirole's Economics for the Common Good. Its chapters on "
+            "platforms are written for everyone. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

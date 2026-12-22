@@ -116,9 +116,8 @@ class Outro(VoiceoverScene):
              r"Farber (2015); \ Borjas (2017); \ Cengiz et al.\ (2019); \ Peri and Yasenov (2019)",
              r"Angrist, \ Caldwell and Hall (2021); \ Sokolova and Sorensen (2021); \ Jardim et al.\ (2022)"])
         with self.voiceover(
-            "The reading: Card and Krueger's Myth and Measurement; Alan Manning's Monopsony in Motion; the labour "
-            "textbooks of George Borjas and of Cahuc, Carcillo and Zylberberg; and Mincer's book. Then the papers, "
-            "from Joan Robinson to Seattle."
+            "If you read one thing after this, make it Alan Manning's Monopsony in Motion. Its first chapter asks "
+            "what happens when a firm cuts pay by a cent. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

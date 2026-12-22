@@ -127,9 +127,8 @@ class Outro(VoiceoverScene):
              r"Ganong and Noel (2019); \ Finkelstein, \ Hendren and Luttmer (2019); \ Hendren and Sprung-Keyser "
              r"(2020)"])
         with self.voiceover(
-            "The reading: Gruber's textbook chapters on social insurance; Nicholas Barr's The Economics of the "
-            "Welfare State; Einav and Finkelstein's Risky Business, on why insurance markets fail; and Chetty and "
-            "Finkelstein's survey of social insurance. Then the papers, from Arrow to the value of public funds."
+            "If you read one thing after this, make it Risky Business, by Einav, Finkelstein and Fisman. It's why "
+            "insurance markets fail, in plain English. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

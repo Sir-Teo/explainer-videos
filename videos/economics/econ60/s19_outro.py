@@ -123,9 +123,8 @@ class Outro(VoiceoverScene):
              r"(2014)",
              r"DellaVigna and Gentzkow (2019); \ Calvano et al.\ (2020); \ Blake et al.\ (2021); \ Williams (2022)"])
         with self.voiceover(
-            "The reading: Talluri and van Ryzin's book on revenue management; Phillips on pricing and revenue "
-            "optimization; and Nagle and Müller's practitioner's guide. Then the papers, from Hall and Hitch's "
-            "interviews to Williams's airline markets."
+            "If you read one thing after this, make it Robert Phillips's Pricing and Revenue Optimization. It has "
+            "a case for every formula. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

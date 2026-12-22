@@ -123,9 +123,8 @@ class Outro(VoiceoverScene):
              r"Eggertsson and Woodford (2003); \ Del Negro, \ Giannoni and Patterson (2012); \ McKay, \ Nakamura and "
              r"Steinsson (2016)"])
         with self.voiceover(
-            "The reading: Jordi Galí's textbook, which this part follows; Michael Woodford's Interest and Prices, "
-            "the treatise behind it; Romer's chapters on nominal rigidity and policy; and Carl Walsh's Monetary "
-            "Theory and Policy. Then the papers, from Calvo to the forward guidance puzzle."
+            "If you read one thing after this, make it Jordi Galí's textbook. It's short, and this part follows "
+            "it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

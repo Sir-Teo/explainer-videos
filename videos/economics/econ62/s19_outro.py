@@ -117,9 +117,8 @@ class Outro(VoiceoverScene):
              r"Bloom et al.\ (2013, \ 2015); \ Davis et al.\ (2014); \ Bruhn, \ Karlan and Schoar (2018); \ Benson, "
              r"\ Li and Shue (2019)"])
         with self.voiceover(
-            "The reading: Lazear and Gibbs on personnel economics; Gibbons and Roberts's handbook of organizational "
-            "economics; and Tirole on corporate finance. Then the papers, from Modigliani and Miller to the "
-            "management experiments."
+            "If you read one thing after this, make it Lazear and Gibbs's Personnel Economics in Practice. It's "
+            "the theory, with real jobs. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

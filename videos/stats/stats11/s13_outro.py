@@ -111,9 +111,8 @@ class Outro(StatsScene):
              r"H. Scheff\'e (1953); \ A. Dvoretzky, J. Kiefer \& J. Wolfowitz (1956); \ P. Massart (1990); \ S. Wilks (1941)",
              r"B. L. Welch (1939); \ W. Stevens (1950); \ H. Lancaster (1961); \ J. Hanley \& A. Lippman-Hand (1983)"])
         with self.voiceover(
-            "The books and papers this part follows: Casella and Berger, Lehmann and Romano, Agresti on categorical data, "
-            "Hahn and Meeker's Statistical Intervals, and Wasserman, with the papers from Wilson in 1927 to Brown, Cai and "
-            "DasGupta in 2001."
+            "If you read one thing after this, make it Hahn and Meeker's Statistical Intervals. It tells you "
+            "which interval answers which question. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

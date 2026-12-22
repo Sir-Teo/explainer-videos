@@ -128,9 +128,8 @@ class Outro(LectureMixin, StatsScene):
              r"P. Gr\"unwald et al., \ \emph{JRSS B} (2024); \ V. Hadad et al., \ \emph{PNAS} (2021); \ M. Kasy \& A. Sautmann, \ \emph{Econometrica} (2021)"])
         with self.voiceover(
             (
-            "The books behind this part: Wald's and Siegmund's on sequential analysis; Jennison and Turnbull on "
-            "group sequential methods; Shafer and Vovk's game-theoretic foundations; Ramdas and Wang on e-values; "
-            'and Lattimore and Szepesvári on bandits; with the papers from Ville to the present.'
+            "If you read one thing after this, make it Ramdas and Wang on e-values. It's free online, and it's "
+            "where this field is being written down. The rest are on the card, and in the notes."
         )
         ):
             self.play(FadeIn(card))

@@ -106,8 +106,8 @@ class Outro(StatsScene):
              r"P. Bickel, E. Hammel \& J. O'Connell (1975); \ N. Mantel \& W. Haenszel (1959)",
              r"R. Doll \& A. B. Hill (1950); \ J. Cornfield (1951); \ R. Prentice \& R. Pyke (1979); \ G. Brier (1950)"])
         with self.voiceover(
-            "The books and papers this part follows: Agresti's Categorical Data Analysis, McCullagh and Nelder, Hosmer and "
-            "Lemeshow, Tufte, and Breslow and Day, with the papers from Berkson to Prentice and Pyke."
+            "If you read one thing after this, make it Agresti's Categorical Data Analysis. It's the book on "
+            "tables that the other books cite. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -119,8 +119,8 @@ class Outro(StatsScene):
              r"R. Marcus, \ E. Peritz \& K. Gabriel (1976); \ L. Gleser \& J. Hwang (1987); \ J. Berger \& T. Sellke (1987)",
              r"G. Feldman \& R. Cousins (1998); \ T. Sellke, \ M. Bayarri \& J. Berger (2001); \ H. Lilliefors (1967)"])
         with self.voiceover(
-            "The books this part follows: Lehmann and Romano's Testing Statistical Hypotheses, Shao, Schervish, and "
-            "Linnik's monograph; and the papers from Neyman and Pearson to Feldman and Cousins."
+            "If you read one thing after this, make it Lehmann and Romano's Testing Statistical Hypotheses. It's "
+            "the source for most of what you saw. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

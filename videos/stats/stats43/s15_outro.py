@@ -125,9 +125,8 @@ class Outro(StatsScene):
              r"B. Gnedenko (1943); \ Y. Prokhorov (1956); \ A. Skorokhod (1956); \ I. Sanov (1957); \ L. Le Cam (1960)",
              r"C. Heyde (1963); \ C. Stein (1972); \ N. Etemadi (1981); \ I. Shevtsova (2011); \ L. Bortkiewicz (1898)"])
         with self.voiceover(
-            "The books this part follows: Durrett and Billingsley; Kallenberg, and David Williams's Probability with "
-            "Martingales; Chen, Goldstein and Shao on Stein's method; Coles on extremes, and Dembo and Zeitouni on large "
-            "deviations; with the papers from Hilbert's problems to Shevtsova's constant."
+            "If you read one thing after this, make it David Williams's Probability with Martingales. It's short, "
+            "and it has a voice. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

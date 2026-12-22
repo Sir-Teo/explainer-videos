@@ -121,8 +121,8 @@ class Outro(VoiceoverScene):
              r"Papadimitriou (1994); \ Daskalakis, Goldberg and Papadimitriou (2009); \ Shapley and Scarf (1974); "
              r"\ Budish (2011)"])
         with self.voiceover(
-            "The reading: chapters fifteen to nineteen of Mas-Colell, Whinston and Green; Debreu's short Theory of "
-            "Value; Kreps, and Jehle and Reny; and Scarf's Computation of Economic Equilibria. Then the papers, from Radford's camp to Budish's course market."
+            "If you read one thing after this, make it Debreu's Theory of Value. It's only about a hundred pages "
+            "long, and it's all there. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

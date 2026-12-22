@@ -147,10 +147,8 @@ class Outro(StatsScene):
              r"R. Tibshirani (1996); \ Y. Benjamini \& Y. Hochberg (1995); \ J. Lei et al. (2018); \ A. Vehtari et al. (2021)",
              r"C. Cinelli \& C. Hazlett (2020); \ B. Neal et al. (2021), \ the Salt Substitute and Stroke Study"])
         with self.voiceover(
-            "The books behind this part: Hayes and Moulton, and Donner and Klar, on cluster trials; Cox and Donnelly's "
-            "principles of applied statistics, and Hernán and Robins on causal inference; Gelman and colleagues, and "
-            "Wasserman, and Cox and Hinkley's book of problems, for the exam; and the CONSORT statement; with the papers from Bliss and Fisher to the salt "
-            "substitute trial."
+            "If you read one thing after this, make it Cox and Donnelly's Principles of Applied Statistics. It's "
+            "short, and it's about judgement. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

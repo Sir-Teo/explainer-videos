@@ -125,9 +125,8 @@ class Outro(VoiceoverScene):
              r"De Loecker, Eeckhout and Unger (2020); \ Traina (2018); \ Dub\'e and Misra (2023); \ Calvano et al.\ "
              r"(2020); \ Assad et al.\ (2024)"])
         with self.voiceover(
-            "The reading: the first four chapters of Tirole's Theory of Industrial Organization; Belleflamme and "
-            "Peitz; Varian's chapters on monopoly; and Talluri and van Ryzin on revenue management. Then the papers, "
-            "from Dupuit's bridges to the pricing algorithms."
+            "If you read one thing after this, make it the first chapters of Tirole's Theory of Industrial "
+            "Organization. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

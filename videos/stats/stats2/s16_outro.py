@@ -128,9 +128,8 @@ class Outro(StatsScene):
              r"(1995)",
              r"Royal Statistical Society, statement on \emph{R v Clark} (2001); \ R. Hill (2004); \ J. Halpern (1999)"])
         with self.voiceover(
-            "The books and papers this part follows are on screen and in the README: Feller's classic first "
-            "volume, the modern textbooks of Blitzstein and Hwang, Ross, and Grimmett and Stirzaker, Hald's history, "
-            "and the original papers, from the letters of 1654 to the Royal Statistical Society's statement of 2001."
+            "If you read one thing after this, make it Blitzstein and Hwang's Introduction to Probability. It "
+            "explains everything with stories. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

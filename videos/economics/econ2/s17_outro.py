@@ -109,10 +109,8 @@ class Outro(VoiceoverScene):
              r"Calvano, Calzolari, Denicol\`o and Pastorello (2020), \emph{AER} 110; \ Assad, Clark, Ershov and Xu "
              r"(2024), \emph{JPE} 132"])
         with self.voiceover(
-            "The reading for this part: Marshall's fifth book, still clear after more than a century; Smith's "
-            "fourth chapter, for the paradox; and the demand and supply chapters of any principles textbook. Then "
-            "Vernon Smith's 1962 paper, Gode and Sunder's, and the papers on taxes and rent control. Each is "
-            "short, and each changed how economists think about prices."
+            "If you read one thing after this, make it the fifth book of Marshall's Principles. It's still clear, "
+            "after more than a century. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

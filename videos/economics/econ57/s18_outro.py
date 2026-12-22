@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"Gentzkow, \ Kelly and Taddy (2019); \ Blanchet, \ Saez and Zucman (2022); \ Bernanke (2024); \ "
              r"Chetty et al.\ (2024)"])
         with self.voiceover(
-            "The reading: Graham Elliott and Allan Timmermann's book on economic forecasting; the handbook chapter "
-            "on nowcasting by Marta Bańbura and her coauthors; and Dean Croushore on real-time data. Then the "
-            "papers, from Bates and Granger to the Bernanke review."
+            "If you read one thing after this, make it Dean Croushore's survey of real-time data. You'll never "
+            "trust a first estimate again. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

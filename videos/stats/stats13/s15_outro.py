@@ -108,8 +108,8 @@ class Outro(StatsScene):
              r"J. Tukey (1953); \ H. Scheff\'e (1953); \ C. Dunnett (1955); \ C. Daniel (1959)",
              r"K. Smith (1918); \ J. Kiefer \& J. Wolfowitz (1960); \ A. Deng et al. (2013); \ A. Gelman \& J. Carlin (2014)"])
         with self.voiceover(
-            "The books and papers this part follows: Fisher's Design of Experiments, Box, Hunter and Hunter, Montgomery, "
-            "Cochran and Cox, and Kohavi, Tang and Xu, with the papers from Peirce and Jastrow to CUPED."
+            "If you read one thing after this, make it Fisher's Design of Experiments. The tea is in chapter two. "
+            "The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -122,9 +122,8 @@ class Outro(StatsScene):
              r"R. Barber \& E. Cand\`es (2015); \ E. Cand\`es, Y. Fan, L. Janson \& J. Lv (2018); \ C. Bennett et al. (2010)",
              r"J. Ioannidis (2005); \ J. Simmons, L. Nelson \& U. Simonsohn (2011); \ Open Science Collaboration (2015); \ M. Egger et al. (1997)"])
         with self.voiceover(
-            "The books this part follows: Efron's Large-Scale Inference; Westfall and Young on resampling-based multiple "
-            "testing; Dudoit and van der Laan for genomics; and the Introduction to Meta-Analysis; with the papers from "
-            "Holm to the Open Science Collaboration."
+            "If you read one thing after this, make it Efron's Large-Scale Inference. It turns thousands of tests "
+            "from a problem into an advantage. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

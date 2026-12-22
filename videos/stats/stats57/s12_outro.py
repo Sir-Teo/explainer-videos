@@ -103,9 +103,9 @@ class Outro(StatsScene):
              r"I. Gibbs, \ J. Cherian \& E. Cand\`es, \ \emph{JRSS B} (2025); \ I. Gibbs \& E. Cand\`es, \ NeurIPS (2021); \ R. Tibshirani et al. (2019)",
              r"S. Bates et al., \ \emph{Ann. Stat.} (2023); \ A. Angelopoulos et al., \ ICLR (2024); \ CDC/NCHS, \ NHANES 2017--18"])
         with self.voiceover(
-            "The books behind this part: Angelopoulos, Barber and Bates's theoretical foundations; Vovk, Gammerman and "
-            "Shafer's original book; and Angelopoulos and Bates's gentle introduction; with the papers from Bahadur and Savage "
-            "to Gibbs, Cherian and Candès."
+            "If you read one thing after this, make it Angelopoulos, Barber and Bates's Theoretical Foundations "
+            "of Conformal Prediction. It's free, and it proves everything. The rest are on the card, and in the "
+            "notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

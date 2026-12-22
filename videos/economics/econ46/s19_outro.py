@@ -122,10 +122,8 @@ class Outro(VoiceoverScene):
              r"Haushofer and Shapiro (2016); \ Suri and Jack (2016); \ Muralidharan and Niehaus (2017)",
              r"Balboni et al. (2022); \ Egger et al. (2022); \ Aiken et al. (2022)"])
         with self.voiceover(
-            "The reading: Banerjee and Duflo's Poor Economics, the case for the experimental approach in their own "
-            "words; Debraj Ray's graduate text, Development Economics; Amartya Sen's Development as Freedom, on "
-            "what development is for; and Angus Deaton's The Great Escape. Then the papers, from Lewis to the "
-            "satellites."
+            "If you read one thing after this, make it Banerjee and Duflo's Poor Economics. Then read Angus "
+            "Deaton, who disagrees. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

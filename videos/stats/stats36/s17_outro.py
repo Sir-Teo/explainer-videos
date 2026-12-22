@@ -124,9 +124,8 @@ class Outro(StatsScene):
              r"J. Kang \& J. Schafer (2007); \ V. Chernozhukov et al. (2018); \ S. Wager \& S. Athey (2018); \ S. K\"unzel et al. (2019)",
              r"J. Cornfield et al. (1959); \ T. VanderWeele \& P. Ding (2017); \ C. Cinelli \& C. Hazlett (2020); \ M. Hern\'an \& J. Robins (2016)"])
         with self.voiceover(
-            "The books this part follows: Hernán and Robins's Causal Inference: What If; Pearl's Causality and his primer "
-            "with Glymour and Jewell; Imbens and Rubin, and Rosenbaum's Observational Studies; and Stefan Wager's statistical "
-            "learning approach; with the papers from Cornfield to Imbens and Xu."
+            "If you read one thing after this, make it Hernán and Robins's Causal Inference: What If. It's free "
+            "online, and it starts from questions, not models. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

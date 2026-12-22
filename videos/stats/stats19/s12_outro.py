@@ -114,10 +114,8 @@ class Outro(StatsScene):
              r"C. Ambroise \& G. McLachlan (2002); \ S. Kaufman et al.\ (2012); \ A. Blum \& M. Hardt (2015)",
              r"S. Bates, T. Hastie \& R. Tibshirani (2023); \ L. Breiman, \emph{Statistical Modeling: The Two Cultures} (2001)"])
         with self.voiceover(
-            "The books and papers this part follows: An Introduction to Statistical Learning and The Elements of Statistical "
-            "Learning, Mosteller and Wallace's book on the Federalist, and Breiman, Friedman, Olshen and Stone on trees, with "
-            "the papers from Cover and Hart to Bates, Hastie and Tibshirani, and Leo Breiman's essay on the two cultures of "
-            "statistical modelling."
+            "If you read one thing after this, make it An Introduction to Statistical Learning. It's free online, "
+            "and it's the place everyone starts. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

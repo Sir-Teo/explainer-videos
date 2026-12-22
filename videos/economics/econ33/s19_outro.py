@@ -121,9 +121,8 @@ class Outro(VoiceoverScene):
              r"Gorton and Metrick (2012); \ Brunnermeier and Pedersen (2009); \ Brunnermeier and Sannikov (2014)",
              r"Mian, \ Rao and Sufi (2013); \ Calvo (1998); \ Rajan (2005)"])
         with self.voiceover(
-            "The reading: Kindleberger's history of manias and panics; Mian and Sufi on household debt; Reinhart "
-            "and Rogoff's eight centuries of crises; and, on 2008 itself, Adam Tooze's history and the account of "
-            "the three men who fought it. Then the papers, from Fisher to Brunnermeier and Sannikov."
+            "If you read one thing after this, make it Kindleberger's Manias, Panics, and Crashes. It's a "
+            "history, and it never stops being topical. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

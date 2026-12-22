@@ -111,9 +111,8 @@ class Outro(StatsScene):
              r"A. Dempster, \ N. Laird \& D. Rubin (1977); \ T. Louis (1982); \ P. Huber (1967); \ H. White (1982)",
              r"J. Besag (1975); \ B. Lindsay (1988); \ A. Birnbaum (1962); \ D. Mayo (2014); \ S. Amari (1998)"])
         with self.voiceover(
-            "The books this part follows: Pawitan's In All Likelihood, van der Vaart's Asymptotic Statistics, Cox's Principles "
-            "of Statistical Inference, and McLachlan and Krishnan on EM; with the papers from Pearson's crabs to Amari's "
-            "natural gradient."
+            "If you read one thing after this, make it Pawitan's In All Likelihood. It takes the likelihood "
+            "seriously, and explains it kindly. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

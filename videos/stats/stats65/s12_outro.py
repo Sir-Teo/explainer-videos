@@ -70,8 +70,8 @@ class Outro(LectureMixin, StatsScene):
              r"L. Lei \& E. Cand\`es, \ \emph{JRSS B} (2021)",
              r"the Museum's NHANES extract; \ this part's \texttt{statkit.thesis} and protocol"])
         with self.voiceover(
-            "The sources behind the dissertation: Morris, White and Crowther on simulation studies; Angelopoulos, Barber "
-            "and Bates on conformal prediction; the weighted conformal papers; and, once more, Graunt."
+            "If you read one thing after this, make it Graunt, once more. It all started with a table of the "
+            "dead. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -127,9 +127,8 @@ class Outro(VoiceoverScene):
              r"Dynan, Skinner and Zeldes (2004); \ Modigliani and Cao (2004); \ Chamon and Prasad (2010); \ Wei and "
              r"Zhang (2011); \ Ganong and Noel (2019)"])
         with self.voiceover(
-            "The reading: Angus Deaton's Understanding Consumption, still the best short book on the subject; "
-            "Romer's Advanced Macroeconomics for the graduate treatment; Ljungqvist and Sargent for the recursive "
-            "methods; and Friedman's own book. Then the papers, from Modigliani and Brumberg to bank accounts."
+            "If you read one thing after this, make it Angus Deaton's Understanding Consumption. It's still the "
+            "best short book on the subject. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

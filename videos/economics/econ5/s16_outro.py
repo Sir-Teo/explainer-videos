@@ -114,10 +114,8 @@ class Outro(VoiceoverScene):
              r"Choi et al.\ (2007, 2014), \emph{AER}; \ Saez (2010); \ Blundell, Browning and Crawford (2008)",
              r"McFadden (1974); \ Kitamura and Stoye (2018); \ Chen, Liu, Shan and Zhong (2023), \emph{PNAS}"])
         with self.voiceover(
-            "The reading for this part: the consumer chapters of Hal Varian's intermediate textbook; the first three "
-            "chapters of Mas-Colell, Whinston and Green for the graduate version; Kreps, and Jehle and Reny; and "
-            "Chambers and Echenique's monograph on revealed preference. Then the papers, from Samuelson's note to "
-            "the experiments, the kinks and the machines."
+            "If you read one thing after this, make it the consumer chapters of Hal Varian's intermediate "
+            "textbook. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

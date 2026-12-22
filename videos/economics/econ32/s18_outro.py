@@ -119,9 +119,8 @@ class Outro(VoiceoverScene):
              r"Reinhart and Rogoff (2010); \ Herndon, \ Ash and Pollin (2014); \ Blanchard and Leigh (2013)",
              r"Eaton and Gersovitz (1981); \ Arellano (2008); \ Blanchard (2019)"])
         with self.voiceover(
-            "The reading: Olivier Blanchard's book on fiscal policy when interest rates are low; Romer's chapter on "
-            "budget deficits; Valerie Ramey's survey of what the renaissance in fiscal research has learned; and "
-            "John Cochrane's fiscal theory. Then the papers, from Domar to Arellano."
+            "If you read one thing after this, make it Olivier Blanchard's Fiscal Policy under Low Interest "
+            "Rates. It's short, and it's written to be argued with. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

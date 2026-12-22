@@ -125,9 +125,8 @@ class Outro(StatsScene):
              r"D. Freedman (1975); \ O. Aalen (1978); \ R. Rebolledo (1980); \ C. McDiarmid (1989)",
              r"D. Bayer \& P. Diaconis (1992); \ K. Mengersen \& R. Tweedie (1996)"])
         with self.voiceover(
-            "The books this part follows: Williams's Probability with Martingales and Durrett; Meyn and Tweedie, and Hall "
-            "and Heyde; Levin, Peres and Wilmer on mixing times; and Andersen, Borgan, Gill and Keiding on counting "
-            "processes; with the papers from Markov's Onegin to Bayer and Diaconis's shuffles."
+            "If you read one thing after this, make it Levin, Peres and Wilmer on mixing times. It opens with "
+            "coins and cards, and goes a long way. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -122,10 +122,8 @@ class Outro(StatsScene):
              r"H. Zhang (2004); \ H. Rue et al. (2009); \ J. Hodges \& B. Reich (2010); \ C. Paciorek (2010); \ F. Lindgren et al. (2011)",
              r"A. Datta et al. (2016); \ D. Roberts et al. (2017); \ M. Heaton et al. (2019); \ M. Katzfuss \& J. Guinness (2021)"])
         with self.voiceover(
-            "The books this part follows: Cressie's Statistics for Spatial Data and Stein's Interpolation; Banerjee, Carlin "
-            "and Gelfand on hierarchical spatial models; Rue and Held on Markov random fields, and Cressie and Wikle on space "
-            "and time; Rasmussen and Williams on Gaussian processes, and Diggle on point patterns; with the papers from "
-            "Krige to Katzfuss and Guinness."
+            "If you read one thing after this, make it Rasmussen and Williams on Gaussian processes. It's free "
+            "online, and beautifully written. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

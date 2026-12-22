@@ -107,9 +107,9 @@ class Outro(StatsScene):
              r"N. Gordon, D. Salmond \& A. Smith (1993); \ M. Jordan et al.\ (1999); \ A. Kucukelbir et al.\ (2017)",
              r"H. Rue, S. Martino \& N. Chopin (2009); \ M. Beaumont et al.\ (2002); \ J. Propp \& D. Wilson (1996)"])
         with self.voiceover(
-            "The books this part follows: Robert and Casella's Monte Carlo Statistical Methods, the Handbook of Markov Chain "
-            "Monte Carlo, the computational chapters of Bayesian Data Analysis, and Doucet, de Freitas and Gordon on "
-            "sequential Monte Carlo; with the papers from Metropolis to Propp and Wilson."
+            "If you read one thing after this, make it the Handbook of Markov Chain Monte Carlo. Its opening "
+            "chapters are practical, and honest about what goes wrong. The rest are on the card, and in the "
+            "notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

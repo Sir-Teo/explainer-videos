@@ -114,9 +114,8 @@ class Outro(StatsScene):
              r"J. Cohen (1962); \ A. Gelman \& J. Carlin (2014); \ J. Ioannidis (2005); \ G. Cumming (2008)",
              r"R. Wasserstein \& N. Lazar (2016); \ C. Bennett et al.\ (2009); \ S. Greenland (2019)"])
         with self.voiceover(
-            "The books and papers this part follows: Casella and Berger, Lehmann and Romano's Testing Statistical "
-            "Hypotheses, Fisher's own two books, and David Salsburg's history, The Lady Tasting Tea, with the original "
-            "papers from Arbuthnot to the American Statistical Association."
+            "If you read one thing after this, make it The Lady Tasting Tea, David Salsburg's history. You can "
+            "read it on a train. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

@@ -122,9 +122,8 @@ class Outro(StatsScene):
              r"J. Robins, A. Rotnitzky \& L. P. Zhao (1994); \ J. Cook \& L. Stefanski (1994); \ A. Gelman \& T. Little (1997)",
              r"J. Barnard \& D. Rubin (1999); \ G. Molenberghs et al. (2008); \ W. Wang et al. (2015); \ K. Mohan \& J. Pearl (2021)"])
         with self.voiceover(
-            "The books this part follows: Little and Rubin; van Buuren on flexible imputation, and Rubin's own book; Carroll, "
-            "Ruppert, Stefanski and Crainiceanu on measurement error; and the National Research Council's report on missing "
-            "data in trials; with the papers from Spearman to Mohan and Pearl."
+            "If you read one thing after this, make it van Buuren on flexible imputation. It's free online, and "
+            "you can start using it the same day. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

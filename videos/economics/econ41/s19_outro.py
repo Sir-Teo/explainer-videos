@@ -115,9 +115,8 @@ class Outro(VoiceoverScene):
              r"Piketty, \ Saez and Stantcheva (2014); \ Fuest, \ Peichl and Siegloch (2018); \ Straub and Werning "
              r"(2020)"])
         with self.voiceover(
-            "The reading: Bernard Salanie's The Economics of Taxation for the theory; Slemrod and Bakija's Taxing "
-            "Ourselves for the practice; Diamond and Saez's case for a progressive tax; and Gruber's textbook "
-            "chapters. Then the papers, from Ramsey to the global minimum tax."
+            "If you read one thing after this, make it Slemrod and Bakija's Taxing Ourselves. It's the whole "
+            "debate in plain English. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

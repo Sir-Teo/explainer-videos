@@ -107,9 +107,8 @@ class Outro(LectureMixin, StatsScene):
              r"J.-C. H\"utter \& P. Rigollet, \ \emph{Ann. Stat.} (2021); \ A.-A. Pooladian \& J. Niles-Weed (2021); \ M. Agueh \& G. Carlier (2011)",
              r"M. Hallin et al., \ \emph{Ann. Stat.} (2021); \ N. Deb \& B. Sen, \ \emph{JASA} (2023); \ R. Jordan, \ D. Kinderlehrer \& F. Otto (1998)"])
         with self.voiceover(
-            "The books behind this part: Villani's Optimal Transport, Old and New; Peyré and Cuturi on computation; "
-            "Panaretos and Zemel on statistics in Wasserstein space; and Chewi, Niles-Weed and Rigollet's Statistical "
-            "Optimal Transport; with the papers from Monge to Deb and Sen."
+            "If you read one thing after this, make it Peyré and Cuturi's Computational Optimal Transport. It's "
+            "free online, and full of pictures. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

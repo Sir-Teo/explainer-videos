@@ -118,9 +118,8 @@ class Outro(VoiceoverScene):
              r"Neiman (2014)",
              r"Haskel and Westlake (2018); \ Brynjolfsson, Li and Raymond (2025); \ Shahidi et al.\ (2025)"])
         with self.voiceover(
-            "The reading: Varian's chapters on technology, costs and supply; chapter five of Mas-Colell, Whinston "
-            "and Green; Williamson's Economic Institutions of Capitalism; and Oliver Hart's Firms, Contracts, and "
-            "Financial Structure. Then the papers, from Cobb and Douglas to the Coasean singularity."
+            "If you read one thing after this, make it Oliver Hart's Firms, Contracts, and Financial Structure. "
+            "It's short, and it asks what a firm is. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

@@ -127,10 +127,8 @@ class Outro(VoiceoverScene):
              r"Reinhart and Rogoff (2009); \ Cerra and Saxena (2008); \ Romer and Romer (2017); \ Cookson et al.\ "
              r"(2023)"])
         with self.voiceover(
-            "The reading: Freixas and Rochet's Microeconomics of Banking, the graduate text this part follows; "
-            "Gary Gorton's Misunderstanding Financial Crises; Bagehot's Lombard Street, which is still worth "
-            "reading; and Admati and Hellwig's case for more capital. Then the papers, from Diamond and Dybvig to "
-            "the digital runs of 2023."
+            "If you read one thing after this, make it Bagehot's Lombard Street. It's a hundred and fifty years "
+            "old, and central banks still quote it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

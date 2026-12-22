@@ -104,9 +104,8 @@ class Outro(StatsScene):
              r"N. Metropolis et al.\ (1953); \ G. Roberts, A. Gelman \& W. Gilks (1997)",
              r"T. Sellke, M. Bayarri \& J. Berger (2001); \ S. Cook, A. Gelman \& D. Rubin (2006)"])
         with self.voiceover(
-            "The books and papers this part follows: Gelman and colleagues' Bayesian Data Analysis, Hoff's first course, "
-            "McElreath's Statistical Rethinking, Jeffreys, Stigler's history and McGrayne's popular one, with the papers from "
-            "Bayes and Laplace to Sellke, Bayarri and Berger."
+            "If you read one thing after this, make it McElreath's Statistical Rethinking. It builds every model "
+            "from small worlds you can count. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

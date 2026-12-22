@@ -123,9 +123,8 @@ class Outro(StatsScene):
              r"D. Schoenfeld (1982); \ P. Andersen \& R. Gill (1982); \ P. Grambsch \& T. Therneau (1994); \ J. Fine \& R. Gray (1999)",
              r"D. Redelmeier \& S. Singh (2001); \ S. Suissa (2008); \ M. Hern\'an (2010); \ E. Cand\`es, L. Lei \& Z. Ren (2023)"])
         with self.voiceover(
-            "The books this part follows: Kalbfleisch and Prentice; Fleming and Harrington on counting processes; "
-            "Therneau and Grambsch on extending Cox's model; and Aalen, Borgan and Gjessing on event history analysis; "
-            "with the papers from Greenwood to conformal survival."
+            "If you read one thing after this, make it Therneau and Grambsch on extending Cox's model. One of "
+            "them wrote the software too. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)

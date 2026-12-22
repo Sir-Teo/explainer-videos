@@ -106,9 +106,8 @@ class Outro(StatsScene):
              r"W. E. Deming \& F. Stephan (1940); \ P. Squire (1988); \ F. Mosteller et al.\ (1949)",
              r"X.-L. Meng (2018); \ AAPOR task force reports (2017, 2021)"])
         with self.voiceover(
-            "The books and papers this part follows: Sharon Lohr's Sampling, Cochran's and Kish's classics, Särndal, "
-            "Swensson and Wretman's model-assisted survey sampling, and Groves and colleagues' survey methodology, "
-            "with the papers from Laplace and Neyman to Meng and the polling post-mortems."        ):
+            "If you read one thing after this, make it Sharon Lohr's Sampling. It's clear, and it uses real "
+            "surveys throughout. The rest are on the card, and in the notes."        ):
             self.play(FadeIn(card))
         self.wait(2.0)
         self.clear_scene()

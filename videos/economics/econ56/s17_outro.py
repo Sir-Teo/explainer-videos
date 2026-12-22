@@ -115,10 +115,8 @@ class Outro(VoiceoverScene):
              r"Card, \ Chetty and Weber (2007); \ Goodman-Bacon (2021); \ Callaway and Sant'Anna (2021); \ "
              r"Borusyak, \ Jaravel and Spiess (2024)"])
         with self.voiceover(
-            "The reading: the core's textbooks. Mas-Colell, Whinston and Green, and Kreps, for micro; Ljungqvist "
-            "and Sargent, Romer, and Galí for macro; Hayashi for econometrics. Then the papers behind each "
-            "question. And the best preparation of all: past examinations, which many departments publish, worked "
-            "against the clock."
+            "If you read one thing after this, make it the problem sets, not the chapters. That's what the exam "
+            "asks for. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(rc))
         self.wait(1.5)

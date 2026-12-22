@@ -115,9 +115,8 @@ class Outro(StatsScene):
              r"A. van der Vaart \& H. van Zanten (2008); \ B. Knapik et al. (2011, 2016); \ B. Szabó et al. (2015); \ I. Castillo \& J. Rousseau (2015)",
              r"I. Castillo et al. (2015); \ S. van der Pas et al. (2014, 2017); \ B. Kleijn \& A. van der Vaart (2012); \ P. Grünwald \& T. van Ommen (2017)"])
         with self.voiceover(
-            "The books this part follows: Ghosal and van der Vaart's Fundamentals of Nonparametric Bayesian Inference, Ghosh "
-            "and Ramamoorthi, Giné and Nickl's seventh chapter, and Hjort, Holmes, Müller and Walker's collection; with the "
-            "papers from Doob to Grünwald and van Ommen."
+            "If you read one thing after this, make it Ghosal and van der Vaart's Fundamentals of Nonparametric "
+            "Bayesian Inference. It's the reference for all of it. The rest are on the card, and in the notes."
         ):
             self.play(FadeIn(card))
         self.wait(2.0)
