@@ -397,25 +397,51 @@ class WatchScene(Directed, VoiceoverScene, MovingCameraScene):
         if abs(f.width - FRAME_W) > 1e-3 or np.linalg.norm(f.get_center()) > 1e-3:
             self.unpin(card)  # placed in the frame as it is
         self.play(*anims, run_time=run_time)
+        card.parked = scale
         return self.pin(card)
+
+    def unpark_anims(self, card):
+        """A parked card comes back to the middle, at full size over the dimmed picture, to be answered: the answer
+        is what the viewer has been waiting for, and in its corner it is too small to read."""
+        f = self.camera.frame
+        s = self.frame_scale()
+        big = min(1 / card.parked, 0.92 * f.width / card.width, 0.86 * f.height / card.height)
+        card.parked = None
+        veil = Rectangle(width=f.width * 1.6, height=f.height * 1.6, stroke_width=0, fill_color=BLACK,
+                         fill_opacity=0.72).move_to(f)
+        veil.set_fill(opacity=0)
+        card.veil = veil
+        self.add(veil, card)
+        return [veil.animate.set_fill(BLACK, opacity=0.72),
+                card.animate.scale(big).move_to(f.get_center() + UP * 0.1 * s)]
 
     def reveal(self, card, answer: int, narration: str | None = None, keep: bool = False):
         """Light the right option, dim the others, then (unless ``keep``) send the card away."""
         self.unpin(card)
+        back = self.unpark_anims(card) if getattr(card, "parked", None) else None
         good = card.options[answer]
-        anims = [good.box.animate.set_stroke(C.CS_TRUE, width=3).set_fill(C.CS_TRUE, opacity=0.18),
-                 good.disc[0].animate.set_fill(C.CS_TRUE, opacity=1).set_stroke(C.CS_TRUE),
-                 good.disc[1].animate.set_color(CARD_BG)]
-        anims += [o.animate.set_opacity(0.3) for k, o in enumerate(card.options) if k != answer]
+
+        def answered():
+            return [good.box.animate.set_stroke(C.CS_TRUE, width=3).set_fill(C.CS_TRUE, opacity=0.18),
+                    good.disc[0].animate.set_fill(C.CS_TRUE, opacity=1).set_stroke(C.CS_TRUE),
+                    good.disc[1].animate.set_color(CARD_BG)] + [
+                        o.animate.fade(0.7) for k, o in enumerate(card.options) if k != answer]
+
         if narration:
             with self.voiceover(narration):
-                self.play(*anims, run_time=0.8)
+                if back:
+                    self.play(*back, run_time=0.7)
+                self.play(*answered(), run_time=0.8)
                 self.play(Indicate(good, color=C.CS_TRUE, scale_factor=1.04))
         else:
-            self.play(*anims, run_time=0.8)
+            if back:
+                self.play(*back, run_time=0.7)
+            self.play(*answered(), run_time=0.8)
         if not keep:
             room = getattr(card, "room", None)
             anims = [FadeOut(card, shift=RIGHT * 0.3 * self.frame_scale())]
+            if back:
+                anims.append(FadeOut(card.veil))
             if room is not None and hasattr(room, "_room"):
                 anims.append(self.give_back_anim(room))
             self.play(*anims, run_time=0.8)
