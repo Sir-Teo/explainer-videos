@@ -53,7 +53,7 @@ class Dials(VoiceoverScene):
                    rf"India's potential gains by {100 * b['india_cut']:.0f}\%, \ America's by "
                    rf"{100 * b['us_cut']:.0f}\%", font_size=19, color=HOLD).next_to(meaning, UP, buff=0.2)
         tag = published_tag(r"Hsieh and Klenow, QJE 124(4) (2009), tables 4 and 6; Bils, Klenow and Ruane, NBER WP "
-                            r"26711", corner=UR, font_size=12).next_to(head, DOWN, buff=0.12).align_to(head, LEFT)
+                            r"26711", corner=UR, font_size=12)
         with self.voiceover(
             "Here are the measurements. <bookmark mark='a'/> Hsieh and Klenow found that if China's factories in 2005 "
             "were only as unequal as America's in 1997, manufacturing output would be about thirty percent higher; "

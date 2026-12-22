@@ -46,7 +46,7 @@ class Dials(VoiceoverScene):
         dl = load("dial")["dleu"]
         head = status_head(dial, r"markups over marginal cost \ (new)")
         frame, rows = dial_rows(dial, 1.0, 1.8, [1.0, 1.2, 1.4, 1.6, 1.8], r"price over marginal cost, \ "
-                                r"sales-weighted mean", top=1.9, step=0.9)
+                                r"sales-weighted mean", top=2.35, step=0.8)
         side = VGroup(
             label(rf"average profit rates rose too: \ from {100 * dl['profit_rate'][0]:.0f}\% to "
                   rf"{100 * dl['profit_rate'][1]:.0f}\%", font_size=22, color=GREY_A),

@@ -53,7 +53,7 @@ def status_head(dial, title):
                                    fill_opacity=1), label(dial.status, font_size=19, color=BACKGROUND))
     pill[1].move_to(pill[0])
     head = VGroup(label(title, font_size=28), pill).arrange(RIGHT, buff=0.4)
-    return head.to_edge(UP, buff=0.3).to_edge(LEFT, buff=0.5)
+    return head.to_edge(UP, buff=0.5).to_edge(LEFT, buff=0.5)
 
 
 class Dials(VoiceoverScene):
