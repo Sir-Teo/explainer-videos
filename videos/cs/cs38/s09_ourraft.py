@@ -62,6 +62,7 @@ class OurRaft(WatchScene):
         g = axes([0, 9, 1], [0, 250, 50], x_length=10.6, y_length=4.0, x_label=r"seconds",
                  y_label=r"commit index \ (entries known committed)", xticks=range(0, 10),
                  yticks=(50, 100, 150, 200, 250)).move_to(DOWN * 0.3)
+        g[-1].shift(UP * 0.34)       # above the names of the events
         ax = g.ax
         lines = VGroup()
         for i in range(5):
@@ -72,7 +73,7 @@ class OurRaft(WatchScene):
             if kind in ("crash", "partition", "heal"):
                 c = {"crash": NO, "partition": KERN, "heal": YES}[kind]
                 marks.add(DashedLine(ax.c2p(t, 0), ax.c2p(t, 250), color=c, stroke_width=1.4, dash_length=0.06),
-                          label(kind, font_size=15, color=c).next_to(ax.c2p(t, 250), UP, buff=0.05))
+                          label(kind, font_size=20, color=c).next_to(ax.c2p(t, 250), UP, buff=0.05))
         notes = VGroup(
             label(r"a crashed server's commit index drops to 0: \ it is volatile, \ relearned from the leader on "
                   r"restart", font_size=18, color=GREY_A),
