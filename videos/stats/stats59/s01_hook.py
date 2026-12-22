@@ -3,6 +3,15 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats59.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.industry import draw as D
+
+
+def data_table(w, h, color, wide="p", tall="n"):
+    """The data as a table: observations down, variables across."""
+    box = Rectangle(width=w, height=h, stroke_color=color, stroke_width=4, fill_color=color, fill_opacity=0.35)
+    return VGroup(box, label(rf"${tall}$", font_size=44).next_to(box, LEFT, buff=0.2),
+                  label(rf"${wide}$", font_size=44).next_to(box, UP, buff=0.2))
 
 
 class Hook(LectureMixin, StatsScene):
@@ -17,14 +26,15 @@ class Hook(LectureMixin, StatsScene):
         self.title(PART)
 
     def story(self):
-        tl = timeline(lit=(2019,)).to_edge(UP, buff=0.35)
-        hc = history_card(2019, r"P. Sur \& E. Cand\`es, \ \emph{A modern maximum-likelihood theory for high-dimensional logistic regression}",
-                          "in \\emph{PNAS}: \\ with one variable for every five observations, \\ the logistic MLE has inflation factor 1.50 in the stated Gaussian example, \\ its standard errors are too small, \\ and the likelihood-ratio test's $\\chi^2$ approximation rejects true nulls far too often", color=CLASSC, width=11.4, font_size=23).move_to([0, 1.0, 0])
-        rows = fit_rows(VGroup(
-            label(r"the textbook: \ asymptotically centered MLE, \ inverse Fisher information, \ Wilks's $\chi^2$", font_size=26, color=GREY_A),
-            label(r"all three are fixed-$p$ results: \ $p$ stays put while $n \to \infty$", font_size=26, color=CLASSC),
-            label(r"but genomics, \ advertising and surveys now have $p$ a fifth of $n$, \ or more", font_size=26, color=PROPC),
-        ), 12.4, 0.35, [0, -1.8, 0])
+        bars = VGroup()
+        for x, h, w, c in ((-1.4, 2.0, r"truth", GREY_A), (1.4, 3.0, r"reported", CLASSC)):
+            bar = Rectangle(width=1.5, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([x, 0, 0], aligned_edge=DOWN)
+            bars.add(bar, label(w, font_size=36, color=c).move_to([x, -0.35, 0]))
+        thin = VGroup(data_table(0.35, 1.2, GREY_A), Arrow(ORIGIN, RIGHT * 1.3, buff=0, color=GREY_B),
+                      data_table(0.35, 3.4, CLASSC, tall=r"n \to \infty")).arrange(RIGHT, buff=0.6)
+        both = VGroup(data_table(0.3, 1.5, GREY_A), Arrow(ORIGIN, RIGHT * 1.3, buff=0, color=GREY_B),
+                      data_table(0.68, 3.4, PROPC)).arrange(RIGHT, buff=0.6)
+        tag = label(r"Sur \& Cand\`es, \emph{PNAS} 116 (2019)", font_size=24, color=GREY_B).to_corner(DL, buff=0.3)
         with self.voiceover(
             (
             "<bookmark mark='a'/> Fit a standard logistic regression with one variable for every five "
@@ -40,12 +50,17 @@ class Hook(LectureMixin, StatsScene):
             "better."
         )
         ) as vo:
-            self.play(FadeIn(tl))
-            vo.wait_until("a")
-            self.play(FadeIn(hc, shift=UP * 0.2))
-            for k, m_ in enumerate("bcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, ["Fit a standard", "the effects it reports", "Pragya Sur", "the estimates are inflated",
+                                    "Classical theory says", "Those conclusions hold", "When a substantial fraction"], [
+                B.Panel(data_table(0.68, 3.4, CLASSC), r"one variable for every five observations", CLASSC),
+                B.Panel(bars, r"effects, half as large again", CLASSC),
+                B.Panel(VGroup(D.person(2.4), D.person(2.4)).arrange(RIGHT, buff=0.7), r"Sur and Cand\`es, 2019", WHITE),
+                B.Panel(MathTex(r"\hat\beta \approx 1.5\,\beta + \text{noise}", font_size=96, color=PROPC),
+                        r"in their Gaussian example, on average", PROPC),
+                B.Panel(B.pic("bell"), r"the textbook: centred, normal, and Wilks's $\chi^2$", GREY_A),
+                B.Panel(thin, r"proved with the variables held fixed", CLASSC),
+                B.Panel(both, r"let both grow together", PROPC),
+            ], tag=tag)
         self.clear_scene()
 
     def claims(self):
