@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box)
 
@@ -163,19 +167,6 @@ class Deps(WatchScene):
         self.clear_scene()
 
     def supply(self):
-        head = label(r"The supply chain", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"every dependency is code from strangers that runs with your privileges: \ "
-                          r"\texttt{event-stream} \ (2018: \ a new maintainer added a wallet stealer), \ SolarWinds \ "
-                          r"(2020: \ a compromised build server), \ xz \ (2024)", 12.4, font_size=22, color=NO),
-            wrapped_label(r"\textbf{signatures} on releases and commits; \ \textbf{SBOMs}, \ the list of everything "
-                          r"inside a build; \ \textbf{SLSA} levels for how a build was produced and attested", 12.4,
-                          font_size=22, color=YES),
-            wrapped_label(r"reproducible builds \ (Chapter 4) \ let independent parties check a binary against its "
-                          r"source; \ Part 61 returns to trust in software", 12.4, font_size=22, color=HEAD),
-            wrapped_label(r"\textbf{vendoring} \ (copying dependencies into the repository) \ trades updates for "
-                          r"control", 12.4, font_size=22, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Every dependency is code written by strangers that runs with your program's privileges. "
             "<bookmark mark='a'/> In 2018 a new maintainer of the popular event-stream package added code that "
@@ -187,29 +178,17 @@ class Deps(WatchScene):
             "and Part 61 returns to the deeper question of trusting software at all. <bookmark mark='d'/> Vendoring, "
             "copying dependencies into your own repository, trades easy updates for control."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.laptop(2.4), B.arrow().flip(), *[D.parcel(0.9) for _ in range(5)], buff=0.35), r"code from strangers, running as you", HEAD),
+                B.Panel(B.row(*[B.named(m, t, NO, 40) for m, t in ((D.parcel(1.6), r"event-stream, 2018"), (D.server_rack(2.0), r"SolarWinds, 2020"), (B.pic("trojan", 2.0), r"xz, 2024"))], buff=1.0), r"three attacks through a dependency", NO),
+                B.Panel(B.row(B.named(B.pic("seal", 2.0), r"signatures", YES, 44), B.named(B.pic("clipboard", 2.0), r"SBOM: what's inside", YES, 44), B.named(B.pic("shield_check", 2.0), r"SLSA: how it was built", YES, 44), buff=1.0), r"the defences", YES),
+                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), pix.bits("1011"), label("=", font_size=100, color=HEAD), pix.bits("1011"), buff=0.5), r"rebuild it, and compare", HEAD),
+                B.Panel(B.row(D.parcel(1.4), B.arrow(), D.folder(2.6, LAM), buff=0.8), r"vendoring: keep your own copy", LAM),
+            ])
         self.clear_scene()
 
     def ecosystems(self):
-        head = label(r"Ecosystems", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{npm} allows several versions of one package side by side, \ nested under the "
-                          r"packages that need them: \ the diamond disappears, \ and installations grow to thousands "
-                          r"of packages", 12.4, font_size=22, color=DATA),
-            wrapped_label(r"\textbf{pip}, \ \textbf{Cargo} \ (per major version) \ and most system package "
-                          r"managers allow one version: \ smaller installs, \ and the resolution problem of this "
-                          r"chapter", 12.4, font_size=22, color=HEAD),
-            wrapped_label(r"\textbf{left-pad} \ (March 2016): \ an eleven-line npm package was unpublished, \ and "
-                          r"builds across the industry that depended on it, \ directly or not, \ failed within hours; "
-                          r"\ npm then restricted unpublishing", 12.4, font_size=22, color=NO),
-            wrapped_label(r"lockfiles record a \textbf{hash} of every package \ (npm's \texttt{integrity}, \ pip's "
-                          r"\texttt{--require-hashes}): \ the same name and version can never silently become "
-                          r"different code", 12.4, font_size=22, color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
+        DIA = {"a": (2, 1.5), "b": (0.6, 0.1), "c": (3.4, 0.1), "d": (2, -1.3)}
         with self.voiceover(
             "Ecosystems answer the diamond differently. <bookmark mark='a'/> JavaScript's npm lets several versions "
             "of the same package coexist, each nested under the packages that need it. The diamond disappears, and "
@@ -221,38 +200,18 @@ class Deps(WatchScene):
             "<bookmark mark='d'/> Today lockfiles record a hash of every package's contents, Chapter 1's idea again, "
             "so that a name and version can never silently become different code."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.graph(DIA, ["ab", "ac", "bd", "cd"], directed=True, names={"a": "app", "b": "B", "c": "C", "d": "?"}, colors={"d": HEAD}, r=0.5, size=34), r"the diamond: which version?", HEAD),
+                B.Panel(pix.graph({"a": (2, 1.5), "b": (0.6, 0.2), "c": (3.4, 0.2), "d": (0.6, -1.2), "e": (3.4, -1.2)}, ["ab", "ac", "bd", "ce"], directed=True, names={"a": "app", "b": "B", "c": "C", "d": "1", "e": "2"}, colors={"d": YES, "e": YES}, r=0.5, size=34), r"npm: keep both, side by side", DATA),
+                B.Panel(pix.graph(DIA, ["ab", "ac", "bd", "cd"], directed=True, names={"a": "app", "b": "B", "c": "C", "d": "1"}, colors={"d": HEAD}, hot=["bd", "cd"], r=0.5, size=34), r"pip: one version must suit everyone", HEAD),
+                B.Panel(B.row(B.pic("blocks_tower", 2.8), B.named(B.say_("11", NO, 150), r"lines of code", GREY_A, 48), buff=1.3), r"left-pad, 2016: withdrawn, and builds failed", NO),
+                B.Panel(B.row(D.parcel(1.6), B.arrow(), B.pic("hash", 2.0), B.pic("lock", 2.2), buff=0.7), r"lockfiles: a hash for every package", YES),
+            ])
         self.clear_scene()
 
     def trace_steps(self):
-        t = load("trace")
-        head = label(r"A resolver at work", font_size=36).to_edge(UP, buff=0.3)
-
-        def ver(p, v):
-            return f"{v // 10}.{v % 10}" if p == "B" else f"{v}"
-        rows = VGroup()
-        for kind, p, v, allowed in t["steps"]:
-            if kind == "try":
-                txt, col = rf"try \texttt{{{p} {ver(p, v)}}}, \ the newest allowed", WHITE
-            elif kind == "conflict":
-                txt = rf"conflict: \ \texttt{{{p} {ver(p, v)}}} chosen, \ but something needs {p} in "
-                txt += r"\{" + ", ".join(ver(p, a) for a in allowed) + r"\}"
-                col = NO
-            else:
-                txt, col = rf"undo \texttt{{{p} {ver(p, v)}}}, \ try the next", HEAD
-            rows.add(label(txt, font_size=21, color=col))
-        res = t["result"]
-        rows.add(label(r"solution: \ " + r", \ ".join(rf"\texttt{{{k} {ver(k, v)}}}" for k, v in res.items()),
-                       font_size=22, color=YES))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(head, DOWN, buff=0.5).to_edge(LEFT, buff=1.0)
-        note = wrapped_label(r"depth-first search with the newest version first: \ exponential in the worst case "
-                             r"\ (the reduction above), \ quick when constraints are loose; \ CDCL and PubGrub add "
-                             r"learning, \ so a conflict is never rediscovered", 4.6, font_size=19,
-                             color=GREY_A).move_to([4.3, -0.4, 0])
+        def pick(p, v, color=DATA):
+            return VGroup(pix.box(p, color, 56, w=1.7, h=1.2), label(v, font_size=66, color=color)).arrange(DOWN, buff=0.3)
         with self.voiceover(
             "Here is what a simple resolver does on the diamond, step by step. <bookmark mark='a'/> It takes the "
             "requirements in order and tries the newest allowed version of each: the application, A version one, "
@@ -262,31 +221,15 @@ class Deps(WatchScene):
             "exponential in the worst case, as the reduction promises, and quick when constraints are loose. CDCL "
             "and PubGrub add learning: once a combination has failed, it is never tried again."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows[:4]], lag_ratio=0.4))
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(r) for r in rows[4:]], lag_ratio=0.4))
-            vo.wait_until("c")
-            self.play(FadeIn(note))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pick(k, v) for k, v in (("A", "?"), ("B", "?"), ("C", "?"))], buff=0.9), r"a resolver at work", HEAD),
+                B.Panel(B.row(pick("A", "1"), pick("B", "1.1"), pick("C", "3"), buff=0.9), r"try the newest allowed of each", WHITE),
+                B.Panel(B.row(pick("A", "1"), pick("B", "1.1", HEAD), B.crossed(pick("C", "3", NO)), B.arrow(), pick("C", "2", YES), buff=0.6), r"conflict: B 1.1 allows C only up to 2; undo, try 2", YES),
+                B.Panel(pix.tree(("A", ("B", "3", "2"), ("B", "3", "2")), dx=1.7, dy=1.4, lit=(0, 1, 3)), r"depth first; and never the same failure twice", LAM),
+            ])
         self.clear_scene()
 
     def semver(self):
-        head = label(r"Does semantic versioning work?", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"the promise: \ upgrading within a major version never breaks you", 12.4, font_size=23,
-                          color=WHITE),
-            wrapped_label(r"Raemaekers, van Deursen and Visser \ (2014): \ in the Maven repository about a third of "
-                          r"releases contained at least one breaking change, \ minor and patch releases included", 12.4,
-                          font_size=23, color=NO),
-            wrapped_label(r"and Hyrum's law \ (Part 40) \ means even a true bug fix breaks someone who relied on the "
-                          r"bug", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"hence lockfiles, \ tests run on every upgrade, \ and tools that compare a library's API "
-                          r"between versions to check the version number it claims \ (Rust's "
-                          r"\texttt{cargo-semver-checks}, \ Elm's enforced versions)", 12.4, font_size=23,
-                          color=YES),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Semantic versioning is a promise, and promises can be checked. <bookmark mark='a'/> The promise is that "
             "upgrading within a major version never breaks you. <bookmark mark='b'/> When Steven Raemaekers and "
@@ -297,11 +240,13 @@ class Deps(WatchScene):
             "the promise mechanically: Elm refuses to publish a release whose version number understates its API "
             "changes, and Rust has tools that do the same comparison."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.math((("2", NO), (".", GREY_B), ("7", HEAD), (".", GREY_B), ("1", YES)), size=220), r"a version number is a promise", HEAD),
+                B.Panel(B.row(pix.mono("2.7.1", DATA, 84), B.arrow(), pix.mono("2.8.0", DATA, 84), pix.tick(1.2), buff=0.6), r"same major number: nothing breaks", WHITE),
+                B.Panel(B.row(B.many(lambda k: D.parcel(0.8, NO if k % 3 == 0 else "#5B6678"), 12, 6, 0.3), label(r"about $\frac13$", font_size=110, color=NO), buff=1.0), r"Maven, 2014: a third of releases broke something", NO),
+                B.Panel(B.row(D.wrench(2.0), B.arrow(), B.crossed(D.laptop(2.4)), buff=0.9), r"Hyrum's law: even a bug fix breaks someone", HEAD),
+                B.Panel(B.row(B.named(B.pic("lock", 2.0), r"pin", YES, 48), B.named(D.flask(2.0, YES), r"test", YES, 48), B.named(D.magnifier(0.8), r"compare the API", YES, 48), buff=1.4), r"so check the promise by machine", YES),
+            ])
         self.clear_scene()
 
     def gadget(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono)
 
@@ -132,17 +136,11 @@ class Objects(WatchScene):
         self.clear_scene()
 
     def refs(self):
-        head = label(r"Names for commits", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"a \textbf{branch} is a file holding one commit's name; \ committing moves it forward; \ "
-                          r"\textbf{HEAD} names the branch you are on", 12.4, font_size=23, color=YES),
-            wrapped_label(r"the \textbf{index} is the next commit's tree, \ being assembled: \ \texttt{git add} writes "
-                          r"blobs and updates it", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"\texttt{checkout} rewrites the working files to match a tree, \ touching only the paths "
-                          r"whose names differ", 12.4, font_size=23, color=DATA),
-            wrapped_label(r"the \textbf{reflog} records where each branch has pointed: \ a commit you ``lost'' is "
-                          r"still there, \ by name, \ until garbage collection", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.6)
+        def chain(n, at, name, ghost=False):
+            # commits in a row, each pointing at its parent, and the branch that names one of them
+            cols = {k: GREY_D if ghost and k > at else DATA for k in range(n)}
+            g = pix.graph({k: (2.0 * k, 0) for k in range(n)}, [(k + 1, k) for k in range(n - 1)], directed=True, names={k: "" for k in range(n)}, colors=cols, r=0.5)
+            return VGroup(g, B.note_(name, YES, 44).next_to(g[1][at], UP, buff=0.35))
         with self.voiceover(
             "Hashes are not names people can use, so git adds a thin layer of mutable pointers. "
             "<bookmark mark='a'/> A branch is a small file containing one commit's name. Committing writes a new "
@@ -153,11 +151,13 @@ class Objects(WatchScene):
             "every position each branch has had, so a commit you think you lost is still there, by name, until "
             "garbage collection removes objects that nothing points to."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.mono("9f3c1ab...", GREY_B, 80), B.arrow(), B.note_("main", YES, 64), buff=0.7), r"nobody can remember a hash", HEAD),
+                B.Panel(chain(4, 3, "main"), r"a branch: a file with one commit's name", YES),
+                B.Panel(B.row(B.named(D.folder(2.2, HEAD), r"index", HEAD, 48), B.arrow(), B.named(pix.graph({0: (0, 0)}, [], colors={0: HEAD}, names={0: "?"}, r=0.9, size=70), r"the next commit", GREY_A, 48), buff=0.9), r"the index: the next commit, being assembled", HEAD),
+                B.Panel(B.row(*[pix.box(t, c, 50) for t, c in ((r"a.c", GREY_B), (r"b.c", DATA), (r"c.h", GREY_B), (r"d.h", GREY_B))], buff=0.4), r"checkout: rewrite only the files that differ", DATA),
+                B.Panel(VGroup(c := chain(4, 1, "main", ghost=True), B.note_("reflog", LAM, 44).next_to(c[0][1][3], UP, buff=0.35)), r"the reflog: a ``lost'' commit still has a name", LAM),
+            ])
         self.clear_scene()
 
     def integrity(self):

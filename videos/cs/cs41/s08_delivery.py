@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, module_box, trace)
 
@@ -256,18 +260,6 @@ class Delivery(WatchScene):
         self.clear_scene()
 
     def rollback(self):
-        head = label(r"Back, \ or forward?", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{roll back}: \ return to the last good release \ --- \ fast and safe, \ if the "
-                          r"release changed nothing that cannot be undone", 12.4, font_size=23, color=YES),
-            wrapped_label(r"\textbf{roll forward}: \ fix and ship again \ --- \ needed once data or clients have "
-                          r"moved on \ (a contracted schema, \ a new file format already written)", 12.4,
-                          font_size=23, color=HEAD),
-            wrapped_label(r"small, \ frequent releases make both easy: \ a change of ten lines is quick to revert, \ "
-                          r"to review and to bisect \ (Part 40's DORA finding)", 12.4, font_size=23, color=DATA),
-            wrapped_label(r"the rule that follows: \ every release must be revertible until its last irreversible "
-                          r"step, \ and that step comes last", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "When a release goes wrong, there are two ways out. <bookmark mark='a'/> Rolling back returns to the last "
             "good version. It is fast and safe, provided the release changed nothing that cannot be undone. "
@@ -278,26 +270,21 @@ class Delivery(WatchScene):
             "<bookmark mark='d'/> The rule that follows is the expand-and-contract rule again: keep every release "
             "revertible until its last irreversible step, and make that step come last."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.arrow(2.2, YES).flip(), pix.box(r"bad release", NO, 60), B.arrow(2.2, HEAD), buff=0.6), r"two ways out", HEAD),
+                B.Panel(B.row(pix.box("v7", YES, 80), B.arrow(2.2, YES).flip(), B.crossed(pix.box("v8", NO, 80)), buff=0.7), r"back: fast, if nothing is past undoing", YES),
+                B.Panel(B.row(B.crossed(pix.box("v8", NO, 80)), B.arrow(2.2, HEAD), pix.box("v9", YES, 80), B.pic("disc", 2.0), buff=0.7), r"forward: when data has already changed", HEAD),
+                B.Panel(B.row(B.named(pix.code("+ ten", "+ lines", size=50, hot=(0, 1), hue="#5BC98C"), r"quick to undo", YES, 46), B.named(B.stack([("", 1, NO)], 3.0, 2.2), r"ten thousand: not", NO, 46), buff=2.0), r"small releases make both easy", DATA),
+                B.Panel(B.row(*[pix.box(t, c, 48) for t, c in ((r"undo", YES), (r"undo", YES), (r"undo", YES), (r"no way back", NO))], buff=0.45), r"put the irreversible step last", LAM),
+            ])
         self.clear_scene()
 
     def dark(self):
-        head = label(r"Testing in production, \ safely", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{shadow traffic}: \ copy real requests to the new version and compare its answers "
-                          r"with the old one's, \ while users only ever see the old", 12.4, font_size=23,
-                          color=YES),
-            wrapped_label(r"\textbf{dark launch}: \ run a new feature's work for real users with its results hidden, \ "
-                          r"to measure its load before anyone depends on it", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"\textbf{kill switches}: \ a flag that turns a feature off in seconds, \ without a "
-                          r"deploy, \ tested like any other code path", 12.4, font_size=23, color=NO),
-            wrapped_label(r"each turns a release from one irreversible moment into a series of measured, \ "
-                          r"reversible steps", 12.4, font_size=23, color=WHITE),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
+        def shadow():
+            who, old, new = D.person(2.2), pix.box(r"old", YES, 54, w=2.2), pix.box(r"new", GREY_B, 54, w=2.2)
+            g = VGroup(old, new).arrange(DOWN, buff=0.7)
+            a = VGroup(Arrow(LEFT * 1.0, RIGHT * 1.0, buff=0, stroke_width=9, color=YES).move_to([-2.4, old.get_y(), 0]), Line([-3.4, old.get_y(), 0], [-1.4, new.get_y(), 0], stroke_width=5, color=GREY_B))
+            return VGroup(who.move_to([-4.6, 0, 0]), a, g, pix.tick(0.9).next_to(old, RIGHT, buff=0.5), label(r"compared, not shown", font_size=44, color=GREY_B).next_to(new, RIGHT, buff=0.4))
         with self.voiceover(
             "Some failures appear only under real traffic, so large services test there, carefully. "
             "<bookmark mark='a'/> Shadow traffic copies real requests to the new version and compares its answers "
@@ -307,11 +294,13 @@ class Delivery(WatchScene):
             "deploy, which must itself be tested, since it is used only on the worst day. <bookmark mark='d'/> Each "
             "of these turns a release from one irreversible moment into a series of measured, reversible steps."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.2), B.arrow(), D.server_rack(2.6), label("?", font_size=140, color=HEAD), buff=0.7), r"some failures need real traffic", HEAD),
+                B.Panel(shadow(), r"shadow: the new one answers, nobody sees", YES),
+                B.Panel(B.row(D.server_rack(2.6), B.pic("gauge_face", 2.2), B.pic("eye_crossed", 2.2), buff=0.9), r"dark launch: do the work, hide the result", HEAD),
+                B.Panel(B.row(pix.switch(False, 1.8), label(r"off, in seconds", font_size=84, color=NO), buff=0.9), r"a kill switch, tested before the worst day", NO),
+                B.Panel(B.row(*[B.named(D.server_rack(1.9, lit=x), t, YES, 44) for t, x in ((r"1\%", 0.1), (r"10\%", 0.35), (r"50\%", 0.65), (r"100\%", 1.0))], buff=1.0), r"small, measured, reversible steps", WHITE),
+            ])
         self.clear_scene()
 
 

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -64,20 +68,8 @@ class Storage(WatchScene):
         self.clear_scene()
 
     def monorepo(self):
-        head = label(r"One repository, \ or many?", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{Google's monorepo} \ (Potvin and Levenberg, 2016): \ one repository for most of "
-                          r"the company's code: \ about two billion lines and 86 TB, \ some 25{,}000 engineers \ "
-                          r"making about 16{,}000 changes a day, \ automated systems 24{,}000 more, \ on a custom system \ (Piper)", 12.4,
-                          font_size=22, color=HEAD),
-            wrapped_label(r"gains: \ one version of everything, \ atomic changes across projects, \ refactoring "
-                          r"everywhere at once; \ costs: \ custom tooling, \ builds that must be incremental", 12.4,
-                          font_size=22, color=YES),
-            wrapped_label(r"\textbf{polyrepos}: \ independent histories and releases, \ at the price of versioning "
-                          r"between them \ --- \ Chapter 5's dependency problem", 12.4, font_size=22, color=DATA),
-            wrapped_label(r"git at scale: \ shallow clones \ (recent history only), \ partial clones \ (blobs on "
-                          r"demand), \ sparse checkouts \ (some directories)", 12.4, font_size=22, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
+        def chain(n):
+            return pix.graph({k: (1.5 * k, 0) for k in range(n)}, [(k + 1, k) for k in range(n - 1)], directed=True, names={k: "" for k in range(n)}, colors={n - 1: LAM, 0: GREY_D}, r=0.4)
         with self.voiceover(
             "How much code can one history hold? <bookmark mark='a'/> In 2016 Rachel Potvin and Josh Levenberg "
             "described Google's monorepo: most of the company's code in a single repository, about two billion lines "
@@ -89,26 +81,20 @@ class Storage(WatchScene):
             "<bookmark mark='d'/> Git itself has grown tools for size: shallow clones fetch recent history only, "
             "partial clones fetch file contents on demand, sparse checkouts materialize only some directories."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.folder(2.6, HEAD), label("?", font_size=150, color=HEAD), D.folder(1.2, DATA), D.folder(1.2, YES), D.folder(1.2, LAM), buff=0.6), r"how much code can one history hold?", HEAD),
+                B.Panel(B.row(B.named(B.say_(r"2 billion", HEAD, 110), r"lines, 86 TB", GREY_A, 50), B.named(B.say_(r"25,000", YES, 110), r"engineers", GREY_A, 50), buff=1.4), r"Google, 2016: one repository", HEAD),
+                B.Panel(B.row(D.folder(2.4, HEAD), B.arrow(), *[pix.box(t, YES, 44) for t in (r"app", r"library", r"tests")], buff=0.5), r"one version, and one change across them all", YES),
+                B.Panel(B.row(*[B.named(D.folder(1.7, c), t, c, 44) for t, c in ((r"v1.4", DATA), (r"v3.0", YES), (r"v2.2", LAM))], buff=1.2), r"many repositories: versions to manage in between", DATA),
+                B.Panel(B.row(B.named(chain(3), r"shallow: recent history", LAM, 42), B.named(B.row(D.folder(1.2, GREY_D), D.folder(1.2, LAM), D.folder(1.2, GREY_D), buff=0.2), r"sparse: some folders", LAM, 42), buff=1.4), r"git for size: fetch less", LAM),
+            ])
         self.clear_scene()
 
     def patches(self):
-        head = label(r"Other models of history", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"git stores \textbf{snapshots} and computes diffs when asked", 12.4, font_size=23,
-                          color=WHITE),
-            wrapped_label(r"\textbf{patch theory} \ (Darcs, 2003; \ Pijul): \ the history \textit{is} a set of "
-                          r"patches; \ two patches that commute can be applied in either order, \ so cherry-picking "
-                          r"is exact and merges never depend on the path taken", 12.4, font_size=23, color=YES),
-            wrapped_label(r"Pijul's patches act on a graph of lines in which a conflict is a legitimate state, \ "
-                          r"resolved later by another patch", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"CRDT-based version control and local-first editors \ (Part 39): \ merges that cannot "
-                          r"conflict, \ for the structures where that is possible", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
+        def snap():
+            return VGroup(*[pix.box(f"\\texttt{{{t}}}", DATA, 34, w=1.7) for t in ("a.c", "b.c")]).arrange(DOWN, buff=0.12)
+        def patch():
+            return pix.code("- old line", "+ new line", size=44, hot=(1,), hue="#5BC98C", color="#F25F5C")
         with self.voiceover(
             "Git's model is not the only possible one. <bookmark mark='a'/> Git stores snapshots and computes "
             "differences when you ask for them. <bookmark mark='b'/> Patch-based systems, Darcs from 2003 and now "
@@ -119,11 +105,13 @@ class Storage(WatchScene):
             "another patch. <bookmark mark='d'/> And for data whose merges can be made conflict-free, Part 39's "
             "CRDTs offer version control in which merging never needs a person at all."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(pix.versus(snap(), patch()), r"is a history snapshots, or changes?", HEAD),
+                B.Panel(B.row(snap(), snap(), snap(), buff=0.9), r"git: snapshots; differences on request", DATA),
+                B.Panel(B.row(B.note_("A", YES, 80, 1.6), B.note_("B", HEAD, 80, 1.6), label("=", font_size=110), B.note_("B", HEAD, 80, 1.6), B.note_("A", YES, 80, 1.6), buff=0.5), r"patches that commute: any order, same result", YES),
+                B.Panel(pix.graph({"a": (0, 0), "b": (2.4, 0.9), "c": (2.4, -0.9), "d": (4.8, 0)}, ["ab", "ac", "bd", "cd"], directed=True, colors={"b": YES, "c": NO}, names={k: "" for k in "abcd"}, r=0.45), r"Pijul: a conflict is a state, not a failure", HEAD),
+                B.Panel(B.row(D.laptop(2.4), pix.tick(1.6), D.laptop(2.4), buff=1.0), r"CRDTs: merges that cannot conflict", LAM),
+            ])
         self.clear_scene()
 
     def sizes(self):
@@ -165,18 +153,6 @@ class Storage(WatchScene):
         self.clear_scene()
 
     def window(self):
-        head = label(r"Choosing what to delta against", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"any object can be stored as a delta against any other: \ the best choice is a "
-                          r"search problem", 12.4, font_size=23, color=WHITE),
-            wrapped_label(r"git's heuristic: \ sort objects by type, \ by a hash of their path's last characters, "
-                          r"\ and by size \ (largest first); \ try each against the previous ten \ (the "
-                          r"\textbf{window}) \ and keep the smallest delta", 12.4, font_size=23, color=YES),
-            wrapped_label(r"bounded \textbf{depth} \ (50 by default): \ reading an object applies at most that many "
-                          r"deltas; \ larger is smaller on disk and slower to read", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"the same packs travel over the network: \ a fetch sends only the objects the other side "
-                          r"lacks, \ found by the walk of Chapter 2", 12.4, font_size=23, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Which object should each delta be taken against? <bookmark mark='a'/> Any object could serve as the "
             "base for any other, so the best packing is a search problem, and git uses a heuristic. "
@@ -187,11 +163,13 @@ class Storage(WatchScene):
             "and slower to read. <bookmark mark='d'/> The same packs travel over the network. A fetch sends only "
             "the objects the other side lacks, found by the walk of the merging chapter."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box(r"version 7", DATA, 48), label("=", font_size=90), pix.box(r"version ?", HEAD, 48), label("+", font_size=90), pix.box(r"delta", YES, 48), buff=0.4), r"a delta against which object?", HEAD),
+                B.Panel(pix.ring(9, 1.7, chords=[(0, 3), (0, 5), (2, 6), (4, 7), (1, 5), (3, 8)], lit=(0,), color=DATA), r"any could be the base: a search problem", DATA),
+                B.Panel(pix.over(pix.cells([""] * 13, colors=[GREY_D] * 2 + [YES] * 10 + [HEAD], side=0.8), label(r"sorted by type, name, size", font_size=50, color=GREY_A)), r"git tries the ten before it, keeps the smallest", YES),
+                B.Panel(B.row(pix.graph({k: (1.6 * k, 0) for k in range(5)}, [(k + 1, k) for k in range(4)], directed=True, names={k: "" for k in range(5)}, colors={0: HEAD}, r=0.38), label(r"$\le 50$", font_size=100, color=HEAD), buff=0.9), r"a bounded chain, so reading stays fast", HEAD),
+                B.Panel(B.row(D.server_rack(2.6), B.arrow(), pix.box(r"only what you lack", LAM, 50), B.arrow(), D.laptop(2.4), buff=0.5), r"the same packs cross the network", LAM),
+            ])
         self.clear_scene()
 
 

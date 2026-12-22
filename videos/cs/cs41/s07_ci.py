@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -114,20 +118,11 @@ class Ci(WatchScene):
         self.clear_scene()
 
     def trunk(self):
-        head = label(r"Trunk-based development", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"everyone commits to one main line, \ in small changes, \ at least daily; \ branches live "
-                          r"hours, \ not weeks \ --- \ Part 40's simulation: \ conflicts per week of work grow with a "
-                          r"branch's life", 12.4, font_size=22, color=YES),
-            wrapped_label(r"\textbf{pre-submit} tests run before a change lands; \ \textbf{post-submit} tests, \ too "
-                          r"slow or too broad to run on every change, \ run on the merged result, \ and a failure "
-                          r"there is bisected to a culprit", 12.4, font_size=22, color=HEAD),
-            wrapped_label(r"\textbf{flaky tests} are the enemy of all of it: \ a 1\% flaky test in a suite of a "
-                          r"thousand fails some run almost every time; \ quarantine them, \ fix them, \ never let "
-                          r"them block", 12.4, font_size=22, color=NO),
-            wrapped_label(r"unfinished features ship dark, \ behind flags \ (Chapter 7), \ rather than on long "
-                          r"branches", 12.4, font_size=22, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.38).next_to(head, DOWN, buff=0.55)
+        def trunk():
+            g = pix.graph({k: (1.5 * k, 0) for k in range(7)}, [(k, k + 1) for k in range(6)], names={k: "" for k in range(7)}, colors={k: YES for k in range(7)}, r=0.28)
+            for k in (0, 2, 4):
+                g.add(pix.graph({0: (1.5 * k + 0.75, 1.1)}, [], names={0: ""}, colors={0: DATA}, r=0.22), Line([1.5 * k + 0.2, 0.3, 0], [1.5 * k + 0.62, 0.92, 0], stroke_width=5, color=DATA), Line([1.5 * k + 0.9, 0.92, 0], [1.5 * k + 1.35, 0.3, 0], stroke_width=5, color=DATA))
+            return g
         with self.voiceover(
             "Merge queues serve a way of working. <bookmark mark='a'/> In trunk-based development everyone commits "
             "to one main line, in small changes, at least daily, and branches live for hours rather than weeks. "
@@ -139,11 +134,13 @@ class Ci(WatchScene):
             "must be quarantined and fixed, never allowed to block. <bookmark mark='d'/> And unfinished features "
             "ship switched off, behind flags, instead of living on long branches."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.person(2.2, YES), D.person(2.2, DATA), D.person(2.2, LAM), B.arrow(), pix.box(r"main", YES, 60), buff=0.5), r"merge queues serve a way of working", HEAD),
+                B.Panel(trunk(), r"one main line; branches live hours, not weeks", YES),
+                B.Panel(B.row(B.named(B.pic("clock", 1.8), r"fast tests: before", YES, 44), B.arrow(), pix.box(r"main", YES, 56), B.arrow(), B.named(B.pic("hourglass", 1.8), r"slow tests: after", HEAD, 44), buff=0.5), r"and a late failure is bisected to its change", HEAD),
+                B.Panel(B.row(B.pic("dice", 2.0), pix.math(r"0.99^{1000} \approx 0.00004", NO, 100), buff=0.9), r"1000 tests, each 1\% flaky: almost never green", NO),
+                B.Panel(B.row(pix.box(r"new feature", GREY_B, 54), pix.switch(False, 1.4), label(r"off", font_size=90, color=LAM), buff=0.8), r"unfinished work ships behind a flag", LAM),
+            ])
         self.clear_scene()
 
     def savings(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, grid_table, load, mono, trace)
 
@@ -188,19 +192,6 @@ class Builds(WatchScene):
         self.clear_scene()
 
     def hermetic(self):
-        head = label(r"Hermetic and reproducible", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"\textbf{hermetic}: \ a task sees only its declared inputs \ (a sandbox), \ so its "
-                          r"hash really does name everything it depends on", 12.4, font_size=23, color=YES),
-            wrapped_label(r"\textbf{reproducible}: \ the same inputs give bit-identical outputs \ --- \ no timestamps, "
-                          r"\ paths or random orders baked into the files", 12.4, font_size=23, color=HEAD),
-            wrapped_label(r"\textbf{Nix} \ (Dolstra, 2006): \ every package lives under the hash of all its "
-                          r"inputs, \ \texttt{/nix/store/<hash>-name}; \ \textbf{Bazel} \ (Google, \ open-sourced "
-                          r"2015): \ remote execution and caching for huge builds", 12.4, font_size=23, color=DATA),
-            wrapped_label(r"the payoff: \ anyone can rebuild a released binary and check that it matches \ --- \ a "
-                          r"defence against a compromised build machine \ (Chapter 7)", 12.4, font_size=23,
-                          color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "Hash-based building only works if the hashes are honest. <bookmark mark='a'/> A hermetic build runs each "
             "task in a sandbox that sees only its declared inputs, so that the hash of those inputs really names "
@@ -212,11 +203,13 @@ class Builds(WatchScene):
             "released program and check that it matches, which defends against a build machine that has been "
             "compromised."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(pix.box(r"inputs", DATA, 54), B.arrow(), B.pic("hash", 2.2), B.arrow(), pix.box(r"output", YES, 54), buff=0.5), r"it works only if the hash is honest", HEAD),
+                B.Panel(VGroup(Rectangle(width=6.6, height=3.0, stroke_width=6, stroke_color=YES), B.row(pix.box(r"declared inputs", DATA, 44), D.gear(0.8, color=YES), buff=0.6)), r"hermetic: it sees only what it declares", YES),
+                B.Panel(B.row(B.named(pix.bits("101101"), r"Monday", GREY_A, 44), label("=", font_size=120, color=YES), B.named(pix.bits("101101"), r"Friday", GREY_A, 44), buff=0.9), r"reproducible: bit for bit the same", HEAD),
+                B.Panel(pix.over(pix.mono("/nix/store/<hash>-name", DATA, 58), label(r"Bazel: many machines, one cache", font_size=52, color=GREY_A), buff=0.7), r"Nix: every package under its inputs' hash", DATA),
+                B.Panel(B.row(D.laptop(2.2), label("=", font_size=110, color=YES), D.server_rack(2.4), B.pic("shield_check", 2.4), buff=0.8), r"anyone can rebuild it, and check", LAM),
+            ])
         self.clear_scene()
 
     def cache(self):
@@ -258,19 +251,15 @@ class Builds(WatchScene):
         self.clear_scene()
 
     def recursive(self):
-        head = label(r"Recursive Make considered harmful", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"large projects once ran one Make per directory, \ each seeing only its own part of the "
-                          r"graph", 12.4, font_size=23, color=WHITE),
-            wrapped_label(r"Peter Miller \ (1997): \ a dependency that crosses directories is invisible, \ so builds "
-                          r"are either wrong \ (something stale is not rebuilt) \ or slow \ (everything is rebuilt to "
-                          r"be safe)", 12.4, font_size=23, color=NO),
-            wrapped_label(r"the cure is the whole graph in one place: \ a build is only as correct as the dependency "
-                          r"graph it can see", 12.4, font_size=23, color=YES),
-            wrapped_label(r"modern build files \ (Bazel's \texttt{BUILD}, \ Buck, \ Pants) \ declare small targets "
-                          r"everywhere, \ but one tool loads them all into one graph", 12.4, font_size=23,
-                          color=HEAD),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
+        def parts(whole, bad=False):
+            # two folders of build steps and the one edge that crosses between them
+            at = {"a": (0, 0.8), "b": (1.6, 0), "c": (0, -0.8), "d": (4.2, 0.8), "e": (5.8, 0), "f": (4.2, -0.8)}
+            g = pix.graph(at, ["ab", "cb", "de", "fe"] + (["bd"] if whole else []), directed=True, hot=["bd"] if whole else (), names={k: "" for k in at}, r=0.36)
+            if whole:
+                return g
+            boxes = VGroup(*[Rectangle(width=2.8, height=2.8, stroke_width=4, stroke_color=GREY_C).move_to([x, 0, 0]) for x in (0.8, 5.0)])
+            out = VGroup(boxes, g)
+            return VGroup(out, label("?", font_size=120, color=NO).move_to([2.9, 0, 0])) if bad else out
         with self.voiceover(
             "One famous mistake shows what a build needs. <bookmark mark='a'/> Large projects used to run a separate "
             "Make in each directory, each one seeing only its own part of the dependency graph. "
@@ -281,11 +270,13 @@ class Builds(WatchScene):
             "among them, declare small targets in every directory, but a single tool loads all of them into one "
             "graph before doing anything."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.gear(1.2, color=HEAD), D.gear(0.8, color=GREY_B), label("?", font_size=140, color=HEAD), buff=0.4), r"one famous mistake", HEAD),
+                B.Panel(parts(False), r"one Make for each folder, each seeing its own part", GREY_A),
+                B.Panel(parts(False, True), r"a dependency between folders is invisible", NO),
+                B.Panel(parts(True), r"the cure: one tool sees the whole graph", YES),
+                B.Panel(B.row(*[D.folder(1.2, HEAD, "BUILD") for _ in range(3)], B.arrow(), parts(True).scale(0.7), buff=0.45), r"small files everywhere, one graph", HEAD),
+            ])
         self.clear_scene()
 
     def lighting(self):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block)
 
@@ -103,20 +107,6 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open(self):
-        head = label(r"Open", font_size=36).to_edge(UP, buff=0.3)
-        items = VGroup(
-            wrapped_label(r"1. \ \textbf{Semantic merge}: \ detecting, \ before merging, \ that two changes that "
-                          r"merge cleanly will break each other.", 12.4, font_size=25, color=WHITE),
-            wrapped_label(r"2. \ \textbf{Dependency evolution}: \ predicting which upgrade will break a program, \ "
-                          r"and repairing the program automatically.", 12.4, font_size=25, color=YES),
-            wrapped_label(r"3. \ \textbf{Test selection}: \ choosing the fewest tests that catch a change's bugs, \ "
-                          r"with guarantees, \ when dependencies are dynamic.", 12.4, font_size=25, color=HEAD),
-            wrapped_label(r"4. \ \textbf{Safe rollout}: \ the fastest rollout schedule that bounds the expected "
-                          r"harm of a bad release.", 12.4, font_size=25, color=KERN),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(head, DOWN, buff=0.45)
-        star = wrapped_label(r"$\bigstar$ \ this part's research problem: \ the merge-queue policy, \ batch size and "
-                             r"bisection order, \ that maximizes throughput when changes fail with different, \ "
-                             r"learned probabilities", 12.4, font_size=24, color=LAM).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "Open problems. <bookmark mark='a'/> Semantic merge: detecting, before merging, that two changes which "
             "merge cleanly will break each other. <bookmark mark='b'/> Dependency evolution: predicting which upgrade "
@@ -127,30 +117,17 @@ class Frontier(WatchScene):
             "best merge-queue policy, its batch sizes and the order of its bisection, when each change has its own "
             "learned probability of failing."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, it in zip("abcd", items):
-                vo.wait_until(mk)
-                self.play(FadeIn(it))
-            vo.wait_until("e")
-            self.play(FadeIn(star))
-        self.wait(0.6)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open problems", HEAD),
+                B.Panel(B.row(B.note_("A", DATA, 80, 1.6), label("+", font_size=100), B.note_("B", LAM, 80, 1.6), label("=", font_size=100), B.pic("crash", 2.2), buff=0.5), r"clean merges that break each other", WHITE),
+                B.Panel(B.row(D.parcel(1.8), B.arrow(), B.crossed(D.laptop(2.4)), B.arrow(), D.wrench(2.0), buff=0.6), r"which upgrade will break you, and the repair", YES),
+                B.Panel(B.many(lambda k: pix.box("test", HEAD if k in (2, 9, 13) else GREY_D, 32), 18, 6, 0.2), r"the fewest tests that still catch the bug", HEAD),
+                B.Panel(B.plot((lambda x: 0.05 + 0.9 * x ** 2.2, KERN), (lambda x: 0.05 + 0.45 * x, GREY_B)), r"the fastest rollout that stays safe (schematic)", KERN),
+                B.Panel(B.row(*[pix.box(rf"{p}\%", c, 54) for p, c in ((1, YES), (3, YES), (20, NO), (2, YES), (8, HEAD))], buff=0.35), r"the best merge queue, when risks differ", LAM),
+            ])
         self.clear_scene()
 
     def agents(self):
-        head = label(r"When the author is a program", font_size=36).to_edge(UP, buff=0.3)
-        lines = VGroup(
-            wrapped_label(r"automated systems already make more than half of the changes in some large "
-                          r"repositories: \ dependency bumps, \ large-scale refactorings, \ generated code \ (Google: "
-                          r"about 24{,}000 of 40{,}000 changes a day in 2016)", 12.4, font_size=22, color=WHITE),
-            wrapped_label(r"AI coding agents add authors that write many plausible patches quickly: \ the merge "
-                          r"queue, \ the tests and the canary become the judge of each one \ (Part 40's oracle "
-                          r"problem)", 12.4, font_size=22, color=HEAD),
-            wrapped_label(r"provenance matters more: \ who or what wrote a change, \ from which inputs, \ reviewed "
-                          r"by whom \ --- \ recorded in signed commits and attestations \ (Chapter 5)", 12.4,
-                          font_size=22, color=YES),
-            wrapped_label(r"open: \ review and testing that scale with the number of authors rather than the "
-                          r"number of reviewers", 12.4, font_size=22, color=LAM),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
             "One more frontier is arriving quickly: authors that are programs. <bookmark mark='a'/> Automated systems "
             "already made most of the changes to Google's repository in 2016, dependency updates, large refactorings "
@@ -162,11 +139,13 @@ class Frontier(WatchScene):
             "<bookmark mark='d'/> The open question is how to review and test changes at a rate that grows with the "
             "number of authors rather than the number of reviewers."
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, l in zip("abcd", lines):
-                vo.wait_until(mk)
-                self.play(FadeIn(l))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("robot_head", 2.8), D.laptop(2.8), buff=1.0), r"what if the author is a program?", HEAD),
+                B.Panel(B.row(B.donut(24 / 40, HEAD, says=r"60\%"), B.named(B.say_("24,000", HEAD, 110), r"of 40,000 changes a day", GREY_A, 48), buff=1.3), r"Google, 2016: most were automated", HEAD),
+                B.Panel(B.row(B.pic("robot_head", 2.0), B.arrow(), *[B.pic("code_page", 1.6) for _ in range(3)], B.arrow(), pix.versus(pix.tick(1.0), pix.cross(0.8)), buff=0.35), r"the tests judge every patch", HEAD),
+                B.Panel(B.row(B.pic("code_page", 2.4), B.pic("seal", 2.2), buff=1.0), r"who wrote it, from what, checked by whom?", YES),
+                B.Panel(B.row(B.many(lambda k: B.pic("robot_head", 0.9), 12, 6, 0.25), B.arrow(), D.person(2.2, LAM), buff=0.7), r"many authors, few reviewers", LAM),
+            ])
         self.clear_scene()
 
 

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer.industry import draw as D
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
@@ -123,19 +127,18 @@ class Outro(WatchScene):
         self.clear_scene()
 
     def next_time(self):
-        nxt = label(r"Next: \ Part 42, \ The Browser and the Web", font_size=40).to_edge(UP, buff=0.6)
-        items = VGroup(*[label(t, font_size=26, color=c) for t, c in (
-            (r"from a URL to pixels: \ parsing, \ the DOM, \ layout and painting", HEAD),
-            (r"JavaScript's event loop and the cost of a frame", YES),
-            (r"the same-origin policy, \ cookies and cross-site attacks", NO),
-            (r"caches, \ service workers and offline apps", LAM))]).arrange(DOWN, buff=0.35)
         with self.voiceover(
-            "Next time, Part 42: the browser and the web. How a URL becomes pixels, through parsing, the document "
-            "tree, layout and painting; JavaScript's event loop and the budget of a single frame; the same-origin "
-            "policy and the attacks it stops; and caches and service workers that keep a web app working offline."
-        ):
-            self.play(FadeIn(nxt), LaggedStart(*[FadeIn(i) for i in items], lag_ratio=0.3))
-        self.wait(0.5)
+            "Next time, Part 42: the browser and the web. <bookmark mark='a'/> How a URL becomes pixels, through parsing, the document "
+            "tree, layout and painting; <bookmark mark='b'/> JavaScript's event loop and the budget of a single frame; <bookmark mark='c'/> the same-origin "
+            "policy and the attacks it stops; <bookmark mark='d'/> and caches and service workers that keep a web app working offline."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.pic("browser", 3.6), r"next: Part 42, the browser and the web", HEAD),
+                B.Panel(B.row(pix.mono("https://", DATA, 64), B.arrow(), pix.tree(("html", "head", ("body", "p", "p")), dx=1.4, dy=1.2, size=26, r=0.5), B.arrow(), pix.grid(["0110", "1001", "1111", "1001"], side=0.55), buff=0.5), r"from a URL to pixels", HEAD),
+                B.Panel(B.row(B.pic("repeat", 2.6), B.named(B.say_(r"16.7 ms", YES, 110), r"for each frame", GREY_A, 48), buff=1.2), r"the event loop and its budget", YES),
+                B.Panel(B.row(B.pic("browser", 2.4), B.pic("lock", 2.2), B.pic("mask", 2.0), buff=0.9), r"the same-origin policy, and what it stops", NO),
+                B.Panel(B.row(D.laptop(2.8), B.crossed(B.pic("cloud", 1.9)), pix.tick(1.2), buff=0.9), r"apps that work offline", LAM),
+            ])
         self.clear_scene()
 
     def references(self):
