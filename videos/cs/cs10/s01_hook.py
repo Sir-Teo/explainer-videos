@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CLOCK, CODE, CORE_COLORS, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES,
                                    core_box, load)
@@ -17,6 +18,7 @@ def trend_axes(x_length=10.5, y_length=4.6):
                   for y in range(1970, 2021, 10)])
     yt = VGroup(*[label(rf"$10^{{{k}}}$", font_size=16, color=GREY_B).next_to(ax.c2p(1970, k), LEFT, buff=0.12)
                   for k in range(0, 8)])
+    grow_type(list(xt), list(yt), None, None, x_length, 16, 17)
     return ax, xt, yt
 
 

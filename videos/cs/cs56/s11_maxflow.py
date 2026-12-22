@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import deque
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart
 
@@ -132,10 +133,15 @@ def chart_axes(x_range, y_range, x_length, y_length, xticks, yticks, fx=lambda v
                    for x in xticks]))
     g.add(VGroup(*[label(fy(y), font_size=font, color=GREY_B).next_to(ax.c2p(x_range[0], y), LEFT, buff=0.1)
                    for y in yticks]))
+    below, beside = list(g[1]), list(g[2])
+    xname = yname = None
     if x_label:
-        g.add(label(x_label, font_size=17, color=GREY_A).next_to(g, DOWN, buff=0.12))
+        xname = label(x_label, font_size=17, color=GREY_A).next_to(g, DOWN, buff=0.12)
+        g.add(xname)
     if y_label:
-        g.add(label(y_label, font_size=17, color=GREY_A).next_to(ax, UP, buff=0.12).align_to(ax, LEFT))
+        yname = label(y_label, font_size=17, color=GREY_A).next_to(ax, UP, buff=0.12).align_to(ax, LEFT)
+        g.add(yname)
+    grow_type(below, beside, xname, yname, x_length, font, 17)
     g.ax = ax
     return g
 

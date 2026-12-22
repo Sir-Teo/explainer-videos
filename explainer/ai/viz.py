@@ -679,6 +679,15 @@ def grow_type(below, beside, xname, yname, x_length, tick_size, name_size):
         n.scale(grow, about_point=corner)
 
 
+def grow_row(labels, size, cell, side):
+    """Set a row of one-to-a-bar labels as near :data:`TICK` as a cell of width ``cell`` holds, all by the same factor,
+    never smaller than they are; the edge on ``side`` (the one that faces the bar) stays where it is."""
+    ms = list(labels)
+    k = min([max(1.0, TICK / size)] + [cell / max(m.width, 1e-3) for m in ms])
+    for m in ms:
+        m.scale(max(k, 1.0), about_point=m.get_edge_center(side))
+
+
 def legend(items, font_size=20, buff=0.18) -> VGroup:
     """(color, text) rows with a short line swatch."""
     from explainer.analysis import label

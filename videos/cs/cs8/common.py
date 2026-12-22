@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.ai.viz import grow_row
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import box, fmt, say, sci  # noqa: F401
 from videos.cs.cs7.common import mono  # noqa: F401
@@ -288,6 +289,8 @@ def bar_chart(values, names, colors, height=3.0, bar_w=0.7, gap=0.45, vmax=None,
         g.bars.add(b)
         g.vals.add(t)
         g.names.add(n)
+    grow_row(g.vals, font_size, bar_w + gap - 0.1, DOWN)
+    grow_row(g.names, font_size - 2, bar_w + gap - 0.05, UP)
     base = Line([-bar_w, 0, 0], [(len(values) - 1) * (bar_w + gap) + bar_w, 0, 0], color=GREY_C, stroke_width=1.5)
     g.add(base, g.bars, g.vals, g.names)
     return g

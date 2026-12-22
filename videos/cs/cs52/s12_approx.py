@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -55,6 +56,7 @@ class Approx(WatchScene):
                       for v in (-1, 0, 1)])
         yt = VGroup(*[label(f"{v:g}", font_size=16, color=GREY_B).next_to(ax.c2p(-1, v), LEFT, buff=0.1)
                       for v in range(int(lo), int(hi) + 1)])
+        grow_type(list(xt), list(yt), None, None, x_length, 16, 17)
         return ax, VGroup(xt, yt)
 
     def runge(self):

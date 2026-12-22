@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, COST, DATA, HEAD, LAM, NO, PART, YES, curve, fit_right, grid_table, load,
                                    mono)
@@ -17,6 +18,7 @@ def faults_axes(xmax, ymin, ymax, xstep, xlabel):
     yt = VGroup(*[MathTex(rf"10^{{{k}}}", font_size=18, color=GREY_B).next_to(ax.c2p(0, k), LEFT, buff=0.08)
                   for k in range(ymin, ymax + 1)])
     xl = label(xlabel, font_size=17, color=GREY_A).next_to(xt, DOWN, buff=0.1)
+    grow_type(list(xt), list(yt), xl, None, 6.4, 17, 17)
     return ax, VGroup(ax, xt, yt, xl)
 
 

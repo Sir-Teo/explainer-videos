@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CTRL, DATA, FUNC, HEAD, NO, PART, YES, load)
 
@@ -15,6 +16,7 @@ def log_axes(xmax_pow=10, ymax_pow=10, x_length=7.0, y_length=4.2, ylabel=r"spee
                   for k in range(0, ymax_pow + 1, 2)])
     xl = label(r"processors \ (log scale)", font_size=17, color=GREY_B).next_to(ax, DOWN, buff=0.4)
     yl = label(ylabel, font_size=17, color=GREY_B).next_to(ax, UP, buff=0.1).align_to(ax, LEFT)
+    grow_type(list(xt), list(yt), xl, yl, x_length, 15, 17)
     return ax, VGroup(xt, yt, xl, yl)
 
 

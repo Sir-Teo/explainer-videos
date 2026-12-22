@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load)
 
@@ -22,6 +23,7 @@ class ReedSolomon(WatchScene):
                       for x in range(1, 10)])
         yt = VGroup(*[label(str(y), font_size=15, color=GREY_A).next_to(ax.c2p(0, y), LEFT, buff=0.08)
                       for y in (50, 100, 150, 200)])
+        grow_type(list(xt), list(yt), None, None, 6.2, 15, 17)
         return ax, VGroup(xt, yt)
 
     def idea(self):

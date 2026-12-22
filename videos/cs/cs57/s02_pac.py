@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -28,6 +29,7 @@ def log_axes(xr, yr, x_length, y_length, xticks, yticks, fx, fy, font=16):
                   for v in xticks])
     yt = VGroup(*[label(fy(v), font_size=font, color=GREY_B).next_to(ax.c2p(xr[0], math.log10(v)), LEFT, buff=0.1)
                   for v in yticks])
+    grow_type(list(xt), list(yt), None, None, x_length, font, 17)
     return VGroup(ax, xt, yt), ax
 
 

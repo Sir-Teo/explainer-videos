@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -26,6 +27,7 @@ def curve_axes(xr, yr, xl, yl, xticks, yticks, x_length=5.2, y_length=3.4, fx=la
                   for v in yticks])
     lx = label(xl, font_size=17, color=GREY_A).next_to(ax, DOWN, buff=0.4)
     ly = label(yl, font_size=17, color=GREY_A).next_to(ax, UP, buff=0.08).align_to(ax, LEFT)
+    grow_type(list(xt), list(yt), lx, ly, x_length, 16, 17)
     return VGroup(ax, xt, yt, lx, ly), ax
 
 

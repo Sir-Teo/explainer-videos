@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import box, fmt, sci  # noqa: F401
 from videos.cs.cs7.common import mono  # noqa: F401
@@ -117,4 +118,5 @@ def staircase_axes(points, x_length=10.5, y_length=4.4, ymax=None):
     for p in points[::2]:
         x = np.log2(p["bytes"])
         ticks.add(label(size_label(p["bytes"]), font_size=15, color=GREY_B).next_to(ax.c2p(x, 0), DOWN, buff=0.12))
+    grow_type(list(ticks), [], None, None, x_length, 15, 17)
     return ax, ticks

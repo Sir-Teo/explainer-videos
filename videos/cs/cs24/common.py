@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+from explainer.ai.viz import grow_type
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import box, fmt, sci  # noqa: F401
 from videos.cs.cs7.common import mono  # noqa: F401
@@ -176,10 +177,14 @@ def log_axes(x_range, y_range, x_length=6.0, y_length=3.6, x_label=None, y_label
                                                                                buff=0.12)
                   for k in np.arange(y_range[0], y_range[1] + 1e-9, y_range[2])])
     g = VGroup(ax, xt, yt)
+    xname = yname = None
     if x_label:
-        g.add(label(x_label, font_size=18, color=GREY_A).next_to(xt, DOWN, buff=0.12))
+        xname = label(x_label, font_size=18, color=GREY_A).next_to(xt, DOWN, buff=0.12)
+        g.add(xname)
     if y_label:
-        g.add(label(y_label, font_size=18, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(ax, LEFT))
+        yname = label(y_label, font_size=18, color=GREY_A).next_to(ax, UP, buff=0.1).align_to(ax, LEFT)
+        g.add(yname)
+    grow_type(list(xt), list(yt), xname, yname, x_length, 18, 18)
     g.ax = ax
     return g
 
