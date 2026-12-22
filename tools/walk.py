@@ -1,0 +1,406 @@
+#!/usr/bin/env python
+"""Walk through whole films, held frame by held frame, in seconds a scene: does every scene run, and what is wrong in it?
+
+    python tools/walk.py econ26 psych8              # every scene of two films
+    python tools/walk.py cs --resume                # a series; films walked since their sources last changed are kept
+    python tools/walk.py econ26 --scenes Bank DD    # some scenes
+    python tools/walk.py --report cs stats          # what the last walk found, worst first
+
+Each scene is run silently with its animations skipped (their end states are kept), so a film takes a minute or two.
+Every frame held for a second or more is drawn small, as filmed (camera zoom included), onto ``renders/walk/<film>.jpg``,
+and measured.  What is listed, with the seconds it stays on screen:
+
+* ``crash``: the scene did not run to its end;
+* ``clash``: two pieces of text over each other, letter on letter;
+* ``cut``: text that runs past the edge of the frame;
+* ``faint``: text on a filled shape of nearly its own brightness;
+* ``struck``: a line or curve drawn through a line of text;
+* ``empty``: narration over an empty frame;
+* ``still``: nothing at all moves for twenty seconds or more.
+
+It sees the ends of animations, not what happens on the way; ``tools/watch_audit.py`` times those.
+"""
+
+from __future__ import annotations
+
+import argparse
+import atexit
+import gc
+import hashlib
+import importlib
+import json
+import multiprocessing as mp
+import os
+import re
+import signal
+import sys
+import time
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+OUT = ROOT / "renders" / "walk"
+SERIES = {"cs": "cs", "stats": "stats", "economics": "econ", "psychology": "psych"}
+HELD, STILL, FRAME_W, FRAME_H = 1.0, 20.0, 128 / 9, 8.0
+WIDE = 320
+
+
+def films(names) -> list[str]:
+    out = []
+    for n in names:
+        if n in SERIES:
+            d = [p.parent.name for p in (ROOT / "videos" / n).glob("*/manifest.py")]
+            out += sorted(d, key=lambda f: int(re.search(r"\d+", f)[0]))
+        else:
+            out.append(n)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------- one frame
+def _lum(c) -> float:
+    r, g, b = c.to_rgb()
+    f = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in (r, g, b)]
+    return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]
+
+
+def look(scene, view) -> list[tuple]:
+    """Faults in the frame as it stands: (kind, what, more)."""
+    import numpy as np
+    from manim import ValueTracker, VMobject
+
+    from explainer.director import box, is_text
+
+    x0, x1, y0, y1 = view
+    texts, shapes, order = [], [], 0
+    layers = sorted(scene.mobjects, key=lambda m: getattr(m, "z_index", 0))
+
+    def walk(m):
+        nonlocal order
+        order += 1
+        if is_text(m):
+            glyphs = [g for g in m.family_members_with_points() if g.get_fill_opacity() > 0.35 or g.get_stroke_opacity() * (g.get_stroke_width() > 0) > 0.35]
+            b = np.array([box(g) for g in glyphs]) if glyphs else np.zeros((0, 4))
+            if len(b):
+                said = str(getattr(m, "tex_string", "") or getattr(m, "text", ""))[:70]
+                texts.append((order, m, b, (b[:, 0].min(), b[:, 1].max(), b[:, 2].min(), b[:, 3].max()), said, glyphs))
+            return
+        if isinstance(m, ValueTracker):
+            return
+        if isinstance(m, VMobject) and len(m.points):
+            fill = m.get_fill_opacity()
+            line = m.get_stroke_opacity() if m.get_stroke_width() > 0.4 else 0
+            if fill > 0.05 or line > 0.3:
+                shapes.append((order, m, box(m), fill, line))
+        for s in sorted(m.submobjects, key=lambda s: getattr(s, "z_index", 0)):
+            walk(s)
+
+    for m in layers:
+        if m is not getattr(scene.camera, "frame", None):
+            walk(m)
+    out = []
+
+    def covered(b, after):      # by something opaque drawn later
+        return any(o > after and f > 0.8 and s[0] <= b[0] and s[1] >= b[1] and s[2] <= b[2] and s[3] >= b[3]
+                   for o, _, s, f, _ in shapes)
+
+    texts = [t for t in texts if not covered(t[3], t[0])]
+    on = [t for t in texts if t[3][1] > x0 and t[3][0] < x1 and t[3][3] > y0 and t[3][2] < y1]
+    home = x1 - x0 > FRAME_W - 0.05
+    for o, m, g, b, said, glyphs in on:
+        over = max(x0 - b[0], b[1] - x1, y0 - b[2], b[3] - y1)
+        if over > 0.04:
+            inside = (min(b[1], x1) - max(b[0], x0)) / max(b[1] - b[0], 1e-6)
+            if home or 0.15 < inside < 0.97:
+                out.append(("cut", said, round(float(over), 2)))
+        cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
+        under = [s for s in shapes if s[0] < o and s[3] > 0.6 and s[2][0] <= cx <= s[2][1] and s[2][2] <= cy <= s[2][3]
+                 and s[2][1] - s[2][0] > 0.8 * (b[1] - b[0])]
+        if glyphs:
+            ink = glyphs[len(glyphs) // 2]
+            back = _lum(under[-1][1].get_fill_color()) if under else 0.006
+            a, c = _lum(ink.get_fill_color()) * ink.get_fill_opacity() + back * (1 - ink.get_fill_opacity()), back
+            ratio = (max(a, c) + 0.05) / (min(a, c) + 0.05)
+            if ratio < 1.7 and ink.get_fill_opacity() > 0.6 and len(glyphs) > 2:
+                out.append(("faint", said, round(float(ratio), 1)))
+    for i, (o1, m, g, b, said, _) in enumerate(on):
+        area = ((g[:, 1] - g[:, 0]) * (g[:, 3] - g[:, 2])).sum()
+        for o2, m2, h, c, said2, _ in on[i + 1:]:
+            if b[1] <= c[0] or c[1] <= b[0] or b[3] <= c[2] or c[3] <= b[2]:
+                continue
+            both = max(b[0], c[0]), min(b[1], c[1]), max(b[2], c[2]), min(b[3], c[3])
+            if any(min(o1, o2) < o < max(o1, o2) and f > 0.6 and s[0] <= both[0] and s[1] >= both[1]
+                   and s[2] <= both[2] and s[3] >= both[3] for o, _, s, f, _ in shapes):
+                continue        # a card laid over the first of them
+            w = np.minimum(g[:, None, 1], h[None, :, 1]) - np.maximum(g[:, None, 0], h[None, :, 0])
+            t = np.minimum(g[:, None, 3], h[None, :, 3]) - np.maximum(g[:, None, 2], h[None, :, 2])
+            hit = (np.clip(w, 0, None) * np.clip(t, 0, None)).sum()
+            least = min(area, ((h[:, 1] - h[:, 0]) * (h[:, 3] - h[:, 2])).sum())
+            if hit > 0.06 * least and least > 0:
+                out.append(("clash", f"{said} // {said2}", round(float(hit / least), 2)))
+    for o, m, s, fill, line in shapes:
+        if line <= 0.3 or fill > 0.3:
+            continue
+        pts = None
+        for ot, _, g, b, said, _ in on:
+            if s[1] <= b[0] or b[1] <= s[0] or s[3] <= b[2] or b[3] <= s[2] or b[1] - b[0] < 0.5:
+                continue
+            if any(so > min(o, ot) and so < max(o, ot) and sf > 0.6 and sb[0] <= b[0] and sb[1] >= b[1] for so, _, sb, sf, _ in shapes):
+                continue
+            if pts is None:
+                n = m.get_num_curves()
+                if n > 400:
+                    break
+                q = m.points.reshape(-1, 4, 3)
+                u = np.linspace(0, 1, max(4, int(160 / max(n, 1))))[:, None, None]
+                pts = ((1 - u) ** 3 * q[:, 0] + 3 * u * (1 - u) ** 2 * q[:, 1] + 3 * u ** 2 * (1 - u) * q[:, 2] + u ** 3 * q[:, 3]).reshape(-1, 3)
+            my = 0.22 * (b[3] - b[2])
+            hits = ((pts[:, None, 0] > g[None, :, 0]) & (pts[:, None, 0] < g[None, :, 1]) &
+                    (pts[:, None, 1] > np.maximum(g[None, :, 2], b[2] + my)) & (pts[:, None, 1] < np.minimum(g[None, :, 3], b[3] - my))).any(0).sum()
+            if hits >= max(2, 0.12 * len(g)):
+                out.append(("struck", said, int(hits)))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------- one scene
+def scene_job(job):
+    film, module, cls, limit = job
+    t0 = time.time()
+    gc.disable()        # a scene is a short-lived process that copies a great many small objects
+    signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError(f"over {limit} s")))
+    signal.alarm(limit)
+    got = {"film": film, "scene": cls, "faults": [], "frames": [], "seconds": 0.0}
+    os.environ["EXPLAINER_VIDEO"] = film
+    try:
+        _walk(film, module, cls, got)
+    except BaseException as e:       # noqa: BLE001  a scene may raise anything, SystemExit too
+        tb = [f for f in traceback.extract_tb(e.__traceback__) if "/videos/" in f.filename or "/explainer/" in f.filename]
+        at = f"{Path(tb[-1].filename).name}:{tb[-1].lineno}" if tb else ""
+        mine = next((f"{Path(f.filename).name}:{f.lineno}" for f in reversed(tb) if "/videos/" in f.filename), "")
+        got["faults"].append(["crash", f"{type(e).__name__}: {str(e)[:200]}", at, mine, 0])
+    signal.alarm(0)
+    atexit._run_exitfuncs()      # a forked worker leaves without them: its TeX folder would stay behind
+    got["took"] = round(time.time() - t0, 1)
+    return got
+
+
+def _walk(film, module, cls, got):
+    import numpy as np
+    from manim import config
+    from shared_tex import share
+
+    share()
+    config.pixel_width, config.pixel_height, config.frame_rate = 640, 360, 5
+    Scene = getattr(importlib.import_module(module), cls)
+    shots = OUT / "frames" / film
+    shots.mkdir(parents=True, exist_ok=True)
+    seen: dict = {}
+    state = {"still": 0.0, "last": None, "n": 0, "depth": 0}
+
+    def finger(scene):
+        frame = getattr(scene.camera, "frame", None)
+        h = hashlib.md5()
+        for m in scene.mobjects:
+            for x in m.get_family():
+                if len(getattr(x, "points", ())):
+                    h.update(np.round(x.points[::3], 2).tobytes())
+                    if hasattr(x, "fill_rgbas"):
+                        h.update(np.round(x.fill_rgbas, 2).tobytes())
+        h.update(b"" if frame is None else np.round([frame.width, *frame.get_center()], 2).tobytes())
+        return h.hexdigest()
+
+    class Walk(Scene):
+        def play(self, *anims, **kw):
+            t = self.renderer.time
+            state["depth"] += 1
+            try:
+                r = super().play(*anims, **kw)
+            finally:
+                state["depth"] -= 1
+            dt = self.renderer.time - t
+            if state["depth"] or dt <= 0:
+                return r
+            waits = all(type(a).__name__ == "Wait" for a in anims)
+            if not waits:
+                state["still"] = 0.0
+                return r
+            alive = any(x.has_time_based_updater() for x in self.get_mobject_family_members())
+            state["still"] = 0.0 if alive else state["still"] + dt
+            if state["still"] >= STILL and state["still"] - dt < STILL:
+                got["faults"].append(["still", "", 0, self._walk_where(), STILL])
+            if state["still"] >= STILL:
+                [f for f in got["faults"] if f[0] == "still"][-1][4] = round(state["still"], 1)
+            if dt >= HELD:
+                self._walk_held(t, dt)
+            return r
+
+        def _walk_where(self):
+            f = sys._getframe(2)
+            while f and "/videos/" not in f.f_code.co_filename.replace("\\", "/"):
+                f = f.f_back
+            return f"{Path(f.f_code.co_filename).name}:{f.f_lineno}" if f else ""
+
+        def _walk_held(self, t, dt):
+            frame = getattr(self.camera, "frame", None)
+            if frame is None:
+                view = (-FRAME_W / 2, FRAME_W / 2, -4, 4)
+            else:
+                (cx, cy, _), w, h = frame.get_center(), frame.width, frame.height
+                view = (cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2)
+            key = finger(self)
+            if key == state["last"]:
+                return
+            state["last"] = key
+            try:
+                faults = look(self, view)
+            except Exception as e:      # the measure's fault, not the film's
+                faults = [("measure", f"{type(e).__name__}: {e} {traceback.extract_tb(e.__traceback__)[-1].lineno}"[:120], 0)]
+            on = [m for m in self.mobjects if m is not frame and type(m).__name__ != "ValueTracker" and any(
+                len(getattr(x, "points", ())) or type(x).__name__ == "ImageMobject" for x in m.get_family())]
+            if not on and dt >= 2.0:
+                faults.append(("empty", "", 0))
+            for kind, what, more in faults:
+                at = seen.get((kind, what))
+                if at:
+                    at[4] = round(at[4] + dt, 1)
+                else:
+                    seen[kind, what] = row = [kind, what, more, self._walk_where(), round(dt, 1)]
+                    got["faults"].append(row)
+            self.renderer.update_frame(self)
+            name = shots / f"{cls}_{state['n']:03}.png"
+            from PIL import Image
+            Image.fromarray(self.renderer.get_frame()[:, :, :3]).save(name)
+            state["n"] += 1
+            got["frames"].append([name.name, round(t, 1), round(dt, 1), sorted({k for k, *_ in faults})])
+
+    Walk.__module__, Walk.__name__ = Scene.__module__, cls
+    s = Walk(skip_animations=True)       # the scene picks its own camera (a moving one, mostly)
+    renderer = s.renderer
+    drawn = renderer.update_frame
+    renderer.save_static_frame_data = lambda *a, **k: None
+    renderer.render = lambda *a, **k: None
+    quiet = {"on": True}
+
+    def update_frame(*a, **k):
+        if not quiet["on"]:
+            return drawn(*a, **k)
+
+    renderer.update_frame = update_frame
+    held = s._walk_held
+
+    def with_ink(*a):
+        quiet["on"] = False
+        try:
+            held(*a)
+        finally:
+            quiet["on"] = True
+
+    s._walk_held = with_ink
+    s.setup()
+    s.construct()
+    got["seconds"] = round(renderer.time, 1)
+
+
+# -------------------------------------------------------------------------------------------------------- the films
+def key_of(film: str) -> str:
+    from explainer.paths import video_dir
+
+    h = hashlib.md5()
+    for f in sorted(Path(video_dir(film)).glob("*.py")):
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def sheet(film: str, scenes: list[dict], cols: int = 10) -> None:
+    from PIL import Image, ImageDraw
+
+    cells = [(s["scene"], i, f) for s in scenes for i, f in enumerate(s["frames"])]
+    if not cells:
+        return
+    w, h = WIDE, WIDE * 9 // 16
+    rows = -(-len(cells) // cols)
+    out = Image.new("RGB", (cols * (w + 4), rows * (h + 4)), "#3A3F4B")
+    d = ImageDraw.Draw(out)
+    for k, (cls, i, (name, t, dt, bad)) in enumerate(cells):
+        x, y = (k % cols) * (w + 4), (k // cols) * (h + 4)
+        p = OUT / "frames" / film / name
+        if p.exists():
+            out.paste(Image.open(p).resize((w, h)), (x, y))
+        d.text((x + 3, y + 2), (cls if i == 0 else "") + f" {name[-7:-4]}", fill="#FFD166" if i == 0 else "#667")
+        if bad:
+            d.rectangle([x, y, x + w, y + h], outline="#FF4040", width=3)
+    out.save(OUT / f"{film}.jpg", quality=82)
+
+
+def report(names, kinds=None, limit=40) -> None:
+    order = {"crash": 0, "measure": 0.5, "empty": 1, "clash": 2, "cut": 3, "faint": 4, "struck": 5, "still": 6}
+    rows, n = [], {}
+    for film in films(names):
+        p = OUT / f"{film}.json"
+        if not p.exists():
+            print(f"{film}: not walked")
+            continue
+        for s in json.loads(p.read_text())["scenes"]:
+            for kind, what, more, at, secs in s["faults"]:
+                n[kind] = n.get(kind, 0) + 1
+                if not kinds or kind in kinds:
+                    rows.append((order[kind], -secs, f"{kind:6} {film + '.' + s['scene']:24} {at:24} {secs:5.0f}s {more!s:>5}  {what}"))
+    print("  ".join(f"{k} {v}" for k, v in sorted(n.items(), key=lambda kv: order[kv[0]])))
+    for *_, r in sorted(rows)[:limit]:
+        print(r[:230])
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("films", nargs="+")
+    ap.add_argument("--scenes", nargs="*")
+    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--report", action="store_true")
+    ap.add_argument("--kinds", nargs="*")
+    ap.add_argument("-n", type=int, default=40)
+    ap.add_argument("-j", type=int, default=4)
+    ap.add_argument("--timeout", type=int, default=600)
+    args = ap.parse_args()
+    if args.report:
+        report(args.films, args.kinds, args.n)
+        return 0
+    os.environ.update(EXPLAINER_TTS="silent", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", PYTHONWARNINGS="ignore")
+    OUT.mkdir(parents=True, exist_ok=True)
+    import manim  # noqa: F401  loaded once; every scene is a fork of this process
+    from manim import config, logger
+    from explainer.paths import video_package
+
+    logger.setLevel("ERROR")
+    config.dry_run, config.disable_caching, config.progress_bar = True, True, "none"
+    names = films(args.films)
+    keys = {f: key_of(f) for f in names}
+    if args.resume:
+        names = [f for f in names if not (OUT / f"{f}.json").exists()
+                 or json.loads((OUT / f"{f}.json").read_text())["key"] != keys[f]]
+    todo = {f: [(f, f"{video_package(f)}.{m}", c, args.timeout) for m, c, *_ in importlib.import_module(f"{video_package(f)}.manifest").SCENES
+                if not args.scenes or c in args.scenes] for f in names}
+    crashed = 0
+    with mp.get_context("fork").Pool(args.j, maxtasksperchild=1) as pool:
+        waiting = {f: [pool.apply_async(scene_job, (j,)) for j in todo[f]] for f in names}
+        for f in names:
+            t = time.time()
+            scenes = [r.get() for r in waiting[f]]
+            if not args.scenes:
+                (OUT / f"{f}.json").write_text(json.dumps({"key": keys[f], "scenes": scenes}))
+            sheet(f if not args.scenes else f"{f}_{'_'.join(args.scenes)}"[:60], [{**s} for s in scenes]) if not args.scenes else sheet(f, scenes)
+            n: dict = {}
+            for s in scenes:
+                for k, *_ in s["faults"]:
+                    n[k] = n.get(k, 0) + 1
+            crashed += n.get("crash", 0)
+            print(f"{f:10} {len(scenes):3} scenes {sum(s['seconds'] for s in scenes) / 60:5.1f} min  work {sum(s['took'] for s in scenes):5.0f} s  "
+                  + "  ".join(f"{k} {v}" for k, v in sorted(n.items())), flush=True)
+            if args.scenes:
+                for s in scenes:
+                    for x in s["faults"]:
+                        print("   ", s["scene"], *x)
+    return 1 if crashed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

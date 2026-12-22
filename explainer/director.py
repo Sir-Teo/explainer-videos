@@ -21,6 +21,8 @@ chooses the shot for it:
   camera stays where it is;
 * **the last seconds of a line show everything again**, framed to what is there: four lines of text in the middle of
   an empty frame fill the picture instead;
+* **it points**: through a wait, the label whose words are being spoken lights up, a light runs along a curve nobody
+  names, and the camera breathes when there is neither (``explainer/pointing.py``; ``POINT = False`` turns it off);
 * **sources and ``simulated`` tags travel with the camera** in their corner, at the size they were set, and a shot in
   which one would cover something is not taken.
 
@@ -44,7 +46,7 @@ from manim import (DOWN, UP, AnimationGroup, FadeIn, FadeOut, MovingCameraScene,
                    Wait, config, rate_functions)
 from manim.animation.animation import prepare_animation
 
-from explainer import spotlight
+from explainer import pointing, spotlight
 from explainer.entrances import regroup
 from explainer.voiceover import VoiceoverScene
 
@@ -234,6 +236,7 @@ class Directed:
     MAX_ZOOM = 1.6
     READ_ZOOM = 2.1     # as close as it goes for words that are too small to read otherwise
     SPOTLIGHT = True
+    POINT = True
     FILE = 0.55         # seconds a line said large takes to go to its place
     READING = 16.0      # characters a second, for a sentence said over a dimmed picture
     OVER_LEAST = 36     # characters: a shorter line is never worth dimming a picture for
@@ -255,6 +258,11 @@ class Directed:
         self._big_until = None      # when what was said over a dimmed picture has been read
         self._over_next = 0.0       # no sooner than this again
         self._big = None            # (words said large, what they stand for, what made way for them)
+        self._line = None           # the line being spoken, its last wait included (``_vo`` is None by then)
+        self._pointing = False      # one of the director's own small movements is being played
+        self._moved_last = 0.0      # when anything last moved
+        self._met: dict = {}        # labels on screen: when each was first there
+        self._lit: dict = {}        # what has been pointed at in this line
         self.shots: list[dict] = []  # what the director did, for the audit and the tests
 
     # ------------------------------------------------------------------------------------------ for a scene to use
@@ -413,6 +421,7 @@ class Directed:
     def voiceover(self, *a, **k):
         with super().voiceover(*a, **k) as tr:
             before, self._vo = self._vo, tr
+            self._line, self._lit = tr, {}
             try:
                 yield tr
                 left = tr.duration - tr.elapsed()
@@ -426,16 +435,26 @@ class Directed:
                 if self._directing() and not self._is_home() and left >= self.LAST_LOOK:
                     whole = self._whole()
                     if self._far(whole):
-                        super().wait(min(0.45 * left, 7.0))
+                        self._pass(min(0.45 * left, 7.0))
                         self._go(whole, self.MOVE + 0.2)
             finally:
                 self._vo = before
+        self._line = before
 
     def _entrance(self, anim):
         """A hook for a series' livelier entrances."""
         return anim
 
     def play(self, *anims, **kw):
+        if self._pointing:
+            return super().play(*anims, **kw)
+        try:
+            return self._film(*anims, **kw)
+        finally:
+            if not all(isinstance(a, Wait) for a in anims):
+                self._moved_last = self.renderer.time
+
+    def _film(self, *anims, **kw):
         frame = self._frame()
         try:
             anims = tuple(prepare_animation(a) for a in anims)
@@ -640,7 +659,77 @@ class Directed:
             if duration - first - self.FILE > 1.0 / self.renderer.camera.frame_rate:
                 super().wait(duration - first - self.FILE)
             return None
-        return super().wait(duration, *a, **k)
+        if a or k:
+            return super().wait(duration, *a, **k)
+        return self._pass(duration)
+
+    def _pass(self, duration):
+        """A wait, spent pointing at what is being said (``explainer/pointing.py``)."""
+        end = self.renderer.time + duration
+        for at, movement in self._to_point(end) if duration >= pointing.TAKES + 0.5 else ():
+            anim = movement()
+            if anim is None:
+                continue
+            ahead = at - self.renderer.time
+            if ahead > 1.0 / self.renderer.camera.frame_rate:
+                super().wait(ahead)
+            self._pointing = True
+            try:
+                self.play(anim)
+            finally:
+                self._pointing = False
+                self._moved_last = self.renderer.time
+                self._drop_frame()
+        left = end - self.renderer.time
+        if left > 1.0 / self.renderer.camera.frame_rate or left == duration:
+            super().wait(left)
+
+    def _to_point(self, end) -> list:
+        """``[(when, a function that gives the animation), ...]`` until ``end``."""
+        tr, frame = self._line, self._frame()
+        if (tr is None or frame is None or self._big or not self.POINT or not self.DIRECT
+                or os.environ.get("EXPLAINER_DIRECTOR", "1") == "0" or os.environ.get("EXPLAINER_STILL")):
+            return []
+        now, view = self.renderer.time, (frame.get_left()[0], frame.get_right()[0], frame.get_bottom()[1], frame.get_top()[1])
+        found = pointing.labels(self, is_text, box, view)
+        for m, _ in found:
+            self._met.setdefault(id(m), (m, now))
+        spoken = [(w, tr.start + x.start) for x in tr.utt.words for w in pointing.words_of(x.text)]
+        hits = pointing.plan(found, spoken, now, end, lambda m: self._met[id(m)][1], self._lit)
+        out = []
+        for t, m in hits:
+            self._lit[id(m)] = m
+            out.append((t, lambda m=m: pointing.light(m)))
+        if any(m.has_time_based_updater() for top in self.mobjects for m in top.get_family()):
+            return out
+        quiet, since = [], self._moved_last
+        for t in [t for t, _ in out] + [end]:       # the stretches in which nobody names anything
+            at = max(since + 0.6 * pointing.QUIET, now + 0.3)
+            while t - since >= pointing.QUIET and at + 2.4 + 0.5 <= t:
+                room = t - at - 0.5
+                quiet.append((at, lambda room=room: self._murmur(room)))
+                at += pointing.BREATH + 0.8 * pointing.QUIET
+            since = t + pointing.TAKES
+        return sorted(out + quiet, key=lambda x: x[0])
+
+    def _murmur(self, room):
+        """A light along the curve last drawn, or a breath of the camera, in at most ``room`` seconds; or None."""
+        line = pointing.curve(self, self._lit)
+        if line is not None:
+            self._lit[id(line)] = line
+            return pointing.glint(line)
+        if room < 0.7 * pointing.BREATH or self._by_hand:
+            return None
+        f = self._frame()
+        x0, x1, y0, y1 = f.get_left()[0], f.get_right()[0], f.get_bottom()[1], f.get_top()[1]
+        w, h = (x1 - x0) * pointing.DEEP / 2, (y1 - y0) * pointing.DEEP / 2
+        k = 1 - pointing.DEEP
+        boxes = [b for b in (box(m) for m in self.mobjects if m is not f) if b]
+        if any((x0 <= b[0] < x0 + w) or (x1 - w < b[1] <= x1) or (y0 <= b[2] < y0 + h) or (y1 - h < b[3] <= y1) for b in boxes):
+            k = 1 + pointing.DEEP       # something stands at the very edge: out and back
+            if not self._is_home() or any(b[0] < x0 or b[1] > x1 or b[2] < y0 or b[3] > y1 for b in boxes):
+                return None
+        return f.animate(run_time=min(room, pointing.BREATH), rate_func=rate_functions.there_and_back).scale(k)
 
     def _pace(self, anims, gap):
         """A drawing followed by seconds of talk is drawn while it is talked about."""
@@ -692,6 +781,7 @@ class Directed:
         if not self._is_home() and not any(a.mobject is self._frame() for a in extra):
             extra += self._move(None, kw.get("run_time", 1.0), tags=False)
         super().clear_scene(*keep, extra=extra, **kw)
+        self._met, self._lit = {}, {}
         self._drop_frame()
         self._opened = False
         self._by_hand = self._by_hand and not self._is_home()

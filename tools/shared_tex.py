@@ -49,3 +49,70 @@ def share() -> None:
     import svgelements
 
     svgelements.Path.__deepcopy__ = lambda self, memo: self
+    _quick_copies()
+    _keep_parsed(where, mine)
+    config.text_dir = str(mine / "text")       # ``Text`` has the same scratch copy, and Pango draws it again in no time
+
+
+def _quick_copies() -> None:
+    """Copy a mobject without asking ``deepcopy`` about each number and flag it carries (every animation copies)."""
+    import copy
+    from enum import Enum
+
+    import numpy as np
+    from manim import ManimColor, Mobject
+
+    plain = {int, float, bool, str, type(None), ManimColor}
+
+    def quick(self, memo):
+        new = object.__new__(type(self))
+        memo[id(self)] = new
+        for k, v in self.__dict__.items():
+            t = type(v)
+            if t in plain or isinstance(v, Enum):
+                pass
+            elif t is np.ndarray and v.dtype != object:
+                v = memo.setdefault(id(v), v.copy())
+            elif t is list and not v:
+                v = []
+            else:
+                v = copy.deepcopy(v, memo)
+            setattr(new, k, v)
+        new.original_id = str(id(self))
+        return new
+
+    Mobject.__deepcopy__ = quick
+
+
+def _keep_parsed(where: Path, mine: Path) -> None:
+    """Keep the outlines read from a typeset line beside its SVG: reading them is the other slow step."""
+    import os
+    import pickle
+
+    from manim.mobject.svg.svg_mobject import SVGMobject
+
+    read = SVGMobject.generate_mobject
+
+    def generate(self):
+        name = Path(str(self.file_name))
+        if name.parent != mine:
+            return read(self)
+        style = repr((sorted(self.svg_default.items()), sorted(self.path_string_config.items())))
+        kept = where / f"{name.stem}_{hashlib.sha256(style.encode()).hexdigest()[:10]}.pkl"
+        try:
+            mobs, groups = pickle.loads(kept.read_bytes())
+        except (OSError, EOFError, pickle.UnpicklingError):
+            read(self)
+            mobs, groups = self.submobjects, self.id_to_vgroup_dict
+            for m in mobs:
+                m.path_obj = None
+            tmp = mine / kept.name
+            tmp.write_bytes(pickle.dumps((mobs, groups), protocol=5))
+            shutil.copyfile(tmp, f"{kept}.{os.getpid()}")
+            os.replace(f"{kept}.{os.getpid()}", kept)
+            return self
+        self.add(*mobs)
+        self.id_to_vgroup_dict = groups
+        return self
+
+    SVGMobject.generate_mobject = generate
