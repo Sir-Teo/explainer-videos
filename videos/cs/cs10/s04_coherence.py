@@ -110,7 +110,7 @@ class Coherence(WatchScene):
             old = sd.edge[k][1]
             sd.edge[k].remove(old)
             if text != "-":
-                sd.edge[k].add(label(text, font_size=17, color=GREY_A).move_to(old))
+                sd.edge[k].add(label(text, font_size=19, color=GREY_A).move_to(old))
         for name in pos:
             sd.node[name].circle.set_stroke(STATE_COLOR[name]).set_fill(STATE_COLOR[name], 0.15)
         local = [0, 1, 2, 3, 4]
@@ -118,8 +118,11 @@ class Coherence(WatchScene):
         for k in snoop:
             for part in sd.edge[k]:
                 part.set_color(FUNC)
-        names = VGroup(*[label(rf"\textbf{{{s}}}{STATE_NAME[s][1:]}", font_size=20, color=STATE_COLOR[s]).next_to(
-            sd.node[s], LEFT if pos[s][0] < 0 else RIGHT, buff=0.15) for s in pos])
+        for k, (_, _, text, _) in enumerate(edges):     # the words stand clear of the arrows they sit on
+            if text != "-":
+                sd.edge[k][-1].set_stroke(config.background_color, 7, background=True).set_z_index(2)
+        names = VGroup(*[label(rf"\textbf{{{s}}}{STATE_NAME[s][1:]}", font_size=22, color=GREY_B if s == "I" else STATE_COLOR[s]).next_to(
+            sd.node[s], {"I": LEFT, "M": RIGHT, "E": UP, "S": DOWN}[s], buff=0.12) for s in pos])
         mean = VGroup(
             label(r"M: \ dirty, \ the only copy", font_size=19, color=STATE_COLOR["M"]),
             label(r"E: \ clean, \ the only copy", font_size=19, color=STATE_COLOR["E"]),

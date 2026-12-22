@@ -214,7 +214,7 @@ class Exact(StatsScene):
             MathTex(rf"\text{{Student's }} t = {d['t']:.2f}:\ \ p = {d['t_p']:.4f}", font_size=28, color=GREY_A),
             label(r"Fisher: \ the $t$-test is a good approximation to the test the randomization justifies", font_size=24,
                   color=GREY_A),
-        ), 12.6, 0.26, [0, -2.2, 0])
+        ), 12.6, 0.24, [0, -2.35, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Fisher's calculation uses sign-exchangeability under the null: for example, independent symmetric differences, or a sharp no-effect null with randomized assignments within pairs. Then within each pair, which "
             "plant ended up taller has nothing to do with how it was fertilized, and each difference was equally likely "

@@ -29,9 +29,9 @@ class Planning(VoiceoverScene):
                          font_size=22),
             history_card(1945, r"Friedrich Hayek", r"the knowledge the board would need is scattered among "
                          r"millions of people; \ prices are how it travels", color=CC, width=11.6, font_size=22),
-        ).arrange(DOWN, buff=0.3).to_edge(UP, buff=0.4)
+        ).arrange(DOWN, buff=0.22).to_edge(UP, buff=0.25)
         q = quote_card(tex_safe(H["dials"]), r"Hayek, \emph{American Economic Review} (1945)", width=11.6,
-                       font_size=23, color=CC).next_to(cards, DOWN, buff=0.35)
+                       font_size=23, color=CC).next_to(cards, DOWN, buff=0.25)
         tag = published_tag(r"Mises (1920); Lange, Review of Economic Studies 4 (1936-37); Hayek, AER 35(4) (1945)",
                             corner=DR, font_size=13)
         with self.voiceover(

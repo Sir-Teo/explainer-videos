@@ -79,7 +79,7 @@ class Core(VoiceoverScene):
         cc = box.curve(b["cc_x"], b["cc_y"], color=CC, width=2.5)
         ex = c["example"]
         P = Dot(box.c2p(ex["x"], ex["y"]), radius=0.1, color=HOLD)
-        Pl = label(r"a deal good for Bo", font_size=19, color=HOLD).next_to(P, DR, buff=0.1)
+        Pl = label(r"a deal good for Bo", font_size=19, color=HOLD).next_to(P, RIGHT, buff=0.25).shift(UP * 0.08)
         ia = ana_curve(box, b, u_cd(b["aA"], [ex["x"], ex["y"]]), width=2.2)
         ib = bo_curve(box, b, u_cd(b["aB"], X - np.array([ex["x"], ex["y"]])), width=2.2)
         people = VGroup(islander("ana", 0.8), islander("ana", 0.8), islander("bo", 0.8), islander("bo", 0.8)

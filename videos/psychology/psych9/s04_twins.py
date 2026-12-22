@@ -154,7 +154,7 @@ class Twins(VoiceoverScene):
         d = load("twins")
         bm = archive.BOUCHARD_MCGUE_1981.data
         head = heading(r"The same four lines as a picture: \ a path diagram")
-        pd = path_diagram(8.6).move_to([-2.4, 0.35, 0])
+        pd = path_diagram(8.6).move_to([-2.4, 0.5, 0])
         keep_in_frame(pd)
         rows = rows_of([
             (r"squares: \ what is measured. \ \ circles: \ causes nobody sees", WHITE),
@@ -164,7 +164,7 @@ class Twins(VoiceoverScene):
         keep_in_frame(rows)
         bar = share_bar([d["classic_h2"], d["classic_c2"], d["classic_e2"]], [GENE, HOME, OWN], width=7.4, height=0.55,
                         names=[rf"genes ${d['classic_h2']:.2f}$", rf"home ${d['classic_c2']:.2f}$", rf"${d['classic_e2']:.2f}$"],
-                        font_size=27).move_to([-2.6, -2.75, 0])
+                        font_size=27).move_to([-2.6, -2.95, 0])
         bl = label(rf"{bm['studies']} studies of test scores: \ identical ${d['classic_r_mz']:.2f}$, \ fraternal "
                    rf"${d['classic_r_dz']:.2f}$", font_size=29, color=DATA).next_to(bar, UP, buff=0.14)
         keep_in_frame(VGroup(bar, bl))
