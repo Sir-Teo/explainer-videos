@@ -66,7 +66,7 @@ class Outro(StatsScene):
         card = payoff_card([
             (r"the weak law, consistency", [9, 22, 47]),
             (r"the central limit theorem", [8, 10, 11, 43]),
-            (r"Berry--Esseen, the speed of the CLT", [16, 47]),
+            (r"Berry--Esseen, the speed of the CLT", [43]),
             (r"the delta method", [9, 14, 18, 22]),
             (r"Slutsky and continuous mapping", [9, 10, 47]),
             (r"Hoeffding and concentration", [51, 54, 58]),
@@ -77,7 +77,7 @@ class Outro(StatsScene):
         with self.voiceover(
             "Where it comes back. <bookmark mark='a'/> Consistency is the first property we ask of every estimator, "
             "from Part 9 on. The central limit theorem stands behind many asymptotic intervals and tests in the next fifteen "
-            "parts, and Part 43 proves it in full. Its speed returns with the bootstrap. The delta method gives the "
+            "parts, and Part 43 proves it in full, and says how fast it works. The delta method gives the "
             "standard errors of almost every estimator you'll meet. Slutsky's theorem is used every time a nuisance "
             "parameter is estimated. Concentration inequalities are the language of high-dimensional statistics and "
             "learning theory. And heavy tails and extremes return with robust statistics and with spatial and "

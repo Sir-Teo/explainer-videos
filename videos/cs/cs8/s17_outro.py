@@ -94,7 +94,7 @@ class Outro(WatchScene):
             (r"the length test no predictor can learn \ $\to$ \ better algorithms", [16, 17]),
             (r"loads and stores in a different order \ $\to$ \ memory models", [33]),
             (r"Spectre, \ Meltdown, \ side channels", [31, 32, 55]),
-            (r"VLIW's second life", [60]),
+            (r"specialized hardware, \ scheduled ahead of time", [60]),
         ], font_size=25)
         with self.voiceover(
             "These ideas return in several later parts. Larger windows interact with cache misses and memory-level "

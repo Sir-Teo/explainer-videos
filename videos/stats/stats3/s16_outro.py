@@ -75,7 +75,7 @@ class Outro(StatsScene):
             (r"mixtures, overdispersion", [15, 24, 25]),
             (r"the Poisson process", [17, 40]),
             (r"heavy tails", [30, 60]),
-            (r"capture--recapture", [18, 41]),
+            (r"capture--recapture", [18]),
         ], font_size=22)
         with self.voiceover(
             "And where it comes back. <bookmark mark='a'/> The normal and sums return in the laws of averages of "
@@ -83,7 +83,7 @@ class Outro(StatsScene):
             "on. Order statistics and the tank problem return in estimation and in rank methods. Exponential "
             "families are the backbone of estimation, likelihood and generalized linear models. Mixtures become "
             "Bayesian and mixed models. The Poisson process returns in time series and survival analysis, heavy "
-            "tails in robust statistics, and capture–recapture in surveys and missing data."
+            "tails in robust statistics, and capture–recapture in surveys."
         ) as vo:
             self.play(FadeIn(card.head))
             vo.wait_until("a")

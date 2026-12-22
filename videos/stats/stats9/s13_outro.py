@@ -67,9 +67,9 @@ class Outro(StatsScene):
     def payoffs(self):
         card = payoff_card([
             (r"likelihood, MLE, information", [10, 14, 22, 24, 47]),
-            (r"Newton, scoring, EM", [21, 24, 27]),
+            (r"Newton, scoring, EM", [21, 22, 24]),
             (r"sufficiency, exponential families", [22, 45]),
-            (r"Rao--Blackwell, conditioning", [18, 27, 45]),
+            (r"Rao--Blackwell, conditioning", [44, 45]),
             (r"UMVUE, completeness", [45]),
             (r"Cram\'er--Rao, efficiency", [45, 47, 49, 50]),
             (r"irregular rates, superefficiency", [47, 50]),

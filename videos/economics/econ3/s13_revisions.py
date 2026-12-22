@@ -56,7 +56,7 @@ class Revisions(VoiceoverScene):
 
         stops = ["2008Q3", "2008Q4", "2008Q4", "2009Q1", "2009Q3", "2011Q3", r["vintages"][-1]]
         names = {"2008Q3": r"August 2008", "2008Q4": r"November 2008", "2009Q1": r"February 2009",
-                 "2009Q3": r"August 2009, after a comprehensive revision", "2011Q3": r"August 2011",
+                 "2009Q3": r"August 2009, \\ after a full revision", "2011Q3": r"August 2011",
                  r["vintages"][-1]: r"today (November 2026)"}
         cur = bars_for(stops[0])
         vals = values_for(stops[0])
