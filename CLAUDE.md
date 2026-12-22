@@ -37,6 +37,12 @@ Manim videos with local neural narration. See README.md for layout and build com
   scene's: it goes in on them, says them large in the empty part of the frame, or dims the picture for a full sentence
   (`explainer/spotlight.py`); it works on text that knows what it says, so set text with `label` or `wrapped_label`. Charts
   take their axes from `readable_axes` (it is `axes` in Psychology and what Economics' `plane` draws).
+- After changing a film of those four series, walk it: `python tools/walk.py econ26 [--scenes A B]` runs every scene without
+  sound or animation, saves each held frame (`renders/walk/<film>.jpg` is the sheet) and lists what is wrong: crashes, words
+  cut by the frame, words on words, faint or struck words, twenty seconds of nothing moving. `--report <films|series>` prints
+  what past walks found. While nothing new is drawn the director points at what is being said (`explainer/pointing.py`), and
+  words over a pale shape or a line get dark ink or a halo (`explainer/legible.py`). A chapter card's `lit=` takes years,
+  never names; `dials.board(upto=N)` leaves the dials of parts after N empty.
 - A beat of words is retold as a storyboard (`explainer/storyboard.py`, imported as `B`): inside the unchanged
   `self.voiceover(...)`, `B.storyboard(self, vo, "abc", [B.Panel(picture, r"a few words", COLOUR), ...], tag=tag)`, one
   picture for each thing said, and an outro's recap as `B.mosaic`; a picture that is not to scale says `(schematic)`.
