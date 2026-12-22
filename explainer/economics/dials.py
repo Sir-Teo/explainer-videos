@@ -3436,12 +3436,13 @@ SHOWN = {
 }
 
 
-def board(parts=None) -> list[dict]:
-    """The dials (all, or those used by ``parts``), each with its status and the part that first fills it."""
+def board(parts=None, upto: int | None = None) -> list[dict]:
+    """The dials (all, or those used by ``parts``), each with its status and the part that first fills it.
+    ``upto``: as they stood after that part, with the dials of later parts still empty."""
     out = []
     for d in DIALS.values():
         if parts and not set(parts) & set(d.parts):
             continue
         out.append({"key": d.key, "name": d.name, "first": min(d.parts), "status": d.status,
-                    "n": len(d.estimates)})
+                    "n": len(d.estimates) if upto is None or min(d.parts) <= upto else 0})
     return sorted(out, key=lambda r: r["first"])

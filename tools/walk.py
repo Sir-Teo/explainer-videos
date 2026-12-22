@@ -138,6 +138,8 @@ def look(scene, view) -> list[tuple]:
         for ot, _, g, b, said, glyphs in on:
             if o < ot and glyphs and glyphs[0].get_stroke_width(background=True) > 0:
                 continue        # it has a halo
+            if o > ot and m.get_num_curves() <= 2 and min(s[1], b[1]) - max(s[0], b[0]) > 0.7 * (b[1] - b[0]):
+                continue        # crossed out, on purpose
             if s[1] <= b[0] or b[1] <= s[0] or s[3] <= b[2] or b[3] <= s[2] or b[1] - b[0] < 0.5:
                 continue
             if any(so > min(o, ot) and so < max(o, ot) and sf > 0.6 and sb[0] <= b[0] and sb[1] >= b[1] for so, _, sb, sf, _ in shapes):
@@ -179,12 +181,37 @@ def scene_job(job):
     return got
 
 
+def _clips(film: str) -> None:
+    """A film's own ``compute`` writes the sound its intermission plays.  Where that has not been run, do that item
+    alone when the scene asks for the clip."""
+    if not film.startswith("econ"):
+        return
+    import inspect
+
+    from explainer.music.monochord.audio import ClipStore
+    from explainer.paths import video_package
+
+    load = ClipStore.load
+
+    def find(self, name):
+        if not self.has(name):
+            items = importlib.import_module(f"{video_package(self.part)}.compute").ITEMS
+            for make in items.values():
+                if f'.save("{name}"' in inspect.getsource(make):
+                    make()
+                    break
+        return load(self, name)
+
+    ClipStore.load = find
+
+
 def _walk(film, module, cls, got):
     import numpy as np
     from manim import config
     from shared_tex import share
 
     share()
+    _clips(film)
     config.pixel_width, config.pixel_height, config.frame_rate = 640, 360, 5
     Scene = getattr(importlib.import_module(module), cls)
     shots = OUT / "frames" / film

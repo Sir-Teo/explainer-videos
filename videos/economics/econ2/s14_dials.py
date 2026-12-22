@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 from videos.economics.econ2.common import *  # noqa: F403
 
 
@@ -13,6 +15,8 @@ class Dials(VoiceoverScene):
 
     def first(self):
         dial = dials.DIALS["elasticity_staples"]
+        # as this part leaves it: Part 6 adds three estimates (rice in Hunan) and what they mean
+        dial = replace(dial, estimates=dial.estimates[:6], meaning=dial.meaning.split("; but for households")[0])
         short = [r"petrol, \ a year or less", r"petrol, \ the long run", r"cigarettes", r"beer", r"wine", r"spirits"]
         dc = dial_card(dial, -1.0, 0.0, width=12.8, font_size=22, ticks=[-1.0, -0.75, -0.5, -0.25, 0.0],
                        short=short).move_to(UP * 0.2)
@@ -43,7 +47,7 @@ class Dials(VoiceoverScene):
         self.clear_scene()
 
     def board(self):
-        rows = dials.board()
+        rows = dials.board(upto=2)
         b = dial_board(rows[:16], cols=8, radius=0.48, width=13.2, font_size=14).move_to(DOWN * 0.2)
         head = heading(r"The Dials: \ one filled, \ the rest waiting for their parts")
         with self.voiceover(

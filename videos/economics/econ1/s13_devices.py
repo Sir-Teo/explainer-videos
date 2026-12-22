@@ -115,7 +115,7 @@ class Devices(VoiceoverScene):
         self.clear_scene()
 
     def dials_(self):
-        rows = dials.board()
+        rows = dials.board(upto=1)
         b = dial_board(rows[:12], cols=6, radius=0.5, font_size=15).to_edge(UP, buff=1.3)
         head = VGroup(label(r"The Dials", font_size=48, color=E.ACCENT),
                       label(rf"{len(dials.DIALS)} numbers economics runs on, \ each with its estimates, \ how each "

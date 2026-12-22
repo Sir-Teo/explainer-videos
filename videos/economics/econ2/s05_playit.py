@@ -125,7 +125,7 @@ class PlayIt(VoiceoverScene):
         why = VGroup(label(r"ten buyers who are much alike", font_size=23, color=GREY_A),
                      label(r"compete the price up to them", font_size=23, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT,
                                                                                                 buff=0.1)
-        why.next_to(right, DOWN, buff=0.45).align_to(right, LEFT)
+        why.next_to(right, DOWN, buff=0.45).align_to(right, RIGHT)
         with self.voiceover(
             "Turn the cards into staircases. <bookmark mark='a'/> The buyers' staircase is nearly flat, because "
             "the buyers are so alike. The sellers' climbs steeply. <bookmark mark='b'/> They cross at "
