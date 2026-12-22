@@ -37,7 +37,7 @@ def layers(mobjects, is_text, box):
             return
         if is_text(m):
             glyphs = [g for g in m.family_members_with_points() if g.get_fill_opacity() > 0.3]
-            if glyphs:
+            if glyphs and getattr(m, "background_rectangle", None) is None:     # it brings its own ground
                 texts.append((n, m, box(m), glyphs))
             return
         if isinstance(m, VMobject) and len(m.points):

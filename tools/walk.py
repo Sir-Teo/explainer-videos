@@ -109,7 +109,7 @@ def look(scene, view) -> list[tuple]:
             if home or 0.15 < inside < 0.97:
                 out.append(("cut", said, round(float(over), 2)))
         under = ground(o, b, [(n, x, xb) for n, x, xb, f, _ in shapes if f > 0.6])
-        if glyphs:
+        if glyphs and getattr(m, "background_rectangle", None) is None:
             ink = glyphs[len(glyphs) // 2]
             back = luminance(under.get_fill_color()) if under is not None else 0.006
             a, c = luminance(ink.get_fill_color()) * ink.get_fill_opacity() + back * (1 - ink.get_fill_opacity()), back

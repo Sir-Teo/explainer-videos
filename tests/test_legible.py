@@ -71,3 +71,10 @@ def test_a_halo_where_a_line_runs_behind_and_none_under_a_crossing_out(tmp_path,
     shown(tmp_path, monkeypatch, road, town, wrong, strike)
     assert ink(town).get_stroke_width(background=True) > 1
     assert ink(wrong).get_stroke_width(background=True) == 0
+
+
+def test_words_that_bring_their_own_ground(tmp_path, monkeypatch):
+    pale, words = bar(BLUE_B, 0)
+    words.add_background_rectangle(opacity=0.9)
+    shown(tmp_path, monkeypatch, pale, words)
+    assert words.family_members_with_points()[-1].get_fill_color() == WHITE
